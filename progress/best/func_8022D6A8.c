@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+/* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -65,14 +65,15 @@ void func_8022D6A8(s16 *arg0, s32 arg1) {
     if (temp_v0 > 0) {
         var_a0 = (s16 *) temp_v0;
         var_v1_2 = temp_t1;
-        do {
+        __repair_rows: {
             if ((arg1 >= M2C_FIELD(var_v1_2, s16 *, 0)) && (arg1 < M2C_FIELD(var_v1_2, s16 *, 0xA))) {
                 var_a3 = var_a2_2;
                 var_t0 = var_a2_2 + 1;
             }
             var_a2_2 += 1;
             var_v1_2 += 0xA;
-        } while (var_a2_2 < (s32) var_a0);
+        }
+if (var_a2_2 < (s32) var_a0) goto __repair_rows;
     }
     if (var_t0 == var_a3) {
         func_8022D7CC((s32) var_a0, var_a2_2, var_a3);

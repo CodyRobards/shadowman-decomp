@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,20 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern float D_8007558C;
-extern float D_80075590;
-extern float D_80075594;
-s32 func_80113AD0();
-s32 func_80270090();
-s32 func_8027206C();
-f32 func_80272260();
-s32 func_80285500();
-s32 func_80285564();
-extern char D_80075568[];
+s32 func_80113AD0();                                /* extern */
+M2C_UNK func_80270090(M2C_UNK);                     /* extern */
+M2C_UNK func_8027206C();       /* extern */
+f32 func_80272260();                                /* extern */
+M2C_UNK func_80285500();                            /* extern */
+M2C_UNK func_80285564(M2C_UNK);                     /* extern */
+extern M2C_UNK D_80075568;
 extern void *D_8007AFF8;
 
 void func_802853B0(void) {
-    s32 var_a0;
+    M2C_UNK var_a0;
     f32 temp_fv1;
     f32 var_fv0;
     s32 temp_hi;
@@ -34,9 +31,9 @@ void func_802853B0(void) {
 
     temp_fv1 = func_80272260();
     var_fv0 = *(f32 *)0x214E80;
-    M2C_FIELD(D_8007AFF8, f32 *, 0x70) = (f32) D_8007558C;
-    M2C_FIELD(D_8007AFF8, f32 *, 0x74) = (f32) D_80075590;
-    M2C_FIELD(D_8007AFF8, f32 *, 0x78) = (f32) D_80075594;
+    M2C_FIELD(D_8007AFF8, f32 *, 0x70) = (f32) M2C_FIELD(&D_80075568, f32 *, 0x24);
+    M2C_FIELD(D_8007AFF8, f32 *, 0x74) = (f32) M2C_FIELD(&D_80075568, f32 *, 0x28);
+    M2C_FIELD(D_8007AFF8, f32 *, 0x78) = (f32) M2C_FIELD(&D_80075568, f32 *, 0x2C);
     if (var_fv0 < temp_fv1) {
         if (temp_fv1 < *(f32 *)0x214E84) {
             temp_ret = func_80113AD0();

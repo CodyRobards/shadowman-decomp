@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023158C(s16 *, s32);                  /* extern */
-M2C_UNK func_802316D4(s16 *, s32);                  /* extern */
+s32 func_8023158C();
+s32 func_802316D4();
 
 void func_80231380(void *arg0, void *arg1) {
     f32 temp_ft0f;
@@ -37,8 +37,8 @@ void func_80231380(void *arg0, void *arg1) {
     f32 var_fv1;
     f32 var_fv1f;
     s16 *temp_a2;
-    s16 *var_a2;
-    s16 *var_a2_2;
+    char *var_a2;
+    char *var_a2_2;
     s32 var_a3;
     s32 var_a3_2;
     u16 temp_v0;
@@ -60,7 +60,7 @@ void func_80231380(void *arg0, void *arg1) {
             var_v1 = temp_a2 + 4;
             var_a2 = temp_a2 + 6;
             do {
-                temp_fv0 = (f32) *var_a2;
+                temp_fv0 = (f32) *(s16 *)var_a2;
                 var_v1 += 6;
                 if (temp_fv0 < var_ft0) {
                     var_ft0 = temp_fv0;
@@ -97,7 +97,7 @@ void func_80231380(void *arg0, void *arg1) {
         if (temp_v0 != 0) {
             var_v1_2 = var_a2_2 + 4;
             do {
-                temp_fv0f = (f32) *var_a2_2 - temp_ft1f;
+                temp_fv0f = (f32) *(s16 *)var_a2_2 - temp_ft1f;
                 temp_fv1 = (f32) M2C_FIELD(var_v1_2, s16 *, -2) - temp_ft0f;
                 temp_fv0_5 = (f32) M2C_FIELD(var_v1_2, s16 *, 0) - temp_fv1f;
                 temp_fv0f_2 = (temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1) + (temp_fv0_5 * temp_fv0_5);
@@ -115,7 +115,7 @@ void func_80231380(void *arg0, void *arg1) {
         temp_fv0_6 = sqrtf(var_ft0_2);
         M2C_FIELD(arg1, s16 *, 4) = (s16) (s32) temp_fv1f;
         if (!(temp_fv0f_3 <= temp_fv0_6)) {
-            func_8023158C(var_a2_2, var_a3_2);
+            func_8023158C(arg0, arg1, var_a2_2, var_a3_2);
             return;
         }
         M2C_FIELD(arg1, s16 *, 6) = (s16) ((s32) (temp_fv0_6 - temp_fv0f_3) | 0x80000000);

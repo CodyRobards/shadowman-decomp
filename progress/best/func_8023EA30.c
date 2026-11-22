@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -34,7 +34,7 @@ void func_8023EA30(s8 *arg0, void *arg1, s16 arg2, s8 *arg3) {
     if (arg2 > 0) {
         var_a0 = arg0 + 2;
         var_a3 = arg3 + 2;
-        do {
+        __repair_rows: {
             temp_ft0 = (f32) *var_t1;
             sp0 = temp_ft0;
             temp_ft1 = (f32) M2C_FIELD(var_a3, s8 *, -1);
@@ -55,6 +55,7 @@ void func_8023EA30(s8 *arg0, void *arg1, s16 arg2, s8 *arg3) {
             var_t0 += 8;
             M2C_FIELD(var_a0, s8 *, 0) = (s8) (s32) sp8;
             var_a0 += 8;
-        } while (temp_v1 < arg2);
+        }
+if (temp_v1 < arg2) goto __repair_rows;
     }
 }

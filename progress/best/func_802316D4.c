@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -69,7 +69,7 @@ loop_2:
         var_fv1 = var_ft0f;
         if ((s32) temp_a3 > 1) {
             var_a2 = temp_t1 + 6;
-            do {
+            __repair_rows: {
                 temp_v1_2 = temp_t2 + (*var_a2 * 6);
                 temp_fv1f = (f32) M2C_FIELD(temp_v1_2, s16 *, 0);
                 if (temp_fv1f < var_ft1) {
@@ -94,7 +94,8 @@ loop_2:
                 }
                 var_a1 += 1;
                 var_a2 += 6;
-            } while (var_a1 < (s32) temp_a3);
+            }
+if (var_a1 < (s32) temp_a3) goto __repair_rows;
         }
         temp_ft1 = var_ft1 + ((var_fv0 - var_ft1) * temp_ft2);
         temp_ft1f = var_ft0 + ((var_fv0f - var_ft0) * temp_ft2);
@@ -103,7 +104,7 @@ loop_2:
         temp_ft0 = var_ft0f + ((var_fv1 - var_ft0f) * temp_ft2);
         if (temp_a3 != 0) {
             var_a2 = temp_t1;
-            __repair_rows: {
+            do {
                 temp_v1_3 = temp_t2 + (*var_a2 * 6);
                 temp_fv1 = (f32) M2C_FIELD(temp_v1_3, s16 *, 0) - temp_ft1;
                 temp_fv0f = (f32) M2C_FIELD(temp_v1_3, s16 *, 2) - temp_ft1f;
@@ -114,8 +115,7 @@ loop_2:
                 }
                 var_a1_2 += 1;
                 var_a2 += 6;
-            }
-if (var_a1_2 < (s32) temp_a3) goto __repair_rows;
+            } while (var_a1_2 < (s32) temp_a3);
         }
         temp_fv0_2 = sqrtf(var_fv1f);
         M2C_FIELD(var_t0, s16 *, -6) = (s16) (s32) temp_ft1;

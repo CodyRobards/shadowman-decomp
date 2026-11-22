@@ -20,9 +20,9 @@ void func_802B0140(void *arg0)
   unsigned int sp38;
   u8 sp44[0x3C];
   s32 sp74[3];
-  volatile char sp80;
   s32 sp90;
   s32 sp3C[2];
+  volatile char sp80;
   s32 temp_v0;
   temp_v0 = func_80296738(D_8002C6C4);
   sp90 = temp_v0;
