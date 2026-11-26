@@ -1,0 +1,145 @@
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+extern short D_80044EC6;
+extern short D_80044FCE;
+extern int D_80030E54;
+s32 func_80108B30();
+s32 func_80109DB4();
+s32 func_8023DF7C();
+s32 func_80268E6C(f32, s32, s32);       /* extern */
+s32 func_802A1FCC(f32, s32 *, s32, s32); /* extern */
+s32 func_802A52E4();
+extern char D_80030E40[];
+extern char D_80044EB0[];
+extern void *D_80061A10;
+extern char D_80075518[];
+extern char D_80075568[];
+extern s32 D_800755F8;
+
+/* Warning: Gap in callee-saved word stack region.
+ * Saved: [0x28, 0x2c, 0x30, 0x34, 0x38, 0x48, 0x4c], gap at: 0x3c. */
+s32 func_802C9C58(void) {
+    s32 sp1C;
+    f32 sp18;
+    s32 *var_a2;
+    f32 temp_fs0;
+    f32 temp_fs0f;
+    f32 temp_ft0;
+    f32 temp_ft0f;
+    f32 temp_ft1;
+    f32 temp_fv1f;
+    s32 var_s1;
+    s32 var_s1_2;
+    s32 var_v0;
+    void *temp_a0;
+    void *temp_a1;
+    void *temp_a1_2;
+    void *temp_v0;
+    void *temp_v0_2;
+    void *temp_v0_3;
+    void *temp_v1;
+    void *temp_v1_2;
+    void *var_s0;
+
+    var_v0 = 0;
+    if (D_800755F8 == 0) {
+        var_s1 = 0;
+        if (D_80044EC6 != 0) {
+            temp_ft1 = *(f32 *)0x2185D0;
+            var_a2 = D_80044EB0;
+loop_3:
+            temp_v1 = M2C_FIELD(var_a2, s32 **, 0x1C);
+            if (temp_v1 != (void *)-1) {
+                temp_a1 = M2C_FIELD(var_a2, s32 **, 0x24);
+                if (temp_a1 != NULL) {
+                    D_80061A10 = temp_v1;
+                    temp_a0 = M2C_FIELD(var_a2, s32 **, 0x20);
+                    if (temp_a0 != NULL) {
+                        if (M2C_FIELD(temp_a0, s32 *, 0x88) == 0) {
+                            if (M2C_FIELD((M2C_FIELD(temp_v1, s32 *, 0x1C) + (M2C_FIELD(temp_a1, u16 *, 8) * 0x10)), f32 *, 4) < temp_ft1) {
+                                return 0;
+                            }
+                            goto block_11;
+                        }
+                        temp_v0 = M2C_FIELD(var_a2, s32 **, 0x1C);
+                        D_80061A10 = temp_v0;
+                        temp_v1_2 = M2C_FIELD(temp_v0, s32 *, 0x1C) + (M2C_FIELD(temp_a1, u16 *, 8) * 0x10);
+                        if ((temp_v1_2 == NULL) || (temp_v0_2 = M2C_FIELD(var_a2, s32 **, 0x20), temp_fv1f = M2C_FIELD(temp_v1_2, f32 *, 0), temp_ft0f = M2C_FIELD(temp_v1_2, f32 *, 4), temp_v0_3 = temp_v0_2 + 0x34, temp_ft0 = M2C_FIELD(temp_v1_2, f32 *, 8), sp18 = (temp_fv1f * M2C_FIELD(temp_v0_2, f32 *, 0x34)) + (temp_ft0f * M2C_FIELD(temp_v0_3, f32 *, 4)) + (temp_ft0 * M2C_FIELD(temp_v0_3, f32 *, 8)), M2C_FIELD(&sp18, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(temp_v0_3, f32 *, 0xC)) + (temp_ft0f * M2C_FIELD(temp_v0_3, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(temp_v0_3, f32 *, 0x14))), M2C_FIELD(&sp18, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(temp_v0_3, f32 *, 0x18)) + (temp_ft0f * M2C_FIELD(temp_v0_3, f32 *, 0x1C)) + (temp_ft0 * M2C_FIELD(temp_v0_3, f32 *, 0x20))), var_v0 = 0, !(sp1C < temp_ft1))) {
+                            goto block_11;
+                        }
+                        /* Duplicate return node #28. Try simplifying control flow for better match */
+                        return var_v0;
+                    }
+block_11:
+                    var_s1 += 1;
+                    var_a2 += 0xC;
+                    if (var_s1 >= 5) {
+                        goto block_12;
+                    }
+                    goto loop_3;
+                }
+            }
+            goto block_13;
+        }
+block_12:
+block_13:
+        var_s1_2 = 0;
+        if (D_80044FCE != 0) {
+            var_s0 = D_80044EB0 + 0x108;
+            temp_fs0 = *(f32 *)0x2185D4;
+            temp_fs0f = *(f32 *)0x2185D8;
+loop_15:
+            var_v0 = 1;
+            if (M2C_FIELD(var_s0, s32 *, 0x1C) != -1) {
+                temp_a1_2 = M2C_FIELD(var_s0, s32 **, 0x24);
+                if (temp_a1_2 != NULL) {
+                    if (!(M2C_FIELD(temp_a1_2, u8 *, 1) & 0x20)) {
+                        var_s0 += 0xC;
+                        goto block_25;
+                    }
+                    if (D_80030E54 & 1) {
+                        func_802A52E4(1, 9);
+                        func_802A52E4(1, 0xD);
+                        func_802A52E4(1, 7);
+                        func_802A52E4(1, 0xB);
+                        var_s0 += 0xC;
+block_25:
+                        var_s1_2 += 1;
+                        if (var_s1_2 >= 5) {
+                            return 1;
+                        }
+                        goto loop_15;
+                    }
+                    if (func_80108B30(1, temp_a1_2) == 0) {
+                        func_80268E6C(temp_fs0, 1, -0x3E8);
+                        func_80109DB4(0);
+                    }
+                    func_802A1FCC(temp_fs0, D_80075518, 9, 0);
+                    func_802A1FCC(temp_fs0, D_80075518, 0xD, 0);
+                    func_802A1FCC(temp_fs0f, D_80075518, 7, 0);
+                    func_802A1FCC(temp_fs0f, D_80075518, 0xB, 0);
+                    func_8023DF7C(D_80075568, D_80075518, 0x12, 0xA, 0x28, 2);
+                    return 1;
+                }
+            }
+            /* Duplicate return node #28. Try simplifying control flow for better match */
+            return var_v0;
+        }
+        var_v0 = 1;
+        /* Duplicate return node #28. Try simplifying control flow for better match */
+        return var_v0;
+    }
+    return var_v0;
+}

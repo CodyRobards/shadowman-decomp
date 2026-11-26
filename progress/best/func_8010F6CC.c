@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8010F290(void *, s32);                 /* extern */
 M2C_UNK func_8010F720();                            /* extern */
-s32 func_8010F90C(void *, void *);                  /* extern */
+s32 alEvtqNextEvent(void *, void *);                  /* extern */
 M2C_UNK func_8010F9A4(void *, s16 *, s32);          /* extern */
 
 void func_8010F6CC(void *arg0) {
@@ -31,7 +31,7 @@ void func_8010F6CC(void *arg0) {
             return;
         }
         func_8010F290(arg0, arg0 + 0x28);
-        temp_v0_2 = func_8010F90C(arg0 + 0x14, arg0 + 0x28);
+        temp_v0_2 = alEvtqNextEvent(arg0 + 0x14, arg0 + 0x28);
         M2C_FIELD(arg0, s32 *, 0x4C) = temp_v0_2;
         if (temp_v0_2 != 0) {
             M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) + temp_v0_2);

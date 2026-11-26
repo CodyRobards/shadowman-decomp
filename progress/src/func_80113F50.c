@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80114380(M2C_UNK);                     /* extern */
 M2C_UNK func_80115764();                            /* extern */
 M2C_UNK func_801157D0();                            /* extern */
-s32 func_80115800(M2C_UNK, M2C_UNK *);              /* extern */
+s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK func_80116D80(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK D_8004EDF0;
 extern u8 D_8004EE30;
@@ -28,10 +28,10 @@ s32 func_80113F50(s32 arg0) {
     __base_D_8004EE30 = &D_8004EE30;
     if ((*__base_D_8004EE30) != 0) {
         func_80114380(0);
-        func_80115800(1, &D_8004EDF0);
+        __osSiRawStartDma(1, &D_8004EDF0);
         func_80116D80(arg0, 0, 1);
     }
-    arg0 = func_80115800(0, &D_8004EDF0);
+    arg0 = __osSiRawStartDma(0, &D_8004EDF0);
     (*__base_D_8004EE30) = 0;
     func_801157D0();
     return arg0;

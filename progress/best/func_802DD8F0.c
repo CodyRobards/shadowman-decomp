@@ -7,7 +7,7 @@ s32 func_802DDA6C(s32);
 void func_802DDB08();
 void func_80115764();
 void func_801157D0();
-s32 func_80115800();
+s32 __osSiRawStartDma();
 s32 func_80116D80(s32, s32 *, s32);
 
 s32 func_802DD8F0(s32 queue, u8 *pattern) {
@@ -23,9 +23,9 @@ s32 func_802DD8F0(s32 queue, u8 *pattern) {
     pif = (u8*)(D_800D555E + 0x7E82);
     do {
         func_802DDA6C(0);
-        func_80115800(1, pif);
+        __osSiRawStartDma(1, pif);
         func_80116D80(queue, &dummy, 1);
-        ret = func_80115800(0, pif);
+        ret = __osSiRawStartDma(0, pif);
         func_80116D80(queue, &dummy, 1);
         func_802DDB08(&bitpattern, data);
         for (channel = 0; channel < D_8004EDEC; channel++) {

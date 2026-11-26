@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK alSynAddPlayer(s32, void *);                /* extern */
 void *func_8010EED0(M2C_UNK, M2C_UNK, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_8010F890(void *, void *, s32);         /* extern */
-s32 func_8010F90C(void *, void *);                  /* extern */
+M2C_UNK alEvtqNew(void *, void *, s32);         /* extern */
+s32 alEvtqNextEvent(void *, void *);                  /* extern */
 M2C_UNK func_8010F9A4(void *, s16 *, s32);          /* extern */
 extern M2C_UNK D_10F6CC;
 extern s32 D_80027410;
@@ -41,7 +41,7 @@ void func_8010F160(void *arg0, void *arg1) {
 if (var_v1 < (u32) M2C_FIELD(arg1, u32 *, 0)) goto __repair_rows;
     }
     temp_s0 = arg0 + 0x14;
-    func_8010F890(temp_s0, func_8010EED0(0, 0, M2C_FIELD(arg1, s32 *, 8), 1, M2C_FIELD(arg1, s32 *, 4) * 0x1C), M2C_FIELD(arg1, s32 *, 4));
+    alEvtqNew(temp_s0, func_8010EED0(0, 0, M2C_FIELD(arg1, s32 *, 8), 1, M2C_FIELD(arg1, s32 *, 4) * 0x1C), M2C_FIELD(arg1, s32 *, 4));
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, void **, 4) = arg0;
     M2C_FIELD(arg0, s32 *, 0x38) = (s32) D_80027410;
@@ -49,5 +49,5 @@ if (var_v1 < (u32) M2C_FIELD(arg1, u32 *, 0)) goto __repair_rows;
     alSynAddPlayer(D_80027410, arg0);
     sp18 = 5;
     func_8010F9A4(temp_s0, &sp18, M2C_FIELD(arg0, s32 *, 0x48));
-    M2C_FIELD(arg0, s32 *, 0x4C) = func_8010F90C(temp_s0, arg0 + 0x28);
+    M2C_FIELD(arg0, s32 *, 0x4C) = alEvtqNextEvent(temp_s0, arg0 + 0x28);
 }

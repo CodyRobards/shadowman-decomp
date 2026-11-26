@@ -8,7 +8,7 @@ void func_80116D80(s32, s32, s32);
 u8 func_80115528(void *);
 void func_80115764(void);
 void func_801157D0(void);
-void func_80115800(s32, void *);
+void __osSiRawStartDma(s32, void *);
 
 typedef struct { u8 b[0x28]; } Blk;
 
@@ -23,9 +23,9 @@ u32 func_801146B4(s32 *a)
     return 5;
   func_80115764();
   D_8004EE30 = 3;
-  func_80115800(1, D_8004EE40 + (a[2] << 6));
+  __osSiRawStartDma(1, D_8004EE40 + (a[2] << 6));
   func_80116D80(a[1], 0, 1);
-  func_80115800(0, p);
+  __osSiRawStartDma(0, p);
   func_80116D80(a[1], 0, 1);
   if (a[2] != 0)
   {

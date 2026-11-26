@@ -17,7 +17,7 @@ M2C_UNK func_80115340(s32, s32, M2C_UNK);           /* extern */
 s32 func_80115528(M2C_UNK, s32);                    /* extern */
 M2C_UNK func_80115764();                            /* extern */
 M2C_UNK func_801157D0();                            /* extern */
-M2C_UNK func_80115800(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK __osSiRawStartDma(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK func_80116D80(s32, M2C_UNK, M2C_UNK);       /* extern */
 u32 func_802DCE50(s32, s32);                        /* extern */
 extern s8 D_8004EE30;
@@ -48,10 +48,10 @@ u32 func_80115120(s32 arg0, s32 arg1, s32 arg2, M2C_UNK arg3, s32 arg4) {
         func_80115764();
         D_8004EE30 = 3;
         func_80115340(arg1, arg2 & 0xFFFF, arg3);
-        func_80115800(1, &D_8007E680);
+        __osSiRawStartDma(1, &D_8007E680);
         func_80116D80(arg0, 0, 1);
 loop_4:
-        func_80115800(0, &D_8007E680);
+        __osSiRawStartDma(0, &D_8007E680);
         func_80116D80(arg0, 0, 1);
         var_a1 = &D_8007E680;
         if (arg1 != 0) {

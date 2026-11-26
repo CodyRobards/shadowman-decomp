@@ -1,5 +1,5 @@
 extern u8 D_8007E680[];
-s32 func_80115800(s32, void *);
+s32 __osSiRawStartDma(s32, void *);
 s32 func_802DCF28(s32);
 s32 func_802DCFB4(s32, void *);
 s32 func_80116D80(s32, void *, s32);
@@ -10,9 +10,9 @@ s32 func_802DCE50(s32 arg0, s32 arg1) {
     s32 temp_s0;
 
     func_802DCF28(arg1);
-    func_80115800(1, D_8007E680);
+    __osSiRawStartDma(1, D_8007E680);
     func_80116D80(arg0, sp18, 1);
-    temp_s0 = func_80115800(0, D_8007E680);
+    temp_s0 = __osSiRawStartDma(0, D_8007E680);
     func_80116D80(arg0, sp18, 1);
     func_802DCFB4(arg1, sp10);
     if ((sp10[2] & 1) && (sp10[2] & 2)) {
