@@ -1523,15 +1523,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c51d506b8807bca46f785fbefd8a5d96d2d9d675a8f66830f602e75e9d1f24b5"
  },
  {
-  "function": "func_80110C1C",
-  "text": "Best 200: `char*q=*(char**)(a0+0x1C); if(a1==2){int n=*(int*)(a0+0x14); *(int*)(q+(n<<2))=a2; *(int*)(a0+0x14)=n+1;} return 0;` Only diff: target uses sllv with $v0 (=2 from compare) and addu v0,v0,a3 (q second), and store of a2 before store of count. Tried <<arg1, (n<<2)+q, switch, unsigned, store order: all >=200. Next step: try different shift/index forms, e.g. (&q[n]) via int* pointer arithmetic with q loaded after the compare, or a local 'int two=2'.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795224505.5033338,
-  "score_before": 820,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
- },
- {
   "function": "func_80269278",
   "text": "Best 890 (rev 22f7a505a6e5aea6aba9): r=func_80113AD0(); v=(r%128+0x80)<<8; D_800756A0[...]. Target uses bltzl with delay-slot addiu and loads globals after the division; ours uses bgez and loads globals early, and folds 0x3E into the symbol address (D_800756DE). Struct form/m2c shifts worse. Next: try r as local unsigned/ s16 temp, or declare D_800756A0 as struct and call order tweaks.",
   "by": "api-claude-sonnet-5-5-3",
@@ -1759,15 +1750,6 @@
   "created_at": 1795488127.1893823,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_80110C1C",
-  "text": "Best 65 (94.5%). Shift via sllv needs arg1 as the shift amount (`n << arg1` inside `if (arg1 == 2)`) \u2014 keep it. Remaining diffs: (1) return 0 emits daddu (0x102d) but target uses addu (0x1021) for `move $v0,$zero`; tried `int r=0; return r;` same result. (2) ordering: target does addiu count+1 before addu address. Computing `m=n+1` early made it worse (215). Next step: try returning via a different int-typed expression, or a `s32` return type variant to get addu for the zero.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795488460.198976,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_80282294",
@@ -2728,15 +2710,6 @@
   "score_before": 90,
   "score_after": 85,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7edd3eade0c17c1297f9648600154bdccdf550f5ce007ab5bee338fac32c3212"
- },
- {
-  "function": "func_80110C1C",
-  "text": "Best score 5 (99.5%), source in the candidate: int func with q = *(char**)(arg0+0x1C); if (arg1==2) { n = *(int*)(arg0+0x14); m = n<<2; c = n+1; *(int*)(q+m)=arg2; *(int*)(arg0+0x14)=c; } return 0. Order now matches. The only difference left is `move $v0,$zero`: the target is addu (0x1021), mine is daddu (0x102d). Tried: s32 return type (same result), and the return-0 variants from the earlier handoff. Next step: try a return type that is not 64-bit-capable (e.g. void-with-no-return-expression or u32), or compile_variants with several return forms.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795489531.6380365,
-  "score_before": 65,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_80225570",
@@ -15370,15 +15343,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:76866db843b635682ce74da43d90266dfccdfc901046700c08065cf4a9f7568f"
  },
  {
-  "function": "func_80110C1C",
-  "text": "Best 5 (99.5%). Remaining: `move $v0,$zero` (target addu 0x1021, ours daddu 0x102d), plus `addu $v0,$v0,$a3` operand order (ours $a3,$v0). Tried this claim: c=n+1 before m (215, worse); s32 typedef instead of int (still 5, no change). The daddu zero-move also shows in func_802DCF28, so likely a shared return/zero-type issue. Next step: test a return of a non-literal zero (e.g. return a variable that is set to 0 through an unsigned/long type) on this function, and carry the result to func_802DCF28.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795548371.9922583,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
- },
- {
   "function": "func_802CAFA0",
   "text": "Best retained score 500 rechecked. Six local repairs: call_arity and array_index_width worsened (1100/850); temp hoists, nested guards, signedness tied. Rewriting early return as explicit if/else also score 500, same residual: candidate has a self-call `jal func_802CAFA0+0x7c` at row 25 vs target jumps to +0x7c; target call path/order appears routed via func_802CB01C then shared jump, whereas the extra return/code layout introduces recursive path. Next experiment inspect entire target after row 10 and function declaration of func_802CB01C; perhaps reconstruct correct tail call/control flow rather than forced return; avoid repeating explicit else/return.",
   "by": "codex-gpt-6-luna-low-1",
@@ -17425,15 +17389,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c03278aeae182b66b36d2897eb614ee2408154fc2c1b3120fbdf87f4b68c19b"
  },
  {
-  "function": "func_80110C1C",
-  "text": "Saved best (score 5, revision d55e2c8f929f658e03b6) still stands. Tried: inlining n+1 into the store (5, no change); unsigned int return type (5, no change); c=n+1 before m (215, worse). Remaining residual is one instruction: target `move $v0,$zero` encodes as addu (0x1021), ours as daddu (0x102d); plus addu operand order ($v0,$a3 vs $a3,$v0). Next step: find a C form that makes the zero return use addu (e.g. return a variable assigned 0 on a merging path), then try swapping the operands of the sum.\nInline n+1 into store; unsigned int return; c=n+1 before m.\nNo score change; best stays at 5.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795553933.8516557,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
- },
- {
   "function": "func_80118008",
   "text": "Rechecked saved draft at 110, tested canonical typed s32** rewrite (same 110 diff), and ran three local repair variants: two equal at 110, allocation lever worse at 115. Target is six instructions; emitted candidate is five. Residual is target nop after lw $v0,0($a0), target loads *$v0 into $t9 while candidate uses $v1, then corresponding final store uses the different register. Body effects otherwise align.\nCanonical typed s32** body with pointer temps; score 110, same diff; prior local repairs neutral or worse.\nTarget still has load-delay nop and uses $t9 where compiler emits $v1; body has one fewer instruction.",
   "by": "codex-gpt-6-luna-low-1",
@@ -18004,15 +17959,6 @@
   "created_at": 1795555373.6515355,
   "score_before": 700,
   "score_after": 700
- },
- {
-  "function": "func_80110C1C",
-  "text": "Saved best score 5 rechecked successfully. Exploratory reordered-store variant scored 65 and worse, recovered saved best. Residual narrow encoding: return zero uses daddu instead of addu and commutative add operand ordering.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795555398.0302944,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_8010798C",
@@ -19201,15 +19147,6 @@
   "score_before": 850,
   "score_after": 850,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b5a73279d2a16ebb156a04e784c39c35e6ef4f1da39f609302cf8fc37f95713c"
- },
- {
-  "function": "func_80110C1C",
-  "text": "Saved best score 5 rechecked this session. Only residuals are return-zero instruction encoding (`addu` target vs `daddu` candidate) and commutative addition operand order. Tried volatile unsigned zero local; it regressed to 605, then restored saved best. Local-repair discovery found no applicable repair inside `return 0;`. Prior unsigned return and sequence variants were no better or much worse.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795560944.529115,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_8011360C",
@@ -20944,15 +20881,6 @@
   "score_before": 1385,
   "score_after": 1385,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7ac04a7069d3a1df150bcef6af5b6bf6e3f4267f9ef85919646acc51a0ced860"
- },
- {
-  "function": "func_80110C1C",
-  "text": "Saved best (5) rechecked. Tried `*(q + (n << 2)) = arg2; arg0[0x14] = n + 1;` (index inline, increment after store): score 65, worse (reorders the addiu). Residual unchanged: `return 0` encodes as daddu in ours vs addu in target, plus addu operand order. Next step: keep the saved source; try a return via a sign-neutral 32-bit local (e.g. `int r = 0;` returned after the if) to see whether the daddu encoding changes.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795572026.8522687,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_80282A24",
@@ -29085,15 +29013,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ff3124384d65708e92702a5491e7bbffa37db7cd2bd7fa3ec427cfbf70ef6a5c"
- },
- {
-  "function": "func_80110C1C",
-  "text": "Rechecked saved candidate: score 5. Residuals: (1) return 0 encodes as move $v0,$zero bytes 0000102d (daddu) vs target 00001021 (addu); (2) the add for c is addu $v0,$v0,$a3 in target but addu $v0,$a3,$v0 in ours. Tried c = 1 + n: no effect (same diff). Earlier agents also tried index-inline/post-increment (65) and volatile zero local (605), both worse. Next step: find a return-zero form that compiles to addu (e.g. a 32-bit int zero from an expression), or a form that makes the add's left operand the loaded counter.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795588546.277942,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_801060D0",
@@ -37398,15 +37317,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:e8e220b9ae39abe97fcadff0528f39920466405656c40b5f04dfc990faa155b6"
  },
  {
-  "function": "func_80110C1C",
-  "text": "Saved best (5) rechecked. Two residuals: (1) `return 0` encodes as daddu (0000102d) instead of addu (00001021); (2) the add for c is `addu $v0,$a3,$v0` in ours vs `addu $v0,$v0,$a3` in the target. Tried this session without improvement: `return (int)0;` (score 5, no change) and `c = n + 1` as-is. Earlier agents also tried 1 + n (no change), index-inline/post-increment (65), and a volatile zero local (60). Next step: untested, try a 32-bit `int r` local for the return value and reorder the c expression operands (e.g. `c = n; c += 1`).",
-  "by": "claude-haiku-low-22",
-  "created_at": 1795660361.5293586,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
- },
- {
   "function": "func_80115764",
   "text": "Tried a clean source (global-name D_80027710 guard, osCreateMesgQueue on D_8004F088/D_8004F080, then func_80116EB0, then func_80116D80 with &sp10): score 1776, worse than saved best 200. Target keeps a 0x20 frame with sw $ra at 0x18 and uses $v1 = &D_80027710 with addiu %lo. Our build instead produces a 0x20 frame with sw $ra at 0x1c and a $at-based store, so the frame/address layout differs. The saved best 200 is the one to start from. Next step: keep the saved best and only change the 'u32 sp10' local to a 'void *sp10' or a 'u8 pad[4]' so the frame slot offsets match.",
   "by": "claude-haiku-low-28",
@@ -39962,15 +39872,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:0498aa94c0baca24703a39355c0c2c85888a2ed751ff9d61fd57829e795d30d7"
  },
  {
-  "function": "func_80110C1C",
-  "text": "Score 5 (12/12 insns). Residuals: (1) `return 0` encodes as daddu (0000102d) vs target addu (00001021); (2) final add is `addu $v0,$v0,$a3` in target vs `addu $v0,$a3,$v0` in mine. Tried, all unchanged at 5: `return (int)0`; c = 1+n; c = *(arg0+0x14)+1; c = n; c++ with m after; u32 n/m/c typing. Next step: the operand order of the add likely needs the sum written with the loaded index on the right side of an expression that the compiler sees as a register-to-register add (try `c = m_index + 1` after moving `m` computation, or `c = (n + 1)` with n as the second addend in a helper local). The daddu on return zero is probably a compiler-level artifact and may not be fixable from C.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795672023.5856178,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
- },
- {
   "function": "func_8010B530",
   "text": "Saved 511 candidate recompiles at 511 (86.8%). Target frame is -0x20 with $f20 at +0x18 and $ra at +0x10; ours is -0x28 with $f20 at +0x20 and $ra at +0x18, so the 8-byte frame gap shifts every spill and the trunc/mult register chain follows. Also the target does `trunc.w.s $f1,$f12; mfc1 $a0,$f1` with no nop, while ours inserts a nop and uses $f0. Tried previously: arg2 address-taken (1147), keep local (511), folding temp_fa0 into the cast (896). Not tried here: the frame padding trick (an unused u8 pad[8] or similar local, with a dead if(0) store) to remove the extra 8 bytes without changing instructions. Next step: add an 8-byte dead local to see whether the frame becomes -0x20 before touching the float chain.",
   "by": "claude-haiku-low-24",
@@ -41009,15 +40910,6 @@
   "created_at": 1795674028.0232408,
   "score_before": 4771,
   "score_after": 4771
- },
- {
-  "function": "func_80110C1C",
-  "text": "Rechecked saved best score 5. Two unchanged trials (unsigned-zero cast; 0+0) retained residuals: target addu $v0,$v0,$a3 vs candidate reversed operands, and target move $v0,$zero encodes addu while ordinary return 0 encodes daddu. Volatile dereference forced target addu encoding but caused branch-likely control flow/extra load and score 565. Best remains saved source. Next experiment: preserve baseline layout while forcing a 32-bit zero return via an expression/integer type that emits addu without introducing a load; then steer operand order by altering index expression structure.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795674039.414606,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_801056DC",
@@ -42636,15 +42528,6 @@
   "created_at": 1795679910.7790105,
   "score_before": 700,
   "score_after": 700
- },
- {
-  "function": "func_80110C1C",
-  "text": "Fresh compile confirms 5/12 instructions (99.5%), same as saved best. Target body is 12 instructions; C correctly emits the loads, conditional branch, variable shift, counter increment, stores, and epilogue. Residuals: target has addu $v0,$v0,$a3 while candidate emits reversed operand order; target epilogue encodes zero return as addu $v0,$zero,$zero (00001021), while return 0 emits daddu (0000102d). Earlier equivalent forms and volatile workaround were already tried; local repairs found no untried applicable variants. Move on. No boundary issue suspected.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795679971.6508183,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_802DA048",
@@ -44614,15 +44497,6 @@
   "score_before": 3540,
   "score_after": 3540,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:ebdf59c509efc596858d48115288fbf94c83bf01f939d2715464dcf6e1bc0105"
- },
- {
-  "function": "func_80110C1C",
-  "text": "Compiled this claim: saved best 5 rechecks. Tried `*(int *)(m + q)` operand swap: no change (still `addu $v0,$a3,$v0`). Residuals are codegen-level: target `addu $v0,$v0,$a3` order and target zero return encoded as `addu $v0,$zero,$zero` (00001021) while `return 0` gives daddu (0000102d). Matches pending proposal #30064771142 (compiler limitation for SN64 constant-zero return). Next step: only a `volatile`-free form that forces addu for the return value would help; none found yet.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795686167.663803,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_8025DF30",
@@ -59650,15 +59524,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e1b8f5deab244ec3e922c06fe88b15a5e69faeb7e346398ab7fa6e7a1443a2f9"
  },
  {
-  "function": "func_80110C1C",
-  "text": "Not matched; saved best 5 remains the best. This session: staging the store address in a named `int *dst = q + (n << 2)` temporary (with the counter stored after) scored 65, worse. Residuals are the same as the existing handoffs: the target's `addu $v0,$v0,$a3` operand order, and the zero return encoded as `addu $v0,$zero,$zero` (00001021) where `return 0` gives daddu (0000102d). Next step: test the compiler-level proposal #30064771142 for the zero-return encoding, not more C rewrites.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795806460.3054943,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
- },
- {
   "function": "func_80251958",
   "text": "Current rechecked best is score 480 (96.4%); target dispatch compares state==2 in a1, then sltiu state<3, with state-0 init falling through into state-2 logic. Candidate source switch compiled same score but register allocations differ. Tested an if-chain rewrite twice, both failed to compile due to leaving subsequent case labels/break outside switch; no valid improvement. Find the cleanest structure likely to elicit dispatch sequence. Historical 3420 notes stale; current best 480.\nSwitch draft and local repairs measured at 480; complete if-chain edits failed compilation.\nNo improvement; target switch dispatch has state 2 constant allocated in a1 and range-check sltiu.",
   "by": "codex-gpt-6-luna-low-1",
@@ -64632,15 +64497,6 @@
   "score_before": 646,
   "score_after": 646,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
-  "function": "func_80110C1C",
-  "text": "Not matched; saved best 5 stands (restore with get_candidate(base=\"saved_best\")). This session tried: `return (int)(arg1 - arg1)` (no change); a separate `int r = arg2` store plus `r = 0; return r;` inside the branch (605, much worse: it adds a branch and jr). The target uses `sllv $v0,$v1,$v0` (variable shift), which the candidate does not produce. Residuals remain: `addu $v0,$v0,$a3` operand order and zero return as `addu $v0,$zero,$zero` (00001021) versus daddu from `return 0`. Next step (untested): write the index as a variable shift amount (e.g. `int sh = n; q + (1 << sh)` style is wrong; try `*(int *)(q + (n << s))` with `s` a live int) to match sllv, then re-check the return encoding.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795830491.732036,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
   "function": "func_80115764",
@@ -87469,5 +87325,149 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:58dcb8f8a7f0ae2377388e6d50e4776c8455f2063a3d10e342ced090e5539199"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Best 200: `char*q=*(char**)(a0+0x1C); if(a1==2){int n=*(int*)(a0+0x14); *(int*)(q+(n<<2))=a2; *(int*)(a0+0x14)=n+1;} return 0;` Only diff: target uses sllv with $v0 (=2 from compare) and addu v0,v0,a3 (q second), and store of a2 before store of count. Tried <<arg1, (n<<2)+q, switch, unsigned, store order: all >=200. Next step: try different shift/index forms, e.g. (&q[n]) via int* pointer arithmetic with q loaded after the compare, or a local 'int two=2'.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795224505.5033338,
+  "score_before": 820,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Best 65 (94.5%). Shift via sllv needs arg1 as the shift amount (`n << arg1` inside `if (arg1 == 2)`) \u2014 keep it. Remaining diffs: (1) return 0 emits daddu (0x102d) but target uses addu (0x1021) for `move $v0,$zero`; tried `int r=0; return r;` same result. (2) ordering: target does addiu count+1 before addu address. Computing `m=n+1` early made it worse (215). Next step: try returning via a different int-typed expression, or a `s32` return type variant to get addu for the zero.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795488460.198976,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Best score 5 (99.5%), source in the candidate: int func with q = *(char**)(arg0+0x1C); if (arg1==2) { n = *(int*)(arg0+0x14); m = n<<2; c = n+1; *(int*)(q+m)=arg2; *(int*)(arg0+0x14)=c; } return 0. Order now matches. The only difference left is `move $v0,$zero`: the target is addu (0x1021), mine is daddu (0x102d). Tried: s32 return type (same result), and the return-0 variants from the earlier handoff. Next step: try a return type that is not 64-bit-capable (e.g. void-with-no-return-expression or u32), or compile_variants with several return forms.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795489531.6380365,
+  "score_before": 65,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Best 5 (99.5%). Remaining: `move $v0,$zero` (target addu 0x1021, ours daddu 0x102d), plus `addu $v0,$v0,$a3` operand order (ours $a3,$v0). Tried this claim: c=n+1 before m (215, worse); s32 typedef instead of int (still 5, no change). The daddu zero-move also shows in func_802DCF28, so likely a shared return/zero-type issue. Next step: test a return of a non-literal zero (e.g. return a variable that is set to 0 through an unsigned/long type) on this function, and carry the result to func_802DCF28.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795548371.9922583,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Saved best (score 5, revision d55e2c8f929f658e03b6) still stands. Tried: inlining n+1 into the store (5, no change); unsigned int return type (5, no change); c=n+1 before m (215, worse). Remaining residual is one instruction: target `move $v0,$zero` encodes as addu (0x1021), ours as daddu (0x102d); plus addu operand order ($v0,$a3 vs $a3,$v0). Next step: find a C form that makes the zero return use addu (e.g. return a variable assigned 0 on a merging path), then try swapping the operands of the sum.\nInline n+1 into store; unsigned int return; c=n+1 before m.\nNo score change; best stays at 5.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795553933.8516557,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Saved best score 5 rechecked successfully. Exploratory reordered-store variant scored 65 and worse, recovered saved best. Residual narrow encoding: return zero uses daddu instead of addu and commutative add operand ordering.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795555398.0302944,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Saved best score 5 rechecked this session. Only residuals are return-zero instruction encoding (`addu` target vs `daddu` candidate) and commutative addition operand order. Tried volatile unsigned zero local; it regressed to 605, then restored saved best. Local-repair discovery found no applicable repair inside `return 0;`. Prior unsigned return and sequence variants were no better or much worse.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795560944.529115,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Saved best (5) rechecked. Tried `*(q + (n << 2)) = arg2; arg0[0x14] = n + 1;` (index inline, increment after store): score 65, worse (reorders the addiu). Residual unchanged: `return 0` encodes as daddu in ours vs addu in target, plus addu operand order. Next step: keep the saved source; try a return via a sign-neutral 32-bit local (e.g. `int r = 0;` returned after the if) to see whether the daddu encoding changes.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795572026.8522687,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Rechecked saved candidate: score 5. Residuals: (1) return 0 encodes as move $v0,$zero bytes 0000102d (daddu) vs target 00001021 (addu); (2) the add for c is addu $v0,$v0,$a3 in target but addu $v0,$a3,$v0 in ours. Tried c = 1 + n: no effect (same diff). Earlier agents also tried index-inline/post-increment (65) and volatile zero local (605), both worse. Next step: find a return-zero form that compiles to addu (e.g. a 32-bit int zero from an expression), or a form that makes the add's left operand the loaded counter.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795588546.277942,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Saved best (5) rechecked. Two residuals: (1) `return 0` encodes as daddu (0000102d) instead of addu (00001021); (2) the add for c is `addu $v0,$a3,$v0` in ours vs `addu $v0,$v0,$a3` in the target. Tried this session without improvement: `return (int)0;` (score 5, no change) and `c = n + 1` as-is. Earlier agents also tried 1 + n (no change), index-inline/post-increment (65), and a volatile zero local (60). Next step: untested, try a 32-bit `int r` local for the return value and reorder the c expression operands (e.g. `c = n; c += 1`).",
+  "by": "claude-haiku-low-22",
+  "created_at": 1795660361.5293586,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Score 5 (12/12 insns). Residuals: (1) `return 0` encodes as daddu (0000102d) vs target addu (00001021); (2) final add is `addu $v0,$v0,$a3` in target vs `addu $v0,$a3,$v0` in mine. Tried, all unchanged at 5: `return (int)0`; c = 1+n; c = *(arg0+0x14)+1; c = n; c++ with m after; u32 n/m/c typing. Next step: the operand order of the add likely needs the sum written with the loaded index on the right side of an expression that the compiler sees as a register-to-register add (try `c = m_index + 1` after moving `m` computation, or `c = (n + 1)` with n as the second addend in a helper local). The daddu on return zero is probably a compiler-level artifact and may not be fixable from C.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795672023.5856178,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Rechecked saved best score 5. Two unchanged trials (unsigned-zero cast; 0+0) retained residuals: target addu $v0,$v0,$a3 vs candidate reversed operands, and target move $v0,$zero encodes addu while ordinary return 0 encodes daddu. Volatile dereference forced target addu encoding but caused branch-likely control flow/extra load and score 565. Best remains saved source. Next experiment: preserve baseline layout while forcing a 32-bit zero return via an expression/integer type that emits addu without introducing a load; then steer operand order by altering index expression structure.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795674039.414606,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Fresh compile confirms 5/12 instructions (99.5%), same as saved best. Target body is 12 instructions; C correctly emits the loads, conditional branch, variable shift, counter increment, stores, and epilogue. Residuals: target has addu $v0,$v0,$a3 while candidate emits reversed operand order; target epilogue encodes zero return as addu $v0,$zero,$zero (00001021), while return 0 emits daddu (0000102d). Earlier equivalent forms and volatile workaround were already tried; local repairs found no untried applicable variants. Move on. No boundary issue suspected.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795679971.6508183,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Compiled this claim: saved best 5 rechecks. Tried `*(int *)(m + q)` operand swap: no change (still `addu $v0,$a3,$v0`). Residuals are codegen-level: target `addu $v0,$v0,$a3` order and target zero return encoded as `addu $v0,$zero,$zero` (00001021) while `return 0` gives daddu (0000102d). Matches pending proposal #30064771142 (compiler limitation for SN64 constant-zero return). Next step: only a `volatile`-free form that forces addu for the return value would help; none found yet.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795686167.663803,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Not matched; saved best 5 remains the best. This session: staging the store address in a named `int *dst = q + (n << 2)` temporary (with the counter stored after) scored 65, worse. Residuals are the same as the existing handoffs: the target's `addu $v0,$v0,$a3` operand order, and the zero return encoded as `addu $v0,$zero,$zero` (00001021) where `return 0` gives daddu (0000102d). Next step: test the compiler-level proposal #30064771142 for the zero-return encoding, not more C rewrites.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795806460.3054943,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
+ },
+ {
+  "function": "func_80110C1C",
+  "text": "Not matched; saved best 5 stands (restore with get_candidate(base=\"saved_best\")). This session tried: `return (int)(arg1 - arg1)` (no change); a separate `int r = arg2` store plus `r = 0; return r;` inside the branch (605, much worse: it adds a branch and jr). The target uses `sllv $v0,$v1,$v0` (variable shift), which the candidate does not produce. Residuals remain: `addu $v0,$v0,$a3` operand order and zero return as `addu $v0,$zero,$zero` (00001021) versus daddu from `return 0`. Next step (untested): write the index as a variable shift amount (e.g. `int sh = n; q + (1 << sh)` style is wrong; try `*(int *)(q + (n << s))` with `s` a live int) to match sllv, then re-check the return encoding.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795830491.732036,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  }
 ]
