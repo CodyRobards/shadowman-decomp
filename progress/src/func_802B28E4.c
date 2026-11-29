@@ -20,10 +20,10 @@ void func_802B28E4(void *arg0) {
         cnt = 0x1F;
         off = 0x174;
         do {
-            d = *(u8 **)(*(u8 **)((u8 *)s0 + 0x20)) + off;
+            d = (u8 *)(off + *(u32 *)(*(u8 **)((u8 *)s0 + 0x20)));
             *(vec3w *)d = *(vec3w *)(d - 12);
             cnt -= 1;
-            d = *(u8 **)(*(u8 **)((u8 *)s0 + 0x20) + 4) + off;
+            d = (u8 *)(off + *(u32 *)(*(u8 **)((u8 *)s0 + 0x20) + 4));
             *(vec3w *)d = *(vec3w *)(d - 12);
             off -= 12;
         } while (cnt != 0);
