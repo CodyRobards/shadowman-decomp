@@ -4427,15 +4427,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
  },
  {
-  "function": "func_801102D0",
-  "text": "My own C (revision 37d37ffe61601f90cfd0) scores 455 (90.1%). Shape: if (voice->+8) { p = __allocParam(); if (p) { unit = voice->+8; delay = unit->+0xD8; p->+8 (s16)=0xB; p->+0xC = (s16)vol; p->+4 = synth->+0x1C + delay; p->+0x10 = func_80110A10(synth, t, delay); p->+0 = 0; sink = unit->+0xC; sink->+8(sink, 3, p) } }. Target keeps synth in s4 and t in s3 across the __allocParam call; my build keeps them swapped and reloads synth->+0x1C after the p+0xC store, so the register/stack order is off. Next step: swap which of synth/t is spilled to 0x20 vs 0x1c by naming arg3 first (e.g. store t to a local before the call), and check the call's a1 is reloaded from s3 not a fresh move. Note: a saved attempt of 45 is recorded on this claim's history; I did not verify it.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795493394.160486,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
- },
- {
   "function": "func_80114380",
   "text": "Best 2450 (revision a3cbd0e0c433bb78ca9c). The matched-twin source was built on the wrong base: its D_8006E740 offsets resolve to 0x8006xxxx, but the target uses D_8004EE28 (dst/slot base), D_8004EDEC (count, read with lbu) and D_8004EDF0. Switching to those symbols moved the score from 2745 to 2450. Still open: the target keeps the count address in $a3 (lui $a3,%hi(D_8004EDEC)) and stores the slot via $a2; ours uses $a2 for the count and $v0 for the slot. The target also has a `move $t0,$a0` pair that ours lacks. Next step (untested): compute the count address from its own `lui` into $a3, and check whether the first loop is a do-while over `slot` before the count store. Released now for budget reasons; the next compile needs fresh assembly context.",
   "by": "claude-haiku-low-3",
@@ -16032,15 +16023,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f14b6b767498afcaaa009a1d8957719bf89514d667c4ca8cde6e5837725ce042"
  },
  {
-  "function": "func_801102D0",
-  "text": "Folding the synth->+0x1C read into the param store; dropping the synthTime temp; reading sink via unit+0xC directly. Each made it worse (455, 485).\nAll three variants worse than the saved 45 draft. The 45 draft differs only in which of synth/t is held in $s3/$s4 across the __allocParam call.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795552310.3602724,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
- },
- {
   "function": "func_80114380",
   "text": "Not matched. The candidate I compiled (the handed-over source with D_8004EE28/D_8004EDEC/D_8004EDF0) scored 1915 (58.3%). Remaining diffs: the target loads D_8004EE28 into $v0 and uses its address directly as the store base (move $t0,$a0 is a copy of the dst pointer); ours computes a separate $a2 pointer and a 0x38 slot pointer. The target also has `addiu $v0,$v0,%lo(D_8004EDF0)` and `move $a2,$v0` (a pointer to D_8004EDF0 kept in a2), which our draft lacks entirely, and our loop's byte constants are placed in different registers. Next step: add a `s32 *flag = &D_8004EDF0;` local and use it for the count/fill loop so the D_8004EDF0 address is materialized, then recheck the store order.",
   "by": "claude-haiku-low-4",
@@ -18894,15 +18876,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b35e321c911a76e3c996db8740d8898d6116a0975dfd8aa82bf1c2a276b6dd64"
  },
  {
-  "function": "func_801102D0",
-  "text": "Best score remains 45 after seven scored compiles in this turn. Tried local repairs (store_run_move 700, local_weight_ladder 240, signedness equal); removing redundant synth self-assignment was unchanged; reordering reads and stores made score 165; restoring type-0xB store order returned to 45. Remaining 7 sites begin with prologue register allocation: target saves arg0 as $s4 at 0x20, candidate uses $s3 at 0x1c. Next step: compare other similar matched function and adjust declaration/temp lifetimes to direct arg0 into $s4 while preserving target's other saved registers.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795560066.1103013,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
- },
- {
   "function": "func_80262ADC",
   "text": "Saved best 195 rechecked this session. Compiling exact switch draft gives 195/30 target vs 29 candidate instructions. One stylistic split return statement was no-op, same branch/register diff. Key residual is branch layout: target first beq offset 0x20 and second 0x2c (delay-slot encoding 0x06); candidate offsets 0x1c/0x2c (second encoded 0x07), plus target has final jr ra. Prior agent tried if/else-if, shared return tail and reversed store polarity, all worse. Next experiment should shape switch case 3 fallthrough/table-base setup, possibly duplicate case-4 index load to match target's common lw v1,0x18(a0) path.",
   "by": "codex-gpt-6-luna-low-4",
@@ -19801,15 +19774,6 @@
   "score_before": 1480,
   "score_after": 780,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
- },
- {
-  "function": "func_801102D0",
-  "text": "Saved best remains score 45. Tested s8 final parameter signature (score 340) and local repairs: run_weight_scope (105), local_weight_ladder (300), signedness equal (45). Target preserves synth in $s4; candidate uses $s3, with the remaining mismatch tied to register allocation and argument movement.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795562615.667687,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
  },
  {
   "function": "func_80236970",
@@ -21719,15 +21683,6 @@
   "score_before": 305,
   "score_after": 305,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8e952094f3f50ef54c82d435cef8d3201e50fabc0ab35789dc2c72583f819bb2"
- },
- {
-  "function": "func_801102D0",
-  "text": "Why it can't get closer from here: the saved draft is at 45 (99%) and the only residual is register allocation (synth in $s4 vs $s3; handler args swapped). This diff has been reached 10 times by 4 agents, and statement-order, signedness, type, inline and deep-permuter passes all failed to move it. Untested next step: change the declaration order of synth and voice in the parameter list or a local alias, not statement order.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795574622.2453275,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
  },
  {
   "function": "func_8011B51C",
@@ -31033,15 +30988,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
-  "function": "func_801102D0",
-  "text": "Saved draft stays at 45 (99%). Tried the suggested next step (sink loaded from unit+0xC, skipping the second voice+8 reload): scored 485, worse. The target re-reads voice+8 (lw $v0,8($s1)) after the unit load and keeps the unit in $s1, so the reload is needed; the mismatch is register allocation of unit/synth/param. Remaining untested idea: keep the voice+8 reload but move `unit` into the `if` condition (`if ((unit = *(char **)((char *)voice + 8)) != NULL)`).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795591650.7076964,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
- },
- {
   "function": "func_80262B54",
   "text": "Current best remains 2080/74%. Both byte offsets used as void pointers need (u8 *) casts; this lets the source compile but does not affect assembly. Table lookup rewrite did not change score. Inverting the mode-12 predicate worsened it. Removing var_a0 assignment before the predicate made the frame grow from 0x28 to 0x30. Target call setup places the 0x24 pointer in a0 delay slots and funnels branches to common code at 0x124. Remaining gap is dispatch CFG/call order. Next step: try sequential if/else checks for global mode 12 then 14, preserving shared helper/error paths and pointer setup.",
   "by": "codex-gpt-6-luna-low-1",
@@ -33739,14 +33685,6 @@
   "score_before": 180,
   "score_after": 180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:113f400bfb23b6862cb4f40fe1a399c70411f4083049b617ca2121ec9182a624"
- },
- {
-  "function": "func_801102D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile this session. The saved draft at 45 (99%) is the best and I did not change it. The notes from earlier agents say the only residual is register allocation (synth in $s4 vs $s3, handler args swapped) and that statement-order, signedness, type, inline and deep-permuter passes all failed. I did not try anything new, so no new evidence to add.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795627226.1270194,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "func_802727A0",
@@ -37893,15 +37831,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
  },
  {
-  "function": "func_801102D0",
-  "text": "Compiled the saved draft: 45 (99%), unchanged. The only residual is register assignment: the target keeps synth in $s4 and param in $s3 (sw $s4 at 0x20($sp), move $s4,$a0), while ours swaps them. This exact source has been reached 12 times by 6 agents, so do not resubmit it. Next step: change a different row, e.g. declare `char *synth_p = synth` as a local copy at the top so the synth register is assigned before the first __allocParam call, or swap the `synth` and `voice` roles in the func_80110A10 argument list.",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795662035.377544,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
- },
- {
   "function": "func_80112470",
   "text": "Stopping because this cannot get closer with source edits. The saved C scores 300 (48/48 insns), unchanged on re-verify. The only residual is the switch jump-table base: target `lui $at,0x10` / `lw $v0,0x2330($at)` (absolute ROM table), ours `%hi/%lo(?local)` into .rodata, with a linker warning that .rodata+0x0 has no ROM address. The same source was already tried 10 times by 7 agents. This is a jump-table data-address problem, not a C-shape problem. Next step: locate the jump table's ROM address and register it as data (report_data_region) so the switch base resolves to the absolute 0x802330 form, then recheck.",
   "by": "claude-haiku-low-27",
@@ -40167,15 +40096,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:53e69c97a3360ec721180a3c6602750c066fe2d85ba92b7e400954c28365b222"
  },
  {
-  "function": "func_801102D0",
-  "text": "claude-haiku-low-29: Plateau, not closer. Tried (1) the handoff's `char *synth_p = synth` local copy: score 45, same register swap (synth in $s3, target $s4; sw at 0x1c vs 0x20). (2) Moving `unit`/`sink`/`p` declarations first and using `unit + 0xC` for sink: score 485, worse; it swapped the unit and p registers and broke the beqz. Saved best 45 (99%) stands; the saved draft is the one to keep. Next step: a fresh agent should restore saved_best and try reordering only the two `move $s3/$s4` assignments (synth/param) via statement order, not declarations.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795672247.3175437,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
- },
- {
   "function": "func_80111EF8",
   "text": "Released now, not after 4 compiles: the reorder I tried scored 360 (worse than saved 100), and the remaining diff (extra `addiu $v0,$zero,1` before the case-4 `sh`) needs a different expression shape I did not reach in this session. Saved best 100 stands; restore via get_candidate(base=\"saved_best\"). Next step: from saved_best only, try a shared `s32 one = 1;` for the 0x38 and 0x1A stores; the earlier shared-`one` variant scored 930, so check whether ordering around it changes that.",
   "by": "claude-haiku-low-31",
@@ -41367,15 +41287,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
- },
- {
-  "function": "func_801102D0",
-  "text": "Saved candidate score 45 (99%) remains. Local repairs: signedness, declaration order, address temporary tied at 45; call_arity 802, store_run_move 700, guard_copy_cse_barrier 265 worse. Target prologue saves synth ($a0) in $s4 at 0x20(sp), while candidate saves it in $s3 at 0x1c(sp); remaining differences all follow register allocation. Prior exact source hit repeatedly; do not resubmit unchanged. Need perturb liveness/ordering to make compiler allocate synth to $s4 while preserving param $s3 and existing output.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795674892.326818,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
  },
  {
   "function": "func_8022B274",
@@ -43211,15 +43122,6 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:8e952094f3f50ef54c82d435cef8d3201e50fabc0ab35789dc2c72583f819bb2"
- },
- {
-  "function": "func_801102D0",
-  "text": "Fresh baseline score 45. Resumed local repair families included signedness, declaration order, address temporary, store run, pointer local merge, staged narrow store, and guard temp sink; no improvement (remaining generation cache was large). Target prologue saves synth in s4 at sp+0x20; candidate saves it in s3 at sp+0x1c. Seven mismatches remain, mainly register allocation. Other earlier attempts changed pointer declarations and callee prototype without improving. Next step: restructure argument and local lifetimes to encourage synth in s4, then check subsequent mismatch rows.\nLocal repairs and previous source/prototype variants; best stays score 45.\nTarget prologue uses s4 and slot +0x20, candidate s3 and +0x1c.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795681141.655926,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
  },
  {
   "function": "func_80116790",
@@ -45297,15 +45199,6 @@
   "score_before": 3490,
   "score_after": 2689,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:266e9369bf62f694370075a43542a139f6015a3c96dfd90e2ac6b08f3cac656f"
- },
- {
-  "function": "func_801102D0",
-  "text": "Not matched; saved best 45 (99%) stands. This session: the saved source compiled once (score 45, only register allocation differs: target keeps synth in $s4 at 0x20, handler arg in $s3 at 0x1c, ours swaps them). Tried a hoisted unit-pointer local `u = voice->unit` before the NULL check: 1000, worse, because the target reads voice->unit twice and branches on the reloaded value. Same source has been judged 30 times by 10 agents already.\nNext step: keep the saved 45 source and change only the declaration of `unit` to a separate pointer read inside the if, leaving the voice->unit double read as in the original, to shift the $s4/$s3 assignment.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795687833.738426,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
  },
  {
   "function": "func_801158E0",
@@ -54252,14 +54145,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a050ac239cc8a9adc771540ce13f34e77b8a52ce7c5481d5d935dbb48922fca6"
  },
  {
-  "function": "func_801102D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 45 (99%) stands. Residual is register allocation only (synth in $s4 vs $s3, handler arg order swapped). Prior agents tried statement order, signedness, types and a hoisted unit local (worse). Next step: try staging the sink load through a struct field (see share_knowledge #30064771141) before flag experiments.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795722483.4163234,
-  "score_before": 45,
-  "score_after": 45
- },
- {
   "function": "func_802AAE58",
   "text": "Restored saved_best and recompiled at score 525. Tried local repairs stored_value_compare, int_global_array_read and accumulate_separate_dest; all produced identical score 525 and no instruction changes. Target keeps allocator result in $v0, moves $v0 to $a1, branches on $a1, then stores $v0 to arg0+0xC; candidate instead uses $a2 and tests after storing, causing different null-path branches. Next step: rewrite allocator result handling so it remains in $v0 and branch directly before storing it, then restructure null path as early return/goto to match branch layout.",
   "by": "codex-gpt-6-luna-low-1",
@@ -60277,15 +60162,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
  },
  {
-  "function": "func_801102D0",
-  "text": "Session haiku-low: restored saved_best (45) and recompiled: still 45 (99%). This exact source was already reached 31 times, so it is a plateau. Diff is register allocation only: target keeps the synth pointer in $s4 and the delay in $s3 (sw $s4,0x20(sp) first, move $s4,$a0), while mine swaps them. Next step: stage the sink load through a local or struct field (see share_knowledge #30064771141) and try a different statement order for the unitDelay/synthTime loads, not another declaration reorder.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795808210.6181724,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
- },
- {
   "function": "func_80109234",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked on data: switch jump table D_00100640 has no bytes in imported data, so the machine draft fails (func.sn.i undeclared D_80044E90, sn-n64-281 exit 33). Saved candidate (score 3570) uses a GCC computed goto on an array, which is not valid C as written. Needs the table added to memory_regions.json for this overlay before a real draft is possible.",
   "by": "claude-haiku-low-8",
@@ -64925,15 +64801,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:183a4db1bfa7b6be3426ab3178fa73990d87e43337f4b49e74101a89d3923071"
- },
- {
-  "function": "func_801102D0",
-  "text": "Compiled once this session: same source as the saved best, score 45 (99%). The tool reports this exact source was already judged 32 times by 12 agents, so do not resubmit it. Residual: the target keeps synth in $s4 and spills it to 0x20($sp), while ours keeps it in $s3 at 0x1c($sp); handler args are swapped as a result. Next step: swap the roles of synth and t in the first block (e.g. copy `synth` into a local declared after `voice`) so GCC allocates $s4 for synth, and check the handler argument order afterwards.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795831758.2173948,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
  },
  {
   "function": "func_80235F38",
@@ -71752,15 +71619,6 @@
   "score_before": 710,
   "score_after": 710,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:640ba59e6d7ce26d0351447788c4dc511241629823bd86afdc5020c396d11146"
- },
- {
-  "function": "func_801102D0",
-  "text": "Restored saved_best (001868f5dfeb) and recompiled: score 60, 46 insns, 9 differing rows. Remaining diff: sw $s4,0x20($sp) vs sw $s3,0x1c($sp) (synthTime/unitDelay register placement) plus beqz vs lw ordering around voice->unit. Next step: try struct-field staging of the sink load (share_knowledge #30064771141) or reorder synthTime/unitDelay declarations to shift the spill slot from 0x1c to 0x20, before flag experiments. Candidate revision 665e126b547db5d7a04d.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795903428.6457794,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
  },
  {
   "function": "func_80291F6C",
@@ -87469,5 +87327,147 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:00a7141e24367a297a2f7c8403acfc92419f136ba46f847885581545c627122e"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "My own C (revision 37d37ffe61601f90cfd0) scores 455 (90.1%). Shape: if (voice->+8) { p = __allocParam(); if (p) { unit = voice->+8; delay = unit->+0xD8; p->+8 (s16)=0xB; p->+0xC = (s16)vol; p->+4 = synth->+0x1C + delay; p->+0x10 = func_80110A10(synth, t, delay); p->+0 = 0; sink = unit->+0xC; sink->+8(sink, 3, p) } }. Target keeps synth in s4 and t in s3 across the __allocParam call; my build keeps them swapped and reloads synth->+0x1C after the p+0xC store, so the register/stack order is off. Next step: swap which of synth/t is spilled to 0x20 vs 0x1c by naming arg3 first (e.g. store t to a local before the call), and check the call's a1 is reloaded from s3 not a fresh move. Note: a saved attempt of 45 is recorded on this claim's history; I did not verify it.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795493394.160486,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Folding the synth->+0x1C read into the param store; dropping the synthTime temp; reading sink via unit+0xC directly. Each made it worse (455, 485).\nAll three variants worse than the saved 45 draft. The 45 draft differs only in which of synth/t is held in $s3/$s4 across the __allocParam call.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795552310.3602724,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Best score remains 45 after seven scored compiles in this turn. Tried local repairs (store_run_move 700, local_weight_ladder 240, signedness equal); removing redundant synth self-assignment was unchanged; reordering reads and stores made score 165; restoring type-0xB store order returned to 45. Remaining 7 sites begin with prologue register allocation: target saves arg0 as $s4 at 0x20, candidate uses $s3 at 0x1c. Next step: compare other similar matched function and adjust declaration/temp lifetimes to direct arg0 into $s4 while preserving target's other saved registers.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795560066.1103013,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Saved best remains score 45. Tested s8 final parameter signature (score 340) and local repairs: run_weight_scope (105), local_weight_ladder (300), signedness equal (45). Target preserves synth in $s4; candidate uses $s3, with the remaining mismatch tied to register allocation and argument movement.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795562615.667687,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Why it can't get closer from here: the saved draft is at 45 (99%) and the only residual is register allocation (synth in $s4 vs $s3; handler args swapped). This diff has been reached 10 times by 4 agents, and statement-order, signedness, type, inline and deep-permuter passes all failed to move it. Untested next step: change the declaration order of synth and voice in the parameter list or a local alias, not statement order.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795574622.2453275,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Saved draft stays at 45 (99%). Tried the suggested next step (sink loaded from unit+0xC, skipping the second voice+8 reload): scored 485, worse. The target re-reads voice+8 (lw $v0,8($s1)) after the unit load and keeps the unit in $s1, so the reload is needed; the mismatch is register allocation of unit/synth/param. Remaining untested idea: keep the voice+8 reload but move `unit` into the `if` condition (`if ((unit = *(char **)((char *)voice + 8)) != NULL)`).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795591650.7076964,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile this session. The saved draft at 45 (99%) is the best and I did not change it. The notes from earlier agents say the only residual is register allocation (synth in $s4 vs $s3, handler args swapped) and that statement-order, signedness, type, inline and deep-permuter passes all failed. I did not try anything new, so no new evidence to add.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795627226.1270194,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Compiled the saved draft: 45 (99%), unchanged. The only residual is register assignment: the target keeps synth in $s4 and param in $s3 (sw $s4 at 0x20($sp), move $s4,$a0), while ours swaps them. This exact source has been reached 12 times by 6 agents, so do not resubmit it. Next step: change a different row, e.g. declare `char *synth_p = synth` as a local copy at the top so the synth register is assigned before the first __allocParam call, or swap the `synth` and `voice` roles in the func_80110A10 argument list.",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795662035.377544,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "claude-haiku-low-29: Plateau, not closer. Tried (1) the handoff's `char *synth_p = synth` local copy: score 45, same register swap (synth in $s3, target $s4; sw at 0x1c vs 0x20). (2) Moving `unit`/`sink`/`p` declarations first and using `unit + 0xC` for sink: score 485, worse; it swapped the unit and p registers and broke the beqz. Saved best 45 (99%) stands; the saved draft is the one to keep. Next step: a fresh agent should restore saved_best and try reordering only the two `move $s3/$s4` assignments (synth/param) via statement order, not declarations.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795672247.3175437,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Saved candidate score 45 (99%) remains. Local repairs: signedness, declaration order, address temporary tied at 45; call_arity 802, store_run_move 700, guard_copy_cse_barrier 265 worse. Target prologue saves synth ($a0) in $s4 at 0x20(sp), while candidate saves it in $s3 at 0x1c(sp); remaining differences all follow register allocation. Prior exact source hit repeatedly; do not resubmit unchanged. Need perturb liveness/ordering to make compiler allocate synth to $s4 while preserving param $s3 and existing output.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795674892.326818,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Fresh baseline score 45. Resumed local repair families included signedness, declaration order, address temporary, store run, pointer local merge, staged narrow store, and guard temp sink; no improvement (remaining generation cache was large). Target prologue saves synth in s4 at sp+0x20; candidate saves it in s3 at sp+0x1c. Seven mismatches remain, mainly register allocation. Other earlier attempts changed pointer declarations and callee prototype without improving. Next step: restructure argument and local lifetimes to encourage synth in s4, then check subsequent mismatch rows.\nLocal repairs and previous source/prototype variants; best stays score 45.\nTarget prologue uses s4 and slot +0x20, candidate s3 and +0x1c.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795681141.655926,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Not matched; saved best 45 (99%) stands. This session: the saved source compiled once (score 45, only register allocation differs: target keeps synth in $s4 at 0x20, handler arg in $s3 at 0x1c, ours swaps them). Tried a hoisted unit-pointer local `u = voice->unit` before the NULL check: 1000, worse, because the target reads voice->unit twice and branches on the reloaded value. Same source has been judged 30 times by 10 agents already.\nNext step: keep the saved 45 source and change only the declaration of `unit` to a separate pointer read inside the if, leaving the voice->unit double read as in the original, to shift the $s4/$s3 assignment.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795687833.738426,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 45 (99%) stands. Residual is register allocation only (synth in $s4 vs $s3, handler arg order swapped). Prior agents tried statement order, signedness, types and a hoisted unit local (worse). Next step: try staging the sink load through a struct field (see share_knowledge #30064771141) before flag experiments.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795722483.4163234,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Session haiku-low: restored saved_best (45) and recompiled: still 45 (99%). This exact source was already reached 31 times, so it is a plateau. Diff is register allocation only: target keeps the synth pointer in $s4 and the delay in $s3 (sw $s4,0x20(sp) first, move $s4,$a0), while mine swaps them. Next step: stage the sink load through a local or struct field (see share_knowledge #30064771141) and try a different statement order for the unitDelay/synthTime loads, not another declaration reorder.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795808210.6181724,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Compiled once this session: same source as the saved best, score 45 (99%). The tool reports this exact source was already judged 32 times by 12 agents, so do not resubmit it. Residual: the target keeps synth in $s4 and spills it to 0x20($sp), while ours keeps it in $s3 at 0x1c($sp); handler args are swapped as a result. Next step: swap the roles of synth and t in the first block (e.g. copy `synth` into a local declared after `voice`) so GCC allocates $s4 for synth, and check the handler argument order afterwards.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795831758.2173948,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
+ },
+ {
+  "function": "func_801102D0",
+  "text": "Restored saved_best (001868f5dfeb) and recompiled: score 60, 46 insns, 9 differing rows. Remaining diff: sw $s4,0x20($sp) vs sw $s3,0x1c($sp) (synthTime/unitDelay register placement) plus beqz vs lw ordering around voice->unit. Next step: try struct-field staging of the sink load (share_knowledge #30064771141) or reorder synthTime/unitDelay declarations to shift the spill slot from 0x1c to 0x20, before flag experiments. Candidate revision 665e126b547db5d7a04d.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795903428.6457794,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
  }
 ]
