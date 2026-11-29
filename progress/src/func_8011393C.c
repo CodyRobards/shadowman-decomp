@@ -66,11 +66,10 @@ loop_2:
             temp_fv0f = *(f32 *)0x10249C;
             temp_fv0 = *(f32 *)0x102498 / temp_fv1;
             if (temp_fv0f <= temp_fv0) goto do_true;
-            var_v1_2 = (s32) temp_fv0;
-            *var_s1 = var_v1_2;
+            *var_s1 = var_v1_2 = (s32) temp_fv0;
             goto common;
 do_true:
-            var_v1_2 = (s32) (temp_fv0 - temp_fv0f) | (s32)0x80000000;
+            { s32 hi; f32 d; d = temp_fv0 - temp_fv0f; hi = 0x80000000; var_v1_2 = (s32) d; var_v1_2 |= hi; }
             *var_s1 = var_v1_2;
 common:
             var_v0_a1 = 1;
