@@ -8303,15 +8303,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
  },
  {
-  "function": "func_80104F44",
-  "text": "Recovered compileable C by correcting invalid indexed expression `*((temp_a3 * 4) + (*(s32 **)(arg0+0x14)))` to `*(s32 *)(*(s32 **)(arg0+0x14) + temp_a3*4)`. This compiled and scored 1370 (81.9%, 77 candidate vs 76 target instructions). Another bounded edit adding `register` to temp_a3 did not change the diff; current candidate remains 1370. Remaining mismatch begins at how the compiler allocates page index: target uses `$a3` from `srl $a3,$v1,14` through compare/store, while C draft gets `$a1` and later inserts a move to `$a3`; dominant remaining differences occur in switch/control-flow lowering around magic constants and final byte access. Current draft's final `return *(s32 *)(buffer + (index & 0x3fff))` probably wrong width: target clearly loads `lbu`, so first fix to test after reclaim is cast result to u8 / make return value use byte load. Next step: change final dereference to `*(u8 *)...` and judge once, then address switch lowering.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795504257.1979253,
-  "score_before": 2010,
-  "score_after": 1370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
- },
- {
   "function": "func_8010BD70",
   "text": "Best 1895 (74%). Clean rewrite with early returns (tbl==0 -> 0; flag 0x67 path returns func(...)&0xFF; s16 a1 = a2->4; table s1 = tbl[a1].u16@2; cond on a2->0x30[a1*0x38]+0x2E == 1 with a1==arg1 -> return 0, else flags&2 -> return 0; then action; return 1). Remaining: the target keeps arg0 in s3 across the body and the 0x24 frame has 4 saved regs; mine keeps it in s1 and 0x1c frame; the lhu/lh of table at 4($a2) is lh in target. Tried `void *self = arg0` (no change, 1895). Next step: make `s1` (u16 table entry) a local declared after `a2`, and read `a1` via `(s16)` cast of a 32-bit temp; test whether arg0 moves to s3 only then.\nvoid *self = arg0 aliasing, and the early-return rewrite\n1895 unchanged both times",
   "by": "claude-haiku-low-4",
@@ -55985,15 +55976,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6c9c36318f22dc6fe813851ebfd2a105f3b519ebd895869d35f3487ac868e90d"
  },
  {
-  "function": "func_80104F44",
-  "text": "Releasing now: the remaining diff is a control-flow and register change that needs a rewrite of the 0x524E4301 branch, which I did not get to test. Best 1270 (rev ec82880d). Next step: give arg0+0x18 its own temp so its load lands in $v1, and check whether the lbu path is a u8 read.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795728197.1598709,
-  "score_before": 1785,
-  "score_after": 1270,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
- },
- {
   "function": "sqrtf",
   "text": "Compiled the m2c-style candidate once: compile error, D_102950 undeclared and the name conflicts with the built-in __builtin_sqrtf. Saved best remains the m2c draft at 3910. Untested next step: declare D_102950 as a proper table (get_function section=declarations), rename the function to match its real symbol, then apply the handoff's tail-call rewrite of the early-return paths.",
   "by": "claude-haiku-low-10",
@@ -56285,15 +56267,6 @@
   "score_before": 6651,
   "score_after": 905,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f1d4c4af961258af43acfb2307ecc6461dc614159877de5f53587536dda58510"
- },
- {
-  "function": "func_80104F44",
-  "text": "Best candidate remains revision f1a0a995aa58b84a22f3, score 980 (rechecked at session start). Local repair: changing func_80104A14 return prototype u32->int and splitting labels had no score effect; materializing old byte index worsened 980->1055. Switch rewrite into explicit unsigned range branches worsened to 1540; variant with nested equality/range checks worsened further (1895). More radical early returns worsened 2615. Restored saved_best before release. Target compares type values via an unsigned decision tree: first compare against 0x524E4302, then `sltu($a0,$v1)` to distinguish lower IDs; lower side checks FILL, upper side checks 0x524E5801 then 0x524E4301. Source switch directly yields too many differences after small changes. Next step: inspect find_similar for switch/tree structure and experiment with a sparse switch on constants after establishing exact signedness and callee prototypes; preserve one shared epilogue.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795729473.782116,
-  "score_before": 980,
-  "score_after": 980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
  },
  {
   "function": "func_80109318",
@@ -63123,15 +63096,6 @@
   "score_before": 3855,
   "score_after": 3855,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7032bc2b4d1bf71d7b42a1804b2c90226e975d9168978aaf495bb86231d187d1"
- },
- {
-  "function": "func_80104F44",
-  "text": "Rechecked the saved best (rev f1a0a995aa58b84a22f3) this session: score 980, unchanged, and this exact source was already tried 5 times by 3 agents. Remaining diff is register/order on the 0x18 field: target loads arg0+0x18 into $v1 first and reuses $v1 for the 0x14 base, and the 0x524E4301 vs 0x46494C4C branch order differs. The bnez delay-slot encoding also differs (target 1440000a, mine 14400007), which points at the switch case layout. Next step: split the switch into explicit if-chains that test 0x524E4301 before 0x46494C4C, and give arg0+0x18 its own temp so its load lands in $v1 (previous agent's untested suggestion).",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795819027.3340495,
-  "score_before": 980,
-  "score_after": 980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
  },
  {
   "function": "func_8010BD70",
@@ -73653,15 +73617,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:82f6d65d884a86d8e504c10493593f863cfedf9439925edc1e0137d8ef01c6b1"
  },
  {
-  "function": "func_80104F44",
-  "text": "Two bounded trials this session, neither improved on the saved best 955. (1) Moving `temp_a3 = temp_v1 >> 14` after the bounds check: 955, same output. (2) Inverting the `temp_v1_2` arms (`!= 0` outer, then `== 1`): 1840, worse. The target keeps `beq $v1,$v0` on the 0x524E4301 path and the `bnez` delay-slot differs (target 1440000a, ours 14400007). Next step: start from saved best (get_candidate base=saved_best), then try the early `temp_v0_2 != 0x524E4302` test as its own `if` before the switch to change the branch placement; leave register allocation for last.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795928672.1362963,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
- },
- {
   "function": "func_80265858",
   "text": "Recovered the saved 9299 draft after inheriting an empty candidate. The only compile in this turn was a stub (score 18060), then restored saved_best; do not use the stub. Saved draft still has undeclared symbol spellings (D_21784C/D_80030EA4 vs brief data names D_0021784C/D_80030EA4) and a target frame-size mismatch: target saves s1/ra/s0/f20 at sp+0x4C/0x50/0x48/0x58 and allocates 0x60, while earlier residual had 0x40 frame. Other history reports best 9299 and no effective repairs across branch_orientation, assignment_at_use, dead_local_stage, local_weight_ladder, temporary_hoist_block, arm_private_rename. Next step: restore saved_best, correct symbol spelling/declarations, compile under the documented project compiler -G0 profile, and investigate what locals/lifetimes force the 0x60 frame.",
   "by": "codex-gpt-6-luna-low-1",
@@ -83083,15 +83038,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:acd91e20c2124fd67812f9ed6148b2895ba83f0e0fc7530a45c8a5b3df176900"
  },
  {
-  "function": "func_80104F44",
-  "text": "Tried: switch as if/else-if chain (1525, worse); temp_a3 moved after bounds check (no change). Saved best 955 remains. Open diff: bnez delay slot (target 1440000a, ours 14400007) and the 0x18 field register choice. Next step: start from saved best and try a separate u32 read of arg0+4 before the bounds check.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795963675.9872653,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
- },
- {
   "function": "func_8011ABB4",
   "text": "Compiled this session: score 85 (98.8%), same diff as saved best. Target has `move $a3,$v1` (i=0) before the table base setups; draft emits it after the scale load. Target uses distinct `lui $t1`/`lui $t5` for D_80028708/D_80028728, draft reuses `$v0` for both. Also `addu $v0,$t3,$a1` operand order differs. Untested next step: change the order of the `i = 0` assignment relative to the `scale` load, keeping the loop body unchanged, and test with compile_and_diff.",
   "by": "claude-haiku-low-9",
@@ -87460,5 +87406,68 @@
   "score_before": 3175,
   "score_after": 3175,
   "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
+ },
+ {
+  "function": "func_80104F44",
+  "text": "Recovered compileable C by correcting invalid indexed expression `*((temp_a3 * 4) + (*(s32 **)(arg0+0x14)))` to `*(s32 *)(*(s32 **)(arg0+0x14) + temp_a3*4)`. This compiled and scored 1370 (81.9%, 77 candidate vs 76 target instructions). Another bounded edit adding `register` to temp_a3 did not change the diff; current candidate remains 1370. Remaining mismatch begins at how the compiler allocates page index: target uses `$a3` from `srl $a3,$v1,14` through compare/store, while C draft gets `$a1` and later inserts a move to `$a3`; dominant remaining differences occur in switch/control-flow lowering around magic constants and final byte access. Current draft's final `return *(s32 *)(buffer + (index & 0x3fff))` probably wrong width: target clearly loads `lbu`, so first fix to test after reclaim is cast result to u8 / make return value use byte load. Next step: change final dereference to `*(u8 *)...` and judge once, then address switch lowering.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795504257.1979253,
+  "score_before": 2010,
+  "score_after": 1370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
+ },
+ {
+  "function": "func_80104F44",
+  "text": "Releasing now: the remaining diff is a control-flow and register change that needs a rewrite of the 0x524E4301 branch, which I did not get to test. Best 1270 (rev ec82880d). Next step: give arg0+0x18 its own temp so its load lands in $v1, and check whether the lbu path is a u8 read.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795728197.1598709,
+  "score_before": 1785,
+  "score_after": 1270,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
+ },
+ {
+  "function": "func_80104F44",
+  "text": "Best candidate remains revision f1a0a995aa58b84a22f3, score 980 (rechecked at session start). Local repair: changing func_80104A14 return prototype u32->int and splitting labels had no score effect; materializing old byte index worsened 980->1055. Switch rewrite into explicit unsigned range branches worsened to 1540; variant with nested equality/range checks worsened further (1895). More radical early returns worsened 2615. Restored saved_best before release. Target compares type values via an unsigned decision tree: first compare against 0x524E4302, then `sltu($a0,$v1)` to distinguish lower IDs; lower side checks FILL, upper side checks 0x524E5801 then 0x524E4301. Source switch directly yields too many differences after small changes. Next step: inspect find_similar for switch/tree structure and experiment with a sparse switch on constants after establishing exact signedness and callee prototypes; preserve one shared epilogue.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795729473.782116,
+  "score_before": 980,
+  "score_after": 980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
+ },
+ {
+  "function": "func_80104F44",
+  "text": "Rechecked the saved best (rev f1a0a995aa58b84a22f3) this session: score 980, unchanged, and this exact source was already tried 5 times by 3 agents. Remaining diff is register/order on the 0x18 field: target loads arg0+0x18 into $v1 first and reuses $v1 for the 0x14 base, and the 0x524E4301 vs 0x46494C4C branch order differs. The bnez delay-slot encoding also differs (target 1440000a, mine 14400007), which points at the switch case layout. Next step: split the switch into explicit if-chains that test 0x524E4301 before 0x46494C4C, and give arg0+0x18 its own temp so its load lands in $v1 (previous agent's untested suggestion).",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795819027.3340495,
+  "score_before": 980,
+  "score_after": 980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
+ },
+ {
+  "function": "func_80104F44",
+  "text": "Two bounded trials this session, neither improved on the saved best 955. (1) Moving `temp_a3 = temp_v1 >> 14` after the bounds check: 955, same output. (2) Inverting the `temp_v1_2` arms (`!= 0` outer, then `== 1`): 1840, worse. The target keeps `beq $v1,$v0` on the 0x524E4301 path and the `bnez` delay-slot differs (target 1440000a, ours 14400007). Next step: start from saved best (get_candidate base=saved_best), then try the early `temp_v0_2 != 0x524E4302` test as its own `if` before the switch to change the branch placement; leave register allocation for last.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795928672.1362963,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
+ },
+ {
+  "function": "func_80104F44",
+  "text": "Tried: switch as if/else-if chain (1525, worse); temp_a3 moved after bounds check (no change). Saved best 955 remains. Open diff: bnez delay slot (target 1440000a, ours 14400007) and the 0x18 field register choice. Next step: start from saved best and try a separate u32 read of arg0+4 before the bounds check.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795963675.9872653,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
+ },
+ {
+  "function": "func_80104F44",
+  "text": "Haiku run (claude-haiku-5-5, low effort): tried `switch ((u32)temp_v1_2)` with case 1 / case 0 arms (state-machine proposal 30064771202) on top of saved best 450a9bb10f59205bedc3. Result 1840, worse. Target keeps the if/else chain shape: bne $v1,$v0 / bnez $v1 / beq $v1,$v0 on the 0x524E4301 path, and the 0x18 field stays in $v1. Local repairs on 450a9bb10f59205bedc3 (6 variants: int return, temp_s1 reuse, record typedef, u32 temp_s1, renamed state var) all tie at 955. Next: restore saved_best and try reading arg0+0x18 into $v1 before the a3 computation, or test the bnez delay-slot ordering with an explicit temp.\n\nHaiku run, try 8: read state field arg0+0x18 into temp_v1_2 before the `if (*(0x24) != temp_a3)` check and move temp_a3 after the bounds check. Result 1150 (worse than saved 955). Diff: target `bnez $v0` delay-slot encoding 1440000a vs ours 14400007 (branch offset differs by 3 insns), target loads 0x18 after the 0x24 compare. Same branch-offset gap as the 955 best, so the block after the if-chain is laid out differently. Next: try keeping the 0x18 load after the 0x24 compare but put `temp_v0_2` assignment in the 0x524E4302 early-exit form.\n\nHaiku run, tries 9-11. NEW SAVED BEST 705 (revision 5bd2aa802c06520e8000): same as the 955 source but with the `if (v != 0x524E4302)` guard removed and the switch(temp_v0_2) called directly (the default arm does nothing). Remaining diff: target does an explicit `ori $a0,$a0,0x4302; beq $v1,$a0` compare for 0x524E4302 before the 0x524E4301 compare (lui/ori/beq chain), i.e. the target is not a single merged switch. Tried: adding `case 0x524E4302: break;` to the switch -> 735 (worse; `bnez` offset 0xc0 vs 0xcc). Tried a separate `temp_v0 = *(arg0+4)` read for the return index (keeping `temp_v0 & 0x3FFF`) -> 1385 (worse; reorders the early bounds check). Next: on the 705 base, try splitting the 0x524E5801/0x524E4301 case pair into an if-compare chain so the 0x524E4302 compare stays explicit, or move the state-field read (0x18) to after the 0x24 compare as in 705.\n\nHaiku run, try 12: replacing the 705 switch with an if-chain (`if (v == 0x524E5801 || v == 0x524E4301) ... else if (v == 0x46494C4C)`) scored 2095 (worse). The target keeps the switch-style compare chain, so the switch form in saved best 5bd2aa802c06520e8000 (705) stays the better base. Still open on 705: explicit `ori $a0,0x4302; beq $v1,$a0` compare before the 0x524E4301 compare, and the 0x524E4301 path's `lui $v0,0x524e` reload. Next: keep the 705 switch, add a second `case` split so 0x524E4301 is its own arm after 0x524E5801 (no shared arm), and check whether the target's `j` tail into the epilogue appears.\n\nHaiku run, try 13: split 0x524E5801 and 0x524E4301 into separate switch arms (same body) on the 705 base -> 705, neutral (revision cdb373fdcec32dcea136). Still the same diff as 705: target has `ori $a0,$a0,0x4302; beq $v1,$a0,0x100` plus `lui $v0,0x524e; beq $v1,$v0,0xd8` (explicit 0x524E4302 compare then the 0x524E4301 compare), and the return reads `lw $v0,4` then `lw $v1,0x20` (ours loads 0x20 into $v0). Neither the arm split nor the v1/v0 reload changes that. The 955 variant had the explicit 0x524E4302 guard but scored worse for other reasons. Next: combine the 705 switch with the explicit 0x524E4302 compare as a separate `if (v == 0x524E4302) return ...;` placed before the state read, and check that score moves.\n\nHaiku run, try 19 (local repairs on 705 base 5bd2aa802c06520e8000): six families (int return, widen void/s32 callee, duplicate 4301 arm, s32 return type, early-return guard block, unsigned switch) all equal 705 except the guard-block variant (1275). No improvement. Still need the explicit 0x524E4302 compare. Next: a structurally different approach to the 0x524E4302 path, not local repairs.\n\nHaiku run, tries 20-21. (a) Adding `case 0x524E4302: break;` plus separate 0x524E5801 and 0x524E4301 arms (same body) -> 735 (ad5adb1fc824e7c478e6). The target's compare tree is: beq 0x524E4302 -> end; sltu splits on 0x524E5801 vs {0x46494C4C, 0x524E4301}. Our switch now has the same case set but the score is the same 735, so the remaining diff is the tail, not the switch. (b) Adding the target's tail shape (`temp_v0 = *(arg0+4); *(arg0+4)=temp_v0+1; return base[temp_v0 & 0x3fff]`) on that base -> 1415 (7a6ebd70ab627f443d0b); the tail reorders the bounds check (lw $v0,4 before lw $v1,8). So a `temp_v0` tail cannot be used without fixing the bounds-check load order first. Next: find a bounds-check form that keeps `lw $v1,4` first, then apply the temp_v0 tail.\n\nHaiku run, try 22: first read into temp_v0 (bounds, mask via temp_a3) and tail with temp_v1 on the 705 switch -> 1190 (34e35f336b9da0047eab). Worse. The target's tail wants the mask computed from the pre-increment counter in the same register that the bounds check used, and `addiu` before `andi`; ours puts addiu first. No tail variant so far beats 705 without also breaking the bounds-check order. Stopping here: the 705 C (5bd2aa802c06520e8000) is the best; next attempt needs a different C structure for the tail, e.g. returning via a helper local `u32 idx` declared after the if-block.\n\nHaiku run, try 23: index taken as `*(arg0+4) & 0x3FFF` before `*(arg0+4) = *(arg0+4)+1` on the 705 switch -> 1385 (cfe98d47470f38b09501). Worse: GCC keeps `addiu` before `andi` (it reuses the increment value), unlike the target which computes andi from the old counter in a0 first. Pure tail variants in this family stay at 1190-1415. Best remains 705 (5bd2aa802c06520e8000).\n\ncompiler_experiments on saved best 705 (rev 5bd2aa802c06520e8000): sn-n64-272-0001 -> 925; sn-n64-272-970404 (-fno-exceptions) -> 925; sn-n64-281 with -O1 -> 1980. None beat 705 and the target uses sn-n64-281 -O2, so the profile hypothesis does not explain the diff. Not a match path. Next: try_local_repairs on 705 has already been tried; remaining candidate is a helper-local index after the if-block.\n\nTry 24: helper-local `u32 idx` declared in a block after the if-block (idx = counter; counter = idx+1; idx &= 0x3FFF) scored 1190 (rev 0aa4942885e8a35b1960). Same score as the earlier temp_v0/temp_v1 tail (1190) and still ends with addiu before andi, so GCC keeps the same tail. Tail-variant family is exhausted at 1190+; saved best 705 stands.\n\nTry 25: target order (from asm): after func_80104A14, `!= 0x524E4302` test, then sltu(0x524E4302 < v) splits: above -> 0x524E5801 path (ori $v0,$v0,0x5801 compare), below -> 0x46494C4C then 0x524E4301. Wrote the if/else-if tree in that shape: scored 1535 (rev d4828e8c6f9b23865d3b), worse than 705. GCC emitted a different arm order (calls func_801048A4 first, sltu on the $a0 copy of the counter). Saved best stays 705. Lesson: the target keeps the counter in $v1 across the compare; the tree form moves it to $a0.",
+  "by": "claude-haiku-max-4",
+  "created_at": 1795986352.366877,
+  "score_before": 955,
+  "score_after": 705,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
  }
 ]
