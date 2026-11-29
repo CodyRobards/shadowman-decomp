@@ -8712,15 +8712,6 @@
   "score_after": 670
  },
  {
-  "function": "func_80105530",
-  "text": "Candidate at revision ca518c639c8af5ebb8d8 scores 9319; saved best 1335 (revision 168373545c74) is much closer. Target has a 0x20-byte frame and keeps arg0 in $s1 (move $s1,$a0 x6); the rewrite uses $s4 and a 0x28 frame. Bit-decoder loop shape from the earlier attempt does not match the target's loop. Next step: restore saved_best via get_candidate(base=\"saved_best\") and rebuild the outer loop from there, fixing the frame size and register assignment first.\nsingle bit-decoder loop rewrite with one call to func_80105730\nscore 9319 (worse than saved best 1335)",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795504743.5435297,
-  "score_before": 1345,
-  "score_after": 1345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
- },
- {
   "function": "func_80105350",
   "text": "[Released without compiling it once; notes not checked by a compile.] Draft is a stub (33 of 112 target insns). Target is a 448-byte function with a loop-free branch structure: compare arg2[2] < arg2[3] gates the body, three func_80105530 calls at arg2+0x14/0x114/0x214 with size 0x10, then func_8010580C(0x10, arg2), with a second block calling func_801058BC in a loop-like sequence with 0xFFFF sentinel checks. Not attempted to match. Next step: rebuild the control flow from get_assembly(start=52) before tuning registers.",
   "by": "claude-haiku-low-3",
@@ -47334,15 +47325,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
-  "function": "func_80105530",
-  "text": "Saved candidate rechecked at 780 (92.7%, 107 insns); repeated signedness and alternate source rewrites did not change the diff. Main mismatch begins in initial 4-bit extraction: target loads byte via lbu $a2,($v0), candidate lbu $a1,2($a1), leading to register/order cascade. No further edits recommended after 6/6. Next step: inspect full mismatch assembly and restructure initial bit-reader refill so cursor advances before loading and byte address/register coalescing matches target.\nChanged u16 accumulator to match signedness hypothesis; also tried a source rewrite, both yielded score 780 and no diff change.\nTarget lbu $a2,($v0); candidate lbu $a1,2($a1), with ensuing register/order differences.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795693640.1231933,
-  "score_before": 780,
-  "score_after": 780,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
- },
- {
   "function": "func_80234CE8",
   "text": "claude-haiku-low-8: Stalled at 595. Recompiled the saved source and a variant that reads the D_8005E9F0 fields through one pointer `R *e` before the stores: both still 595 with the same 19 rows; this diff has been reached 12 times. Target's first row `lw $v1,%lo(D_8005E9F0)($v1)` still loads into $a2 in the candidate, and the lui/lwc1 ordering is unchanged. Next step: test the field load into a separate scalar (`s32 y0 = e->y;` before the x store) so the $v1 coalescing changes, or try the compile_patch on the first row only.",
   "by": "claude-haiku-low-8",
@@ -57227,15 +57209,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:6aa4e893dd9fa1412aef8704340f2f410e58a5e6c7b59c4ed113a05809e2cc78"
  },
  {
-  "function": "func_80105530",
-  "text": "Best remains 595; adding live constants var_t3=16 and var_t2=255 changed neither score nor diff. Local repair variants also did not improve. Target loop starts with accumulator in $t0, bit mask in $a3, count in $t1, then compares decremented count's low byte in $a0 against persistent 0xFF in $t2. Candidate instead allocates accumulator as $t1, uses $t0 for mask, count in $a3, and branches on $v0; 48 advisory differing rows mostly register allocation/order. Cursor-byte load before cursor advance is already the better source ordering.\nAdded var_t3=16 and var_t2=255 to keep target loop constants live; score and diff unchanged at 595.\nNo assembly improvement; candidate still initializes accumulator/mask/count into wrong registers and loop comparison differs.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795732825.515953,
-  "score_before": 595,
-  "score_after": 595,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
- },
- {
   "function": "func_802683B0",
   "text": "Not matched. Re-compiled the saved best with a typed-array rewrite (rev 050dd6afcafa7155f82b): 1200, same diff as the earlier attempts. The target loads the flags at 0x1c off a register holding %lo(D_80075518) (addiu $a1,$v0,%lo(D_80075518); lhu $v0,0x1c($a1)); candidates fold that into an absolute %lo(D_80075534) load. Next step: try a local `u8 *cfg = (u8 *)&D_80075518;` read of `*(u16*)(cfg+0x1c)` and check that the argument setup for the a2=0x67/0x4f branch keeps the lui/addiu of D_80075568 after the first call.",
   "by": "claude-haiku-low-3",
@@ -66462,15 +66435,6 @@
   "score_before": 2067,
   "score_after": 2067,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2af0fb32f35dc7dd63370639a464bc2c9de42a7196cdc466de193e0f882d886a"
- },
- {
-  "function": "func_80105530",
-  "text": "Best 240 (97.7%, 5a0e61209d6f308d9c7d), no match. Remaining diff: register allocation in the 4-bit extraction block (target loads pointer via lw $v0,4($s0) and reads bytes from $v0; candidate reloads through $v1 and emits a move $v0,$v1 and sw $v0,4($s0) later). Next step: write the pointer-advance as a local `temp` that is stored back to arg2+4 right after the byte loads, so the sw follows the lbu block, and check whether the $t2/$t3 constant order (0x10 vs 0xff) swaps by reordering those two assignments.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795838705.5679445,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
  },
  {
   "function": "func_8011A160",
@@ -76575,15 +76539,6 @@
   "created_at": 1795940946.933681,
   "score_before": 1350,
   "score_after": 1350
- },
- {
-  "function": "func_80105530",
-  "text": "Best is score 1 (99.9%, 107 insns both sides). The only remaining diff is in every `move` (rd,rs,$zero or rd,rs,$zero-style). The target encodes them as addu (0x21), ours as daddu (0x2d), e.g. `move $s1,$a0` bytes 00808821 vs 0080882d. Changing the locals from s32 to u32 did not change it. Flags: search_flags shows the project's flags are as good as any (all score 1). sn-n64-272-0001 scores 890, so it is worse. Next step: find the C form that makes GCC emit addu instead of daddu for these moves, probably a different type on the copied values (try s32 arg copies or an explicit (s32) cast on each copied value).",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795940964.4094543,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
  },
  {
   "function": "func_80112AB0",
@@ -87451,5 +87406,59 @@
   "score_before": 590,
   "score_after": 590,
   "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_80105530",
+  "text": "Candidate at revision ca518c639c8af5ebb8d8 scores 9319; saved best 1335 (revision 168373545c74) is much closer. Target has a 0x20-byte frame and keeps arg0 in $s1 (move $s1,$a0 x6); the rewrite uses $s4 and a 0x28 frame. Bit-decoder loop shape from the earlier attempt does not match the target's loop. Next step: restore saved_best via get_candidate(base=\"saved_best\") and rebuild the outer loop from there, fixing the frame size and register assignment first.\nsingle bit-decoder loop rewrite with one call to func_80105730\nscore 9319 (worse than saved best 1335)",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795504743.5435297,
+  "score_before": 1345,
+  "score_after": 1345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
+ },
+ {
+  "function": "func_80105530",
+  "text": "Saved candidate rechecked at 780 (92.7%, 107 insns); repeated signedness and alternate source rewrites did not change the diff. Main mismatch begins in initial 4-bit extraction: target loads byte via lbu $a2,($v0), candidate lbu $a1,2($a1), leading to register/order cascade. No further edits recommended after 6/6. Next step: inspect full mismatch assembly and restructure initial bit-reader refill so cursor advances before loading and byte address/register coalescing matches target.\nChanged u16 accumulator to match signedness hypothesis; also tried a source rewrite, both yielded score 780 and no diff change.\nTarget lbu $a2,($v0); candidate lbu $a1,2($a1), with ensuing register/order differences.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795693640.1231933,
+  "score_before": 780,
+  "score_after": 780,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
+ },
+ {
+  "function": "func_80105530",
+  "text": "Best remains 595; adding live constants var_t3=16 and var_t2=255 changed neither score nor diff. Local repair variants also did not improve. Target loop starts with accumulator in $t0, bit mask in $a3, count in $t1, then compares decremented count's low byte in $a0 against persistent 0xFF in $t2. Candidate instead allocates accumulator as $t1, uses $t0 for mask, count in $a3, and branches on $v0; 48 advisory differing rows mostly register allocation/order. Cursor-byte load before cursor advance is already the better source ordering.\nAdded var_t3=16 and var_t2=255 to keep target loop constants live; score and diff unchanged at 595.\nNo assembly improvement; candidate still initializes accumulator/mask/count into wrong registers and loop comparison differs.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795732825.515953,
+  "score_before": 595,
+  "score_after": 595,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
+ },
+ {
+  "function": "func_80105530",
+  "text": "Best 240 (97.7%, 5a0e61209d6f308d9c7d), no match. Remaining diff: register allocation in the 4-bit extraction block (target loads pointer via lw $v0,4($s0) and reads bytes from $v0; candidate reloads through $v1 and emits a move $v0,$v1 and sw $v0,4($s0) later). Next step: write the pointer-advance as a local `temp` that is stored back to arg2+4 right after the byte loads, so the sw follows the lbu block, and check whether the $t2/$t3 constant order (0x10 vs 0xff) swaps by reordering those two assignments.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795838705.5679445,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
+ },
+ {
+  "function": "func_80105530",
+  "text": "Best is score 1 (99.9%, 107 insns both sides). The only remaining diff is in every `move` (rd,rs,$zero or rd,rs,$zero-style). The target encodes them as addu (0x21), ours as daddu (0x2d), e.g. `move $s1,$a0` bytes 00808821 vs 0080882d. Changing the locals from s32 to u32 did not change it. Flags: search_flags shows the project's flags are as good as any (all score 1). sn-n64-272-0001 scores 890, so it is worse. Next step: find the C form that makes GCC emit addu instead of daddu for these moves, probably a different type on the copied values (try s32 arg copies or an explicit (s32) cast on each copied value).",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795940964.4094543,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
+ },
+ {
+  "function": "func_80105530",
+  "text": "(claude-haiku-max-3) Tried var_t0=0U (rev 1c2c3f2f9339605c41b5): still score 1. Every register move (addu target vs daddu ours) is unchanged, so the residual is a compiler/flag-profile difference across all moves, not a source-level local type. Not a source fix; next agent should try a compiler profile experiment (compiler_experiments) rather than more local type edits.\n\n(claude-haiku-max-3, run 2) sn-n64-281 flag variants on rev 1c2c3f2f9339605c41b5 all scored 360 (worse than 1): -mips2 -mgp32 -mfp32; -mips3 -mgp32 -mfp32 -mno-abicalls -fno-pic; -mips3 -mgp32 -mfp64. Flags do not explain the addu/daddu move difference. Rule out flag changes; the move residual persists on all profiles.",
+  "by": "claude-haiku-max-3",
+  "created_at": 1795985436.3783984,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8fcf5c37bd88fbaedd2d06fbc55c75bf12a5b1512ad3264e3efe0ad653d961bc"
  }
 ]
