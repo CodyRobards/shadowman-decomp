@@ -4684,15 +4684,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c571ff3c49cb069e0c2dc5b97ae6d29d2022b7f80d9196c36f33267f7e9aae40"
  },
  {
-  "function": "func_801042FC",
-  "text": "Best 2333 (revision 7ab56913075884b99271). Structure: func_801035A4(); memcpy(&D_8004A5A0, *(void**)(base+0x88), *(u16*)(base+4)*0x14); then two linked-list fill loops over the u16 counts at base+0 and base+2, nodes at base+(i*4)+8 and base+(i*4)+0x48, writing into D_8004AD78 and D_8004AD7C. Remaining diff: target frame is 0x20 with $ra and $s1 saved, and base lives in $s1 across the calls. Mine is 0x18 with base in $s0. Next step: declare base as a local that is live across the memcpy call (e.g. use a volatile-free second pointer, or write the loops as a while with the count re-read each iteration) to force the $s1 save.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795493919.6145854,
-  "score_before": 3312,
-  "score_after": 2333,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
- },
- {
   "function": "func_80113520",
   "text": "Best score 600 retained. Source twin matches the full 59-instruction structure; only target constant loads differ. Target loads 1.0f and 65536.0f from fixed ROM addresses 0x102450 and 0x102454; current compiler pools literals into unaddressable .rdata. Tested 1.0f and (float)1; each stays score 600. Integer bit cast `(float)0x3f800000` also score 600 and does not resolve pool relocation. One incorrect huge_valf expression led to 3287. A broad inline rewrite score 3650; a minor arithmetic shift rewrite 705. Tested compiler experiments confirm ordinary literal spellings unchanged. No current best improvements.\nNext step: inspect other matched functions that load shared constants via named global symbols; identify/rename data at ROM 0x00102450/0x00102454 if those addresses are mapped in this unit, then express 1.0 and 65536.0 through those symbols to match constant-pool addressing.",
   "by": "codex-gpt-6-luna-low-1",
@@ -16403,15 +16394,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
  },
  {
-  "function": "func_801042FC",
-  "text": "Recompiled saved 2333 draft once; reviewed diff. Target has 0x20 frame saving $s1 and $ra, base kept in $s1 with lhu %lo(D_8004A510)($s1) loads and move $a2/$a3 loop setup. Ours is 0x18 frame with base in $s0.\nStill 2333. Gap is structural (frame layout and base-pointer lifetime), which needs a different loop/base formulation; local register edits will not close it.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795552649.162691,
-  "score_before": 2333,
-  "score_after": 2333,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
- },
- {
   "function": "func_80232DA4",
   "text": "Not C: the 16 bytes are data/padding. They start with an invalid scd instruction and a jump to a non-ROM address; the boundary was already reported by earlier agents. Confirmed by reading the handoff notes; no compile run.",
   "by": "claude-haiku-low-4",
@@ -19578,15 +19560,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:301453a63ba5b7bd838545ec3c4541b1308fbeb7edc2eb8ff40b5e92b676bb6b"
  },
  {
-  "function": "func_801042FC",
-  "text": "Fresh compile confirms saved best score 2333 (62.9%; target 63 instructions, candidate 56). Repeated prior function evidence: target frame 0x20 saves $ra at +0x18 and $s1 at +0x14; global base is held in $s1 while $s0 is derived with the symbol low offset, and loop calls move $a3=$s1 and $a2=$s0. Candidate uses 0x18 frame and base in $s0, causing load/add addressing differences in both loops. This is structural; global base pointer lifetime/local formulation must change to force $s1 + $s0 split; register-only edits unlikely to help. No improvement this pass.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561523.0447178,
-  "score_before": 2333,
-  "score_after": 2333,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
- },
- {
   "function": "func_80109450",
   "text": "Fresh compile verified saved best score 450 (92.8%, target 63 vs candidate 64). Main diffs are ordering/alloc around initial call: target saves $s2 then moves $s1\u2192$s2 before constructing stack temp; candidate builds temp and moves $a2\u2192$a1 before saving $s2. Target sign-extends s16 arg0 in $s1 and compares directly against -1; candidate uses $v0 temporary; target then masks $s2 low byte while candidate masks $s1. Target has no self-call at +0xe0; candidate emits one due to the return variable/control-flow structure. Two pointer-type warnings on func_80108DA8/80108D1C declarations. No improvement; high quality baseline kept.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22305,15 +22278,6 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:301453a63ba5b7bd838545ec3c4541b1308fbeb7edc2eb8ff40b5e92b676bb6b"
- },
- {
-  "function": "func_801042FC",
-  "text": "Two rewrites this session: (a) cast-offset form with no local base (4992, lost $s1 base and 0x20 frame); (b) s8* base plus a hoisted byte count n (3292). Both are worse than the saved 2333.\nNeither reached 2333. Both lose the global-base-in-$s1 structure: target loads lhu %lo(D_8004A510)($s1) and moves $a3=$s1 in the loop, which the rewrites don't reproduce.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795576761.8414664,
-  "score_before": 2333,
-  "score_after": 2333,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
   "function": "func_80115D60",
@@ -26473,15 +26437,6 @@
   "score_before": 3025,
   "score_after": 3025,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
-  "function": "func_801042FC",
-  "text": "Baseline freshly verified at 2333; explicit `next` local in both pointer chains improved score to 1493 by matching load/store/update sequencing. Adding register to base and correcting memcpy prototype had no effect. Target keeps base global address in $s1, derived pointer in $s0; frame 0x20 saves $ra/$s1/$s0. The explicit next local did not yet produce that allocation/frame. Target first loop loads count via %lo(D_8004A510)($s1), derives index address from $s0; loop count reload uses $a3=$s1. Second loop makes a fresh base from symbol and count reload from $a2. Next step: split first and second loop bases/counters into separate scoped locals so compiler independently emits first loop's base copy ($a3=$s1) and second loop's reloaded symbol.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795584091.4476688,
-  "score_before": 2333,
-  "score_after": 1493,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
   "function": "func_802727F4",
@@ -34313,15 +34268,6 @@
   "score_after": 75
  },
  {
-  "function": "func_801042FC",
-  "text": "Session (haiku-low): one compile of saved candidate, score 1493 (unchanged). Target frame is 0x20 with $ra/$s1/$s0 saved; draft uses 0x18 frame and $s0 as base. Target keeps base in $s1 (lui $s1,%hi(D_8004A510)) and uses move $a3,$s1 / move $a2,$s0 in the loops. Not tried further. Next step (untested): make the base a global-address register $s1 (addiu $s0,$s1,%lo) and add a second loop-pointer register, aiming for the 0x20 frame.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795628390.0844886,
-  "score_before": 1493,
-  "score_after": 1493,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
- },
- {
   "function": "func_80296BC0",
   "text": "Best verified score 520. The casted 0x2158EC load caused a severe address mismatch; direct dereference restored the strong baseline. Local repairs and temp declaration reorder preserved the same diff. Remaining differences include branch offsets (target outer 0xB8 / inner 0x50, candidate 0xB8 / 0x54), vector copy registers, and float load/zero register order.\nRemoved cast around 0x2158EC dereference, improving score from 3095 to 520. Declaration-order, inferred-layout, signedness, and temporary reorder experiments had no effect.\nRemaining mismatch: branch lengths, register allocation for vector copies, and float-register order.",
   "by": "codex-gpt-6-luna-low-5",
@@ -34392,15 +34338,6 @@
   "score_before": 2488,
   "score_after": 1589,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:6a7714b28af5b6e5ec5c5c36899a1052377346d487206ccb1831d7573c5d0d44"
- },
- {
-  "function": "func_801042FC",
-  "text": "Profile probe: this saved C scores 700 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795649685.2249444,
-  "score_before": 1493,
-  "score_after": 700,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
   "function": "func_80228450",
@@ -38424,15 +38361,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:301453a63ba5b7bd838545ec3c4541b1308fbeb7edc2eb8ff40b5e92b676bb6b"
  },
  {
-  "function": "func_801042FC",
-  "text": "Not matched. Saved C scores 1493 under gcc-2.8.1-pm-sn-as but 700 (88.9%) under the project compiler sn-n64-281 (try_compiler). Adding u8 pad[8] frame padding made it worse (1497). Remaining diffs: target keeps base in $s1 (lui $s1,%hi(D_8004A510); addiu $s0,$s1,%lo), loops use move $a3,$s1 / move $a2,$s0 and reload lhu via %lo(D_8004A510)($s1); frame 0x20 with $ra/$s1/$s0 saved not reproduced. Next step (untested): under sn-n64-281 swap the roles of the two base pointers and keep the second loop reloading D_8004A510 via %lo rather than a saved pointer.\nProject-compiler try_compiler (score 700); u8 pad[8] frame padding (worse, 1497)\n700 under sn-n64-281 with register-role mismatches; padding did not help",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795662784.6534305,
-  "score_before": 1493,
-  "score_after": 1493,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
- },
- {
   "function": "func_8011C5E0",
   "text": "Compiled the saved candidate (revision 3a19f35592b428a74380): score 3470, worse than saved best 3040. Linker reports that the source refers to .rdata+0x0 where the ROM has no address (the lui %hi(?.rdata) constant load). The target's two bc1t .Le4 branches share one epilogue, and the candidate's first branch is bc1f .L38, so control flow is inverted. Next step: rewrite the early exit so both paths reach one return, and write every f64 constant as *(f64 *)0x10xxxx. Not tried yet.",
   "by": "claude-haiku-low-26",
@@ -40589,14 +40517,6 @@
   "score_before": 230,
   "score_after": 110,
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
-  "function": "func_801042FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released with the prior notes unchanged. Saved C scores 1493 under its own compiler and 700 under the project compiler sn-n64-281. Next step: run try_compiler(function, sn-n64-281) on the saved C first, then fix the base register: keep the base in $s1 (lui $s1,%hi(D_8004A510); addiu $s0,$s1,%lo) and use the $s1-based loads in the loops, with frame 0x20 saving $ra/$s1/$s0.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795672345.5446136,
-  "score_before": 1493,
-  "score_after": 1493
  },
  {
   "function": "func_8026F800",
@@ -43715,15 +43635,6 @@
   "score_after": 1765
  },
  {
-  "function": "func_801042FC",
-  "text": "Saved best is candidate revision ecaf1f2ae1fa0b3bc06d, score 1375 (best current recheck across edits). Rewriting second loop base from base to distinct base2 improved score from 1493 to 1375, reproducing some separate-base behavior. Additional first-loop base2 use regressed to 1493. `base=base2+0` and adding unused `void **q` had no score effect. Attempting `**p=next` failed compile because p is void**. Target wants base symbol split: lui $s1,%hi(D_8004A510); addiu $s0,$s1,%lo; first-loop count via %lo(D_8004A510)($s1), pointer arithmetic via $s0; second-loop base symbol via lui/addiu to $v1, then $a2=$v1. It retains destination pointer in $a1 and loaded next node in $v0. Next experiment: type base2 as a distinct integer/pointer expression (avoid alias coalescing) and use symbol address in second-loop setup, or restructure second loop header count load before loop to induce separate $s1/$s0 lifetimes. Current score 1375; no exact match.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795681580.9938886,
-  "score_before": 4337,
-  "score_after": 1375,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
- },
- {
   "function": "func_8022EF10",
   "text": "Cannot get closer from here without the callee prototype. Best 717 (saved C rechecked). The frame (0x48 vs 0x50) and the two extra `swc1 $f3/$f4` spills come from argument types of func_8021F8CC: the target passes args 3/4 via `mfc1 $a2/$a3` with no spill, so they are integer-typed in the original, and only the stack slots 0x10..0x3c carry the rest. A blind prototype guess is not productive. Next step for whoever picks this up: determine which args are f32 from the callee's own body (its float uses of $f12/$f14), then rewrite the prototype and recheck the frame.",
   "by": "claude-haiku-low-8",
@@ -44733,15 +44644,6 @@
   "score_before": 2248,
   "score_after": 2123,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:87aac7f915eaa6bc638f328e5effc338266e4b4b512aebe86042da4bcb04389c"
- },
- {
-  "function": "func_801042FC",
-  "text": "Compiled the saved candidate (revision 4f69047cb3398ed4fb6b): score 1375, no improvement, 78% match. Target keeps the base in $s1 (lui $s1,%hi(D_8004A510) then addiu $s0,$s1,%lo) and reloads through %lo($s1); the candidate uses $s0 for both. The target also has move $a3,$s1 and move $a2,$s0 before the calls, which the candidate lacks. Next step: restructure the first loop so the base pointer is a separate local assigned from a copy of the global address, then recheck the register assignment before touching loop bodies.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795684873.9010777,
-  "score_before": 1375,
-  "score_after": 1375,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
   "function": "func_8025D960",
@@ -54763,15 +54665,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7b9d29218e5d4a2115ffb774c05b4926a9292df1f928df350054fe1c46170c20"
  },
  {
-  "function": "func_801042FC",
-  "text": "This session (claude-haiku-low-11): rewrote with a `s8 *base` local and plain loops; scored 1493 (76.3%), worse than saved best 1375. Remaining differences: target has a 0x20 frame with ra at 0x18 and s1 at 0x14; base is kept in $s1 (lui $s1,%hi(D_8004A510); addiu $s0,$s1,%lo) and %lo($s1) is reused for the lhu loads; target has move $a3,$s1 and move $a2,$s0 before the calls. Candidate uses 0x18 frame and $s0 everywhere. Next step: restore saved_best (1375) and try declaring the base as a second live pointer (e.g. `s8 *b1 = (s8*)&D_8004A510;` plus `s8 *b0 = b1;` used in the memcpy args) to pull the $s1 base and the 0x20 frame.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795722683.884355,
-  "score_before": 4337,
-  "score_after": 1493,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
- },
- {
   "function": "func_802BA118",
   "text": "Not matched. Saved best 1000 retained (rev 1595d6f0478c3267a96d). Two fresh attempts this session scored worse: a clean while-loop version (key!=arg0 loop, off+=0x18, return *(D+off+arg1*4+8)) scored 2920, and a variant hoisting p=D before the arg1 guard scored 2835. The target hoists `lui a2,%hi(D)` before the sltiu/bnez guard, which the C does not reproduce. Next step: restore saved_best and try writing the table-base load as `s32 *tbl = (s32 *)D_80036E30;` declared before the guard, then the D[0]==-1 check via tbl[0], keeping the loop as a counted while.",
   "by": "claude-haiku-low-1",
@@ -60876,15 +60769,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:65bd85bbe38351c9e439c8becfb9f0ac40460e4b14b4fc8b297560b6bed70f25"
  },
  {
-  "function": "func_801042FC",
-  "text": "Saved best 640 (89.8%) is kept. Compiled once: the saved candidate scores 640. Residual is register and order only: the target keeps the base in $s0 (`addiu $s0,$s1,%lo(D_8004A510)`) and reads 4($s0)/0x88($s0) from it; ours recomputes into $s1 and reloads %lo via $v0. The target also has `move $a0,$zero` before the loops and `move $a3,$s1` for the second loop, which the candidate lacks. Next step: keep the saved 640 candidate and write the base as one `s8 *base = (s8 *)&D_8004A510` for every access to see whether the $s0/$s1 split follows. Stopped at low effort; no match this session.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795808519.6669643,
-  "score_before": 640,
-  "score_after": 640,
-  "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
- },
- {
   "function": "func_80116790",
   "text": "Deduplicated the saved draft's repeated stores (arg0+0x38/0x3C/0x100/0x104, 0x118/0x128/0x12C) and compiled once: 2680, slightly worse than saved best 2675. Diff is mostly ordering/registers around D_0011821C and D_800285DC: target uses `move $s0,$a0` x3 and `addiu $a0,$a0,%lo(D_0011821C)` x2 where ours emits lui/daddiu into $v1; target has `sra $t0,$a3,0x1f` and `sw $zero,($s0)` early. Next step: restore saved_best (746a72080d1d) and reorder the arg0 stores so the D_800285DC lui/addiu precedes the lw/sw into arg0+0xC.",
   "by": "claude-haiku-low-30",
@@ -65510,15 +65394,6 @@
   "score_before": 2215,
   "score_after": 2215,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3378c791d09308f9ae4263bd04bbb31959f1ccc7e843d9c9fe529baea2c5bf78"
- },
- {
-  "function": "func_801042FC",
-  "text": "No match this session. Saved best (revision ecaf1f2ae1fa0b3bc06d, score 640) recompiled unchanged. Tried a single `s8 *base` local (dropping base2) and it scored 893, worse: the stack frame shrank to 0x18 (target 0x20) and the `lui` for D_8004A510 was reordered. Target keeps the base in $s0 (`addiu $s0,$s1,%lo(D_8004A510)`), uses $s1 for %hi, and has an extra stack slot (0x20 frame, `sw $ra,0x18`, `sw $s1,0x14`). Next step: restore saved best, then add a dummy 8-byte local or extra saved variable to reach the 0x20 frame, and keep the base in $s0 by making the pointer used in the loops the same variable as the one holding the lui/addiu result.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795831491.4796045,
-  "score_before": 640,
-  "score_after": 640,
-  "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
   "function": "func_8010B530",
@@ -74652,15 +74527,6 @@
   "score_before": 1690,
   "score_after": 1690,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41192b4994fb1749dac4a35d83ea2faf9ee861ea1d22f18ee894fd27bcf31d2e"
- },
- {
-  "function": "func_801042FC",
-  "text": "Stalled at saved best 635 (revision ecaf1f2ae1fa0b3bc06d). This session's compile of a plain rewrite (separate base, memcpy with an explicit cast, two for-loops) scored 893, worse. Its diff: target frame is 0x20 with ra at 0x18 and s1 at 0x14, ours is 0x18, so an extra saved register/spill slot is missing. The target uses $s1 for %hi(D_8004A510) and $s0 for the base (addiu $s0,$s1,%lo), and passes `move $a2,$s0` into the second loop, and `move $a3,$s1` for the other. Next step: keep the 635 draft and add a second live local that is kept across the memcpy call, so GCC allocates $s1 and grows the frame to 0x20. Do not reduce the frame with a dead local.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795930707.291753,
-  "score_before": 635,
-  "score_after": 635,
-  "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
   "function": "func_802A6508",
@@ -87433,5 +87299,157 @@
   "score_before": 1700,
   "score_after": 510,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Best 2333 (revision 7ab56913075884b99271). Structure: func_801035A4(); memcpy(&D_8004A5A0, *(void**)(base+0x88), *(u16*)(base+4)*0x14); then two linked-list fill loops over the u16 counts at base+0 and base+2, nodes at base+(i*4)+8 and base+(i*4)+0x48, writing into D_8004AD78 and D_8004AD7C. Remaining diff: target frame is 0x20 with $ra and $s1 saved, and base lives in $s1 across the calls. Mine is 0x18 with base in $s0. Next step: declare base as a local that is live across the memcpy call (e.g. use a volatile-free second pointer, or write the loops as a while with the count re-read each iteration) to force the $s1 save.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795493919.6145854,
+  "score_before": 3312,
+  "score_after": 2333,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Recompiled saved 2333 draft once; reviewed diff. Target has 0x20 frame saving $s1 and $ra, base kept in $s1 with lhu %lo(D_8004A510)($s1) loads and move $a2/$a3 loop setup. Ours is 0x18 frame with base in $s0.\nStill 2333. Gap is structural (frame layout and base-pointer lifetime), which needs a different loop/base formulation; local register edits will not close it.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795552649.162691,
+  "score_before": 2333,
+  "score_after": 2333,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Fresh compile confirms saved best score 2333 (62.9%; target 63 instructions, candidate 56). Repeated prior function evidence: target frame 0x20 saves $ra at +0x18 and $s1 at +0x14; global base is held in $s1 while $s0 is derived with the symbol low offset, and loop calls move $a3=$s1 and $a2=$s0. Candidate uses 0x18 frame and base in $s0, causing load/add addressing differences in both loops. This is structural; global base pointer lifetime/local formulation must change to force $s1 + $s0 split; register-only edits unlikely to help. No improvement this pass.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795561523.0447178,
+  "score_before": 2333,
+  "score_after": 2333,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Two rewrites this session: (a) cast-offset form with no local base (4992, lost $s1 base and 0x20 frame); (b) s8* base plus a hoisted byte count n (3292). Both are worse than the saved 2333.\nNeither reached 2333. Both lose the global-base-in-$s1 structure: target loads lhu %lo(D_8004A510)($s1) and moves $a3=$s1 in the loop, which the rewrites don't reproduce.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795576761.8414664,
+  "score_before": 2333,
+  "score_after": 2333,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Baseline freshly verified at 2333; explicit `next` local in both pointer chains improved score to 1493 by matching load/store/update sequencing. Adding register to base and correcting memcpy prototype had no effect. Target keeps base global address in $s1, derived pointer in $s0; frame 0x20 saves $ra/$s1/$s0. The explicit next local did not yet produce that allocation/frame. Target first loop loads count via %lo(D_8004A510)($s1), derives index address from $s0; loop count reload uses $a3=$s1. Second loop makes a fresh base from symbol and count reload from $a2. Next step: split first and second loop bases/counters into separate scoped locals so compiler independently emits first loop's base copy ($a3=$s1) and second loop's reloaded symbol.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795584091.4476688,
+  "score_before": 2333,
+  "score_after": 1493,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Session (haiku-low): one compile of saved candidate, score 1493 (unchanged). Target frame is 0x20 with $ra/$s1/$s0 saved; draft uses 0x18 frame and $s0 as base. Target keeps base in $s1 (lui $s1,%hi(D_8004A510)) and uses move $a3,$s1 / move $a2,$s0 in the loops. Not tried further. Next step (untested): make the base a global-address register $s1 (addiu $s0,$s1,%lo) and add a second loop-pointer register, aiming for the 0x20 frame.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795628390.0844886,
+  "score_before": 1493,
+  "score_after": 1493,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Profile probe: this saved C scores 700 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795649685.2249444,
+  "score_before": 1493,
+  "score_after": 700,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Not matched. Saved C scores 1493 under gcc-2.8.1-pm-sn-as but 700 (88.9%) under the project compiler sn-n64-281 (try_compiler). Adding u8 pad[8] frame padding made it worse (1497). Remaining diffs: target keeps base in $s1 (lui $s1,%hi(D_8004A510); addiu $s0,$s1,%lo), loops use move $a3,$s1 / move $a2,$s0 and reload lhu via %lo(D_8004A510)($s1); frame 0x20 with $ra/$s1/$s0 saved not reproduced. Next step (untested): under sn-n64-281 swap the roles of the two base pointers and keep the second loop reloading D_8004A510 via %lo rather than a saved pointer.\nProject-compiler try_compiler (score 700); u8 pad[8] frame padding (worse, 1497)\n700 under sn-n64-281 with register-role mismatches; padding did not help",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795662784.6534305,
+  "score_before": 1493,
+  "score_after": 1493,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released with the prior notes unchanged. Saved C scores 1493 under its own compiler and 700 under the project compiler sn-n64-281. Next step: run try_compiler(function, sn-n64-281) on the saved C first, then fix the base register: keep the base in $s1 (lui $s1,%hi(D_8004A510); addiu $s0,$s1,%lo) and use the $s1-based loads in the loops, with frame 0x20 saving $ra/$s1/$s0.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795672345.5446136,
+  "score_before": 1493,
+  "score_after": 1493
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Saved best is candidate revision ecaf1f2ae1fa0b3bc06d, score 1375 (best current recheck across edits). Rewriting second loop base from base to distinct base2 improved score from 1493 to 1375, reproducing some separate-base behavior. Additional first-loop base2 use regressed to 1493. `base=base2+0` and adding unused `void **q` had no score effect. Attempting `**p=next` failed compile because p is void**. Target wants base symbol split: lui $s1,%hi(D_8004A510); addiu $s0,$s1,%lo; first-loop count via %lo(D_8004A510)($s1), pointer arithmetic via $s0; second-loop base symbol via lui/addiu to $v1, then $a2=$v1. It retains destination pointer in $a1 and loaded next node in $v0. Next experiment: type base2 as a distinct integer/pointer expression (avoid alias coalescing) and use symbol address in second-loop setup, or restructure second loop header count load before loop to induce separate $s1/$s0 lifetimes. Current score 1375; no exact match.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795681580.9938886,
+  "score_before": 4337,
+  "score_after": 1375,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Compiled the saved candidate (revision 4f69047cb3398ed4fb6b): score 1375, no improvement, 78% match. Target keeps the base in $s1 (lui $s1,%hi(D_8004A510) then addiu $s0,$s1,%lo) and reloads through %lo($s1); the candidate uses $s0 for both. The target also has move $a3,$s1 and move $a2,$s0 before the calls, which the candidate lacks. Next step: restructure the first loop so the base pointer is a separate local assigned from a copy of the global address, then recheck the register assignment before touching loop bodies.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795684873.9010777,
+  "score_before": 1375,
+  "score_after": 1375,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "This session (claude-haiku-low-11): rewrote with a `s8 *base` local and plain loops; scored 1493 (76.3%), worse than saved best 1375. Remaining differences: target has a 0x20 frame with ra at 0x18 and s1 at 0x14; base is kept in $s1 (lui $s1,%hi(D_8004A510); addiu $s0,$s1,%lo) and %lo($s1) is reused for the lhu loads; target has move $a3,$s1 and move $a2,$s0 before the calls. Candidate uses 0x18 frame and $s0 everywhere. Next step: restore saved_best (1375) and try declaring the base as a second live pointer (e.g. `s8 *b1 = (s8*)&D_8004A510;` plus `s8 *b0 = b1;` used in the memcpy args) to pull the $s1 base and the 0x20 frame.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795722683.884355,
+  "score_before": 4337,
+  "score_after": 1493,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Saved best 640 (89.8%) is kept. Compiled once: the saved candidate scores 640. Residual is register and order only: the target keeps the base in $s0 (`addiu $s0,$s1,%lo(D_8004A510)`) and reads 4($s0)/0x88($s0) from it; ours recomputes into $s1 and reloads %lo via $v0. The target also has `move $a0,$zero` before the loops and `move $a3,$s1` for the second loop, which the candidate lacks. Next step: keep the saved 640 candidate and write the base as one `s8 *base = (s8 *)&D_8004A510` for every access to see whether the $s0/$s1 split follows. Stopped at low effort; no match this session.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795808519.6669643,
+  "score_before": 640,
+  "score_after": 640,
+  "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "No match this session. Saved best (revision ecaf1f2ae1fa0b3bc06d, score 640) recompiled unchanged. Tried a single `s8 *base` local (dropping base2) and it scored 893, worse: the stack frame shrank to 0x18 (target 0x20) and the `lui` for D_8004A510 was reordered. Target keeps the base in $s0 (`addiu $s0,$s1,%lo(D_8004A510)`), uses $s1 for %hi, and has an extra stack slot (0x20 frame, `sw $ra,0x18`, `sw $s1,0x14`). Next step: restore saved best, then add a dummy 8-byte local or extra saved variable to reach the 0x20 frame, and keep the base in $s0 by making the pointer used in the loops the same variable as the one holding the lui/addiu result.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795831491.4796045,
+  "score_before": 640,
+  "score_after": 640,
+  "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Stalled at saved best 635 (revision ecaf1f2ae1fa0b3bc06d). This session's compile of a plain rewrite (separate base, memcpy with an explicit cast, two for-loops) scored 893, worse. Its diff: target frame is 0x20 with ra at 0x18 and s1 at 0x14, ours is 0x18, so an extra saved register/spill slot is missing. The target uses $s1 for %hi(D_8004A510) and $s0 for the base (addiu $s0,$s1,%lo), and passes `move $a2,$s0` into the second loop, and `move $a3,$s1` for the other. Next step: keep the 635 draft and add a second live local that is kept across the memcpy call, so GCC allocates $s1 and grows the frame to 0x20. Do not reduce the frame with a dead local.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795930707.291753,
+  "score_before": 635,
+  "score_after": 635,
+  "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Session (claude-haiku-5-5, focused run). Best verified-by-compile: revision 3b1dc2f2de25b8bc264c, score 590 (was 635). Only change vs saved draft: first loop bound `i<*(u16*)base` -> `i<*(u16*)&D_8004A510`. Failed this session: (a) second-loop bound `*(u16*)((s8*)&D_8004A510+2)` -> 1170; (b) inserting `base2=(s8*)&D_8004A510;` before second do-loop -> 923; (c) try_local_repairs compare on 590: temporary_hoist/reassociate/fence_statement_deep gave 590/590/730, no gain. Remaining residual: target keeps hi in $s1 (`lui $s1`; `addiu $s0,$s1,%lo`) and frame is 0x20 with s1 saved; ours uses lui $s0 for every access and frame 0x18. Untried: make the hi part a separate live local across the memcpy call to force an extra callee-saved reg.\n\nRun 2 (10 tries used). Failed: (d) separate `register s8 *hi` local set from &D_8004A510 and used as base: still 590, same diff (GCC folds it back to lui $s0). (e) compiler_experiments on 3b1dc: sn-n64-272-0001 -> 2690, sn-n64-272-0004 -> 1776, sn-n64-281 -O1 -> 4361. Keep project profile sn-n64-281 -O2. Best remains 3b1dc2f2de25b8bc264c (590). Still untried: express the $s1 high half through a pointer-to-struct or a volatile-free alias that GCC cannot fold; or accept 590 and move on.\n\nRun 3 (10 tries used). (f) `base=(s8*)&D_8004A510;base2=(s8*)(u32)&D_8004A510;` on 3b1dc: 590, no change in the diff. Cheap aliasing/cast/local variants of the base address all fold to the same `lui $s0` code. Next real hypothesis needed: the target's $s1 high-half must be used after the memcpy call; try reading a different field from the high-half (e.g. a 0x2 or 0x4 offset load via $s1) to force the register to live. Best still 3b1dc2f2de25b8bc264c (590).",
+  "by": "claude-haiku-max-2",
+  "created_at": 1795985406.7576525,
+  "score_before": 635,
+  "score_after": 590,
+  "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
+ },
+ {
+  "function": "func_801042FC",
+  "text": "Run 4 (11 tries used). (g) first-loop bound `*(u16*)base2` instead of `*(u16*)&D_8004A510`: 635 (worse than 590). Using the register alias for the bound loses the absolute `%lo(D_8004A510)($s1)` form entirely. Keep the `&D_8004A510` bound. Best still 3b1dc2f2de25b8bc264c (590). Remaining unexplored: none cheap; the high-half $s1 liveness needs a structural change the C-level variants so far haven't produced.",
+  "by": "claude-haiku-max-2",
+  "created_at": 1795985524.612753,
+  "score_before": 590,
+  "score_after": 590,
+  "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  }
 ]

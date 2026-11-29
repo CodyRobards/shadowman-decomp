@@ -1,2 +1,0 @@
-void func_801035A4(void); u8 *memcpy(u8 *,u8 *,s32); extern s32 D_8004A510,D_8004A5A0,D_8004AD78,D_8004AD7C;
-void func_801042FC(void){register s8 *base;register s8 *base2;void **p;s16 i;func_801035A4();base2=(s8*)&D_8004A510;base=base2;memcpy(&D_8004A5A0,*(void**)(base+0x88),*(u16*)(base+4)*0x14);p=(void**)&D_8004AD78;for(i=0;i<*(u16*)base;i++){void *next=*(void**)(base+(i<<2)+8);*p=next;p=next;}p=(void**)&D_8004AD7C;do { for(i=0;i<*(u16*)(base2+2);i++){void *next=*(void**)(base2+(i<<2)+0x48);*p=next;p=next;} } while (0);}
