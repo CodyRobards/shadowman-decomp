@@ -19,7 +19,7 @@ void *func_8021F804(void) {
         var_a1 = NULL;
         if (tmp != NULL) {
             ((Rec *)tmp)->field_6 = 1;
-            *(void **)tmp = NULL;
+            ((struct { void *next; } *)tmp)->next = NULL;
             ((Rec *)tmp)->field_4 = 0x100;
             if (D_800569C0 != NULL) {
                 void *old = D_800569C4;
