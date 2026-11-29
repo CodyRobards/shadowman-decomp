@@ -19,6 +19,7 @@ f32 func_8022EC3C(f32);                             /* extern */
 M2C_UNK func_8025BF10(void *);                      /* extern */
 M2C_UNK func_8029ACC8(M2C_UNK, s32, f32 *, f32 *, f32 *, f32 *, f32, f32); /* extern */
 extern s32 D_80075510;
+struct Words3 { s32 x, y, z; };
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x60, 0x64, 0x68, 0x6c, 0x70, 0x74, 0x78, 0x88, 0x8c, 0x98, 0x9c], gap at: 0x7c. */
@@ -26,7 +27,7 @@ void func_80247F98(void *arg0) {
     f32 sp20[3];
     f32 sp30[3];
     f32 sp40[3];
-    f32 sp50[3];
+    f32 sp50[4];
     f32 temp_fs0;
     f32 temp_fs0_2;
     f32 temp_fs0f;
@@ -38,6 +39,7 @@ void func_80247F98(void *arg0) {
     s32 var_s2;
     void *temp_s3;
 
+  int late_zero;
     temp_s3 = M2C_FIELD(arg0, void **, 8);
     temp_fs0f = (f32) M2C_FIELD(M2C_FIELD(temp_s3, void **, 0x64), u16 *, 0x12);
     var_s2 = (s32) (temp_fs0f * *(f32 *)0x202C84);
@@ -49,7 +51,8 @@ void func_80247F98(void *arg0) {
     }
     func_80109318(0xDF, temp_s3 + 0x24, 0);
     var_s1 = 0;
-    if (var_s2 > 0) {
+    late_zero = 0;
+    if (var_s2 > late_zero) {
         temp_fs1f = *(f32 *)0x202C88;
         temp_fs1 = *(f32 *)0x202C8C;
         do {
@@ -64,13 +67,12 @@ void func_80247F98(void *arg0) {
             sp30[0] = func_8022EBE8(temp_fs1);
             sp30[1] = func_8022EBE8(temp_fs1);
             sp30[2] = func_8022EBE8(temp_fs1);
-            sp50[0] = M2C_FIELD(temp_s3, f32 *, 0x24);
-            sp50[1] = M2C_FIELD(temp_s3, f32 *, 0x28);
-            sp50[2] = M2C_FIELD(temp_s3, f32 *, 0x2C);
+            *(struct Words3 *)sp50 = *(struct Words3 *)((s8 *)temp_s3 + 0x24);
             sp50[0] += func_8022EBE8(temp_fs0f);
             sp50[1] += func_8022EBE8(temp_fs0f);
             sp50[2] += func_8022EBE8(temp_fs0f);
-            temp_s0 = func_80113AD0() % 3;
+            temp_s0 = func_80113AD0();
+            temp_s0 -= (temp_s0 / 3) * 3;
             var_s1 += 1;
             temp_fs0_2 = func_8022EC3C(*(f32 *)0x202C98) + *(f32 *)0x202C9C;
             func_8029ACC8(6, temp_s0, sp50, sp40, sp20, sp30, temp_fs0_2, (f32) ((func_80113AD0() % 50) + 0x64));

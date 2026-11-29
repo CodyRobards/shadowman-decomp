@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math -fno-schedule-insns, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -7,6 +7,10 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
@@ -39,7 +43,7 @@ void func_80234F44(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void *var_a0;
     void *var_a1;
 
-    temp_ft0 = M2C_FIELD(arg1, f32 *, 0xC);
+    do { temp_ft0 = M2C_FIELD(arg1, f32 *, 0xC); } while (0);
     temp_fv1f = (f32) M2C_FIELD(arg0, u16 *, 6);
     temp_ft2 = temp_ft0 * temp_ft0 * *(f32 *)0x2023A4;
     temp_ft1f = M2C_FIELD(arg1, f32 *, 0);
@@ -48,14 +52,13 @@ void func_80234F44(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     temp_fv1 = (f32) M2C_FIELD(arg0, s16 *, 2) - temp_ft1;
     temp_ft0f = M2C_FIELD(arg1, f32 *, 8);
     temp_fv0 = (f32) M2C_FIELD(arg0, s16 *, 4) - temp_ft0f;
-    if (((temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < ((temp_fv1f * temp_fv1f) + temp_ft2)) {
-        var_a3 = arg3 - 1;
+    var_a3 = arg3 - 1; if (((temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < ((temp_fv1f * temp_fv1f) + temp_ft2)) {
         var_t0 = D_8006196C;
         var_t1 = (var_t0 * 0xC) + D_8005EA80;
         var_v1 = M2C_FIELD(D_80061A10, s32 *, 0x14) + (arg2 * 0x12);
         if (var_a3 != -1) {
             var_a0 = var_v1 + 0xE;
-            var_a1 = var_t1 + 4;
+            do { var_a1 = (s8 *) var_t1 + 4; } while (0);
 loop_3:
             if (!(M2C_FIELD(var_a0, u8 *, -0xD) & 1) && (temp_v0 = M2C_FIELD(D_80061A10, s32 *, 0x1C) + (M2C_FIELD(var_a0, u16 *, -6) * 0x10), (fabsf((M2C_FIELD(temp_v0, f32 *, 0) * temp_ft1f) + (M2C_FIELD(temp_v0, f32 *, 4) * temp_ft1) + (M2C_FIELD(temp_v0, f32 *, 8) * temp_ft0f) + M2C_FIELD(temp_v0, f32 *, 0xC)) < temp_ft0)) && (temp_fv1f_2 = (f32) M2C_FIELD(var_a0, u16 *, 2), temp_fv0f_2 = temp_ft1f - (f32) M2C_FIELD(var_a0, s16 *, -4), temp_fv1_2 = temp_ft1 - (f32) M2C_FIELD(var_a0, s16 *, -2), temp_fv0_2 = temp_ft0f - (f32) M2C_FIELD(var_a0, s16 *, 0), (((temp_fv0f_2 * temp_fv0f_2) + (temp_fv1_2 * temp_fv1_2) + (temp_fv0_2 * temp_fv0_2)) < ((temp_fv1f_2 * temp_fv1f_2) + temp_ft2)))) {
                 if (var_t0 < 0x3E8) {
@@ -63,8 +66,9 @@ loop_3:
                     M2C_FIELD(var_a1, s32 *, 4) = var_v1;
                     M2C_FIELD(var_a1, s32 *, 0) = (s32) D_8005E9EC;
                     var_a1 += 0xC;
-                    var_t1 += 0xC;
-                    var_t0 += 1;
+                    do { do { var_t1 += 3; } while (0); } while (0);/*__repair_loop_weight*/__repair_rows: {do {do {
+                    var_t0 += 1;} while (0);} while (0);}
+if (0) goto __repair_rows;
                     goto block_8;
                 }
             } else {

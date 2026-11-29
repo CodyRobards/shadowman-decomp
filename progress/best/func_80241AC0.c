@@ -1,51 +1,28 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void func_80241AC0(void *arg0, void *arg1, void *arg2) {
-    f32 sp0[3];
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1f;
-    f32 temp_fv1f_2;
-    void *temp_v0;
-
-    temp_fv0f = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg1, f32 *, 0x58);
-    sp0[0] = temp_fv0f;
-    temp_fv1f = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg1, f32 *, 0x5C);
-    sp0[1] = temp_fv1f;
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg1, f32 *, 0x60);
-    sp0[2] = temp_fv1;
-    temp_v0 = arg1 + 0x34;
-    M2C_FIELD(arg2, f32 *, 0) = (f32) ((temp_fv0f * M2C_FIELD(arg1, f32 *, 0x34)) + (temp_fv1f * M2C_FIELD(temp_v0, f32 *, 0xC)) + (temp_fv1 * M2C_FIELD(temp_v0, f32 *, 0x18)));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) ((sp0[0] * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_fv1f * M2C_FIELD(temp_v0, f32 *, 0x10)) + (sp0[2] * M2C_FIELD(temp_v0, f32 *, 0x1C)));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) ((sp0[0] * M2C_FIELD(temp_v0, f32 *, 8)) + (temp_fv1f * M2C_FIELD(temp_v0, f32 *, 0x14)) + (sp0[2] * M2C_FIELD(temp_v0, f32 *, 0x20)));
-    temp_fv0f_2 = M2C_FIELD(arg0, f32 *, 0xC) - M2C_FIELD(arg1, f32 *, 0x58);
-    sp0[0] = temp_fv0f_2;
-    temp_fv1f_2 = M2C_FIELD(arg0, f32 *, 0x10) - M2C_FIELD(arg1, f32 *, 0x5C);
-    sp0[1] = temp_fv1f_2;
-    temp_fv1_2 = M2C_FIELD(arg0, f32 *, 0x14) - M2C_FIELD(arg1, f32 *, 0x60);
-    sp0[2] = temp_fv1_2;
-    M2C_FIELD(arg2, f32 *, 0xC) = (f32) ((temp_fv0f_2 * M2C_FIELD(arg1, f32 *, 0x34)) + (temp_fv1f_2 * M2C_FIELD(temp_v0, f32 *, 0xC)) + (temp_fv1_2 * M2C_FIELD(temp_v0, f32 *, 0x18)));
-    M2C_FIELD(arg2, f32 *, 0x10) = (f32) ((sp0[0] * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_fv1f_2 * M2C_FIELD(temp_v0, f32 *, 0x10)) + (sp0[2] * M2C_FIELD(temp_v0, f32 *, 0x1C)));
-    M2C_FIELD(arg2, f32 *, 0x14) = (f32) ((sp0[0] * M2C_FIELD(temp_v0, f32 *, 8)) + (temp_fv1f_2 * M2C_FIELD(temp_v0, f32 *, 0x14)) + (sp0[2] * M2C_FIELD(temp_v0, f32 *, 0x20)));
-    M2C_FIELD(arg2, f32 *, 0x20) = (f32) (M2C_FIELD(arg2, f32 *, 0x10) - M2C_FIELD(arg2, f32 *, 4));
-    M2C_FIELD(arg2, f32 *, 0x18) = (f32) M2C_FIELD(arg0, f32 *, 0x18);
-    M2C_FIELD(arg2, f32 *, 0x1C) = (f32) (M2C_FIELD(arg2, f32 *, 0xC) - M2C_FIELD(arg2, f32 *, 0));
-    M2C_FIELD(arg2, f32 *, 0x24) = (f32) (M2C_FIELD(arg2, f32 *, 0x14) - M2C_FIELD(arg2, f32 *, 8));
-    M2C_FIELD(arg2, f32 *, 0x5C) = (f32) M2C_FIELD(arg0, f32 *, 0x5C);
-    M2C_FIELD(arg2, f32 *, 0x60) = (f32) M2C_FIELD(arg0, f32 *, 0x60);
-    M2C_FIELD(arg2, f32 *, 0x64) = (f32) M2C_FIELD(arg0, f32 *, 0x7C);
+int func_80241AC0(f32 *arg0, f32 *arg1, f32 *arg2)
+{
+  f32 d[3];
+  f32 *m = (f32 *) (((s8 *) arg1) + 0x34);
+  f32 t0;
+  f32 t1;
+  f32 t2;
+  d[0] = arg0[0] - (*((f32 *) (((s8 *) arg1) + 0x58)));
+  d[1] = arg0[1] - (*((f32 *) (((s8 *) arg1) + 0x5C)));
+  d[2] = arg0[2] - (*((f32 *) (((s8 *) arg1) + 0x60)));
+  arg2[0] = ((d[0] * m[0]) + (d[1] * m[3])) + (d[2] * m[6]);
+  arg2[1] = ((d[0] * m[1]) + (d[1] * m[4])) + (m[7] * d[2]);
+  arg2[2] = ((d[0] * m[2]) + (d[1] * m[5])) + (m[8] * d[2]);
+  d[0] = arg0[3] - (*((f32 *) (((s8 *) arg1) + 0x58)));
+  d[1] = arg0[4] - (*((f32 *) (((s8 *) arg1) + 0x5C)));
+  d[2] = arg0[5] - (*((f32 *) (((s8 *) arg1) + 0x60)));
+  arg2[3] = ((d[0] * m[0]) + (d[1] * m[3])) + (d[2] * m[6]);
+  arg2[4] = ((d[0] * m[1]) + (d[1] * m[4])) + (m[7] * d[2]);
+  arg2[5] = ((d[0] * m[2]) + (d[1] * m[5])) + (m[8] * d[2]);
+  arg2[6] = arg0[6];
+  arg2[8] = arg2[4] - arg2[1];
+  arg2[7] = arg2[3] - arg2[0];
+  arg2[9] = arg2[5] - arg2[2];
+  arg2[23] = arg0[23];
+  arg2[24] = arg0[24];
+  arg2[25] = arg0[31];
 }
+

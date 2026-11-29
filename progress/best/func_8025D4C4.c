@@ -6,23 +6,28 @@ extern N **D_80074BA8;
 
 void func_8025D4C4(void) {
     N *n;
-    N *a;
+    N *n_gc;
     N **t;
     if (D_80052770[1] != 0) {
-        n = (N *)D_80074BA4;
-        n = n->next;
-        if (n != 0) {
-            if (n->next != 0) {
-                a = n;
-                do {
-                    n = a->next;
-                    func_8025BF58(a);
-                    a = n;
-                } while (n->next != 0);
-            }
-        }
-        t = D_80074BA4;
-        D_80074BA4 = D_80074BA8;
-        D_80074BA8 = t;
+        do {
+            do {
+                n = (N *)D_80074BA4;
+                n_gc = n->next;
+                if (n_gc != 0) {
+                    n = n_gc;
+                    if (n->next != 0) {
+                        n_gc = n;
+                        do {
+                            n = n_gc->next;
+                            func_8025BF58(n_gc);
+                            n_gc = n;
+                        } while (n->next != 0);
+                    }
+                }
+                t = D_80074BA4;
+                D_80074BA4 = D_80074BA8;
+            } while (0);
+            D_80074BA8 = t;
+        } while (0);
     }
 }

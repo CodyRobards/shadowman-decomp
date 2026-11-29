@@ -27,7 +27,7 @@ void func_8010728C(void) {
     func_80116D80(__base_D_8004C680, &sp54, 1);
     if (*(*(u8 **)((char *)(sp54) + 0x18)) == 0xFF) {
         do { func_80106240(sp20, 1, 0, (*(s32 *)((char *)(sp54) + 4)), ((*(u8 *)((char *)((*(void **)((char *)(sp54) + 0x10))) + 0xA)) << 0xC) + __base_D_80080000, ((*(s32 *)((char *)(sp54) + 8)) + 1) & ~1); } while (0);
-        func_80116D80(sp38, &sp58, 1);
+        do { func_80116D80(sp38, &sp58, 1); } while (0);
         func_80118370(((*(u8 *)((char *)((*(void **)((char *)(sp54) + 0x10))) + 0xA)) << 0xC) + __base_D_80080000, 0x1000);
         func_80118410(((*(u8 *)((char *)((*(void **)((char *)(sp54) + 0x10))) + 0xA)) << 0xC) + __base_D_80080000, 0x1000);
     }

@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,30 +12,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E990(f32, f32, s32 *, u8, s32, M2C_UNK32, s32); /* extern */
+s32 func_8021E990(f32, f32, s32 *, u8, s32, s32, s32); /* extern */
 s32 func_80296738(s32);                             /* extern */
-M2C_UNK func_802AD54C(s32 *, u8, s32 *);            /* extern */
 extern s32 D_8002C1B0;
-extern M2C_UNK D_800619F0;
+extern s32 D_800619F0;
 
 void func_802AD4A4(void *arg0) {
-    M2C_UNK *__base_D_800619F0;
     s32 *__base_D_8002C1B0;
     f32 temp_fv0;
     f32 temp_fv0f;
     s32 temp_v0;
+    s32 var_v1;
 
-    temp_v0 = func_80296738(M2C_FIELD(arg0, s32 *, 0x40));
+    temp_v0 = func_80296738((*(s32 *)((s8 *)arg0 + 0x40)));
     __base_D_8002C1B0 = &D_8002C1B0;
     (*__base_D_8002C1B0) = temp_v0;
     if (temp_v0 != 0) {
-        temp_fv0 = M2C_FIELD(arg0, f32 *, 0x34);
+        f32 temp;
+        temp = *(f32 *)((s8 *)arg0 + 0x34);
+        temp_fv0 = temp;
         temp_fv0f = *(f32 *)0x21666C;
         if (!(temp_fv0f <= temp_fv0)) {
-            __base_D_800619F0 = &D_800619F0;
-            func_802AD54C(__base_D_8002C1B0, M2C_FIELD(__base_D_800619F0, u8 *, 2), __base_D_8002C1B0);
-            return;
+            var_v1 = (s32) temp_fv0;
+        } else {
+            var_v1 = (s32) (temp_fv0 - temp_fv0f); var_v1 = var_v1 | 0x80000000;
         }
-        func_8021E990(M2C_FIELD(arg0, f32 *, 0x54), M2C_FIELD(arg0, f32 *, 0x58), __base_D_8002C1B0, M2C_FIELD(__base_D_800619F0, u8 *, 2), M2C_FIELD(arg0, s32 *, 0x5C), M2C_FIELD(arg0, M2C_UNK32 *, 0x20), (*__base_D_8002C1B0) + (((s32) (temp_fv0 - temp_fv0f) | 0x80000000) * 0x10));
+        func_8021E990((*(f32 *)((s8 *)arg0 + 0x54)), (*(f32 *)((s8 *)arg0 + 0x58)), __base_D_8002C1B0, (*(u8 *)((s8 *)&D_800619F0 + 2)), (*(s32 *)((s8 *)arg0 + 0x5C)), (*(f32 *)((s8 *)arg0 + 0x20)), (*__base_D_8002C1B0) + (var_v1 * 0x10));
     }
 }

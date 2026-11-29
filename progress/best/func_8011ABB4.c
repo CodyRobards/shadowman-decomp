@@ -1,19 +1,58 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK func_8011AC54(M2C_UNK, M2C_UNK);            /* extern */
-
-void func_8011ABB4(s32 arg0, s32 arg1) {
-    func_8011AC54(0, 0);
+extern u16 D_80028708[];
+extern s16 D_80028726;
+extern f32 D_80028728[];
+inline static s16 inline_fn()
+{
+  return D_80028726;
 }
+
+inline static int inline_fn2(char arg0)
+{
+  return arg0 + 0xA0;
+}
+
+s32 func_8011ABB4(s32 arg0, s32 arg1)
+{
+  s16 i;
+  s16 j;
+  s16 jstart;
+  f32 scale;
+  s16 *src;
+  u16 *tbl;
+  f32 *div;
+  src = (s16 *) (int) (arg1 + 0xA0);
+  tbl = D_80028708;
+  div = D_80028728;
+  jstart = 0;
+  do
+  {
+    scale = *((f32 *) 0x102874);
+  }
+  while (0);
+  i = 0;
+  do
+  {
+    j = jstart;
+    while (j < tbl[i])
+    {
+      *((f32 *) (arg0 + (j * 4))) = (((f32) src[j]) / div[((s16 *) arg1)[i]]) * scale;
+      j++;
+    }
+
+    jstart = tbl[i];
+    i++;
+  }
+  while (i < 0x10);
+  i = inline_fn();
+  if (D_80028726 < 0x100)
+  {
+    do
+    {
+      *((s32 *) (arg0 + (i * 4))) = 0;
+      i++;
+    }
+    while (i < 0x100);
+  }
+  return 1;
+}
+

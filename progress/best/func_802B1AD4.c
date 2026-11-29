@@ -24,25 +24,25 @@ void func_802B1AD4(void *arg0)
   u8 sp44[0x3C];
   s32 sp74[3];
   volatile char sp80;
-  int sp90;
-  volatile int temp_v0;
+  int temp_v0;
+  s32 temp;
   temp_v0 = func_80296738(D_8002C7B4);
-  sp90 = temp_v0;
-  if (temp_v0 != 0)
+  temp = *((s32 *) (((s8 *) arg0) + 0x54));
+  if (temp_v0 == 0)
   {
-    sp28[3] = *((s32 *) (((s8 *) arg0) + 0x54));
-    sp28[4] = *((s32 *) (((s8 *) arg0) + 0x58));
-    sp28[5] = *((s32 *) (((s8 *) arg0) + 0x5C));
-    sp74[0] = func_802968C0(0x17);
-    sp28[2] = __repair_fzero;
-    sp28[0] = __repair_fzero;
-    sp74[2] = (temp_v0 != 0) * 0;
-    sp74[1] = 0;
-    sp80 = 0xFF;
-    sp28[1] = *((f32 *) 0x216988);
-    sp28[6] = func_802A65D0(arg0, 0.75f, 0.95f);
-    func_802A5D00(arg0 + 0x6C, sp44);
-    func_8025DD7C(sp10, 2, 6, -1);
+    return;
   }
+  *(s32 *)&sp28[3] = temp;
+  *(s32 *)&sp28[4] = *((s32 *) (((s8 *) arg0) + 0x58));
+  *(s32 *)&sp28[5] = *((s32 *) (((s8 *) arg0) + 0x5C));
+  sp74[0] = func_802968C0(0x17);
+  sp28[2] = __repair_fzero;
+  sp28[0] = __repair_fzero;
+  sp74[2] = 0;
+  sp74[1] = 0;
+  sp80 = 0xFF;
+  sp28[1] = *((f32 *) 0x216988);
+  sp28[6] = func_802A65D0(arg0, 0.75f, 0.95f);
+  func_802A5D00(arg0 + 0x6C, sp44);
+  func_8025DD7C(sp10, 2, 6, -1);
 }
-

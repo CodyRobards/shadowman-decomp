@@ -1,63 +1,50 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
 s32 func_8011BFB0();
 s32 func_8011C070();
 s32 func_802D5FA4();
-s32 str_len();
 extern char D_21B1B8[];
 extern char D_21B1C0[];
 extern char D_21B1C4[];
 extern char D_21B1CC[];
 
 void func_802D60E4(s32 arg0, s32 arg1) {
-    s32 sp10;
-    s8 sp14;
-    s8 sp15;
-    s32 temp_a3;
-    s32 temp_s3;
-    s32 temp_v0;
-    s32 temp_v0_4;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v0_5;
-    void *temp_v0_6;
+    char buf[0x20];
+    s32 n;
+    s32 n_b1;
+s32 __repair_result_n_b1;
+s32 __repair_result_n;
+    u8 pad[0x18];
+    s32 *temp;
 
-    temp_a3 = M2C_UNALIGNED32(M2C_FIELD(D_21B1B8, s32 *, 0));
-    sp10 = temp_a3;
-    sp14 = M2C_FIELD(D_21B1B8, s8 *, 4);
-    sp15 = M2C_FIELD(D_21B1B8, s8 *, 5);
-    temp_v0 = str_len(&sp10, temp_a3);
-    temp_s3 = arg1 + 1;
-    func_8011C070(&sp10 + temp_v0, temp_s3, 2);
-    M2C_FIELD((temp_v0 + &sp10), s8 *, 2) = 0;
-    temp_v0_2 = &sp10 + str_len(&sp10);
-    M2C_FIELD(temp_v0_2, s8 *, 0) = (s8) M2C_FIELD(D_21B1C0, s8 *, 0);
-    M2C_FIELD(temp_v0_2, s8 *, 1) = (s8) M2C_FIELD(D_21B1C0, s8 *, 1);
-    temp_v0_3 = &sp10 + str_len(&sp10);
-    M2C_FIELD(temp_v0_3, s32 *, 0) = M2C_UNALIGNED32(M2C_FIELD(D_21B1C4, s32 *, 0));
-    M2C_FIELD(temp_v0_3, s8 *, 4) = (s8) M2C_FIELD(D_21B1C4, s8 *, 4);
-    M2C_FIELD(temp_v0_3, s8 *, 5) = (s8) M2C_FIELD(D_21B1C4, s8 *, 5);
-    temp_v0_4 = str_len(&sp10);
-    func_8011C070(&sp10 + temp_v0_4, arg1 + 3, 2);
-    M2C_FIELD((temp_v0_4 + &sp10), s8 *, 2) = 0;
-    temp_v0_5 = &sp10 + str_len(&sp10);
-    M2C_FIELD(temp_v0_5, s8 *, 0) = (s8) M2C_FIELD(D_21B1C0, s8 *, 0);
-    M2C_FIELD(temp_v0_5, s8 *, 1) = (s8) M2C_FIELD(D_21B1C0, s8 *, 1);
-    func_8011BFB0(&sp10 + str_len(&sp10), temp_s3);
-    temp_v0_6 = &sp10 + str_len(&sp10);
-    M2C_FIELD(temp_v0_6, s32 *, 0) = M2C_UNALIGNED32(M2C_FIELD(D_21B1CC, s32 *, 0));
-    M2C_FIELD(temp_v0_6, s8 *, 4) = (s8) M2C_FIELD(D_21B1CC, s8 *, 4);
-    func_802D5FA4(&sp10);
+    if (0) pad[0] = 0;
+    temp = (s32 *)buf;
+    do { *temp = *(s32 *)D_21B1B8;
+    buf[4] = D_21B1B8[4];
+    buf[5] = D_21B1B8[5];
+    do
+    {
+      n = str_len(buf);
+    }
+    while (0);
+    func_8011C070(&buf[n], arg1 + 1, 2);
+    (&buf[n])[2] = 0;
+    __repair_result_n_b1 = str_len(buf);
+    do { buf[__repair_result_n_b1] = D_21B1C0[0]; } while (0);
+    buf[__repair_result_n_b1 + 1] = D_21B1C0[1];
+    n = str_len(buf); } while (0);
+    *(s32 *)&buf[n] = *(s32 *)D_21B1C4;
+    buf[n + 4] = D_21B1C4[4];
+    buf[n + 5] = D_21B1C4[5];
+    n = str_len(buf);
+    func_8011C070(&buf[n], arg1 + 3, 2);
+    (&buf[n])[2] = 0;
+    n_b1 = str_len(buf);
+    buf[n_b1] = D_21B1C0[0];
+    buf[n_b1 + 1] = D_21B1C0[1];
+    do { func_8011BFB0(&buf[str_len(buf)], arg1 + 1); } while (0);
+    __repair_result_n = str_len(buf);
+    do {
+        *(s32 *)&buf[__repair_result_n] = *(s32 *)D_21B1CC;
+        buf[__repair_result_n + 4] = D_21B1CC[4];
+        func_802D5FA4();
+    } while (0);
 }

@@ -20,10 +20,11 @@ s32 func_80103660(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v1;
     s32 temp_v1_2;
     u32 temp_a0;
-    u32 temp_a0_2;
+u32 __repair_phase_temp_a0;
+    
     u32 temp_a0_3;
     u32 temp_s2;
-    u32 temp_s2_2;
+    
     u32 temp_v0_2;
     void *temp_s1;
     
@@ -60,29 +61,29 @@ loop_3:
     temp_s1 = func_80103E10();
     if (var_s0_2 != NULL) {
 loop_12:
-        temp_a0_2 = (*(u32 *)((char *)(var_s0_2) + 0xC)) & 0xFFFFFF;
-        if (temp_a0_2 >= arg0) {
+        __repair_phase_temp_a0 = (*(u32 *)((char *)(var_s0_2) + 0xC)) & 0xFFFFFF;
+        if (__repair_phase_temp_a0 >= arg0) {
             temp_v1_2 = (*(s32 *)((char *)(var_s0_2) + 8));
             temp_s3 = (temp_v1_2 - 1 + temp_s6) & -temp_s6;
-            temp_s2_2 = arg0 + (temp_s3 - temp_v1_2);
-            if (temp_a0_2 >= temp_s2_2) {
-                if (((__repair_field_4 *)D_8004AD78)->value == NULL) {
+            do { temp_a0 = arg0 + (temp_s3 - temp_v1_2);
+            do { do { if (__repair_phase_temp_a0 >= temp_a0) {
+                do { if (((__repair_field_4 *)D_8004AD78)->value == NULL) {
                     ((__repair_field_4 *)D_8004AD78)->value = temp_s1;
                 } else {
                     func_8010400C(temp_s1, ((__repair_field_4 *)D_8004AD78)->value, D_8004AD78);
-                }
+                } } while (0);
                 (*(s32 *)((char *)(temp_s1) + 8)) = temp_s3;
                 (*(s32 *)((char *)(temp_s1) + 0xC)) = (s32) (((*(s32 *)((char *)(temp_s1) + 0xC)) & 0xFF000000) | (arg0 & 0xFFFFFF));
                 (*__base_D_8004AD88) = temp_s1;
                 (*(s32 *)((char *)(temp_s1) + 0xC)) = (s8) ((u8) (*(s32 *)((char *)(temp_s1) + 0xC)) | arg3);
                 temp_v0_2 = (*(u32 *)((char *)(var_s0_2) + 0xC));
                 (*__base_D_8004AD84) = var_s0_2;
-                temp_a0_3 = (temp_v0_2 & 0xFF000000) | (((temp_v0_2 & 0xFFFFFF) - temp_s2_2) & 0xFFFFFF);
-                (*(s32 *)((char *)(var_s0_2) + 8)) += temp_s2_2;
+                temp_a0_3 = (temp_v0_2 & 0xFF000000) | (((temp_v0_2 & 0xFFFFFF) - temp_a0) & 0xFFFFFF);
+                (*(s32 *)((char *)(var_s0_2) + 8)) += temp_a0;
                 (*(u32 *)((char *)(var_s0_2) + 0xC)) = temp_a0_3;
                 func_80103BD8(temp_a0_3);
                 return func_80103848();
-            }
+            } } while (0); } while (0); } while (0);
         }
         var_s0_2 = (*(void **)((char *)(var_s0_2) + 0));
         if (var_s0_2 == (u32)NULL) {

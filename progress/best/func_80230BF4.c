@@ -3,11 +3,11 @@ extern Ent *D_80059890;
 extern u32 D_8005989C;
 
 void func_80230BF4(s32 arg0) {
+    volatile u32 *loop_bound_ptr;
     u32 i, j;
-    if (D_8005989C != 0) {
-        for (i = 0; i < D_8005989C; i++) {
+    for (i = 0; i < *(loop_bound_ptr = &D_8005989C); i++) {
             Ent *e = &D_80059890[i];
-            if (e->key == arg0) {
+            do { do { do { if (e->key == arg0) {
                 u32 id = e->id;
                 if (D_8005989C != 0) {
                     Ent *p = D_80059890;
@@ -22,7 +22,6 @@ void func_80230BF4(s32 arg0) {
                     } while (j < D_8005989C);
                 }
                 return;
-            }
+            } } while (0); } while (0); } while (0);
         }
-    }
 }

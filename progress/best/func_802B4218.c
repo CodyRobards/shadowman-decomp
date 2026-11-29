@@ -1,6 +1,6 @@
 s32 func_80109918();
 s32 func_80113AD0();
-f32 func_8022EC3C();
+f32 func_8022EC3C(f32 a);
 s32 func_802A7CD4();
 typedef struct { f32 v; } Field_f32;
 typedef struct { s32 v; } Field_s32;
@@ -15,7 +15,7 @@ void func_802B4218(void *arg0)
   s32 temp_ret_3;
   func_802A7CD4();
   (((Field_u8 *) (((char *) arg0) + 0x49))->v) = 0xB4;
- do { (((Field_u8 *) (((char *) arg0) + 0x4A))->v) = 0xFF; } while (0);
+  do { (((Field_u8 *) (((char *) arg0) + 0x4A))->v) = 0xFF; } while (0);
   (((Field_s8 *) (((char *) arg0) + 0x48))->v) = 0;
   (((Field_u8 *) (((char *) arg0) + 0x50))->v) |= 1;
   (((Field_f32 *) (((char *) arg0) + 0x38))->v) = (f32) (*((f32 *) 0x216A64));
@@ -26,9 +26,9 @@ void func_802B4218(void *arg0)
   temp_ret_3 = func_80113AD0((temp_ret_2 / 360) * 3);
   temp_fs0 = *((f32 *) 0x216A68);
   (((Field_f32 *) (((char *) arg0) + 0x8C))->v) = (f32) (temp_ret_3 % 360);
-  (((Field_f32 *) (((char *) arg0) + 0x90))->v) = (f32) (func_8022EC3C() + temp_fs0);
-  (((Field_f32 *) (((char *) arg0) + 0x94))->v) = (f32) (func_8022EC3C() + temp_fs0);
-  temp_fv0 = func_8022EC3C() + temp_fs0;
+  (((Field_f32 *) (((char *) arg0) + 0x90))->v) = (f32) (func_8022EC3C(temp_fs0) + temp_fs0);
+  (((Field_f32 *) (((char *) arg0) + 0x94))->v) = (f32) (func_8022EC3C(temp_fs0) + temp_fs0);
+  temp_fv0 = func_8022EC3C(temp_fs0) + temp_fs0;
   (((Field_u8 *) (((char *) arg0) + 0x50))->v) |= 2;
   (((Field_s8 *) (((char *) arg0) + 0x51))->v) = 0;
   (((Field_f32 *) (((char *) arg0) + 0x98))->v) = temp_fv0;

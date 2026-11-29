@@ -27,6 +27,7 @@ extern char D_8007558C[];
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x38, 0x3c, 0x40, 0x44, 0x48, 0x58, 0x5c], gap at: 0x4c. */
+typedef struct { f32 x, y, z; } F32x3;
 void func_802A3898(void *arg0) {
     short *__base_D_80075556;
     f32 sp18[3];
@@ -53,9 +54,7 @@ void func_802A3898(void *arg0) {
             sp18[2] = func_8022EBE8();
             temp_v0 = func_802A3AD0(D_8007558C, M2C_FIELD(arg0, u8 *, 0x72));
             if (temp_v0 != NULL) {
-                M2C_FIELD(temp_v0, f32 *, 0x18) = sp18[0];
-                M2C_FIELD(temp_v0, f32 *, 0x1C) = sp18[1];
-                M2C_FIELD(temp_v0, f32 *, 0x20) = sp18[2];
+                *(F32x3 *)((char *)(temp_v0) + 0x18) = *(F32x3 *)&sp18[0];
             }
         }
         var_s0 = 0;

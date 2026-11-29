@@ -13,13 +13,14 @@ inline static s32 inline_fn(s32 *arg0)
 void func_802B0140(void *arg0)
 {
   char sp10[0x18];
+  char frame_pad[0x18];
   f32 sp28;
   f32 sp2C;
   f32 sp30;
   s32 sp34;
   unsigned int sp38;
   u8 sp44[0x3C];
-  s32 sp74[3];
+  
   volatile char sp80;
   s32 sp90;
   s32 sp3C[2];
@@ -28,6 +29,7 @@ void func_802B0140(void *arg0)
   sp90 = temp_v0;
   if (temp_v0 != 0)
   {
+    s32 sp74[3];
     sp34 = inline_fn((s32 *) (((char *) arg0) + 0x54));
     sp38 = inline_fn((s32 *) (((char *) arg0) + 0x58));
     sp3C[0] = inline_fn((s32 *) (((char *) arg0) + 0x5C));

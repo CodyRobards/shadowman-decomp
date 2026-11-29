@@ -19,6 +19,7 @@ extern void *D_80058E04;
 extern s32 D_80058E0C;
 
 void func_8021E744(void *arg0) {
+    s32 *__base_D_80058E0C;
     unsigned short *__base_D_80058E0A;
     char *__base_D_80056A00;
     void *temp_a0;
@@ -44,12 +45,13 @@ void *__branch_temp_a0;
             __base_D_80058E0A = &D_80058E0A;
             M2C_FIELD(arg0, u16 *, 2) = (u16) (*__base_D_80058E0A);
             M2C_FIELD(arg0, s32 *, 0) &= 0xFF80FFFF;
-            D_80058E0C += 7;
+            __base_D_80058E0C = &D_80058E0C;
+            (*__base_D_80058E0C) += 7;
             __branch___base_D_80056A00 = D_80056A00;
             M2C_FIELD(((D_80058E08 * 0x18) + __branch___base_D_80056A00), s32 *, 0x14) = 0;
             return;
         }
-        M2C_FIELD(((D_80058E08 * 0x18) + __base_D_80056A00), void **, 0x14) = (void *) ((M2C_FIELD(arg0, u16 *, 2) * 0x18) + __base_D_80056A00);
+        do { do { do { M2C_FIELD(((D_80058E08 * 0x18) + __base_D_80056A00), void **, 0x14) = (void *) ((M2C_FIELD(arg0, u16 *, 2) * 0x18) + __base_D_80056A00); } while (0); } while (0); } while (0);
         M2C_FIELD(arg0, u16 *, 2) = (u16) (*__base_D_80058E0A);
         return;
     }
@@ -58,6 +60,6 @@ void *__branch_temp_a0;
     M2C_FIELD(arg0, void **, 8) = temp_a0;
     M2C_FIELD(arg0, u16 *, 2) = (u16) (*__base_D_80058E0A);
     M2C_FIELD(arg0, s32 *, 0) &= 0xFF80FFFF;
-    D_80058E0C += 7;
+    (*__base_D_80058E0C) += 7;
     M2C_FIELD(((D_80058E08 * 0x18) + __base_D_80056A00), s32 *, 0x14) = 0;
 }

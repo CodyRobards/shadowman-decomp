@@ -15,7 +15,6 @@ extern char D_80075568[];
 void func_802BF468(s32 arg0) {
     char *__base_D_80045640;
     char *__base_D_80044EA0;
-    char *__base_D_8004566C;
     s16 temp_s0;
     s16 var_s1;
     s16 var_v0;
@@ -44,9 +43,8 @@ void func_802BF468(s32 arg0) {
     } else {
 block_10:
         var_v0 = 0;
-__base_D_8004566C = D_8004566C;
     for (;;) {
-        if (*((var_v0) + __base_D_8004566C) != var_s1) {
+        if (*((var_v0) + D_8004566C) != var_s1) {
             var_v0 = var_v1;
             var_v1 += 1;
             if ((u32) (var_v1 & 0xFFFF) >= 8U) {

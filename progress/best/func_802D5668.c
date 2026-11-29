@@ -26,8 +26,8 @@ void func_802D5668(void)
   s32 temp_v1;
   s32 var_s1;
   s32 var_s1_2;
-  s32 var_v0;
-  u32 temp_v0;
+  
+  s32 temp_v0;
   void *temp_a1_2;
   void *temp_a2_2;
   void *temp_v0_2;
@@ -66,15 +66,15 @@ void func_802D5668(void)
   do
   {
     temp_v1 = D_8007C8F0 + var_s1_2;
-    var_v0 = temp_v1;
+    temp_v0 = temp_v1;
     if (temp_v1 < 0)
     {
       if (1)
       {
-        var_v0 = temp_v1 + 3;
+        temp_v0 = temp_v1 + 3;
       }
     }
-    temp_a2_2 = ((temp_v1 - ((var_v0 >> 2) * 4)) * 0x10) + inline_fn2();
+    temp_a2_2 = ((temp_v1 - ((temp_v0 >> 2) * 4)) * 0x10) + inline_fn2();
     if ((*((s32 *) (((char *) temp_a2_2) + 0))) != 0)
     {
       temp_a1_2 = *((void **) (((char *) (*((void **) (((char *) temp_a2_2) + 4)))) + 0xC));

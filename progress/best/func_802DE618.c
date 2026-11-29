@@ -44,19 +44,19 @@ s32 func_802DE618(void *arg0, u16 *arg1) {
 loop_3:
         var_v0 = func_80114D60(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), *(u16 *)var_s0, arg1);
         if (var_v0 == 0) {
-            var_a0 = 0;
+            do { var_a0 = 0; } while (0);
             sp22 = 0;
             sp20 = 0;
             var_v0_2 = arg1;
             do {
                 temp_v1 = *var_v0_2;
-                var_a0 += 2;
+                do { do { do { var_a0 += 2; } while (0); } while (0); } while (0);
                 sp20 += temp_v1;
                 sp22 += ~temp_v1;
                 var_v0_2 = arg1 + var_a0;
             } while (var_a0 < 0x1CU);
             if ((M2C_FIELD(arg1, u16 *, 0x1C) != sp20) || (M2C_FIELD(arg1, u16 *, 0x1E) != sp22)) {
-                var_s2 += 1;
+                do { var_s2 += 1; } while (0);
                 var_s0 += 2;
                 if (var_s2 >= 4) {
                     goto block_10;

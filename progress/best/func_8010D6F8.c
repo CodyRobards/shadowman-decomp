@@ -18,7 +18,8 @@ s32 func_80113AD0();                                /* extern */
 extern void *D_8006A4FC;
 extern void *D_8007AFF8;
 
-s32 func_8010D6F8(void *arg0, s32 arg1, s32 arg2) {
+s32 func_8010D6F8(void *arg0, s32 arg1, s32 arg2_in) {
+  s32 arg2;
     f32 temp_fs0;
     f32 temp_fv0;
     f32 temp_fv0_2;
@@ -32,41 +33,43 @@ s32 func_8010D6F8(void *arg0, s32 arg1, s32 arg2) {
     void **var_s0_2;
     void *temp_v1;
     void *temp_v1_2;
+  arg2 = arg2_in;
 
     temp_fs0 = ((f32) M2C_FIELD(D_8007AFF8, s16 *, 0x5A) * *(f32 *)0x102040) / (f32) M2C_FIELD(D_8007AFF8, s16 *, 0x9E);
-    var_s1 = func_80113AD0() % arg2;
-    temp_s5 = var_s1;
+    do { do { do { var_s1 = func_80113AD0() % arg2; } while (0); } while (0); } while (0);
+    do { do { do { temp_s5 = var_s1; } while (0); } while (0); } while (0);
     if ((u32) var_s1 < (u32) arg2) {
         var_s0 = (var_s1 * 4) + arg1;
-loop_2:
-        if (M2C_FIELD(arg0, u8 *, 1) == 0) {
-            if (M2C_FIELD(*var_s0, u8 *, 0xC) == 0) {
-                var_s1 += 1;
+        for (;;) {
+            if (M2C_FIELD(arg0, u8 *, 1) == 0) {
+                if (M2C_FIELD(*var_s0, u8 *, 0xC) == 0) {
+                    do { var_s1 += 1; } while (0);
+                    goto block_15;
+                }
+                goto block_6;
+            }
+block_6:
+            temp_v1 = *var_s0;
+            temp_fv0 = M2C_FIELD(temp_v1, f32 *, 4);
+            temp_fv0f = M2C_FIELD(D_8007AFF8, f32 *, 0x80);
+            if (!((temp_fv0 * temp_fv0) <= temp_fv0f)) {
+                do { do { do { var_s1 += 1; } while (0); } while (0); } while (0);
                 goto block_15;
             }
-            goto block_6;
-        }
-block_6:
-        temp_v1 = *var_s0;
-        temp_fv0 = M2C_FIELD(temp_v1, f32 *, 4);
-        temp_fv0f = M2C_FIELD(D_8007AFF8, f32 *, 0x80);
-        if (!((temp_fv0 * temp_fv0) <= temp_fv0f)) {
-            var_s1 += 1;
-            goto block_15;
-        }
-        temp_fv0_2 = M2C_FIELD(temp_v1, f32 *, 8);
-        if (!(temp_fv0f <= (temp_fv0_2 * temp_fv0_2))) {
-            var_s1 += 1;
-            goto block_15;
-        }
-        var_s1 += 1;
-        if (!((f32) M2C_FIELD(temp_v1, u8 *, 0xD) <= temp_fs0) || !(temp_fs0 <= (f32) M2C_FIELD(temp_v1, u8 *, 0xE)) || !(func_8010B530(M2C_FIELD(D_8006A4FC, f32 *, 0x1C), (f32) M2C_FIELD(temp_v1, u16 *, 0x10), (f32) M2C_FIELD(temp_v1, u16 *, 0x12)) & 0xFF)) {
+            temp_fv0_2 = M2C_FIELD(temp_v1, f32 *, 8);
+            if (!(temp_fv0f <= (temp_fv0_2 * temp_fv0_2))) {
+                do { do { do { var_s1 += 1; } while (0); } while (0); } while (0);
+                goto block_15;
+            }
+            do { do { do { var_s1 += 1; } while (0); } while (0); } while (0);
+            if (!(!((f32) M2C_FIELD(temp_v1, u8 *, 0xD) <= temp_fs0) || !(temp_fs0 <= (f32) M2C_FIELD(temp_v1, u8 *, 0xE)) || !(func_8010B530(M2C_FIELD(D_8006A4FC, f32 *, 0x1C), (f32) M2C_FIELD(temp_v1, u16 *, 0x10), (f32) M2C_FIELD(temp_v1, u16 *, 0x12)) & 0xFF))) {
+                break;
+            }
 block_15:
-            var_s0 += 4;
+            var_s0 += 1;
             if ((u32) var_s1 >= (u32) arg2) {
                 goto block_16;
             }
-            goto loop_2;
         }
         /* Duplicate return node #25. Try simplifying control flow for better match */
         return func_8010D958();
@@ -75,7 +78,7 @@ block_16:
     if (temp_s5 != 0) {
         var_s0_2 = (temp_s5 * 4) + arg1;
 loop_18:
-        var_s0_2 -= 4;
+        var_s0_2 -= 1;
         if ((M2C_FIELD(arg0, u8 *, 1) != 0) || (M2C_FIELD(*var_s0_2, u8 *, 0xC) != 0)) {
             temp_v1_2 = *var_s0_2;
             temp_fv0_3 = M2C_FIELD(temp_v1_2, f32 *, 4);

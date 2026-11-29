@@ -13,8 +13,9 @@ s32 func_802439A0(Arg *arg0) {
     Obj *o = arg0->obj;
     Inner *s0;
     if (o != NULL) {
-        s0 = (Inner *)o->p6C;
-        switch (arg0->state) {
+        __repair_rows: { s0 = (Inner *)o->p6C; }
+if (0) goto __repair_rows;
+        switch ((u32)(arg0->state)) {
         case 0:
             break;
         case 1:
@@ -29,13 +30,14 @@ s32 func_802439A0(Arg *arg0) {
             break;
         case 2:
             if (func_80245684(arg0) != 0) {
-                func_80274A3C(s0);
+                do { do { do { func_80274A3C(s0); } while (0); } while (0); } while (0);
                 arg0->state = 3;
             }
             break;
         case 3:
-            func_80245614(arg0);
+            do { func_80245614(arg0); } while (0);
             break;
+            do { } while (0);
         }
     }
     return 1;

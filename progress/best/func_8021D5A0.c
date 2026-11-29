@@ -80,6 +80,12 @@ extern M2C_UNK D_80075568;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x110, 0x114, 0x118, 0x11c, 0x120, 0x124, 0x128, 0x12c, 0x130, 0x134, 0x140, 0x144], gap at: 0x138. */
+typedef struct {
+    char pad0[0x4];
+    void *m4;
+    s32 m8;
+} Rec_func_8021D5A0_temp_a1;
+
 void func_8021D5A0(void) {
     union {
         unsigned char bytes[232];
@@ -145,12 +151,12 @@ void func_8021D5A0(void) {
     M2C_FIELD(temp_a2, s32 *, 0) = 0xDE000000;
     temp_a0 = temp_a1 + 8;
     M2C_FIELD(temp_a2, M2C_UNK **, 4) = &D_8002C120;
-    M2C_FIELD(temp_a1, M2C_UNK **, 4) = &D_8002C100;
+    (((Rec_func_8021D5A0_temp_a1 *) temp_a1)->m4) = &D_8002C100;
     D_8005387C = temp_a1;
     D_8005387C = temp_a0;
     D_8005387C = temp_a1 + 0x10;
     M2C_FIELD(D_8005387C, s32 *, 8) = 0xDC080008;
-    M2C_FIELD(temp_a1, s32 *, 8) = 0xED000000;
+    (((Rec_func_8021D5A0_temp_a1 *) temp_a1)->m8) = 0xED000000;
     M2C_FIELD(temp_a0, s32 *, 4) = (s32) ((((s32) ((f32) D_8002C110 * temp_fs0f) & 0xFFF) << 0xC) | ((s32) ((f32) D_8002C112 * temp_fs0f) & 0xFFF));
     func_80222A14(temp_a0, temp_a1, temp_a2, 0xDC080008);
     temp_v0_2 = D_8002C240 * 0x1888;

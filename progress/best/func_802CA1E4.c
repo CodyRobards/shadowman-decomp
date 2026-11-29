@@ -61,7 +61,7 @@ f32 func_802CA1E4(void *arg0) {
     M2C_FIELD(&sp10, f32 *, 8) = (f32) ((M2C_FIELD(&D_8002D390, f32 *, 0x18) * temp_ft1f) + (M2C_FIELD(&D_8002D390, f32 *, 0x1C) * temp_fs0) + (M2C_FIELD(&D_8002D390, f32 *, 0x20) * temp_ft1));
     temp_ft0f_2 = temp_ft0f + M2C_FIELD(arg0, f32 *, 0);
     sp10 = temp_ft0f_2;
-    temp_fs0f = *(f32 *)0x218604;
+    do { temp_fs0f = *(f32 *)0x218604; } while (0);
     temp_fv0f = sp14 + M2C_FIELD(arg0, f32 *, 4);
     sp14 = temp_fv0f;
     D_8006A5B4 = 3;

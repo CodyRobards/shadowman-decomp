@@ -32,14 +32,18 @@ f32 func_80271C9C(f32 arg1, M2C_UNK arg2, s32 arg3) {
     temp_fv0 = *(f32 *)0x213FCC;
     temp_fs0 = M2C_FIELD(D_8007AFF8, f32 *, 0x6C);
     if (temp_fs0 == temp_fv0) {
-        M2C_FIELD(__base_D_8007AFC0, f32 *, 0) = (f32) M2C_FIELD(D_8006A4FC, f32 *, 0x24);
+        do { M2C_FIELD(__base_D_8007AFC0, f32 *, 0) = (f32) M2C_FIELD(D_8006A4FC, f32 *, 0x24);
         M2C_FIELD(__base_D_8007AFC0, f32 *, 4) = (f32) (M2C_FIELD(D_8006A4FC, f32 *, 0x28) + arg1);
         M2C_FIELD(__base_D_8007AFC0, f32 *, 8) = (f32) M2C_FIELD(D_8006A4FC, f32 *, 0x2C);
         func_8023A0DC(0, D_8007AFF8, &D_8007AFD0, D_8006A4FC + 0x34);
         M2C_FIELD(&D_8007AFD0, f32 *, 0) = (f32) (M2C_FIELD(__base_D_8007AFC0, f32 *, 0) + M2C_FIELD(&D_8007AFD0, f32 *, 0));
         M2C_FIELD(&D_8007AFD0, f32 *, 4) = (f32) (M2C_FIELD(__base_D_8007AFC0, f32 *, 4) + M2C_FIELD(&D_8007AFD0, f32 *, 4));
-        M2C_FIELD(&D_8007AFD0, f32 *, 8) = (f32) (M2C_FIELD(__base_D_8007AFC0, f32 *, 8) + M2C_FIELD(&D_8007AFD0, f32 *, 8));
-        func_8026FCC4(M2C_FIELD(__base_D_8007AFC0, f32 *, 0), M2C_FIELD(__base_D_8007AFC0, f32 *, 4), M2C_FIELD(__base_D_8007AFC0, f32 *, 8), M2C_FIELD(&D_8007AFD0, f32 *, 0), M2C_FIELD(&D_8007AFD0, f32 *, 4), M2C_FIELD(&D_8007AFD0, f32 *, 8), *(f32 *)0x213FD0);
+        M2C_FIELD(&D_8007AFD0, f32 *, 8) = (f32) (M2C_FIELD(__base_D_8007AFC0, f32 *, 8) + M2C_FIELD(&D_8007AFD0, f32 *, 8)); } while (0);
+        /*__repair_pointer_balance*/if ((unsigned long)__base_D_8007AFC0 & 0x100) {
+func_8026FCC4(M2C_FIELD(__base_D_8007AFC0, f32 *, 0), M2C_FIELD(__base_D_8007AFC0, f32 *, 4), M2C_FIELD(__base_D_8007AFC0, f32 *, 8), M2C_FIELD(&D_8007AFD0, f32 *, 0), M2C_FIELD(&D_8007AFD0, f32 *, 4), M2C_FIELD(&D_8007AFD0, f32 *, 8), *(f32 *)0x213FD0);
+} else {
+func_8026FCC4(M2C_FIELD(__base_D_8007AFC0, f32 *, 0), M2C_FIELD(__base_D_8007AFC0, f32 *, 4), M2C_FIELD(__base_D_8007AFC0, f32 *, 8), M2C_FIELD(&D_8007AFD0, f32 *, 0), M2C_FIELD(&D_8007AFD0, f32 *, 4), M2C_FIELD(&D_8007AFD0, f32 *, 8), *(f32 *)0x213FD0);
+}
         ret = func_80271DBC();
     } else {
         M2C_FIELD(D_8007AFF8, f32 *, 0x6C) = temp_fv0;

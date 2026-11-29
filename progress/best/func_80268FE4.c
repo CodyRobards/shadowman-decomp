@@ -11,15 +11,20 @@ void func_8026A5E8(f32, f32, s32, s32, char *, char *, s32);
 s32 func_80268FE4(void) {
     S *p;
     f32 t, c;
+    s32 v;
     func_802691D0();
     func_802692DC();
     func_80269894();
+    do {
     p = &D_80075AA8;
     t = (f32)p->n * *(f32 *)0x20E1F0;
     c = *(f32 *)0x20E1F4;
+    } while (0);
     if (c <= t) {
-        func_8026A5E8(p->x, p->y, 0x40, 0x40, p->q->q + 0x200, D_800756A0 + (D_8002C240 << 9), ((s32)(t - c) | 0x80000000) & 0xFF);
-        return 1;
+        v = ((s32)(t - c) | 0x80000000) & 0xFF;
+    } else {
+        v = (u8)(s32)t;
     }
-    return (u8)(s32)t;
+    func_8026A5E8(p->x, p->y, 0x40, 0x40, p->q->q + 0x200, D_800756A0 + (D_8002C240 << 9), v);
+    return 1;
 }

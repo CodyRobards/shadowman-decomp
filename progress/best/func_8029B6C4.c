@@ -18,6 +18,7 @@ M2C_UNK func_80239AEC(f32 *, f32 *);                /* extern */
 void *func_80296BC0(void *, M2C_UNK, M2C_UNK *);            /* extern */
 extern M2C_UNK D_80036DA8;
 
+typedef struct { f32 f0; f32 f4; f32 f8; f32 fC; u8 pad_10[0x8]; f32 f18; f32 f1C; f32 f20; u8 pad_24[0x28]; f32 f4C; f32 f50; f32 f54; f32 f58; f32 f5C; u8 pad_60[0xC]; s32 f6C; } PtrRec_temp_v0;
 void *func_8029B6C4(void *arg1) {
     union {
         unsigned char bytes[64];
@@ -54,10 +55,10 @@ void *func_8029B6C4(void *arg1) {
     temp_v0 = func_80296BC0(arg1, 0, &D_80036DA8);
     if (temp_v0 != NULL) {
         temp_fs0 = *(f32 *)0x215B8C;
-        M2C_FIELD(temp_v0, f32 *, 0) = (f32) (M2C_FIELD(temp_v0, f32 *, 0) + func_8022EBE8(temp_fs0));
-        M2C_FIELD(temp_v0, f32 *, 4) = (f32) (M2C_FIELD(temp_v0, f32 *, 4) + func_8022EBE8(temp_fs0));
+        ((PtrRec_temp_v0 *) temp_v0)->f0 = (f32) (((PtrRec_temp_v0 *) temp_v0)->f0 + func_8022EBE8(temp_fs0));
+        ((PtrRec_temp_v0 *) temp_v0)->f4 = (f32) (((PtrRec_temp_v0 *) temp_v0)->f4 + func_8022EBE8(temp_fs0));
+        ((PtrRec_temp_v0 *) temp_v0)->f8 = (f32) (((PtrRec_temp_v0 *) temp_v0)->f8 + func_8022EBE8(temp_fs0));
         temp_fs0_2 = *(f32 *)0x215B90;
-        M2C_FIELD(temp_v0, f32 *, 8) = (f32) (M2C_FIELD(temp_v0, f32 *, 8) + func_8022EBE8(temp_fs0));
         m2c_initial_frame.view_sp10.value = func_8022EBE8(temp_fs0_2);
         m2c_initial_frame.view_sp14.value = func_8022EBE8(temp_fs0_2);
         m2c_initial_frame.view_sp18.value = 0;
@@ -65,24 +66,24 @@ void *func_8029B6C4(void *arg1) {
         temp_fv1f = M2C_FIELD(arg1, f32 *, 0);
         temp_ft0f = M2C_FIELD(arg1, f32 *, 4);
         temp_ft0 = M2C_FIELD(arg1, f32 *, 8);
-        M2C_FIELD(temp_v0, f32 *, 0x18) = (f32) ((temp_fv1f * m2c_initial_frame.view_sp20.value) + (temp_ft0f * m2c_initial_frame.view_sp24.value) + (temp_ft0 * m2c_initial_frame.view_sp28.value));
+        ((PtrRec_temp_v0 *) temp_v0)->f18 = (f32) ((temp_fv1f * m2c_initial_frame.view_sp20.value) + (temp_ft0f * m2c_initial_frame.view_sp24.value) + (temp_ft0 * m2c_initial_frame.view_sp28.value));
         temp_v0_2 = temp_v0 + 0x18;
         M2C_FIELD(temp_v0_2, f32 *, 4) = (f32) ((temp_fv1f * m2c_initial_frame.view_sp2C.value) + (temp_ft0f * m2c_initial_frame.view_sp30.value) + (temp_ft0 * m2c_initial_frame.view_sp34.value));
         M2C_FIELD(temp_v0_2, f32 *, 8) = (f32) ((temp_fv1f * m2c_initial_frame.view_sp38.value) + (temp_ft0f * m2c_initial_frame.view_sp3C.value) + (temp_ft0 * m2c_initial_frame.view_sp40.value));
-        temp_fv1 = *(f32 *)0x215B9C;
+        do { temp_fv1 = *(f32 *)0x215B9C; } while (0);
         temp_fv0 = func_8022EC3C(*(f32 *)0x215B94) + *(f32 *)0x215B98;
-        temp_ft0_2 = M2C_FIELD(temp_v0, f32 *, 0x18) * temp_fv0;
-        M2C_FIELD(temp_v0, s32 *, 0x6C) = 7;
-        M2C_FIELD(temp_v0, f32 *, 0x54) = temp_fv1;
-        M2C_FIELD(temp_v0, f32 *, 0x5C) = (f32) *(f32 *)0x215BA0;
-        M2C_FIELD(temp_v0, f32 *, 0x50) = temp_fv1;
-        M2C_FIELD(temp_v0, f32 *, 0x58) = (f32) *(f32 *)0x215BA4;
+        temp_ft0_2 = ((PtrRec_temp_v0 *) temp_v0)->f18 * temp_fv0;
+        ((PtrRec_temp_v0 *) temp_v0)->f6C = 7;
+        ((PtrRec_temp_v0 *) temp_v0)->f54 = temp_fv1;
+        ((PtrRec_temp_v0 *) temp_v0)->f5C = (f32) *(f32 *)0x215BA0;
+        ((PtrRec_temp_v0 *) temp_v0)->f50 = temp_fv1;
+        ((PtrRec_temp_v0 *) temp_v0)->f58 = (f32) *(f32 *)0x215BA4;
         temp_fv1_2 = *(f32 *)0x215BA8;
-        M2C_FIELD(temp_v0, f32 *, 0x4C) = temp_fv1_2;
-        M2C_FIELD(temp_v0, f32 *, 0xC) = temp_fv1_2;
-        M2C_FIELD(temp_v0, f32 *, 0x18) = temp_ft0_2;
-        M2C_FIELD(temp_v0, f32 *, 0x1C) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x1C) * temp_fv0);
-        M2C_FIELD(temp_v0, f32 *, 0x20) = (f32) (M2C_FIELD(temp_v0, f32 *, 0x20) * temp_fv0);
+        ((PtrRec_temp_v0 *) temp_v0)->f4C = temp_fv1_2;
+        ((PtrRec_temp_v0 *) temp_v0)->fC = temp_fv1_2;
+        ((PtrRec_temp_v0 *) temp_v0)->f18 = temp_ft0_2;
+        ((PtrRec_temp_v0 *) temp_v0)->f1C = (f32) (((PtrRec_temp_v0 *) temp_v0)->f1C * temp_fv0);
+        ((PtrRec_temp_v0 *) temp_v0)->f20 = (f32) (((PtrRec_temp_v0 *) temp_v0)->f20 * temp_fv0);
     }
     return temp_v0;
 }

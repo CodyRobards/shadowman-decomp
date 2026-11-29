@@ -20,15 +20,15 @@ void func_80228CA0(u8 *arg0, u8 *arg1) {
 
     var_a0 = arg0;
     var_v0 = arg1;
-    var_a2 = *var_v0;
+    do { var_a2 = *var_v0; } while (0);
     if (var_a2 != 0) {
         for (;;) {
-            temp_v1 = var_a2 & 0xFF;
+            do { temp_v1 = var_a2 & 0xFF; } while (0);
             var_v0 += 1;
             if ((temp_v1 != 0xA)) {
                 if ((temp_v1 != 0xD)) {
                     *var_a0 = var_a2;
-                    var_a2 = *var_v0;
+                    do { do { do { var_a2 = *var_v0; } while (0); } while (0); } while (0);
                     var_a0 += 1;
                     if (var_a2 != 0) {
                         continue;

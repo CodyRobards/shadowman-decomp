@@ -1,5 +1,34 @@
 # Shadowman (decompilation)
 
+<!-- decompdecomp:details:start -->
+- **Game:** Shadowman
+- **Platform:** n64
+- **Compiler:** sn-n64-281
+<!-- decompdecomp:details:end -->
+<!-- decompdecomp:progress:start -->
+- **Progress:** 1577 matching function(s), 1063 best attempt(s)
+- **Completion:** 1,577 / 2,613 functions (60.4%). 54 set aside, excluded from completion.
+<!-- decompdecomp:progress:end -->
+<!-- decompdecomp:visuals:start -->
+![Decompilation completion and function map](progress/decompdecomp-progress.svg)
+
+Green: matched. Gold: attempted. Grey: open. Red: set aside.
+<!-- decompdecomp:visuals:end -->
+<!-- decompdecomp:port:start -->
+## Porting progress
+
+A native build of the game (Windows, Linux, macOS) needs these steps. The game's own data is never in this repository: each person's port is built from their own copy.
+
+| Step | Status | Detail |
+| :-- | :-- | :-- |
+| The game's code in C | ⬜ in progress | 1,577 of 2,667 functions in C |
+| Compiles for a PC | ⬜ in progress | not checked yet |
+| Links for a PC | ⬜ in progress | not checked yet |
+| Assets extracted | ⬜ in progress | 45 resources mapped |
+
+**Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
+<!-- decompdecomp:port:end -->
+
 A matching decompilation of Shadowman for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
 593 of 2817 functions are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.

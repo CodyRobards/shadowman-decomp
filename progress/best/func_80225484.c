@@ -1,25 +1,26 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-
 extern s32 D_800619D4;
 
-s32 func_80225484(void *arg0, void *arg1) {
-    f32 temp_fv0f;
-    f32 temp_fv1;
-    
-    void *temp_a2;
-    union { void * pointer; s32 value; } __repair_phase_storage;
-    void *temp_v1;
-    void *temp_v1_2;
+s32 func_80225484(void *arg0, void *arg1)
+{
+  u8 *v1;
+  u8 *a2;
+  u8 *v1b;
+  f32 x0, y0, x1, y1;
+  s32 r;
+  int temp;
 
-    temp_v1 = (*(s32 *)((char *)(arg0) + 0x20)) + ((*(u16 *)((char *)(arg1) + 6)) * 6);
-    temp_a2 = ((*(u16 *)((char *)(temp_v1) + 0)) * 6) + D_800619D4;
-    __repair_phase_storage.pointer = ((*(u16 *)((char *)(temp_v1) + 6)) * 6) + D_800619D4;
-    temp_fv0f = (f32) (*(s16 *)((char *)(__repair_phase_storage.pointer) + 0));
-    temp_v1_2 = ((*(u16 *)((char *)((temp_v1 + 6)) + 6)) * 6) + D_800619D4;
-    temp_fv1 = (f32) (*(s16 *)((char *)(__repair_phase_storage.pointer) + 2));
-    __repair_phase_storage.value = 1;
-    if (!((((temp_fv0f - (f32) (*(s16 *)((char *)(temp_a2) + 0))) * ((f32) (*(s16 *)((char *)(temp_v1_2) + 2)) - temp_fv1)) - (((f32) (*(s16 *)((char *)(temp_v1_2) + 0)) - temp_fv0f) * (temp_fv1 - (f32) (*(s16 *)((char *)(temp_a2) + 2))))) >= 0.0f)) {
-        __repair_phase_storage.value = 0;
-    }
-    return __repair_phase_storage.value;
+  v1 = *(u8 **)((char *)arg0 + 0x20) + *(u16 *)((char *)arg1 + 6) * 6;
+  temp = *(u16 *)(v1 + 0) * 6;
+  v1b = (u8 *)(D_800619D4 + *(u16 *)(v1 + 6) * 6);
+  x0 = (f32)*(s16 *)(v1b + 0);
+  a2 = (u8 *)(D_800619D4 + temp);
+  do { do { do { y0 = (f32)*(s16 *)(v1b + 2);
+  v1 = (u8 *)(D_800619D4 + *(u16 *)(v1 + 6 + 6) * 6); } while (0); } while (0); } while (0);
+  y1 = (f32)*(s16 *)(v1 + 2);
+  r = 1;
+  x1 = (f32)*(s16 *)(v1 + 0);
+  if (!(((x0 - (f32)*(s16 *)(a2 + 0)) * (y1 - y0) - (x1 - x0) * (y0 - (f32)*(s16 *)(a2 + 2))) >= 0.0f)) {
+    r = 0;
+  }
+  return r;
 }

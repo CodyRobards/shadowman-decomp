@@ -21,13 +21,14 @@ void func_802759FC(void *arg0, s32 arg1, s16 arg2)
 {
   void **__base_D_8007AFF8;
   s32 temp_t0;
+  char __repair_stack_padding[0x50];
   u8 temp_v1_2;
   void *temp_s1;
   void *temp_v0;
   void *temp_v1;
   temp_s1 = D_8006A4FC;
   temp_v1 = *((void **) (((char *) arg0) + 0x6C));
-  D_8006A4FC = arg0;
+  do { do { D_8006A4FC = arg0; } while (0); } while (0);
   do
   {
     __base_D_8007AFF8 = &D_8007AFF8;
@@ -35,7 +36,8 @@ void func_802759FC(void *arg0, s32 arg1, s16 arg2)
   }
   while (0);
   temp_v1_2 = *((u8 *) (((char *) temp_v1) + 0x3B));
-  if ((temp_v1_2 != 0) && (((((s32) temp_v1_2) < 0) || ((((s32) temp_v1_2) + 1) > 0xF)) || (inline_fn2(temp_v1_2) < 0xD)))
+temp_v1 = 0;
+  if ((temp_v1_2 != 0) && (((((s8) temp_v1_2) < 0) || ((((s32) temp_v1_2) + 1) > 0xF)) || (inline_fn2(temp_v1_2) < 0xD)))
   {
     temp_t0 = ((__repair_field_48 *) (*__base_D_8007AFF8))->value;
     if ((!(temp_t0 & 0x800)) && ((*((s16 *) (((char *) (*__base_D_8007AFF8)) + 0x20))) == (-1)))
@@ -49,11 +51,11 @@ void func_802759FC(void *arg0, s32 arg1, s16 arg2)
         *((s16 *) (((char *) (*__base_D_8007AFF8)) + 0x1A)) = arg2;
         *((s16 *) (((char *) (*__base_D_8007AFF8)) + 0x20)) = arg2;
         *inline_fn((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x70)) = (f32) (*((f32 *) (((char *) temp_v0) + 4)));
-        *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x74)) = (f32) (*((f32 *) (((char *) temp_v0) + 8)));
         *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x78)) = (f32) (*((f32 *) (((char *) temp_v0) + 0xC)));
-        *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x70)) = (f32) (*((f32 *) (((char *) temp_v0) + 4)));
         *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x74)) = (f32) (*((f32 *) (((char *) temp_v0) + 8)));
+        *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x70)) = (f32) (*((f32 *) (((char *) temp_v0) + 4)));
         ((__repair_field_48 *) (*__base_D_8007AFF8))->value |= 0x200;
+        *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x74)) = (f32) (*((f32 *) (((char *) temp_v0) + 8)));
         *((s32 *) (((char *) (*__base_D_8007AFF8)) + 0x44)) |= 0x40;
         *((s8 *) (((char *) (*__base_D_8007AFF8)) + 0x3C)) = 3;
         *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x78)) = (f32) (*((f32 *) (((char *) temp_v0) + 0xC)));

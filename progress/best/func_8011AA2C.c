@@ -32,7 +32,6 @@ s32 *func_8011AA2C(s32 arg0) {
     s32 temp_s2;
     s32 temp_t1;
     s32 var_a2;
-    s32 var_a3;
     s32 var_a3_2;
     s32 var_s1;
     
@@ -51,15 +50,11 @@ s32 *func_8011AA2C(s32 arg0) {
             *(s32 *)(temp_s0 + D_800286B4) = -func_80113BE0(temp_fs0);
         } while (var_s1 < temp_s2);
     }
-    var_a3 = 0;
     temp_t1 = arg0 * 2;
-    if (arg0 > 0) {
-        var_v1 = *(s32 *)(s32 * *)((*__base_D_800286B0) + 8);
-        do {
-            *(s32 *)var_v1 = var_a3;
-            var_a3 += 1;
-            var_v1 += 4;
-        } while (var_a3 < arg0);
+    var_v1 = *(s32 *)(s32 * *)((*__base_D_800286B0) + 8);
+    for (var_s1 = 0; var_s1 < arg0; var_s1++, var_v1 += 4)
+    {
+      *(s32 *)var_v1 = var_s1;
     }
     var_a2 = 1;
     var_a3_2 = 1;

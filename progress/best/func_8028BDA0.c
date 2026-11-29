@@ -18,6 +18,7 @@ inline static f32 inline_fn(int arg0)
   return *((f32 *) (((char *) (&D_8007B220)) + arg0));
 }
 
+typedef struct { f32 v; } Field_f32;
 void func_8028BDA0(void)
 {
   void **__base_D_8007AFF8;
@@ -36,14 +37,14 @@ void func_8028BDA0(void)
       if (__base_D_8007AFF8)
       {
         ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_24 = (f32) inline_fn(0);
-        ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_28 = (f32) (*((f32 *) (((char *) (&D_8007B220)) + 4)));
-        ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_2C = (f32) (*((f32 *) (((char *) (&D_8007B220)) + 8)));
+        ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_28 = (f32) ((((Field_f32 *) (((char *) (&D_8007B220)) + 4))->v));
+        ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_2C = (f32) ((((Field_f32 *) (((char *) (&D_8007B220)) + 8))->v));
       }
       else
       {
         ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_24 = (f32) inline_fn(0);
-        ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_28 = (f32) (*((f32 *) (((char *) (&D_8007B220)) + 4)));
-        ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_2C = (f32) (*((f32 *) (((char *) (&D_8007B220)) + 8)));
+        ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_28 = (f32) ((((Field_f32 *) (((char *) (&D_8007B220)) + 4))->v));
+        ((__repair_record_D_8006A4FC *) D_8006A4FC)->field_2C = (f32) ((((Field_f32 *) (((char *) (&D_8007B220)) + 8))->v));
       }
     }
     while (0);

@@ -38,7 +38,7 @@ void func_802DB324(void *arg0) {
     u16 *var_s1;
     u32 var_s3;
 
-    sp20 = M2C_UNALIGNED32(M2C_FIELD(*M2C_FIELD(arg0, void ***, 0x28), M2C_UNK *, 0x20));
+    sp20 = *(u32 *)((s8 *)*(void **)((s8 *)arg0 + 0x28) + 0x20);
     func_8022A358(M2C_FIELD(arg0, s16 *, 0x38), &sp28, &sp2C);
     temp_fv0 = func_8022A308(arg0, M2C_FIELD(arg0, s16 *, 0x38)) * *(f32 *)0x2D7D4C;
     temp_fv0f = *(f32 *)0x2D7D50;

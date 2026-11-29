@@ -39,7 +39,6 @@ void func_802A45B4(void *arg0)
   volatile long long pad;
   s32 sp18;
   f32 temp_fs0;
-  f32 temp_fs0_2;
   f32 temp_fv0;
   f32 temp_fv0_2;
   f32 temp_fv0f;
@@ -56,7 +55,7 @@ void func_802A45B4(void *arg0)
     }
     if ((func_80113AD0() % 10) >= 7)
     {
-      temp_v0 = func_802AAD2C(arg0, &D_80036B1C, 0, &D_21782C, 0);
+      do { do { do { temp_v0 = func_802AAD2C(arg0, &D_80036B1C, 0, &D_21782C, 0); } while (0); } while (0); } while (0);
       if (temp_v0 != NULL)
       {
         temp_fs0 = *((f32 *) 0x216158);
@@ -64,13 +63,13 @@ void func_802A45B4(void *arg0)
         ((__repair_record_temp_v0 *) temp_v0)->field_74 = 0.0f;
         ((__repair_record_temp_v0 *) temp_v0)->field_6C = 0.0f;
         ((__repair_record_temp_v0 *) temp_v0)->field_70 = (f32) (*((f32 *) 0x21615C));
-        temp_fs0_2 = *((f32 *) 0x216160);
+        temp_fs0 = *((f32 *) 0x216160);
         ((__repair_record_temp_v0 *) temp_v0)->field_54 = (f32) (((__repair_record_temp_v0 *) temp_v0)->field_54 + func_8022EBE8(temp_fs0));
         temp_fv0f = ((__repair_record_temp_v0 *) temp_v0)->field_5C + func_8022EBE8(*((f32 *) 0x216158));
         ((__repair_record_temp_v0 *) temp_v0)->field_50 = (u8) (((__repair_record_temp_v0 *) temp_v0)->field_50 | 4);
         ((__repair_record_temp_v0 *) temp_v0)->field_5C = temp_fv0f;
-        ((__repair_record_temp_v0 *) temp_v0)->field_60 = (f32) ((*((f32 *) 0x2158D0)) + func_8022EBE8(temp_fs0_2));
-        temp_fv0_2 = func_8022EBE8(temp_fs0_2);
+        ((__repair_record_temp_v0 *) temp_v0)->field_60 = (f32) ((*((f32 *) 0x2158D0)) + func_8022EBE8(temp_fs0));
+        temp_fv0_2 = func_8022EBE8(temp_fs0);
         ((__repair_record_temp_v0 *) temp_v0)->field_64 = (f32) (*((f32 *) 0x210004));
         temp_fv1 = *((f32 *) 0x216164);
         ((__repair_record_temp_v0 *) temp_v0)->field_2C = temp_fv1;

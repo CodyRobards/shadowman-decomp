@@ -1,51 +1,37 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-
-s32 func_80103878(s32, s32, s32 *);     /* extern */
-u16 func_80104114(s32 *);                       /* extern */
-s32 memcpy(s32, s32 *, s32);                /* extern */
-extern s32 D_100540;
-extern s32 D_8004A510;
-extern s32 D_8004A5A0;
-extern s32 D_8004AD78;
+typedef struct {
+    u16 cnt0;
+    u16 cnt1;
+    u16 cnt2;
+    u16 pad;
+    s32 *list0[16];
+    s32 *list1[16];
+    void *buf;
+} Tbl;
+extern Tbl D_8004A510;
+extern s32 *D_8004AD78[];
 extern s32 *D_8004AD7C;
+extern s32 D_100540;
+extern s32 D_8004A5A0;
+s32 func_80103878(s32, s32, s32 *);
+u16 func_80104114(s32 *);
+void *memcpy(void *, const void *, u32);
 
 void func_801041C4(void) {
-    s32 *var_a0;
-    s32 *var_a0_2;
-    s16 temp_v1;
-    s16 temp_v1_2;
-    s16 var_a1;
-    s16 var_a1_2;
-    int var_v0;
-    s32 var_v0_2;
-
-    (*(u16 *)((char *)(&D_8004A510) + 4)) = 0x64U;
-    (*(s32 *)((char *)(&D_8004A510) + 0x88)) = func_80103878(0x7D0, 3, &D_100540);
-    (*(u16 *)((char *)(&D_8004A510) + 0)) = func_80104114((*(s32 **)((char *)(&D_8004AD78) + 0)));
-    var_a0 = (*(s32 **)((char *)(&D_8004AD78) + 0));
-    var_a1 = 0;
-    (*(u16 *)((char *)(&D_8004A510) + 2)) = func_80104114((*(s32 **)((char *)(&D_8004AD78) + 4)));
-    if ((*(u16 *)((char *)(&D_8004A510) + 0)) != 0) {
-        var_v0 = 0 << 0x10;
-        do {
-            temp_v1 = var_a1 + 1;
-            var_a1 = temp_v1;
-            (*(s32 **)((char *)(((var_v0 >> 0xE) + &D_8004A510)) + 8)) = var_a0;
-            var_v0 = var_a1 << 0x10;
-            var_a0 = *var_a0;
-        } while (temp_v1 < (s32) (*(u16 *)((char *)(&D_8004A510) + 0)));
+    s32 *p;
+    s32 i;
+    D_8004A510.cnt2 = 0x64;
+    D_8004A510.buf = (void *)func_80103878(0x7D0, 3, &D_100540);
+    D_8004A510.cnt0 = func_80104114(D_8004AD78[0]);
+    do { p = D_8004AD78[0];
+    D_8004A510.cnt1 = func_80104114(D_8004AD78[1]);
+    for (i = 0; i < D_8004A510.cnt0; i++) {
+        D_8004A510.list0[i] = p;
+        p = (s32 *)*p;
     }
-    var_a0_2 = D_8004AD7C;
-    var_a1_2 = 0;
-    if ((*(u16 *)((char *)(&D_8004A510) + 2)) != 0) {
-        var_v0_2 = 0 << 0x10;
-        do {
-            temp_v1_2 = var_a1_2 + 1;
-            var_a1_2 = temp_v1_2;
-            (*(s32 **)((char *)(((var_v0_2 >> 0xE) + &D_8004A510)) + 0x48)) = var_a0_2;
-            var_a0_2 = *var_a0_2;
-            var_v0_2 = var_a1_2 << 0x10;
-        } while (temp_v1_2 < (s32) (*(u16 *)((char *)(&D_8004A510) + 2)));
-    }
-    memcpy((*(s32 *)((char *)(&D_8004A510) + 0x88)), &D_8004A5A0, (*(u16 *)((char *)(&D_8004A510) + 4)) * 0x14);
+    p = D_8004AD7C;
+    for (i = 0; i < D_8004A510.cnt1; i++) {
+        D_8004A510.list1[i] = p;
+        p = (s32 *)*p;
+    } } while (0);
+    memcpy(D_8004A510.buf, &D_8004A5A0, D_8004A510.cnt2 * 0x14);
 }

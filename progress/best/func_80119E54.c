@@ -20,8 +20,8 @@ void func_80119E54(void *arg0, s32 arg1, void *arg2)
   {
     case 5:
       *((void **) (((char *) arg0) + 0x28)) = arg2;
-      *((s32 *) (((char *) arg0) + 0x38)) = 0;
       *((s32 *) (((char *) arg0) + 0x44)) = (s32) (*((s32 *) (((char *) arg2) + 0)));
+      *((s32 *) (((char *) arg0) + 0x38)) = 0;
       temp_v1 = *((u8 *) (((char *) arg2) + 8));
       switch (temp_v1)
     {
@@ -29,9 +29,9 @@ void func_80119E54(void *arg0, s32 arg1, void *arg2)
       case 0:
         *((s32 **) (((char *) arg0) + 4)) = __base_D_2A4A50;
         temp_v1_2 = *((void **) (((char *) (*((void **) (((char *) arg0) + 0x28)))) + 0x10));
-        temp_v1_3 = *((void **) (((char *) arg0) + 0x28));
         __repair_literal = 2;
         *((s32 *) (((char *) arg0) + 0x2C)) = (s32) (((*((s32 *) (((char *) temp_v1_2) + 0))) * ((*((s32 *) (((char *) temp_v1_2) + 4))) * __repair_literal)) * 8);
+        temp_v1_3 = *((void **) (((char *) arg0) + 0x28));
         temp_v0 = *((void **) (((char *) temp_v1_3) + 0xC));
         if (temp_v0 != NULL)
       {

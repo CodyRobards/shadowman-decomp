@@ -26,8 +26,8 @@ s32 func_802D2C6C(short arg0, s16 arg1)
       var_s4 = 0;
       if (temp_v0_2 > 0)
       {
-        var_s3 = D_8007C448 + 8;
         var_s2 = D_8007C448;
+        var_s3 = D_8007C448 + 8;
         do
         {
           temp_s0 = func_8023648C(temp_v0);

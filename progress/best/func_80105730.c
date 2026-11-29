@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80105A68(u32, s32, s32);                        /* extern */
 
 void func_80105730(s32 arg0, u8 arg1) {
-int *__repair_home0 = &arg0;
+  s32 __repair_entry_var_s4;
 
     s32 var_s1;
     s32 var_s4;
@@ -29,13 +29,16 @@ int *__repair_home0 = &arg0;
     var_s2 = 0x80000000;
     do {
         var_s1 = 0;
-        if ((u32) (arg1 & 0xFF) > 0U) {
+        __repair_entry_var_s4 = var_s4; if ((u32) (arg1 & 0xFF) > 0U) {
+            int *__repair_home0 = &arg0;
             var_s0 = (*__repair_home0) + 8;
             do {
-                if (M2C_FIELD(var_s0, u16 *, 4) == (var_s4 & 0xFFFF)) {
+                if (M2C_FIELD(var_s0, u16 *, 4) == (__repair_entry_var_s4 & 0xFFFF)) {
                     temp_a0 = var_s3 / var_s2;
                     var_s3 += var_s2;
-                    M2C_FIELD(var_s0, s32 *, 0) = func_80105A68(temp_a0, arg1, var_s4 & 0xFF);
+                    do {
+                        M2C_FIELD(var_s0, s32 *, 0) = func_80105A68(temp_a0, arg1, __repair_entry_var_s4 & 0xFF);
+                    } while (0);
                 }
                 var_s1 += 1;
                 var_s0 += 0x10;

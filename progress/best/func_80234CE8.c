@@ -1,65 +1,22 @@
-extern float D_8005EA70;
-extern float D_8005EA74;
-extern int D_8005EA7C;
-extern float D_8005EA78;
-extern float D_8005EA30;
-extern float D_8005EA34;
-extern float D_8005EA38;
-s32 func_80234DC8();
-extern void *D_8005E9EC;
-extern void *D_8005E9F0;
-extern char D_8005EA80[];
-extern s32 D_8006196C;
-extern s32 D_80061978;
-extern s32 D_80061988;
-extern void *D_80061A10;
-typedef struct 
-{
-  unsigned char pad_0[4];
-  int field_4;
-  int field_8;
-} __repair_record_D_8005E9F0;
-s32 func_80234CE8(void *arg0, s32 arg1)
-{
-  
-  f32 temp_fv0;
-  f32 temp_fv1f;
-  void *temp_a3;
-  D_8005EA70 = *((f32 *) (((char *) arg0) + 0));
-  temp_a3 = *((void **) (((char *) D_8005E9EC) + 0x64));
-  temp_fv0 = *((f32 *) (((char *) arg0) + 4));
-  D_80061A10 = temp_a3;
-  D_80061988 = ((__repair_record_D_8005E9F0 *) D_8005E9F0)->field_4;
-  D_8005EA74 = temp_fv0;
-  temp_fv1f = *((f32 *) (((char *) arg0) + 8));
-  D_80061978 = ((__repair_record_D_8005E9F0 *) D_8005E9F0)->field_8;
-  D_8005EA7C = arg1;
-  D_8005EA78 = temp_fv1f;
-  if ((*((u8 *) (((char *) temp_a3) + 0x3E))) == 2)
-  {
-    if (temp_fv1f || D_8005E9F0)
-    {
-char *__base_D_8005EA80;
-
-      D_8005EA70 = (f32) (D_8005EA70 - D_8005EA30);
-      D_8005EA78 = (f32) (temp_fv1f - D_8005EA38);
-      D_8005EA74 = (f32) (temp_fv0 - D_8005EA34);
-      func_80234DC8(0);
-      __base_D_8005EA80 = D_8005EA80;
-      *((D_8006196C * 0xC) + __base_D_8005EA80) = -1;
-    }
-    else
-    {
-char *__base_D_8005EA80;
-
-      D_8005EA70 = (f32) (D_8005EA70 - D_8005EA30);
-      D_8005EA78 = (f32) (temp_fv1f - D_8005EA38);
-      D_8005EA74 = (f32) (temp_fv0 - D_8005EA34);
-      func_80234DC8(0);
-      __base_D_8005EA80 = D_8005EA80;
-      *((D_8006196C * 0xC) + __base_D_8005EA80) = -1;
-    }
-  }
-  return D_8006196C;
+extern f32 D_8005EA70[];
+extern f32 D_8005EA30[];
+extern s16 D_8005EA7C; extern void *D_8005E9EC,*D_8005E9F0; extern char D_8005EA80[];
+extern s32 D_8006196C,D_80061978,D_80061988; extern void *D_80061A10; s32 func_80234DC8();
+typedef struct {u8 pad[4]; s32 x,y;} R;
+struct __rows_D_8005EA80_c { struct { s32 m0; char p4[0x8]; } e[1]; };
+s32 func_80234CE8(void *arg0,s32 arg1) {
+ f32 *src=(f32*)arg0;
+ void *ctx=*((void **)((char*)D_8005E9EC+0x64));
+ D_80061A10=ctx;
+ D_80061988=((R*)D_8005E9F0)->x; D_80061978=((R*)D_8005E9F0)->y;
+ D_8005EA70[0]=src[0];
+ D_8005EA70[1]=src[1]; *(s32*)&D_8005EA70[3]=arg1; D_8005EA70[2]=src[2];
+ if (*((u8*)((char*)ctx+0x3e))==2) {
+   D_8005EA70[0]=D_8005EA70[0]-D_8005EA30[0];
+   D_8005EA70[1]=D_8005EA70[1]-D_8005EA30[1];
+   D_8005EA70[2]=D_8005EA70[2]-D_8005EA30[2];
+   func_80234DC8(0);
+   (((struct __rows_D_8005EA80_c *)D_8005EA80)->e[D_8006196C].m0)=-1;
+ }
+ return D_8006196C;
 }
-

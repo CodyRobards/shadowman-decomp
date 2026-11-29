@@ -33,6 +33,7 @@ extern s32 D_8007BB20;
 extern void *D_8007BB28;
 extern M2C_UNK D_8007BB30;
 
+struct __rows_D_8007BB1C_74 { struct { char p0[0x3c]; s32 m3c; char p40[0x34]; } e[1]; };
 void func_80296A28(void) {
     M2C_UNK *__base_D_8007BAD8;
     M2C_UNK *__base_D_8007BAB4;
@@ -54,34 +55,37 @@ void func_80296A28(void) {
     var_a1 = 0;
     var_a0 = 0x74;
     var_v1 = temp_v0;
+    var_a1 += 0;
     D_8007BB1C = temp_v0;
     D_8007BB28 = temp_v0;
     D_8007BAF4 = 0;
-    do {
+    __repair_rows: {
         M2C_FIELD(var_v1, void **, 0x3C) = (void *) (temp_v0 + var_a0);
         var_a0 += 0x74;
         var_a1 += 1;
         var_v1 += 0x74;
-    } while (__repair_inline(0x18F, var_a1));
+    }
+if (__repair_inline(0x18F, var_a1)) goto __repair_rows;
     var_a1_2 = 0x15;
     var_a0_2 = &D_8007BB30 + 0x15;
-    M2C_FIELD(((var_a1 * 0x74) + D_8007BB1C), s32 *, 0x3C) = 0;
-    do {
+    (((struct __rows_D_8007BB1C_74 *)D_8007BB1C)->e[var_a1].m3c) = 0;
+    do { {
         *var_a0_2 = 0;
         var_a1_2 -= 1;
         var_a0_2 -= 1;
-    } while (var_a1_2 >= 0);
-    var_a1_3 = 0;
-    var_a2 = &D_8007BB00;
+    }
+} while (var_a1_2 >= 0);
+     var_a1_3 = 0; 
+    do { var_a2 = &D_8007BB00; } while (0);
     D_80036B08 = 0;
     D_80036B0C = 0;
     D_8007BAB8 = 0;
     __base_D_80036B10 = &D_80036B10;
     M2C_FIELD(__base_D_80036B10, s32 *, 4) = 0;
     D_80036AF0 = 0;
-    M2C_FIELD(__base_D_80036B10, s32 *, 0) = 0;
-    D_8007BAE4 = 0;
+    do { M2C_FIELD(__base_D_80036B10, s32 *, 0) = 0; } while (0);
     __base_D_8007BAB4 = &D_8007BAB4;
+    D_8007BAE4 = 0;
     M2C_FIELD(__base_D_8007BAB4, s8 *, 2) = 0x9D;
     M2C_FIELD(__base_D_8007BAB4, s8 *, 0) = 0x9D;
     M2C_FIELD(__base_D_8007BAB4, s8 *, 1) = 0x9D;
@@ -95,11 +99,10 @@ void func_80296A28(void) {
     M2C_FIELD(&D_8007BAB0, s8 *, 1) = 0;
     M2C_FIELD(&D_8007BAB0, s8 *, 2) = 0;
     do {
-        M2C_FIELD(var_a2, s8 *, 3) = 0xFF;
-        M2C_FIELD(var_a2, s8 *, 2) = 0xFF;
-        M2C_FIELD(var_a2, s8 *, 0) = 0xFF;
-        M2C_FIELD(var_a2, s8 *, 1) = 0xFF;
-        var_a1_3 += 1;
-        var_a2 += 4;
+        M2C_FIELD(var_a2, s8 *, var_a1_3 * 1 + 3) = 0xFF;
+        M2C_FIELD(var_a2, s8 *, var_a1_3 * 1 + 2) = 0xFF;
+        M2C_FIELD(var_a2, s8 *, var_a1_3 * 1) = 0xFF;
+        M2C_FIELD(var_a2, s8 *, var_a1_3 * 1 + 1) = 0xFF;
+        do { do { do { var_a1_3 += 1; } while (0); } while (0); } while (0);
     } while (__repair_inline(4, var_a1_3));
 }

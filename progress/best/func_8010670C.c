@@ -12,7 +12,7 @@ s32 func_8010670C(s32 arg0, s32 arg1)
 {
   char sp10[0x18];
   volatile long sp3C;
-  s32 sp28[2];
+  s16 sp28[2];
   void *sp30;
   s32 *sp34;
   long long sp38;
@@ -27,13 +27,12 @@ s32 func_8010670C(s32 arg0, s32 arg1)
   }
   osCreateMesgQueue(sp10, &sp38, 1);
   sp28[0] = 3;
-  sp28[1] = arg0;
+  *(s32 *)&sp28[2] = arg0;
   sp34 = sp10;
   temp_v0 = func_80103878(inline_fn(var_s0, 4, temp_s1, 0x18), 3, 0);
   sp30 = temp_v0;
   *((s32 *) (((char *) temp_v0) + 8)) = arg1;
   func_80116EB0(&D_8004B44C, sp28, 1);
-  func_80116D80(sp10, &sp3C, 1);
+  func_80116D80(sp10, (s32 *)((char *)&sp38 + 4), 1);
   return sp3C;
 }
-

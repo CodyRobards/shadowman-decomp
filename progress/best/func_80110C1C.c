@@ -1,1 +1,11 @@
-int func_80110C1C(char *arg0, int arg1, int arg2) { char *q = *(char **)(arg0 + 0x1C); if (arg1 == 2) { int n = *(int *)(arg0 + 0x14); *(int *)(q + (n << 2)) = arg2; *(int *)(arg0 + 0x14) = n + 1; } return 0; }
+int func_80110C1C(char *arg0, int arg1, int arg2) {
+    char *q = *(char **)(arg0 + 0x1C);
+    if (arg1 == 2) {
+        int n = *(int *)(arg0 + 0x14);
+        int m = n << 2;
+        int c = n + 1;
+        *(int *)(q + m) = arg2;
+        *(int *)(arg0 + 0x14) = c;
+    }
+    return 0;
+}

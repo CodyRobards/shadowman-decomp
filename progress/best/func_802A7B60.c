@@ -13,28 +13,36 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u32 D_80036E08;
-extern M2C_UNK D_8007BBD0;
+extern u8 D_8007BBD0[];
 extern void *D_8007BD6C;
 
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
+typedef struct { unsigned char pad_0[36]; float field_24; float field_28; float field_2C; } __repair_record_arg1;
+struct __rows___base_D_8007BBD0_24 { struct { char p0[0x18]; s32 m18; char p1c[0x8]; } e[1]; };
 void func_802A7B60(s32 arg0, void *arg1) {
-    M2C_UNK *__base_D_8007BBD0;
+    s32 *__base_D_8007BBD0;
     f32 temp_fv0;
     f32 temp_fv0f;
     f32 temp_fv1;
     f32 temp_fv1f;
     void *temp_v0;
+    f32 temp;
+    f32 temp2;
+    f32 temp3;
 
-    temp_fv0f = M2C_FIELD(arg1, f32 *, 0x24) - M2C_FIELD(D_8007BD6C, f32 *, 0x54);
-    temp_fv1f = M2C_FIELD(arg1, f32 *, 0x28) - M2C_FIELD(D_8007BD6C, f32 *, 0x58);
-    temp_fv1 = M2C_FIELD(arg1, f32 *, 0x2C) - M2C_FIELD(D_8007BD6C, f32 *, 0x5C);
-    temp_fv0 = M2C_FIELD(D_8007BD6C, f32 *, 0x24);
-    if ((((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f) + (temp_fv1 * temp_fv1)) < (temp_fv0 * temp_fv0)) && ((u32) D_80036E08 < 0xAU)) {
-        __base_D_8007BBD0 = &D_8007BBD0;
-        *((D_80036E08 * 0x24) + __base_D_8007BBD0) = 1;
-        temp_v0 = (D_80036E08 * 0x24) + __base_D_8007BBD0;
+    do { do { do { temp_fv0f = (((__repair_record_arg1*)arg1)->field_24) - (*(f32 *)((s8 *)D_8007BD6C + 0x54)); } while (0); } while (0); } while (0);
+    temp2 = temp_fv0f * temp_fv0f;
+    temp_fv1 = (((__repair_record_arg1*)arg1)->field_2C) - (*(f32 *)((s8 *)D_8007BD6C + 0x5C));
+    temp = temp_fv1 * temp_fv1;
+    do { temp_fv1f = (((__repair_record_arg1*)arg1)->field_28) - (*(f32 *)((s8 *)D_8007BD6C + 0x58)); } while (0);
+    do { temp_fv0 = (*(f32 *)((s8 *)D_8007BD6C + 0x24)); } while (0);
+    temp3 = temp_fv0 * temp_fv0;
+    if (((temp2 + (temp_fv1f * temp_fv1f) + temp) < temp3) && ((u32) D_80036E08 < 0xAU)) {
+        __base_D_8007BBD0 = D_8007BBD0;
+        *((D_80036E08 * 0x24) + D_8007BBD0) = 1;
+        temp_v0 = (void *) (((D_80036E08 * 0x24)) + (s32) __base_D_8007BBD0);
         (*(__repair_vec3 *) ((s8 *) (temp_v0) + 0xC)) = (*(__repair_vec3 *) ((s8 *) (D_8007BD6C) + 0x54));
-        M2C_FIELD(((D_80036E08 * 0x24) + __base_D_8007BBD0), s32 *, 0x18) = arg0;
+        ((((struct __rows___base_D_8007BBD0_24 *)__base_D_8007BBD0)->e[D_80036E08].m18)) = arg0;
         D_80036E08 += 1;
     }
 }

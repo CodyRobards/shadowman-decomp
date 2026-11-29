@@ -19,11 +19,12 @@ extern s32 D_80061A04;
 
 void func_80236820(void) {
     char *var_a0;
+    char *var_a0_entry;
     char *var_v1;
     s32 var_a1;
 
     var_a1 = 0;
-    var_a0 = &D_800619E0;
+    var_a0_entry = &D_800619E0;
     var_v1 = &D_800619F0;
     D_80061A04 = -1;
     D_80061A00 = -0x80;

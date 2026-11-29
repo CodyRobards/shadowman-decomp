@@ -1,8 +1,8 @@
-extern int D_8005EA0C;
-extern int func_80239398();
-extern int func_8023B630();
-extern char *func_8023C3E0();
-extern int *func_80261408();
+extern s32 D_8005EA0C;
+void func_80239398(s32 *, s32, s32, s32, s32);
+void func_8023B630(f32 *, f32 *, f32 *);
+char *func_8023C3E0(void);
+s32 func_80261408(void);
 
 void func_80263B5C(f32 *a0, f32 *a1, s32 a2, s16 a3) {
     char *o = func_8023C3E0();
@@ -11,10 +11,10 @@ void func_80263B5C(f32 *a0, f32 *a1, s32 a2, s16 a3) {
     f32 *v34 = (f32 *)(o + 0x34);
     u8 *pp = (u8 *)&D_8005EA0C;
     v24[0] = a0[0];
-    v24[1] = a0[1];
-    v24[2] = a0[2];
-    v18[0] = a1[0];
-    v18[1] = a1[1];
+    *(f32 *)(o + 0x28) = a0[1];
+    *(f32 *)(o + 0x2C) = a0[2];
+    *(f32 *)(o + 0x18) = a1[0];
+    *(f32 *)(o + 0x1C) = a1[1];
     *(s32 *)(o + 0xC) = 0;
     *(s32 *)(o + 0x10) = 0;
     *(s32 *)(o + 0x14) = 0;
@@ -27,7 +27,6 @@ void func_80263B5C(f32 *a0, f32 *a1, s32 a2, s16 a3) {
     *(s16 *)(o + 0x7E) = 0;
     *(s16 *)(o + 0x7A) = a3;
     *(u8 *)(o + 0x71) = pp[3];
-    v18[2] = a1[2];
     func_8023B630(v18, v34, v24);
-    func_80239398(func_80261408()[D_8005EA0C], o, a2, 0, 0x2000);
+    func_80239398(((s32 *)func_80261408())[D_8005EA0C], o, a2, 0, 0x2000);
 }

@@ -18,18 +18,18 @@ void func_802398C8(void *arg0, void *arg1, void *arg2)
   while (0);
   var_t2 = var_a0;
   var_t1 = arg2;
-  do
-  {
+  loop_0: {
     var_a3 = 0;
     var_v1 = arg1;
     temp_ft0 = *((f32 *) (((char *) var_a0) + 0));
-    temp_ft1 = *((f32 *) (((char *) var_a0) + 8));
-    temp_ft0f = *((f32 *) (((char *) var_a0) + 4));
+    temp_ft0f = *((volatile f32 *) (((char *) var_a0) + 4));
+    temp_ft1 = *((volatile f32 *) (((char *) var_a0) + 8));
+    temp_fv0 = 0.0f;
     loop_2:
     temp_v0 = var_a3 + var_t0;
 
     var_a3 += 1;
-    *((s32 *) ((temp_v0 * 4) + arg2)) = ((temp_ft0 * (*((f32 *) (((char *) var_v1) + 0)))) + (temp_ft0f * (*((f32 *) (((char *) var_v1) + 0xC))))) + (temp_ft1 * (*((f32 *) (((char *) var_v1) + 0x18))));
+    *((f32 *) ((temp_v0 * 4) + arg2)) = ((temp_ft0 * (*((f32 *) (((char *) var_v1) + 0)))) + (temp_ft0f * (*((f32 *) (((char *) var_v1) + 0xC))))) + (temp_ft1 * (*((f32 *) (((char *) var_v1) + 0x18))));
  do { var_v1 += 4; } while (0);
     if (var_a3 < 3U)
     {
@@ -48,6 +48,5 @@ void func_802398C8(void *arg0, void *arg1, void *arg2)
     var_t2 += 4;
     *((f32 *) (((char *) var_t1) + 0x24)) = temp_fv0;
     var_t1 += 4;
-  }
-  while (var_t0 < 9U);
+  } if (var_t0 < 9U) { goto loop_0; }
 }

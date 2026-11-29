@@ -1,4 +1,4 @@
-extern unsigned short D_21AB8C[];
+extern u8 D_21AB8C[];
 extern u8 D_80045C3C;
 extern u8 D_80075F20[2];
 extern u8 D_8007C320;
@@ -29,4 +29,3 @@ void func_802D3CC4(void)
     D_80045C3C = 0;
   }
 }
-

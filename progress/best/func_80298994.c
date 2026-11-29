@@ -53,9 +53,9 @@ void func_80298994(const void *arg1)
         sp20[0] = func_8022EBE8(temp_fs0f);
         sp20[1] = func_8022EBE8(temp_fs0f);
         sp20[2] = func_8022EBE8(temp_fs0f);
-        sp10[0] = *((const f32 *) (((char *) temp_v0) + 0));
-        sp10[1] = *((const f32 *) (((char *) temp_v0) + 4));
-        sp10[2] = *((const f32 *) (((char *) temp_v0) + 8));
+        do { sp10[0] = *((const f32 *) (((char *) temp_v0) + 0)); } while (0);
+        do { sp10[1] = *((const f32 *) (((char *) temp_v0) + 4)); } while (0);
+        do { sp10[2] = *((const f32 *) (((char *) temp_v0) + 8)); } while (0);
         sp10[0] += func_8022EBE8(temp_fs0);
         sp10[1] += func_8022EBE8(temp_fs0);
         var_s1 += 1;

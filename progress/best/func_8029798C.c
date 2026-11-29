@@ -25,7 +25,7 @@ void func_8029798C(void *arg0)
   __base_D_8007DB78 = &D_8007DB78;
   ((Field_f32 *) (((char *) arg0) + 0))->v = (f32) (((Field_f32 *) (((char *) arg0) + 0))->v + (((Field_f32 *) (((char *) arg0) + 0x18))->v * ((Field_f32 *) (((char *) __base_D_8007DB78) + 0x14))->v));
   ((Field_f32 *) (((char *) arg0) + 4))->v = (f32) (((Field_f32 *) (((char *) arg0) + 4))->v + (((Field_f32 *) (((char *) arg0) + 0x1C))->v * ((Field_f32 *) (((char *) __base_D_8007DB78) + 0x14))->v));
-  ((Field_f32 *) (((char *) arg0) + 0x4C))->v = (f32) (((Field_f32 *) (((char *) arg0) + 0x4C))->v + (((Field_f32 *) (((char *) __base_D_8007DB78) + 0x14))->v * (*((f32 *) 0x215924))));
+  ((Field_f32 *) (((char *) arg0) + 0x4C))->v = (f32) (((Field_f32 *) (((char *) arg0) + 0x4C))->v + ((*((f32 *) 0x215924)) * ((Field_f32 *) (((char *) __base_D_8007DB78) + 0x14))->v));
   ((Field_f32 *) (((char *) arg0) + 8))->v = (f32) (((Field_f32 *) (((char *) arg0) + 8))->v + (((Field_f32 *) (((char *) __base_D_8007DB78) + 0x14))->v * ((Field_f32 *) (((char *) arg0) + 0x20))->v));
   temp_fv1 = *((f32 *) 0x21592C);
   ((Field_f32 *) (((char *) arg0) + 0x1C))->v = (f32) (((Field_f32 *) (((char *) arg0) + 0x1C))->v + (((Field_f32 *) (((char *) __base_D_8007DB78) + 0x14))->v * (*((f32 *) 0x215928))));

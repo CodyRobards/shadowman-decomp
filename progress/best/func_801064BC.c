@@ -46,9 +46,9 @@ void func_801064BC(void) {
     var_s1 = 0;
     do {
         {
-            M2C_FIELD(var_s0, s16 *, 0x1580) = 0xFFFF;
-            M2C_FIELD(var_s0, s8 *, 0x1582) = 0xFF;
-            M2C_FIELD(var_s0, s8 *, 0x1583) = 0xFF;
+            M2C_FIELD(var_s0, u16 *, 0x1580) = 0xFFFF;
+            M2C_FIELD(var_s0, u8 *, 0x1582) = 0xFF;
+            M2C_FIELD(var_s0, u8 *, 0x1583) = 0xFF;
             var_s0 += 4;
             var_s1 += 1;
         }
@@ -59,29 +59,28 @@ void func_801064BC(void) {
     temp_s3 = &D_8004B420 + 0x1378;
     M2C_FIELD(&D_8004B420, s32 *, 0x137C) = 0;
     M2C_FIELD(&D_8004B420, s32 *, 0x1378) = 0;
-    __repair_rows: {
+    do {
         func_801073F4(temp_s3, var_s2);
         M2C_FIELD(var_s0_2, u8 *, 0x932) = var_s1_2;
         var_s0_2 += 4;
         var_s1_2 += 1;
         var_s2 += 0x10;
-    }
-if (var_s1_2 < 0x90U) goto __repair_rows;
+    } while (var_s1_2 < 0x90U);
     osCreateMesgQueue(temp_s3 - 0x134C, temp_s3 - 0x1334, 0x21);
     temp_s2 = temp_s3 - 0x150;
     osCreateMesgQueue(temp_s2, temp_s3 - 0x138, 8);
     osCreateMesgQueue(temp_s3 - 0x118, temp_s3 - 0x100, 8);
     temp_s0 = temp_s3 - 0x1378;
-    M2C_FIELD(temp_s0, s16 *, 0x1600) = 0x200;
+    M2C_FIELD(temp_s0, u16 *, 0x1600) = 0x200;
     M2C_FIELD(temp_s0, u16 *, 0x1602) = (u16) ((u32) ((&D_B1ECF9D0 - &D_B1DEFBE0) - 1) >> 0xC);
     M2C_FIELD(temp_s0, M2C_UNK **, 0x1608) = &D_B1DEFBE0;
     M2C_FIELD(temp_s0, void **, 0x160C) = (void *) (temp_s3 + 8);
     M2C_FIELD(temp_s0, s32 *, 0x1604) = 0;
     M2C_FIELD(temp_s0, s32 *, 0x15FC) = 0;
-    if ((u32) D_80000318 > 0x5FFFFFU) {
+    if ((u32) (*(s32 *)&D_80000318) > 0x5FFFFFU) {
         func_801062CC(&D_B1DEFBE0, 0x80600000, M2C_FIELD(temp_s0, u16 *, 0x1602) << 0xC);
         func_801079E0(0, 0x1FE000, 0x200000, 0x600000, -1, 7);
-        M2C_FIELD(temp_s0, s16 *, 0x1614) = 1;
+        M2C_FIELD(temp_s0, u16 *, 0x1614) = 1;
     }
     var_s1 = 0;
     osWritebackDCacheAll();

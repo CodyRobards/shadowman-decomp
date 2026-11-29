@@ -41,14 +41,15 @@ void func_8022ECC0(s16 arg0, s16 arg1) {
     void *temp_t1;
     void *temp_t2;
     void *temp_t3;
+    void *__fence_temp_a2;
 
-    temp_a3 = D_8005387C;
-    temp_t1 = (void *)(D_8005387C); temp_t1 = (void *)((char *)temp_t1 + (s32)(8));
+    temp_t1 = (void *)(D_8005387C);
+    temp_a3 = D_8005387C; temp_t1 = (void *)((char *)temp_t1 + (s32)(8));
     temp_t0 = D_80056998;
     temp_t2 = (void *)(D_80056998); temp_t2 = (void *)((char *)temp_t2 + (s32)(8));
-    temp_a2 = D_800569A4;
     temp_fv1 = *(f32 *)0x20214C;
-    temp_t3 = (void *)(D_800569A4); temp_t3 = (void *)((char *)temp_t3 + (s32)(8));
+    temp_t3 = (void *)(D_800569A4);
+    temp_a2 = D_800569A4; temp_t3 = (void *)((char *)temp_t3 + (s32)(8));
     D_8005387C = temp_t1;
     D_80056998 = temp_t2;
     D_800569A4 = temp_t3;
@@ -67,18 +68,17 @@ void func_8022ECC0(s16 arg0, s16 arg1) {
 void *__repair_cached_pointer = D_8005387C;
 
         D_8005387C = temp_t1 + 8;
-        D_80056998 = temp_t2 + 8;
         M2C_FIELD(__repair_cached_pointer, s32 *, 8) = 0xDC080008;
         M2C_FIELD(temp_t1, s32 **, 4) = D_8002C100;
+        D_80056998 = temp_t2 + 8;
         M2C_FIELD(D_80056998, s32 *, 8) = 0xDC080008;
         M2C_FIELD(temp_t2, s32 **, 4) = D_8002C100;
         D_800569A4 = temp_t3 + 8;
         M2C_FIELD(D_800569A4, s32 *, 8) = 0xDC080008;
-        func_8022EEB8(0xDC080008, temp_a1, temp_a2, temp_a3);
         return;
     }
-    D_8005387C = temp_t1 + 8;
     D_80056998 = temp_t2 + 8;
+    D_8005387C = temp_t1 + 8;
     D_800569A4 = temp_t3 + 8;
     __base_D_80059820 = D_80059820;
     temp_v0 = (D_8002C240 * 0x10) + __base_D_80059820;
@@ -86,7 +86,7 @@ void *__repair_cached_pointer = D_8005387C;
     temp_v1_2 = D_8002C110 * 2;
     M2C_FIELD(temp_v0, s16 *, 0) = temp_v1_2;
     M2C_FIELD(temp_v0, s16 *, 8) = temp_v1_2;
-    temp_v1_3 = D_8002C112 * 2;
+    temp_v1_3 = D_8002C112 + (D_8002C112 * 1);
     M2C_FIELD(temp_v0, s16 *, 2) = temp_v1_3;
     M2C_FIELD(temp_v0, s16 *, 0xE) = 0;
     M2C_FIELD(temp_v0, s16 *, 0xC) = 0;

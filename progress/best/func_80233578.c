@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -26,36 +26,34 @@ void func_80233578(u16 *arg0, s32 arg1) {
     u16 temp_v0_2;
     u16 temp_v0_3;
     void *var_s3;
-    s32 *__base_D_8005E9FC;
-
-    __base_D_8005E9FC = &D_8005E9FC;
 
     var_s5 = arg0;
     var_s6 = arg1;
     var_s3 = var_s5 + 0x18;
-    __repair_rows: {
+    do {
         var_s6 -= 1;
-        M2C_FIELD(var_s3, u16 *, -0x16) = func_8023648C((*__base_D_8005E9FC));
-        M2C_FIELD(var_s3, u16 *, -0x14) = func_8023648C((*__base_D_8005E9FC));
-        ((__repair_record_var_s3*)var_s3)->field_2 = func_8023648C((*__base_D_8005E9FC));
-        ((__repair_record_var_s3*)var_s3)->field_4 = func_8023648C((*__base_D_8005E9FC));
-        ((__repair_record_var_s3*)var_s3)->field_6 = func_8023648C((*__base_D_8005E9FC));
-        ((__repair_record_var_s3*)var_s3)->field_8 = func_8023648C((*__base_D_8005E9FC));
-        temp_s0 = func_8023648C((*__base_D_8005E9FC));
-        temp_s1 = func_8023648C((*__base_D_8005E9FC));
-        temp_s2 = func_8023648C((*__base_D_8005E9FC));
-        *(u16 *)var_s5 = func_8023648C((*__base_D_8005E9FC));
+        M2C_FIELD(var_s3, u16 *, -0x16) = func_8023648C(D_8005E9FC);
+        M2C_FIELD(var_s3, u16 *, -0x14) = func_8023648C(D_8005E9FC);
+        ((__repair_record_var_s3*)var_s3)->field_2 = func_8023648C(D_8005E9FC);
+        ((__repair_record_var_s3*)var_s3)->field_4 = func_8023648C(D_8005E9FC);
+        ((__repair_record_var_s3*)var_s3)->field_6 = func_8023648C(D_8005E9FC);
+        ((__repair_record_var_s3*)var_s3)->field_8 = func_8023648C(D_8005E9FC);
+        temp_s0 = func_8023648C(D_8005E9FC);
+        temp_s1 = func_8023648C(D_8005E9FC);
+        temp_s2 = func_8023648C(D_8005E9FC);
+        *(u16 *)var_s5 = func_8023648C(D_8005E9FC);
         var_s5 += 0x22;
-        temp_v0 = ((__repair_record_var_s3*)var_s3)->field_2;
-        M2C_FIELD(var_s3, s16 *, -0xA) = (s16) (temp_v0 - temp_s0);
+        do { do { temp_v0 = ((__repair_record_var_s3*)var_s3)->field_2; } while (0); } while (0);
+        do { do { M2C_FIELD(var_s3, s16 *, -0xA) = (s16) (temp_v0 - temp_s0); } while (0); } while (0);
         temp_v0_2 = ((__repair_record_var_s3*)var_s3)->field_4;
-        M2C_FIELD(var_s3, s16 *, -8) = (s16) (temp_v0 + temp_s0);
-        M2C_FIELD(var_s3, s16 *, -6) = (s16) (temp_v0_2 - temp_s1);
-        temp_v0 = ((__repair_record_var_s3*)var_s3)->field_6;
-        M2C_FIELD(var_s3, s16 *, -4) = (s16) (temp_v0_2 + temp_s1);
-        M2C_FIELD(var_s3, s16 *, -2) = (s16) (temp_v0 - temp_s2);
-        ((__repair_record_var_s3*)var_s3)->field_0 = (s16) (temp_v0 + temp_s2);
+        do { do { do { M2C_FIELD(var_s3, s16 *, -8) = (s16) (temp_v0 + temp_s0);
+        do { do { M2C_FIELD(var_s3, s16 *, -6) = (s16) (temp_v0_2 - temp_s1); } while (0); } while (0); } while (0); } while (0); } while (0);
+        temp_v0_3 = ((__repair_record_var_s3*)var_s3)->field_6;
+        do {
+            M2C_FIELD(var_s3, s16 *, -4) = (s16) (temp_v0_2 + temp_s1);
+        } while (0);
+        M2C_FIELD(var_s3, s16 *, -2) = (s16) (temp_v0_3 - temp_s2);
+        ((__repair_record_var_s3*)var_s3)->field_0 = (s16) (temp_v0_3 + temp_s2);
         var_s3 += 0x22;
-    }
-if (var_s6 != 0) goto __repair_rows;
+    } while (var_s6 != 0);
 }

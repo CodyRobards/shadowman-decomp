@@ -1,5 +1,4 @@
-/* Partial candidate from function #85899348493 in project #20; rechecked locally. */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8011A160();
-extern u16 D_800BA14A;
-extern u16 D_800BA14C;
+extern u16 D_8002882A;
+extern u16 D_8002882C;
 
 s32 func_8011A334(void *arg0, s32 arg1, s16 arg2, u16 *arg3, s32 arg4) {
     s32 sp18;
@@ -44,7 +43,7 @@ s32 func_8011A334(void *arg0, s32 arg1, s16 arg2, u16 *arg3, s32 arg4) {
     s32 var_v0_3;
     s32 var_v1;
     s32 var_v1_2;
-    char *var_t0;
+    u16 *var_t0;
     u16 temp_s0;
     u16 temp_s0_2;
     u16 var_a0;
@@ -62,17 +61,17 @@ s32 func_8011A334(void *arg0, s32 arg1, s16 arg2, u16 *arg3, s32 arg4) {
     var_s5 = 0;
     var_s2 = 0;
     var_t0 = arg3;
-    *(u16 *)var_t0 = 0;
+    *var_t0 = 0;
     var_s3 = M2C_FIELD(var_t2, void **, 0x10);
     var_s4 = M2C_FIELD(var_s3, s32 *, 0x20);
     var_s1 = 0;
     if (arg2 > 0) {
         sp18 = arg2 << 0x10;
 loop_2:
-        if (D_800BA14C != 0) {
-            D_800BA14C -= 1;
-            D_800BA14A *= 2;
-            if (D_800BA14A & 0x8000) {
+        if (D_8002882C != 0) {
+            D_8002882C -= 1;
+            D_8002882A *= 2;
+            if (D_8002882A & 0x8000) {
                 var_a0 = M2C_FIELD((((s32) (var_s5 << 0x10) >> 0xE) + var_s4), u16 *, 2);
                 var_v0 = var_a0 << 0x10;
             } else {
@@ -91,15 +90,15 @@ loop_2:
                     goto block_27;
                 }
                 if ((s16) temp_s0 == 0x900) {
-                    temp_s0_2 = D_800BA14A;
+                    temp_a0 = (u16)(D_8002882A);
                     sp20 = var_t0;
                     sp24 = var_t1;
                     sp28 = var_t2;
                     temp_a0_2 = var_s1 << 0x10;
-                    if (func_8011A160(&D_800BA14A, M2C_FIELD(var_s3, u16 *, 0xE), 1, 0, arg4) & 0xFFFF) {
+                    if (func_8011A160(&D_8002882A, M2C_FIELD(var_s3, u16 *, 0xE), 1, 0, arg4) & 0xFFFF) {
                         var_s1 += 1;
-                        temp_v1 = temp_s0_2 | ((s32) D_800BA14A >> D_800BA14C);
-                        D_800BA14A <<= 0x10 - D_800BA14C;
+                        temp_v1 = temp_a0 | ((s32) D_8002882A >> D_8002882C);
+                        D_8002882A <<= 0x10 - D_8002882C;
                         *(s16 *)((temp_a0_2 >> 0xF) + var_t1) = temp_v1;
                         goto block_27;
                     }
@@ -168,11 +167,11 @@ block_28:
         sp20 = var_t0;
         sp24 = var_t1;
         sp28 = var_t2;
-        if (!(func_8011A160(&D_800BA14A, 0x10U, 1, 0, arg4) & 0xFFFF)) {
+        if (!(func_8011A160(&D_8002882A, 0x10U, 1, 0, arg4) & 0xFFFF)) {
 block_31:
             return -1;
         }
-        D_800BA14C += 0x10;
+        D_8002882C += 0x10;
 block_33:
         var_v0_3 = var_s1 << 0x10;
 block_34:

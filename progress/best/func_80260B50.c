@@ -35,12 +35,14 @@ s32 *func_80260B50(void) {
     union { void * pointer; s32 value; } __repair_phase_storage;
     void *temp_v1;
 
+  int late_zero;
     if (D_80030C54 == NULL) {
         var_s2 = 0;
         temp_s3 = D_8005E9D4 + 1;
         var_s1 = func_801043F8(temp_s3 << 5, 2, 0);
         D_80030C54 = var_s1;
-        if (temp_s3 > 0) {
+        late_zero = 0;
+        if (temp_s3 > late_zero) {
             do {
                 __repair_phase_storage.pointer = func_80233CD8(D_8005EA14, var_s2);
                 if (__repair_phase_storage.pointer != NULL) {

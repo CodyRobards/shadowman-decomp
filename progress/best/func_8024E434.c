@@ -17,7 +17,7 @@ extern M2C_UNK D_20308C;
 extern M2C_UNK D_24E640;
 extern s32 D_8002D424;
 extern f32 D_80045440;
-extern s32 D_800752D0;
+extern s32 D_800752D0[];
 extern M2C_UNK D_80075568;
 extern s32 D_8007BE00;
 extern u8 D_8007DB9B;
@@ -42,10 +42,10 @@ void func_8024E434(void *arg0) {
     void *temp_v0;
     M2C_UNK *__base_D_20308C;
 
-    __base_D_20308C = &D_20308C;
 
     if (D_8002D424 & 0x400) {
-        if ((D_8007DB9B == 0) && (D_800752D0 == 0)) {
+        __base_D_20308C = &D_20308C;
+        if ((D_8007DB9B == 0) && (D_800752D0[0] == 0)) {
             sp10[0] = M2C_FIELD(__base_D_20308C, f32 *, 0);
             sp10[1] = M2C_FIELD(__base_D_20308C, f32 *, 4);
             sp10[2] = M2C_FIELD(__base_D_20308C, f32 *, 8);
@@ -55,14 +55,14 @@ void func_8024E434(void *arg0) {
                 temp_fv0f = M2C_FIELD(temp_s0, f32 *, 0x24) - M2C_FIELD(__base_D_80075568, f32 *, 0x24);
                 temp_fv1 = M2C_FIELD(temp_s0, f32 *, 0x28) - M2C_FIELD(__base_D_80075568, f32 *, 0x28);
                 temp_fv0 = M2C_FIELD(temp_s0, f32 *, 0x2C) - M2C_FIELD(__base_D_80075568, f32 *, 0x2C);
-                temp_ft3 = ((temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) + ((temp_fv0f * temp_fv0f));
-                temp_v0 = temp_s0 + 0x34;
+                temp_ft3 = ((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1)) + ((temp_fv0f * temp_fv0f));
+                do { temp_v0 = temp_s0 + 0x34; } while (0);
                 if (temp_ft3 < *(f32 *)0x20309C) {
                     temp_ft1 = M2C_FIELD(sp10, f32 *, 4);
                     temp_ft0f = M2C_FIELD(sp10, f32 *, 8);
-                    temp_fv1f = (sp10[0] * M2C_FIELD(temp_s0, f32 *, 0x34)) + (temp_ft1 * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 8));
+                    do { temp_fv1f = (sp10[0] * M2C_FIELD(temp_s0, f32 *, 0x34)) + (temp_ft1 * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 8)); } while (0);
                     sp20[0] = temp_fv1f;
-                    temp_fv1_2 = (sp10[0] * M2C_FIELD(temp_v0, f32 *, 0xC)) + (temp_ft1 * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 0x14));
+                    do { temp_fv1_2 = (sp10[0] * M2C_FIELD(temp_v0, f32 *, 0xC)) + (temp_ft1 * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 0x14)); } while (0);
                     sp20[1] = temp_fv1_2;
                     temp_ft0 = (sp10[0] * M2C_FIELD(temp_v0, f32 *, 0x18)) + (temp_ft1 * M2C_FIELD(temp_v0, f32 *, 0x1C)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 0x20));
                     sp20[2] = temp_ft0;

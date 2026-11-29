@@ -18,17 +18,21 @@ extern char D_8004BD48[];
 extern s32 *D_8004CA1C;
 
 void func_80107018(void *arg0) {
+    u32 key;
+char *__repair_addr;
+
     s32 *var_s0;
     s32 *var_v1;
-    s32 var_s2;
     char *var_s1;
+    s32 var_s2;
     u8 temp_v0;
 
+    key = M2C_FIELD(arg0, u32 *, 4);
     var_s0 = &D_8004CA1C;
     var_v1 = NULL;
     if (&D_8004CA1C != NULL) {
         for (;;) {
-            if (M2C_FIELD(var_s0, u16 *, 4) != ((u32) M2C_FIELD(arg0, u32 *, 4) >> 0xC)) {
+            if (M2C_FIELD(var_s0, u16 *, 4) != ((u32) key >> 0xC)) {
                 var_v1 = var_s0;
                 var_s0 = M2C_FIELD(var_s0, s32 **, 0);
                 if (var_s0 != NULL) {
@@ -44,13 +48,15 @@ void func_80107018(void *arg0) {
     if (M2C_FIELD(var_s0, u16 *, 6) != 0) {
         do {
             temp_v0 = *(u8 *)var_s1;
-            if (temp_v0 != 0xFF) {
+            do { if (temp_v0 != 0xFF) {
                 func_801077E0((temp_v0 * 0x10) + D_8004BD48);
-                M2C_FIELD(((*(u8 *)var_s1 * 0x10) + (D_8004BD48 - 0x928)), s16 *, 0x930) = 0xFFFF;
-            }
+__repair_addr = (char *)(((*(u8 *)var_s1 * 0x10) + (D_8004BD48 - 0x928)));
+
+                M2C_FIELD(__repair_addr, u16 *, 0x930) = 0xFFFF;
+            } } while (0);
             var_s2 += 1;
             var_s1 += 1;
         } while (var_s2 < (s32) M2C_FIELD(var_s0, u16 *, 6));
     }
-    func_80116EB0(M2C_FIELD(arg0, s32 *, 8), var_s0);
+    func_80116EB0(M2C_FIELD(arg0, s32 *, 8), var_s0, 1);
 }

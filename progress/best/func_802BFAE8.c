@@ -12,14 +12,15 @@ void func_802BFAE8(f32 arg0_in)
   char *var_a0;
   void *temp_a3;
   s32 var_a2;
-  void *var_v1;
+  do {
   var_a2 = 0;
   arg0 = arg0_in;
   temp_a3 = (*((s32 *) (((char *) D_80075560) + 8))) + (D_80072C18 * 0xC);
+  } while (0);
   var_a0 = inline_fn((*((s32 *) (((char *) D_800755CC) + 0x18))) + ((*((u16 *) (((char *) temp_a3) + 8))) * 6));
-  if ((*((u16 *) (((char *) temp_a3) + 4))) != 0)
   {
-    var_v1 = var_a0 + 4;
+    void *var_v1;
+    do { var_v1 = var_a0 + 4; } while (0);
     __repair_rows:
     {
       *((s16 *) var_a0) = (s16) ((s32) (((f32) (*((s16 *) var_a0))) * arg0));

@@ -44,15 +44,15 @@ void func_80285B4C(void) {
         ((__repair_record_temp_s1*)temp_s1)->field_20 = (f32) *(f32 *)0x214ED4;
         func_8023B714(temp_s1 + 0x18, &sp10, D_8006A4FC + 0x24);
         ((__repair_record_temp_s1*)temp_s1)->field_24 = (f32) *(f32 *)0x214ED8;
-        ((__repair_record_temp_s1*)temp_s1)->field_2C = (f32) *(f32 *)0x214EDC;
         ((__repair_record_temp_s1*)temp_s1)->field_28 = (f32) *(f32 *)0x214EE0;
+        ((__repair_record_temp_s1*)temp_s1)->field_2C = (f32) *(f32 *)0x214EDC;
         sp30[1] = ((__repair_record_temp_s1*)temp_s1)->field_24;
         sp30[2] = ((__repair_record_temp_s1*)temp_s1)->field_28;
         sp30[3] = ((__repair_record_temp_s1*)temp_s1)->field_2C;
         temp_fv0f = ((__repair_record_temp_s1*)temp_s1)->field_30;
         if (temp_fv0f != *(f32 *)0x214EE4) {
-            sp10 *= temp_fv0f;
             sp20 *= ((__repair_record_temp_s1*)temp_s1)->field_30;
+            sp10 *= temp_fv0f;
             sp30[0] *= ((__repair_record_temp_s1*)temp_s1)->field_30;
         }
         temp_s2 = temp_s1 + 0x34;

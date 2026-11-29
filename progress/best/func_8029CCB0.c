@@ -1,30 +1,35 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-
-f32 func_8022EC3C();
-void *func_80296BC0();
+f32 func_8022EC3C(f32);
+void *func_80296BC0(s32, s32, char *);
 extern char D_80036C90[];
-
-typedef struct { unsigned char pad_0[36]; float field_24; float field_28; float field_2C; unsigned char pad_30[28]; float field_4C; float field_50; float field_54; int field_58; unsigned char pad_5C[16]; int field_6C; unsigned char pad_70[3]; signed char field_73; } __repair_record_temp_v0;
-void *func_8029CCB0(s32 arg0, s32 arg1) {
-    f32 __repair_fzero = 0.0f;
-
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    void *temp_v0;
-
-    temp_v0 = func_80296BC0((s32)arg0, arg1, D_80036C90);
-    if (temp_v0 != NULL) {
-        temp_fv0 = *(f32 *)0x215C64;
-        ((__repair_record_temp_v0*)temp_v0)->field_58 = 0;
-        ((__repair_record_temp_v0*)temp_v0)->field_50 = temp_fv0;
-        ((__repair_record_temp_v0*)temp_v0)->field_73 = 0;
-        ((__repair_record_temp_v0*)temp_v0)->field_54 = temp_fv0;
-        temp_fv0_2 = func_8022EC3C();
-        ((__repair_record_temp_v0*)temp_v0)->field_28 = (0.0f);
-        ((__repair_record_temp_v0*)temp_v0)->field_6C = 0;
-        ((__repair_record_temp_v0*)temp_v0)->field_2C = (0.0f);
-        ((__repair_record_temp_v0*)temp_v0)->field_24 = (0.0f);
-        ((__repair_record_temp_v0*)temp_v0)->field_4C = (f32) (temp_fv0_2 + *(f32 *)0x215C6C);
-    }
-    return temp_v0;
+typedef struct 
+{
+  unsigned char pad_0[36];
+  f32 f24;
+  f32 f28;
+  f32 f2c;
+  unsigned char pad_30[28];
+  f32 f4c;
+  f32 f50;
+  f32 f54;
+  s32 f58;
+  unsigned char pad_5c[16];
+  s32 f6c;
+  unsigned char pad_70[3];
+  s8 f73;
+} R;
+void *func_8029CCB0(s32 arg0, s32 arg1)
+{
+  void *p;
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 s;
+  p = func_80296BC0(arg0, arg1, D_80036C90);
+  if (p)
+  {
+ do { x = *((f32 *) 0x215C64); ((R *) p)->f58 = 0; ((R *) p)->f50 = x; ((R *) p)->f73 = 0; ((R *) p)->f54 = x; y = func_8022EC3C(*((f32 *) 0x215C68)); s = y + (*((f32 *) 0x215C6C)); z = 0.0f; ((R *) p)->f6c = 0; ((R *) p)->f2c = 0.0f; ((R *) p)->f28 = 0.0f; } while (0);
+    ((R *) p)->f24 = z;
+    ((R *) p)->f4c = s;
+  }
+  return p;
 }

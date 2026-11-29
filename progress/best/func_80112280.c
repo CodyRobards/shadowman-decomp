@@ -1,3 +1,12 @@
-/* adapted from similar verified C in func_80036C70 in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* identical to func_80094580 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int func_80112280(char *arg0, int arg1, int arg2) { char *q = *(char **)(arg0 + 0x1C); if (arg1 == 2) { int n = *(int *)(arg0 + 0x14); *(int *)(arg0 + 0x14) = n + 1; ((int *)q)[n] = arg2; } return 0; }
+/* Draft from identical target func_80110C1C, retargeted and judged independently. */
+int func_80112280(char *arg0, int arg1, int arg2) {
+    char *q = *(char **)(arg0 + 0x1C);
+    if (arg1 == 2) {
+        int n = *(int *)(arg0 + 0x14);
+        int m = n << 2;
+        int c = n + 1;
+        do { *(int *)(q + m) = arg2;
+        *(int *)(arg0 + 0x14) = c; } while (0);
+    }
+    return 0;
+}

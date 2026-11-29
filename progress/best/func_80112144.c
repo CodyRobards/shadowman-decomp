@@ -4013,7 +4013,7 @@ typedef struct {
     s32                         memin;
 } ALLoadFilter;
 
-void    func_801110E4(ALLoadFilter *f, ALDMANew dma, ALHeap *hp);
+void    alLoadNew(ALLoadFilter *f, ALDMANew dma, ALHeap *hp);
 Acmd    *alAdpcmPull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
 Acmd    *alRaw16Pull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
 s32     alLoadParam(void *filter, s32 paramID, void *param);

@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_80273FB8();
-s16 func_802761B0();
+s32 func_802761B0();
 s32 func_802776C0();
 s32 func_802776C8();
 s32 func_802776D8();
@@ -11,7 +11,7 @@ extern s32 D_8006A4FC;
 extern void *D_8007AFF8;
 
 void func_80277528(s32 arg0) {
-    s16 temp_v0;
+    s32 temp_v0;
     s32 temp_a1;
     s32 temp_v0_3;
     u16 temp_v1;
@@ -38,7 +38,7 @@ void func_80277528(s32 arg0) {
                     (*(u16 *)((char *)(D_8007AFF8) + 0x18)) = (u16) temp_a1;
                     (*(s8 *)((char *)(D_8007AFF8) + 0x4F)) = 0;
                     (*(s32 *)((char *)(D_8007AFF8) + 0x44)) &= ~0x800 & ~0x400;
-                    func_802776C0(D_8007AFF8, temp_a1, temp_v0);
+                    func_802776C0(D_8007AFF8);
                     return;
                 }
                 temp_v1 = (u16) (*(s16 *)((char *)(D_8007AFF8) + 0x24));
@@ -67,7 +67,9 @@ void func_80277528(s32 arg0) {
     }
     (*(u16 *)((char *)(D_8007AFF8) + 0x22)) = -1U;
     (*(s8 *)((char *)(D_8007AFF8) + 0x4F)) = 0;
-    (*(f32 *)((char *)(D_8007AFF8) + 0x6C)) = (f32) *(f32 *)0x2142C8;
-    (*(s32 *)((char *)(D_8007AFF8) + 0x44)) &= ~0x800 & ~0x400;
-    func_80273FB8();
+    do {
+        (*(f32 *)((char *)(D_8007AFF8) + 0x6C)) = (f32) *(f32 *)0x2142C8;
+        (*(s32 *)((char *)(D_8007AFF8) + 0x44)) &= ~0x800 & ~0x400;
+        func_80273FB8();
+    } while (0);
 }

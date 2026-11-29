@@ -13,8 +13,6 @@ void func_80296840(s32 arg0, s32 arg1) {
     s32 var_a1;
     u32 var_t0;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
     var_t0 = 0;
     var_a2 = D_200468;
     var_a3 = D_8002C63C;
@@ -23,18 +21,24 @@ loop_1:
     temp_v1 = (*(s16 *)((char *)(var_a2) + 4));
     (*(s32 *)((char *)(var_a3) + 4)) = (s32) temp_v1;
     if (temp_v1 != 0) {
-        func_80296878(var_a0, var_a1, var_a2, var_a3);
-        return;
+        (*(s8 *)((char *)(var_a3) + 0xD)) = 1;
+    } else {
+        (*(s8 *)((char *)(var_a3) + 0xD)) = 0;
     }
-    (*(s8 *)((char *)(var_a3) + 0xD)) = 0;
     var_a1 = 0;
     if ((*(s16 *)((char *)(var_a2) + 4)) > 0) {
-        do {do{
+        loop_goto_1:
+        {
+do{
             temp_v0 = var_a1 * 4;}while(0);
             var_a1 += 1;
             var_a0 = (*(s32 *)((char *)(var_a2) + 8));
             *(s32 *)(temp_v0 + var_a0) = 0;
-        } while (var_a1 < (*(s16 *)((char *)(var_a2) + 4)));
+        }
+        if (var_a1 < (*(s16 *)((char *)(var_a2) + 4)))
+        {
+            goto loop_goto_1;
+        }
     }
     var_a2 += 0xC;
     var_t0 += 1;

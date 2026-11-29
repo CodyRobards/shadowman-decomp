@@ -1,19 +1,47 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-/* Warning: missing "jr $ra" in last block of func_80114D60 (initial). */
-
-void func_80114D60(void) {
-
+extern s8 D_8004EE30;
+extern s32 D_8007E680;
+extern s32 func_80115764(void);
+extern s32 func_80114F90(s32,s32);
+extern s32 __osSiRawStartDma(s32, s32 *);
+extern s32 func_80116D80(s32,s32,s32);
+extern s32 func_80115528(s32 *);
+extern u32 func_802DCE50(s32,s32);
+extern void func_801157D0(void);
+u32 func_80114D60(s32 arg0,s32 arg1,s32 arg2,u8 *arg3) {
+ u8 frame[40];
+ s32 retry;
+ u32 result=0;
+ s32 pifStatus;
+ 
+ s32 *src;
+ s32 *dst;
+ func_80115764();
+ retry = 2;
+ D_8004EE30=2;
+ func_80114F90(arg1,arg2&0xffff);
+ __osSiRawStartDma(1,&D_8007E680);
+ func_80116D80(arg0,0,1);
+ do {
+  __osSiRawStartDma(0,&D_8007E680);
+  func_80116D80(arg0,0,1);
+  src=&D_8007E680;
+  for(arg2=0;arg2<arg1;arg2++) src++;
+  dst=(s32 *)frame;
+  {
+   s32 *end=src+8;
+   do { do { dst[0]=src[0]; dst[1]=src[1]; dst[2]=src[2]; dst[3]=src[3]; } while (0); src+=4; dst+=4; } while(src!=end);
+  }
+  result=(u32)(frame[2]&0xc0)>>4;
+  if(result) result=1;
+  else if((func_80115528((s32 *)frame)&0xff)!=frame[38]) {
+   result=func_802DCE50(arg0,arg1);
+   if(result==0) result=4;
+  } else {
+   s32 i_a1;
+   for(i_a1=0;i_a1<32;i_a1++) arg3[i_a1]=frame[i_a1*1+6];
+  }
+  if(result==4) retry--;
+ } while(result==4 && retry>=0);
+ func_801157D0();
+ return result;
 }

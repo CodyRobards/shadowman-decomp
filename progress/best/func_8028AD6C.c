@@ -30,7 +30,6 @@ void func_8028AD6C(s32 arg0, s32 arg1) {
     f32 temp_fs0;
     f32 temp_fs0f;
     f32 temp_fs1;
-    f32 temp_fs1_2;
     f32 temp_fv0;
     f32 temp_fv0_2;
 
@@ -48,10 +47,12 @@ void func_8028AD6C(s32 arg0, s32 arg1) {
     sp10 = D_8007558C;
     sp14 = D_80075590;
     sp18 = D_80075594;
-    temp_fs1_2 = (f32) (func_80113AD0() % 61);
+    temp_fs1 = (f32) (func_80113AD0() % 61);
     temp_fv0_2 = sp18 + ((f32) (func_80113AD0() % 61) - temp_fs0);
-    sp14 += temp_fs0f;
-    sp10 += temp_fs1_2 - temp_fs0;
-    sp18 = temp_fv0_2;
-    func_80291C08(D_80035608, &sp10);
+    do {
+        sp14 += temp_fs0f;
+        sp10 += temp_fs1 - temp_fs0;
+        sp18 = temp_fv0_2;
+        func_80291C08(D_80035608, &sp10);
+    } while (0);
 }

@@ -6,7 +6,6 @@ void func_802D282C(void)
   s32 *__base_D_8007BF58;
   f32 temp_fv0;
   f32 temp_fv0_2;
-  f32 temp_fv0_3;
   f32 temp_fv0_4;
   f32 temp_fv0f;
   f32 temp_fv0f_2;
@@ -61,10 +60,10 @@ void func_802D282C(void)
   }
   *((f32 *) (((char *) __base_D_8007BF58) + 0x200)) = (f32) ((*((f32 *) (((char *) __base_D_8007BF58) + 0x200))) - (temp_fv0f / (*((f32 *) (((char *) (&D_80030C68)) + 4)))));
   block_16:
-  temp_fv0_3 = (*((f32 *) (((char *) __base_D_8007BF58) + 0x210))) - (*((f32 *) (((char *) __base_D_8007BF58) + 0x204)));
+  temp_fv0f_2 = (*((f32 *) (((char *) __base_D_8007BF58) + 0x210))) - (*((f32 *) (((char *) __base_D_8007BF58) + 0x204)));
 
-  temp_fv0f_3 = fabsf(temp_fv0_3);
-  if (temp_fv0_3 >= 0.0f)
+  temp_fv0f_3 = fabsf(temp_fv0f_2);
+  if (temp_fv0f_2 >= 0.0f)
   {
     if ((*((f32 *) 0x218CC8)) < temp_fv0f_3)
     {

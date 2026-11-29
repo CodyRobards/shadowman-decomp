@@ -16,11 +16,13 @@ s32 func_80109918();
 s32 func_802A7CD4();
 
 void func_802AFF10(void *arg0) {
+    u8 temp_copy;
     func_802A7CD4();
+    temp_copy = M2C_FIELD(arg0, u8 *, 0x50);
     M2C_FIELD(arg0, u8 *, 0x48) = 0xFF;
     M2C_FIELD(arg0, u8 *, 0x49) = 0xC8;
-    M2C_FIELD(arg0, u8 *, 0x50) |= 1;
+    do { M2C_FIELD(arg0, u8 *, 0x50) = temp_copy | 1; } while (0);
     M2C_FIELD(arg0, s8 *, 0x4A) = 0;
     M2C_FIELD(arg0, f32 *, 0x38) = (f32) *(f32 *)0x216838;
-    M2C_FIELD(arg0, s32 *, 0x1C) = func_80109918(arg0 + 0x54, 0x7F, *(s16 *)0x216C2C);
+    do { M2C_FIELD(arg0, s32 *, 0x1C) = func_80109918(arg0 + 0x54, 0x7F, *(s16 *)0x216C2C); } while (0);
 }
