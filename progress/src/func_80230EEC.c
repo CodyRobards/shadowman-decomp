@@ -26,7 +26,7 @@ void func_80230EEC(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_3;
     s32 var_s0;
-    s32 var_s2;
+    u16 var_s2;
     
     u16 *temp_s0_2;
     void *temp_s0;
@@ -52,7 +52,7 @@ void func_80230EEC(void *arg0) {
             *(s32 *)((temp_v0_3 * 4) + temp_s0) = temp_v0_2 + (temp_v0_3 << 6);
         } while ((u32) (var_s2 & 0xFFFF) < sp10);
         var_s2 = 0;
-        if (sp10 != 0) {
+        if ((var_s0 = sp10) != 0) {
 do {
                 func_80104EC4((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)), 2, 1, temp_v0);
                 func_80104EC4((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 4, 4, 1, temp_v0);
@@ -77,3 +77,4 @@ do {
     M2C_FIELD(arg0, void **, 8) = temp_s4;
     func_80104DE0(temp_v0);
 }
+

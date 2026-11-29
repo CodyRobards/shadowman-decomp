@@ -11726,14 +11726,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:7cfff40e26b840b472521ff8f172147bfd642853a8cb54589a51ccccf113adc3"
  },
  {
-  "function": "func_80230EEC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The m2c draft is not usable as-is: it mixes func_80104EC4 calls per field with a garbage __repair_record_temp_s4 struct cast, and its loop bounds are unclear. 684 bytes, so it is a larger function. Next step: read the assembly, identify the allocation calls (func_801043F8 with sizes sp10*4 and sp10<<6), and rewrite as plain struct field stores before compiling.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795539089.2426548,
-  "score_before": 150,
-  "score_after": 150
- },
- {
   "function": "func_8021F8CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Candidate 1fbdf646d7b9 scores 4627 (best). Draft has stray __repair_rows labels and bad sp-offset macros; the sp layout (u8 sp[88], sp16/sp1E/sp20/sp24/sp28) and the 0x800/0x1000 branch on arg9 plus the D_800569CC updates still need checking against the asm. Not compiled again this session: a session-budget stop, not a verdict on the function. Next step: remove the __repair_rows label and the `if (0) goto` line, then recompile the candidate before any other edits.",
   "by": "claude-haiku-low-3",
@@ -67565,15 +67557,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:980c8fe5404515dbe0bdb798e9ac7b4ab31c0cb02b951cf71ee3e4e65cc7542d"
  },
  {
-  "function": "func_80230EEC",
-  "text": "Saved best is revision 45c9bcfc28b6 (score 45, historical, not re-verified). My rewrite 8f4c850cae3c03b5dc58 scored 445, worse. Target uses $s2 as the first loop counter, and the 0x14 field is loaded with lh (s16), not lw. Next step: restore saved best, then fix the loop-counter register assignment and the lh/lw field type before touching the frame layout.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795862607.9045756,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b1beb432a5ca65296e88b827c5f79a962b6368464f2fbd577f8b655885d7763"
- },
- {
   "function": "func_802823C4",
   "text": "Best stays saved_best 8683 (revision d7955c76ae0369c732ba). My rewrite (struct-offset form, revision 6e46bcd2664bb69fc398) scored 10399, worse. Target has a 0x90 frame with sdc1 f22/f23 saves and s0/s1 spills; my draft gets 0x80 and uses s0/s2 with no double-precision saves. The local sp50 buffer and float-typed locals are likely wrong, and the call to func_8023A0DC passes sp50 in $a3 and writes 12 bytes. Next step: declare the frame so the callee-saved $f20-$f23 are live (two f64 temporaries or a double local), then recheck the sp50 extent before touching register choice.",
   "by": "claude-haiku-low-4",
@@ -77239,15 +77222,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:81b672f3c4fb05e3ce4c1353967adc631ef981335e70d8da0c16253ecf3f6cb4"
  },
  {
-  "function": "func_80230EEC",
-  "text": "Best 10 (saved rev 775e74f7503c55f401cd). Checked this session: try_local_repairs (6 families, best 10, `<<=` variant 70); search_flags (project flags already best at 10). Retyping arg0 as u32 with a clean rewrite dropped the unrolled 16-call loop body and scored 8030, so do not drop that body. Remaining diff is byte-level: target `move $s5,$a0` is `addu` (0x21) but ours is `daddu` (0x2d), with `move $a0,$s1` the same, so the pointer temporaries are typed 64-bit. Next step: keep the saved draft's loop structure and change only the typing of the pointer temporaries (temp_s0/temp_v0_2 as u32 casts), then recompile and check whether those opcode rows go away.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795949081.7401793,
-  "score_before": 45,
-  "score_after": 10,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b1beb432a5ca65296e88b827c5f79a962b6368464f2fbd577f8b655885d7763"
- },
- {
   "function": "func_8023CA64",
   "text": "Not matched. Saved best (3110, revision 75e12177cb879f2014f1) still stands. I tried a cleaned rewrite of the same body (loops without do-while wrappers, var_s2/var_s0/var_s1 as in the target): it compiled and scored 4215 (revision ff5725d36273c377bcd6), worse. Its first divergence is register allocation of the buffer pointer: the target keeps it in $s3/$s4 (`move $s3,$v0`, `move $s4,$v0`, `move $a0,$s4` before each sh block), mine keeps it in $s2/$s3. Also the target uses `lui $v1` for D_8002D440 where mine uses `lui $at` three times. Next step: starting from the saved best, make the first buffer-pointer temp a separate local used for the sh stores and the later `move $a0` argument, so GCC allocates $s4 for it and $s3 for the second; then test the D_8002D440 store with a local u16 pointer to force the $v1 address.",
   "by": "claude-haiku-low-1",
@@ -78273,15 +78247,6 @@
   "score_before": 4234,
   "score_after": 2812,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:48da8c0fc9fd17f61d5688285c3128b03ef39c0b9172544f608fc31d62631e98"
- },
- {
-  "function": "func_80230EEC",
-  "text": "Exact source baseline score 10; six local repair variants unchanged, one worse 15, signed sp10 worse in earlier batch. Compiler switches all worse or fail. Candidate's source has pointer-to-int assignment warnings; prioritize preserving casts only if trying call/register scheduling. Move on after 20 uncompensated compiles unless a new diff improves.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795953016.6971345,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b1beb432a5ca65296e88b827c5f79a962b6368464f2fbd577f8b655885d7763"
  },
  {
   "function": "func_802B4AD4",
@@ -84167,15 +84132,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d9078b83ae8af62a3a097cac9f3c57d193185bce6d1dfdcc9b101bc712a47f9"
  },
  {
-  "function": "func_80230EEC",
-  "text": "Saved candidate rechecked score 10, 171 instructions. Pointer-to-u32 spelling and cast around temp_v0 each preserved the exact same byte diff. Current function is assigned gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations; mapped SN64 GCC 2.8.1 profile diagnostic scored 115, worse. Diff is 32-bit addu move aliases in target vs 64-bit daddu aliases in candidate under assigned compiler. Next step: test a different 32-bit arithmetic carrier/source expression for the moved pointers (e.g. explicitly preserve 32-bit address through s32), compile against assigned profile and inspect whether addu encodings replace daddu.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795970318.9229724,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b1beb432a5ca65296e88b827c5f79a962b6368464f2fbd577f8b655885d7763"
- },
- {
   "function": "func_8023FF04",
   "text": "Rebuilt scalar math from target float-call and cross-product paths; compile improved best 14373\u219214344, emitting 95/179 instructions, but the data table jump dispatch/case bodies remain structurally unmatched. Candidate also hit linker warning for .rdata+0x0 due to undeclared/unknown global table data. Next step: model the two switch tables as actual code labels/table entries (or recover overlay data declarations), then replace source switch with fallthrough/goto structure producing the target case bodies; preserve scalar calls and product math.",
   "by": "codex-gpt-6-luna-low-7",
@@ -87469,5 +87425,49 @@
   "score_before": 1,
   "score_after": 1,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_80230EEC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The m2c draft is not usable as-is: it mixes func_80104EC4 calls per field with a garbage __repair_record_temp_s4 struct cast, and its loop bounds are unclear. 684 bytes, so it is a larger function. Next step: read the assembly, identify the allocation calls (func_801043F8 with sizes sp10*4 and sp10<<6), and rewrite as plain struct field stores before compiling.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795539089.2426548,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
+  "function": "func_80230EEC",
+  "text": "Saved best is revision 45c9bcfc28b6 (score 45, historical, not re-verified). My rewrite 8f4c850cae3c03b5dc58 scored 445, worse. Target uses $s2 as the first loop counter, and the 0x14 field is loaded with lh (s16), not lw. Next step: restore saved best, then fix the loop-counter register assignment and the lh/lw field type before touching the frame layout.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795862607.9045756,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b1beb432a5ca65296e88b827c5f79a962b6368464f2fbd577f8b655885d7763"
+ },
+ {
+  "function": "func_80230EEC",
+  "text": "Best 10 (saved rev 775e74f7503c55f401cd). Checked this session: try_local_repairs (6 families, best 10, `<<=` variant 70); search_flags (project flags already best at 10). Retyping arg0 as u32 with a clean rewrite dropped the unrolled 16-call loop body and scored 8030, so do not drop that body. Remaining diff is byte-level: target `move $s5,$a0` is `addu` (0x21) but ours is `daddu` (0x2d), with `move $a0,$s1` the same, so the pointer temporaries are typed 64-bit. Next step: keep the saved draft's loop structure and change only the typing of the pointer temporaries (temp_s0/temp_v0_2 as u32 casts), then recompile and check whether those opcode rows go away.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795949081.7401793,
+  "score_before": 45,
+  "score_after": 10,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b1beb432a5ca65296e88b827c5f79a962b6368464f2fbd577f8b655885d7763"
+ },
+ {
+  "function": "func_80230EEC",
+  "text": "Exact source baseline score 10; six local repair variants unchanged, one worse 15, signed sp10 worse in earlier batch. Compiler switches all worse or fail. Candidate's source has pointer-to-int assignment warnings; prioritize preserving casts only if trying call/register scheduling. Move on after 20 uncompensated compiles unless a new diff improves.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795953016.6971345,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b1beb432a5ca65296e88b827c5f79a962b6368464f2fbd577f8b655885d7763"
+ },
+ {
+  "function": "func_80230EEC",
+  "text": "Saved candidate rechecked score 10, 171 instructions. Pointer-to-u32 spelling and cast around temp_v0 each preserved the exact same byte diff. Current function is assigned gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations; mapped SN64 GCC 2.8.1 profile diagnostic scored 115, worse. Diff is 32-bit addu move aliases in target vs 64-bit daddu aliases in candidate under assigned compiler. Next step: test a different 32-bit arithmetic carrier/source expression for the moved pointers (e.g. explicitly preserve 32-bit address through s32), compile against assigned profile and inspect whether addu encodings replace daddu.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795970318.9229724,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b1beb432a5ca65296e88b827c5f79a962b6368464f2fbd577f8b655885d7763"
  }
 ]
