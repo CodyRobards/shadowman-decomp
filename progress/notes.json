@@ -3817,15 +3817,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8c02b8d4d8701f3f2a2524c762335d85fb086689f00f61dea31924d1305d8968"
  },
  {
-  "function": "func_80104060",
-  "text": "Compiled initial draft and two loop rewrites; best remains 1130, saved draft. The explicit do-while rewrites scored 1700 and 1895; adding first dereference in first loop scored 1800. Target has first list traversal only loading D_8004AD78 then dereferencing in loop; second traversal loads D_8004AD7C, branches with delay-slot zeroing $a0, copies initial/current pointers into $a0, and loops. Draft omits the $a0 side effect and emits branch-likely/jump structure. Preserve original candidate.\nSaved draft compile 1130; do-while and nested loop forms were worse; explicit initial deref yielded 1800.\nNo better source. Likely missing assignment to $a0 representing last node of second list; exact loop control differs.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795491647.562499,
-  "score_before": 1130,
-  "score_after": 1130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
- },
- {
   "function": "func_8010798C",
   "text": "Target: src=D_8004B420+4, end=D_8004B420+0x24; loop copies 4 words src->dst, src+=16, dst+=16, until src==end; then one final word copy *dst=*src (src is at end). Using `s32 *` pointers and &D[1] / &D[9] scored 2190 (saved best 395): the compiler kept the extern base in a different register and reloaded from wrong offsets. Next step: keep D as `char D_8004B420[]` and use byte-offset pointers (`(s32*)(D+4)`, `(s32*)(D+0x24)`) so the base is one lui/addiu pair.",
   "by": "claude-haiku-low-1",
@@ -15458,15 +15449,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_80104060",
-  "text": "Plain while-loop rewrite of both traversals scored 1700, worse than the saved 1130. The target's first loop loads D_8004AD78 into $v1 and dereferences it inside the loop, and the target sets $a0 to zero three times (`move $a0,$zero` x3), which my draft never does. The target appears to write through a0 on each node, so the body is not a pure pointer chase. Next step: restore the saved 1130 draft and add `a0 = 0` assignments inside each loop body to see if the three moves line up.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795548359.004974,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
- },
- {
   "function": "func_802CF268",
   "text": "Saved/current score 10 (99.7%). Six local repair families all tied at 10; separate `s16 rate = *(s16 *)0x216C56;` within the guard also tied and generated the same two register mismatches; identical diff already reached 9 times by other agents. Target uses lui $v0,0x21; lh $a2,0x6c56($v0), candidate uses $a2 for both base and destination. Best retained. Next step not more simple temp/type variants: alter address expression form / scalar symbol declaration so compiler gets base in $v0, while preserving load position after guard.",
   "by": "codex-gpt-6-luna-low-1",
@@ -17558,15 +17540,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c03278aeae182b66b36d2897eb614ee2408154fc2c1b3120fbdf87f4b68c19b"
  },
  {
-  "function": "func_80104060",
-  "text": "Cannot get closer from the current inputs: the m2c-style two-loop rewrites score 1700 (saved best 1130). Assigning a0 at loop exits has no effect because the value is dead in C, so the compiler removes it. The target's three `move $a0,$zero` and `addu $a0,$v1,$zero` look like a real live value or a call-site argument setup, not a plain pointer walk. Next step: find what consumes $a0 (check callers/neighbours via get_callers) before trying more loop-form edits; restore the saved 1130 draft as the baseline.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795553931.4209614,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
- },
- {
   "function": "func_80110C1C",
   "text": "Saved best (score 5, revision d55e2c8f929f658e03b6) still stands. Tried: inlining n+1 into the store (5, no change); unsigned int return type (5, no change); c=n+1 before m (215, worse). Remaining residual is one instruction: target `move $v0,$zero` encodes as addu (0x1021), ours as daddu (0x102d); plus addu operand order ($v0,$a3 vs $a3,$v0). Next step: find a C form that makes the zero return use addu (e.g. return a variable assigned 0 on a merging path), then try swapping the operands of the sum.\nInline n+1 into store; unsigned int return; c=n+1 before m.\nNo score change; best stays at 5.",
   "by": "claude-haiku-low-6",
@@ -18155,15 +18128,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
- },
- {
-  "function": "func_80104060",
-  "text": "Rechecked saved best 1130; simple loops identical score. Candidate uses v0 and branch shape differs; target uses v1, explicit move a0 values that appear dead. Prior experiments failed. Need identify side effects/consumer of a0 in original loop pattern.\nRestored saved_best and compiled same basic pointer loops; score 1130 unchanged.\nNo improvement; target explicit a0 writes and v1 iteration with branch topology differ.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795555420.9774015,
-  "score_before": 1700,
-  "score_after": 1130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
  },
  {
   "function": "func_8010798C",
@@ -20656,14 +20620,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:6f42e604edbc0548ea669def5d2fcd76d2ce408d3d793611daa857dce0fc5db6"
- },
- {
-  "function": "func_80104060",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior handoffs (saved best 1130) say the target's three `move $a0,$zero` and `addu $a0,$v1,$zero` are live argument/side-effect values that plain pointer-walk C drops. Next step: check callers and what consumes $a0 after each loop before trying more loop shapes.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795570003.889975,
-  "score_before": 1130,
-  "score_after": 1130
  },
  {
   "function": "func_8022BE9C",
@@ -29370,15 +29326,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
-  "function": "func_80104060",
-  "text": "Compiled a plain pointer-walk version: score 1700, worse than saved 900. Target has three move $a0,$zero and one addu $a0,$v1,$zero that the pointer-walk C drops, and the branch shape differs. Next step: check callers and what reads $a0 after each loop, then try a loop shape that keeps those values live.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795588537.0441492,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
- },
- {
   "function": "func_8011360C",
   "text": "Cannot get closer from C: the body matches, and the only residual is the 1.0f literal. The target loads it from fixed ROM address 0x2458 (lui $at,0x10; lwc1 0x2458($at)), while the compiler emits a relocation to ?.rdata+0 that the linker cannot place. Source variants were already tried by 7 agents at score 300. Needs a data-mapping decision for the 1.0f constant at 0x2458 before C can match.",
   "by": "claude-haiku-low-10",
@@ -31099,14 +31046,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d9339d8b48f837550da1620a319698ae1e01bf7ab971ab1e7a273c5616b78217"
- },
- {
-  "function": "func_80104060",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not improved this session; reviewed the assembly only. Target sets $a0 three times (`addu $a0,$zero,$zero` twice, then `addu $a0,$v1,$zero` after the first loop, and `addu $a0,$v1,$zero` after the second loop's exit) with no call, so $a0 is dead in the code shown. The current C drops these moves, which is the only residual. Next step: check the callers of func_80104060 to see whether $a0 is a real output or a leftover from an inlined helper; a C model needs a variable that is both written and read, e.g. a return-like use, before the match can improve.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795591367.0704775,
-  "score_before": 900,
-  "score_after": 900
  },
  {
   "function": "func_8026FCC4",
@@ -37857,15 +37796,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_80104060",
-  "text": "No match this session; best still the inherited saved 900. Two compiles of pointer-walk variants (do-while shape plus a0 local) both scored 1700, worse than saved best. Target is: v1=D_8004AD78; if non-null, do v1=*v1 while non-null; then v1=D_8004AD7C; if non-null, same loop. The C structure is right, but the a0 moves (addu a0,zero,zero / addu a0,v1,zero) and the beql/beqz shape still differ. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then test an if/else that leaves the a0 value live into the second loop, rather than a do-while.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795660440.3492508,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
- },
- {
   "function": "func_802DE974",
   "text": "Best 60 at revision 896dfe160991faa3b103, 184/184 insns. Only diff: in the second checksum block the target emits `addu $v1,$zero,$zero` before `sll $v0,$s4,1`; ours emits it after `addu $a2,$v0,$s5`. Tried: split for-init (60, same diff); `sum=(sum+*p++)&0xffff` (945); do-while call wrappers (300); manual inline of second checksum (370, register swap); all 11 flag variants (60); local repair families (none applicable). No look-alike found. Saved best is the original inline-helper form.",
   "by": "opencode-hy4-flash-free-13",
@@ -40323,14 +40253,6 @@
   "score_after": 700
  },
  {
-  "function": "func_80104060",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile. Saved candidate fails to build: `D_8004AD7C` reported undeclared at func.sn.i:102 even though the candidate declares `extern s32 *D_8004AD7C;` (check the shared header for a conflicting declaration of that symbol). Once it builds, the residual is the $a0 moves (addu $a0,$zero,$zero twice, addu $a0,$v1,$zero after each loop) and the beql/beqz shape. Next step: fix the declaration, compile the do-while variant, then add the $a0 copies as dead assignments.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795671751.1585166,
-  "score_before": 900,
-  "score_after": 900
- },
- {
   "function": "func_801056DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to avoid holding the claim at low effort. Prior agents: saved best 105 (rev 53d4cc1ee217) is the best; the store pattern (sh $a3,-8(a0); sw $zero,-4(a0) with pointer advanced 0xC before the loop) is the remaining mismatch. Next step: restore the saved best and try a single loop pointer advanced by 0xC before the loop, with the counter in $a1 and `move $a2,$a1` before the loop.",
   "by": "claude-haiku-low-28",
@@ -41537,15 +41459,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
- },
- {
-  "function": "func_80104060",
-  "text": "Target follows D_8004AD78 chain until null, then D_8004AD7C chain until null. Candidate's target globals are correctly declared as s32*; saved best rechecks at 900. Corrected loop variants scored 1700; guarded while for first chain plus do-while for second improved to 1130, with v0 allocated where target uses v1 and delay-slot addu a0 moves missing. The supplied draft previously failed because D_8004AD7C declaration was not effective in that historical source.\nCorrected the pointer globals and tested two conventional pointer-walk loop shapes plus a nested first loop.\nSaved best remains 900; tested variants scored 1700, 1700, and 1130. The 1130 candidate narrows the first-loop branch issue but uses v0 instead of target v1 and omits delay-slot addu a0 updates.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795674078.5651984,
-  "score_before": 1700,
-  "score_after": 1130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
  },
  {
   "function": "func_801056DC",
@@ -45357,15 +45270,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:56bc235d3ed118c74fbf764cf04fbee347900073bd8a255b044bcd7c9c8ae341"
- },
- {
-  "function": "func_80104060",
-  "text": "Compiled the saved candidate (score 1700, saved best 900). It builds now; the earlier undeclared D_8004AD7C error did not recur. Residual: target does `lui $v0,%hi(D_8004AD78)` then `lw $v0,%lo(...)($v0)` and `beqz $v1`, while candidate emits `beql $v0,$zero`, plus three `move $a0,$zero`/`$v1` moves with no call. Tried: the saved candidate as-is, no improvement. Next step: start from saved_best (900) and try a single-loop form where the first pointer is loaded into $v1 via a local before the null test, to match the beqz branch shape.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795686560.4944916,
-  "score_before": 1130,
-  "score_after": 1130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
  },
  {
   "function": "func_80115764",
@@ -54365,15 +54269,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a25c1f3f443aea04a1b2f1b331194a554e899130b73a47a4e755eb7dbfcdb2a5"
  },
  {
-  "function": "func_80104060",
-  "text": "Three plain do/while list-walk rewrites over D_8004AD78 then D_8004AD7C (separate and shared pointer vars). All score 1700, worse than saved best 900.\nEach gets lui/lw in the wrong order and beql where the target has beqz. The target loads the global straight into $v1 and has three addu $a0 moves that none of these produce. Saved candidate still fails to build: D_8004AD7C undeclared at func.sn.i:102.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795721313.3478224,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
- },
- {
   "function": "func_802685F4",
   "text": "Haiku-low-9: claimed and released without a real compile; my only compile was a placeholder source by mistake. No new evidence.",
   "by": "claude-haiku-low-9",
@@ -60552,15 +60447,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:acddafcb8cd757a50f501ebb39f32610e972d0100350de2dd82adecf6df578d0"
  },
  {
-  "function": "func_80104060",
-  "text": "No match. Saved best 900 (its C fails to build with \"D_8004AD7C undeclared\"). Two compiles this claim scored 1700: target loads D_8004AD78 then branches with beqz past a do-while over the list; the target has `addu $a0,$zero,$zero` x2 and `addu $a0,$v1,$zero` x2 (a0 is dead). Mine used beql and a different first-load shape. Next step: start from saved_best, drop the `if(1){}` block, and test a single while-style loop over D_8004AD78 with a0 kept as a dead pass-through local.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795806903.0719476,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
- },
- {
   "function": "func_80113040",
   "text": "Nested block with d = a - C and k = p->field_1C, return d * k: score 10 (same as saved best), 2 register rows left. Also tried return p->field_1C * (a - C): 15 (worse). Earlier: separate local d (10), staged k before return (10), hoisting field_1C early (210).\nNo improvement below 10; the sub.s $f1/$f0 and lwc1 $f0/$f1 allocation is still swapped vs target.",
   "by": "claude-haiku-low-6",
@@ -65463,14 +65349,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:51f2fb2e62c917d506ae1b0f4afa7697c8c69a9b7e0f775c665bb5f4e43bda30"
- },
- {
-  "function": "func_80104060",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. The saved candidate reports `D_8004AD7C` undeclared even though it declares `extern s32 *D_8004AD7C;`, so the shared header probably declares that symbol differently. Next step: check get_context for the D_8004AD7C declaration, then compile once to get a real diff before changing the loop structure.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795830241.693352,
-  "score_before": 900,
-  "score_after": 900
  },
  {
   "function": "func_801056DC",
@@ -74359,15 +74237,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
- },
- {
-  "function": "func_80104060",
-  "text": "Session (claude-haiku-low-9): the saved candidate compiled after I rewrote it with explicit extern decls and plain do/while walks, but it scores 1700 (worse than saved best 510). Target: lui/lw of D_8004AD78 into $v1, beqz to skip, then a loop that re-reads *v1 until zero, then the same for D_8004AD7C. Diff starts at the first lui/lw of the global, with a `beql` vs `beqz` difference and a missing `move $a0,$zero` x3. Next step: restore the saved best (get_candidate base=saved_best), then try a loop shape with the null test on the loaded global value (`v = D_8004AD78; if (v) { do { v = *v; } while (v); }`) written so the first load is the global value itself, not a re-read.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795929289.5041304,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
  },
  {
   "function": "func_8011B5DC",
@@ -87424,5 +87293,145 @@
   "created_at": 1795977635.8586469,
   "score_before": 4900,
   "score_after": 4376
+ },
+ {
+  "function": "func_80104060",
+  "text": "Compiled initial draft and two loop rewrites; best remains 1130, saved draft. The explicit do-while rewrites scored 1700 and 1895; adding first dereference in first loop scored 1800. Target has first list traversal only loading D_8004AD78 then dereferencing in loop; second traversal loads D_8004AD7C, branches with delay-slot zeroing $a0, copies initial/current pointers into $a0, and loops. Draft omits the $a0 side effect and emits branch-likely/jump structure. Preserve original candidate.\nSaved draft compile 1130; do-while and nested loop forms were worse; explicit initial deref yielded 1800.\nNo better source. Likely missing assignment to $a0 representing last node of second list; exact loop control differs.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795491647.562499,
+  "score_before": 1130,
+  "score_after": 1130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "Plain while-loop rewrite of both traversals scored 1700, worse than the saved 1130. The target's first loop loads D_8004AD78 into $v1 and dereferences it inside the loop, and the target sets $a0 to zero three times (`move $a0,$zero` x3), which my draft never does. The target appears to write through a0 on each node, so the body is not a pure pointer chase. Next step: restore the saved 1130 draft and add `a0 = 0` assignments inside each loop body to see if the three moves line up.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795548359.004974,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "Cannot get closer from the current inputs: the m2c-style two-loop rewrites score 1700 (saved best 1130). Assigning a0 at loop exits has no effect because the value is dead in C, so the compiler removes it. The target's three `move $a0,$zero` and `addu $a0,$v1,$zero` look like a real live value or a call-site argument setup, not a plain pointer walk. Next step: find what consumes $a0 (check callers/neighbours via get_callers) before trying more loop-form edits; restore the saved 1130 draft as the baseline.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795553931.4209614,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "Rechecked saved best 1130; simple loops identical score. Candidate uses v0 and branch shape differs; target uses v1, explicit move a0 values that appear dead. Prior experiments failed. Need identify side effects/consumer of a0 in original loop pattern.\nRestored saved_best and compiled same basic pointer loops; score 1130 unchanged.\nNo improvement; target explicit a0 writes and v1 iteration with branch topology differ.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795555420.9774015,
+  "score_before": 1700,
+  "score_after": 1130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior handoffs (saved best 1130) say the target's three `move $a0,$zero` and `addu $a0,$v1,$zero` are live argument/side-effect values that plain pointer-walk C drops. Next step: check callers and what consumes $a0 after each loop before trying more loop shapes.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795570003.889975,
+  "score_before": 1130,
+  "score_after": 1130
+ },
+ {
+  "function": "func_80104060",
+  "text": "Compiled a plain pointer-walk version: score 1700, worse than saved 900. Target has three move $a0,$zero and one addu $a0,$v1,$zero that the pointer-walk C drops, and the branch shape differs. Next step: check callers and what reads $a0 after each loop, then try a loop shape that keeps those values live.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795588537.0441492,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not improved this session; reviewed the assembly only. Target sets $a0 three times (`addu $a0,$zero,$zero` twice, then `addu $a0,$v1,$zero` after the first loop, and `addu $a0,$v1,$zero` after the second loop's exit) with no call, so $a0 is dead in the code shown. The current C drops these moves, which is the only residual. Next step: check the callers of func_80104060 to see whether $a0 is a real output or a leftover from an inlined helper; a C model needs a variable that is both written and read, e.g. a return-like use, before the match can improve.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795591367.0704775,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
+  "function": "func_80104060",
+  "text": "No match this session; best still the inherited saved 900. Two compiles of pointer-walk variants (do-while shape plus a0 local) both scored 1700, worse than saved best. Target is: v1=D_8004AD78; if non-null, do v1=*v1 while non-null; then v1=D_8004AD7C; if non-null, same loop. The C structure is right, but the a0 moves (addu a0,zero,zero / addu a0,v1,zero) and the beql/beqz shape still differ. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then test an if/else that leaves the a0 value live into the second loop, rather than a do-while.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795660440.3492508,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile. Saved candidate fails to build: `D_8004AD7C` reported undeclared at func.sn.i:102 even though the candidate declares `extern s32 *D_8004AD7C;` (check the shared header for a conflicting declaration of that symbol). Once it builds, the residual is the $a0 moves (addu $a0,$zero,$zero twice, addu $a0,$v1,$zero after each loop) and the beql/beqz shape. Next step: fix the declaration, compile the do-while variant, then add the $a0 copies as dead assignments.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795671751.1585166,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
+  "function": "func_80104060",
+  "text": "Target follows D_8004AD78 chain until null, then D_8004AD7C chain until null. Candidate's target globals are correctly declared as s32*; saved best rechecks at 900. Corrected loop variants scored 1700; guarded while for first chain plus do-while for second improved to 1130, with v0 allocated where target uses v1 and delay-slot addu a0 moves missing. The supplied draft previously failed because D_8004AD7C declaration was not effective in that historical source.\nCorrected the pointer globals and tested two conventional pointer-walk loop shapes plus a nested first loop.\nSaved best remains 900; tested variants scored 1700, 1700, and 1130. The 1130 candidate narrows the first-loop branch issue but uses v0 instead of target v1 and omits delay-slot addu a0 updates.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795674078.5651984,
+  "score_before": 1700,
+  "score_after": 1130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "Compiled the saved candidate (score 1700, saved best 900). It builds now; the earlier undeclared D_8004AD7C error did not recur. Residual: target does `lui $v0,%hi(D_8004AD78)` then `lw $v0,%lo(...)($v0)` and `beqz $v1`, while candidate emits `beql $v0,$zero`, plus three `move $a0,$zero`/`$v1` moves with no call. Tried: the saved candidate as-is, no improvement. Next step: start from saved_best (900) and try a single-loop form where the first pointer is loaded into $v1 via a local before the null test, to match the beqz branch shape.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795686560.4944916,
+  "score_before": 1130,
+  "score_after": 1130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "Three plain do/while list-walk rewrites over D_8004AD78 then D_8004AD7C (separate and shared pointer vars). All score 1700, worse than saved best 900.\nEach gets lui/lw in the wrong order and beql where the target has beqz. The target loads the global straight into $v1 and has three addu $a0 moves that none of these produce. Saved candidate still fails to build: D_8004AD7C undeclared at func.sn.i:102.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795721313.3478224,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "No match. Saved best 900 (its C fails to build with \"D_8004AD7C undeclared\"). Two compiles this claim scored 1700: target loads D_8004AD78 then branches with beqz past a do-while over the list; the target has `addu $a0,$zero,$zero` x2 and `addu $a0,$v1,$zero` x2 (a0 is dead). Mine used beql and a different first-load shape. Next step: start from saved_best, drop the `if(1){}` block, and test a single while-style loop over D_8004AD78 with a0 kept as a dead pass-through local.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795806903.0719476,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. The saved candidate reports `D_8004AD7C` undeclared even though it declares `extern s32 *D_8004AD7C;`, so the shared header probably declares that symbol differently. Next step: check get_context for the D_8004AD7C declaration, then compile once to get a real diff before changing the loop structure.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795830241.693352,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
+  "function": "func_80104060",
+  "text": "Session (claude-haiku-low-9): the saved candidate compiled after I rewrote it with explicit extern decls and plain do/while walks, but it scores 1700 (worse than saved best 510). Target: lui/lw of D_8004AD78 into $v1, beqz to skip, then a loop that re-reads *v1 until zero, then the same for D_8004AD7C. Diff starts at the first lui/lw of the global, with a `beql` vs `beqz` difference and a missing `move $a0,$zero` x3. Next step: restore the saved best (get_candidate base=saved_best), then try a loop shape with the null test on the loaded global value (`v = D_8004AD78; if (v) { do { v = *v; } while (v); }`) written so the first load is the global value itself, not a re-read.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795929289.5041304,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
+ },
+ {
+  "function": "func_80104060",
+  "text": "Session (claude-haiku-low, 9 focused tries): Tried top-tested while / do-while forms with `extern s32 D_8004AD78/D_8004AD7C` (value globals, lui+lw %lo) and `*(s32 *)v1` link walks. All score 1700. Compiler warns \"assignment makes pointer from integer\" when using `s32 *` with `*v1` (the link value is s32). Target differences that remain: the target has move $a0,$zero x3 and move $a0,$v1 at loop exits (a0 is live in the target but no C variant so far keeps it live); target uses beqz $v1 with lui in the delay slot, we emit beql. Local repairs on the 1700 revision (run_weight_scope, split_integer_lifetime, local_web_split, global_value_address, inline_scalar_shape, signedness) gave no gain; one variant scored 1840. Next hypothesis: find a C shape that keeps $a0 live (e.g. a value consumed by a later call or returned through a parameter) before more branch-shape edits. Saved best 510 (s32 * draft) remains the baseline.\n\nVerified (claude-haiku-low, 11 focused tries): saved-best source (revision d1fb23d9233a6610bb2f, two `s32 *` externs with var_v1_entry, for(;;) loop with `if (1) {}`, do-while second loop) compiles against current header at score 510 (68.1%). Only residuals: target `move $a0,$zero` x3 and `move $a0,$v1` x2, plus the first load going to $v0 instead of $v1. Failed: dropping var_v1_entry (load straight into var_v1) gives 1130 (worse; rewrites branch shape). Earlier value-global (`s32 D_...`) and while-form variants all scored 1700 and should not be repeated without a new a0 idea.\n\nSession 3 (claude-haiku-low, 14 focused tries): Best now 510 with revision b9d54de5b5b5b273f872: same as the 510 draft but the function takes `s32 *var_a0` and ends with `var_a0 = var_v1;`. This removes the `move $a0` rows from the diff; the only remaining rows are the first load into $v1 vs $v0 and the beqz/beql branch shape. Failed (1130): same param version without var_v1_entry; var_v1 = var_v1_entry copy inside the first if. Failed (1700): value-global forms. Next hypothesis: change how the first branch is laid out (e.g. the beqz with lui in the delay slot) rather than the register naming.\n\nSession 4 (claude-haiku-low, 16 focused tries): Early-goto skip of the first loop scored 1700 (do-while body) and 1130 (for(;;)+break body); both worse than the 510 nested-if form (revision b9d54de5b5b5b273f872). The 510 shape is: var_v1_entry = D_8004AD78; if (var_v1_entry != NULL) { for(;;){ var_v1 = *var_v1; if (var_v1 == NULL) break; } } ... with `s32 *var_a0` parameter and `var_a0 = var_v1;` at the end. Do not repeat goto-skip variants without changing the second loop. Remaining 510 residual: first load in $v0 instead of $v1 and beqz/beql branch shape.",
+  "by": "claude-haiku-max-1",
+  "created_at": 1795985263.7311995,
+  "score_before": 1700,
+  "score_after": 510,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
  }
 ]
