@@ -4639,15 +4639,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:6bf3fe0c70764584748bd5777752a5bc0d825155acebfe06d2c959051187d290"
  },
  {
-  "function": "func_8028C3F0",
-  "text": "Best 502 (saved_best, pad[4] local). Target frame is 0x30 with three f32 zeros at 0x10/0x14/0x18, the s32 out-struct at 0x1c (s0 = sp+0x1c), saved s0 at 0x28, ra at 0x2c. Tried: separate float locals (507), +s32 pad[4] (502, frame size matches), f32 sp10[3] array (707, frame 0x40 wrong). Next step: restore saved_best and make the pad sit above the floats; the target's a2 = sp+0x10 suggests the float block is the arg2 array at 0x10 but the local compiler places the s32 at 0x20. Try reordering declarations (s32 first, then float array) or a struct {f32 a[3]; s32 b;} with pad.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795494021.6987436,
-  "score_before": 507,
-  "score_after": 502,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
- },
- {
   "function": "func_80282304",
   "text": "func_80282304 (48 bytes): best 220 (81.6%). Own C with the same calls scores 220; the diff is order: target loads the two float args (lui/lwc1 at 0x214BAC/0x214BB0) and lui $a2 BEFORE the frame setup (addiu sp,-0x18; sw ra; jal func_802823C4; nop; lw ra; jr; addiu sp). Mine puts the frame first. Likely a boundary issue: the leading five instructions may belong to a different function or a shared prologue. Suggest get_boundary_evidence / report_boundary before more C tries. Next step: check whether the 5 leading loads are the tail of the previous function.",
   "by": "claude-haiku-low-1",
@@ -20552,15 +20543,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d9cdb9a6c47bd59b8ea0d15891501d9666841aafe9f7c90a1b7465d6fe29b691"
  },
  {
-  "function": "func_8028C3F0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 5; 1 differing rows (1 stack; advisory).\nTarget: addiu $s0, $sp, 0x1c\nCandidate: addiu $s0, $sp, 0x20\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a2, $sp, 0x10\n  = sw $s0, 0x28($sp)\ns T: addiu $s0, $sp, 0x1c | C: addiu $s0, $sp, 0x20\n  = lw $a0, %lo(D_800459B4)($v0)\n  = mtc1 $zero, $f0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795571226.4089053,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
- },
- {
   "function": "func_8029D29C",
   "text": "Correct two-arg prototype/current candidate scored 762, but target passes D_80036D70 as a2 while candidate doesn't; explicit third argument fails as current declaration/call metadata reports too few/too many args, suggesting ABI/prototype conflict. Also mismatch frame: target -0x18, saved candidate -0x20 with sdc1/ldc1 f20 spills. Target stores float zero at offsets 0x24,0x28,0x2c and D_80036D70-derived pointer arg; candidate wrong ordering/zero register and uses 0x215CAC/CB0 hardcoded memory. Further edits unsupported without declarations/baseline context.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22746,15 +22728,6 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:66a898e5e96e5e0053f22129ecb6870584449f0a536d7d46db1de5bc76c6309b"
- },
- {
-  "function": "func_8028C3F0",
-  "text": "Best is score 1 (revision e0bf3f8d85ab008337e7): declare `s32 sp1C;` before `f32 sp10[3];`, then fill sp10 with zero and call func_8023E724(D_800459B4, 0, sp10, &sp1C); func_80109318(-1, &sp1C, 0). Only remaining diff: target `addiu $s0,$sp,0x1c`, ours `0x20`. Tried: sp10[2] vs [3] (score 7/109), separate f32 sp18 (109, worse). Next step: change where sp1C lands (e.g., a different declaration/type for the 4-byte slot, or a dummy local) so the address is sp+0x1C while keeping the 0x30 frame.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795578047.5878913,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
   "function": "func_802A1BBC",
@@ -26928,15 +26901,6 @@
   "score_before": 595,
   "score_after": 595,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d8e8bde1338a05c4831eb42672ec01b8315fc3cacf54226766914b15ac19352a"
- },
- {
-  "function": "func_8028C3F0",
-  "text": "Saved score 1 reverified. Remaining sole mismatch is stack offset for &sp1C: target computes addiu $s0,$sp,0x1c; candidate computes 0x20. Tested volatile/nonvolatile zero frame arrays, element assignment orders, array sizes 2/3/4, struct frame, u32 scalar, byte-array scalar and call prototypes; best remains candidate with `f32 sp10[3]; s32 sp1C;` and scalar temp zero initialized before array, assignments [2],[1],[0]. Most layouts that improve stack arithmetic instead lose mtc1/swc1 target zeroing; do not change those. Candidate saved_best is b3defa7e0e1361cfa235.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795585296.3820102,
-  "score_before": 707,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
   "function": "func_801130C0",
@@ -39828,15 +39792,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7b9d29218e5d4a2115ffb774c05b4926a9292df1f928df350054fe1c46170c20"
  },
  {
-  "function": "func_8028C3F0",
-  "text": "Saved candidate rechecked score 1. Only mismatch target addiu s0,sp,0x1c vs candidate 0x20. Swapping declaration order of s32 sp1C and f32 sp10[3] did not alter diff. Prior work tried arrays length 2/3/4, struct/scalar/byte-array frames, volatile/nonvolatile and store order; all worse/equal.\nSaved-best recheck; swapped local declaration order.\nNo change; same 0x20 address instead of target 0x1c.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795672615.7587376,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
- },
- {
   "function": "func_80263B5C",
   "text": "Best 440 (revision 818ffbc7ed2c7a71e12c): C matches 62/64 target insns; only target `lwc1 $f0,8($s2)` and `swc1 $f0,0x20($s0)` are missing. All 10+ ways tried to add `*(f32 *)(o + 0x20) = a1[2];` (before/after each store, after the call, via temp f32, via v18[2], and 6-way compile_variants) scored worse (550-930) because the extra float value shifts the scheduler: target's `addiu $a0/$a1/$a2` address setups stop being load-delay fillers and stores move off `$s0`. Also tried correcting func_80239398 prototype to (s32, void*, s32, s32, s32); that alone with the added store scored 600.",
   "by": "opencode-hy4-flash-free-11",
@@ -40957,15 +40912,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
- },
- {
-  "function": "func_8028C3F0",
-  "text": "Saved best score 1 (single mismatch addiu $s0,$sp,0x20 vs target 0x1c). Adding an unused s32 local after sp1C preserved the target 0x30 frame and yielded score 1; swapping that local before sp1C did not alter the mismatch. A struct frame scored 6; one extra u8[4] gave 7. Target requires one actual 4-byte slot between saved frame position and sp1C address while not changing the base offsets. Next step: try a typed s32 padding object arranged around sp10/sp1C (possibly aggregate members) and inspect stack allocation.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795675298.6582851,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
   "function": "func_80118D24",
@@ -54602,15 +54548,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c8405459b96bf7f94eedb18cfb231cea645dad6661e851ddeb83b161c1b05967"
  },
  {
-  "function": "func_8028C3F0",
-  "text": "Added an s16 pad local before sp1C (compile_patch).\nScore stays 1: still addiu $s0,$sp,0x20 vs target 0x1c. Same diff reached 12 times by earlier agents.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795726667.5941634,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
- },
- {
   "function": "func_8029001C",
   "text": "Stalled at 270 (91.2%). Saved candidate recompiled: same score, same source judged 16 times by 6 agents. Remaining diff is order only: target has `addiu $a0,$sp,0x20` before the `lui $a2,0x41a0` and the `addiu $a1,$sp,0x10`, but the candidate puts those last. Next step: move the `func_80240418` argument setup so the sp20 pointer and 0x41A00000 are materialized before the sp10 fills.",
   "by": "claude-haiku-low-10",
@@ -59464,14 +59401,6 @@
   "score_after": 1390
  },
  {
-  "function": "func_8028C3F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; claim released untouched. Saved best score 1 (addiu $s0,$sp,0x20 vs target 0x1c) per earlier agents. Next step: check whether the 0x1c offset needs the sp1C local placed after a 4-byte pad, as in the saved notes.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795808330.1898587,
-  "score_before": 1,
-  "score_after": 1
- },
- {
   "function": "func_8026F800",
   "text": "Near-match plateau at score 5 (best revision 1ce89ebf9134731a3f36). ONLY residual: target `addiu $v0,$a2,2` (base = p->start in $a2), ours `addiu $v0,$a0,2` (base = c/$a0, a copy of s). compiler_passes(combine) shows why: in our RTL `c = s` kills pseudo 84 (s, REG_DEAD) because copy propagation replaces all later uses of s with c; target keeps a distinct use of s for the +1. Tried, all neutral at score 5 with identical diff: declaration-order swap, `c = p->cur`, `&s[1]`, `(s32)s+2` temp, `void *s` + casts, chained `t = s = p->start`, `s16 *n = s;` before `c = s`, do/while(0) weight wrappers, combined neutral edits, -g. Worse: `c = s+1; p->cur = c;` (110), staged `n = s+1` (15), `p->start + 1` direct (815), gcc-2.8.1-pm (808), -fno-schedule-insns (60), -O1 (1620); other compilers do not build. Next step: find a C spelling that creates an RTL-visible second use of the start pointer that survives combine past `c = s`.",
   "by": "opencode-hy4-flash-free-14",
@@ -62242,15 +62171,6 @@
   "score_before": 1916,
   "score_after": 1916,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
- },
- {
-  "function": "func_8028C3F0",
-  "text": "Best score 1 still. Remaining diff: target `addiu $s0,$sp,0x1c`, ours 0x20. Tried this session: (a) original order (sp10 then sp1C) -> score 1; (b) reordered locals (s32 sp1C declared before f32 sp10[3]) -> score 1, no change. Same diff reached 14+ times before. Next step: try a struct local (e.g. union holding f32[3] + s32 at offset 0xC) so the s32 sits at a fixed offset from the array, or try compiler_experiments on the frame layout rather than more local reorderings.\nreordered locals: s32 sp1C before f32 sp10[3]\nno change: still score 1, addiu $s0,$sp,0x20 vs target 0x1c",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795820133.285041,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
   "function": "func_80231A5C",
@@ -74043,15 +73963,6 @@
   "score_after": 635
  },
  {
-  "function": "func_8028C3F0",
-  "text": "Not matched; saved best (score 1, __repair_fzero form) stays best. This session: plain `0.0f` stores scored 701 (GCC uses `sw $zero`, target uses `mtc1`/`swc1`); keep __repair_fzero. Adding `u8 pad[4]; if (0) pad[0]=0;` scored 7: frame becomes 0x38 and sp1C lands at 0x28, target is 0x30 with sp1C at 0x1c, so a 4-byte pad is too much. Remaining residual is only the frame/offset of sp1C (target `addiu $s0,$sp,0x1c`, frame 0x30). Next step: try a 4-byte pad that is not a separate array, e.g. move sp1C into a struct with sp10 so the frame shrinks by 8 while keeping sp10 at 0x10, or retry with the saved draft and a single-byte pad.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795937895.6255863,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
- },
- {
   "function": "func_802BA118",
   "text": "Clean rewrite (early return if arg1>=4, return -1 if D[0]==-1, while loop over 0x18-stride entries comparing key to arg0, return word at D+off+arg1*4+8) scored 2765 on rev 5f51ec1a5d32832d6b50, far worse than saved best 910. Target hoists lui a2,%hi(D) before the sltiu guard and keeps off in a2 (addiu a2,a2,0x18 in the loop delay slot). Next step: start from saved_best and only change the guard/hoist order; keep off as a2 rather than a separate variable.\nclean while-loop rewrite with separate off/p variables\nscore 2765 (worse than saved best 910), branch/order differ throughout",
   "by": "claude-haiku-low-8",
@@ -83596,15 +83507,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:57fb3859d0eef8d6a73c6da9f0ec0d0e81c818c15963fc52599f95a7822d5182"
  },
  {
-  "function": "func_8028C3F0",
-  "text": "Not matched. Saved best 1 (__repair_fzero form, revision 35ae24d6fec4c618872b) is the best candidate. Current rechecked baseline is 6 (frame 0x38 vs target 0x30). try_local_repairs family batch this session: loose zero decl 524, reordered stores 8, const global 6, staged global copy 6, struct-wrapped global 6, combined store 6. No improvement. Residual: target frame 0x30 with sp1C at 0x1c; ours 0x20 or 0x38. Next step: try a union/struct local so the s32 sits at offset 0xC of a 0x10-byte block, or compiler_experiments on the frame layout.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795968378.4003282,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
- },
- {
   "function": "func_80227B4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved candidate rechecked at score 1740. Applied local loop-counter/pointer repair families (loop_counter_share, loop_counter_copy_reuse, loop_pointer_to_index, loop_counter_init_hoist); none applicable. Remaining diff already characterized: target keeps unsigned loop count in $s0, output table pointer in $s1 and stores counter at 0x10(sp); candidate allocates counter $s1 and pointer $s2. Also target uses f25/temp f25 spill at 0x50 while candidate f24/0x48. Prior 14 variants involving narrow/volatile spill tweaks gave same output; don't repeat.",
   "by": "codex-gpt-6-luna-low-7",
@@ -87469,5 +87371,103 @@
   "score_before": 1,
   "score_after": 1,
   "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Best 502 (saved_best, pad[4] local). Target frame is 0x30 with three f32 zeros at 0x10/0x14/0x18, the s32 out-struct at 0x1c (s0 = sp+0x1c), saved s0 at 0x28, ra at 0x2c. Tried: separate float locals (507), +s32 pad[4] (502, frame size matches), f32 sp10[3] array (707, frame 0x40 wrong). Next step: restore saved_best and make the pad sit above the floats; the target's a2 = sp+0x10 suggests the float block is the arg2 array at 0x10 but the local compiler places the s32 at 0x20. Try reordering declarations (s32 first, then float array) or a struct {f32 a[3]; s32 b;} with pad.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795494021.6987436,
+  "score_before": 507,
+  "score_after": 502,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 5; 1 differing rows (1 stack; advisory).\nTarget: addiu $s0, $sp, 0x1c\nCandidate: addiu $s0, $sp, 0x20\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a2, $sp, 0x10\n  = sw $s0, 0x28($sp)\ns T: addiu $s0, $sp, 0x1c | C: addiu $s0, $sp, 0x20\n  = lw $a0, %lo(D_800459B4)($v0)\n  = mtc1 $zero, $f0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795571226.4089053,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Best is score 1 (revision e0bf3f8d85ab008337e7): declare `s32 sp1C;` before `f32 sp10[3];`, then fill sp10 with zero and call func_8023E724(D_800459B4, 0, sp10, &sp1C); func_80109318(-1, &sp1C, 0). Only remaining diff: target `addiu $s0,$sp,0x1c`, ours `0x20`. Tried: sp10[2] vs [3] (score 7/109), separate f32 sp18 (109, worse). Next step: change where sp1C lands (e.g., a different declaration/type for the 4-byte slot, or a dummy local) so the address is sp+0x1C while keeping the 0x30 frame.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795578047.5878913,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Saved score 1 reverified. Remaining sole mismatch is stack offset for &sp1C: target computes addiu $s0,$sp,0x1c; candidate computes 0x20. Tested volatile/nonvolatile zero frame arrays, element assignment orders, array sizes 2/3/4, struct frame, u32 scalar, byte-array scalar and call prototypes; best remains candidate with `f32 sp10[3]; s32 sp1C;` and scalar temp zero initialized before array, assignments [2],[1],[0]. Most layouts that improve stack arithmetic instead lose mtc1/swc1 target zeroing; do not change those. Candidate saved_best is b3defa7e0e1361cfa235.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795585296.3820102,
+  "score_before": 707,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Saved candidate rechecked score 1. Only mismatch target addiu s0,sp,0x1c vs candidate 0x20. Swapping declaration order of s32 sp1C and f32 sp10[3] did not alter diff. Prior work tried arrays length 2/3/4, struct/scalar/byte-array frames, volatile/nonvolatile and store order; all worse/equal.\nSaved-best recheck; swapped local declaration order.\nNo change; same 0x20 address instead of target 0x1c.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795672615.7587376,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Saved best score 1 (single mismatch addiu $s0,$sp,0x20 vs target 0x1c). Adding an unused s32 local after sp1C preserved the target 0x30 frame and yielded score 1; swapping that local before sp1C did not alter the mismatch. A struct frame scored 6; one extra u8[4] gave 7. Target requires one actual 4-byte slot between saved frame position and sp1C address while not changing the base offsets. Next step: try a typed s32 padding object arranged around sp10/sp1C (possibly aggregate members) and inspect stack allocation.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795675298.6582851,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Added an s16 pad local before sp1C (compile_patch).\nScore stays 1: still addiu $s0,$sp,0x20 vs target 0x1c. Same diff reached 12 times by earlier agents.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795726667.5941634,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; claim released untouched. Saved best score 1 (addiu $s0,$sp,0x20 vs target 0x1c) per earlier agents. Next step: check whether the 0x1c offset needs the sp1C local placed after a 4-byte pad, as in the saved notes.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795808330.1898587,
+  "score_before": 1,
+  "score_after": 1
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Best score 1 still. Remaining diff: target `addiu $s0,$sp,0x1c`, ours 0x20. Tried this session: (a) original order (sp10 then sp1C) -> score 1; (b) reordered locals (s32 sp1C declared before f32 sp10[3]) -> score 1, no change. Same diff reached 14+ times before. Next step: try a struct local (e.g. union holding f32[3] + s32 at offset 0xC) so the s32 sits at a fixed offset from the array, or try compiler_experiments on the frame layout rather than more local reorderings.\nreordered locals: s32 sp1C before f32 sp10[3]\nno change: still score 1, addiu $s0,$sp,0x20 vs target 0x1c",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795820133.285041,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Not matched; saved best (score 1, __repair_fzero form) stays best. This session: plain `0.0f` stores scored 701 (GCC uses `sw $zero`, target uses `mtc1`/`swc1`); keep __repair_fzero. Adding `u8 pad[4]; if (0) pad[0]=0;` scored 7: frame becomes 0x38 and sp1C lands at 0x28, target is 0x30 with sp1C at 0x1c, so a 4-byte pad is too much. Remaining residual is only the frame/offset of sp1C (target `addiu $s0,$sp,0x1c`, frame 0x30). Next step: try a 4-byte pad that is not a separate array, e.g. move sp1C into a struct with sp10 so the frame shrinks by 8 while keeping sp10 at 0x10, or retry with the saved draft and a single-byte pad.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795937895.6255863,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
+ },
+ {
+  "function": "func_8028C3F0",
+  "text": "Not matched. Saved best 1 (__repair_fzero form, revision 35ae24d6fec4c618872b) is the best candidate. Current rechecked baseline is 6 (frame 0x38 vs target 0x30). try_local_repairs family batch this session: loose zero decl 524, reordered stores 8, const global 6, staged global copy 6, struct-wrapped global 6, combined store 6. No improvement. Residual: target frame 0x30 with sp1C at 0x1c; ours 0x20 or 0x38. Next step: try a union/struct local so the s32 sits at offset 0xC of a 0x10-byte block, or compiler_experiments on the frame layout.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795968378.4003282,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  }
 ]
