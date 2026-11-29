@@ -13,6 +13,7 @@ void func_8026F800(void) {
         if (*c == -1) {
             c = s;
             p->cur = c;
+            s = p->start;
             v = *c;
             if (p->x18 != v) {
                 func_802753F0();
