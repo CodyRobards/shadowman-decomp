@@ -6970,15 +6970,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0368b10e193ceb28d3836ee6d3a4c4a7f8fc6dde8c3b9d00e142daf774837040"
  },
  {
-  "function": "func_8026E0BC",
-  "text": "Best 555 (92.7%) at revision 42095e79c105adbcb176: loop counter declared s16 (var_s3, temp_v0_5), break form. Tried: cast-only temp (1330), do/while with s16 counter (555), continue after break (555). Remaining diff: target does andi $v0,$v0,0x8000 on the flag and has addiu $v0,$s3,1 in a back-edge delay slot. Next step: make the flag an s16 temp assigned from func_8023648C before the call, and check where func_8026DFDC sits relative to the back-edge.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795498097.5093446,
-  "score_before": 760,
-  "score_after": 555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
- },
- {
   "function": "func_80240A80",
   "text": "Best 1700 (79%), revision 3b0fc20d51bd5f05c59c. Key fixes: take &D_8006A510 into a local u8 *s1 (folding &sym+0x78 into one symbol was the main cause of the 3167 score); arg0 as s32 (target does move $a1,$a0, no sign-extend). Still differs: target has a 0x28 frame with swc1 $f0,0x10($sp) and a second lh $a0,2/4($s0) call-arg sequence, plus a j to a shared tail (func_80240A80+0x124). Next step: try a 5th-argument float temp so the frame grows to 0x28, and restructure the else arm so the two lh loads and the tail jump share one call site.",
   "by": "claude-haiku-low-3",
@@ -30600,15 +30591,6 @@
   "score_after": 220
  },
  {
-  "function": "func_8026E0BC",
-  "text": "Saved best rechecked at 555 (92.7%, 79 candidate instructions vs 77 target). Local repairs cfg lifetimes and declaration order equal, signedness worsened to 1055. Changed second query to mask 0xFFFF, and manually introduced flag test; both remain 555 with identical diff. Key residual target `andi $v0,$v0,0x8000`, draft uses `$s0` copy; their resulting behavior is same but target masks original v0 before copying into s0. Also loop back-edge target uses `addiu $v0,$s3,1` and bnez displacement; draft has a call to func_8026E1A4 and different branch displacement. Prior exact repair note says for(s0=0; s0<=s3; s0++) with continue when s0==s2, instead of for(;;) manual break; test that if continuing.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795591492.4225624,
-  "score_before": 555,
-  "score_after": 555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
- },
- {
   "function": "func_80114438",
   "text": "Restored saved best (410, rev 18116a0c49d79a14170d). try_local_repairs compare=true (declaration_order/signedness/temporary_hoist variants) all scored 410, no change. Remaining diff: target loads D_8004EDF0 into $a3 (lui $a3) while candidate uses $v0 for ptr; the ptr/loop register lifetime is the issue. Next step: try making ptr a separate loop-scoped pointer or reorder the D_8004EDEC load so the base lands in $a3.",
   "by": "claude-haiku-low-1",
@@ -47306,15 +47288,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
-  "function": "func_8026E0BC",
-  "text": "Rechecked inherited best at score 10 (2 register differences, 77 target / 79 candidate instructions). Querying relevant local repairs found signedness variants: u16 temp_v0_2 worsened score to 510; unsigned temp_v0_3 preserved score 10 and same mismatch; reducing func_8026DC18 arguments worsened to 1044. No improvement.\nTested unsigned temp_v0_3; same score and diff. Other signedness/call_arity variants worsened.\nRemaining 2 diffs at flag AND: target `andi $v0,$v0,0x8000`; candidate uses saved `$s0` instead of `$v0`. Preserve exact register by adjust local lifetime/declaration around temp_v0_3.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795696899.8696904,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
- },
- {
   "function": "func_8026EE9C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Inherited best rechecked at 3833 (~50.8%). Relevant switch/table repair families had no applicable variants. Main remaining mismatch is indirect state dispatch via missing jump table jtbl_213E60 at 0x00213E60; imported ROM data lacks those bytes. Candidate hand-reconstructs pre-dispatch reads/conditions but cannot match switch without table evidence.",
   "by": "codex-gpt-6-luna-low-7",
@@ -51239,15 +51212,6 @@
   "score_before": 4165,
   "score_after": 2920,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0a89254b837d1632b5559f97976d5d50d5faa82e980d1ad2868b4fbda54af848"
- },
- {
-  "function": "func_8026E0BC",
-  "text": "Best score 10 (77/77 insns, 2 register diffs). Target has `andi $v0,$v0,0x8000` right after the first func_8023648C call (temp_v0_3 is in $v0 at the test); candidate keeps it in $s0 and emits `andi $v0,$s0,0x8000`, and the same mismatch reappears at `sll $v0,$s3,0x10`. Tried: u16/unsigned temp_v0_2 and temp_v0_3 variants (worse or same), mask 0xFFFF variant (555), and `(temp_v0_3 & 0x8000) != 0` (same 10, identical diff). Next step: keep the second call's value in a fresh temp only at the flag test, e.g. `flag = func_8023648C(temp_v0) & 0x8000` evaluated before the use in func_8026DC18, to see whether the flag test gets its own lifetime.\nreworded flag test as (temp_v0_3 & 0x8000) != 0\nscore unchanged at 10; same 2 register rows (andi $v0 vs $s0, sll $v0 vs $s3)",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795713909.3647861,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
  },
  {
   "function": "func_8026E698",
@@ -57311,15 +57275,6 @@
   "score_before": 6495,
   "score_after": 6495,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:a8a4ad006119ef0a422b0e06c23ca92baf8c1570154d4d79a507f9b22fbd2961"
- },
- {
-  "function": "func_8026E0BC",
-  "text": "Best kept: saved score 10 (99.8%, revision 94cd36c85c61feaf65d8, 2 register diffs: target `andi $v0,$v0,0x8000` and `sll $v0,$v0,0x10`, ours uses $s0/$s3). Tried this session and rejected: temp_v0_3 as s32 (310); holding `temp_v0_3 & 0x8000` in a separate s16 `flag` local (736, adds a frame change and extra and/sll, so the stack layout diverges). Earlier agents tried u16/unsigned variants (510 / 10) and reduced func_8026DC18 args (1044). Next step: from the saved 10 source only, try a single-statement change that keeps the frame: move `var_s1 = 1` after the `if (temp_v0_3 & 0x8000)` test so the andi is the first use of temp_v0_3, and do not add locals.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795738212.3900685,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
  },
  {
   "function": "func_802CD43C",
@@ -64523,15 +64478,6 @@
   "score_before": 1350,
   "score_after": 1350,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d5cddbb84c95ee7d054139916776b8cc86b66a1ee89981a99fb8278b5ed4611a"
- },
- {
-  "function": "func_8026E0BC",
-  "text": "Current best is score 5 (rev 94cd36c85c61feaf65d8, m2c-style draft, 77/77 insns). The only real diff is register-only: target `andi $v0,$v0,0x8000` right after the first func_8023648C call, ours `andi $v0,$s0,0x8000`. Earlier agents' score-10 variants (u16 temp, separate s16 flag local) were worse. Next step: try writing the flag test on the call result directly (`if (func_8023648C(temp_v0) & 0x8000)`-style restructure) or move the `temp_v0_3` read so the value stays in $v0 across the test; keep the rest unchanged.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795835032.8077714,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
  },
  {
   "function": "func_80261428",
@@ -74416,15 +74362,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ffec3ca1c27908fde4802fceb50652678087ba024d23fb744a92e280cff5817c"
  },
  {
-  "function": "func_8026E0BC",
-  "text": "claude-haiku-low-11: stopping at the session's low effort budget, not because the function is proven unmatchable. Current draft (rev 94cd36c85c61feaf65d8) scores 5 with 77/77 insns and register-only diffs. The saved best (score 1) is recorded at revision efafb7fe403063a330be but its source did not load for me, so I could not continue from it. Next step: load the saved_best source and test the flag-on-call-result form (`if (func_8023648C(temp_v0) & 0x8000)`) so the andi uses $v0.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795938767.9200675,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
- },
- {
   "function": "func_8011ABB4",
   "text": "Saved best 85 (rev ed43eb05e0319e1516b8, rechecked). Residual: target emits move $a3,$v1 (i=0) before the two table base setups and move $a2,$v1 (j) after the scale load; draft emits both after scale. Target uses lui $t1/$t5 + addiu $tN,$tN,%lo for the global table bases, draft reuses $v0 for both lui; one addu operand order differs. Tried with no gain: all 24 permutations of tbl/div/jstart/i statements; 64/720 prologue permutations; declaration reorder and initializers; i=jstart; expression-shape patches (31 identical outputs); auto local repairs timed out. Worse: hoisting j=jstart out of loop (1160), for-loop rewrite (510), direct global array access (890), swapped tbl/div (235).",
   "by": "opencode-hy4-flash-free-18",
@@ -83930,15 +83867,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9df4d76615d5a4f53577c5dbbcd40e72ada3eb8f752711e23c5d5c933465dbe"
  },
  {
-  "function": "func_8026E0BC",
-  "text": "Compiled: flag-on-call draft (rev 555c71372f959417544b) scores 5, 77/77 insns. Remaining diff is nearly all move encoding: target uses addu (bytes 0x21) for moves, mine uses daddu (0x2d), so my s16 locals are compiled with 64-bit moves. Also one register diff: target `andi $v0,$v0,0x8000` after the first func_8023648C call, mine `andi $v0,$s0,0x8000`. Saved best (score 1) is the m2c draft, not re-verified. Next step: change the s16 locals (var_s1, var_s3, var_v0, temp_v0_2, temp_v0_3) to s32 so the moves become addu, then recompile and compare against score 5.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795968936.9910812,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
- },
- {
   "function": "func_8026974C",
   "text": "Stalled at 1865 (77.2%, improved from 1876). Candidate rev 7c3350afe0751bd27753: the frame union shrunk to b[24] with sp58 struct at offset 16 and frame.b[17..19] reads. Remaining diff: target does addiu $a0,$sp,0x40 x2 and mtc1/mfc1 $f0->$a2 for the 0 arg, plus lbu $v0,0x58($sp) and move $a3,$a2. Ours has an extra sw $v0,0x58($sp) / lw $v0,0x58($sp) round-trip for the sp58 store and lui/ori 0x80808000 materialised into $v0 rather than $a1. Also target loads lui $a0,%hi(D_8002D204) then lwc1 $f0, ours uses $f1. Next step: remove the sp58 store/reload round-trip by reading the byte directly into the frame slot used by the 0x58 lbu, and try passing 0x80808000 via a single local so it lives in $a1.",
   "by": "claude-haiku-low-9",
@@ -87469,5 +87397,77 @@
   "score_before": 1142,
   "score_after": 1132,
   "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:38ce40c652d77bd70db6f9ab84ce2cc28bd584701a10b0026f4afc98eea7afb7"
+ },
+ {
+  "function": "func_8026E0BC",
+  "text": "Best 555 (92.7%) at revision 42095e79c105adbcb176: loop counter declared s16 (var_s3, temp_v0_5), break form. Tried: cast-only temp (1330), do/while with s16 counter (555), continue after break (555). Remaining diff: target does andi $v0,$v0,0x8000 on the flag and has addiu $v0,$s3,1 in a back-edge delay slot. Next step: make the flag an s16 temp assigned from func_8023648C before the call, and check where func_8026DFDC sits relative to the back-edge.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795498097.5093446,
+  "score_before": 760,
+  "score_after": 555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
+ },
+ {
+  "function": "func_8026E0BC",
+  "text": "Saved best rechecked at 555 (92.7%, 79 candidate instructions vs 77 target). Local repairs cfg lifetimes and declaration order equal, signedness worsened to 1055. Changed second query to mask 0xFFFF, and manually introduced flag test; both remain 555 with identical diff. Key residual target `andi $v0,$v0,0x8000`, draft uses `$s0` copy; their resulting behavior is same but target masks original v0 before copying into s0. Also loop back-edge target uses `addiu $v0,$s3,1` and bnez displacement; draft has a call to func_8026E1A4 and different branch displacement. Prior exact repair note says for(s0=0; s0<=s3; s0++) with continue when s0==s2, instead of for(;;) manual break; test that if continuing.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795591492.4225624,
+  "score_before": 555,
+  "score_after": 555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
+ },
+ {
+  "function": "func_8026E0BC",
+  "text": "Rechecked inherited best at score 10 (2 register differences, 77 target / 79 candidate instructions). Querying relevant local repairs found signedness variants: u16 temp_v0_2 worsened score to 510; unsigned temp_v0_3 preserved score 10 and same mismatch; reducing func_8026DC18 arguments worsened to 1044. No improvement.\nTested unsigned temp_v0_3; same score and diff. Other signedness/call_arity variants worsened.\nRemaining 2 diffs at flag AND: target `andi $v0,$v0,0x8000`; candidate uses saved `$s0` instead of `$v0`. Preserve exact register by adjust local lifetime/declaration around temp_v0_3.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795696899.8696904,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
+ },
+ {
+  "function": "func_8026E0BC",
+  "text": "Best score 10 (77/77 insns, 2 register diffs). Target has `andi $v0,$v0,0x8000` right after the first func_8023648C call (temp_v0_3 is in $v0 at the test); candidate keeps it in $s0 and emits `andi $v0,$s0,0x8000`, and the same mismatch reappears at `sll $v0,$s3,0x10`. Tried: u16/unsigned temp_v0_2 and temp_v0_3 variants (worse or same), mask 0xFFFF variant (555), and `(temp_v0_3 & 0x8000) != 0` (same 10, identical diff). Next step: keep the second call's value in a fresh temp only at the flag test, e.g. `flag = func_8023648C(temp_v0) & 0x8000` evaluated before the use in func_8026DC18, to see whether the flag test gets its own lifetime.\nreworded flag test as (temp_v0_3 & 0x8000) != 0\nscore unchanged at 10; same 2 register rows (andi $v0 vs $s0, sll $v0 vs $s3)",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795713909.3647861,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
+ },
+ {
+  "function": "func_8026E0BC",
+  "text": "Best kept: saved score 10 (99.8%, revision 94cd36c85c61feaf65d8, 2 register diffs: target `andi $v0,$v0,0x8000` and `sll $v0,$v0,0x10`, ours uses $s0/$s3). Tried this session and rejected: temp_v0_3 as s32 (310); holding `temp_v0_3 & 0x8000` in a separate s16 `flag` local (736, adds a frame change and extra and/sll, so the stack layout diverges). Earlier agents tried u16/unsigned variants (510 / 10) and reduced func_8026DC18 args (1044). Next step: from the saved 10 source only, try a single-statement change that keeps the frame: move `var_s1 = 1` after the `if (temp_v0_3 & 0x8000)` test so the andi is the first use of temp_v0_3, and do not add locals.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795738212.3900685,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
+ },
+ {
+  "function": "func_8026E0BC",
+  "text": "Current best is score 5 (rev 94cd36c85c61feaf65d8, m2c-style draft, 77/77 insns). The only real diff is register-only: target `andi $v0,$v0,0x8000` right after the first func_8023648C call, ours `andi $v0,$s0,0x8000`. Earlier agents' score-10 variants (u16 temp, separate s16 flag local) were worse. Next step: try writing the flag test on the call result directly (`if (func_8023648C(temp_v0) & 0x8000)`-style restructure) or move the `temp_v0_3` read so the value stays in $v0 across the test; keep the rest unchanged.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795835032.8077714,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
+ },
+ {
+  "function": "func_8026E0BC",
+  "text": "claude-haiku-low-11: stopping at the session's low effort budget, not because the function is proven unmatchable. Current draft (rev 94cd36c85c61feaf65d8) scores 5 with 77/77 insns and register-only diffs. The saved best (score 1) is recorded at revision efafb7fe403063a330be but its source did not load for me, so I could not continue from it. Next step: load the saved_best source and test the flag-on-call-result form (`if (func_8023648C(temp_v0) & 0x8000)`) so the andi uses $v0.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795938767.9200675,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
+ },
+ {
+  "function": "func_8026E0BC",
+  "text": "Compiled: flag-on-call draft (rev 555c71372f959417544b) scores 5, 77/77 insns. Remaining diff is nearly all move encoding: target uses addu (bytes 0x21) for moves, mine uses daddu (0x2d), so my s16 locals are compiled with 64-bit moves. Also one register diff: target `andi $v0,$v0,0x8000` after the first func_8023648C call, mine `andi $v0,$s0,0x8000`. Saved best (score 1) is the m2c draft, not re-verified. Next step: change the s16 locals (var_s1, var_s3, var_v0, temp_v0_2, temp_v0_3) to s32 so the moves become addu, then recompile and compare against score 5.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795968936.9910812,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
  }
 ]
