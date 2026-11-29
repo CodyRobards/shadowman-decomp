@@ -4508,15 +4508,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:39b5bad22bd11864de71fa85bdeb2f2717727a8b6ffa5f963e4ad5c26ccf5f34"
  },
  {
-  "function": "func_801046A0",
-  "text": "Best candidate revision ab1aeebc5d5e2f03a430 scores 230. Corrected 048F8 return use and matched callee prototypes; 05350 call must pass arg1,arg2,arg3 (callee uses its third parameter). Inverted compare/loop branch recovered target control flow and improved 825\u2192230. Attempts making arg1/arg3 pointers and using struct field layout left assembly unchanged. Explicit timeout `return 0` created an extra move; omitting it but preserving success-return branch regressed to score 825. Remaining differences are register allocation (arg0/count/result rotate s6/s2/s4 vs target s2/s4/s3) plus resulting register operands; control flow now aligns.\nCorrect callee/caller signatures and inverted branch condition; alternate pointer types and inferred record layout did not change the best output.\nRecovered target branch shape and reached score 230; remaining diff is register allocation and operand registers.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795493632.6727004,
-  "score_before": 1224,
-  "score_after": 230,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
   "function": "func_80103878",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed only as the dependency of func_8010670C; not attempted. Current best (125) is the inherited one. Next agent: start from the find_similar twins (func_80104BF0 pattern: func_80103878(x, 3, 0) with a 3-arg call).",
   "by": "claude-haiku-low-3",
@@ -8037,14 +8028,6 @@
   "created_at": 1795499525.8592644,
   "score_before": 5048,
   "score_after": 5048
- },
- {
-  "function": "func_801046A0",
-  "text": "Compiler detection: func_801046A0's saved C scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 110 under its own settings. Evidence: 12 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771107",
-  "created_at": 1795499544.0233629,
-  "score_before": 110,
-  "score_after": 100
  },
  {
   "function": "func_8027FAD0",
@@ -16067,15 +16050,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
-  "function": "func_801046A0",
-  "text": "Best stays 110 (97.6%), the saved draft (goto loop, count>=0x1E return 0 inside do-while). Remaining diff: one branch offset (target bnez 0x40, ours 0x3c) and the callee-saved register assignment (target s2=arg0, s5=arg1, s6=arg2, s4=count-ish; ours s5/s4/s2 swapped). Tried this session: rewriting the loop as if(match) return; count++; if(count>=0x1E) return 0; goto loop; scored 825, worse. Next step: keep the 110 draft and try a single compile_patch that moves `result` assignment or the return expression `arg0 + result` to use a temp, to change the branch offset by one instruction.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795552297.260076,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
   "function": "func_801071D4",
   "text": "Saved best 470 (revision 942b86b0cd0349008618): the switch's call order is wrong. Target jal order is C34, E34, F38, 018 while the draft's is F38, 018, C34, E34. Reordering the cases 0,1,2,3 (revision a086c19d596b140e2378) scored 540, worse: it changes which branch falls through to the default and the loop back-edge (target has a `j` back to the loop top, mine goes to +0x30). Not tried: a switch with the default case first. Next step: restore saved_best, then test a `goto`-based dispatch to match the j back-edge.\ncase order 0,1,2,3 with default last\nscore 470 -> 540, worse; back-edge target differs",
   "by": "claude-haiku-low-2",
@@ -18881,15 +18855,6 @@
   "score_before": 720,
   "score_after": 720,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d95e872de9cef84264d26343d936e2790ce7b0d8d5270aa6f5ce4c4cd32bd934"
- },
- {
-  "function": "func_801046A0",
-  "text": "Recompiled saved candidate score 110 (46 insns); no-op equivalent source unchanged. GCC try_compiler profile gave 100 but still not match. Local repair variants (loop_goto, argument_weight_scope, parameter_clobber) scored 200/550/520. Residual is register allocation (target arg0 in s2, arg1 s5, counter s4; candidate arg0 s5, arg1 s4, counter s2) and branch offset target bnez +0x40 vs candidate +0x3c. Next step: explore adding one argument0/arg1 use that survives across the main call to bias preserved register allocation without changing loop shape.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795559806.4516263,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
  },
  {
   "function": "func_8027035C",
@@ -21735,15 +21700,6 @@
   "score_before": 1825,
   "score_after": 520,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:12fe83b863cb0f61c8214a1cea671c432f66f42f2d39ec5750acffe3edf31b57"
- },
- {
-  "function": "func_801046A0",
-  "text": "Stopping this function for now. The if/return variant (no do-while, count++ then goto loop) scored 230, worse than the saved best 110, so the control-flow rewrite is not the fix. The remaining residual is register assignment: target arg0 in $s2, arg1 in $s5, arg2 in $s6, counter in $s4; the saved draft permutes them and the branch offset is off by one instruction (bnez +0x40 vs +0x3c). Next step: from the saved 110 draft (get_candidate base=saved_best), try reordering the first uses of arg0/arg1/arg2 so the allocator assigns s2/s5/s6, and check the branch-offset row after that.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795574265.51636,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
  },
  {
   "function": "func_80114438",
@@ -31218,14 +31174,6 @@
   "score_after": 110
  },
  {
-  "function": "func_801046A0",
-  "text": "No match yet (best 110, revision 0129ca806352d32aec9f). Remaining diff: register assignment (target arg0 in $s2, arg1 in $s5, arg2 in $s6, counter in $s4; candidate permutes them) plus a branch offset (bnez at 0x40 vs 0x3c). Not tried this session. Next step: try_compiler/compile with the sn-n64-281 profile as suggested (scored 100 there), then reorder the arg/counter locals to match the $s2/$s4/$s5/$s6 assignment.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795591717.2070017,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_80106498",
   "text": "Standalone C (*arg0=arg1; return arg2) compiled this session: score 365. Target begins with 'j func_80106498+0xc' and a loop-back, so no standalone C can match.\nScore unchanged at 365 (27% match); no improvement.",
   "by": "claude-haiku-low-7",
@@ -33554,15 +33502,6 @@
   "score_before": 570,
   "score_after": 570,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
-  "function": "func_801046A0",
-  "text": "Tried saved C under sn-n64-281 (score 100, not 110) and reordered locals (count first): both still 110/100 with the same diff. Remaining real diff is structural: target bnez at 0x40 vs ours 0x3c, i.e. the retry path is one instruction longer in the target. Register assignment (arg0->$s2, arg1->$s5, arg2->$s6, counter->$s4) also differs. Next step: rewrite the retry block so the loop-back includes one extra instruction before the sltiu/bnez (e.g. count compare via a separate temporary or an extra reload of arg0), then re-check the register map.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795625727.1153893,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
  },
  {
   "function": "func_802DAE88",
@@ -38041,14 +37980,6 @@
   "score_after": 220
  },
  {
-  "function": "func_801046A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the claim is not held. Prior handoff says the saved C scores 100 under the sn-n64-281 profile. Next step: confirm that score with compile_and_diff, then reorder the arg/counter locals to match the $s2/$s4/$s5/$s6 assignment and the bnez offset (0x40 vs 0x3c).",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795661678.4816542,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_8010B530",
   "text": "No match this session. Best stays the saved 511 (c447ad4e39ffbd5f0579 variant with `f32 keep = arg2` is equivalent at 511). Tried: (a) arg2 address-taken, 1147 (worse); (b) `keep` local, 511 unchanged; (c) dropping temp_fa0/temp_fv0f locals and folding the float expression into the (s32) cast, 896 (worse; it adds an extra lui/lwc1 for D_80075584 and reorders the div/mod chain). Residual: frame -0x20 in target vs -0x28 in ours, $f20 spill at +0x18 vs +0x20, and mtc1 $a2,$f20 placement. Next step: keep the 511 source, but change only the $f20 live range: write the `<=` test against `arg2` after computing temp2 and temp_a1 in separate statements, so that only one callee-saved FP register is live across the call.",
   "by": "claude-haiku-low-31",
@@ -40493,15 +40424,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:58726f56d846dc9b9246c1442f120ecaecc7fa191422e7559cfc0bf697a383a6"
  },
  {
-  "function": "func_801046A0",
-  "text": "Stalled at 110 (saved C, 46/46 insns, 18 differing rows). Residuals: register assignment of arg0/arg1/arg2 into $s2/$s5/$s6, and `bnez $v0,0x40` vs mine `0x3c`. Tried: plain-if retry rewrite (230, worse); sn-n64-281 profile via try_compiler (100, same residuals); separate `tries` counter local (still 110, same diff). Next step: the bnez offset means the target has one extra instruction on the retry-exit path; try moving `return 0` out of the do/while into an explicit else branch so the exit block gains one move.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795672344.9686642,
-  "score_before": 230,
-  "score_after": 110,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
   "function": "func_8026F800",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 21; 1 differing rows (1 register; advisory).\nTarget: addiu $v0, $a2, 2\nCandidate: addiu $v0, $a0, 2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v0, 0x18($a1)\n  = beq $v0, $s0, 0x84\nr T: addiu $v0, $a2, 2 | C: addiu $v0, $a0, 2\n  = jal func_802753F0\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-11",
@@ -41613,15 +41535,6 @@
   "score_before": 370,
   "score_after": 370,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
-  "function": "func_801046A0",
-  "text": "Saved best revision 3b5a7723484ebc5249e8 rechecks at score 110. No improvement in 4 attempts. Target argument saves are s2=arg0,s5=arg1,s6=arg2,s7=arg3; retry counter s4. Conventional if/return exploratory score 825 remains worse.\nEquivalent control-flow rewrites including if/return; none beat saved best.\nNo saved-best edits.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795674855.4703298,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
  },
  {
   "function": "func_80112470",
@@ -44539,15 +44452,6 @@
   "score_before": 2442,
   "score_after": 1855,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:41bdd7a8333ae1c25875fb070d403e5751d600c02ec3b2f4d153f75c98f0e9fa"
- },
- {
-  "function": "func_801046A0",
-  "text": "This session: compiled the saved candidate (revision 0129ca806352d32aec9f), score 110, no improvement. Remaining diff is register assignment for arg0/arg1/arg2 and counter ($s2/$s5/$s4 permuted) plus bnez offset 0x40 vs 0x3c. Next step: change the loop/counter structure (e.g. count as the loop variable in a do-while) rather than resubmitting the same source, which has already been judged 8 times.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795684704.6427858,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
  },
  {
   "function": "func_802B7270",
@@ -54736,15 +54640,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:41e6b7e835bf95ada5703dc5cbdcb4cfc40ba20fa43857e9d8111e36e9464d16"
  },
  {
-  "function": "func_801046A0",
-  "text": "Session claude-haiku-low-30: recompiled the saved candidate (revision 50ba2b50c88538ea7d2b) with sn-n64-281 settings: score 230, not 110. Target's first difference is a register/stack-slot assignment; the candidate has an extra `move $s6, $a0`. Not tried: compile_patch on the saved best (110) with the arg/counter local reordering from the earlier handoff. Next step: restore saved_best (get_candidate base=saved_best), then reorder the arg/counter locals to match $s2/$s4/$s5/$s6 and check the bnez offset (0x40 vs 0x3c).",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795722970.5085433,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
   "function": "func_802543C4",
   "text": "Rechecked saved draft at score 540. Tried 6 local repairs (no improvement), then explicit if/goto dispatch rewrite; it scored 1763, worse than saved 540 and was discarded. Target dispatch starts with addiu $a0,1; beq $v1,$a0; delay nop; then beqz $v1 with delay addiu $v0,2; then beq to 2. Saved switch draft instead puts case 0 first and uses a different register allocation, explaining the 10 residual mismatching rows. Target later uses shared tail .L80254588 storing return value into state then global; candidate case blocks return separately. Need preserve target ordering and shared tail in C to improve dispatch/layout.",
   "by": "codex-gpt-6-luna-low-7",
@@ -59060,15 +58955,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:7f8e20c12a27fa0ee9bb78d1aa899aae1bb091fd4a254343b3e74f22f253f377"
  },
  {
-  "function": "func_801046A0",
-  "text": "Tried the saved best (score 100, one bnez offset diff plus register permutation of arg0/arg1/arg2/counter). Two variants both worse: count-at-top with goto/return scored 230; a reorder attempt was judged as not improving. Stopping here to move on; the next agent should start from saved best cc8f3ef0d3d586ec7d31 and try a local declaration reorder so arg0 lands in $s2.\nSaved best (score 100). Variant with count at top and goto/return instead of do-while blocks: 230, worse.\nSaved best unchanged at 100. Remaining: register assignment (target arg0 $s2, arg1 $s5, arg2 $s6, counter $s4) and bnez offset 0x40 vs 0x3c.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795799345.7943575,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
   "function": "func_80109918",
   "text": "Single shared call with a0 chosen by if/else (saved structure otherwise), two guard forms; all scored 1910 vs saved 1090. Repeated compiles produce identical instructions, so this is not a close path.\nNo improvement; the -1 path still differs in the guard branches (target beqz to epilogue, bnez $s2) and sw ordering.",
   "by": "claude-haiku-low-4",
@@ -61981,24 +61867,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:94277ec8aafbfbcca26ee1e22a1e0f3007cdc37327282c10016746222b828187"
  },
  {
-  "function": "func_801046A0",
-  "text": "Best here is 100 (rev 3b5a7723484ebc5249e8, rechecked): 46/46 insns, only register allocation of arg0/count/arg1 (target s2/s4/s5; candidate s5/s2/s4) plus one bnez delay-slot difference (target `addu $a0,$s2,$zero` loop-backedge argument reload; candidate `move $v0,$zero` from the explicit return 0) and the resulting branch-offset encoding. Declaration-order, local aliases, ++count, and comparison-operand swaps all left score at 100; do-while / for(;;) { ... break; } rewrites grew to 47 insns and scored 825. Alternate compilers all 100 or worse (sn-n64-272* 260-275).",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795812634.2199643,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
-  "function": "func_801046A0",
-  "text": "Best here is 100 (rev 3b5a7723484ebc5249e8, rechecked): 46/46 insns, only register allocation of arg0/count/arg1 (target s2/s4/s5; candidate s5/s2/s4) plus one bnez delay-slot difference (target `addu $a0,$s2,$zero` loop-backedge argument reload; candidate `move $v0,$zero` from the explicit return 0) and the resulting branch-offset encoding. Declaration-order, local aliases, ++count, and comparison-operand swaps all left score at 100; do-while / for(;;) { ... break; } rewrites grew to 47 insns and scored 825. Alternate compilers all 100 or worse (sn-n64-272* 260-275).\n\nScore 100 rechecked on saved rev 3b5a7723484ebc5249e8 (46 insns both). Remaining: target register assignment s2=arg0, s4=count, s5=arg1 vs candidate s5=arg0, s2=count, s4=arg1; target bnez delay slot `addu $a0,$s2,$zero` (loop-backedge call-arg reload) vs candidate `move $v0,$zero` (explicit return 0), changing one branch offset. This session: declaration reorder / local aliases / ++count / swapped comparison operands all stayed at 100; do-while and for(;;)break rewrites gave 825 with 47 insns; alternate compilers 100-275. See add_note.",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795812634.2199643,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
   "function": "func_8010635C",
   "text": "Saved candidate rechecked at 2595. Local repairs tried debug statement boundary, call arity, address temporary, constant local, temporary hoist and block hoist; no improvement. Changing osCreateMesgQueue arity scored worse. __builtin_trap unresolved at link, and prior break/trap variants also failed. Next step: inspect assembly around each six trap branches and try a compiler-supported C construct that emits break 1,2 while preserving call setup.",
   "by": "codex-gpt-6-luna-low-7",
@@ -64129,15 +63997,6 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7f8e20c12a27fa0ee9bb78d1aa899aae1bb091fd4a254343b3e74f22f253f377"
- },
- {
-  "function": "func_801046A0",
-  "text": "Still unmatched; saved best 100 (rev 3b5a7723484ebc5249e8) remains the best. This session: (a) while-loop rewrite scored 1325; (b) goto-loop with the timeout return written as a separate `return 0` inside the mismatch branch scored 230. Both worse than saved best. Remaining diff is register mapping (target s2/s4/s5 for arg0/count/arg1) and the bnez delay-slot arg reload. Next step: restore saved_best and try a single-variable change to the loop backedge only, leaving the return-0 path unchanged.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795823075.7780068,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
  },
  {
   "function": "func_8022B388",
@@ -71365,15 +71224,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7f8e20c12a27fa0ee9bb78d1aa899aae1bb091fd4a254343b3e74f22f253f377"
  },
  {
-  "function": "func_801046A0",
-  "text": "Still unmatched; saved best 100 (rev 3b5a7723484ebc5249e8) remains best. This session: goto-loop rewrite with `if (count < 0x1E) goto loop; return 0;` flattened scored 230 (worse), with an extra `move $s6,$a0` and different s-register assignment. Remaining diff is register mapping of arg0/count/arg1 and the bnez delay-slot reload. Next step: restore saved_best and try a do/while loop where the arg0 reload is the sole loop-carried value, or try the sn-n64-281 struct-assignment idiom for the 0xC/0x4 loads.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795880282.5092301,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
   "function": "func_802D9658",
   "text": "Blocked (4th agent). jtbl_2D6DD8 is not in a loaded ROM part (read_data says so), so the final dispatch switch can't be drafted and no full match is possible yet. My compile of a simplified rewrite scored 7395, worse than the saved best 3280; the saved best is the one to build on. Next step: load the segment containing 0x802D6DD8 (memory_regions / input .s), regenerate the m2c draft from that, then compile the full switch against the target assembly.",
   "by": "claude-haiku-low-2",
@@ -72035,15 +71885,6 @@
   "score_before": 810,
   "score_after": 590,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:920d4601f3c697241d552b10416f440026834f2d6a12ae40058a3fd24d4e859a"
- },
- {
-  "function": "func_801046A0",
-  "text": "Verified this session: goto-loop rewrite with the timeout `return 0` inside the mismatch branch scores 230, worse than saved best 100 (rev 3b5a7723484ebc5249e8). Remaining diff is register mapping (target keeps arg0 in $s2, arg1 in $s5, arg2 in $s6, count in $s4) and the bnez delay-slot reload of arg0. Extra `move $s6,$a0` in this variant is the cause. Next step: restore saved_best and try changing only the count variable's live range, not the loop shape.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795901988.511281,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
  },
  {
   "function": "func_802B0140",
@@ -87460,5 +87301,164 @@
   "score_before": 4405,
   "score_after": 3887,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:45563269cc5d46371229e799438f29d91ec9f2ad1791d8b9ee6081e7a6ed3b54"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Best candidate revision ab1aeebc5d5e2f03a430 scores 230. Corrected 048F8 return use and matched callee prototypes; 05350 call must pass arg1,arg2,arg3 (callee uses its third parameter). Inverted compare/loop branch recovered target control flow and improved 825\u2192230. Attempts making arg1/arg3 pointers and using struct field layout left assembly unchanged. Explicit timeout `return 0` created an extra move; omitting it but preserving success-return branch regressed to score 825. Remaining differences are register allocation (arg0/count/result rotate s6/s2/s4 vs target s2/s4/s3) plus resulting register operands; control flow now aligns.\nCorrect callee/caller signatures and inverted branch condition; alternate pointer types and inferred record layout did not change the best output.\nRecovered target branch shape and reached score 230; remaining diff is register allocation and operand registers.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795493632.6727004,
+  "score_before": 1224,
+  "score_after": 230,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Compiler detection: func_801046A0's saved C scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 110 under its own settings. Evidence: 12 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "permuter-30064771107",
+  "created_at": 1795499544.0233629,
+  "score_before": 110,
+  "score_after": 100
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Best stays 110 (97.6%), the saved draft (goto loop, count>=0x1E return 0 inside do-while). Remaining diff: one branch offset (target bnez 0x40, ours 0x3c) and the callee-saved register assignment (target s2=arg0, s5=arg1, s6=arg2, s4=count-ish; ours s5/s4/s2 swapped). Tried this session: rewriting the loop as if(match) return; count++; if(count>=0x1E) return 0; goto loop; scored 825, worse. Next step: keep the 110 draft and try a single compile_patch that moves `result` assignment or the return expression `arg0 + result` to use a temp, to change the branch offset by one instruction.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795552297.260076,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Recompiled saved candidate score 110 (46 insns); no-op equivalent source unchanged. GCC try_compiler profile gave 100 but still not match. Local repair variants (loop_goto, argument_weight_scope, parameter_clobber) scored 200/550/520. Residual is register allocation (target arg0 in s2, arg1 s5, counter s4; candidate arg0 s5, arg1 s4, counter s2) and branch offset target bnez +0x40 vs candidate +0x3c. Next step: explore adding one argument0/arg1 use that survives across the main call to bias preserved register allocation without changing loop shape.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795559806.4516263,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Stopping this function for now. The if/return variant (no do-while, count++ then goto loop) scored 230, worse than the saved best 110, so the control-flow rewrite is not the fix. The remaining residual is register assignment: target arg0 in $s2, arg1 in $s5, arg2 in $s6, counter in $s4; the saved draft permutes them and the branch offset is off by one instruction (bnez +0x40 vs +0x3c). Next step: from the saved 110 draft (get_candidate base=saved_best), try reordering the first uses of arg0/arg1/arg2 so the allocator assigns s2/s5/s6, and check the branch-offset row after that.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795574265.51636,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "No match yet (best 110, revision 0129ca806352d32aec9f). Remaining diff: register assignment (target arg0 in $s2, arg1 in $s5, arg2 in $s6, counter in $s4; candidate permutes them) plus a branch offset (bnez at 0x40 vs 0x3c). Not tried this session. Next step: try_compiler/compile with the sn-n64-281 profile as suggested (scored 100 there), then reorder the arg/counter locals to match the $s2/$s4/$s5/$s6 assignment.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795591717.2070017,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Tried saved C under sn-n64-281 (score 100, not 110) and reordered locals (count first): both still 110/100 with the same diff. Remaining real diff is structural: target bnez at 0x40 vs ours 0x3c, i.e. the retry path is one instruction longer in the target. Register assignment (arg0->$s2, arg1->$s5, arg2->$s6, counter->$s4) also differs. Next step: rewrite the retry block so the loop-back includes one extra instruction before the sltiu/bnez (e.g. count compare via a separate temporary or an extra reload of arg0), then re-check the register map.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795625727.1153893,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the claim is not held. Prior handoff says the saved C scores 100 under the sn-n64-281 profile. Next step: confirm that score with compile_and_diff, then reorder the arg/counter locals to match the $s2/$s4/$s5/$s6 assignment and the bnez offset (0x40 vs 0x3c).",
+  "by": "claude-haiku-low-27",
+  "created_at": 1795661678.4816542,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Stalled at 110 (saved C, 46/46 insns, 18 differing rows). Residuals: register assignment of arg0/arg1/arg2 into $s2/$s5/$s6, and `bnez $v0,0x40` vs mine `0x3c`. Tried: plain-if retry rewrite (230, worse); sn-n64-281 profile via try_compiler (100, same residuals); separate `tries` counter local (still 110, same diff). Next step: the bnez offset means the target has one extra instruction on the retry-exit path; try moving `return 0` out of the do/while into an explicit else branch so the exit block gains one move.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795672344.9686642,
+  "score_before": 230,
+  "score_after": 110,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Saved best revision 3b5a7723484ebc5249e8 rechecks at score 110. No improvement in 4 attempts. Target argument saves are s2=arg0,s5=arg1,s6=arg2,s7=arg3; retry counter s4. Conventional if/return exploratory score 825 remains worse.\nEquivalent control-flow rewrites including if/return; none beat saved best.\nNo saved-best edits.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795674855.4703298,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "This session: compiled the saved candidate (revision 0129ca806352d32aec9f), score 110, no improvement. Remaining diff is register assignment for arg0/arg1/arg2 and counter ($s2/$s5/$s4 permuted) plus bnez offset 0x40 vs 0x3c. Next step: change the loop/counter structure (e.g. count as the loop variable in a do-while) rather than resubmitting the same source, which has already been judged 8 times.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795684704.6427858,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Session claude-haiku-low-30: recompiled the saved candidate (revision 50ba2b50c88538ea7d2b) with sn-n64-281 settings: score 230, not 110. Target's first difference is a register/stack-slot assignment; the candidate has an extra `move $s6, $a0`. Not tried: compile_patch on the saved best (110) with the arg/counter local reordering from the earlier handoff. Next step: restore saved_best (get_candidate base=saved_best), then reorder the arg/counter locals to match $s2/$s4/$s5/$s6 and check the bnez offset (0x40 vs 0x3c).",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795722970.5085433,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Tried the saved best (score 100, one bnez offset diff plus register permutation of arg0/arg1/arg2/counter). Two variants both worse: count-at-top with goto/return scored 230; a reorder attempt was judged as not improving. Stopping here to move on; the next agent should start from saved best cc8f3ef0d3d586ec7d31 and try a local declaration reorder so arg0 lands in $s2.\nSaved best (score 100). Variant with count at top and goto/return instead of do-while blocks: 230, worse.\nSaved best unchanged at 100. Remaining: register assignment (target arg0 $s2, arg1 $s5, arg2 $s6, counter $s4) and bnez offset 0x40 vs 0x3c.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795799345.7943575,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Best here is 100 (rev 3b5a7723484ebc5249e8, rechecked): 46/46 insns, only register allocation of arg0/count/arg1 (target s2/s4/s5; candidate s5/s2/s4) plus one bnez delay-slot difference (target `addu $a0,$s2,$zero` loop-backedge argument reload; candidate `move $v0,$zero` from the explicit return 0) and the resulting branch-offset encoding. Declaration-order, local aliases, ++count, and comparison-operand swaps all left score at 100; do-while / for(;;) { ... break; } rewrites grew to 47 insns and scored 825. Alternate compilers all 100 or worse (sn-n64-272* 260-275).",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795812634.2199643,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Best here is 100 (rev 3b5a7723484ebc5249e8, rechecked): 46/46 insns, only register allocation of arg0/count/arg1 (target s2/s4/s5; candidate s5/s2/s4) plus one bnez delay-slot difference (target `addu $a0,$s2,$zero` loop-backedge argument reload; candidate `move $v0,$zero` from the explicit return 0) and the resulting branch-offset encoding. Declaration-order, local aliases, ++count, and comparison-operand swaps all left score at 100; do-while / for(;;) { ... break; } rewrites grew to 47 insns and scored 825. Alternate compilers all 100 or worse (sn-n64-272* 260-275).\n\nScore 100 rechecked on saved rev 3b5a7723484ebc5249e8 (46 insns both). Remaining: target register assignment s2=arg0, s4=count, s5=arg1 vs candidate s5=arg0, s2=count, s4=arg1; target bnez delay slot `addu $a0,$s2,$zero` (loop-backedge call-arg reload) vs candidate `move $v0,$zero` (explicit return 0), changing one branch offset. This session: declaration reorder / local aliases / ++count / swapped comparison operands all stayed at 100; do-while and for(;;)break rewrites gave 825 with 47 insns; alternate compilers 100-275. See add_note.",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795812634.2199643,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Still unmatched; saved best 100 (rev 3b5a7723484ebc5249e8) remains the best. This session: (a) while-loop rewrite scored 1325; (b) goto-loop with the timeout return written as a separate `return 0` inside the mismatch branch scored 230. Both worse than saved best. Remaining diff is register mapping (target s2/s4/s5 for arg0/count/arg1) and the bnez delay-slot arg reload. Next step: restore saved_best and try a single-variable change to the loop backedge only, leaving the return-0 path unchanged.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795823075.7780068,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Still unmatched; saved best 100 (rev 3b5a7723484ebc5249e8) remains best. This session: goto-loop rewrite with `if (count < 0x1E) goto loop; return 0;` flattened scored 230 (worse), with an extra `move $s6,$a0` and different s-register assignment. Remaining diff is register mapping of arg0/count/arg1 and the bnez delay-slot reload. Next step: restore saved_best and try a do/while loop where the arg0 reload is the sole loop-carried value, or try the sn-n64-281 struct-assignment idiom for the 0xC/0x4 loads.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795880282.5092301,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Verified this session: goto-loop rewrite with the timeout `return 0` inside the mismatch branch scores 230, worse than saved best 100 (rev 3b5a7723484ebc5249e8). Remaining diff is register mapping (target keeps arg0 in $s2, arg1 in $s5, arg2 in $s6, count in $s4) and the bnez delay-slot reload of arg0. Extra `move $s6,$a0` in this variant is the cause. Next step: restore saved_best and try changing only the count variable's live range, not the loop shape.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795901988.511281,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
  }
 ]
