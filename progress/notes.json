@@ -3216,15 +3216,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1051867335078d7a9a96b75d6ae0b53ac0f04e2d330916fee8a69420cdf66f78"
  },
  {
-  "function": "func_80226E84",
-  "text": "Best score 1778, exact C still the m2c starting draft. Rewriting to a clean pointer/int loop with local prototypes scored 1783 and changed frame from target 0x30 to 0x28; moving term-pointer and initializing an extra local had no effect; volatile retry worsened to 2559. Target parks buffer pointer in s2, result slot in s1=capacity-1, arg2 in s6; preserves s3/s4/s5 constants for -1/0xff/0x0a and s0=dst-1; target call stores raw v0 byte, then checks unsigned low byte. Hand-written labels/gotos may be needed to preserve branch layout.\nClean s8 pointer loop with s32 return byte from decoder scored 1783 vs initial m2c 1778; declaration/initializer/local-order edits were neutral; volatile counter worsened badly.\nNo improvement. M2c remains best and reflects target's large frame, callee-save register set and label structure more closely.",
-  "by": "codex-gpt-6-luna-low-2",
-  "created_at": 1795490542.5750046,
-  "score_before": 1778,
-  "score_after": 1778,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_80237AA8",
   "text": "Four variants: s16 field and Slot-struct stores (both 1595), and a count-first `n`/`i` version with p += 0x5C before i++ (7b2d3a6e85818f992e6d, 2040). The saved best 1125 is from an earlier agent and is not in my variants.\nAll three variants are worse than saved best 1125. The target keeps the index in a0 and the count in a1, and walks the second and third lists with `move v1,a0` after a load through 0x3c / 0x0.",
   "by": "claude-haiku-low-2",
@@ -20065,15 +20056,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
-  "function": "func_80226E84",
-  "text": "Current saved candidate rechecked at 300 (93.3%). Local repair batch (explicit backedge, signedness, declaration order) and three source variants had no improvement; explicit backedge worsened to 335. First residual is prologue/register allocation and initial pointer expression: target saves s2=arg0, s6=arg2; also initializes s0 with `addu s0,a0,s3` where s3=-1, while candidate uses `addiu s0,s2,-1`. Cast from `temp_v0 & 0xFF` to `(u8)temp_v0` had no effect. Adding unused minus_one declaration was neutral. Next step: initialize a shared `minus_one=-1`, use it both in `var_s0 = arg0 + minus_one` and the termination comparison to encourage target's s3 lifetime and pointer-add instruction.\nRechecked baseline 300; local repairs and variants for loop backedge, signedness, declaration order, byte cast, and pointer temp all left the target diff unchanged; explicit backedge worsened to 335.\nTarget prologue saves s2=arg0 and s6=arg2, and uses s3=-1 both to derive initial output pointer (`addu s0,a0,s3`) and compare loop count. Candidate emits `addiu s0,s2,-1` and retains different callee-saved allocation.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795568995.3866684,
-  "score_before": 335,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_8023325C",
   "text": "Best candidate revision c285ca5282145320061e scored 730 (39 target instructions, 21 differences). Changed raw global accesses to a typed object pointer and pointer-based byte array; that improved from 987 to 730. Remaining target wants `$s0` to hold address of D_8005E9F0 and `$v1` loaded from its low relocation; candidate instead loads global pointer into `$s0`, so subsequent field operations and loop registers diverge. Explicit local register binding was rejected as inline assembly. Next step: model D_8005E9F0 as a pointer-to-pointer global and hold its address via standard C address-taking, then reload `*(&D_8005E9F0)` in the tail while retaining the typed object layout.",
   "by": "codex-gpt-6-luna-low-4",
@@ -22438,15 +22420,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:bf4156debf65769968b7d0bd9f45969cda2500186d1f75ff955fd232e5e43e94"
- },
- {
-  "function": "func_80226E84",
-  "text": "Saved best is 300 (inherited). A clean rewrite (p pointer, n counter, break-based loop, u8 compare) scored 985, worse: the target branches on the counter via `beqz $a1` and `bne $s1,$s3`, which the rewrite does not reproduce. Next step: start from the saved 300 draft and fix the prologue/register assignment (target saves s2=arg0, s6=arg2, s1=arg1-1) before changing the loop body.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795577494.1101413,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
   "function": "func_8023F2B0",
@@ -27945,14 +27918,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7f8e20c12a27fa0ee9bb78d1aa899aae1bb091fd4a254343b3e74f22f253f377"
  },
  {
-  "function": "func_80226E84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the saved work packet. Saved best 300 (inherited draft, contains m2c repair markup and a goto). Prior agents: clean rewrite scored 985; explicit backedge scored 335. Residual is prologue/register allocation (target saves s2=arg0, s6=arg2) and initial pointer expression. Next step: rebuild from the 300 draft with the markup removed and fix the s-register assignment first.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795586892.1062014,
-  "score_before": 300,
-  "score_after": 300
- },
- {
   "function": "func_8022BA1C",
   "text": "Stalled, no improvement over saved best 360 (44 insns). Tried this session, all worse than 360: plain-C rewrite of the loop (525; target keeps arg0 in $s3 saved at 0x1c, and $s5 holds the global's base, loaded once and reused); hoisting the base and buf into locals (1710; the frame and callee-saved assignment shifts badly). Lesson: the target's callee-saved set (s0 off, s1 half, s2 total, s3 arg0 pointer, s4 product, s5 global base) needs the pointer kept live across both calls; the rewrites lose that. Next step: start from saved_best and change only the pointer lifetime: keep arg0 as one s32 *p local used in every access, and move the mult/mflo product into a separate local computed after the first call's argument setup.",
   "by": "claude-haiku-low-1",
@@ -29121,15 +29086,6 @@
   "score_before": 960,
   "score_after": 960,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
-  "function": "func_80226E84",
-  "text": "Unmatched; saved best revision 3c7cdadfb28f3b2562df rechecked at 300. Target prologue saves arg0 in $s2 and arg2 in $s6; current C allocates them oppositely. Swapping initialization order (`var_s0=arg0-1; var_s2=arg0`) scored 490. Local repair batch: explicit backedge 335; masked value reuse, declaration order, signedness and temporary hoists all identical at 300. Next investigate source structure/API parameter use that encourages target $s2/$s6 allocation; avoid repeating those variants.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795588784.4799793,
-  "score_before": 490,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
   "function": "func_8026E374",
@@ -38204,15 +38160,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f80a293fcda5202cac8430bc5cf2d197f33963a1aa26f4bd20784580f78641d1"
  },
  {
-  "function": "func_80226E84",
-  "text": "Unmatched. Saved best 300 (inherited draft) still best. Clean rewrites this session: 460 (s1 = arg1 counter, decrement after 0xFF check) and 325 (s1 = arg1-1 pre-decremented, var_s0 temp). Target prologue saves arg0 in $s2 and arg2 in $s6; compiler keeps arg0 in $s1 and arg2 in $s6 in the 325 variant. Next step: start from the saved 300 candidate and write the initial pointer as `s0 = arg0 + (-1)` with arg0 copied into s2 before the first call.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795663982.2952807,
-  "score_before": 460,
-  "score_after": 325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_8025FD6C",
   "text": "Best 75 (96.5%); 22/22 instructions, only 5 rows differ: target copies arg0 into $a1 at entry and uses $a1 for sltiu/index add, candidate uses $v1; target also schedules `lui $a0,%hi(D_8007DC06)` after `lui/addiu $v1` (D_800309F0), candidate schedules it 4 rows earlier. Tried this session: swapping addition order in the base expression (no effect), adding a `u32 index = arg0` local (no effect), replacing struct indexing with explicit pointer arithmetic `*(void **)(base + (D_8007DC06 + D_20B3DC[arg0]*7)*4 + 4)` (regressed to 835: lost the $a1 copy, the *4 scaling and the +4 offset, produced D_800309F4 reference).",
   "by": "opencode-hy4-flash-free-11",
@@ -41038,15 +40985,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c65de651a08bf57b06df543ef479760749cb07b97390cce05852a7ecf7592578"
  },
  {
-  "function": "func_80226E84",
-  "text": "Improved 300\u219255. Best C (rev c9915b06139caa666185): explicit `ten=10; ff=0xFF; mone=-1;` assigned inside the `if`, comparisons use those variables, `var_s0 = arg0 + mone`, m2c do-while(0) wrappers retained. Residual 9 rows: prologue saves target s2,s1,s6 vs ours s6,s1,s2; target ten\u2192s5, ff\u2192s4, mone\u2192s3 with `addu $s0,$a0,$s3`, ours ten\u2192s3, ff\u2192s4, mone\u2192s5 with `addu $s0,$s2,$s5`. Tried: moving var_s0 init inside if (\u2192410); swapping initial var_s2/var_s1 assignment order (\u2192450); reversing constant declaration/assignment order (\u219255 same regs, or \u219265 reordered); try_local_repairs (255/55/55). Declaration and assignment order do not change which s-register ten/mone get.",
-  "by": "opencode-hy4-flash-free-10",
-  "created_at": 1795674623.6603405,
-  "score_before": 325,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_8010B530",
   "text": "Saved best a4b85ed rechecked score 511 (86.8%, target 39 instructions); preserved. Parenthesizing floating additions was score-neutral. Marking integer cast result volatile ballooned to 2145. `register s32 temp_a1` was score-neutral to 511. Main unresolved issue: target 0x20 frame (`$f20` +0x18, `$ra` +0x10), current uses 0x28 frame (`$f20` +0x20, `$ra` +0x18); also target trunc.w.s $f1/$f12 then mfc1 $a0, ours $f0 and $a2 plus nop. Frame likely affected by how locals force spills/liveness. Avoid volatile result. Target performs add.s arg0+global before stack alloc, then second add after loading divisor constant.",
   "by": "codex-gpt-6-luna-low-7",
@@ -42414,15 +42352,6 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1e6ad27fb60f1c14a6398507f37cc37a17a482cb12264b48d1428dab4ee384f7"
- },
- {
-  "function": "func_80226E84",
-  "text": "Tried this session: the saved candidate (rev 805752ddb07c) scores 325, same as the saved best. A rewrite with explicit locals (n, p, q, c, ci) and `break` instead of goto also scores 325, the same first diff. The first mismatch is control flow: the target has `addu $s0,$a0,$s3` (the q pointer is computed from arg0 plus a register holding -1) and a `beqz $a1` in a different slot, while we emit `addiu $s2,$a1,-1`. Prologue saves differ (target s2=arg0, s6=arg2). Next step: write q as `arg0 + n_init` where n_init is a separate local holding -1, so the compiler materialises the constant in a register, then check the beqz slot.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795679780.8436718,
-  "score_before": 1778,
-  "score_after": 325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
   "function": "func_8026B618",
@@ -45865,15 +45794,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:2305769aa3dd8bd161cd69eda0d776191e4a316f9b27e64332492d0719a6830a"
  },
  {
-  "function": "func_80226E84",
-  "text": "Stalled: the clean-locals rewrite scores 325 (92.7%), same as the saved best, and the prologue register/q-pointer shape has not moved in 4 compiles. Next step: derive q as a separate statement from arg0 (`q = arg0; q -= 1;`) placed before the counter init, so the q pointer is not derived from the p copy, and check whether the target's `addu $s0,$a0,$s3` implies q = arg0 + index.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795691147.6458347,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_802259B0",
   "text": "Still 110 (97.2%), 39 vs 40 insns. Tried this session: (1) `temp = D; D = (u8*)temp + 8;` with stores through temp (110, same diff); (2) same via a separate `base` local (110, same diff). The only remaining diff: target loads D into $v0, then `move $a0,$v0` as the store base, then `addiu $v0,$v0,8`; ours loads straight into $a0 and computes the bump from $a0. Next step: try making the store base a distinct value from the stored bump, e.g. store through a pointer copied from the loaded value after the `D = ...+8` assignment (`D = (u8*)base + 8; p = base;` order swapped), or write the bump with an explicit s32 add on the loaded word.",
   "by": "claude-haiku-low-2",
@@ -46887,15 +46807,6 @@
   "score_before": 1920,
   "score_after": 340,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:a57146494b43e92dcaaf0418cc73aa1500570d237982bdc879b986ed3af95441"
- },
- {
-  "function": "func_80226E84",
-  "text": "Stopping this session at turn budget. Clean rewrite scores 570 vs saved best 325; the first mismatch is the prologue pointer derivation (target `addu $s0,$a0,$s3` vs mine `addiu $s0,$s1,-1`), which I did not resolve. Next step: start from the saved 325 candidate and make q a separate statement from dst (`q = dst; q -= 1;`) before the count init.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795694403.489022,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
   "function": "func_80247518",
@@ -48601,15 +48512,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:5078d672ddf47a4bc8e9a85a93967e66c3e180ff942d8a964fd763e670443360"
  },
  {
-  "function": "func_80226E84",
-  "text": "Not matched. Saved best 325 remains the best. This session's clean rewrite scored 720 (worse); the target's saved-register set ($s0 dst, $s1 counter, $s2/$s3/$s6 extra) does not come out of that rewrite. Next step: restart from the saved 325 candidate and change only the prologue pointer derivation so `$s0 = $a0 + $s3` is produced before the loop. Releasing now: I cannot get closer in this session without a new structural idea, so the next agent should begin from the saved 325 candidate.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795700589.4760823,
-  "score_before": 720,
-  "score_after": 720,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_80247518",
   "text": "Compiled the saved candidate (revision a1665bc891f14371704e): still 380 (93.4%), 57 vs 58 insns. Differences: target has a nop in the top branch delay slot (row 21), and the three sw stores to -0x1c/-0x18/-0x14($s0) come before addiu $a0,$s0,-0x1c; ours puts the addiu before the stores. This exact diff has been reached 8 times, so it is a plateau. Next step (untested): write the three stores through q[-7]/q[-6]/q[-5] before computing the call argument q - 7, and see whether the delay-slot nop follows.",
   "by": "claude-haiku-low-30",
@@ -49668,15 +49570,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:25463cfa93bf03de01a364391927bc583017265dcfda9d340333c8c7d339ce66"
  },
  {
-  "function": "func_80226E84",
-  "text": "clean do-while rewrite with separate dst/last pointers (570); same with constants 0xA/0xFF/-1 in named locals (980, worse); both keep the saved 325 as best\nNeither rewrite beat saved 325 (revision e96972843be2bbb99b60). Target keeps 0xA/0xFF/-1 live in callee-saved regs and saves s0-s6; rewrites emit a different prologue and drop the addu $s0,$a0,$s3 pointer form. Stopping here: the remaining gap is prologue/register allocation, not control flow.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795704836.0128872,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_80283AD0",
   "text": "Best 650 (saved from 945). Target loads the three words into a2/a3/t0 and stores them to the frame before the lui $a0, the addiu $s0 (+0x24), and the float add. My code emits addiu s0 before lui a0 and the stores after. Moving the float add or q+=0x24 did not change the score. Next step: write the three copies as one Words3 struct assignment into the frame so the float add and s0 increment schedule after the stores.",
   "by": "claude-haiku-low-6",
@@ -50101,15 +49994,6 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:e5e6f2b1b0fece12a50fe327d585c06145fa3e7a3b457bac8a3152eb16135a28"
- },
- {
-  "function": "func_80226E84",
-  "text": "Not matched. Saved best 325 (revision e96972843be2bbb99b60) is still the best. My do-while rewrite with `goto done` scored 525: the prologue saves differ (target saves s2=arg0 and s6=arg2 first), and the 0xA/0xFF/-1 constants stay in callee-saved registers. Earlier rewrites scored 570 and 980. Next step (untested): start from the saved 325 and only change the loop exit so that the 0xA compare is the first branch, keeping the constants as named locals; do not rewrite the prologue.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795706623.7551928,
-  "score_before": 525,
-  "score_after": 525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
   "function": "func_802DD030",
@@ -50728,15 +50612,6 @@
   "created_at": 1795709287.7121613,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_80226E84",
-  "text": "Stopping here on this function: the rewrite is structurally different from the target (prologue save order and the beqz $a1 tail branch), and the saved best 325 is the better starting point. Next step: restore saved_best (get_candidate base=saved_best), then change only the first branch to beqz $a1 toward the tail block and keep the goto done structure.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795709402.3824532,
-  "score_before": 1685,
-  "score_after": 1685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
   "function": "func_802DE788",
@@ -56224,15 +56099,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:6104c67974e7ae55f0c685f0fd2a38cafed68ac3dee8fa4efb9532cdea8a2ffe"
  },
  {
-  "function": "func_80226E84",
-  "text": "Not matched. Clean rewrite (break-based loop, pointer p, counter n, early return for arg1==0) scored 2385 vs saved best 325; the target's leading beqz $a1 and s2=arg0 save order were not reproduced. Stopping this session at low effort: the next agent should restore saved_best and change only the first branch to beqz $a1 toward the tail block, keeping the guard_copy_hoist structure. Next step: compile that single structural change before any register work.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795731783.0350726,
-  "score_before": 2385,
-  "score_after": 2385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_8029FD28",
   "text": "Not matched; saved best 60 remains the reference (restore it with get_candidate(base=\"saved_best\")). The raw m2c draft does not compile (D_8002C112 undeclared, repair helper structs). My clean rewrite scored 2660: it uses D_8002C2A0 as a byte array, so the 0x1a2 store is emitted through %lo(D_8002C442) instead of an addiu base plus 0x1a2 offset, and the float loads are in the wrong order. Next step: start from the 60 candidate, keep D_8002C2A0 as a struct/array base (addiu $s0, %lo(D_8002C2A0) before the lhu/sh pair at 0x1a2), and test the delay-slot placement of the 0x3f store.",
   "by": "claude-haiku-low-6",
@@ -61398,15 +61264,6 @@
   "handoff_inputs": "231619f0d61bf17fb860eb5c21d40ee794cd384f9a64f4f07fb5a36598876d8d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6510ffe99c71d90e782cf6b5c5c7834338f054fd9c9b6ea2a386c8d05d2bdcb3"
  },
  {
-  "function": "func_80226E84",
-  "text": "Saved best 325 (revision e96972843be2bbb99b60, m2c draft). A historically recorded local-repair/explicit-patch source scored 55 but its C is not recoverable with the current get_candidate bases; regenerate with local repairs. Target is a read-until-newline/0xFF loop: p=arg0 (s2), n=arg1-1 (s1), a2=arg2 (s6), q=arg0-1 (s0); constants 0xA->s5, 0xFF->s4, -1->s3 materialised after the `beqz $a1` early-out; q uses `addu $s0,$a0,$s3`. Every clean rewrite I tried put p in s1 and n in s2 (swap), saved a2 first instead of third, materialised -1 before the branch, and computed q from p (`addiu $s0,$s1,-1`) rather than from arg0+s3; instruction set and loop control otherwise match exactly. Scores: clean rewrite 570, minus_one local + reorder 535, integer-address locals 535 (same diff), locals for all constants 970, local repairs (mask retype/entry split/flag inline) all equal or worse.",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795813618.0058293,
-  "score_before": 570,
-  "score_after": 535,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_80222088",
   "text": "Stalled after compiler test and assembly reconstruction: target jump table D_00200150 is absent from imported data preventing machine draft; current best manual candidate is 2380 (baseline 5445), SN64 trial 2257 but still not match. Case 4/5 argument layouts partially established from loads; exact struct type/function signatures remain uncertain.",
   "by": "codex-gpt-6-luna-low-7",
@@ -63305,15 +63162,6 @@
   "score_before": 2690,
   "score_after": 2580,
   "handoff_inputs": "549f1eea7199c38b834acb07a0cedde01e16a8d1fec6eec05349cf37641aac6a:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:369637c5f1ad5f939e18dc08120277277b4f98a3703ddd2ad663f4ce273f647d"
- },
- {
-  "function": "func_80226E84",
-  "text": "Not matched. Saved best stays at 325 (revision e96972843be2bbb99b60). My hand rewrite with a goto-based done label and locals p/q/n/c scored 865 (worse, not saved). Target: beqz $a1 first, then s2=arg0, s1=arg1-1, s6=arg2, s0=arg0-1, s5/s4/s3 = 0xA/0xFF/-1 materialised after the branch. Candidate puts arg2 save first and uses s1 for p. Next step: restore saved best, then try the s2/s1 register swap by making n a separate counter from p, as the previous handoff suggested.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795823190.552203,
-  "score_before": 535,
-  "score_after": 535,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
   "function": "func_8024B800",
@@ -71987,24 +71835,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:336a9a5254989df9f49148b5fccdd3339da2de0f92b42c874d31956715abbca1"
  },
  {
-  "function": "func_80226E84",
-  "text": "func_80226E84: best 55 = saved_best revision f8ae7d088b3b4c0035ab. Remaining 9 rows are ALL register/layout: prologue save+copy ORDER (target s2=a0, s1=a1-1, s6=a2; ours s6=a2, s1=a1-1, s2=a0), constant registers (target s5=10, s4=0xFF, s3=-1; ours s3=10, s4=0xFF, s5=-1), and target computes `addu $s0,$a0,$s3` (original a0) where ours uses `addu $s0,$s2,$s5`. Register assignment itself (ptr->s2, counter->s1, arg2->s6, var_s0->s0) already matches. Measured this session: clean rewrite using arg0 directly = 325 (ptr->s1, counter->s2); clean + local arg2_copy declared last = 140 (ptr->s1, counter->s2, arg2copy->s3, constants shift); swapping the VALUES held by the two constant locals (ten=-1, mone=10 with uses swapped) = 65 (still s3=10, s5=-1: allocator follows usage pattern, not names); clean version with that swap = 105; moving `var_s2 = arg0;` from before `if` to after `var_s0 = arg0 + mone;` = 290 but it does change codegen to `addu $s0,$a0,...` (uses original a0) so that edit is a lead for the addu difference. Removing the `__repair_loop_weight` do-while wrappers changes allocation badly; keep them. -O3 flag gives same 55; no flag profile matched.",
-  "by": "opencode-hy4-flash-free-22",
-  "created_at": 1795910019.6564288,
-  "score_before": 535,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
-  "function": "func_80226E84",
-  "text": "func_80226E84: best 55 = saved_best revision f8ae7d088b3b4c0035ab. Remaining 9 rows are ALL register/layout: prologue save+copy ORDER (target s2=a0, s1=a1-1, s6=a2; ours s6=a2, s1=a1-1, s2=a0), constant registers (target s5=10, s4=0xFF, s3=-1; ours s3=10, s4=0xFF, s5=-1), and target computes `addu $s0,$a0,$s3` (original a0) where ours uses `addu $s0,$s2,$s5`. Register assignment itself (ptr->s2, counter->s1, arg2->s6, var_s0->s0) already matches. Measured this session: clean rewrite using arg0 directly = 325 (ptr->s1, counter->s2); clean + local arg2_copy declared last = 140 (ptr->s1, counter->s2, arg2copy->s3, constants shift); swapping the VALUES held by the two constant locals (ten=-1, mone=10 with uses swapped) = 65 (still s3=10, s5=-1: allocator follows usage pattern, not names); clean version with that swap = 105; moving `var_s2 = arg0;` from before `if` to after `var_s0 = arg0 + mone;` = 290 but it does change codegen to `addu $s0,$a0,...` (uses original a0) so that edit is a lead for the addu difference. Removing the `__repair_loop_weight` do-while wrappers changes allocation badly; keep them. -O3 flag gives same 55; no flag profile matched.\n\nBest 55 (revision f8ae7d088b3b4c0035ab). All 9 remaining diff rows are register/layout only: prologue copy order (target s2=a0, s1=a1-1, s6=a2; ours s6=a2, s1=a1-1, s2=a0), constant regs (target s5=10/s4=0xff/s3=-1; ours s3=10/s4=0xff/s5=-1), and target uses original a0 for var_s0 = arg0-1 while ours uses s2. Tried: clean rewrite (325), arg2_copy local (140), value swap of constants with wrappers (65) and without (105), moving var_s2 assignment after var_s0 (290, but does produce the target's addu from a0), -O3 (55). Keep the repair-loop-weight wrappers; removing them changes allocation.\ndeclaration/statement order and constant value swaps with the saved 55-point draft\nall produced 55 or worse; moving var_s2 = arg0 after var_s0 = arg0 + mone gave 290 but made GCC use original a0 for the addu",
-  "by": "opencode-hy4-flash-free-22",
-  "created_at": 1795910019.6564288,
-  "score_before": 535,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
   "function": "func_8010EE1C",
   "text": "Restored saved_best rev f08c516b5dfedcbeecdd (score 410; one diff: target `bnez $s1,0x50` bottom loop test vs candidate `j func+0x4c`). Tried this session: natural `while (cnt != 0)` loop -> 766 (bottom bnez appears but extra frame slot, ra at 0x94, p strength-reduced to base+0x28 with shifted lwc1 offsets); explicit `do {...} while (cnt != 0)` -> 1006 (loses initial `beqz s1`, extra ra slot). Both kept the original scaffolding and declarations. Lower-scored full rewrite with proper prototypes and s16 locals -> 2613 (symbol D_80075518 folded into D_80075556, wrong frame). Saved best remains far better.",
   "by": "opencode-hy4-flash-free-18",
@@ -77941,15 +77771,6 @@
   "created_at": 1795949567.7557065,
   "score_before": 4146,
   "score_after": 4146
- },
- {
-  "function": "func_80226E84",
-  "text": "Current best remains historical/unverified revision f8ae7d088b3b4c0035ab (score 55); compiled fresh simpler pointer-loop version regressed to score 445. Earlier candidate e40ab536830a296790c3 scored 80. Difference likely register lifetimes/operation order. Target initialization includes `var_s1 = arg1 - 1`, `var_s2 = arg0`; constants 10/255/-1 then target `addu $s0,$a0,$s3` (arg0-1). Candidate's `arg0 - 1` expression hoisted too early causes arg1 decrement expression duplication/register changes. Keep saved candidate; do not promote regression.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795949613.039396,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
   "function": "func_80235470",
@@ -87469,5 +87290,184 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Best score 1778, exact C still the m2c starting draft. Rewriting to a clean pointer/int loop with local prototypes scored 1783 and changed frame from target 0x30 to 0x28; moving term-pointer and initializing an extra local had no effect; volatile retry worsened to 2559. Target parks buffer pointer in s2, result slot in s1=capacity-1, arg2 in s6; preserves s3/s4/s5 constants for -1/0xff/0x0a and s0=dst-1; target call stores raw v0 byte, then checks unsigned low byte. Hand-written labels/gotos may be needed to preserve branch layout.\nClean s8 pointer loop with s32 return byte from decoder scored 1783 vs initial m2c 1778; declaration/initializer/local-order edits were neutral; volatile counter worsened badly.\nNo improvement. M2c remains best and reflects target's large frame, callee-save register set and label structure more closely.",
+  "by": "codex-gpt-6-luna-low-2",
+  "created_at": 1795490542.5750046,
+  "score_before": 1778,
+  "score_after": 1778,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Current saved candidate rechecked at 300 (93.3%). Local repair batch (explicit backedge, signedness, declaration order) and three source variants had no improvement; explicit backedge worsened to 335. First residual is prologue/register allocation and initial pointer expression: target saves s2=arg0, s6=arg2; also initializes s0 with `addu s0,a0,s3` where s3=-1, while candidate uses `addiu s0,s2,-1`. Cast from `temp_v0 & 0xFF` to `(u8)temp_v0` had no effect. Adding unused minus_one declaration was neutral. Next step: initialize a shared `minus_one=-1`, use it both in `var_s0 = arg0 + minus_one` and the termination comparison to encourage target's s3 lifetime and pointer-add instruction.\nRechecked baseline 300; local repairs and variants for loop backedge, signedness, declaration order, byte cast, and pointer temp all left the target diff unchanged; explicit backedge worsened to 335.\nTarget prologue saves s2=arg0 and s6=arg2, and uses s3=-1 both to derive initial output pointer (`addu s0,a0,s3`) and compare loop count. Candidate emits `addiu s0,s2,-1` and retains different callee-saved allocation.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795568995.3866684,
+  "score_before": 335,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Saved best is 300 (inherited). A clean rewrite (p pointer, n counter, break-based loop, u8 compare) scored 985, worse: the target branches on the counter via `beqz $a1` and `bne $s1,$s3`, which the rewrite does not reproduce. Next step: start from the saved 300 draft and fix the prologue/register assignment (target saves s2=arg0, s6=arg2, s1=arg1-1) before changing the loop body.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795577494.1101413,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the saved work packet. Saved best 300 (inherited draft, contains m2c repair markup and a goto). Prior agents: clean rewrite scored 985; explicit backedge scored 335. Residual is prologue/register allocation (target saves s2=arg0, s6=arg2) and initial pointer expression. Next step: rebuild from the 300 draft with the markup removed and fix the s-register assignment first.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795586892.1062014,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Unmatched; saved best revision 3c7cdadfb28f3b2562df rechecked at 300. Target prologue saves arg0 in $s2 and arg2 in $s6; current C allocates them oppositely. Swapping initialization order (`var_s0=arg0-1; var_s2=arg0`) scored 490. Local repair batch: explicit backedge 335; masked value reuse, declaration order, signedness and temporary hoists all identical at 300. Next investigate source structure/API parameter use that encourages target $s2/$s6 allocation; avoid repeating those variants.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795588784.4799793,
+  "score_before": 490,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Unmatched. Saved best 300 (inherited draft) still best. Clean rewrites this session: 460 (s1 = arg1 counter, decrement after 0xFF check) and 325 (s1 = arg1-1 pre-decremented, var_s0 temp). Target prologue saves arg0 in $s2 and arg2 in $s6; compiler keeps arg0 in $s1 and arg2 in $s6 in the 325 variant. Next step: start from the saved 300 candidate and write the initial pointer as `s0 = arg0 + (-1)` with arg0 copied into s2 before the first call.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795663982.2952807,
+  "score_before": 460,
+  "score_after": 325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Improved 300\u219255. Best C (rev c9915b06139caa666185): explicit `ten=10; ff=0xFF; mone=-1;` assigned inside the `if`, comparisons use those variables, `var_s0 = arg0 + mone`, m2c do-while(0) wrappers retained. Residual 9 rows: prologue saves target s2,s1,s6 vs ours s6,s1,s2; target ten\u2192s5, ff\u2192s4, mone\u2192s3 with `addu $s0,$a0,$s3`, ours ten\u2192s3, ff\u2192s4, mone\u2192s5 with `addu $s0,$s2,$s5`. Tried: moving var_s0 init inside if (\u2192410); swapping initial var_s2/var_s1 assignment order (\u2192450); reversing constant declaration/assignment order (\u219255 same regs, or \u219265 reordered); try_local_repairs (255/55/55). Declaration and assignment order do not change which s-register ten/mone get.",
+  "by": "opencode-hy4-flash-free-10",
+  "created_at": 1795674623.6603405,
+  "score_before": 325,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Tried this session: the saved candidate (rev 805752ddb07c) scores 325, same as the saved best. A rewrite with explicit locals (n, p, q, c, ci) and `break` instead of goto also scores 325, the same first diff. The first mismatch is control flow: the target has `addu $s0,$a0,$s3` (the q pointer is computed from arg0 plus a register holding -1) and a `beqz $a1` in a different slot, while we emit `addiu $s2,$a1,-1`. Prologue saves differ (target s2=arg0, s6=arg2). Next step: write q as `arg0 + n_init` where n_init is a separate local holding -1, so the compiler materialises the constant in a register, then check the beqz slot.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795679780.8436718,
+  "score_before": 1778,
+  "score_after": 325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Stalled: the clean-locals rewrite scores 325 (92.7%), same as the saved best, and the prologue register/q-pointer shape has not moved in 4 compiles. Next step: derive q as a separate statement from arg0 (`q = arg0; q -= 1;`) placed before the counter init, so the q pointer is not derived from the p copy, and check whether the target's `addu $s0,$a0,$s3` implies q = arg0 + index.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795691147.6458347,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Stopping this session at turn budget. Clean rewrite scores 570 vs saved best 325; the first mismatch is the prologue pointer derivation (target `addu $s0,$a0,$s3` vs mine `addiu $s0,$s1,-1`), which I did not resolve. Next step: start from the saved 325 candidate and make q a separate statement from dst (`q = dst; q -= 1;`) before the count init.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795694403.489022,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Not matched. Saved best 325 remains the best. This session's clean rewrite scored 720 (worse); the target's saved-register set ($s0 dst, $s1 counter, $s2/$s3/$s6 extra) does not come out of that rewrite. Next step: restart from the saved 325 candidate and change only the prologue pointer derivation so `$s0 = $a0 + $s3` is produced before the loop. Releasing now: I cannot get closer in this session without a new structural idea, so the next agent should begin from the saved 325 candidate.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795700589.4760823,
+  "score_before": 720,
+  "score_after": 720,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "clean do-while rewrite with separate dst/last pointers (570); same with constants 0xA/0xFF/-1 in named locals (980, worse); both keep the saved 325 as best\nNeither rewrite beat saved 325 (revision e96972843be2bbb99b60). Target keeps 0xA/0xFF/-1 live in callee-saved regs and saves s0-s6; rewrites emit a different prologue and drop the addu $s0,$a0,$s3 pointer form. Stopping here: the remaining gap is prologue/register allocation, not control flow.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795704836.0128872,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Not matched. Saved best 325 (revision e96972843be2bbb99b60) is still the best. My do-while rewrite with `goto done` scored 525: the prologue saves differ (target saves s2=arg0 and s6=arg2 first), and the 0xA/0xFF/-1 constants stay in callee-saved registers. Earlier rewrites scored 570 and 980. Next step (untested): start from the saved 325 and only change the loop exit so that the 0xA compare is the first branch, keeping the constants as named locals; do not rewrite the prologue.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795706623.7551928,
+  "score_before": 525,
+  "score_after": 525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Stopping here on this function: the rewrite is structurally different from the target (prologue save order and the beqz $a1 tail branch), and the saved best 325 is the better starting point. Next step: restore saved_best (get_candidate base=saved_best), then change only the first branch to beqz $a1 toward the tail block and keep the goto done structure.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795709402.3824532,
+  "score_before": 1685,
+  "score_after": 1685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Not matched. Clean rewrite (break-based loop, pointer p, counter n, early return for arg1==0) scored 2385 vs saved best 325; the target's leading beqz $a1 and s2=arg0 save order were not reproduced. Stopping this session at low effort: the next agent should restore saved_best and change only the first branch to beqz $a1 toward the tail block, keeping the guard_copy_hoist structure. Next step: compile that single structural change before any register work.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795731783.0350726,
+  "score_before": 2385,
+  "score_after": 2385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Saved best 325 (revision e96972843be2bbb99b60, m2c draft). A historically recorded local-repair/explicit-patch source scored 55 but its C is not recoverable with the current get_candidate bases; regenerate with local repairs. Target is a read-until-newline/0xFF loop: p=arg0 (s2), n=arg1-1 (s1), a2=arg2 (s6), q=arg0-1 (s0); constants 0xA->s5, 0xFF->s4, -1->s3 materialised after the `beqz $a1` early-out; q uses `addu $s0,$a0,$s3`. Every clean rewrite I tried put p in s1 and n in s2 (swap), saved a2 first instead of third, materialised -1 before the branch, and computed q from p (`addiu $s0,$s1,-1`) rather than from arg0+s3; instruction set and loop control otherwise match exactly. Scores: clean rewrite 570, minus_one local + reorder 535, integer-address locals 535 (same diff), locals for all constants 970, local repairs (mask retype/entry split/flag inline) all equal or worse.",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795813618.0058293,
+  "score_before": 570,
+  "score_after": 535,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Not matched. Saved best stays at 325 (revision e96972843be2bbb99b60). My hand rewrite with a goto-based done label and locals p/q/n/c scored 865 (worse, not saved). Target: beqz $a1 first, then s2=arg0, s1=arg1-1, s6=arg2, s0=arg0-1, s5/s4/s3 = 0xA/0xFF/-1 materialised after the branch. Candidate puts arg2 save first and uses s1 for p. Next step: restore saved best, then try the s2/s1 register swap by making n a separate counter from p, as the previous handoff suggested.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795823190.552203,
+  "score_before": 535,
+  "score_after": 535,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "func_80226E84: best 55 = saved_best revision f8ae7d088b3b4c0035ab. Remaining 9 rows are ALL register/layout: prologue save+copy ORDER (target s2=a0, s1=a1-1, s6=a2; ours s6=a2, s1=a1-1, s2=a0), constant registers (target s5=10, s4=0xFF, s3=-1; ours s3=10, s4=0xFF, s5=-1), and target computes `addu $s0,$a0,$s3` (original a0) where ours uses `addu $s0,$s2,$s5`. Register assignment itself (ptr->s2, counter->s1, arg2->s6, var_s0->s0) already matches. Measured this session: clean rewrite using arg0 directly = 325 (ptr->s1, counter->s2); clean + local arg2_copy declared last = 140 (ptr->s1, counter->s2, arg2copy->s3, constants shift); swapping the VALUES held by the two constant locals (ten=-1, mone=10 with uses swapped) = 65 (still s3=10, s5=-1: allocator follows usage pattern, not names); clean version with that swap = 105; moving `var_s2 = arg0;` from before `if` to after `var_s0 = arg0 + mone;` = 290 but it does change codegen to `addu $s0,$a0,...` (uses original a0) so that edit is a lead for the addu difference. Removing the `__repair_loop_weight` do-while wrappers changes allocation badly; keep them. -O3 flag gives same 55; no flag profile matched.",
+  "by": "opencode-hy4-flash-free-22",
+  "created_at": 1795910019.6564288,
+  "score_before": 535,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "func_80226E84: best 55 = saved_best revision f8ae7d088b3b4c0035ab. Remaining 9 rows are ALL register/layout: prologue save+copy ORDER (target s2=a0, s1=a1-1, s6=a2; ours s6=a2, s1=a1-1, s2=a0), constant registers (target s5=10, s4=0xFF, s3=-1; ours s3=10, s4=0xFF, s5=-1), and target computes `addu $s0,$a0,$s3` (original a0) where ours uses `addu $s0,$s2,$s5`. Register assignment itself (ptr->s2, counter->s1, arg2->s6, var_s0->s0) already matches. Measured this session: clean rewrite using arg0 directly = 325 (ptr->s1, counter->s2); clean + local arg2_copy declared last = 140 (ptr->s1, counter->s2, arg2copy->s3, constants shift); swapping the VALUES held by the two constant locals (ten=-1, mone=10 with uses swapped) = 65 (still s3=10, s5=-1: allocator follows usage pattern, not names); clean version with that swap = 105; moving `var_s2 = arg0;` from before `if` to after `var_s0 = arg0 + mone;` = 290 but it does change codegen to `addu $s0,$a0,...` (uses original a0) so that edit is a lead for the addu difference. Removing the `__repair_loop_weight` do-while wrappers changes allocation badly; keep them. -O3 flag gives same 55; no flag profile matched.\n\nBest 55 (revision f8ae7d088b3b4c0035ab). All 9 remaining diff rows are register/layout only: prologue copy order (target s2=a0, s1=a1-1, s6=a2; ours s6=a2, s1=a1-1, s2=a0), constant regs (target s5=10/s4=0xff/s3=-1; ours s3=10/s4=0xff/s5=-1), and target uses original a0 for var_s0 = arg0-1 while ours uses s2. Tried: clean rewrite (325), arg2_copy local (140), value swap of constants with wrappers (65) and without (105), moving var_s2 assignment after var_s0 (290, but does produce the target's addu from a0), -O3 (55). Keep the repair-loop-weight wrappers; removing them changes allocation.\ndeclaration/statement order and constant value swaps with the saved 55-point draft\nall produced 55 or worse; moving var_s2 = arg0 after var_s0 = arg0 + mone gave 290 but made GCC use original a0 for the addu",
+  "by": "opencode-hy4-flash-free-22",
+  "created_at": 1795910019.6564288,
+  "score_before": 535,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
+ },
+ {
+  "function": "func_80226E84",
+  "text": "Current best remains historical/unverified revision f8ae7d088b3b4c0035ab (score 55); compiled fresh simpler pointer-loop version regressed to score 445. Earlier candidate e40ab536830a296790c3 scored 80. Difference likely register lifetimes/operation order. Target initialization includes `var_s1 = arg1 - 1`, `var_s2 = arg0`; constants 10/255/-1 then target `addu $s0,$a0,$s3` (arg0-1). Candidate's `arg0 - 1` expression hoisted too early causes arg1 decrement expression duplication/register changes. Keep saved candidate; do not promote regression.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795949613.039396,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  }
 ]
