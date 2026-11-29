@@ -8420,15 +8420,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:269c6522c25fd16b5b62b89a4e77d25654000461dd9f32c04519a47511b4377b"
  },
  {
-  "function": "func_80104758",
-  "text": "Best 3760 (54.6%), revision 99858c8ed5dab8d50998. The switch form (case 0x454E4421 returns; RNC/RNX share a case; FILL calls func_801048A4; default returns) beat the if-chain (4690). Remaining diffs are register allocation: target keeps arg0 in s1 and stores it at 0x14($sp), and holds the 0x52415721 / 0x454E4421 constants in s5/s4 with FILL in fp, while mine puts them in fp/s7/s4. The 0x52415721 \"RAW!\" block is also laid out before the switch in the target, which the candidate's early `continue` form doesn't reproduce. Next step: keep the switch, move the RAW block into the default path, and try reading arg0 into a 4-byte local that is spilled to 0x14($sp) first.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795504410.601683,
-  "score_before": 4873,
-  "score_after": 3760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
- },
- {
   "function": "func_8010EA80",
   "text": "Best 3167 (62.7%), revision f8cc228a33f97dada391 (same score as 8a1accb2bdfb5c2f39b2). Source is a cross product of (arg0-arg1) and (arg2-arg1) into arg3[0..2], then normalise by 1.0f/len (zero-length path writes 0), then arg3[3] = dot(arg1, arg3). Blocker: the target computes length with an inline `sqrt.s` instruction, not a call. Our `sqrtf(...)` compiles to a call, so the linker reports sqrtf as unknown (also with an explicit `f32 sqrtf(f32);` prototype). Next step: find a form the compiler lowers to sqrt.s (e.g. via a different sqrt spelling in context.h) before tuning registers; the remaining diff is stack layout (target frame 0x20 with a0/a1 kept in a1, ours 0x40 with s0/s1/ra saved). Do not use #include (rejected).",
   "by": "claude-haiku-low-2",
@@ -46109,15 +46100,6 @@
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:bc512669770bc1e4f1a8fdb0d021c0e58c6a1b635a3609fd2f4e6d5f3c826595"
  },
  {
-  "function": "func_80104758",
-  "text": "Best score 3760 (83/94 target instructions); switch form beats prior if-chain score 4690. Target keeps arg0 in s1 and arg1 in s3, constants RAW/END/FILL/RNC/RNX in s5/s4/fp/s7/s6, and aligns size with bnel increment loop. Reordering switch arms was neutral; moving FILL/default earlier worsened to 4235. A self-assignment and no-op were neutral. Remaining mismatch is register allocation and dispatch shape.\nSwitch reorder and declaration order variants; no improvement.\nTarget constants occupy s5/s4/fp/s7/s6. Candidate allocates them differently; candidate has redundant END check in RAW arm.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795689951.116569,
-  "score_before": 4873,
-  "score_after": 3760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
- },
- {
   "function": "func_802CC460",
   "text": "Saved candidate 6476 rechecks at 6476. A corrected stack-pointer macro rewrite also scored 6476; earlier obvious local-array loop rewrite regressed to 7126. Main remaining mismatch is frame/register setup: target frame is 0xa8, candidate 0xe8; target saves f22 at sp+0xa0 and uses stack words around sp+0x60, while candidate has extra saved-register slots and global-load materialization. Next step: inspect get_assembly prologue and move target stack locals into a narrowly sized struct/pointer layout to force frame <=0xa8, then compile.",
   "by": "codex-gpt-6-luna-low-7",
@@ -56126,15 +56108,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:295cd1c86cda03addd37d971e089eb41e2a77a1fab2d76c0039e4d19dc8ff02e"
  },
  {
-  "function": "func_80104758",
-  "text": "Stalled at saved best 3760 (54.6%). Tried this session: RAW (0x52415721) folded into the switch as a case with continue: 4100, worse. Target keeps the five magic constants in $s5/$s4/$fp/$s7/$s6 and tests RAW first with an sltu pivot, then tests END/FILL/RNC/RNX. Remaining diffs are register allocation and stack slot order. Next step: from the 3760 revision, keep the RAW if-block before the switch as in the saved best and try hoisting the constants into named locals before the loop so the compiler keeps them in callee-saved registers.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795728663.9946883,
-  "score_before": 5418,
-  "score_after": 4100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
- },
- {
   "function": "func_8029A504",
   "text": "Improved 4367\u21924277 by reversing float branch orientation; shrinking local byte array from 0xA8 to 0x90 reached 4275. Still differs at prologue frame (candidate 0xC8 vs target 0xB0), saves f20 at 0xA8, candidate loads global D_8007DB8C instead of forming base D_8007DB78, has wrong dt handling and packet math. Target clearly loads dt from offset 0x14, then packet calculation loads arg0+0x54 and arg0+0x50, divides first by second, multiplies constant at 0x215ABC. Tested branch_orientation and frame size only; other automatic options failed or worsened.",
   "by": "codex-gpt-6-luna-low-1",
@@ -61929,15 +61902,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8b1159e015b60794caa4855c6a25c8022dfd6cf874e22318409054ff6b2e728"
  },
  {
-  "function": "func_80104758",
-  "text": "Saved best rechecked 3275. Switch variants exhausted; loop_goto_form produced modest 3295\u21923275. Remaining differences include target branches testing constants in $s5/$s4/$fp, and argument $a0 uses s1 vs candidate s1+8. RAW path's odd v0 != END check is unreachable logically but target layout suggests control flow matters.\nSwitch-case order/layout, loop_goto_form, compact init; declaration/call-signature inspection and branch condition restructuring still pending.\nNo target match; retained 3275 candidate.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795812942.3255723,
-  "score_before": 3295,
-  "score_after": 3275,
-  "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
- },
- {
   "function": "func_8010836C",
   "text": "Current candidate verified 1070; local repair batch (inferred layout, branch orientation, address temp) no better. Shared handoff prior historical 1055/1345, key mismatch signed helper return and array loading. Current draft's args allocated s2/s1/s3 rather than target s3/s2/s1. Test declaration of func_8010F020, target includes lw $a1,($v0) after index calc.\nRecompiled saved source; local repair families inferred_record_layout, branch_orientation, address_temporary.\nNo score improvement; 1070 retained.",
   "by": "codex-gpt-6-luna-low-7",
@@ -66083,15 +66047,6 @@
   "score_before": 1180,
   "score_after": 1180,
   "handoff_inputs": "454531ba32c82ba2987ed5b213f409ab13f48721ea405201c7a083923d93e2b5:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:89ed3f8fdbd0c581ea80fe00edc77f99a4278e714c13be7e2e12ed21d7947bb8"
- },
- {
-  "function": "func_80104758",
-  "text": "Stalled at 3275 (60.5%), same source as the saved best; the claim's 3-attempt budget is spent. Target keeps the five magic constants in $s5/$s4/$fp/$s7/$s6 and tests RAW first. The candidate's constant register assignment is different, and the first differing row is the sw of the RAW constant at 0x24($sp). Earlier agents tried switch case order, loop_goto_form, and a RAW case with continue (4100, worse). Next step: try declaring the five magic constants as named locals in the order the target loads them (RAW, END, FILL, RNC, RNX) before the loop, to see whether that fixes the register allocation.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795837699.0033925,
-  "score_before": 3275,
-  "score_after": 3275,
-  "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
  },
  {
   "function": "func_8010F160",
@@ -76163,15 +76118,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:867344a76ff4348a4b2cb92d306479a3c8de9329e4974bb41629b6cc9a0b7a50"
  },
  {
-  "function": "func_80104758",
-  "text": "Low-effort session: stopping here. Baseline 3175 confirmed; the residual (constant register assignment and store order) needs a structural change I did not test. Next step: test declaring the five magic constants as locals assigned in target store order (sw $s5 at 0x24 first) to resolve the register residual.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795940466.4761457,
-  "score_before": 3275,
-  "score_after": 3175,
-  "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
- },
- {
   "function": "func_80114F90",
   "text": "No match. Clean rewrite (rev 3fe2807fae4136bbab01) scored 4145, worse than saved best 3039 (rev a12fa3fafb0e8a23f4cd). Restore saved best first. Diff: target keeps a single base pointer s2=&D_8007E680 for every global store (lui/addiu once, then all stores via s2), while my draft re-materialises D_8007E6BC with a separate lui $at and writes the 0x3c flag through that. Target also stores the 0xff fill via s1 register and builds the 0x30 record at sp+0x10 with the ra spill at 0x48. Next step: write the flag store as dst[0x3c] = 1 after dst = D_8007E680 so the base is shared, then fix the frame layout (-0x50, s0-s3 saved).",
   "by": "claude-haiku-low-4",
@@ -85929,15 +85875,6 @@
   "score_after": 197
  },
  {
-  "function": "func_80104758",
-  "text": "Stalled at 3175 (61.7%). Tried in this session: (1) saved candidate re-measured at 3175, no gain; (2) constants as block-scoped locals in store order: 3415, worse, discarded. The residual is GCC's register and store order for the five magic constants plus the goto-form loop, which needs a structural change I did not find. Next step: start from saved_best (3175), not the latest revision, and try the loop without goto (a do/while around the RAW branch) before more constant reshuffling.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795971590.4277904,
-  "score_before": 3175,
-  "score_after": 3175,
-  "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
- },
- {
   "function": "func_8011A8C4",
   "text": "Compiled the saved C under sn-n64-281 (project default): 621 (93.1%), no change from saved best. Residual: FP register allocation (target f23/f21/f22 for step/base/scale; ours f26/f24/f22), sdc1 frame slots 0x38/0x30 swapped, one extra nop, and a bnez branch-offset byte difference (bnez $v1 vs $v0 at end of first loop). Not tried under other compilers in this session. Next step: try the saved C with try_compiler(gcc-2.7.2-kmc) per the earlier probe (460 there), then change the first-loop local declaration order so step_1/base/scale are allocated to f23/f21/f22.",
   "by": "claude-haiku-low-10",
@@ -87460,5 +87397,68 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
+ },
+ {
+  "function": "func_80104758",
+  "text": "Best 3760 (54.6%), revision 99858c8ed5dab8d50998. The switch form (case 0x454E4421 returns; RNC/RNX share a case; FILL calls func_801048A4; default returns) beat the if-chain (4690). Remaining diffs are register allocation: target keeps arg0 in s1 and stores it at 0x14($sp), and holds the 0x52415721 / 0x454E4421 constants in s5/s4 with FILL in fp, while mine puts them in fp/s7/s4. The 0x52415721 \"RAW!\" block is also laid out before the switch in the target, which the candidate's early `continue` form doesn't reproduce. Next step: keep the switch, move the RAW block into the default path, and try reading arg0 into a 4-byte local that is spilled to 0x14($sp) first.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795504410.601683,
+  "score_before": 4873,
+  "score_after": 3760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
+ },
+ {
+  "function": "func_80104758",
+  "text": "Best score 3760 (83/94 target instructions); switch form beats prior if-chain score 4690. Target keeps arg0 in s1 and arg1 in s3, constants RAW/END/FILL/RNC/RNX in s5/s4/fp/s7/s6, and aligns size with bnel increment loop. Reordering switch arms was neutral; moving FILL/default earlier worsened to 4235. A self-assignment and no-op were neutral. Remaining mismatch is register allocation and dispatch shape.\nSwitch reorder and declaration order variants; no improvement.\nTarget constants occupy s5/s4/fp/s7/s6. Candidate allocates them differently; candidate has redundant END check in RAW arm.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795689951.116569,
+  "score_before": 4873,
+  "score_after": 3760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
+ },
+ {
+  "function": "func_80104758",
+  "text": "Stalled at saved best 3760 (54.6%). Tried this session: RAW (0x52415721) folded into the switch as a case with continue: 4100, worse. Target keeps the five magic constants in $s5/$s4/$fp/$s7/$s6 and tests RAW first with an sltu pivot, then tests END/FILL/RNC/RNX. Remaining diffs are register allocation and stack slot order. Next step: from the 3760 revision, keep the RAW if-block before the switch as in the saved best and try hoisting the constants into named locals before the loop so the compiler keeps them in callee-saved registers.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795728663.9946883,
+  "score_before": 5418,
+  "score_after": 4100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
+ },
+ {
+  "function": "func_80104758",
+  "text": "Saved best rechecked 3275. Switch variants exhausted; loop_goto_form produced modest 3295\u21923275. Remaining differences include target branches testing constants in $s5/$s4/$fp, and argument $a0 uses s1 vs candidate s1+8. RAW path's odd v0 != END check is unreachable logically but target layout suggests control flow matters.\nSwitch-case order/layout, loop_goto_form, compact init; declaration/call-signature inspection and branch condition restructuring still pending.\nNo target match; retained 3275 candidate.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795812942.3255723,
+  "score_before": 3295,
+  "score_after": 3275,
+  "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
+ },
+ {
+  "function": "func_80104758",
+  "text": "Stalled at 3275 (60.5%), same source as the saved best; the claim's 3-attempt budget is spent. Target keeps the five magic constants in $s5/$s4/$fp/$s7/$s6 and tests RAW first. The candidate's constant register assignment is different, and the first differing row is the sw of the RAW constant at 0x24($sp). Earlier agents tried switch case order, loop_goto_form, and a RAW case with continue (4100, worse). Next step: try declaring the five magic constants as named locals in the order the target loads them (RAW, END, FILL, RNC, RNX) before the loop, to see whether that fixes the register allocation.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795837699.0033925,
+  "score_before": 3275,
+  "score_after": 3275,
+  "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
+ },
+ {
+  "function": "func_80104758",
+  "text": "Low-effort session: stopping here. Baseline 3175 confirmed; the residual (constant register assignment and store order) needs a structural change I did not test. Next step: test declaring the five magic constants as locals assigned in target store order (sw $s5 at 0x24 first) to resolve the register residual.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795940466.4761457,
+  "score_before": 3275,
+  "score_after": 3175,
+  "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
+ },
+ {
+  "function": "func_80104758",
+  "text": "Stalled at 3175 (61.7%). Tried in this session: (1) saved candidate re-measured at 3175, no gain; (2) constants as block-scoped locals in store order: 3415, worse, discarded. The residual is GCC's register and store order for the five magic constants plus the goto-form loop, which needs a structural change I did not find. Next step: start from saved_best (3175), not the latest revision, and try the loop without goto (a do/while around the RAW branch) before more constant reshuffling.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795971590.4277904,
+  "score_before": 3175,
+  "score_after": 3175,
+  "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
  }
 ]
