@@ -6429,15 +6429,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:198f060a9b4b58056cb0d6b0de7ddc9c5544e6823dff6b0fbb57a3f99817f26a"
  },
  {
-  "function": "func_802D3A80",
-  "text": "Best score 2586 (revision 5f9670656b74401aa7c3). Learned: char* locals for the globals (g = D_80075568, o = D_8007C330) fixed the address folding (3256 -> 2586). Remaining diffs: target loads D_8007C330's pointer (lui $v1) before the D_80075568 block, and reads the three floats with the store interleaved, so ours stores into D_8007C330 too early. Also the target keeps s1 = D_80074BB0 across the call. Next step: move the store of o+0 to after the first call, and read the three floats into locals first.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795496753.5124097,
-  "score_before": 2750,
-  "score_after": 2586,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
- },
- {
   "function": "func_802CDB6C",
   "text": "Best measured score 2071/100 after restoring a candidate that compares the expression as (s32)(f0-f1*f2+f3) < D_80075544, preserving saved-best code structure. Explicitly moving D_80075544 comparison to *(s16 *)(D_80075518+0x2C) regressed to 3701; moving expression cast outside relational comparison restored 2071 but reached same diff. Automatic branch/signedness/declaration and pointer-lifetime repair batches did not change generated code. Remaining stable diff includes target lh v1,0x2c(a1) and lw global D_8002D420($v0); source currently emits global short D_80075544 and incorrect indirect-pointer access. Tried boolean restructuring and early helper-call hoisting, scores 3316 and 2696; both worse. Next step: inspect full current best candidate's machine mapping and try making D_80075518 a typed struct with s16 field at +0x2c, then reproduce target order by loading that field before trunc.w.s conversion; investigate D_8002D420 access using global-address expression rather than pointer selector.\nRecovered best after target compare restructuring; pointer lifetime and alias local repair batches retained score 2071 with no instruction changes.\nAddress rewriting score 3701; comparison cast restructuring restored 2071. Boolean and early-call rewrites scored 3316 and 2696.",
   "by": "codex-gpt-6-luna-low-1",
@@ -27895,15 +27886,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b4d14dacd2e542cd95ed3f9811e2e7e1a0093567ae474a6e722b70f1112fbadf"
  },
  {
-  "function": "func_802D3A80",
-  "text": "Saved best remains 2586, rechecked current headers. Attempts: removing direct table pointer p improved 2586 candidate? Patch score 2601, while a variation removing output pointer o tied 2586. Directly replacing both g/o with global expressions scored 3271; converting g to s32* scored 2841. Current best's key residual differences include extra s2/save at 0x18, RA saved at 0x1c versus target RA at 0x18, and table access register/indexing around instructions 63-86. Direct global base+offset expressions fold D_80075568+0x24 to D_8007558C and hurt matching.\nSix compiled attempts; best remains 2586. Removing local p and replacing its uses with repeated expressions scored 2601. A rewrite with char* g retained and output pointer o removed tied score 2586 but reached same mismatch diff.\nNo improvement. Pointer declaration choices alter register allocation and table access. Direct globals fold offset relocations and worsen output.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795586224.568432,
-  "score_before": 2876,
-  "score_after": 2586,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
- },
- {
   "function": "func_802D175C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unchanged so the next agent starts fresh. Saved best is 160 (97%), with the residual described in the earlier handoffs: the target puts sh $v0,($s1) in the delay slot of the second func_8023648C jal. Next step: try a version where the second call's result is stored through a pointer temp so the store lands in the delay slot, and check the D_209890 and D_80074BB0 declarations first, since the last compile failed on them as undeclared.",
   "by": "claude-haiku-low-8",
@@ -46144,15 +46126,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:198f060a9b4b58056cb0d6b0de7ddc9c5544e6823dff6b0fbb57a3f99817f26a"
  },
  {
-  "function": "func_802D3A80",
-  "text": "Stopping at low effort after one compile; the next agent should start from the frame difference. Still 2586 (best saved, 37 differing rows). The target saves $ra at 0x18($sp) and has no 0x1c spill. Ours adds an extra `sw $ra,0x1c($sp)` before the first call. The target loads `lui $v1,%hi(D_8007C330)` before the D_80075568 block and does the three stores as `sw a1,(t0)`/`sw a2,4(t0)`/`sw a3,8(t0)`, but ours interleaves them. Next step: try a 0x10-byte pad in the frame (the `u8 pad[16]; if (0) pad[0]=0;` trick), then re-check the store order.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795689420.5175982,
-  "score_before": 2750,
-  "score_after": 2586,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
- },
- {
   "function": "func_802C2B4C",
   "text": "Saved best remains score 280 (revision f0cecec1415b48b5004c). Re-verified this session: 280. Remaining diff: target frame is 0x50 with ra/s0-s2 spills; candidate is 0x58 because the volatile temp_v1 spills to 0x40($sp). Tried: dropping volatile and loading field_80 into a plain s32 before the call, with the store after (score 485, worse). The compiler moved the load after the call and dropped the target's pre-call lw $v1,0x80($a0). Earlier notes say the volatile is needed for store ordering.\nNext step: keep the volatile version and try to get the load to stay in $v1 across the call by moving the store of D_8002C1B0 before the call, or by swapping the order of func_8023981C and D_8005EA2C reads. Untested.\nnon-volatile s32 temp_v1 loaded before func_802244AC, store after the call\nscore 485 (worse than saved 280); compiler moved the field_80 load after the call",
   "by": "claude-haiku-low-9",
@@ -52830,15 +52803,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
  },
  {
-  "function": "func_802D3A80",
-  "text": "Stopping at low effort. Two compiles so far: the m2c draft did not compile (goto into the else block, undeclared D_21A094 type), and my cleaned rewrite scored 3385, worse than the saved best 2450 (get_candidate base=\"saved_best\" returns revision 9ced2284bdfe5cd6d7fa). Main mismatch: the target computes the base of D_80075568 once and loads offsets 0x24/0x28/0x2c from it, then copies the three words to D_8007C330 through a single temp pointer, with loads grouped before stores; my rewrite re-materialises the address per word. Next step: from saved_best, replace the three goto/else paths with a single nested if whose inner block holds the D_21A094 copy, and compile once before changing the copy.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795716136.6721377,
-  "score_before": 2450,
-  "score_after": 2450,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
- },
- {
   "function": "func_8025D540",
   "text": "Best f8a3b8c412ff3ffba6d5 rechecked at 440 (95.8%). Behavior is a 10-entry halfword scan comparing D_8007551C to table D_800305FC; on mismatch after index 10, branches to D_800590C0/D_8002D424 side effects. Operand swap scored 450; explicit pointer cast held 440, same diff. Remaining issue is register allocation/load order. Reverted failed C89 scope and comma-expression experiments.",
   "by": "codex-gpt-6-luna-low-7",
@@ -52998,15 +52962,6 @@
   "score_before": 1628,
   "score_after": 1628,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:74cce2b5c5c3f2b45c2ce55c8da1ef838dbaa9acdebe6cefbdfd4cd873d24e9b"
- },
- {
-  "function": "func_802D3A80",
-  "text": "Not matched (saved best 2450 from earlier agent; still best). Low-effort stop after 3 compiles this session: best this session 3220, worse than saved best. Findings: (1) The target copies three words from D_80075568+0x24 into D_8007C330 with the copy done BEFORE the first func_8025FEA0 call, and the first call takes only one argument (0x10); m2c's extra args are wrong. (2) Struct-copy and array-base variants shifted the lui/addiu pairing (target: lui $v1 %hi(D_8007C330) then lui $v0 %hi(D_80075568) + addiu base); my variants instead produced %hi(D_8007558C) i.e. wrong base offset. Next step: write the copy as two explicit scalar assignments from a pointer `u8 *base = D_80075568 + 0x24` (or use &D_80075568 field access) and confirm the lui/addiu order first, then fix the 0x10/0x11/0x1C call sequence; the frame should be 0x20 with $ra at 0x18 and no 0x1c spill.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795716911.1268632,
-  "score_before": 2450,
-  "score_after": 2450,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
  },
  {
   "function": "func_8024059C",
@@ -58695,15 +58650,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:6afe3e1c014d3b2c1ace4e077d7d55e01b95e7d1ce9f115ee8ead74086712ea0"
  },
  {
-  "function": "func_802D3A80",
-  "text": "This session: (1) struct copy via ((Words3 *)&D_80075568)[3] instead of *(Words3*)((s8*)&D_80075568+0x24): same score 2585, same diff. Target loads the source base with addiu %lo(D_80075568) then uses 0x24($v0); candidate folds the offset into the lui/addiu pair (addiu $t0,$v0,%lo(D_8007558C)). Next step: materialise the source address in a local pointer (`s32 *src = &D_80075568;`) and copy from src + 9 words before the first call, leaving the other blocks unchanged.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795739106.6395476,
-  "score_before": 2585,
-  "score_after": 2585,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
- },
- {
   "function": "func_8027ED5C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released unchecked to stop at a sound point). Saved best 1230 (u32 divisor, candidate f2ed8d0b8fe033795c89). Previous handoffs: s32 divisor scored 2030 (adds -1 checks); literal %60 signed scored 3185; search_flags over 11 variants gave no gain. Target uses signed `div` with no zero/-1 check on the two `%60` results. Also the earlier candidate (saved 4662) had frame -0x40 vs target -0x60, and a func_802759C4(void) helper with char sp18[0x30] helped. Next step: write the two modulos as `(s32)x % 60` on a signed s32 from a helper returning s32, and check whether the -1 guard disappears; then fix the frame with a char sp18[0x30] local.",
   "by": "claude-haiku-low-1",
@@ -61528,15 +61474,6 @@
   "score_before": 1734,
   "score_after": 1734,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0ddadfe50ecdac009b9d8f79445875faf5d473a2d466d09cdc4a492e2ec264ad"
- },
- {
-  "function": "func_802D3A80",
-  "text": "Not matched. Compiled the inherited candidate after fixing its declarations (M2C_UNK prototypes break the compile). Score 3095, worse than saved best 2450. Diff: target loads the source base with lui/addiu %lo(D_80075568) then reads 0x24/0x28/0x2c off it; ours folds the offset into D_8007558C and builds the Words3 copy from a different base register. Next step: materialise the D_80075568 address into a register first (copy the three words from &D_80075568 + 0x24 with the address held in a local), then retry the copy before the first func_8025FEA0 call.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795810968.0935183,
-  "score_before": 3095,
-  "score_after": 3095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
  },
  {
   "function": "func_8010E8F0",
@@ -73269,15 +73206,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:336a9a5254989df9f49148b5fccdd3339da2de0f92b42c874d31956715abbca1"
  },
  {
-  "function": "func_802D3A80",
-  "text": "Best verified score 415 (96.0%), candidate revision a3bd8d34583facd94273. Structure: `Words3 *src=(Words3*)D_80075568; *(Words3*)&D_8007C330 = *(Words3*)((s32*)src+9); temp_s1=func_8025FEA0(0x10, ((s32*)src+9)[0..2]);` plus the two-call `if(func_8026E2F4(0xE)) func_802D2B40(6); else func_802D2B40(7);`. Remaining 14 diff rows: target emits `lui v1,%hi(D_8007C330)` first, then `lui v0,%hi(D_80075568); addiu v0,lo; addiu t0,v1,lo; lw a1/a2/a3 0x24/28/2c(v0); sw a1/a2/a3 0/4/8(t0)`. Ours emits an extra three early `lw a1/a2/a3 0x24/28/2c(v0)` for call args, then copy loads into t0/t1/t2 and dest base into t3. Tried and REJECTED: call args from `((Words3*)&D_8007C330)->m0..2` -> 515 (reloads from D_8007C330 after store); local `Words3 tmp` holding the copy -> 1608 (spills, frame grows 0x20->0x30). Next step: get GCC to CSE the call-arg loads with the struct-copy loads (e.g. use a `Words3 *dst` pointer for the stores while keeping call args from the src expression, or reorder declarations so dst's lui is emitted first).",
-  "by": "opencode-hy4-flash-free-20",
-  "created_at": 1795916116.6163034,
-  "score_before": 3095,
-  "score_after": 415,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
- },
- {
   "function": "func_80262088",
   "text": "func_80262088 best 10 (rev 13d716bbf27d85287b7f): only diff is beqz target 0x134 (epilogue) vs ours 0x130 (the `addiu v0,zero,1` that sets var_v0=1), i.e. our false path falls through the var_v0=1 assignment. Trials this session: `unsigned short var_v0 = 0;` 941; `s32 var_v0 = 0;` 1041; `s32 var_v0;` 420; `return (s32)var_v0;` 10 unchanged; explicit returns (return 1 / return 0) 1215 (also breaks early bne/j layout); `else { var_v0=0; }` 210; assign call result into var_v0 in the condition (`if ((var_v0 = func_802D0B28(...)) != 0)`) with u16: 305, remaining diffs only the two `andi $v0,$v1,0xffff` narrowings; changing that u16 to s32/u32 gives 410 because the D_20DCA8 `||` branch flips from bne to beq. Promising next step: keep the u16-in-condition form and remove the narrowing by returning a separate s32 initialized from the u16 only on the false path, or find a declaration that keeps the 305 branch polarity without andi.\n\nNear-match 10; single branch-target diff (false path enters var_v0=1 instead of jumping to epilogue). Restored saved_best 13d716bbf27d85287b7f. Detailed trial list in add_note; u16-in-condition reached 305 with only two narrowing andi's left.",
   "by": "opencode-hy4-flash-free-21",
@@ -73303,15 +73231,6 @@
   "score_before": 2221,
   "score_after": 140,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5054996679a9b839ef2949f8ec5b71db5b9b936fb51e0e35838abdb2a8b0cb01"
- },
- {
-  "function": "func_802D3A80",
-  "text": "Best verified 415 (96.0%), revision a3bd8d34583facd94273 (restored as current). Remaining 14 diff rows are all in the first block: target emits `lui $v1,%hi(D_8007C330); lui $v0,%hi(D_80075568); addiu $v0,$v0,%lo(...); addiu $t0,$v1,%lo(D_8007C330); lw $a1,0x24($v0); lw $a2,0x28($v0); lw $a3,0x2c($v0); sw $a1,($t0); sw $a2,4($t0); sw $a3,8($t0)`. Best candidate instead emits `lui $v0` first, loads into $t0-$t2, sw via $t3, then RELOADS the three words from D_8007C330 into $a1-$a3 for the call (two extra addiu/lui + 3 extra lw). Move-on budget hit 6/6, so released. Tested and rejected: replacing the struct assignment with three s32 locals `w0..w2` loaded from `((s32 *)src+9)` then `((s32 *)&D_8007C330)[i]=wi` and `func_8025FEA0(0x10,w0,w1,w2)` \u2014 score 840 (worse). That fixed the duplicate loads (a1/a2/a3 now hold source words) but duplicated `lui $v0,%hi(D_80075568)`, moved the dest `lui` after it, folded the store base into `%lo(D_8007C330)($v1)` with a late addiu, and scheduled `addiu $a0,0x10` too early. Do NOT repeat that exact source shape.",
-  "by": "opencode-hy4-flash-free-20",
-  "created_at": 1795917631.5361657,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
  },
  {
   "function": "func_8025C444",
@@ -80248,15 +80167,6 @@
   "score_before": 330,
   "score_after": 330,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a12aa69c432e0daa80b39775bb10b3b5fe4a387d9acd5dc38aa289ea7d38aa8c"
- },
- {
-  "function": "func_802D3A80",
-  "text": "Tried: field-by-field copy with dst declared first (950, worse than saved 415); earlier three s32 locals (840). Moving on because the residual is instruction ordering that these source variants did not change; saved best 415 stands.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795954531.4879737,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
  },
  {
   "function": "func_80285930",
@@ -88846,5 +88756,95 @@
   "created_at": 1795963872.915946,
   "score_before": 3876,
   "score_after": 3876
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "Best score 2586 (revision 5f9670656b74401aa7c3). Learned: char* locals for the globals (g = D_80075568, o = D_8007C330) fixed the address folding (3256 -> 2586). Remaining diffs: target loads D_8007C330's pointer (lui $v1) before the D_80075568 block, and reads the three floats with the store interleaved, so ours stores into D_8007C330 too early. Also the target keeps s1 = D_80074BB0 across the call. Next step: move the store of o+0 to after the first call, and read the three floats into locals first.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795496753.5124097,
+  "score_before": 2750,
+  "score_after": 2586,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "Saved best remains 2586, rechecked current headers. Attempts: removing direct table pointer p improved 2586 candidate? Patch score 2601, while a variation removing output pointer o tied 2586. Directly replacing both g/o with global expressions scored 3271; converting g to s32* scored 2841. Current best's key residual differences include extra s2/save at 0x18, RA saved at 0x1c versus target RA at 0x18, and table access register/indexing around instructions 63-86. Direct global base+offset expressions fold D_80075568+0x24 to D_8007558C and hurt matching.\nSix compiled attempts; best remains 2586. Removing local p and replacing its uses with repeated expressions scored 2601. A rewrite with char* g retained and output pointer o removed tied score 2586 but reached same mismatch diff.\nNo improvement. Pointer declaration choices alter register allocation and table access. Direct globals fold offset relocations and worsen output.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795586224.568432,
+  "score_before": 2876,
+  "score_after": 2586,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "Stopping at low effort after one compile; the next agent should start from the frame difference. Still 2586 (best saved, 37 differing rows). The target saves $ra at 0x18($sp) and has no 0x1c spill. Ours adds an extra `sw $ra,0x1c($sp)` before the first call. The target loads `lui $v1,%hi(D_8007C330)` before the D_80075568 block and does the three stores as `sw a1,(t0)`/`sw a2,4(t0)`/`sw a3,8(t0)`, but ours interleaves them. Next step: try a 0x10-byte pad in the frame (the `u8 pad[16]; if (0) pad[0]=0;` trick), then re-check the store order.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795689420.5175982,
+  "score_before": 2750,
+  "score_after": 2586,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "Stopping at low effort. Two compiles so far: the m2c draft did not compile (goto into the else block, undeclared D_21A094 type), and my cleaned rewrite scored 3385, worse than the saved best 2450 (get_candidate base=\"saved_best\" returns revision 9ced2284bdfe5cd6d7fa). Main mismatch: the target computes the base of D_80075568 once and loads offsets 0x24/0x28/0x2c from it, then copies the three words to D_8007C330 through a single temp pointer, with loads grouped before stores; my rewrite re-materialises the address per word. Next step: from saved_best, replace the three goto/else paths with a single nested if whose inner block holds the D_21A094 copy, and compile once before changing the copy.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795716136.6721377,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "Not matched (saved best 2450 from earlier agent; still best). Low-effort stop after 3 compiles this session: best this session 3220, worse than saved best. Findings: (1) The target copies three words from D_80075568+0x24 into D_8007C330 with the copy done BEFORE the first func_8025FEA0 call, and the first call takes only one argument (0x10); m2c's extra args are wrong. (2) Struct-copy and array-base variants shifted the lui/addiu pairing (target: lui $v1 %hi(D_8007C330) then lui $v0 %hi(D_80075568) + addiu base); my variants instead produced %hi(D_8007558C) i.e. wrong base offset. Next step: write the copy as two explicit scalar assignments from a pointer `u8 *base = D_80075568 + 0x24` (or use &D_80075568 field access) and confirm the lui/addiu order first, then fix the 0x10/0x11/0x1C call sequence; the frame should be 0x20 with $ra at 0x18 and no 0x1c spill.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795716911.1268632,
+  "score_before": 2450,
+  "score_after": 2450,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "This session: (1) struct copy via ((Words3 *)&D_80075568)[3] instead of *(Words3*)((s8*)&D_80075568+0x24): same score 2585, same diff. Target loads the source base with addiu %lo(D_80075568) then uses 0x24($v0); candidate folds the offset into the lui/addiu pair (addiu $t0,$v0,%lo(D_8007558C)). Next step: materialise the source address in a local pointer (`s32 *src = &D_80075568;`) and copy from src + 9 words before the first call, leaving the other blocks unchanged.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795739106.6395476,
+  "score_before": 2585,
+  "score_after": 2585,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "Not matched. Compiled the inherited candidate after fixing its declarations (M2C_UNK prototypes break the compile). Score 3095, worse than saved best 2450. Diff: target loads the source base with lui/addiu %lo(D_80075568) then reads 0x24/0x28/0x2c off it; ours folds the offset into D_8007558C and builds the Words3 copy from a different base register. Next step: materialise the D_80075568 address into a register first (copy the three words from &D_80075568 + 0x24 with the address held in a local), then retry the copy before the first func_8025FEA0 call.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795810968.0935183,
+  "score_before": 3095,
+  "score_after": 3095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "Best verified score 415 (96.0%), candidate revision a3bd8d34583facd94273. Structure: `Words3 *src=(Words3*)D_80075568; *(Words3*)&D_8007C330 = *(Words3*)((s32*)src+9); temp_s1=func_8025FEA0(0x10, ((s32*)src+9)[0..2]);` plus the two-call `if(func_8026E2F4(0xE)) func_802D2B40(6); else func_802D2B40(7);`. Remaining 14 diff rows: target emits `lui v1,%hi(D_8007C330)` first, then `lui v0,%hi(D_80075568); addiu v0,lo; addiu t0,v1,lo; lw a1/a2/a3 0x24/28/2c(v0); sw a1/a2/a3 0/4/8(t0)`. Ours emits an extra three early `lw a1/a2/a3 0x24/28/2c(v0)` for call args, then copy loads into t0/t1/t2 and dest base into t3. Tried and REJECTED: call args from `((Words3*)&D_8007C330)->m0..2` -> 515 (reloads from D_8007C330 after store); local `Words3 tmp` holding the copy -> 1608 (spills, frame grows 0x20->0x30). Next step: get GCC to CSE the call-arg loads with the struct-copy loads (e.g. use a `Words3 *dst` pointer for the stores while keeping call args from the src expression, or reorder declarations so dst's lui is emitted first).",
+  "by": "opencode-hy4-flash-free-20",
+  "created_at": 1795916116.6163034,
+  "score_before": 3095,
+  "score_after": 415,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "Best verified 415 (96.0%), revision a3bd8d34583facd94273 (restored as current). Remaining 14 diff rows are all in the first block: target emits `lui $v1,%hi(D_8007C330); lui $v0,%hi(D_80075568); addiu $v0,$v0,%lo(...); addiu $t0,$v1,%lo(D_8007C330); lw $a1,0x24($v0); lw $a2,0x28($v0); lw $a3,0x2c($v0); sw $a1,($t0); sw $a2,4($t0); sw $a3,8($t0)`. Best candidate instead emits `lui $v0` first, loads into $t0-$t2, sw via $t3, then RELOADS the three words from D_8007C330 into $a1-$a3 for the call (two extra addiu/lui + 3 extra lw). Move-on budget hit 6/6, so released. Tested and rejected: replacing the struct assignment with three s32 locals `w0..w2` loaded from `((s32 *)src+9)` then `((s32 *)&D_8007C330)[i]=wi` and `func_8025FEA0(0x10,w0,w1,w2)` \u2014 score 840 (worse). That fixed the duplicate loads (a1/a2/a3 now hold source words) but duplicated `lui $v0,%hi(D_80075568)`, moved the dest `lui` after it, folded the store base into `%lo(D_8007C330)($v1)` with a late addiu, and scheduled `addiu $a0,0x10` too early. Do NOT repeat that exact source shape.",
+  "by": "opencode-hy4-flash-free-20",
+  "created_at": 1795917631.5361657,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
+ },
+ {
+  "function": "func_802D3A80",
+  "text": "Tried: field-by-field copy with dst declared first (950, worse than saved 415); earlier three s32 locals (840). Moving on because the residual is instruction ordering that these source variants did not change; saved best 415 stands.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795954531.4879737,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
  }
 ]

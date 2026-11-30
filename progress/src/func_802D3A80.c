@@ -42,9 +42,10 @@ void func_802D3A80(void) {
     void *temp_a0;
 
     if ((u32) (D_8007DC04 - 4) >= 2U) {
-        src = (Words3 *)D_80075568;
-        *(Words3 *)&D_8007C330 = *(Words3 *)((s32 *)src + 9);
-        temp_s1 = func_8025FEA0(0x10, ((s32 *)src + 9)[0], ((s32 *)src + 9)[1], ((s32 *)src + 9)[2]);
+        dst = (Words3 *)&D_8007C330;
+        src = (Words3 *)&D_80075568[0];
+        *dst = *(Words3 *)((s32 *)src + 9);
+        temp_s1 = func_8025FEA0(0x10);
         temp_s0 = func_8025FEA0(0x11);
         temp_s1_2 = (temp_s1 & 0xFF) + (temp_s0 & 0xFF) + (func_8025FEA0(0x1C) & 0xFF);
         if ((D_80074BB0 == 0x10) && (temp_s1_2 == 3) && (func_8026E2F4(0x20) == 0)) {
