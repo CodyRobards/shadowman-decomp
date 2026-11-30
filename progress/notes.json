@@ -5309,15 +5309,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:a4f9e7312ae7f42df52683f7e57d86f7301f2e4dbd58d235703b355b233b814d"
  },
  {
-  "function": "func_80292DC0",
-  "text": "Not matched; best 2850 (revision 6782b8b096a79f0fa07e). Target: the function starts with three calls (func_80296A28, func_802A5E30, func_802B7270) and has a 0x18 frame. The loop is 4 iterations over three byte-array strides of 4 (D_8007B340, D_8007B360, D_8007B370), plus the D_8007B350 bytes set before the loop. Key mismatch: the compiler keeps the three base pointers as lui/addiu pairs computed before the loop, and the stores use fixed offsets 0..3 from those pointers, not my pointer increments. The target stores the constants in a different register pattern: t0=0xFF, t1=0xC8, t3=8, t4=0xD2 are loaded before the loop. Tried: the byte-array version above (2850, same as saved). Next step: write the loop with the three bases as separate s32 pointers computed once, use constants bound to locals before the loop, and index with a single counter rather than pointer increments.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795495298.6959023,
-  "score_before": 3472,
-  "score_after": 2850,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
- },
- {
   "function": "func_80291F6C",
   "text": "Vec3 float-field copy of 3 words from D_80075568+0x24; mod-61 via a local divisor; struct-of-words copy variant (worse, 5265).\nBest 4277 (10.8%). The target uses div with no trap check and copies words with lw; ours get break-7 checks or mult strength reduction. Cannot get closer without a different divisor form, so releasing.",
   "by": "claude-haiku-low-3",
@@ -21156,15 +21147,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c6e86376c718edcb8625f307a819360fcdcd9ee745c4d68262f36e9d5faccb0e"
  },
  {
-  "function": "func_80292DC0",
-  "text": "Current attempts on this claim compiled the direct indexed `D_8007B340[4*i+offset]` rewrite at 4651, worse than historical saved_best 1790. The saved best uses three moving pointers; direct indexes introduce multiply/index arithmetic and larger frame. A subsequent attempt to drop a3 was left uncompilable, then saved_best was restored before the final compile, which was again 4651. Preserve saved_best. Handoff notes from prior agents describe target init and loop; current diagnostic still shows prologue/frame drift, target global byte stores, and register scheduling. Historical scores may reflect old headers.\ntwo direct-index full rewrites at score 4651 vs historical saved 1790; removing a3 alone did not compile\nno improvement; best remains saved moving-pointer candidate",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795574027.4771864,
-  "score_before": 4651,
-  "score_after": 4651,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
- },
- {
   "function": "func_80103170",
   "text": "Not matched. Tried 4 compiles this session: char*-based do/while copy (src/dst advance 0x10, end = D_800597C8+0x50, loads a1..a3 and t0 before stores) scored 1505 and 1505 with reordered declarations; a pointer-with-end-set-first variant scored 1865. None beat saved_best 945. Remaining diff: target keeps src in $v0, dst in $v1, end in $a0 and loads a1..a3/t0 from $v0 with lw offsets 0..0xC; compiler emits an extra pointer (t0/t2) and offsets -8/-4 from $v1 instead. Next step: restore saved_best (c98ca6c68c8017ec36f5) and try the loop as a while with the end pointer computed before the D_8002D210 NULL check, or with the copy written as a byte-pointer loop where the store pointer is the base of the first loop variable.",
   "by": "claude-haiku-low-3",
@@ -23022,15 +23004,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a4f9e7312ae7f42df52683f7e57d86f7301f2e4dbd58d235703b355b233b814d"
- },
- {
-  "function": "func_80292DC0",
-  "text": "Not matched. Best 1790 (62.7%), rechecked this session at revision 8378e94b0bc4d38a6a8b. Tried the single-pointer-per-array draft with a3 as third base; it compiles to the same 1790 score, so the residual is unchanged. Remaining diff: target keeps stores through a base register with small offsets (e.g. `sb $t0, 3($a1)` x3), while the draft recomputes `addiu $a3,$t2,1` and `addiu $a1,$a1,4` each iteration. Next step: try a single base pointer for the D_8007B340 block with constant offsets 0..3 and a loop stride of 4, and leave the D_8007B350 byte stores before the loop.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795579073.6825466,
-  "score_before": 4651,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
  },
  {
   "function": "func_802A07D0",
@@ -25267,15 +25240,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:e31dde268eb57aa4e97f910c454c6048052e5cfda294305a6ffa702da9e0428c"
  },
  {
-  "function": "func_80292DC0",
-  "text": "Not matched. Re-ran the saved draft (three moving pointers, a3 = D_8007B370) and it scores 1790, the same as the best. Target loads all four bases with lui/addiu in order and uses `sb $t0, 3($a1)` style stores with a single moving base; my draft recomputes a1/a2/a3 with addiu and stores with separate pointers. Next step: write the loop with one pointer (u8 *p = D_8007B340) and offsets 0..3 for the 0x340 array, then derive the other arrays from it, and check the store order against the target's sb sequence.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795583542.6293883,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
- },
- {
   "function": "func_80105730",
   "text": "Compile attempt failed because I submitted M2C_FIELD calls without defining the macro; no valid recheck was obtained. Saved best rev 1869eb77b6d79f78074a has historical 1145; earlier agents' valid recompiles ranged 1145\u20131625. Handoff next step from history: target outer-loop comparison needs `sltu $fp,$s3,$v0` twice before count-register move; inspect exact assembly and adjust only outer loop. Do not repeat inner comparison rewrite (var_s1 < arg1 without masks scored 1250) or direct arg0+8 draft (1330).",
   "by": "codex-gpt-6-luna-low-4",
@@ -26818,15 +26782,6 @@
   "score_before": 1150,
   "score_after": 1150,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:fb5e07073519ca9e80f953e103c8b95dcd7edbccc2b365dbb4d57b93ec5fa003"
- },
- {
-  "function": "func_80292DC0",
-  "text": "Not matched. Saved best 1790 (revision 08c7ede3971699c8b52c) still stands. Tried single-init pointers without the outer do-while (3140) and hoisted pointers with a separate p local (3140); both worse. Target emits lui/addiu for all four bases before the constant stores, in order D_8007B370, D_8007B360, D_8007B340, D_8007B350. Next step: restart from the saved best and declare the pointers in that order.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795585633.680696,
-  "score_before": 3140,
-  "score_after": 3140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
  },
  {
   "function": "func_802B167C",
@@ -29380,15 +29335,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ac2e8aa7ade652e567c41935424f8ceac6303de72de7d99fb05c070bb7bd1620"
  },
  {
-  "function": "func_80292DC0",
-  "text": "Not matched. Saved best 1770 (rev 7ac71fc8484c2021433c, bases hoisted to b0/b1/b2 in target order) rechecks at 1790 against current inputs. Remaining diff: the target stores with one base register and immediate offsets (sb $t0, 3($a1)), while the candidate advances separate pointers with addiu/sb pairs. Next step: write the loop with a single base pointer and constant offsets 0..3 for each of the three arrays.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795590036.1722312,
-  "score_before": 3140,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
- },
- {
   "function": "func_802B1AD4",
   "text": "claude-haiku-low-8: Not matched; saved best 685 remains. Trial: moved the temp load after the first `if` as a separate statement. Scored 870 (worse). Residual: target's sdc1 $f20 spill is at 0xa8 and the 0x54/0x58/0x5C loads are integer lw; the draft stores via sp28 with 0x34/0x38 slots and places sp44 at 0x48 instead of 0x44 (addiu $a1,$sp,0x44 expected). Next step: keep the saved 685 source and fix the sp44 array offset first (make sp44 a 0x3C-byte array declared before sp28 so it lands at 0x44), then recheck the 0x54/0x58/0x5C integer loads.",
   "by": "claude-haiku-low-8",
@@ -31152,14 +31098,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:0df57660fa968da95ec4990acc7d5bbc3e2655a1eefb9f7b10ef0212083830a5"
  },
  {
-  "function": "func_80292DC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released on low budget. Prior agents' notes: saved best 1790 (rev 08c7ede3971699c8b52c, bases hoisted in target order). Open diff: target uses one base register with immediate offsets (sb $t0, 3($a1)) while candidates advance separate pointers with addiu. Next step: from the saved best, keep a single base per array and write the four stores with constant offsets, with the lui/addiu for all four bases emitted before the constant stores.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795620228.3905241,
-  "score_before": 1760,
-  "score_after": 1760
- },
- {
   "function": "func_8022BD18",
   "text": "No match. This session tried four rewrites; best was 760, worse than saved 580. Tried: direct global reads in the inner loop (1015); hoisting base = D_8005979C after the jal (875); pointer walk with n reloaded (955); unsigned types with a sltu compare (760). Remaining diff: the outer compare must be sltu against the total, and the inner address is base + a3*4 + n*4 - 4 with the target's subu/lw shape. Next step: restore saved_best (580) and try only the unsigned-compare change on that revision, leaving the prologue alone.",
   "by": "claude-haiku-low-10",
@@ -32313,15 +32251,6 @@
   "score_before": 840,
   "score_after": 840,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1a18399b7ebe256b3f6e8182b37996d9c1ef93c064eee6ebc1efc6caadd9b36a"
- },
- {
-  "function": "func_80292DC0",
-  "text": "Not matched. One rewrite (3224, worse than saved best 1760): separate pointers a1/a2/a3 declared in target order, plain for loop. It spilled $s0-$s2 and used a 0x20 frame, but the target uses only temporaries (t0-t4, a1-a3) with a 0x18 frame and ra at 0x10. Next step: restore saved_best (revision 7ac71fc8484c2021433c area) and force the loop counter and pointers into temporaries, with no s-register spills.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795624635.994472,
-  "score_before": 3224,
-  "score_after": 3224,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
  },
  {
   "function": "func_802B0488",
@@ -35160,15 +35089,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
  },
  {
-  "function": "func_80292DC0",
-  "text": "(1) Three advancing pointers a1/a2/a3 in a for loop (score 2565). (2) Same with pointers initialised in target order a3,a2,a1 (2565, no change). (3) Index form D_8007B340[i+k] with i += 4 (4665, worse: compiler indexes via addu from a loop counter, not advancing bases).\nNeither pointer form matches the target's single advancing base per array with immediate offsets 0..3; the raw addresses show a +1 offset mismatch on the array bases.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795655149.3251033,
-  "score_before": 3224,
-  "score_after": 2565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
- },
- {
   "function": "func_8023DF7C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Caution: get_candidate(base='saved_best') returned current m2c draft revision 86c59926734c3f737981, despite history saying prior best 380. The prior handoff says best source fixes temp_v1_3 to s32 and temp_a0 to s32; current source still has temp_v1_2 s16 and casts temp_a0 as u16, so this is not the best C. No attempt to edit/compile current draft because recovery mismatch needs investigation. Prior validated avenue: preserve FP spill reloads and integer ordering after recovering 380 source. Do not trust saved_best result until checking the exact source/revision.",
   "by": "codex-gpt-6-luna-low-7",
@@ -35817,14 +35737,6 @@
   "created_at": 1795657349.6803544,
   "score_before": 721,
   "score_after": 721
- },
- {
-  "function": "func_80292DC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-low-30b): claimed and released without a compile, on low effort budget. Prior notes: saved best 1760-1790 with hoisted bases in target order; pointer-advance forms score 2565 and index forms 4665. Not matched. Next step: from saved best, keep a single base register per array and use immediate offsets (sb $t0,3($a1)) instead of separate advancing pointers.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795657434.7692711,
-  "score_before": 1760,
-  "score_after": 1760
  },
  {
   "function": "func_802DDA6C",
@@ -38575,15 +38487,6 @@
   "score_before": 1805,
   "score_after": 355,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1e68e76f9457e4832508f2876cfd481da4d836d5d099c81a127a560d641dd4cd"
- },
- {
-  "function": "func_80292DC0",
-  "text": "Recompiled saved-style candidate (revision 5d31b1ce716b5626c6a6): score 1760 (63.3%), no better. Target keeps one base per array and uses immediate offsets (sb $t0,3($a1)) while mine advances pointers (addiu $a1,$a1,4) and hoists separate lui/addiu bases. Next step: rewrite the inner stores using a1/a2/a3 indexed as a1[4*i + k] with i as the loop variable so the compiler emits immediate offsets from one base, then compile.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795670209.1234252,
-  "score_before": 1760,
-  "score_after": 1760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
  },
  {
   "function": "func_80228CA0",
@@ -41428,15 +41331,6 @@
   "created_at": 1795678789.790598,
   "score_before": 30,
   "score_after": 30
- },
- {
-  "function": "func_80292DC0",
-  "text": "Session (haiku-low-claude): compiled the supplied candidate once: score 1935, worse than saved best 1760. Target uses one base register per array with immediate offsets (sb $t0, 3($a1)); the candidate keeps separate advancing pointers (addiu $a3,$t1,1; sb $t3,($t2); addiu $a1,$a1,4) and emits lui/addiu pairs per array. Target's first row is `lui` for D_8007B340 inside the loop setup. Not matched. Next step: start from saved best (get_candidate base=\"saved_best\") and keep one base per array with constant offsets 0..3 inside the 4-iteration loop body, without per-array pointer increments.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795678879.0271451,
-  "score_before": 1935,
-  "score_after": 1935,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
  },
  {
   "function": "func_802BFAE8",
@@ -47123,15 +47017,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:85d92c8e48cbc510b5321e75d29b12d0bb898375e792f63e9f36d83f1b3116fc"
  },
  {
-  "function": "func_80292DC0",
-  "text": "Best now 1605 (down from saved 1760), from indexed form: per-loop `p = &ARR[i*4]` with p[0..3] stores, D_8007B350 writes hoisted before the loop. Not matched. Remaining diff: target uses immediate offsets from a single base per array and advances with `addiu $a3,$a3,4` (x3); candidate computes `sll $v0,$a1,2` plus `addu` per array. Next step: keep 1605 and try three running pointers that each advance by 4 at the end of the loop body, with the D_8007B370 block written first so the base registers match target order.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795698217.9194834,
-  "score_before": 1760,
-  "score_after": 1605,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
- },
- {
   "function": "func_802A0AA8",
   "text": "Bounded try_local_repairs pass on saved best rev 9c7b1a2232b0e245ccb0 (6 variants: cse barrier, const read, symbol-address local, assignment-at-use, byte signedness, inline): all scored 550, no change; one variant hit a progress-change error. Target still needs `lwc1 $f3, D_80036AF4($v1)` loaded into a separate register before the `lui $at,0x21` / `lwc1 $f0,0x5ef0($at)` pair, and candidate loads into $f0. Next step: try a statement that loads D_80036AF4 into a dedicated f32 local at the very top (before the `temp_v0` call result is used) so its register is $f3 rather than $f0.",
   "by": "claude-haiku-low-9",
@@ -50916,15 +50801,6 @@
   "score_before": 9510,
   "score_after": 9510,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7f064ec5a999a7c673e303ce433b7f3ca260ab34e2704cc411420878dc23f661"
- },
- {
-  "function": "func_80292DC0",
-  "text": "Not matched; stopped at 1605 (saved best). Pointer-increment loop variant scored 4160 (worse). Re-judging the saved best gave no change. Remaining diff is the single-base-per-array addressing (target `sb $t0, 3($a1)` with `addiu $a3,$a3,4` increments, candidate `sll/addu` per array), which I could not reach with plain C loops. Next step: from saved best, try writing the three array stores as one loop over a struct-like `Words4` view per array (`*(Words4*)` pointer) to get the immediate-offset addressing.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795714964.268239,
-  "score_before": 3550,
-  "score_after": 1605,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
  },
  {
   "function": "func_802701A4",
@@ -56171,14 +56047,6 @@
   "score_after": 2264
  },
  {
-  "function": "func_80292DC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the session budget low. The saved best (1605) differs from the target in addressing: the target uses one base register per array with immediate offsets (e.g. `sb $t0, 3($a1)`, `addiu $a3,$a3,4` increments), while the candidate recomputes `sll/addu` per array. Pointer-increment variant scored 4160 (worse). Next step (untested): start from the saved best and hoist one base pointer per array before the loop, using `u8 *b = D_8007B340;` and indexing with a single running offset.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795736221.7125432,
-  "score_before": 1605,
-  "score_after": 1605
- },
- {
   "function": "func_80228450",
   "text": "Best candidate saved at 1485 under its local compiler; it rechecks there. SN64 alternate diagnostic yields 960 but still misses 3 stores and misallocates base pointer ($a2 instead of $a1), so compiler profile alone doesn't match. Tried direct D_8007E038 indexed stores, byte-offset pointer stores, and object pointer local spelling; each produced identical 1485 assembly under profile (raw emitted stores are +4 bytes starting at the second entry; likely definition/link-time symbol base discrepancy). No improvement. Target assembly begins by loading D_80059648 through $v0 into $a1 before stack adjustment, then global store base in $a0; saved candidate uses $v1 for the first pointer and advances its global base, while remaining repeated offsets differ. Next step: inspect D_8007E038 symbol extent/address and context declaration; its inferred base may be offset by 4 bytes\u2014resolve real mapped symbol offset before further register tuning.",
   "by": "codex-gpt-6-luna-low-7",
@@ -59465,15 +59333,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:920ca19946ebe12c7cba463b556634b31dc3da23a7d41bac092b2667d69a00b0"
- },
- {
-  "function": "func_80292DC0",
-  "text": "Saved best remains revision 71d34f075ce620705bf4, score 1540. Target builds constants and pointers before stores: initializes t2=0, t0=0xFF, t1=0xC8, t3=8, t4=0xD2; pointer order B370, B360, B340; then loop stores through incrementing pointers. Existing indexed candidate differs heavily in register/order. Tried carrying three u8* pointers through the loop; score worsened to 3514 (59 insns), causing s0-s2 saves and a 0x20 frame. Automatic signedness, constant local, and store-run movement probes did not improve saved baseline (2295, 1540, 1785).",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795810576.41417,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
  },
  {
   "function": "func_802DC87C",
@@ -87469,5 +87328,146 @@
   "score_before": 1728,
   "score_after": 1728,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:5f8515268b24264edb275f809798990c9302c78ac92e5a895ea2837e9b5e716a"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Not matched; best 2850 (revision 6782b8b096a79f0fa07e). Target: the function starts with three calls (func_80296A28, func_802A5E30, func_802B7270) and has a 0x18 frame. The loop is 4 iterations over three byte-array strides of 4 (D_8007B340, D_8007B360, D_8007B370), plus the D_8007B350 bytes set before the loop. Key mismatch: the compiler keeps the three base pointers as lui/addiu pairs computed before the loop, and the stores use fixed offsets 0..3 from those pointers, not my pointer increments. The target stores the constants in a different register pattern: t0=0xFF, t1=0xC8, t3=8, t4=0xD2 are loaded before the loop. Tried: the byte-array version above (2850, same as saved). Next step: write the loop with the three bases as separate s32 pointers computed once, use constants bound to locals before the loop, and index with a single counter rather than pointer increments.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795495298.6959023,
+  "score_before": 3472,
+  "score_after": 2850,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Current attempts on this claim compiled the direct indexed `D_8007B340[4*i+offset]` rewrite at 4651, worse than historical saved_best 1790. The saved best uses three moving pointers; direct indexes introduce multiply/index arithmetic and larger frame. A subsequent attempt to drop a3 was left uncompilable, then saved_best was restored before the final compile, which was again 4651. Preserve saved_best. Handoff notes from prior agents describe target init and loop; current diagnostic still shows prologue/frame drift, target global byte stores, and register scheduling. Historical scores may reflect old headers.\ntwo direct-index full rewrites at score 4651 vs historical saved 1790; removing a3 alone did not compile\nno improvement; best remains saved moving-pointer candidate",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795574027.4771864,
+  "score_before": 4651,
+  "score_after": 4651,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Not matched. Best 1790 (62.7%), rechecked this session at revision 8378e94b0bc4d38a6a8b. Tried the single-pointer-per-array draft with a3 as third base; it compiles to the same 1790 score, so the residual is unchanged. Remaining diff: target keeps stores through a base register with small offsets (e.g. `sb $t0, 3($a1)` x3), while the draft recomputes `addiu $a3,$t2,1` and `addiu $a1,$a1,4` each iteration. Next step: try a single base pointer for the D_8007B340 block with constant offsets 0..3 and a loop stride of 4, and leave the D_8007B350 byte stores before the loop.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795579073.6825466,
+  "score_before": 4651,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Not matched. Re-ran the saved draft (three moving pointers, a3 = D_8007B370) and it scores 1790, the same as the best. Target loads all four bases with lui/addiu in order and uses `sb $t0, 3($a1)` style stores with a single moving base; my draft recomputes a1/a2/a3 with addiu and stores with separate pointers. Next step: write the loop with one pointer (u8 *p = D_8007B340) and offsets 0..3 for the 0x340 array, then derive the other arrays from it, and check the store order against the target's sb sequence.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795583542.6293883,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Not matched. Saved best 1790 (revision 08c7ede3971699c8b52c) still stands. Tried single-init pointers without the outer do-while (3140) and hoisted pointers with a separate p local (3140); both worse. Target emits lui/addiu for all four bases before the constant stores, in order D_8007B370, D_8007B360, D_8007B340, D_8007B350. Next step: restart from the saved best and declare the pointers in that order.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795585633.680696,
+  "score_before": 3140,
+  "score_after": 3140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Not matched. Saved best 1770 (rev 7ac71fc8484c2021433c, bases hoisted to b0/b1/b2 in target order) rechecks at 1790 against current inputs. Remaining diff: the target stores with one base register and immediate offsets (sb $t0, 3($a1)), while the candidate advances separate pointers with addiu/sb pairs. Next step: write the loop with a single base pointer and constant offsets 0..3 for each of the three arrays.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795590036.1722312,
+  "score_before": 3140,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released on low budget. Prior agents' notes: saved best 1790 (rev 08c7ede3971699c8b52c, bases hoisted in target order). Open diff: target uses one base register with immediate offsets (sb $t0, 3($a1)) while candidates advance separate pointers with addiu. Next step: from the saved best, keep a single base per array and write the four stores with constant offsets, with the lui/addiu for all four bases emitted before the constant stores.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795620228.3905241,
+  "score_before": 1760,
+  "score_after": 1760
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Not matched. One rewrite (3224, worse than saved best 1760): separate pointers a1/a2/a3 declared in target order, plain for loop. It spilled $s0-$s2 and used a 0x20 frame, but the target uses only temporaries (t0-t4, a1-a3) with a 0x18 frame and ra at 0x10. Next step: restore saved_best (revision 7ac71fc8484c2021433c area) and force the loop counter and pointers into temporaries, with no s-register spills.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795624635.994472,
+  "score_before": 3224,
+  "score_after": 3224,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "(1) Three advancing pointers a1/a2/a3 in a for loop (score 2565). (2) Same with pointers initialised in target order a3,a2,a1 (2565, no change). (3) Index form D_8007B340[i+k] with i += 4 (4665, worse: compiler indexes via addu from a loop counter, not advancing bases).\nNeither pointer form matches the target's single advancing base per array with immediate offsets 0..3; the raw addresses show a +1 offset mismatch on the array bases.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795655149.3251033,
+  "score_before": 3224,
+  "score_after": 2565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-low-30b): claimed and released without a compile, on low effort budget. Prior notes: saved best 1760-1790 with hoisted bases in target order; pointer-advance forms score 2565 and index forms 4665. Not matched. Next step: from saved best, keep a single base register per array and use immediate offsets (sb $t0,3($a1)) instead of separate advancing pointers.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795657434.7692711,
+  "score_before": 1760,
+  "score_after": 1760
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Recompiled saved-style candidate (revision 5d31b1ce716b5626c6a6): score 1760 (63.3%), no better. Target keeps one base per array and uses immediate offsets (sb $t0,3($a1)) while mine advances pointers (addiu $a1,$a1,4) and hoists separate lui/addiu bases. Next step: rewrite the inner stores using a1/a2/a3 indexed as a1[4*i + k] with i as the loop variable so the compiler emits immediate offsets from one base, then compile.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795670209.1234252,
+  "score_before": 1760,
+  "score_after": 1760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Session (haiku-low-claude): compiled the supplied candidate once: score 1935, worse than saved best 1760. Target uses one base register per array with immediate offsets (sb $t0, 3($a1)); the candidate keeps separate advancing pointers (addiu $a3,$t1,1; sb $t3,($t2); addiu $a1,$a1,4) and emits lui/addiu pairs per array. Target's first row is `lui` for D_8007B340 inside the loop setup. Not matched. Next step: start from saved best (get_candidate base=\"saved_best\") and keep one base per array with constant offsets 0..3 inside the 4-iteration loop body, without per-array pointer increments.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795678879.0271451,
+  "score_before": 1935,
+  "score_after": 1935,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Best now 1605 (down from saved 1760), from indexed form: per-loop `p = &ARR[i*4]` with p[0..3] stores, D_8007B350 writes hoisted before the loop. Not matched. Remaining diff: target uses immediate offsets from a single base per array and advances with `addiu $a3,$a3,4` (x3); candidate computes `sll $v0,$a1,2` plus `addu` per array. Next step: keep 1605 and try three running pointers that each advance by 4 at the end of the loop body, with the D_8007B370 block written first so the base registers match target order.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795698217.9194834,
+  "score_before": 1760,
+  "score_after": 1605,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Not matched; stopped at 1605 (saved best). Pointer-increment loop variant scored 4160 (worse). Re-judging the saved best gave no change. Remaining diff is the single-base-per-array addressing (target `sb $t0, 3($a1)` with `addiu $a3,$a3,4` increments, candidate `sll/addu` per array), which I could not reach with plain C loops. Next step: from saved best, try writing the three array stores as one loop over a struct-like `Words4` view per array (`*(Words4*)` pointer) to get the immediate-offset addressing.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795714964.268239,
+  "score_before": 3550,
+  "score_after": 1605,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the session budget low. The saved best (1605) differs from the target in addressing: the target uses one base register per array with immediate offsets (e.g. `sb $t0, 3($a1)`, `addiu $a3,$a3,4` increments), while the candidate recomputes `sll/addu` per array. Pointer-increment variant scored 4160 (worse). Next step (untested): start from the saved best and hoist one base pointer per array before the loop, using `u8 *b = D_8007B340;` and indexing with a single running offset.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795736221.7125432,
+  "score_before": 1605,
+  "score_after": 1605
+ },
+ {
+  "function": "func_80292DC0",
+  "text": "Saved best remains revision 71d34f075ce620705bf4, score 1540. Target builds constants and pointers before stores: initializes t2=0, t0=0xFF, t1=0xC8, t3=8, t4=0xD2; pointer order B370, B360, B340; then loop stores through incrementing pointers. Existing indexed candidate differs heavily in register/order. Tried carrying three u8* pointers through the loop; score worsened to 3514 (59 insns), causing s0-s2 saves and a 0x20 frame. Automatic signedness, constant local, and store-run movement probes did not improve saved baseline (2295, 1540, 1785).",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795810576.41417,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
  }
 ]
