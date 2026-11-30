@@ -8009,15 +8009,6 @@
   "score_after": null
  },
  {
-  "function": "func_8010728C",
-  "text": "m2c draft scores 3550 (46%), saved best 3510. Main problems: stack layout is off (target puts the 0x18-byte queue at sp+0x38 and the out-pointer at sp+0x54/0x60; draft puts them at 0x30/0x48/0x58), and the target loads D_80080000 into its own register before the first call (draft folds it into the expression). Untested next step: declare the locals in the order sp50, sp54, sp58 then sp20/sp38 and check the frame size first, before touching the call arguments.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795504105.5542614,
-  "score_before": 3510,
-  "score_after": 3510,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
- },
- {
   "function": "func_80109918",
   "text": "Best 1325 (79.6%), revision 8042dc16a3752a550b97. Early exits are plain `return` (target jumps to the epilogue, no call to func_80109A04). Structure: if (arg2 < 0x1FF && arg0 != 0) { if (D_8005EA0C == -1) { func_801099B0(D_8002E0A0,0,0,D_1096B0,0x10); return; } base = func_80261408(arg0); a1 = func_80239398(*(s32*)(D_8005EA0C*4 + base),0,0,D_1096B0,0x10)+8; store arg0 at a1-8, byte 0 at a1+4, word a1+4 &= 0xFF7FFFFF, u16 arg2 at a1+6, word a1+4 = (w & 0xFF80FFFF) | ((D_8005EA0F&0x7F)<<16) }. Tried, worse: merging the -1 path into one func_80239398 call with obj=D_8002E0A0 (1950) \u2014 the target does jump into the func_80239398 setup from the -1 branch, so this is close but the branch layout differs. Remaining diff: register assignment (target arg0 in s2, arg2 in s1, saved at 0x20/0x1c), branch layout of the -1 path. Next step: try declaring arg2 before arg0 in the signature or a local copy `s32 s = arg0` to shift which value lands in s2; untested.",
   "by": "claude-haiku-low-2",
@@ -43866,15 +43857,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7253e65871f9a4588fce438c921499a09ef9746f37012cc6210ac5d94eda0711"
  },
  {
-  "function": "func_8010728C",
-  "text": "Recompiled the saved m2c candidate; score stayed 3510 (51 differing rows; target 66 insns, candidate 68). The candidate uses sp38/sp50 for osCreateMesgQueue and local pointers, but its stack placement and live global bases differ. Target keeps D_80080000 in s1 and uses queue/object args at sp38, sp50, sp54; current source omits that base. No better score after reaching the compile budget.\nRecompiled saved m2c candidate; score stayed 3510.\nNo improvement. Mismatch is chiefly stack layout/call arguments and global-base register assignment.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795686668.2171397,
-  "score_before": 4103,
-  "score_after": 3510,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
- },
- {
   "function": "func_802D2B40",
   "text": "Compiled the supplied saved reconstruction as required; current score 195 (97.3%), best preserved. Callback argument/register experiments: direct field-4 second argument scored 200 and added lhu $a1; callback prototype second parameter void* returned score 195 and removed that extra move, but exact diff persists. Main remaining mismatch is callback loaded in $a2 rather than $a1, which shifts branch/jalr register and adds move $a1,$a2; target has callback in $a1. Changes to callback field-load syntax produced no diff. Earlier compiler error about D_8004AE10/D_800458F4 was from incomplete draft context and resolved in supplied candidate. Further work should isolate callback function-pointer lvalue/prototype and avoid changing entry halfword load that already aligns near the tail. No exact match.",
   "by": "codex-gpt-6-luna-low-7",
@@ -53882,15 +53864,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
  },
  {
-  "function": "func_8010728C",
-  "text": "Saved best e6709bd4057d72a5f119 preserved at 3510; current recompile verified 3510. Goal was a call/argument mismatch; focused on func_80116D80. Target assembly shows first call receives global D_8004C680, &sp+0x54, 1; the second call inside the FF branch receives queue pointer s0=sp+0x38, &sp+0x58, 1. A trial changing second call to the first call's arguments scored 4482, confirming the original source call is right; restored best. The two-arg osCreateMesgQueue prototype trial via local call_arity worsened to 3719. A register-qualified global-base rewrite scored 3650. Stack-layout repairs had no applicable variants. Main mismatch remains frame-local offsets/registers: target frame -0x70, queue at sp+0x38, message buffer sp+0x50, output pointer sp+0x54 and second output slot sp+0x58; source currently compiles locals at different offsets (queue sp+0x30, etc.). Next untested step: replace independent stack locals with a single explicit 0x70-byte frame buffer and derive typed pointers at offsets 0x20,0x38,0x50,0x54,0x58 to force target placement and call argument addresses.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795725510.1223812,
-  "score_before": 4103,
-  "score_after": 3510,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
- },
- {
   "function": "func_802B4AD4",
   "text": "No improvement after 6/6 compiles; best remains 4505. Measured call-forwarding prototype variant worsened to 4785; explicit early count load also scored 4505 unchanged. Target first branch reads 0x51($a0) before global float, but candidate moves arg0 to $s1 and reads through $s1. Major remaining issue is D_80036B1C access: raw target addresses 0x80036B1C/0x80036B24 differ from candidate symbol offsets; target uses integer lw/sw triples, candidate emits FP conversions/loads. No supported local repair improved this.\nAdded an early local read of arg0+0x51 before global float load; score unchanged at 4505. Also measured call-forwarded-arguments repair, worse at 4785.\nTarget still does three integer loads from D_80036B1C and stores words; candidate converts float loads/stores and its symbol addresses are shifted (target 0x80036B1C/24; candidate 0x80036B24).",
   "by": "codex-gpt-6-luna-low-1",
@@ -54576,15 +54549,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:2c908531f9f4df8f413f44870532e9e29826524fc575eeb797b4a2d44927c6fc"
- },
- {
-  "function": "func_8010728C",
-  "text": "Still 3510 at best (saved, e6709bd4057d). Tried this session: a variant that reorders the global bases and keeps the first osCreateMesgQueue on sp38/sp50 scored 3650, no better. The first differing row is the stack store: target `sw $s0,0x60($sp)` and `addiu $s0,$sp,0x38`, candidate uses `$s1` and `addiu $s1,$sp,0x30`. Next step: restore the saved best and change only the sp38/sp54 placement, not the call order.\nreorder global bases and sp38/sp50 osCreateMesgQueue args (scored 3650)\nno improvement; first diff at stack store sw $s0,0x60($sp) vs $s1,0x64($sp)",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795728492.8828816,
-  "score_before": 3510,
-  "score_after": 3510,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
  },
  {
   "function": "func_80108908",
@@ -64268,14 +64232,6 @@
   "score_before": 2008,
   "score_after": 2008,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6c88ce7d6128b9d132ff4659b661d246c967f03cd3001e211847ee8fded25bd4"
- },
- {
-  "function": "func_8010728C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released unworked to free the claim. Prior best 3510 (e6709bd4057d). Prior agents found the first differing row is the stack store: target `sw $s0,0x60($sp)` with `addiu $s0,$sp,0x38`, while the candidate uses $s1. Also the draft references undeclared D_80080000 in some runs. Next step: fix the sp38/sp50 queue setup and the first call's argument order, then compile once.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795837144.7462635,
-  "score_before": 3170,
-  "score_after": 3170
  },
  {
   "function": "func_80103060",
@@ -74028,15 +73984,6 @@
   "score_before": 920,
   "score_after": 920,
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:496d27d5c0ac516470b166de8520a29dea428200b83cc36dd4291f6189ec747d"
- },
- {
-  "function": "func_8010728C",
-  "text": "Stopping for session budget (low effort). Best saved is 3131 (e6709bd4057d); my rewrite 3401 is not kept. Next step: restore saved_best, then move the queue to sp38 at 0x38 (addiu $s0,$sp,0x38) and check the D_8004C680 address expression, which the raw-address check flagged as 0x8004C680 vs target 0x80080000 for D_80080000.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795939735.7914674,
-  "score_before": 3898,
-  "score_after": 3401,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
  },
  {
   "function": "func_8010E590",
@@ -83802,15 +83749,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:342fb46dda036984bfdec99c58d7d4e3fd0b8065c4b6ab0fda809061811e9fe7"
  },
  {
-  "function": "func_8010728C",
-  "text": "Not matched. Best saved 3131 (e6709bd4057d); my rewrite scored 3723 (osCreateMesgQueue at top, sp38 as 0x18 array, sp50 as u8[4]); stack frame (-0x70, ra/s2/s1 spills at 0x6c/0x68/0x64) and sp38 at 0x38 still differ. Next step: restore saved_best, then make the frame 0x70 with sp20 at 0x20 and sp38 at 0x38 so `addiu $s0,$sp,0x38` and `sw $s0,0x18($sp)` line up before touching the call body.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795971365.6255517,
-  "score_before": 3401,
-  "score_after": 3401,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
- },
- {
   "function": "func_80103060",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to hand off. Saved best 1432 (rev 495f9fc4767f), with previous agents' notes pointing at reset-block addressing: target uses `sw $zero,0x90($v0)`, `sb $zero,0x8e($v0)`, `sh $zero,4/6($v1)` rather than the draft's `sb $zero,-2($v0)`. Next step: rebuild the C from get_assembly (not the m2c draft), starting with the reset block at D_8007DB78 and the `sw $ra` stack slot at 0x10($sp) vs 0x14.",
   "by": "claude-haiku-low-10",
@@ -87469,5 +87407,67 @@
   "created_at": 1795975579.7962115,
   "score_before": 465,
   "score_after": 110
+ },
+ {
+  "function": "func_8010728C",
+  "text": "m2c draft scores 3550 (46%), saved best 3510. Main problems: stack layout is off (target puts the 0x18-byte queue at sp+0x38 and the out-pointer at sp+0x54/0x60; draft puts them at 0x30/0x48/0x58), and the target loads D_80080000 into its own register before the first call (draft folds it into the expression). Untested next step: declare the locals in the order sp50, sp54, sp58 then sp20/sp38 and check the frame size first, before touching the call arguments.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795504105.5542614,
+  "score_before": 3510,
+  "score_after": 3510,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
+ },
+ {
+  "function": "func_8010728C",
+  "text": "Recompiled the saved m2c candidate; score stayed 3510 (51 differing rows; target 66 insns, candidate 68). The candidate uses sp38/sp50 for osCreateMesgQueue and local pointers, but its stack placement and live global bases differ. Target keeps D_80080000 in s1 and uses queue/object args at sp38, sp50, sp54; current source omits that base. No better score after reaching the compile budget.\nRecompiled saved m2c candidate; score stayed 3510.\nNo improvement. Mismatch is chiefly stack layout/call arguments and global-base register assignment.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795686668.2171397,
+  "score_before": 4103,
+  "score_after": 3510,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
+ },
+ {
+  "function": "func_8010728C",
+  "text": "Saved best e6709bd4057d72a5f119 preserved at 3510; current recompile verified 3510. Goal was a call/argument mismatch; focused on func_80116D80. Target assembly shows first call receives global D_8004C680, &sp+0x54, 1; the second call inside the FF branch receives queue pointer s0=sp+0x38, &sp+0x58, 1. A trial changing second call to the first call's arguments scored 4482, confirming the original source call is right; restored best. The two-arg osCreateMesgQueue prototype trial via local call_arity worsened to 3719. A register-qualified global-base rewrite scored 3650. Stack-layout repairs had no applicable variants. Main mismatch remains frame-local offsets/registers: target frame -0x70, queue at sp+0x38, message buffer sp+0x50, output pointer sp+0x54 and second output slot sp+0x58; source currently compiles locals at different offsets (queue sp+0x30, etc.). Next untested step: replace independent stack locals with a single explicit 0x70-byte frame buffer and derive typed pointers at offsets 0x20,0x38,0x50,0x54,0x58 to force target placement and call argument addresses.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795725510.1223812,
+  "score_before": 4103,
+  "score_after": 3510,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
+ },
+ {
+  "function": "func_8010728C",
+  "text": "Still 3510 at best (saved, e6709bd4057d). Tried this session: a variant that reorders the global bases and keeps the first osCreateMesgQueue on sp38/sp50 scored 3650, no better. The first differing row is the stack store: target `sw $s0,0x60($sp)` and `addiu $s0,$sp,0x38`, candidate uses `$s1` and `addiu $s1,$sp,0x30`. Next step: restore the saved best and change only the sp38/sp54 placement, not the call order.\nreorder global bases and sp38/sp50 osCreateMesgQueue args (scored 3650)\nno improvement; first diff at stack store sw $s0,0x60($sp) vs $s1,0x64($sp)",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795728492.8828816,
+  "score_before": 3510,
+  "score_after": 3510,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
+ },
+ {
+  "function": "func_8010728C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released unworked to free the claim. Prior best 3510 (e6709bd4057d). Prior agents found the first differing row is the stack store: target `sw $s0,0x60($sp)` with `addiu $s0,$sp,0x38`, while the candidate uses $s1. Also the draft references undeclared D_80080000 in some runs. Next step: fix the sp38/sp50 queue setup and the first call's argument order, then compile once.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795837144.7462635,
+  "score_before": 3170,
+  "score_after": 3170
+ },
+ {
+  "function": "func_8010728C",
+  "text": "Stopping for session budget (low effort). Best saved is 3131 (e6709bd4057d); my rewrite 3401 is not kept. Next step: restore saved_best, then move the queue to sp38 at 0x38 (addiu $s0,$sp,0x38) and check the D_8004C680 address expression, which the raw-address check flagged as 0x8004C680 vs target 0x80080000 for D_80080000.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795939735.7914674,
+  "score_before": 3898,
+  "score_after": 3401,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
+ },
+ {
+  "function": "func_8010728C",
+  "text": "Not matched. Best saved 3131 (e6709bd4057d); my rewrite scored 3723 (osCreateMesgQueue at top, sp38 as 0x18 array, sp50 as u8[4]); stack frame (-0x70, ra/s2/s1 spills at 0x6c/0x68/0x64) and sp38 at 0x38 still differ. Next step: restore saved_best, then make the frame 0x70 with sp20 at 0x20 and sp38 at 0x38 so `addiu $s0,$sp,0x38` and `sw $s0,0x18($sp)` line up before touching the call body.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795971365.6255517,
+  "score_before": 3401,
+  "score_after": 3401,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
  }
 ]
