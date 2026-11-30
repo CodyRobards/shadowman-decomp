@@ -1049,15 +1049,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:01048417d0e8023e43b69e22d3809fcefdfc519bf17e2f1e88f9f6e7fcb87275"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Best C (rev 958f0d36, score 890 / 5e31423 765 with s8 store hack): local struct Ent{u8 b[8]} copied *p++=e in loop (gives lwl/lwr/swl/swr correctly). Remaining diff: target hoists full address of D_8004EDEC into $t0 (lui+addiu, lbu 0($t0)), D_8004EE30 store via $at, p in $a3 with lui/addiu pair into a3 directly, constants scheduled early. Tried decl order, pointer local for count, array externs: no help. Next step: try making D_8004EDEC/D_8004EE30/D_8007E680 members of one struct-typed global or the loop as do-while with explicit count local.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795238132.296381,
-  "score_before": 4747,
-  "score_after": 765,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_802CAFA0",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "api-claude-sonnet-5-5-3",
@@ -1784,14 +1775,6 @@
   "created_at": 1795488500.0723586,
   "score_before": 110,
   "score_after": 110
- },
- {
-  "function": "func_802DDA6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (released unworked to free the lease).",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795488502.4779413,
-  "score_before": 1305,
-  "score_after": 1305
  },
  {
   "function": "func_802D20C0",
@@ -14394,15 +14377,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ea5dc42b690a399fcb79728a93d655a3f4224e70d96585eff4c10ebcdd45b7a3"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Best verified candidate from this session reached score 1200: typed 8-byte Ent array, word store at base+0x3C, byte arg signature s32. Volatile count made output worse (1495); copying count to u8 only reached 1245. Target explicitly loads count through a materialized pointer in t0 and loads it twice; source global array direct access keeps emitting %lo displacement and wrong register allocation. Next step: test volatile pointer `u8 * volatile countp = &D_8004EDEC;` or derive pointer via address temporary to force lbu ($t0) while preserving target register allocation.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795547435.6801348,
-  "score_before": 1305,
-  "score_after": 1200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_802727FC",
   "text": "Not standalone C. The 8-byte body is `j func_80272810` with delay slot `addiu v1,zero,0x1e`, i.e. a switch-case fragment that falls into func_80272810 from the jump table of func_802727A0. Flag search (search_flags, 11 variants) gives 850 for all, so flags are not the issue. Any void wrapper compiles to jal+frame (850). Needs boundary review: merge into func_802727A0 or report_boundary. No C here can produce a bare tail `j` with v1 set.",
   "by": "claude-haiku-low-2",
@@ -15091,15 +15065,6 @@
   "score_before": 1455,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:260e84e5ab0efabb641c6843b2830b84b7989f48405eb2cbdd40c79923ad0dc7"
- },
- {
-  "function": "func_802DDA6C",
-  "text": "Stalled at 1200 (69%). Two source variants compiled this session (saved candidate, and counter-as-int with pointer p and the D_8004EE30 store moved): both 1200, same diff. The target loads the struct base into $a3 and keeps the loop counter in $a2; the compiler puts the base in $v0 and the counter in $a3. The lbu of D_8004EDEC is emitted as %lo(...)($t0) rather than a separate addiu into $t0. Next step: a compile_patch that declares D_8004EDEC through a local pointer (u8 *cnt = &D_8004EDEC) to force the addiu $t0 form.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795548419.1688578,
-  "score_before": 1200,
-  "score_after": 1200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
   "function": "func_80104A14",
@@ -16302,14 +16267,6 @@
   "score_after": 110
  },
  {
-  "function": "func_802DDA6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: claimed in a batch but the session's claim count (8) was reached before work. No findings.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795553090.8724108,
-  "score_before": 1200,
-  "score_after": 1200
- },
- {
   "function": "func_802DAE88",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: claimed in a batch but the session's claim count (8) was reached before work. No findings.",
   "by": "claude-haiku-low-2",
@@ -17500,15 +17457,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:28f3c66476ef90cdb0ec0672e3fdfc39b3e0efa6fb7d7f3de343c63d49185593"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Recompiled saved draft (2d0beb07): score 616, not 1200. Target reads the count byte through a pointer: `lui $t0,%hi(D_8004EDEC)`, `addiu $t0,$t0,%lo(...)`, `lbu $a1,0($t0)` twice (loop test and pre-loop test); draft instead emits `lbu $a2,%lo(D_8004EDEC)($t1)`. Tried `u8 *n=&D_8004EDEC; i<*n` (revision 1d90790d): worse, 1353. Target also stores D_8004EE30 via `lui $at` before the e.b[] stores, and the 0x3c store uses $a3 as base, which the draft's unk_3C cast doesn't reproduce. Next step: restore saved_best (616) and try a struct-typed D_8004EDEC access (e.g. read through `((u8*)&D_8004EDEC)[0]`) before reordering the e.b[] initialisers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795555118.6978245,
-  "score_before": 1200,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_802CC388",
   "text": "Best C is at revision 5836314b913c4759fcdf, score 820. Signed-to-unsigned modulo (% (u32)arg0) gives divu and an extra zero-check (bnez/nop/break 7) that the target lacks, plus float/lui/lwc1 order differences. search_flags across 11 variants of the project's compiler: no change (all 820). The target's bare div with no zero check is not reproduced by any tried source or flag form. Next step: a profile-level question about how the original emitted an unchecked divide; check before more C edits.\nSigned-to-unsigned modulo (% (u32)arg0) and search_flags over 11 compiler flag variants.\nScore 820 (84.8%); flags made no difference. Zero-check and divu still differ from target's bare div.",
   "by": "claude-haiku-low-3",
@@ -18128,15 +18076,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:76866db843b635682ce74da43d90266dfccdfc901046700c08065cf4a9f7568f"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Current best rechecked 616/39 target insns. Main residual register allocation across stack Ent and global count: target count pointer in t0 loaded twice to a1; draft direct global-offset byte load via t1 into a2. Prior handoff also noted target initializes global D_8004EE30 before e.b[] stores.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795558930.5254948,
-  "score_before": 616,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_802D4E84",
   "text": "Saved best 180/45 insns verified. Residual 5 reordered instructions near tail: target stores D_8007C85C and computes return pointer earlier; final 0x334 store occurs last. Reordering independent D_8007C878+8 and D_8007C85C globals degraded score and changed base pointer from target v1 to a1.",
   "by": "codex-gpt-6-luna-low-4",
@@ -18586,15 +18525,6 @@
   "created_at": 1795560392.9814224,
   "score_before": 820,
   "score_after": 820
- },
- {
-  "function": "func_802DDA6C",
-  "text": "Session (claude-haiku-low-3): wrapping the loop body in braces (rev 52b73c5) gave no change, still 616. Target loads the count byte via pointer t0=&D_8004EDEC (lbu $a1,0($t0), twice) and stores D_8004EE30 through $at; draft uses lbu from %lo(D_8004EDEC)($t1). Residual is register/lwl-lwr allocation only. Next step: try a pointer-typed count (u8 *n) combined with the D_8004EE30 store order change, rather than repeating the prior pointer attempt alone.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795560394.3459759,
-  "score_before": 616,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
   "function": "func_8026F6BC",
@@ -23850,15 +23780,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:e5848e4775adfbe4e8bacd81b901fb0d62dc4389ebd1c0a34a01a20ee428d8c7"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Stopping here: best remains 616 (saved). Four compiles this session, none better: 616 (saved-style), 1440 (struct Ent rewrite), 2166 (u64 copy of the 8-byte buffer; target does per-word lwl/lwr/swl/swr on the buffer, not a 64-bit move, and the count load must be hoisted before the loop). Next step: start from the 616 candidate and rewrite the loop body as two 32-bit word copies through a `u8 *` pointer, with the count `lbu` before the beqz guard and the 0x3C store taking the base from `$a3`.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795581178.1974742,
-  "score_before": 616,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_80106A90",
   "text": "Saved draft failed to compile (\"called object is not a function\"); fixed by calling through a typed local `void (*entry)(s32, s32 *)`; scores 690 (revision cc8af33f8b567fdb7b6f). Tried indexed destination (&D_80300000)[i]: 765, worse. Remaining diff: target stores via %lo(D_80300000)($v1) with the pointer kept in $v1 and the call target lui/ori at 0xA4600010 setup ordering. Next step: keep 690 source; try keeping the poll address setup (lui 0xA460 / ori 0x10) before the lui %hi(D_80300000) so the delay-slot store matches.",
   "by": "claude-haiku-low-8",
@@ -24311,15 +24232,6 @@
   "score_before": 750,
   "score_after": 750,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
- },
- {
-  "function": "func_802DDA6C",
-  "text": "Cleaned the draft (removed unknown S_func type; 0x3C word store via (u8*)D_8007E680 cast; e.b[] fills; for-loop copy of e into *p++; final p->b[0]=0xFE). Other variants: store via loop pointer p (1200), u8* cnt pointer (1319), 0x3C store first (811 with this source).\nBest this session 811 (79.2%) vs saved 616. Remaining: target uses a3 as the base for both the 0x3C store and the copy loop, and hoists the count address into t0 before the store.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795582418.3383625,
-  "score_before": 1210,
-  "score_after": 811,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
   "function": "func_80279730",
@@ -26152,15 +26064,6 @@
   "score_before": 2791,
   "score_after": 2090,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:fbad55dee7b9d131300d019931f707e9f114779605071b95aa739a8017b33366"
- },
- {
-  "function": "func_802DDA6C",
-  "text": "Best is saved_best score 616 (rev 2d0beb07db4bd68167b5), reverified this session. Remaining diffs: target loads loop bound via a pointer (lbu $a1,($t0) after lui/addiu of D_8004EDEC), and target sets up $a3=&D_8007E680 before the 0x3c store. Tried: loop bound through `u8 *n=&D_8004EDEC` (score 1353, worse); saved_best with explicit struct store (616, already tried by 5 agents). Next step: try a struct-pointer local for D_8007E680 (e.g. `Ent *base = D_8007E680;` used for both the store and the loop) to get the $a3 register sequence.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795584845.3040795,
-  "score_before": 861,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
   "function": "func_802D1834",
@@ -28571,15 +28474,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:e5848e4775adfbe4e8bacd81b901fb0d62dc4389ebd1c0a34a01a20ee428d8c7"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Plateau at saved best 616 (rev 2d0beb07db4bd68167b5). Tried: swapping p/e declaration order (616, same score, different diff); loop bound via u8* n=&D_8004EDEC (1353); loop bound read once into s32 n before loop (1001). None beat 616. Residual: target loads D_8004EDEC via lui $t0 + lbu before the lui $a3 setup, and the 8-byte struct copy uses lwl/lwr pairs in $t1/$t2 vs ours $t2/$t3. Next step: restore saved_best and try a while/do-while loop shape with the bound tested before the first store; avoid more declaration reshuffles.\np/e declaration swap; u8* loop bound; s32 n loop bound read once\n616 plateau; other variants 1001 and 1353",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795588984.6128435,
-  "score_before": 616,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_8022BD18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile was run. Saved best 580 stands. Next step: restore saved_best and compile one clean loop rewrite per the existing handoffs, with the D_8005979C loads in target order.",
   "by": "claude-haiku-low-1",
@@ -30491,15 +30385,6 @@
   "score_before": 4053,
   "score_after": 3425,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:85d92c8e48cbc510b5321e75d29b12d0bb898375e792f63e9f36d83f1b3116fc"
- },
- {
-  "function": "func_802DDA6C",
-  "text": "Two compiles this session, both 811, saved best 616 (restore with get_candidate(base=\"saved_best\")). The byte-store to `D_8007E680+0x3C` as `*(u32*)` made no difference. Remaining diffs: the target loads `D_8004EDEC` through `$t0` (`lui $t0,%hi`, `addiu $t0,$t0,%lo`, `lbu $a1,($t0)`) and keeps `$a3` as the struct base, while ours uses `%lo(D_8004EDEC)($t1)` directly. Next step: take the 616 draft, read `D_8004EDEC` through a local `u8 *cnt = &D_8004EDEC;` and compile once. The 'S_func_8011393C_arg0' cast in the old stored candidate is invalid here; drop it.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795619247.658929,
-  "score_before": 811,
-  "score_after": 811,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
   "function": "func_80269F4C",
@@ -33468,15 +33353,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:3455683646fb809ba8864b3e4a7e212d9faa8e6e11e7dcfd45effcba7dbcd187"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Saved best (616) still stands; it references an undeclared S_func_8011393C_arg0 type, so it doesn't compile cleanly. Tried 3 rewrites: (a) 0x3C store as *(s32*)((u8*)D_8007E680+0x3C)=1 with the best's e-setup order: 811; (b) D_8004EE30 store moved first, count via u8 *cnt=&D_8004EDEC: 1319; (c) cnt pointer with original order: 1204. Target reads the count through a pointer (lui t0/addiu t0, then lbu a1,(t0) for the entry check and reload in the loop). Next step: replace the S_func type in the saved best with a plain s32 store and read the count through a u8* local, then compile_patch the store order.",
-  "by": "claude-haiku-low-25",
-  "created_at": 1795650730.0377579,
-  "score_before": 616,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_802727A0",
   "text": "func_802727A0: 0x802727E4..0x8027280C are NOT functions; they are the compiler-split case blocks of this function's switch over func_80273800() (id-3 in 0..6). Each block only sets $v1 to a case constant and branches to the SHARED EPILOGUE at 0x80272810 (which does D_8007AFF8->unk_14 = v, then restores $ra). The block at 0x8027280C is just `addiu $v1,$zero,0xA` and falls through into the epilogue. Do not model these as a table of function pointers (the previous best attempt does and cannot match); reconstruct one switch with assignments to a case-value local and a single common store after the switch. Read jtbl_213FF0 for case order.",
   "by": "opencode-hy4-flash-free-12",
@@ -33932,15 +33808,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b35e321c911a76e3c996db8740d8898d6116a0975dfd8aa82bf1c2a276b6dd64"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Plateau at saved best 616 (rev 2d0beb07db4bd68167b5). Target loads D_8004EDEC through a materialized pointer (lui t0/addiu t0, then lbu a1,(t0) for the entry test and lbu v0,(t0) in the loop), keeps $a3 as both the 0x3C-store base and the copy-loop pointer, and puts constant 1 in $v0 (reused for e.b[1]). The saved best instead uses lui t1 + lbu %lo(D_8004EDEC)(t1), $a1 for constant 1, and $t0 for i. Tried this session: swapping e.b[1]/e.b[2] source order -> 980; six declaration orders with `u8 *cnt = &D_8004EDEC` and `i < *cnt` -> all 1353. Prior agents: cnt pointer 1204/1319/1353, read-once s32 bound 1001, explicit *(s32*) 0x3C store 811. None improved. m2c draft uses s8 arg0/globals and `if (D_8004EDEC != 0) do {...} while (i < D_8004EDEC);` with var_a3 as base; that shape has not been compiled from a clean candidate.\nbyte-store order swap; u8* count pointer with all six local declaration orders; earlier agents' cnt pointer and read-once bound\nscores 980 and 1353 respectively; saved best remains 616, no new diff at that score",
-  "by": "opencode-hy4-flash-free-10",
-  "created_at": 1795652102.0634139,
-  "score_before": 616,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_80246A68",
   "text": "Saved candidate does not model target's float conditional and conversion path. Local repairs all tied at 600; explicit rewrite scored 1355. Remaining target includes compare arg0 against float at 0x202A60, conditional subtract, truncation, OR 0x80000000 on the alternate path, mask -0x3C1, store signed int, then convert signed integer to double and add float/double constant 0x202A68 for negative values before return. Next step: try source with f64 return intermediate and preserve branch-likely semantics through conditional expression.",
   "by": "codex-gpt-6-luna-low-8",
@@ -34196,14 +34063,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
-  "function": "func_802DDA6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: the saved best (616) references undeclared S_func_8011393C_arg0 and D_8004EE30/D_8004EDEC, so it doesn't build as stored. Earlier rewrites scored 811-1319. Target reads the count via a materialized pointer (lui t0/addiu t0, lbu a1,(t0)) and keeps $a3 as both the 0x3C-store base and copy-loop pointer. Next step: declare D_8004EDEC/D_8004EE30 as u8 externs and the 0x3C field as a typed struct member, then recompile the 616 form before any rewrite.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795653101.8849597,
-  "score_before": 616,
-  "score_after": 616
  },
  {
   "function": "func_80275C80",
@@ -34975,14 +34834,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2cdb1570a47e7adf214bd89cdbcc3a31b14f2e923962deb9d5ad366b8adebabc:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The inherited candidate (rev 2d0beb07db4bd68167b5) does not build: it uses undeclared S_func_8011393C_arg0 and the externs D_8004EE30/D_8004EDEC are missing from the compiled source. Needs a rewrite with a declared struct for the 0x3C store before any score is meaningful. Next step: declare the struct type for the arg0 store, then recheck the copy-loop shape (target keeps $a3 as both the 0x3C-store base and loop pointer).",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795655734.499428,
-  "score_before": 616,
-  "score_after": 616
- },
- {
   "function": "func_80246A00",
   "text": "Improved 600 -> 580 by replacing named extern constants with absolute dereferences *(f32*)0x202A54 and *(f64*)0x202A58; that removes .rdata relocations and reproduces the target's lui $at,0x20 / lwc1 / ldc1 rows. Remaining 8-row diff is only block layout/branch form: target has bc1tl .L28 to the OR arm with the plain-trunc arm falling through; ours has bc1f to the plain-trunc arm with the OR arm inline (plus consequent reorder of lui 0x8000, addiu -0x3A1, or, and, and one trunc register). Tried and worse/unchanged: extern f32 D_00202A54 form 1190; __builtin_expect(cond,1) 2415; `c > arg0` 770; ternary, goto-join, arg0 >= c all identical 580; flags and five other compilers no better.",
   "by": "opencode-hy4-flash-free-11",
@@ -35462,15 +35313,6 @@
   "created_at": 1795657349.6803544,
   "score_before": 721,
   "score_after": 721
- },
- {
-  "function": "func_802DDA6C",
-  "text": "Best 616 (target 39 insns, ours 38). Semantics correct; differences are almost entirely regalloc: target p=$a3, i=$a2, const1=$v0, constFF=$v1, &D_8004EDEC=$t0, countpreload=$a1, &D_8004EE30=$at (scratch); ours p=$a3 (but lui into $v0), i=$t0, const1=$a1, count=$a2, &D_8004EDEC=$t1, &D_8004EE30=$v0. Target materializes D_8004EDEC as lui/addiu pointer then lbu ($t0); ours uses lui+direct %lo offset. Target has an early lbu count into $a1 before e.b[2] store. Tried: cast via p (no change), declaration reorder (no change), natural statement order (960), struct initializer (not run), u8 loop bound (not run), local repair families (temporary_hoist equal; others not reached). Current candidate compiles (earlier notes claiming it did not build are stale).",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795657558.7961183,
-  "score_before": 616,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
   "function": "func_80246BA0",
@@ -37752,15 +37594,6 @@
   "score_before": 115,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:6f42e604edbc0548ea669def5d2fcd76d2ce408d3d793611daa857dce0fc5db6"
- },
- {
-  "function": "func_802DDA6C",
-  "text": "Not matched. The inherited saved_best (616, rev 2d0beb07db4bd68167b5) does not compile: it uses undeclared S_func_8011393C_arg0 and the externs are not in the compiled source. The target stores word 1 at D_8007E680+0x3C (sw $v0,0x3C($a3)); write it as *(s32 *)((u8 *)D_8007E680 + 0x3C) = 1. Best compiling candidate so far: rev ece1b2e3847ae56fdf95, score 811. Its remaining mismatch is the count load: target loads D_8004EDEC through a pointer in $t0 (lbu $a1,0($t0) pre-check and at loop bottom), ours uses lui+%lo direct loads. A pointer-local version (u8 *cnt = &D_8004EDEC; for (i=0; i<*cnt; i++)) scored worse, 1367.\nword store via *(s32*)((u8*)D_8007E680+0x3C)=1; count via pointer local cnt\n811 with direct extern loop; 1367 with pointer local cnt (worse)",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795668066.940146,
-  "score_before": 616,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
   "function": "func_80106240",
@@ -40573,15 +40406,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:0684501abf7a103c7787c1347965be108b1b6f180e01f02286347b3d27a6724d"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Rewrote the inherited candidate so it builds: replaced the undeclared S_func_8011393C_arg0 store with *(s32 *)((u8 *)D_8007E680 + 0x3C) = 1. Score 811 (79.2%), worse than the saved best 616 (historical, not reverified). The saved best's source also references undeclared names and does not build as stored. Mismatches: target loads D_8004EDEC via lui/addiu into $t0 then lbu $a1,($t0) twice; candidate loads it directly with lbu %lo(...). Target stores 0x3C via $a3 base with sw $v0 after lui/addiu of D_8007E680. Next step: take the 616 source, replace the 0x3C store with the cast above, and keep the count read as a materialized pointer (u8 *cnt = &D_8004EDEC; i < *cnt) to match the lbu $a1,($t0) pattern.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795677485.92508,
-  "score_before": 5167,
-  "score_after": 811,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_8022FE7C",
   "text": "Saved best 1050 (dee1410bd0efc37a8537) is unchanged. Rewrote as do/while outer loop with inner for(j=i;j<count) pass; scored 1310 (aaa0380827ff6ec8ca1a), worse. Remaining diff: target reloads D_80059880 with lhu $v0 and uses bne/bnel shape differently; my version emits andi on the loaded count and extra move/ori register churn. Next step: from the saved best, restructure only the inner-loop condition so the count reload happens inside the inner pass, rather than hoisting it.\ndo/while outer loop plus for(j=i;j<count) inner pass, with count cached in a local\nscored 1310, worse than saved 1050; diff is branch shape (bnel vs bne) and count reload placement",
   "by": "claude-haiku-low-9",
@@ -40898,15 +40722,6 @@
   "score_before": 1406,
   "score_after": 1406,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2451f330744eb8751daff978c94133bd601a99536e928bc91ab1520937da1804"
- },
- {
-  "function": "func_802DDA6C",
-  "text": "Saved candidate 616 was made compilable by defining the existing S_func_8011393C_arg0 type and extern globals; this verified at 616. Other experiments: direct pointer-based global-count read 776; volatile count pointer also 776; explicit u32 copies 2583; struct assignment 960. Target assembly loads count address into t0 once, lbu through it before loop and on each iteration; this reload source keeps the global address pointer and index loop count separate. No candidate improved on saved best.\nDeclared missing externs/struct and verified score 616; pointer and volatile count reads scored 776; u32 memcpy-like copy 2583; struct assignment 960.\nSaved best (616) remains.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795678660.7082381,
-  "score_before": 811,
-  "score_after": 616,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
   "function": "func_8028D5F0",
@@ -70604,15 +70419,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e9e213a1b1413178b7f96e8ba4d002a2a07cb9aa6e7140764828256de506c7a1"
  },
  {
-  "function": "func_802DDA6C",
-  "text": "Re-verified saved_best (rev decfc955) at 551 with current header/compiler; it compiles. Target: a3=&D_8007E680, a2=loop index, t0=&D_8004EDEC materialized with lui+addiu and read via lbu (t0) twice; D_8004EE30 store uses $at. Draft instead uses $v0/$a2 for base, index in $a3, and lbu %lo(D_8004EDEC)($t0). Semantic cleanup trials all scored worse: plain arg0-preserving rewrite 1200 (rev 8f7d22c), u8 *cnt=&D_8004EDEC 1319 (rev b7dd327), extern u8 D_8004EDEC[] caused pointer-vs-int sltu, 1236 (rev a8370c5). compiler_experiments: current -O2 and -O3 both 551, -O1 1706, sn-n64-272-0004 751, gcc-2.8.1-pm-sn-as 1166, ido-7.1 no compile \u2014 current profile is correct. Do not repeat those rewrites.",
-  "by": "opencode-hy4-flash-free-19",
-  "created_at": 1795927248.0186582,
-  "score_before": 551,
-  "score_after": 551,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
- },
- {
   "function": "func_80114380",
   "text": "Recompiled inherited best at 1615; remains 30 differing rows, target 46 vs candidate 43. Tested assigning slot=slot_entry (score 1850), then restored saved best; pointer base rewrite to `D_8004EE28+14` tied 1615. A semantics-based rewrite using the m2c signature `s8 arg0`, byte pattern `{0xff,1,3,arg0,0xff...}`, and global output base scored 1872 and was discarded. Target assembly establishes arg0 is preserved in `$t0` and stored at stack byte 3; initial 15-word zero loop starts directly at D_8004EE28; output object base is D_8004EDF0, field at +0x3c; count loaded indirectly via materialized `&D_8004EDEC`. Best restored. Next step: adapt m2c source but explicitly make output pointer `u8 *base=&D_8004EDF0`, store field at `*(s32 *)(base+0x3c)`, then set byte pattern from arg0; test hinted gcc-2.8.1-pm-sn-as profile, as function compiler map differs from current.",
   "by": "codex-gpt-6-luna-low-7",
@@ -77873,15 +77679,6 @@
   "created_at": 1795956698.9402342,
   "score_before": 10730,
   "score_after": 10730
- },
- {
-  "function": "func_802DDA6C",
-  "text": "Compiled saved candidate: 551 (revision d0d5282dee1fa644fd00), no improvement; not explored further this session. Residual: target builds &D_8007E680 in $a3 directly (lui $a3 / addiu $a3) while ours uses $v0 then copies; target loads D_8004EDEC via addiu $t0 + lbu ($t0) instead of folding %lo into lbu. Also sb/sb stack offsets differ (target sb $v0,1($sp) and sb $a0,3($sp)). Next step: try the struct-pointer form for the count load, and swap the two sb stack slots by swapping the e.b[] assignment order.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795956704.8150394,
-  "score_before": 551,
-  "score_after": 551,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
   "function": "func_802CAC7C",
@@ -87469,5 +87266,208 @@
   "score_before": 215,
   "score_after": 215,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9b0c7ddda5c67961306823a49a944133f0ba14237361e894c56581c3b1b19296"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Best C (rev 958f0d36, score 890 / 5e31423 765 with s8 store hack): local struct Ent{u8 b[8]} copied *p++=e in loop (gives lwl/lwr/swl/swr correctly). Remaining diff: target hoists full address of D_8004EDEC into $t0 (lui+addiu, lbu 0($t0)), D_8004EE30 store via $at, p in $a3 with lui/addiu pair into a3 directly, constants scheduled early. Tried decl order, pointer local for count, array externs: no help. Next step: try making D_8004EDEC/D_8004EE30/D_8007E680 members of one struct-typed global or the loop as do-while with explicit count local.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795238132.296381,
+  "score_before": 4747,
+  "score_after": 765,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (released unworked to free the lease).",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795488502.4779413,
+  "score_before": 1305,
+  "score_after": 1305
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Best verified candidate from this session reached score 1200: typed 8-byte Ent array, word store at base+0x3C, byte arg signature s32. Volatile count made output worse (1495); copying count to u8 only reached 1245. Target explicitly loads count through a materialized pointer in t0 and loads it twice; source global array direct access keeps emitting %lo displacement and wrong register allocation. Next step: test volatile pointer `u8 * volatile countp = &D_8004EDEC;` or derive pointer via address temporary to force lbu ($t0) while preserving target register allocation.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795547435.6801348,
+  "score_before": 1305,
+  "score_after": 1200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Stalled at 1200 (69%). Two source variants compiled this session (saved candidate, and counter-as-int with pointer p and the D_8004EE30 store moved): both 1200, same diff. The target loads the struct base into $a3 and keeps the loop counter in $a2; the compiler puts the base in $v0 and the counter in $a3. The lbu of D_8004EDEC is emitted as %lo(...)($t0) rather than a separate addiu into $t0. Next step: a compile_patch that declares D_8004EDEC through a local pointer (u8 *cnt = &D_8004EDEC) to force the addiu $t0 form.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795548419.1688578,
+  "score_before": 1200,
+  "score_after": 1200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: claimed in a batch but the session's claim count (8) was reached before work. No findings.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795553090.8724108,
+  "score_before": 1200,
+  "score_after": 1200
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Recompiled saved draft (2d0beb07): score 616, not 1200. Target reads the count byte through a pointer: `lui $t0,%hi(D_8004EDEC)`, `addiu $t0,$t0,%lo(...)`, `lbu $a1,0($t0)` twice (loop test and pre-loop test); draft instead emits `lbu $a2,%lo(D_8004EDEC)($t1)`. Tried `u8 *n=&D_8004EDEC; i<*n` (revision 1d90790d): worse, 1353. Target also stores D_8004EE30 via `lui $at` before the e.b[] stores, and the 0x3c store uses $a3 as base, which the draft's unk_3C cast doesn't reproduce. Next step: restore saved_best (616) and try a struct-typed D_8004EDEC access (e.g. read through `((u8*)&D_8004EDEC)[0]`) before reordering the e.b[] initialisers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795555118.6978245,
+  "score_before": 1200,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Current best rechecked 616/39 target insns. Main residual register allocation across stack Ent and global count: target count pointer in t0 loaded twice to a1; draft direct global-offset byte load via t1 into a2. Prior handoff also noted target initializes global D_8004EE30 before e.b[] stores.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795558930.5254948,
+  "score_before": 616,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Session (claude-haiku-low-3): wrapping the loop body in braces (rev 52b73c5) gave no change, still 616. Target loads the count byte via pointer t0=&D_8004EDEC (lbu $a1,0($t0), twice) and stores D_8004EE30 through $at; draft uses lbu from %lo(D_8004EDEC)($t1). Residual is register/lwl-lwr allocation only. Next step: try a pointer-typed count (u8 *n) combined with the D_8004EE30 store order change, rather than repeating the prior pointer attempt alone.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795560394.3459759,
+  "score_before": 616,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Stopping here: best remains 616 (saved). Four compiles this session, none better: 616 (saved-style), 1440 (struct Ent rewrite), 2166 (u64 copy of the 8-byte buffer; target does per-word lwl/lwr/swl/swr on the buffer, not a 64-bit move, and the count load must be hoisted before the loop). Next step: start from the 616 candidate and rewrite the loop body as two 32-bit word copies through a `u8 *` pointer, with the count `lbu` before the beqz guard and the 0x3C store taking the base from `$a3`.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795581178.1974742,
+  "score_before": 616,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Cleaned the draft (removed unknown S_func type; 0x3C word store via (u8*)D_8007E680 cast; e.b[] fills; for-loop copy of e into *p++; final p->b[0]=0xFE). Other variants: store via loop pointer p (1200), u8* cnt pointer (1319), 0x3C store first (811 with this source).\nBest this session 811 (79.2%) vs saved 616. Remaining: target uses a3 as the base for both the 0x3C store and the copy loop, and hoists the count address into t0 before the store.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795582418.3383625,
+  "score_before": 1210,
+  "score_after": 811,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Best is saved_best score 616 (rev 2d0beb07db4bd68167b5), reverified this session. Remaining diffs: target loads loop bound via a pointer (lbu $a1,($t0) after lui/addiu of D_8004EDEC), and target sets up $a3=&D_8007E680 before the 0x3c store. Tried: loop bound through `u8 *n=&D_8004EDEC` (score 1353, worse); saved_best with explicit struct store (616, already tried by 5 agents). Next step: try a struct-pointer local for D_8007E680 (e.g. `Ent *base = D_8007E680;` used for both the store and the loop) to get the $a3 register sequence.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795584845.3040795,
+  "score_before": 861,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Plateau at saved best 616 (rev 2d0beb07db4bd68167b5). Tried: swapping p/e declaration order (616, same score, different diff); loop bound via u8* n=&D_8004EDEC (1353); loop bound read once into s32 n before loop (1001). None beat 616. Residual: target loads D_8004EDEC via lui $t0 + lbu before the lui $a3 setup, and the 8-byte struct copy uses lwl/lwr pairs in $t1/$t2 vs ours $t2/$t3. Next step: restore saved_best and try a while/do-while loop shape with the bound tested before the first store; avoid more declaration reshuffles.\np/e declaration swap; u8* loop bound; s32 n loop bound read once\n616 plateau; other variants 1001 and 1353",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795588984.6128435,
+  "score_before": 616,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Two compiles this session, both 811, saved best 616 (restore with get_candidate(base=\"saved_best\")). The byte-store to `D_8007E680+0x3C` as `*(u32*)` made no difference. Remaining diffs: the target loads `D_8004EDEC` through `$t0` (`lui $t0,%hi`, `addiu $t0,$t0,%lo`, `lbu $a1,($t0)`) and keeps `$a3` as the struct base, while ours uses `%lo(D_8004EDEC)($t1)` directly. Next step: take the 616 draft, read `D_8004EDEC` through a local `u8 *cnt = &D_8004EDEC;` and compile once. The 'S_func_8011393C_arg0' cast in the old stored candidate is invalid here; drop it.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795619247.658929,
+  "score_before": 811,
+  "score_after": 811,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Saved best (616) still stands; it references an undeclared S_func_8011393C_arg0 type, so it doesn't compile cleanly. Tried 3 rewrites: (a) 0x3C store as *(s32*)((u8*)D_8007E680+0x3C)=1 with the best's e-setup order: 811; (b) D_8004EE30 store moved first, count via u8 *cnt=&D_8004EDEC: 1319; (c) cnt pointer with original order: 1204. Target reads the count through a pointer (lui t0/addiu t0, then lbu a1,(t0) for the entry check and reload in the loop). Next step: replace the S_func type in the saved best with a plain s32 store and read the count through a u8* local, then compile_patch the store order.",
+  "by": "claude-haiku-low-25",
+  "created_at": 1795650730.0377579,
+  "score_before": 616,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Plateau at saved best 616 (rev 2d0beb07db4bd68167b5). Target loads D_8004EDEC through a materialized pointer (lui t0/addiu t0, then lbu a1,(t0) for the entry test and lbu v0,(t0) in the loop), keeps $a3 as both the 0x3C-store base and the copy-loop pointer, and puts constant 1 in $v0 (reused for e.b[1]). The saved best instead uses lui t1 + lbu %lo(D_8004EDEC)(t1), $a1 for constant 1, and $t0 for i. Tried this session: swapping e.b[1]/e.b[2] source order -> 980; six declaration orders with `u8 *cnt = &D_8004EDEC` and `i < *cnt` -> all 1353. Prior agents: cnt pointer 1204/1319/1353, read-once s32 bound 1001, explicit *(s32*) 0x3C store 811. None improved. m2c draft uses s8 arg0/globals and `if (D_8004EDEC != 0) do {...} while (i < D_8004EDEC);` with var_a3 as base; that shape has not been compiled from a clean candidate.\nbyte-store order swap; u8* count pointer with all six local declaration orders; earlier agents' cnt pointer and read-once bound\nscores 980 and 1353 respectively; saved best remains 616, no new diff at that score",
+  "by": "opencode-hy4-flash-free-10",
+  "created_at": 1795652102.0634139,
+  "score_before": 616,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: the saved best (616) references undeclared S_func_8011393C_arg0 and D_8004EE30/D_8004EDEC, so it doesn't build as stored. Earlier rewrites scored 811-1319. Target reads the count via a materialized pointer (lui t0/addiu t0, lbu a1,(t0)) and keeps $a3 as both the 0x3C-store base and copy-loop pointer. Next step: declare D_8004EDEC/D_8004EE30 as u8 externs and the 0x3C field as a typed struct member, then recompile the 616 form before any rewrite.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795653101.8849597,
+  "score_before": 616,
+  "score_after": 616
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The inherited candidate (rev 2d0beb07db4bd68167b5) does not build: it uses undeclared S_func_8011393C_arg0 and the externs D_8004EE30/D_8004EDEC are missing from the compiled source. Needs a rewrite with a declared struct for the 0x3C store before any score is meaningful. Next step: declare the struct type for the arg0 store, then recheck the copy-loop shape (target keeps $a3 as both the 0x3C-store base and loop pointer).",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795655734.499428,
+  "score_before": 616,
+  "score_after": 616
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Best 616 (target 39 insns, ours 38). Semantics correct; differences are almost entirely regalloc: target p=$a3, i=$a2, const1=$v0, constFF=$v1, &D_8004EDEC=$t0, countpreload=$a1, &D_8004EE30=$at (scratch); ours p=$a3 (but lui into $v0), i=$t0, const1=$a1, count=$a2, &D_8004EDEC=$t1, &D_8004EE30=$v0. Target materializes D_8004EDEC as lui/addiu pointer then lbu ($t0); ours uses lui+direct %lo offset. Target has an early lbu count into $a1 before e.b[2] store. Tried: cast via p (no change), declaration reorder (no change), natural statement order (960), struct initializer (not run), u8 loop bound (not run), local repair families (temporary_hoist equal; others not reached). Current candidate compiles (earlier notes claiming it did not build are stale).",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795657558.7961183,
+  "score_before": 616,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Not matched. The inherited saved_best (616, rev 2d0beb07db4bd68167b5) does not compile: it uses undeclared S_func_8011393C_arg0 and the externs are not in the compiled source. The target stores word 1 at D_8007E680+0x3C (sw $v0,0x3C($a3)); write it as *(s32 *)((u8 *)D_8007E680 + 0x3C) = 1. Best compiling candidate so far: rev ece1b2e3847ae56fdf95, score 811. Its remaining mismatch is the count load: target loads D_8004EDEC through a pointer in $t0 (lbu $a1,0($t0) pre-check and at loop bottom), ours uses lui+%lo direct loads. A pointer-local version (u8 *cnt = &D_8004EDEC; for (i=0; i<*cnt; i++)) scored worse, 1367.\nword store via *(s32*)((u8*)D_8007E680+0x3C)=1; count via pointer local cnt\n811 with direct extern loop; 1367 with pointer local cnt (worse)",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795668066.940146,
+  "score_before": 616,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Rewrote the inherited candidate so it builds: replaced the undeclared S_func_8011393C_arg0 store with *(s32 *)((u8 *)D_8007E680 + 0x3C) = 1. Score 811 (79.2%), worse than the saved best 616 (historical, not reverified). The saved best's source also references undeclared names and does not build as stored. Mismatches: target loads D_8004EDEC via lui/addiu into $t0 then lbu $a1,($t0) twice; candidate loads it directly with lbu %lo(...). Target stores 0x3C via $a3 base with sw $v0 after lui/addiu of D_8007E680. Next step: take the 616 source, replace the 0x3C store with the cast above, and keep the count read as a materialized pointer (u8 *cnt = &D_8004EDEC; i < *cnt) to match the lbu $a1,($t0) pattern.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795677485.92508,
+  "score_before": 5167,
+  "score_after": 811,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Saved candidate 616 was made compilable by defining the existing S_func_8011393C_arg0 type and extern globals; this verified at 616. Other experiments: direct pointer-based global-count read 776; volatile count pointer also 776; explicit u32 copies 2583; struct assignment 960. Target assembly loads count address into t0 once, lbu through it before loop and on each iteration; this reload source keeps the global address pointer and index loop count separate. No candidate improved on saved best.\nDeclared missing externs/struct and verified score 616; pointer and volatile count reads scored 776; u32 memcpy-like copy 2583; struct assignment 960.\nSaved best (616) remains.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795678660.7082381,
+  "score_before": 811,
+  "score_after": 616,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Re-verified saved_best (rev decfc955) at 551 with current header/compiler; it compiles. Target: a3=&D_8007E680, a2=loop index, t0=&D_8004EDEC materialized with lui+addiu and read via lbu (t0) twice; D_8004EE30 store uses $at. Draft instead uses $v0/$a2 for base, index in $a3, and lbu %lo(D_8004EDEC)($t0). Semantic cleanup trials all scored worse: plain arg0-preserving rewrite 1200 (rev 8f7d22c), u8 *cnt=&D_8004EDEC 1319 (rev b7dd327), extern u8 D_8004EDEC[] caused pointer-vs-int sltu, 1236 (rev a8370c5). compiler_experiments: current -O2 and -O3 both 551, -O1 1706, sn-n64-272-0004 751, gcc-2.8.1-pm-sn-as 1166, ido-7.1 no compile \u2014 current profile is correct. Do not repeat those rewrites.",
+  "by": "opencode-hy4-flash-free-19",
+  "created_at": 1795927248.0186582,
+  "score_before": 551,
+  "score_after": 551,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
+ },
+ {
+  "function": "func_802DDA6C",
+  "text": "Compiled saved candidate: 551 (revision d0d5282dee1fa644fd00), no improvement; not explored further this session. Residual: target builds &D_8007E680 in $a3 directly (lui $a3 / addiu $a3) while ours uses $v0 then copies; target loads D_8004EDEC via addiu $t0 + lbu ($t0) instead of folding %lo into lbu. Also sb/sb stack offsets differ (target sb $v0,1($sp) and sb $a0,3($sp)). Next step: try the struct-pointer form for the count load, and swap the two sb stack slots by swapping the e.b[] assignment order.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795956704.8150394,
+  "score_before": 551,
+  "score_after": 551,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  }
 ]
