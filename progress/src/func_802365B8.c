@@ -30,7 +30,7 @@ s32 *func_802365B8(s32 arg0, s32 arg1, void (*arg2)(s32 *)) {
         var_s0->refs = var_s0->refs + 1;
         return (s32 *)var_s0;
     }
-    temp_v0 = func_801043F8(0x18, 2, 0);
+    do { temp_v0 = func_801043F8(0x18, 2, 0); } while (0);
     var_v0 = NULL;
     if (temp_v0 != NULL) {
         ((Node *)temp_v0)->prev = var_s0->prev;

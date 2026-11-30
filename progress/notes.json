@@ -8754,15 +8754,6 @@
   "score_after": 2313
  },
  {
-  "function": "func_802365B8",
-  "text": "Fresh typed-struct rewrite scored 4249 vs retained historical 2825; it expanded frame and altered register/control layout. Also tried two candidates that failed compile due duplicate typedefs/C89 declaration placement and an invalid pasted macro-region setup; restored saved_best afterward. Target function is a linked-list search/insert/refcount: node offsets prev=0,next=4,callback=0xC,key=0x10,id=0x14,refs=0x16. Fresh candidate not improved. Next step: from saved_best, retain m2c goto/control-flow shape; adjust only callback field comparison typing to function pointer and test reducing redundant register spills while keeping its var_v1 found flag.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795505120.4606755,
-  "score_before": 4249,
-  "score_after": 4249,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
- },
- {
   "function": "func_802214F8",
   "text": "Best 705 (90%, 71 insns each). Remaining diff is register/stack-slot allocation in the loop: target uses sw $s4/$s5/$s6 at 0x38/0x3c/0x40 with lbu at 0x63/0x67/0x6b, and computes sll $a1,$s0,16 before the lbu. Statements are right; the issue is temporaries and the order of the arg0..arg6 setup.\nPlain m2c-style loop with sp20 = arg2<<16 and do/while on arg1[var_s1]\n705 (90%); only register/stack allocation differs",
   "by": "claude-haiku-low-2",
@@ -56520,15 +56511,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
  },
  {
-  "function": "func_802365B8",
-  "text": "Improved saved candidate from 2825 to 2630 with typed Node search and a shared sentinel local. Subsequent attempt to manually force match-flag/increment branch did not compile (undefined block_increment); restored saved_best 2630. Key remaining diff: target keeps list node in s0, args in s3/s4/s2, and a0 sentinel; draft uses s1 etc and expands s16 comparison with shifts. Preserve saved best. Next direction: restructure body to match target short-circuit compare order and target branch-delay match flag; do not apply the incomplete goto edit.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795737278.7894628,
-  "score_before": 2825,
-  "score_after": 2630,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
- },
- {
   "function": "func_802D1C9C",
   "text": "Carried candidate is empty and prior attempt did not compile; historical score 2465 is unverified. No local repairs remain. Next step: inspect target/draft and restore a compiling C candidate before trying variants.",
   "by": "codex-gpt-6-luna-low-1",
@@ -64712,15 +64694,6 @@
   "score_after": 2565
  },
  {
-  "function": "func_802365B8",
-  "text": "Not matched. Best candidate scores 835 (88.0%), revision a77f16800be431ccbef9. Progress: (1) arg1 declared s32 removes sll/sra on $a1 (1705 -> 1445). (2) Splitting the refs path into `if (var_v1 == 1) { refs++; return var_s0; }` before the insert block (1445 -> 835). Remaining diff: target's refs increment is `lhu $v1,0x16($s0)` / `addu $v1,$v1,$s5` / `sh $v1,0x16($v0)` with a `j` into the shared tail, and the insert path's register choice (`move $v1,$zero` at the top). Ours uses $v0 for the lhu and an extra `sh` in the refs path. Next step: write the refs increment as `var_v1_tmp = refs; refs = tmp + var_v1` with the `+1` sourced from the loop flag (var_v1) so the add uses $s5, and keep the return value in $v0 via `var_v0 = var_s0`.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795840193.5268,
-  "score_before": 1705,
-  "score_after": 835,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
- },
- {
   "function": "func_80222088",
   "text": "Compiled the saved candidate this session: score 2380 (target 79 insns, candidate 80), no improvement. Remaining diffs: the target loads the jump-table base with lui/addiu D_00200150 and indexes it (sll/addu/lw), while the candidate uses the D_80058F4C base register for the table lookup. The switch is a jump table on arg0[0] (cases 0-6, unsigned bound check sltiu 7). Next step: restructure the switch so the table index is computed from arg0[0] before the D_80058F4C loads, then compile.",
   "by": "claude-haiku-low-8",
@@ -71075,14 +71048,6 @@
   "score_after": 220
  },
  {
-  "function": "func_802365B8",
-  "text": "Profile probe: this saved C scores 705 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771874",
-  "created_at": 1795912144.1123104,
-  "score_before": 835,
-  "score_after": 705
- },
- {
   "function": "func_8029215C",
   "text": "Improved from inherited 730 to 155 (rev 323d8ddacb3ffab1a9e5). Key wins: declare D_80036920 as Ctx struct {pad0,pad4,f8,fC,f10} (as in matched func_802924F8); introduce `s32 av = a;` and use av for guard/store/call; put `i--` at top of for(;;) after `i = b;`. Remaining diff: b/counter in $s3 and base in $s2 (target opposite), loop decrements $s3 in place (target computes into $v0 and copies with `move $s2,$v0` at loop head), branch byte fff7 vs fff6.\ni=b-1 before loop (315); direct b loop (1345); plain for loop (1345); s32 i; no init (285); j=i-1 two-variable loop (670); register keyword (155 same); decl order swap (155 same).\nBest 155; 11 rows remain, all register/one missing move in loop.",
   "by": "opencode-hy4-flash-free-18",
@@ -74548,15 +74513,6 @@
   "score_before": 1942,
   "score_after": 1747,
   "handoff_inputs": "3062e0dfceba8bba5044ef315953b1c070130bc48baa2ec29e25797617c524a1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:292269b31f16400355ce605cbf9509b866899fbd0ad8548262e58cfebaeb7069"
- },
- {
-  "function": "func_802365B8",
-  "text": "Best saved candidate scores 715 (89.7%), rechecked. Residual: the target loads the sentinel address &D_800619B0 into $v0 (lui/addiu) and uses $v0 for the loop compare (beq $s0,$v0) and for a 'move $a0,$v0' after the loop; mine computes it into $a0 with addiu. Tried: hoisting the sentinel into a function-scope local (1180, worse, reverted). Next step: from the 715 candidate, try writing the loop-exit compare against the sentinel as a fresh expression so GCC reuses $v0 (e.g. compare against (Node *)&D_800619B0 inline, no local), and keep the 'refs += 1' tail unchanged.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795941448.500487,
-  "score_before": 835,
-  "score_after": 715,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
  },
  {
   "function": "func_802226C4",
@@ -83624,15 +83580,6 @@
   "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
-  "function": "func_802365B8",
-  "text": "Best 465 (rev 70f0ab1913675bae7653): dropped the sentinel local and compared against (Node *)&D_800619B0 directly; this moved the sentinel into the right register. Also fixed the candidate's types: D_80061994 is s32 *, cast to Node *. Still differing: the exit path after the loop. Target does lhu $v1,0x16($s0), then bnel $v1,$s5 and a beqz/addu/sh on $v1 chain; ours uses $v0 for the refs load and the j +0xf0 path. A u16 temp for refs++ (c6008befdfa377601456) had no effect. Next step: restructure so the refs-increment and the `arg1` compare (s5) share one load, e.g. read refs into a local before the var_v1 test.\nsentinel compared as (Node*)&D_800619B0 directly in the loop\n715 -> 465",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795970612.916183,
-  "score_before": 715,
-  "score_after": 465,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
- },
- {
   "function": "func_8023CA64",
   "text": "Saved best 3110 (revision b6b1d2d39ce68e842aa1), rechecked. Full rewrite with explicit persistent source/output pointers worsened to 5907. Local repair families explicit_loop_backedge, inferred_record_layout, branch_call yielded 3645 or equal 3110; inferred layout/call edits did not change assembly. Target starts by preserving arg0 in $s5, arg1 in $s0; outer allocation stays $s3 and seed $s4, while loops use $s1/$s2/$s3/$s4. Current best's principal mismatch is register allocation/order around early fields and pointers; target D_8002D440 assignment uses $v1 rather than $at at row ~40, but tiny local variants only tied. Avoid equivalent tested edits and rewrite; next try carefully model pointer ownership and/or callee signatures based on assembly.",
   "by": "codex-gpt-6-luna-low-7",
@@ -84806,14 +84753,6 @@
   "created_at": 1795975205.9827566,
   "score_before": 20603,
   "score_after": 20603
- },
- {
-  "function": "func_802365B8",
-  "text": "Profile probe: this saved C scores 110 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771874",
-  "created_at": 1795975579.7962115,
-  "score_before": 465,
-  "score_after": 110
  },
  {
   "function": "func_8027F9B0",
@@ -87469,5 +87408,66 @@
   "score_before": 730,
   "score_after": 730,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:43588d88126054e4d061472c4899fec5079c475fc2947b8cadd7522dd33cc345"
+ },
+ {
+  "function": "func_802365B8",
+  "text": "Fresh typed-struct rewrite scored 4249 vs retained historical 2825; it expanded frame and altered register/control layout. Also tried two candidates that failed compile due duplicate typedefs/C89 declaration placement and an invalid pasted macro-region setup; restored saved_best afterward. Target function is a linked-list search/insert/refcount: node offsets prev=0,next=4,callback=0xC,key=0x10,id=0x14,refs=0x16. Fresh candidate not improved. Next step: from saved_best, retain m2c goto/control-flow shape; adjust only callback field comparison typing to function pointer and test reducing redundant register spills while keeping its var_v1 found flag.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795505120.4606755,
+  "score_before": 4249,
+  "score_after": 4249,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
+ },
+ {
+  "function": "func_802365B8",
+  "text": "Improved saved candidate from 2825 to 2630 with typed Node search and a shared sentinel local. Subsequent attempt to manually force match-flag/increment branch did not compile (undefined block_increment); restored saved_best 2630. Key remaining diff: target keeps list node in s0, args in s3/s4/s2, and a0 sentinel; draft uses s1 etc and expands s16 comparison with shifts. Preserve saved best. Next direction: restructure body to match target short-circuit compare order and target branch-delay match flag; do not apply the incomplete goto edit.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795737278.7894628,
+  "score_before": 2825,
+  "score_after": 2630,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
+ },
+ {
+  "function": "func_802365B8",
+  "text": "Not matched. Best candidate scores 835 (88.0%), revision a77f16800be431ccbef9. Progress: (1) arg1 declared s32 removes sll/sra on $a1 (1705 -> 1445). (2) Splitting the refs path into `if (var_v1 == 1) { refs++; return var_s0; }` before the insert block (1445 -> 835). Remaining diff: target's refs increment is `lhu $v1,0x16($s0)` / `addu $v1,$v1,$s5` / `sh $v1,0x16($v0)` with a `j` into the shared tail, and the insert path's register choice (`move $v1,$zero` at the top). Ours uses $v0 for the lhu and an extra `sh` in the refs path. Next step: write the refs increment as `var_v1_tmp = refs; refs = tmp + var_v1` with the `+1` sourced from the loop flag (var_v1) so the add uses $s5, and keep the return value in $v0 via `var_v0 = var_s0`.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795840193.5268,
+  "score_before": 1705,
+  "score_after": 835,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
+ },
+ {
+  "function": "func_802365B8",
+  "text": "Profile probe: this saved C scores 705 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771874",
+  "created_at": 1795912144.1123104,
+  "score_before": 835,
+  "score_after": 705
+ },
+ {
+  "function": "func_802365B8",
+  "text": "Best saved candidate scores 715 (89.7%), rechecked. Residual: the target loads the sentinel address &D_800619B0 into $v0 (lui/addiu) and uses $v0 for the loop compare (beq $s0,$v0) and for a 'move $a0,$v0' after the loop; mine computes it into $a0 with addiu. Tried: hoisting the sentinel into a function-scope local (1180, worse, reverted). Next step: from the 715 candidate, try writing the loop-exit compare against the sentinel as a fresh expression so GCC reuses $v0 (e.g. compare against (Node *)&D_800619B0 inline, no local), and keep the 'refs += 1' tail unchanged.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795941448.500487,
+  "score_before": 835,
+  "score_after": 715,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
+ },
+ {
+  "function": "func_802365B8",
+  "text": "Best 465 (rev 70f0ab1913675bae7653): dropped the sentinel local and compared against (Node *)&D_800619B0 directly; this moved the sentinel into the right register. Also fixed the candidate's types: D_80061994 is s32 *, cast to Node *. Still differing: the exit path after the loop. Target does lhu $v1,0x16($s0), then bnel $v1,$s5 and a beqz/addu/sh on $v1 chain; ours uses $v0 for the refs load and the j +0xf0 path. A u16 temp for refs++ (c6008befdfa377601456) had no effect. Next step: restructure so the refs-increment and the `arg1` compare (s5) share one load, e.g. read refs into a local before the var_v1 test.\nsentinel compared as (Node*)&D_800619B0 directly in the loop\n715 -> 465",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795970612.916183,
+  "score_before": 715,
+  "score_after": 465,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
+ },
+ {
+  "function": "func_802365B8",
+  "text": "Profile probe: this saved C scores 110 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771874",
+  "created_at": 1795975579.7962115,
+  "score_before": 465,
+  "score_after": 110
  }
 ]
