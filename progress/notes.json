@@ -4774,14 +4774,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:47b0e6b18f1e83c455d0312692bdff0026041c174dba4702c82b406b01e3a69d"
  },
  {
-  "function": "func_80282364",
-  "text": "[Released without compiling it once; notes not checked by a compile.] func_80282364 (48 bytes): same shape as func_80282304. Five leading instructions load two float args from 0x214BBC/0x214BC0 and lui $a2,0x4282, then a label .L80282378 (= +0x14) starts the frame setup, jal func_802823C4, and epilogue. The 0x14 label is reached from outside, so the real body starts at +0x14 and the loads are likely a stub or the tail of the previous function. Recommend a boundary review before C attempts. Not compiled further this claim.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795494047.0625966,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_80115D60",
   "text": "Best score 3180. Startup routine has correct overall flow but several bad address/type assumptions. Initially declaring D_80027720[] made compiler treat it as address 0x80000300; scalar D_80027720 also generated load rather than correct address. `D_80027780=base` is its own global (address 0x80027780) and not part of base struct. Added erroneous zero store at base+0x38 gave best 3180 but no semantics evidence; removing it returns 3280. Main mismatches include setup globals, branches around display mode cases, and status register polling/MMIO: target does load D_A4400010 before loop, then repeats load, and zeros D_A4400000. Callee func_8011BA20 confirmed s8*(s8*,s8,s32); handler signature func_80116410 unresolved. Tested incorrect preliminary candidate 3570, removed extra MMIO pre-read 3280, speculative base+0x38 zero-store 3180, no further improvement after repeat; additional address variants 4635/3280.\nNext step: restore revision 64e566879933335dff32 and use actual structure types/global pointer declarations from surrounding matched funcs to recover D_80027720's address and D_80027784 layout; do not retain speculative base+0x38 write absent matching evidence.",
   "by": "codex-gpt-6-luna-low-1",
@@ -20764,14 +20756,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c8405459b96bf7f94eedb18cfb231cea645dad6661e851ddeb83b161c1b05967"
  },
  {
-  "function": "func_80282364",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline rechecked 220/12 instructions. Not compiled again: previous handoff already has numerous equivalent attempts and says the first +0x14 block is external-entry stub/setup, while ordinary C compilation prologues before argument loads. Target offsets 0x214BBC/0x214BC0; candidate calls same callee with same args. Preserve best; requires source model for entry label / assembly-style leading setup, likely not reachable in ordinary C.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795570566.9908762,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_80282394",
   "text": "Ordinary C baseline and local repairs retain score 220; target includes distinctive movn $zero,$zero,$s0 and tge $zero,$sp,409 from prior inspection, not expressible through normal C. Recent local scope variants worsened to 280; typed callee variant unchanged. Treat as likely handwritten assembly.",
   "by": "codex-gpt-6-luna-low-4",
@@ -23210,15 +23194,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
  },
  {
-  "function": "func_80282364",
-  "text": "Cannot get closer from C: the target's first 5 instructions (two float loads from 0x214BBC/0x214BC0 and `lui $a2,0x4282`) sit before the frame setup, and the +0x14 label is entered from outside, so the function looks like an entry stub the body-only C cannot reproduce. Two compiles tried: unsigned long long third arg 165 (best), unsigned int third arg 220 (worse). Next step: check report_boundary / whether the stub starts at +0x14 before further C work.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795578084.664002,
-  "score_before": 550,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
- },
- {
   "function": "func_802B6E08",
   "text": "Stalled at saved best 445. Tried nested-if with var_v0=1 inside in-range branch, and ternary `(u32)(x-15) < 2U`: both 445, no change. Target: bnez on range result, `addiu $v0,$zero,1` in delay slot, base pointer kept in $a0. Output still has extra `sra $v0,$a0,0x1f` and reg-order mismatch. Next step: try s32 return with the in-range result as an if/else so sltiu+bnez is emitted with the 1 in the delay slot.",
   "by": "claude-haiku-low-8",
@@ -24875,15 +24850,6 @@
   "score_before": 425,
   "score_after": 425,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
- },
- {
-  "function": "func_80282364",
-  "text": "Current candidate rechecked at 165. Target has five entry instructions before .L80282378: two global float loads and lui $a2,0x4282; candidate emits stack frame first, an extra addiu $a2,$zero,0, and lui in $a3. This appears to be an externally-entered interior-label stub; function body C cannot naturally account for duplicated entry path. Same source/literal has prior attempts; no new better source found.\nRecompiled saved candidate; score 165, 13 candidate insns vs 12 target. Literal remains wide unsigned long long; target still gets extra zero instruction and $a3 placement.\nNo improvement; underlying divergence is entry block before shared .L80282378 body",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795581672.0605888,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
  },
  {
   "function": "func_801130C0",
@@ -40253,15 +40219,6 @@
   "score_after": 795
  },
  {
-  "function": "func_80282364",
-  "text": "49? Function extent 48 bytes, historical candidates confuse prologue with stub. Stuck at 165; local scope wrapper worsened.\nRechecked baseline and tried one-shot call scope wrapper; score 225 vs 165.\nNo improvement; target appears to begin with externally-entered stub instructions before +0x14 body.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795671654.0305521,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
- },
- {
   "function": "func_802A6508",
   "text": "Rechecked best score 60/16 instructions. Baseline saves $ra before the table load; ROM saves it in the delay slot of beq against the loaded s16 sentinel, yielding target branch displacement 4 vs candidate 3. Six local repairs (array index width, callee parameter width, temporary hoists, inline, wrapper) did not improve; unsigned short index scored 160. Explicit early return versus positive condition remained same score/diff. Many equivalent forms already tested by other agents.\nRechecked baseline; local repairs; rewritten to early return.\nNo improvement. Main remaining distinction remains return-address save moved into branch delay slot; candidate schedules it before lookup.",
   "by": "codex-gpt-6-luna-low-8",
@@ -41842,14 +41799,6 @@
   "score_before": 15,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9a929a0593e65e58d726507446b85dbd31864f9f5cd8ddde0d20c7e0457bb8f1"
- },
- {
-  "function": "func_80282364",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence shows the claimed 48-byte range exactly starts at the actual in-range wrapper at 0x80282364: absolute float loads and lui a2 precede a normal frame/call/return, whose final delay slot is at 0x80282394. The earlier duplicated wrapper at 0x80282344 ends at 0x80282364; the next symbol func_80282394 begins immediately after. No incomplete extent warning. This is a legitimate wrapper; suspect source/prototype/codegen mismatch, not a cut boundary.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795675041.295758,
-  "score_before": 165,
-  "score_after": 165
  },
  {
   "function": "func_80105730",
@@ -60258,15 +60207,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
  },
  {
-  "function": "func_80282364",
-  "text": "Best stays 165 (saved C). Tried unsigned long long with ULL literal (165, no change) and unsigned int (220, worse). Target's first five instructions are the float loads and lui $a2; the claimed 48-byte range may start in a stub that is not C-shaped. Next step: check boundary evidence before spending more compiles; if it is a stub, report_boundary.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795806134.3592126,
-  "score_before": 220,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
- },
- {
   "function": "func_80268FE4",
   "text": "Recompiled saved candidate (score 2124 now, not 2469). Tried one restructure that removes the float local c and inlines the branch (score 3939, worse, discarded).\nSaved best unchanged at 2124. Frame 0x30 vs target 0x28 remains; ra slot at 0x28 vs 0x20.",
   "by": "claude-haiku-low-9",
@@ -65552,14 +65492,6 @@
   "score_before": 1265,
   "score_after": 1265,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c65de651a08bf57b06df543ef479760749cb07b97390cce05852a7ecf7592578"
- },
- {
-  "function": "func_80282364",
-  "text": "Boundary looks suspect, not a C problem. The 48-byte range at 0x80282364 starts with two lwc1 loads from 0x214BBC/0x214BC0 plus lui $a2,0x4282, then a frame/jal func_802823C4/epilogue that is duplicated at 0x80282378 (+0x14, a jump target from elsewhere). get_boundary_evidence reports no incomplete-end warning, so the entry may be right and the stub simply unmatchable as C. Best saved score 165 (f4b828431b35); 220 from the last trial. Not compiled again this session.\n32-bit third arg instead of volatile unsigned long long\nscore 220, worse than saved best 165",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795831279.9005518,
-  "score_before": 165,
-  "score_after": 165
  },
  {
   "function": "func_802B1D64",
@@ -74270,15 +74202,6 @@
   "score_before": 810,
   "score_after": 700,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
- },
- {
-  "function": "func_80282364",
-  "text": "Tried the saved wrapper (165, 64-bit volatile third arg) and a u32 third-arg variant (220, worse). The target has a frame (addiu sp,-0x18), lui $a2 without a stack-free tail, and a trailing nop, which doesn't fit a plain call wrapper. Likely the claimed range/start is wrong (see the duplicate wrapper at 0x80282344 in the earlier notes). Next step: have boundary review confirm the start at 0x80282364 before more C attempts.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795929234.3463676,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
  },
  {
   "function": "func_801048A4",
@@ -85285,14 +85208,6 @@
   "score_after": 3250
  },
  {
-  "function": "func_80282364",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-5-5): not compiled. Agree with the earlier handoff that the 48-byte range looks suspect: the entry has a stack frame (addiu sp,-0x18), an extra `addiu $a2,$zero,0` and a tail duplicated near 0x80282378. Not worked on; recommend boundary review before further C attempts.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795968055.2729764,
-  "score_before": 165,
-  "score_after": 165
- },
- {
   "function": "func_8023325C",
   "text": "Saved best 725 (rev 55c9c89520e81808ae0f) stands. This session: writing the store through the global (`*(s32*)((char*)D_8005E9F0+0x18)`) and the loop store via the global scored 775, worse. The target reloads the global from D_8005E9F0 (lw $v1,%lo(...)($s0)) at entry and again before the final store, with the loaded base moved into $a2. Next step: keep obj as the entry load and add a second `Obj *g = D_8005E9F0;` read between the call and the store so the reload lands after the call, not in the loop head.",
   "by": "claude-haiku-low-10",
@@ -88846,5 +88761,90 @@
   "score_before": 550,
   "score_after": 550,
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:29048765461ba95648dc36607bbdc2fca6daf221192f1843fffaca6c04b43852"
+ },
+ {
+  "function": "func_80282364",
+  "text": "[Released without compiling it once; notes not checked by a compile.] func_80282364 (48 bytes): same shape as func_80282304. Five leading instructions load two float args from 0x214BBC/0x214BC0 and lui $a2,0x4282, then a label .L80282378 (= +0x14) starts the frame setup, jal func_802823C4, and epilogue. The 0x14 label is reached from outside, so the real body starts at +0x14 and the loads are likely a stub or the tail of the previous function. Recommend a boundary review before C attempts. Not compiled further this claim.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795494047.0625966,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80282364",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline rechecked 220/12 instructions. Not compiled again: previous handoff already has numerous equivalent attempts and says the first +0x14 block is external-entry stub/setup, while ordinary C compilation prologues before argument loads. Target offsets 0x214BBC/0x214BC0; candidate calls same callee with same args. Preserve best; requires source model for entry label / assembly-style leading setup, likely not reachable in ordinary C.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795570566.9908762,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80282364",
+  "text": "Cannot get closer from C: the target's first 5 instructions (two float loads from 0x214BBC/0x214BC0 and `lui $a2,0x4282`) sit before the frame setup, and the +0x14 label is entered from outside, so the function looks like an entry stub the body-only C cannot reproduce. Two compiles tried: unsigned long long third arg 165 (best), unsigned int third arg 220 (worse). Next step: check report_boundary / whether the stub starts at +0x14 before further C work.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795578084.664002,
+  "score_before": 550,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
+ },
+ {
+  "function": "func_80282364",
+  "text": "Current candidate rechecked at 165. Target has five entry instructions before .L80282378: two global float loads and lui $a2,0x4282; candidate emits stack frame first, an extra addiu $a2,$zero,0, and lui in $a3. This appears to be an externally-entered interior-label stub; function body C cannot naturally account for duplicated entry path. Same source/literal has prior attempts; no new better source found.\nRecompiled saved candidate; score 165, 13 candidate insns vs 12 target. Literal remains wide unsigned long long; target still gets extra zero instruction and $a3 placement.\nNo improvement; underlying divergence is entry block before shared .L80282378 body",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795581672.0605888,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
+ },
+ {
+  "function": "func_80282364",
+  "text": "49? Function extent 48 bytes, historical candidates confuse prologue with stub. Stuck at 165; local scope wrapper worsened.\nRechecked baseline and tried one-shot call scope wrapper; score 225 vs 165.\nNo improvement; target appears to begin with externally-entered stub instructions before +0x14 body.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795671654.0305521,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
+ },
+ {
+  "function": "func_80282364",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence shows the claimed 48-byte range exactly starts at the actual in-range wrapper at 0x80282364: absolute float loads and lui a2 precede a normal frame/call/return, whose final delay slot is at 0x80282394. The earlier duplicated wrapper at 0x80282344 ends at 0x80282364; the next symbol func_80282394 begins immediately after. No incomplete extent warning. This is a legitimate wrapper; suspect source/prototype/codegen mismatch, not a cut boundary.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795675041.295758,
+  "score_before": 165,
+  "score_after": 165
+ },
+ {
+  "function": "func_80282364",
+  "text": "Best stays 165 (saved C). Tried unsigned long long with ULL literal (165, no change) and unsigned int (220, worse). Target's first five instructions are the float loads and lui $a2; the claimed 48-byte range may start in a stub that is not C-shaped. Next step: check boundary evidence before spending more compiles; if it is a stub, report_boundary.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795806134.3592126,
+  "score_before": 220,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
+ },
+ {
+  "function": "func_80282364",
+  "text": "Boundary looks suspect, not a C problem. The 48-byte range at 0x80282364 starts with two lwc1 loads from 0x214BBC/0x214BC0 plus lui $a2,0x4282, then a frame/jal func_802823C4/epilogue that is duplicated at 0x80282378 (+0x14, a jump target from elsewhere). get_boundary_evidence reports no incomplete-end warning, so the entry may be right and the stub simply unmatchable as C. Best saved score 165 (f4b828431b35); 220 from the last trial. Not compiled again this session.\n32-bit third arg instead of volatile unsigned long long\nscore 220, worse than saved best 165",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795831279.9005518,
+  "score_before": 165,
+  "score_after": 165
+ },
+ {
+  "function": "func_80282364",
+  "text": "Tried the saved wrapper (165, 64-bit volatile third arg) and a u32 third-arg variant (220, worse). The target has a frame (addiu sp,-0x18), lui $a2 without a stack-free tail, and a trailing nop, which doesn't fit a plain call wrapper. Likely the claimed range/start is wrong (see the duplicate wrapper at 0x80282344 in the earlier notes). Next step: have boundary review confirm the start at 0x80282364 before more C attempts.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795929234.3463676,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
+ },
+ {
+  "function": "func_80282364",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-5-5): not compiled. Agree with the earlier handoff that the 48-byte range looks suspect: the entry has a stack frame (addiu sp,-0x18), an extra `addiu $a2,$zero,0` and a tail duplicated near 0x80282378. Not worked on; recommend boundary review before further C attempts.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795968055.2729764,
+  "score_before": 165,
+  "score_after": 165
  }
 ]
