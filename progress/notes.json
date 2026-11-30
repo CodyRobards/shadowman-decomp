@@ -1469,15 +1469,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2f9151054bd623b40848bf57222fb08f292861a551d567b06c008adf4ab33458"
  },
  {
-  "function": "func_80114438",
-  "text": "Best 340 (rev 763d3e360f4a43c2e2fa): 8-byte unaligned struct copy (struct of u8[8]) in loop, pointer-increment form (In *p, Out *o). Remaining: target keeps &D_8004EDEC in a register ($v1, copied to t2 for loop test), and uses t0=copy of arg1, a1+=2 in place; mine uses addiu a2,a1,2 and lui/lbu with %lo. Tried cnt pointer, arg1 as u8* with separate short* o, gcc-2.8.1-pm-sn-as: all worse. Next step: perhaps D_8004EDEC is a struct member (count then entries) or global accessed via different declaration (e.g. extern u8 D_8004EDEC[] ).",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795224684.832865,
-  "score_before": 985,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
- },
- {
   "function": "func_80243E5C",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 27; 10 differing rows (1 opcode, 6 register, 2 operand, 1 inserted; advisory).\nTarget: lw $v0, 0x1c($s0)\nCandidate: lw $v1, 0x1c($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = j func_80243E5C+0xc0\n  = sw $v0, 8($s0)\nr T: lw $v0, 0x1c($s0) | C: lw $v1, 0x1c($s0)\nr T: lw $v1, 0x38($s0) | C: lw $v0, 0x38($s0)\nr T: bltzl $v0, 0x7c | C: bltzl $v1, 0x7c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-claude-sonnet-5-5-3",
@@ -1758,15 +1749,6 @@
   "created_at": 1795488471.6276736,
   "score_before": 210,
   "score_after": 210
- },
- {
-  "function": "func_80114438",
-  "text": "Best 410 (90.8%) at revision 0b82028420bc111e7e75: ptr = D_8004EDF0, loop bound D_8004EDEC[0]. Remaining diff: target loads &D_8004EDEC into $v1 via lui/addiu and reads count from ($v1); ours folds %lo into lbu. Tried cnt pointer variants (550, worse). Next step: a C form that keeps the count address in its own register before the loop.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795488478.6757886,
-  "score_before": 850,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
   "function": "func_802DAE88",
@@ -2674,15 +2656,6 @@
   "created_at": 1795489403.0817094,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_80114438",
-  "text": "Saved best source recompiled (410, unchanged). Hoisted count pointer `u8 *cnt = &D_8004EDEC` and looped on `*cnt` (rev 3d780eea4390b91f27f4): worse, 550. The compiler then reorders the count load and beqz, and the loop-invariant address moves into $v1 late.\n410 is the best; the 550 variant is a regression. Remaining diff: target computes D_8004EDEC address in $v1 before the loop test and reads count from ($v1); ours folds %lo into the lbu.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795489478.481016,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
   "function": "func_80221E98",
@@ -15836,15 +15809,6 @@
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:630a2610a5c2b7f5641cfce9b75d1dcb5e0a3f578e6e9f16da3c8ced435b3f7d"
  },
  {
-  "function": "func_80114438",
-  "text": "Best 410 (90.8%) unchanged on recompile. Remaining diff: target materialises &D_8004EDEC into $v1 (lui/addiu, then lbu ($v1)) and reuses that register for the count load inside the loop; ours folds %lo into each lbu. Earlier pointer-hoist variant scored 550 (worse). Next step: write the count as a volatile-free local copy read once before the loop, or a loop with `i < bound` where bound is read from a `u8 *` alias, and check whether the count address lands in $v1 before the ptr setup.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795552284.8128765,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
- },
- {
   "function": "func_801071D4",
   "text": "Saved best 470 (revision 942b86b0cd0349008618): the switch's call order is wrong. Target jal order is C34, E34, F38, 018 while the draft's is F38, 018, C34, E34. Reordering the cases 0,1,2,3 (revision a086c19d596b140e2378) scored 540, worse: it changes which branch falls through to the default and the loop back-edge (target has a `j` back to the loop top, mine goes to +0x30). Not tried: a switch with the default case first. Next step: restore saved_best, then test a `goto`-based dispatch to match the j back-edge.\ncase order 0,1,2,3 with default last\nscore 470 -> 540, worse; back-edge target differs",
   "by": "claude-haiku-low-2",
@@ -18579,15 +18543,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:54ebee38cde07fe2d46fc5df85bd125ef1f33f617ef33da7c6130a999e9b0d73"
- },
- {
-  "function": "func_80114438",
-  "text": "Verified inherited saved best score 410; all variants remained worse. Tested count pointer loop (1515), direct pointer with initial do-while no-op (590), volatile count_addr loop (1105); saved best still 410. Target creates D_8004EDEC address once in v1, loads initial count, branches if zero, copies v1 to t2, then re-reads count through t2 at loop bottom. Next step: use C do-while loop with a zero precheck and a preserved `count_addr` pointer, avoiding an outer `for` loop, while retaining all body ops in the single loop.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795559764.9897852,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
   "function": "func_80269278",
@@ -21343,15 +21298,6 @@
   "score_before": 1825,
   "score_after": 520,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:12fe83b863cb0f61c8214a1cea671c432f66f42f2d39ec5750acffe3edf31b57"
- },
- {
-  "function": "func_80114438",
-  "text": "Recompiled the saved 410 draft (revision 09dd792a6b91d069f19c); unchanged. The judge reports this exact diff was already reached 4 times. Remaining diff: the target materialises &D_8004EDEC into $v1 with addiu and reuses it for both lbu count loads; ours folds %lo into each lbu, and the D_8004EDF0 base is in $a3 in the target but $v0 in ours. Next step: hoist the count address into a pointer local (e.g. `u8 *cntp = &D_8004EDEC;`) and load *cntp in the loop test, leaving the rest of the C unchanged. Note that a plain pointer hoist already scored 550, so combine it with the base-register change.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795574286.1447375,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
   "function": "func_802AFD70",
@@ -24939,15 +24885,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:03cdfdde7890c0c7da0278e1eff09c6f09d9d0d2bdc4e559bf472f29869e26f9"
  },
  {
-  "function": "func_80114438",
-  "text": "Recompiled saved draft: 410/45, same best. Residual is repeatedly seen: target materializes &D_8004EDEC in $v1 with addiu then loads count at 0($v1) twice; candidate folds %lo into both loads. Target materializes D_8004EDF0 directly in $a3; candidate uses $v0 for lui then $a3 for addiu. Prior count pointer, do-while no-op, and volatile count-address variants scored worse (1515, 590, 1105); best remains 410. Need source shape to force address materialization and keep one register throughout.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795582908.7298193,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
- },
- {
   "function": "func_80296CE0",
   "text": "Saved best rechecked at score 5, one remaining instruction is operand order for final pointer add: target addu $v1,$v1,$v0 vs draft addu $v1,$v0,$v1. Source operand swap historically has no effect. Tested targeted casted byte-offset final store but candidate attempts failed parse on prepended type collision. Restored saved best. Broad permutation sweep and index scaling changes have already been tried by prior agents without improvement. Deep Permuter owns handoff.",
   "by": "codex-gpt-6-luna-low-1",
@@ -27622,14 +27559,6 @@
   "score_before": 4357,
   "score_after": 1515,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cfebe7924b9703b3b76478ab01cef82b2483d7642bcaf098f887fd8090051ae8"
- },
- {
-  "function": "func_80114438",
-  "text": "Session claude-haiku-low-9: no improvement over saved 410 this session. Did not run try_local_repairs. Next step: restore saved 410 candidate (rev 1e29f3b2b9a98d1f880f) and probe the $v1 (countp) / $a3 (ptr base) register lifetimes with try_local_repairs(compare=true).",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795586745.8828325,
-  "score_before": 410,
-  "score_after": 410
  },
  {
   "function": "func_8022FFB8",
@@ -30448,15 +30377,6 @@
   "score_after": 220
  },
  {
-  "function": "func_80114438",
-  "text": "Restored saved best (410, rev 18116a0c49d79a14170d). try_local_repairs compare=true (declaration_order/signedness/temporary_hoist variants) all scored 410, no change. Remaining diff: target loads D_8004EDF0 into $a3 (lui $a3) while candidate uses $v0 for ptr; the ptr/loop register lifetime is the issue. Next step: try making ptr a separate loop-scoped pointer or reorder the D_8004EDEC load so the base lands in $a3.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795591498.0340703,
-  "score_before": 475,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
- },
- {
   "function": "func_8027CD30",
   "text": "claude-haiku-low-3: Re-compiled saved best (rev 94344e04a81c26cfabf3): score 465, no change. Target loads the float constants at 0x2146D4/0x2146D8 through `lui $at,0x21` before the mult, and the draft does not. Already reached 9 times by 6 agents; no new variant tried. Next step (untested): read the two floats through a single pointer `const f32 *k = (const f32 *)0x2146D4;` declared before func_8027003C() so the lui/lwc1 pair is emitted before the mult.",
   "by": "claude-haiku-low-10",
@@ -33133,15 +33053,6 @@
   "score_before": 4350,
   "score_after": 4350,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
- },
- {
-  "function": "func_80114438",
-  "text": "Session claude-haiku-low (this run): no match. Tried (1) loop bound via `u8 *countp = &D_8004EDEC` with `i < *countp`: scored 550, worse; (2) `int count = D_8004EDEC;` hoisted before ptr init: scored 475, worse. Both worse than saved best 410 (rev 18116a0c49d79a14170d), which was not restored, so the saved best stands. Target loads D_8004EDEC via `lui $v1; addiu $v1,$v1,%lo; lbu $v0,($v1)` and keeps that address in $t2 for a later reload at [38], while the draft folds the load into %lo(...) and reloads from $t3. Next step: restore saved_best and try a single pointer `u8 *countp` that is loaded once and reused for the second `lbu` at the end of the loop body, not re-derived from the global.\ncountp = &D_8004EDEC with i < *countp; int count = D_8004EDEC hoisted\n550 and 475, both worse than saved 410",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795627036.6078117,
-  "score_before": 550,
-  "score_after": 475,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
   "function": "func_80233CD8",
@@ -37252,15 +37163,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:87a511c418d3bbc985994e4246cfbaf1e015e0a34c23e48f2311d0975d6f2d2a"
  },
  {
-  "function": "func_80114438",
-  "text": "Session claude-haiku-low-29: no match. Saved best 410 (rev 18116a0c49d79a14170d) recompiled unchanged. Tried a pointer local `u8 *countp = &D_8004EDEC;` read as `*countp` in the loop bound: scored 550 (rev 1e29f3b2b9a98d1f880f), worse. The target loads the bound through a separate pointer (`lui $v1,%hi(D_8004EDEC)`, `addiu $v1,$v1,%lo`, `lbu $v0,($v1)`) and computes the D_8004EDF0 base in $a3, while ours folds %lo into the lbu. The loop structure also differs (move $a2,$zero is hoisted in the target). Next step: restore saved_best 410 and try one compile_patch on the loop header that moves the `i < D_8004EDEC` test into a bottom-tested form, keeping the ptr base as `u8 *ptr = D_8004EDF0`.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795661938.3600094,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
- },
- {
   "function": "func_801060D0",
   "text": "Switch-to-if chains and a 0x10 pad local; prototype with function-local constants 1/2/3 mirroring compare order\nAll variants scored 3280-4910, worse than saved best 2670. Target keeps s0-s3 live across calls and a 0x30 frame; C versions give 0x20/0x28 frames and different call/branch structure.",
   "by": "claude-haiku-low-28",
@@ -39936,15 +39838,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
  },
  {
-  "function": "func_80114438",
-  "text": "No match. Saved best 410 (rev 18116a0c49d79a14170d; 5 diff rows). KEY: changing `extern u8 D_8004EDEC;` to `extern volatile u8 D_8004EDEC;` preserves score 410 but removes the two `lui $a3/addiu $a3,%lo(D_8004EDF0)` register rows (rev a9ae93a173fbd4ddb098, only 3 target rows remaining: missing `addiu $v1,$v1,%lo(D_8004EDEC)` and `lbu $v0,($v1)` / `lbu $v0,($t2)` vs our folded `%lo(D_8004EDEC)($v1)` / `(%lo...)($t2)`). Adding `u8 *countp = &D_8004EDEC;` (volatile or not) and looping on `*countp` regresses to 550: compiler then uses $v0 for the address lui, folds %lo, moves i=0 before the precheck, and swaps $t2/$t3 roles. Compiler experiments: current sn-n64-281 410; gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 655; gcc-2.8.1-pm 655; sn-n64-272-0001 1826; gcc-2.7.2-kmc 2687; sn-n64-281 with -mgp32 -mfp32 410. Do not repeat countp-in-bound variants.\nextern volatile u8 D_8004EDEC with direct D_8004EDEC in the for bound (score 410, 3 rows); u8 */volatile u8 * countp = &D_8004EDEC with bound *countp (score 550, worse in both volatile/nonvolatile global forms)\nvolatile extern fixed the D_8004EDF0 base register rows; taking the count global's address into a pointer local breaks register allocation and loop order",
-  "by": "opencode-hy4-flash-free-10",
-  "created_at": 1795673233.7925403,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
- },
- {
   "function": "func_80228648",
   "text": "Best 60 (96%), not matched. Target: the lb of D_201400[D_8002C970] is scheduled before `sw $ra,0x10($sp)`, and the sw sits right before the jal; ours stores $ra first. Tried: call with direct index (60), s32 temp (60), s8 temp (60). Next step: the sw placement is a scheduling issue; try a non-leaf-prologue variant that forces the sw after the loads (e.g. take the address `s8 *p = D_201400;` and index `p[D_8002C970]`), or check whether the target function is called as a two-statement wrapper.",
   "by": "claude-haiku-low-23",
@@ -42469,15 +42362,6 @@
   "created_at": 1795681405.075842,
   "score_before": 5,
   "score_after": 5
- },
- {
-  "function": "func_80114438",
-  "text": "Stalled at saved best 410 (rev 18116a0c49d79a14170d). This session's probes were all worse: the volatile-extern base (a9ae93a173fbd4ddb098) re-scored 410; a pointer alias `u8 *cnt = &D_8004EDEC` scored 550; hoisting the count into `int n = D_8004EDEC` scored 575. The compiler keeps the count load tied to $v0 and never emits the separate `lui $v1,%hi(D_8004EDEC); addiu $v1,$v1,%lo(...)` pair the target uses before the first lbu. Remaining differences: that address pair, and the pattern base register ($a3 vs $v0). Next step: from the volatile base, try reading the count through a separate pointer declared at function scope and used only in the loop header, to make the address pair survive as its own value.\nPointer alias for the count, and hoisting the count into a local int.\nBoth scored worse (550 and 575) than the volatile-extern base at 410.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795681416.9043949,
-  "score_before": 5638,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
   "function": "func_8011C5E0",
@@ -46115,15 +45999,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
  },
  {
-  "function": "func_80114438",
-  "text": "Rechecked saved candidate (rev 18116a0c49d79a14170d): 410, unchanged. Target differs only in addressing: it loads the count via `addiu $v1,$v1,%lo(D_8004EDEC)` then `lbu $v0,($v1)`, and it uses `lui $a3,%hi(D_8004EDF0)` + `addiu $a3,$a3,%lo(...)` where ours uses $v0 and `lbu ... %lo(D_8004EDEC)($v1)`. This source was already reached 16 times by 9 agents, so avoid resending it. Next step: take the count address into a separate pointer first (`u8 *cntp = &D_8004EDEC;` then `i < *cntp`) and make the ptr base assignment the first $a3 use.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795693579.9165778,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
- },
- {
   "function": "func_8029B9F8",
   "text": "Tried typed-pointer draft (z/k from 0x215BB0/0x215BB4, stores in target order): score 780, worse than saved best 660. Target has lui $at,0x21 + lwc1 $f2,0x5bb4 between the 0x58 and 0x4C stores; the candidate does not reproduce that sequence. Next step: restore saved_best (660) and move the k load to just before the 0x4C store.",
   "by": "claude-haiku-low-9",
@@ -47045,15 +46920,6 @@
   "created_at": 1795696781.4774866,
   "score_before": 1445,
   "score_after": 1445
- },
- {
-  "function": "func_80114438",
-  "text": "Saved best stays 410 (rev 18116a0c49d79a14170d). Tried the next step: `cnt = &D_8004EDEC;` with `*cnt` in the loop condition. Result 550 (worse): the compiler reloaded the struct base into $v0 and used `lbu $v1, %lo(D_8004EDEC)($v0)` with the count address folded into the base, instead of the target's separate lui/addiu for each address. Target needs two independent lui/addiu pairs: struct base into $a3 and the count address into $v1, with the count loaded via `lbu $v0,($v1)`. Untested next step: keep `i < D_8004EDEC` as a direct global read (as in the saved source), and try declaring the count address as a separate `u8 *cnt` only after the loop starts, or use try_local_repairs(compare=true) from the saved 410 candidate.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795696872.843348,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
   "function": "func_8026EE9C",
@@ -60462,15 +60328,6 @@
   "handoff_inputs": "83dd8725d2c6ac1fee27130576c0686ffa123533e896fb797ef7ca0132646d5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6c9c36318f22dc6fe813851ebfd2a105f3b519ebd895869d35f3487ac868e90d"
  },
  {
-  "function": "func_80114438",
-  "text": "Saved best 410 (rev 18116a0c49d79a14170d, rechecked). Only 5 diff rows remain: target materializes count address with `lui $v1,%hi(D_8004EDEC); addiu $v1,$v1,%lo(D_8004EDEC)` and loads `lbu $v0,($v1)`/`lbu $v0,($t2)`; ours folds %lo into both lbu (`lbu $v0,%lo(D_8004EDEC)($v1)`, `...($t2)`), and uses `lui $v0,%hi(D_8004EDF0)` + `addiu $a3,$v0,%lo(...)` where target uses `lui $a3`/`addiu $a3,$a3`. Tried this session (all worse or equal): extern volatile u8 D_8004EDEC (410, same diff), extern u8 D_8004EDEC[] with D_8004EDEC[0] (410), struct-wrapped count (410), pointer-local cnt=&D_8004EDEC in several declaration orders (550), volatile/register pointer variants (550), local repairs (410 best). search_flags: no flag variant better than 410. Count-pointer forms always rotate v0/v1 and t2/t3 and hoist `move $a2,$zero` ahead of the precheck.",
-  "by": "opencode-hy4-flash-free-14",
-  "created_at": 1795812804.3896894,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
- },
- {
   "function": "func_8010F020",
   "text": "Best 125 (rev 80371a3f9030b815a0a9). Six differing rows: target loads the float constant with `lui $at,0x10; lwc1 $f0,0x20f0($at)` at rows 7-8, just after the blez loop guard; ours emits the same pair at function entry rows 0-1, so blez encodes 18400027 instead of target 18400029, and `addu $a2,$v0,$t1` is `addu $a2,$t1,$v0`. Tried: (a) explicit n load before base and an `if (n>0)` wrapper around the for loop => 510/555, duplicate blez and nop, register shifts; (b) moving `f32 one = *(f32 *)0x1020F0;` into the loop body => 555, GCC emits `lui $t1,0x10; ori $t1,$t1,0x20f0; lwc1 $f0,($t1)` in the body instead of `$at`+lo_sum in the preheader; (c) direct `*(f32 *)0x1020F0` store in the if body => 410, same `lui+ori` problem plus float store moved a row; (d) swapping operands of pointer arithmetic `(s32)i*0x30 + (char *)base` => unchanged 125. Need a C spelling that puts the constant load in the loop preheader (after the condition's blez, not at entry and not in the body) while keeping `lui $at`+lo_sum addressing and the existing register allocation.",
   "by": "opencode-hy4-flash-free-15",
@@ -70533,15 +70390,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a3cf18b903de71c0c6150f5fc195abd6db806b4267b8187c95614c0bf06d4c76"
- },
- {
-  "function": "func_80114438",
-  "text": "Restored best candidate e8ee208f7eecec5ea521, score 115. Explicit `u8 *countp=&D_8004EDEC` and using `*countp` changed score 655\u2192115, matching target's materialized address plus `lbu ($v1)` and program-data `addiu`/load sequence; only the count pointer register assignment differs (`$t2` instead of `$v1` and missing `move $t2,$v1`). Tried local temporary/allocation/frame repairs: no improvements (frame worse). Rewrote as prechecked do-while; score 370, restored best. Next step: preserve separate initial count pointer and loop count pointer lifetime to induce target's `v1` then copy into `t2`, e.g. distinct `u8 *countp_loop = countp` used only for loop condition.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795903524.6856325,
-  "score_before": 655,
-  "score_after": 115,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
   "function": "func_8027FAD0",
@@ -87469,5 +87317,157 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b4c5774a50858efe051abfd2fb9a13a2263f2ad71917ab77f7b4131fe9ad6ecb"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Best 340 (rev 763d3e360f4a43c2e2fa): 8-byte unaligned struct copy (struct of u8[8]) in loop, pointer-increment form (In *p, Out *o). Remaining: target keeps &D_8004EDEC in a register ($v1, copied to t2 for loop test), and uses t0=copy of arg1, a1+=2 in place; mine uses addiu a2,a1,2 and lui/lbu with %lo. Tried cnt pointer, arg1 as u8* with separate short* o, gcc-2.8.1-pm-sn-as: all worse. Next step: perhaps D_8004EDEC is a struct member (count then entries) or global accessed via different declaration (e.g. extern u8 D_8004EDEC[] ).",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795224684.832865,
+  "score_before": 985,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Best 410 (90.8%) at revision 0b82028420bc111e7e75: ptr = D_8004EDF0, loop bound D_8004EDEC[0]. Remaining diff: target loads &D_8004EDEC into $v1 via lui/addiu and reads count from ($v1); ours folds %lo into lbu. Tried cnt pointer variants (550, worse). Next step: a C form that keeps the count address in its own register before the loop.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795488478.6757886,
+  "score_before": 850,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Saved best source recompiled (410, unchanged). Hoisted count pointer `u8 *cnt = &D_8004EDEC` and looped on `*cnt` (rev 3d780eea4390b91f27f4): worse, 550. The compiler then reorders the count load and beqz, and the loop-invariant address moves into $v1 late.\n410 is the best; the 550 variant is a regression. Remaining diff: target computes D_8004EDEC address in $v1 before the loop test and reads count from ($v1); ours folds %lo into the lbu.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795489478.481016,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Best 410 (90.8%) unchanged on recompile. Remaining diff: target materialises &D_8004EDEC into $v1 (lui/addiu, then lbu ($v1)) and reuses that register for the count load inside the loop; ours folds %lo into each lbu. Earlier pointer-hoist variant scored 550 (worse). Next step: write the count as a volatile-free local copy read once before the loop, or a loop with `i < bound` where bound is read from a `u8 *` alias, and check whether the count address lands in $v1 before the ptr setup.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795552284.8128765,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Verified inherited saved best score 410; all variants remained worse. Tested count pointer loop (1515), direct pointer with initial do-while no-op (590), volatile count_addr loop (1105); saved best still 410. Target creates D_8004EDEC address once in v1, loads initial count, branches if zero, copies v1 to t2, then re-reads count through t2 at loop bottom. Next step: use C do-while loop with a zero precheck and a preserved `count_addr` pointer, avoiding an outer `for` loop, while retaining all body ops in the single loop.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795559764.9897852,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Recompiled the saved 410 draft (revision 09dd792a6b91d069f19c); unchanged. The judge reports this exact diff was already reached 4 times. Remaining diff: the target materialises &D_8004EDEC into $v1 with addiu and reuses it for both lbu count loads; ours folds %lo into each lbu, and the D_8004EDF0 base is in $a3 in the target but $v0 in ours. Next step: hoist the count address into a pointer local (e.g. `u8 *cntp = &D_8004EDEC;`) and load *cntp in the loop test, leaving the rest of the C unchanged. Note that a plain pointer hoist already scored 550, so combine it with the base-register change.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795574286.1447375,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Recompiled saved draft: 410/45, same best. Residual is repeatedly seen: target materializes &D_8004EDEC in $v1 with addiu then loads count at 0($v1) twice; candidate folds %lo into both loads. Target materializes D_8004EDF0 directly in $a3; candidate uses $v0 for lui then $a3 for addiu. Prior count pointer, do-while no-op, and volatile count-address variants scored worse (1515, 590, 1105); best remains 410. Need source shape to force address materialization and keep one register throughout.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795582908.7298193,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Session claude-haiku-low-9: no improvement over saved 410 this session. Did not run try_local_repairs. Next step: restore saved 410 candidate (rev 1e29f3b2b9a98d1f880f) and probe the $v1 (countp) / $a3 (ptr base) register lifetimes with try_local_repairs(compare=true).",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795586745.8828325,
+  "score_before": 410,
+  "score_after": 410
+ },
+ {
+  "function": "func_80114438",
+  "text": "Restored saved best (410, rev 18116a0c49d79a14170d). try_local_repairs compare=true (declaration_order/signedness/temporary_hoist variants) all scored 410, no change. Remaining diff: target loads D_8004EDF0 into $a3 (lui $a3) while candidate uses $v0 for ptr; the ptr/loop register lifetime is the issue. Next step: try making ptr a separate loop-scoped pointer or reorder the D_8004EDEC load so the base lands in $a3.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795591498.0340703,
+  "score_before": 475,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Session claude-haiku-low (this run): no match. Tried (1) loop bound via `u8 *countp = &D_8004EDEC` with `i < *countp`: scored 550, worse; (2) `int count = D_8004EDEC;` hoisted before ptr init: scored 475, worse. Both worse than saved best 410 (rev 18116a0c49d79a14170d), which was not restored, so the saved best stands. Target loads D_8004EDEC via `lui $v1; addiu $v1,$v1,%lo; lbu $v0,($v1)` and keeps that address in $t2 for a later reload at [38], while the draft folds the load into %lo(...) and reloads from $t3. Next step: restore saved_best and try a single pointer `u8 *countp` that is loaded once and reused for the second `lbu` at the end of the loop body, not re-derived from the global.\ncountp = &D_8004EDEC with i < *countp; int count = D_8004EDEC hoisted\n550 and 475, both worse than saved 410",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795627036.6078117,
+  "score_before": 550,
+  "score_after": 475,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Session claude-haiku-low-29: no match. Saved best 410 (rev 18116a0c49d79a14170d) recompiled unchanged. Tried a pointer local `u8 *countp = &D_8004EDEC;` read as `*countp` in the loop bound: scored 550 (rev 1e29f3b2b9a98d1f880f), worse. The target loads the bound through a separate pointer (`lui $v1,%hi(D_8004EDEC)`, `addiu $v1,$v1,%lo`, `lbu $v0,($v1)`) and computes the D_8004EDF0 base in $a3, while ours folds %lo into the lbu. The loop structure also differs (move $a2,$zero is hoisted in the target). Next step: restore saved_best 410 and try one compile_patch on the loop header that moves the `i < D_8004EDEC` test into a bottom-tested form, keeping the ptr base as `u8 *ptr = D_8004EDF0`.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795661938.3600094,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "No match. Saved best 410 (rev 18116a0c49d79a14170d; 5 diff rows). KEY: changing `extern u8 D_8004EDEC;` to `extern volatile u8 D_8004EDEC;` preserves score 410 but removes the two `lui $a3/addiu $a3,%lo(D_8004EDF0)` register rows (rev a9ae93a173fbd4ddb098, only 3 target rows remaining: missing `addiu $v1,$v1,%lo(D_8004EDEC)` and `lbu $v0,($v1)` / `lbu $v0,($t2)` vs our folded `%lo(D_8004EDEC)($v1)` / `(%lo...)($t2)`). Adding `u8 *countp = &D_8004EDEC;` (volatile or not) and looping on `*countp` regresses to 550: compiler then uses $v0 for the address lui, folds %lo, moves i=0 before the precheck, and swaps $t2/$t3 roles. Compiler experiments: current sn-n64-281 410; gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 655; gcc-2.8.1-pm 655; sn-n64-272-0001 1826; gcc-2.7.2-kmc 2687; sn-n64-281 with -mgp32 -mfp32 410. Do not repeat countp-in-bound variants.\nextern volatile u8 D_8004EDEC with direct D_8004EDEC in the for bound (score 410, 3 rows); u8 */volatile u8 * countp = &D_8004EDEC with bound *countp (score 550, worse in both volatile/nonvolatile global forms)\nvolatile extern fixed the D_8004EDF0 base register rows; taking the count global's address into a pointer local breaks register allocation and loop order",
+  "by": "opencode-hy4-flash-free-10",
+  "created_at": 1795673233.7925403,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Stalled at saved best 410 (rev 18116a0c49d79a14170d). This session's probes were all worse: the volatile-extern base (a9ae93a173fbd4ddb098) re-scored 410; a pointer alias `u8 *cnt = &D_8004EDEC` scored 550; hoisting the count into `int n = D_8004EDEC` scored 575. The compiler keeps the count load tied to $v0 and never emits the separate `lui $v1,%hi(D_8004EDEC); addiu $v1,$v1,%lo(...)` pair the target uses before the first lbu. Remaining differences: that address pair, and the pattern base register ($a3 vs $v0). Next step: from the volatile base, try reading the count through a separate pointer declared at function scope and used only in the loop header, to make the address pair survive as its own value.\nPointer alias for the count, and hoisting the count into a local int.\nBoth scored worse (550 and 575) than the volatile-extern base at 410.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795681416.9043949,
+  "score_before": 5638,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Rechecked saved candidate (rev 18116a0c49d79a14170d): 410, unchanged. Target differs only in addressing: it loads the count via `addiu $v1,$v1,%lo(D_8004EDEC)` then `lbu $v0,($v1)`, and it uses `lui $a3,%hi(D_8004EDF0)` + `addiu $a3,$a3,%lo(...)` where ours uses $v0 and `lbu ... %lo(D_8004EDEC)($v1)`. This source was already reached 16 times by 9 agents, so avoid resending it. Next step: take the count address into a separate pointer first (`u8 *cntp = &D_8004EDEC;` then `i < *cntp`) and make the ptr base assignment the first $a3 use.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795693579.9165778,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Saved best stays 410 (rev 18116a0c49d79a14170d). Tried the next step: `cnt = &D_8004EDEC;` with `*cnt` in the loop condition. Result 550 (worse): the compiler reloaded the struct base into $v0 and used `lbu $v1, %lo(D_8004EDEC)($v0)` with the count address folded into the base, instead of the target's separate lui/addiu for each address. Target needs two independent lui/addiu pairs: struct base into $a3 and the count address into $v1, with the count loaded via `lbu $v0,($v1)`. Untested next step: keep `i < D_8004EDEC` as a direct global read (as in the saved source), and try declaring the count address as a separate `u8 *cnt` only after the loop starts, or use try_local_repairs(compare=true) from the saved 410 candidate.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795696872.843348,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Saved best 410 (rev 18116a0c49d79a14170d, rechecked). Only 5 diff rows remain: target materializes count address with `lui $v1,%hi(D_8004EDEC); addiu $v1,$v1,%lo(D_8004EDEC)` and loads `lbu $v0,($v1)`/`lbu $v0,($t2)`; ours folds %lo into both lbu (`lbu $v0,%lo(D_8004EDEC)($v1)`, `...($t2)`), and uses `lui $v0,%hi(D_8004EDF0)` + `addiu $a3,$v0,%lo(...)` where target uses `lui $a3`/`addiu $a3,$a3`. Tried this session (all worse or equal): extern volatile u8 D_8004EDEC (410, same diff), extern u8 D_8004EDEC[] with D_8004EDEC[0] (410), struct-wrapped count (410), pointer-local cnt=&D_8004EDEC in several declaration orders (550), volatile/register pointer variants (550), local repairs (410 best). search_flags: no flag variant better than 410. Count-pointer forms always rotate v0/v1 and t2/t3 and hoist `move $a2,$zero` ahead of the precheck.",
+  "by": "opencode-hy4-flash-free-14",
+  "created_at": 1795812804.3896894,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
+ },
+ {
+  "function": "func_80114438",
+  "text": "Restored best candidate e8ee208f7eecec5ea521, score 115. Explicit `u8 *countp=&D_8004EDEC` and using `*countp` changed score 655\u2192115, matching target's materialized address plus `lbu ($v1)` and program-data `addiu`/load sequence; only the count pointer register assignment differs (`$t2` instead of `$v1` and missing `move $t2,$v1`). Tried local temporary/allocation/frame repairs: no improvements (frame worse). Rewrote as prechecked do-while; score 370, restored best. Next step: preserve separate initial count pointer and loop count pointer lifetime to induce target's `v1` then copy into `t2`, e.g. distinct `u8 *countp_loop = countp` used only for loop condition.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795903524.6856325,
+  "score_before": 655,
+  "score_after": 115,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  }
 ]
