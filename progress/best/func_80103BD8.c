@@ -33,6 +33,7 @@ void func_80103BD8(void) {
     s32 temp_a0_2;
     s32 temp_a2_2;
     s32 temp_v0;
+s32 __repair_phase_temp_v0;
     s32 temp_v0_gc;
     s32 temp_v0_4;
     s32 temp_v1;
@@ -45,6 +46,7 @@ void func_80103BD8(void) {
     void *temp_v0_3;
     void *temp_v0_5;
     int temp;
+    int temp2;
 
     if (D_8004AD78 != NULL) {
         var_a1 = D_8004AD78;
@@ -55,12 +57,12 @@ void func_80103BD8(void) {
             }
             var_a1 = temp_s0;
         } while (temp_s0 != NULL);
-        temp_v0 = func_80104154((s32) (func_80104130() << 0x10) >> 0xE);
+        temp_a0_2 = func_80104154((s32) (func_80104130() << 0x10) >> 0xE);
         do {
             var_s2 = 0;
         } while (0);
-        if (temp_v0 != 0) {
-            temp_v0_gc = temp_v0;
+        if (temp_a0_2 != 0) {
+            temp_v0_gc = temp_a0_2;
             temp_v0 = 0;
             var_a1_2 = D_8004AD78;
             if (var_a1_2 != NULL) {
@@ -104,7 +106,8 @@ void func_80103BD8(void) {
                         M2C_FIELD(temp_a1_2, s32 *, 0xC) = (s32) ((temp_a0_2 & 0xFF000000) | ((temp_a2_2 + (M2C_FIELD(temp_s0_2, s32 *, 0xC) & 0xFFFFFF)) & 0xFFFFFF));
                         temp_v0_4 = var_s2 - 1;
                         func_80103FA8(temp_s0_2, temp_a1_2, temp_a2_2, 0);
-                        temp_v1_2 = var_s1_2 + 1;
+                        temp2 = var_s1_2 + 1;
+                        temp_v1_2 = temp2;
                         var_a1_3 = temp_v1_2;
                         
                         if (temp_v1_2 < temp_v0_4) {

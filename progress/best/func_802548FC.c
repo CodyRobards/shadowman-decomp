@@ -1,4 +1,4 @@
-/* machine draft (m2c) for ido-5.3 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,30 +20,33 @@ extern f32 m2c_fbits;
 f32 func_8023B800(M2C_UNK *, void *);               /* extern */
 M2C_UNK func_802546D0(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80254770(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8025BF10(void *);                      /* extern */
+M2C_UNK *func_8025BF10(void *);                     /* extern */
 extern s32 D_8002DC40;
 extern M2C_UNK D_8007558C;
+extern M2C_UNK jtbl_203418;
+extern M2C_UNK jtbl_2034E0;
 
-void func_802548FC(void) {
-    s32 unset_a0;
+M2C_UNK *func_802548FC(void *arg0) {
+  s32 sentinel_const0 = 3;
+  s32 sentinel_const1 = 3;
     u32 temp_v1;
+    u32 temp_v1_2;
+    u32 temp_v1_3;
+    u32 var_v0;
     void *temp_s0;
     void *temp_s1;
     void *temp_s2;
-    void *temp_s5;
 
-    temp_s5 = unset_a0;
-    temp_s2 = M2C_FIELD(temp_s5, M2C_UNK **, 8);
+    temp_s2 = M2C_FIELD(arg0, M2C_UNK **, 8);
     temp_s1 = M2C_FIELD(temp_s2, M2C_UNK **, 0x6C);
     temp_s0 = M2C_FIELD(temp_s2, M2C_UNK **, 0x68);
     if ((func_8023B800(&D_8007558C, temp_s2) < *(f32 *)0x203414) && (M2C_FIELD(temp_s1, u8 *, 0x14) == 0) && (M2C_FIELD(temp_s1, u32 *, 0) != 1)) {
         D_8002DC40 = 1;
     }
-    if ((M2C_FIELD(temp_s5, s16 *, 0x14) == 0x12A) && (M2C_FIELD(temp_s1, u32 *, 0) == 3)) {
-        func_8025BF10(temp_s5);
-        return;
+    if ((M2C_FIELD(arg0, s16 *, 0x14) == 0x12A) && (M2C_FIELD(temp_s1, u32 *, 0) == sentinel_const1)) {
+        return func_8025BF10(arg0);
     }
-    if ((M2C_FIELD(temp_s1, u8 *, 0x14) == 0) && (M2C_FIELD(temp_s1, s32 *, 0x18) & 8) && ((temp_v1 = M2C_FIELD(temp_s1, u32 *, 0), (temp_v1 == 1)) || (temp_v1 == 3) || (temp_v1 == 4))) {
+    if ((M2C_FIELD(temp_s1, u8 *, 0x14) == 0) && (M2C_FIELD(temp_s1, s32 *, 0x18) & 8) && ((temp_v1_3 = M2C_FIELD(temp_s1, u32 *, 0), (temp_v1_3 == 1)) || (temp_v1_3 == sentinel_const0) || (temp_v1_3 == 4))) {
         if (M2C_FIELD(temp_s1, s32 *, 0x18) & 0x10) {
             if (M2C_FIELD(temp_s1, u32 *, 0) == 1) {
                 func_802546D0(temp_s2, 0x471C4000);
@@ -55,10 +58,20 @@ void func_802548FC(void) {
         }
     }
     if (temp_s0 != NULL) {
-        if (((M2C_FIELD(temp_s1, s32 *, 0x1C) != 0) || (M2C_FIELD(temp_s1, u32 *, 0) == 0)) && ((u32) M2C_FIELD(temp_s1, u32 *, 0) < 0x10U)) {
-
+        if ((M2C_FIELD(temp_s1, s32 *, 0x1C) != 0) || (var_v0 = M2C_FIELD(temp_s1, u32 *, 0), (var_v0 == 0))) {
+            temp_v1_2 = M2C_FIELD(temp_s1, u32 *, 0);
+            var_v0 = (u32) &jtbl_203418;
+            if (temp_v1_2 < 0x10U) {
+                return *(s32 *)((temp_v1_2 * 4) + (u32) &jtbl_203418);
+            }
         }
-    } else if ((u32) M2C_FIELD(temp_s1, u32 *, 0) < 0xEU) {
-
+        /* Duplicate return node #243. Try simplifying control flow for better match */
+        return (M2C_UNK *) var_v0;
     }
+    temp_v1 = M2C_FIELD(temp_s1, u32 *, 0);
+    var_v0 = (u32) &jtbl_2034E0;
+    if (temp_v1 < 0xEU) {
+        return *(s32 *)((temp_v1 * 4) + (u32) &jtbl_2034E0);
+    }
+    return (M2C_UNK *) var_v0;
 }

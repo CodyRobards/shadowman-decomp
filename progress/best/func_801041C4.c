@@ -17,21 +17,22 @@ u16 func_80104114(s32 *);
 void *memcpy(void *, const void *, u32);
 
 void func_801041C4(void) {
-    s32 *p;
+    s32 *p_1;
+    s32 *p_2;
     s32 i;
     D_8004A510.cnt2 = 0x64;
     D_8004A510.buf = (void *)func_80103878(0x7D0, 3, &D_100540);
     D_8004A510.cnt0 = func_80104114(D_8004AD78[0]);
-    do { p = D_8004AD78[0];
+    do { p_1 = D_8004AD78[0];
     D_8004A510.cnt1 = func_80104114(D_8004AD78[1]);
     for (i = 0; i < D_8004A510.cnt0; i++) {
-        D_8004A510.list0[i] = p;
-        p = (s32 *)*p;
+        D_8004A510.list0[i] = p_1;
+        p_1 = (s32 *)*p_1;
     }
-    p = D_8004AD7C;
+    p_2 = D_8004AD7C;
     for (i = 0; i < D_8004A510.cnt1; i++) {
-        D_8004A510.list1[i] = p;
-        p = (s32 *)*p;
+        D_8004A510.list1[i] = p_2;
+        p_2 = (s32 *)*p_2;
     } } while (0);
     memcpy(D_8004A510.buf, &D_8004A5A0, D_8004A510.cnt2 * 0x14);
 }

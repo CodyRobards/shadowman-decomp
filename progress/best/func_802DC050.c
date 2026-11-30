@@ -70,8 +70,6 @@ s32 func_802DC050(void *arg0, u16 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, 
     var_fp = 0;
     sp250 = arg1;
     temp_s0 = arg1 & 0xFFFF;
-    sp254 = 0;
-    sp258 = 0;
     if (temp_s0 != 0) {
         var_a2 = arg5 + 0xFF;
         if (arg2 != 0) {
@@ -98,54 +96,56 @@ s32 func_802DC050(void *arg0, u16 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, 
                                         var_s1 = 0;
                                         if (M2C_FIELD(arg0, u8 *, 0x64) != 0) {
                                             sp26C = (u16 *) &sp20[0];
-loop_18:
-                                            temp_s0_2 = var_s1 & 0xFF;
-                                            var_v1 = func_802DE974(arg0, (u16 *) &sp20[0], 0, temp_s0_2);
-                                            if (var_v1 == 0) {
-                                                var_v1 = func_802DC3F4(arg0, (u16 *) &sp20[0], var_s2, &sp244, temp_s0_2, &sp248, &sp24C);
-                                                if (var_v1 == 0) {
-                                                    if (sp244 != -1) {
-                                                        if (var_fp != 0) {
-                                                            temp_v0_5 = &(&sp120[0])[sp254];
-                                                            M2C_FIELD(temp_v0_5, u8 *, 0) = var_s1;
-                                                            M2C_FIELD(temp_v0_5, u8 *, 1) = (u8) M2C_FIELD(&sp244, u8 *, 3);
-                                                            temp_v0_2 = func_802DE974(arg0, (u16 *) &sp120[0], 1, (s32) sp258);
-                                                            var_a1 = 0;
-                                                            if (temp_v0_2 != 0) {
-                                                                return temp_v0_2;
-                                                            }
-                                                            goto block_25;
-                                                        }
-                                                        sp266 = (var_s1 << 8) | M2C_FIELD(&sp244, u8 *, 3);
-                                                        var_a1 = 0;
+                                            for (;;) {
+                                                temp_s0_2 = var_s1 & 0xFF;
+                                                                                            var_v1 = func_802DE974(arg0, (u16 *) &sp20[0], 0, temp_s0_2);
+                                                                                            if (var_v1 == 0) {
+                                                                                                var_v1 = func_802DC3F4(arg0, (u16 *) &sp20[0], var_s2, &sp244, temp_s0_2, &sp248, &sp24C);
+                                                                                                if (var_v1 == 0) {
+                                                                                                    if (sp244 != -1) {
+                                                                                                        if (var_fp != 0) {
+                                                                                                            temp_v0_5 = &(&sp120[0])[sp254];
+                                                                                                            M2C_FIELD(temp_v0_5, u8 *, 0) = var_s1;
+                                                                                                            M2C_FIELD(temp_v0_5, u8 *, 1) = (u8) M2C_FIELD(&sp244, u8 *, 3);
+                                                                                                            temp_v0_2 = func_802DE974(arg0, (u16 *) &sp120[0], 1, (s32) sp258);
+                                                                                                            var_a1 = 0;
+                                                                                                            if (temp_v0_2 != 0) {
+                                                                                                                return temp_v0_2;
+                                                                                                            }
+                                                                                                            goto block_25;
+                                                                                                        }
+                                                                                                        sp266 = (var_s1 << 8) | M2C_FIELD(&sp244, u8 *, 3);
+                                                                                                        var_a1 = 0;
 block_25:
-                                                        var_a0 = &sp120[0];
-                                                        var_v1_2 = sp26C;
-                                                        __repair_rows: {
-                                                            temp_v0_6 = var_v1_2[0];
-                                                            var_v1_2 += 2;
-                                                            var_a1 += 1;
-                                                            *var_a0 = temp_v0_6;
-                                                            var_a0 += 2;
-                                                        }
-if (var_a1 < 0x80) goto __repair_rows;
-                                                        var_fp += 1;
-                                                        sp258 = var_s1;
-                                                        sp254 = sp24C;
-                                                        if (sp248 < var_s2) {
-                                                            var_s2 -= sp248;
-                                                            goto block_29;
-                                                        }
-                                                        var_s2 = 0;
-                                                        goto block_30;
-                                                    }
+                                                                                                        var_v1_2 = sp26C;
+                                                                                                        var_a0 = &sp120[0];
+                                                                                                        __repair_rows: {
+                                                                                                            temp_v0_6 = var_v1_2[0];
+                                                                                                            var_v1_2 += 2;
+                                                                                                            var_a1 += 1;
+                                                                                                            *var_a0 = temp_v0_6;
+                                                                                                            var_a0 += 2;
+                                                                                                        }
+                                                if (var_a1 < 0x80) goto __repair_rows;
+                                                                                                        var_fp += 1;
+                                                                                                        sp258 = var_s1;
+                                                                                                        sp254 = sp24C;
+                                                                                                        if (sp248 < var_s2) {
+                                                                                                            var_s2 -= sp248;
+                                                                                                            goto block_29;
+                                                                                                        }
+                                                                                                        var_s2 = 0;
+                                                                                                        goto block_30;
+                                                                                                    }
 block_29:
-                                                    var_s1 += 1;
-                                                    if ((u32) (var_s1 & 0xFF) >= (u8) M2C_FIELD(arg0, u8 *, 0x64)) {
-                                                        goto block_30;
-                                                    }
-                                                    goto loop_18;
-                                                }
+                                                                                                    var_s1 += 1;
+                                                                                                    if ((u32) (var_s1 & 0xFF) >= (u8) M2C_FIELD(arg0, u8 *, 0x64)) {
+                                                                                                        goto block_30;
+                                                                                                    }
+                                                                                                    continue;
+                                                                                                }
+                                                                                            }
+                                                break;
                                             }
                                             goto block_42;
                                         }
@@ -159,8 +159,8 @@ block_30:
                                             M2C_FIELD(temp_v1, u8 *, 0) = var_s1;
                                             M2C_FIELD(temp_v1, u8 *, 1) = unksp247;
                                             var_v0 = func_802DE974(arg0, (u16 *) &sp120[0], 1, (s32) sp258);
-                                            var_a1_2 = 0;
                                             if (var_v0 == 0) {
+                                                var_a1_2 = 0;
                                                 sp226 = sp266;
                                                 sp224 = sp250;
                                                 sp22A = 0;
@@ -206,6 +206,8 @@ block_42:
             goto block_43;
         }
     }
+sp254 = 0;
+sp258 = 0;
 block_43:
     var_v0 = 5;
     return var_v0;

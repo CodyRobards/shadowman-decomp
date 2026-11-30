@@ -13,6 +13,7 @@ extern s32 func_80109318(s32, void *, s32);
 extern f32 func_8023B800(V3 *, V3 *, s32);
 typedef struct { unsigned char pad_0[24]; float field_18; unsigned char pad_1C[4]; float field_20; int field_24; float field_28; int field_2C; } __repair_record_obj;
 void func_80268678(void *arg0) {
+    s32 *__base_D_80075568;
     void *obj;
     State *state;
     f32 step;
@@ -31,10 +32,12 @@ void func_80268678(void *arg0) {
     } else {
         to.a = ((__repair_record_obj*)obj)->field_24;
         to.b = 0;
-        { void *__fence_obj; do { __fence_obj = obj; } while (0); to.c = ((__repair_record_obj*)__fence_obj)->field_2C; }
-        from.a = *(s32*)((char*)&D_80075568+0x24);
+        { void *__fence_obj; __repair_rows: { __fence_obj = obj; }
+if (0) goto __repair_rows; to.c = ((__repair_record_obj*)__fence_obj)->field_2C; }
+        __base_D_80075568 = &D_80075568;
+        from.a = *(s32*)((char*)__base_D_80075568+0x24);
         from.b = 0;
-        from.c = *(s32*)((char*)&D_80075568+0x2c);
+        from.c = *(s32*)((char*)__base_D_80075568+0x2c);
         if (F_20E1AC < func_8023B800(&from,&to,to.a) && state->timer > 0.0f) {
             step = (f32)(*(s32*)((char*)&D_80052770+4)) * F_20E1B0;
             state->timer -= step;

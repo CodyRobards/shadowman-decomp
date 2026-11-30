@@ -43,7 +43,7 @@ void func_80113790(s32 arg0, s16 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, 
     var_a0 += 1;
 
     *((f32 *) var_v1) *= arg6;
-    var_v1 += 4;
+    var_v1 = var_v1 + 4;
     if (var_a0 < 4)
     {
       goto loop_2;
@@ -62,20 +62,22 @@ void func_80113790(s32 arg0, s16 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, 
       temp_fv0 = (*((f32 *) 0x102480)) / var_sum2;
       if (temp_fv0f <= temp_fv0)
       {
-        goto or_arm;
+ do { goto or_arm; } while (0);
       }
       var_v1_2 = (s32) temp_fv0;
       *arg1 = var_v1_2;
       goto check_zero;
       or_arm:
       var_v1_2 = ((s32) (temp_fv0 - temp_fv0f)) | 0x80000000;
-      *arg1 = var_v1_2;
+
+      *arg1 = ((s32) (temp_fv0 - temp_fv0f)) | 0x80000000;
       check_zero:
       if (!(var_v1_2 & 0xFFFF))
       {
         var_v0 = 1;
         goto block_13;
       }
+
     }
     else
     {

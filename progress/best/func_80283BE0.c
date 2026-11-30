@@ -1,4 +1,4 @@
-/* machine draft (m2c) for ido-5.3 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,17 +21,28 @@ s32 func_8026F8FC();                                /* extern */
 M2C_UNK func_80270E5C();                            /* extern */
 M2C_UNK func_80272260();                            /* extern */
 M2C_UNK func_80273BCC();                            /* extern */
-M2C_UNK func_80273E28();                            /* extern */
+s32 func_80273E28();                                /* extern */
 extern void *D_8007AFF8;
+extern M2C_UNK jtbl_214D00;
 
-void func_80283BE0(void) {
+s32 func_80283BE0(void) {
+    s32 var_v0;
+    u8 temp_v1;
+    M2C_UNK *temp;
+
     func_80273BCC();
     func_80270E5C();
-    if (func_8026F8FC() & 0xFF) {
+    var_v0 = func_8026F8FC() & 0xFF;
+    if (var_v0 != 0) {
         func_80272260();
-        if ((u8) M2C_FIELD(D_8007AFF8, u8 *, 0x3B) < 0x1BU) {
-            return;
+        temp_v1 = M2C_FIELD(D_8007AFF8, u8 *, 0x3B);
+        if (temp_v1 < 0x1BU) {
+            temp = (temp_v1 * 3) + &jtbl_214D00;
+            return *(s32 *)(temp_v1 + temp);
         }
-        func_80273E28();
+        var_v0 = func_80273E28();
+        /* Duplicate return node #55. Try simplifying control flow for better match */
+        return var_v0;
     }
+    return var_v0;
 }

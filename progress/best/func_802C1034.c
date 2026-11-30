@@ -89,7 +89,6 @@ void func_802C1034(void *arg0) {
     f32 temp_f0_5;
     f32 temp_f0_6;
     f32 temp_f12_2;
-    f32 temp_f14;
     f32 temp_f2;
     f32 temp_f3;
     f32 temp_f4;
@@ -107,13 +106,12 @@ void func_802C1034(void *arg0) {
     __base_D_80030E34 = &D_80030E34;
     if ((temp_v1 == D_8004567C) && ((*__base_D_80030E34) < 3) && ((temp_s0 = (((Rec_func_802C1034_arg0 *) arg0)->m8), (temp_v1 != 0x27)) || !((((Rec_func_802C1034_temp_s0 *) temp_s0)->m7E) & 0x1000)) && (temp_v1_2 = temp_s0 + 0x34, temp_f3 = (M2C_FIELD(&D_80045680, f32 *, 0) * (((Rec_func_802C1034_temp_s0 *) temp_s0)->m34)) + (M2C_FIELD(&D_80045680, f32 *, 4) * (((Rec_func_802C1034_temp_v1_2 *) temp_v1_2)->m4)) + (M2C_FIELD(&D_80045680, f32 *, 8) * (((Rec_func_802C1034_temp_v1_2 *) temp_v1_2)->m8)), sp30[0] = temp_f3, temp_f2 = (M2C_FIELD(&D_80045680, f32 *, 0) * (((Rec_func_802C1034_temp_v1_2 *) temp_v1_2)->mC)) + (M2C_FIELD(&D_80045680, f32 *, 4) * (((Rec_func_802C1034_temp_v1_2 *) temp_v1_2)->m10)) + (M2C_FIELD(&D_80045680, f32 *, 8) * (((Rec_func_802C1034_temp_v1_2 *) temp_v1_2)->m14)), sp30[1] = temp_f2, temp_f4 = (M2C_FIELD(&D_80045680, f32 *, 0) * (((Rec_func_802C1034_temp_v1_2 *) temp_v1_2)->m18)) + (M2C_FIELD(&D_80045680, f32 *, 4) * (((Rec_func_802C1034_temp_v1_2 *) temp_v1_2)->m1C)) + (M2C_FIELD(&D_80045680, f32 *, 8) * (((Rec_func_802C1034_temp_v1_2 *) temp_v1_2)->m20)), sp30[2] = temp_f4, temp_f0 = ((((Rec_func_802C1034_temp_s0 *) temp_s0)->m24) + temp_f3) - (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m24), temp_f0_2 = ((((Rec_func_802C1034_temp_s0 *) temp_s0)->m28) + temp_f2) - (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m28), temp_f0_3 = ((((Rec_func_802C1034_temp_s0 *) temp_s0)->m2C) + temp_f4) - (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m2C), (((temp_f0 * temp_f0) + (temp_f0_2 * temp_f0_2) + (temp_f0_3 * temp_f0_3)) <= *(f32 *)0x218288))) {
         temp_f0_3 = (((Rec_func_802C1034_temp_s0 *) temp_s0)->m0) - (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m24);
-        temp_f14 = (((Rec_func_802C1034_temp_s0 *) temp_s0)->m8) - (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m2C);
+        temp_f0 = (((Rec_func_802C1034_temp_s0 *) temp_s0)->m8) - (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m2C);
         temp_f0_4 = *(f32 *)0x218290;
-        do
-        {
-          var_f8 = fabsf((((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m1C) - (sqrtf(temp_f0_3, temp_f14, temp_f0_3, temp_f14) * *(f32 *)0x21828C));
+        __repair_rows_: {
+          var_f8 = fabsf((((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m1C) - (sqrtf(temp_f0_3, temp_f0, temp_f0_3, temp_f0) * *(f32 *)0x21828C));
         }
-        while (0);
+if (0) goto __repair_rows_;
         if (temp_f0_4 < var_f8) {
             var_f8 -= temp_f0_4;
         }

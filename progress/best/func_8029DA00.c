@@ -9,12 +9,17 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #endif
 f32 func_8022EBE8(); s32 func_8029DAA0();
 extern void *D_8007BB24;
+typedef struct {
+    char pad0[0x4];
+    f32 m4;
+} Rec_func_8029DA00_D_8007BB24;
+
 void func_8029DA00(s32 arg0,f32 arg1){
     f32 __repair_pin_0;
 f32 temp_fs0,temp_fs0f,temp_fv0,temp_fv0_2,temp_fv0f,var_fv0,var_fv0_2; s32 var_a0,var_s1; void *var_s0;
 var_a0=arg0; var_s1=0;
-if(arg1!=M2C_FIELD(D_8007BB24,f32*,4)){
-temp_fs0f=arg1**(f32*)0x215CF4; var_s0=D_8007BB24+0x2FC; M2C_FIELD(D_8007BB24,f32*,4)=arg1; temp_fs0=temp_fs0f**(f32*)0x215CF8;
+if(arg1!=(((Rec_func_8029DA00_D_8007BB24 *) D_8007BB24)->m4)){
+temp_fs0f=arg1**(f32*)0x215CF4; var_s0=D_8007BB24+0x2FC; (((Rec_func_8029DA00_D_8007BB24 *) D_8007BB24)->m4)=arg1; temp_fs0=temp_fs0f**(f32*)0x215CF8;
 loop_2:
 M2C_FIELD(var_s0,f32*,-0xC)=func_8022EBE8(temp_fs0f,M2C_BITWISE(f32,var_a0));
 M2C_FIELD(var_s0,f32*,-8)=func_8022EBE8(temp_fs0f);

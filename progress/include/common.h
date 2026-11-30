@@ -93,6 +93,7 @@ extern s32 D_8006A5B0;
 void func_802341E4(void *);
 
 extern f32 D_001020E0;
+extern f32 D_00102458;
 
 extern s32 D_001005F0[];
 

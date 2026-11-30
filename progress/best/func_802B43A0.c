@@ -1,7 +1,7 @@
 f32 func_8022EBE8(f32);
 f32 func_8022EC3C(f32);
 s32 func_8023F58C(s32 *, f32 *, void *);
-s32 func_8023F818(s32 *, s32);
+s32 func_8023F818(s32 *, f32);
 s32 func_8023FA1C(f32 *, f32 *, s32 *);
 s32 func_8025D960(f32 *);
 s32 func_80299D50(s32, f32 *, s32 *, f32, f32, s32);
@@ -39,7 +39,6 @@ typedef struct {
 void func_802B43A0(void *arg0) {
     f32 sp18, sp1C, sp20, sp28, sp2C, sp30, sp38, sp3C, sp40, sp48, sp4C, sp50;
     s32 sp58;
-    f32 *var_v0;
     f32 temp_fs0, temp_fs0f, temp_fs1f, temp_fv0, temp_fv0_2, temp_fv1, temp_fv1_2;
     s8 temp_s1;
     u32 var_s0;
@@ -55,26 +54,24 @@ void func_802B43A0(void *arg0) {
             sp38 = *(f32 *)((u8 *)&D_80075568 + 0x24) - r->m54;
             sp3C = *(f32 *)((u8 *)&D_80075568 + 0x28) - r->m58;
             sp40 = *(f32 *)((u8 *)&D_80075568 + 0x2C) - r->m5C;
-            sp48 = r->m6C;
+            do { sp48 = r->m6C; } while (0);
             sp4C = r->m70;
             sp50 = r->m74;
             func_8025D960((f32 *)&sp48);
             func_8023FA1C(&sp48, &sp38, &sp58);
-            func_8023F818(&sp58, 0x3F7FCB92);
+            func_8023F818(&sp58, 0.9992f);
             func_8023F58C(&sp58, &sp48, (u8 *)arg0 + 0x6C);
             temp_fv1 = *(f32 *)(*(u8 **)0x217BD4 + 0x1C);
             r->m6C = r->m6C * temp_fv1;
             r->m70 = r->m70 * temp_fv1;
             r->m74 = r->m74 * temp_fv1;
         }
-        goto block_7;
-    }
-    var_v0 = (f32 *)&D_8007DB88 + 4;
-    if (temp_s1 == 1) {
+        temp_fv0 = r->m30 - *((f32 *)&D_8007DB88 + 4);
+    } else if (temp_s1 == 1) {
         sp28 = r->m54;
         sp2C = r->m58;
         sp30 = r->m5C;
-        var_s0 = 0;
+        do { var_s0 = 0;
         sp28 -= 2.0f * r->m6C;
         temp_fs0f = *(f32 *)0x216A6C;
         sp2C -= 2.0f * r->m70;
@@ -93,11 +90,11 @@ void func_802B43A0(void *arg0) {
             temp_fs0 = func_8022EC3C(*(f32 *)0x216A78) + temp_fs1f;
             func_80299D50(0x46, &sp18, &D_80036B1C, temp_fs0, func_8022EC3C(*(f32 *)0x216A7C) + temp_fv1_2, 1);
         } while (var_s0 < 3U);
-        r->m51 = (s8)(r->m51 + 1);
-block_7:
-        var_v0 = (f32 *)&D_8007DB88 + 4;
+        r->m51 = (s8)(r->m51 + 1); } while (0);
+        temp_fv0 = r->m30 - *((f32 *)&D_8007DB88 + 4);
+    } else {
+        temp_fv0 = r->m30 - *((f32 *)&D_8007DB88 + 4);
     }
-    temp_fv0 = r->m30 - *var_v0;
     r->m30 = temp_fv0;
     if (temp_fv0 <= 0.0f) {
         r->m30 = 0.0f;

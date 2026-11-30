@@ -61,9 +61,12 @@ void *func_8021E3F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     void *var_t4;
     void *var_t5;
     void *var_t6;
+    s32 temp;
 
-    temp_a1 = arg1 & 0xFF;
+    temp = arg1 & 0xFF;
+    temp_a1 = temp;
     if (temp_a1 != 1) {
+        s32 var_v0_arm;
         if (temp_a1 < 2) {
             if (temp_a1 != 0) {
                 return arg0;
@@ -97,16 +100,16 @@ void *func_8021E3F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
             goto block_12;
         }
         if (temp_a1 != 2) {
-            var_v0 = 3;
-            if (temp_a1 != var_v0) {
+            var_v0_arm = 3;
+            if (temp_a1 != var_v0_arm) {
                 return arg0;
             }
             temp_t6_7 = arg0 + 8;
-            var_t0 = temp_t6_7;
             temp_t6_8 = temp_t6_7 + 8;
             var_t1 = temp_t6_8;
             temp_t6_9 = temp_t6_8 + 8;
             var_t2 = temp_t6_9;
+            var_t0 = temp_t6_7;
             temp_t6_10 = temp_t6_9 + 8;
             var_t3 = temp_t6_10;
             temp_t6_11 = temp_t6_10 + 8;
@@ -116,17 +119,17 @@ void *func_8021E3F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
             var_t6 = temp_t6_12 + 8;
             var_a2 = (arg2 & 7) << 0x15;
             var_a1 = (s16) arg4 - 1;
-            var_v0 = (((s32) (((s16) arg4 * 2) + 7) >> 3) & 0x1FF) << 9;
+            var_v0_arm = (((s32) (((s16) arg4 * 2) + 7) >> 3) & 0x1FF) << 9;
             M2C_FIELD(arg0, s32 *, 0) = (s32) (var_a2 | ((var_a1 & 0xFFF) | 0xFD180000));
             var_v1 = 0xF5180000;
             goto block_11;
         }
         temp_t6_13 = arg0 + 8;
-        var_t0 = temp_t6_13;
         temp_t6_14 = temp_t6_13 + 8;
         var_t1 = temp_t6_14;
         temp_t6_15 = temp_t6_14 + 8;
         var_t2 = temp_t6_15;
+        var_t0 = temp_t6_13;
         temp_t6_16 = temp_t6_15 + 8;
         var_t3 = temp_t6_16;
         temp_t6_17 = temp_t6_16 + 8;
@@ -134,9 +137,9 @@ void *func_8021E3F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         temp_t6_18 = temp_t6_17 + 8;
         var_t5 = temp_t6_18;
         var_t6 = temp_t6_18 + 8;
-        var_a2 = (arg2 & 7) << 0x15;
+        var_v0 = (arg2 & 7); var_a2 = var_v0 << 0x15;
         var_a1 = (s16) arg4 - 1;
-        var_v0 = (((s32) (((s16) arg4 * 2) + 7) >> 3) & 0x1FF) << 9;
+        var_v0_arm = (((s32) (((s16) arg4 * 2) + 7) >> 3) & 0x1FF) << 9;
         M2C_FIELD(arg0, s32 *, 0) = (s32) (var_a2 | ((var_a1 & 0xFFF) | 0xFD100000));
         var_v1 = 0xF5100000;
         goto block_11;

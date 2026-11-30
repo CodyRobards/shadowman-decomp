@@ -66,9 +66,9 @@ void func_80296A28(void) {
         var_v1 += 0x74;
     }
 if (__repair_inline(0x18F, var_a1)) goto __repair_rows;
-    var_a1_2 = 0x15;
     var_a0_2 = &D_8007BB30 + 0x15;
     (((struct __rows_D_8007BB1C_74 *)D_8007BB1C)->e[var_a1].m3c) = 0;
+    var_a1_2 = 0x15;
     do { {
         *var_a0_2 = 0;
         var_a1_2 -= 1;
@@ -84,9 +84,9 @@ if (__repair_inline(0x18F, var_a1)) goto __repair_rows;
     M2C_FIELD(__base_D_80036B10, s32 *, 4) = 0;
     D_80036AF0 = 0;
     do { M2C_FIELD(__base_D_80036B10, s32 *, 0) = 0; } while (0);
-    __base_D_8007BAB4 = &D_8007BAB4;
     D_8007BAE4 = 0;
-    M2C_FIELD(__base_D_8007BAB4, s8 *, 2) = 0x9D;
+    __base_D_8007BAB4 = &D_8007BAB4;
+    M2C_FIELD(__base_D_8007BAB4, u8 *, 2) = 0x9D;
     M2C_FIELD(__base_D_8007BAB4, s8 *, 0) = 0x9D;
     M2C_FIELD(__base_D_8007BAB4, s8 *, 1) = 0x9D;
     M2C_FIELD(__base_D_8007BAB4, s8 *, 3) = 0xFF;

@@ -40,6 +40,7 @@ extern s32 *D_8007BD64;
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
 typedef struct { unsigned char pad_0[2]; unsigned short field_2; unsigned int field_4; void * field_8; } __repair_record_arg2;
 s32 *func_802A5EC4(void *arg0, void *arg1, void *arg2, s8 arg3, s32 arg4, s32 arg5) {
+    int arg1_flag;
     s32 *__base_D_80036B1C;
     u8 sp[96];
     s32 (*temp_v0_3)(s32 *);
@@ -57,7 +58,6 @@ s32 *func_802A5EC4(void *arg0, void *arg1, void *arg2, s8 arg3, s32 arg4, s32 ar
     u32 var_v1;
     void *temp_a1;
     void *temp_s0_2;
-    void *temp_v0_2;
 
     if (D_8007BD60 != NULL) {
         temp_a0_2 = NULL;
@@ -103,7 +103,8 @@ loop_10:
                 (*(f32 *)((s8 *)temp_s0 + 0x58)) = (f32) (*(f32 *)((s8 *)(*__base_D_80036B1C) + 4));
                 (*(f32 *)((s8 *)temp_s0 + 0x5C)) = (f32) (*(f32 *)((s8 *)(*__base_D_80036B1C) + 8));
             }
-            if (arg1 != NULL) {
+            do { arg1_flag = arg1 != NULL; } while (0);
+            if (arg1_flag) {
                 (*(__repair_vec3 *) ((s8 *) (temp_s0) + 0x6C)) = (*(__repair_vec3 *) ((s8 *) (arg1) + 0));
                 (*(s8 *)((s8 *)temp_s0 + 0x50)) = arg3;
             } else {
@@ -119,8 +120,7 @@ loop_10:
             (*(s8 *)((s8 *)temp_s0 + 0x50)) = (s8) (arg3 & 0xFB);
             if ((*(u8 *)((s8 *)(((*(u32 *)((s8 *)temp_s0 + 0x44)) * 0x50) + ((__repair_record_arg2*)arg2)->field_8) + 0x32)) & 1) {
                 func_8025D960((s8 *) temp_s0 + 0x6C);
-                temp_v0_2 = ((*(u32 *)((s8 *)temp_s0 + 0x44)) * 0x50) + ((__repair_record_arg2*)arg2)->field_8;
-                temp_fv0 = func_8022EC3C((*(f32 *)((s8 *)temp_v0_2 + 0x20)) - (*(f32 *)((s8 *)temp_v0_2 + 0x1C))) + (*(f32 *)((s8 *)(((*(u32 *)((s8 *)temp_s0 + 0x44)) * 0x50) + ((__repair_record_arg2*)arg2)->field_8) + 0x1C));
+                temp_fv0 = func_8022EC3C((*(f32 *)((s8 *)((void *)(((*(u32 *)((s8 *)temp_s0 + 0x44)) * 0x50) + ((__repair_record_arg2*)arg2)->field_8)) + 0x20)) - (*(f32 *)((s8 *)((void *)(((*(u32 *)((s8 *)temp_s0 + 0x44)) * 0x50) + ((__repair_record_arg2*)arg2)->field_8)) + 0x1C))) + (*(f32 *)((s8 *)(((*(u32 *)((s8 *)temp_s0 + 0x44)) * 0x50) + ((__repair_record_arg2*)arg2)->field_8) + 0x1C));
                 (*(f32 *)((s8 *)temp_s0 + 0x6C)) = M2C_BITWISE(f64, ((*(f32 *)((s8 *)temp_s0 + 0x70)) * temp_fv0));
                 (*(f32 *)((s8 *)temp_s0 + 0x74)) = (f32) ((*(f32 *)((s8 *)temp_s0 + 0x74)) * temp_fv0);
             }
@@ -138,10 +138,10 @@ loop_10:
             }
             temp_fv0f = *(f32 *)0x2162BC;
             temp_fv0_2 = (*(f32 *)((s8 *)(((*(u32 *)((s8 *)temp_s0 + 0x44)) * 0x50) + ((__repair_record_arg2*)arg2)->field_8) + 0x10));
-            if (temp_fv0f > temp_fv0_2) {
-                var_a0_2 = (s32) temp_fv0_2;
+            if (temp_fv0f <= temp_fv0_2) {
+                var_a0_2 = (s32) (temp_fv0_2 - temp_fv0f); var_a0_2 = var_a0_2 | 0x80000000;
             } else {
-                var_a0_2 = (s32) (temp_fv0_2 - temp_fv0f) | 0x80000000;
+                var_a0_2 = (s32) temp_fv0_2;
             }
             (*(s32 *)((s8 *)temp_s0 + 0x3C)) = var_a0_2;
             (*(f32 *)((s8 *)temp_s0 + 0x24)) = (f32) (*(f32 *)((s8 *)(((*(u32 *)((s8 *)temp_s0 + 0x44)) * 0x50) + ((__repair_record_arg2*)arg2)->field_8) + 8));

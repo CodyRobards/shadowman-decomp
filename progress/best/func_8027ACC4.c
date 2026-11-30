@@ -8,10 +8,6 @@ extern s32 D_217B6C;
 extern void *D_8006A4FC;
 extern s32 D_80075568;
 extern void *D_8007AFF8;
-inline static f32 *inline_fn(s8 *arg0, int arg1)
-{
-  return (f32 *) (arg0 + arg1);
-}
 
 void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2)
 {
@@ -49,18 +45,16 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2)
   sp50[2] += temp3;
   sp40[1] = sp60[0];
   sp40[2] = sp60[0];
-  do
   {
     func_802A1A98(sp50, sp40, sp60, 0x14, temp_f5, temp_f5, 0);
   }
-  while (0);
   temp2 = (s8 *) (&D_80075568);
   sp30[0] = *((f32 *) (temp2 + 0x24));
   sp30[1] = *((f32 *) (((s8 *) (&D_80075568)) + 0x28));
   sp30[2] = *((f32 *) (((s8 *) (&D_80075568)) + 0x2C));
   func_80113AD0();
   func_80113AD0();
-  var_f5 = (*inline_fn((s8 *) D_8006A4FC, 0x1C)) - func_80236880(sp30, D_8006A4FC + 0x24);
+  var_f5 = (*((f32 *) ((f32 *) (((s8 *) D_8006A4FC) + (0x1C))))) - func_80236880(sp30, D_8006A4FC + 0x24);
   if (var_f5 < sp60[0])
   {
     var_f5 += *((f32 *) 0x2144E4);

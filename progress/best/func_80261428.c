@@ -38,9 +38,9 @@ void func_80261428(s32 arg0, s32 arg1) {
     if (arg0 > 0) {
         do { do { var_s1 = arg1 + 0x20; } while (0); } while (0);
         do {
+            var_a0 = D_20B440;
             var_a2 = 0;
             var_a1 = 0;
-            var_a0 = D_20B440;
             D_80030C50 += 1;
             for (;;) {
                 if (M2C_FIELD(var_s1, s32 *, 0) == M2C_FIELD(var_a0, s32 *, 0)) {

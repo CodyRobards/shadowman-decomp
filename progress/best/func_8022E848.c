@@ -83,7 +83,6 @@ void func_8022E848(void *arg0, void *arg1, f32 arg2, s32 arg3, u8 arg4, void *ar
         temp_fa0 = M2C_FIELD(temp_v0_2, f32 *, 0x28);
         temp_fv0 = M2C_FIELD(temp_v0_2, f32 *, 4);
         temp_ft3f = M2C_FIELD(D_8005EA2C, f32 *, 0x104);
-        temp_fs2f = ((temp_fs1 * temp_fv1) + (temp_fs0f * temp_ft2) + (temp_ft4f * temp_ft0f) + temp_fa0) * temp_ft3f;
         temp_fs0f_2 = M2C_FIELD(arg1, f32 *, 4);
         temp_fs1f = ((temp_fs1_2 * temp_fv1) + (temp_fs0f_2 * temp_ft2) + (temp_ft4f_2 * temp_ft0f) + temp_fa0) * temp_ft3f;
         temp_fv0_2 = M2C_FIELD(temp_v0_2, f32 *, 0x24);
@@ -93,7 +92,7 @@ void func_8022E848(void *arg0, void *arg1, f32 arg2, s32 arg3, u8 arg4, void *ar
         temp_fs4 = (temp_fs1 * temp_fv1f) + (temp_fs0f * temp_ft2f) + (temp_ft4f * temp_ft3) + temp_fv0_3;
         temp_fs4f = (temp_fs1_2 * temp_fv1f) + (temp_fs0f_2 * temp_ft2f) + (temp_ft4f_2 * temp_ft3) + temp_fv0_3;
         temp_fs1_3 = temp_fs3f - temp_fs2;
-        temp_fs0f_3 = temp_fs1f - temp_fs2f;
+        temp_fs0f_3 = temp_fs1f - (temp_fs2f = ((temp_fs1 * temp_fv1) + (temp_fs0f * temp_ft2) + (temp_ft4f * temp_ft0f) + temp_fa0) * temp_ft3f);
         if ((temp_fs1_3 != 0.0f) && (temp_fs0f_3 != 0.0f)) {
             temp_fs0 = *(f32 *)0x20213C;
             temp_fv0_4 = temp_fs0 / sqrtf((temp_fs1_3 * temp_fs1_3) + (temp_fs0f_3 * temp_fs0f_3));
@@ -102,7 +101,7 @@ void func_8022E848(void *arg0, void *arg1, f32 arg2, s32 arg3, u8 arg4, void *ar
             temp_fs0f_4 = temp_fs0f_3 * temp_fv0_4 * arg2;
             temp_s1 = arg3 * 0x10;
             func_80222C6C(temp_fa0, (temp_ft4f * temp_ft1), temp_v0, temp_fs3f - temp_fs0f_4, temp_fs1f + temp_fs1_4, temp_fs4f, 0.0f, temp_fs0, 0, (s32) M2C_FIELD(arg7, u8 *, 0), (s32) M2C_FIELD(arg7, u8 *, 1), (s32) M2C_FIELD(arg7, u8 *, 2), temp_s2, D_8002C1B0 + temp_s1);
-            func_80222C6C(M2C_BITWISE(f32, (temp_v0 + 0x10)), temp_fs2 - temp_fs0f_4, M2C_BITWISE(s32, (temp_fs2f + temp_fs1_4)), temp_fs4, 0.0f, temp_fs0, temp_fs0, M2C_BITWISE(f32, M2C_FIELD(arg7, u8 *, 0)), (M2C_UNK32) M2C_FIELD(arg7, u8 *, 1), (s32) M2C_FIELD(arg7, u8 *, 2), temp_s2, D_8002C1B0 + temp_s1);
+            do { func_80222C6C(M2C_BITWISE(f32, (temp_v0 + 0x10)), temp_fs2 - temp_fs0f_4, M2C_BITWISE(s32, (temp_fs2f + temp_fs1_4)), temp_fs4, 0.0f, temp_fs0, temp_fs0, M2C_BITWISE(f32, M2C_FIELD(arg7, u8 *, 0)), (M2C_UNK32) M2C_FIELD(arg7, u8 *, 1), (s32) M2C_FIELD(arg7, u8 *, 2), temp_s2, D_8002C1B0 + temp_s1); } while (0);
             func_80222C6C(M2C_BITWISE(f32, (temp_v0 + 0x20)), temp_fs2 + temp_fs0f_4, M2C_BITWISE(s32, (temp_fs2f - temp_fs1_4)), temp_fs4, 0.0f, 0.0f, temp_fs0, M2C_BITWISE(f32, M2C_FIELD(arg7, u8 *, 0)), (M2C_UNK32) M2C_FIELD(arg7, u8 *, 1), (s32) M2C_FIELD(arg7, u8 *, 2), temp_s2, D_8002C1B0 + temp_s1);
             func_80222C6C(M2C_BITWISE(f32, (temp_v0 + 0x30)), temp_fs3f + temp_fs0f_4, M2C_BITWISE(s32, (temp_fs1f - temp_fs1_4)), temp_fs4f, 0.0f, 0.0f, 0.0f, M2C_BITWISE(f32, M2C_FIELD(arg7, u8 *, 0)), (M2C_UNK32) M2C_FIELD(arg7, u8 *, 1), (s32) M2C_FIELD(arg7, u8 *, 2), temp_s2, D_8002C1B0 + temp_s1);
             func_8021E81C(temp_v0, 0, D_80058E68, 4, 2, D_8002C1B0 + temp_s1);

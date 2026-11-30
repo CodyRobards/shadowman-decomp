@@ -30,6 +30,9 @@ extern M2C_UNK jtbl_102058;
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x58, 0x5c, 0x60, 0x64, 0x68, 0x6c, 0x70, 0x74, 0x78, 0x7c, 0x88, 0x8c, 0x98, 0x9c, 0xa0, 0xa4], gap at: 0x80. */
 s32 func_8010D9EC(void *arg0, void *arg1) {
+    M2C_UNK * __repair_hoisted;
+
+    int debug = 0;
     M2C_UNK sp40;
     M2C_UNK *sp50;
     f32 temp_fv0;
@@ -48,6 +51,7 @@ s32 func_8010D9EC(void *arg0, void *arg1) {
     if ((var_s1 == NULL) || (M2C_FIELD(var_s1, s32 *, 4) == 0)) {
         goto block_2;
     }
+    __repair_hoisted = M2C_FIELD(arg1, M2C_UNK **, 0x104);
     if (M2C_FIELD(var_s1, s32 *, 0xC) != 0) {
         temp_v1_2 = M2C_FIELD(arg1, s32 *, 0x10C);
         if (temp_v1_2 != 0x05F5E0FF) {
@@ -57,7 +61,7 @@ s32 func_8010D9EC(void *arg0, void *arg1) {
                 if (M2C_FIELD(var_s1, s32 *, 0) != 0) {
                     M2C_FIELD(arg1, s8 *, 0x67) = 1;
                     func_8010D1A0(arg1);
-                    var_s1 = M2C_FIELD(arg1, M2C_UNK **, 0x104);
+                    var_s1 = __repair_hoisted;
                     M2C_FIELD(var_s1, s32 *, 4) = (s32) (M2C_FIELD(var_s1, s32 *, 8) + (M2C_FIELD(arg1, s32 *, 0x108) * 0xC));
                 }
             }
@@ -134,10 +138,10 @@ loop_41:
             M2C_FIELD(var_s1, M2C_UNK **, 4) = (void *) (M2C_FIELD(var_s1, M2C_UNK **, 4) + 0xC);
         }
         if (M2C_FIELD(temp_a1, u8 *, 8) != 0xFE) {
-            if (0 != 0) {
+            if (0) {
                 M2C_FIELD(var_s1, M2C_UNK **, 4) = NULL;
             }
-            if (0 != 0) {
+            if (debug) {
                 func_8010D13C(arg1, arg1 + 0xBC, 0);
             }
             return 1;

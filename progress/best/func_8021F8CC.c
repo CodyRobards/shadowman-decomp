@@ -51,7 +51,7 @@ void func_8021F8CC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
     f32 temp_fv1;
     short temp_ft1f;
     short temp_ft1f_2;
-    s32 temp_ft1f_3;
+    short temp_ft1f_3;
     s32 temp_ft1f_4;
     s32 temp_ft1f_5;
     

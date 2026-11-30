@@ -72,16 +72,16 @@ void func_80265858(s32 arg0) {
         } else {
             sp18 = D_80036B90;
             sp1C = D_80036B94;
-            sp20 = D_80036B98;
+            do { sp20 = D_80036B98; } while (0);
             var_a1 = 0xD;
-            goto block_5;
+            func_8023E724(D_80075518, var_a1, &sp18, &sp28);
+            var_v0 = &D_800752D0;
         }
     } else {
         sp18 = D_80036B84;
         sp1C = D_80036B88;
-        sp20 = D_80036B8C;
+        do { sp20 = D_80036B8C; } while (0);
         var_a1 = 9;
-block_5:
         func_8023E724(D_80075518, var_a1, &sp18, &sp28);
         var_v0 = &D_800752D0;
     }

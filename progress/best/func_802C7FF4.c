@@ -14,14 +14,11 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
 f32 func_802401D0();
 extern s32 D_8006A5B4;
 extern char D_80075598[];
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x40, 0x44, 0x50, 0x54], gap at: 0x48. */
 s32 func_802C7FF4(void) {
     f32 sp10;
     f32 sp14;

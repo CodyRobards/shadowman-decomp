@@ -22,7 +22,7 @@ extern void *D_8007AFF8;
 extern M2C_UNK jtbl_2153C0;
 
 s32 func_8028C94C(void) {
-    s16 temp_a1;
+    s32 temp_a1;
     s32 temp_v0;
     u16 temp_v0_2;
     u16 temp_v1;
@@ -35,10 +35,11 @@ s32 func_8028C94C(void) {
     }
     temp_v1 = M2C_FIELD(D_8007AFF8, u16 *, 0x9A);
     M2C_FIELD(D_8007AFF8, u16 *, 0xA0) = (u16) M2C_FIELD(((temp_v1 * 6) + &D_80036270), u16 *, 2);
-    temp_a1 = (s16) M2C_FIELD(D_8007AFF8, u16 *, 0x9E);
+    __repair_rows: { temp_a1 = (s16) M2C_FIELD(D_8007AFF8, u16 *, 0x9E); }
+if (0) { do { goto __repair_rows; } while (0); }
     M2C_FIELD(D_8007AFF8, u16 *, 0x9A) = (u16) (M2C_FIELD(D_8007AFF8, u16 *, 0x9A) + 1);
     temp_v0 = (u32) temp_a1 < 6U;
-    M2C_FIELD(D_8007AFF8, u16 *, 0xA2) = (u16) M2C_FIELD(((temp_v1 * 6) + &D_80036270), u16 *, 4);
+    M2C_FIELD(D_8007AFF8, u16 *, 0xA2) = (u16) M2C_FIELD(((temp_v1 + (temp_v1 * 5)) + &D_80036270), u16 *, 4);
     if (temp_v0 != 0) {
         return *(s32 *)((temp_a1 * 4) + &jtbl_2153C0);
     }

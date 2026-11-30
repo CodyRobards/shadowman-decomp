@@ -28,8 +28,8 @@ s32 func_80250834(void *arg0) {
 
     temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 8);
     temp_s0 = M2C_FIELD(temp_s1, u32 **, 0x6C);
-    if ((u32) (*temp_s0 - 4) < 3U) {
-        var_a1 = 0x471C4000;
+    var_a1 = 0x471C4000;
+    if ((((u32) (*temp_s0 - 4) < 3U))) {
         if (M2C_FIELD(arg0, s16 *, 0x14) == 0xF1) {
             var_a1 = 0x47AFC800;
         }

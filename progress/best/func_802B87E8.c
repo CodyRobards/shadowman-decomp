@@ -145,6 +145,7 @@ typedef struct
 } Rec_func_802B87E8_temp_v0_9;
 void func_802B87E8(void *arg0, void *arg1, void *arg2)
 {
+    char *__base_D_800373B8;
     char *__base_D_212078;
   f32 sp30[3];
   f32 sp40[3];
@@ -199,6 +200,7 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
   s32 temp_ret_2;
   s32 temp_ret_3;
   s32 temp_ret_4;
+s32 __repair_result_temp_ret_4;
   s32 temp_ret_5;
   s32 temp_ret_6;
   s32 temp_ret_7;
@@ -218,7 +220,8 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
   u32 temp_lo;
   u32 temp_v0_2;
   u32 temp_v1;
-  u32 temp_v1_2;
+  
+u32 __repair_phase_temp_v1_2;
   
   u32 var_s1_3;
   u32 var_s2;
@@ -227,7 +230,7 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
   u32 var_s4;
   
   u8 temp_v0_3;
-  u8 temp_v1_3;
+  s32 temp_v1_3;
   u8 temp_v1_6;
   u8 temp_v1_8;
   void *temp_a0_3;
@@ -288,12 +291,12 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
       temp_v1 = ((__repair_record_temp_v0 *) temp_v0)->field_0;
       if (temp_v1 != 0)
       {
-        temp_v1_2 = temp_v1 + 1;
+        __repair_phase_temp_v1_2 = temp_v1 + 1;
         if (temp_v1 < 0xFU)
         {
-          temp_lo = 0x28U / temp_v1_2;
+          temp_lo = 0x28U / __repair_phase_temp_v1_2;
           var_f8 = (f64) temp_lo;
-          ((__repair_record_temp_v0 *) temp_v0)->field_0 = temp_v1_2;
+          ((__repair_record_temp_v0 *) temp_v0)->field_0 = __repair_phase_temp_v1_2;
           if (((s32) temp_lo) < 0)
           {
             var_f8 += *((f64 *) 0x217DE0);
@@ -329,19 +332,19 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
           if (temp_s6 == NULL)
           {
             var_f21 = *((f32 *) 0x217DEC);
-            temp_v1_2 = ((*((u16 *) (((char *) ((((Rec_func_802B87E8_arg1 *) arg1)->m40 * 0x6C) + __base_D_212078)) + 0x46))) / 12) & 0xFFFF;
-            var_s1_2 = 0;
-            if (temp_v1_2 < 0xDU)
+            temp_v1 = ((*((u16 *) (((char *) ((((Rec_func_802B87E8_arg1 *) arg1)->m40 * 0x6C) + __base_D_212078)) + 0x46))) / 12) & 0xFFFF;
+            temp_ret_4 = 0;
+            if (temp_v1 < 0xDU)
             {
-              var_f21 = (f32) temp_v1_2;
+              var_f21 = (f32) temp_v1;
             }
             temp_f24 = *((f32 *) 0x217DF0);
             temp_f23 = *((f32 *) 0x217DF4);
             temp_f22 = *((f32 *) 0x217DF8);
             loop_23:
-            var_f8_2 = (f64) var_s1_2;
+            var_f8_2 = (f64) temp_ret_4;
 
-            if (var_s1_2 < 0)
+            if (temp_ret_4 < 0)
             {
               var_f8_2 += *((f64 *) 0x217E00);
             }
@@ -357,7 +360,7 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
               sp50[1] = func_8022EBE8(temp_f22);
               sp50[2] = func_8022EBE8(temp_f22);
               temp_s0_2 = func_80113AD0() % 3;
-              var_s1_2 += 1;
+              temp_ret_4 += 1;
               temp_f20_2 = func_8022EC3C(*((f32 *) 0x217E10)) + (*((f32 *) 0x217E14));
               func_8029ACC8(0xD, temp_s0_2, temp_v0 + 0x1B0, sp30, sp40, sp50, temp_f20_2, (f32) ((func_80113AD0() % 50) + 0x64));
               goto loop_23;
@@ -411,13 +414,13 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
                     sp30[0] = func_8022EBE8(temp_f22_2);
                     sp30[1] = func_8022EC3C(*((f32 *) 0x217E2C)) + (*((f32 *) 0x217E30));
                     sp30[2] = func_8022EBE8(temp_f22_2);
-                    temp_ret_4 = func_80113AD0();
-                    sp40[0] = (f32) (temp_ret_4 % 360);
-                    temp_ret_5 = func_80113AD0((temp_ret_4 / 360) * 3);
+                    __repair_result_temp_ret_4 = func_80113AD0();
+                    sp40[0] = (f32) (__repair_result_temp_ret_4 % 360);
+                    temp_ret_5 = func_80113AD0((__repair_result_temp_ret_4 / 360) * 3);
                     sp40[1] = (f32) (temp_ret_5 % 360);
-                    temp_ret_6 = func_80113AD0((temp_ret_5 / 360) * 3);
-                    sp40[2] = (f32) (temp_ret_6 % 360);
-                    sp50[0] = func_8022EBE8(temp_f21_2, (temp_ret_6 / 360) * 3);
+                    temp_ret_4 = func_80113AD0((temp_ret_5 / 360) * 3);
+                    sp40[2] = (f32) (temp_ret_4 % 360);
+                    sp50[0] = func_8022EBE8(temp_f21_2, (temp_ret_4 / 360) * 3);
                     sp50[1] = func_8022EBE8(temp_f21_2);
                     sp50[2] = func_8022EBE8(temp_f21_2);
                     temp_s0_3 = func_80113AD0() % 3;
@@ -479,6 +482,8 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
 
         if (temp_v0_4 != 0)
         {
+          var_s2_2 = 0;
+          var_s1_4 = 0;
           temp_s6_2 = ((Rec_func_802B87E8_arg1 *) arg1)->m10C;
           if (temp_s6_2 != NULL)
           {
@@ -585,8 +590,6 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
           spA0[12] = sp80[0];
           spA0[13] = sp80[1];
           spA0[14] = sp80[2];
-          var_s2_2 = 0;
-          var_s1_4 = 0;
           var_s3_3 = temp_v0_4;
           spA0[12] += temp_f22_3;
           func_80239AEC(temp_v0 + ((var_s4 * 0xC) + 8), sp130);
@@ -620,7 +623,8 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
           }
           temp_a0_3 = temp_v0 + (var_s4 * 4);
           temp_f2 = ((Rec_func_802B87E8_temp_a0_3 *) temp_a0_3)->m170;
-          temp_f0_6 = *((s32 *) ((((var_s4 + 1) % 3) * 4) + D_800373B8));
+          __base_D_800373B8 = D_800373B8;
+          temp_f0_6 = *((s32 *) ((((var_s4 + 1) % 3) * 4) + __base_D_800373B8));
           if (temp_f2 < temp_f0_6)
           {
             ((Rec_func_802B87E8_temp_a0_3 *) temp_a0_3)->m170 = (f32) (temp_f2 + ((temp_f0_6 - temp_f2) * (*((f32 *) 0x217E7C))));

@@ -28,8 +28,8 @@ void func_802244AC(void *arg0, s32 arg1) {
     void *temp_v0;
 
     var_s0 = arg1;
-    temp_a1 = (((Rec_func_802244AC_arg0 *) arg0)->m64);
     if (D_8002C1B0 != 0) {
+        temp_a1 = (((Rec_func_802244AC_arg0 *) arg0)->m64);
         if ((((Rec_func_802244AC_temp_a1 *) temp_a1)->m3C) & 0x7F) {
             func_802245B8(arg0, temp_a1);
             return;

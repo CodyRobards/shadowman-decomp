@@ -25,7 +25,6 @@ void func_802BBAEC(void)
   f32 sp28[3];
   s32 var_a2;
   f32 temp_fs0;
-  f32 temp_ft0;
   f32 temp_ft1;
   f32 temp_ft1f;
   f32 temp_fv0;
@@ -47,10 +46,10 @@ void func_802BBAEC(void)
       __base_D_8006A510 = &D_8006A510;
       if ((*((s32 *) (inline_fn(__base_D_8006A510) + 0x78))) == 0)
       {
-        temp_ft1f = *((f32 *) 0x217FEC); temp_v0 = (&D_80075568) + 0x34; sp18 = 0.0f; sp1C = temp_ft1f; sp20 = *((f32 *) 0x217FF0); temp_fv1 = *((f32 *) (inline_fn(&sp18) + 4)); temp_ft1 = *((f32 *) (inline_fn(&sp18) + 8)); temp_fv0f = (temp_fv1 * (*((f32 *) (inline_fn(temp_v0) + 0x10)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 0x14)))); temp_fv1f = (temp_fv1 * (*((f32 *) (inline_fn(temp_v0) + 4)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 8)))); temp_fv1_2 = (temp_fv1 * (*((f32 *) (inline_fn(temp_v0) + 0x1C)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 0x20)))); sp28[0] = temp_fv1f; sp28[1] = temp_fv0f; sp28[2] = temp_fv1_2; temp_ft0 = sp18; sp28[0] = temp_fv1f + (*((f32 *) (inline_fn(&D_80075568) + 0x24))); sp28[1] = temp_fv0f + (*((f32 *) (inline_fn(&D_80075568) + 0x28))); sp28[2] = temp_fv1_2 + (*((f32 *) (inline_fn(&D_80075568) + 0x2C))); sp18 = *((f32 *) (inline_fn(&D_80075568) + 0x24));
+        temp_ft1f = *((f32 *) 0x217FEC); temp_v0 = (void *)((&D_80075568)); temp_v0 = (void *)((char *)temp_v0 + (s32)(0x34)); sp18 = 0.0f; sp1C = temp_ft1f; sp20 = *((f32 *) 0x217FF0); temp_fv1 = *((f32 *) (inline_fn(&sp18) + 4)); temp_ft1 = *((f32 *) (inline_fn(&sp18) + 8)); temp_fv1f = (temp_fv1 * (*((f32 *) (inline_fn(temp_v0) + 4)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 8)))); temp_fv0f = (temp_fv1 * (*((f32 *) (inline_fn(temp_v0) + 0x10)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 0x14)))); temp_fv1_2 = (temp_fv1 * (*((f32 *) (inline_fn(temp_v0) + 0x1C)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 0x20)))); sp28[0] = temp_fv1f; sp28[1] = temp_fv0f; sp28[2] = temp_fv1_2; temp_fv1 = sp18; sp28[0] = temp_fv1f + (*((f32 *) (inline_fn(&D_80075568) + 0x24))); sp28[1] = temp_fv0f + (*((f32 *) (inline_fn(&D_80075568) + 0x28))); sp28[2] = temp_fv1_2 + (*((f32 *) (inline_fn(&D_80075568) + 0x2C))); sp18 = *((f32 *) (inline_fn(&D_80075568) + 0x24));
         sp1C = *((f32 *) (inline_fn(&D_80075568) + 0x28));
         sp20 = *((f32 *) (inline_fn(&D_80075568) + 0x2C)); D_8006A5B4 = 3;
-        *((f32 *) (inline_fn(&D_80075568) + 0x10)) = temp_ft0; sp1C += temp_ft1f;
+        *((f32 *) (inline_fn(&D_80075568) + 0x10)) = temp_fv1; sp1C += temp_ft1f;
         func_802403D4(&sp18, sp28, temp_fs0);
         D_80061A10 = *((s32 *) (inline_fn(__base_D_8006A510) + 0x8C));
         if ((*((s32 *) (inline_fn(__base_D_8006A510) + 0x90))) != 0)

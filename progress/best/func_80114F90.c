@@ -13,9 +13,9 @@ void func_80114F90(s32 n, s32 mode) {
     dst[0x3c] = 1;
     temp = p.b;
     temp[0] = fill;
-    p.b[2] = 0x21;
     p.b[3] = 2;
     *(u16 *)&p.b[4] = (mode << 5) | (func_801154E0(mode) & 0xff);
+    p.b[2] = 0x21;
     for (i = 31; i >= 0; i--) {
         p.b[0x10 + i] = fill;
     }

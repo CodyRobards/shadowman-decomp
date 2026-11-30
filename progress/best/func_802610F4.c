@@ -35,20 +35,26 @@ void func_802610F4(s32 arg0) {
     s32 s5;
     s32 idx;
     s5 = D_8005EA0C;
-    if (func_802D0B28(D_8005EA14, arg0) != 0) {
+    if (func_802D0B28(D_8005EA14, arg0, 0) != 0) {
         idx = arg0 * 4;
-        __base_D_80030C58 = &D_80030C58;
-        func_8023934C(*(s32 *)((u8 *)(*__base_D_80030C58) + idx));
+        do { __base_D_80030C58 = &D_80030C58; } while (0);
+        func_8023934C(*(s32 *)((u8 *)(idx * 1 + (int)(*__base_D_80030C58))));
         func_8023934C(D_8002E0A0);
         func_8023934C(*(s32 *)((u8 *)D_80030C5C + idx));
         func_8023934C(D_8002D490);
         func_80260F00();
-        __repair_rows: { do { mode = D_80074CF8; } while (0); }
-if (0) goto __repair_rows;
+        loop_goto_1:
+        {
+ do { mode = D_80074CF8; } while (0);
+        }
+        if (0)
+        {
+            goto loop_goto_1;
+        }
         if (mode != -1) {
-            p = &D_80074CF8;
+            do { p = &D_80074CF8; } while (0);
             do {
-                idx = *p * 4;
+                do { idx = *p * 4; } while (0);
                 if (func_802D0B28(D_8005EA14, *p, 0) != 0) {
                     func_8023934C(*(s32 *)((u8 *)(*__base_D_80030C58) + idx));
                     func_8023934C(*(s32 *)((u8 *)D_80030C5C + idx));
@@ -56,7 +62,7 @@ if (0) goto __repair_rows;
                     func_80239774(*(s32 *)((u8 *)(*__base_D_80030C58) + idx));
                     func_80239774(*(s32 *)((u8 *)D_80030C5C + idx));
                 }
-                { s32 *__fence_p; do { __fence_p = p; } while (0); __fence_p++; }
+                { s32 *__fence_p; do { do { do { do { __fence_p = p; } while (0); } while (0); } while (0); } while (0); __fence_p++; }
             } while (*p != -1);
         }
         if (func_802D0B28(D_8005EA14, s5, 0) == 0) {

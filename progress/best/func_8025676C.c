@@ -28,7 +28,10 @@ extern s32 jtbl_2036B0;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x40, 0x44, 0x48, 0x4c, 0x50, 0x54, 0x58, 0x5c, 0x60, 0x64, 0x70, 0x74, 0x78, 0x7c], gap at: 0x68. */
+typedef struct { int value; } __repair_field_0;
 s32 *func_8025676C(void *arg0) {
+int __repair_constant = 0xFF;
+
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -48,7 +51,7 @@ s32 *func_8025676C(void *arg0) {
 
     temp_s5 = M2C_FIELD(arg0, s32 **, 8);
     temp_s0 = M2C_FIELD(temp_s5, s32 **, 0x6C);
-    temp_v1 = M2C_FIELD(temp_s0, u32 *, 0);
+    temp_v1 = ((__repair_field_0 *)temp_s0)->value;
     if (temp_v1 < 7U) {
         return *(s32 *)((temp_v1 * 4) + &jtbl_2036B0);
     }
@@ -69,20 +72,20 @@ s32 *func_8025676C(void *arg0) {
                 M2C_FIELD(var_s1, f32 *, 0x28) = (f32) M2C_FIELD(var_s1, f32 *, 0xC);
                 M2C_FIELD(var_s1, f32 *, 4) = (f32) M2C_FIELD(temp_s0, f32 *, 0x30);
                 M2C_FIELD(var_s1, f32 *, 8) = (f32) M2C_FIELD(temp_s0, f32 *, 0x34);
-                M2C_FIELD(var_s1, s32 *, 0) = 6;
+                ((__repair_field_0 *)var_s1)->value = 6;
                 M2C_FIELD(var_s1, f32 *, 0x14) = *(f32 *)(f32 *)0x20373C;
-                M2C_FIELD(var_s1, u8 *, 0x1C) = 0xFF;
-                M2C_FIELD(var_s1, u8 *, 0x1D) = 0xFF;
-                M2C_FIELD(var_s1, u8 *, 0x1E) = 0xFF;
+                M2C_FIELD(var_s1, u8 *, 0x1C) = __repair_constant;
+                M2C_FIELD(var_s1, u8 *, 0x1D) = __repair_constant;
+                M2C_FIELD(var_s1, u8 *, 0x1E) = __repair_constant;
                 M2C_FIELD(var_s1, f32 *, 0x10) = *(f32 *)(f32 *)0x203740;
                 M2C_FIELD(var_s1, f32 *, 0xC) = (f32) M2C_FIELD(temp_s0, f32 *, 0x38);
             }
         }
         var_v0 = &D_80069738;
         if (var_s1 != NULL) {
-            M2C_FIELD(var_s1, s32 *, 0x30) = (s32) (D_80069738 + 1);
+            M2C_FIELD(var_s1, f32 *, 0x30) = (s32) (D_80069738 + 1);
             var_v0 = (s32 *)3;
-            if (M2C_FIELD(temp_s0, u32 *, 0) != 3) {
+            if (((__repair_field_0 *)temp_s0)->value != 3) {
                 temp_f0_2 = M2C_FIELD(temp_s0, f32 *, 0x40);
                 temp_f1 = *(f32 *)0x203744;
                 if (temp_f1 <= temp_f0_2) {

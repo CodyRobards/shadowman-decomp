@@ -53,18 +53,14 @@ s32 func_8011E150(f32 arg0) {
     if (var_fs0 < 0.0) {
         temp_fv1_2 = *(f64 *)0x103030;
         temp_fv0_2 = -var_fs0;
-        if (temp_fv1_2 <= temp_fv0_2) {
-            var_v1 = (s32) (temp_fv0_2 - temp_fv1_2) | 0x80000000;
-        } else {
-            var_v1 = (s32) temp_fv0_2;
-        }
+        var_v1 = (u32) temp_fv0_2;
         var_s0 = (temp_s0 - 0) - ((u32) var_v1 > 0U);
     } else {
         temp_fv0_3 = *(f64 *)0x103038;
         if (temp_fv0_3 <= var_fs0) {
           s32 var_v1_2_1;
             var_v1_2_1 = (s32) (var_fs0 - temp_fv0_3) | 0x80000000;
-          var_s0 = temp_s0 + ((u32) ((s32) (var_fs0 - temp_fv0_3) | 0x80000000) < (u32) var_v1_2_1);
+          var_v1 = ((u32) ((s32) (var_fs0 - temp_fv0_3) | 0x80000000) < (u32) var_v1_2_1); var_s0 = temp_s0 + var_v1;
         } else {
           s32 var_v1_2_2;
             var_v1_2_2 = (s32) var_fs0;

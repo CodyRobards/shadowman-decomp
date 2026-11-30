@@ -47,6 +47,7 @@ void func_8029B328(void *arg0) {
     temp_v0 = func_80296738(*(s32 *)((u8 *)arg0 + 0x6C));
     D_8002C1B0 = temp_v0;
     if (temp_v0 != 0) {
+        (void)&temp_s0;
         temp_s0 = (s32)*(f32 *)((u8 *)arg0 + 0x58);
         if (temp_s0 >= func_80296698(*(s32 *)((u8 *)arg0 + 0x6C))) {
             *(f32 *)((u8 *)arg0 + 0x54) = 0.0f;

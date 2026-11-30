@@ -24,7 +24,7 @@ extern M2C_UNK D_8007DB88;
 
 typedef struct { s32 w[3]; } __repair_words3;
 void func_802AE960(void *arg0) {
-u32 __repair_operand;
+s32 __repair_operand;
 
     f32 sp18;
     f32 sp1C;
@@ -75,7 +75,7 @@ if (var_a0 != 0) goto __repair_rows;
         M2C_FIELD(temp_s0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 0x54) - M2C_FIELD(arg0, f32 *, 0x6C));
         M2C_FIELD(temp_s0, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0x58) - M2C_FIELD(arg0, f32 *, 0x70));
         __repair_operand = M2C_FIELD(temp_s0, u32 *, 0);
-        temp_v0_2 = __repair_operand + 1;
+        do { temp_v0_2 = __repair_operand + 1; } while (0);
         M2C_FIELD(temp_s0, u32 *, 0) = temp_v0_2;
         M2C_FIELD(temp_s0, f32 *, 0x10) = (f32) (M2C_FIELD(arg0, f32 *, 0x5C) - M2C_FIELD(arg0, f32 *, 0x74));
         if (temp_v0_2 >= 0xDU) {

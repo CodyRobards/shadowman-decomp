@@ -11,7 +11,7 @@ void func_8023343C(u8 *arg0, s32 arg1) {
     s4 = arg0;
     s5 = arg1;
     s2 = arg0 + 0x24;
-    do {
+    loop_0: {
         *(s32 *)(s2 - 4) = 0;
         *(u16 *)(s2 - 0x22) = func_8023648C(D_8005E9FC);
         *(u16 *)s4 = func_8023648C(D_8005E9FC);
@@ -28,7 +28,7 @@ void func_8023343C(u8 *arg0, s32 arg1) {
         *(s16 *)(s2 - 0x16) = a + s0;
         *(s16 *)(s2 - 0x14) = b - s1;
         c = *(u16 *)(s2 - 0x8);
-        *(s16 *)(s2 - 0x12) = b + s1;
+        *(s16 *)(s2 - 0x12) = (s1) + (b);
         d = c + v0;
         *(s16 *)(s2 - 0x10) = c - v0;
         *(s16 *)(s2 - 0xE) = d;
@@ -38,5 +38,5 @@ void func_8023343C(u8 *arg0, s32 arg1) {
         s5 -= 1;
         *(s8 *)s2 = func_8023646C();
         s2 += 0x28;
-    } while (s5 != 0);
+    } if (s5 != 0) { goto loop_0; }
 }

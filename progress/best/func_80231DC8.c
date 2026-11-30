@@ -39,44 +39,49 @@ extern s32 D_80075568;
  * Saved: [0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c, 0x50, 0x54, 0x58, 0x5c, 0x68, 0x6c, 0x78, 0x7c], gap at: 0x60. */
 typedef struct { int field_0; unsigned char pad_4[12]; int field_10; unsigned char pad_14[8]; short field_1C; unsigned char pad_1E[4]; short field_22; } __repair_record_D_8005E9F0;
 void func_80231DC8(f32 arg0, f32 arg1, s32 arg2) {
+    int flag;
     char sp10[0x28];
     f32 temp_fs0;
-    f32 temp_fv1;
-    f32 temp_fv1f;
     s32 temp_a0_2;
     s16 temp_a1;
     s16 temp_v1_2;
     s32 temp_a0;
     s32 var_s2;
     char *var_s1;
-    u16 temp_v1;
     void *var_s0;
 
     var_s1 = (*(u16 **)((s8 *)D_8005E9F0 + 0xC));
+    var_s2 = 0;
     if ((((__repair_record_D_8005E9F0*)D_8005E9F0)->field_22) > 0) {
+        
+        (void)&temp_fs0;
         temp_fs0 = *(f32 *)0x2022D0;
-        var_s2 = 0;
         var_s0 = var_s1 + 2;
 for (;;)
 {
         if (D_8002C0F0 & 0x200) {
-            temp_v1 = *(u16 *)var_s1;
-            switch (temp_v1) {                      /* irregular */
+            switch ((*(u16 *)var_s1)) {                      /* irregular */
             case 5:
                 /* fallthrough */
             default:
             case 6:
                 do { do { func_801186D0(arg0, sp10, &D_2022CC, *(((s16) *(u16 *)var_s1 * 4) + &D_8002D290)); } while (0); } while (0);
-                temp_fv1f = (*(f32 *)((s8 *)var_s0 + 2));
-                temp_fv1 = (*(f32 *)((s8 *)var_s0 + 0xA));
-                func_80220F7C((((*(f32 *)((s8 *)var_s0 + 6)) - temp_fv1f) * temp_fs0) + temp_fv1f, (((*(f32 *)((s8 *)var_s0 + 0xE)) - temp_fv1) * temp_fs0) + temp_fv1, ((M2C_BITWISE(f32, (*(f32 *)((s8 *)var_s0 + 0x12))) - (*(f32 *)((s8 *)var_s0 + 0x16))) * temp_fs0) + (*(f32 *)((s8 *)var_s0 + 0x16)), sp10);
+                func_80220F7C((((*(f32 *)((s8 *)var_s0 + 6)) - ((*(f32 *)((s8 *)var_s0 + 2)))) * temp_fs0) + ((*(f32 *)((s8 *)var_s0 + 2))), (((*(f32 *)((s8 *)var_s0 + 0xE)) - ((*(f32 *)((s8 *)var_s0 + 0xA)))) * temp_fs0) + ((*(f32 *)((s8 *)var_s0 + 0xA))), ((M2C_BITWISE(f32, (*(f32 *)((s8 *)var_s0 + 0x12))) - (*(f32 *)((s8 *)var_s0 + 0x16))) * temp_fs0) + (*(f32 *)((s8 *)var_s0 + 0x16)), sp10);
                 break;
             }
         }
         if (func_80231D44(arg0, arg1, arg2, var_s1 + 4) != 0) {
             temp_v1_2 = (s16) *(u16 *)var_s1;
             if (temp_v1_2 != 1) {
-                if (temp_v1_2 < 2) {
+                flag = temp_v1_2 >= 2;
+                if (flag) {
+                    if (temp_v1_2 == 3) {
+                        D_8005E9CC = 0;
+                        goto block_26;
+                    }
+                    var_s0 += 0x1C;
+                    goto block_27;
+                } else {
                     if (temp_v1_2 != 0) {
                         var_s0 += 0x1C;
                         goto block_27;
@@ -95,20 +100,14 @@ for (;;)
                     } else {
                         goto block_26;
                     }
-                } else {
-                    if (temp_v1_2 == 3) {
-                        D_8005E9CC = 0;
-                        goto block_26;
-                    }
-                    var_s0 += 0x1C;
-                    goto block_27;
                 }
             } else {
                 if (D_800753E4 == 0) {
                     func_802D10F0((*(s16 *)((s8 *)var_s0 + 0)));
                 }
                 if (((*(s8 *)((s8 *)D_80075568 + 0x71)) == -1) && (D_800753E4 == 4)) {
-                    temp_a0_2 = (*(s16 *)((s8 *)var_s0 + 0));
+                    flag = (*(s16 *)((s8 *)var_s0 + 0));
+                    temp_a0_2 = flag;
                     var_s0 += 0x1C;
                     func_802D10F0(temp_a0_2);
                 } else {

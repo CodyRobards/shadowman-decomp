@@ -33,7 +33,7 @@ void func_8029BA98(u8 *arg0)
     s1 = D_8007DB78;
     do { *(f32 *) (arg0 + 0x0) += *(f32 *) (arg0 + 0x18) * *(f32 *) (s1 + 0x14);
     *(f32 *) (arg0 + 0x4) += *(f32 *) (arg0 + 0x1C) * *(f32 *) (s1 + 0x14); } while (0);
-    *(f32 *) (arg0 + 0x8) += *(f32 *) (s1 + 0x14) * *(f32 *) (arg0 + 0x20);
+    *(f32 *) (arg0 + 0x8) += *(f32 *) (arg0 + 0x20) * *(f32 *) (D_8007DB78 + 0x14);
     func_80297174(arg0, *(s32 *) (arg0 + 0x5C));
     if (!(arg0[0x72] & 1))
     {
@@ -50,6 +50,7 @@ void func_8029BA98(u8 *arg0)
     D_8002C1B0 = r;
     if (r != 0)
     {
+        (void)&idx;
         idx = (s32) *(f32 *) (arg0 + 0x58);
         if (idx >= func_80296698(*(s32 *) (arg0 + 0x6C)))
         {

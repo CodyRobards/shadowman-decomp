@@ -1,46 +1,30 @@
-extern char *D_200E6C[];
-extern char D_8007DB78[];
+typedef struct { char pad0[8]; f32 unk8; char padC[8]; s32 unk14; s32 unk18; f32 unk1C; char pad20[0x12]; u8 unk32; char pad33[2]; u8 unk35; char pad36[2]; } E200E6C;
+typedef struct { char pad0[0x30]; s32 unk30[2]; s32 unk38[2]; s32 unk40[2]; s8 unk48[4]; f32 unk4C[2]; f32 unk54[2]; s32 unk5C[2]; s32 unk64[2]; } S8007DB78;
+extern E200E6C *D_200E6C[];
+extern S8007DB78 D_8007DB78;
+extern f32 D_0020E328;
+extern f32 D_0020E32C;
 extern int func_8026B72C(int a);
-inline static char *inline_fn(char *arg0, int arg1)
-{
-  return arg0 + arg1;
-}
 
 void func_8026B618(s32 arg0, s8 arg1)
 {
-  char *base = D_8007DB78;
-  char *s0 = base + (arg0 * 4);
-  if ((*((s32 *) (s0 + 0x30))) != (-1))
-  {
-    char *a1;
-    char *v1;
-    f32 f;
-    *((s32 *) (s0 + 0x40)) = 0;
-    *((s8 *) ((base + arg0) + 0x48)) = arg1;
-    a1 = D_200E6C[*((s32 *) (s0 + 0x30))] + (func_8026B72C(arg0) * 0x38);
-    if ((*((u8 *) (a1 + 0x32))) == 1)
-    {
-      *((f32 *) (s0 + 0x4C)) = *((f32 *) (a1 + 8));
-    }
-    else
-    {
-      *((f32 *) (s0 + 0x4C)) = *((f32 *) 0x20E328);
-    }
-    if ((*((u8 *) inline_fn(a1, 0x35))) == 1)
-    {
-      f = *((f32 *) inline_fn(a1, 0x1C));
-    }
-    else
-    {
-      f = *((f32 *) 0x20E32C);
-    }
-    v1 = D_8007DB78;
-    v1 = inline_fn(v1, arg0 * 4);
-    *((f32 *) inline_fn(v1, 0x54)) = f;
-    v1 = D_8007DB78;
-    v1 += arg0 * 4;
-    *((s32 *) inline_fn(v1, 0x5C)) = *((s32 *) inline_fn(a1, 0x14));
-    *((s32 *) inline_fn(v1, 0x64)) = *((s32 *) inline_fn(a1, 0x18));
-  }
-}
+    E200E6C *e;
 
+    if (D_8007DB78.unk30[arg0] != -1) {
+        D_8007DB78.unk40[arg0] = 0;
+        D_8007DB78.unk48[arg0] = arg1;
+        e = &D_200E6C[D_8007DB78.unk30[arg0]][func_8026B72C(arg0)];
+        if (e->unk32 == 1) {
+            D_8007DB78.unk4C[arg0] = e->unk8;
+        } else {
+            D_8007DB78.unk4C[arg0] = 0.1f;
+        }
+        if (e->unk35 == 1) {
+            D_8007DB78.unk54[arg0] = e->unk1C;
+        } else {
+            D_8007DB78.unk54[arg0] = 0.3f;
+        }
+        D_8007DB78.unk5C[arg0] = e->unk14;
+        D_8007DB78.unk64[arg0] = e->unk18;
+    }
+}

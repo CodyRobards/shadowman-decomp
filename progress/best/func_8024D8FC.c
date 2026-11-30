@@ -83,17 +83,23 @@ void func_8024D8FC(void *arg0) {
     switch (temp_v1) {                              /* irregular */
     case 0:
         if ((((Rec_func_8024D8FC_temp_s1 *) temp_s1)->m7C) != 0) {
-            var_fv0f = *(f32 *)0x203030;
-            (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m10) = (f32) (-(((Rec_func_8024D8FC_temp_a0 *) temp_a0)->mC) * var_fv0f);
-            (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m14) = (f32) (-(((Rec_func_8024D8FC_temp_a0 *) temp_a0)->m10) * var_fv0f);
-            var_fv0 = -(((Rec_func_8024D8FC_temp_a0 *) temp_a0)->m14);
+          f32 var_fv0_1;
+          f32 var_fv0f_1;
+            var_fv0f_1 = *(f32 *)0x203030;
+            (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m10) = (f32) (-(((Rec_func_8024D8FC_temp_a0 *) temp_a0)->mC) * var_fv0f_1);
+            (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m14) = (f32) (-(((Rec_func_8024D8FC_temp_a0 *) temp_a0)->m10) * var_fv0f_1);
+            var_fv0_1 = -(((Rec_func_8024D8FC_temp_a0 *) temp_a0)->m14);
+          (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m18) = (f32) (var_fv0_1 * var_fv0f_1);
         } else {
-            var_fv0f = *(f32 *)0x203034;
-            (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m10) = (f32) ((((Rec_func_8024D8FC_temp_a0 *) temp_a0)->mC) * var_fv0f);
-            (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m14) = (f32) ((((Rec_func_8024D8FC_temp_a0 *) temp_a0)->m10) * var_fv0f);
-            var_fv0 = (((Rec_func_8024D8FC_temp_a0 *) temp_a0)->m14);
+          f32 var_fv0_2_;
+          f32 var_fv0f_2;
+            var_fv0f_2 = *(f32 *)0x203034;
+            (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m10) = (f32) ((((Rec_func_8024D8FC_temp_a0 *) temp_a0)->mC) * var_fv0f_2);
+            (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m14) = (f32) ((((Rec_func_8024D8FC_temp_a0 *) temp_a0)->m10) * var_fv0f_2);
+            var_fv0_2_ = (((Rec_func_8024D8FC_temp_a0 *) temp_a0)->m14);
+          (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m18) = (f32) (var_fv0_2_ * var_fv0f_2);
         }
-        (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m18) = (f32) (var_fv0 * var_fv0f);
+        
         if (func_8026E2F4(0x8F) == 0) {
             (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m0) = 1;
             (((Rec_func_8024D8FC_temp_s1 *) temp_s1)->m7A) = 0;
@@ -131,7 +137,7 @@ block_17:
                 } else {
                     (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m0) = 3;
                 }
-                temp_fv0f = (f32) (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m1C) * *(f32 *)0x203038;
+                temp_fv0f = *(f32 *)0x203038 * (f32) (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m1C);
                 (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m4) = M2C_BITWISE(f64, ((((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m14) * temp_fv0f));
                 (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->mC) = (f32) ((((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m18) * temp_fv0f);
                 (((Rec_func_8024D8FC_temp_s1 *) temp_s1)->m18) = (f32) ((((Rec_func_8024D8FC_temp_s1 *) temp_s1)->m18) + ((((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m10) * temp_fv0f));

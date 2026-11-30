@@ -19,6 +19,7 @@ extern f32 m2c_fbits;
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
 extern M2C_UNK jtbl_203048;
 
+struct __rows___base_jtbl_203048_4 { struct { s32 m0; } e[1]; };
 M2C_UNK *func_8024DC54(void *arg0) {
     M2C_UNK *__base_jtbl_203048;
     f32 temp_f2;
@@ -37,7 +38,7 @@ M2C_UNK *func_8024DC54(void *arg0) {
     temp_v1 = *M2C_FIELD(temp_s1, u32 **, 0x6C);
     if (temp_v1 < 5U) {
         __base_jtbl_203048 = &jtbl_203048;
-        return *(s32 *)((temp_v1 * 4) + __base_jtbl_203048);
+        return (((struct __rows___base_jtbl_203048_4 *)__base_jtbl_203048)->e[temp_v1].m0);
     }
     temp_f7 = M2C_FIELD(temp_s1, f32 *, 0x18);
     temp_f2 = *(f32 *)0x203074;

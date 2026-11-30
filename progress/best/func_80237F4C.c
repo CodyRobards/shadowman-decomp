@@ -29,6 +29,7 @@ extern u32 D_80069720;
 extern s8 D_800755D9;
 
 void func_80237F4C(void *arg0) {
+    f32 __repair_pin_0;
     f32 sp10[3];
     f32 sp20[3];
     f32 sp30[3];
@@ -45,7 +46,6 @@ void func_80237F4C(void *arg0) {
     f32 temp_ft2;
     f32 temp_fv0;
     f32 temp_fv0f;
-    f32 temp_fv0f_2;
     f32 temp_fv1f;
     f32 temp_fv1f_2;
     f32 var_fv1;
@@ -84,10 +84,11 @@ void func_80237F4C(void *arg0) {
             temp_fv0f = *(f32 *)0x202460;
             temp_fa1 = (M2C_FIELD(arg0, f32 *, 0x10) - temp_ft0) / temp_fv1f;
             sp20[2] = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(&D_8005EA30, f32 *, 8);
-            temp_t3 = M2C_FIELD(D_8005E9F0, s16 *, 0x20);
-            var_t3 = temp_t3 - 1;
+            __repair_rows: { temp_t3 = M2C_FIELD(D_8005E9F0, s16 *, 0x20); }
+if (0) goto __repair_rows;
             if (temp_t3 != 0) {
-                var_t2 = var_t5 + 8;
+                var_t3 = temp_t3 - 1;
+                var_t2 = (void *) ((8) + (s32) var_t5);
 loop_4:
                 temp_ft0f = (f32) M2C_FIELD(var_t2, s16 *, 0x10) - sp20[0];
                 sp30[0] = temp_ft0f;
@@ -100,12 +101,12 @@ loop_4:
                 var_a1 = M2C_FIELD(D_80061A10, s32 *, 0x18) + (M2C_FIELD(var_t2, u16 *, -4) * 6);
                 temp_ft1 = (sp10[0] * temp_ft0f) + (sp10[1] * temp_ft0_2) + (sp10[2] * temp_fv1f_2);
                 var_a2 = M2C_FIELD(D_80061A10, s32 *, 0x20) + (M2C_FIELD((M2C_FIELD(D_80061A10, s32 *, 0x14) + (*var_t5 * 0x12)), u16 *, 6) * 6);
-                if (!((temp_ft1f * temp_ft1f) < ((temp_ft0f * temp_ft0f) + (temp_ft0_2 * temp_ft0_2) + (temp_fv1f_2 * temp_fv1f_2))) && (!(temp_ft1 < 0.0f) || !((temp_ft2 * temp_ft2) < (temp_ft1 * temp_ft1)))) {
+                if (!((temp_ft1f * temp_ft1f) < ((temp_ft0f * temp_ft0f) + (temp_ft0_2 * temp_ft0_2) + (temp_fv1f_2 * temp_fv1f_2))) && (!(temp_ft1 < (__repair_pin_0 = 0.0f)) || !((temp_ft2 * temp_ft2) < (temp_ft1 * temp_ft1)))) {
                     var_a3 = temp_v0 + M2C_FIELD(var_t2, u16 *, -4);
                     var_v1 = M2C_FIELD(var_t2, u16 *, -2) - 1;
                     var_t0 = 0;
                     if (var_v1 != -1) {
-                        var_a0 = var_a1 + 4;
+                        var_a0 = (void *) ((4) + (s32) var_a1);
                         do {
                             temp_ft1f_2 = (f32) *var_a1 - sp20[0];
                             sp30[0] = temp_ft1f_2;
@@ -115,14 +116,14 @@ loop_4:
                             temp_ft1_2 = (sp10[0] * temp_ft1f_2) + (sp10[1] * temp_ft0f_2) + (sp10[2] * temp_ft0_3);
                             var_v0 = 0;
                             sp30[2] = temp_ft0_3;
-                            if ((temp_ft1_2 > 0.0f) && (temp_ft1_2 < temp_fv1f)) {
+                            if ((temp_ft1_2 > (__repair_pin_0 = 0.0f)) && (temp_ft1_2 < temp_fv1f)) {
                                 var_fv1 = ((temp_ft1f_2 * temp_ft1f_2) + (temp_ft0f_2 * temp_ft0f_2) + (temp_ft0_3 * temp_ft0_3)) - (temp_ft1_2 * temp_ft1_2);
-                                if (var_fv1 < 0.0f) {
+                                if (var_fv1 < (__repair_pin_0 = 0.0f)) {
                                     var_fv1 = 0.0f;
                                 }
-                                temp_fv0f_2 = temp_ft0 + (temp_ft1_2 * temp_fa1);
-                                if (var_fv1 < (temp_fv0f_2 * temp_fv0f_2)) {
-                                    temp_fv0 = temp_fv0f - (sqrtf(var_fv1) / temp_fv0f_2);
+                                temp_ft0_3 = temp_ft0 + (temp_ft1_2 * temp_fa1);
+                                if (var_fv1 < (temp_ft0_3 * temp_ft0_3)) {
+                                    temp_fv0 = temp_fv0f - (sqrtf(var_fv1) / temp_ft0_3);
                                     var_v0 = (s32) (temp_fv0 * temp_fv0 * (temp_fv0f - (temp_ft1_2 * (temp_fv0f / temp_fv1f))) * (M2C_FIELD(arg0, f32 *, 0x18) * *(f32 *)0x202464));
                                     if (var_v0 != 0) {
                                         var_t0 += 1;
@@ -133,7 +134,7 @@ loop_4:
                             var_a3 += 1;
                             var_a0 += 6;
                             var_v1 -= 1;
-                            var_a1 += 6;
+                            var_a1 += 3;
                         } while (var_v1 != -1);
                     }
                     if ((var_t0 != 0) && (temp_t0 = M2C_FIELD(var_t2, u16 *, 0), var_t0_2 = temp_t0 - 1, (temp_t0 != 0))) {

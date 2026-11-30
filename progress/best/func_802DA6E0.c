@@ -38,8 +38,8 @@ s32 func_802DA6E0(void)
         func_8011BA20(temp_s0, 0, 0x3C);
         *((s32 *) (inline_fn(temp_s0) + 0)) = (s32) (*((s32 *) (inline_fn(&D_2D70A8) + 0)));
         *((s16 *) (inline_fn(temp_s0) + 4)) = (s16) (*((s16 *) (inline_fn(&D_2D70A8) + 4)));
-        *((s8 *) (inline_fn(temp_s0) + 0x3B)) = 0;
         *((s16 *) (inline_fn(temp_s0) + 0x38)) = 0;
+        *((s8 *) (inline_fn(temp_s0) + 0x3B)) = 0;
       }
       while (0);
       *((s8 *) (inline_fn(temp_s0) + 0x3A)) = (s8) temp_s2;
@@ -69,13 +69,13 @@ s32 func_802DA6E0(void)
       temp_v1_2 = (*((u8 *) (inline_fn(&D_8007DC30) + 0x3EB))) + 1;
       *((u8 *) (inline_fn(&D_8007DC30) + 0x3EB)) = temp_v1_2;
       *((u8 *) (inline_fn(&D_8007DC10) + 5)) = temp_v1_2;
-      *((void **) (inline_fn(&D_8007DC10) + 0x14)) = (void *) (((temp_v1_2 & 0xFF) * 0x3C) + (((u8 *) (&D_8007DC30)) + 0x38));
+      do { *((void **) (inline_fn(&D_8007DC10) + 0x14)) = (void *) (((temp_v1_2 & 0xFF) * 0x3C) + (((u8 *) (&D_8007DC30)) + 0x38));
       if (((u32) (temp_v1_2 & 0xFF)) >= 0x10U)
       {
         *((s32 *) (inline_fn(&D_8007DC30) + 0x3E0)) = 2;
         *((s32 *) (inline_fn(&D_8007DC10) + 0)) = 2;
         *((void **) (inline_fn(&D_8007DC10) + 0x10)) = (void *) (((u8 *) (&D_8007DC30)) + 0x400);
-      }
+      } } while (0);
       func_80116EB0(&D_8005901C, &D_80046380, 1);
       return 1;
     }

@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math -fno-schedule-insns -fno-strength-reduce, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -149,7 +149,7 @@ void func_802D85E8(s32 arg0) {
         }
         *var_a0 = var_v1_2;
         var_a1 += 1;
-        var_t0 += 8;
+        var_t0 += 0x20;
     } while (var_a1 < 0x1E);
     temp_a2_3 = temp_a2_2 + 4;
     M2C_FIELD(temp_a2_2, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(&D_8004EC20, M2C_UNK *, 0));
@@ -202,7 +202,7 @@ void func_802D85E8(s32 arg0) {
             M2C_FIELD(var_a0_3, M2C_UNK *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(var_v1_5, M2C_UNK *, 0xC));
             var_v1_5 += 0x10;
             var_a0_3 += 0x10;
-        } while (var_v1_5 != (&D_80075B14 + 0x20));
+        } while (var_v1_5 != (&D_80075B14 + 0x8));
     } else {
         do {
             M2C_FIELD(var_a0_3, s32 *, 0) = (s32) M2C_FIELD(var_v1_5, s32 *, 0);
@@ -211,7 +211,7 @@ void func_802D85E8(s32 arg0) {
             M2C_FIELD(var_a0_3, s32 *, 0xC) = (s32) M2C_FIELD(var_v1_5, s32 *, 0xC);
             var_v1_5 += 0x10;
             var_a0_3 += 0x10;
-        } while (var_v1_5 != (&D_80075B14 + 0x20));
+        } while (var_v1_5 != (&D_80075B14 + 0x8));
     }
     M2C_FIELD(var_a0_3, M2C_UNK *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_v1_5, M2C_UNK *, 0));
     M2C_FIELD(var_a0_3, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_v1_5, M2C_UNK *, 4));

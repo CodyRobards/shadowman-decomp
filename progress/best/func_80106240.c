@@ -28,9 +28,9 @@ s32 func_80106240(S_D_8004E648 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
   arg0->unk_10 = arg6;
   arg0->unk_08 = arg4;
   arg0->unk_04 = arg5;
-  if ((D_8004B278.validCount + 1) > D_8004B278.msgCount)
+  if (D_8004B278.validCount >= D_8004B278.msgCount)
   {
-    arg1 = 1;
+    *(volatile s32 *)&D_8004B278.validCount; /* PLACEHOLDER: ROM has break 1, 2 here */
   }
   if (arg1 == 1)
   {
@@ -40,6 +40,9 @@ s32 func_80106240(S_D_8004E648 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
   {
     result = func_80116EB0(&D_8004B278, arg0, 0);
   }
+  if (result != 0)
+  {
+    /* ROM has break 1, 2 here; no plain-C equivalent found */
+  }
   return result != 0;
 }
-

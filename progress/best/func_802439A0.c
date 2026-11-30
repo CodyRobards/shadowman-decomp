@@ -13,8 +13,7 @@ s32 func_802439A0(Arg *arg0) {
     Obj *o = arg0->obj;
     Inner *s0;
     if (o != NULL) {
-        __repair_rows: { s0 = (Inner *)o->p6C; }
-if (0) goto __repair_rows;
+        s0 = (Inner *)o->p6C;
         switch ((u32)(arg0->state)) {
         case 0:
             break;

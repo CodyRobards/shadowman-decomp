@@ -5,8 +5,8 @@ void func_8011ACD8(f32 *d, s32 n, s32 scale, f32 *w1, f32 *w2, s32 *perm) {
 
     for (i = 0; i < n; i++) {
         if (i < perm[i]) {
-            tmp = d[perm[i] * 2];
             d[perm[i] * 2] = d[i * 2];
+            tmp = d[perm[i] * 2];
             d[i * 2] = tmp;
             d[perm[i] * 2 + 1] = d[i * 2 + 1];
             d[i * 2 + 1] = d[perm[i] * 2 + 1];
@@ -25,14 +25,14 @@ void func_8011ACD8(f32 *d, s32 n, s32 scale, f32 *w1, f32 *w2, s32 *perm) {
                 ss = sc * w2[k * t5];
                 t4 = t6 * 2;
                 for (I = 2 * k; I < N2; I += t4) {
-                    tmp = d[I];
+                    do { tmp = d[I];
                     cre = d[I + t6];
                     cim = d[I + t6 + 1];
                     tr = c1 * cre - ss * cim;
                     ti = c1 * cim + ss * cre;
                     d[I + t6] = tmp - tr;
                     cim = d[I + 1];
-                    d[I + t6 + 1] = cim - ti;
+                    d[I + t6 + 1] = cim - ti; } while (0);
                     d[I] = tmp + tr;
                     d[I + 1] = cim + ti;
                 } } while (0);

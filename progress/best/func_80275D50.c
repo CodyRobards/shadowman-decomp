@@ -31,7 +31,7 @@ void func_80275D50(u8 arg0, s32 arg1)
   void *temp_a0;
   void *temp_a0_2;
   void *temp_v1;
-  void *var_a0_2;
+  
   __base_D_209890 = D_209890;
   if ((*((s16 *) (((char *) (((D_80074BB0 * 0x34) + __base_D_209890) - 8)) + 8))) == 1)
   {
@@ -52,16 +52,16 @@ void func_80275D50(u8 arg0, s32 arg1)
     var_a1_2 = (void **) 0x80080000;
     goto block_7;
   }
-  var_a1_2 = &D_8007AFF8; var_a0_2 = D_8007AFF8;
-  if ((*((s32 *) (((char *) var_a0_2) + 0x48))) & 0x10000)
+  var_a1_2 = &D_8007AFF8; temp_a0_2 = D_8007AFF8;
+  if ((*((s32 *) (((char *) temp_a0_2) + 0x48))) & 0x10000)
   {
     *((s8 *) (((char *) D_8007AFF8) + 0x57)) = 1;
-    *((s8 *) (((char *) var_a0_2) + 0x58)) = 7; var_a1_2 = &D_8007AFF8;
+    *((s8 *) (((char *) temp_a0_2) + 0x58)) = 7; var_a1_2 = &D_8007AFF8;
     block_7:
-    var_a0_2 = *var_a1_2;
+    temp_a0_2 = *var_a1_2;
 
   }
-  if (((*((s8 *) (((char *) var_a0_2) + 0x57))) != 0) && ((*((s8 *) (((char *) var_a0_2) + 0x57)) = (s8) (((u8) (*((s8 *) (((char *) var_a0_2) + 0x57)))) - D_80052777), temp_v1 = *var_a1_2, (*((s8 *) (((char *) temp_v1) + 0x57))) <= 0)))
+  if (((*((s8 *) (((char *) temp_a0_2) + 0x57))) != 0) && ((*((s8 *) (((char *) temp_a0_2) + 0x57)) = (s8) (((u8) (*((s8 *) (((char *) temp_a0_2) + 0x57)))) - D_80052777), temp_v1 = *var_a1_2, (*((s8 *) (((char *) temp_v1) + 0x57))) <= 0)))
   {
     *((u8 *) (((char *) temp_v1) + 0x58)) -= 1; temp_a0 = *var_a1_2;
     if (((s8) ((PtrRec_temp_a0 *) temp_a0)->f58) == 0)

@@ -196,8 +196,8 @@ block_14:
                     M2C_FIELD(temp_v0, s32 *, 8) = 0xF5100000;
                     M2C_FIELD(temp_s0, s32 *, 4) = (s32) (((M2C_FIELD(arg3, u8 *, 7) & 0xF) << 0xE) | ((((u32) M2C_FIELD(arg3, u32 *, 4) >> 4) & 0xF0) | 0x07000000));
                     temp_s0_12 = temp_s0_11 + 8;
-                    M2C_FIELD(temp_s0, s32 *, 8) = (s32) ((((u32) (((u8) M2C_FIELD(arg3, u32 *, 4) >> 1) + 7) >> 3) << 9) | 0xF5000000);
-                    M2C_FIELD(temp_s0_7, s32 *, 4) = (s32) (((M2C_FIELD(arg3, u8 *, 7) & 0xF) << 0xE) | (((u32) M2C_FIELD(arg3, u32 *, 4) >> 4) & 0xF0));
+                    do { M2C_FIELD(temp_s0, s32 *, 8) = (s32) ((((u32) (((u8) M2C_FIELD(arg3, u32 *, 4) >> 1) + 7) >> 3) << 9) | 0xF5000000);
+                    M2C_FIELD(temp_s0_7, s32 *, 4) = (s32) (((M2C_FIELD(arg3, u8 *, 7) & 0xF) << 0xE) | (((u32) M2C_FIELD(arg3, u32 *, 4) >> 4) & 0xF0)); } while (0);
                     M2C_FIELD(temp_s0_7, s32 *, 8) = 0xF2000000;
                     M2C_FIELD(temp_s0_8, s32 *, 4) = (s32) ((((((u8) M2C_FIELD(arg3, u32 *, 4) - 1) * 4) & 0xFFF) << 0xC) | (((M2C_FIELD(arg3, u8 *, 5) - 1) * 4) & 0xFFF));
                     M2C_FIELD(temp_s0_9, s32 *, 4) = 0x06000000;

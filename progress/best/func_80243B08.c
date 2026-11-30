@@ -1,4 +1,4 @@
-/* machine draft (m2c) for ido-5.3 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,10 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-void func_80243B08(void *arg0) {
-  register s8 *temp;
-    temp = (s8 *)arg0;
-    if ((u32) (*(u32 *)(temp + 8)) < 5U) {
+extern M2C_UNK jtbl_202858;
 
+s32 func_80243B08(void *arg0) {
+    u32 temp_v1;
+
+    temp_v1 = M2C_FIELD(arg0, u32 *, 8);
+    if (temp_v1 >= 5U) {
+        return 1;
     }
+    return *(s32 *)((temp_v1 * 4) + &jtbl_202858);
 }

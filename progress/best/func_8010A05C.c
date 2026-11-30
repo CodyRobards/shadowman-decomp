@@ -52,23 +52,25 @@ M2C_UNK *func_8010A05C(void) {
     }
     var_v0 = D_800458F0;
     if (var_v0 == NULL) {
+        M2C_UNK *var_v0_a2;
         if (D_8001FDF2 != 0) {
-            var_v0 = func_80108B80();
-            if (var_v0 == NULL) {
+            M2C_UNK *var_v0_a1;
+            var_v0_a1 = func_80108B80();
+            if (var_v0_a1 == NULL) {
                 func_80107D8C(0x14, D_8007336A, 0, 0x7F);
                 D_8001FDF2 = 0;
                 goto block_13;
             }
             /* Duplicate return node #115. Try simplifying control flow for better match */
-            return var_v0;
+            return var_v0_a1;
         }
 block_13:
-        var_v0 = &jtbl_100730;
+        var_v0_a2 = &jtbl_100730;
         if ((u32) D_80074BB0 < 0x14U) {
             return *(s32 *)((D_80074BB0 * 4) + &jtbl_100730);
         }
         /* Duplicate return node #115. Try simplifying control flow for better match */
-        return var_v0;
+        return var_v0_a2;
     }
     return var_v0;
 }

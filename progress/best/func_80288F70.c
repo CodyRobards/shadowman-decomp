@@ -42,7 +42,7 @@ s32 func_80288F70(void) {
         func_80275B84(0x12, M2C_FIELD(D_8007AFF8, f32 *, 0x6C));
         temp_v1 = M2C_FIELD(D_8007AFF8, u8 *, 0x3B);
         if (temp_v1 < 0x18U) {
-            return *(s32 *)((temp_v1 * 4) + D_00215130);
+            return *(s32 *)((temp_v1 + (temp_v1 * 3)) + D_00215130);
         }
         var_v0 = func_80273E28();
         /* Duplicate return node #60. Try simplifying control flow for better match */

@@ -24,13 +24,17 @@ extern char D_001021E0[];
 extern char D_001021E4[];
 
 s32 func_80111470(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    s32 * __repair_hoisted;
+
+int *__repair_home3 = &arg3;
+
     s16 sp18;
     u16 sp1A;
     s16 temp_v1;
-    s32 temp_a0_2;
+    
     s32 temp_fp;
     s32 temp_s2;
-    s32 temp_s3;
+    
     s32 var_s3;
     s32 var_s6;
     s32 var_v0;
@@ -43,10 +47,11 @@ s32 func_80111470(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     var_s6 = arg2;
     sp1A = 0;
     sp18 = 0;
+    __repair_hoisted = M2C_FIELD(arg0, s32 **, 0x3C);
     if (M2C_FIELD(arg0, s32 **, 0x3C) != NULL) {
-        var_v1 = arg3;
+        var_v1 = (*__repair_home3);
 loop_2:
-        temp_fp = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x3C), s32 *, 4);
+        temp_fp = M2C_FIELD(__repair_hoisted, s32 *, 4);
         temp_s2 = temp_fp - var_v1;
         if (var_s6 >= temp_s2) {
             var_v0 = temp_s2 < 0xA1;
@@ -61,7 +66,7 @@ loop_2:
             if ((u32) temp_v1 < 0x11U) {
                 return M2C_FIELD((temp_v1 * 4), s32 *, 0x1021F0);
             }
-            var_s3 = func_801119BC(arg0, &sp18, &sp1A, temp_s2, arg3, var_s3);
+            var_s3 = func_801119BC(arg0, &sp18, &sp1A, temp_s2, (*__repair_home3), var_s3);
             temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x3C);
             M2C_FIELD(arg0, s32 (**)(void *, s16, s32), 8)(arg0, M2C_FIELD(temp_v1_2, s16 *, 8), M2C_FIELD(temp_v1_2, s32 *, 0xC));
             var_s6 -= temp_s2;
@@ -83,10 +88,11 @@ loop_2:
     }
 block_42:
 block_43:
-    temp_a0_2 = M2C_FIELD(arg0, s32 *, 0x34);
-    temp_s3 = func_801119BC(arg0, &sp18, &sp1A, var_s6, arg3, var_s3);
-    if (temp_a0_2 < M2C_FIELD(arg0, s32 *, 0x30)) {
-        M2C_FIELD(arg0, s32 *, 0x30) = temp_a0_2;
+    var_v1 = M2C_FIELD(arg0, s32 *, 0x34);
+    temp_fp = func_801119BC(arg0, &sp18, &sp1A, var_s6, (*__repair_home3), var_s3);
+    if (var_v1 >= M2C_FIELD(arg0, s32 *, 0x30)) {
+        return temp_fp;
     }
-    return temp_s3;
+    M2C_FIELD(arg0, s32 *, 0x30) = var_v1;
+    return temp_fp;
 }

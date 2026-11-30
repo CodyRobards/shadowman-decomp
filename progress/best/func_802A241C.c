@@ -26,11 +26,11 @@ s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32); /* extern */
 s32 func_8029B14C(f32 *, f32 *, s32, f32, s32); /* extern */
 extern char D_80036B1C[];
 extern u32 D_80036B2C;
-extern s32 D_8005E6E8;
+extern s32 D_8005E6E8[];
 extern char D_80075518[];
-extern s16 D_80075556;
+extern s16 D_80075556[];
 extern s32 D_8007BAB8;
-extern s32 D_8007BABC;
+extern s32 D_8007BABC[];
 extern f32 D_8007BAD0;
 extern char D_8007DB88[];
 
@@ -66,17 +66,17 @@ void func_802A241C(void) {
     void *temp_v0;
     float temp;
 
-    if (D_8007BABC != 9) {
-        if (D_8007BABC < 0xA) {
-            if (D_8007BABC != 3) {
+    if (D_8007BABC[0] != 9) {
+        if (D_8007BABC[0] < 0xA) {
+            if (D_8007BABC[0] != 3) {
                 return;
             }
             goto block_7;
         }
-        if (D_8007BABC != 0xA) {
+        if (D_8007BABC[0] != 0xA) {
             return;
         }
-        temp_s2 = D_80075556;
+        temp_s2 = D_80075556[0];
         var_s1 = 0;
         if (temp_s2 != 0) {
             temp_fs1 = *(f32 *)0x216044;
@@ -97,7 +97,7 @@ void func_802A241C(void) {
                     sp38[0] = temp;
                     sp18[2] = temp_fv0f;
                     sp38[1] = func_8022EC3C(*(f32 *)0x216050) + *(f32 *)0x216054;
-                    temp_v0 = func_802978E4(sp28, sp38, D_8005E6E8);
+                    temp_v0 = func_802978E4(sp28, sp38, D_8005E6E8[0]);
                     var_s1 += 1;
                     if (temp_v0 != NULL) {
                         M2C_FIELD(temp_v0, f32 *, 0x58) = 0.0f;

@@ -33,6 +33,7 @@ s32 func_802BAC20(f32 arg0, f32 arg1)
   f32 temp_fv1f;
   void *temp_s3;
   s32 *temp;
+  f32 temp2;
   __repair_rows_:
   {
     *((f32 *) (((char *) sp) + 0x30)) = *((f32 *) (((char *) inline_fn()) + 0x24));
@@ -50,7 +51,8 @@ s32 func_802BAC20(f32 arg0, f32 arg1)
   temp = inline_fn() + 0x24;
   temp_s3 = temp;
   __repair_addr = (char *) ((D_8007551C * 0x38) + (&D_8003A4F4));
-  if ((*((f32 *) (((char *) __repair_addr) + 0x14))) < (*((f32 *) (((char *) sp) + 0x10))))
+  temp2 = *((f32 *) (((char *) sp) + 0x10));
+  if ((*((f32 *) (((char *) __repair_addr) + 0x14))) < temp2)
   {
     *((f32 *) (((char *) sp) + 0x18)) = -arg1;
   }
@@ -90,7 +92,7 @@ s32 func_802BAC20(f32 arg0, f32 arg1)
   temp_fv1 = *((f32 *) 0x217F58);
   temp_fv0f_2 = ((f32) (*((f32 *) (((char *) sp) + 0x20)))) * temp_fv1;
   *((f32 *) (((char *) hoist_D_800453D8) + 0x14)) = *((f32 *) (((char *) sp) + 0x10));
-  temp_fv0_2 = (*((f32 *) (((char *) sp) + 0x28))) * temp_fv1;
+  temp_fv1 = (*((f32 *) (((char *) sp) + 0x28))) * temp_fv1;
   *((f32 *) (((char *) inline_fn()) + 0x24)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x48));
   *((f32 *) (((char *) inline_fn()) + 0x28)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x4C));
   *((f32 *) (((char *) inline_fn()) + 0x2C)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x50));
@@ -98,9 +100,9 @@ s32 func_802BAC20(f32 arg0, f32 arg1)
   *((f32 *) (((char *) hoist_D_800453D8) + 8)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x4C));
   *((f32 *) (((char *) hoist_D_800453D8) + 0xC)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x50));
   *((f32 *) (((char *) hoist_D_800453D8) + 0x1C)) = temp_fv0f_2;
-  *((f32 *) (((char *) hoist_D_800453D8) + 0x24)) = temp_fv0_2;
+  *((f32 *) (((char *) hoist_D_800453D8) + 0x24)) = temp_fv1;
   *((f32 *) (((char *) hoist_D_800453D8) + 0x10)) = temp_fv0f_2;
-  *((f32 *) (((char *) hoist_D_800453D8) + 0x18)) = temp_fv0_2;
+  *((f32 *) (((char *) hoist_D_800453D8) + 0x18)) = temp_fv1;
   func_80234CDC();
   func_80234CE8(temp_s3, *((s32 *) (((char *) hoist_D_800453D8) + 0)));
   func_802657F8();

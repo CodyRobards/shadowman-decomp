@@ -89,7 +89,7 @@ s32 __repair_phase___index_D_8002D4CC;
                 M2C_FIELD(var_s0, void **, 0x10) = func_802457D0(&sp10);
                 __repair_phase___index_D_8002D4CC = sp40 * 4;
                 __repair_phase___base_D_8002D4CC = D_8002D4CC;
-                M2C_FIELD(var_s0, s32 *, 0x14) = (s32) *(__repair_phase___base_D_8002D4CC + __repair_phase___index_D_8002D4CC);
+                do { M2C_FIELD(var_s0, s32 *, 0x14) = (s32) *(__repair_phase___base_D_8002D4CC + __repair_phase___index_D_8002D4CC); } while (0);
                 M2C_FIELD(var_s0, s32 *, 0x18) = sp44;
                 M2C_FIELD(var_s0, s32 *, 0x1C) = sp48;
                 M2C_FIELD(var_s0, s32 *, 0x20) = sp4C;

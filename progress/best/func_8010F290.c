@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
 s32 func_8010F290(s32 arg0, void *arg1) {
-    s16 temp_v1;
+    s32 temp_v1;
     s32 temp_v0;
 
     temp_v1 = M2C_FIELD(arg1, s16 *, 0);

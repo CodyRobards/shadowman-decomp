@@ -1,89 +1,104 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    void *unk0;
+    s32 unk4[4];
+} Cfg6DA8;
 
-extern unsigned char D_8007DC06;
-extern int D_80075F4C;
-s32 func_80229470();
-s32 func_802294D4();
-void *func_8022ADB0();
-s32 func_8023040C();
-extern char D_202AA8[];
-extern char D_202C28[];
-extern char D_202C3C[];
-extern char D_246C08[];
-extern s8 D_8002C1BC;
-extern char D_8002DBB0[];
-extern char D_8004ADF8[];
-extern s32 *D_80052778;
-extern char D_800596B0[];
-extern void *D_80072BB0;
+typedef struct Sub6DA8 {
+    u8 pad[0xC];
+    f32 unkC;
+} Sub6DA8;
+
+typedef struct Node6DA8 {
+    u8 pad[0x28];
+    Sub6DA8 *unk28;
+    u8 pad2C[8];
+    struct Node6DA8 *unk34;
+} Node6DA8;
+
+typedef struct {
+    s32 unk0;
+    Node6DA8 *unk4;
+} List6DA8;
+
+typedef struct {
+    u8 pad[8];
+    List6DA8 *unk8;
+} Obj6DA8;
+
+typedef struct {
+    u8 pad[0xC];
+    s16 unkC;
+    u16 unkE;
+} Arg6DA8;
+
+typedef struct {
+    u8 pad[0x8E];
+    u8 unk8E;
+} State6DA8;
+
+typedef struct {
+    u8 pad[0x2C];
+    u32 unk2C;
+} Flags6DA8;
+
+extern Cfg6DA8 D_202C28;
+extern u8 D_202AA8[];
+extern u8 D_202C3C[];
+extern u8 D_246C08[];
+extern u8 D_8002C1BC;
+extern u8 D_8002DBB0[];
+extern u8 D_8004ADF8[];
+extern void *D_80052778;
+extern u8 D_800596B0[];
+extern Obj6DA8 *D_80072BB0;
 extern void *D_80072BB4;
-extern char D_80075F20[];
-extern char D_8007DB78[];
+extern Flags6DA8 D_80075F20;
+extern State6DA8 D_8007DB78;
+void func_8023040C(s32);
+void *func_8022ADB0(s32, s16, void *);
+void func_80229470(void *);
+void func_802294D4(void *);
 
-typedef struct { unsigned char pad[8]; int value; } __repair_field_8;
-void func_80246DA8(void *arg0) {
-char * __repair_loop_constant;
+void func_80246DA8(Arg6DA8 *arg0) {
+    Cfg6DA8 cfg;
+    Node6DA8 *node;
 
-    s32 *sp10;
-    s32 sp14[4];
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    f32 temp;
-    s32 *temp2;
-
-    __repair_loop_constant = D_202C28;
-{
-    sp14[0] = (*(s32 *)((s8 *)__repair_loop_constant + 4));
-    sp10 = (*(s32 **)((s8 *)__repair_loop_constant + 0));
-    sp14[1] = (((__repair_field_8 *)__repair_loop_constant)->value);
-    do { sp14[2] = (*(s32 *)((s8 *)__repair_loop_constant + 0xC)); sp14[3] = (*(s32 *)((s8 *)__repair_loop_constant + 0x10)); } while (0);
-}
+    cfg = D_202C28;
     func_8023040C(0);
-    if ((*(u16 *)((s8 *)arg0 + 0xE)) & 2) {
-        sp10 = D_202AA8;
+    if (arg0->unkE & 2) {
+        cfg.unk0 = D_202AA8;
     } else {
-        sp10 = NULL;
+        cfg.unk0 = NULL;
     }
     D_8002C1BC = 1;
     D_80052778 = D_246C08;
-    temp_v0 = func_8022ADB0(D_8004ADF8, *(s32 *)(arg0 + ((D_8007DC06 << 1))), &sp10);
-    D_80072BB0 = temp_v0;
-    func_80229470((((__repair_field_8 *)temp_v0)->value));
+    D_80072BB0 = func_8022ADB0((s32)D_8004ADF8, *(s16 *)((s32)arg0 + (D_8007DB78.unk8E << 1)), &cfg);
+    func_80229470(D_80072BB0->unk8);
     func_802294D4(D_800596B0);
-    if (arg0 == D_8002DBB0) {
-        var_a0 = (*(void **)((s8 *)(((__repair_field_8 *)D_80072BB0)->value) + 4));
-        if (var_a0 != NULL) {
-            temp = *(f32 *)0x202C44;
-            temp_fv0f = temp;
+    if ((u8 *)arg0 == D_8002DBB0) {
+        node = D_80072BB0->unk8->unk4;
+        if (node != NULL) {
+            Flags6DA8 *flags = &D_80075F20;
+            f32 limit = *(f32 *)0x202C44;
             do {
-                temp_v0_2 = (*(void **)((s8 *)var_a0 + 0x28));
-                if (temp_v0_2 != NULL) {
-                    temp_fv0 = (*(f32 *)((s8 *)temp_v0_2 + 0xC));
-                    if (!(D_80075F4C & ((u32) temp_fv0))) {
-                        (*(void **)((s8 *)var_a0 + 0x28)) = NULL;
-                        temp2 = (s32 *)(var_a0 + (D_8007DC06 * 4));
-                        *temp2 = D_202C3C;
+                if (node->unk28 != NULL) {
+                    f32 f = node->unk28->unkC;
+                    u32 v;
+                    if (!(limit <= f)) {
+                        v = (s32)f;
+                    } else {
+                        v = (s32)(f - limit);
+                        v |= 0x80000000;
+                    }
+                    if (!(flags->unk2C & v)) {
+                        node->unk28 = NULL;
+                        ((void **)node)[D_8007DB78.unk8E] = D_202C3C;
                     }
                 }
-                var_a0 = (*(void **)((s8 *)var_a0 + 0x34));
-            } while (var_a0 != NULL);
+                node = node->unk34;
+            } while (node != NULL);
         }
     }
-    (*(s16 *)((s8 *)arg0 + 0xC)) = 0;
+    arg0->unkC = 0;
     D_80072BB4 = arg0;
 }

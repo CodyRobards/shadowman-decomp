@@ -37,8 +37,8 @@ void func_8021FDEC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, u
   sp1E = arg3;
   if ((((((arg11 & 0xFF) && (arg0 < ((s32) D_8002C110))) && ((arg0 + arg2) >= 0)) && (arg1 < ((s32) D_8002C112))) && ((arg1 + arg3) >= 0)) && ((temp_v0 = func_8021F804(), temp_v0 != NULL)))
   {
-    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m0 = arg0;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m2 = arg1;
+    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m0 = arg0;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m4 = arg2;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m6 = arg3;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m8 = arg2;
@@ -70,12 +70,10 @@ void func_8021FDEC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, u
     if (temp_fv0f < (((f32) (((s16) ((u16) temp_fv1f)) * ((s16) ((u16) sp1E)))) * temp_fv1))
     {
       temp_fv1f = (s32) (temp_fv0f / (((f32) ((s16) ((u16) temp_fv1f))) * temp_fv1));
-      do
       {
         ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m16 = 1;
       }
-      while (0);
-      D_800569CC = (1 + (((s16) (((s32) ((((s16) ((u16) sp1E)) + ((s16) temp_fv1f)) - 1)) / ((s16) temp_fv1f))) * 0xB)) + D_800569CC;
+      D_800569CC = (D_800569CC) + ((1 + (((s16) (((s32) ((((s16) ((u16) sp1E)) + ((s16) temp_fv1f)) - 1)) / ((s16) temp_fv1f))) * 0xB)));
       return;
     }
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m16 = 0;

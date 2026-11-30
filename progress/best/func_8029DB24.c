@@ -148,9 +148,9 @@ block_13:
                                                     var_t1 = 0;
                                                 }
                                                 var_fv1f -= temp_fs0;
-                                                temp_fv0f_4 = M2C_FIELD(var_t0, const f32 *, 0);
+                                                do { temp_fv0f_4 = M2C_FIELD(var_t0, const f32 *, 0); } while (0);
                                                 temp_fv1_2 = M2C_FIELD(var_t0, const f32 *, 4);
-                                                var_fv0f = temp_fv0f_4 + var_fv1f;
+                                                do { var_fv0f = temp_fv0f_4 + var_fv1f; } while (0);
                                                 temp_fv0_3 = M2C_FIELD(var_t0, const f32 *, 8);
                                                 var_fv0_2 = temp_fv0_3 + var_fv1f;
                                                 var_fv1_2 = temp_fv1_2 + var_fv1f;

@@ -32,7 +32,7 @@ s32 func_80222088(s32 *arg0) {
     }
     case 5: {
         p = (S_cmd *)arg0[5];
-        result = func_802DC050(D_80058F4C, p->unk8, p->unk4, p->unkE, arg0[2], arg0[4], arg0[6]);
+        do { result = func_802DC050(D_80058F4C, p->unk8, p->unk4, p->unkE, arg0[2], arg0[4], arg0[6]); } while (0);
         break;
     }
     case 6:

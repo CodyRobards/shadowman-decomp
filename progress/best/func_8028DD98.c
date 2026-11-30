@@ -19,6 +19,9 @@ s32 func_8028DD98(s32 arg0, f32 arg1) {
     char *base;
     char *ap;
     char *cur;
+    char *__base_D_212078;
+
+    __base_D_212078 = D_212078;
 
     if (arg1 == 0.0f) {
         return 1;
@@ -32,7 +35,7 @@ s32 func_8028DD98(s32 arg0, f32 arg1) {
     }
     fr.f1 = *(f32 *)(base + 0x28) + *(f32 *)0x2154E8;
     cur = (char *)D_8006A4FC;
-    temp_fv0f = *(f32 *)(cur + 0x28) + *(f32 *)((*(u8 *)(ap + 0x40) * 0x6C) + (D_212078 + 0x30)) + *(f32 *)0x2154EC;
+    temp_fv0f = *(f32 *)(cur + 0x28) + *(f32 *)((*(u8 *)(ap + 0x40) * 0x6C) + (__base_D_212078 + 0x30)) + *(f32 *)0x2154EC;
     func_8026FCC4(*(s32 *)(base + 0x24), fr.f1, *(s32 *)(base + 0x2C), *(s32 *)(cur + 0x24), temp_fv0f, *(s32 *)(cur + 0x2C), *(f32 *)0x2154F0);
     return 0;
 }

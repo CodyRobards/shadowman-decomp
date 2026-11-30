@@ -26,13 +26,13 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_ft5f = *(f32 *)((u8 *)temp_v0 + 8);
     temp_ft5 = *(f32 *)((u8 *)temp_v0 + 0x24);
     temp_ft4 = *(f32 *)((u8 *)temp_v0 + 0xC);
+    temp_fa0 = *(f32 *)((u8 *)temp_v0 + 0x18);
     temp_fa1f = *(f32 *)((u8 *)temp_v0 + 0x14);
     temp_fa1 = *(f32 *)((u8 *)temp_v0 + 0x28);
-    temp_fa0 = *(f32 *)((u8 *)temp_v0 + 0x18);
     temp_ft3f = *(f32 *)((u8 *)temp_v0 + 0x20);
     temp_ft3 = *(f32 *)((u8 *)temp_v0 + 0x2C);
-    var_t4 = 0;
     if (arg3 & 0xFF) {
+        var_t4 = 0;
         var_t3 = 0xFF;
         temp_a2 = arg2 & 0xFFFF;
         var_t2 = D_800619D4;
@@ -40,7 +40,7 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (temp_a2 != 0) {
             temp_ft2 = *(f32 *)0x2001A0;
             var_t0 = var_t2 + 4;
-            var_a0 = var_t1 + 0xC;
+            var_a0 = (s8 *) var_t1 + 0xC;
             var_a1 = var_v1 + 4;
             do {
                 temp_ft2f = (f32) *var_v1;
@@ -70,10 +70,10 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 *(f32 *)((u8 *)var_a0 - 4) = temp_ft0f;
                 *(f32 *)var_a0 = (f32) var_v0_2;
                 *(f32 *)((u8 *)var_a0 - 8) = temp_fv1_2;
-                if (temp_ft0f < temp_ft2) {
-                    var_ft0f = 0.0f;
-                } else {
+                if (temp_ft0f >= temp_ft2) {
                     var_ft0f = temp_ft2 / temp_ft0f;
+                } else {
+                    var_ft0f = 0.0f;
                 }
                 var_a3 += 1;
                 var_a1 += 6;
@@ -99,15 +99,15 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_a2_2 = arg2 & 0xFFFF;
     var_a3_2 = 0;
     if (temp_a2_2 != 0) {
-        var_a0_2 = var_t1 + 0xC;
+        var_a0_2 = (s8 *) var_t1 + 0xC;
         var_a1_2 = var_v1 + 4;
         do {
             temp_ft2f_2 = (f32) *var_v1;
             temp_ft1_2 = (f32) *(s16 *)((u8 *)var_a1_2 - 2);
             temp_ft1f_2 = (f32) *(s16 *)var_a1_2;
+            temp_fv1_3 = (temp_ft2f_2 * temp_ft4) + (temp_ft1_2 * temp_ft4) + (temp_ft1f_2 * temp_fa1f) + temp_fa1;
             temp_fv0f = (temp_ft2f_2 * temp_fa0) + (temp_ft1_2 * temp_fa0) + (temp_ft1f_2 * temp_ft3f);
             temp_fv1f_2 = (temp_ft2f_2 * temp_fs0f) + (temp_ft1_2 * temp_fs0) + (temp_ft1f_2 * temp_ft5f) + temp_ft5;
-            temp_fv1_3 = (temp_ft2f_2 * temp_ft4) + (temp_ft1_2 * temp_ft4) + (temp_ft1f_2 * temp_fa1f) + temp_fa1;
             var_a3_2 += 1;
             var_v1 += 6;
             var_a1_2 += 6;

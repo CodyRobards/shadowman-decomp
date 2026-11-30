@@ -54,7 +54,7 @@ s32 func_8011A160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     if (var_v0 != 0) {
         temp = (s32) (arg3 << 0x10) >> 0x10;
         temp_t7 = temp;
-        do { temp_t5 = arg1 & 0xFFFF; } while (0);
+        do { do { temp_t5 = arg1 & 0xFFFF; } while (0); } while (0);
         temp_v1 = temp_t5 * 2;
         __base_D_800286E4 = D_800286E4;
         temp_t6 = temp_v1 + __base_D_800286E4;
@@ -90,7 +90,7 @@ block_10:
                 if ((temp_t7 != 0) && (temp_a0_3 & *temp_t6)) {
                     *temp_a3_2 = temp_a0_3 | ~*temp_t4;
                 }
-                do { var_v0_2_a2 = (*__base_D_80028828) - arg1; } while (0);
+                do { do { var_v0_2_a2 = (*__base_D_80028828) - arg1; } while (0); } while (0);
                 (*__base_D_80028828) = var_v0_2_a2;
             }
             temp_v0_2 = var_t1 + 1;

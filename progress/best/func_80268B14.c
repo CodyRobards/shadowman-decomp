@@ -32,7 +32,7 @@ s32 func_80268B14(f32 arg0, f32 arg1, s32 arg2, u8 arg3) {
     } else {
         *(s32 *)(base + 0x10) = func_8022EFF4(&D_8004AE08, 3, 0);
     }
-    *(s32 *)(base + 0xC) = func_8022EFF4(&D_8004AE08, 0, 0);
+    *(s32 *)(D_80075AA8 + 0xC) = func_8022EFF4(&D_8004AE08, 0, 0);
     func_80268AC0(1, D_8007DB84);
     func_80268AC0(2, 1);
     func_80268AC0(4, 1);

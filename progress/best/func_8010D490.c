@@ -45,7 +45,7 @@ s16 func_8010D490(void *arg0, s32 arg1, s32 arg2) {
     if ((arg2 << 0x10) != 0) {
         var_a1 = arg2 - 1;
         do {
-            temp_s0 = ((s32) (var_a1 << 0x10) >> 0xF) + arg1;
+            temp_s0 = (void *)(((s32) (var_a1 << 0x10) >> 0xF)); temp_s0 = (void *)((char *)temp_s0 + (s32)(arg1));
             temp_f4 = M2C_FIELD(((*temp_s0 * 0x34) + D_80036944[0]), f32 *, 4);
             sp30[0] = temp_f4;
             temp_f3 = M2C_FIELD(((*temp_s0 * 0x34) + D_80036944[0]), f32 *, 8);
@@ -65,11 +65,10 @@ s16 func_8010D490(void *arg0, s32 arg1, s32 arg2) {
                     if (func_802403D4(sp10, sp20, 0x41200000) == 0.0f) {
                         var_f21 = temp_f20;
                         var_s2 = (u16) *temp_s0;
-                        goto block_6;
+                        var_v0 = var_a1 << 0x10;
                     }
                 }
             } else {
-block_6:
                 var_v0 = var_a1 << 0x10;
             }
             var_a1 -= 1;

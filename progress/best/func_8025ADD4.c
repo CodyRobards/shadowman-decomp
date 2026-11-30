@@ -85,7 +85,7 @@ void func_8025ADD4(void *arg0) {
     case 2:
         temp_v1_2 = M2C_FIELD(temp_s0, s32 *, 4);
         if (temp_v1_2 > 0) {
-            M2C_FIELD(temp_s0, s32 *, 4) = (s32) (temp_v1_2 - M2C_FIELD(&D_80052770, s32 *, 4));
+            do { M2C_FIELD(temp_s0, s32 *, 4) = (s32) (temp_v1_2 - M2C_FIELD(&D_80052770, s32 *, 4)); } while (0);
         } else {
             var_v0 = M2C_FIELD(&D_80052770, s32 *, 4);
             if (var_v0 != 0) {
@@ -103,7 +103,7 @@ if (var_v0 != 0) goto __repair_rows;
         if (M2C_FIELD(temp_s0, f32 *, 0x10) < (f32) -((0xC7 - M2C_FIELD(arg0, s16 *, 0x14)) * 0x708)) {
             M2C_FIELD(temp_s0, s32 *, 0) = 3;
         }
-        M2C_FIELD(temp_s0, f32 *, 0x18) = (f32) (M2C_FIELD(temp_s0, f32 *, 0x18) + *(f32 *)0x2039C0);
+        do { M2C_FIELD(temp_s0, f32 *, 0x18) = (f32) (M2C_FIELD(temp_s0, f32 *, 0x18) + *(f32 *)0x2039C0); } while (0);
         (*(__repair_vec3 *) ((s8 *) (temp_s1) + 0x24)) = (*(__repair_vec3 *) ((s8 *) (temp_s0) + 0xC));
         temp_fs0f = *(f32 *)0x2039C4;
         M2C_FIELD(temp_s1, f32 *, 0x28) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x28) + (func_80113BE0() * temp_fs0f));

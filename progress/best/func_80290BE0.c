@@ -1,4 +1,4 @@
-/* machine draft (m2c) for ido-5.3 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,34 +16,45 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_80052774;
-extern int D_8002DBD4;
-extern int D_8002DBE4;
-extern int D_8002DBEC;
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-s32 func_80268AF8();
-s32 func_8026E2F4();
-s32 func_8026F8FC();
-s32 func_80270090();
-s32 func_80270E5C();
-s32 func_80272260();
-s32 func_80273BCC();
-void *func_80273E28();
-s16 func_80275C80();
-s32 func_80275D50();
-s32 func_80276050();
-void *func_802D2180();
-s32 func_802D2B40();
-extern char D_8002DBD0[];
+s32 func_80268AF8(M2C_UNK);                         /* extern */
+s32 func_8026E2F4(M2C_UNK);                         /* extern */
+s32 func_8026F8FC();                                /* extern */
+M2C_UNK func_80270090(M2C_UNK);                     /* extern */
+M2C_UNK func_80270E5C();                            /* extern */
+M2C_UNK func_80272260();                            /* extern */
+M2C_UNK func_80273BCC();                            /* extern */
+void *func_80273E28();                              /* extern */
+s16 func_80275C80(M2C_UNK);                         /* extern */
+M2C_UNK func_80275D50(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK func_80276050();                            /* extern */
+void *func_802D2180(s32);                           /* extern */
+M2C_UNK func_802D2B40(M2C_UNK);                     /* extern */
+extern M2C_UNK D_8002DBD0;
 extern s32 D_800458F0;
-extern char D_80052770[];
+extern M2C_UNK D_80052770;
 extern s32 D_8006A4FC;
 extern s8 D_8007AFBC;
 extern void *D_8007AFF8;
 extern f32 D_8007B264;
 extern f32 D_8007B268;
 extern f32 D_8007B26C;
-extern s32 jtbl_215718;
+extern M2C_UNK jtbl_215718;
+
+typedef struct {
+    char pad0[0x20];
+    s16 m20;
+    char pad22[0x19];
+    u8 m3B;
+    char pad3C[0x8];
+    s32 m44;
+    s32 m48;
+    char pad4C[0x46];
+    s16 m92;
+    s16 m94;
+    char pad96[0x36];
+    f32 mCC;
+} Rec_func_80290BE0_D_8007AFF8;
 
 void *func_80290BE0(void) {
     f32 temp_f0;
@@ -52,15 +63,18 @@ void *func_80290BE0(void) {
     s32 var_v0;
     u8 temp_v1;
     u8 temp_v1_2;
+    M2C_UNK *__base_D_80052770;
+
+    __base_D_80052770 = &D_80052770;
 
     D_8007AFBC = 0;
     if (D_800458F0 == 1) {
         func_80276050();
         return func_802D2180(D_8006A4FC);
     }
-    if (!(M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x10000000) && (func_8026E2F4(0x8B) == 0)) {
+    if (!((((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m44) & 0x10000000) && (func_8026E2F4(0x8B) == 0)) {
         func_802D2B40(9);
-        M2C_FIELD(D_8007AFF8, s32 *, 0x44) &= ~0x10;
+        (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m44) = (s32) ((((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m44) & ~0x10);
         return D_8007AFF8;
     }
     func_80273BCC();
@@ -72,35 +86,35 @@ void *func_80290BE0(void) {
         D_8007B264 = temp_f0;
         D_8007B268 = temp_f0;
         D_8007B26C = temp_f0;
-        temp_f4 = M2C_FIELD(D_8007AFF8, f32 *, 0xCC);
-        M2C_FIELD(D_8007AFF8, s32 *, 0x48) |= 0x4000;
+        temp_f4 = (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->mCC);
+        (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m48) = (s32) ((((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m48) | 0x4000);
         if (temp_f4 <= 0.0f) {
-            temp_v1_2 = M2C_FIELD(D_8007AFF8, u8 *, 0x3B);
+            temp_v1_2 = (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m3B);
             if ((temp_v1_2 != 0) && (((s32) temp_v1_2 < 0) || ((s32) temp_v1_2 >= 0xF) || ((s32) temp_v1_2 < 0xD))) {
                 temp_v0 = func_80275C80(1);
                 if ((temp_v0 & 0xFFFF) != 0xFFFF) {
-                    M2C_FIELD(D_8007AFF8, s16 *, 0x94) = 1;
-                    M2C_FIELD(D_8007AFF8, s16 *, 0x92) = temp_v0;
-                    M2C_FIELD(D_8007AFF8, s16 *, 0x20) = temp_v0;
-                    M2C_FIELD(D_8007AFF8, f32 *, 0xCC) = *(f32 *)(f32 *)0x215714;
+                    (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m94) = 1;
+                    (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m92) = temp_v0;
+                    (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m20) = temp_v0;
+                    (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->mCC) = *(f32 *)(f32 *)0x215714;
                     func_80270090(0xB);
                 }
             }
         } else {
-            M2C_FIELD(D_8007AFF8, f32 *, 0xCC) = (f32) (temp_f4 - (f32) D_80052774);
+            (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->mCC) = (f32) (temp_f4 - (f32) M2C_FIELD(__base_D_80052770, s32 *, 4));
         }
         if (func_80268AF8(5) != 0) {
-            if (D_8002DBD4 == 0xA) {
+            if (M2C_FIELD(&D_8002DBD0, s32 *, 4) == 0xA) {
 
             }
-            if (D_8002DBE4 == 0xA) {
-                if (D_8002DBEC != 0) {
+            if (M2C_FIELD(&D_8002DBD0, s32 *, 0x14) == 0xA) {
+                if (M2C_FIELD(&D_8002DBD0, s32 *, 0x1C) != 0) {
 
                 }
             }
         }
         func_80275D50(0x30, 0x3D);
-        temp_v1 = M2C_FIELD(D_8007AFF8, u8 *, 0x3B);
+        temp_v1 = (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m3B);
         if (temp_v1 < 0x19U) {
             return *(s32 *)((temp_v1 * 4) + &jtbl_215718);
         }

@@ -8,12 +8,14 @@ s32 func_80113D80(s32 arg0) {
     s32 var_a3;
     s32 var_v0;
     u32 var_a2;
+    f32 temp;
 
     var_f4 = (f64) arg0;
     if (arg0 < 0) {
         var_f4 += *(f64 *)0x102500;
     }
-    temp_f0 = ((f32) D_800285C0 / (f32) var_f4) + *(f32 *)0x102508;
+    temp = (f32) D_800285C0;
+    temp_f0 = (temp / (f32) var_f4) + *(f32 *)0x102508;
     temp_f4 = *(f32 *)0x10250C;
     if (temp_f4 > temp_f0) {
         var_a2 = (u32) (s32) temp_f0;

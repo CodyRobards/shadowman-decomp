@@ -52,7 +52,7 @@ void func_802AED58(void *arg0_in, s32 arg1, void *arg2) {
   arg0_in = 0;
 
     if (arg1 == 2) {
-        func_802A6588(arg0, arg2);
+        do { do { func_802A6588(arg0, arg2); } while (0); } while (0);
         if (D_8007BD5C != sentinel_const0) {
             M2C_FIELD(arg0, s32 *, 0x30) = 0;
         }

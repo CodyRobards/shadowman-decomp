@@ -7,7 +7,10 @@ extern s32 func_80116D80(s32,s32,s32);
 extern s32 func_80115528(s32 *);
 extern u32 func_802DCE50(s32,s32);
 extern void func_801157D0(void);
-u32 func_80114D60(s32 arg0,s32 arg1,s32 arg2,u8 *arg3) {
+u32 func_80114D60(s32 arg0_in,s32 arg1,s32 arg2,u8 *arg3) {
+  s32 arg0;
+short __repair_constant = 2;
+
  u8 frame[40];
  s32 retry;
  u32 result=0;
@@ -15,17 +18,18 @@ u32 func_80114D60(s32 arg0,s32 arg1,s32 arg2,u8 *arg3) {
  
  s32 *src;
  s32 *dst;
+  arg0 = arg0_in;
  func_80115764();
- retry = 2;
- D_8004EE30=2;
+ retry = __repair_constant;
+ D_8004EE30=__repair_constant;
  func_80114F90(arg1,arg2&0xffff);
  __osSiRawStartDma(1,&D_8007E680);
- func_80116D80(arg0,0,1);
+ do { func_80116D80(arg0,0,1); } while (0);
  do {
   __osSiRawStartDma(0,&D_8007E680);
   func_80116D80(arg0,0,1);
   src=&D_8007E680;
-  for(arg2=0;arg2<arg1;arg2++) src++;
+  do { for(arg2=0;arg2<arg1;arg2++) src++; } while (0);
   dst=(s32 *)frame;
   {
    s32 *end=src+8;
@@ -43,5 +47,5 @@ u32 func_80114D60(s32 arg0,s32 arg1,s32 arg2,u8 *arg3) {
   if(result==4) retry--;
  } while(result==4 && retry>=0);
  func_801157D0();
- return result;
+ return (u32) arg2;
 }

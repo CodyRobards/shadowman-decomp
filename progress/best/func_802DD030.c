@@ -3,7 +3,7 @@ s32 func_80115764(void);
 s32 func_801157D0(void);
 s32 func_802DCE50(s32, s32);
 s32 func_802DD200(void *);
-s32 func_802DE330(void *, void *, void *);
+s32 func_802DE330(void *);
 s32 func_802DE618(void *, void *);
 s32 func_802DEC84(void *, u16 *, u16 *);
 s32 func_802DED94(void *);
@@ -45,11 +45,10 @@ s32 __repair_phase_var_v0;
             var_v0 = func_80114D60(*(s32 *)((s8 *)arg1 + 4), *(s32 *)((s8 *)arg1 + 8), 1, &m2c_initial_frame.view_sp10.value);
             if ((var_v0 == 0) && (((func_802DEC84(&m2c_initial_frame.view_sp10.value, &m2c_initial_frame.view_sp50.value, &m2c_initial_frame.view_sp52.value), var_s1 = &m2c_initial_frame.view_sp10.value, (m2c_initial_frame.view_sp2C.value == m2c_initial_frame.view_sp50.value)) && (m2c_initial_frame.view_sp2E.value == m2c_initial_frame.view_sp52.value)) || (var_v0 = func_802DE618(arg1, var_s1), (var_v0 == 0)))) {
                 s32 var_v0_a1;
-                var_a0 = 0;
                 if (!(*(u16 *)((s8 *)var_s1 + 0x18) & 1)) {
                     temp_a1 = var_s1;
                     var_s1 = &m2c_initial_frame.view_sp30.value;
-                    __repair_phase_var_v0 = func_802DE330(arg1, temp_a1, var_s1);
+                    __repair_phase_var_v0 = func_802DE330(arg1);
                     if (__repair_phase_var_v0 == 0) {
                         var_a0 = 0;
                         if (!(m2c_initial_frame.view_sp48.value & 1)) {
@@ -59,6 +58,7 @@ s32 __repair_phase_var_v0;
                     }
                     return __repair_phase_var_v0;
                 }
+var_a0 = 0;
 block_10:
                 var_v1 = arg1;
                 do {

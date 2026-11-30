@@ -82,7 +82,7 @@ s32 func_80238A54(void *arg0, void *arg1) {
             sp0[2] = temp_fv1;
             __repair_narrow_0 = (s8) (s32) ((temp_fv0f * (((Rec_func_80238A54_arg1 *) arg1)->m0)) + (temp_fv1f * (((Rec_func_80238A54_arg1 *) arg1)->m4)) + (temp_fv1 * (((Rec_func_80238A54_arg1 *) arg1)->m8)));
             (((Rec_func_80238A54_temp_v1 *) temp_v1)->m10) = __repair_narrow_0;
-            do { do { __repair_narrow_1 = (s8) (s32) ((sp0[0] * (((Rec_func_80238A54_arg1 *) arg1)->m10)) + (temp_fv1f * (((Rec_func_80238A54_arg1 *) arg1)->m14)) + (sp0[2] * (((Rec_func_80238A54_arg1 *) arg1)->m18))); } while (0); } while (0);
+            do { do { do { __repair_narrow_1 = (s8) (s32) ((sp0[0] * (((Rec_func_80238A54_arg1 *) arg1)->m10)) + (temp_fv1f * (((Rec_func_80238A54_arg1 *) arg1)->m14)) + (sp0[2] * (((Rec_func_80238A54_arg1 *) arg1)->m18))); } while (0); } while (0); } while (0);
             M2C_FIELD((D_80069750 + temp_a0), s8 *, 0x11) = __repair_narrow_1;
             var_a2 += 8;
             var_t0 += 8;

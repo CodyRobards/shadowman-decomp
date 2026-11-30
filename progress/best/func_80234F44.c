@@ -43,7 +43,8 @@ void func_80234F44(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     void *var_a0;
     void *var_a1;
 
-    do { temp_ft0 = M2C_FIELD(arg1, f32 *, 0xC); } while (0);
+    __repair_rows_: { temp_ft0 = M2C_FIELD(arg1, f32 *, 0xC); }
+if (0) goto __repair_rows_;
     temp_fv1f = (f32) M2C_FIELD(arg0, u16 *, 6);
     temp_ft2 = temp_ft0 * temp_ft0 * *(f32 *)0x2023A4;
     temp_ft1f = M2C_FIELD(arg1, f32 *, 0);
@@ -52,11 +53,12 @@ void func_80234F44(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     temp_fv1 = (f32) M2C_FIELD(arg0, s16 *, 2) - temp_ft1;
     temp_ft0f = M2C_FIELD(arg1, f32 *, 8);
     temp_fv0 = (f32) M2C_FIELD(arg0, s16 *, 4) - temp_ft0f;
-    var_a3 = arg3 - 1; if (((temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < ((temp_fv1f * temp_fv1f) + temp_ft2)) {
+     if (((temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < ((temp_fv1f * temp_fv1f) + temp_ft2)) {
+      arg3 = arg3 - 1;
         var_t0 = D_8006196C;
         var_t1 = (var_t0 * 0xC) + D_8005EA80;
         var_v1 = M2C_FIELD(D_80061A10, s32 *, 0x14) + (arg2 * 0x12);
-        if (var_a3 != -1) {
+        if (arg3 != -1) {
             var_a0 = var_v1 + 0xE;
             do { var_a1 = (s8 *) var_t1 + 4; } while (0);
 loop_3:
@@ -74,9 +76,9 @@ if (0) goto __repair_rows;
             } else {
 block_8:
                 var_a0 += 0x12;
-                var_a3 -= 1;
+                arg3 -= 1;
                 var_v1 += 0x12;
-                if (var_a3 == -1) {
+                if (arg3 == -1) {
 
                 } else {
                     goto loop_3;

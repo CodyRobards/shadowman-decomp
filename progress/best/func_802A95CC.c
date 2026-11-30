@@ -88,7 +88,7 @@ block_10:
         } while (var_s0 < 6U);
     }
     if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
-        do { do { func_802A6508(arg0, 0x32); } while (0); } while (0);
+        do { { func_802A6508(arg0, 0x32); } } while (0);
         M2C_FIELD(arg0, u8 *, 0x50) |= 4;
     }
 }
