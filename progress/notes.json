@@ -806,15 +806,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4383e711f83028274e2c05ddcbfc06b740ba1c03f2eb90d7f1603010e49baf4d"
  },
  {
-  "function": "func_80278EA8",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 16; 10 differing rows (2 register, 2 branch target, 1 operand, 2 reordered, 3 inserted; advisory).\nTarget: lw $a1, %lo(D_8007B0C0)($s1)\nCandidate: lw $v0, %lo(D_8007B0C0)($s1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a3, $s0\n  = lui $s1, %hi(D_8007B0C0)\nr T: lw $a1, %lo(D_8007B0C0)($s1) | C: lw $v0, %lo(D_8007B0C0)($s1)\nr T: lbu $v0, 0x66($a1) | C: lbu $v0, 0x66($v0)\ni T: bnez $v0, 0x78 | C: bnez $v0, 0x84\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795231022.5647502,
-  "score_before": 555,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
- },
- {
   "function": "func_8027AA00",
   "text": "Best 440 (rev e06bf8d2784e20c97775): struct Rec, float via *(f32*)0x2144B8 (matches lui $at), local p=D_8007AFF8 after call, flags|=4 before A0 stores, |=0x4000 after. Remaining: target has lw flags after sw 0x108, then A0,A6 stores, then ori 4; sw; ori 0x4000; sw (not merged to ori 0x4004). All my attempts (t temp, volatile, repeated D_8007AFF8 reload) either merge into ori 0x4004 or worsen. Next step: try different statement order/ split flags into two separate struct-field views (union) to stop combine.",
   "by": "api-claude-sonnet-5-5-3",
@@ -2311,15 +2302,6 @@
   "created_at": 1795489023.2473943,
   "score_before": 1135,
   "score_after": 1135
- },
- {
-  "function": "func_80278EA8",
-  "text": "Recompiled the saved candidate (rev 77db9afa71ebf2ce27e5): score 120 (97.1%), no change. The 42 insns match in content. The only difference is ordering: the target calls func_8010E8F0 after its `addiu $a1, $a1, 0x150` argument setup, while ours emits the addiu and jal early. Untested next step: move the `D_8007B0C0 + 0x150` address computation into a temporary declared before the `if`, or reorder the `b` struct copy relative to the call.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795489044.134808,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
  },
  {
   "function": "func_8027D8F4",
@@ -14797,15 +14779,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fd24b73ca6814ad3504ebbd9077315972cc70352750ec4deade4c123f1c826ec"
  },
  {
-  "function": "func_80278EA8",
-  "text": "Replaced 0x41C80000 with 0x41C8000000000000ULL as the volatile unsigned long long arg of func_8010E8F0; also tried dropping volatile from that prototype parameter (no change).\nScore 105 -> 100. lui $a2,0x41c8 matches; the only remaining diff is an extra addiu $a3,$zero,0 that the target lacks.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795547926.4738233,
-  "score_before": 105,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
- },
- {
   "function": "func_80267A40",
   "text": "Best remains score 720. Rechecked best input `%3`; replacing with x-(x/3)*3 preserves score and target magic multiply/divide sequence. C switch dispatch worsened to >1200; if/else with r==1, r<2, else remains best. Trial with x/3 quotient-explicit did not improve. Local repair branch inversion worsened 730; multiplication algebra worsened 1135; unsigned-byte type no change. Remaining target branch is beq residue==1 then slti residue<2/beqz; candidate uses bne then beqz at alternate layout and emits 3 fewer insns. Target has unusual duplicated/reused D_80075568 pointer setup in each branch; investigate source shape and parameter pointer hoisting.",
   "by": "codex-gpt-6-luna-low-1",
@@ -16770,15 +16743,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:dcba9b92e55dc84c22d84822308db27d932ab0a371d0c7da38341aa3088d61e1"
  },
  {
-  "function": "func_80278EA8",
-  "text": "Best 100 (rev 83a4af042b10edd9ee93, matches saved best). Remaining diff: one extra `addiu $a3,$zero,0`. The target passes the constant only in $a2 (lui $a2,0x41C8, no a3 set), so the 3rd argument must be a 32-bit value, not a u64. Tried: int 0x41C80000 arg gives 120 (a1 addiu scheduled before jal); caching D_8007B0C0 in a local gives 290. Next step: find a 32-bit prototype for func_8010E8F0's 3rd arg (e.g. float or u32 holding 0x41C80000 with a non-volatile parameter) that keeps lui $a2 but drops the a3 load while keeping the a1 addiu in the delay slot.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795553430.2648518,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
- },
- {
   "function": "func_80254840",
   "text": "Not matched. Saved best stays at 135 (m2c-based draft). My two rewrites scored worse (1356, then 1250). The target frame is 0x30 with s0-s4, ra and f20 spilled, and it keeps `s4 = arg0` live across the loop. Mine uses a 0x28 frame with s1/s2, so the frame and the saved-register set are wrong before any statement order matters. The `lb` (signed) load of arg0[0x71] is correct. Next step: first get the frame right by declaring one more live pointer across the loop (e.g. keep arg0 in a local that survives the func_802759FC calls) and a double local, then match the register set before tuning the loop.",
   "by": "claude-haiku-low-4",
@@ -17386,15 +17350,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:dc88904f2a1e1f383d703538269e289ac34e5169317e1e707e8cbb0530e2a944"
- },
- {
-  "function": "func_80278EA8",
-  "text": "Tried the saved volatile-u64 signature baseline, which recompiled at score 100 with one extra addiu a3,$zero,0. Tried local repair families (call arity, independent initialization reorder, address temporary, temporary hoist, store run move, frame padding) with no improvement; removing a helper argument failed compilation because its declaration requires four args. The prior 120 source remains worse.\nCurrent signature and call structure; local repairs and one shortened helper call attempt.\nScore 100 baseline retained, one extra a3=0 remains; no better score.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795554464.3478272,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
  },
  {
   "function": "func_8027C03C",
@@ -87469,5 +87424,50 @@
   "score_before": 3401,
   "score_after": 3401,
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
+ },
+ {
+  "function": "func_80278EA8",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 16; 10 differing rows (2 register, 2 branch target, 1 operand, 2 reordered, 3 inserted; advisory).\nTarget: lw $a1, %lo(D_8007B0C0)($s1)\nCandidate: lw $v0, %lo(D_8007B0C0)($s1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a3, $s0\n  = lui $s1, %hi(D_8007B0C0)\nr T: lw $a1, %lo(D_8007B0C0)($s1) | C: lw $v0, %lo(D_8007B0C0)($s1)\nr T: lbu $v0, 0x66($a1) | C: lbu $v0, 0x66($v0)\ni T: bnez $v0, 0x78 | C: bnez $v0, 0x84\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795231022.5647502,
+  "score_before": 555,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
+ },
+ {
+  "function": "func_80278EA8",
+  "text": "Recompiled the saved candidate (rev 77db9afa71ebf2ce27e5): score 120 (97.1%), no change. The 42 insns match in content. The only difference is ordering: the target calls func_8010E8F0 after its `addiu $a1, $a1, 0x150` argument setup, while ours emits the addiu and jal early. Untested next step: move the `D_8007B0C0 + 0x150` address computation into a temporary declared before the `if`, or reorder the `b` struct copy relative to the call.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795489044.134808,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
+ },
+ {
+  "function": "func_80278EA8",
+  "text": "Replaced 0x41C80000 with 0x41C8000000000000ULL as the volatile unsigned long long arg of func_8010E8F0; also tried dropping volatile from that prototype parameter (no change).\nScore 105 -> 100. lui $a2,0x41c8 matches; the only remaining diff is an extra addiu $a3,$zero,0 that the target lacks.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795547926.4738233,
+  "score_before": 105,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
+ },
+ {
+  "function": "func_80278EA8",
+  "text": "Best 100 (rev 83a4af042b10edd9ee93, matches saved best). Remaining diff: one extra `addiu $a3,$zero,0`. The target passes the constant only in $a2 (lui $a2,0x41C8, no a3 set), so the 3rd argument must be a 32-bit value, not a u64. Tried: int 0x41C80000 arg gives 120 (a1 addiu scheduled before jal); caching D_8007B0C0 in a local gives 290. Next step: find a 32-bit prototype for func_8010E8F0's 3rd arg (e.g. float or u32 holding 0x41C80000 with a non-volatile parameter) that keeps lui $a2 but drops the a3 load while keeping the a1 addiu in the delay slot.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795553430.2648518,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
+ },
+ {
+  "function": "func_80278EA8",
+  "text": "Tried the saved volatile-u64 signature baseline, which recompiled at score 100 with one extra addiu a3,$zero,0. Tried local repair families (call arity, independent initialization reorder, address temporary, temporary hoist, store run move, frame padding) with no improvement; removing a helper argument failed compilation because its declaration requires four args. The prior 120 source remains worse.\nCurrent signature and call structure; local repairs and one shortened helper call attempt.\nScore 100 baseline retained, one extra a3=0 remains; no better score.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795554464.3478272,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
  }
 ]
