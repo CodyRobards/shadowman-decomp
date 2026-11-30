@@ -5801,15 +5801,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:87aac7f915eaa6bc638f328e5effc338266e4b4b512aebe86042da4bcb04389c"
  },
  {
-  "function": "func_80283840",
-  "text": "Rewrote draft but got 2601 vs inherited 2060; major frame/temporary layout wrong (target frame 0x40, draft 0x28), and arguments remain uncertain. One valid compile only; inherited best remains. Next step: recover saved_best, inspect func_8023E724 prototype and argument producers from assembly, then test one specific prototype correction.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795496046.645352,
-  "score_before": 2060,
-  "score_after": 2060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5f8515268b24264edb275f809798990c9302c78ac92e5a895ea2837e9b5e716a"
- },
- {
   "function": "func_8028BFF8",
   "text": "Best score 160 (97.3%), revision a9325dac08c0cd5eab7c. Source: typedef struct {s32 a; f32 b; s32 c;} Triple; extern Triple D_8007B220; whole-struct copies via *(Triple*)((s8*)D_8006A4FC+0x24) and back, no temp. Remaining diffs: (1) target puts `sh $zero,0x92(v1)` between the lwc1 from 0xB4 and the swc1 to 0x28; moving it or adding a tmp f32 scored worse (220). (2) my code has an extra `addiu $a0,$zero,1` because the call arg is the known constant 1 after the compare; passing *(u16*)(..+0x90) instead gives lhu (still 160). Next step: restructure the inner if so the 1 isn't a known constant at the call, e.g. compare via a separate u16 variable or compile the call before the 0x92 check, and check whether the target's a0 comes from v0 (the 0x90 load) rather than an immediate.",
   "by": "claude-haiku-low-2",
@@ -22982,15 +22973,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  },
  {
-  "function": "func_80283840",
-  "text": "Best current score 165 (97.4%, 11 differing instructions). Recovered exact frame and call layout using s32 input/output vectors, f32 bit reinterpretation for input z; float arrays instead produced 2745. Converting output stores through three int temporaries x/y/z reduced to 165; direct output stores left lw/sw ordering and register mismatch. Tried reversed store order and several local/declaration changes; no improvement. Remaining diff is around the second call setup/delay slot and final loads/stores. Next experiment: restore saved_best and introduce a named s32 result initialized only inside the distance branch, compare result & 0xFF, to perturb SN register scheduling around the call. Existing attempt to name result and a separate threshold local each yielded same diff.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795578983.5770364,
-  "score_before": 2060,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5f8515268b24264edb275f809798990c9302c78ac92e5a895ea2837e9b5e716a"
- },
- {
   "function": "func_80297834",
   "text": "Not matched. Tried a 3-argument prototype func_80296BC0(s32, s32, s32 *) with call (0, 0, &D_80036BF0): score 165, worse than saved 75. The compiler emits an extra move $a0,$zero and the target's first argument setup differs, so the 3-arg form is not the fix. Saved best 75 (2-arg draft) remains the starting point. Next step: from the saved 75 draft, test whether the zero argument is a stale value from a call that returns in $v0 (e.g. pass the result of a pure call), since the target only sets $a1 to zero and $a2 to the address.",
   "by": "claude-haiku-low-8",
@@ -23682,15 +23664,6 @@
   "score_before": 3288,
   "score_after": 3288,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:bd209b5747539a18f7885ede9ba36b432454071058eaaf030704b975f0b3a386"
- },
- {
-  "function": "func_80283840",
-  "text": "Local dst pointer (char *dst = D_8007B1A0+0x144) replacing repeated D_8007B1A0 loads, with dst passed as the func_8010E8F0 argument\nScored 1728 (worse than saved 165). Target reloads D_8007B1A0 after the call and passes D_8007B1A0+0x144 as a1 in a different order; the pointer-hoisting change broke the branch-side register layout (target uses lui $s1 twice, candidate reuses one).",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795580480.4627898,
-  "score_before": 1728,
-  "score_after": 1728,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:5f8515268b24264edb275f809798990c9302c78ac92e5a895ea2837e9b5e716a"
  },
  {
   "function": "func_8028DEC0",
@@ -87469,5 +87442,32 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
+ },
+ {
+  "function": "func_80283840",
+  "text": "Rewrote draft but got 2601 vs inherited 2060; major frame/temporary layout wrong (target frame 0x40, draft 0x28), and arguments remain uncertain. One valid compile only; inherited best remains. Next step: recover saved_best, inspect func_8023E724 prototype and argument producers from assembly, then test one specific prototype correction.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795496046.645352,
+  "score_before": 2060,
+  "score_after": 2060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5f8515268b24264edb275f809798990c9302c78ac92e5a895ea2837e9b5e716a"
+ },
+ {
+  "function": "func_80283840",
+  "text": "Best current score 165 (97.4%, 11 differing instructions). Recovered exact frame and call layout using s32 input/output vectors, f32 bit reinterpretation for input z; float arrays instead produced 2745. Converting output stores through three int temporaries x/y/z reduced to 165; direct output stores left lw/sw ordering and register mismatch. Tried reversed store order and several local/declaration changes; no improvement. Remaining diff is around the second call setup/delay slot and final loads/stores. Next experiment: restore saved_best and introduce a named s32 result initialized only inside the distance branch, compare result & 0xFF, to perturb SN register scheduling around the call. Existing attempt to name result and a separate threshold local each yielded same diff.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795578983.5770364,
+  "score_before": 2060,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5f8515268b24264edb275f809798990c9302c78ac92e5a895ea2837e9b5e716a"
+ },
+ {
+  "function": "func_80283840",
+  "text": "Local dst pointer (char *dst = D_8007B1A0+0x144) replacing repeated D_8007B1A0 loads, with dst passed as the func_8010E8F0 argument\nScored 1728 (worse than saved 165). Target reloads D_8007B1A0 after the call and passes D_8007B1A0+0x144 as a1 in a different order; the pointer-hoisting change broke the branch-side register layout (target uses lui $s1 twice, candidate reuses one).",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795580480.4627898,
+  "score_before": 1728,
+  "score_after": 1728,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:5f8515268b24264edb275f809798990c9302c78ac92e5a895ea2837e9b5e716a"
  }
 ]
