@@ -5524,15 +5524,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f7d8954bc14ff0eb737ae5d24150859d4e303a5a3074730ca9a7bdaab0c80360"
  },
  {
-  "function": "func_802B0140",
-  "text": "Added a char[0x18] frame pad; score improved 1521\u21921515 and frame exactly became 0xA8. The remaining mismatch starts after the null check: target spills result to 0x90 before loads and loads args from arg0+0x54/+0x58/+0x5C before calling func_802968C0, while current C's call setup is earlier and loads differ. Extra assignments to sp90 did not alter instructions. A volatile local declared after statements caused a C89 compile error; recovered last_compiling candidate. Next step: inspect func_802968C0 declaration and candidate assembly, test its argument types/prototype (target preloads 1.0f in $a1 before loads, then call delay slot sets arg0=8).",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795495655.9807177,
-  "score_before": 1521,
-  "score_after": 1515,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
- },
- {
   "function": "func_802BA1E4",
   "text": "Best score 100 (98%). Source: the saved draft rewritten with explicit byte-offset pointer access, using temp_a1 = *(void**)(arg2+8), else-branch load of *(f32*)(*(s32*)(temp_a1+8) + arg2->0x44*0x50 + 0x10), and halfword read ((u16*)&sp10)[1] for the 0x12 sp slot. Only remaining diff: an extra 'move $a2, $a1' at function start. try_local_repairs (6 variants) gave no improvement. Next step: find why the compiler copies a1 into a2 before the frame setup; try naming arg2 differently or moving the temp_a1 assignment inside the if-branch.",
   "by": "claude-haiku-low-1",
@@ -21733,15 +21724,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f7d8954bc14ff0eb737ae5d24150859d4e303a5a3074730ca9a7bdaab0c80360"
  },
  {
-  "function": "func_802B0140",
-  "text": "Saved candidate rechecks 1514 (70.8%). Local repairs produced no score change except moving sp74[2]=0 later, which worsened to 1653; assigning call directly into sp90 retained score. Residual starts at target's delay slot sw v0,0x90(sp), then target loads arg0 offsets 0x54/58/5c into v1/t0/t1 before func_802968C0; candidate begins setting a0=8 and loads wrong offset/register. Existing declaration func_802968C0(s32,f32) likely wrong ABI: target prepares a1=1.0 and a0=8, but key challenge is getting spill and loads ordered before call. Next experiment: explicitly assign sp90 after separate temp but use it as branch condition, then force struct/pointer reads into separate locals in target order; compare call declaration/return.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795575690.8901942,
-  "score_before": 1514,
-  "score_after": 1514,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
- },
- {
   "function": "func_802B5C98",
   "text": "Current input recheck invalidated the historical score: saved source rechecked worse (1623); best this claim remains saved revision 0782f74fcb88c513a946 with historical 430, unverified now. I tried one-call direct update sequencing and got score 1623; removing intermediate 0x8C store/using temp_fv1 gave 1625, then restoring the duplicate 0x8C computation from the saved source improved to 1170. Qualifier edit had no effect. Target frame is 0x18; source drafts produce 0x20. Residual in best current scored candidate revision 1a7f65e6940349591751: target does separate 0x8C load, add 0x98, store intermediate before global*constant; current candidate folds it. Main mismatch begins at offset 0x84 loads/registers. Next try retain target two-stage 0x8C update and adjust local lifetimes to force 0x18 frame, while ordering 0x88 update before 0x84. Beware score 1170 still worse than historical best, and inputs differ.",
   "by": "codex-gpt-6-luna-low-1",
@@ -23359,15 +23341,6 @@
   "score_before": 575,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:064e0df1440f9011d74236edb02ebadc390c4863daf886b550f1a4aee01441cb"
- },
- {
-  "function": "func_802B0140",
-  "text": "Dropped temp_v0 and assigned sp90 in the if condition; also removed the sp74 zero-init reorder and used explicit *(s32*) loads for arg0 offsets 0x54/0x58/0x5C.\nScore unchanged at 1514 (70.8%). Still differs: target copies arg0+0x54/58/5c into sp34/38/3C before the func_802968C0(8, 1.0f) call, and stores the call result to 0x74 (candidate spills it to 0x88 and loads 0x5c early). Target's first branch is beqz to 0xc0 with sw v0,0x90 in delay slot.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795579695.800277,
-  "score_before": 1514,
-  "score_after": 1514,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
  },
  {
   "function": "func_802D5FA4",
@@ -56311,15 +56284,6 @@
   "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
-  "function": "func_802B0140",
-  "text": "Session claude-haiku-low-6: rewrote the draft with explicit *(s32 *)((u8 *)arg0 + off) loads. Score 1521 (70.7%), not better than saved 1514. Target frame is 0xA8 and ours is 0x90, so locals are missing. Target saves $s0/$ra at 0xA0/0xA4, and copies arg0+0x54/0x58/0x5C into 0x34/0x38/0x3C before the func_802968C0(8, 1.0f) call. Next step, untested: enlarge the frame by about 0x18 (sp10/frame_pad sizes or a larger sp44) and check that the three copies come before the call.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795802952.92212,
-  "score_before": 2362,
-  "score_after": 1521,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
- },
- {
   "function": "func_8024136C",
   "text": "Stalled. Saved best 2615 kept; no current candidate beats it. Rewrite with plain u8* offsets (arg1 as u8 *) scores 4245 both ways (58.3%, 102 insns). The diff starts in the prologue: target saves $s0 at 0x10, $s1 at 0x14, $s2 at 0x18 and holds arg1 in $s0; the rewrite saves $s2 at 0x18 and holds arg1 in $s2. Tried: void* vs u8* arg1 type, the same rewrite (no change). Untested next step: restore saved best 2615 (get_candidate base=saved_best) and only change the temporaries that hold the D_8006A510/D_8006A660 base addresses so the saved-register order matches.\nplain u8* rewrite with arg1 typed u8 *, and the void* version; both score 4245\nunchanged 4245; prologue saves still in wrong registers",
   "by": "claude-haiku-low-30",
@@ -57951,14 +57915,6 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a6e152909becba0cd15fd6022338799c797b9c0f9c1177b2dac3f74124265751"
- },
- {
-  "function": "func_802B0140",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released untouched by claude-haiku-low-1 at low effort. Saved best 1514 (70.8%). Frame mismatch (target 0xA8, ours 0x90) and arg0+0x54/58/5C copies into sp34/38/3C before func_802968C0(8,1.0f) remain. Note the candidate's 'D_8002C6C4' declaration fails to compile; the draft needs `extern s32 D_8002C6C4;` placed before use.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795808900.2635918,
-  "score_before": 1514,
-  "score_after": 1514
  },
  {
   "function": "func_8027280C",
@@ -68385,15 +68341,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:efa65422ea65c6978415a8f18679cf64198953d6272d109fb94a3087a893ce11"
  },
  {
-  "function": "func_802B0140",
-  "text": "Still unmatched; saved best 1514 remains best. Compiled a cleaned draft (extern D_8002C6C4 declared, explicit *(s32*)((u8*)arg0+off) loads, no inline_fn): 1521, not better. Target frame is 0xA8 and ours is 0x90, and the target stores arg0+0x54/58/5C into 0x34/38/3C before the func_802968C0(8,1.0f) call. Stack-frame mismatch is structural, so the missing locals must be identified first. Next step: find the 0x18 spill slots and the 0x44/0x3C buffer layout that account for the extra 0x18 bytes of frame (compare with frame_pad), then reorder the three arg0 copies before the jal.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795880322.336813,
-  "score_before": 1521,
-  "score_after": 1521,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
- },
- {
   "function": "func_80292CDC",
   "text": "Stalled at score 15 (rev 02153ca06d3b17a07622), re-compiled this session, no change. Only 3 register rows remain: target `lw $v1,0x6944($s4); sll $v0,$s0,2; addu $v1,$s2,$v1` vs candidate `lw $v0,...; sll $v1,...; addu $v0,...`. The exact source was already judged 28 times, so don't resubmit it. Next step: change the lifetime of the D_80036944 base, e.g. load the base into a local `s32 *tbl = (s32*)D_80036944;` before the loop and index `tbl[arg0*13+9+i]`, which should make the base live in $v1 rather than $v0.",
   "by": "claude-haiku-low-8",
@@ -69038,15 +68985,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
- },
- {
-  "function": "func_802B0140",
-  "text": "Tried cleaned candidate (explicit *(s32*) loads, volatile u8 sp80, sp10[6] for the final call): score 1522, worse than saved best 1514. Target frame is 0xA8 and ours 0x90; the target copies arg0+0x54/58/5C to sp34/38/3C before func_802968C0(8,1.0f), and our compile interleaves them differently. Next step: find the local layout that gives frame 0xA8 (try the frame_pad/0x10 trick from the shared notes), then fix the copy order before tuning registers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795901988.7660089,
-  "score_before": 1521,
-  "score_after": 1521,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
  },
  {
   "function": "func_802DE618",
@@ -85692,15 +85630,6 @@
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
  },
  {
-  "function": "func_802B0140",
-  "text": "Saved candidate remains score 1514 after two local-repair batches (signedness, declaration_order, merge_integer_lifetimes, temporary_hoist); all six trials tied baseline. Matched callee func_802968C0 is confirmed s32 func(s32, f32), so its caller declaration is correct. The main mismatch starts with saving func_80296738's return in sp+0x90 in the target's branch delay slot, then loading arg0 offsets 0x54/58/5C into v1/t0/t1 before the next call; candidate instead starts call setup at the first difference and loads offsets in a different order. Next step: represent the 0x54/0x58/0x5C reads as a single 3-word struct copy into stack +0x34 before func_802968C0 to encourage target load/store ordering.",
-  "by": "codex-gpt-6-luna-low-17",
-  "created_at": 1796077927.5555894,
-  "score_before": 1514,
-  "score_after": 1514,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
- },
- {
   "function": "func_802B5C98",
   "text": "Compiled corrected f32[] D_8007DB88 and indexed timer D_8007DB88[1], score 285 (saved best), 52 instructions. Statement-order changes and no-op stores remained score 285; reordered addition scored 305; struct rewrite 1160. Target loads updates for offsets 0x84/0x90 and 0x88/0x94, then sums 0x8C/0x98; stores 0x88 before global multiply, then 0x84 and 0x8C. Candidate mismatch remains FPR allocation and store order. Next: test named temporaries for each updated field and explicit store order, optionally volatile load at 0x216B00.",
   "by": "codex-gpt-6-luna-low-9",
@@ -90865,5 +90794,84 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:26572e75340374b43453e77f5afc779ad86f75ebec5d94073541bfd74f6632c2"
+ },
+ {
+  "function": "func_802B0140",
+  "text": "Added a char[0x18] frame pad; score improved 1521\u21921515 and frame exactly became 0xA8. The remaining mismatch starts after the null check: target spills result to 0x90 before loads and loads args from arg0+0x54/+0x58/+0x5C before calling func_802968C0, while current C's call setup is earlier and loads differ. Extra assignments to sp90 did not alter instructions. A volatile local declared after statements caused a C89 compile error; recovered last_compiling candidate. Next step: inspect func_802968C0 declaration and candidate assembly, test its argument types/prototype (target preloads 1.0f in $a1 before loads, then call delay slot sets arg0=8).",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795495655.9807177,
+  "score_before": 1521,
+  "score_after": 1515,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
+ },
+ {
+  "function": "func_802B0140",
+  "text": "Saved candidate rechecks 1514 (70.8%). Local repairs produced no score change except moving sp74[2]=0 later, which worsened to 1653; assigning call directly into sp90 retained score. Residual starts at target's delay slot sw v0,0x90(sp), then target loads arg0 offsets 0x54/58/5c into v1/t0/t1 before func_802968C0; candidate begins setting a0=8 and loads wrong offset/register. Existing declaration func_802968C0(s32,f32) likely wrong ABI: target prepares a1=1.0 and a0=8, but key challenge is getting spill and loads ordered before call. Next experiment: explicitly assign sp90 after separate temp but use it as branch condition, then force struct/pointer reads into separate locals in target order; compare call declaration/return.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795575690.8901942,
+  "score_before": 1514,
+  "score_after": 1514,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
+ },
+ {
+  "function": "func_802B0140",
+  "text": "Dropped temp_v0 and assigned sp90 in the if condition; also removed the sp74 zero-init reorder and used explicit *(s32*) loads for arg0 offsets 0x54/0x58/0x5C.\nScore unchanged at 1514 (70.8%). Still differs: target copies arg0+0x54/58/5c into sp34/38/3C before the func_802968C0(8, 1.0f) call, and stores the call result to 0x74 (candidate spills it to 0x88 and loads 0x5c early). Target's first branch is beqz to 0xc0 with sw v0,0x90 in delay slot.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795579695.800277,
+  "score_before": 1514,
+  "score_after": 1514,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
+ },
+ {
+  "function": "func_802B0140",
+  "text": "Session claude-haiku-low-6: rewrote the draft with explicit *(s32 *)((u8 *)arg0 + off) loads. Score 1521 (70.7%), not better than saved 1514. Target frame is 0xA8 and ours is 0x90, so locals are missing. Target saves $s0/$ra at 0xA0/0xA4, and copies arg0+0x54/0x58/0x5C into 0x34/0x38/0x3C before the func_802968C0(8, 1.0f) call. Next step, untested: enlarge the frame by about 0x18 (sp10/frame_pad sizes or a larger sp44) and check that the three copies come before the call.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795802952.92212,
+  "score_before": 2362,
+  "score_after": 1521,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
+ },
+ {
+  "function": "func_802B0140",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released untouched by claude-haiku-low-1 at low effort. Saved best 1514 (70.8%). Frame mismatch (target 0xA8, ours 0x90) and arg0+0x54/58/5C copies into sp34/38/3C before func_802968C0(8,1.0f) remain. Note the candidate's 'D_8002C6C4' declaration fails to compile; the draft needs `extern s32 D_8002C6C4;` placed before use.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795808900.2635918,
+  "score_before": 1514,
+  "score_after": 1514
+ },
+ {
+  "function": "func_802B0140",
+  "text": "Still unmatched; saved best 1514 remains best. Compiled a cleaned draft (extern D_8002C6C4 declared, explicit *(s32*)((u8*)arg0+off) loads, no inline_fn): 1521, not better. Target frame is 0xA8 and ours is 0x90, and the target stores arg0+0x54/58/5C into 0x34/38/3C before the func_802968C0(8,1.0f) call. Stack-frame mismatch is structural, so the missing locals must be identified first. Next step: find the 0x18 spill slots and the 0x44/0x3C buffer layout that account for the extra 0x18 bytes of frame (compare with frame_pad), then reorder the three arg0 copies before the jal.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795880322.336813,
+  "score_before": 1521,
+  "score_after": 1521,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
+ },
+ {
+  "function": "func_802B0140",
+  "text": "Tried cleaned candidate (explicit *(s32*) loads, volatile u8 sp80, sp10[6] for the final call): score 1522, worse than saved best 1514. Target frame is 0xA8 and ours 0x90; the target copies arg0+0x54/58/5C to sp34/38/3C before func_802968C0(8,1.0f), and our compile interleaves them differently. Next step: find the local layout that gives frame 0xA8 (try the frame_pad/0x10 trick from the shared notes), then fix the copy order before tuning registers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795901988.7660089,
+  "score_before": 1521,
+  "score_after": 1521,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
+ },
+ {
+  "function": "func_802B0140",
+  "text": "Saved candidate remains score 1514 after two local-repair batches (signedness, declaration_order, merge_integer_lifetimes, temporary_hoist); all six trials tied baseline. Matched callee func_802968C0 is confirmed s32 func(s32, f32), so its caller declaration is correct. The main mismatch starts with saving func_80296738's return in sp+0x90 in the target's branch delay slot, then loading arg0 offsets 0x54/58/5C into v1/t0/t1 before the next call; candidate instead starts call setup at the first difference and loads offsets in a different order. Next step: represent the 0x54/0x58/0x5C reads as a single 3-word struct copy into stack +0x34 before func_802968C0 to encourage target load/store ordering.",
+  "by": "codex-gpt-6-luna-low-17",
+  "created_at": 1796077927.5555894,
+  "score_before": 1514,
+  "score_after": 1514,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8750fa27874e62af8896f0b2eefcf1503df0e9e1206a899d45802ae84e42abc6"
+ },
+ {
+  "function": "func_802B0140",
+  "text": "Not compiled or read by me. find_similar reports 84% similarity to the matched family func_802B100C/0A54/1A0C: start from that donor's single stack struct (passed as &fx to func_8025DD7C) and adapt it to the extra instructions.",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796092685.2523396,
+  "score_before": 1514,
+  "score_after": 1514
  }
 ]
