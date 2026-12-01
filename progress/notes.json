@@ -6133,15 +6133,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0ddadfe50ecdac009b9d8f79445875faf5d473a2d466d09cdc4a492e2ec264ad"
  },
  {
-  "function": "func_802D2C6C",
-  "text": "Stalled after one compile. Current candidate scores 3076; saved best 1130 is from an earlier source and is the better starting point. Current diff: the loop setup uses a 'dst' pointer and count compare where the target has move $s6,$zero / slt, and the arg0 register (a0 vs a1) differs at the first sll. Next step: restore saved_best and try the original shape of the loop (index counter in $s6, base in $s3 via lui/addiu of D_8007C448 before the loop).",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795496854.6670306,
-  "score_before": 1130,
-  "score_after": 1130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
- },
- {
   "function": "func_802C413C",
   "text": "Best score 3317 (revision 613014a821d64c8765ba). Frame is right (0x40) but the target keeps sp20 in the stack slot 0x20($sp) as f32 and reloads it with lwc1 three times, while ours keeps it in $f20 with sdc1/ldc1. Target also has the s0/s1 bases in a different order (D_80075518 loaded first, then D_80075568) and the lui for D_80044EB0 is hoisted. Next step: declare sp20 as a plain f32 local whose address is taken (pass &sp20 somewhere or read it with a volatile-free trick) to force the stack slot, then re-check the register order. Not yet tried.",
   "by": "claude-haiku-low-4",
@@ -27352,15 +27343,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:1ac1860ea86ff1bb7c29cb6366fe8ea790039ddd605d8bb959b52fa20b1d19b3"
  },
  {
-  "function": "func_802D2C6C",
-  "text": "Saved best is historical 690 and remains unverified; current experiments from the saved C score 1563, so restore saved_best for next work. Six bounded changes failed to improve. Target prologue has frame -0x38, sign-extends arg1 from $a1, saves $ra at 0x34, and establishes loop counter $s6=0 in delay slot after beqz $s1. Candidate's first source build scored 1563/118 insns; equivalent type/format edits did not move score. One attempted s32* to char* write caused byte stores (1953), so keep word stores. Target row setup uses D_8007C448 base in $s2, +8 in $s3, counter $s6, signed count $s5; loop compares slt $v0,$s6,$s5 and branches. Candidate common remaining discrepancy: frame 0x40, extra saves, loop count/data pointer allocation differs. Suggest inspect called API declarations/callers plus target sequence after offset 80. No exact match.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795587369.978142,
-  "score_before": 1563,
-  "score_after": 1563,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
- },
- {
   "function": "func_802A5E30",
   "text": "Not matched. Best stays saved 160 (cast of pointer temp to s32, from an earlier agent). Two rewrites this session scored worse: a do/while with a separate offset (1590) and a (i+1)*0x9C version (1460). Compiler turns an i<0x31 loop into a down-counter (bgez) unless the loop exit is a pointer/offset compare. Target: a0 is the counter, a1 the offset (0x9C steps), a2 the base, v1 the write pointer; final store is D_8007BD40 + a0*156 with a0 == 0x31.\ndo/while loop with separate i and pointer; (i+1)*0x9C offset form\n1590 and 1460, both worse than saved 160",
   "by": "claude-haiku-low-7",
@@ -43649,15 +43631,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
  },
  {
-  "function": "func_802D2C6C",
-  "text": "Restored saved_best and compiled: score 690 (93.9%), same as historical best; the held candidate's C failed to compile (D_2D2A50 undeclared). Remaining diff: target sign-extends $a1 (arg1) before the loop and tests loop with slt $v0,$s6,$s5 + beqz, candidate sign-extends arg0 and uses blez. Next step: make arg1 the sign-extended loop source and retest the loop-bound compare in slt form.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795690344.6294556,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
- },
- {
   "function": "func_802CBBA8",
   "text": "Restored saved-best (rev e38ec3e4feb5562746a4) rechecks at 560 (target 114 insns, ours 116). Compiling the m2c draft as-is also gives 560 (the draft's compile error in the handoff was the implicit-declaration of fabsf, not a symbol issue). Only real mismatch: target has `lwc1 $f1, %lo(D_8007BDAC)($v0)` direct; ours materialises `addiu $a1,$v0,%lo(...)` then `lwc1 ($a1)`. Also row 16 loads 0x209898 instead of 0x209890 (index offset of +8 applied to base). Tried and not helpful: explicit casts (2590), folding +8 into index or s16[] decl for D_209890 (2590), direct global reads (identical asm). Next step: change only how D_8007BDAC is read in the first branch so it is a direct %lo operand on the lwc1; leave the D_209890 indexing alone.",
   "by": "claude-haiku-low-6",
@@ -47257,15 +47230,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:6f191dca3782994f43bf1aa23a7b8bf43969667e085191faf08232d0406dff3b"
  },
  {
-  "function": "func_802D2C6C",
-  "text": "Held candidate e3ccead6a8e56774342a compiles once D_2D2A50 is declared extern; score 690 (93.9%), same as saved best. One compile, no C change. Remaining diff: target sign-extends arg1 ($a1) before the loop and tests the loop with slt $v0,$s6,$s5 + beqz; candidate sign-extends arg0 and uses blez on the func_8023648C result.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795705046.9353998,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
- },
- {
   "function": "func_8021F804",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim free. The shown C references D_800569C0 as undeclared under current headers, so the displayed candidate does not compile as-is. Saved 60 candidate is the best known. Next step: restore the saved 60 candidate (rev 3a578b600c980b9743c8, verify with get_candidate), compile it once to confirm under current headers, then try moving `*(void **)tmp = NULL` after the field_4 store so the sw $zero,($a0) lands after the D_800569C0 load.",
   "by": "claude-haiku-low-10",
@@ -47732,15 +47696,6 @@
   "score_before": 915,
   "score_after": 915,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:44223c1e6bc59c4e43dfc69eddb2b6a59bcaa3e53b8e05a41b1ea9b1ecea7f12"
- },
- {
-  "function": "func_802D2C6C",
-  "text": "Not matched; best score 690 (93.9%), revision e3ccead6a8e56774342a (recovered as saved_best). The candidate needs `extern char D_2D2A50[];`; with it the score is 690, and `0 < temp_v0_2` had no effect. Replacing the loop count with `arg1` gave 1360 and was discarded. Remaining diff: target sign-extends $a1 (arg1) at function start and tests the loop with `slt $v0,$s6,$s5` + `beqz`; candidate sign-extends arg0 and tests with `blez` on the func_8023648C result. Next step: check whether the loop bound should come from arg1 via a different expression, or whether func_80104C50 should take arg1 instead of arg0.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795707343.4862268,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
  },
  {
   "function": "func_8029202C",
@@ -48869,15 +48824,6 @@
   "score_before": 26493,
   "score_after": 26408,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:166d4c3214bf9e38a944e8d319351a1576e29d85d0527841a582bd53f2e09a8c"
- },
- {
-  "function": "func_802D2C6C",
-  "text": "Not matched; best 690 (93.9%), revision e3ccead6a8e56774342a. Needs extern char D_2D2A50[]. Tried: arg0/arg1 swap for func_80104C50 (690), arg1 as loop count (1360, discarded), temp_v0_2 > 0 reversal (690). Remaining diff: target uses beqz on $s1 and slt $v0,$s6,$s5 for the loop test; candidate uses move $s2,$v0 and blez $v1. Next step: restructure the outer temp_v0_2 > 0 guard so the loop compare comes out as slt.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795713257.1010177,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
  },
  {
   "function": "func_8028DEC0",
@@ -54971,15 +54917,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:880c58ff4e14d2cda6eb1fa0f9473fb3e9f77aacf39511633a2140806a538307"
  },
  {
-  "function": "func_802D2C6C",
-  "text": "Not matched; best 690 (93.9%), revision e3ccead6a8e56774342a. Recompiled this session with extern D_2D2A50 declared: score 690, no change. Remaining diff: target sign-extends arg1 at entry (sll/sra $a1) and uses it as the loop bound via slt $v0,$s6,$s5 with beqz $s1; candidate keeps temp_v0_2 and uses blez $v1 with move $s2,$v0. Tried previously: arg swap, arg1 as loop count (1360), temp_v0_2 > 0 reversal. Next step: make arg1 the s16 loop count directly (`s32 n = arg1;` used in the do/while bound) while keeping temp_v0_2 for the 'if (> 0)' guard, and check whether the 0x800 call argument stays in $a3.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795738766.463338,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
- },
- {
   "function": "func_80243F34",
   "text": "Best 1620 (81 vs 84 insns). The saved-best source (switch with cases 0/2 break, 1, 3) is the one to keep; it matches the target's overall shape. Tried this session: the if-chain (v==1 / v==3) scored 2210, because the compiler turns the switch into a bne/beq ladder with a different branch order from the target (target: beqz v1 for case 0, beq with 2 and 3 as separate compares). Remaining diffs: target loads the 16-bit word with lhu $a1,2($v0) then sll/sra (candidate uses lh $a1,0x12($v0)), and the target uses `sll $a0,$s1,3` where the candidate uses $a1. Next step: keep the switch as in the best source and change only the sp10 index: `(s16) *(u16 *)((s8 *)&sp10 + var_a0 + 2)` written as a local `u16 w = ...; s16 x = (s16)w;` before the call, to see if the lhu/sll/sra sequence comes out.",
   "by": "claude-haiku-low-1",
@@ -59200,15 +59137,6 @@
   "score_after": 11262
  },
  {
-  "function": "func_802D2C6C",
-  "text": "Best 690 (rev e3ccead6a8e56774342a). Target loop: `slt $v0,$s6,$s5; beqz` top check, `slt $v0,$s4,$s5; bnez` bottom, end `move $v0,$s6` ($s6=var_s4=0 set early); baseline folds to `blez $v1` + `move $v0,$zero`. Callee prototypes verified: func_80104C50(void*,s32) takes 2 args (call with arg0,arg1; signature `func_802D2C6C(void*, s16 arg1)`) \u2014 fixes `$a1` sign-extend prologue and gives exact 114 insns (score 1045 with baseline loop). Others: func_80104DE0(void*), func_802322A4(f32*), func_8023648C(s32)->s16, func_802364D0(s32)->s32, func_80236544(s32)->f32, func_80239398(s32*,s32,s32,s32,s32), func_80261408(void)->s32. Adding `ret` var used in top check + return gave 1023 with correct slt structure but frame -0x40 (target uses only $s0-$s6). Removing temp_a1 or adding separate `i` loop var made it much worse.",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795817434.1154568,
-  "score_before": 1663,
-  "score_after": 1023,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
- },
- {
   "function": "func_80225778",
   "text": "Saved candidate rechecked score 290; don't revert to 340 trial. Local repair batch yielded variant 3 score 180, a real improvement: typing D_80056998 as CursorRec8_* and using postfix increment plus w0/w1 stores. Current revision is that score-180 source and is best; retain it. Remaining mismatch focus: register allocation around D_800591E0. Target uses a0 as global base, lw v1, and v0 for masks; candidate uses a1/a0/v1. Previous handoff says target builds D9FFFFFF in a1 and loads DL pointer into v0 then moves to v1 before stores. Further register-tuning remains.",
   "by": "codex-gpt-6-luna-low-7",
@@ -60490,15 +60418,6 @@
   "score_before": 5077,
   "score_after": 5077,
   "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f0f109114dc6b96cd69565532056d40d8e1d13e154d1f42343a6e20d59f18f82"
- },
- {
-  "function": "func_802D2C6C",
-  "text": "Releasing with one compile of a worse candidate (1933 vs saved 690). The prototype change moved the sign-extension to a0 and the frame to 0x40. Saved best 690 (rev e3ccead6a8e56774342a) is still the best. Next step: restore saved_best; keep arg1 as a 32-bit-passed s16 param and test a local `s32 n = arg1;` before the loop to keep the sign-extension on a1.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795824384.842926,
-  "score_before": 1023,
-  "score_after": 1023,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
  },
  {
   "function": "func_802A1A98",
@@ -68495,15 +68414,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:66cfc90123a67dd80f46e19e4f6ad28560000b3a52757676edfe550eee85c830"
  },
  {
-  "function": "func_802D2C6C",
-  "text": "Best 690 (93.9%), rev e3ccead6a8e56774342a. Tried: (a) signature (void *arg0, s16 arg1) with func_80104C50(arg0, arg1): 1045, worse, sign-extend moves to the wrong reg. (b) keep short arg0 and add `s32 n = arg1;` before loop: 690, no change (sign-extend still on $a0). Still differs: target sign-extends $a1 (arg1) and the loop bottom is `slt $v0,$s6,$s5; beqz` with `move $s1,$v0`. Next step: find a source shape that leaves arg1 live in $a1 through the first call (e.g. use arg1 directly as the second callee argument), not via a local copy.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795903804.2381082,
-  "score_before": 1023,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
- },
- {
   "function": "func_802C54E4",
   "text": "Session haiku-low-11: not a real attempt. The inherited draft fails to build (D_80061A10 undeclared, exit 33). I compiled a stub (score 7865) only to satisfy the release rule. Saved best 3433 (57.6%) is still the starting point: restore it with get_candidate(base=\"saved_best\"). Next step: declare D_80061A10 with the type its use as a base pointer implies, then check the target's 0x10 frame and the func_802C5604 call against the saved best before editing.",
   "by": "claude-haiku-low-9",
@@ -76008,15 +75918,6 @@
   "score_before": 265,
   "score_after": 265,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec1c107a19d6dd7b9401a534bfa2e98cdc704cff99fd7542c338a9a1125237b0"
- },
- {
-  "function": "func_802D2C6C",
-  "text": "Re-verified saved best 690 (rev e3ccead6a8e56774342a); no change from saved source. Same source judged 10 times by 7 agents. Moving on because the residual is the loop-bottom compare: target uses slt $v0,$s6,$s5 + beqz, and the counter/sign-extension regs do not line up.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795954680.9901593,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
  },
  {
   "function": "func_8028E114",
@@ -85750,15 +85651,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:43a077bb888097cfb686c65349a450b9e9b0a0172a8ed7bae87040950cf6e809"
  },
  {
-  "function": "func_802D2C6C",
-  "text": "Matched callee func_80104C50 takes (s32 *, s32); correcting call and signature scores 1045 due to register allocation, despite fixing the argument source. Loop comparison reversal unchanged; s32 count worsened to 1135. Explicit goto 1190; record layout unchanged 690.",
-  "by": "codex-gpt-6.1-terra-4",
-  "created_at": 1796083019.1951697,
-  "score_before": 1190,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
- },
- {
   "function": "func_802C5B44",
   "text": "Best 4180. Direct D_8007559C plus volatile local and explicit pointer reads recovered stack-base loads; integer copies recovered lw/sw. Adding sp28 and 0x40A00000 to func_802BAAF8 changed 4181 to 4180, though matched callee takes no args. Next: restructure shared final func_8023DF7C call around target branches and verify three zero stores.",
   "by": "codex-gpt-6.1-terra-2",
@@ -90882,5 +90774,113 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Stalled after one compile. Current candidate scores 3076; saved best 1130 is from an earlier source and is the better starting point. Current diff: the loop setup uses a 'dst' pointer and count compare where the target has move $s6,$zero / slt, and the arg0 register (a0 vs a1) differs at the first sll. Next step: restore saved_best and try the original shape of the loop (index counter in $s6, base in $s3 via lui/addiu of D_8007C448 before the loop).",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795496854.6670306,
+  "score_before": 1130,
+  "score_after": 1130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Saved best is historical 690 and remains unverified; current experiments from the saved C score 1563, so restore saved_best for next work. Six bounded changes failed to improve. Target prologue has frame -0x38, sign-extends arg1 from $a1, saves $ra at 0x34, and establishes loop counter $s6=0 in delay slot after beqz $s1. Candidate's first source build scored 1563/118 insns; equivalent type/format edits did not move score. One attempted s32* to char* write caused byte stores (1953), so keep word stores. Target row setup uses D_8007C448 base in $s2, +8 in $s3, counter $s6, signed count $s5; loop compares slt $v0,$s6,$s5 and branches. Candidate common remaining discrepancy: frame 0x40, extra saves, loop count/data pointer allocation differs. Suggest inspect called API declarations/callers plus target sequence after offset 80. No exact match.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795587369.978142,
+  "score_before": 1563,
+  "score_after": 1563,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Restored saved_best and compiled: score 690 (93.9%), same as historical best; the held candidate's C failed to compile (D_2D2A50 undeclared). Remaining diff: target sign-extends $a1 (arg1) before the loop and tests loop with slt $v0,$s6,$s5 + beqz, candidate sign-extends arg0 and uses blez. Next step: make arg1 the sign-extended loop source and retest the loop-bound compare in slt form.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795690344.6294556,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Held candidate e3ccead6a8e56774342a compiles once D_2D2A50 is declared extern; score 690 (93.9%), same as saved best. One compile, no C change. Remaining diff: target sign-extends arg1 ($a1) before the loop and tests the loop with slt $v0,$s6,$s5 + beqz; candidate sign-extends arg0 and uses blez on the func_8023648C result.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795705046.9353998,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Not matched; best score 690 (93.9%), revision e3ccead6a8e56774342a (recovered as saved_best). The candidate needs `extern char D_2D2A50[];`; with it the score is 690, and `0 < temp_v0_2` had no effect. Replacing the loop count with `arg1` gave 1360 and was discarded. Remaining diff: target sign-extends $a1 (arg1) at function start and tests the loop with `slt $v0,$s6,$s5` + `beqz`; candidate sign-extends arg0 and tests with `blez` on the func_8023648C result. Next step: check whether the loop bound should come from arg1 via a different expression, or whether func_80104C50 should take arg1 instead of arg0.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795707343.4862268,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Not matched; best 690 (93.9%), revision e3ccead6a8e56774342a. Needs extern char D_2D2A50[]. Tried: arg0/arg1 swap for func_80104C50 (690), arg1 as loop count (1360, discarded), temp_v0_2 > 0 reversal (690). Remaining diff: target uses beqz on $s1 and slt $v0,$s6,$s5 for the loop test; candidate uses move $s2,$v0 and blez $v1. Next step: restructure the outer temp_v0_2 > 0 guard so the loop compare comes out as slt.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795713257.1010177,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Not matched; best 690 (93.9%), revision e3ccead6a8e56774342a. Recompiled this session with extern D_2D2A50 declared: score 690, no change. Remaining diff: target sign-extends arg1 at entry (sll/sra $a1) and uses it as the loop bound via slt $v0,$s6,$s5 with beqz $s1; candidate keeps temp_v0_2 and uses blez $v1 with move $s2,$v0. Tried previously: arg swap, arg1 as loop count (1360), temp_v0_2 > 0 reversal. Next step: make arg1 the s16 loop count directly (`s32 n = arg1;` used in the do/while bound) while keeping temp_v0_2 for the 'if (> 0)' guard, and check whether the 0x800 call argument stays in $a3.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795738766.463338,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Best 690 (rev e3ccead6a8e56774342a). Target loop: `slt $v0,$s6,$s5; beqz` top check, `slt $v0,$s4,$s5; bnez` bottom, end `move $v0,$s6` ($s6=var_s4=0 set early); baseline folds to `blez $v1` + `move $v0,$zero`. Callee prototypes verified: func_80104C50(void*,s32) takes 2 args (call with arg0,arg1; signature `func_802D2C6C(void*, s16 arg1)`) \u2014 fixes `$a1` sign-extend prologue and gives exact 114 insns (score 1045 with baseline loop). Others: func_80104DE0(void*), func_802322A4(f32*), func_8023648C(s32)->s16, func_802364D0(s32)->s32, func_80236544(s32)->f32, func_80239398(s32*,s32,s32,s32,s32), func_80261408(void)->s32. Adding `ret` var used in top check + return gave 1023 with correct slt structure but frame -0x40 (target uses only $s0-$s6). Removing temp_a1 or adding separate `i` loop var made it much worse.",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795817434.1154568,
+  "score_before": 1663,
+  "score_after": 1023,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Releasing with one compile of a worse candidate (1933 vs saved 690). The prototype change moved the sign-extension to a0 and the frame to 0x40. Saved best 690 (rev e3ccead6a8e56774342a) is still the best. Next step: restore saved_best; keep arg1 as a 32-bit-passed s16 param and test a local `s32 n = arg1;` before the loop to keep the sign-extension on a1.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795824384.842926,
+  "score_before": 1023,
+  "score_after": 1023,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Best 690 (93.9%), rev e3ccead6a8e56774342a. Tried: (a) signature (void *arg0, s16 arg1) with func_80104C50(arg0, arg1): 1045, worse, sign-extend moves to the wrong reg. (b) keep short arg0 and add `s32 n = arg1;` before loop: 690, no change (sign-extend still on $a0). Still differs: target sign-extends $a1 (arg1) and the loop bottom is `slt $v0,$s6,$s5; beqz` with `move $s1,$v0`. Next step: find a source shape that leaves arg1 live in $a1 through the first call (e.g. use arg1 directly as the second callee argument), not via a local copy.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795903804.2381082,
+  "score_before": 1023,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Re-verified saved best 690 (rev e3ccead6a8e56774342a); no change from saved source. Same source judged 10 times by 7 agents. Moving on because the residual is the loop-bottom compare: target uses slt $v0,$s6,$s5 + beqz, and the counter/sign-extension regs do not line up.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795954680.9901593,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
+ },
+ {
+  "function": "func_802D2C6C",
+  "text": "Matched callee func_80104C50 takes (s32 *, s32); correcting call and signature scores 1045 due to register allocation, despite fixing the argument source. Loop comparison reversal unchanged; s32 count worsened to 1135. Explicit goto 1190; record layout unchanged 690.",
+  "by": "codex-gpt-6.1-terra-4",
+  "created_at": 1796083019.1951697,
+  "score_before": 1190,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
  }
 ]
