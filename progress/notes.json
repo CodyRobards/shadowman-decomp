@@ -7658,15 +7658,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:342fb46dda036984bfdec99c58d7d4e3fd0b8065c4b6ab0fda809061811e9fe7"
  },
  {
-  "function": "func_8010B354",
-  "text": "Best score 110 (98.3%) at revision e3d14ca1e3776aa9d1b3. Remaining diff: target does `move $s2,$v0` after the first list load (base pointer kept in $s2 from the initial `addiu $v0,%lo(D_8004E120)`); mine does not. Tried: head-first load via ((void**)D_8004E120)[1] (700, worse); extra `head = base` copy (compile error, undeclared, not retried).\nNext step: declare a second `void **head;` and assign it from base right after `var_s0_2 = base[1];`, then compile.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795504130.832471,
-  "score_before": 1356,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
- },
- {
   "function": "func_801159C8",
   "text": "Best 500 (92%): clean rewrite of the m2c draft with 4 polling do-whiles. Remaining diffs: (1) the 0xA0000000 load. Target is `lw s1,0x38(arg0); addiu v0,0xBFC; lui v1,%hi(D_A0000000); or v0,v1; lw v0,%lo(D_A0000000)(v0)`. Using extern s32 D_A0000000 with (s32)&D_A0000000 in the OR gives a worse 600, and folding the symbol into the offset gives 855. (2) An extra `addiu a0,zero,1` before the last poll loop in the target. Next step: keep the 500 source (saved_best) and make the 1st poll loop pass `1` through a0 explicitly, e.g. store the value in a local before the loop, then test that alone.\nextern s32 D_A0000000 with OR of (s32)&D_A0000000; and folding into the lw offset\n600 and 855, both worse than 500",
   "by": "claude-haiku-low-4",
@@ -41730,15 +41721,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7503b32cea1c8a807b7cc60c89eb3530b0df586456dc6ecc72a8067835aacb98"
  },
  {
-  "function": "func_8010B354",
-  "text": "Best score 110/65 instructions. Historical saved candidate rechecked at 110. Initial candidate and explicit byte-offset head-load candidate produced identical diff. Target requires base address in $v0 for lw head and then move it to $s2 before traversal. Two local repair batches (explicit loop/inferred record/signedness; then address and pointer lifetime families) found no improvement. Compile count reached move-on threshold after 6/6 including prior session; release unchanged.\nLoaded the head field through an explicit byte-offset dereference; compile score remained 110 with exactly the same instruction diff. Local proposal families for pointer/address lifetimes had no untried applicable repairs.\nNo machine-code change. Target has addiu $v0,$v0,%lo(D_8004E120); lw $s0,4($v0), candidate instead assigns the base to $s2 and omits target's move $s2,$v0.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795685940.9318047,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
- },
- {
   "function": "func_802AC970",
   "text": "Rechecked saved best 3288. Replacing one duplicate func_802ACA18 branch with a func_8021E990 call worsened score to 4633; restoring saved best and adding unused local was neutral. A declaration inserted after statements caused C89 compile errors and was abandoned. Target branches on D_8002C1B0 result, and machine draft has single func_8021E990 path. Need inspect exact callee signature and map target's two index paths before editing; saved best still calls func_802ACA18 twice and has 0x30 frame vs target 0x38.",
   "by": "codex-gpt-6-luna-low-7",
@@ -50883,15 +50865,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:098683e0c7aadb11184480fc84b25519d0d39e97e8fedaadcc379226899af751"
  },
  {
-  "function": "func_8010B354",
-  "text": "Best remains 110/65 instructions; after multiple candidates and targeted edits, mismatch stays at initialization: target forms base in $v0, loads head from 4($v0), then copies $v0 to $s2 after null check. Candidate allocates base directly to $s2 and omits move. Volatile aliasing, counted-for loop, and stack argument record variants did not change assembly. Next: attempt integer-address staging as described.\nRecompiled the best 110 candidate, changed aliasing through a volatile list-head pointer; assembly was unchanged. Counted-for loop and stack-record variations also failed to change score.\nTarget retains D_8004E120 base in $v0 for the initial head load, then copies it to $s2 only after the null check. Candidate coalesces base directly into $s2; exact diff remains 3 rows.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795724989.4240415,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
- },
- {
   "function": "func_80253DE4",
   "text": "Best 70 (99.0%): C uses local k = *(f32*)0x2033D4 loaded before t2 = *(s0+0x28); then s1+8 = t2 - k. Remaining diff is only the sub.s register pair (target sub.s $f1,$f1,$f0; ours $f0,$f1,$f0). Tried: earlier version scored 80. Next step: try loading t2 into a fresh local after k, or swap which float local is declared first, to move the sub result into $f1.",
   "by": "claude-haiku-low-4",
@@ -51157,15 +51130,6 @@
   "score_before": 4167,
   "score_after": 2777,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:703b8696e9c12d602f07c55cbc7884448004ad1c3e4e16c3425f7965d907729d"
- },
- {
-  "function": "func_8010B354",
-  "text": "Stalled at score 110 (64 vs 65 insns). The single real difference is the missing `move $s2, $v0` after the head load: the target keeps the base in $v0 for `lw $s0, 4($v0)` and copies it to $s2 later. Source-level attempts failed: the saved candidate (rev e3d14ca1e3776aa9d1b3) was already judged 27 times; integer-address staging (`u32 addr = (u32)D_8004E120; base = (void **)addr;`, rev 723c52ef1b00d3526902) gave the same 110 with the same diff. Earlier rejected: explicit byte-offset head load, volatile aliasing, counted-for loop, stack argument record. Next step: try forcing a separate pointer local for the head, e.g. `void **head = base; var_s0_2 = head[1];` after a `base` copy, or split `base[2]` into its own local, to see if the target's $v0-then-$s2 copy appears. Low-effort session; not tried further.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795726393.8904476,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
  },
  {
   "function": "func_801132A0",
@@ -59243,15 +59207,6 @@
   "score_before": 586,
   "score_after": 586,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7899ff75565337a3042286155c083201c135cbeb289f5ec7fbbb9eee8b56965c"
- },
- {
-  "function": "func_8010B354",
-  "text": "Current candidate 3f652e1c69089e6a60f6 scores 60 (99%, 65 vs 65 insns). Only difference: the target puts `move $s2,$v0` after the `lw $s0,4($v0)`/`beqz` pair, ours puts it earlier. try_local_repairs (6 families) found nothing better: loop-form variants stay at 60, the others are worse. Not yet tried: moving the `base` assignment (base = base0) to after the head load, or assigning base0 through a separate void ** local.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795826009.9868338,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
  },
  {
   "function": "func_8011C4D0",
@@ -68817,15 +68772,6 @@
   "score_before": 410,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
- },
- {
-  "function": "func_8010B354",
-  "text": "Stalled at 60 (99%, 65 vs 65 insns). Only diff: `move $s2,$v0` (base copy) sits in the beqz delay slot in ours; target puts `lui $s3,%hi(D_8001FE00)` in the delay slot and the move right after. jump/dbr RTL shows the base copy (insn 75) precedes the loop-hoisted high(D_8001FE00), so reorg.c fills the slot with the copy. Tried: base=base0 into if body (60, no effect); explicit u32 *limitp=&D_8001FE00 (450, lui+addiu full address); base assigned directly from global (110, move coalesced away); declaration swap (60, same diff); base copy inside loop body (110, coalesced); try_local_repairs (70 or worse). Saved_best restored.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795932284.1042073,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
  },
  {
   "function": "func_802668BC",
@@ -90891,5 +90837,59 @@
   "score_before": 3190,
   "score_after": 1050,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:352541ea41c85a705bb6cf7995d0323a7a95f3b7f0293d09874572ee63263a8a"
+ },
+ {
+  "function": "func_8010B354",
+  "text": "Best score 110 (98.3%) at revision e3d14ca1e3776aa9d1b3. Remaining diff: target does `move $s2,$v0` after the first list load (base pointer kept in $s2 from the initial `addiu $v0,%lo(D_8004E120)`); mine does not. Tried: head-first load via ((void**)D_8004E120)[1] (700, worse); extra `head = base` copy (compile error, undeclared, not retried).\nNext step: declare a second `void **head;` and assign it from base right after `var_s0_2 = base[1];`, then compile.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795504130.832471,
+  "score_before": 1356,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
+ },
+ {
+  "function": "func_8010B354",
+  "text": "Best score 110/65 instructions. Historical saved candidate rechecked at 110. Initial candidate and explicit byte-offset head-load candidate produced identical diff. Target requires base address in $v0 for lw head and then move it to $s2 before traversal. Two local repair batches (explicit loop/inferred record/signedness; then address and pointer lifetime families) found no improvement. Compile count reached move-on threshold after 6/6 including prior session; release unchanged.\nLoaded the head field through an explicit byte-offset dereference; compile score remained 110 with exactly the same instruction diff. Local proposal families for pointer/address lifetimes had no untried applicable repairs.\nNo machine-code change. Target has addiu $v0,$v0,%lo(D_8004E120); lw $s0,4($v0), candidate instead assigns the base to $s2 and omits target's move $s2,$v0.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795685940.9318047,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
+ },
+ {
+  "function": "func_8010B354",
+  "text": "Best remains 110/65 instructions; after multiple candidates and targeted edits, mismatch stays at initialization: target forms base in $v0, loads head from 4($v0), then copies $v0 to $s2 after null check. Candidate allocates base directly to $s2 and omits move. Volatile aliasing, counted-for loop, and stack argument record variants did not change assembly. Next: attempt integer-address staging as described.\nRecompiled the best 110 candidate, changed aliasing through a volatile list-head pointer; assembly was unchanged. Counted-for loop and stack-record variations also failed to change score.\nTarget retains D_8004E120 base in $v0 for the initial head load, then copies it to $s2 only after the null check. Candidate coalesces base directly into $s2; exact diff remains 3 rows.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795724989.4240415,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
+ },
+ {
+  "function": "func_8010B354",
+  "text": "Stalled at score 110 (64 vs 65 insns). The single real difference is the missing `move $s2, $v0` after the head load: the target keeps the base in $v0 for `lw $s0, 4($v0)` and copies it to $s2 later. Source-level attempts failed: the saved candidate (rev e3d14ca1e3776aa9d1b3) was already judged 27 times; integer-address staging (`u32 addr = (u32)D_8004E120; base = (void **)addr;`, rev 723c52ef1b00d3526902) gave the same 110 with the same diff. Earlier rejected: explicit byte-offset head load, volatile aliasing, counted-for loop, stack argument record. Next step: try forcing a separate pointer local for the head, e.g. `void **head = base; var_s0_2 = head[1];` after a `base` copy, or split `base[2]` into its own local, to see if the target's $v0-then-$s2 copy appears. Low-effort session; not tried further.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795726393.8904476,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
+ },
+ {
+  "function": "func_8010B354",
+  "text": "Current candidate 3f652e1c69089e6a60f6 scores 60 (99%, 65 vs 65 insns). Only difference: the target puts `move $s2,$v0` after the `lw $s0,4($v0)`/`beqz` pair, ours puts it earlier. try_local_repairs (6 families) found nothing better: loop-form variants stay at 60, the others are worse. Not yet tried: moving the `base` assignment (base = base0) to after the head load, or assigning base0 through a separate void ** local.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795826009.9868338,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
+ },
+ {
+  "function": "func_8010B354",
+  "text": "Stalled at 60 (99%, 65 vs 65 insns). Only diff: `move $s2,$v0` (base copy) sits in the beqz delay slot in ours; target puts `lui $s3,%hi(D_8001FE00)` in the delay slot and the move right after. jump/dbr RTL shows the base copy (insn 75) precedes the loop-hoisted high(D_8001FE00), so reorg.c fills the slot with the copy. Tried: base=base0 into if body (60, no effect); explicit u32 *limitp=&D_8001FE00 (450, lui+addiu full address); base assigned directly from global (110, move coalesced away); declaration swap (60, same diff); base copy inside loop body (110, coalesced); try_local_repairs (70 or worse). Saved_best restored.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795932284.1042073,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
  }
 ]
