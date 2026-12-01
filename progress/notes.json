@@ -7863,15 +7863,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:269c6522c25fd16b5b62b89a4e77d25654000461dd9f32c04519a47511b4377b"
  },
  {
-  "function": "func_8010836C",
-  "text": "No match. Rewrite at 26ceacfe4e59d6690198 scored 2363 (73.4%); saved best 1345 is from another source. Control flow is right: early return -1 on arg2 == -1 after zeroing arg1+4; p = D_8004DB48 + idx*12; r = func_8010F020(arg0, ((s32*)*(s32*)(D_8004DB48-4))[lh arg1+0xC]); store r at p+4; if r >= 0, fill the entry and make 6 calls; then scan idx+1..15 for a zero word at D_8004DB48 + idx*12. Frame is 0x28 and saves s0-s4 plus ra; my version used 0x30 and saved s5, so the local set is too big. Next step: keep only arg0, arg1, arg2 (as s1), arg3 (as s4) and p (as s0) live; drop the separate r and idx locals.\nClean rewrite with a for-loop scan and a local r for the func_8010F020 result.\n2363 (73.4%) vs saved best 1345; frame -0x30 and an extra saved register (s5).",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795504445.448436,
-  "score_before": 1345,
-  "score_after": 1345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
- },
- {
   "function": "func_80115EA4",
   "text": "Best 2277 (74.9%) from my clean rewrite of the m2c draft. The draft had undeclared arg4/arg5, which I dropped. Target frame is smaller and it keeps only $s2 for the D_80027790 pointer. Mine saves s3/s4/s5 and uses $s4 for the lui, so the frame/saved-register choice is wrong. Next step: rewrite with one local pointer `u8 *st = D_80027790;` and fewer live temps, so the frame shrinks to what the target saves.",
   "by": "claude-haiku-low-1",
@@ -42904,15 +42895,6 @@
   "score_after": 75
  },
  {
-  "function": "func_8010836C",
-  "text": "Best remains 1055. Six bounded local repairs (loop backedge, branch orientation, signedness, declaration order, address temporary, constant local) all left assembly unchanged or worsened it; final no-op patch also unchanged. Main remaining block compares signed return from func_8010F020: target stores then shifts result left 16 and branches bltz, while C masks 0x8000 and uses bnez. The retained loop then has register/scheduling differences.\nSix independent local repair variants; all non-worse candidates reproduced the exact 1055 diff, while explicit loop-backedge label worsened to 1145.\nNo target instruction changes. Exact remaining mismatch: move $a0,$s3 after jal; sll $v0,$v0,16; bltz, versus candidate nop; andi $v0,$v0,0x8000; bnez. Candidate's loop starts addiu $a2,$s1,1 where target delays increment after signed-return branch.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795690426.8772218,
-  "score_before": 1055,
-  "score_after": 1055,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
- },
- {
   "function": "func_802DAA8C",
   "text": "Compiled saved C: 300 (95.0%). Only residual is the float constant: target lui $at,0x2d / lwc1 $f1,0x70dc($at); candidate's *(f32*)0x2D70D8 links to .rdata+0 (linker diagnostic). Needs the constant at 0x2D70DC mapped in the unit data map; C-side spellings tried by earlier agents don't fix it. Not a C issue.",
   "by": "claude-haiku-low-11",
@@ -56841,15 +56823,6 @@
   "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
  },
  {
-  "function": "func_8010836C",
-  "text": "Current candidate verified 1070; local repair batch (inferred layout, branch orientation, address temp) no better. Shared handoff prior historical 1055/1345, key mismatch signed helper return and array loading. Current draft's args allocated s2/s1/s3 rather than target s3/s2/s1. Test declaration of func_8010F020, target includes lw $a1,($v0) after index calc.\nRecompiled saved source; local repair families inferred_record_layout, branch_orientation, address_temporary.\nNo score improvement; 1070 retained.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795813050.4016774,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
- },
- {
   "function": "func_80242BDC",
   "text": "Saved best 4015; local loop_address_hoist variant improved to 3145. Hoist M2C_UNK *hoist_D_80075568 = &D_80075568 once before loop; this removed repeated global setup and moved score. Recovered function itself after accidental stub; stub was worse and discarded.",
   "by": "codex-gpt-6-luna-low-1",
@@ -60556,15 +60529,6 @@
   "score_before": 2475,
   "score_after": 2130,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:989fc6d4e9665ccc045f7187613d2ea7408055847c4c692492fc14ed418df17f"
- },
- {
-  "function": "func_8010836C",
-  "text": "Recompiled the saved candidate (revision e20a867214d8dcd3ce9e): score 1070, unchanged from the best. Still differs in the prologue: target saves $s3 first and does `move $s3,$a0`, `move $s2,$a1`, `move $s1,$a2`; the candidate assigns s2/s1/s3 in the opposite order. Target also has `lw $a1,($v0)` after the index calc, and a `slti $v0,$s1,0x10` that the candidate lacks. Not tried this session: reordering the three arg copies or moving the `lw` into the index expression. Next step: try the arg-copy order with a local for arg2 declared first.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795837928.0530884,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
  },
  {
   "function": "func_8011A8C4",
@@ -69860,14 +69824,6 @@
   "score_before": 2008,
   "score_after": 2008,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6c88ce7d6128b9d132ff4659b661d246c967f03cd3001e211847ee8fded25bd4"
- },
- {
-  "function": "func_8010836C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-low): claimed and released without compiling. The work-packet draft (rev a5a7922f72233e27658f) has a stray do/while(0) and an undeclared-name compile failure; the saved best is 720 (permuter-30064771197, symbol_address_local). Unverified here. Residual per prior notes: target prologue saves $s3 first with move $s3,$a0 / $s2,$a1 / $s1,$a2, and has slti $v0,$s1,0x10 that the draft lacks. Next step: restore saved_best, compile once to confirm 720, then try reordering the arg copies so s3 holds arg0.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795940119.8829803,
-  "score_before": 720,
-  "score_after": 720
  },
  {
   "function": "func_8010635C",
@@ -90891,5 +90847,49 @@
   "score_before": 720,
   "score_after": 720,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
+ },
+ {
+  "function": "func_8010836C",
+  "text": "No match. Rewrite at 26ceacfe4e59d6690198 scored 2363 (73.4%); saved best 1345 is from another source. Control flow is right: early return -1 on arg2 == -1 after zeroing arg1+4; p = D_8004DB48 + idx*12; r = func_8010F020(arg0, ((s32*)*(s32*)(D_8004DB48-4))[lh arg1+0xC]); store r at p+4; if r >= 0, fill the entry and make 6 calls; then scan idx+1..15 for a zero word at D_8004DB48 + idx*12. Frame is 0x28 and saves s0-s4 plus ra; my version used 0x30 and saved s5, so the local set is too big. Next step: keep only arg0, arg1, arg2 (as s1), arg3 (as s4) and p (as s0) live; drop the separate r and idx locals.\nClean rewrite with a for-loop scan and a local r for the func_8010F020 result.\n2363 (73.4%) vs saved best 1345; frame -0x30 and an extra saved register (s5).",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795504445.448436,
+  "score_before": 1345,
+  "score_after": 1345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
+ },
+ {
+  "function": "func_8010836C",
+  "text": "Best remains 1055. Six bounded local repairs (loop backedge, branch orientation, signedness, declaration order, address temporary, constant local) all left assembly unchanged or worsened it; final no-op patch also unchanged. Main remaining block compares signed return from func_8010F020: target stores then shifts result left 16 and branches bltz, while C masks 0x8000 and uses bnez. The retained loop then has register/scheduling differences.\nSix independent local repair variants; all non-worse candidates reproduced the exact 1055 diff, while explicit loop-backedge label worsened to 1145.\nNo target instruction changes. Exact remaining mismatch: move $a0,$s3 after jal; sll $v0,$v0,16; bltz, versus candidate nop; andi $v0,$v0,0x8000; bnez. Candidate's loop starts addiu $a2,$s1,1 where target delays increment after signed-return branch.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795690426.8772218,
+  "score_before": 1055,
+  "score_after": 1055,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
+ },
+ {
+  "function": "func_8010836C",
+  "text": "Current candidate verified 1070; local repair batch (inferred layout, branch orientation, address temp) no better. Shared handoff prior historical 1055/1345, key mismatch signed helper return and array loading. Current draft's args allocated s2/s1/s3 rather than target s3/s2/s1. Test declaration of func_8010F020, target includes lw $a1,($v0) after index calc.\nRecompiled saved source; local repair families inferred_record_layout, branch_orientation, address_temporary.\nNo score improvement; 1070 retained.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795813050.4016774,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
+ },
+ {
+  "function": "func_8010836C",
+  "text": "Recompiled the saved candidate (revision e20a867214d8dcd3ce9e): score 1070, unchanged from the best. Still differs in the prologue: target saves $s3 first and does `move $s3,$a0`, `move $s2,$a1`, `move $s1,$a2`; the candidate assigns s2/s1/s3 in the opposite order. Target also has `lw $a1,($v0)` after the index calc, and a `slti $v0,$s1,0x10` that the candidate lacks. Not tried this session: reordering the three arg copies or moving the `lw` into the index expression. Next step: try the arg-copy order with a local for arg2 declared first.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795837928.0530884,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
+ },
+ {
+  "function": "func_8010836C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-low): claimed and released without compiling. The work-packet draft (rev a5a7922f72233e27658f) has a stray do/while(0) and an undeclared-name compile failure; the saved best is 720 (permuter-30064771197, symbol_address_local). Unverified here. Residual per prior notes: target prologue saves $s3 first with move $s3,$a0 / $s2,$a1 / $s1,$a2, and has slti $v0,$s1,0x10 that the draft lacks. Next step: restore saved_best, compile once to confirm 720, then try reordering the arg copies so s3 holds arg0.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795940119.8829803,
+  "score_before": 720,
+  "score_after": 720
  }
 ]
