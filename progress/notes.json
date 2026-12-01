@@ -5622,15 +5622,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
-  "function": "func_8029FD28",
-  "text": "Best 550, candidate current 53 vs target 54 instructions. Changed global declaration, cast, and pointer arithmetic variants; none affected diff. Remaining address mismatch: target forms `addiu $s0,$s0,%lo(D_8002C2A0)` then uses literal 0x1A2($s0); candidate instead uses `%lo(D_8002C442)($s0)` and lacks addiu. This likely relates assembler relocation expression/array address base, not field offset arithmetic; prior declaration/address expression edits are exhausted. Next step: inspect get_candidate C + project header declarations for D_8002C2A0 aliasing, then express as volatile/local base pointer initialized to D_8002C2A0 before offset accesses to force explicit base addiu.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795495726.820153,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
- },
- {
   "function": "func_802A486C",
   "text": "First working C compile gave score 1905; changing function argument from s8 to s32 improved to 1245 by eliminating sign-extension sequence and matching target's direct comparisons. Return in case 1 instead of break had no impact. Target's switch dispatch is a hand-shaped if/equality pattern (first compares arg0==1, then arg0==0, then arg0==2), whereas generated switch candidate gets `slti/beql` and branches to common exit. An attempted replacement patch broke syntax; recovered saved_best. Next step: replace switch with sequential if/else branches (ensure C syntax removes original switch entirely); use target ordering: if(arg0==1), then if(arg0==0), then if(arg0==2), and preserve early returns.",
   "by": "codex-gpt-6-luna-low-1",
@@ -21886,15 +21877,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:6197ee833f9a6d0f28559b5f530a0aab3b609b2b505e2f29bec08ad3c9f3fb5f"
  },
  {
-  "function": "func_8029FD28",
-  "text": "Score 60 from historical 550. Volatile u16 base access via index 0xD1 reached 54 instructions; removing duplicate store did not change output. Remaining mismatch is scheduling the 0x3f store in the branch delay slot and branch displacement. Temporary hoists and explicit load did not improve. Best source is saved. Next experiment: model the global as a struct/array and test delay-slot scheduling.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795576656.5993118,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
- },
- {
   "function": "func_8023CA0C",
   "text": "Not matched; best 410 (recompiled this session, unchanged). The target's first word at 0x8023CA0C is a stray lwc2 $4,-0x3C7D($s7) (shown as bbit0 $s7,4,-0xf1f0 by the disassembler), not expressible in C. The real body (addiu sp, beq $a1,-1, jal-like call, join at .L8023CA3C) starts at 0x8023CA10. Remaining diff is the leading word plus the beq offset (0x2c vs 0x20, i.e. the extra word) and the explicit `j .L8023CA3C; nop; move $v0,$zero` join. Judged: this is a boundary question, not a C-body question. Next step: have boundary review confirm whether 0x8023CA0C belongs to this function or to the preceding one (report_boundary), then re-claim with start 0x8023CA10 and compile the same C body.",
   "by": "claude-haiku-low-2",
@@ -23511,14 +23493,6 @@
   "score_before": 699,
   "score_after": 699,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:eb57a1c61a24f3a150c7e68f77d804d518dda8d7f939d64da15cc6f0f1b563bc"
- },
- {
-  "function": "func_8029FD28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling this session; no new trials. Inherited best 60 (historical 550). Remaining diff per prior handoff: branch delay-slot scheduling of the 0x3f store and the addiu $s0,%lo(D_8002C2A0) form. Next step: model D_8002C2A0 as a struct/array base and test delay-slot placement.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795579728.4313772,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_80287608",
@@ -28017,15 +27991,6 @@
   "score_before": 1970,
   "score_after": 1970,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:bc3c1168b6b9c38cd96124f10fb98a6a8e0237db51ad2b342e8f151eb1014b8e"
- },
- {
-  "function": "func_8029FD28",
-  "text": "Session attempt (haiku-low): baseline recompiled at 60 (rev f2803c949c50a9b27dd8). Tried moving the `*(u16*)(&D_8002C2A0+0x1A2)=0x3F` store to the end of the if-block: worse (405, reg allocation shifts, store moved before beqz). Residual unchanged: target puts sh in beqz delay slot after the branch. Next step: try keeping the 0x1A2 store before the call but with a separate temp for the 0x3F constant so it is materialized before the lui of the table base.\nmoving the 0x1A2 u16 store to the end of the if-block\nscore 60 -> 405, register allocation and branch position changed",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795587719.539325,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
  },
  {
   "function": "func_80292CDC",
@@ -37855,15 +37820,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:e89164cbde8a8eac669b91193c8fff0d75abb6094e3bdbc8caa5ef1fa1a3a0d7"
  },
  {
-  "function": "func_8029FD28",
-  "text": "Saved best 60 (rev c2851e1c6e2a1f0ff9d9, the m2c draft). This session: a rewrite with integer/float element access scored 2725 (worse). try_local_repairs (6 families) all stayed at 60 with no improvement. Remaining diff: target has `sh $v0,0x1a2($s0)` in the beqz delay slot after `addiu $v0,$zero,0x3f`; candidate has the sh before the branch. The 0x1A2 store is the same address as base[0xD1] (0xD1*2), so the two stores may be one. Next step: keep only the volatile base[0xD1] store and test whether the compiler then fills the delay slot with it.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795666469.6044054,
-  "score_before": 2725,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
- },
- {
   "function": "func_8029834C",
   "text": "Best 180 (96.7%, revision 34392d57df696713417f). Remaining diff is only the tail order: target does the second func_8022EC3C call (0x2159A0 arg) before the `field_72 = 1` byte store and the field_50/field_54 stores. Tried moving field_72 after the second float call: 450 (worse). Magic-divide-by-360 sequence already matches. Next step: from 180, leave the field_4C store before the second call and try putting field_72 = 1 after field_50 (at the return), not between the calls.",
   "by": "claude-haiku-low-30",
@@ -42359,14 +42315,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:ac2e8aa7ade652e567c41935424f8ceac6303de72de7d99fb05c070bb7bd1620"
  },
  {
-  "function": "func_8029FD28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Candidate c2851e1 is the m2c draft and does not compile as written (undeclared D_8002C112 in the draft's scope; the draft also uses repair helper structs). Previous saved best 60 is the reference. Next step: rebuild from the 60 candidate with a clean C declaration of D_8002C112 and D_8002C110 as u16, then test the delay-slot placement of `sh` after `addiu $v0,$zero,0x3f`.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795682509.008579,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_8029B4A0",
   "text": "Not matched. Saved best 220 stays (rev d0cd14370993e5bef7cd). Tried a clean 2-arg rewrite (func(s32 arg2, s8 arg3), struct fields, no float-bit punning): score 2509, far worse. The target has a 0x30 frame, mtc1 $a2,$f21 with sdc1/ldc1 of $f21, and arg3 arrives in $a3 (move $s1,$a3). So the real prototype has more args, probably (s32, s32, f32-bits in $a2, s8 in $a3), and the arg2 float bits need a union or a float param. Next step: fix the prototype first (4 args, arg2 passed as f32 bits) then re-diff the frame before touching the record stores.",
   "by": "claude-haiku-low-3",
@@ -45719,15 +45667,6 @@
   "score_after": 615
  },
  {
-  "function": "func_8029FD28",
-  "text": "Not matched. This session's clean rewrite (volatile u16 base, base[0xD1] accesses, Rec struct for float fields) scored 1520 and is worse than saved best 60. Target does `lui $s0,%hi(D_8002C2A0)` and keeps $s0 live for the lhu/sh; candidate uses $v1/$s1 and places beqz on $s0. Key difference: the target's `beqz $s1` at 0xc0 comes before the `sh` in the delay slot, while the candidate branches on $s0 at 0xc4. Earlier history: m2c draft fails to compile (undeclared D_8002C112 in scope); 985 variant with volatile base was best non-60 result.\nClean C: volatile u16 *base = &D_8002C2A0, base[0xD1] for lhu/sh, Rec struct for float stores, s1 pointer result\nscore 1520 (worse than saved best 60); branch is on the wrong register and the lui uses $v1",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795693715.8419957,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
- },
- {
   "function": "func_8027F9B0",
   "text": "Best remains saved revision 5bd4595f6c4f78983581, score 2915. SN profile was not exact (2321); positive-magic rewrite 3275. Local repair variants did not improve. Later target calls A0DC with zero f0/f1, remainder in a2, destination sp+0x48 and matrix sp+0x18.",
   "by": "codex-gpt-6-luna-low-7",
@@ -46141,15 +46080,6 @@
   "score_before": 825,
   "score_after": 175,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:9b050cd702fce02cee6253874fb29235b0c06cbb84106ad9e9a46c80e7f3a783"
- },
- {
-  "function": "func_8029FD28",
-  "text": "Session compile timed out on a clean rewrite (base[0xD1] volatile u16 stores + three f32 stores through s1 + D_8002C110/112 >>1 converts). Not measured. The m2c draft still has undeclared D_8002C112 and repair-helper structs. Next step: retry compile of a clean version with the 60-score candidate as the base, once the compile service responds.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795695644.482181,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
  },
  {
   "function": "func_8029706C",
@@ -49245,15 +49175,6 @@
   "score_before": 1585,
   "score_after": 1585,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:01d3c4743866ad091232eb5776fd064776ffb449558e5b62aa20d0d4f8c94908"
- },
- {
-  "function": "func_8029FD28",
-  "text": "Not matched. Saved best 60 is still the best. This session: (1) clean rewrite scored 1200 (no word copy). (2) Adding `*(Words3 *)((s8 *)r + 0xC) = *(Words3 *)r;` before the field stores scored 960: the copy now sits too early (target copies after the lhu/D_8002C110 setup and the 0x6c store), and the float address is off (target loads 0x215E34 for the z field, ours 0x215E38 for the first float). Next step: restore the 60 candidate (get_candidate base=saved_best) and move only the struct-copy block to after the `f6C` store, then fix the 0x215E34/0x215E38 literal.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795708437.94397,
-  "score_before": 1200,
-  "score_after": 960,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
  },
  {
   "function": "func_80228CE0",
@@ -54879,15 +54800,6 @@
   "score_before": 2385,
   "score_after": 2385,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
- },
- {
-  "function": "func_8029FD28",
-  "text": "Not matched; saved best 60 remains the reference (restore it with get_candidate(base=\"saved_best\")). The raw m2c draft does not compile (D_8002C112 undeclared, repair helper structs). My clean rewrite scored 2660: it uses D_8002C2A0 as a byte array, so the 0x1a2 store is emitted through %lo(D_8002C442) instead of an addiu base plus 0x1a2 offset, and the float loads are in the wrong order. Next step: start from the 60 candidate, keep D_8002C2A0 as a struct/array base (addiu $s0, %lo(D_8002C2A0) before the lhu/sh pair at 0x1a2), and test the delay-slot placement of the 0x3f store.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795731784.033267,
-  "score_before": 2660,
-  "score_after": 2660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
  },
  {
   "function": "func_8024E094",
@@ -60589,15 +60501,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
  },
  {
-  "function": "func_8029FD28",
-  "text": "Score 60 (98.8%): only one scheduling diff remains. Target rows 16-18: addiu $v0,$zero,0x3f; beqz $s1,.L; sh $v0,0x1a2($s0) (store in beqz delay slot, branch bytes 1220001f). Best source: addiu; sh; beqz (branch bytes 1220001e). All 19 register allocations otherwise match: s0=&D_8002C2A0, s1=result of func_80296BC0. Tried: moving the 0x3F store after the if (score 365/405 \u2014 flips regalloc to s0=temp_s1/s1=pointer); removing M2C_FIELD store (365); removing volatile store (1035); early-return guard (570); member store reorder (510); M2C_FIELD struct-view macro (60, no change); store-order reversal (1217); volatile M2C_FIELD after call (60, no change); search_flags (project flags best at 60); compilers sn-n64-272-0004 (430), sn-n64-272-970404 (1770), others don't compile. The pre-if volatile u16 store is essential for correct s0/s1 register allocation; removing it always flips regalloc.",
-  "by": "opencode-hy4-flash-free-14",
-  "created_at": 1795816542.9839535,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
- },
- {
   "function": "func_802C2B4C",
   "text": "Matched at revision 7e534bb45eb7bd1de677 (91 insns, score 0). The winning change replaced the `do { func_802244AC(temp_s1,1); D_8002C1B0 = ...->field_80; } while(0);` block with `s32 v80 = ...->field_80; D_8002C1B0 = v80; func_802244AC(temp_s1,1);`. The explicit temporary plus early global store makes GCC emit `lw $v1,0x80($a0); lui $v0,%hi(D_8002C1B0); jal; sw $v1,...` exactly. Reordering the two statements without the temporary scored 405; removing the do-while alone scored 540; reading into a local and storing after the call scored 485.",
   "by": "opencode-hy4-flash-free-17",
@@ -62048,15 +61951,6 @@
   "score_before": 3330,
   "score_after": 3100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af5303fa50988228716c2f6c00bcd33e216eb01ebd80a6e9f816aaa25fabb5c6"
- },
- {
-  "function": "func_8029FD28",
-  "text": "Two clean rewrites of the m2c draft did not beat saved best 60. (a) Float copies via swc1: score 2520. (b) Integer word copies for +0xC/+0x10/+0x14 and the volatile 0x1A2 store moved inside the if: score 1950. The target keeps the 0x1A2 halfword store before the beqz, in the delay-slot pattern of the saved best, and the s0/s1 register roles are swapped in both. Saved best 60 is still the reference. Next step: from saved_best (60), change only the integer-copy block (keep it as the saved best has it) and leave the store order unchanged.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795824066.540747,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
  },
  {
   "function": "func_80292CDC",
@@ -70053,14 +69947,6 @@
   "created_at": 1795903612.8394332,
   "score_before": 2185,
   "score_after": 2185
- },
- {
-  "function": "func_8029FD28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and not compiled this session; released unchanged. Saved best 60 (98.8%) with one scheduling diff, per earlier handoff. Next step: the target needs `addiu $v0,$zero,0x3f; beqz $s1,.L; sh $v0,0x1a2($s0)` with the sh in the beqz delay slot. Try a single statement ordering that places the 0x1A2 store after the null check in the else path, without moving the 0x3F store out of the if.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795903612.8693733,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_802C296C",
@@ -86494,15 +86380,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e2b0d9ba49775a9761cde2dcea1945adcd14729e8a03fcd6cb42245a14336f89"
  },
  {
-  "function": "func_8029FD28",
-  "text": "Saved best score 60/54 instructions retained. Eight compiles exhausted; target `sh $v0,0x1a2($s0)` sits in beqz $s1 delay slot, candidate emits before branch (branch displacement -1). Experiment alternate conditional/source sequencing to schedule the store in delay slot; avoid repeating local repair/volatile changes.\nlocal repair batch, reordered field assignments, volatile variation, temporary hoists\nNo improvement; best retained",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796078039.1602468,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
- },
- {
   "function": "func_80296F90",
   "text": "Saved best remains 225. Tested rewrites scored 2819, 2089, then 640; explicit sequential global assignments left score unchanged at 640. At 640, the target materializes the D_80036B1C base in $t0 then loads a1/a2/a3 by offsets. Candidate folds the first load into lw a1,%lo(D_80036B1C)($v0).\nRewrote the saved source using explicit locals and one global base pointer; scores 2819, 2089, 640. Sequential assignment patch was unchanged at 640.\nSaved historical best 225 remains better. Latest source scores 640; main remaining region is the global load addressing and temp register sequence.",
   "by": "codex-gpt-6-luna-low-16",
@@ -90841,5 +90718,128 @@
   "score_before": 1113,
   "score_after": 1113,
   "handoff_inputs": "9136edb3f23200ff63870134a34044469bdcdb45e2ef37dc55359de78f693835:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Best 550, candidate current 53 vs target 54 instructions. Changed global declaration, cast, and pointer arithmetic variants; none affected diff. Remaining address mismatch: target forms `addiu $s0,$s0,%lo(D_8002C2A0)` then uses literal 0x1A2($s0); candidate instead uses `%lo(D_8002C442)($s0)` and lacks addiu. This likely relates assembler relocation expression/array address base, not field offset arithmetic; prior declaration/address expression edits are exhausted. Next step: inspect get_candidate C + project header declarations for D_8002C2A0 aliasing, then express as volatile/local base pointer initialized to D_8002C2A0 before offset accesses to force explicit base addiu.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795495726.820153,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Score 60 from historical 550. Volatile u16 base access via index 0xD1 reached 54 instructions; removing duplicate store did not change output. Remaining mismatch is scheduling the 0x3f store in the branch delay slot and branch displacement. Temporary hoists and explicit load did not improve. Best source is saved. Next experiment: model the global as a struct/array and test delay-slot scheduling.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795576656.5993118,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling this session; no new trials. Inherited best 60 (historical 550). Remaining diff per prior handoff: branch delay-slot scheduling of the 0x3f store and the addiu $s0,%lo(D_8002C2A0) form. Next step: model D_8002C2A0 as a struct/array base and test delay-slot placement.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795579728.4313772,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Session attempt (haiku-low): baseline recompiled at 60 (rev f2803c949c50a9b27dd8). Tried moving the `*(u16*)(&D_8002C2A0+0x1A2)=0x3F` store to the end of the if-block: worse (405, reg allocation shifts, store moved before beqz). Residual unchanged: target puts sh in beqz delay slot after the branch. Next step: try keeping the 0x1A2 store before the call but with a separate temp for the 0x3F constant so it is materialized before the lui of the table base.\nmoving the 0x1A2 u16 store to the end of the if-block\nscore 60 -> 405, register allocation and branch position changed",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795587719.539325,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Saved best 60 (rev c2851e1c6e2a1f0ff9d9, the m2c draft). This session: a rewrite with integer/float element access scored 2725 (worse). try_local_repairs (6 families) all stayed at 60 with no improvement. Remaining diff: target has `sh $v0,0x1a2($s0)` in the beqz delay slot after `addiu $v0,$zero,0x3f`; candidate has the sh before the branch. The 0x1A2 store is the same address as base[0xD1] (0xD1*2), so the two stores may be one. Next step: keep only the volatile base[0xD1] store and test whether the compiler then fills the delay slot with it.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795666469.6044054,
+  "score_before": 2725,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Candidate c2851e1 is the m2c draft and does not compile as written (undeclared D_8002C112 in the draft's scope; the draft also uses repair helper structs). Previous saved best 60 is the reference. Next step: rebuild from the 60 candidate with a clean C declaration of D_8002C112 and D_8002C110 as u16, then test the delay-slot placement of `sh` after `addiu $v0,$zero,0x3f`.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795682509.008579,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Not matched. This session's clean rewrite (volatile u16 base, base[0xD1] accesses, Rec struct for float fields) scored 1520 and is worse than saved best 60. Target does `lui $s0,%hi(D_8002C2A0)` and keeps $s0 live for the lhu/sh; candidate uses $v1/$s1 and places beqz on $s0. Key difference: the target's `beqz $s1` at 0xc0 comes before the `sh` in the delay slot, while the candidate branches on $s0 at 0xc4. Earlier history: m2c draft fails to compile (undeclared D_8002C112 in scope); 985 variant with volatile base was best non-60 result.\nClean C: volatile u16 *base = &D_8002C2A0, base[0xD1] for lhu/sh, Rec struct for float stores, s1 pointer result\nscore 1520 (worse than saved best 60); branch is on the wrong register and the lui uses $v1",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795693715.8419957,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Session compile timed out on a clean rewrite (base[0xD1] volatile u16 stores + three f32 stores through s1 + D_8002C110/112 >>1 converts). Not measured. The m2c draft still has undeclared D_8002C112 and repair-helper structs. Next step: retry compile of a clean version with the 60-score candidate as the base, once the compile service responds.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795695644.482181,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Not matched. Saved best 60 is still the best. This session: (1) clean rewrite scored 1200 (no word copy). (2) Adding `*(Words3 *)((s8 *)r + 0xC) = *(Words3 *)r;` before the field stores scored 960: the copy now sits too early (target copies after the lhu/D_8002C110 setup and the 0x6c store), and the float address is off (target loads 0x215E34 for the z field, ours 0x215E38 for the first float). Next step: restore the 60 candidate (get_candidate base=saved_best) and move only the struct-copy block to after the `f6C` store, then fix the 0x215E34/0x215E38 literal.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795708437.94397,
+  "score_before": 1200,
+  "score_after": 960,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Not matched; saved best 60 remains the reference (restore it with get_candidate(base=\"saved_best\")). The raw m2c draft does not compile (D_8002C112 undeclared, repair helper structs). My clean rewrite scored 2660: it uses D_8002C2A0 as a byte array, so the 0x1a2 store is emitted through %lo(D_8002C442) instead of an addiu base plus 0x1a2 offset, and the float loads are in the wrong order. Next step: start from the 60 candidate, keep D_8002C2A0 as a struct/array base (addiu $s0, %lo(D_8002C2A0) before the lhu/sh pair at 0x1a2), and test the delay-slot placement of the 0x3f store.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795731784.033267,
+  "score_before": 2660,
+  "score_after": 2660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Score 60 (98.8%): only one scheduling diff remains. Target rows 16-18: addiu $v0,$zero,0x3f; beqz $s1,.L; sh $v0,0x1a2($s0) (store in beqz delay slot, branch bytes 1220001f). Best source: addiu; sh; beqz (branch bytes 1220001e). All 19 register allocations otherwise match: s0=&D_8002C2A0, s1=result of func_80296BC0. Tried: moving the 0x3F store after the if (score 365/405 \u2014 flips regalloc to s0=temp_s1/s1=pointer); removing M2C_FIELD store (365); removing volatile store (1035); early-return guard (570); member store reorder (510); M2C_FIELD struct-view macro (60, no change); store-order reversal (1217); volatile M2C_FIELD after call (60, no change); search_flags (project flags best at 60); compilers sn-n64-272-0004 (430), sn-n64-272-970404 (1770), others don't compile. The pre-if volatile u16 store is essential for correct s0/s1 register allocation; removing it always flips regalloc.",
+  "by": "opencode-hy4-flash-free-14",
+  "created_at": 1795816542.9839535,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Two clean rewrites of the m2c draft did not beat saved best 60. (a) Float copies via swc1: score 2520. (b) Integer word copies for +0xC/+0x10/+0x14 and the volatile 0x1A2 store moved inside the if: score 1950. The target keeps the 0x1A2 halfword store before the beqz, in the delay-slot pattern of the saved best, and the s0/s1 register roles are swapped in both. Saved best 60 is still the reference. Next step: from saved_best (60), change only the integer-copy block (keep it as the saved best has it) and leave the store order unchanged.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795824066.540747,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and not compiled this session; released unchanged. Saved best 60 (98.8%) with one scheduling diff, per earlier handoff. Next step: the target needs `addiu $v0,$zero,0x3f; beqz $s1,.L; sh $v0,0x1a2($s0)` with the sh in the beqz delay slot. Try a single statement ordering that places the 0x1A2 store after the null check in the else path, without moving the 0x3F store out of the if.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795903612.8693733,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_8029FD28",
+  "text": "Saved best score 60/54 instructions retained. Eight compiles exhausted; target `sh $v0,0x1a2($s0)` sits in beqz $s1 delay slot, candidate emits before branch (branch displacement -1). Experiment alternate conditional/source sequencing to schedule the store in delay slot; avoid repeating local repair/volatile changes.\nlocal repair batch, reordered field assignments, volatile variation, temporary hoists\nNo improvement; best retained",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796078039.1602468,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
  }
 ]
