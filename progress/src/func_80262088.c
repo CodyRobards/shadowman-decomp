@@ -34,8 +34,7 @@ s32 func_80262088(void *arg0, s32 arg1)
   if (func_802D0B28(D_8005EA14, *((s16 *) (((char *) arg0) + 0x24)), 1) != 0)
   {
     func_8025BA08(sp18, sp28, arg1 + 0x225, *((s32 *) (((char *) arg0) + 0x18)), *((s32 *) (((char *) arg0) + 0x1C)), D_80075F10 + (arg1 * 0x2C));
-    var_v0 = 1;
+    return 1;
   }
-  return var_v0;
 }
 

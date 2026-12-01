@@ -6612,15 +6612,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2458ad88cd5bbe36cadecf0755e3759b7adb05a3f8a573b66484b57f402f77a3"
  },
  {
-  "function": "func_80262088",
-  "text": "Rechecked baseline score 1421/82.6%, candidate 72 instructions vs target 82; target frame is 0x48 with saved s0/s1/ra and stack float spills at 0x18,0x1c,0x20,0x28,0x2c, plus integer zero at 0x30. Existing draft frame 0x30. Added unused sp24 local, no score effect. Core source draft likely lacks address-taken local copies: target loads 3 floats from arg0 offsets 4,8,C and spills them at sp+18/1c/20, then integer fields 10/14 converted to float at +28/+2c. Need force actual locals/spills and match branch layout. Best restored/kept; no improvements.\nRecompiled baseline-equivalent C at 1421; adding unused f32 sp24 had no effect.\nTarget prologue allocates 0x48 while C allocates 0x30. Stack spills at 0x18/1c/20 and integer zero at 0x30 are important; candidate is missing three target instructions and has branch shape differences.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795498134.951491,
-  "score_before": 1421,
-  "score_after": 1421,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
- },
- {
   "function": "func_80269374",
   "text": "Cleaned rewrite scored 4853 (40.8%); saved best 4557 remains. Target globals: `D_80075AA8` is loaded as a base (lui/addiu into $s0) and the call's 0x8002D204 is an offset from D_8002D200 (+4), not D_8002D200 itself. My version used D_8002D200 directly for the first float args. Also the frame is 0x70 (ra at 0x64, s0 at 0x60, sdc1 f20 at 0x68), and the 0x8080 constant is built in $a1 before the call setup. Next step: declare the three globals as one struct base (D_80075AA8 with the +0x6B/+0x8C/+0xC fields) and pass &D_8002D204 as the 3rd arg so the lui/addiu for 0x8002D204 appears before the second call.",
   "by": "claude-haiku-low-4",
@@ -45047,15 +45038,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:0f645d49aef15912f039807a51d1ffd870dd5c3076a232eb058011738991ad91"
  },
  {
-  "function": "func_80262088",
-  "text": "Best score 410/95%. Tested natural nested if/return, explicit do_action goto structure, and an explicit shared done return; all produced the same final differing assembly. Two failed patch attempts referenced undefined labels and did not compile. Remaining target block branches on first identity match to shared success epilogue at .L80262158, and branches on second mismatch to action path at .L80262164, with delay-slot lui D_8005EA14. Candidate emits two direct beq-to-final-return branches and omits that lui/jump layout. Next agent should start by coding two identity checks into a success flag/result variable, then perform a single success test to force shared return structure and retain the D_8005EA14 preload.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795697829.6727347,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
- },
- {
   "function": "func_802B33D8",
   "text": "Compiled the saved best once this session: 465 (92.3%), unchanged. Diff: target has an extra `mov.s $f12,$f20` before the lui and a `j func_802B33D8+0xbc` into a shared tail after the func_80109918 call; the candidate has neither. Register and order rows follow from those. Next step: restructure the tail so the shared-exit branch appears, then retry the `mov.s $f12,$f20` float copy. The exact source was already reached 5 times, so change a different row.",
   "by": "claude-haiku-low-2",
@@ -51286,15 +51268,6 @@
   "score_after": 1090
  },
  {
-  "function": "func_80262088",
-  "text": "Handoff draft scored 205 (97.5%); extra 'andi $v0,$v1,0xffff' x2 from unsigned short var_v0. Variants tried: var_v0 as s32 (510, branch targets shifted, 'move $v0,$v1' added); 'return 1' in place of goto block_8 and no-goto version (1315, branch structure broken).\nNo improvement over 205. Saved best is 78d232fbfdfca6ff86e7. Revisions 0b0d76a77caca0326e60 and 99dc3ec9a46ab6df8a8e are worse and should be discarded.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795725672.8691204,
-  "score_before": 305,
-  "score_after": 205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
- },
- {
   "function": "func_80271C9C",
   "text": "Rewrote field access as explicit (char *) offsets from the m2c draft (typedef s32 M2C_UNK restored). Compiles; score 4196, unchanged from saved best.\nNo improvement. Diff: target begins with addiu $sp,-0x40 and sw $s4 at 0x30, and loads D_8007AFF8 via $s4; candidate uses $v0 for the hi half and places the lui $s3 (D_8007AFC0) earlier. Target has mtc1 $a2,$f1 and sw $s4 x4; candidate has mfc1 $a2,$f0 x2 and swc1 to 0x18($sp).",
   "by": "claude-haiku-low-1",
@@ -53995,15 +53968,6 @@
   "score_before": 560,
   "score_after": 560,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:885b7c1e5db0393dbcd3734fb4389916127ecbfbb737878267f88c82dd773bf1"
- },
- {
-  "function": "func_80262088",
-  "text": "Compiled inherited candidate: 205 (97.5%); the only remaining rows are two extra `andi $v0,$v1,0xffff` from the unsigned short var_v0 that receives func_802D0B28. Tried a s32 var_v0 with (s16) cast on the call result: 610, worse (branch targets and an sll/sra pair appear). Earlier notes also record s32 var_v0 at 510 and a 'return 1' form at 1315. Saved best 205 remains.\nCompiled the 205 candidate; tried s32 var_v0 with (s16) cast: 610.\nWorse; the cast adds an sll/sra pair and shifts branch targets.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795738492.8532858,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
  },
  {
   "function": "func_80262B54",
@@ -59497,15 +59461,6 @@
   "created_at": 1795824821.487893,
   "score_before": 55,
   "score_after": 55
- },
- {
-  "function": "func_80262088",
-  "text": "Best remains saved_best at score 205 (revision cb609f6dbb2e5346f491). Remaining diff: two extra `andi $v0,$v1,0xffff` rows from the u16 var_v0 narrowing. Tried an if/return rewrite without the goto/block_8 label: score 1315 (worse, branch order and lui placement changed). Untested next step: keep the goto/block_8 structure and use an s32 temp for the call result, then compare rows with last_diff.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795824928.5546503,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
  },
  {
   "function": "func_8025929C",
@@ -66969,15 +66924,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:51f2fb2e62c917d506ae1b0f4afa7697c8c69a9b7e0f775c665bb5f4e43bda30"
  },
  {
-  "function": "func_80262088",
-  "text": "Saved best 205 (97.5%) is still the best. Two extra `andi $v0,$v1,0xffff` remain from the u16 narrowing of func_802D0B28's result. Tried this session: s32 temp_v0 with (u16) cast on the call result, plus `temp_v0 = 1` at the end: 510, worse (target branch layout `beq $v0,$v1` then `lui D_8005EA14` tail lost). Do not repeat. Next step: keep the saved 205 candidate and change only the return-type of func_802D0B28 (try `s32` or `u16` return prototype) to see whether the andi disappears; the callee's real return type is the lever, not the local.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795903331.7866464,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
- },
- {
   "function": "func_802A7B60",
   "text": "Best saved 615 (other source, from prior agents). My rewrite reached 905 (83.5%) using: p=D_8007BD6C; dx/dy/dz/r computed from arg1 fields +0x24/+0x28/+0x2C minus p+0x54/+0x58/+0x5C and p+0x24; condition (sum < r*r) && D_80036E08<10; element stores written with the global index re-read each time: D_8007BBD0[D_80036E08*0x24]=1; *(Words3*)(D_8007BBD0+D_80036E08*0x24+0xC)=*(Words3*)(p+0x54); *(s32*)(...+0x18)=arg0; D_80036E08++. Remaining diffs: the target copies p+0x54..0x5C into $t0..$t2 with the arg0 move ($a3=$a0) before the flag store, and the element address is recomputed by the compiler per access. Next step: start from the 615 source and reapply the index-per-access store form only on the Words3 copy, not the flag store.",
   "by": "claude-haiku-low-1",
@@ -67565,15 +67511,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
-  "function": "func_80262088",
-  "text": "Low progress after 30 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 15; 11 differing rows (3 opcode, 1 register, 1 branch target, 2 inserted, 4 deleted; advisory).\nTarget: bne $v1, $v0, 0x4c\nCandidate: beq $v1, $v0, 0xe4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v1, 4($v0)\n  = addiu $v0, $zero, -1\n| T: bne $v1, $v0, 0x4c | C: beq $v1, $v0, 0xe4\n< T: move $s0, $a0 | C: \n< T: j func_80262088+0x134 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nfunc_80262088 best = score 10, revision 13d716bbf27d85287b7f. Winning shape: prototype `s32 func_802D0B28(s32, s16, s32);` (NOT u64/u8), local `unsigned short var_v0;` left unassigned, and the call used directly in `if (func_802D0B28(...) != 0) { func_8025BA08(...); var_v0 = 1; } return var_v0;`. Only remaining diff: target `beqz $v0, 0x134` [bytes 10400011] vs ours `beqz $v0, 0x130` [10400010] \u2014 the zero path jumps one instruction early to the `addiu $v0,$zero,1` stub because GCC exploits the uninitialized var_v0 (UB). Tried and worse: `var_v0 = func_802D0B28(...)` with s32 callee (305), `var_v0 = 0` init (941), `else var_v0 = 0` (210), replacing var_v0 with `return 1; return 0;` (1215 \u2014 also collapses early-return branches), assigning call to u16 var with u64 callee (205, two andi 0xffff), u8 callee (100, one andi 0xff), s32 callee + assigned u32 var (510, extra move v0,v1 + wrong branch targets). Two separate if-return statements instead of || compile identically (510). Next step: find a defined-source way to make the zero path return the call's v0 without extra instructions \u2014 try a conditional expression `return func_802D0B28(...) ? (func_8025BA08(...), 1) : 0;` or assigning var_v0 = 0 in the zero branch via a comma expression, keeping the s32 prototype and u16 local.",
-  "by": "opencode-hy4-flash-free-22",
-  "created_at": 1795909355.1422052,
-  "score_before": 205,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
- },
- {
   "function": "func_8026FCC4",
   "text": "Score 450 is the floor: only `lui $at,0x21; lwc1 $f0,0x3f2c($at)` (2^31 float constant at 0x213F2C) vs anonymous `.rdata` load differs, plus one relocation rendering (`lui $v0,0x8008` vs %hi(D_8007AFF8)). Linker explicitly reports code referring to .rdata+0x0 where ROM has no address. Explicit clamp forms using `*(f32*)0x213F2C` scored 1315-3010 this session (t moves to $a0, b.z store shifts, extra branches); six compilers (kmc, gcc-2.8.1-pm, sn-n64-272-0004/0006, ido, egcs) all worse than 450. Do not retry clamps; needs data-placement support.\n\nBlocked by data placement, not C: saved best 450 has only 2 operand rows (2^31 constant loaded from anonymous .rdata instead of 0x213F2C) and one relocation rendering. Explicit clamp C with `*(f32*)0x213F2C` regresses to 1315-3010 because t moves to $a0 and the b.z store/branch order changes; all alternative compilers worse. Need linker/data placement support for the anonymous constant, not another C spelling.\nSaved best `(u32)a6` (450) and six explicit clamp spellings using `*(f32*)0x213F2C` (1315-3010); six compilers; search_flags done by prior agents\nNo improvement; data-placement/relocation rows remain",
   "by": "opencode-hy4-flash-free-18",
@@ -67772,15 +67709,6 @@
   "score_before": 3095,
   "score_after": 415,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ce7634f7f40e5ef9fefc0f97e7dadb65722f3e4d603782ba4f7aa6e1b295448"
- },
- {
-  "function": "func_80262088",
-  "text": "func_80262088 best 10 (rev 13d716bbf27d85287b7f): only diff is beqz target 0x134 (epilogue) vs ours 0x130 (the `addiu v0,zero,1` that sets var_v0=1), i.e. our false path falls through the var_v0=1 assignment. Trials this session: `unsigned short var_v0 = 0;` 941; `s32 var_v0 = 0;` 1041; `s32 var_v0;` 420; `return (s32)var_v0;` 10 unchanged; explicit returns (return 1 / return 0) 1215 (also breaks early bne/j layout); `else { var_v0=0; }` 210; assign call result into var_v0 in the condition (`if ((var_v0 = func_802D0B28(...)) != 0)`) with u16: 305, remaining diffs only the two `andi $v0,$v1,0xffff` narrowings; changing that u16 to s32/u32 gives 410 because the D_20DCA8 `||` branch flips from bne to beq. Promising next step: keep the u16-in-condition form and remove the narrowing by returning a separate s32 initialized from the u16 only on the false path, or find a declaration that keeps the 305 branch polarity without andi.\n\nNear-match 10; single branch-target diff (false path enters var_v0=1 instead of jumping to epilogue). Restored saved_best 13d716bbf27d85287b7f. Detailed trial list in add_note; u16-in-condition reached 305 with only two narrowing andi's left.",
-  "by": "opencode-hy4-flash-free-21",
-  "created_at": 1795916929.217054,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
  },
  {
   "function": "func_80249744",
@@ -73886,15 +73814,6 @@
   "score_before": 2615,
   "score_after": 1317,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e832c528d090aa61c9717ed686d04bb7c31622f670d359411fb1963d511d2c8f"
- },
- {
-  "function": "func_80262088",
-  "text": "Best is score 10 (rev 13d716bbf27d85287b7f, the inherited C with `unsigned short var_v0`). The only remaining row is `beqz $v0, 0x134` in the target vs `beqz $v0, 0x130` ours, so the false path has to jump to the epilogue. Tried this session: `if (ret == 0) return 0;` before the call (1025, worse). Next step: keep the saved best and test a structure where the false branch of `func_802D0B28` returns var_v0 directly without the `var_v0 = 1` assignment in between, e.g. a sibling `else` that only holds the call.\nearly `if (ret == 0) return 0;` before the call\nscore 1025, worse; branches reordered",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795951297.9986205,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
  },
  {
   "function": "func_8024BC48",
@@ -90891,5 +90810,86 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
+ },
+ {
+  "function": "func_80262088",
+  "text": "Rechecked baseline score 1421/82.6%, candidate 72 instructions vs target 82; target frame is 0x48 with saved s0/s1/ra and stack float spills at 0x18,0x1c,0x20,0x28,0x2c, plus integer zero at 0x30. Existing draft frame 0x30. Added unused sp24 local, no score effect. Core source draft likely lacks address-taken local copies: target loads 3 floats from arg0 offsets 4,8,C and spills them at sp+18/1c/20, then integer fields 10/14 converted to float at +28/+2c. Need force actual locals/spills and match branch layout. Best restored/kept; no improvements.\nRecompiled baseline-equivalent C at 1421; adding unused f32 sp24 had no effect.\nTarget prologue allocates 0x48 while C allocates 0x30. Stack spills at 0x18/1c/20 and integer zero at 0x30 are important; candidate is missing three target instructions and has branch shape differences.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795498134.951491,
+  "score_before": 1421,
+  "score_after": 1421,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
+ },
+ {
+  "function": "func_80262088",
+  "text": "Best score 410/95%. Tested natural nested if/return, explicit do_action goto structure, and an explicit shared done return; all produced the same final differing assembly. Two failed patch attempts referenced undefined labels and did not compile. Remaining target block branches on first identity match to shared success epilogue at .L80262158, and branches on second mismatch to action path at .L80262164, with delay-slot lui D_8005EA14. Candidate emits two direct beq-to-final-return branches and omits that lui/jump layout. Next agent should start by coding two identity checks into a success flag/result variable, then perform a single success test to force shared return structure and retain the D_8005EA14 preload.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795697829.6727347,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
+ },
+ {
+  "function": "func_80262088",
+  "text": "Handoff draft scored 205 (97.5%); extra 'andi $v0,$v1,0xffff' x2 from unsigned short var_v0. Variants tried: var_v0 as s32 (510, branch targets shifted, 'move $v0,$v1' added); 'return 1' in place of goto block_8 and no-goto version (1315, branch structure broken).\nNo improvement over 205. Saved best is 78d232fbfdfca6ff86e7. Revisions 0b0d76a77caca0326e60 and 99dc3ec9a46ab6df8a8e are worse and should be discarded.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795725672.8691204,
+  "score_before": 305,
+  "score_after": 205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
+ },
+ {
+  "function": "func_80262088",
+  "text": "Compiled inherited candidate: 205 (97.5%); the only remaining rows are two extra `andi $v0,$v1,0xffff` from the unsigned short var_v0 that receives func_802D0B28. Tried a s32 var_v0 with (s16) cast on the call result: 610, worse (branch targets and an sll/sra pair appear). Earlier notes also record s32 var_v0 at 510 and a 'return 1' form at 1315. Saved best 205 remains.\nCompiled the 205 candidate; tried s32 var_v0 with (s16) cast: 610.\nWorse; the cast adds an sll/sra pair and shifts branch targets.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795738492.8532858,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
+ },
+ {
+  "function": "func_80262088",
+  "text": "Best remains saved_best at score 205 (revision cb609f6dbb2e5346f491). Remaining diff: two extra `andi $v0,$v1,0xffff` rows from the u16 var_v0 narrowing. Tried an if/return rewrite without the goto/block_8 label: score 1315 (worse, branch order and lui placement changed). Untested next step: keep the goto/block_8 structure and use an s32 temp for the call result, then compare rows with last_diff.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795824928.5546503,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
+ },
+ {
+  "function": "func_80262088",
+  "text": "Saved best 205 (97.5%) is still the best. Two extra `andi $v0,$v1,0xffff` remain from the u16 narrowing of func_802D0B28's result. Tried this session: s32 temp_v0 with (u16) cast on the call result, plus `temp_v0 = 1` at the end: 510, worse (target branch layout `beq $v0,$v1` then `lui D_8005EA14` tail lost). Do not repeat. Next step: keep the saved 205 candidate and change only the return-type of func_802D0B28 (try `s32` or `u16` return prototype) to see whether the andi disappears; the callee's real return type is the lever, not the local.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795903331.7866464,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
+ },
+ {
+  "function": "func_80262088",
+  "text": "Low progress after 30 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 15; 11 differing rows (3 opcode, 1 register, 1 branch target, 2 inserted, 4 deleted; advisory).\nTarget: bne $v1, $v0, 0x4c\nCandidate: beq $v1, $v0, 0xe4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v1, 4($v0)\n  = addiu $v0, $zero, -1\n| T: bne $v1, $v0, 0x4c | C: beq $v1, $v0, 0xe4\n< T: move $s0, $a0 | C: \n< T: j func_80262088+0x134 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nfunc_80262088 best = score 10, revision 13d716bbf27d85287b7f. Winning shape: prototype `s32 func_802D0B28(s32, s16, s32);` (NOT u64/u8), local `unsigned short var_v0;` left unassigned, and the call used directly in `if (func_802D0B28(...) != 0) { func_8025BA08(...); var_v0 = 1; } return var_v0;`. Only remaining diff: target `beqz $v0, 0x134` [bytes 10400011] vs ours `beqz $v0, 0x130` [10400010] \u2014 the zero path jumps one instruction early to the `addiu $v0,$zero,1` stub because GCC exploits the uninitialized var_v0 (UB). Tried and worse: `var_v0 = func_802D0B28(...)` with s32 callee (305), `var_v0 = 0` init (941), `else var_v0 = 0` (210), replacing var_v0 with `return 1; return 0;` (1215 \u2014 also collapses early-return branches), assigning call to u16 var with u64 callee (205, two andi 0xffff), u8 callee (100, one andi 0xff), s32 callee + assigned u32 var (510, extra move v0,v1 + wrong branch targets). Two separate if-return statements instead of || compile identically (510). Next step: find a defined-source way to make the zero path return the call's v0 without extra instructions \u2014 try a conditional expression `return func_802D0B28(...) ? (func_8025BA08(...), 1) : 0;` or assigning var_v0 = 0 in the zero branch via a comma expression, keeping the s32 prototype and u16 local.",
+  "by": "opencode-hy4-flash-free-22",
+  "created_at": 1795909355.1422052,
+  "score_before": 205,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
+ },
+ {
+  "function": "func_80262088",
+  "text": "func_80262088 best 10 (rev 13d716bbf27d85287b7f): only diff is beqz target 0x134 (epilogue) vs ours 0x130 (the `addiu v0,zero,1` that sets var_v0=1), i.e. our false path falls through the var_v0=1 assignment. Trials this session: `unsigned short var_v0 = 0;` 941; `s32 var_v0 = 0;` 1041; `s32 var_v0;` 420; `return (s32)var_v0;` 10 unchanged; explicit returns (return 1 / return 0) 1215 (also breaks early bne/j layout); `else { var_v0=0; }` 210; assign call result into var_v0 in the condition (`if ((var_v0 = func_802D0B28(...)) != 0)`) with u16: 305, remaining diffs only the two `andi $v0,$v1,0xffff` narrowings; changing that u16 to s32/u32 gives 410 because the D_20DCA8 `||` branch flips from bne to beq. Promising next step: keep the u16-in-condition form and remove the narrowing by returning a separate s32 initialized from the u16 only on the false path, or find a declaration that keeps the 305 branch polarity without andi.\n\nNear-match 10; single branch-target diff (false path enters var_v0=1 instead of jumping to epilogue). Restored saved_best 13d716bbf27d85287b7f. Detailed trial list in add_note; u16-in-condition reached 305 with only two narrowing andi's left.",
+  "by": "opencode-hy4-flash-free-21",
+  "created_at": 1795916929.217054,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
+ },
+ {
+  "function": "func_80262088",
+  "text": "Best is score 10 (rev 13d716bbf27d85287b7f, the inherited C with `unsigned short var_v0`). The only remaining row is `beqz $v0, 0x134` in the target vs `beqz $v0, 0x130` ours, so the false path has to jump to the epilogue. Tried this session: `if (ret == 0) return 0;` before the call (1025, worse). Next step: keep the saved best and test a structure where the false branch of `func_802D0B28` returns var_v0 directly without the `var_v0 = 1` assignment in between, e.g. a sibling `else` that only holds the call.\nearly `if (ret == 0) return 0;` before the call\nscore 1025, worse; branches reordered",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795951297.9986205,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
  }
 ]
