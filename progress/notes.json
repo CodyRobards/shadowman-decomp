@@ -5569,14 +5569,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7526a2d2f967aa9a4a5003f3c11c4b03d36c6b6fc32c665985176a3de2c1aaf4"
  },
  {
-  "function": "func_802B100C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the saved candidate is not compilable as written (undeclared sp locals, inline_fn on a literal address). Needs a fresh draft from m2c or redraft.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795495581.8136542,
-  "score_before": 1831,
-  "score_after": 1831
- },
- {
   "function": "func_802B0A54",
   "text": "Best score 2479 (51%). Target frame is 0xb0 bytes with a double local (sdc1 $f20 at 0xa8) and an f32 from data 0x2168B8; my draft frame is 0x48-0x58. Spilled s0/ra slots and the f20 double are the main gap. Tried: enlarging the frame with extra locals (f64/array), no score change. Next step: model the 0xa8 double local (f64) and the 0x2168B8 float load explicitly, then re-diff the frame size before touching registers.",
   "by": "claude-haiku-low-2",
@@ -21923,15 +21915,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:555cc0358a0cacdc5ce61c4743bc2705766ca978fc4e7329f9fff2c542b33958"
  },
  {
-  "function": "func_802B100C",
-  "text": "Best remains inherited revision 61ab231f7880c7a1f78f, historical/current recheck 1831. Four compile threshold reached. Best draft contains an impossible `if (sp10)` and calls func_80296738 twice across if/else; target calls once, stores v0 to 0x90(sp) in beqz delay slot, and skips on zero. Rewriting to one call improved my trial 3216\u21922569, but did not beat best. Later frame/local edits scored 2271. Target frame -0xB0, saves s0 at A0, ra A4, fs0 A8; words from arg0+54/+58/+5C are loaded/stored as integers to stack 34/38/3C, not float conversions. My float local rewrite introduced lwc1/cvt/swC1 errors and frame -0xD0. Next step: start from saved best, remove fake sp10 condition, use one s32 result call with long long sp90 slot and preserve integer stack words; address local frame lifetime/size without floating conversion.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795575610.1542742,
-  "score_before": 3216,
-  "score_after": 2271,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
- },
- {
   "function": "func_8011BCC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed and released without a compile. Assembly (target lines 12-52 of 66) reads float constants via lui/lwc1 at 0x102A44..0x102A54, plus c.le.s/bc1t loops. The saved candidate hits the known unresolved .rdata problem for float literals. Next step: first try expressing the constants as data symbols at those addresses (see proposal about resolvable data identity), then check the residual `mov.s $fv0,$fv0f` ordering in the do-while loop.",
   "by": "claude-haiku-low-10",
@@ -23756,15 +23739,6 @@
   "score_before": 3433,
   "score_after": 3433,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:402a7e194481f6d4ad78e485ae6840c7599d887c184a169211f7c28bf4012f90"
- },
- {
-  "function": "func_802B100C",
-  "text": "Best now revision 6508963875877d235665 (score 1282, down from saved 1831). Rewrote from the asm: one call to func_80296738 with early return on zero; the three ld-words from 0x54/0x58/0x5C are copied as s32 into sp34[3] (not floats); fz = 0.0f local. Remaining diffs: frame is 0xC0 but target is 0xB0 (target saves $f20 via sdc1 at 0xA8 and uses it as the zero for sp28[0]/[2] and the mfc1 $a1 arg). Trying `s32 sp90` vs the 0x90 slot next. Next step: shrink the frame to 0xB0 by dropping the sp44/sp10 padding and make the zero a float local kept in $f20 so the sdc1 at 0xA8 appears.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795579765.2975554,
-  "score_before": 2271,
-  "score_after": 1282,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
  },
  {
   "function": "func_802D1544",
@@ -25738,15 +25712,6 @@
   "score_before": 465,
   "score_after": 430,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:703162b8c09e0983a12077cf57c75135e5be958757015d45566a34f2a2eff2df"
- },
- {
-  "function": "func_802B100C",
-  "text": "Re-compiled the saved candidate unchanged: score 1282 (74.8%). Target frame is 0xB0, ours 0xC0. Target saves $s0 at 0xA0 and $f20 at 0xA8; ours at 0xB0/0xB8. Target also loads 0x54/0x58/0x5C into $v1/$t0/$t1 and uses mfc1 $a1,$f20 as a call argument, which the candidate lacks. Next step: shrink sp44 from 0x3C to 0x2C (or reorder locals) so the frame becomes 0xB0, then fix the load order and the mfc1 argument.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795583714.5565658,
-  "score_before": 1282,
-  "score_after": 1282,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
  },
  {
   "function": "func_802A7B60",
@@ -38395,15 +38360,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:e2b0d9ba49775a9761cde2dcea1945adcd14729e8a03fcd6cb42245a14336f89"
  },
  {
-  "function": "func_802B100C",
-  "text": "Not matched. Best kept: 504 (saved_best, short sp90 with do-while blocks). The clean rewrite with s32 sp90 scored 555; the remaining diff is the early-return: target spills the func_80296738 result to 0x90($sp) before `beqz $v0`, and `mfc1 $a1,$f20` / `addiu $a1,$sp,0x44` is the call arg order. Moving the func_80296738 call above the 0x54/0x58 loads scored 1459 (frame/saved-reg layout broke): do not repeat. Next step: from the 555 source, make sp90 a stack local read once more after the return check, to force the 0x90 spill.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795666408.5132482,
-  "score_before": 655,
-  "score_after": 555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
- },
- {
   "function": "func_8026F6BC",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 16; 16 differing rows (4 register, 4 operand, 4 reordered, 3 inserted, 1 deleted; advisory).\nTarget: lui $s1, %hi(D_8006A4FC)\nCandidate: lui $v1, %hi(D_8006A4FC)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8023A1D0\n  = sw $s1, 0x14($sp)\nr T: lui $s1, %hi(D_8006A4FC) | C: lui $v1, %hi(D_8006A4FC)\nr T: lw $v1, %lo(D_8006A4FC)($s1) | C: lw $v1, %lo(D_8006A4FC)($v1)\n  = lw $a0, 0x4c($s0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 795 (rev 8c44ad8e09c8a28b00b3). Sole remaining meaningful diff: target materializes lui %hi(D_8006A4FC) once into callee-saved s1 and reuses `lw $v1/$a2, %lo(D_8006A4FC)($s1)` 3x; candidate has no shared address pseudo and emits lui in v1/a2 up to 4x. Tried and judged: inline D_8007AFF8 load into store (1554); move that load after func_8023CA10 call (1554); local `void **pp=&D_8006A4FC` (1247: hi goes to s1 but full address via addiu, extra s2); typed `extern Rec *D_8006A4FC` (795 but 4 lui); `Rec *D_8006A4FC[1]` with [0] (1005); do{}while(0) around first field_64 store (855); do{}while(0) around temp_s0_2 load (820). compiler_experiments: sn-n64-281 1621, -O3 795, -fno-schedule-insns 820, -fno-cse does not compile. Next step: find a C spelling that makes GCC CSE the D_8006A4FC symbol address into a shared high-part pseudo (LO_SUM) across the three post-call loads; try a typed global struct pointer with a second assignment (removing REG_EQUIV) or a compound global update before the first call.",
   "by": "opencode-hy4-flash-free-13",
@@ -42975,15 +42931,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
-  "function": "func_802B100C",
-  "text": "Not matched. Best kept: 504 (saved_best, short sp90 with do-while blocks). Tried sp90 as s32: 544, worse. Remaining diff: target stores the func_80296738 result to 0x90($sp) and then does `beqz $v0` (no sll), and the call to func_802A5D00 uses `mfc1 $a1,$f20` / `addiu $a1,$sp,0x44` argument order. Next step: from the 504 candidate, try moving the `sp34`/`temp` loads so that the func_80296738 result is stored before the early-return test.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795682250.0072155,
-  "score_before": 2837,
-  "score_after": 504,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
  },
  {
   "function": "func_802688E8",
@@ -47897,15 +47844,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:38ce40c652d77bd70db6f9ab84ce2cc28bd584701a10b0026f4afc98eea7afb7"
  },
  {
-  "function": "func_802B100C",
-  "text": "Not matched; best stays 504. Compiled the saved candidate once (no change, still 504). Remaining diff is the frame/order of the stack spills: target stores the func_80296738 result to 0x90($sp) before beqz (no sll), and passes 0x44($sp) to func_802A5D00 with mfc1 $a1,$f20 before it. Candidate's sp34/sp44 layout appears to be off by 4-8 bytes. Next step: try sp44 at offset 0x44 by moving the 0x2C array declaration after sp34, or make the short result an s32 local compared with beqz. Candidate needs no fixes to compile (builds cleanly with the extern declared, as shown).",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795699074.6576757,
-  "score_before": 504,
-  "score_after": 504,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
- },
- {
   "function": "func_802B0A54",
   "text": "claude-haiku-low-6: Candidate 8d3bdf6f (score 2479) compiles after adding the extern/prototype block; the 0x48 frame vs target 0xB0 is the main gap. Target needs f20 double save at 0xA8, sw $s0/$ra at 0xA0/0xA4, and the sp+0x30 float slots. The current draft has none of the 0xB0 frame locals, so the structure is off, not just registers. Next step: add a local f64 at the 0xA8 slot and a 0x90-0xA0 region of s32 locals so the frame size matches before tuning registers.",
   "by": "claude-haiku-low-6",
@@ -50834,15 +50772,6 @@
   "score_before": 2243,
   "score_after": 2095,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:3ccbb7b8c5d53c9d66e10c0a786a95a4d5d7c0198fae62c81fb48a16c6978085"
- },
- {
-  "function": "func_802B100C",
-  "text": "Best stays 504 (rechecked this session). Candidate source compiles now with D_8002C7B4 declared extern; the old candidate's undeclared-symbol failure was in the machine draft, not the saved C. Remaining diff is stack layout: target stores func_80296738 result to 0x90($sp) before beqz (no sll), and passes 0x44($sp) to func_802A5D00 with mfc1 $a1,$f20 before it. Tried: sp90 as s32 instead of short -> 544 (worse). Next step: restore saved_best (504) and try moving the sp44 buffer (u8 sp44[0x2C]) to a different slot relative to sp34/sp74 so the call arg becomes 0x44($sp), leaving the sp90 handling as-is.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795712106.2472076,
-  "score_before": 504,
-  "score_after": 504,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
  },
  {
   "function": "func_802DC3F4",
@@ -56616,15 +56545,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1dd78c373e9a67245ff4e634cdcb78550b845dc81f4d0a2cc1df92e47e78d6a0"
  },
  {
-  "function": "func_802B100C",
-  "text": "Not matched; saved best 504 (candidate revision 29126115ddc37fb0094c, compiles as-is with `extern s32 D_8002C7B4`). Tried: sp90 as s32 instead of short gave 544 (worse). Remaining diff is stack layout: target stores func_80296738 result to 0x90($sp) before beqz, with no sll, and passes 0x44($sp) to func_802A5D00 where mine uses 0x48. Next step: from the 504 source, move sp44 so it lands at 0x44 and put the func_80296738 result in the 0x90 slot. Releasing now because the stack-layout change needs a fresh draft.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795735933.2003927,
-  "score_before": 504,
-  "score_after": 504,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
- },
- {
   "function": "func_8021F064",
   "text": "Best verified score 860. Target performs an absolute lwc1 from 0x2000B0 immediately before func_8011365C with the swc1 in the jal delay slot; candidate\u2019s second read near function end is extra/misplaced. Volatile/drop/move local repairs remained 860 or worsened; global pointer locality and altered global array type also failed. Target uses D_80058E20 in second func_801133B0 call, but draft uses D_80052780 for first call (target page confirms D_80052780 relocation not present in target). Next step: restore saved_best and correct the first func_801133B0 argument to D_80058E20, then inspect matched diffs.",
   "by": "codex-gpt-6-luna-low-7",
@@ -61447,15 +61367,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a4f9e7312ae7f42df52683f7e57d86f7301f2e4dbd58d235703b355b233b814d"
  },
  {
-  "function": "func_802B100C",
-  "text": "Best remains saved_best 504 (revision 86219246b0ed99dc96cb). Target has 51 instructions. Key remaining diffs in saved_best: sll $v0,$v0,16 from `short sp90` (target stores the raw func_80296738 result at 0x90($sp) in the beqz delay slot, without extension); func_802968C0 called with only one arg (target sets $a1=0 via mfc1 $a1,$f20, so callee's 2nd param is an integer zero); sp34[] words stored at 0x34/0x38/0x3C (saved_best puts them at 0x90/0x94/0x98); sp44 passed at sp+0x44 (saved_best uses 0x48); fz must be in callee-saved $f20 (target sdc1 $f20,0xa8($sp), frame 0xB0). I tried full rewrites: `f32 sp28[3]`+`s32 sp34[3]`+`volatile s32 sp90` with separate ret, second arg to func_802968C0, and fz live across that call. Those reached 905 (82.2%) but not below 504: mfc1 still came out as `move $a1,$zero`, sp90 landed at 0x98, sp44 at 0x48, and `fz` zeroing floated above the branch. Replacing sp28[7] with a 3-element array was part of the 905 attempt and is NOT the fix: target's `swc1 $fv0,0x40($sp)` after func_802A5D00 is sp28[6] (the func_802A65D0 result), so keep an element at 0x40.",
-  "by": "opencode-hy4-flash-free-15",
-  "created_at": 1795816118.7542617,
-  "score_before": 504,
-  "score_after": 504,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
- },
- {
   "function": "func_8028C2E4",
   "text": "Pure register-allocation/scheduling mismatch: all 51 target instructions are present, but target holds the three hoisted masks in $a2 (0x22008), $a3 (0x10010), $t0 (0xF7FFFFFF), the D_80045930 base in $v1 and p in $a1, and schedules `addiu $a0,$zero,0x2F` right after `lw $v0,0x10C($a1)`; ours puts the third mask in $a0 and the 0x2F setup late. Tried: swapping the two D_80045930 stores (score 555, 11 diff rows), storing arg0 before loading the global pointer (555, 11 rows), `s32 mode = 0x2F` local (no change, 555), inlining D_8007AFF8 (1144), a single accumulating local for the four mask updates (compile error), and >200 automatic local repairs (best 420). Saved best af43b36bfe446ed7a936 / 420 restored. Untested: express the third mask as `~0x08000000` and/or reserve $a0 for the pending 0x2F call argument so the third mask lands in $t0.",
   "by": "opencode-hy4-flash-free-17",
@@ -63528,15 +63439,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53e605a5464981d3c4fc3596419a731216c74cf08185d696bb56c29504769eb6"
- },
- {
-  "function": "func_802B100C",
-  "text": "Tried at low effort: making sp90 s32 (no sign extension) and writing the sp34 stores as plain assignments gave 555, worse than saved_best 504. Remaining diffs: target has beqz $v0,0xb8 and sw $v0,0x90($sp) right after the func_80296738 call, and mfc1 $a1,$f20 before func_802968C0. Ours has the sp74/sp90 stores in the wrong order and addiu $a1,$sp,0x48 instead of 0x44.\ns32 sp90 with plain sp34 stores; 555\nframe and store order still differ; saved_best 504 is still the best",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795827847.9994748,
-  "score_before": 504,
-  "score_after": 504,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
  },
  {
   "function": "func_802339EC",
@@ -90841,5 +90743,103 @@
   "score_before": 395,
   "score_after": 395,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the saved candidate is not compilable as written (undeclared sp locals, inline_fn on a literal address). Needs a fresh draft from m2c or redraft.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795495581.8136542,
+  "score_before": 1831,
+  "score_after": 1831
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Best remains inherited revision 61ab231f7880c7a1f78f, historical/current recheck 1831. Four compile threshold reached. Best draft contains an impossible `if (sp10)` and calls func_80296738 twice across if/else; target calls once, stores v0 to 0x90(sp) in beqz delay slot, and skips on zero. Rewriting to one call improved my trial 3216\u21922569, but did not beat best. Later frame/local edits scored 2271. Target frame -0xB0, saves s0 at A0, ra A4, fs0 A8; words from arg0+54/+58/+5C are loaded/stored as integers to stack 34/38/3C, not float conversions. My float local rewrite introduced lwc1/cvt/swC1 errors and frame -0xD0. Next step: start from saved best, remove fake sp10 condition, use one s32 result call with long long sp90 slot and preserve integer stack words; address local frame lifetime/size without floating conversion.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795575610.1542742,
+  "score_before": 3216,
+  "score_after": 2271,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Best now revision 6508963875877d235665 (score 1282, down from saved 1831). Rewrote from the asm: one call to func_80296738 with early return on zero; the three ld-words from 0x54/0x58/0x5C are copied as s32 into sp34[3] (not floats); fz = 0.0f local. Remaining diffs: frame is 0xC0 but target is 0xB0 (target saves $f20 via sdc1 at 0xA8 and uses it as the zero for sp28[0]/[2] and the mfc1 $a1 arg). Trying `s32 sp90` vs the 0x90 slot next. Next step: shrink the frame to 0xB0 by dropping the sp44/sp10 padding and make the zero a float local kept in $f20 so the sdc1 at 0xA8 appears.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795579765.2975554,
+  "score_before": 2271,
+  "score_after": 1282,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Re-compiled the saved candidate unchanged: score 1282 (74.8%). Target frame is 0xB0, ours 0xC0. Target saves $s0 at 0xA0 and $f20 at 0xA8; ours at 0xB0/0xB8. Target also loads 0x54/0x58/0x5C into $v1/$t0/$t1 and uses mfc1 $a1,$f20 as a call argument, which the candidate lacks. Next step: shrink sp44 from 0x3C to 0x2C (or reorder locals) so the frame becomes 0xB0, then fix the load order and the mfc1 argument.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795583714.5565658,
+  "score_before": 1282,
+  "score_after": 1282,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Not matched. Best kept: 504 (saved_best, short sp90 with do-while blocks). The clean rewrite with s32 sp90 scored 555; the remaining diff is the early-return: target spills the func_80296738 result to 0x90($sp) before `beqz $v0`, and `mfc1 $a1,$f20` / `addiu $a1,$sp,0x44` is the call arg order. Moving the func_80296738 call above the 0x54/0x58 loads scored 1459 (frame/saved-reg layout broke): do not repeat. Next step: from the 555 source, make sp90 a stack local read once more after the return check, to force the 0x90 spill.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795666408.5132482,
+  "score_before": 655,
+  "score_after": 555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Not matched. Best kept: 504 (saved_best, short sp90 with do-while blocks). Tried sp90 as s32: 544, worse. Remaining diff: target stores the func_80296738 result to 0x90($sp) and then does `beqz $v0` (no sll), and the call to func_802A5D00 uses `mfc1 $a1,$f20` / `addiu $a1,$sp,0x44` argument order. Next step: from the 504 candidate, try moving the `sp34`/`temp` loads so that the func_80296738 result is stored before the early-return test.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795682250.0072155,
+  "score_before": 2837,
+  "score_after": 504,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Not matched; best stays 504. Compiled the saved candidate once (no change, still 504). Remaining diff is the frame/order of the stack spills: target stores the func_80296738 result to 0x90($sp) before beqz (no sll), and passes 0x44($sp) to func_802A5D00 with mfc1 $a1,$f20 before it. Candidate's sp34/sp44 layout appears to be off by 4-8 bytes. Next step: try sp44 at offset 0x44 by moving the 0x2C array declaration after sp34, or make the short result an s32 local compared with beqz. Candidate needs no fixes to compile (builds cleanly with the extern declared, as shown).",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795699074.6576757,
+  "score_before": 504,
+  "score_after": 504,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Best stays 504 (rechecked this session). Candidate source compiles now with D_8002C7B4 declared extern; the old candidate's undeclared-symbol failure was in the machine draft, not the saved C. Remaining diff is stack layout: target stores func_80296738 result to 0x90($sp) before beqz (no sll), and passes 0x44($sp) to func_802A5D00 with mfc1 $a1,$f20 before it. Tried: sp90 as s32 instead of short -> 544 (worse). Next step: restore saved_best (504) and try moving the sp44 buffer (u8 sp44[0x2C]) to a different slot relative to sp34/sp74 so the call arg becomes 0x44($sp), leaving the sp90 handling as-is.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795712106.2472076,
+  "score_before": 504,
+  "score_after": 504,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Not matched; saved best 504 (candidate revision 29126115ddc37fb0094c, compiles as-is with `extern s32 D_8002C7B4`). Tried: sp90 as s32 instead of short gave 544 (worse). Remaining diff is stack layout: target stores func_80296738 result to 0x90($sp) before beqz, with no sll, and passes 0x44($sp) to func_802A5D00 where mine uses 0x48. Next step: from the 504 source, move sp44 so it lands at 0x44 and put the func_80296738 result in the 0x90 slot. Releasing now because the stack-layout change needs a fresh draft.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795735933.2003927,
+  "score_before": 504,
+  "score_after": 504,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Best remains saved_best 504 (revision 86219246b0ed99dc96cb). Target has 51 instructions. Key remaining diffs in saved_best: sll $v0,$v0,16 from `short sp90` (target stores the raw func_80296738 result at 0x90($sp) in the beqz delay slot, without extension); func_802968C0 called with only one arg (target sets $a1=0 via mfc1 $a1,$f20, so callee's 2nd param is an integer zero); sp34[] words stored at 0x34/0x38/0x3C (saved_best puts them at 0x90/0x94/0x98); sp44 passed at sp+0x44 (saved_best uses 0x48); fz must be in callee-saved $f20 (target sdc1 $f20,0xa8($sp), frame 0xB0). I tried full rewrites: `f32 sp28[3]`+`s32 sp34[3]`+`volatile s32 sp90` with separate ret, second arg to func_802968C0, and fz live across that call. Those reached 905 (82.2%) but not below 504: mfc1 still came out as `move $a1,$zero`, sp90 landed at 0x98, sp44 at 0x48, and `fz` zeroing floated above the branch. Replacing sp28[7] with a 3-element array was part of the 905 attempt and is NOT the fix: target's `swc1 $fv0,0x40($sp)` after func_802A5D00 is sp28[6] (the func_802A65D0 result), so keep an element at 0x40.",
+  "by": "opencode-hy4-flash-free-15",
+  "created_at": 1795816118.7542617,
+  "score_before": 504,
+  "score_after": 504,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
+ },
+ {
+  "function": "func_802B100C",
+  "text": "Tried at low effort: making sp90 s32 (no sign extension) and writing the sp34 stores as plain assignments gave 555, worse than saved_best 504. Remaining diffs: target has beqz $v0,0xb8 and sw $v0,0x90($sp) right after the func_80296738 call, and mfc1 $a1,$f20 before func_802968C0. Ours has the sp74/sp90 stores in the wrong order and addiu $a1,$sp,0x48 instead of 0x44.\ns32 sp90 with plain sp34 stores; 555\nframe and store order still differ; saved_best 504 is still the best",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795827847.9994748,
+  "score_before": 504,
+  "score_after": 504,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
  }
 ]
