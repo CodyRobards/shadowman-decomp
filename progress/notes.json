@@ -5318,15 +5318,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3812b9f5f746fca194a380668f906cebf4b5d79b6b1f83a4accfdbf4448cfdc2"
  },
  {
-  "function": "func_8028D5F0",
-  "text": "Not matched. Best saved is 855 (the draft); my two C attempts scored 1890 and 1970. Both made the compiler fold the 0x184/0x188 offsets into the D_80045930 symbol, which makes the target's lui/addiu pair disappear. The target keeps `lui $v0,%hi(D_80045930)` + `addiu $v0,$v0,%lo(...)` before the stores, and loads the floats from literal addresses 0x21542C/0x215430 via `lui $at`. Next step: use a `u8 *base = (u8 *)&D_80045930;` local, or a struct pointer typed as s32 *, so the offsets are not folded into the symbol.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795495182.9955564,
-  "score_before": 855,
-  "score_after": 855,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
   "function": "func_80296CE0",
   "text": "m2c-style loop (base+off into p->0x3C, off+=0x74); early-return form for arg0==1; single trailing zero store after the loop.\nall variants 575 (86.6%); saved best remains 5 from an earlier agent. Remaining diff: target keeps the zero store in a beql delay slot on the arg0==1 path and uses register v1 for the loop pointer; ours uses beq and a3.",
   "by": "claude-haiku-low-3",
@@ -21352,15 +21343,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  },
  {
-  "function": "func_8028D5F0",
-  "text": "Best improved from 855 to 565 by changing the first D_80045930+0x184 store to use the computed base pointer (`*(s32 *)((char *)__base_D_80045930 + 0x184) = arg0;`), which correctly produces lui/addiu D_80045930 and sw at 0x184($v0). Similar spelling for the +0x188 target store did not alter output; still stores target symbol-relative incorrectly as 0x10c-derived offset. Reordering base pointer setup had no effect. Removing base pointer initialization regressed to 1792. Saved best is 565; target starts its base address with lui at row 7, but candidate schedules it too early; later target has lw a1,0x10c(v1), addiu a0,5, sw a1,0x188(v0) before calls/stores.\nChanging +0x184 from direct global offset to computed base pointer improved 855\u2192565. Equivalent +0x188 spelling and reordering __base pointer setup did not change diff. Removing pointer initialization regressed badly.\nBest score 565; target stores s0 to 0x184(v0), candidate aligns that, but target 0x188 store is still scheduled/expressed as D_80045AB8 and its lw 0x10c relation differs.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795573408.5324564,
-  "score_before": 855,
-  "score_after": 565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
   "function": "func_80105E18",
   "text": "Inverting the outer test (early-return on !(s0[4]&4)) scores 1095 at revision afb10ffb4d5934202816; compiler then emits bnez/j and the extra and/sw path, so it is worse than saved 75. Saved best 75 stands. Still unresolved: sw $zero to D_8004AEB8 must come before the test, and the branch encoding differs by one word. Next step: from the saved 75 draft, try writing D_8004AEB8 = 0 as the first statement with the s0 load after it, using a local s32 copy rather than a global re-read.",
   "by": "claude-haiku-low-7",
@@ -23338,15 +23320,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5d111e19903df43d0b14b911bef0485ffd29263f48993e8a65fe7fd4f2207aec"
- },
- {
-  "function": "func_8028D5F0",
-  "text": "Not matched. Rewrite with direct &D_80045930 offsets scored 1890, worse than saved best 565. The compiler folds +0x184/+0x188 into D_80045AB4 and loses the lui/addiu pair for D_80045930. Reason for release now: this session is at low effort and the remaining gain needs a structural change, not a register tweak. Next step: restore saved best 565 and keep the base-pointer form from the handoff (`__base_D_80045930 = &D_80045930; *(s32 *)((char *)__base_D_80045930 + 0x184) = arg0;`). Then try declaring D_80045930 as an array so the stores use the lui/addiu base register.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795578950.408285,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  },
  {
   "function": "func_80283840",
@@ -25554,15 +25527,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
  },
  {
-  "function": "func_8028D5F0",
-  "text": "Not matched. Best is saved 565 (historical, from codex-gpt-6-luna-low-4). Rewrites with a local base pointer for D_80045930, cached D_8007AFF8 pointer, and |= on the 0x44 field scored 2180, 2260 and 1030, all worse. The compiler folds D_80045930+0x184 into D_80045AB4 and schedules the $s1 load of D_8007AFF8 after the arg0 store. Next step: restore saved_best and change only the 0x44 read-modify-write to go through the saved-best base pointer; leave the 0x184 store form alone.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795583451.5229788,
-  "score_before": 2180,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
   "function": "func_80296698",
   "text": "No candidate beats saved best 640. Tried: p recomputed after if/else (1055), idx=(arg0*3)<<2 reuse (1150). Target keeps arg0 in $s0 across both calls (frame 0x18, saves s0 and ra) and reloads lui/addiu D_8002C2A0 after the call; also uses lui $v0,0x8003 on the branch-1 path that no version reproduces. Next step: get_candidate(base=saved_best), then test whether lui 0x80030000 is a split constant (0x8002C2A0 via addiu lo) rather than a symbol reload.",
   "by": "claude-haiku-low-2",
@@ -27326,15 +27290,6 @@
   "score_before": 2982,
   "score_after": 2982,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4ff649fb8073a238574d5114edb9c0fdedd36eaaf86840175a68b8e3a88bae4c"
- },
- {
-  "function": "func_8028D5F0",
-  "text": "Restored saved_best 565 source with __base pointers and a |= on the 0x44 field (current compile of the 0x44 write as an explicit struct field) and a direct &D_80045930 offset for the 0x188 store\nScore 1030 (worse than saved 565). Target still wants lui $s1 for D_8007AFF8 before the 0x21542C float store, and the 0x188 store after the D_8007AFF8 load; the compiler reorders the store to 0x184 and the 0x188 load against it.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795585733.2764704,
-  "score_before": 1890,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  },
  {
   "function": "func_802A0AA8",
@@ -29702,15 +29657,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:935bdc70cd1b619deb114ba9fc1104c3a8db1f21f3c1510bd978f9d719415e40"
  },
  {
-  "function": "func_8028D5F0",
-  "text": "claude-haiku-low-8: Not matched; saved best 565 remains. Two trials this session, both worse: (1) one local pointer p = D_8007AFF8 for all accesses with |= on 0x48/0x44: 2260. (2) same, but 0x188 store moved before the 0x21542C float store and the 0x215430 store: 2680. Both place the 0x184 store with lui $v0 for D_80045930 folded into D_80045AB4, and the target loads D_8007AFF8 into $s1 before the 0x184 store. Next step: restore saved_best 565 and test only the single 0x184 store placement (keep the original 565 statement order); do not use the local-pointer form again.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795589972.9644501,
-  "score_before": 1030,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
   "function": "func_8028ABE0",
   "text": "Best saved revision 4a3e8d4fb500329793f2, score 1665. Three continuation compiles did not improve; operator/temporary restructuring scored 2055\u20132580. Target assembly key: startup masks loaded as $a2=0xFFFEFFFF, $a3=0x08000002, $t0=0xFFFBFFFF, global pointer loaded once to $v1 and later reloaded into $a0; uses constant -0x401 in $a1, -0x11 in $v1, then masks in sequence. Avoid mask permutation trials, they repeated same instruction stream. Try a new hypothesis about explicit pointer aliasing/register lifetime to retain initial $v1 base while later reload uses $a0.",
   "by": "codex-gpt-6-luna-low-4",
@@ -31658,15 +31604,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:f618d7dc257e949839ae10cb67c40713f05ef202a205847100935015c2312681"
  },
  {
-  "function": "func_8028D5F0",
-  "text": "Declared D_80045930 as s32 array and stored D_80045930[0x184/4] / [0x188/4] directly; float constants hoisted into locals; arg0 stored after the first call.\nScore 859 (better than 1579, still worse than saved 565). Frame is 0x18 instead of 0x20 and sw $ra/$s0/$s1 layout differs; the lui/addiu pair for D_80045930 is emitted after the 0x184 store, not before.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795620753.2303739,
-  "score_before": 3912,
-  "score_after": 859,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
   "function": "func_8028C208",
   "text": "Not matched. My rewrite this session (rev 8c23a2e03621ec8220fb) scored 2635, worse than saved best 2095 (rev dbc59450b3580e8904eb). The fold of constants into one expression reorders the flag ops. Target builds 0x22088 in $a3 first, then 0xFFFEFFFF in $a2, then 0x02000002 in $t0, and keeps lw of D_8007AFF8 after the flag constants. Restore saved_best before continuing. Next step: write the flags line as three separate statements (flags |= 0x22088; flags &= 0xFFFEFFFF; flags |= 0x02000002) and see if the lui order matches.",
   "by": "claude-haiku-low-9",
@@ -32630,15 +32567,6 @@
   "score_before": 442,
   "score_after": 442,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:fb4b4da0bb8eea533212162b41fc3b52a40e217e365f1464ac4e961014fa9ad1"
- },
- {
-  "function": "func_8028D5F0",
-  "text": "Compiled one hypothesis: one shared pointer local `p` for all D_8007AFF8 accesses, reloaded after func_8027206C, with the 0x48/0x44 accesses through p. Result: 1446 (67.1%), worse than saved best 565. The frame is wrong (extra $ra spill at 0x1c, $s2 used for the pointer) and the lui $at,0x21 float-constant ordering is off. Previous agents' single-pointer variants (2260, 2680) were also worse, so this family is exhausted. Next step: restore saved 565 and change only the order of the 0x21542C/0x215430 float stores and the 0x10C read to match the target's lui $at,0x21 placement; do not change the pointer locals.\nsingle pointer local p for D_8007AFF8 accesses (0x48/0x44 via p)\nscore 1446 (worse than 565)",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795624315.0027943,
-  "score_before": 1446,
-  "score_after": 1446,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  },
  {
   "function": "func_80118230",
@@ -35691,15 +35619,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:920ca19946ebe12c7cba463b556634b31dc3da23a7d41bac092b2667d69a00b0"
  },
  {
-  "function": "func_8028D5F0",
-  "text": "D_80045930 as s32 array with stores at [0x184/4] and [0x188/4]; D_8007AFF8 fields via char* casts; base pointer via local. Restoring saved_best (565) and making only the array change gave the same 1030 score.\n1030 (76.5%) best this session; saved best 565 is still better. Remaining diff: target keeps $s0 for arg0 and $s1 for the D_8007AFF8 base; mine swaps them. The lui/addiu for D_80045930 must come before the first float load; the 0x10C load and the 0xB0 swc1 are reordered.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795655169.0470662,
-  "score_before": 1446,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
   "function": "func_802B167C",
   "text": "Session 3 (haiku-low): compiled saved best (rev 4e0484e9a1728126ef7c): 919, unchanged, and this exact source has been judged 9 times. Measured gaps: target has `sw $v0,0x90($sp)` and `mfc1 $a1,$f20` before `addiu $a1,$sp,0x44`, and `sb` of 0xff at 0x80 via `addiu $v0,$zero,0xff`; ours passes `move $a1,$zero` and `addiu $a1,$sp,0x98`, and copies the record fields in a different register order (target loads 0x54/0x58/0x5c into $v1/$t0/$t1). Frame is 0xB0 in target. Next step: make `sp44` a float-typed slot that receives `mfc1` of f20 (zero), and move the 0x90 store ahead of the zeroed-f20 setup; do not reuse the char-filler frame trick (1066).",
   "by": "claude-haiku-low-25",
@@ -36463,15 +36382,6 @@
   "score_before": 550,
   "score_after": 550,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ac2e8aa7ade652e567c41935424f8ceac6303de72de7d99fb05c070bb7bd1620"
- },
- {
-  "function": "func_8028D5F0",
-  "text": "Not matched. Saved best (565) is still better than the current candidate (1030), so restore it with get_candidate(base=\"saved_best\") before continuing. Learned: `&D_80045930 + 0x184` folds into the symbol D_80045AB4 and loses the separate lui/addiu. Keep the base as a char* local (base = (char *)&D_80045930) so the target's `addiu v0,v0,%lo(D_80045930)` survives. Remaining diff is ordering: the target loads D_8007AFF8 into $s1 and computes the D_80045930 address before the float store to 0xB0.\nchar *base local for D_80045930 plus D_8007AFF8 field accesses, arg0 passed through func_8027003C\nscore 1030 (76.5%), worse than saved best 565",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795657902.2855933,
-  "score_before": 1890,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  },
  {
   "function": "func_802B0488",
@@ -39171,15 +39081,6 @@
   "score_before": 840,
   "score_after": 715,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1a18399b7ebe256b3f6e8182b37996d9c1ef93c064eee6ebc1efc6caadd9b36a"
- },
- {
-  "function": "func_8028D5F0",
-  "text": "Not matched. Saved best (565) is still better than every rewrite tried this session (1030). Tried: char* base local, p = *(char**)&D_8007AFF8, separate |= statements, and an explicit `s32 saved = arg0` for the 0x184 store. The last one gave an identical diff (1030). Target keeps arg0 in $s0 across the first call (sw $s0,0x10($sp)) and uses $s1 for the D_8007AFF8 hi, so the arg0 save slot ordering is the mismatch. Next step: restore saved_best and work on the register assignment of arg0 vs the D_8007AFF8 pointer, not the store expression.",
-  "by": "claude-haiku-low-22",
-  "created_at": 1795670404.7119393,
-  "score_before": 1030,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  },
  {
   "function": "func_8023DF7C",
@@ -41974,15 +41875,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
-  "function": "func_8028D5F0",
-  "text": "Current rechecked best is 565 (87.1%, 44 instructions), restored from the previously saved candidate. Converting the first global call to ordinary statement regressed to 605; restoring saved best and adding a duplicate `__base_D_80045930 = &D_80045930;` returns the 565 best, removing 6 mismatch sites and introducing none. Further saved-best noise edits (unused temp, self-assignment) did not alter instructions. Local repair variants: typed D_8006A4FC fields and signedness had no effect; wrapping second call in do/while worsened. Remaining target mismatch is mainly register/order: target holds arg0 in $s0, D_8007AFF8 base in $s1; candidate differs in registers and order around D_80045930 + 0x184/188 stores and later global loads. Historical raw address report was 0x80045AB4 target vs 0x80045AB8 candidate (check against current exact diff). No match.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795678670.6263955,
-  "score_before": 1910,
-  "score_after": 565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
   "function": "func_8011BCC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released at low effort without a new compile. The saved candidate (rev 93a62cc89254a5ef74d1, score 2045) is a repair-phase artifact, not a real reconstruction: its do/while on `r != s` never matches the target's branch structure, and the float constants at 0x102A40..0x102A54 are read from .rdata but never resolved to their values. Next step: read the .rdata constants (read_data at 0x102A40) and rebuild from the assembly's compare-and-branch layout (c.lt.s / c.eq.s early return to .L8011BDA0) rather than tuning this candidate.",
   "by": "claude-haiku-low-8",
@@ -42887,15 +42779,6 @@
   "score_before": 4880,
   "score_after": 1695,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:14e84c946a3bc871db1d580769be733d00998a5d461dd527ce271d30c6f07358"
- },
- {
-  "function": "func_8028D5F0",
-  "text": "Stopping this claim: the saved best (565) is still the best. The rewrite with u8* base and `|=` statements gave 2260, and the next step in the notes (typed s32* base, arg0 saved before the first call) is the only remaining untested idea. The diff is register allocation around the saved arg0 ($s0 vs $s1) and the D_80045930/D_8007AFF8 base-register choice, and I did not find a source form that fixes it within this session's low effort budget. Next step: test the s32* base variant and keep arg0 in a named local across the first call.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795681497.2745843,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  },
  {
   "function": "func_80114380",
@@ -47631,15 +47514,6 @@
   "score_before": 1745,
   "score_after": 1745,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:0368b10e193ceb28d3836ee6d3a4c4a7f8fc6dde8c3b9d00e142daf774837040"
- },
- {
-  "function": "func_8028D5F0",
-  "text": "Best remains the saved 565 candidate (rechecked). Tried a clean rewrite with a u8* obj base, `|=` on the 0x48/0x44 fields and a u8* p for D_8006A4FC: scored 2260, worse. Its diff: the target keeps arg0 in $s0 and D_8007AFF8 in $s1 (%hi), and loads D_8007AFF8 twice; the rewrite allocated $s1 to arg0 and emitted an extra D_80045AB4 base. Next step: restore saved best, then try typing the D_80045930 base as a local s32 pointer so the store at 0x184 uses the same $v0 as the 0x188 store.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795697737.8136573,
-  "score_before": 2260,
-  "score_after": 2260,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  },
  {
   "function": "func_801130C0",
@@ -71717,15 +71591,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
  },
  {
-  "function": "func_8028D5F0",
-  "text": "Best verified source = revision 9e27de6668fcea008ecc, rechecked score 395 (91%). Key improvement this session: declare `void func_802749F8(int *arg0);` and CALL IT WITH the D_8007AFF8 object (`func_802749F8((int *)*__base_D_8007AFF8);`), matching the matched callee prototype; rechecked 410 -> 395. Remaining target residual: target loads both float constants into f0 (0x21542C) and f1 (0x215430) BEFORE the D_80045930+0x184 store, uses a1 (not a2) for the 0x10C temp, and emits `addiu a0,5` later. Tried: (1) f32 locals c0/c1 for both constants -> loads hoisted before the first call, frame shrank 0x20 -> 0x18, score 834; (2) moving both float store statements before the 0x188 store -> const2 loaded early but into f0 (overwrites const1), temp still a2, score 515; (3) previous agents' single-pointer/u8*-base rewrites were much worse (1446-2260). Saved best remains 9e27de.\nf32 locals for both constants hoisted the loads before func_8027003C and broke the frame; reordering both float stores before the 0x188 store loaded const2 early but reused f0 and kept temp in a2\nlocals version score 834 (frame 0x18); store reorder score 515; best 395 unchanged",
-  "by": "opencode-hy4-flash-free-22",
-  "created_at": 1795910864.5226183,
-  "score_before": 395,
-  "score_after": 395,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
   "function": "func_8029A6B8",
   "text": "Current rechecked baseline 205 (not historical 575; header inputs changed). Remaining 22 diff rows are one allocation swap: target keeps flag base D_8007DB78 in $a0 and result pointer v in $v1 (call result moved `addu $v1,$v0,$zero`, branches `bnez/beqz $v1`), candidate uses $v1 for flag base and $a1 for v, and emits one fewer `move $a0,$v1` (branch offsets 4 lower). greg dump: pseudo for v (19 refs) allocated first to $a1, flag-base pseudo to $v1, D_80036D58 base to $s0 (matches target). Tried with unchanged instruction output (205): char *fl local for flag base, u32 v, v declared last, local flag temp, passing v as the first call's two s32 args. Compiler/flag trials: sn-n64-281 205, sn-n64-272-0006 575, 0004 920, gcc-2.8.1-pm-sn-as 1210, KMC 2295; -fno-gcse doesn't compile. No gain from any source shape; Deep Permuter families also plateaued.\nlocal declaration/type variants plus passing v as first call's two s32 arguments\nall judged at 205 with identical instruction rows; first-call args from v did not change allocation",
   "by": "opencode-hy4-flash-free-20",
@@ -87495,15 +87360,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6f191dca3782994f43bf1aa23a7b8bf43969667e085191faf08232d0406dff3b"
  },
  {
-  "function": "func_8028D5F0",
-  "text": "Verified inherited best at score 395 under SN64 GCC 2.8.1. Tried same-source rewrite; score remained 395 with 11 register/order differences. Tested correcting func_8027003C prototype to matched callee declaration, but compiler reports call argument mismatch because this caller passes two arguments. Preserve best; report prototype ambiguity instead of overriding caller evidence.\nRechecked score 395. Equivalent pointer-expression rewrite was neutral. Changing func_8027003C to matched char* prototype failed: caller supplies two arguments.\nNo improvement; preserve verified best.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796077359.0054467,
-  "score_before": 395,
-  "score_after": 395,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
   "function": "func_80297834",
   "text": "Rechecked baseline at 60; mismatch is only sb zero at offset 0x73 scheduled at target row 36 vs candidate row 31. Reordering f73 relative to f4C/f6C yielded 70 or same 60. -mfp32 experiment remained 60. Next step: model the byte-zero store as a field of an overlapping union/byte-array view declared after float fields, to see if this changes scheduling of the constant load without disturbing other stores.",
   "by": "codex-gpt-6-luna-low-14",
@@ -90841,5 +90697,149 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Not matched. Best saved is 855 (the draft); my two C attempts scored 1890 and 1970. Both made the compiler fold the 0x184/0x188 offsets into the D_80045930 symbol, which makes the target's lui/addiu pair disappear. The target keeps `lui $v0,%hi(D_80045930)` + `addiu $v0,$v0,%lo(...)` before the stores, and loads the floats from literal addresses 0x21542C/0x215430 via `lui $at`. Next step: use a `u8 *base = (u8 *)&D_80045930;` local, or a struct pointer typed as s32 *, so the offsets are not folded into the symbol.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795495182.9955564,
+  "score_before": 855,
+  "score_after": 855,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Best improved from 855 to 565 by changing the first D_80045930+0x184 store to use the computed base pointer (`*(s32 *)((char *)__base_D_80045930 + 0x184) = arg0;`), which correctly produces lui/addiu D_80045930 and sw at 0x184($v0). Similar spelling for the +0x188 target store did not alter output; still stores target symbol-relative incorrectly as 0x10c-derived offset. Reordering base pointer setup had no effect. Removing base pointer initialization regressed to 1792. Saved best is 565; target starts its base address with lui at row 7, but candidate schedules it too early; later target has lw a1,0x10c(v1), addiu a0,5, sw a1,0x188(v0) before calls/stores.\nChanging +0x184 from direct global offset to computed base pointer improved 855\u2192565. Equivalent +0x188 spelling and reordering __base pointer setup did not change diff. Removing pointer initialization regressed badly.\nBest score 565; target stores s0 to 0x184(v0), candidate aligns that, but target 0x188 store is still scheduled/expressed as D_80045AB8 and its lw 0x10c relation differs.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795573408.5324564,
+  "score_before": 855,
+  "score_after": 565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Not matched. Rewrite with direct &D_80045930 offsets scored 1890, worse than saved best 565. The compiler folds +0x184/+0x188 into D_80045AB4 and loses the lui/addiu pair for D_80045930. Reason for release now: this session is at low effort and the remaining gain needs a structural change, not a register tweak. Next step: restore saved best 565 and keep the base-pointer form from the handoff (`__base_D_80045930 = &D_80045930; *(s32 *)((char *)__base_D_80045930 + 0x184) = arg0;`). Then try declaring D_80045930 as an array so the stores use the lui/addiu base register.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795578950.408285,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Not matched. Best is saved 565 (historical, from codex-gpt-6-luna-low-4). Rewrites with a local base pointer for D_80045930, cached D_8007AFF8 pointer, and |= on the 0x44 field scored 2180, 2260 and 1030, all worse. The compiler folds D_80045930+0x184 into D_80045AB4 and schedules the $s1 load of D_8007AFF8 after the arg0 store. Next step: restore saved_best and change only the 0x44 read-modify-write to go through the saved-best base pointer; leave the 0x184 store form alone.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795583451.5229788,
+  "score_before": 2180,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Restored saved_best 565 source with __base pointers and a |= on the 0x44 field (current compile of the 0x44 write as an explicit struct field) and a direct &D_80045930 offset for the 0x188 store\nScore 1030 (worse than saved 565). Target still wants lui $s1 for D_8007AFF8 before the 0x21542C float store, and the 0x188 store after the D_8007AFF8 load; the compiler reorders the store to 0x184 and the 0x188 load against it.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795585733.2764704,
+  "score_before": 1890,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "claude-haiku-low-8: Not matched; saved best 565 remains. Two trials this session, both worse: (1) one local pointer p = D_8007AFF8 for all accesses with |= on 0x48/0x44: 2260. (2) same, but 0x188 store moved before the 0x21542C float store and the 0x215430 store: 2680. Both place the 0x184 store with lui $v0 for D_80045930 folded into D_80045AB4, and the target loads D_8007AFF8 into $s1 before the 0x184 store. Next step: restore saved_best 565 and test only the single 0x184 store placement (keep the original 565 statement order); do not use the local-pointer form again.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795589972.9644501,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Declared D_80045930 as s32 array and stored D_80045930[0x184/4] / [0x188/4] directly; float constants hoisted into locals; arg0 stored after the first call.\nScore 859 (better than 1579, still worse than saved 565). Frame is 0x18 instead of 0x20 and sw $ra/$s0/$s1 layout differs; the lui/addiu pair for D_80045930 is emitted after the 0x184 store, not before.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795620753.2303739,
+  "score_before": 3912,
+  "score_after": 859,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Compiled one hypothesis: one shared pointer local `p` for all D_8007AFF8 accesses, reloaded after func_8027206C, with the 0x48/0x44 accesses through p. Result: 1446 (67.1%), worse than saved best 565. The frame is wrong (extra $ra spill at 0x1c, $s2 used for the pointer) and the lui $at,0x21 float-constant ordering is off. Previous agents' single-pointer variants (2260, 2680) were also worse, so this family is exhausted. Next step: restore saved 565 and change only the order of the 0x21542C/0x215430 float stores and the 0x10C read to match the target's lui $at,0x21 placement; do not change the pointer locals.\nsingle pointer local p for D_8007AFF8 accesses (0x48/0x44 via p)\nscore 1446 (worse than 565)",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795624315.0027943,
+  "score_before": 1446,
+  "score_after": 1446,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "D_80045930 as s32 array with stores at [0x184/4] and [0x188/4]; D_8007AFF8 fields via char* casts; base pointer via local. Restoring saved_best (565) and making only the array change gave the same 1030 score.\n1030 (76.5%) best this session; saved best 565 is still better. Remaining diff: target keeps $s0 for arg0 and $s1 for the D_8007AFF8 base; mine swaps them. The lui/addiu for D_80045930 must come before the first float load; the 0x10C load and the 0xB0 swc1 are reordered.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795655169.0470662,
+  "score_before": 1446,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Not matched. Saved best (565) is still better than the current candidate (1030), so restore it with get_candidate(base=\"saved_best\") before continuing. Learned: `&D_80045930 + 0x184` folds into the symbol D_80045AB4 and loses the separate lui/addiu. Keep the base as a char* local (base = (char *)&D_80045930) so the target's `addiu v0,v0,%lo(D_80045930)` survives. Remaining diff is ordering: the target loads D_8007AFF8 into $s1 and computes the D_80045930 address before the float store to 0xB0.\nchar *base local for D_80045930 plus D_8007AFF8 field accesses, arg0 passed through func_8027003C\nscore 1030 (76.5%), worse than saved best 565",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795657902.2855933,
+  "score_before": 1890,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Not matched. Saved best (565) is still better than every rewrite tried this session (1030). Tried: char* base local, p = *(char**)&D_8007AFF8, separate |= statements, and an explicit `s32 saved = arg0` for the 0x184 store. The last one gave an identical diff (1030). Target keeps arg0 in $s0 across the first call (sw $s0,0x10($sp)) and uses $s1 for the D_8007AFF8 hi, so the arg0 save slot ordering is the mismatch. Next step: restore saved_best and work on the register assignment of arg0 vs the D_8007AFF8 pointer, not the store expression.",
+  "by": "claude-haiku-low-22",
+  "created_at": 1795670404.7119393,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Current rechecked best is 565 (87.1%, 44 instructions), restored from the previously saved candidate. Converting the first global call to ordinary statement regressed to 605; restoring saved best and adding a duplicate `__base_D_80045930 = &D_80045930;` returns the 565 best, removing 6 mismatch sites and introducing none. Further saved-best noise edits (unused temp, self-assignment) did not alter instructions. Local repair variants: typed D_8006A4FC fields and signedness had no effect; wrapping second call in do/while worsened. Remaining target mismatch is mainly register/order: target holds arg0 in $s0, D_8007AFF8 base in $s1; candidate differs in registers and order around D_80045930 + 0x184/188 stores and later global loads. Historical raw address report was 0x80045AB4 target vs 0x80045AB8 candidate (check against current exact diff). No match.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795678670.6263955,
+  "score_before": 1910,
+  "score_after": 565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Stopping this claim: the saved best (565) is still the best. The rewrite with u8* base and `|=` statements gave 2260, and the next step in the notes (typed s32* base, arg0 saved before the first call) is the only remaining untested idea. The diff is register allocation around the saved arg0 ($s0 vs $s1) and the D_80045930/D_8007AFF8 base-register choice, and I did not find a source form that fixes it within this session's low effort budget. Next step: test the s32* base variant and keep arg0 in a named local across the first call.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795681497.2745843,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Best remains the saved 565 candidate (rechecked). Tried a clean rewrite with a u8* obj base, `|=` on the 0x48/0x44 fields and a u8* p for D_8006A4FC: scored 2260, worse. Its diff: the target keeps arg0 in $s0 and D_8007AFF8 in $s1 (%hi), and loads D_8007AFF8 twice; the rewrite allocated $s1 to arg0 and emitted an extra D_80045AB4 base. Next step: restore saved best, then try typing the D_80045930 base as a local s32 pointer so the store at 0x184 uses the same $v0 as the 0x188 store.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795697737.8136573,
+  "score_before": 2260,
+  "score_after": 2260,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Best verified source = revision 9e27de6668fcea008ecc, rechecked score 395 (91%). Key improvement this session: declare `void func_802749F8(int *arg0);` and CALL IT WITH the D_8007AFF8 object (`func_802749F8((int *)*__base_D_8007AFF8);`), matching the matched callee prototype; rechecked 410 -> 395. Remaining target residual: target loads both float constants into f0 (0x21542C) and f1 (0x215430) BEFORE the D_80045930+0x184 store, uses a1 (not a2) for the 0x10C temp, and emits `addiu a0,5` later. Tried: (1) f32 locals c0/c1 for both constants -> loads hoisted before the first call, frame shrank 0x20 -> 0x18, score 834; (2) moving both float store statements before the 0x188 store -> const2 loaded early but into f0 (overwrites const1), temp still a2, score 515; (3) previous agents' single-pointer/u8*-base rewrites were much worse (1446-2260). Saved best remains 9e27de.\nf32 locals for both constants hoisted the loads before func_8027003C and broke the frame; reordering both float stores before the 0x188 store loaded const2 early but reused f0 and kept temp in a2\nlocals version score 834 (frame 0x18); store reorder score 515; best 395 unchanged",
+  "by": "opencode-hy4-flash-free-22",
+  "created_at": 1795910864.5226183,
+  "score_before": 395,
+  "score_after": 395,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
+ },
+ {
+  "function": "func_8028D5F0",
+  "text": "Verified inherited best at score 395 under SN64 GCC 2.8.1. Tried same-source rewrite; score remained 395 with 11 register/order differences. Tested correcting func_8027003C prototype to matched callee declaration, but compiler reports call argument mismatch because this caller passes two arguments. Preserve best; report prototype ambiguity instead of overriding caller evidence.\nRechecked score 395. Equivalent pointer-expression rewrite was neutral. Changing func_8027003C to matched char* prototype failed: caller supplies two arguments.\nNo improvement; preserve verified best.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796077359.0054467,
+  "score_before": 395,
+  "score_after": 395,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  }
 ]
