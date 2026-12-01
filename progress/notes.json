@@ -7250,15 +7250,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:86e1e0ee5de923a97fe6f306456a9544309ab6bfc465007b93abcac4a9c780f9"
  },
  {
-  "function": "func_8025C2B0",
-  "text": "Best 500 (94.8%). Pointer-based version: D_80075568 held in local p (set after func_802D0B28, so the lui $s0 lands there); D_209890 indexed via e = D_209890 + D_80074BB0*0x34, then *(s32*)(e+4). Still differs: target loads D_8005EA14 (lui $v0) before computing the D_209890 base (lui $a1); ours computes the index first. Loading D_8005EA14 into a0 before e gives 500 vs 505 without it. Moving a0 after e gives 505. Next step: try reordering the func_80107D8C and func_80268E6C/D_800305F8 statements, or the sw $zero,0x68 position (target puts it at the end of the store block).",
-  "by": "claude-haiku-low-5",
-  "created_at": 1795498984.201142,
-  "score_before": 2988,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
- },
- {
   "function": "func_802D3C90",
   "text": "Stalled at inherited best score 25; since claim I tried a plain equivalent then explicit index scaling and several statement-order/register variants; scores 30/25. The exact residual is the final byte loads/stores allocated oppositely: target lbu $a0,3($v0); lbu $v0,7($v0); D_80075F20 base in $v1; candidate uses $v1/$a0 and destination $v0. No applicable local repairs remain. Release to move on.",
   "by": "codex-gpt-6-luna-low-4",
@@ -31604,15 +31595,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
-  "function": "func_8025C2B0",
-  "text": "Best verified score 500 (94.8%), rechecked after header changes; 98 target/candidate instructions. Remaining mismatches center on scheduling/register allocation around call at .L8025C310: target loads D_8005EA14 into a0 before setting up D_209890 base in a1 and D_80074BB0 index; candidate swaps computations/registers. Candidate pointer expression differs in emitted address (target D_00209890, candidate showed D_00209894 in one variant) and load offset 4; preserve exact `*(s32 *)(e+4)`. Moving p+0x68 zero before func_80268E6C changed order but worsened score; saved best puts it after loading p+0x30. Local repair prototypes, signedness, declaration order, address temp did not improve. No reusable discovery.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795624833.2058408,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
- },
- {
   "function": "func_80225570",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Saved best is 415 (rechecked), and the int-argument variant regresses to 540. Next step: restore the saved best and test only the scheduling of the D_800591E0 address load ahead of the D_8002C110 and D_8002C112 loads, leaving the argument types unchanged.",
   "by": "claude-haiku-low-4",
@@ -47891,15 +47873,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0f5317ff3ff5ee756edb88ade0952f4677b6ba90f0ff2c89697b0e855a25da5d"
  },
  {
-  "function": "func_8025C2B0",
-  "text": "Six compiles without improvement completed (move on at 6/6). Best remains current rechecked saved candidate revision 890def33e6523d4820ef at score 500/98 instructions. No match. Attempts to reorder call argument evaluation, alter D_209890 pointer typing, and change table index scaling scored 650-1000; keep saved best. The current best already uses byte pointer `e = D_209890 + D_80074BB0 * 0x34;` and load `*(s32 *)(e + 4)`, but generated order differs from target. Target at call setup loads D_8005EA14 into a0 first, establishes D_209890 base in a1, then loads D_80074BB0 and forms index*0x34; candidate reorders global loads/computation and has register mismatches. Latest experiment with s32 pointer and factor 13 scored 650; it generated incorrect effective load offset 0x10. Next investigate compiler sequencing/source expression that yields target order while retaining byte arithmetic and exact +4 access.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795708369.9149427,
-  "score_before": 765,
-  "score_after": 650,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
- },
- {
   "function": "func_80234F44",
   "text": "Recovered 3700 candidate and confirmed six no-improvement compiles threshold. Examined close twin func_80235470 (85% similar; matched best 1380) and verified target begins with helper call then a1 radius square and radius test. An attempted fresh high-level rewrite did not compile (union member and loop-label scope), then restored last compiling candidate revision 45d7be8940f6c1432ea0; no verified improvement. Handoff: candidate still machine draft score 3700, uninitialized temp_fv1f, main initial test arithmetic/order and loop remain divergent; twin shows correct helper-frame pattern and target's corresponding arithmetic. Claim released at move-on threshold.",
   "by": "codex-gpt-6-luna-low-1",
@@ -49645,15 +49618,6 @@
   "score_before": 1495,
   "score_after": 1495,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b3a38ad2c1846e58d8baceb3264212056565b2fa8524b944035cd3362c189278"
- },
- {
-  "function": "func_8025C2B0",
-  "text": "Best now 370 (96.2%), revision 7173f88eea557e55be85: split `e = D_209890; e = e + D_80074BB0 * 0x34;` (was one expression) improved 500 -> 370. Remaining diff: target loads D_8005EA14 via $v0 hi-reg before the D_209890 lui into $a1, then reloads D_80074BB0 into $v1; candidate interleaves the D_209890 base computation with the D_80074BB0 index and reloads the EA14 value late.\nNext step: try ordering the `s32 a0 = D_8005EA14;` load after the index computation of e (or move D_209890 base into its own pointer local), testing with compile_patch on revision 7173f88eea557e55be85.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795717753.3276176,
-  "score_before": 500,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
  },
  {
   "function": "func_8025929C",
@@ -55218,15 +55182,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:24f898714ac5f89103455ca134917567e15ae9544a7dd8b9209933d85a960f80"
  },
  {
-  "function": "func_8025C2B0",
-  "text": "Best remains 370 (96.2%, 98 insns, revision 7173f88eea557e55be85). Tried this session: hoisting a0 = D_8005EA14 and idx = D_80074BB0 into separate locals before the D_209890 base computation: still 370, same diff. The remaining diff is load ordering: the target starts with lui $v0,%hi(D_8005EA14) and lw $a0 from it, then builds the D_209890 base in $a1, then loads D_80074BB0 into $v1 via $v0. Candidate starts with the D_209890 base and inserts an extra lui $a0 for D_8005EA14. Untested next step: make the D_8005EA14 read the first statement of the block, before any D_209890 expression, and keep D_80074BB0 read after the e-base computation.\na0 = D_8005EA14 and idx = D_80074BB0 hoisted into separate locals before e = D_209890 + idx*0x34\nscore 370 unchanged; same instruction diff",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795740922.1498256,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
- },
- {
   "function": "func_80275274",
   "text": "Stalled at 1035 across two compiles this session; the same diff has been reached 7 times by 3 agents. Candidate compiles only after declaring D_212078, D_8006A4FC, D_8007AFF8 as extern. Remaining diff: target `lw $v0,4($v0); beql $v0,$zero; beq $a0,$v0` tail vs candidate `bne $v0,$v1`, plus extra `move $s2,$a2` rows and mult/mfhi ordering in the /100 %100 pair. Tail rewrites (null-check ordering, -1 check placement) did not change the score. Next step: examine the tail with get_assembly(focus=mismatch) and consider the mult/mfhi order for the %100 and /100 pair first.",
   "by": "claude-haiku-low-1",
@@ -60549,15 +60504,6 @@
   "score_before": 1210,
   "score_after": 1210,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a7c994c2511cfafb7337d7ebce9e5893f936bd4b11c2c9f25c89b2d01359ef0c"
- },
- {
-  "function": "func_8025C2B0",
-  "text": "Rechecked saved best: current source scores 670 (93.3%), revision 13acc9f18d17f151defd. The recorded 370 source (revision 7173f88eea55) was not reproduced. Target has a `blez $zero, .Lbranch_18C` whose delay slot is `jal func_80001000`, followed by `addiu $sp,$sp,-0x28` and `j D_80001000`; the candidate has none of this. Two delay-slot instructions in a row is not supported by the decompiler, which suggests the extent or boundary is wrong here. Next step: check get_boundary_evidence / get_assembly(focus=\"mismatch\") for the tail of the function before tuning registers.\nreproduced saved-best source; scheduling and register tweaks (a0/idx hoisting) did not move the score off 670/370\ncompile scored 670 unchanged",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795825889.17497,
-  "score_before": 670,
-  "score_after": 670,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c8690fdb381a3682b19ec22565aa3b6bea558d0d3569e25bf1800a08fc039ba6"
  },
  {
   "function": "func_80272354",
@@ -67605,15 +67551,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f7e2abdac6a53d9eb30fd60ea184f5af8b1ef641957deb86ba279dc8dbaf82cb"
  },
  {
-  "function": "func_8025C2B0",
-  "text": "Cannot get closer by editing C: the remaining diff is the function tail (blez $zero,0x18c with delay-slot jal func_80001000, then addiu $sp,-0x28 and j D_80001000), which is outside the C body and suggests the extent is wrong. Saved best 360 at rev b9953eb1687786b5f283. Next step: get_boundary_evidence to check where the function really ends, then report_boundary if it stops before the blez.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795881544.265349,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c8690fdb381a3682b19ec22565aa3b6bea558d0d3569e25bf1800a08fc039ba6"
- },
- {
   "function": "func_8026E82C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The claim's candidate (rev e4b24b9190c795cb2160) is the m2c-style draft, which has a loop-and-goto structure that was not tested here. Saved best is rev 0d34c4fcc0b51baed0a1 (4690); the rewrite noted by earlier agents scored 6647, which is worse. Next step: start from rev 0d34c4fcc0b51baed0a1, fix the frame size first (target 0x40 with s4/s6 base pointer; ours 0x48 with extra s7), then the register allocation.",
   "by": "claude-haiku-low-2",
@@ -69184,15 +69121,6 @@
   "score_before": 508,
   "score_after": 508,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b48498c52eb24e3525b7a554fc51c5f82040f2507f50dbe180da3d0d29be824a"
- },
- {
-  "function": "func_8025C2B0",
-  "text": "Re-verified baseline 360. Found and applied a real improvement (360 -> 300, rev 451d9089041f69c71212): in source, move `*(s32 *)(p + 0x68) = 0;` to AFTER `*(f32 *)(p + 0x1C) = M2C_FIELD(D_8005E9F0, f32 *, 0x30);`; this schedules the zero store at target row 55 instead of 51. All other C-body instructions now match. The only 3 remaining target rows are trailing stub words at 0x8025C438/43C/440 (blez $zero,.+4; j func_80001000; addiu $sp,$sp,-0x28) belonging to the separate 12-byte symbol func_8025C438; they follow `jr $ra` + delay slot at 0x8025C430/434. No pure C emits two consecutive delay slots. Reported boundary end 0x8025C438 and proposed split_end once (pending user approval). Next step after approval: recompile the same candidate; it should score 0.",
-  "by": "opencode-hy4-flash-free-19",
-  "created_at": 1795927617.3687656,
-  "score_before": 360,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c8690fdb381a3682b19ec22565aa3b6bea558d0d3569e25bf1800a08fc039ba6"
  },
  {
   "function": "func_80246720",
@@ -75244,14 +75172,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:147d0428d4a0fc1b1eeabf98374f702135662298a3d0b0b3a6c18ab3d2cdb1ac"
  },
  {
-  "function": "func_8025C2B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Saved best 300 (rev 451d9089041f69c71212). Remaining 3 target rows are trailing stub words at 0x8025C438/43C/440 (blez $zero,0x18c; jal func_80001000 in delay slot; addiu $sp,-0x28; j D_80001000), which are outside this function's C body. Extent looks wrong, so this belongs to boundary review (split_end proposal already pending per prior agent). Not pursuing C changes until that is resolved.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795952173.9640868,
-  "score_before": 300,
-  "score_after": 300
- },
- {
   "function": "func_801032F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unchanged to keep the claim free. Saved best 740 (rev 084cc07d0ffa5dc599e0) per prior handoff. Note: the saved candidate's C fails to compile (undeclared D_100530/D_100534 in the prior draft; the shown source references them with a bare `extern char D_100530[]` that the compiler rejects in this form). Next step: fix the extern declarations in the saved C, then address the register allocation: keep the index in $a0 and move the working pointer into $s0 via `move $s0,$s2` in the bnez delay slot.",
   "by": "claude-haiku-low-4",
@@ -78519,14 +78439,6 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
- },
- {
-  "function": "func_8025C2B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not changed this session. Saved best 300 (rev 451d9089041f69c71212) matches the whole C body; the 3 remaining target rows (blez $zero,0x18c / jal func_80001000 in delay slot / addiu $sp,-0x28 / j D_80001000 at 0x8025C438-0x8025C440) are a trailing stub outside this function. Blocked on the pending boundary review (split_end proposal), not on C. Next step: once the split_end is approved, recompile the unchanged 451d9089041f69c71212 candidate and check whether the score drops to 0.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795962863.7797403,
-  "score_before": 300,
-  "score_after": 300
  },
  {
   "function": "func_8026F9B4",
@@ -84973,15 +84885,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:aecc3648658a8dd2a8bdbfb9f78799729b8b49e839b4e145d28b318ebc0748b8"
  },
  {
-  "function": "func_8025C2B0",
-  "text": "Saved candidate rechecks at score 2838. Verified boundary: function truly ends at 0x8025C438 after jr $ra delay-slot stack restore; following 12 bytes are separately labeled pad_8025C438, beginning blez $zero, then jump to func_80001000 and subsequent func_8025C444. Boundary evidence has no incomplete-end warning; do not extend function. One compile of pointer arithmetic cast made no score improvement (and duplicated diff class); prior 5 attempts unchanged. Candidate body is plausible, but residual diffs are register/stack scheduling; no improvement found.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796080461.8146067,
-  "score_before": 2838,
-  "score_after": 2838,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:32f8f2a89043ae4dcfbc7ece0dd7230660d0bf567f1a1fd4407629ff7d276720"
- },
- {
   "function": "func_8026A1F8",
   "text": "Verified saved best 1495 with current headers. One compile reproduced score 1495. Target first block branches bnez $a0 to 0xbc, keeps global base in $v1, and uses delay-slot lui reloads; candidate has shorter path/arg temporaries in $a2 and divergent delay-slot/branch shapes. Prior agents already tried several local repairs and equivalent rewrite scored worse (2060/2455). Keep saved best revision 2b8e6c5e3f103350abc2. Next useful attempt: restructure as two branch arms that reread D_80075AA8 each time, avoid hoist_D local, keep arg0 in $a0 and global address live in $v1.",
   "by": "codex-gpt-6-luna-low-17",
@@ -90882,5 +90785,102 @@
   "created_at": 1796079368.850098,
   "score_before": 955,
   "score_after": 955
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "Best 500 (94.8%). Pointer-based version: D_80075568 held in local p (set after func_802D0B28, so the lui $s0 lands there); D_209890 indexed via e = D_209890 + D_80074BB0*0x34, then *(s32*)(e+4). Still differs: target loads D_8005EA14 (lui $v0) before computing the D_209890 base (lui $a1); ours computes the index first. Loading D_8005EA14 into a0 before e gives 500 vs 505 without it. Moving a0 after e gives 505. Next step: try reordering the func_80107D8C and func_80268E6C/D_800305F8 statements, or the sw $zero,0x68 position (target puts it at the end of the store block).",
+  "by": "claude-haiku-low-5",
+  "created_at": 1795498984.201142,
+  "score_before": 2988,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "Best verified score 500 (94.8%), rechecked after header changes; 98 target/candidate instructions. Remaining mismatches center on scheduling/register allocation around call at .L8025C310: target loads D_8005EA14 into a0 before setting up D_209890 base in a1 and D_80074BB0 index; candidate swaps computations/registers. Candidate pointer expression differs in emitted address (target D_00209890, candidate showed D_00209894 in one variant) and load offset 4; preserve exact `*(s32 *)(e+4)`. Moving p+0x68 zero before func_80268E6C changed order but worsened score; saved best puts it after loading p+0x30. Local repair prototypes, signedness, declaration order, address temp did not improve. No reusable discovery.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795624833.2058408,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "Six compiles without improvement completed (move on at 6/6). Best remains current rechecked saved candidate revision 890def33e6523d4820ef at score 500/98 instructions. No match. Attempts to reorder call argument evaluation, alter D_209890 pointer typing, and change table index scaling scored 650-1000; keep saved best. The current best already uses byte pointer `e = D_209890 + D_80074BB0 * 0x34;` and load `*(s32 *)(e + 4)`, but generated order differs from target. Target at call setup loads D_8005EA14 into a0 first, establishes D_209890 base in a1, then loads D_80074BB0 and forms index*0x34; candidate reorders global loads/computation and has register mismatches. Latest experiment with s32 pointer and factor 13 scored 650; it generated incorrect effective load offset 0x10. Next investigate compiler sequencing/source expression that yields target order while retaining byte arithmetic and exact +4 access.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795708369.9149427,
+  "score_before": 765,
+  "score_after": 650,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "Best now 370 (96.2%), revision 7173f88eea557e55be85: split `e = D_209890; e = e + D_80074BB0 * 0x34;` (was one expression) improved 500 -> 370. Remaining diff: target loads D_8005EA14 via $v0 hi-reg before the D_209890 lui into $a1, then reloads D_80074BB0 into $v1; candidate interleaves the D_209890 base computation with the D_80074BB0 index and reloads the EA14 value late.\nNext step: try ordering the `s32 a0 = D_8005EA14;` load after the index computation of e (or move D_209890 base into its own pointer local), testing with compile_patch on revision 7173f88eea557e55be85.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795717753.3276176,
+  "score_before": 500,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "Best remains 370 (96.2%, 98 insns, revision 7173f88eea557e55be85). Tried this session: hoisting a0 = D_8005EA14 and idx = D_80074BB0 into separate locals before the D_209890 base computation: still 370, same diff. The remaining diff is load ordering: the target starts with lui $v0,%hi(D_8005EA14) and lw $a0 from it, then builds the D_209890 base in $a1, then loads D_80074BB0 into $v1 via $v0. Candidate starts with the D_209890 base and inserts an extra lui $a0 for D_8005EA14. Untested next step: make the D_8005EA14 read the first statement of the block, before any D_209890 expression, and keep D_80074BB0 read after the e-base computation.\na0 = D_8005EA14 and idx = D_80074BB0 hoisted into separate locals before e = D_209890 + idx*0x34\nscore 370 unchanged; same instruction diff",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795740922.1498256,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:abdf48a76307a61ded30aa784347c3b771b415d5345be7e624f306475cc9a41f"
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "Rechecked saved best: current source scores 670 (93.3%), revision 13acc9f18d17f151defd. The recorded 370 source (revision 7173f88eea55) was not reproduced. Target has a `blez $zero, .Lbranch_18C` whose delay slot is `jal func_80001000`, followed by `addiu $sp,$sp,-0x28` and `j D_80001000`; the candidate has none of this. Two delay-slot instructions in a row is not supported by the decompiler, which suggests the extent or boundary is wrong here. Next step: check get_boundary_evidence / get_assembly(focus=\"mismatch\") for the tail of the function before tuning registers.\nreproduced saved-best source; scheduling and register tweaks (a0/idx hoisting) did not move the score off 670/370\ncompile scored 670 unchanged",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795825889.17497,
+  "score_before": 670,
+  "score_after": 670,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c8690fdb381a3682b19ec22565aa3b6bea558d0d3569e25bf1800a08fc039ba6"
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "Cannot get closer by editing C: the remaining diff is the function tail (blez $zero,0x18c with delay-slot jal func_80001000, then addiu $sp,-0x28 and j D_80001000), which is outside the C body and suggests the extent is wrong. Saved best 360 at rev b9953eb1687786b5f283. Next step: get_boundary_evidence to check where the function really ends, then report_boundary if it stops before the blez.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795881544.265349,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c8690fdb381a3682b19ec22565aa3b6bea558d0d3569e25bf1800a08fc039ba6"
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "Re-verified baseline 360. Found and applied a real improvement (360 -> 300, rev 451d9089041f69c71212): in source, move `*(s32 *)(p + 0x68) = 0;` to AFTER `*(f32 *)(p + 0x1C) = M2C_FIELD(D_8005E9F0, f32 *, 0x30);`; this schedules the zero store at target row 55 instead of 51. All other C-body instructions now match. The only 3 remaining target rows are trailing stub words at 0x8025C438/43C/440 (blez $zero,.+4; j func_80001000; addiu $sp,$sp,-0x28) belonging to the separate 12-byte symbol func_8025C438; they follow `jr $ra` + delay slot at 0x8025C430/434. No pure C emits two consecutive delay slots. Reported boundary end 0x8025C438 and proposed split_end once (pending user approval). Next step after approval: recompile the same candidate; it should score 0.",
+  "by": "opencode-hy4-flash-free-19",
+  "created_at": 1795927617.3687656,
+  "score_before": 360,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c8690fdb381a3682b19ec22565aa3b6bea558d0d3569e25bf1800a08fc039ba6"
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Saved best 300 (rev 451d9089041f69c71212). Remaining 3 target rows are trailing stub words at 0x8025C438/43C/440 (blez $zero,0x18c; jal func_80001000 in delay slot; addiu $sp,-0x28; j D_80001000), which are outside this function's C body. Extent looks wrong, so this belongs to boundary review (split_end proposal already pending per prior agent). Not pursuing C changes until that is resolved.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795952173.9640868,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not changed this session. Saved best 300 (rev 451d9089041f69c71212) matches the whole C body; the 3 remaining target rows (blez $zero,0x18c / jal func_80001000 in delay slot / addiu $sp,-0x28 / j D_80001000 at 0x8025C438-0x8025C440) are a trailing stub outside this function. Blocked on the pending boundary review (split_end proposal), not on C. Next step: once the split_end is approved, recompile the unchanged 451d9089041f69c71212 candidate and check whether the score drops to 0.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795962863.7797403,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_8025C2B0",
+  "text": "Saved candidate rechecks at score 2838. Verified boundary: function truly ends at 0x8025C438 after jr $ra delay-slot stack restore; following 12 bytes are separately labeled pad_8025C438, beginning blez $zero, then jump to func_80001000 and subsequent func_8025C444. Boundary evidence has no incomplete-end warning; do not extend function. One compile of pointer arithmetic cast made no score improvement (and duplicated diff class); prior 5 attempts unchanged. Candidate body is plausible, but residual diffs are register/stack scheduling; no improvement found.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796080461.8146067,
+  "score_before": 2838,
+  "score_after": 2838,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:32f8f2a89043ae4dcfbc7ece0dd7230660d0bf567f1a1fd4407629ff7d276720"
  }
 ]
