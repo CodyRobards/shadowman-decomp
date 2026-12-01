@@ -7,27 +7,26 @@ void func_8022BF74(unsigned char *arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 a3 = arg3;
   u32 i = 0;
   u32 j;
+  u32 width;
   s32 w;
   s32 dst;
-  s32 *temp;
   if (arg0[5] != 0)
   {
     dst = D_8005979C;
     do
     {
       j = 0;
-      if (arg0[4] != 0)
+      if ((width = arg0[4]) != 0)
       {
         a3 = 4;
         do
         {
-          w = (arg0[4] * i) * 4;
-          ;
+          w = (i * width) * 4;
           *((s32 *) ((w + dst) + (j * 4))) = *((s32 *) (((((char *) src) + (total * 4)) - w) - a3));
           j++;
           a3 += 4;
         }
-        while (j < ((u8) arg0[4]));
+        while (j < (width = arg0[4]));
       }
       i++;
     }
@@ -35,4 +34,3 @@ void func_8022BF74(unsigned char *arg0, s32 arg1, s32 arg2, s32 arg3)
   }
   func_80103480(*((s32 **) (arg0 + 0xC)), D_8005979C, total * 4, a3);
 }
-

@@ -3324,15 +3324,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1a5f685b996653f92a7ce21968bb0a9eabd63e89307d0439c8960cf070c65b52"
  },
  {
-  "function": "func_8022BF74",
-  "text": "Best saved C revision 13ab8a6a4c1f0cacca8a, score 1025; current recheck confirms 1025. Tried explicit row/col counters (2715), then byte offset loops (3935), both worse. Loop computes width*height and reverses a flat array into global D_8005979C; target retains byte loads, multiply, and pointer-based indexed access with specific lbu/sltu sequences. Next step: inspect full target assembly and try a row pointer increment plus reverse source pointer, keeping loop bounds as u8 to preserve unsigned comparisons.\nExplicit row/col loop counters and pointer offset loops both worsened baseline.\nScores 2715 and 3935 versus saved best 1025.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795490787.9989328,
-  "score_before": 1025,
-  "score_after": 1025,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
   "function": "func_802299E8",
   "text": "Rewrote signed-negative bit operation and tested cached flags / alternate negation; revisions scored 980 or 685, versus saved 595.\nScore-best draft 49 target instructions; rewritten variants 47\u201348. Persistent mismatches: target uses bgezl then delay-slot behavior to form negative mask via negu/nor; rewrites lower to branch/j/addiu. One comparison instruction in a later branch differs, plus saved draft\u2019s $v1 flag register versus $a0 in alternates.",
   "by": "codex-gpt-6-luna-low-1",
@@ -20313,14 +20304,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e3eae2761034d0edf0747772601a239ddb8b4e576efaceca7784ee0c666ddc75"
  },
  {
-  "function": "func_8022BF74",
-  "text": "Baseline saved best score 1025 was reported and source candidate contains M2C macros/types, but current v29 standalone compilation lacks unsigned 8-bit type (u8), so copied candidate fails parsing at each u8 use. No substantive experiment completed. Rebuild using get_function(section=all) context declarations/available types or replace u8 casts with available equivalent only after checking typedefs; preserve best baseline.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795569400.7737885,
-  "score_before": 605,
-  "score_after": 605
- },
- {
   "function": "func_8022B274",
   "text": "Verified best score 10 (2 register-only mismatches: target loads arg0+0xC to $f2 and stores to global+0x38; candidate uses $f0). Reordering input loads made score 40 due to reversed field accesses. Similarity cue: helper func_8022B32C stores raw float field into s16 b, likely source methods use direct field assignments.\nDirect assignment instead of temporary yielded score 10, remaining two register diffs; reordering assignments worsened to 40.\nBest score 10 preserved; f38 field assigned directly from arg0+0xC; other temporaries retained.",
   "by": "codex-gpt-6-luna-low-4",
@@ -22687,15 +22670,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:78d58a9b6b032e421c5e81cdc96722d61b3fc4a53d2989dc6cc2e0238ff533cb"
  },
  {
-  "function": "func_8022BF74",
-  "text": "Current candidate d624396e570c688e57be is the raw m2c draft and does not compile (u8 undefined). Replacing u8 with explicit *(u8 *)((s8 *)arg0 + off) compiles but scores 1025, worse than saved best 605 (revision 13ab8a6a4c1f0cacca8a per prior handoff). Start from the saved best via get_candidate(base=\"saved_best\"), not the draft. Residual on the rewrite: target keeps the struct base in $t1 and reloads 0xC (lw $v1,0xc($t1)) before the D_8005979C address; ours re-derives the base each time and computes lui/sll earlier. Next step: from saved best 605, hoist the arg0 field loads into locals in the order the target uses (base pointer copy first, then field 0xC load, then the global address load).",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795577518.8328576,
-  "score_before": 1025,
-  "score_after": 1025,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
   "function": "func_8022C110",
   "text": "Not matched. One clean-rewrite attempt (a1=arg1&0xff, seed a3=a1>>1, per-row wrap loop, copy from arg0+0xC into D_80059794, final call with half*rows) scored 2340, worse than saved best 370. Target keeps srl on arg1 before andi 0xff, loads lbu 5($a0) twice, and hoists lui D_80059794 above the loops. Next step: start from saved_best (370) and change only the lui hoist, not a full rewrite.\nClean rewrite of the whole body with recomputed seed and loop control.\nScored 2340, worse than saved 370.",
   "by": "claude-haiku-low-9",
@@ -25035,15 +25009,6 @@
   "score_before": 2481,
   "score_after": 1163,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:d2acd1d5cb4f61522fbda10cac37ade018f7bd3e6c79309f62b81389a0160aba"
- },
- {
-  "function": "func_8022BF74",
-  "text": "u32 i/j counters, (u8) casts on loop bounds, w = arg0[4]*i*4 hoisted, dst = D_8005979C (value load), src = *(s32**)(arg0+0xC). Also tried hoisting n = arg0[4] into a local: score 2165, worse.\nBest is 580 (saved best 605 was an older source). Remaining diffs: target does lw v1,0xc(t1) before the inner loop and sltu against v1; mine reloads arg0[4] per iteration with a move from t4. A no-op patch (&& 1) gave no change.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795582420.388012,
-  "score_before": 1070,
-  "score_after": 580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
  },
  {
   "function": "func_802BA6BC",
@@ -28199,15 +28164,6 @@
   "created_at": 1795586979.7226562,
   "score_before": 145,
   "score_after": 145
- },
- {
-  "function": "func_8022BF74",
-  "text": "Measured saved_best source at 350 (46 target insns, 47 ours), not matched. Residual: target loads D_8005979C once into $v0 (lui/lw) before the inner-loop branch and keeps `lbu $v1,4(t1)` as the loop bound; ours reloads arg0[4] three times and places the lui after the first lbu. Next step: hoist n = arg0[4] into a u32 local used for the inner-loop bound and the w computation, and load D_8005979C before the outer test so the lui/lw pair precedes the byte loads. Note: hoisting n alone scored 2165 in an earlier session, so change the global load placement and the bound together.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795586997.8747659,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
  },
  {
   "function": "func_802299E8",
@@ -38503,15 +38459,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7d8b355f7db855b086a1482674deb0cc29c90cca7e5ce170e87aa936f51d0892"
  },
  {
-  "function": "func_8022BF74",
-  "text": "Saved candidate (rev 1cd88f1a1c58b742250f) compiles, score 350 (46 target vs 47 insns), not matched. Hoisting dst = D_8005979C before the loops scored 965 (worse). Residual: target loads lbu $v1,4(t1) once before the inner loop and reuses it for mult and the sltu bound; ours reloads arg0[4] per use. Next step: keep the in-loop D_8005979C load and try a single u8 local n = arg0[4] used for both mult and the inner bound.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795664013.81592,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
   "function": "func_8022C110",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Inherited candidate is messy repair output and fails to compile as written (SN64 exit status 33, D_80059794 declaration issue). Saved best 370 (revision 4ba5c82dcde1b01de33e) is the baseline to restore. Next step: restore saved best, then rewrite the outer loop with a clean declaration of D_80059794 and seed a1 as (arg1 & 0xff) >> 1 before the andi, per the target's srl-before-andi order.",
   "by": "claude-haiku-low-31",
@@ -41371,15 +41318,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:734d88704eb16aa221ce086d9c5b82a4a90e075bb9e90864614f3bbd4c28600c"
  },
  {
-  "function": "func_8022BF74",
-  "text": "Best candidate b3397fb8d402595f0ed9 scores 135 (46 target vs 47 ours). Key win: `dst = D_8005979C;` assigned just after `if (arg0[5] != 0)` (not inside the inner loop, not before the outer if) produces target's hoisted `lui $v0,%hi; lw $t3,%lo` and reduces score 350 -> 135. Residual 10 rows: target reuses `lbu $v1,4($t1)` from the outer if-check for the inner `mult $t0,$v1` and keeps it live through the bottom-of-loop reload; ours emits an extra `lbu` at inner-loop top (47th insn), uses `mult $v0,$t0`, `sll $a0,$a1,2`, `addu $v1,$t3,$v0`, and compares with `lbu $v0`/`sltu $v0,$a1,$v0`. Branch offsets are off by one instruction as a result. Tried with no score change: swapping multiplication operand order (`i * arg0[4]`), swapping `dst + w` to `w + dst`, removing redundant `(u8)` casts in loop conditions (all 135). A `u32 n = arg0[4]` local used for the if-check and multiply scored 1610 (register allocation collapses, loses `move $t1,$a0`), so avoid that shape.\ndst hoist after outer guard (135); operand-order swaps; cast removal; u8 local n (1610)\nThe extra `lbu $v0,4($t1)` at the top of the inner loop persists; target reuses the outer-check value in $v1.",
-  "by": "opencode-hy4-flash-free-13",
-  "created_at": 1795674662.6216402,
-  "score_before": 350,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
   "function": "func_8023AF20",
   "text": "Matched at score 0 (revision e41352a675ec1aef8967). Final shape: `flag = *(u16*)(arg0+0x78) & 2; temp_a0 = *(s32*)(arg0+0x80); D_8002C1B0 = temp_a0;` with unconditional store in the beqz delay slot, if/else converging on func_802244AC, then func_8023981C. Critical last fix: `temp_a0 = D_8005EA2C; temp_a0 += 0x3C;` for the func_802398C8 argument instead of `temp_a0 = D_8005EA2C + 0x3C;`.",
   "by": "opencode-hy4-flash-free-12",
@@ -42843,15 +42781,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:920ca19946ebe12c7cba463b556634b31dc3da23a7d41bac092b2667d69a00b0"
- },
- {
-  "function": "func_8022BF74",
-  "text": "Recompiled the saved candidate (rev b3397fb8d402): score 135, not matched. Its source has already been judged 6 times, so no new result came from it. Residual: the target loads `lbu $v1,4(t1)` once before the inner loop and reuses it for the mult and the sltu bound, while ours reloads arg0[4] per use (lbu $v0 three times). Next step: copy arg0[4] into a local u8 `cols` before the outer loop and use `cols` in the inner loop bound and in the mult, to see whether the compiler then reuses one load.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795679998.3553615,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
  },
  {
   "function": "func_8028AC90",
@@ -46403,15 +46332,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
  },
  {
-  "function": "func_8022BF74",
-  "text": "Best stays at saved score 135 (46 target vs 47 ours). Tried this session: caching arg0[4] in a local `u32 n4` (score 1700, worse). Target loads arg0[4] once and reuses it for mult and loop bound; the local-caching variant changed the register and order pattern too much. Next step: keep the saved best (b3397fb8d402) and try reusing the byte loaded from arg0[4] only for the inner loop bound, leaving `total` computed from a separate load, to match the lbu $v1,4($t1) row.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795691633.6957564,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
   "function": "func_80260368",
   "text": "Rechecked saved machine draft at 1450, then rewrote plain C with separate loops and direct conditions; compile scored 1150, improving 300 and producing 62/67 target instructions. Keep this 1150 candidate. Remaining key mismatch is entry/control flow: target has `beq $a0,1` to arg1 loop, then `slti $v0,$a0,2`, default direct jumps to shared epilogue at +0x104 for invalid args, then arg0/arg2 direct loops; candidate uses a different branch arrangement and returns. Source has the expected three loops and stride 0x20. A possible next experiment is structuring nested `if (arg0 != 1) { if (arg0 < 2) ... }` to force early invalid args to a common `return count` epilogue, preserving direct per-loop returns.",
   "by": "codex-gpt-6-luna-low-7",
@@ -47486,15 +47406,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "func_8022BF74",
-  "text": "Caching arg0[4] in local u8 n4 (rev e5471c60dab4), score 1695, worse than saved best 135.\nWorse: target reloads lbu from arg0 (move $t1,$a0 then lbu 4($t1)/5($t1)) and keeps $v1 for mult; caching moved the loads and register pattern. Do not cache arg0[4].",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795695147.9361959,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
  },
  {
   "function": "func_80241C88",
@@ -49334,15 +49245,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
  },
  {
-  "function": "func_8022BF74",
-  "text": "Saved candidate b3397fb8d402 re-verified at score 135 (46 vs 47 insns); unchanged source. Diff: target loads arg0[4] into $v1 and reuses it for mult and the loop bound; ours loads into $v0 and the order/registers shift from there. Caching arg0[4] in a local was tried earlier and is worse (1700). Next step: try a loop that keeps n4 in a s32 but reads arg0[4] only once per outer iteration, or try_local_repairs on the lbu/mult operand order.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795702086.4798555,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
   "function": "func_8021E1B8",
   "text": "Compiled the saved best (7898520a, score 170, 96.6%): unchanged. Already judged 11 times by 5 agents. Remaining diff is prologue order: target saves $s0 at 0x10 and loads lui %hi(D_800527D0) into $s0 first, then $s1 for D_8002C240; the candidate swaps these. Also the target stores 0x13 via a later addiu/sw pair, and loads (a1) into $v1 before the store to 4($a0). Next step: swap the order of the two lui/addiu address computations (D_800527D0 first) by declaring e before q with a different expression, not by moving the v4 store, which was already tried and is worse (765).",
   "by": "claude-haiku-low-6",
@@ -50577,15 +50479,6 @@
   "score_after": 330
  },
  {
-  "function": "func_8022BF74",
-  "text": "Plateau at score 135 (revision b3397fb8d402). Re-verified this session: same source, reached 11 times by 4 agents. Diff is ordering of the arg0[4] reloads: target loads lbu $v1,4($t1) before the beqz and reuses $v1 for mult; ours loads into $v0 and reloads at the loop bound. Caching arg0[4] in a local is worse (1695). Untested next step: write the inner loop bound as a separate u8 load compared against j before the loop instead of reusing arg0[4] inside the do-while.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795707235.4468436,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
   "function": "func_80233B0C",
   "text": "Saved best remains score 915 at revision 03d7d11325e28268d2b4; verified recheck equals historical best. Tried six local repair families; loop-backedge and branch inversion worsened (2295/2335), lifetime substitution worsened (1385), other variants unchanged. Capturing inner byte count into var_a1 explicitly worsened to 1130 (increased body by one instruction), so restore saved best. Target loop assembly loads the inner count into $v1, branches on it, then copies it to $a3; inner pointer in $a0 and outer table pointer is $a2. Current C reloads count in do/while condition, producing extra lbu and branch offsets shifted. Next step: restructure inner loop to preserve count in a distinct local u8 initialized once before loop, while retaining var_a1 as index; inspect target assembly at lines 40-70 when comparing register allocation.",
   "by": "codex-gpt-6-luna-low-1",
@@ -51166,15 +51059,6 @@
   "created_at": 1795709737.0520244,
   "score_before": 1774,
   "score_after": 1774
- },
- {
-  "function": "func_8022BF74",
-  "text": "Compiled this session: score 135 (97% match, 46 vs 47 insns), same as saved best, no improvement. Diff: target loads lbu $v1,4($t1) once before the beqz and reuses $v1 for mult and the loop bound; ours loads into $v0 and reloads arg0[4] at the loop bound. Caching arg0[4] in a local was already tried (worse, ~1700). Next step (untested): hoist the inner-loop bound into a local read before the outer beqz, keeping the outer test on arg0[5], so the first lbu feeds both the beqz and the mult.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795709764.687214,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
  },
  {
   "function": "func_80274A90",
@@ -56610,14 +56494,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
  },
  {
-  "function": "func_8022BF74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the assembly. Plateau at score 135 (revision ca38b062adcb9f233cf0) is already documented by several agents. Remaining diff: the target loads arg0[4] (lbu $v1,4($t1)) before the beqz and reuses it for mult; the candidate reloads it into $v0 and again at the loop bound. Caching arg0[4] in a local was worse (about 1700). Untested next step: write the inner loop with the loop bound as a separate u8 read ordered after the mult, or try compile_variants over the ordering of the arg0[4] reads.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795731666.7702458,
-  "score_before": 130,
-  "score_after": 130
- },
- {
   "function": "func_802D9400",
   "text": "My clean rewrite (revision 4659789453a56842ec09) scored 3780, worse than the saved best 1970, so it is not the baseline. It dropped the m2c switch shape and reordered the calls: the target loads D_8007E054 and calls func_802295C0 in a different order, and it has extra compare/branch instructions for the case-0 path. Next step: start from saved best (revision 0bb4f4b9d06f6de0f8a8) rather than this rewrite, and check the target's case-0 and case-1 block order against the assembly before editing.",
   "by": "claude-haiku-low-3",
@@ -61907,15 +61783,6 @@
   "score_before": 2380,
   "score_after": 2380,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24cb3d2f9641158dc71b3d881554445f5cd8ecc29a657181d2efa6b6d771e7b4"
- },
- {
-  "function": "func_8022BF74",
-  "text": "Rechecked baseline 125 (46 target vs 47 ours). Only 8 diffs: outer `lbu arg0[4]` in $v0 not $v1, extra inner-top `lbu`, `mult $v0,$t0` vs `mult $t0,$v1`, bottom load register and branch offsets. Tried u8 locals (1710/1085), operand swap, cast removal, declaration/signedness changes: all neutral or worse.",
-  "by": "opencode-hy4-flash-free-15",
-  "created_at": 1795813735.570841,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
  },
  {
   "function": "func_8022C110",
@@ -83151,15 +83018,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9b050cd702fce02cee6253874fb29235b0c06cbb84106ad9e9a46c80e7f3a783"
  },
  {
-  "function": "func_8022BF74",
-  "text": "Baseline saved candidate compiled at score 125 (46 target vs 47 ours); claim says move on after 4/4 compiles without improvement. Four attempts included initial baseline verification; local width cached in a block variable compiled same 125/identical 8 diffs; matched-twin inspired nested for loops worsened to 715. Target inner loop loads width into $v1, branches on it, and reuses $v1 in mult and comparison; current best reloads width into $v0. Candidate's score 125 is unchanged by attempts. Next step: compare exact matched C for func_8022BC48 and adapt its unsigned-byte nested for loops while preserving the a3=4 setup and this function's pointer arithmetic.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795964149.1249044,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
   "function": "func_801122B0",
   "text": "Not matched. Verified saved draft (rev 5b7398bd3332a3acbbfa) scores 1507, 112 vs 112 insns, 86.5% match. Residual is saved-register assignment and frame layout: target stores $s3 at 0x2c and $s0 at 0x20 with $ra at 0x30; ours uses $s4 at 0x30 and $s3 for arg2, $ra at 0x34. Target's `beqz $v0` branch targets differ by one byte (0x9c vs 0x9c, bytes 10400016 vs 10400015), and the target uses lw $ra-free epilogue. Earlier agents found reorder/inline/commutative permuter passes and source-variant rewrites gave no gain. Next step: make the arg2 local ($s0 in target) the first pointer-typed local, and add the missing `sw $s1,0x10($sp)` spill by keeping var_s1 live across the func_801176C0 call.",
   "by": "claude-haiku-low-10",
@@ -88226,15 +88084,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0684501abf7a103c7787c1347965be108b1b6f180e01f02286347b3d27a6724d"
  },
  {
-  "function": "func_8022BF74",
-  "text": "Best saved/rechecked 125 (97.2%, 8 mismatching rows; no match). Repeated the same exact diff many times. Alternate count caching, u8 bound local, unsigned total, while loops, and local repairs were neutral/worse; nested control restructuring worsened badly. Key remainder: target reloads width into $v1 before zero check, then mult $t0,$v1; candidate uses $v0 for width, changing branch offset by 4 bytes. Next try a narrowly scoped temporary/register-allocation hint to make the reloaded width live in $v1, while keeping current loop structure and original best expression exactly.",
-  "by": "codex-gpt-6-luna-low-17",
-  "created_at": 1796076387.1083624,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
   "function": "func_8022BE9C",
   "text": "Saved best revision 07ef1a9b7d7c9a0c0ca8 rechecks at 970. Modifying the trailing memcpy prototype to four args compiles at 970 (no improvement); preserving it reveals register mismatches. Two fresh nested-loop rewrites scored 3955 and 3790, and saved best restored. Target outline: saves arg0 in $t1, loads row count and src ptr before zero-row branch, loads global base into $t3, initializes row offset +4. Inner loop recomputes row*cols and col*cols via mult, uses lw(src + col*cols*4 + cols*4 - (row*4+4)), stores to global base + row*cols*4 + col*4; increments col, re-multiplies row*cols, loops; then increments row and t2 by 4. Candidate's overall operations similar but register allocations/control schedule are off. Next try keep source from saved best and force unsigned char dimensions/explicit pointer and row-byte variable to get target t1/t2/a3/v1 register shape.",
   "by": "codex-gpt-6-luna-low-16",
@@ -90841,5 +90690,156 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1e6ad27fb60f1c14a6398507f37cc37a17a482cb12264b48d1428dab4ee384f7"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Best saved C revision 13ab8a6a4c1f0cacca8a, score 1025; current recheck confirms 1025. Tried explicit row/col counters (2715), then byte offset loops (3935), both worse. Loop computes width*height and reverses a flat array into global D_8005979C; target retains byte loads, multiply, and pointer-based indexed access with specific lbu/sltu sequences. Next step: inspect full target assembly and try a row pointer increment plus reverse source pointer, keeping loop bounds as u8 to preserve unsigned comparisons.\nExplicit row/col loop counters and pointer offset loops both worsened baseline.\nScores 2715 and 3935 versus saved best 1025.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795490787.9989328,
+  "score_before": 1025,
+  "score_after": 1025,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Baseline saved best score 1025 was reported and source candidate contains M2C macros/types, but current v29 standalone compilation lacks unsigned 8-bit type (u8), so copied candidate fails parsing at each u8 use. No substantive experiment completed. Rebuild using get_function(section=all) context declarations/available types or replace u8 casts with available equivalent only after checking typedefs; preserve best baseline.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795569400.7737885,
+  "score_before": 605,
+  "score_after": 605
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Current candidate d624396e570c688e57be is the raw m2c draft and does not compile (u8 undefined). Replacing u8 with explicit *(u8 *)((s8 *)arg0 + off) compiles but scores 1025, worse than saved best 605 (revision 13ab8a6a4c1f0cacca8a per prior handoff). Start from the saved best via get_candidate(base=\"saved_best\"), not the draft. Residual on the rewrite: target keeps the struct base in $t1 and reloads 0xC (lw $v1,0xc($t1)) before the D_8005979C address; ours re-derives the base each time and computes lui/sll earlier. Next step: from saved best 605, hoist the arg0 field loads into locals in the order the target uses (base pointer copy first, then field 0xC load, then the global address load).",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795577518.8328576,
+  "score_before": 1025,
+  "score_after": 1025,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "u32 i/j counters, (u8) casts on loop bounds, w = arg0[4]*i*4 hoisted, dst = D_8005979C (value load), src = *(s32**)(arg0+0xC). Also tried hoisting n = arg0[4] into a local: score 2165, worse.\nBest is 580 (saved best 605 was an older source). Remaining diffs: target does lw v1,0xc(t1) before the inner loop and sltu against v1; mine reloads arg0[4] per iteration with a move from t4. A no-op patch (&& 1) gave no change.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795582420.388012,
+  "score_before": 1070,
+  "score_after": 580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Measured saved_best source at 350 (46 target insns, 47 ours), not matched. Residual: target loads D_8005979C once into $v0 (lui/lw) before the inner-loop branch and keeps `lbu $v1,4(t1)` as the loop bound; ours reloads arg0[4] three times and places the lui after the first lbu. Next step: hoist n = arg0[4] into a u32 local used for the inner-loop bound and the w computation, and load D_8005979C before the outer test so the lui/lw pair precedes the byte loads. Note: hoisting n alone scored 2165 in an earlier session, so change the global load placement and the bound together.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795586997.8747659,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Saved candidate (rev 1cd88f1a1c58b742250f) compiles, score 350 (46 target vs 47 insns), not matched. Hoisting dst = D_8005979C before the loops scored 965 (worse). Residual: target loads lbu $v1,4(t1) once before the inner loop and reuses it for mult and the sltu bound; ours reloads arg0[4] per use. Next step: keep the in-loop D_8005979C load and try a single u8 local n = arg0[4] used for both mult and the inner bound.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795664013.81592,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Best candidate b3397fb8d402595f0ed9 scores 135 (46 target vs 47 ours). Key win: `dst = D_8005979C;` assigned just after `if (arg0[5] != 0)` (not inside the inner loop, not before the outer if) produces target's hoisted `lui $v0,%hi; lw $t3,%lo` and reduces score 350 -> 135. Residual 10 rows: target reuses `lbu $v1,4($t1)` from the outer if-check for the inner `mult $t0,$v1` and keeps it live through the bottom-of-loop reload; ours emits an extra `lbu` at inner-loop top (47th insn), uses `mult $v0,$t0`, `sll $a0,$a1,2`, `addu $v1,$t3,$v0`, and compares with `lbu $v0`/`sltu $v0,$a1,$v0`. Branch offsets are off by one instruction as a result. Tried with no score change: swapping multiplication operand order (`i * arg0[4]`), swapping `dst + w` to `w + dst`, removing redundant `(u8)` casts in loop conditions (all 135). A `u32 n = arg0[4]` local used for the if-check and multiply scored 1610 (register allocation collapses, loses `move $t1,$a0`), so avoid that shape.\ndst hoist after outer guard (135); operand-order swaps; cast removal; u8 local n (1610)\nThe extra `lbu $v0,4($t1)` at the top of the inner loop persists; target reuses the outer-check value in $v1.",
+  "by": "opencode-hy4-flash-free-13",
+  "created_at": 1795674662.6216402,
+  "score_before": 350,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Recompiled the saved candidate (rev b3397fb8d402): score 135, not matched. Its source has already been judged 6 times, so no new result came from it. Residual: the target loads `lbu $v1,4(t1)` once before the inner loop and reuses it for the mult and the sltu bound, while ours reloads arg0[4] per use (lbu $v0 three times). Next step: copy arg0[4] into a local u8 `cols` before the outer loop and use `cols` in the inner loop bound and in the mult, to see whether the compiler then reuses one load.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795679998.3553615,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Best stays at saved score 135 (46 target vs 47 ours). Tried this session: caching arg0[4] in a local `u32 n4` (score 1700, worse). Target loads arg0[4] once and reuses it for mult and loop bound; the local-caching variant changed the register and order pattern too much. Next step: keep the saved best (b3397fb8d402) and try reusing the byte loaded from arg0[4] only for the inner loop bound, leaving `total` computed from a separate load, to match the lbu $v1,4($t1) row.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795691633.6957564,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Caching arg0[4] in local u8 n4 (rev e5471c60dab4), score 1695, worse than saved best 135.\nWorse: target reloads lbu from arg0 (move $t1,$a0 then lbu 4($t1)/5($t1)) and keeps $v1 for mult; caching moved the loads and register pattern. Do not cache arg0[4].",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795695147.9361959,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Saved candidate b3397fb8d402 re-verified at score 135 (46 vs 47 insns); unchanged source. Diff: target loads arg0[4] into $v1 and reuses it for mult and the loop bound; ours loads into $v0 and the order/registers shift from there. Caching arg0[4] in a local was tried earlier and is worse (1700). Next step: try a loop that keeps n4 in a s32 but reads arg0[4] only once per outer iteration, or try_local_repairs on the lbu/mult operand order.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795702086.4798555,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Plateau at score 135 (revision b3397fb8d402). Re-verified this session: same source, reached 11 times by 4 agents. Diff is ordering of the arg0[4] reloads: target loads lbu $v1,4($t1) before the beqz and reuses $v1 for mult; ours loads into $v0 and reloads at the loop bound. Caching arg0[4] in a local is worse (1695). Untested next step: write the inner loop bound as a separate u8 load compared against j before the loop instead of reusing arg0[4] inside the do-while.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795707235.4468436,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Compiled this session: score 135 (97% match, 46 vs 47 insns), same as saved best, no improvement. Diff: target loads lbu $v1,4($t1) once before the beqz and reuses $v1 for mult and the loop bound; ours loads into $v0 and reloads arg0[4] at the loop bound. Caching arg0[4] in a local was already tried (worse, ~1700). Next step (untested): hoist the inner-loop bound into a local read before the outer beqz, keeping the outer test on arg0[5], so the first lbu feeds both the beqz and the mult.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795709764.687214,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the assembly. Plateau at score 135 (revision ca38b062adcb9f233cf0) is already documented by several agents. Remaining diff: the target loads arg0[4] (lbu $v1,4($t1)) before the beqz and reuses it for mult; the candidate reloads it into $v0 and again at the loop bound. Caching arg0[4] in a local was worse (about 1700). Untested next step: write the inner loop with the loop bound as a separate u8 read ordered after the mult, or try compile_variants over the ordering of the arg0[4] reads.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795731666.7702458,
+  "score_before": 130,
+  "score_after": 130
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Rechecked baseline 125 (46 target vs 47 ours). Only 8 diffs: outer `lbu arg0[4]` in $v0 not $v1, extra inner-top `lbu`, `mult $v0,$t0` vs `mult $t0,$v1`, bottom load register and branch offsets. Tried u8 locals (1710/1085), operand swap, cast removal, declaration/signedness changes: all neutral or worse.",
+  "by": "opencode-hy4-flash-free-15",
+  "created_at": 1795813735.570841,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Baseline saved candidate compiled at score 125 (46 target vs 47 ours); claim says move on after 4/4 compiles without improvement. Four attempts included initial baseline verification; local width cached in a block variable compiled same 125/identical 8 diffs; matched-twin inspired nested for loops worsened to 715. Target inner loop loads width into $v1, branches on it, and reuses $v1 in mult and comparison; current best reloads width into $v0. Candidate's score 125 is unchanged by attempts. Next step: compare exact matched C for func_8022BC48 and adapt its unsigned-byte nested for loops while preserving the a3=4 setup and this function's pointer arithmetic.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795964149.1249044,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
+ },
+ {
+  "function": "func_8022BF74",
+  "text": "Best saved/rechecked 125 (97.2%, 8 mismatching rows; no match). Repeated the same exact diff many times. Alternate count caching, u8 bound local, unsigned total, while loops, and local repairs were neutral/worse; nested control restructuring worsened badly. Key remainder: target reloads width into $v1 before zero check, then mult $t0,$v1; candidate uses $v0 for width, changing branch offset by 4 bytes. Next try a narrowly scoped temporary/register-allocation hint to make the reloaded width live in $v1, while keeping current loop structure and original best expression exactly.",
+  "by": "codex-gpt-6-luna-low-17",
+  "created_at": 1796076387.1083624,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
  }
 ]
