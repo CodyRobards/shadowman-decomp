@@ -6401,15 +6401,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b3efc459d20fe46d2dde10adcafd6d0c824c4160b6a8a1b9bb2a22cdd383ab6a"
  },
  {
-  "function": "func_80258994",
-  "text": "Hand-written switch on state (case 0/1/2) at offset 0x6C of arg0->8. Best measured this session: 945 (87%) from my rewrite; saved best 775 is from an earlier attempt and remains the starting point. Remaining diff: target emits `beqz $s2` + nop for the early case-0 test, while my version gives `beql $s2,$zero`. Target also loads D_80075510 into $v0 before the `addiu $v0,2` (v0 reused), and places `swc1 $f0,8($s0)` after the add.s, so the case-2 block order differs. Next step: restore saved_best and try writing the case-1 `if` as an early-return form so the delay-slot nop appears; keep D_80075510 load before the state-2 constant.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795497834.8161097,
-  "score_before": 775,
-  "score_after": 775,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
- },
- {
   "function": "func_802748D4",
   "text": "Best: 1215 (83.3%) with the u16 idx version: D_8007AFF8 as u8 *, ent = D_212078 + D_8007AFF8[0x40]*0x6C, the modulus done as u32 (unsigned) and idx = (u16)m / 100. Signed s32 modulus variant scored 1620 (adds div-by-zero checks; wrong). Remaining diffs: the target's divisor is in $s0 via a `div $zero,$v0,$s0` (signed) and the `bnez $v0` branch at [39] is 0x110 vs ours 0x114. Next step: restore the 1215 candidate and move the (arg1 & 0xFF) >= 2 test so its branch lands on the same instruction (target branch 0x110).",
   "by": "claude-haiku-low-3",
@@ -28863,15 +28854,6 @@
   "score_after": 850
  },
  {
-  "function": "func_80258994",
-  "text": "Score remains 210. Local call_one_shot_scope (430), signedness (790), and switch_layout (705) repairs all worsened baseline; saved best retained. Remaining mismatch advisory flags constants/addresses, but prior address variants folded to same relocation. Next step: inspect get_assembly(focus=\"mismatch\") and test source representation for the target sw/relocation.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795590863.4693966,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
- },
- {
   "function": "func_802727EC",
   "text": "Compiled this claim: plain `void func_80272810(); void func_802727EC(void){ func_80272810(); }` scores 850 (saved best unchanged). Target is 2 insns (j func_80272810 after addiu $v1,$zero,0x3c), which is the switch-arm tail of func_802727A0, not a standalone function; a wrapper always emits a frame and jal. Needs boundary review: merge into func_802727A0 as a switch case, or report as fragment. Do not repeat standalone wrapper trials.",
   "by": "claude-haiku-low-8",
@@ -44247,15 +44229,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:a09e3d51e54b70b67ceb6661411eeded3f8f63a67ff566bf99b5d1e916b9958a"
  },
  {
-  "function": "func_80258994",
-  "text": "Rechecked saved best at score 210 (74 instructions). A source-layout perturbation did not change the diff. Reversing the multiplication operands scored 290; target specifically loads D_80074BC0 into $f1 before loading 0x203830 into $f0, while the C candidate loads in the opposite order. Earlier experiment dispatch rewrite and explicit if/else regressed to 1775 and 1970; restored saved best. Next step: keep the original multiplication semantics, but stage the constant load through a temporary/local before the product to encourage the target's address-load order.\nDispatch and operand-order variants; best current-verified score 210, reversed multiplication operands scored 290.\nRemaining mismatch is only FP load ordering around the multiply: target loads D_80074BC0 first then 0x203830.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795694599.8240912,
-  "score_before": 510,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
- },
- {
   "function": "func_8027AA00",
   "text": "claude-haiku-low-8: Final attempt this session. Stopping here at low effort: 295 is the best, and two variants gave no gain.",
   "by": "claude-haiku-low-8",
@@ -48093,15 +48066,6 @@
   "score_before": 340,
   "score_after": 340,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a57146494b43e92dcaaf0418cc73aa1500570d237982bdc879b986ed3af95441"
- },
- {
-  "function": "func_80258994",
-  "text": "Compiled the case-2 split-locals variant (gg/kk staging for D_80074BC0 * 0x203830) and the original case-1 store order.\nScore 210, unchanged from the saved best. Remaining diff is in case 1 store/call ordering: target emits the 0x2 store and the D_80075510 lui/lw before the func_80109918 arg setup, with `addiu $a2` at row 31; ours sets $v0=2 first.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795712920.067402,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
  },
  {
   "function": "func_80296840",
@@ -53596,15 +53560,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:53e605a5464981d3c4fc3596419a731216c74cf08185d696bb56c29504769eb6"
  },
  {
-  "function": "func_80258994",
-  "text": "Saved best 210 (revision 0c2861e2596a23c1699a) is the one to inherit; restore it with get_candidate(base=\"saved_best\"). This session's rewrite (revision 5e352679838de14649c8, 475) was worse: it moved the case-1 `0x2` store and the `D_80075510 + 0x16` store ahead of the func_80109918 argument setup, which left the `addiu $a2,$zero,0x17b` and the `lui/lw D_80075510` in the wrong order. Do not repeat that ordering. Still open from the saved best: case-1 store/call ordering and the D_80074BC0 * 0x203830 load order ($f1 before $f0). Next step: from saved_best, change only the case-1 call-argument setup (compute `0x17b` after the `D_80075510` store, not before), then compile once.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795736403.7542992,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
- },
- {
   "function": "func_802A0D54",
   "text": "Not matched. Best 245 (95.5%), candidate revision 3e24d6bf565f1a29fcfc: the m2c draft with the header cleaned up (globals as s32, Rec struct, `*(f32 *)0x215F24` in place of the double cast). Remaining diff is register-only: target loads &D_80036BAC into $a1 and &D_80036C98 into $a2 (mine: $a0/$a1), and the modulo uses `mfhi $a3` where mine uses $a2. Next step: swap the two address args of func_80296BC0 or stage them through locals to change the lui order, then recompile. Releasing now because this session's effort budget is spent; the next agent should start from this candidate.",
   "by": "claude-haiku-low-9",
@@ -58387,15 +58342,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e9f48545fa676d41357e9025366e87227ea0339568ab269f0b7cfbe92bf00b8b"
  },
  {
-  "function": "func_80258994",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 30; 2 differing rows (2 reordered; advisory).\nTarget: \nCandidate: lui $v0, %hi(D_80075510)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a0, $s1, 0x24\n  = addiu $a1, $zero, 0x7f\no T:  | C: lui $v0, %hi(D_80075510)\n  = addiu $a2, $zero, 0x17b\no T: lui $v0, %hi(D_80075510) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress on func_80258994 (best verified score 60, revision e4a53a4e98f8aaa3bb18): two independent fixes found. (1) case 0: the two stores must be `volatile`, and field_18 must be loaded into a local f32 temp BEFORE them inside a nested `{}` block \u2014 without volatile GCC hoists the s32=1 store into the beqz delay slot (score 510); with volatile but inline expression GCC emits sw before lwc1 (score 210); with the temp it emits lwc1, sw, swc1 (score 150). (2) case 1: bind `void *gp = D_80075510;` at the top of the if-block and store via gp; this hoists the global lui/lw ahead of the s0 stores and sinks `sh $v0,0x16($v1)` into the jal delay slot (score 60). Remaining diff: only 2 reordered rows \u2014 target has `addiu $a2,$zero,0x17b` BEFORE `lui $v0,%hi(D_80075510)`, ours has them swapped. Tried without effect: s32 arg2 local declared before gp, u8*/s16*/s32* gp pointer types, gp in nested block after stores, gp assigned via comma expression. The remaining swap is a fine scheduler ordering issue.\n\nBest 60 (99.1%) at revision ab12d2ae1d61b2ef1241. Saved fixes: case 0 keeps both stores volatile plus a local f32 temp for field_18 loaded in a nested {} block before them (210->150); removing volatile alone regresses to 510. Case 1 binds `void *gp = D_80075510;` at the top of the if-block and stores through gp (150->60). Only diff left: target emits addiu a2 before lui D_80075510, ours emits lui first (2 reordered rows). Tried with identical output: arg2 locals, gp typed u8*/s16*/s32*/const/register/u32, gp in nested block or comma assignment, call split with result temp, volatile case-1 stores. Regressions: call-first 85/285/390, shared gp 310, s16* gp 210. No untried applicable local repairs.\n30+ order/temporary/pointer-type/call-split variants plus anchored local repairs to flip lui after addiu a2\nbest stays 60, 2 reordered rows; alternatives identical or worse (85-485)",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795818519.843547,
-  "score_before": 210,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
- },
- {
   "function": "func_802217EC",
   "text": "Best remains score 1755 (83.2%, 106 candidate vs 105 target instructions). A brace-wrapped early return `if(!temp_s0){return ...;}` produced the best current candidate; changing `arg0` to s32* scored 2020; indexing the trailing return with `temp_s0*8` scored 2721; inverting the sign test scored 2345. The original unscaled return address is required by observed output. Two source variants with explicit byte-pointer cast and same-shaped condition were neutral (same diff). Main unresolved differences are instruction ordering around prologue and call, plus signed table-index expression (`slti v0,v0,0` target vs andi/srl candidate).\nEarly-return braces best 1755; pointer type change 2020; return index scale 2721; sign-test inversion 2345; byte-pointer cast neutral.\nSaved best 1755; target frame is 0x48, branch index uses sll by 3; final return is s1+s0 (not scaled).",
   "by": "codex-gpt-6-luna-low-7",
@@ -59383,15 +59329,6 @@
   "score_before": 420,
   "score_after": 420,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7526a2d2f967aa9a4a5003f3c11c4b03d36c6b6fc32c665985176a3de2c1aaf4"
- },
- {
-  "function": "func_80258994",
-  "text": "claude-haiku-low-3: Best 60 (99.1%, 74 insns both sides). The only diff is the placement of `lui $v0,%hi(D_80075510)`: the target has it at insn 30 and again at 32, my version has one copy. Same diff was reached 14 times before, so no further changes were made here. Next step: the `gp` local in case 1 and the `(s16)D_80075510 + 0x16` store in case 2 should each load D_80075510 separately, so try a version where case 2 reloads D_80075510 after the func_80109A1C call.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795823525.626268,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
  },
  {
   "function": "func_802B5C98",
@@ -66809,15 +66746,6 @@
   "score_after": 940
  },
  {
-  "function": "func_80258994",
-  "text": "Stalled at saved best 60 (74 insns, only diff: lui $v0,%hi(D_80075510) placement). Tried this session: moving the D_80075510 load into case 1 and case 2 separately (a local gp) scored 150, worse. Next step: keep the inherited best, and check whether the target orders the `addiu $a2,$zero,0x17b` arg setup before the lui, e.g. by passing the 0x17b arg via a local.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795882992.8358529,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
- },
- {
   "function": "func_80277400",
   "text": "Compiled the inherited candidate once: score 1245 (same as saved best, 83.1%), 71 vs 74 insns. Mismatch: the target computes the element address into $a2 and loads D_8006A4FC into $v1 before the float compare (`lw $v1,%lo(D_8006A4FC)`, `lwc1 $f12,0x1c($v1)`), and the candidate loads it twice and takes a different branch target (beqz 0x68 vs 0x70). Also the target's `and $v1,$v1,$a0` pair and `sw $v1,0x44($a1)` are missing. Next step: restructure the `0x44` flag update as `*(s32*)(...+0x44) &= ...` before the compare, and load D_8006A4FC once into a local.",
   "by": "claude-haiku-low-8",
@@ -74153,15 +74081,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4e64698e8197f19434245ddba28bf0cfb2676cd5bd0a022376e59f0e1dfaf9e9"
- },
- {
-  "function": "func_80258994",
-  "text": "Best 60 (74 insns both sides). Only diff: lui $v0,%hi(D_80075510) placed at insn 30 and again at 32 in target; ours has one copy, and the addiu $a2 arg setup order differs. Recompiled the saved candidate this session: still 60, no change. Same source reached ~17 times across agents. Tried: typed Rec version, scoped arg_17b local, separate gp loads per case (150, worse). Next step: test a split where the case-2 store to D_80075510+0x16 is written before the case-1 func_80109918 call path shares a single gp local, or use compile_patch on the lui ordering only.\nscoped arg_17b local plus shared gp local; separate gp per case\nscore 60 unchanged; row 30/32 lui placement still differs",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795952135.3448431,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
  },
  {
   "function": "func_8025C444",
@@ -90891,5 +90810,86 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
+ },
+ {
+  "function": "func_80258994",
+  "text": "Hand-written switch on state (case 0/1/2) at offset 0x6C of arg0->8. Best measured this session: 945 (87%) from my rewrite; saved best 775 is from an earlier attempt and remains the starting point. Remaining diff: target emits `beqz $s2` + nop for the early case-0 test, while my version gives `beql $s2,$zero`. Target also loads D_80075510 into $v0 before the `addiu $v0,2` (v0 reused), and places `swc1 $f0,8($s0)` after the add.s, so the case-2 block order differs. Next step: restore saved_best and try writing the case-1 `if` as an early-return form so the delay-slot nop appears; keep D_80075510 load before the state-2 constant.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795497834.8161097,
+  "score_before": 775,
+  "score_after": 775,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
+ },
+ {
+  "function": "func_80258994",
+  "text": "Score remains 210. Local call_one_shot_scope (430), signedness (790), and switch_layout (705) repairs all worsened baseline; saved best retained. Remaining mismatch advisory flags constants/addresses, but prior address variants folded to same relocation. Next step: inspect get_assembly(focus=\"mismatch\") and test source representation for the target sw/relocation.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795590863.4693966,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
+ },
+ {
+  "function": "func_80258994",
+  "text": "Rechecked saved best at score 210 (74 instructions). A source-layout perturbation did not change the diff. Reversing the multiplication operands scored 290; target specifically loads D_80074BC0 into $f1 before loading 0x203830 into $f0, while the C candidate loads in the opposite order. Earlier experiment dispatch rewrite and explicit if/else regressed to 1775 and 1970; restored saved best. Next step: keep the original multiplication semantics, but stage the constant load through a temporary/local before the product to encourage the target's address-load order.\nDispatch and operand-order variants; best current-verified score 210, reversed multiplication operands scored 290.\nRemaining mismatch is only FP load ordering around the multiply: target loads D_80074BC0 first then 0x203830.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795694599.8240912,
+  "score_before": 510,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
+ },
+ {
+  "function": "func_80258994",
+  "text": "Compiled the case-2 split-locals variant (gg/kk staging for D_80074BC0 * 0x203830) and the original case-1 store order.\nScore 210, unchanged from the saved best. Remaining diff is in case 1 store/call ordering: target emits the 0x2 store and the D_80075510 lui/lw before the func_80109918 arg setup, with `addiu $a2` at row 31; ours sets $v0=2 first.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795712920.067402,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
+ },
+ {
+  "function": "func_80258994",
+  "text": "Saved best 210 (revision 0c2861e2596a23c1699a) is the one to inherit; restore it with get_candidate(base=\"saved_best\"). This session's rewrite (revision 5e352679838de14649c8, 475) was worse: it moved the case-1 `0x2` store and the `D_80075510 + 0x16` store ahead of the func_80109918 argument setup, which left the `addiu $a2,$zero,0x17b` and the `lui/lw D_80075510` in the wrong order. Do not repeat that ordering. Still open from the saved best: case-1 store/call ordering and the D_80074BC0 * 0x203830 load order ($f1 before $f0). Next step: from saved_best, change only the case-1 call-argument setup (compute `0x17b` after the `D_80075510` store, not before), then compile once.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795736403.7542992,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
+ },
+ {
+  "function": "func_80258994",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 30; 2 differing rows (2 reordered; advisory).\nTarget: \nCandidate: lui $v0, %hi(D_80075510)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a0, $s1, 0x24\n  = addiu $a1, $zero, 0x7f\no T:  | C: lui $v0, %hi(D_80075510)\n  = addiu $a2, $zero, 0x17b\no T: lui $v0, %hi(D_80075510) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress on func_80258994 (best verified score 60, revision e4a53a4e98f8aaa3bb18): two independent fixes found. (1) case 0: the two stores must be `volatile`, and field_18 must be loaded into a local f32 temp BEFORE them inside a nested `{}` block \u2014 without volatile GCC hoists the s32=1 store into the beqz delay slot (score 510); with volatile but inline expression GCC emits sw before lwc1 (score 210); with the temp it emits lwc1, sw, swc1 (score 150). (2) case 1: bind `void *gp = D_80075510;` at the top of the if-block and store via gp; this hoists the global lui/lw ahead of the s0 stores and sinks `sh $v0,0x16($v1)` into the jal delay slot (score 60). Remaining diff: only 2 reordered rows \u2014 target has `addiu $a2,$zero,0x17b` BEFORE `lui $v0,%hi(D_80075510)`, ours has them swapped. Tried without effect: s32 arg2 local declared before gp, u8*/s16*/s32* gp pointer types, gp in nested block after stores, gp assigned via comma expression. The remaining swap is a fine scheduler ordering issue.\n\nBest 60 (99.1%) at revision ab12d2ae1d61b2ef1241. Saved fixes: case 0 keeps both stores volatile plus a local f32 temp for field_18 loaded in a nested {} block before them (210->150); removing volatile alone regresses to 510. Case 1 binds `void *gp = D_80075510;` at the top of the if-block and stores through gp (150->60). Only diff left: target emits addiu a2 before lui D_80075510, ours emits lui first (2 reordered rows). Tried with identical output: arg2 locals, gp typed u8*/s16*/s32*/const/register/u32, gp in nested block or comma assignment, call split with result temp, volatile case-1 stores. Regressions: call-first 85/285/390, shared gp 310, s16* gp 210. No untried applicable local repairs.\n30+ order/temporary/pointer-type/call-split variants plus anchored local repairs to flip lui after addiu a2\nbest stays 60, 2 reordered rows; alternatives identical or worse (85-485)",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795818519.843547,
+  "score_before": 210,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
+ },
+ {
+  "function": "func_80258994",
+  "text": "claude-haiku-low-3: Best 60 (99.1%, 74 insns both sides). The only diff is the placement of `lui $v0,%hi(D_80075510)`: the target has it at insn 30 and again at 32, my version has one copy. Same diff was reached 14 times before, so no further changes were made here. Next step: the `gp` local in case 1 and the `(s16)D_80075510 + 0x16` store in case 2 should each load D_80075510 separately, so try a version where case 2 reloads D_80075510 after the func_80109A1C call.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795823525.626268,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
+ },
+ {
+  "function": "func_80258994",
+  "text": "Stalled at saved best 60 (74 insns, only diff: lui $v0,%hi(D_80075510) placement). Tried this session: moving the D_80075510 load into case 1 and case 2 separately (a local gp) scored 150, worse. Next step: keep the inherited best, and check whether the target orders the `addiu $a2,$zero,0x17b` arg setup before the lui, e.g. by passing the 0x17b arg via a local.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795882992.8358529,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
+ },
+ {
+  "function": "func_80258994",
+  "text": "Best 60 (74 insns both sides). Only diff: lui $v0,%hi(D_80075510) placed at insn 30 and again at 32 in target; ours has one copy, and the addiu $a2 arg setup order differs. Recompiled the saved candidate this session: still 60, no change. Same source reached ~17 times across agents. Tried: typed Rec version, scoped arg_17b local, separate gp loads per case (150, worse). Next step: test a split where the case-2 store to D_80075510+0x16 is written before the case-1 func_80109918 call path shares a single gp local, or use compile_patch on the lui ordering only.\nscoped arg_17b local plus shared gp local; separate gp per case\nscore 60 unchanged; row 30/32 lui placement still differs",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795952135.3448431,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
  }
 ]
