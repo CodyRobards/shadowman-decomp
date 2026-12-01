@@ -22,6 +22,7 @@ void *func_8029B9F8(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4_in, s32 arg
     f32 temp_fv0f;
     void *temp_v0;
     f32 temp;
+    f32 temp2;
   arg4 = arg4_in;
   arg4_in = 0;
 
@@ -30,15 +31,17 @@ void *func_8029B9F8(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4_in, s32 arg
         (*(s32 *)((s8 *)temp_v0 + 0x6C)) = 7;
         (*(f32 *)((s8 *)temp_v0 + 0x5C)) = arg2;
         (*(f32 *)((s8 *)temp_v0 + 0xC)) = arg4;
-        temp = *(f32 *)0x215BB0;
+        temp2 = *(f32 *)0x215BB0;
+        temp = temp2;
         temp_fv0f = temp;
+        temp = *(f32 *)0x215BB4;
         (*(f32 *)((s8 *)temp_v0 + 0x58)) = arg6;
         (*(s8 *)((s8 *)temp_v0 + 0x72)) = (s8) arg7;
-        do { (*(f32 *)((s8 *)temp_v0 + 0x54)) = temp_fv0f; } while (0);
-        do { (*(f32 *)((s8 *)temp_v0 + 0x50)) = temp_fv0f; } while (0);
-        (*(f32 *)((s8 *)temp_v0 + 0x54)) = arg3;
-        (*(f32 *)((s8 *)temp_v0 + 0x4C)) = (f32) *(f32 *)0x215BB4;
+        { (*(f32 *)((s8 *)temp_v0 + 0x54)) = temp_fv0f; }
+        { (*(f32 *)((s8 *)temp_v0 + 0x50)) = temp_fv0f; }
+        (*(f32 *)((s8 *)temp_v0 + 0x4C)) = temp;
         (*(volatile f32 *)((s8 *)temp_v0 + 0x4C)) = arg4;
+        (*(volatile f32 *)((s8 *)temp_v0 + 0x54)) = arg3;
         (*(volatile f32 *)((s8 *)temp_v0 + 0x50)) = arg3;
         (*(s32 *)((s8 *)temp_v0 + 0x6C)) = arg5;
     }

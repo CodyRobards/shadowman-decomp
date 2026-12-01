@@ -5184,15 +5184,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4e6ad2a1a4142b398c6bba2eca80860410ae3ad65afe7a7cbb2eb99003480c2b"
  },
  {
-  "function": "func_8029B9F8",
-  "text": "Best historical score 660; my typed layout candidate rechecked at 880 (worse), and redundant rewrite also stayed 880. Target preserves two f32 constants at 0x215BB0 and 0x215BB4, stores them separately to offsets +0x54/+0x50 and +0x4C, then overwrites +0x4C with stack arg at +0x48. Current typed rewrite omitted the second constant store due incorrectly conflating fields; original draft includes it. Target unusual order loads stack float, then both constants, then writes args and constants, later overwrites fields. Next step: Restore saved_best and ensure +0x4C constant store retained; model function parameters as target f32 args in exact ABI order and optimize for target's stack args at sp+0x40/+0x48 and float-register callee-saved stores.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795495076.467337,
-  "score_before": 660,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
- },
- {
   "function": "func_802AAC10",
   "text": "Not matched. Best rechecked candidate is the saved 1412 (different source), current draft revision ff40bebbe2f625d485de scores 1899. Target frame is 0xA8 with s0 (arg0) and ra saved at 0xA0/0xA4. Layout observed: char buf at sp+0x10 (0x18 bytes, passed as the first arg to func_8025DD7C), s32 array sp+0x28 (7 words; sp+0x28..0x40 hold the 6 copies from arg0 0x84/0x88/0x8C, 0x54/0x58/0x5C, and the float from 0x2164DC at 0x40), sp+0x74 result word from func_802968C0, sp+0x78/0x7C zeroed, byte 0xFF at sp+0x80. The target keeps arg0 in $s0 across the call to func_802968C0, which the draft did not. Next step: declare the arrays at those exact offsets with 0xA8 frame (add a dummy local array of about 0x20 bytes at sp+0x84 or keep the volatile sp80), and make arg0 live across the func_802968C0 call.",
   "by": "claude-haiku-low-1",
@@ -20757,15 +20748,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7ee0be78fddcc544f7791ec87dfe19b942ca5116a82b1b98b1fc76e0f24725c4"
  },
  {
-  "function": "func_8029B9F8",
-  "text": "Rechecked saved historical best: 660, 37 vs 40 instructions. Preserved target's separate constant 0x215BB4 write to +0x4C, followed by later overwrite; changing that overwrite to arg2 instead of arg4 improved a much worse draft (1489\u2192660), but same diff has already been hit by previous agent and remaining mismatch is target-only `lui $at,0x21; lwc1 $f2,0x5bb4($at)` plus shifted stores. Keep saved best. The current source now emits this correct absolute address once but optimizer removes it because overwritten; target still has an earlier separate write. Need encode source/lifetime so both stores survive scheduling (e.g. volatile access or intervening observable store) while maintaining 0x215BB4, rather than changing frame or constants. Historical note about two float constants and stacked arg is useful; current 660 candidate differs at only 7 instruction rows.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795572613.65806,
-  "score_before": 1489,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
- },
- {
   "function": "func_80283AD0",
   "text": "Verified saved best remains score 1245. Tried changing callee first arg from loaded pointer+0x24 to loaded pointer itself: score 1290 (worse). Tried making D_8006A4FC temp a direct pointer cast: score 1850 (much worse); reverted to saved best. An unneeded self-assignment had no effect. Residual target's second call setup passes a stack record by value: loads three fields to a2/a3/t0, stores at sp+0x10/14/18, then reloads f32 from sp+0x14 in delay slot. Candidate currently fails to materialize that record in target order.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22701,15 +22683,6 @@
   "score_before": 1290,
   "score_after": 1290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
-  "function": "func_8029B9F8",
-  "text": "Not matched. Best kept score is 660 (saved). My rewrite with f32 locals c0/c1 scored 1599: it is missing the frame. The target has addiu $sp,-0x30 with sdc1 $f21/$f22 saves and an extra lwc1 from 0x38/0x40($sp) (stack-passed float args). My version uses -0x28 and only $f20/$f21. Next step: model arg3/arg4 as spilled across the func_80296BC0 call so the callee-saved double pair $f20-$f22 is live, then re-check the 0x215BB4 store order.\nf32 locals c0/c1 for the two constants, with the +0x4C overwrite changed to arg2\nscored 1599, worse than saved 660; frame size -0x28 instead of -0x30, missing sdc1 $f21/$f22 saves",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795578820.084362,
-  "score_before": 660,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
   "function": "func_802AAC10",
@@ -24860,15 +24833,6 @@
   "score_after": 30
  },
  {
-  "function": "func_8029B9F8",
-  "text": "Not matched; saved best 660 (83.5%). Tried the 0x215BB4 constant in a separate f32 local stored to +0x4C: worse (1508). Target frame is 0x30 with sdc1 $f21/$f22 saves and lwc1 0x38/0x40/0x48($sp) loads, so the real signature probably takes more stack-passed float args than the 8-param draft. Next step: add extra f32 params beyond arg7 so the callee reads stack slots 0x38..0x48, check the frame becomes 0x30, then fix the constant load.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795583533.5638652,
-  "score_before": 660,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
- },
- {
   "function": "func_8029FB2C",
   "text": "Saved best 690 still stands. Tried (a) void-call + return temp_v0 form: 1558. (b) saved draft with inline_fn swc1 hoisted above the arg2 branch: 1140. Neither improved. Main mismatch: target tail-jumps (j) to epilogue on the arg2 path and keeps the swc1 $f21 at 0x60 after the branch; ours emits jal. Next step: start from saved_best and test whether func_8029FBB0 should be declared void with a tail `return func_8029FBB0();` kept in the value-returning shape.",
   "by": "claude-haiku-low-7",
@@ -26216,15 +26180,6 @@
   "score_before": 1270,
   "score_after": 1270,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:1a18399b7ebe256b3f6e8182b37996d9c1ef93c064eee6ebc1efc6caadd9b36a"
- },
- {
-  "function": "func_8029B9F8",
-  "text": "Not matched; best stays 660 (83.5%). Tried: 11-arg signature (921, worse); 0x215BB4 as a separate f32 local stored to +0x4C before arg4 (660, same diff: the target's lui $at,0x21 / lwc1 $f2,0x5bb4($at) / swc1 $f2,0x4c($v1) is missing, the compiler reuses the constant). Stopping this session on budget. Next step: the target re-loads 0x215BB4 right before the 0x4C store, so try a fresh load of that constant in the store expression itself (no local), and check the 0x30 frame with extra stack-passed f32 args.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795585527.4936292,
-  "score_before": 921,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
   "function": "func_802CD43C",
@@ -28468,14 +28423,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
-  "function": "func_8029B9F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best stays 660. The target draft has 8 params but the stack loads (0x44/0x48/0x4C from caller area) and the 0x215BB4 constant reload before the 0x58 store show the real order differs. Did not get to a new compile this session (low budget). Next step: rebuild the signature from stack-slot usage (args 4-7 at caller sp+0x10..0x1C) and reorder the 0x215BB0/0x215BB4 loads to follow the target's lwc1 sequence.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795589768.373252,
-  "score_before": 660,
-  "score_after": 660
- },
- {
   "function": "func_80262ADC",
   "text": "Recompiled saved candidate (rev 7c02e709ce0bcc285bc0): still 185. Target emits `beq $a1,$v0` at 0x2c as 10a20006 with a `jr $ra` after it; candidate emits 10a20007 (extra instruction/branch shape mismatch). Single-return rewrite not tested. Next step: restructure so the default case falls into the shared return tail (one `return 1` at the end, no duplicate return in the e->a branch) and compile once.",
   "by": "claude-haiku-low-7",
@@ -30253,15 +30200,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
-  "function": "func_8029B9F8",
-  "text": "Not matched; saved best stays 660. Tried the signature (s32 a0, s32 a1, f32 a2, f32 a3, f32 arg4 at stack, s32 arg5, f32 arg6, s32 arg7) with one clean rewrite: score 1011, worse. Target loads the two float constants from 0x215BB0 and 0x215BB4 via lui/lwc1 into separate regs, and the draft drops them. Next step: start from the saved best (660) and add the two constant loads as locals before the stores to 0x54/0x50 and 0x4C, then fix the arg5/arg7 stack slots (0x44/0x4C).",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795620145.9399602,
-  "score_before": 952,
-  "score_after": 952,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
- },
- {
   "function": "func_8022EF10",
   "text": "Stalled at saved best 717 (revision 492d3961b47f7b9b49c8 / 7c67ab89832af89bbe4a). Measured mismatch: our frame is 0x50, target 0x48, and the target passes the stack-slot floats via mfc1 $a2/$a3 instead of swc1 to 0x10/0x14. Tried: callee prototype with u32 for args 4-5 gave 6365 (worse; it also emitted an unresolved .rdata relocation for a float literal, so don't use a float constant there). Prototype with s32 for args 6-7 was already recorded at 717. Next step: restore the saved best (get_candidate base=saved_best), then determine the true type of callee args 4-7 without introducing float literals, and check whether the frame drops to 0x48 before touching the lw/lbu order.",
   "by": "claude-haiku-low-3",
@@ -31173,15 +31111,6 @@
   "score_before": 775,
   "score_after": 775,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:03cdfdde7890c0c7da0278e1eff09c6f09d9d0d2bdc4e559bf472f29869e26f9"
- },
- {
-  "function": "func_8029B9F8",
-  "text": "Compiled the 8-arg float signature rewrite once: score 1011 (74.7%), worse than saved best 660. Remaining diff: target loads the float constants at 0x215BB0/0x215BB4 via lui $at + lwc1 into $f1/$f2 and stores them to 0x54/0x50 (and 0x4C from the constant). The rewrite drops those constants. Target also has args 2/3 in $f21/$f22 with sdc1 spills at 0x20/0x28, and the arg7 byte store goes after a lw from 0x44($sp), not 0x4C. Next step: write `*(f32 *)((s8 *)temp_v0+0x54) = D_00215BB0;` and `...0x4C = D_00215BB4;` as separate extern f32 reads (not arg3/arg4) and check the 0x44/0x4C stack slot for arg5.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795623991.7955475,
-  "score_before": 952,
-  "score_after": 952,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
   "function": "func_80114094",
@@ -34105,14 +34034,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
  },
  {
-  "function": "func_8029B9F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending at low effort. Inherited draft (saved best 660) unverified this run. Next step: compile the saved best once, then rebuild the signature from stack-slot usage (arg7 byte store follows a lw from 0x44($sp)); the 0x215BB0/0x215BB4 float constants should be written as *(f32 *)0x215BB0 and *(f32 *)0x215BB4 per the project's absolute-float rule.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795654739.6782084,
-  "score_before": 660,
-  "score_after": 660
- },
- {
   "function": "func_8022BE9C",
   "text": "Tried `var_lo = var_lo * var_a3;` (was `var_a3 * var_lo;`) on c486b6b9eb6476b61f73: still 1115, no effect. Target's first real divergence is in the inner loop: target has `beqz $v1` then `bnez $v0,0x3c`, ours has an extra `lbu $v0,4($t1)` + `beqz $v0,0x98` + `andi $a0,$t5,0xff`. Target's mult is `mult $a3,$v1` (a3 times the byte at arg0+4 loaded into v1), ours is `mult $v0,$a3`. Next step: restructure the inner loop so the byte at +4 is loaded once into a temp used for both the loop bound and the multiply, rather than re-reading it.\nswap multiply operands on var_lo = var_lo * var_a3\nscore unchanged at 1115",
   "by": "claude-haiku-low-22",
@@ -34700,14 +34621,6 @@
   "created_at": 1795657092.830492,
   "score_before": 995,
   "score_after": 995
- },
- {
-  "function": "func_8029B9F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed near the end of a low-effort session and released without compiling. Saved best 660 unverified. The draft's float constants should be written as *(f32 *)0x215BB0 / *(f32 *)0x215BB4, and its signature (8 params) needs checking against the caller-area stack loads at 0x44/0x48/0x4C.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795657098.7700791,
-  "score_before": 660,
-  "score_after": 660
  },
  {
   "function": "func_8022EF10",
@@ -37362,15 +37275,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
-  "function": "func_8029B9F8",
-  "text": "Not matched. Saved best 660 still stands. This session: (1) the plain-struct-store rewrite of the m2c draft scored 1151. Its diff was that the dead store to 0x4C was dropped. (2) Making that first 0x4C store volatile (`*(volatile f32 *)(temp_v0+0x4C) = *(f32 *)0x215BB4`) restored it and scored 980. The remaining diff is register allocation: the target keeps arg2/arg4 in $f20/$f21 with arg3 in $f22, and reads the 0x215BB0 constant before 0x40/0x44 spills.\nNext step: start from the saved best (660). Keep the volatile 0x4C store, and reorder the 0x54/0x50 stores so the 0x215BB0 constant is loaded before the arg6 store.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795670062.1182666,
-  "score_before": 1151,
-  "score_after": 980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
- },
- {
   "function": "func_80236820",
   "text": "Best score remains 385. Three additional compiles did not improve it. Tried pointer alias loop with i declared/initialized before pointer setup; explicit volatile stores made no difference. The target initializes i in $a1, then materializes scalar aliases for D_80061A04 and D_80061A00 into $a3/$a2 before array pointers; candidate schedules array pointers first and duplicates zero init in the loop.\nLoop pointer variations and volatile stores; score remained 385.\nCompiler moves zero counter setup later than target and reverses global pointer setup vs array pointers.",
   "by": "codex-gpt-6-luna-low-8",
@@ -39831,15 +39735,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:6a7714b28af5b6e5ec5c5c36899a1052377346d487206ccb1831d7573c5d0d44"
  },
  {
-  "function": "func_8029B9F8",
-  "text": "Stuck at 660 (83.5%). Target has a separate `lui $at,0x21; lwc1 $f2,0x5bb4($at)` load feeding `swc1 $f2,0x4c($p)` right after the 0x58/0x72/0x54/0x50 stores; candidates that load 0x215BB4 into a local or inline either fold it away or keep the same 660 diff. Signature: arg6 float comes from 0x48($sp), arg7 byte from 0x4C($sp), arg5 from 0x44($sp). Next step: try making the 0x215BB4 load a separate statement after the 0x50 store with arg4 kept as the 0x4C overwrite, or test a float-typed local for arg6 spill.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795677842.051728,
-  "score_before": 660,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
- },
- {
   "function": "osSetTimer",
   "text": "Compiled the next-step variant (a2/a3 stores before the OR, zero stores after it, no trailing move). Score 465, worse than saved best 420. Remaining diff: target has `bne $a0,$s0` at the same place but the candidate adds `move $a1,$v1` before the call path and `move $a2,$a1` after; the stores also reorder. Untested next step: keep the saved 420 source and try moving temp_v1 assignment after the if block so $v1 is not copied into $a1 on the branch.",
   "by": "claude-haiku-low-30",
@@ -40432,15 +40327,6 @@
   "score_before": 2344,
   "score_after": 1185,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:6197ee833f9a6d0f28559b5f530a0aab3b609b2b505e2f29bec08ad3c9f3fb5f"
- },
- {
-  "function": "func_8029B9F8",
-  "text": "Best 660 (saved C rechecked). Three C shapes tried: m2c draft, temp_v0 with nested float block (660), and loading 0x215BB4 inline into the 0x4C store (660, identical diff). Remaining diff: target has `lui $at,0x21; lwc1 $f2,0x5bb4($at)` before the `swc1 $f2,0x4c($v1)` store that precedes the arg4 store to 0x4C; our C dead-stores that load. Untested next step: find a way to keep that first 0x4C store (e.g. intervening alias through a second pointer, or order the 0x58/0x72 stores differently). The `p` alias variant scored 765, so avoid it.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795680050.6291645,
-  "score_before": 660,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
   "function": "func_801056DC",
@@ -44240,15 +44126,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
- },
- {
-  "function": "func_8029B9F8",
-  "text": "Tried typed-pointer draft (z/k from 0x215BB0/0x215BB4, stores in target order): score 780, worse than saved best 660. Target has lui $at,0x21 + lwc1 $f2,0x5bb4 between the 0x58 and 0x4C stores; the candidate does not reproduce that sequence. Next step: restore saved_best (660) and move the k load to just before the 0x4C store.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795693601.3653793,
-  "score_before": 952,
-  "score_after": 780,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
   "function": "func_80105530",
@@ -48350,15 +48227,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6aa4e893dd9fa1412aef8704340f2f410e58a5e6c7b59c4ed113a05809e2cc78"
- },
- {
-  "function": "func_8029B9F8",
-  "text": "Plain u8-offset field stores; float locals z=*(f32*)0x215BB0 and c1=*(f32*)0x215BB4 declared up front, arg5/arg7 as s32, arg7 stored as (s8). Also tried inlining *(f32*)0x215BB4 at the 0x4C store (no c1 local). Both score 660 (83.5%).\nScore 1151 -> 660 after moving the 0x58/0x72 stores ahead of the z-stores. Remaining diff: target loads 0x215BB4 (`lui $at,0x21; lwc1 $f2,0x5bb4($at)`) before the 0x54/0x50 stores; candidate does not, and its 0x4C store uses f20 where target uses f2.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795712913.224365,
-  "score_before": 660,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
   "function": "func_802473F0",
@@ -53905,15 +53773,6 @@
   "score_before": 1220,
   "score_after": 1220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2a1bfccc1a5788bee2d98e9c056072999fd95275fe09e9298f459269cbebfc16"
- },
- {
-  "function": "func_8029B9F8",
-  "text": "Not matched; releasing because three layout variants (nested blocks for z and v, v store moved after the 0x50 store) all stay at 660 with the same diff. Best 660 (rev 1a9f8190e5d1da2874c3). The remaining diff is one missing load: the target emits `lui $at,0x21; lwc1 $f2,0x5bb4($at)` right before the 0x4C store of the constant, and the candidate does not reproduce a separate $f2 load of 0x215BB4. This diff has been reached 15 times by 8 agents. Next step: test whether the constant is a second float param (not an absolute load) and try f32 v taken from a global or stack copy, rather than another block reshuffle.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795736341.7615995,
-  "score_before": 952,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
   "function": "func_80277400",
@@ -77677,15 +77536,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
  },
  {
-  "function": "func_8029B9F8",
-  "text": "Compiled saved baseline (current score 405). One no-op patch confirmed same 40-instruction output, so no gain. Focused mismatch rows 20+: target loads both constants at 0x215BB0 and 0x215BB4 before loading stack args at 0x48 and 0x4C, then loads arg7 at 0x44 before stores. Candidate instead loads arg7 after its second constant and assigns temp_fv0f into 0x54/0x50, then later stores arg3 to both 0x54/0x50. Target ordering: lwc1 constant 0x5BB0, lwc1 constant 0x5BB4; sw arg6 -> 0x58; lw 0x4C -> sb 0x72; lw 0x44; store constant B0 -> 0x54 and 0x50; store constant B4 -> 0x4C; store arg4-in-reg fs0 -> 0x4C; store arg3-reg fs1 -> 0x54/0x50; store loaded arg5 -> 0x6C. Candidate score 405 already carries incorrect redundant/volatile sequence; declaration and stack arg types likely need reconstructing.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795962193.7703252,
-  "score_before": 660,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
- },
- {
   "function": "func_802CAC7C",
   "text": "Saved best is GCC 2.7.2 draft, score 4748 under sn-n64-281. Adding missing D_80075568 declaration compiled at same score. Changing temp_ft1f source 0x218664\u21920x218668 scored 5328; restoring it returned 4748. Adding volatile char frame_pad[8] worsened to 5457 (frame grew from 0x78 to 0x80 vs target 0x70). Target starts with 0x70 frame, $a0=sp+0x18, reads globals at 0x218664 and 0x218668; candidate prologue is 0x78 frame with save slots shifted +8 and emits global address discrepancy at raw diff row 7 (target 0x00218668 vs candidate 0x00218664). Candidate body has pointer arithmetic/array locals and GCC-profile provenance; no expression rewrite matched.\nadded extern declaration; adjusted first global read; added 8-byte volatile padding (all scores no better)\nno improvement; saved best remains 4748",
   "by": "codex-gpt-6-luna-low-1",
@@ -83673,15 +83523,6 @@
   "created_at": 1796077176.2213824,
   "score_before": 1401,
   "score_after": 1401
- },
- {
-  "function": "func_8029B9F8",
-  "text": "Saved best rechecked 405. local repairs equal/worse. Target has 8 params and loads stack args at 0x40/44/48/4c; source field assignment order includes float constant loads then stores. Candidate's arg4/arg5 mapping is likely wrong per inherited notes (arg7 from stack +0x44 in old frame); inspect ABI stack-slot signature and use typed float constants at 0x215BB0/B4. Preserve saved best.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796077193.1082854,
-  "score_before": 952,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
   "function": "func_802908C0",
@@ -90882,5 +90723,173 @@
   "score_before": 370,
   "score_after": 370,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52857e654d4ac641cf3eeae500268ac42034d0e173555b144ae3829e420f611a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Best historical score 660; my typed layout candidate rechecked at 880 (worse), and redundant rewrite also stayed 880. Target preserves two f32 constants at 0x215BB0 and 0x215BB4, stores them separately to offsets +0x54/+0x50 and +0x4C, then overwrites +0x4C with stack arg at +0x48. Current typed rewrite omitted the second constant store due incorrectly conflating fields; original draft includes it. Target unusual order loads stack float, then both constants, then writes args and constants, later overwrites fields. Next step: Restore saved_best and ensure +0x4C constant store retained; model function parameters as target f32 args in exact ABI order and optimize for target's stack args at sp+0x40/+0x48 and float-register callee-saved stores.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795495076.467337,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Rechecked saved historical best: 660, 37 vs 40 instructions. Preserved target's separate constant 0x215BB4 write to +0x4C, followed by later overwrite; changing that overwrite to arg2 instead of arg4 improved a much worse draft (1489\u2192660), but same diff has already been hit by previous agent and remaining mismatch is target-only `lui $at,0x21; lwc1 $f2,0x5bb4($at)` plus shifted stores. Keep saved best. The current source now emits this correct absolute address once but optimizer removes it because overwritten; target still has an earlier separate write. Need encode source/lifetime so both stores survive scheduling (e.g. volatile access or intervening observable store) while maintaining 0x215BB4, rather than changing frame or constants. Historical note about two float constants and stacked arg is useful; current 660 candidate differs at only 7 instruction rows.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795572613.65806,
+  "score_before": 1489,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Not matched. Best kept score is 660 (saved). My rewrite with f32 locals c0/c1 scored 1599: it is missing the frame. The target has addiu $sp,-0x30 with sdc1 $f21/$f22 saves and an extra lwc1 from 0x38/0x40($sp) (stack-passed float args). My version uses -0x28 and only $f20/$f21. Next step: model arg3/arg4 as spilled across the func_80296BC0 call so the callee-saved double pair $f20-$f22 is live, then re-check the 0x215BB4 store order.\nf32 locals c0/c1 for the two constants, with the +0x4C overwrite changed to arg2\nscored 1599, worse than saved 660; frame size -0x28 instead of -0x30, missing sdc1 $f21/$f22 saves",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795578820.084362,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Not matched; saved best 660 (83.5%). Tried the 0x215BB4 constant in a separate f32 local stored to +0x4C: worse (1508). Target frame is 0x30 with sdc1 $f21/$f22 saves and lwc1 0x38/0x40/0x48($sp) loads, so the real signature probably takes more stack-passed float args than the 8-param draft. Next step: add extra f32 params beyond arg7 so the callee reads stack slots 0x38..0x48, check the frame becomes 0x30, then fix the constant load.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795583533.5638652,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Not matched; best stays 660 (83.5%). Tried: 11-arg signature (921, worse); 0x215BB4 as a separate f32 local stored to +0x4C before arg4 (660, same diff: the target's lui $at,0x21 / lwc1 $f2,0x5bb4($at) / swc1 $f2,0x4c($v1) is missing, the compiler reuses the constant). Stopping this session on budget. Next step: the target re-loads 0x215BB4 right before the 0x4C store, so try a fresh load of that constant in the store expression itself (no local), and check the 0x30 frame with extra stack-passed f32 args.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795585527.4936292,
+  "score_before": 921,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best stays 660. The target draft has 8 params but the stack loads (0x44/0x48/0x4C from caller area) and the 0x215BB4 constant reload before the 0x58 store show the real order differs. Did not get to a new compile this session (low budget). Next step: rebuild the signature from stack-slot usage (args 4-7 at caller sp+0x10..0x1C) and reorder the 0x215BB0/0x215BB4 loads to follow the target's lwc1 sequence.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795589768.373252,
+  "score_before": 660,
+  "score_after": 660
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Not matched; saved best stays 660. Tried the signature (s32 a0, s32 a1, f32 a2, f32 a3, f32 arg4 at stack, s32 arg5, f32 arg6, s32 arg7) with one clean rewrite: score 1011, worse. Target loads the two float constants from 0x215BB0 and 0x215BB4 via lui/lwc1 into separate regs, and the draft drops them. Next step: start from the saved best (660) and add the two constant loads as locals before the stores to 0x54/0x50 and 0x4C, then fix the arg5/arg7 stack slots (0x44/0x4C).",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795620145.9399602,
+  "score_before": 952,
+  "score_after": 952,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Compiled the 8-arg float signature rewrite once: score 1011 (74.7%), worse than saved best 660. Remaining diff: target loads the float constants at 0x215BB0/0x215BB4 via lui $at + lwc1 into $f1/$f2 and stores them to 0x54/0x50 (and 0x4C from the constant). The rewrite drops those constants. Target also has args 2/3 in $f21/$f22 with sdc1 spills at 0x20/0x28, and the arg7 byte store goes after a lw from 0x44($sp), not 0x4C. Next step: write `*(f32 *)((s8 *)temp_v0+0x54) = D_00215BB0;` and `...0x4C = D_00215BB4;` as separate extern f32 reads (not arg3/arg4) and check the 0x44/0x4C stack slot for arg5.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795623991.7955475,
+  "score_before": 952,
+  "score_after": 952,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending at low effort. Inherited draft (saved best 660) unverified this run. Next step: compile the saved best once, then rebuild the signature from stack-slot usage (arg7 byte store follows a lw from 0x44($sp)); the 0x215BB0/0x215BB4 float constants should be written as *(f32 *)0x215BB0 and *(f32 *)0x215BB4 per the project's absolute-float rule.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795654739.6782084,
+  "score_before": 660,
+  "score_after": 660
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed near the end of a low-effort session and released without compiling. Saved best 660 unverified. The draft's float constants should be written as *(f32 *)0x215BB0 / *(f32 *)0x215BB4, and its signature (8 params) needs checking against the caller-area stack loads at 0x44/0x48/0x4C.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795657098.7700791,
+  "score_before": 660,
+  "score_after": 660
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Not matched. Saved best 660 still stands. This session: (1) the plain-struct-store rewrite of the m2c draft scored 1151. Its diff was that the dead store to 0x4C was dropped. (2) Making that first 0x4C store volatile (`*(volatile f32 *)(temp_v0+0x4C) = *(f32 *)0x215BB4`) restored it and scored 980. The remaining diff is register allocation: the target keeps arg2/arg4 in $f20/$f21 with arg3 in $f22, and reads the 0x215BB0 constant before 0x40/0x44 spills.\nNext step: start from the saved best (660). Keep the volatile 0x4C store, and reorder the 0x54/0x50 stores so the 0x215BB0 constant is loaded before the arg6 store.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795670062.1182666,
+  "score_before": 1151,
+  "score_after": 980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Stuck at 660 (83.5%). Target has a separate `lui $at,0x21; lwc1 $f2,0x5bb4($at)` load feeding `swc1 $f2,0x4c($p)` right after the 0x58/0x72/0x54/0x50 stores; candidates that load 0x215BB4 into a local or inline either fold it away or keep the same 660 diff. Signature: arg6 float comes from 0x48($sp), arg7 byte from 0x4C($sp), arg5 from 0x44($sp). Next step: try making the 0x215BB4 load a separate statement after the 0x50 store with arg4 kept as the 0x4C overwrite, or test a float-typed local for arg6 spill.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795677842.051728,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Best 660 (saved C rechecked). Three C shapes tried: m2c draft, temp_v0 with nested float block (660), and loading 0x215BB4 inline into the 0x4C store (660, identical diff). Remaining diff: target has `lui $at,0x21; lwc1 $f2,0x5bb4($at)` before the `swc1 $f2,0x4c($v1)` store that precedes the arg4 store to 0x4C; our C dead-stores that load. Untested next step: find a way to keep that first 0x4C store (e.g. intervening alias through a second pointer, or order the 0x58/0x72 stores differently). The `p` alias variant scored 765, so avoid it.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795680050.6291645,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Tried typed-pointer draft (z/k from 0x215BB0/0x215BB4, stores in target order): score 780, worse than saved best 660. Target has lui $at,0x21 + lwc1 $f2,0x5bb4 between the 0x58 and 0x4C stores; the candidate does not reproduce that sequence. Next step: restore saved_best (660) and move the k load to just before the 0x4C store.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795693601.3653793,
+  "score_before": 952,
+  "score_after": 780,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Plain u8-offset field stores; float locals z=*(f32*)0x215BB0 and c1=*(f32*)0x215BB4 declared up front, arg5/arg7 as s32, arg7 stored as (s8). Also tried inlining *(f32*)0x215BB4 at the 0x4C store (no c1 local). Both score 660 (83.5%).\nScore 1151 -> 660 after moving the 0x58/0x72 stores ahead of the z-stores. Remaining diff: target loads 0x215BB4 (`lui $at,0x21; lwc1 $f2,0x5bb4($at)`) before the 0x54/0x50 stores; candidate does not, and its 0x4C store uses f20 where target uses f2.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795712913.224365,
+  "score_before": 660,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Not matched; releasing because three layout variants (nested blocks for z and v, v store moved after the 0x50 store) all stay at 660 with the same diff. Best 660 (rev 1a9f8190e5d1da2874c3). The remaining diff is one missing load: the target emits `lui $at,0x21; lwc1 $f2,0x5bb4($at)` right before the 0x4C store of the constant, and the candidate does not reproduce a separate $f2 load of 0x215BB4. This diff has been reached 15 times by 8 agents. Next step: test whether the constant is a second float param (not an absolute load) and try f32 v taken from a global or stack copy, rather than another block reshuffle.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795736341.7615995,
+  "score_before": 952,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Compiled saved baseline (current score 405). One no-op patch confirmed same 40-instruction output, so no gain. Focused mismatch rows 20+: target loads both constants at 0x215BB0 and 0x215BB4 before loading stack args at 0x48 and 0x4C, then loads arg7 at 0x44 before stores. Candidate instead loads arg7 after its second constant and assigns temp_fv0f into 0x54/0x50, then later stores arg3 to both 0x54/0x50. Target ordering: lwc1 constant 0x5BB0, lwc1 constant 0x5BB4; sw arg6 -> 0x58; lw 0x4C -> sb 0x72; lw 0x44; store constant B0 -> 0x54 and 0x50; store constant B4 -> 0x4C; store arg4-in-reg fs0 -> 0x4C; store arg3-reg fs1 -> 0x54/0x50; store loaded arg5 -> 0x6C. Candidate score 405 already carries incorrect redundant/volatile sequence; declaration and stack arg types likely need reconstructing.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795962193.7703252,
+  "score_before": 660,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "Saved best rechecked 405. local repairs equal/worse. Target has 8 params and loads stack args at 0x40/44/48/4c; source field assignment order includes float constant loads then stores. Candidate's arg4/arg5 mapping is likely wrong per inherited notes (arg7 from stack +0x44 in old frame); inspect ABI stack-slot signature and use typed float constants at 0x215BB0/B4. Preserve saved best.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796077193.1082854,
+  "score_before": 952,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_8029B9F8",
+  "text": "No exact match or second-model review submitted; best is unverified.\nseparate temp reuse, no-op self assignments, store reordering\n45 best; reversed FP load register remains",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796093366.5697312,
+  "score_before": 405,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  }
 ]
