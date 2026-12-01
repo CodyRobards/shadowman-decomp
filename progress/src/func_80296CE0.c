@@ -37,7 +37,8 @@ void func_80296CE0(s32 arg0) {
                 var_v1 += 0x74;
             } while (var_a1 < temp_a0);
         }
-        var_v1 = (var_a1 * 0x74) + D_8007BB28;
+        M2C_FIELD(&((struct { u8 pad[0x74]; } *) D_8007BB28)[var_a1], s32 *, 0x3C) = 0;
+        return;
     }
     M2C_FIELD(var_v1, s32 *, 0x3C) = 0;
 }
