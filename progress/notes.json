@@ -6123,15 +6123,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:bc3c1168b6b9c38cd96124f10fb98a6a8e0237db51ad2b342e8f151eb1014b8e"
  },
  {
-  "function": "func_802DD030",
-  "text": "Tried 3 rewrites of the m2c draft with a local frame: u8 frame[76] scored 2310, frame[72] scored 2298. Both are worse than the saved best 1487, so the saved best stays. Target frame is addiu $sp,-0x70 with saves at 0x58..0x68 (s0 at 0x58, s1 0x5c, s2 0x60, s3 0x64, ra 0x68). The draft's extra frame and early-return layout cause most of the diff. Next step: restore saved_best and check how the locals and out-args (a1=sp+0x50, a2=sp+0x52, a3=sp+0x10) are laid out before the call to func_802DEC84.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795496934.9566774,
-  "score_before": 1487,
-  "score_after": 1487,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
- },
- {
   "function": "func_802C5B44",
   "text": "Saved best 5197 (inherited C) is the baseline. Tried replacing `temp_v0 = D_80075598 + 4` with a direct `D_8007559C` base: worse (6157). The target loads D_8007559C via its own lui/addiu pair, while our C reuses one base. Next step: keep the `+4` form, but split the sp18/sp28 vector loads so the first `sw $zero` and the D_8007559C address are materialised in the target order.",
   "by": "claude-haiku-low-4",
@@ -27474,15 +27465,6 @@
   "score_after": 850
  },
  {
-  "function": "func_802DD030",
-  "text": "Best score 1370, achieved by shrinking the union backing local to bytes[68] to force the target 0x70 frame and using an explicit goto loop backedge. A further rewrite of the early nested branch regressed to 1800; restored saved best. Remaining target around byte-copy loop expects v1 = arg1 + a0 and v0 = s1 + a0, lbu 0(v0), increment, store 0xc(v1), slti/bnez, delay-slot v1 update. Candidate instead has a shifted source expression (sll/index and lbu +3) plus register/order differences. No known remaining local budget. Next step: recover pointer update/source address by making the loop use an explicit byte pointer to source initialized from var_s1 and incremented alongside destination, while preserving the 68-byte frame and goto backedge.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795588139.0735588,
-  "score_before": 1487,
-  "score_after": 1370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
- },
- {
   "function": "func_8029CCB0",
   "text": "Compiler detection: func_8029CCB0's saved C scores 100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, 295 under its own settings. Evidence: its code habits agree with that compiler better (+0 against -1). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-30064772982",
@@ -43254,15 +43236,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:bee148f4eada60dc4a3ac92a9b34d3999b7813775baef7a383a0702391770664"
  },
  {
-  "function": "func_802DD030",
-  "text": "Compiled the saved candidate once: score 1370 (88.1%), 116 target vs 121 ours. Not improved this session. The byte-copy loop is the main mismatch: target has `addu $v1,$s2,$a0` and `lbu $v0,($v0)` where ours uses `move`/`sll` and `lbu 3($v0)`; the early-return layout also differs. Next step: rewrite the byte-copy loop as indexed u8 reads from `var_s1 + var_a0` with the store address `arg1 + 0xC + var_a0`, keeping the goto backedge.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795689845.3603017,
-  "score_before": 4200,
-  "score_after": 1370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
- },
- {
   "function": "func_802CD2BC",
   "text": "Recompiled saved best (revision f64e601d26c9377df177): 680 (92.9%), 96 target vs 97 insns. Remaining diff is the tail block: target has beqz $v0,0x150 then lui $v0,0x8004 with a lwc1 from -0x7824($at) and the D_8003AD50 store after the branch; candidate has bnez $v0,0x160 and emits the swc1 with lui %hi(D_8003AD50). The two float constants 0x2187DC/0x2187E0 are swapped relative to the target. Already judged the same source 6 times. Next step: swap which branch arm loads 0x2187DC vs 0x2187E0 and test the store placement in the shared 'done' block, rather than rewriting the top half.",
   "by": "claude-haiku-low-1",
@@ -47313,15 +47286,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
-  "function": "func_802DD030",
-  "text": "Compiled a fresh rewrite this session (struct-union frame, indexed byte-copy loop, if/else restructure): score 3322, worse than saved best 1487. Its frame is 0x78 vs target 0x70 and the saved registers sit 8 bytes too high; the `lhu` vs `lw` loads at 0x2c/0x50 and the bne/beq sense also differ. Start from the saved best (revision 10358e35052378fb67ac), not from this rewrite. Next step: keep the saved best's 0x70 frame, then fix only the lhu/bne pair at sp+0x2c/0x50 with a u16 local.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795706626.89748,
-  "score_before": 3322,
-  "score_after": 3322,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
- },
- {
   "function": "func_80253984",
   "text": "Best candidate revision d36efa99b3ccd107e964 scores 100 (96 target insns, 97 candidate). Improved from 505 by case-0 grouped 3-word integer copy, preserving separate float load/store, then guarding early return on state != 0x7F. Attempt to reorder final stores scored 370; restore saved best. Remaining evidence is a single extra nop near target's final branch/epilogue; 6 independent local repairs did not change score (switch-layout regressed badly).\nCase-0 grouped integer copy + float temp yields 100; switch-layout, signedness, hoist, entry-scope, const-read local variants tied or regressed.\nCandidate emits one additional nop where target has bc1f delay slot followed by addiu $v0,3 and swc1. Try small declaration/temporary ordering or branch restructuring around case 2 to align delay-slot scheduling while keeping the verified case-0 structure.",
   "by": "codex-gpt-6-luna-low-7",
@@ -48545,15 +48509,6 @@
   "score_before": 80567,
   "score_after": 80567,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a440ffe1a5ab4879223f994a2d683e20f26b3187ee2403854974f04da3070a0f"
- },
- {
-  "function": "func_802DD030",
-  "text": "Stopping: this session's rewrite scored 2131, worse than saved best 1487 (saved draft recompiled at 1370). The frame layout (0x78 vs 0x70, saved registers 8 bytes high) and the byte-copy loop both differ, and I did not have a fix for either that I could verify within this session's budget. Next agent should start from saved_best (rev 10358e35052378fb67ac) and work on the frame size first.\nRewrite with u8 frame[76], explicit frame offsets, goto early returns, indexed byte-copy loop.\nScored 2131, worse than saved best 1487.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795713654.063654,
-  "score_before": 2131,
-  "score_after": 2131,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
  },
  {
   "function": "func_802AAC10",
@@ -54540,14 +54495,6 @@
   "score_after": 720
  },
  {
-  "function": "func_802DD030",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged so it is not left held. Saved best (rev 10358e35052378fb67ac, score 1487) is the baseline. Prior agents' rewrites scored 2131 and 3322 and both had a 0x78 frame vs target 0x70, with saved registers 8 bytes high, plus lhu/lw load mismatches at 0x2c/0x50 and a wrong bne/beq sense. Next step: restore saved_best, fix the frame size first (0x70), then the byte-copy loop.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795738658.044216,
-  "score_before": 1370,
-  "score_after": 1370
- },
- {
   "function": "func_802D6340",
   "text": "Current best 3070 (rechecked) after correcting callback declaration from pointer-returning to int-returning; this change matched substantially more body. Repair batch on current best yielded no improvements; changing D_800753E4 scalar/array, local read fence, address-taking, equality order all neutral; table struct and integer scaling to 4 neutral, scaling to 6 changed code worse/equal. Remaining target index uses sll 3; current expression emits sll 5. Other differences include target using global base D_8007BF58 in field writes where candidate uses other bases, and F88 comparisons register allocation. Next step: restructure callback table as typed two-word rows and use indexed row.fn access; inspect assembly around rows 15-30.",
   "by": "codex-gpt-6-luna-low-1",
@@ -57805,15 +57752,6 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1c60ed8b1ef95915ae17df8d9f2e1be34317f2de07c1a7d1286a3db149ba40ce"
- },
- {
-  "function": "func_802DD030",
-  "text": "Saved best 10358e35052378fb67ac scores 1382. Broad rewrite scores 3022. Target frame -0x70; candidate union extent 76 bytes.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795812493.2923396,
-  "score_before": 3022,
-  "score_after": 3022,
-  "handoff_inputs": "53b8b799b8ec759c2b6c87c3f33fca31ed19f7a127f0dc24761ad0a3a16b3192:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
  },
  {
   "function": "func_80247F98",
@@ -61241,15 +61179,6 @@
   "score_before": 50,
   "score_after": 20,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2b0d9ba49775a9761cde2dcea1945adcd14729e8a03fcd6cb42245a14336f89"
- },
- {
-  "function": "func_802DD030",
-  "text": "claude-haiku-low-10: compiled twice. Score 1382 -> 1122 (union 76 -> 80-byte frame, 0x78) -> 1110 (union bytes[68]; frame now 0x70, matching target). Remaining diff: the target uses 32-bit `addu` (bytes 0x21) for the pointer/arg moves (move $s1,$a0 / $s2,$a1 / $s3,$a2 / $s0,$v0 / $a0,$s2) while the candidate emits `daddu` (0x2d), so those locals probably should be s32 instead of void*/pointer. Also the target's sw/stack offsets are shifted by -8 relative to ours, which the frame fix should cover now.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795834249.314169,
-  "score_before": 3022,
-  "score_after": 1110,
-  "handoff_inputs": "53b8b799b8ec759c2b6c87c3f33fca31ed19f7a127f0dc24761ad0a3a16b3192:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
  },
  {
   "function": "func_80244A58",
@@ -70922,15 +70851,6 @@
   "score_before": 2075,
   "score_after": 2075,
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3ccbb7b8c5d53c9d66e10c0a786a95a4d5d7c0198fae62c81fb48a16c6978085"
- },
- {
-  "function": "func_802DD030",
-  "text": "claude-haiku-low-11: compiled the typed-s32 arg1 variant (arg1 as s32, pointer locals as s32). Score stays 845, the same as the saved best, and the move encodings are still daddu (0x2d) where the target has addu (0x21). Changing arg1 to s32 alone does not change the move encoding, so the 64-bit moves come from the local pointer-typed temps or the union, not from arg1. Next step: keep the 845 baseline and make the $s1/$s2/$s3 copies come from a single s32 local per argument (e.g. `s32 a0_copy = arg0;`) instead of reusing the arguments directly. Do not repeat the s32-arg1 signature change; it was tried and gave no improvement.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795938500.7873688,
-  "score_before": 1110,
-  "score_after": 845,
-  "handoff_inputs": "53b8b799b8ec759c2b6c87c3f33fca31ed19f7a127f0dc24761ad0a3a16b3192:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
  },
  {
   "function": "func_8022855C",
@@ -85097,15 +85017,6 @@
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:73276dc701412965d9d2228615006fccc20ff7a15352502562fc2e261259f860"
  },
  {
-  "function": "func_802DD030",
-  "text": "Rechecked baseline 830. Supplying temp_a1 and var_s1 to func_802DE330 produced 840 with 116 instructions, recovering argument moves but differing in scheduling and result register. Split pointer addition scored 830 unchanged.\nPass three arguments to func_802DE330; split pointer addition in copy loop\nThree arguments score 840 versus 830, and split addition is unchanged",
-  "by": "codex-gpt-6.1-terra-5",
-  "created_at": 1796083076.4307795,
-  "score_before": 830,
-  "score_after": 830,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
- },
- {
   "function": "func_802CC460",
   "text": "Saved best 1863 uses uninitialized temp_lo and temp_div and is not semantically sound. Target divides arg0 by 3 with divu and retains quotient for inner loop. Replacing with arg0 / 3U gives 2343 (compiler uses multiply); volatile divisor gives 2583 and larger frame. Local repairs: explicit goto 2038; signedness and declaration order unchanged.",
   "by": "codex-gpt-6.1-terra-4",
@@ -90882,5 +90793,94 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802DD030",
+  "text": "Tried 3 rewrites of the m2c draft with a local frame: u8 frame[76] scored 2310, frame[72] scored 2298. Both are worse than the saved best 1487, so the saved best stays. Target frame is addiu $sp,-0x70 with saves at 0x58..0x68 (s0 at 0x58, s1 0x5c, s2 0x60, s3 0x64, ra 0x68). The draft's extra frame and early-return layout cause most of the diff. Next step: restore saved_best and check how the locals and out-args (a1=sp+0x50, a2=sp+0x52, a3=sp+0x10) are laid out before the call to func_802DEC84.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795496934.9566774,
+  "score_before": 1487,
+  "score_after": 1487,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
+ },
+ {
+  "function": "func_802DD030",
+  "text": "Best score 1370, achieved by shrinking the union backing local to bytes[68] to force the target 0x70 frame and using an explicit goto loop backedge. A further rewrite of the early nested branch regressed to 1800; restored saved best. Remaining target around byte-copy loop expects v1 = arg1 + a0 and v0 = s1 + a0, lbu 0(v0), increment, store 0xc(v1), slti/bnez, delay-slot v1 update. Candidate instead has a shifted source expression (sll/index and lbu +3) plus register/order differences. No known remaining local budget. Next step: recover pointer update/source address by making the loop use an explicit byte pointer to source initialized from var_s1 and incremented alongside destination, while preserving the 68-byte frame and goto backedge.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795588139.0735588,
+  "score_before": 1487,
+  "score_after": 1370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
+ },
+ {
+  "function": "func_802DD030",
+  "text": "Compiled the saved candidate once: score 1370 (88.1%), 116 target vs 121 ours. Not improved this session. The byte-copy loop is the main mismatch: target has `addu $v1,$s2,$a0` and `lbu $v0,($v0)` where ours uses `move`/`sll` and `lbu 3($v0)`; the early-return layout also differs. Next step: rewrite the byte-copy loop as indexed u8 reads from `var_s1 + var_a0` with the store address `arg1 + 0xC + var_a0`, keeping the goto backedge.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795689845.3603017,
+  "score_before": 4200,
+  "score_after": 1370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
+ },
+ {
+  "function": "func_802DD030",
+  "text": "Compiled a fresh rewrite this session (struct-union frame, indexed byte-copy loop, if/else restructure): score 3322, worse than saved best 1487. Its frame is 0x78 vs target 0x70 and the saved registers sit 8 bytes too high; the `lhu` vs `lw` loads at 0x2c/0x50 and the bne/beq sense also differ. Start from the saved best (revision 10358e35052378fb67ac), not from this rewrite. Next step: keep the saved best's 0x70 frame, then fix only the lhu/bne pair at sp+0x2c/0x50 with a u16 local.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795706626.89748,
+  "score_before": 3322,
+  "score_after": 3322,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
+ },
+ {
+  "function": "func_802DD030",
+  "text": "Stopping: this session's rewrite scored 2131, worse than saved best 1487 (saved draft recompiled at 1370). The frame layout (0x78 vs 0x70, saved registers 8 bytes high) and the byte-copy loop both differ, and I did not have a fix for either that I could verify within this session's budget. Next agent should start from saved_best (rev 10358e35052378fb67ac) and work on the frame size first.\nRewrite with u8 frame[76], explicit frame offsets, goto early returns, indexed byte-copy loop.\nScored 2131, worse than saved best 1487.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795713654.063654,
+  "score_before": 2131,
+  "score_after": 2131,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
+ },
+ {
+  "function": "func_802DD030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged so it is not left held. Saved best (rev 10358e35052378fb67ac, score 1487) is the baseline. Prior agents' rewrites scored 2131 and 3322 and both had a 0x78 frame vs target 0x70, with saved registers 8 bytes high, plus lhu/lw load mismatches at 0x2c/0x50 and a wrong bne/beq sense. Next step: restore saved_best, fix the frame size first (0x70), then the byte-copy loop.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795738658.044216,
+  "score_before": 1370,
+  "score_after": 1370
+ },
+ {
+  "function": "func_802DD030",
+  "text": "Saved best 10358e35052378fb67ac scores 1382. Broad rewrite scores 3022. Target frame -0x70; candidate union extent 76 bytes.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795812493.2923396,
+  "score_before": 3022,
+  "score_after": 3022,
+  "handoff_inputs": "53b8b799b8ec759c2b6c87c3f33fca31ed19f7a127f0dc24761ad0a3a16b3192:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
+ },
+ {
+  "function": "func_802DD030",
+  "text": "claude-haiku-low-10: compiled twice. Score 1382 -> 1122 (union 76 -> 80-byte frame, 0x78) -> 1110 (union bytes[68]; frame now 0x70, matching target). Remaining diff: the target uses 32-bit `addu` (bytes 0x21) for the pointer/arg moves (move $s1,$a0 / $s2,$a1 / $s3,$a2 / $s0,$v0 / $a0,$s2) while the candidate emits `daddu` (0x2d), so those locals probably should be s32 instead of void*/pointer. Also the target's sw/stack offsets are shifted by -8 relative to ours, which the frame fix should cover now.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795834249.314169,
+  "score_before": 3022,
+  "score_after": 1110,
+  "handoff_inputs": "53b8b799b8ec759c2b6c87c3f33fca31ed19f7a127f0dc24761ad0a3a16b3192:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
+ },
+ {
+  "function": "func_802DD030",
+  "text": "claude-haiku-low-11: compiled the typed-s32 arg1 variant (arg1 as s32, pointer locals as s32). Score stays 845, the same as the saved best, and the move encodings are still daddu (0x2d) where the target has addu (0x21). Changing arg1 to s32 alone does not change the move encoding, so the 64-bit moves come from the local pointer-typed temps or the union, not from arg1. Next step: keep the 845 baseline and make the $s1/$s2/$s3 copies come from a single s32 local per argument (e.g. `s32 a0_copy = arg0;`) instead of reusing the arguments directly. Do not repeat the s32-arg1 signature change; it was tried and gave no improvement.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795938500.7873688,
+  "score_before": 1110,
+  "score_after": 845,
+  "handoff_inputs": "53b8b799b8ec759c2b6c87c3f33fca31ed19f7a127f0dc24761ad0a3a16b3192:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
+ },
+ {
+  "function": "func_802DD030",
+  "text": "Rechecked baseline 830. Supplying temp_a1 and var_s1 to func_802DE330 produced 840 with 116 instructions, recovering argument moves but differing in scheduling and result register. Split pointer addition scored 830 unchanged.\nPass three arguments to func_802DE330; split pointer addition in copy loop\nThree arguments score 840 versus 830, and split addition is unchanged",
+  "by": "codex-gpt-6.1-terra-5",
+  "created_at": 1796083076.4307795,
+  "score_before": 830,
+  "score_after": 830,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:485674c6a072f1a681e0d5e5447fb333c265796373dfb0318f98b77b54ce5589"
  }
 ]
