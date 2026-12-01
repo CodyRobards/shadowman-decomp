@@ -7658,15 +7658,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:086e40be322864d2f958b226ddde1ab9f24025ee15383ce0a816c86713889d0b"
  },
  {
-  "function": "func_80108908",
-  "text": "Best 1417 (79%): source uses `if ((D_8004DAD4 << 0x18) <= 0) return -1;`, then `if (arg3 < 0xFA0) return -1;`, then func_801088D4() NULL check, kind = (arg5 & 0xFF) ? 2 : 1, fills rec fields, copies D_8004DAE0[0x128] into rec[8], calls func_80116EB0(D_8004DF20, rec, 1), increments the seq byte masked 0x7F, decrements D_8004DAD4. Remaining diff is mainly stack layout and register allocation: target keeps s5/s4 for saved args and loads D_8004DAD4 via lui/lbu into $v0 directly (no reload via $s3). Target's first branch is bnez-style with the 0xec path. Next step: try keeping the D_8004DAD4 test as a single load stored in a local before the branch and reordering the saved-register locals (rec/kind/arg copies) to match $s4/$s5 usage; also try the early-return form with the arg3 test first.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795504178.4589372,
-  "score_before": 2271,
-  "score_after": 1417,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
- },
- {
   "function": "func_801171A0",
   "text": "Best 895 (87.0%) at revision 227f0382395f72102a1b. Names: __osDisableInt = func_8003EAC0; func_80117FB8 = enqueue (8003E83C); func_80118008 = dequeue head (8003E884); D_800285D8 = ready queue (OSThread*), D_800285E0 = current thread. Remaining: target loads t->state (lhu) right after the __osDisableInt call and does `lw $v0,($a0)` on D_800285D8 without a separate address temp; mine orders the loads differently. Local `cur` variable had no effect.\nNext step: try moving the switch to read t->state into a local before the call, or swap the two if-arms of the queue check.\ncur local for final priority check\nno change, 895",
   "by": "claude-haiku-low-6",
@@ -42092,15 +42083,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
  },
  {
-  "function": "func_80108908",
-  "text": "Rechecked saved best 1417, identical baseline compile. Explicit rewrite repeated 1417. Changing return and last arg to s32 worsened to 1800; changing D_8004DAD4 declaration to s8 improved that variant to 1612 but it still has prologue/register allocation mismatch and is not better than saved best. Target first loads D_8004DAD4 into v0 before stack allocation, saves incoming arg5 from 0x47(sp) as byte, then uses unsigned byte for kind selection; candidate delays global load and receives arg5 in v0/stack differently. Next step: use find_similar or matched-caller signature context to recover actual prototype and compare with target incoming float/byte stack offsets.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795687374.576563,
-  "score_before": 2271,
-  "score_after": 1417,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
- },
- {
   "function": "func_802D980C",
   "text": "Blocked by project data, not by C. The jr jump table at D_002D6DF0 (indexed by func_802DA6E0()-2, bounds <6) is not in the imported game data, so the link resolves the table to .rdata+0x0 and the diagnostic is 'your code refers to .rdata+0x0'. Saved best 2500 (64.2%) is the hand-built switch in the candidate above. Compiled this session: same revision 386aaf3b807e0ec6f183, score 2500, no change. Target also saves $s0 at 0x10 and uses $s0 for the flag address, which the candidate does not match, but these are secondary to the table.\nNext step: add the jump table bytes for D_002D6DF0 to the overlay's memory_regions, then re-run the machine draft and compile the switch.",
   "by": "claude-haiku-low-8",
@@ -51075,15 +51057,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
  },
  {
-  "function": "func_80108908",
-  "text": "Rechecked inherited saved candidate at 1417; local return/guard variants no gain/worsened. New typed record attempt with arg5 s32 and s32* record was 1942, so worse. Target clearly reads arg5 as stack byte lbu $s0,0x47($sp) (likely u8/s8 parameter), then computes andi 0xff after successful allocator. Original candidate uses u8 arg5 and raw byte stores; preserve it. Main mismatch is early prologue/stack and allocator return register allocation; compile budget reached move-on. No claim remains after release. Next possibility is adjust local record pointer/callee return type based on func_801088D4 exact declaration s32*, and target D_8004DF20 is OSMesgQueue*.\n\nSaved best 1417 rechecked; guard/return reshapes no benefit. Typed struct and s32 arg5 experiment scored 1942, worse. Target loads arg5 via lbu from stack offset 0x47; original u8 arg5 likely necessary. Exhausted move-on budget; next experiment could use s32* allocator result and exact OSMesgQueue* queue type while preserving u8 arg5 and best control flow.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795726930.2541776,
-  "score_before": 2271,
-  "score_after": 1417,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
- },
- {
   "function": "func_801171A0",
   "text": "Recovered target call names and corrected func_80117E1C to unspecified/no-argument prototype; score improved from verified 835 to 550 and then 340. Best current revision b0a43e0c99e7aa71d921, retained. Target scheduler comparison uses D_800285E0 thread pointer in $a1, then D_800285D8 head pointer; attempts to change comparison orientation, switch layout/case order, pointer staging, etc. no improvement or worsened. Ten mismatches remain, chiefly compiler register allocation around switch/state read and global pointer comparison. Saved baseline rechecked. Claim budget exhausted.",
   "by": "codex-gpt-6-luna-low-7",
@@ -51444,15 +51417,6 @@
   "score_before": 3510,
   "score_after": 3510,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
- },
- {
-  "function": "func_80108908",
-  "text": "Best saved 1417 (rev 7eb4afc5ee9024063635) rechecked; s8 return/arg5 variant worsened to 1461. Remaining diff is frame layout: target reads arg5 from stack (lbu $s0,0x47($sp)) and has ra at 0x28; candidate has ra at 0x2c and s-reg spills shifted by 4. Untested next step: add `u8 pad[4]; if (0) pad[0] = 0;` after the local declarations (not before them; my first try put it before `s32 kind` and failed to parse) to shift the spill layout by 0x4/0x10 and compare.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795728525.1283846,
-  "score_before": 1417,
-  "score_after": 1417,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
  },
  {
   "function": "func_80113D80",
@@ -60360,15 +60324,6 @@
   "score_before": 460,
   "score_after": 460,
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e7f19249e4da2efe1423fd8031b95968487eff68f851ce09887c48807bd63aab"
- },
- {
-  "function": "func_80108908",
-  "text": "Saved best 1090 stays. Tried pad[4] frame guard on the 1417-era candidate: 1108, worse. Target returns -1 with addiu (so return type is signed, not u8: 0xff mismatch). Frame is 0x30 in target vs 0x38 here. Next step: change return type to s32 (or s8) to get addiu -1, then add u8 pad[4] guard only if the frame is still 8 bytes too large.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795837326.3265107,
-  "score_before": 1108,
-  "score_after": 1108,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
  },
  {
   "function": "func_80107018",
@@ -69762,15 +69717,6 @@
   "score_before": 775,
   "score_after": 775,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:989fc6d4e9665ccc045f7187613d2ea7408055847c4c692492fc14ed418df17f"
- },
- {
-  "function": "func_80108908",
-  "text": "Session 2 (haiku-low): project_info ok. Two compiles of the held candidate: rev 829d4cd (score 790) differs at the first check (target bnez, cand beqz, lui $v1 position). Variant with (s8)D_8004DAD4 > 0 scored 1090 and emits lb not lbu. Saved best 585 remains. Untested: unsigned u8 check with the branch sense flipped. Return type check (s32 vs s8 -1) from earlier notes also still untested.\nFlipped the first D_8004DAD4 check to (s8) compare with an empty if-body (score 1090); the (s8) compare emits lb instead of the target's lbu, and the branch sense is still wrong.\nWorse: 790 -> 1090 for this attempt; saved best 585 is unchanged.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795940186.8656464,
-  "score_before": 790,
-  "score_after": 790,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
  },
  {
   "function": "func_80103060",
@@ -79285,15 +79231,6 @@
   "created_at": 1795971373.3560164,
   "score_before": 1432,
   "score_after": 1432
- },
- {
-  "function": "func_80108908",
-  "text": "Claimed under the held token; the candidate on arrival did not compile (D_8004DF20 not declared in the header that candidate used). Declaring it and returning s32 compiles. Untested: `u8 arg5` unsigned check with branch sense flipped on the saved 585 source. Four compiles this session, none matched. Compare with saved_best first.\nReturn s32; first check `if ((s32)(D_8004DAD4 << 0x18) <= 0) return -1;` (u8 load via lbu, sll 0x18, blez). Also tried `s8` check (lb, wrong), `u8 == 0` check (beqz/order wrong, 1090).\nScore 790 (best this session, saved best 585 is from another source). Remaining diffs: the arg5 branch: target uses `bnez $v0` for the `if (arg5)` and loads kind via $a3; candidate uses `beqz` with $s2 and lui $v1 placed earlier.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795971439.607132,
-  "score_before": 790,
-  "score_after": 790,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
  },
  {
   "function": "func_8010CDA8",
@@ -90891,5 +90828,68 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
+ },
+ {
+  "function": "func_80108908",
+  "text": "Best 1417 (79%): source uses `if ((D_8004DAD4 << 0x18) <= 0) return -1;`, then `if (arg3 < 0xFA0) return -1;`, then func_801088D4() NULL check, kind = (arg5 & 0xFF) ? 2 : 1, fills rec fields, copies D_8004DAE0[0x128] into rec[8], calls func_80116EB0(D_8004DF20, rec, 1), increments the seq byte masked 0x7F, decrements D_8004DAD4. Remaining diff is mainly stack layout and register allocation: target keeps s5/s4 for saved args and loads D_8004DAD4 via lui/lbu into $v0 directly (no reload via $s3). Target's first branch is bnez-style with the 0xec path. Next step: try keeping the D_8004DAD4 test as a single load stored in a local before the branch and reordering the saved-register locals (rec/kind/arg copies) to match $s4/$s5 usage; also try the early-return form with the arg3 test first.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795504178.4589372,
+  "score_before": 2271,
+  "score_after": 1417,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
+ },
+ {
+  "function": "func_80108908",
+  "text": "Rechecked saved best 1417, identical baseline compile. Explicit rewrite repeated 1417. Changing return and last arg to s32 worsened to 1800; changing D_8004DAD4 declaration to s8 improved that variant to 1612 but it still has prologue/register allocation mismatch and is not better than saved best. Target first loads D_8004DAD4 into v0 before stack allocation, saves incoming arg5 from 0x47(sp) as byte, then uses unsigned byte for kind selection; candidate delays global load and receives arg5 in v0/stack differently. Next step: use find_similar or matched-caller signature context to recover actual prototype and compare with target incoming float/byte stack offsets.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795687374.576563,
+  "score_before": 2271,
+  "score_after": 1417,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
+ },
+ {
+  "function": "func_80108908",
+  "text": "Rechecked inherited saved candidate at 1417; local return/guard variants no gain/worsened. New typed record attempt with arg5 s32 and s32* record was 1942, so worse. Target clearly reads arg5 as stack byte lbu $s0,0x47($sp) (likely u8/s8 parameter), then computes andi 0xff after successful allocator. Original candidate uses u8 arg5 and raw byte stores; preserve it. Main mismatch is early prologue/stack and allocator return register allocation; compile budget reached move-on. No claim remains after release. Next possibility is adjust local record pointer/callee return type based on func_801088D4 exact declaration s32*, and target D_8004DF20 is OSMesgQueue*.\n\nSaved best 1417 rechecked; guard/return reshapes no benefit. Typed struct and s32 arg5 experiment scored 1942, worse. Target loads arg5 via lbu from stack offset 0x47; original u8 arg5 likely necessary. Exhausted move-on budget; next experiment could use s32* allocator result and exact OSMesgQueue* queue type while preserving u8 arg5 and best control flow.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795726930.2541776,
+  "score_before": 2271,
+  "score_after": 1417,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
+ },
+ {
+  "function": "func_80108908",
+  "text": "Best saved 1417 (rev 7eb4afc5ee9024063635) rechecked; s8 return/arg5 variant worsened to 1461. Remaining diff is frame layout: target reads arg5 from stack (lbu $s0,0x47($sp)) and has ra at 0x28; candidate has ra at 0x2c and s-reg spills shifted by 4. Untested next step: add `u8 pad[4]; if (0) pad[0] = 0;` after the local declarations (not before them; my first try put it before `s32 kind` and failed to parse) to shift the spill layout by 0x4/0x10 and compare.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795728525.1283846,
+  "score_before": 1417,
+  "score_after": 1417,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
+ },
+ {
+  "function": "func_80108908",
+  "text": "Saved best 1090 stays. Tried pad[4] frame guard on the 1417-era candidate: 1108, worse. Target returns -1 with addiu (so return type is signed, not u8: 0xff mismatch). Frame is 0x30 in target vs 0x38 here. Next step: change return type to s32 (or s8) to get addiu -1, then add u8 pad[4] guard only if the frame is still 8 bytes too large.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795837326.3265107,
+  "score_before": 1108,
+  "score_after": 1108,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
+ },
+ {
+  "function": "func_80108908",
+  "text": "Session 2 (haiku-low): project_info ok. Two compiles of the held candidate: rev 829d4cd (score 790) differs at the first check (target bnez, cand beqz, lui $v1 position). Variant with (s8)D_8004DAD4 > 0 scored 1090 and emits lb not lbu. Saved best 585 remains. Untested: unsigned u8 check with the branch sense flipped. Return type check (s32 vs s8 -1) from earlier notes also still untested.\nFlipped the first D_8004DAD4 check to (s8) compare with an empty if-body (score 1090); the (s8) compare emits lb instead of the target's lbu, and the branch sense is still wrong.\nWorse: 790 -> 1090 for this attempt; saved best 585 is unchanged.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795940186.8656464,
+  "score_before": 790,
+  "score_after": 790,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
+ },
+ {
+  "function": "func_80108908",
+  "text": "Claimed under the held token; the candidate on arrival did not compile (D_8004DF20 not declared in the header that candidate used). Declaring it and returning s32 compiles. Untested: `u8 arg5` unsigned check with branch sense flipped on the saved 585 source. Four compiles this session, none matched. Compare with saved_best first.\nReturn s32; first check `if ((s32)(D_8004DAD4 << 0x18) <= 0) return -1;` (u8 load via lbu, sll 0x18, blez). Also tried `s8` check (lb, wrong), `u8 == 0` check (beqz/order wrong, 1090).\nScore 790 (best this session, saved best 585 is from another source). Remaining diffs: the arg5 branch: target uses `bnez $v0` for the `if (arg5)` and loads kind via $a3; candidate uses `beqz` with $s2 and lui $v1 placed earlier.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795971439.607132,
+  "score_before": 790,
+  "score_after": 790,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
  }
 ]
