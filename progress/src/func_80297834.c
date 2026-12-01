@@ -15,10 +15,13 @@ void *func_80297834(s32 arg0) {
         r->f24 = func_8022EBE8(t);
         r->f28 = func_8022EBE8(t);
         r->f2C = func_8022EBE8(t);
-        r->f58 = t;
-        r->f73 = 0;
-        r->f4C = *(f32 *)0x215918;
-        r->f6C = 7;
+        {
+            f32 k = ((struct { f32 v; } *)0x215918)->v;
+            r->f58 = t;
+            r->f73 = 0;
+            r->f6C = 7;
+            r->f4C = k;
+        }
     }
     return r;
 }

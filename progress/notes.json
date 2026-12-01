@@ -5336,15 +5336,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1a18399b7ebe256b3f6e8182b37996d9c1ef93c064eee6ebc1efc6caadd9b36a"
  },
  {
-  "function": "func_80297834",
-  "text": "Best candidate score 75/44 instructions. Most function body is exact; current mismatch is call argument registers and final stores. Target prologue passes zero in $a1 and &D_80036BF0 in $a2, delay slot computes address. Draft signature func_80296BC0(s32,s32*) yielded zero in $a0 and address in $a1; reversed prototype/arguments worsened to score 325 with address in $a0 and zero in $a1. Store order experiments retained score 75. Likely need correct helper ABI/prototype with a dummy first argument/hidden parameter to place pointer at $a2, not simply reverse args. Target final sequence: global 0x215918 load, constant 7, store field 0x58, sb zero at 0x73, sw 7 at 0x6c, swc global at 0x4c.\nExplicit prototype in apparent order (s32, s32*) and reordered final stores, score remained 75; reversed prototype/args worsened to 325.\nTarget has pointer argument in $a2 and zero in $a1; basic two-argument C call gives incompatible ABI placement. Remaining body instruction set otherwise exact.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795495229.9920247,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
   "function": "func_8029FB2C",
   "text": "Best saved 690 (84.6%, from prior attempt revision 843f75df2994fff82d82). Remaining diff: target uses `swc1 $f21,0x60($v1)` then `move $v0,$v1` and a `j` to epilogue rather than a `jal`+`nop` in the arg2 branch; target keeps the 0x50/0x54 stores and $s0/$s1 spill order different. Tried: (a) replacing `return func_8029FBB0()` with call+return and an absolute-address float load for 0x215E30 scored 1686 (worse, dropped the inline_fn shape and reordered stores). Next step: try keeping the 690 source and changing only the arg2 branch to `if (arg2 != 0.0f) { func_8029FBB0(); }` followed by the original 0x60 store, to see whether the target's tail-call shape appears.",
   "by": "claude-haiku-low-4",
@@ -21317,15 +21308,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3812b9f5f746fca194a380668f906cebf4b5d79b6b1f83a4accfdbf4448cfdc2"
  },
  {
-  "function": "func_80297834",
-  "text": "Rechecked candidate 75, matching 44 instructions with only three register assignments and two reordered stores differing. Target call setup wants D_80036BF0 address in $a2 and zero in $a1, while draft ABI assignment puts them in $a1 and $a0. Tested swapped prototype `func_80296BC0(s32 *, s32)` then restored it; both retained 75 and same assembly. Local repairs: wrong arity worsened to 585; explicit global address setup and assignment-at-use were same output; global array/scalar typing same output. No verified improvement. Next explore ABI or compiler scheduling shape that places first call args into $a2/$a1 (possibly prototype with three args / hidden arg) and move 0x73 byte store relative to final stores.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795573360.1393747,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
   "function": "func_80105E18",
   "text": "Inverting the outer test (early-return on !(s0[4]&4)) scores 1095 at revision afb10ffb4d5934202816; compiler then emits bnez/j and the extra and/sw path, so it is worse than saved 75. Saved best 75 stands. Still unresolved: sw $zero to D_8004AEB8 must come before the test, and the branch encoding differs by one word. Next step: from the saved 75 draft, try writing D_8004AEB8 = 0 as the first statement with the s0 load after it, using a local s32 copy rather than a global re-read.",
   "by": "claude-haiku-low-7",
@@ -23294,15 +23276,6 @@
   "score_before": 2060,
   "score_after": 165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5f8515268b24264edb275f809798990c9302c78ac92e5a895ea2837e9b5e716a"
- },
- {
-  "function": "func_80297834",
-  "text": "Not matched. Tried a 3-argument prototype func_80296BC0(s32, s32, s32 *) with call (0, 0, &D_80036BF0): score 165, worse than saved 75. The compiler emits an extra move $a0,$zero and the target's first argument setup differs, so the 3-arg form is not the fix. Saved best 75 (2-arg draft) remains the starting point. Next step: from the saved 75 draft, test whether the zero argument is a stale value from a call that returns in $v0 (e.g. pass the result of a pure call), since the target only sets $a1 to zero and $a2 to the address.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795579008.8180974,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  },
  {
   "function": "func_8028ABE0",
@@ -28112,15 +28085,6 @@
   "created_at": 1795587456.271018,
   "score_before": 3935,
   "score_after": 3935
- },
- {
-  "function": "func_80297834",
-  "text": "Tested (&D_80036BF0, 0) with prototype func_80296BC0(s32 *, s32): score 325, worse than saved 75. Target wants D_80036BF0 address in $a2 and zero in $a1, so the call argument order is reversed from the draft. Saved best 75 (func_80296BC0(0, &D_80036BF0)) remains the starting point. Next step: from saved 75, try a local temporary for the second argument so the address is computed after the zero move, or move the 0x73 store before the field_6C store.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795587492.929643,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  },
  {
   "function": "func_802AFD70",
@@ -38262,15 +38226,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
-  "function": "func_80297834",
-  "text": "Best is revision 93baa02c7ca1cb526ff5 (score 60, 98.6%, 44/44 insns); the first arg is the function's own a0 (`func_80297834(s32 arg0)` calling `func_80296BC0(arg0, 0, &D_80036BF0)`), which fixed the a0/a2 argument setup. Remaining diff: target loads the 0x215918 float ($f0) right after the `swc1 0x2c` store, before the `sb 0x73` / `sw 0x6C` / `swc1 0x58` stores, and stores it to 0x4C last. Tried: moving the 0x215918 store to the end (60, no change); loading it into a temp `u` after f2C: 70, worse (register $f1 instead of $f0). Next step: from 93baa02c7ca1cb526ff5, keep the same order but load the 0x215918 constant into `f32 u` between the f2C and f58 stores, and try storing `r->f4C = u` before `r->f6C = 7`, or try swapping the f58 and f73 assignments.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795666275.6283672,
-  "score_before": 75,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
   "function": "func_802A0D54",
   "text": "Not matched. Saved best 445 (rev 7aaf5c5f82f8c35a996a). Tried: volatile float read of 0x215F1C placed after the func_80296698 call (score 500, worse). The target's first lui goes to $a1, not $a0, and the 0x215F1C load sits in $f12 via $at, so the function likely takes one hidden/unused first argument before the two pointers; a 3-arg prototype (s32 unused, ptr, ptr) is untested. Also the target's %mod/%div sequence uses mfhi $a3 and a $a2 temp that the candidate allocates differently.\nvolatile float read of 0x215F1C after the func_80296698 call\nscore 500, worse than saved 445; register rows shifted to $a0/$a1",
   "by": "claude-haiku-low-22",
@@ -42817,15 +42772,6 @@
   "score_after": 490
  },
  {
-  "function": "func_80297834",
-  "text": "Best 60 (98.6%, 44/44 insns), revision 93baa02c7ca1cb526ff5. Remaining diff is the late store order: sb $zero,0x73 and sw $v0,0x6c swapped. Tried f73=0 moved after f4C/f6C, and f6C=7 moved before f4C with f73 last. All stayed at 60 with the same two-row diff.\nNext step: stage the 7 for f6C through a local int (int v = 7; r->f6C = v;), or put the f4C load in its own statement after the f73 store.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795682232.1211257,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
   "function": "func_802688E8",
   "text": "Rechecked current best: source compiles at 5547 (52.5%) initially; adding u8 sp_pad[0x38] to preserve func_80222860 out-buffer at sp+0x10, size 0x40, produced 5540 (52.6%) and target frame -0x68. Keep pad; now-current best revision 08306fa5501a4533567d. Key target: initial frame 0x68; saves ra/s0-s3 at 0x60..0x50. func_80222860 receives &sp[0x10] and writes 0x40 bytes. It then gates on D_8005E9F0->0x18 bitset using byte load (candidate currently word load), then builds two display-list commands. Command pointer update sequence at end stores global pointer twice, writes E7000000, zero, D9FFFFFF,1. Target stores D_8002C1B0 from D_80075610+0x80 in jal delay slot. Candidate remains 69 diffs, 5540. Raw address mismatch: target float store 0x80075638, candidate 0x80075634; global declaration/offset likely wrong. Critical next checks: inspect next target asm page; bitset needs u8/byte indexing, and determine D_800756 fields/offsets (target stores position fields at 0x24/0x28/0x2C and updates field +0x1C by global float). Did not reach matched.",
   "by": "codex-gpt-6-luna-low-1",
@@ -45714,15 +45660,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:67d715fdfc25c4060bdcd27d3424270b64cb03a5b52e03077581bde567597f93"
  },
  {
-  "function": "func_80297834",
-  "text": "Best 60 (revision 93baa02c7ca1cb526ff5 / 613376df70ef98b38753). Remaining diff: `sw $v0,0x6c($s0)` (f6C=7) ordering vs `sb $zero,0x73` (f73=0). Tried this session: moving f6C=7 via a nested-block local `s32 v=7` placed after f4C and before f73=0: still 60, same two-row diff. Earlier: f73=0 moved after f4C/f6C and f6C moved before f4C: still 60. Next step: try r->f6C staged via a local declared at function top (not in a block), or interleave the f58 store after f6C.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795692126.7452433,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
   "function": "func_80246928",
   "text": "Saved best 220 (revision 54d031a08295dfc04daf) has invalid C (uninitialized k). Compiled a valid rewrite this session (k = 0.0f local, sign-bit form): 1011, worse. Its mismatch is in the prologue: target uses addiu sp,-0x20 with sdc1 $f20 at 0x18 and sw $ra at 0x10, and compares `c.le.s $fv0,$fs0` with $fv0 unwritten in the function. My rewrite produces mtc1 $zero,$f0 and a 0x28 frame, so the compare operand is not a zero constant. Next step (untested): run report_boundary on the start, since the first compare reads a float register set outside this function; if the start is correct, the operand is a global float loaded via a local, and the sign-bit branch needs `lui 0x8000` / `or` on the trunc result (target lines 14 onward).",
   "by": "claude-haiku-low-11",
@@ -47064,15 +47001,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
- },
- {
-  "function": "func_80297834",
-  "text": "Tried the staged-local variant this session (`s32 v = 7; r->f6C = v;` placed after f4C, f73=0 last): still 60, same two-row swap of `sw $v0,0x6c($s0)` with the `sb $zero,0x73` store. Store order alone doesn't move it. Next step: try the 7 as a store through a separate pointer alias (`s32 *p6c = (s32 *)&r->f6C; *p6c = 7;`) or move f73=0 before the f58 store, to see whether the sb can be hoisted above the sw.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795696604.6920345,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  },
  {
   "function": "func_802259B0",
@@ -48874,15 +48802,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:160c50bd5001dcf56783e34aed5899462089ab2bc0910946ac896fae9a88e0e8"
  },
  {
-  "function": "func_80297834",
-  "text": "Not matched, best 60 (98.6%). Only diff: target writes f73=0 (sb $zero,0x73) before the f6C=7 store (sw $v0,0x6c), candidate has them swapped. Tried this session: `*(s32 *)&r->f6C = 7;` placed before f73=0 (still 60, same two rows). Earlier attempts (per prior notes) with a nested-block local and reordering also stayed at 60. Next step: try the f73=0 store placed between f58 and f4C, or set f6C via a separate s32 pointer declared before the first call.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795703795.1337242,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
   "function": "func_8022F630",
   "text": "Saved machine draft remains 5145 after six local repair variants; only inferred record layout changed a few diff rows and worsened score to 5695; signedness, declaration order, operand temporary, constant local were score-neutral. Target prologue wants global base in $a1 and initial counter in $a3; current draft puts base in $a2 and counter in $a1. Assembly loops show 3-way record scan, then 32-byte buckets with 4 child pointers, child lookup/insert, and miss path initializes record key and 16-bit id. Hand off as broad C restructuring likely needed.",
   "by": "codex-gpt-6-luna-low-1",
@@ -49465,15 +49384,6 @@
   "score_before": 8752,
   "score_after": 8752,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:c47be54d55fda674bd07c1a2fd3a03e8db5fcbb74d819501ad712506b683cdc5"
- },
- {
-  "function": "func_80297834",
-  "text": "claude-haiku-low-9: Not matched. Saved best stays 60. Moving `r->f4C = *(f32 *)0x215918;` before `r->f58 = t;` (keeping f73=0 and f6C=7 last) gives score 70 (98.4%). Remaining diff: f0/f1 register for the 0x215918 float load (target reuses $f0 for it and the f4C store), and swc1 order around the f2C/f4C stores. Next step (untested): stage the constant load through a local `f32 c = *(f32 *)0x215918;` declared at the top, then `r->f4C = c;` in the same spot, to try to get the $f0 reuse.\nmoved f4C float load-store before f58 store, f73/f6C last\nscore 70 (better than 400, still worse than saved best 60)",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795706408.4684188,
-  "score_before": 400,
-  "score_after": 70,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  },
  {
   "function": "func_802DD788",
@@ -50823,15 +50733,6 @@
   "score_before": 690,
   "score_after": 690,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ec6e1bb2f118c4b41d2c2ee83d3e252f0e7a972c6662e2475fbb52e6931a6995"
- },
- {
-  "function": "func_80297834",
-  "text": "Not matched; best stays 70 (98.4%). Tried 4 variants (f4C load reorder, nested-block load, split f2C temp, staging via local): all 70. Diff: target stores f2C right after its call, then loads 0x215918 into $f0; candidate loads into $f1 and stores f2C later.\nglobal-staging and temp variants\nunchanged at 70",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795713352.9744709,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  },
  {
   "function": "func_8028DEC0",
@@ -56438,15 +56339,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e5e8cf4ad7354248a46e1f9cdb2afaaed86e8036ceda2e2ecfda07128c620772"
  },
  {
-  "function": "func_80297834",
-  "text": "Not matched this session. Re-ran saved candidate (revision 93baa02c7ca1cb526ff5): score 60 (98.6%), 2 rows differ, both about the `sb $zero, 0x73($s0)` placement relative to the f2C/f4C/f58 stores. This exact source was already judged 11 times by 3 agents. Next step (untested): keep the candidate as is and try moving only `r->f73 = 0;` to just before the `r->f6C = 7;` line after `r->f4C`, or after the call sequence, as one edit per compile.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795736073.1841843,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
   "function": "func_8024BF14",
   "text": "Best stays 1410 (80.1%), no match. Tried this session: void prototype for func_8024C010 (no effect, 1410); splitting the early-exit into `cnt = lw; cnt -= 1; sw cnt` before the call (1620, worse). The +0xfc jal targets func_8024C010 correctly; the target emits it as a tail `j` with `addiu -1` in the delay slot after `lw` at +4, but our C keeps the frame and does a jal plus a separate store. Next step (untested): make the early-exit branch the last statement of the function so GCC can sibcall, or a shared goto tail for the store.",
   "by": "claude-haiku-low-3",
@@ -61215,15 +61107,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a3cf18b903de71c0c6150f5fc195abd6db806b4267b8187c95614c0bf06d4c76"
  },
  {
-  "function": "func_80297834",
-  "text": "Best score 60 (2 reordered instructions only): target emits `sb $zero,0x73($s0)` after `swc1 $f20,0x58($s0)`, before `sw $v0,0x6C($s0)`; candidate emits that sb immediately after `swc1 $f0,0x2c($s0)`. Everything else matches. Tried: all six orderings of tail stores f73/f4C/f6C \u2014 five give the same 60 diff, order f4C,f73,f6C gives 70 (sb/sw fixed but global load hoisted into $f1 and swc1 0x2c moved after it); a local `s32 v = 7` temporary leaves the diff unchanged; compiler_experiments with -mfp32 gives identical 60/70, so flags are not the cause. Saved best source: r->f58=t; r->f73=0; r->f4C=*(f32*)0x215918; r->f6C=7.\nall 6 tail-store statement orders; local constant temporary; -mfp32 compiler flags\nbest stays 60 with sb emitted 5 slots too early; the one order fixing sb/sw breaks FP register allocation ($f1) and load position",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795815814.7701583,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
   "function": "func_8023CEE0",
   "text": "Rechecked saved best at 790. Tested a plain while rewrite for the second loop; it scored 1035 and moved the loop branch target earlier (target beqz $v0 to 0xa8, candidate 0xa4), while also changing initial saved-register allocation. Restored best is retained.\nPlain while loop from preloaded list pointer; score 1035 versus saved best 790, worse.\nTarget branch remains beqz $v0, 0xa8; exploratory rewrite branches to 0xa4 and substantially changes register allocation.",
   "by": "codex-gpt-6-luna-low-7",
@@ -63199,15 +63082,6 @@
   "score_before": 2696,
   "score_after": 2696,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e7a04cab55b0e41d60184f90b1fe6dfbd376e1b6309554632c07ce1c5a4efeda"
- },
- {
-  "function": "func_80297834",
-  "text": "Not matched. Saved best 60 (2 reordered rows: sb $zero,0x73 placement vs swc1 0x58/0x2c and sw 0x6C). Tried this session: moving `f4C` store before `f73` (after f58) gives 70 (lwc1 hoisted into $f1, worse). Previous agents tried all orderings of f73/f4C/f6C. Next step (untested): keep the saved best and change the source of the constant 0x215918 load (e.g. load into a local f32 right before the f4C store in a nested block) so the lwc1 stays in $f0 after swc1 0x2c.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795827124.4015508,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  },
  {
   "function": "func_80109080",
@@ -87137,15 +87011,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6f191dca3782994f43bf1aa23a7b8bf43969667e085191faf08232d0406dff3b"
  },
  {
-  "function": "func_80297834",
-  "text": "Rechecked baseline at 60; mismatch is only sb zero at offset 0x73 scheduled at target row 36 vs candidate row 31. Reordering f73 relative to f4C/f6C yielded 70 or same 60. -mfp32 experiment remained 60. Next step: model the byte-zero store as a field of an overlapping union/byte-array view declared after float fields, to see if this changes scheduling of the constant load without disturbing other stores.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796077392.6317475,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
- },
- {
   "function": "func_80291F6C",
   "text": "Saved best rechecked at 1035. Simplified rewrite to direct s32 % 61 compiled at 1835; it reduced mismatch but compiler emitted divide-by-zero guards absent from target. Another rewrite scored 3405 due constant-fold/multiply sequence. Restored saved best; no improvement. Core issue is SN compiler's constant divisor guards; prior attempt making n local still emitted guards.\nSaved best 1035. Direct s32 modulo-61 rewrite scored 1835, still guard instructions; earlier variant 3405. Restore best.\nNo improvement, saved best preserved.",
   "by": "codex-gpt-6-luna-low-16",
@@ -90841,5 +90706,140 @@
   "score_before": 1411,
   "score_after": 574,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:472e7d9e0bb2a0fd9a6fdf0eabef824272b32715a4affa07d4fcfd65e5f385bf"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Best candidate score 75/44 instructions. Most function body is exact; current mismatch is call argument registers and final stores. Target prologue passes zero in $a1 and &D_80036BF0 in $a2, delay slot computes address. Draft signature func_80296BC0(s32,s32*) yielded zero in $a0 and address in $a1; reversed prototype/arguments worsened to score 325 with address in $a0 and zero in $a1. Store order experiments retained score 75. Likely need correct helper ABI/prototype with a dummy first argument/hidden parameter to place pointer at $a2, not simply reverse args. Target final sequence: global 0x215918 load, constant 7, store field 0x58, sb zero at 0x73, sw 7 at 0x6c, swc global at 0x4c.\nExplicit prototype in apparent order (s32, s32*) and reordered final stores, score remained 75; reversed prototype/args worsened to 325.\nTarget has pointer argument in $a2 and zero in $a1; basic two-argument C call gives incompatible ABI placement. Remaining body instruction set otherwise exact.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795495229.9920247,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Rechecked candidate 75, matching 44 instructions with only three register assignments and two reordered stores differing. Target call setup wants D_80036BF0 address in $a2 and zero in $a1, while draft ABI assignment puts them in $a1 and $a0. Tested swapped prototype `func_80296BC0(s32 *, s32)` then restored it; both retained 75 and same assembly. Local repairs: wrong arity worsened to 585; explicit global address setup and assignment-at-use were same output; global array/scalar typing same output. No verified improvement. Next explore ABI or compiler scheduling shape that places first call args into $a2/$a1 (possibly prototype with three args / hidden arg) and move 0x73 byte store relative to final stores.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795573360.1393747,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Not matched. Tried a 3-argument prototype func_80296BC0(s32, s32, s32 *) with call (0, 0, &D_80036BF0): score 165, worse than saved 75. The compiler emits an extra move $a0,$zero and the target's first argument setup differs, so the 3-arg form is not the fix. Saved best 75 (2-arg draft) remains the starting point. Next step: from the saved 75 draft, test whether the zero argument is a stale value from a call that returns in $v0 (e.g. pass the result of a pure call), since the target only sets $a1 to zero and $a2 to the address.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795579008.8180974,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Tested (&D_80036BF0, 0) with prototype func_80296BC0(s32 *, s32): score 325, worse than saved 75. Target wants D_80036BF0 address in $a2 and zero in $a1, so the call argument order is reversed from the draft. Saved best 75 (func_80296BC0(0, &D_80036BF0)) remains the starting point. Next step: from saved 75, try a local temporary for the second argument so the address is computed after the zero move, or move the 0x73 store before the field_6C store.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795587492.929643,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Best is revision 93baa02c7ca1cb526ff5 (score 60, 98.6%, 44/44 insns); the first arg is the function's own a0 (`func_80297834(s32 arg0)` calling `func_80296BC0(arg0, 0, &D_80036BF0)`), which fixed the a0/a2 argument setup. Remaining diff: target loads the 0x215918 float ($f0) right after the `swc1 0x2c` store, before the `sb 0x73` / `sw 0x6C` / `swc1 0x58` stores, and stores it to 0x4C last. Tried: moving the 0x215918 store to the end (60, no change); loading it into a temp `u` after f2C: 70, worse (register $f1 instead of $f0). Next step: from 93baa02c7ca1cb526ff5, keep the same order but load the 0x215918 constant into `f32 u` between the f2C and f58 stores, and try storing `r->f4C = u` before `r->f6C = 7`, or try swapping the f58 and f73 assignments.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795666275.6283672,
+  "score_before": 75,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Best 60 (98.6%, 44/44 insns), revision 93baa02c7ca1cb526ff5. Remaining diff is the late store order: sb $zero,0x73 and sw $v0,0x6c swapped. Tried f73=0 moved after f4C/f6C, and f6C=7 moved before f4C with f73 last. All stayed at 60 with the same two-row diff.\nNext step: stage the 7 for f6C through a local int (int v = 7; r->f6C = v;), or put the f4C load in its own statement after the f73 store.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795682232.1211257,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Best 60 (revision 93baa02c7ca1cb526ff5 / 613376df70ef98b38753). Remaining diff: `sw $v0,0x6c($s0)` (f6C=7) ordering vs `sb $zero,0x73` (f73=0). Tried this session: moving f6C=7 via a nested-block local `s32 v=7` placed after f4C and before f73=0: still 60, same two-row diff. Earlier: f73=0 moved after f4C/f6C and f6C moved before f4C: still 60. Next step: try r->f6C staged via a local declared at function top (not in a block), or interleave the f58 store after f6C.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795692126.7452433,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Tried the staged-local variant this session (`s32 v = 7; r->f6C = v;` placed after f4C, f73=0 last): still 60, same two-row swap of `sw $v0,0x6c($s0)` with the `sb $zero,0x73` store. Store order alone doesn't move it. Next step: try the 7 as a store through a separate pointer alias (`s32 *p6c = (s32 *)&r->f6C; *p6c = 7;`) or move f73=0 before the f58 store, to see whether the sb can be hoisted above the sw.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795696604.6920345,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Not matched, best 60 (98.6%). Only diff: target writes f73=0 (sb $zero,0x73) before the f6C=7 store (sw $v0,0x6c), candidate has them swapped. Tried this session: `*(s32 *)&r->f6C = 7;` placed before f73=0 (still 60, same two rows). Earlier attempts (per prior notes) with a nested-block local and reordering also stayed at 60. Next step: try the f73=0 store placed between f58 and f4C, or set f6C via a separate s32 pointer declared before the first call.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795703795.1337242,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "claude-haiku-low-9: Not matched. Saved best stays 60. Moving `r->f4C = *(f32 *)0x215918;` before `r->f58 = t;` (keeping f73=0 and f6C=7 last) gives score 70 (98.4%). Remaining diff: f0/f1 register for the 0x215918 float load (target reuses $f0 for it and the f4C store), and swc1 order around the f2C/f4C stores. Next step (untested): stage the constant load through a local `f32 c = *(f32 *)0x215918;` declared at the top, then `r->f4C = c;` in the same spot, to try to get the $f0 reuse.\nmoved f4C float load-store before f58 store, f73/f6C last\nscore 70 (better than 400, still worse than saved best 60)",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795706408.4684188,
+  "score_before": 400,
+  "score_after": 70,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Not matched; best stays 70 (98.4%). Tried 4 variants (f4C load reorder, nested-block load, split f2C temp, staging via local): all 70. Diff: target stores f2C right after its call, then loads 0x215918 into $f0; candidate loads into $f1 and stores f2C later.\nglobal-staging and temp variants\nunchanged at 70",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795713352.9744709,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Not matched this session. Re-ran saved candidate (revision 93baa02c7ca1cb526ff5): score 60 (98.6%), 2 rows differ, both about the `sb $zero, 0x73($s0)` placement relative to the f2C/f4C/f58 stores. This exact source was already judged 11 times by 3 agents. Next step (untested): keep the candidate as is and try moving only `r->f73 = 0;` to just before the `r->f6C = 7;` line after `r->f4C`, or after the call sequence, as one edit per compile.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795736073.1841843,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Best score 60 (2 reordered instructions only): target emits `sb $zero,0x73($s0)` after `swc1 $f20,0x58($s0)`, before `sw $v0,0x6C($s0)`; candidate emits that sb immediately after `swc1 $f0,0x2c($s0)`. Everything else matches. Tried: all six orderings of tail stores f73/f4C/f6C \u2014 five give the same 60 diff, order f4C,f73,f6C gives 70 (sb/sw fixed but global load hoisted into $f1 and swc1 0x2c moved after it); a local `s32 v = 7` temporary leaves the diff unchanged; compiler_experiments with -mfp32 gives identical 60/70, so flags are not the cause. Saved best source: r->f58=t; r->f73=0; r->f4C=*(f32*)0x215918; r->f6C=7.\nall 6 tail-store statement orders; local constant temporary; -mfp32 compiler flags\nbest stays 60 with sb emitted 5 slots too early; the one order fixing sb/sw breaks FP register allocation ($f1) and load position",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795815814.7701583,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Not matched. Saved best 60 (2 reordered rows: sb $zero,0x73 placement vs swc1 0x58/0x2c and sw 0x6C). Tried this session: moving `f4C` store before `f73` (after f58) gives 70 (lwc1 hoisted into $f1, worse). Previous agents tried all orderings of f73/f4C/f6C. Next step (untested): keep the saved best and change the source of the constant 0x215918 load (e.g. load into a local f32 right before the f4C store in a nested block) so the lwc1 stays in $f0 after swc1 0x2c.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795827124.4015508,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
+ },
+ {
+  "function": "func_80297834",
+  "text": "Rechecked baseline at 60; mismatch is only sb zero at offset 0x73 scheduled at target row 36 vs candidate row 31. Reordering f73 relative to f4C/f6C yielded 70 or same 60. -mfp32 experiment remained 60. Next step: model the byte-zero store as a field of an overlapping union/byte-array view declared after float fields, to see if this changes scheduling of the constant load without disturbing other stores.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796077392.6317475,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  }
 ]
