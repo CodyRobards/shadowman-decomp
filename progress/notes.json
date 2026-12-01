@@ -6248,15 +6248,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:935bdc70cd1b619deb114ba9fc1104c3a8db1f21f3c1510bd978f9d719415e40"
  },
  {
-  "function": "func_80268B14",
-  "text": "Best 2124 (69.6%): the globals D_80075AA8..D_80075AE4 are one struct block at D_80075AA8 (f32 +0, f32 +4, s32 at +8, +0xC, +0x10, +0x18..+0x3C); a single struct pointer `b` fixed most of the address-materialisation diff. Remaining: the target keeps the arg pointer in $s0 and the zero path is a tail `j func_80268B58` with a2/a1 set in the delay slot. A `return func_80268B58(...)` rewrite scored 2524 (worse). Next step: keep the struct version and try `s32 *` casting for the D_8004AE08 loads, or let the else block reuse one `lui` for D_8004AE08 (target loads it twice).",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795497212.9910343,
-  "score_before": 6444,
-  "score_after": 2124,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
- },
- {
   "function": "func_80243344",
   "text": "Historical saved-best 1120 was selected and recompiled/reworked; new source attempts scored 2150, 2155, 2805. Most persistent mismatch is prologue/early branch control flow and first block: target saves s0 at sp+0x10, ra at +0x14, initializes s0=0, and uses shared return at +0xfc. Source forms tried with nested conditionals and explicit flag-clear before callee call produced worse results. Target clears D_80045C40 bit 0x400 in delay slot of jump to func_80243438, then continues through its own epilogue only on flag miss. Field accesses at D_80075518+0x1c and +4 should be based on D_80075518; avoid interpreting as D_80075534.\nReconstructed nested conditions and explicit D_80045C40 bit clear; scores 2150-2805, worse than inherited historical 1120.\nTarget's flag branch clears bit 0x400 in jump delay slot to func_80243438; candidate source tends to create a call to wrong internal target or misbuild prologue/epilogue. D_80075518 fields are offsets +0x1c and +4.",
   "by": "codex-gpt-6-luna-low-1",
@@ -28519,15 +28510,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
  },
  {
-  "function": "func_80268B14",
-  "text": "Best 2003 after replacing erroneous zero-path call with func_8022EFF4(..., 2, 0); this correctly follows shared label .L80268B58 and improves 2104\u21922003. Remaining frame and register differences (target 0x18 frame, saves s0; candidate 0x20 with s1 and extra branch structure). Target call setup suggests direct merged flow: if arg3==0, set a1=2 and fall through shared func_8022EFF4; else a1=3; both pass a2=0. Next step: restore best candidate and use one helper/tail structure to express shared call setup, or verify callee declaration and specialized overloads.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795590077.9692428,
-  "score_before": 2104,
-  "score_after": 2003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
- },
- {
   "function": "func_80269278",
   "text": "Tried base-pointer store (char *base = D_800756A0; store via base + (D_8002C240<<9) + 0x3E): score 675, unchanged. Target loads D_800756A0 via lui/addiu into $a0 and D_8002C240 via separate lui into $v1, then sll/addu; compiler folds the +0x3E into %lo(D_800756DE) in ours. Next step: try a volatile-free struct/array view, e.g. s16 (*arr)[...] indexed by D_8002C240, so the base address is materialized separately from the index.",
   "by": "claude-haiku-low-7",
@@ -43802,15 +43784,6 @@
   "score_after": 125
  },
  {
-  "function": "func_80268B14",
-  "text": "Best saved/rechecked candidate remains 2003 (71.3%). It models global block D_80075AA8 as a struct; zero branch calls func_8022EFF4(D_8004AE08,2,0), nonzero branch calls it with 3, and both converge before storing the returned pointer at +0x10. Target then calls func_8022EFF4(D_8004AE08,0,0), stores result at +0xC, runs func_80268AC0 for masks 1,2,4,8,0x10, writes alternating 1/0xB4 values at +0x18..+0x3C, then clears +0x40 for 0x28 bytes and D_800756A0 for 0x400 bytes; returns 1. Explicit early return on zero path regressed to 2854; prototype adjustment and no-op changed source left identical 2003 diff. Current diff repeats at best five times across two agents, so further identical variants are unlikely to help. Target frame 0x18 saves s0/ra at +0x10/+0x14; candidate frame 0x20 and uses s1. Target uses shared label control flow at 0x44 with delay slot setting a1=2; could revisit explicit joined-expression/control-flow shaping if new evidence. Matched declaration func_8022EFF4(s32,s16,u32*) and returns u32*.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795692658.1317334,
-  "score_before": 2003,
-  "score_after": 2003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
- },
- {
   "function": "func_8011AA2C",
   "text": "Best verified within this run 3454 (64.7%) on revision 033eb4e3737746d0c7cd, still worse than inherited historical 2510 (different inputs, not reverified). Important correction: target uses globals D_800286B0/B4 as float arrays and D_800286B0 struct word +8 as pointer to permutation array; target prologue holds base of global struct in s4, arg0 in s3, half arg0 in s2, index in s1, float temporaries in fs0/fs0f/fs1. Typed whole struct fields and pointer p operations recovered major body. Candidate still frames 0x48 vs target 0x40, has extra base materialization (lui/addiu $s5) because local declarations/liveness differ, float results cast/typed as int can emit trunc.w.s; target directly swc1 $f0 (functions return float, globals should float arrays). Current current best not worth replacing saved historical candidate. Claim budget exhausted; release for next worker.",
   "by": "codex-gpt-6-luna-low-1",
@@ -47858,15 +47831,6 @@
   "score_before": 3680,
   "score_after": 3680,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:2369cf0953be9e87468128afc7cedf9ff8ca8eae71bb0dc8a7f47e874786f60c"
- },
- {
-  "function": "func_80268B14",
-  "text": "Releasing for the session: I stopped at the low effort budget, not because the code is provably stuck. Saved candidate 2003 (71.3%) is unchanged after one recompile; this exact diff has been reached 5 times. Next step: restructure the zero-flag branch to fall into a shared label (target has `j func_80268B14+0x44`), drop the `Blk *b` local in favour of the direct global address to get the 0x18 frame, then judge. The candidate source also had header-related compile errors (D_8007DB84 / Blk) when read from the stored text; the version I compiled with explicit declarations builds.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795710703.4632275,
-  "score_before": 2003,
-  "score_after": 2003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
  },
  {
   "function": "func_8023AFD0",
@@ -53342,15 +53306,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e955ce6891e8214241d0d2ddb3c2b62325efea497626ef3344a33f01688473da"
- },
- {
-  "function": "func_80268B14",
-  "text": "Recompiled the saved candidate with its typedef and extern declarations included: score 2003 (71.3%), unchanged, same diff reached 7 times now. Target has a 0x18-byte frame, saves $s0 (not $s1), and the zero branch jumps to a shared label (j func_80268B14+0x44) before a func_8022EFF4(D_8004AE08,2,0) call. Candidate uses a 0x20 frame and $s1. Next step: restructure the zero-flag branch to fall into a shared tail, and drop the Blk *b local in favour of direct D_80075AA8.f fields so the frame shrinks to 0x18.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795734404.7739518,
-  "score_before": 2003,
-  "score_after": 2003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
  },
  {
   "function": "func_802C15D4",
@@ -60958,15 +60913,6 @@
   "score_before": 3425,
   "score_after": 3395,
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
- },
- {
-  "function": "func_80268B14",
-  "text": "Best saved score 855 (87.7%), from storing arg0/arg1 directly from $f12/$f14 before any call, with arg3 as u8 and the zero-branch calls written with 3 args. Dropping the 4th arg to func_8022EFF4 fixed the frame (no FP saves needed). Remaining diff: target loads hi(D_80075AA8) into $v0 and uses %lo($v0) for the swc1; candidate uses $s0 for it. Writing the first store to D_80075AA8 directly had no effect. Next step: restructure so the zero-flag branch's sw of $v0 to +0x10 comes after the second call, as in the target's order.\nstore arg0/arg1 first, u8 arg3, 3-arg calls; direct global store of arg0\nscore 855 (87.7%), no change from direct global store",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795834545.8441277,
-  "score_before": 1917,
-  "score_after": 855,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
  },
  {
   "function": "func_8027C0EC",
@@ -70497,15 +70443,6 @@
   "score_before": 3169,
   "score_after": 3169,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:16b9a47deedc538df5aaa6c93fc2dfaa564582f0377a117089ec73b782fea1ae"
- },
- {
-  "function": "func_80268B14",
-  "text": "Saved best 725 (revision cba6038bf588ce0a486b, rechecked). One compile this session gave 725 again (revision c7c6c02726b342b9e4b6). Main residuals: the target loads D_80075AA8 once with `lui $v0,%hi` + `addiu $s0,$v0,%lo` and stores via `swc1 $f12,%lo(...)($v0)`. The draft uses a separate `lui $s0` per access, so the base is not shared. Also target emits `addiu $a0,$zero,1` and `lui $v1,%hi(D_8007DB84)` before the first func_80268AC0 call, which the draft lacks; `move $a2,$zero` and `move $a1,$zero` register choices differ. Next step: write the base as a local pointer assigned once from D_80075AA8 before the first store, and check the first func_80268AC0 call's argument setup with last_diff.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795938318.7657478,
-  "score_before": 855,
-  "score_after": 725,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
  },
  {
   "function": "func_802DE1B0",
@@ -80044,14 +79981,6 @@
   "created_at": 1795968770.663198,
   "score_before": 370,
   "score_after": 370
- },
- {
-  "function": "func_80268B14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to avoid holding the claim. Saved best 725 (revision cba6038bf588ce0a486b). The current draft doesn't compile: D_80075AA8, D_8004AE08, D_8007DB84 and D_800756A0 are used before their extern declarations. Residual: target loads hi(D_80075AA8) into $v0 once and stores via swc1 with %lo($v0), with the base kept in $s0 via addiu; the draft uses a separate lui per access. Next step: declare the globals before use, then write the first store to D_80075AA8 directly so the lui lands in $v0.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795968818.5493052,
-  "score_before": 725,
-  "score_after": 725
  },
  {
   "function": "func_80241C88",
@@ -90891,5 +90820,76 @@
   "created_at": 1795927457.1159582,
   "score_before": 1150,
   "score_after": 1150
+ },
+ {
+  "function": "func_80268B14",
+  "text": "Best 2124 (69.6%): the globals D_80075AA8..D_80075AE4 are one struct block at D_80075AA8 (f32 +0, f32 +4, s32 at +8, +0xC, +0x10, +0x18..+0x3C); a single struct pointer `b` fixed most of the address-materialisation diff. Remaining: the target keeps the arg pointer in $s0 and the zero path is a tail `j func_80268B58` with a2/a1 set in the delay slot. A `return func_80268B58(...)` rewrite scored 2524 (worse). Next step: keep the struct version and try `s32 *` casting for the D_8004AE08 loads, or let the else block reuse one `lui` for D_8004AE08 (target loads it twice).",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795497212.9910343,
+  "score_before": 6444,
+  "score_after": 2124,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
+ },
+ {
+  "function": "func_80268B14",
+  "text": "Best 2003 after replacing erroneous zero-path call with func_8022EFF4(..., 2, 0); this correctly follows shared label .L80268B58 and improves 2104\u21922003. Remaining frame and register differences (target 0x18 frame, saves s0; candidate 0x20 with s1 and extra branch structure). Target call setup suggests direct merged flow: if arg3==0, set a1=2 and fall through shared func_8022EFF4; else a1=3; both pass a2=0. Next step: restore best candidate and use one helper/tail structure to express shared call setup, or verify callee declaration and specialized overloads.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795590077.9692428,
+  "score_before": 2104,
+  "score_after": 2003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
+ },
+ {
+  "function": "func_80268B14",
+  "text": "Best saved/rechecked candidate remains 2003 (71.3%). It models global block D_80075AA8 as a struct; zero branch calls func_8022EFF4(D_8004AE08,2,0), nonzero branch calls it with 3, and both converge before storing the returned pointer at +0x10. Target then calls func_8022EFF4(D_8004AE08,0,0), stores result at +0xC, runs func_80268AC0 for masks 1,2,4,8,0x10, writes alternating 1/0xB4 values at +0x18..+0x3C, then clears +0x40 for 0x28 bytes and D_800756A0 for 0x400 bytes; returns 1. Explicit early return on zero path regressed to 2854; prototype adjustment and no-op changed source left identical 2003 diff. Current diff repeats at best five times across two agents, so further identical variants are unlikely to help. Target frame 0x18 saves s0/ra at +0x10/+0x14; candidate frame 0x20 and uses s1. Target uses shared label control flow at 0x44 with delay slot setting a1=2; could revisit explicit joined-expression/control-flow shaping if new evidence. Matched declaration func_8022EFF4(s32,s16,u32*) and returns u32*.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795692658.1317334,
+  "score_before": 2003,
+  "score_after": 2003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
+ },
+ {
+  "function": "func_80268B14",
+  "text": "Releasing for the session: I stopped at the low effort budget, not because the code is provably stuck. Saved candidate 2003 (71.3%) is unchanged after one recompile; this exact diff has been reached 5 times. Next step: restructure the zero-flag branch to fall into a shared label (target has `j func_80268B14+0x44`), drop the `Blk *b` local in favour of the direct global address to get the 0x18 frame, then judge. The candidate source also had header-related compile errors (D_8007DB84 / Blk) when read from the stored text; the version I compiled with explicit declarations builds.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795710703.4632275,
+  "score_before": 2003,
+  "score_after": 2003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
+ },
+ {
+  "function": "func_80268B14",
+  "text": "Recompiled the saved candidate with its typedef and extern declarations included: score 2003 (71.3%), unchanged, same diff reached 7 times now. Target has a 0x18-byte frame, saves $s0 (not $s1), and the zero branch jumps to a shared label (j func_80268B14+0x44) before a func_8022EFF4(D_8004AE08,2,0) call. Candidate uses a 0x20 frame and $s1. Next step: restructure the zero-flag branch to fall into a shared tail, and drop the Blk *b local in favour of direct D_80075AA8.f fields so the frame shrinks to 0x18.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795734404.7739518,
+  "score_before": 2003,
+  "score_after": 2003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
+ },
+ {
+  "function": "func_80268B14",
+  "text": "Best saved score 855 (87.7%), from storing arg0/arg1 directly from $f12/$f14 before any call, with arg3 as u8 and the zero-branch calls written with 3 args. Dropping the 4th arg to func_8022EFF4 fixed the frame (no FP saves needed). Remaining diff: target loads hi(D_80075AA8) into $v0 and uses %lo($v0) for the swc1; candidate uses $s0 for it. Writing the first store to D_80075AA8 directly had no effect. Next step: restructure so the zero-flag branch's sw of $v0 to +0x10 comes after the second call, as in the target's order.\nstore arg0/arg1 first, u8 arg3, 3-arg calls; direct global store of arg0\nscore 855 (87.7%), no change from direct global store",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795834545.8441277,
+  "score_before": 1917,
+  "score_after": 855,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
+ },
+ {
+  "function": "func_80268B14",
+  "text": "Saved best 725 (revision cba6038bf588ce0a486b, rechecked). One compile this session gave 725 again (revision c7c6c02726b342b9e4b6). Main residuals: the target loads D_80075AA8 once with `lui $v0,%hi` + `addiu $s0,$v0,%lo` and stores via `swc1 $f12,%lo(...)($v0)`. The draft uses a separate `lui $s0` per access, so the base is not shared. Also target emits `addiu $a0,$zero,1` and `lui $v1,%hi(D_8007DB84)` before the first func_80268AC0 call, which the draft lacks; `move $a2,$zero` and `move $a1,$zero` register choices differ. Next step: write the base as a local pointer assigned once from D_80075AA8 before the first store, and check the first func_80268AC0 call's argument setup with last_diff.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795938318.7657478,
+  "score_before": 855,
+  "score_after": 725,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
+ },
+ {
+  "function": "func_80268B14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to avoid holding the claim. Saved best 725 (revision cba6038bf588ce0a486b). The current draft doesn't compile: D_80075AA8, D_8004AE08, D_8007DB84 and D_800756A0 are used before their extern declarations. Residual: target loads hi(D_80075AA8) into $v0 once and stores via swc1 with %lo($v0), with the base kept in $s0 via addiu; the draft uses a separate lui per access. Next step: declare the globals before use, then write the first store to D_80075AA8 directly so the lui lands in $v0.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795968818.5493052,
+  "score_before": 725,
+  "score_after": 725
  }
 ]
