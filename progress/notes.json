@@ -6497,15 +6497,6 @@
   "score_after": 4675
  },
  {
-  "function": "func_8025DAB8",
-  "text": "Saved best revision f675e3c2775a8bfa36c6 is score 30/75 instructions, all differences appear FPR allocation/order. Rechecked saved_best not yet compiled this turn (historical best 30); a single statement reorder placing temp_ft0 ahead of temp_fv1 worsened score to 40 and differed by 8 FPR registers, so restored saved best. try_local_repairs offered inferred struct layout, arithmetic operand, and scheduling scope; compare was interrupted by project progress change. Next step: recompile/recheck baseline, inspect full assembly at first mismatch (target line 28 mul.s $f8,$f22,$f0 vs candidate $f7), and use a small declaration/temporary lifetime permutation to match register occupancy; preserve statement sequence otherwise.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795497953.9998102,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
- },
- {
   "function": "func_80246C08",
   "text": "My rewrite scored 2865 (62%), worse than inherited best 1325; keep the saved best. Issues: the 0x8000 sign test on the decremented field is compiled as bgez/sll in the target, not andi; the first-branch block reads D_80072BB4 once and reuses the pointer, while my version reloads it per field. The D_80072BB0 base is loaded after the sign-test branch in the target. Next step: keep the inherited best and only fix the decrement path: store the decremented u16 back through one loaded pointer, then test with `(s16)temp_v0 < 0`.",
   "by": "claude-haiku-low-4",
@@ -44678,14 +44669,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:c58439fea82bf49beee85e2da8e5a95a0d40693a66ed3d8d396d60d0a9c1d2b6"
  },
  {
-  "function": "func_8025DAB8",
-  "text": "Saved best revision f675e3c2775a8bfa36c6 remains historical score 30; current-source compile was not verified (one empty-source compile errored due missing function definition). The best objective is register allocation at row 28: target mul.s $f8,$f22,$f0 but candidate $f7; six register-only differences. Tried local repairs but repair generation is paused at generation budget and submitted no variants. Next step: inspect target lifetime of the value assigned $f8 against candidate value in $f7, then use measured lifetime/temporary changes.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795696332.4176185,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "func_8029202C",
   "text": "Session claude-haiku-low-3: compiled the saved candidate (rev 33ba2270): score 1035, unchanged. Diff: target uses signed `div $zero,$v0,$s0` with no zero check, and we emit divu plus bnez/break 7 (rows 14-17, 23-26). Also the f32 register rows 34-37 are swapped ($f1/$f2). Blocker is the signed-div codegen, the same as func_80291F6C. Next step: find a source form that makes the compiler emit a signed div without the guard, then fix the float register order.",
   "by": "claude-haiku-low-3",
@@ -51143,15 +51126,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b43bc6fd34fb9e8a705448b0dc73fdf53df224744120cccd028abaa41c3d9cac"
  },
  {
-  "function": "func_8025DAB8",
-  "text": "Saved best reproduced this session: score 30, 75 insns, only 6 FPR-allocation differences. Row 28 target `mul.s $f8,$f22,$f0` vs ours `$f7`; the rest follow from it (rows 46-60). This diff was already reached 11 times, so no further plain statement-order edits were tried. Next step: stage `temp_fs1 * temp_fv0` (the ft2 product) through a struct field before use, per the shared SN64 f0/f2-swap tip, to change which temp gets $f8.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795724863.9049938,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
- },
- {
   "function": "func_80277400",
   "text": "Stopping here, not able to get closer this session. Compiled the saved best (rev 2c545a3bc37864b21ddf, score 1245, 71 vs 74 instructions). This diff was already reached 4 times by 2 agents, so I made no new edit. Remaining differences: the target computes the element pointer into $a2 and loads D_8006A4FC into $v1 before the float load; the target's beqz goes to 0x70 vs mine 0x68; the target has an extra `lw/sw $v1, 0x44($a1)` with an `and` pair that my draft lacks. Next step: write the `(*base_7AFF8)->0x44` read-modify-write as its own statement before the final call, and try a dedicated local for the element pointer so the addu targets $a2.",
   "by": "claude-haiku-low-9",
@@ -53719,15 +53693,6 @@
   "score_before": 3467,
   "score_after": 3467,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:972445925ecbe0929ed5333e26d960179207f8b82f80ec5f37879ed28e7a6c12"
- },
- {
-  "function": "func_8025DAB8",
-  "text": "Stalled at saved best score 30 (75 insns, 6 FPR-allocation diffs only; revision 75fb671955072b854fc3). First differing row 28: target `mul.s $f8,$f22,$f0`, ours `$f7`; rows 46-60 follow from it. Tried this session: saved C reproduced (30); moving temp_fv1f/temp_ft1f declarations (no effect, still 30). Already reached this diff 13 times by 3 agents. Not tried: staging the ft2 product (temp_fs1*temp_fv0) through a struct field or global (earlier handoff suggestion). Next step: stage temp_fs1*temp_fv0 through a global/struct field, and only if that fails, test an explicit temporary for the fv1 product.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795736866.5403512,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
  },
  {
   "function": "func_8027F888",
@@ -58475,15 +58440,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
  },
  {
-  "function": "func_8025DAB8",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 28; 17 differing rows (1 opcode, 7 register, 6 reordered, 1 inserted, 2 deleted; advisory).\nTarget: mul.s $f8, $f22, $f0\nCandidate: mul.s $f2, $f23, $f0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_801132A0\n  = mov.s $f21, $f0\nr T: mul.s $f8, $f22, $f0 | C: mul.s $f2, $f23, $f0\n  = nop\nr T: mul.s $f2, $f23, $f0 | C: mul.s $f6, $f22, $f0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nfunc_8025DAB8: best verified score 30 (99.6%), revision f675e3c2775a8bfa36c6. Target 75 insns, candidate 75; only 6 FP-register diffs: target keeps temp_ft2 (fs1*fv0) in $f8, candidate uses $f7; target keeps temp_ft0 in $f6 and temp_fv1 in $f2, candidate has them swapped; downstream sub.s/add.s follow. All instruction opcodes, order, frame and callee-saved input assignments already match. Tried with NO effect on output: all 6 declaration orders of the f32 locals (including reversed and first-use order), removing unused temp_fv0_2, swapping the ft1f/fv1f statements (score stayed 30 but a different pair of rows differed), local repairs (float_temp_merge, allocation_lever, parameter_read_scope, address_taken_local), search_flags (O2/O3/G0/G8/-g/-fno-strength-reduce all score 30). Regressions: swapping the four product statements 35-55; inlining output expressions 105 (broke the callee-saved input register order: mov.s $f23/$f21/$f22 instead of $f22/$f23/$f21). Next idea: inspect compiler greg/lreg passes to see why pseudo for fs1*fv0 is assigned $f7 rather than $f8, or find a source shape that changes only that pseudo's live range.",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795818943.648586,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
- },
- {
   "function": "func_80109918",
   "text": "Recheck of saved best (revision 44a1342930e0b12330e4) gives 1090 (64 vs 65 insns). Two-guard and if/else call forms scored worse (1910). Remaining diff: target has beqz $v0 to a shared epilogue, bnez $s2, and a 'move $v0,$zero' path jumping to the tail; candidate has an extra jal before sw $v0,0x10($sp). Next step: model the target's zero-return path as an explicit early return 0 on the D_8005EA0C==-1 branch and check whether the second func_80239398 call sits only in the else arm.",
   "by": "claude-haiku-low-1",
@@ -59445,15 +59401,6 @@
   "score_before": 340,
   "score_after": 340,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5598cea428a0fe4211a73a5c2a3cd1c19e40385ec2b2d2825b1355ef93aadfe7"
- },
- {
-  "function": "func_8025DAB8",
-  "text": "Compiled the saved candidate once: 30 (99.6%), same source reached 32 times by other agents. Not tried further at low effort.\nOnly 6 register differences remain: target `mul.s $f8,$f22,$f0` at row 28 and its dependents ($f3, $f1, $f7 ordering) vs candidate `$f7`.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795823666.085155,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
  },
  {
   "function": "func_80262ED8",
@@ -66898,15 +66845,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d0fc36970a63c24a8aa8b48c8b34dad5a672303112be5cc4be25db8ae889ddeb"
  },
  {
-  "function": "func_8025DAB8",
-  "text": "Claude-haiku-low-8: compiled saved candidate once, score 30 (unchanged, same source reached 33 times). Remaining 6 register diffs: target `mul.s $f8,$f22,$f0` at row 28 (ours $f7), with dependents $f3/$f1/$f7/$f8 reordered. Next step: a single compile_patch that reorders the `temp_fs1f * temp_fv0` vs `temp_fs1 * temp_fv0` declarations so the first multiply targets $f8; do not repeat the saved source.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795883104.0899591,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
- },
- {
   "function": "func_80274280",
   "text": "Compiled the saved candidate: 2200 (81.9%), 123 insns vs 122. Unchanged, so the diff is still the register and reload order at the D_8007AFF8 sites. Stopped here due to session budget.",
   "by": "claude-haiku-low-2",
@@ -67172,15 +67110,6 @@
   "created_at": 1795903454.9599586,
   "score_before": 1228,
   "score_after": 1228
- },
- {
-  "function": "func_8025DAB8",
-  "text": "Best stays at saved 30 (6 register rows). Tried: moving `temp_fv1 = temp_fs1f * temp_fv0` before `temp_ft2 = temp_fs1 * temp_fv0`: 35 (worse; target's mul.s $f8,$f22,$f0 at row 28 still not produced, first diff now $f2 vs $f8). Next step: try the first multiply as `temp_ft2` declared with a different temp name, or try_local_repairs on the saved_best source for operand order of the mul.s dependents.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795903454.9777863,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
  },
  {
   "function": "func_80105730",
@@ -67690,15 +67619,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
-  "function": "func_8025DAB8",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 28; 6 differing rows (6 register; advisory).\nTarget: mul.s $f8, $f22, $f0\nCandidate: mul.s $f7, $f22, $f0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_801132A0\n  = mov.s $f21, $f0\nr T: mul.s $f8, $f22, $f0 | C: mul.s $f7, $f22, $f0\n  = nop\n  = mul.s $f2, $f23, $f0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 30, 6 FP register rows. Target wants ft2 (fs1*fv0) in $f8 and ft1f (fs0*fv1) in $f7; ours swaps them. Allocation table (compiler_passes lreg): pseudo 88=ft2: 3 refs/20 live, prio 0.15 -> f7; pseudo 89=ft1f: 2 refs/17 live, prio 0.118 -> f8. Target needs ft1f to outrank ft2. Measured with no gain: all 6 permutations of the 4 product + 3 derived statements (35-55); inlining derived temps into stores (45-115); swapping declarations of ft2/ft1f (30, 0 diff rows changed); operand-order swaps on ft2/ft1f/fv1f (30, 1-2 diff rows changed, score unchanged); staging local for fv1 (30, identical); try_local_repairs (call arity, record layout, arithmetic operand order) all worse/equal; compilers gcc-2.7.2-kmc/gcc-2.8.1-pm/sn-n64-272/egcs much worse; all flag variants stay 30. Next idea: change the live-range/ref structure so ft1f's priority exceeds ft2's (e.g. make ft1f's multiply a 3-ref value by sharing it, or lengthen ft2's last-use distance with a different store schedule), then recheck compiler_passes lreg.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795909224.1624405,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
- },
- {
   "function": "func_802CC388",
   "text": "Cannot get closer from C: target's bare signed `div` has no zero/overflow guard, and sn-n64-281 only emits guarded divu/break for `%` or checked div for signed `%`. Best possible C score is 500; all C forms and compiler/flag alternatives were tested by 9 prior agents plus this session. Set-aside proposal filed with evidence; further compiles cannot close the 4-row gap.",
   "by": "opencode-hy4-flash-free-18",
@@ -67889,15 +67809,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cd30097a69157db521bbdeb599960f06898c7bdd29791528492891c77ed692c0"
- },
- {
-  "function": "func_8025DAB8",
-  "text": "func_8025DAB8 (score 30 best): pure register-allocation stall. Target computes ft2=call3*call6 into $f8 and ft1f=call1*fv1 into $f7; ours swaps them ($f7/$f8) and computes fs0*ft1 after ft1f instead of before. Tried with judged results: operand-order swap for ft2 (30, no reg change); declaration swaps ft2/ft1f and ft0/ft2 (30, no change); removing unused temp_fv0_2 (30); early temp_fv0_2=fs0*ft1 BEFORE fs0*ft0 (80, 16 diffs); same temp inserted between fs0*ft2 and ft1f (60, 12 diffs); computing fv1/ft1f before ft2 (40, first two muls reversed); ft1f immediately after fv1 (40, identical assembly to previous). try_compiler: sn-n64-281 is correct (all others 275+). try_local_repairs only offered call-arity/record-layout/operand-order families, no help. Next idea: keep ft2 first and fv1 second but force ft1f's pseudo to be created earlier without moving fv1 (e.g. declare ft1f first, then assign it late), or try score_permutations over the seven multiply statements.\n\nNear-match 30 (6 register diffs). Restored saved_best f675e3c2775a8bfa36c6. Target: ft2 ($f8) and ft1f ($f7) hard registers are swapped in our build; target also computes fs0*ft1 before fs0*fv1. Detailed tried/result list in add_note. Compiler confirmed sn-n64-281 by trials.",
-  "by": "opencode-hy4-flash-free-21",
-  "created_at": 1795913993.6802814,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
  },
  {
   "function": "func_80268678",
@@ -90891,5 +90802,94 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:84a63812b7aea84e4c3b0247acce55cf2c5107a7d7c4b93a791085f99ac20465"
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "Saved best revision f675e3c2775a8bfa36c6 is score 30/75 instructions, all differences appear FPR allocation/order. Rechecked saved_best not yet compiled this turn (historical best 30); a single statement reorder placing temp_ft0 ahead of temp_fv1 worsened score to 40 and differed by 8 FPR registers, so restored saved best. try_local_repairs offered inferred struct layout, arithmetic operand, and scheduling scope; compare was interrupted by project progress change. Next step: recompile/recheck baseline, inspect full assembly at first mismatch (target line 28 mul.s $f8,$f22,$f0 vs candidate $f7), and use a small declaration/temporary lifetime permutation to match register occupancy; preserve statement sequence otherwise.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795497953.9998102,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "Saved best revision f675e3c2775a8bfa36c6 remains historical score 30; current-source compile was not verified (one empty-source compile errored due missing function definition). The best objective is register allocation at row 28: target mul.s $f8,$f22,$f0 but candidate $f7; six register-only differences. Tried local repairs but repair generation is paused at generation budget and submitted no variants. Next step: inspect target lifetime of the value assigned $f8 against candidate value in $f7, then use measured lifetime/temporary changes.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795696332.4176185,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "Saved best reproduced this session: score 30, 75 insns, only 6 FPR-allocation differences. Row 28 target `mul.s $f8,$f22,$f0` vs ours `$f7`; the rest follow from it (rows 46-60). This diff was already reached 11 times, so no further plain statement-order edits were tried. Next step: stage `temp_fs1 * temp_fv0` (the ft2 product) through a struct field before use, per the shared SN64 f0/f2-swap tip, to change which temp gets $f8.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795724863.9049938,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "Stalled at saved best score 30 (75 insns, 6 FPR-allocation diffs only; revision 75fb671955072b854fc3). First differing row 28: target `mul.s $f8,$f22,$f0`, ours `$f7`; rows 46-60 follow from it. Tried this session: saved C reproduced (30); moving temp_fv1f/temp_ft1f declarations (no effect, still 30). Already reached this diff 13 times by 3 agents. Not tried: staging the ft2 product (temp_fs1*temp_fv0) through a struct field or global (earlier handoff suggestion). Next step: stage temp_fs1*temp_fv0 through a global/struct field, and only if that fails, test an explicit temporary for the fv1 product.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795736866.5403512,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 28; 17 differing rows (1 opcode, 7 register, 6 reordered, 1 inserted, 2 deleted; advisory).\nTarget: mul.s $f8, $f22, $f0\nCandidate: mul.s $f2, $f23, $f0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_801132A0\n  = mov.s $f21, $f0\nr T: mul.s $f8, $f22, $f0 | C: mul.s $f2, $f23, $f0\n  = nop\nr T: mul.s $f2, $f23, $f0 | C: mul.s $f6, $f22, $f0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nfunc_8025DAB8: best verified score 30 (99.6%), revision f675e3c2775a8bfa36c6. Target 75 insns, candidate 75; only 6 FP-register diffs: target keeps temp_ft2 (fs1*fv0) in $f8, candidate uses $f7; target keeps temp_ft0 in $f6 and temp_fv1 in $f2, candidate has them swapped; downstream sub.s/add.s follow. All instruction opcodes, order, frame and callee-saved input assignments already match. Tried with NO effect on output: all 6 declaration orders of the f32 locals (including reversed and first-use order), removing unused temp_fv0_2, swapping the ft1f/fv1f statements (score stayed 30 but a different pair of rows differed), local repairs (float_temp_merge, allocation_lever, parameter_read_scope, address_taken_local), search_flags (O2/O3/G0/G8/-g/-fno-strength-reduce all score 30). Regressions: swapping the four product statements 35-55; inlining output expressions 105 (broke the callee-saved input register order: mov.s $f23/$f21/$f22 instead of $f22/$f23/$f21). Next idea: inspect compiler greg/lreg passes to see why pseudo for fs1*fv0 is assigned $f7 rather than $f8, or find a source shape that changes only that pseudo's live range.",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795818943.648586,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "Compiled the saved candidate once: 30 (99.6%), same source reached 32 times by other agents. Not tried further at low effort.\nOnly 6 register differences remain: target `mul.s $f8,$f22,$f0` at row 28 and its dependents ($f3, $f1, $f7 ordering) vs candidate `$f7`.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795823666.085155,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "Claude-haiku-low-8: compiled saved candidate once, score 30 (unchanged, same source reached 33 times). Remaining 6 register diffs: target `mul.s $f8,$f22,$f0` at row 28 (ours $f7), with dependents $f3/$f1/$f7/$f8 reordered. Next step: a single compile_patch that reorders the `temp_fs1f * temp_fv0` vs `temp_fs1 * temp_fv0` declarations so the first multiply targets $f8; do not repeat the saved source.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795883104.0899591,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "Best stays at saved 30 (6 register rows). Tried: moving `temp_fv1 = temp_fs1f * temp_fv0` before `temp_ft2 = temp_fs1 * temp_fv0`: 35 (worse; target's mul.s $f8,$f22,$f0 at row 28 still not produced, first diff now $f2 vs $f8). Next step: try the first multiply as `temp_ft2` declared with a different temp name, or try_local_repairs on the saved_best source for operand order of the mul.s dependents.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795903454.9777863,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 28; 6 differing rows (6 register; advisory).\nTarget: mul.s $f8, $f22, $f0\nCandidate: mul.s $f7, $f22, $f0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_801132A0\n  = mov.s $f21, $f0\nr T: mul.s $f8, $f22, $f0 | C: mul.s $f7, $f22, $f0\n  = nop\n  = mul.s $f2, $f23, $f0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 30, 6 FP register rows. Target wants ft2 (fs1*fv0) in $f8 and ft1f (fs0*fv1) in $f7; ours swaps them. Allocation table (compiler_passes lreg): pseudo 88=ft2: 3 refs/20 live, prio 0.15 -> f7; pseudo 89=ft1f: 2 refs/17 live, prio 0.118 -> f8. Target needs ft1f to outrank ft2. Measured with no gain: all 6 permutations of the 4 product + 3 derived statements (35-55); inlining derived temps into stores (45-115); swapping declarations of ft2/ft1f (30, 0 diff rows changed); operand-order swaps on ft2/ft1f/fv1f (30, 1-2 diff rows changed, score unchanged); staging local for fv1 (30, identical); try_local_repairs (call arity, record layout, arithmetic operand order) all worse/equal; compilers gcc-2.7.2-kmc/gcc-2.8.1-pm/sn-n64-272/egcs much worse; all flag variants stay 30. Next idea: change the live-range/ref structure so ft1f's priority exceeds ft2's (e.g. make ft1f's multiply a 3-ref value by sharing it, or lengthen ft2's last-use distance with a different store schedule), then recheck compiler_passes lreg.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795909224.1624405,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
+ },
+ {
+  "function": "func_8025DAB8",
+  "text": "func_8025DAB8 (score 30 best): pure register-allocation stall. Target computes ft2=call3*call6 into $f8 and ft1f=call1*fv1 into $f7; ours swaps them ($f7/$f8) and computes fs0*ft1 after ft1f instead of before. Tried with judged results: operand-order swap for ft2 (30, no reg change); declaration swaps ft2/ft1f and ft0/ft2 (30, no change); removing unused temp_fv0_2 (30); early temp_fv0_2=fs0*ft1 BEFORE fs0*ft0 (80, 16 diffs); same temp inserted between fs0*ft2 and ft1f (60, 12 diffs); computing fv1/ft1f before ft2 (40, first two muls reversed); ft1f immediately after fv1 (40, identical assembly to previous). try_compiler: sn-n64-281 is correct (all others 275+). try_local_repairs only offered call-arity/record-layout/operand-order families, no help. Next idea: keep ft2 first and fv1 second but force ft1f's pseudo to be created earlier without moving fv1 (e.g. declare ft1f first, then assign it late), or try score_permutations over the seven multiply statements.\n\nNear-match 30 (6 register diffs). Restored saved_best f675e3c2775a8bfa36c6. Target: ft2 ($f8) and ft1f ($f7) hard registers are swapped in our build; target also computes fs0*ft1 before fs0*fv1. Detailed tried/result list in add_note. Compiler confirmed sn-n64-281 by trials.",
+  "by": "opencode-hy4-flash-free-21",
+  "created_at": 1795913993.6802814,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
  }
 ]
