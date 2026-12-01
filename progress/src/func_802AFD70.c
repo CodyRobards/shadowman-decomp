@@ -1,5 +1,5 @@
 s32 func_80113AD0();
-void func_8029B14C(f32 *, f32 *, s32, s32, s32);
+void func_8029B14C(f32 *, f32 *, f32, f32, s32);
 
 void func_802AFD70(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 sp18[3];
@@ -14,7 +14,7 @@ void func_802AFD70(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     sp28[0] = (*(f32 *)((s8 *)arg0 + 0) - *(f32 *)((s8 *)arg0 + 0xC)) * temp_fv1;
     do { sp28[1] = (*(f32 *)((s8 *)arg0 + 4) - *(f32 *)((s8 *)arg0 + 0x10)) * temp_fv1;
     sp28[2] = (*(f32 *)((s8 *)arg0 + 8) - *(f32 *)((s8 *)arg0 + 0x14)) * temp_fv1; } while (0);
-    n = func_80113AD0(arg0, arg1, arg2, arg3);
+    n = func_80113AD0();
     n = n - (n / 2) * 2;
-    func_8029B14C(sp18, sp28, 0x3F733333, 0x41C80000, n + 1);
+    func_8029B14C(sp18, sp28, 0.95f, 25.0f, n + 1);
 }
