@@ -5255,15 +5255,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4e6ad2a1a4142b398c6bba2eca80860410ae3ad65afe7a7cbb2eb99003480c2b"
  },
  {
-  "function": "func_802A7C3C",
-  "text": "Best score 220 (94%), revision 50b2c3891f2e7931ee51: s0=0; if (D_8002DBD0[1] != 0xA) { if (D_8002DBD0[5] != 0xA) return 0; s0=1; } base = D_8007DB78 (assigned after the merge); if (*(u8*)(base+s0+0x48)==1 && func_80268E6C(5,-0x64)!=0) { *(f32*)(base+s0*0x10+0x78) = *(f32*)0x216308; return 1; } return 0. Only the callee-save order differs: the target saves ra@0x18, s1@0x14, s0@0x10 with s1 live; ours saves s1 before s0 and the ra pair is mis-ordered. Tried: base declared before the if (565), typed temporaries/address temps/constant locals via try_local_repairs (all 220 or worse). Next step: make s1 the base register live from the top, e.g. declare two s32 locals s0 and a base pointer before any statement, so the save order becomes s1 then s0.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795495055.1287298,
-  "score_before": 1700,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
- },
- {
   "function": "func_8029B9F8",
   "text": "Best historical score 660; my typed layout candidate rechecked at 880 (worse), and redundant rewrite also stayed 880. Target preserves two f32 constants at 0x215BB0 and 0x215BB4, stores them separately to offsets +0x54/+0x50 and +0x4C, then overwrites +0x4C with stack arg at +0x48. Current typed rewrite omitted the second constant store due incorrectly conflating fields; original draft includes it. Target unusual order loads stack float, then both constants, then writes args and constants, later overwrites fields. Next step: Restore saved_best and ensure +0x4C constant store retained; model function parameters as target f32 args in exact ABI order and optimize for target's stack args at sp+0x40/+0x48 and float-register callee-saved stores.",
   "by": "codex-gpt-6-luna-low-1",
@@ -21142,15 +21133,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:56bc235d3ed118c74fbf764cf04fbee347900073bd8a255b044bcd7c9c8ae341"
  },
  {
-  "function": "func_802A7C3C",
-  "text": "Rechecked best score 125 (96.7%), saved candidate unchanged. Changing s0 char to s32 scored 250; revert restored 125. A duplicate-temp declaration patch failed compile and left no useful candidate; recover saved best. Residual primarily allocation: target uses v1 for constant 10, s0 callee-saved byte-like flag, while draft uses a1/v1 respectively. Existing autopermutations exhausted several families.\nWidening s0 from char to s32 regressed to 250; restoring char returns 125.\nCurrent best residual register allocation: v1 vs a1 for constant 10, s0 mapped to v1 and extra andi; branch displacement also differs due extra instruction.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795572569.9940104,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
- },
- {
   "function": "func_80296698",
   "text": "Fresh baseline score 640 (84%), better than old 1040. Target has two separate address/index computations: early D_8002C2A0 base in $v0 plus scaled arg in $v1, and after callback it branches through a split high half 0x80030000 into a recomputed base/index. Current source's q pointer lifetime folds address math and yields repeated index intermediates in $v0, missing target lui $v0,0x8003. Adding a base q local early had no effect. No better candidate; handoff the fresh 640 baseline. Next hypothesis should express branch-specific base value across the zero case, e.g. make q initialized from (s32*)0x80030000 in the null branch and from D_8002C2A0 in nonnull branch, then common low-offset/index calculation, to recover the target's delay-slot lui and branch merge.",
   "by": "codex-gpt-6-luna-low-4",
@@ -23275,15 +23257,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c75fcb5117e2787585adb29ba63da2981727df1150468ad2a47318c27e3ab74d"
- },
- {
-  "function": "func_802A7C3C",
-  "text": "Stopping this session at low effort. Not matched; saved best 125 stands (I did not overwrite it). My one variant (s32 flag, no duplicate temp) scored 220, worse. The residual is register and save-slot order ($s0/$s1/$ra save order, $v1 holding constant 10), which needs more compile attempts than this session has. Next step: restore saved_best and try a separate s32 local holding 0xA so the compiler reuses $v1 for the constant.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795578751.848614,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
  },
  {
   "function": "func_8028DEC0",
@@ -28254,15 +28227,6 @@
   "created_at": 1795587456.271018,
   "score_before": 3935,
   "score_after": 3935
- },
- {
-  "function": "func_802A7C3C",
-  "text": "Not matched. Saved best 125 (96.7%) is unchanged. Tried a `ten` local for 0xA with u8 flag: scored 140 (worse). Residual is register allocation: the target keeps constant 10 in $v1 and the base pointer in $a0, while the draft puts them in $a0/$a1 and emits an extra andi. Next step: restore saved best with get_candidate(base=\"saved_best\") and try moving the flag assignment so the 0xA compare uses $v1.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795587474.7568061,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
  },
  {
   "function": "func_80297834",
@@ -38353,15 +38317,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c75fcb5117e2787585adb29ba63da2981727df1150468ad2a47318c27e3ab74d"
  },
  {
-  "function": "func_802A7C3C",
-  "text": "Stalled. Saved best 125 (96.7%) stands; I did not overwrite it. Tried today: (a) s32 s0 with base[s0+0x48] indexing scored 220, worse, and its diff is in the prologue save slots ($s0/$s1/$ra order). (b) earlier agents' 'ten' local (140) and s32 flag (220) were worse too. Residual is register/save-slot order: target keeps 0xA in $v1 and saves $ra at 0x18, $s1 at 0x14, $s0 at 0x10. Next step: compile_patch on the saved best, changing only the order of the two early-return branches so $s1 is live before the first call.",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795665467.8430767,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
- },
- {
   "function": "func_80227D60",
   "text": "Still 925 (not matched). Tried this session: (a) s16 array index D_00209890[idx*26+4] with idx copied to a local (no change); (b) s16 *tbl = D_00209890 local base with tbl[idx*26+4] (no change, 925 again). Target loads D_00209890 into $a0 with addiu %lo early, then sll/addu chain on D_80074BB0 (3v<<2+v<<2+v = 52*v), lh at +8, and andi $a0 before the call. Ours folds the base into lh %lo(D_00209898). Next step: write the base as an explicit pointer local assigned before the lw of D_80074BB0 (e.g. s8 *base = (s8 *)D_00209890 + 8 with base indexed by idx*52), and check whether the andi on arg0 must come after the table load.",
   "by": "claude-haiku-low-30",
@@ -43050,15 +43005,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
  },
  {
-  "function": "func_802A7C3C",
-  "text": "Still not matched. Saved best 125 (96.7%) stands. This session's plain-statement rewrite (no do-while) scored 140: same register/branch mismatch. Target keeps constant 0xA in $v1 and base in $a0 with `bne $v0,$v1`; candidate puts 0xA in $a0 and adds an extra `andi $s0,$v1,0xff` for the s0 flag. Next step: restore saved_best with get_candidate(base=\"saved_best\") and try declaring the flag as s32 instead of char so the andi disappears, then compare against 125.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795681923.5075355,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
- },
- {
   "function": "func_80230834",
   "text": "Restored saved candidate 7bb1f51a5bd60e595473 (historical 140). Full target tail: lhu/andi, bnel with addu a0,v1 in delay slot, clear branch calls func_80230698 with a1=base+8+off and jumps to common return; set branch loads D_80052764, moves saved arg1 from a3 to a1, jal func_80230D28 with store in delay slot. Correcting func_80230D28 declaration to matched `void(void*,s32)` retained score 140 and target argument/call tail. No-op arg1 assignment and duplicate global-base local both produced identical assembly. Changing func_80230698 prototype from guessed s32(void*,s32) to guessed void(s16,void*) worsened to 340 and introduced sign-extension instructions, so discard. Remaining mismatch is initial allocation/register choices: target saves arg1 as `addu a3,a1,zero`, materializes base in v0/a1, computes off in a2 and p in v1; candidate assigns arg1 to v1, base to a2, and p to a0, with one fewer instruction. Next try explicit `s32 saved=arg1` together with preserving matched void func_80230D28 declaration, and verify func_80230698's actual definition/call ABI before altering its signature. Trial cap reached.",
   "by": "codex-gpt-6-luna-low-7",
@@ -45892,14 +45838,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:1c60ed8b1ef95915ae17df8d9f2e1be34317f2de07c1a7d1286a3db149ba40ce"
  },
  {
-  "function": "func_802A7C3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile; the saved best (125) stands. Prior notes say the residual is register/save-slot order ($s0/$s1/$ra prologue, 0xA in $v1 vs $a0). Next step: try an s8/u8 type for s0 with the do-while kept, and check the caller's prototype before more flag experiments.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795691522.0504205,
-  "score_before": 125,
-  "score_after": 125
- },
- {
   "function": "func_8026FCC4",
   "text": "Compiled the simplified candidate (revision 1aee81961d3caaeb9db8): score 1150, worse than saved best 450. Its remaining diff is the float literal 2^31 at 0x213F2C, emitted as lui $at,%hi(.rdata) / lwc1 %lo(.rdata); the ROM uses lui $at,0x21 with offset 0x3f2c. This is an unresolved .rdata+0 relocation, i.e. project data placement, not C. Next step: name the literal's address as a data symbol in the project data (memory_regions.json or input .s) so the relocation resolves, then compare register order from the saved best (450).",
   "by": "claude-haiku-low-30",
@@ -47289,15 +47227,6 @@
   "score_before": 3750,
   "score_after": 3750,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:c58439fea82bf49beee85e2da8e5a95a0d40693a66ed3d8d396d60d0a9c1d2b6"
- },
- {
-  "function": "func_802A7C3C",
-  "text": "Recompiled the candidate this session: 125 (same as saved best), no improvement. Diff: target uses `addiu $v1,$zero,0xa` with `bne $v0,$v1` and `move $s0,$zero`; candidate loads 0xa into $a1 and emits extra `andi $s0,$v1,0xff`. Next step: express the s0 flag as its own u8 variable (not char) and keep the 0xa constant in a separate statement so it lands in $v1.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795696332.2877347,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
  },
  {
   "function": "func_8025DAB8",
@@ -49258,15 +49187,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  },
  {
-  "function": "func_802A7C3C",
-  "text": "Compiled the saved candidate once: score 125 (same as saved best, same source reached 6 times before). Diff: target puts 0xA in $v1 and uses `bne $v0,$v1`, `move $s0,$zero`; candidate loads 0xA into $a1 and emits an extra `andi $s0,$v1,0xff`. Next step: declare s0 as u8 (not char) and keep the 0xA compare constant in its own variable so it lands in $v1.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795703798.842215,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
- },
- {
   "function": "func_8022F630",
   "text": "Saved machine draft remains 5145 after six local repair variants; only inferred record layout changed a few diff rows and worsened score to 5695; signedness, declaration order, operand temporary, constant local were score-neutral. Target prologue wants global base in $a1 and initial counter in $a3; current draft puts base in $a2 and counter in $a1. Assembly loops show 3-way record scan, then 32-byte buckets with 4 child pointers, child lookup/insert, and miss path initializes record key and 16-bit id. Hand off as broad C restructuring likely needed.",
   "by": "codex-gpt-6-luna-low-1",
@@ -50689,15 +50609,6 @@
   "score_before": 1795,
   "score_after": 1795,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
-  "function": "func_802A7C3C",
-  "text": "Not matched; saved best 125 stands. Tried s0 as u8 with the temp read as a plain statement: score 140, worse. Diff: the target reuses $a0 for the table base and compares against $v1=0xA, sets s0 via `addiu $s0,$zero,1` (no andi). Candidate allocates $a1 for the base and emits an extra `andi $s0,$v1,0xff`. Next step: keep char s0 (the saved best), and try moving the base pointer assignment before the first table read so it lands in $a0.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795710332.5243118,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
  },
  {
   "function": "func_8028DD98",
@@ -56533,15 +56444,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e955ce6891e8214241d0d2ddb3c2b62325efea497626ef3344a33f01688473da"
  },
  {
-  "function": "func_802A7C3C",
-  "text": "No match this session. Saved best 125 stands. Current candidate (char s0 with if/else, direct base = D_8007DB78) rechecks at 140: target keeps the table base in $a0 and compares with $v1=0xA; candidate puts base in $a1, emits an extra `andi $s0,$v1,0xff`, and loads 0xA into $a0. Compiles tried this session: 1 (score 140, worse).\nNext step: restore saved best (get_candidate base=saved_best), then try moving the `s0 = 1` assignment so the constant 1 is materialized into $s0 directly (no andi), e.g. `s0 = (s32)1;` with s0 declared s32.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795734404.7257175,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
- },
- {
   "function": "func_80268B14",
   "text": "Recompiled the saved candidate with its typedef and extern declarations included: score 2003 (71.3%), unchanged, same diff reached 7 times now. Target has a 0x18-byte frame, saves $s0 (not $s1), and the zero branch jumps to a shared label (j func_80268B14+0x44) before a func_8022EFF4(D_8004AE08,2,0) call. Candidate uses a 0x20 frame and $s1. Next step: restructure the zero-flag branch to fall into a shared tail, and drop the Blk *b local in favour of direct D_80075AA8.f fields so the frame shrinks to 0x18.",
   "by": "claude-haiku-low-3",
@@ -61599,15 +61501,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e74ef132727d8d9165f1e62975aa51b3171ae74e0725fb0d96b91e522ad277a6"
  },
  {
-  "function": "func_802A7C3C",
-  "text": "Best 125 (96.7%), saved rev 1f41f12f6e5407a74915 (char s0, if/guard form). Remaining 6 rows: target keeps 0xA in $v1 and 0/1 in callee-saved $s0 (no byte conversion); candidate keeps 0xA in $a1, 0/1 in $v1 and emits extra `andi $s0,$v1,0xff`. Tried s32 s0 (score 250: removes andi but shifts prologue to sw s0 before lui, puts D_8002DBD0 base in $v1 and 0xA in $a0), u8 s0 (125 same diff), s32 with reordered declarations (250 same). Flags not probed.\nchar/u8/s32 s0 and declaration-order changes\ns32 removes andi but costs 125 points via prologue/GPR shuffle; u8 unchanged",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795815347.3918283,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
- },
- {
   "function": "func_802A5110",
   "text": "Matched at revision 06c5af0c8f0c198034d3. Key fixes: func_80296BC0 takes (void *arg0, void *arg1, s32 arg2) and this function forwards its own 2 pointer args plus `(s32)&D_80036C20` (caller func_802A3898 sets a0=s1, a1=sp+0x18). Final diff was FP add scheduling; plain `{ }` block instead of `do {} while(0)` plus locals v1/v2/next_arg matched byte-for-byte.",
   "by": "opencode-hy4-flash-free-15",
@@ -63503,14 +63396,6 @@
   "score_before": 2660,
   "score_after": 840,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6afe3e1c014d3b2c1ace4e077d7d55e01b95e7d1ce9f115ee8ead74086712ea0"
- },
- {
-  "function": "func_802A7C3C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session and released without a new compile; saved best 125 (rev 1f41f12f6e5407a74915) stands. Residual per prior notes: $s0/$s1/$ra prologue order and 0xA held in $v1 vs $a0. Next step: try an s8/u8 type for s0 with the do-while kept, and check the caller's prototype before more flag experiments.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795825687.692998,
-  "score_before": 125,
-  "score_after": 125
  },
  {
   "function": "func_8025260C",
@@ -87583,15 +87468,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c0b9a3a3a99496a47dc6f9775a753551535e11f1af5b48f5e92e562e1b92e19d"
  },
  {
-  "function": "func_802A7C3C",
-  "text": "Verified inherited best score 125. Automatic local repairs repeated an already-seen register/branch mismatch; alternate GCC 2.7.2 profile scored 1430. An exploratory rewrite scored 1522 and was not kept; best remains 125. Further local repair failed to target the active high-value allocation issue. Releasing with one meaningful profile/type experiment suggested.\nInherited source verified at 125. Automatic local batch repeated known diffs. GCC 2.7.2 scored 1430; exploratory rewrite 1522, not saved.\nNo improvement; retain score-125 candidate.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796077227.2479312,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
- },
- {
   "function": "func_80296CE0",
   "text": "Freshly compiled under current inputs. Saved baseline 5; candidate with explicit unsigned address arithmetic also scored 5. A shift-decomposition rewrite regressed to 625, then best was restored and rechecked. Remaining sole mismatch is commutative pointer-add operand allocation at instruction 37: target addu $v1,$v1,$v0 vs candidate addu $v1,$v0,$v1. 117 prior local-repair trials and many prior agent attempts already tried swaps/permutations.\nCompared saved C (score 5), explicit casted base+offset (score 5), and shift decomposition (score 625, discarded).\nNo improved match; preserved 5.",
   "by": "codex-gpt-6-luna-low-14",
@@ -90841,5 +90717,129 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:96d2e5f5974679376bad31f89dd9bd610380b413079eee4a44d28fd81ed8a0e3"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Best score 220 (94%), revision 50b2c3891f2e7931ee51: s0=0; if (D_8002DBD0[1] != 0xA) { if (D_8002DBD0[5] != 0xA) return 0; s0=1; } base = D_8007DB78 (assigned after the merge); if (*(u8*)(base+s0+0x48)==1 && func_80268E6C(5,-0x64)!=0) { *(f32*)(base+s0*0x10+0x78) = *(f32*)0x216308; return 1; } return 0. Only the callee-save order differs: the target saves ra@0x18, s1@0x14, s0@0x10 with s1 live; ours saves s1 before s0 and the ra pair is mis-ordered. Tried: base declared before the if (565), typed temporaries/address temps/constant locals via try_local_repairs (all 220 or worse). Next step: make s1 the base register live from the top, e.g. declare two s32 locals s0 and a base pointer before any statement, so the save order becomes s1 then s0.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795495055.1287298,
+  "score_before": 1700,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Rechecked best score 125 (96.7%), saved candidate unchanged. Changing s0 char to s32 scored 250; revert restored 125. A duplicate-temp declaration patch failed compile and left no useful candidate; recover saved best. Residual primarily allocation: target uses v1 for constant 10, s0 callee-saved byte-like flag, while draft uses a1/v1 respectively. Existing autopermutations exhausted several families.\nWidening s0 from char to s32 regressed to 250; restoring char returns 125.\nCurrent best residual register allocation: v1 vs a1 for constant 10, s0 mapped to v1 and extra andi; branch displacement also differs due extra instruction.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795572569.9940104,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Stopping this session at low effort. Not matched; saved best 125 stands (I did not overwrite it). My one variant (s32 flag, no duplicate temp) scored 220, worse. The residual is register and save-slot order ($s0/$s1/$ra save order, $v1 holding constant 10), which needs more compile attempts than this session has. Next step: restore saved_best and try a separate s32 local holding 0xA so the compiler reuses $v1 for the constant.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795578751.848614,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Not matched. Saved best 125 (96.7%) is unchanged. Tried a `ten` local for 0xA with u8 flag: scored 140 (worse). Residual is register allocation: the target keeps constant 10 in $v1 and the base pointer in $a0, while the draft puts them in $a0/$a1 and emits an extra andi. Next step: restore saved best with get_candidate(base=\"saved_best\") and try moving the flag assignment so the 0xA compare uses $v1.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795587474.7568061,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Stalled. Saved best 125 (96.7%) stands; I did not overwrite it. Tried today: (a) s32 s0 with base[s0+0x48] indexing scored 220, worse, and its diff is in the prologue save slots ($s0/$s1/$ra order). (b) earlier agents' 'ten' local (140) and s32 flag (220) were worse too. Residual is register/save-slot order: target keeps 0xA in $v1 and saves $ra at 0x18, $s1 at 0x14, $s0 at 0x10. Next step: compile_patch on the saved best, changing only the order of the two early-return branches so $s1 is live before the first call.",
+  "by": "claude-haiku-low-27",
+  "created_at": 1795665467.8430767,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Still not matched. Saved best 125 (96.7%) stands. This session's plain-statement rewrite (no do-while) scored 140: same register/branch mismatch. Target keeps constant 0xA in $v1 and base in $a0 with `bne $v0,$v1`; candidate puts 0xA in $a0 and adds an extra `andi $s0,$v1,0xff` for the s0 flag. Next step: restore saved_best with get_candidate(base=\"saved_best\") and try declaring the flag as s32 instead of char so the andi disappears, then compare against 125.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795681923.5075355,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile; the saved best (125) stands. Prior notes say the residual is register/save-slot order ($s0/$s1/$ra prologue, 0xA in $v1 vs $a0). Next step: try an s8/u8 type for s0 with the do-while kept, and check the caller's prototype before more flag experiments.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795691522.0504205,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Recompiled the candidate this session: 125 (same as saved best), no improvement. Diff: target uses `addiu $v1,$zero,0xa` with `bne $v0,$v1` and `move $s0,$zero`; candidate loads 0xa into $a1 and emits extra `andi $s0,$v1,0xff`. Next step: express the s0 flag as its own u8 variable (not char) and keep the 0xa constant in a separate statement so it lands in $v1.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795696332.2877347,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Compiled the saved candidate once: score 125 (same as saved best, same source reached 6 times before). Diff: target puts 0xA in $v1 and uses `bne $v0,$v1`, `move $s0,$zero`; candidate loads 0xA into $a1 and emits an extra `andi $s0,$v1,0xff`. Next step: declare s0 as u8 (not char) and keep the 0xA compare constant in its own variable so it lands in $v1.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795703798.842215,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Not matched; saved best 125 stands. Tried s0 as u8 with the temp read as a plain statement: score 140, worse. Diff: the target reuses $a0 for the table base and compares against $v1=0xA, sets s0 via `addiu $s0,$zero,1` (no andi). Candidate allocates $a1 for the base and emits an extra `andi $s0,$v1,0xff`. Next step: keep char s0 (the saved best), and try moving the base pointer assignment before the first table read so it lands in $a0.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795710332.5243118,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "No match this session. Saved best 125 stands. Current candidate (char s0 with if/else, direct base = D_8007DB78) rechecks at 140: target keeps the table base in $a0 and compares with $v1=0xA; candidate puts base in $a1, emits an extra `andi $s0,$v1,0xff`, and loads 0xA into $a0. Compiles tried this session: 1 (score 140, worse).\nNext step: restore saved best (get_candidate base=saved_best), then try moving the `s0 = 1` assignment so the constant 1 is materialized into $s0 directly (no andi), e.g. `s0 = (s32)1;` with s0 declared s32.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795734404.7257175,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Best 125 (96.7%), saved rev 1f41f12f6e5407a74915 (char s0, if/guard form). Remaining 6 rows: target keeps 0xA in $v1 and 0/1 in callee-saved $s0 (no byte conversion); candidate keeps 0xA in $a1, 0/1 in $v1 and emits extra `andi $s0,$v1,0xff`. Tried s32 s0 (score 250: removes andi but shifts prologue to sw s0 before lui, puts D_8002DBD0 base in $v1 and 0xA in $a0), u8 s0 (125 same diff), s32 with reordered declarations (250 same). Flags not probed.\nchar/u8/s32 s0 and declaration-order changes\ns32 removes andi but costs 125 points via prologue/GPR shuffle; u8 unchanged",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795815347.3918283,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session and released without a new compile; saved best 125 (rev 1f41f12f6e5407a74915) stands. Residual per prior notes: $s0/$s1/$ra prologue order and 0xA held in $v1 vs $a0. Next step: try an s8/u8 type for s0 with the do-while kept, and check the caller's prototype before more flag experiments.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795825687.692998,
+  "score_before": 125,
+  "score_after": 125
+ },
+ {
+  "function": "func_802A7C3C",
+  "text": "Verified inherited best score 125. Automatic local repairs repeated an already-seen register/branch mismatch; alternate GCC 2.7.2 profile scored 1430. An exploratory rewrite scored 1522 and was not kept; best remains 125. Further local repair failed to target the active high-value allocation issue. Releasing with one meaningful profile/type experiment suggested.\nInherited source verified at 125. Automatic local batch repeated known diffs. GCC 2.7.2 scored 1430; exploratory rewrite 1522, not saved.\nNo improvement; retain score-125 candidate.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796077227.2479312,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
  }
 ]
