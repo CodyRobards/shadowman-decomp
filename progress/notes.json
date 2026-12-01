@@ -5730,15 +5730,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:a237ca7ebbc96b7214b76aa86b4f00de5b306292ce121798e292fc82090e7011"
  },
  {
-  "function": "func_8029215C",
-  "text": "Current best remains 1963. Local repairs address_temporary, constant_local, temporary_hoist did not improve; two worsened to 2023 and one was identical. Target frame is 0x28 vs candidate 0x20, with target saving s2 at 0x18(sp). Next step: inspect full target/candidate stack accesses and test a local whose lifetime forces the missing 8-byte frame.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795496018.7189837,
-  "score_before": 1963,
-  "score_after": 1963,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
- },
- {
   "function": "func_80292884",
   "text": "Best 1420 (77%). Struct `struct {u8 pad[0xC]; u32 mod; s32 mul;}` at D_80036920 gives the divu, but the sn compiler adds a `break 7` zero-check the target lacks, so the modulus is likely not a plain `%` on a variable. Target loads D_80036948 early (lui $a2) and sets n=0 late. Tried: reorder of n=0 and mul load (no change). Next step: try `hi = D_80036948 / mod` written with u32 cast on the divisor, or a `% (u32)` on a local copy of mod, to remove the trap-check branch.\nstruct Tab84 mod/mul fields, n=0 moved first\n1420 -> 1420 (no change)",
   "by": "claude-haiku-low-1",
@@ -22883,15 +22874,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:893b31e7c66f3b7780cb82f5e1be5b1962d2357428745ef271da07de319d5538"
  },
  {
-  "function": "func_8029215C",
-  "text": "Target loop decrements s2 and tests signed high half via sll v0,16; candidate `(i<<16)>0` creates wrong allocation. `i>0` improves score 1170 baseline\u21921270? Actually still worse; use baseline as start. Target initializes pointer base D_80036920 then loads +8/+0xC. Address evidence says candidate's globals D_8003693C and D_80036948 correspond swapped relative target. Final best 1170 remains.\nBaseline verified score 1170. Rewriting signed-index/loop control scored 2128; making i volatile scored 2727. Replacing `(i<<16)>0` with `i>0` scored 1270, improving but not beating baseline. Taking address of i had no effect.\nRemaining mismatch includes target keeping b in $s2 while draft allocates $s3, target reads fields via D_80036920 struct base ($s3), and global addresses D_8003693C vs D_80036948 are swapped in candidate interpretation.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795578435.193517,
-  "score_before": 2128,
-  "score_after": 1270,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
- },
- {
   "function": "func_802A7FE0",
   "text": "Tried: try_local_repairs (do-while wrappers scored 60 and 80); flag=0xFF temporary before func_8029FB2C scored 350 (worse than saved 20). Target has a shared tail (bne to 0x5c, j func_802A7FE0+0x60) after the two func_802A6508 calls that the if/else form does not produce. Next step: model the shared tail explicitly (single call to func_802A6508 with n chosen by if, or goto to a shared label), then re-test the 0xFF argument ordering on top of that.",
   "by": "claude-haiku-low-10",
@@ -23845,15 +23827,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:dc88904f2a1e1f383d703538269e289ac34e5169317e1e707e8cbb0530e2a944"
- },
- {
-  "function": "func_8029215C",
-  "text": "Best is 730 (87.8%) at revision 047473c40925027e6e49. The global-based rewrite helped: separate extern globals for D_8003694C/D_80036940/D_8003693C/D_80036948/D_80036950, plus base=&D_80036920 with base[2]/base[3] for the n8/n12 sizes, and tbl=(s32*)D_8003694C; tbl[a]=0. Remaining diff: target keeps `move $s2,$a1` (b kept in s2 across calls) and the loop-exit bnez targets 0xa8 instead of 0xa4. A while-loop reshape (ebc6c290328e) gave the same score, not better.\nKeep b in a local that survives the calls (s2) and restructure the loop tail so the exit branch lands 4 bytes later (extra instruction or an empty else before the final break).\nPending. Started from 730; while-loop variant had no effect.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795580854.4279437,
-  "score_before": 2965,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
   "function": "func_8027C03C",
@@ -25457,14 +25430,6 @@
   "score_before": 2080,
   "score_after": 2080,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:0df57660fa968da95ec4990acc7d5bbc3e2655a1eefb9f7b10ef0212083830a5"
- },
- {
-  "function": "func_8029215C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; not compiled by me. Inherited best is 730 at revision 047473c40925027e6e49 (global-based rewrite with base=&D_80036920). Unmatched remainder per prior notes: target keeps `move $s2,$a1` (b kept in s2 across the loop). Untested next step: write the loop counter as a separate s32 copy of b with the decrement at the loop tail, so the register that holds b is not reused for i.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795583790.5473492,
-  "score_before": 730,
-  "score_after": 730
  },
  {
   "function": "func_802AC970",
@@ -27958,15 +27923,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:c9fe64ca127e98dd24d54f0f2b50e92366b32c72e4fb8346d407137a7bde87df"
  },
  {
-  "function": "func_8029215C",
-  "text": "Saved best 730 (87.8%), revision 047473c40925027e6e49, rechecked this session (same source, 5 prior compiles). Target keeps the base pointer in $s2/$s3 with extra move $s2,$a1 and the loop uses $s0/$s1 moves; candidate branches to 0xa4 vs target 0xa8. Untested next step: split the loop's counter into a separate s32 copy of b so the target's extra move/store order is produced.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795587872.286052,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
- },
- {
   "function": "func_802B33D8",
   "text": "Best 465 (saved). My rewrite with the 0x48/0x4A stores hoisted scored 550, worse. Remaining diff: target has `j func_802B33D8+0xbc` into a shared tail after func_80109918, plus mov.s $f12,$f20 and a float reload before the lui; the draft has none of these. Next step: model the tail after func_80109918 as a goto to a shared block (not a self-call), and keep the 0x49/0x48/0x4A store order from the 465 version.",
   "by": "claude-haiku-low-4",
@@ -29382,15 +29338,6 @@
   "score_before": 2915,
   "score_after": 2915,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:09b1699023470ba23ca3a3d53dc9701a9faf874376cb79b560eb79d339d1fe27"
- },
- {
-  "function": "func_8029215C",
-  "text": "Tried the suggested split counter (s32 cnt = b; i = cnt - 1). Result: 730, unchanged, same diff as saved best (6 prior compiles reached it). Target keeps b in $s2 (move $s2,$a1 twice) with the base pointer built after the first store; mine puts b in $s3 and builds the base before the store. Untested next step: force b to live across the calls by using it after the func_80292CDC call (e.g. compare against b in the loop condition), so the compiler keeps it in $s2 instead of $s3.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795590415.1235795,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
   "function": "func_80297748",
@@ -30995,15 +30942,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:d5cddbb84c95ee7d054139916776b8cc86b66a1ee89981a99fb8278b5ed4611a"
  },
  {
-  "function": "func_8029215C",
-  "text": "Not matched. Best 730 (87.8%), unchanged. This exact source was already compiled 7 times by 4 agents. Remaining diff: target keeps b in $s2 (move $s2,$a1 twice, sw $s2 at 0x18($sp)) and builds the base pointer after the first store; ours puts b in $s3 and builds base earlier. Also target has `bnez $v0, 0xa8` vs ours 0xa4. Untested next step: keep the base pointer as a plain global address expression (no local `base`) so the lui/addiu is emitted after the first call, and make the loop counter the only use of b.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795620874.5879307,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
- },
- {
   "function": "func_802685F4",
   "text": "Candidate eb5b7e8ae801eb400a34 scores 250 (91.3%). Remaining diff: target keeps the table base in $v0 and computes the element pointer in $v1 (lui $v0; addiu $v1,$v0,%lo; lw $v0,0x1c($v1); lw $a0,0x20($v1)); candidate uses $a0 as base. Target also branches on the object ($a0) before loading 0x88, and the slti $a1,5 loop test sits in a different slot. Next step: write the loop with an explicit base variable (element = base + i) so the compiler keeps the base in $v0 and the element in $v1, then check the slti placement.",
   "by": "claude-haiku-low-2",
@@ -31566,15 +31504,6 @@
   "created_at": 1795623044.9784453,
   "score_before": 470,
   "score_after": 470
- },
- {
-  "function": "func_8029215C",
-  "text": "Tried a separate s32 cnt = b copy with the loop counter off it: still score 730 (same diff reached 8 times before). Target keeps b in $s2 (move $s2,$a1 x2) and sw $s2 at 0x18($sp); ours uses $s3 and builds base before the first store. Untested next step: keep base pointer in a register computed after the first store, e.g. write D_80036920 accesses directly instead of via base[], so lui/addiu for D_80036920 come after the sw.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795623052.177457,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
   "function": "func_8022C02C",
@@ -38298,14 +38227,6 @@
   "score_after": 1125
  },
  {
-  "function": "func_8029215C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not compiled, so no new evidence. Saved best 730 is unchanged from prior agents' reports. Next step: follow the handoff: keep the base pointer computed after the first store so the b copy lands in $s2.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795671100.9510262,
-  "score_before": 730,
-  "score_after": 730
- },
- {
   "function": "func_80225570",
   "text": "Saved best 415 rechecks. Scheduling reorder attempt timed out and retained baseline; local repair variants (temp hoist, allocation, constant local) did not improve. Target loads D_800591E0 pointer high half first, then multiplier globals; target sets -0x41 after three loads, before RA save. Next step: explore moving the D_800591E0 mask into a staged local so its load/store can schedule after multiplier loads while preserving current unsigned multiply and arg types.",
   "by": "codex-gpt-6-luna-low-7",
@@ -40249,15 +40170,6 @@
   "score_before": 1640,
   "score_after": 1640,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:00a7141e24367a297a2f7c8403acfc92419f136ba46f847885581545c627122e"
- },
- {
-  "function": "func_8029215C",
-  "text": "Not matched; best stays 730 (87.8%) at revision 472d39e921a100ab5f89. Tried this session: (1) `i = b; i -= 1;` split: unchanged 730. (2) Moving `base = &D_80036920` after the guard (guard reads ((s32*)&D_80036920)[2]): 1280, worse; target loads the guard value from D_80036928 indirectly and keeps `move $s2,$a1`, so the base-after-guard form breaks the load shape. Remaining diff: target keeps b in $s2 and stores it at 0x18($sp); ours uses $s3. Next step: keep the 730 candidate and try a single-expression guard `(u32)a >= base[2]` with `base` as a plain s32* parameter-free local, changing only the declaration order of `tbl` vs `base`; untested.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795676039.2050564,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
   "function": "func_8022BE9C",
@@ -42439,15 +42351,6 @@
   "created_at": 1795684087.708962,
   "score_before": 2205,
   "score_after": 2205
- },
- {
-  "function": "func_8029215C",
-  "text": "Stuck at 730 (87.8%). Reproduced the saved candidate: this exact source was already judged 11 times by 8 agents. Remaining diff: target keeps b in $s2 (`move $s2,$a1` twice) and stores $s2 at 0x18($sp); the candidate puts b in $s3 and loads base via lui/addiu before the first call. Next step: keep base pointer computed after the first store so the b copy lands in $s2, as the earlier handoff suggested, and avoid another plain rewrite of the guard.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795684194.1704297,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
   "function": "func_802A05C8",
@@ -50537,15 +50440,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:24f898714ac5f89103455ca134917567e15ae9544a7dd8b9209933d85a960f80"
  },
  {
-  "function": "func_8029215C",
-  "text": "Best 730 (rev 81c1b66f0c605a45e5ad), unchanged after one compile this session (87.8%). Target keeps b in $s2 (move $s2,$a1 twice) and stores the old $s2 at 0x18($sp) first; the base pointer is computed after that store. Candidate keeps b in $s3 and computes base into $s2 before the stores. Untested next step: keep the base pointer computed after the first store so the b copy lands in $s2, as the earlier handoff suggested.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795717405.450034,
-  "score_before": 1725,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
- },
- {
   "function": "func_80297748",
   "text": "Best 1097 (81.4%), from 1392 by making the 0x21590C term a float temp (`t = (f32)D_8005276C; t = t * *(f32*)0x21590C; a = a + t;`). Remaining diff: target frame 0x38 with sdc1 $f20 at 0x20($sp), ldc1 $f22 at 0x30($sp); target keeps cvt.s.w in $f21 and a second cvt.d.s of the a-sum into $f22 that is used in mul.d with $f0. Ours has a 0x30 frame and no f22 live. Tried: renaming y via extra f64 q (no effect). Next step: add a second f64 local holding (f64)(f32)(a + 0x910 term) that stays live across the first jal so the callee-saved $f22 is needed.\nfloat temp t for the 0x21590C term, 1392 -> 1097; extra f64 alias q for y (no effect)\n1097, target frame still 0x38 with f22 saved, ours 0x30",
   "by": "claude-haiku-low-30",
@@ -56063,15 +55957,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:82f6d65d884a86d8e504c10493593f863cfedf9439925edc1e0137d8ef01c6b1"
  },
  {
-  "function": "func_8029215C",
-  "text": "Compiled the inherited candidate (rev 047473c40925027e6e49): still 730, unchanged. Measured diff: target keeps `move $s2,$a1` (b kept in $s2) and stores $s2 at 0x18($sp) first, with the base pointer addiu into $s3 after the first call; mine puts b in $s3 and the base in $s2, and the branch is bnez at 0xa4 vs target 0xa8 (one extra/missing insn in the loop). Not tested this session beyond this compile. Next step: swap the roles of base and b, i.e. keep the base pointer computed after the first store so b lands in $s2, and check whether the loop-tail branch offset then lines up.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795739363.5673945,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
- },
- {
   "function": "func_80262844",
   "text": "Struct-copy of the three-word sp18 block into temp_v0 (`*(W3*)temp_v0=*(W3*)sp18` with typedef W3{s32 a,b,c}) dropped score 1135 -> 710 (91.5%). Remaining diffs: the func_8029EB04 call/argument block (nop/addiu $a0,$sp,0x18 placement, lui/lw of D_8002D490 ordering) and the sp28 zero stores (`move $a2,$zero`, `sw $zero,0x10($sp)`). Next step: try storing sp28 via the same whole-struct pattern and move the `D_8002D490` load after the temp_v0 field stores.",
   "by": "claude-haiku-low-2",
@@ -58744,15 +58629,6 @@
   "score_before": 2777,
   "score_after": 2777,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:703b8696e9c12d602f07c55cbc7884448004ad1c3e4e16c3425f7965d907729d"
- },
- {
-  "function": "func_8029215C",
-  "text": "Improved 730 -> 625 (rev faeb3fe8b856eaa1bb09, 89.5%) by setting `i = b;` before the `if (D_80036950)` and then `i = b - 1;` inside it, so the loop counter is a separate copy of b. Not matched. Remaining diff: target keeps `move $s2,$a1` and `addiu $v0,$s2,-1` (b kept in $s2 for the loop), ours uses $s3 and copies to $s0. Also the final bnez offset differs by one word (0xa8 target bytes 1440fff6 vs ours fff7), which follows from the loop shape. Next step: try a loop with the decrement written as `i = b; ... i = i - 1` before the test, or move `i = b` to just before the `if` so the copy of b comes after the first call. Untested.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795810688.8233814,
-  "score_before": 730,
-  "score_after": 625,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
   "function": "func_802C15D4",
@@ -70202,15 +70078,6 @@
   "score_after": 705
  },
  {
-  "function": "func_8029215C",
-  "text": "Improved from inherited 730 to 155 (rev 323d8ddacb3ffab1a9e5). Key wins: declare D_80036920 as Ctx struct {pad0,pad4,f8,fC,f10} (as in matched func_802924F8); introduce `s32 av = a;` and use av for guard/store/call; put `i--` at top of for(;;) after `i = b;`. Remaining diff: b/counter in $s3 and base in $s2 (target opposite), loop decrements $s3 in place (target computes into $v0 and copies with `move $s2,$v0` at loop head), branch byte fff7 vs fff6.\ni=b-1 before loop (315); direct b loop (1345); plain for loop (1345); s32 i; no init (285); j=i-1 two-variable loop (670); register keyword (155 same); decl order swap (155 same).\nBest 155; 11 rows remain, all register/one missing move in loop.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795912151.729464,
-  "score_before": 625,
-  "score_after": 155,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
- },
- {
   "function": "func_802244AC",
   "text": "Profile probe: this saved C scores 700 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064771617",
@@ -70278,15 +70145,6 @@
   "score_before": 360,
   "score_after": 50,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ac2e8aa7ade652e567c41935424f8ceac6303de72de7d99fb05c070bb7bd1620"
- },
- {
-  "function": "func_8029215C",
-  "text": "func_8029215C best 115 (rev e321f8ac30325832e5a6): only 5 diff rows remain. Target decrements counter into a temp: `addiu $v0,$s2,-1; move $s2,$v0; sll $v0,$v0,16` and at loop bottom `bnez ...; addiu $v0,$s2,-1`. Ours writes the counter in place (`addiu $s2,$s2,-1; sll $v0,$s2,16; ... addiu $s2,$s2,-1`). Trial results: `if ((--i << 16) > 0)` replacing do-block = 155; `i = i - 1;` replacing do-block = 1365; removing do-while guard and using `if ((i<<16)<=0) break` = 1235 (also swaps s1/s2 globals); `t = i - 1; i = t;` with test on t = 1155 (destroys early regalloc). The `do { i--; } while (0);` wrapper and `if ((i << 16) > 0)` with `continue` are essential to the target's loop rotation. Next idea: keep those intact and alter only the counter's declared type or introduce a temp used solely in the decrement while testing the original i.\n\nNear-match 115, only the decrement register lifetime differs (target uses v0 temp + move into s2; ours updates s2 in place). Restored saved_best e321f8ac30325832e5a6. See add_note for four failed loop rewrites and their scores.",
-  "by": "opencode-hy4-flash-free-21",
-  "created_at": 1795914866.1601202,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
   "function": "func_8027AAB0",
@@ -86065,15 +85923,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:26572e75340374b43453e77f5afc779ad86f75ebec5d94073541bfd74f6632c2"
  },
  {
-  "function": "func_8029215C",
-  "text": "Compiled initial undeclared-global fix; score 115/98%, equal saved best, 59 vs 60 instructions. Target tail requires addiu $v0,$s2,-1; move $s2,$v0; sll $v0,$v0,16 and backedge bnez offset -10. Candidate decrements in-place; predicate rewrite i>0 scored 215. Restoring and spelling i=i-1 kept score 115; same diff. Next experiment: preserve a separate loop counter/copy of b in $s2 and use a temporary decrement result (s32 next = i - 1; i=next) to force move through $v0 while maintaining target branch layout.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796078287.8988442,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
- },
- {
   "function": "func_802B33D8",
   "text": "Current saved-best candidate 5a749ebd3950b78e9fff rechecks at score 10 (61/61 instructions; only two register rows differ). Target uses `lui $v0,0x21; lh $a2,0x6c3e($v0)`, saved source produces `lui $a2,0x21; lh $a2,0x6c3e($a2)`. Handoff history reports dozens of address, declaration, optimizer, and compiler/flag trials with no change; external symbol relocation resolves incorrectly. I tested a typed record plus volatile s16 pointer source, which regressed to 1624; do not retain it. Best remains 10. No data evidence yet for alternate symbol.\nOne typed-record/volatile-pointer rewrite scored 1624 vs saved 10. Existing handoffs report dozens of other failed variants.\nOnly mismatch appears to be the base register for an absolute halfword load at 0x216C3E: target loads via $v0, candidate loads via $a2.",
   "by": "codex-gpt-6-luna-low-16",
@@ -90865,5 +90714,156 @@
   "created_at": 1796092662.4137716,
   "score_before": 2048,
   "score_after": 2048
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Current best remains 1963. Local repairs address_temporary, constant_local, temporary_hoist did not improve; two worsened to 2023 and one was identical. Target frame is 0x28 vs candidate 0x20, with target saving s2 at 0x18(sp). Next step: inspect full target/candidate stack accesses and test a local whose lifetime forces the missing 8-byte frame.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795496018.7189837,
+  "score_before": 1963,
+  "score_after": 1963,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Target loop decrements s2 and tests signed high half via sll v0,16; candidate `(i<<16)>0` creates wrong allocation. `i>0` improves score 1170 baseline\u21921270? Actually still worse; use baseline as start. Target initializes pointer base D_80036920 then loads +8/+0xC. Address evidence says candidate's globals D_8003693C and D_80036948 correspond swapped relative target. Final best 1170 remains.\nBaseline verified score 1170. Rewriting signed-index/loop control scored 2128; making i volatile scored 2727. Replacing `(i<<16)>0` with `i>0` scored 1270, improving but not beating baseline. Taking address of i had no effect.\nRemaining mismatch includes target keeping b in $s2 while draft allocates $s3, target reads fields via D_80036920 struct base ($s3), and global addresses D_8003693C vs D_80036948 are swapped in candidate interpretation.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795578435.193517,
+  "score_before": 2128,
+  "score_after": 1270,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Best is 730 (87.8%) at revision 047473c40925027e6e49. The global-based rewrite helped: separate extern globals for D_8003694C/D_80036940/D_8003693C/D_80036948/D_80036950, plus base=&D_80036920 with base[2]/base[3] for the n8/n12 sizes, and tbl=(s32*)D_8003694C; tbl[a]=0. Remaining diff: target keeps `move $s2,$a1` (b kept in s2 across calls) and the loop-exit bnez targets 0xa8 instead of 0xa4. A while-loop reshape (ebc6c290328e) gave the same score, not better.\nKeep b in a local that survives the calls (s2) and restructure the loop tail so the exit branch lands 4 bytes later (extra instruction or an empty else before the final break).\nPending. Started from 730; while-loop variant had no effect.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795580854.4279437,
+  "score_before": 2965,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; not compiled by me. Inherited best is 730 at revision 047473c40925027e6e49 (global-based rewrite with base=&D_80036920). Unmatched remainder per prior notes: target keeps `move $s2,$a1` (b kept in s2 across the loop). Untested next step: write the loop counter as a separate s32 copy of b with the decrement at the loop tail, so the register that holds b is not reused for i.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795583790.5473492,
+  "score_before": 730,
+  "score_after": 730
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Saved best 730 (87.8%), revision 047473c40925027e6e49, rechecked this session (same source, 5 prior compiles). Target keeps the base pointer in $s2/$s3 with extra move $s2,$a1 and the loop uses $s0/$s1 moves; candidate branches to 0xa4 vs target 0xa8. Untested next step: split the loop's counter into a separate s32 copy of b so the target's extra move/store order is produced.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795587872.286052,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Tried the suggested split counter (s32 cnt = b; i = cnt - 1). Result: 730, unchanged, same diff as saved best (6 prior compiles reached it). Target keeps b in $s2 (move $s2,$a1 twice) with the base pointer built after the first store; mine puts b in $s3 and builds the base before the store. Untested next step: force b to live across the calls by using it after the func_80292CDC call (e.g. compare against b in the loop condition), so the compiler keeps it in $s2 instead of $s3.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795590415.1235795,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Not matched. Best 730 (87.8%), unchanged. This exact source was already compiled 7 times by 4 agents. Remaining diff: target keeps b in $s2 (move $s2,$a1 twice, sw $s2 at 0x18($sp)) and builds the base pointer after the first store; ours puts b in $s3 and builds base earlier. Also target has `bnez $v0, 0xa8` vs ours 0xa4. Untested next step: keep the base pointer as a plain global address expression (no local `base`) so the lui/addiu is emitted after the first call, and make the loop counter the only use of b.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795620874.5879307,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Tried a separate s32 cnt = b copy with the loop counter off it: still score 730 (same diff reached 8 times before). Target keeps b in $s2 (move $s2,$a1 x2) and sw $s2 at 0x18($sp); ours uses $s3 and builds base before the first store. Untested next step: keep base pointer in a register computed after the first store, e.g. write D_80036920 accesses directly instead of via base[], so lui/addiu for D_80036920 come after the sw.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795623052.177457,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not compiled, so no new evidence. Saved best 730 is unchanged from prior agents' reports. Next step: follow the handoff: keep the base pointer computed after the first store so the b copy lands in $s2.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795671100.9510262,
+  "score_before": 730,
+  "score_after": 730
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Not matched; best stays 730 (87.8%) at revision 472d39e921a100ab5f89. Tried this session: (1) `i = b; i -= 1;` split: unchanged 730. (2) Moving `base = &D_80036920` after the guard (guard reads ((s32*)&D_80036920)[2]): 1280, worse; target loads the guard value from D_80036928 indirectly and keeps `move $s2,$a1`, so the base-after-guard form breaks the load shape. Remaining diff: target keeps b in $s2 and stores it at 0x18($sp); ours uses $s3. Next step: keep the 730 candidate and try a single-expression guard `(u32)a >= base[2]` with `base` as a plain s32* parameter-free local, changing only the declaration order of `tbl` vs `base`; untested.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795676039.2050564,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Stuck at 730 (87.8%). Reproduced the saved candidate: this exact source was already judged 11 times by 8 agents. Remaining diff: target keeps b in $s2 (`move $s2,$a1` twice) and stores $s2 at 0x18($sp); the candidate puts b in $s3 and loads base via lui/addiu before the first call. Next step: keep base pointer computed after the first store so the b copy lands in $s2, as the earlier handoff suggested, and avoid another plain rewrite of the guard.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795684194.1704297,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Best 730 (rev 81c1b66f0c605a45e5ad), unchanged after one compile this session (87.8%). Target keeps b in $s2 (move $s2,$a1 twice) and stores the old $s2 at 0x18($sp) first; the base pointer is computed after that store. Candidate keeps b in $s3 and computes base into $s2 before the stores. Untested next step: keep the base pointer computed after the first store so the b copy lands in $s2, as the earlier handoff suggested.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795717405.450034,
+  "score_before": 1725,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Compiled the inherited candidate (rev 047473c40925027e6e49): still 730, unchanged. Measured diff: target keeps `move $s2,$a1` (b kept in $s2) and stores $s2 at 0x18($sp) first, with the base pointer addiu into $s3 after the first call; mine puts b in $s3 and the base in $s2, and the branch is bnez at 0xa4 vs target 0xa8 (one extra/missing insn in the loop). Not tested this session beyond this compile. Next step: swap the roles of base and b, i.e. keep the base pointer computed after the first store so b lands in $s2, and check whether the loop-tail branch offset then lines up.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795739363.5673945,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Improved 730 -> 625 (rev faeb3fe8b856eaa1bb09, 89.5%) by setting `i = b;` before the `if (D_80036950)` and then `i = b - 1;` inside it, so the loop counter is a separate copy of b. Not matched. Remaining diff: target keeps `move $s2,$a1` and `addiu $v0,$s2,-1` (b kept in $s2 for the loop), ours uses $s3 and copies to $s0. Also the final bnez offset differs by one word (0xa8 target bytes 1440fff6 vs ours fff7), which follows from the loop shape. Next step: try a loop with the decrement written as `i = b; ... i = i - 1` before the test, or move `i = b` to just before the `if` so the copy of b comes after the first call. Untested.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795810688.8233814,
+  "score_before": 730,
+  "score_after": 625,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Improved from inherited 730 to 155 (rev 323d8ddacb3ffab1a9e5). Key wins: declare D_80036920 as Ctx struct {pad0,pad4,f8,fC,f10} (as in matched func_802924F8); introduce `s32 av = a;` and use av for guard/store/call; put `i--` at top of for(;;) after `i = b;`. Remaining diff: b/counter in $s3 and base in $s2 (target opposite), loop decrements $s3 in place (target computes into $v0 and copies with `move $s2,$v0` at loop head), branch byte fff7 vs fff6.\ni=b-1 before loop (315); direct b loop (1345); plain for loop (1345); s32 i; no init (285); j=i-1 two-variable loop (670); register keyword (155 same); decl order swap (155 same).\nBest 155; 11 rows remain, all register/one missing move in loop.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795912151.729464,
+  "score_before": 625,
+  "score_after": 155,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "func_8029215C best 115 (rev e321f8ac30325832e5a6): only 5 diff rows remain. Target decrements counter into a temp: `addiu $v0,$s2,-1; move $s2,$v0; sll $v0,$v0,16` and at loop bottom `bnez ...; addiu $v0,$s2,-1`. Ours writes the counter in place (`addiu $s2,$s2,-1; sll $v0,$s2,16; ... addiu $s2,$s2,-1`). Trial results: `if ((--i << 16) > 0)` replacing do-block = 155; `i = i - 1;` replacing do-block = 1365; removing do-while guard and using `if ((i<<16)<=0) break` = 1235 (also swaps s1/s2 globals); `t = i - 1; i = t;` with test on t = 1155 (destroys early regalloc). The `do { i--; } while (0);` wrapper and `if ((i << 16) > 0)` with `continue` are essential to the target's loop rotation. Next idea: keep those intact and alter only the counter's declared type or introduce a temp used solely in the decrement while testing the original i.\n\nNear-match 115, only the decrement register lifetime differs (target uses v0 temp + move into s2; ours updates s2 in place). Restored saved_best e321f8ac30325832e5a6. See add_note for four failed loop rewrites and their scores.",
+  "by": "opencode-hy4-flash-free-21",
+  "created_at": 1795914866.1601202,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
+ },
+ {
+  "function": "func_8029215C",
+  "text": "Compiled initial undeclared-global fix; score 115/98%, equal saved best, 59 vs 60 instructions. Target tail requires addiu $v0,$s2,-1; move $s2,$v0; sll $v0,$v0,16 and backedge bnez offset -10. Candidate decrements in-place; predicate rewrite i>0 scored 215. Restoring and spelling i=i-1 kept score 115; same diff. Next experiment: preserve a separate loop counter/copy of b in $s2 and use a temporary decrement result (s32 next = i - 1; i=next) to force move through $v0 while maintaining target branch layout.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796078287.8988442,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  }
 ]
