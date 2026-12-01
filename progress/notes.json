@@ -6195,15 +6195,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5242915106a7758fa50de0a5191814d9add71877204a4c9a0dad554b1ffaa309"
  },
  {
-  "function": "func_80260368",
-  "text": "Best 1915 (71.4%) with the m2c draft rewritten to plain s32/u8 pointer arithmetic (the draft's gcc-2.7.2 types are not needed). Remaining: our code builds a stack frame (addiu sp -0x18, sw ra) because of the call to func_8026046C; the target has no frame and tail-jumps (`j func_80260368+0x104`) for the default/arg0>2 paths. Target also tests arg0 in a different order (beq a0,v0 first). Next step: restructure so the arg0==0 and arg0>2 cases are `return func_8026046C(0);` tail-returns and test `arg0 == 0` first, then compare.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795497094.0628326,
-  "score_before": 2365,
-  "score_after": 1915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
- },
- {
   "function": "func_8024F54C",
   "text": "Best 2235 (66.1%) from the first compile of my rewrite: sh=(s32)fv0|0x80000000 in the else branch, sh=(s32)(fv0-fv0f) in the taken branch, global accessed as char[] +0x2C (target uses D_80075F20 addr 0x80075F4C). Splitting the body into two duplicate branches (score 4549) made it worse. Next step: restore saved_best, keep the single-body form, and fix only the bc1tl/bc1f sense and the lwc1 register order (fv0 loaded before fv0f).",
   "by": "claude-haiku-low-2",
@@ -28216,15 +28207,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:045c5991ce91716c956f561557dc8fe213c6342812f8d6a1f7ff307c2ccf17b6"
  },
  {
-  "function": "func_80260368",
-  "text": "Baseline current score 1915. Local repairs: explicit_loop_backedge worsened 4355; counter reassignment/merge/swap, CFG integer lifetimes, and unsigned pointer were all neutral at 1915. Target entry branches directly for args 0/2 to loops and tail-jumps to func_8026046C for other args. Candidate's calls to func_8026046C create stack frame, so structure should tail-call path (possibly direct tail return form). Target loops use same $a0 counter and $a1 count, but each path has distinct loop with constants and precise branch-likely delay slots. No verified repair.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795589300.2384484,
-  "score_before": 4355,
-  "score_after": 1915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
- },
- {
   "function": "func_8022C02C",
   "text": "haiku-low-1: Compiled split-dst-index variant (rev 50b8e5c8fd32): 1030, worse than saved best 995. Mismatch: target loads lw $t3,0xc($t0) before the outer zero-row branch and uses $t0 as arg base; the variant omits that early load and its first diff is beqz $v0 offset (0xb4 vs 0xb4 bytes differ), plus lbu $a0,4 vs $v1. Hoisting the 0xC load (tried by 2 prior agents, 1200 and 1345) did not fix it. Next step: start from saved best 54aacf0f (995) and change only the inner-loop mult/mflo order, leaving the outer block alone.",
   "by": "claude-haiku-low-1",
@@ -43494,15 +43476,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
  },
  {
-  "function": "func_80260368",
-  "text": "Rechecked saved machine draft at 1450, then rewrote plain C with separate loops and direct conditions; compile scored 1150, improving 300 and producing 62/67 target instructions. Keep this 1150 candidate. Remaining key mismatch is entry/control flow: target has `beq $a0,1` to arg1 loop, then `slti $v0,$a0,2`, default direct jumps to shared epilogue at +0x104 for invalid args, then arg0/arg2 direct loops; candidate uses a different branch arrangement and returns. Source has the expected three loops and stride 0x20. A possible next experiment is structuring nested `if (arg0 != 1) { if (arg0 < 2) ... }` to force early invalid args to a common `return count` epilogue, preserving direct per-loop returns.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795691669.9164855,
-  "score_before": 3325,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
- },
- {
   "function": "func_80116010",
   "text": "Saved best candidate revision 8b68587752914f6c7983, verified during claim at 6601 (31.2%; 70/96 target instructions). Explicit declarations for D_80050430/34 were needed to reach this score. Target uses a 0x40 frame and persistent $s2..$s7: $s2 points to D_8004F0E0, $s3 to D_80050438 (two-word high/low accumulator at offsets 0/4), $s4 to D_80050430, $s5 to D_80050434, $s6 preserves arg0, $s7 holds 0xD; $s1 controls a cold initialization block. The key changed call/argument producer: func_80116D80 receives arg0->field_C in a0, &stack_slot_0x10 in a1, and 1 in a2; target reloads *slot at 0x10($sp) then dereferences its first u16. A direct reread of arg0->field_C as the token scored 6751 (worse). Timer code increments D_80050434, gets osGetCount, stores the previous/new count difference in low accumulator D_8005043C and increments D_80050438 on unsigned carry. A structured rewrite of that carry sequence scored 7281 (worse). Adding explicit local stack padding was worse (6746); target frame size follows from saved-register allocation/liveness rather than dummy locals. Next experiment: restore saved best and introduce named pointers for D_8004F0E0, D_80050434, D_80050430, and D_80050438, keeping arg0 and the selector live across the full loop, to encourage target saved-register caching and 0x40 frame.",
   "by": "codex-gpt-6-luna-low-1",
@@ -47663,15 +47636,6 @@
   "score_before": 616,
   "score_after": 155,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:68dc2aa3baaaeae9870b071de4c6a406ced50fa8a6cab868dbc675f84289e6cc"
- },
- {
-  "function": "func_80260368",
-  "text": "Not matched. Restored saved_best (rev 64d3e936c0f5447ec6a7, historical 1150). My plain rewrite with the arg1 case split first scored 4715, worse. Target entry is `beq $a0,1` to the arg1 loop, then `slti $v0,$a0,2`, then direct branches to loops and a tail-jump to func_8026046C for other args. Next step: keep the saved_best entry-branch order and try moving the arg==1 check after the `arg0<2` test so `slti` comes first.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795709493.6131468,
-  "score_before": 4715,
-  "score_after": 4715,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
  },
  {
   "function": "func_801062CC",
@@ -53213,15 +53177,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b7e28836d5b5db474da717426a9a001fb41e013b6377b01166bd3a60113c4429"
  },
  {
-  "function": "func_80260368",
-  "text": "Not matched. Saved best 1150 (rev 64d3e936c0f5447ec6a7). Restructuring top-level dispatch as arg0==1 first, then arg0<2, then arg0==2 scored 4865 (worse). Target dispatch: beq a0,1 -> loop1; slti a0,2 -> beqz a0 -> loop0; else beq a0,2 -> loop2; default returns count. Loop1 assembly not yet read. Next step: keep saved 1150 and rewrite loop bodies in bnel shape: if (h==K) { if (flags) count++; } i++;, with the not-equal path skipping the flag test.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795733707.9997485,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
- },
- {
   "function": "func_802DA198",
   "text": "Session haiku-low-10: saved best (595) recompiled unchanged. Tried moving `n++` before the `*q == 255` test: still 595, same diff. The `addiu $s0,$s0,1` back-edge placement and prologue save order (target `sw $s0,0x10($sp)` / `move $s0,$a1` first) remain. Untested next step: restructure the loop so the 0x10 slot holds the `o`-side pointer, to change which saved register is written first. Count-form edits alone are exhausted.",
   "by": "claude-haiku-low-10",
@@ -57098,15 +57053,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:00a7141e24367a297a2f7c8403acfc92419f136ba46f847885581545c627122e"
- },
- {
-  "function": "func_80260368",
-  "text": "Compiled saved best (rev 9c095bc5f1f54e678ae6) this session: 1150 (82.8%), target 67 insns vs 62. Dispatch and loop structure differ: target uses tail jumps (j func_80260368+0x104) to shared returns and a beq a0,v0 check that the candidate lacks. Not matched. Next step: read loop1 assembly and restructure the dispatch to tail-jump to a shared return before tuning loop bodies.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795810999.8397737,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
  },
  {
   "function": "func_8024763C",
@@ -68463,14 +68409,6 @@
   "score_before": 3460,
   "score_after": 2340,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5242915106a7758fa50de0a5191814d9add71877204a4c9a0dad554b1ffaa309"
- },
- {
-  "function": "func_80260368",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this claim. Saved best 1150 is the starting point (revision 64d3e936c0f5447ec6a7 per prior notes). The shown draft here is the fallback that does not compile (`extern s32 D_80030630` vs the table's array type); use the saved best, not this draft. Target dispatch: beq a0,1 -> loop1; slti a0,2 -> beqz a0 -> loop0; else beq a0,2 -> loop2; default returns count. Tail jumps `j func_80260368+0x104` go to a shared return. Prior restructuring (arg0==1 first, then <2, then ==2) scored 4865, worse. Next step: read loop1 assembly, then restructure the dispatch so the default return is a shared tail, before tuning loop bodies.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795927457.1159582,
-  "score_before": 1150,
-  "score_after": 1150
  },
  {
   "function": "func_8025DF30",
@@ -90891,5 +90829,67 @@
   "score_before": 405,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
+ },
+ {
+  "function": "func_80260368",
+  "text": "Best 1915 (71.4%) with the m2c draft rewritten to plain s32/u8 pointer arithmetic (the draft's gcc-2.7.2 types are not needed). Remaining: our code builds a stack frame (addiu sp -0x18, sw ra) because of the call to func_8026046C; the target has no frame and tail-jumps (`j func_80260368+0x104`) for the default/arg0>2 paths. Target also tests arg0 in a different order (beq a0,v0 first). Next step: restructure so the arg0==0 and arg0>2 cases are `return func_8026046C(0);` tail-returns and test `arg0 == 0` first, then compare.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795497094.0628326,
+  "score_before": 2365,
+  "score_after": 1915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
+ },
+ {
+  "function": "func_80260368",
+  "text": "Baseline current score 1915. Local repairs: explicit_loop_backedge worsened 4355; counter reassignment/merge/swap, CFG integer lifetimes, and unsigned pointer were all neutral at 1915. Target entry branches directly for args 0/2 to loops and tail-jumps to func_8026046C for other args. Candidate's calls to func_8026046C create stack frame, so structure should tail-call path (possibly direct tail return form). Target loops use same $a0 counter and $a1 count, but each path has distinct loop with constants and precise branch-likely delay slots. No verified repair.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795589300.2384484,
+  "score_before": 4355,
+  "score_after": 1915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
+ },
+ {
+  "function": "func_80260368",
+  "text": "Rechecked saved machine draft at 1450, then rewrote plain C with separate loops and direct conditions; compile scored 1150, improving 300 and producing 62/67 target instructions. Keep this 1150 candidate. Remaining key mismatch is entry/control flow: target has `beq $a0,1` to arg1 loop, then `slti $v0,$a0,2`, default direct jumps to shared epilogue at +0x104 for invalid args, then arg0/arg2 direct loops; candidate uses a different branch arrangement and returns. Source has the expected three loops and stride 0x20. A possible next experiment is structuring nested `if (arg0 != 1) { if (arg0 < 2) ... }` to force early invalid args to a common `return count` epilogue, preserving direct per-loop returns.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795691669.9164855,
+  "score_before": 3325,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
+ },
+ {
+  "function": "func_80260368",
+  "text": "Not matched. Restored saved_best (rev 64d3e936c0f5447ec6a7, historical 1150). My plain rewrite with the arg1 case split first scored 4715, worse. Target entry is `beq $a0,1` to the arg1 loop, then `slti $v0,$a0,2`, then direct branches to loops and a tail-jump to func_8026046C for other args. Next step: keep the saved_best entry-branch order and try moving the arg==1 check after the `arg0<2` test so `slti` comes first.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795709493.6131468,
+  "score_before": 4715,
+  "score_after": 4715,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
+ },
+ {
+  "function": "func_80260368",
+  "text": "Not matched. Saved best 1150 (rev 64d3e936c0f5447ec6a7). Restructuring top-level dispatch as arg0==1 first, then arg0<2, then arg0==2 scored 4865 (worse). Target dispatch: beq a0,1 -> loop1; slti a0,2 -> beqz a0 -> loop0; else beq a0,2 -> loop2; default returns count. Loop1 assembly not yet read. Next step: keep saved 1150 and rewrite loop bodies in bnel shape: if (h==K) { if (flags) count++; } i++;, with the not-equal path skipping the flag test.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795733707.9997485,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
+ },
+ {
+  "function": "func_80260368",
+  "text": "Compiled saved best (rev 9c095bc5f1f54e678ae6) this session: 1150 (82.8%), target 67 insns vs 62. Dispatch and loop structure differ: target uses tail jumps (j func_80260368+0x104) to shared returns and a beq a0,v0 check that the candidate lacks. Not matched. Next step: read loop1 assembly and restructure the dispatch to tail-jump to a shared return before tuning loop bodies.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795810999.8397737,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:424acdd6d593244d25ab9b441e91bfb3531ff1f575c5602b485a9603b47843be"
+ },
+ {
+  "function": "func_80260368",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile this claim. Saved best 1150 is the starting point (revision 64d3e936c0f5447ec6a7 per prior notes). The shown draft here is the fallback that does not compile (`extern s32 D_80030630` vs the table's array type); use the saved best, not this draft. Target dispatch: beq a0,1 -> loop1; slti a0,2 -> beqz a0 -> loop0; else beq a0,2 -> loop2; default returns count. Tail jumps `j func_80260368+0x104` go to a shared return. Prior restructuring (arg0==1 first, then <2, then ==2) scored 4865, worse. Next step: read loop1 assembly, then restructure the dispatch so the default return is a shared tail, before tuning loop bodies.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795927457.1159582,
+  "score_before": 1150,
+  "score_after": 1150
  }
 ]
