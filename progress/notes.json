@@ -8260,15 +8260,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:0f645d49aef15912f039807a51d1ffd870dd5c3076a232eb058011738991ad91"
  },
  {
-  "function": "func_80228450",
-  "text": "Best 1485 (77.8%), revision d5001ce4f343476463d1. Using u8 *q = D_8007DC30 for the byte stores fixed the $v1-based sb offsets. Still wrong: target keeps D_8007E038 as a symbol base (sw $v0, %lo(D_8007E038)($a0)) and reloads D_80059648 into $a1 (lui $v0 / lw $a1, %lo) rather than $v1. Tried: local p = D_80059648 (no effect), direct D_8007E038[] indexing with a local q (same 1485). Next step: try a local p declared as s32 */void * from D_80059648 so the reload lands in $a1, and check whether the d[16] store (0x40) should be emitted before the byte stores.\nu8 *q = D_8007DC30 for byte stores, D_8007E038 accessed via [] with local p\n2300 -> 1485; register and base-address rows remain",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795505051.1829765,
-  "score_before": 2300,
-  "score_after": 1485,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
- },
- {
   "function": "func_802308A4",
   "text": "Rewrote the m2c draft with plain pointer casts (no M2C_FIELD); scored 3927 (43%), worse than the saved 3827. Target frame is 0x30 with s2 as the saved arg, and it computes D_800598A0 via lui/addiu at the start; the draft folds it into the index math. Next step: restore saved_best, then make arg0 a s32 and write the table address as an explicit `D_800598A0 + idx*0x28` expression so the frame and s2 slot line up.",
   "by": "claude-haiku-low-4",
@@ -31992,15 +31983,6 @@
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
-  "function": "func_80228450",
-  "text": "Profile probe: this saved C scores 960 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795649699.945625,
-  "score_before": 1485,
-  "score_after": 960,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
- },
- {
   "function": "func_8024B800",
   "text": "Profile probe: this saved C scores 1093 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -44714,15 +44696,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:06227829dd972da2baf794a6217948b1442fafdf05e4c308c0f341be41268212"
  },
  {
-  "function": "func_80228450",
-  "text": "Current SN64 recheck of saved best gives score 1485; target 67 instructions. Direct writes D_8007E038[index] preserve required symbol-relative stores (`sw ..., %lo(D_8007E038)($a0)`); local pointer indexing loses relocation form. Probe with sn-n64-281 improved score to 960 but remained mismatched, mostly register allocation and shifted statement ordering; original compiler left index stores largely shifted, target's second expression value 0x118/store 4 is absent. Local repair attempts signedness, declaration order did not change output; address temporary and split sum not reached before 60-second batch timeout. Suggested next: inspect matched twin and source order/field layout that causes 0x118 store to appear before 0x140; keep direct named global indexing.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795697668.0886993,
-  "score_before": 1485,
-  "score_after": 1485,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
- },
- {
   "function": "func_802759FC",
   "text": "Saved best 1745. try_local_repairs(compare=true) tested explicit loop backedge (1800 regression), inferred record layout and signedness (both unchanged at 1745). Last compile used a no-op anchored edit and exhausted move-on budget; it reported same 1745 with same instructions. Remaining first control-flow difference: target uses bltz $v1, then slti $v0,$v1,0xf and branch to 0x4c; candidate uses sltiu and branches to 0x44. Prologue allocation differs too: target loads arg0+0x6c into v1 and sets D_8007AFF8 base in v0; candidate uses a1 and s0. Frame padding char[0x50] is needed for target -0x70 stack frame.",
   "by": "codex-gpt-6-luna-low-7",
@@ -52960,15 +52933,6 @@
   "score_after": 1605
  },
  {
-  "function": "func_80228450",
-  "text": "Best candidate saved at 1485 under its local compiler; it rechecks there. SN64 alternate diagnostic yields 960 but still misses 3 stores and misallocates base pointer ($a2 instead of $a1), so compiler profile alone doesn't match. Tried direct D_8007E038 indexed stores, byte-offset pointer stores, and object pointer local spelling; each produced identical 1485 assembly under profile (raw emitted stores are +4 bytes starting at the second entry; likely definition/link-time symbol base discrepancy). No improvement. Target assembly begins by loading D_80059648 through $v0 into $a1 before stack adjustment, then global store base in $a0; saved candidate uses $v1 for the first pointer and advances its global base, while remaining repeated offsets differ. Next step: inspect D_8007E038 symbol extent/address and context declaration; its inferred base may be offset by 4 bytes\u2014resolve real mapped symbol offset before further register tuning.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795736321.2153451,
-  "score_before": 1485,
-  "score_after": 1485,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
- },
- {
   "function": "func_802CF0B0",
   "text": "Stalled at 1220 (87%). Candidate did not compile at first (undeclared globals in the source). Declarations in the shared candidate fix that. Remaining diff: target computes index*56 with `sllv $v0,$v0,$a1` where $a1=2; ours uses `sll $v0,$v0,2`. Tried: `s32 two = 2;` used both for the shift and as the func_80266BA4 arg (revision 3dba5350a624): no change. Next step: try a shift by a register loaded from a non-constant source (for example, a variable that is set to 2 earlier and read after the first call), or accept that the shift is in the target only because of the call argument ordering.",
   "by": "claude-haiku-low-6",
@@ -60617,15 +60581,6 @@
   "score_before": 10484,
   "score_after": 10484,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
- },
- {
-  "function": "func_80228450",
-  "text": "Best stays 330 (95%, 67 insns, same count). Tried: (a) local alias d=D_8007E038 with indexed stores, (b) direct D_8007E038[i] stores with p as local. Both score 330; no change in register picks. Remaining diff: target loads D_80059648 into $a1 and keeps base pointer in $a1 for the `lw $v0,8(...)` reloads, with $a0 = %lo address; candidate uses $v1 for the pointer and $a1 for the lui. Next step: make the pointer a reused local whose lifetime spans the whole body (e.g. assign it from D_80059648 after the first store, or compute `temp_a1` before the stores) to flip the $a1/$v1 choice.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795839700.953232,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
  },
  {
   "function": "func_802308A4",
@@ -70024,15 +69979,6 @@
   "score_before": 810,
   "score_after": 810,
   "handoff_inputs": "cd19ebafa8834a368dff6b6f34d8acc7cd2143b2d6923e943ea7083792f43bfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
- },
- {
-  "function": "func_80228450",
-  "text": "Best saved candidate stays at score 75 (98.8%, 67 insns). Tried: hoisting d = D_8007E038 before the temp load (revision f0bd73af43eeb14786d1) regressed to 330; the compiler then reloads 8($v1) everywhere and allocates $a1 for the base. Residual in the score-75 draft: target puts the D_8007E038 base in $a0 (lui $a0 / sw ...(%lo)($a0) / addiu $a0,$a0,%lo), while the draft uses $v1 for it, and the target loads D_80059648 into $a1 and keeps that as the base for the 8($a1) reloads.\nKeep the score-75 draft; the only change is the d-pointer base register (target uses $a0, draft uses $v1)\nHoisting d before temp regressed to 330",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795941273.1396506,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
  },
  {
   "function": "func_802308A4",
@@ -90891,5 +90837,59 @@
   "score_before": 790,
   "score_after": 790,
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
+ },
+ {
+  "function": "func_80228450",
+  "text": "Best 1485 (77.8%), revision d5001ce4f343476463d1. Using u8 *q = D_8007DC30 for the byte stores fixed the $v1-based sb offsets. Still wrong: target keeps D_8007E038 as a symbol base (sw $v0, %lo(D_8007E038)($a0)) and reloads D_80059648 into $a1 (lui $v0 / lw $a1, %lo) rather than $v1. Tried: local p = D_80059648 (no effect), direct D_8007E038[] indexing with a local q (same 1485). Next step: try a local p declared as s32 */void * from D_80059648 so the reload lands in $a1, and check whether the d[16] store (0x40) should be emitted before the byte stores.\nu8 *q = D_8007DC30 for byte stores, D_8007E038 accessed via [] with local p\n2300 -> 1485; register and base-address rows remain",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795505051.1829765,
+  "score_before": 2300,
+  "score_after": 1485,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
+ },
+ {
+  "function": "func_80228450",
+  "text": "Profile probe: this saved C scores 960 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795649699.945625,
+  "score_before": 1485,
+  "score_after": 960,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
+ },
+ {
+  "function": "func_80228450",
+  "text": "Current SN64 recheck of saved best gives score 1485; target 67 instructions. Direct writes D_8007E038[index] preserve required symbol-relative stores (`sw ..., %lo(D_8007E038)($a0)`); local pointer indexing loses relocation form. Probe with sn-n64-281 improved score to 960 but remained mismatched, mostly register allocation and shifted statement ordering; original compiler left index stores largely shifted, target's second expression value 0x118/store 4 is absent. Local repair attempts signedness, declaration order did not change output; address temporary and split sum not reached before 60-second batch timeout. Suggested next: inspect matched twin and source order/field layout that causes 0x118 store to appear before 0x140; keep direct named global indexing.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795697668.0886993,
+  "score_before": 1485,
+  "score_after": 1485,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
+ },
+ {
+  "function": "func_80228450",
+  "text": "Best candidate saved at 1485 under its local compiler; it rechecks there. SN64 alternate diagnostic yields 960 but still misses 3 stores and misallocates base pointer ($a2 instead of $a1), so compiler profile alone doesn't match. Tried direct D_8007E038 indexed stores, byte-offset pointer stores, and object pointer local spelling; each produced identical 1485 assembly under profile (raw emitted stores are +4 bytes starting at the second entry; likely definition/link-time symbol base discrepancy). No improvement. Target assembly begins by loading D_80059648 through $v0 into $a1 before stack adjustment, then global store base in $a0; saved candidate uses $v1 for the first pointer and advances its global base, while remaining repeated offsets differ. Next step: inspect D_8007E038 symbol extent/address and context declaration; its inferred base may be offset by 4 bytes\u2014resolve real mapped symbol offset before further register tuning.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795736321.2153451,
+  "score_before": 1485,
+  "score_after": 1485,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
+ },
+ {
+  "function": "func_80228450",
+  "text": "Best stays 330 (95%, 67 insns, same count). Tried: (a) local alias d=D_8007E038 with indexed stores, (b) direct D_8007E038[i] stores with p as local. Both score 330; no change in register picks. Remaining diff: target loads D_80059648 into $a1 and keeps base pointer in $a1 for the `lw $v0,8(...)` reloads, with $a0 = %lo address; candidate uses $v1 for the pointer and $a1 for the lui. Next step: make the pointer a reused local whose lifetime spans the whole body (e.g. assign it from D_80059648 after the first store, or compute `temp_a1` before the stores) to flip the $a1/$v1 choice.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795839700.953232,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
+ },
+ {
+  "function": "func_80228450",
+  "text": "Best saved candidate stays at score 75 (98.8%, 67 insns). Tried: hoisting d = D_8007E038 before the temp load (revision f0bd73af43eeb14786d1) regressed to 330; the compiler then reloads 8($v1) everywhere and allocates $a1 for the base. Residual in the score-75 draft: target puts the D_8007E038 base in $a0 (lui $a0 / sw ...(%lo)($a0) / addiu $a0,$a0,%lo), while the draft uses $v1 for it, and the target loads D_80059648 into $a1 and keeps that as the base for the 8($a1) reloads.\nKeep the score-75 draft; the only change is the d-pointer base register (target uses $a0, draft uses $v1)\nHoisting d before temp regressed to 330",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795941273.1396506,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:82b00b2da8b81d52ab42dae7de461a51a9c4b2998d3b012d44ea721be8ce3ae4"
  }
 ]
