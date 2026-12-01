@@ -3540,15 +3540,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  },
  {
-  "function": "func_80236A18",
-  "text": "Not matched. Best saved is 1330 from another source; my draft scored 2880 (55%). Two problems to fix first: (1) sqrtf is not a known symbol, so the link fails; find its address in the assembly and rename or use a literal call target; (2) the float constants are loaded as literal addresses (lui $at,0x20 with offsets 0x23e4, 0x23e8, 0x23ec, 0x23f0), not as named data, so write them as *(f32 *)0x002023E4 style. The target also saves $f20-$f24 and $ra at 0x14, so it needs a frame with five doubles. Next step: fix the sqrtf address and literal constants, then compare the prologue.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795491129.2415354,
-  "score_before": 1330,
-  "score_after": 1330,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_8010EF18",
   "text": "8-byte region: `jr $zero` with a delay slot `sltiu $s1,$s1,0x3831`. It jumps to address 0 and has no return path, so it looks like data or junk bytes after the previous function, not compiled C. Boundary or data review suggested. The machine draft failed for lack of a jump table.",
   "by": "claude-haiku-low-2",
@@ -20569,15 +20560,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:49cb956e82bd160f34e932fc75b9dd9137acb8b490b11f6988746038b8f69912"
  },
  {
-  "function": "func_80236A18",
-  "text": "Baseline saved candidate rechecks at 1330; 4 compile trials so far, no better. Target is unambiguously two sqrtf calls (64 insns) and exact delay-slot/FPU sequence shown in get_function(all). Candidate uses func_8011B7E0 for first call and implicit sqrtf for second; replacing first with sqrtf(two args) failed due compiler builtin signature. Macro/prototype experiment also failed; an algebraic rearrangement made 1615, then returned to baseline. Main unresolved issue is how to express target first call's two arguments while preserving compiler's builtin sqrtf handling; compare known callers/declaration/context. No match achieved.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795570413.9679356,
-  "score_before": 1330,
-  "score_after": 1330,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_8028C494",
   "text": "Current recheck confirms saved C score 1200. Target assembly is 7 instructions plus label: movn $zero,$zero,$s0; nop; tge $zero,$sp,409 (marked handwritten); jr $ra; nop; jr $ra; nop. This requires non-C instruction encoding/control flow. Prior C trap/helper and saved_reg experiments fail or yield incorrect code. Likely not decompilable as pure C with this compiler; recommend mark not-C or retain assembly stub.",
   "by": "codex-gpt-6-luna-low-4",
@@ -22846,14 +22828,6 @@
   "score_before": 895,
   "score_after": 895,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:721768d3a605ad9561a7c33cf40632ced3152ad9a0708a9d4f1d33a2159cbe21"
- },
- {
-  "function": "func_80236A18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without compiling. The saved draft fails to build: sqrtf is an implicit declaration and the call takes too many arguments. Next step: declare sqrtf as f32 sqrtf(f32) or call func_8011B7E0 consistently, then compile once and check the lui $at,0x20 / lwc1 0x23ec constant loads against the target.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795577848.0128832,
-  "score_before": 1330,
-  "score_after": 1330
  },
  {
   "function": "func_8022C02C",
@@ -25539,15 +25513,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:eced4cae17a38d881a1eb24a6e75d09e426e5e9ff0b10cc94f8bea0328310575"
  },
  {
-  "function": "func_80236A18",
-  "text": "One compile with sqrtf declared as f32 sqrtf(f32) and locals renamed: score 1734, worse than saved best 1330. Target frame is addiu $sp,-0x40 with fs20-fs23 saves and ra at 0x14; candidate frame is -0x48 with an extra s1 save and lui/ori $s1,0x20 / 0x23e8 constant base. Next step: restore saved_best (1330) and fix the constant addressing first: keep the 0x2023E8/E4/EC/F0 constants in a single base pointer (lui 0x20) so the frame shrinks to 0x40; then check the sqrtf call arguments.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795583266.275629,
-  "score_before": 1734,
-  "score_after": 1734,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_802304E0",
   "text": "Not matched. Saved best 880 remains the baseline (restore with get_candidate base=saved_best). A do/while rewrite with early return compiled (scored 1360, worse). Target loop: s3=arg0, s1 counter (starts 1, +1 in delay slot of jal FBA0, loop while s1<0x64), s2=flag, s0=result of FCBC. Target returns s0 directly (j to epilogue with v0=s0), not func_80230584(). The mismatch: target has beqz s0 around the error call, and the counter move in the else path. Next step: try a for(;;) loop with the s0 result kept in a variable named s0 and the return value written as `return temp_s0;` in the non-zero branch, with the counter compare placed after the calls.",
   "by": "claude-haiku-low-6",
@@ -27169,14 +27134,6 @@
   "score_before": 1530,
   "score_after": 1530,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:06227829dd972da2baf794a6217948b1442fafdf05e4c308c0f341be41268212"
- },
- {
-  "function": "func_80236A18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to stop the run. The saved draft does not build: sqrtf is implicit and called with the wrong arity. Next step: declare the sqrt as a single-argument f32 function, compile once, then check the lui/lwc1 constant loads from 0x2023E4/0x2023E8/0x2023EC/0x2023F0 against the target.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795585339.5137084,
-  "score_before": 1330,
-  "score_after": 1330
  },
  {
   "function": "func_80222BA8",
@@ -29677,15 +29634,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4da83d97b78d92a83a50a1b3456ae5ed8eb3672b93e94054ac182281bb43822b"
  },
  {
-  "function": "func_80236A18",
-  "text": "Fixed the build: sqrtf is now declared as f32 sqrtf(f32) and called with one argument. The rewrite compiles and scores 1355, worse than the saved best 1330, so the saved draft stays best. Remaining diff: the target loads the 0x2023E8 constant before the subtractions and reuses $f1 for the dz/dy loads (register/order), and the candidate emits a NaN check (c.eq.s $f0,$f0 / bc1t) before the sqrtf call that the target lacks. Next step: restore saved_best and try a plain sqrtf call without the explicit guard, then reorder the constant load. Not tested beyond this one compile.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795589619.5808764,
-  "score_before": 1355,
-  "score_after": 1355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_80283B74",
   "text": "Split the field copies through int temporaries t0/t1/t2 before storing into q[] (candidate 1928bcd5bbbb851369de).\nWorse: score 600 (was 30). The compiler hoisted the lwc1 of 0x214CF8 ahead of the loads and reshuffled the a3/t0 loads.",
   "by": "claude-haiku-low-2",
@@ -31720,15 +31668,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:49cb956e82bd160f34e932fc75b9dd9137acb8b490b11f6988746038b8f69912"
  },
  {
-  "function": "func_80236A18",
-  "text": "Best 660 (89.6%) at revision 9df94ae3ac78879ef5e8: no sqrt call in source. Tried sqrtf prototype, __builtin_sqrtf, and separate len variable; each emitted jal sqrtf plus NaN check and scored 1330. Target has jal sqrtf then sqrt.s $f14,$f14 after second func_8011B7E0 argument setup. Next step: reproduce that jal sqrtf + sqrt.s pair with the sqrt result as a second call argument.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795620171.4069405,
-  "score_before": 1330,
-  "score_after": 660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_80297174",
   "text": "Released at score 1900 (66%), revision 31365a340e5d91ea31e5. Fresh compile this session confirmed 1900, no improvement. Remaining diff: target does trunc.w.s into $f7 then mfc1 $v1, mult $v1,$v0; ours uses $f6/$a2. Target also has mov.s $f3,$f1 x2, move $a2,$a0, mul.s $f6,$f1,$f0, sub.s $f3,$f3,$f6, swc1 $f2,0x1c($a2). Earlier rewrites with plain f32 stores and loop guard scored 2375-3360 (worse). Next step: change the operand/temporary order around the trunc.w.s result so the $f7 destination and $v1 move come out first; try the mov.s copies of arg1 as explicit temporaries.",
   "by": "claude-haiku-low-1",
@@ -32721,15 +32660,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:03cdfdde7890c0c7da0278e1eff09c6f09d9d0d2bdc4e559bf472f29869e26f9"
  },
  {
-  "function": "func_80236A18",
-  "text": "Best now 490 (92.3%), revision eb843534e7884c139aa3: the 660 draft with the 0x2023E8 load hoisted to the top. Compiles. Remaining diff: target has sqrt.s $f14,$f14 and no jal sqrtf; my build emits a jal sqrtf plus extra sdc1 spills. Tried: sqrtf(sumsq) as the second-call argument (2120, worse, adds a NaN check). Next step: from eb843534, remove the sqrtf call and try an expression-level sqrt (no library call) to match the single sqrt.s.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795623979.8067923,
-  "score_before": 660,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_8029B9F8",
   "text": "Compiled the 8-arg float signature rewrite once: score 1011 (74.7%), worse than saved best 660. Remaining diff: target loads the float constants at 0x215BB0/0x215BB4 via lui $at + lwc1 into $f1/$f2 and stores them to 0x54/0x50 (and 0x4C from the constant). The rewrite drops those constants. Target also has args 2/3 in $f21/$f22 with sdc1 spills at 0x20/0x28, and the arg7 byte store goes after a lw from 0x44($sp), not 0x4C. Next step: write `*(f32 *)((s8 *)temp_v0+0x54) = D_00215BB0;` and `...0x4C = D_00215BB4;` as separate extern f32 reads (not arg3/arg4) and check the 0x44/0x4C stack slot for arg5.",
   "by": "claude-haiku-low-3",
@@ -33054,15 +32984,6 @@
   "score_before": 1585,
   "score_after": 1585,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:01d3c4743866ad091232eb5776fd064776ffb449558e5b62aa20d0d4f8c94908"
- },
- {
-  "function": "func_80236A18",
-  "text": "Current rechecked best is 490, matching inherited saved best. Changing second call arg order gives score 505 and loses target sqrt.s in delay slot; restoring original order returns 490. Target assembly second block: mul.s $fa1,$fs0,$fs0; mul.s $fv0,$fs0f,$fs0f; add.s $fa1,$fa1,$fv0; mov.s $fa0,$fs1; jal sqrtf / delay sqrt.s $fa1,$fa1. Tested named temporary for sum-of-squares; tool patch edits failed due C89 declaration insertion at wrong position, then restored baseline. Potential next step: use local compiler repair / explicitly force sqrt expression at a point preserving argument register shape, or leave current candidate.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795625020.867293,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
  },
  {
   "function": "func_80251514",
@@ -38465,15 +38386,6 @@
   "score_before": 2060,
   "score_after": 170,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:25463cfa93bf03de01a364391927bc583017265dcfda9d340333c8c7d339ce66"
- },
- {
-  "function": "func_80236A18",
-  "text": "Blocked, not stalled: the target's final `sqrt.s $f14,$f14` is an inline FP instruction, but the C can only express it through a helper, and the only sqrt name available (sqrtf) is an unknown symbol at link. Built-in sqrt gave 2157 and a link failure. The saved best (eb843534e7884c139aa3, 490) needs a valid sqrt symbol or builtin mapping before any further instruction-level tuning. Next step: rename the helper at 0x8011B7E0 or confirm the sqrt builtin spelling, then compile_patch on the saved best changing only the second sqrt expression. Do not use the 2157 variant.",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795664706.736812,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
  },
  {
   "function": "func_802A65D0",
@@ -43887,15 +43799,6 @@
   "created_at": 1795684087.708962,
   "score_before": 2205,
   "score_after": 2205
- },
- {
-  "function": "func_80236A18",
-  "text": "Now builds. Best is 490 (92.3%) with `f32 func_8011B7E0(f32, f32);` and no sqrt call in source (the saved draft's sqrtf was the build error). Target has `sqrt.s $f14,$f14` before the second `jal`, which the 490 version lacks. Tried: wrapping the sum in `sqrtf(...)` as an extern gave 1160 (the symbol sqrtf is unresolved, and the call is emitted as jal ?sqrtf plus c.eq.s/bc1t NaN check, which the target lacks). Tried `__builtin_sqrtf(a, b)` with two args: compile error, the builtin takes one arg. Next step: write the second argument as `__builtin_sqrtf(sum)` with one arg, passing it as the call argument, and check that the NaN check disappears. Untested.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795684088.7250378,
-  "score_before": 2917,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
  },
  {
   "function": "func_802B1AD4",
@@ -49602,15 +49505,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:c6e86376c718edcb8625f307a819360fcdcd9ee745c4d68262f36e9d5faccb0e"
  },
  {
-  "function": "func_80236A18",
-  "text": "Saved best (490, 92%) is the good baseline. Remaining diff: target ends with `jal func_8011B7E0` followed by `sqrt.s $f14,$f14` (and the instructions after jal) \u2014 our draft emits sqrt via __builtin_sqrtf before the call. Tried: wrapping the second arg in sqrtf() gave 1160 (sqrtf unresolved symbol, extra branch on c.eq.s NaN check), so that is a dead end. Next step: check whether the sqrt.s belongs to the second call's argument (f14) by writing the second call's argument as a separate local computed after the first call, then compile once.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795704405.8066266,
-  "score_before": 1160,
-  "score_after": 1160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_80258000",
   "text": "Rechecked inherited best 5ed839e3 at 1155 (92 target instructions). Three prior tries at that revision produced the same diff. Fresh alternatives scored 1710/1940/2615; explicit float-zero local worsened to 1287. Loop-goto trial worsened to 1710. Target's loop clearly preloads constants outside loop (ft0=0x2037F4, fv1f=0x2037F8, fv1=0x2037FC), then loads field 8, subtracts, multiplies, compares field 4 with bc1fl store, increments/clamps, sums field 8, decrements counter. Next step: compile saved best after replacing loop body with this preload-and-branch shape; pay attention to comparison orientation bc1fl and floating register reuse. A zero float via explicit local did not match; target mtc1 zero immediately follows callee call and feeds two swc1 stores.",
   "by": "codex-gpt-6-luna-low-7",
@@ -51340,15 +51234,6 @@
   "score_before": 1590,
   "score_after": 1560,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e955ce6891e8214241d0d2ddb3c2b62325efea497626ef3344a33f01688473da"
- },
- {
-  "function": "func_80236A18",
-  "text": "Worked at low effort; no match. Saved best 490 (92.3%): the only remaining structural diff is the target's `sqrt.s $f14,$f14` inline sqrt plus a reordered `lui $at,0x20` / `lwc1 0x23e8` constant load before the call. Tried: adding a single-arg sqrtf declaration (the sqrtf symbol is not in this project, so it fails to link) and sqrtf(temp_fs1) as the first call argument (1170, worse). Next step: resolve what sqrt symbol the target's jal targets (rename or use __builtin_sqrtf with a matching declaration), then compile the saved best once before trying operand ordering.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795712080.2516909,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
  },
  {
   "function": "func_802C413C",
@@ -61980,15 +61865,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52204709711b7304d5878aa99dcd6e95fb30223a641e593d20e41ab7ce3692ae"
  },
  {
-  "function": "func_80236A18",
-  "text": "func_80236A18: target's `sqrt.s $f14,$f14` in the second jal delay slot is a nested `sqrtf(temp_fs0f*temp_fs0f + temp_fs0*temp_fs0)` passed as the 2nd argument to the misnamed 2-arg sqrtf/func_8011B7E0. That C only compiles to inline sqrt.s with -ffast-math; default flags add jal sqrtf + c.eq.s NaN guard (score 855). Under full flags + -ffast-math the score is 25 with only a dy/$f22 vs K/$f23 FP regalloc swap remaining.\n\nWhy it can't get closer under the project profile: target needs a bare `sqrt.s $f14,$f14` in the 2nd jal delay slot. Every pure-C spelling under the current flags emits an external sqrtf call plus c.eq.s/bc1t NaN guard (855) or omits the sqrt (185); this is a compiler-flag issue (-ffast-math), not a source spelling. Under -ffast-math the same C is exact except a compiler-decided $f22/$f23 register swap (25), invariant across ~20 source variants, so a project-flag suggestion needs a separate exact-match trial. Saved best 185 (rev a4d91f411cacd42f289b) restored before handoff; nested-sqrt C under -ffast-math is described in add_note and next_experiment.",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795815593.169025,
-  "score_before": 185,
-  "score_after": 185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_80296CE0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 12; 21 differing rows (1 opcode, 16 register, 1 branch target, 1 inserted, 2 deleted; advisory).\nTarget: move $v1, $v0\nCandidate: move $a1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_801043F8\n  = move $a2, $zero\nr T: move $v1, $v0 | C: move $a1, $v0\n  = lui $v0, %hi(D_8007BB28)\nr T: sw $v1, %lo(D_8007BB28)($v0) | C: sw $a1, %lo(D_8007BB28)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest stays score 5: only the final addu's operand order differs (target `addu $v1,$v1,$v0`, ours `addu $v1,$v0,$v1`); all other 42 instructions agree. This session: source operand swaps, char*/s8* arithmetic, s32/u32 index and global types, reordered declarations, for/do-while and duplicated-store control flow all stay at score 5. Integer index-first addition `(void *)(var_a1*0x74 + (u32)D_8007BB28)` does flip that addu to the target order but reallocates var_v1->$a1 and var_a1->$v1 and creates a late `lui` (score 285; also 285/440/505/590 with u32* base pointer, staged pointer, restructured control flow, and struct-index variants). Struct sizing: `{pad[0x3C]; s32 next; rest[0x38]}` is 0x78, rest[0x34] is 0x74; neither changes the base-first addu. search_flags: every sn-n64-281 flag variant stays 5. Other compilers: KMC 2.7.2 gives target addu order but wrong high-address register/scheduling (495); sn-n64-272-0004 gives 165 with wrong addu order and wrong epilogue delay slot. Saved best restored (rev 8908fb7b470da7d4d28d).",
   "by": "opencode-hy4-flash-free-14",
@@ -72042,15 +71918,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fbad55dee7b9d131300d019931f707e9f114779605071b95aa739a8017b33366"
  },
  {
-  "function": "func_80236A18",
-  "text": "Flag-blocked: target's second jal has a bare `sqrt.s $f14,$f14` in its delay slot. Correct C is `var_fv0f_2 = -(func_8011B7E0(temp_fs1, sqrtf((temp_fs0*temp_fs0)+(temp_fs0f*temp_fs0f))) * temp_fs1f);` with func_8011B7E0 the misnamed 2-arg sqrtf. Under project flags that C scores 855 (sqrt.s + c.eq.s NaN guard + jal sqrtf); omitting the nested sqrt scores 185 (saved best). try_compiler with sn-n64-281 plus -ffast-math scores 25, with only a $f22/$f23 FP regalloc swap (temp_fs0 vs D_2023E8); that swap is invariant across ~10 declaration/statement-order variants. __builtin_sqrtf behaves like sqrtf under project flags. search_flags found no flag variant in its list that helps. No source-only path to a bare sqrt.s is known.\n\nFlag-blocked: no source-only change can get closer under the project flags. The target requires a bare sqrt.s in a jal delay slot; every pure-C spelling under project flags emits an external sqrtf call plus c.eq.s NaN guard (855) or omits the sqrt (185). -ffast-math gives 25 with only a $f22/$f23 swap that is invariant across ~10 source variants, but that flag is not in the project profile and search_flags found no equivalent. Correct C and all measured outcomes are in add_note. Saved best rev a4d91f411cacd42f289b restored.",
-  "by": "opencode-hy4-flash-free-22",
-  "created_at": 1795908285.3030438,
-  "score_before": 185,
-  "score_after": 185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_802B33D8",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 48; 6 differing rows (1 opcode, 4 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $a0, 0x21\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = add.s $f0, $f0, $f20\n  = swc1 $f0, 0x98($s0)\n> T:  | C: lui $a0, 0x21\n> T:  | C: jal ?inline_lh\n> T:  | C: ori $a0, $a0, 0x6c3e\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear match score 10 at revision 5a749ebd3950b78e9fff. Only diff: target `lui $v0,0x21; lh $a2,0x6c3e($v0)` vs ours `lui $a2,0x21; lh $a2,0x6c3e($a2)`. Key fix already applied: field_98 store inside BOTH if branches (70 -> 10). Tried without change: volatile load/pointer, inline s16 helper, s16/u32/s32 angle, declaration order, cast variants, union address, 11 flag variants, struct field order swap (regressed to 30), 23 statement permutations. Do not repeat.",
   "by": "opencode-hy4-flash-free-21",
@@ -72204,14 +72071,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c0ec5606587905c49254ffb07af46653bccf5148e6bd0983135f7ea1041217c7"
  },
  {
-  "function": "func_80236A18",
-  "text": "2026-11-28: reconfirmed flag-blocked. Correct C (saved candidate with nested `sqrtf((temp_fs0*temp_fs0)+(temp_fs0f*temp_fs0f))`) scores 25 under sn-n64-281 + -ffast-math (trial 5f2c7606...), 855 under project flags. Tried -ffast-math with 6 alternative compilers (sn-n64-272-0001/0004/0006/970404, gcc-2.8.1-pm, egcs-2.91.66) and 6 extra flags (-fno-strength-reduce, -fno-cse, -fno-schedule-insns, -fno-delayed-branch, -fno-inline); none exact. FP $f22/$f23 swap invariant across declaration reorder, register hints, operand order, local-vs-global second load. suggest() requires an exact diagnostic trial, so it cannot be filed at 25.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795910543.4300263,
-  "score_before": 185,
-  "score_after": 185
- },
- {
   "function": "func_802701A4",
   "text": "Best verified 25 is an INVALID scaffold: it reads uninitialized local `arg0`; a clean C equivalent is 70. Do not accept it as original C. Target allocation: arg0 source $f12, dx/dx2/acc $f0, dy $f14, arg4/arg5/dz $f1, r $f2, mtc1 temp $f3. With `volatile f32 arg5` + uninitialized arg0 + locals declared d,dz,dy,dx,r,arg0 (revision 5d8bcf210f1227fd1ce8, score 45) rows 0-2 and 5-9 match (mtc1 temp $f3, use-site lwc1), but dx/acc sit in $f1 and arg4/arg5/dz in $f0 \u2014 the $f0/$f1 groups are swapped vs target. Tried and judged: initializing arg0 \u2192 70; dx/dz declaration swap \u2192 unchanged 45; `d = dx*dx; d += ...` chains \u2192 255/265; union s32+union bit-copy \u2192 identical 25/45; volatile arg4 \u2192 worse; 12 compiler/flag variants (sn-n64-272-000x, -O3, -mfp32, no-fast-math, no-gcse, schedule variants) \u2192 no 0; try_local_repairs statement_slide/temporary_hoist \u2192 unchanged 45. Emulator call hints unavailable (function not reached in 3600 VI).",
   "by": "opencode-hy4-flash-free-20",
@@ -72219,15 +72078,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
- },
- {
-  "function": "func_80236A18",
-  "text": "Can't get closer under project flags: fresh recheck of saved best = 185; diff is exactly the missing bare `sqrt.s $f14,$f14` plus an invariant $f22/$f23 swap (temp_fs0 vs D_2023E8). Correct nested-sqrt C scores 855 (extra jal sqrtf + NaN guard); with -ffast-math it scores 25 (only the same FP swap). This session tested -ffast-math with six other compilers (sn-n64-272-0001/0004/0006/970404, gcc-2.8.1-pm, egcs-2.91.66) and six extra flags (-fno-strength-reduce, -fno-cse, -fno-schedule-insns, -fno-delayed-branch, -fno-inline, -fno-reg-alloc); none exact. The swap survived declaration reordering, register hints, operand order and local-vs-global second load. suggest() refuses a non-exact trial, so no flag proposal could be filed.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795910772.9653661,
-  "score_before": 185,
-  "score_after": 185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
  },
  {
   "function": "func_8028D5F0",
@@ -87863,15 +87713,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
  },
  {
-  "function": "func_80236A18",
-  "text": "Candidate now compiles at score 185; saved source has invalid sqrtf calls, added declaration only. Target includes sqrt.s $f14,$f14 at target instruction 45; candidate's sqrtf call does not emit it, creating 1-instruction deficit and shifting subsequent regs. Likely change sqrt operation into compiler intrinsic/builtin sqrt.s rather than external sqrtf call; target register lifetimes: sub.s result $f22, 0x23e8 constant in $f23. Historical experiments indicate -ffast-math score 25 versus 855 project flags, but target profile fixed.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796076722.0317855,
-  "score_before": 185,
-  "score_after": 185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
- },
- {
   "function": "func_802A6548",
   "text": "Rechecked baseline and tried explicit if/else and do-while wrappers; both retained score 60 and the same 3-instruction mismatch. Target places sw $ra in the beq delay slot, while candidate schedules it before the branch (offset 3 vs 4). Historical alternatives included goto and early return with identical residual. Moving on because the claim reached its 3-compile no-improvement limit.\nRechecked baseline and tried explicit if/else and do-while wrappers; both retained score 60 and the same 3-instruction mismatch. Historical alternatives included goto and early return with identical residual.\nNo improvement; saved best remains 60.",
   "by": "codex-gpt-6-luna-low-16",
@@ -90841,5 +90682,164 @@
   "score_before": 575,
   "score_after": 575,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d8e8bde1338a05c4831eb42672ec01b8315fc3cacf54226766914b15ac19352a"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Not matched. Best saved is 1330 from another source; my draft scored 2880 (55%). Two problems to fix first: (1) sqrtf is not a known symbol, so the link fails; find its address in the assembly and rename or use a literal call target; (2) the float constants are loaded as literal addresses (lui $at,0x20 with offsets 0x23e4, 0x23e8, 0x23ec, 0x23f0), not as named data, so write them as *(f32 *)0x002023E4 style. The target also saves $f20-$f24 and $ra at 0x14, so it needs a frame with five doubles. Next step: fix the sqrtf address and literal constants, then compare the prologue.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795491129.2415354,
+  "score_before": 1330,
+  "score_after": 1330,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Baseline saved candidate rechecks at 1330; 4 compile trials so far, no better. Target is unambiguously two sqrtf calls (64 insns) and exact delay-slot/FPU sequence shown in get_function(all). Candidate uses func_8011B7E0 for first call and implicit sqrtf for second; replacing first with sqrtf(two args) failed due compiler builtin signature. Macro/prototype experiment also failed; an algebraic rearrangement made 1615, then returned to baseline. Main unresolved issue is how to express target first call's two arguments while preserving compiler's builtin sqrtf handling; compare known callers/declaration/context. No match achieved.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795570413.9679356,
+  "score_before": 1330,
+  "score_after": 1330,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without compiling. The saved draft fails to build: sqrtf is an implicit declaration and the call takes too many arguments. Next step: declare sqrtf as f32 sqrtf(f32) or call func_8011B7E0 consistently, then compile once and check the lui $at,0x20 / lwc1 0x23ec constant loads against the target.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795577848.0128832,
+  "score_before": 1330,
+  "score_after": 1330
+ },
+ {
+  "function": "func_80236A18",
+  "text": "One compile with sqrtf declared as f32 sqrtf(f32) and locals renamed: score 1734, worse than saved best 1330. Target frame is addiu $sp,-0x40 with fs20-fs23 saves and ra at 0x14; candidate frame is -0x48 with an extra s1 save and lui/ori $s1,0x20 / 0x23e8 constant base. Next step: restore saved_best (1330) and fix the constant addressing first: keep the 0x2023E8/E4/EC/F0 constants in a single base pointer (lui 0x20) so the frame shrinks to 0x40; then check the sqrtf call arguments.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795583266.275629,
+  "score_before": 1734,
+  "score_after": 1734,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to stop the run. The saved draft does not build: sqrtf is implicit and called with the wrong arity. Next step: declare the sqrt as a single-argument f32 function, compile once, then check the lui/lwc1 constant loads from 0x2023E4/0x2023E8/0x2023EC/0x2023F0 against the target.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795585339.5137084,
+  "score_before": 1330,
+  "score_after": 1330
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Fixed the build: sqrtf is now declared as f32 sqrtf(f32) and called with one argument. The rewrite compiles and scores 1355, worse than the saved best 1330, so the saved draft stays best. Remaining diff: the target loads the 0x2023E8 constant before the subtractions and reuses $f1 for the dz/dy loads (register/order), and the candidate emits a NaN check (c.eq.s $f0,$f0 / bc1t) before the sqrtf call that the target lacks. Next step: restore saved_best and try a plain sqrtf call without the explicit guard, then reorder the constant load. Not tested beyond this one compile.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795589619.5808764,
+  "score_before": 1355,
+  "score_after": 1355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Best 660 (89.6%) at revision 9df94ae3ac78879ef5e8: no sqrt call in source. Tried sqrtf prototype, __builtin_sqrtf, and separate len variable; each emitted jal sqrtf plus NaN check and scored 1330. Target has jal sqrtf then sqrt.s $f14,$f14 after second func_8011B7E0 argument setup. Next step: reproduce that jal sqrtf + sqrt.s pair with the sqrt result as a second call argument.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795620171.4069405,
+  "score_before": 1330,
+  "score_after": 660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Best now 490 (92.3%), revision eb843534e7884c139aa3: the 660 draft with the 0x2023E8 load hoisted to the top. Compiles. Remaining diff: target has sqrt.s $f14,$f14 and no jal sqrtf; my build emits a jal sqrtf plus extra sdc1 spills. Tried: sqrtf(sumsq) as the second-call argument (2120, worse, adds a NaN check). Next step: from eb843534, remove the sqrtf call and try an expression-level sqrt (no library call) to match the single sqrt.s.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795623979.8067923,
+  "score_before": 660,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Current rechecked best is 490, matching inherited saved best. Changing second call arg order gives score 505 and loses target sqrt.s in delay slot; restoring original order returns 490. Target assembly second block: mul.s $fa1,$fs0,$fs0; mul.s $fv0,$fs0f,$fs0f; add.s $fa1,$fa1,$fv0; mov.s $fa0,$fs1; jal sqrtf / delay sqrt.s $fa1,$fa1. Tested named temporary for sum-of-squares; tool patch edits failed due C89 declaration insertion at wrong position, then restored baseline. Potential next step: use local compiler repair / explicitly force sqrt expression at a point preserving argument register shape, or leave current candidate.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795625020.867293,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Blocked, not stalled: the target's final `sqrt.s $f14,$f14` is an inline FP instruction, but the C can only express it through a helper, and the only sqrt name available (sqrtf) is an unknown symbol at link. Built-in sqrt gave 2157 and a link failure. The saved best (eb843534e7884c139aa3, 490) needs a valid sqrt symbol or builtin mapping before any further instruction-level tuning. Next step: rename the helper at 0x8011B7E0 or confirm the sqrt builtin spelling, then compile_patch on the saved best changing only the second sqrt expression. Do not use the 2157 variant.",
+  "by": "claude-haiku-low-27",
+  "created_at": 1795664706.736812,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Now builds. Best is 490 (92.3%) with `f32 func_8011B7E0(f32, f32);` and no sqrt call in source (the saved draft's sqrtf was the build error). Target has `sqrt.s $f14,$f14` before the second `jal`, which the 490 version lacks. Tried: wrapping the sum in `sqrtf(...)` as an extern gave 1160 (the symbol sqrtf is unresolved, and the call is emitted as jal ?sqrtf plus c.eq.s/bc1t NaN check, which the target lacks). Tried `__builtin_sqrtf(a, b)` with two args: compile error, the builtin takes one arg. Next step: write the second argument as `__builtin_sqrtf(sum)` with one arg, passing it as the call argument, and check that the NaN check disappears. Untested.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795684088.7250378,
+  "score_before": 2917,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Saved best (490, 92%) is the good baseline. Remaining diff: target ends with `jal func_8011B7E0` followed by `sqrt.s $f14,$f14` (and the instructions after jal) \u2014 our draft emits sqrt via __builtin_sqrtf before the call. Tried: wrapping the second arg in sqrtf() gave 1160 (sqrtf unresolved symbol, extra branch on c.eq.s NaN check), so that is a dead end. Next step: check whether the sqrt.s belongs to the second call's argument (f14) by writing the second call's argument as a separate local computed after the first call, then compile once.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795704405.8066266,
+  "score_before": 1160,
+  "score_after": 1160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Worked at low effort; no match. Saved best 490 (92.3%): the only remaining structural diff is the target's `sqrt.s $f14,$f14` inline sqrt plus a reordered `lui $at,0x20` / `lwc1 0x23e8` constant load before the call. Tried: adding a single-arg sqrtf declaration (the sqrtf symbol is not in this project, so it fails to link) and sqrtf(temp_fs1) as the first call argument (1170, worse). Next step: resolve what sqrt symbol the target's jal targets (rename or use __builtin_sqrtf with a matching declaration), then compile the saved best once before trying operand ordering.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795712080.2516909,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "func_80236A18: target's `sqrt.s $f14,$f14` in the second jal delay slot is a nested `sqrtf(temp_fs0f*temp_fs0f + temp_fs0*temp_fs0)` passed as the 2nd argument to the misnamed 2-arg sqrtf/func_8011B7E0. That C only compiles to inline sqrt.s with -ffast-math; default flags add jal sqrtf + c.eq.s NaN guard (score 855). Under full flags + -ffast-math the score is 25 with only a dy/$f22 vs K/$f23 FP regalloc swap remaining.\n\nWhy it can't get closer under the project profile: target needs a bare `sqrt.s $f14,$f14` in the 2nd jal delay slot. Every pure-C spelling under the current flags emits an external sqrtf call plus c.eq.s/bc1t NaN guard (855) or omits the sqrt (185); this is a compiler-flag issue (-ffast-math), not a source spelling. Under -ffast-math the same C is exact except a compiler-decided $f22/$f23 register swap (25), invariant across ~20 source variants, so a project-flag suggestion needs a separate exact-match trial. Saved best 185 (rev a4d91f411cacd42f289b) restored before handoff; nested-sqrt C under -ffast-math is described in add_note and next_experiment.",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795815593.169025,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Flag-blocked: target's second jal has a bare `sqrt.s $f14,$f14` in its delay slot. Correct C is `var_fv0f_2 = -(func_8011B7E0(temp_fs1, sqrtf((temp_fs0*temp_fs0)+(temp_fs0f*temp_fs0f))) * temp_fs1f);` with func_8011B7E0 the misnamed 2-arg sqrtf. Under project flags that C scores 855 (sqrt.s + c.eq.s NaN guard + jal sqrtf); omitting the nested sqrt scores 185 (saved best). try_compiler with sn-n64-281 plus -ffast-math scores 25, with only a $f22/$f23 FP regalloc swap (temp_fs0 vs D_2023E8); that swap is invariant across ~10 declaration/statement-order variants. __builtin_sqrtf behaves like sqrtf under project flags. search_flags found no flag variant in its list that helps. No source-only path to a bare sqrt.s is known.\n\nFlag-blocked: no source-only change can get closer under the project flags. The target requires a bare sqrt.s in a jal delay slot; every pure-C spelling under project flags emits an external sqrtf call plus c.eq.s NaN guard (855) or omits the sqrt (185). -ffast-math gives 25 with only a $f22/$f23 swap that is invariant across ~10 source variants, but that flag is not in the project profile and search_flags found no equivalent. Correct C and all measured outcomes are in add_note. Saved best rev a4d91f411cacd42f289b restored.",
+  "by": "opencode-hy4-flash-free-22",
+  "created_at": 1795908285.3030438,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "2026-11-28: reconfirmed flag-blocked. Correct C (saved candidate with nested `sqrtf((temp_fs0*temp_fs0)+(temp_fs0f*temp_fs0f))`) scores 25 under sn-n64-281 + -ffast-math (trial 5f2c7606...), 855 under project flags. Tried -ffast-math with 6 alternative compilers (sn-n64-272-0001/0004/0006/970404, gcc-2.8.1-pm, egcs-2.91.66) and 6 extra flags (-fno-strength-reduce, -fno-cse, -fno-schedule-insns, -fno-delayed-branch, -fno-inline); none exact. FP $f22/$f23 swap invariant across declaration reorder, register hints, operand order, local-vs-global second load. suggest() requires an exact diagnostic trial, so it cannot be filed at 25.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795910543.4300263,
+  "score_before": 185,
+  "score_after": 185
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Can't get closer under project flags: fresh recheck of saved best = 185; diff is exactly the missing bare `sqrt.s $f14,$f14` plus an invariant $f22/$f23 swap (temp_fs0 vs D_2023E8). Correct nested-sqrt C scores 855 (extra jal sqrtf + NaN guard); with -ffast-math it scores 25 (only the same FP swap). This session tested -ffast-math with six other compilers (sn-n64-272-0001/0004/0006/970404, gcc-2.8.1-pm, egcs-2.91.66) and six extra flags (-fno-strength-reduce, -fno-cse, -fno-schedule-insns, -fno-delayed-branch, -fno-inline, -fno-reg-alloc); none exact. The swap survived declaration reordering, register hints, operand order and local-vs-global second load. suggest() refuses a non-exact trial, so no flag proposal could be filed.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795910772.9653661,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
+ },
+ {
+  "function": "func_80236A18",
+  "text": "Candidate now compiles at score 185; saved source has invalid sqrtf calls, added declaration only. Target includes sqrt.s $f14,$f14 at target instruction 45; candidate's sqrtf call does not emit it, creating 1-instruction deficit and shifting subsequent regs. Likely change sqrt operation into compiler intrinsic/builtin sqrt.s rather than external sqrtf call; target register lifetimes: sub.s result $f22, 0x23e8 constant in $f23. Historical experiments indicate -ffast-math score 25 versus 855 project flags, but target profile fixed.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796076722.0317855,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1b24f1e3460739a642e520d05362a6a42342405dbb09058a1204379c979d86c8"
  }
 ]
