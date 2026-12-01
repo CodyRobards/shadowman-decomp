@@ -5850,15 +5850,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2b1fa7f0bdc851e0dee1d8de4ab3f72fefe5166c9523d90564b874da26263aa6"
  },
  {
-  "function": "func_802D5B7C",
-  "text": "Best score 2341 (66%) at revision 4c8b4935ccbdf2a640ec. Explicit C byte-parser reproduces much of control flow and exact 0x78 frame; tried alternate unsigned byte loop, if/do/while arrangements and signatures, but no better. Major remaining mismatch: target frame saves RA/S3/S2/S1/S0 at 0x70/6C/68/64/60, while our source allocates different locals/registers; target loop uses $v0 read/compare with $s3 and $v1, but candidate has extra pointer increments and different loop scheduling. Increasing buffer to 0x51 enlarged frame to 0x88 and regressed. Numerous equivalent control-flow edits reached identical score/output. Next try an explicit local array as s32 buf[0x50] (target writes each byte at stack+index, likely stack slot was a 0x50-byte char array but locals arrangement distinct), or for-loop structure preserving pointer preincrement/delay-slot semantics. Candidate best is 4c8b4935ccbdf2a640ec.\nByte-oriented XML-like parser loops with char buffer[0x50], multiple do/while and while formulations; best 2341; unsigned pointer variant and buffer[0x51] regress.\nNo changed result across several equivalent loop formulations; target still has different saved-register set/order, initial null branch tests $v0, and comparison/advance sequence.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795496229.767814,
-  "score_before": 2963,
-  "score_after": 2341,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
   "function": "func_802D2B40",
   "text": "Current rewrite scored 2721 vs inherited historical 1015; saved best not reverified. Signature objective is callback indirect call: draft incorrectly declares callback as (void*, M2C_UNK) and calls temp_a1(temp_a0,temp_a1), though table callback likely expects entry-specific args; target call setup should be inspected. Matched callee func_80263C5C has signature E*(struct E {s32 a;s16 b;...;s32 c}), draft passed s32. Next step: restore saved_best and correct func_80263C5C argument to pointer to E record, then inspect callback declaration evidence.",
   "by": "codex-gpt-6-luna-low-1",
@@ -23086,15 +23077,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a3cf18b903de71c0c6150f5fc195abd6db806b4267b8187c95614c0bf06d4c76"
  },
  {
-  "function": "func_802D5B7C",
-  "text": "Rechecked saved C at score 2341/69 target insns vs 73 generated. Six-repeat historical plateau confirmed; rerunning exact saved source kept 2341. Three local repairs (widen callee arg, byte temp hoists) all compile-identical to baseline. Target initializes s2=0 before s3=0x3c and s1=sp+0x10; source's `done` and local control create extra s2 stores, s4=0x3c, s3=0x3e, and wrong null branch register/target. Target's initial ABI narrows s16 arg explicitly via sll/sra, stores RA at 0x70 and s3/s2/s1/s0 at 6c/68/64/60. Next step: rewrite with `while (s != 0)` outer condition around a do-body, use s2 as the zero/exit flag, and structure scanning for '<' as target's initial test then inner loop; keep '>' in a1 and length in v1 by using `while` with byte locals.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795579188.3960528,
-  "score_before": 2341,
-  "score_after": 2341,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
   "function": "func_802D980C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target's switch table is referenced by `lui/addiu v0,%hi/%lo(jtbl_2D6DF0)`, indexed by (func_802DA6E0()-2), bounds <6, then indirect jr. Tool reports bytes for table absent from imported game data, so machine draft cannot be generated. Boundary evidence confirms function spans 0x802D980C-0x802D9914 and returns normally; no extent correction warranted.\nMachine draft unavailable because switch jump table bytes are absent; examined target and boundary evidence.\nNo source compiled or candidate created. Function remains blocked by absent jtbl_2D6DF0 data, but control-flow extent itself is sound.",
   "by": "codex-gpt-6-luna-low-1",
@@ -39089,14 +39071,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:41bdd7a8333ae1c25875fb070d403e5751d600c02ec3b2f4d153f75c98f0e9fa"
  },
  {
-  "function": "func_802D5B7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claude-haiku-low-26). Inherited saved best 2341 (66%) is a plateau across several prior agents. Their notes say the target's frame saves RA/S3/S2/S1/S0 at 0x70/0x6C/0x68/0x64/0x60 with a 0x78 frame, and it initializes s2=0 before s3=0x3c with s1=sp+0x10. Next step: write the loop so that s2 is set to 0 before s3 is set to 0x3c, then compile to check the frame layout.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795673684.0883698,
-  "score_before": 2341,
-  "score_after": 2341
- },
- {
   "function": "func_802255D4",
   "text": "Matched by adapting the matched donor func_80225A50 verbatim: u32 types for D_8005387C/D_800591E0/var_a2/temp_v0 and u32 *temp_a0, combined `if ((arg0 & bit) && !(D_800591E0 & bit))` guards, and pointer arithmetic `temp_v0 = D_8005387C; temp_a0 = (u32 *)temp_v0; temp_v0 += 8; D_8005387C = temp_v0;`. The m2c draft with `extern void *D_8005387C` and goto labels did not compile and stalled at 110.",
   "by": "opencode-hy4-flash-free-12",
@@ -39878,14 +39852,6 @@
   "score_before": 2000,
   "score_after": 2000,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:4f719f0cbeb96ea3c7fe7a8652d8411f16d46bda7746ca06158727da0a922770"
- },
- {
-  "function": "func_802D5B7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-low, 2026-11-26): Not compiled. Inherited saved best 2341 is a plateau across several agents (repeated local repairs compile-identical). Target frame is 0x78 with RA/S3/S2/S1/S0 saved at 0x70..0x60, and initializes s2=0 before s3=0x3c with s1=sp+0x10. Next step (untested): restructure the outer loop so s2 is zeroed before the s3=0x3c setup, and move the 0x50 buffer to match the target's sp+0x10 base.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795676190.5305505,
-  "score_before": 2341,
-  "score_after": 2341
  },
  {
   "function": "func_8011D5C0",
@@ -41864,15 +41830,6 @@
   "score_before": 330,
   "score_after": 330,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:893b31e7c66f3b7780cb82f5e1be5b1962d2357428745ef271da07de319d5538"
- },
- {
-  "function": "func_802D5B7C",
-  "text": "Compiled the inherited candidate (revision 4c8b4935ccbdf2a640ec): 2341 (66%), no change; this source has been judged 10 times already. The frame differs: target saves RA/S3/S2/S1/S0 at 0x70/0x6C/0x68/0x64/0x60 with a 0x78 frame, and does `beqz $v0` on the first call's result before `move $s0,$v0`. Next step (untested): zero s2 before the outer loop, and give the locals a shape that yields a 0x78 frame, e.g. an extra local so the saved-register spill slots move up.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795683522.404962,
-  "score_before": 2963,
-  "score_after": 2341,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
  },
  {
   "function": "func_802BA1A0",
@@ -44856,15 +44813,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:e1823b6956a901bff2e60095f8460c36a3c8dc3493fb7bbaf41edb40a40a2e6d"
  },
  {
-  "function": "func_802D5B7C",
-  "text": "Plateau at 2341 (66%). Compiled inherited candidate and a restructured variant (early return on null, flag-based loop exit); both score 2341 with the same diff, already seen by several agents. Target zeroes s2 before s3=0x3c and s1=sp+0x10, and its frame saves RA/S3/S2/S1/S0 at 0x70..0x60. Untested next step: write the outer loop so s2 is zeroed and s1 set before the s3 and s4 constants, to match the saved-register order.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795693693.0021586,
-  "score_before": 2341,
-  "score_after": 2341,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
   "function": "func_802922C0",
   "text": "(1) var_a2 = temp_v1 moved into the for-init; (2) do/while rewrite of the loop\n(1) no change, score 60; (2) worse, 620, because the loop became a bottom-tested do/while and the compiler put the beq/bnez in different order. Saved best remains 60 with a single diff: move $a2,$v1 placement.",
   "by": "claude-haiku-low-10",
@@ -46094,15 +46042,6 @@
   "score_before": 3005,
   "score_after": 2715,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:4fc08320727823541830ba556427963a5c8bb432c9b755336b8cccf03266f8b8"
- },
- {
-  "function": "func_802D5B7C",
-  "text": "Releasing on purpose: the saved best (2341) is this same source, already reached 13 times by 5 agents, and the layout problems need a restructure rather than more local repairs. Stack layout is wrong: the target saves RA/S3/S2/S1/S0 at 0x70/0x6C/0x68/0x64/0x60 in a 0x78 frame, while the candidate puts RA at 0x74 and adds extra spills. Also the target zeroes s2 before setting s3=0x3c and s1=sp+0x10; the candidate sets s3=0x3e. Next step: restructure the outer loop so s2 is initialised first, then re-check the spill slots against the 0x70..0x60 layout.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795698590.4419942,
-  "score_before": 2341,
-  "score_after": 2341,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
  },
  {
   "function": "func_802CEF34",
@@ -49114,15 +49053,6 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
- },
- {
-  "function": "func_802D5B7C",
-  "text": "Session (haiku-low, restart): inherited 2341 plateau reproduced. Tried: (a) done-flag with break, 2356 (worse); (b) if/else inversion with done=1 in else, 2356 (worse); (c) extra unused counter k++ at loop end, 2341 (same plateau, already reached by 7 agents). Nothing better. Next step (untested): restructure the outer loop so s2 is zeroed before s3=0x3c and s1=sp+0x10 are set, e.g. hoist the `s` pointer setup above the first call's result check.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795712978.0717657,
-  "score_before": 2341,
-  "score_after": 2341,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
  },
  {
   "function": "func_80296840",
@@ -54180,15 +54110,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4265bf6e6cb3e5db8797fe57ff9f3b65ea97da3e7537c70c31874ca61e9881ca"
  },
  {
-  "function": "func_802D5B7C",
-  "text": "Compiled the draft as-is (3403, worse than saved best 2293). The 'D_21B19C undeclared' error is gone when the extern is in the source. Main difference is stack layout: target is addiu $sp,-0x78 with RA at 0x70, candidate uses -0x80 with RA at 0x78. Shared knowledge (0x10 pad trick) not yet tried here.\nDraft control flow with sp10[0x50] indexed directly and do/while bound break; extern D_21B19C declared in source\nScore 3403 vs saved best 2293; frame -0x80 instead of -0x78, RA at 0x78 instead of 0x70",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795733579.1369255,
-  "score_before": 3403,
-  "score_after": 3403,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
   "function": "func_802D980C",
   "text": "switch(value-2) with cases 0-5 plus early D_8007DC29 branch; jump table now resolves in the compile\nscore 2355 (66.3%); remaining diff is register allocation (s0/s1 swapped) and branch order; the target puts the D_8007DC29!=0 test after the first lbu; linker notes the table as .rdata+0x0 instead of D_002D6DF0",
   "by": "claude-haiku-low-6",
@@ -57657,15 +57578,6 @@
   "score_before": 1395,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
- },
- {
-  "function": "func_802D5B7C",
-  "text": "Stopping for session capacity. Best 1697 (75.4%), rev 09d1abc9507327cc6366. Frame is 0x80 vs target 0x78 and saved-register order differs; the dummy first parameter changed nothing. Next step: shrink or move the sp10 local so the frame is 0x78, then recheck saved-register order.\ndummy s32 first parameter; 0x50 copy cap; 0xA skip loop\n1697, unchanged",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795809430.93166,
-  "score_before": 1697,
-  "score_after": 1697,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
  },
  {
   "function": "func_802BA118",
@@ -68810,15 +68722,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c6e86376c718edcb8625f307a819360fcdcd9ee745c4d68262f36e9d5faccb0e"
  },
  {
-  "function": "func_802D5B7C",
-  "text": "Best 1697 (rev ea3931857959a7beff0c) with `void func_802D5B7C(s16 arg1)`. Tried this session: (1) the same source with a dummy `s32 dummy` first param and `s16 arg1` second: score unchanged at 1697, but the first target row (`sll $a1,$a1,16`) is still missing, so the s16 value is not kept in $a1 for the call. (2) The candidate has a 0x80 frame and saves RA at 0x74; target is 0x78 with RA at 0x70. Next step: keep the dummy first param and make the sign-extension happen on the second argument in place (`arg1` sign-extended into itself before calling func_80106930), then recheck the frame size with the 0x10 pad trick from the shared knowledge.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795903612.5482755,
-  "score_before": 1697,
-  "score_after": 1697,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
   "function": "func_802D1F64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not compiled. The switch dispatch uses jtbl_218A50 (jr at line 63 of the target), and that table has no bytes in the imported data, so the m2c draft fails. Next step: add the jump table to memory_regions.json for this overlay, then redraft and compile the dispatch. Best saved 2185 (79/87 insns) unchanged.",
   "by": "claude-haiku-low-6",
@@ -69516,15 +69419,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:509d72b6d768fd249b9607ffaefa8641c27ca83720dca87ba59206c3e86771c2"
- },
- {
-  "function": "func_802D5B7C",
-  "text": "Deep GCC-register-allocation plateau, no closer route found: best 675. Residual is 19 advisory rows: the target tests the func_80106930 result in $v0 before copying to $s0 (ours copies first, then tests $s0), keeps `c` in $a0 (ours $a1/$v1), and uses `bne` where ours uses `bnel` in the 0xA skip loop. Tried this session: (a) combined natural-C rewrite (remove temp_b1, use `sp10[n]=c; c=*s;`, plain `while (*s != 0xA) s++; s++;`): 1305 worse; (b) only removing temp_b1: 1767 worse (frame 0x80, 5 callee-saved regs); (c) try_local_repairs(compare=true): do-while temp read=675 equal, s8 done_entry=930 worse, decl hoist=675 equal; (d) null test as `if ((s = func_80106930(...)) == NULL)`: still exactly 675, identical diff. The odd unused `u8 temp;` and temp_b1 are load-bearing for the 4-register/0x78 frame; deleting them explodes regalloc. The 675 diff was judged identical twice by different sources; further one-line edits are unlikely to help.\nRemoving temp_b1; combined natural-C rewrite; null-check assignment-in-condition; local repair families local_weight_ladder/flag_web_narrow/declaration_scope_hoist\nOnly equal 675 or worse (930, 1305, 1767); null-check rewrite produced byte-identical diff at 675",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795916950.0310194,
-  "score_before": 1697,
-  "score_after": 675,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
  },
  {
   "function": "func_80249744",
@@ -85258,15 +85152,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f4468961cff20cfa2a7dcd684affadeed19c2bb02791641d072bfb03c82b6fcd"
  },
  {
-  "function": "func_802D5B7C",
-  "text": "Current inputs compile saved best at 675 (90.2%, 69 target vs 70 candidate). Residuals are largely register allocation/control flow. Target after call branches on $v0 before copying it into $s0; current C's pointer null check leads to move-before-test. Loop has target $a0/$v1 counter roles; candidate uses $a1/$a0 and adds a load. Prior deep search found no better, avoid repeating loops. Candidate declares D_21B19C; old failed compile was before declaration corrected.\nRecompiled saved best, plus no-op variable self-assignment.\nNo-op edits did not change output.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796078444.971064,
-  "score_before": 675,
-  "score_after": 675,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
   "function": "func_802D980C",
   "text": "Current source compiled after repairing missing globals and making func_802295C0 variadic; score 1620, first linker mismatch is a reference to .rdata+0 caused by the switch jump table, not present in this unit. An if-chain avoided the jump table but scored 3685. Saved best 1575 remains preferable. Handoff notes indicate missing jtbl_2D6DF0 in imported game data; do not alter source data. Need resolve data availability or reproduce computed dispatch without unsupported table.\nCompiled repaired switch with declarations/prototypes, then an if-chain rewrite. Switch scores 1620 but has missing .rdata jump table; if-chain scored 3685.\nSwitch is closest measured candidate; mismatch is linkage of jump table in unit, not its C declarations. Saved historical best 1575 remains.",
   "by": "codex-gpt-6-luna-low-16",
@@ -90873,5 +90758,120 @@
   "score_before": 2355,
   "score_after": 700,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Best score 2341 (66%) at revision 4c8b4935ccbdf2a640ec. Explicit C byte-parser reproduces much of control flow and exact 0x78 frame; tried alternate unsigned byte loop, if/do/while arrangements and signatures, but no better. Major remaining mismatch: target frame saves RA/S3/S2/S1/S0 at 0x70/6C/68/64/60, while our source allocates different locals/registers; target loop uses $v0 read/compare with $s3 and $v1, but candidate has extra pointer increments and different loop scheduling. Increasing buffer to 0x51 enlarged frame to 0x88 and regressed. Numerous equivalent control-flow edits reached identical score/output. Next try an explicit local array as s32 buf[0x50] (target writes each byte at stack+index, likely stack slot was a 0x50-byte char array but locals arrangement distinct), or for-loop structure preserving pointer preincrement/delay-slot semantics. Candidate best is 4c8b4935ccbdf2a640ec.\nByte-oriented XML-like parser loops with char buffer[0x50], multiple do/while and while formulations; best 2341; unsigned pointer variant and buffer[0x51] regress.\nNo changed result across several equivalent loop formulations; target still has different saved-register set/order, initial null branch tests $v0, and comparison/advance sequence.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795496229.767814,
+  "score_before": 2963,
+  "score_after": 2341,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Rechecked saved C at score 2341/69 target insns vs 73 generated. Six-repeat historical plateau confirmed; rerunning exact saved source kept 2341. Three local repairs (widen callee arg, byte temp hoists) all compile-identical to baseline. Target initializes s2=0 before s3=0x3c and s1=sp+0x10; source's `done` and local control create extra s2 stores, s4=0x3c, s3=0x3e, and wrong null branch register/target. Target's initial ABI narrows s16 arg explicitly via sll/sra, stores RA at 0x70 and s3/s2/s1/s0 at 6c/68/64/60. Next step: rewrite with `while (s != 0)` outer condition around a do-body, use s2 as the zero/exit flag, and structure scanning for '<' as target's initial test then inner loop; keep '>' in a1 and length in v1 by using `while` with byte locals.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795579188.3960528,
+  "score_before": 2341,
+  "score_after": 2341,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claude-haiku-low-26). Inherited saved best 2341 (66%) is a plateau across several prior agents. Their notes say the target's frame saves RA/S3/S2/S1/S0 at 0x70/0x6C/0x68/0x64/0x60 with a 0x78 frame, and it initializes s2=0 before s3=0x3c with s1=sp+0x10. Next step: write the loop so that s2 is set to 0 before s3 is set to 0x3c, then compile to check the frame layout.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795673684.0883698,
+  "score_before": 2341,
+  "score_after": 2341
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-low, 2026-11-26): Not compiled. Inherited saved best 2341 is a plateau across several agents (repeated local repairs compile-identical). Target frame is 0x78 with RA/S3/S2/S1/S0 saved at 0x70..0x60, and initializes s2=0 before s3=0x3c with s1=sp+0x10. Next step (untested): restructure the outer loop so s2 is zeroed before the s3=0x3c setup, and move the 0x50 buffer to match the target's sp+0x10 base.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795676190.5305505,
+  "score_before": 2341,
+  "score_after": 2341
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Compiled the inherited candidate (revision 4c8b4935ccbdf2a640ec): 2341 (66%), no change; this source has been judged 10 times already. The frame differs: target saves RA/S3/S2/S1/S0 at 0x70/0x6C/0x68/0x64/0x60 with a 0x78 frame, and does `beqz $v0` on the first call's result before `move $s0,$v0`. Next step (untested): zero s2 before the outer loop, and give the locals a shape that yields a 0x78 frame, e.g. an extra local so the saved-register spill slots move up.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795683522.404962,
+  "score_before": 2963,
+  "score_after": 2341,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Plateau at 2341 (66%). Compiled inherited candidate and a restructured variant (early return on null, flag-based loop exit); both score 2341 with the same diff, already seen by several agents. Target zeroes s2 before s3=0x3c and s1=sp+0x10, and its frame saves RA/S3/S2/S1/S0 at 0x70..0x60. Untested next step: write the outer loop so s2 is zeroed and s1 set before the s3 and s4 constants, to match the saved-register order.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795693693.0021586,
+  "score_before": 2341,
+  "score_after": 2341,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Releasing on purpose: the saved best (2341) is this same source, already reached 13 times by 5 agents, and the layout problems need a restructure rather than more local repairs. Stack layout is wrong: the target saves RA/S3/S2/S1/S0 at 0x70/0x6C/0x68/0x64/0x60 in a 0x78 frame, while the candidate puts RA at 0x74 and adds extra spills. Also the target zeroes s2 before setting s3=0x3c and s1=sp+0x10; the candidate sets s3=0x3e. Next step: restructure the outer loop so s2 is initialised first, then re-check the spill slots against the 0x70..0x60 layout.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795698590.4419942,
+  "score_before": 2341,
+  "score_after": 2341,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Session (haiku-low, restart): inherited 2341 plateau reproduced. Tried: (a) done-flag with break, 2356 (worse); (b) if/else inversion with done=1 in else, 2356 (worse); (c) extra unused counter k++ at loop end, 2341 (same plateau, already reached by 7 agents). Nothing better. Next step (untested): restructure the outer loop so s2 is zeroed before s3=0x3c and s1=sp+0x10 are set, e.g. hoist the `s` pointer setup above the first call's result check.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795712978.0717657,
+  "score_before": 2341,
+  "score_after": 2341,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Compiled the draft as-is (3403, worse than saved best 2293). The 'D_21B19C undeclared' error is gone when the extern is in the source. Main difference is stack layout: target is addiu $sp,-0x78 with RA at 0x70, candidate uses -0x80 with RA at 0x78. Shared knowledge (0x10 pad trick) not yet tried here.\nDraft control flow with sp10[0x50] indexed directly and do/while bound break; extern D_21B19C declared in source\nScore 3403 vs saved best 2293; frame -0x80 instead of -0x78, RA at 0x78 instead of 0x70",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795733579.1369255,
+  "score_before": 3403,
+  "score_after": 3403,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Stopping for session capacity. Best 1697 (75.4%), rev 09d1abc9507327cc6366. Frame is 0x80 vs target 0x78 and saved-register order differs; the dummy first parameter changed nothing. Next step: shrink or move the sp10 local so the frame is 0x78, then recheck saved-register order.\ndummy s32 first parameter; 0x50 copy cap; 0xA skip loop\n1697, unchanged",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795809430.93166,
+  "score_before": 1697,
+  "score_after": 1697,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Best 1697 (rev ea3931857959a7beff0c) with `void func_802D5B7C(s16 arg1)`. Tried this session: (1) the same source with a dummy `s32 dummy` first param and `s16 arg1` second: score unchanged at 1697, but the first target row (`sll $a1,$a1,16`) is still missing, so the s16 value is not kept in $a1 for the call. (2) The candidate has a 0x80 frame and saves RA at 0x74; target is 0x78 with RA at 0x70. Next step: keep the dummy first param and make the sign-extension happen on the second argument in place (`arg1` sign-extended into itself before calling func_80106930), then recheck the frame size with the 0x10 pad trick from the shared knowledge.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795903612.5482755,
+  "score_before": 1697,
+  "score_after": 1697,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Deep GCC-register-allocation plateau, no closer route found: best 675. Residual is 19 advisory rows: the target tests the func_80106930 result in $v0 before copying to $s0 (ours copies first, then tests $s0), keeps `c` in $a0 (ours $a1/$v1), and uses `bne` where ours uses `bnel` in the 0xA skip loop. Tried this session: (a) combined natural-C rewrite (remove temp_b1, use `sp10[n]=c; c=*s;`, plain `while (*s != 0xA) s++; s++;`): 1305 worse; (b) only removing temp_b1: 1767 worse (frame 0x80, 5 callee-saved regs); (c) try_local_repairs(compare=true): do-while temp read=675 equal, s8 done_entry=930 worse, decl hoist=675 equal; (d) null test as `if ((s = func_80106930(...)) == NULL)`: still exactly 675, identical diff. The odd unused `u8 temp;` and temp_b1 are load-bearing for the 4-register/0x78 frame; deleting them explodes regalloc. The 675 diff was judged identical twice by different sources; further one-line edits are unlikely to help.\nRemoving temp_b1; combined natural-C rewrite; null-check assignment-in-condition; local repair families local_weight_ladder/flag_web_narrow/declaration_scope_hoist\nOnly equal 675 or worse (930, 1305, 1767); null-check rewrite produced byte-identical diff at 675",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795916950.0310194,
+  "score_before": 1697,
+  "score_after": 675,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802D5B7C",
+  "text": "Current inputs compile saved best at 675 (90.2%, 69 target vs 70 candidate). Residuals are largely register allocation/control flow. Target after call branches on $v0 before copying it into $s0; current C's pointer null check leads to move-before-test. Loop has target $a0/$v1 counter roles; candidate uses $a1/$a0 and adds a load. Prior deep search found no better, avoid repeating loops. Candidate declares D_21B19C; old failed compile was before declaration corrected.\nRecompiled saved best, plus no-op variable self-assignment.\nNo-op edits did not change output.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796078444.971064,
+  "score_before": 675,
+  "score_after": 675,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
  }
 ]
