@@ -7,13 +7,14 @@ extern N *D_80074BA8;
 void func_8025D4C4(void) {
     N *node;
     N *cur;
+    N *first;
+
     if (D_80052770[1] != 0) {
         node = D_80074BA4;
         if ((cur = node->next) != 0) {
-            node = cur;
-            while (node->next != 0) {
+            for (node = cur; node->next != 0; node = first) {
                 cur = node;
-                node = cur->next;
+                first = cur->next;
                 func_8025BF58(cur);
             }
         }
