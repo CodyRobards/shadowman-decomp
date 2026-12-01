@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80228CA0(u8 *arg0, u8 *arg1) {
-    s32 temp_v1;
+u8 *func_80228CA0(u8 *arg0, u8 *arg1) {
+    u8 temp_v1;
     u8 *var_a0;
     u8 *var_v0;
     u8 var_a2;
@@ -39,4 +39,6 @@ void func_80228CA0(u8 *arg0, u8 *arg1) {
         }
     }
     *var_a0 = 0;
+    return var_v0;
 }
+
