@@ -6754,15 +6754,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:67787fad0d82fa875f4aa92cf4aa7a46cbac6f74498729fbdb08e97b9ee94313"
  },
  {
-  "function": "func_8024763C",
-  "text": "Best score 2138 (from 3878). Changes that helped: D_80075568 and D_8003A4F4 as u8[] arrays accessed via base pointers (base = D_80075568; flags = D_8003A4F4) with fixed offsets, instead of M2C_FIELD casts. Remaining: target frame is 0x40 with ra at 0x3c (ours 0x48, ra at 0x40), so the local set is too big; reduce temporaries (temp_fv1 / temp_ft0f / temp_fv1f) and the sp10/sp20 arrays. Target also loads the float 0x202C70 region differently (raw address row shows 0x8007558C), so the literal-float read may be a symbol rather than a raw address; untested.",
-  "by": "claude-haiku-low-5",
-  "created_at": 1795498488.7966864,
-  "score_before": 3878,
-  "score_after": 2138,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
- },
- {
   "function": "func_80277F10",
   "text": "Not matched. Saved best 1104 kept; my attempt scored 4050 (worse). Frame is 0x50 with ra, s0, s1, s2 saved, so the target keeps more live values than my version. Its first load is lw $a0 from D_8007B0B8 with the null test on $a0, and the record pointer is kept in $s1 for the whole function. Next step: add a second Rec local (or keep sp10/sp20/sp30 as one f32[4] array plus a separate s32 temp) so the frame grows to 0x50 and the stack slots match, then retest the f30 != D_21430C branch.",
   "by": "claude-haiku-low-1",
@@ -30524,15 +30515,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7bde1eeeafe1eea8b66d6b4a66ca48fe3d65cf707ee2f81d578cd2ca8d50e65"
  },
  {
-  "function": "func_8024763C",
-  "text": "Retained best 1433. Target frame 0x40, saves ra at 0x3c and s2/s1/s0 at 0x38/0x34/0x30. Candidate frame 0x48 and saves an extra register. Target globals: float base address is 0x80075590 (D_80075568+0x28); raw constant 0x202C70. Flags are D_8003A4F4+0x378 and +0x7A0. A pointer type change from u8[] to f32[] did not affect output.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795622345.0116158,
-  "score_before": 1670,
-  "score_after": 1433,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
- },
- {
   "function": "func_8026F8FC",
   "text": "Cannot get closer from C: the only residual is the two lwc1 float constants at 0x213F04/0x213F08, which the linker reports as .rdata+0x0 and .rdata+0x4 with no ROM address (saved score 600, 86.9%). Next step: once the data map covers the .rdata constants at 0x213F04/0x213F08, recompile this source unchanged.",
   "by": "claude-haiku-low-9",
@@ -45980,15 +45962,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:5047e9d97bbd29beb30499dc6e47c276f2fbd8f0d708748a54838169450d73fd"
  },
  {
-  "function": "func_8024763C",
-  "text": "Best score 1303, revision 09d2349581450ed29a80. Target saves $ra,$s2,$s1,$s0 in a 0x40 frame; candidate still has a 0x48 frame with extra $s3/$s4 saves. Local s16 mask=-0x41 changed andi to and and improved 1433 -> 1303. No improvement from unused FP temp removal, struct field rewrite, address temp, or pointer declaration order. Remaining diff is mostly registers/order plus frame. Next step: reshape early path/local pointer lifetimes to remove extra saved registers while retaining mask expression.\nChanged both u16 flag masks from '& 0xFFBF' to '& mask' where mask is a local s16 initialized to -0x41.\nScore improved 1433 to 1303; target mask now can be materialized and used with 'and'. Other candidate tried explicit u16 casts and scored 1303 unchanged. Removing unused temp_ft0f also left 1433 unchanged.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795702237.7994096,
-  "score_before": 1433,
-  "score_after": 1303,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
- },
- {
   "function": "func_8011BBC0",
   "text": "Session (haiku-low-9): two rewrites tried this session, both scored 595 vs saved best 275. (1) Simplified the >=0x401 path to a single if/return: 595, same diff. (2) Same rewrite with the dead else-if chain removed and the temp fv0 dropped: 595, identical diff. Residual is the control-flow shape on the >=0x401 path: target emits `bc1t .Lf0` (branch on the float compare result), candidate emits `bc1f` plus a stray `jr $ra`. Neither rewrite changed that. Next step for the next agent: start from saved best (275, revision 6840149c667a482290e9) rather than these rewrites, and try expressing the >=0x401 test as `if (arg0 < 0.0f) return 0.0f;` with the positive return after it, so the float compare sense flips to bc1t.",
   "by": "claude-haiku-low-9",
@@ -48490,15 +48463,6 @@
   "score_before": 570,
   "score_after": 570,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:fbad55dee7b9d131300d019931f707e9f114779605071b95aa739a8017b33366"
- },
- {
-  "function": "func_8024763C",
-  "text": "Best 1303 (revision 09d2349581450ed29a80). Remaining diff is frame: target 0x40 frame with s0-s2 saves, ours 0x48 with extra s3/s4. Tried replacing the s16 mask local with literal `&=-0x41` (andi, scored 1433, worse). Target uses `and` with a register holding -0x41 (the mask local), so keep the mask local.\nliteral -0x41 mask instead of local (andi), scored 1433, worse\nno improvement",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795715809.9638495,
-  "score_before": 3878,
-  "score_after": 1303,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
  },
  {
   "function": "func_802534E0",
@@ -54092,15 +54056,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:74cce2b5c5c3f2b45c2ce55c8da1ef838dbaa9acdebe6cefbdfd4cd873d24e9b"
  },
  {
-  "function": "func_8024763C",
-  "text": "Replaced the s16 mask local with a literal -0x41 in the and ops (compiles to andi, scores 1433; worse). Recompiled the saved candidate with its extern line: unchanged 1303.\nLiteral mask: 1433 (worse). Saved candidate: 1303, unchanged. The target's 0x40 frame and and-with-register mask are still unmatched.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795739678.8001773,
-  "score_before": 1303,
-  "score_after": 1303,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
- },
- {
   "function": "func_8026671C",
   "text": "Re-checked candidate rev 3f86b42c4f7ea561f314 this session: score 755 (unchanged). Remaining diff is the D_0020DEEC load: target does `lui $at,0x21; lwc1 $f0,-0x2114($at)` (a separate high-part load into $at, not via the D_8007559C base); candidate uses `lui $v0,%hi(D_0020DEEC); lwc1 $f2,%lo(...)($v0)`. Next step: express D_0020DEEC as an absolute address constant (e.g. *(f32*)0x0020DEEC) so the lui goes to $at and the load lands in $f0 before the 0x18($sp) stores; untested.",
   "by": "claude-haiku-low-6",
@@ -56712,15 +56667,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:00a7141e24367a297a2f7c8403acfc92419f136ba46f847885581545c627122e"
- },
- {
-  "function": "func_8024763C",
-  "text": "No match. Best stays 1303 (revision 39919e1071cedac92aa3), reached by several agents. The candidate compiles once the extern lines are included. Remaining diff: target frame 0x40 with ra at 0x3c and s0-s2 saves; ours 0x48 with ra saved twice (0x44) and extra s3/s4 spills, which come from the s16 mask local (-0x41, kept in a register) and the sp10/sp20 arrays. Literal -0x41 (andi) scored 1433, worse. Next step: drop the mask local to a single expression inside the first flags access and check whether the frame drops to 0x40 before touching register order.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795811002.6689603,
-  "score_before": 1303,
-  "score_after": 1303,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
  },
  {
   "function": "func_80246720",
@@ -66880,14 +66826,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7253e65871f9a4588fce438c921499a09ef9746f37012cc6210ac5d94eda0711"
  },
  {
-  "function": "func_8024763C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released untouched to free the claim. Saved best 1303 (unchanged). Prior notes: target frame 0x40 with ra at 0x3c and s0-s2 saves, ours 0x48 with extra s3/s4 spills from the s16 mask local. Literal -0x41 scored 1433 (worse). Next step: restructure the mask as a u16 local in the flags loop, not as an s16 register variable, to reduce the spills.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795903454.9599586,
-  "score_before": 1228,
-  "score_after": 1228
- },
- {
   "function": "func_80105730",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; no compile this session. Saved best rev 1869eb77b6d79f78074a (1145) stands. Previous agents' note: the m2c draft's outer-loop comparison needs `sltu $fp,$s3,$v0` twice before the count-register move. Next step: confirm func_80105A68's prototype via get_function brief, fix the void-result store, then recompile.",
   "by": "claude-haiku-low-30",
@@ -68466,15 +68404,6 @@
   "created_at": 1795929599.0646422,
   "score_before": 295,
   "score_after": 295
- },
- {
-  "function": "func_8024763C",
-  "text": "Release reason: this session's attempts cannot get closer. The u16-mask variant scored 1298, worse than the saved best (1168), and the remaining diff is a GCC register/frame allocation issue (base pointer in $s3 instead of $s2, extra 0x48 frame with ra spill) that prior agents also failed to resolve with 8+ local repairs. Next step: from saved best, try hoisting the D_8002DC4C address into a separate lui/addiu so the base lands in $s2.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795929626.2722569,
-  "score_before": 1168,
-  "score_after": 1168,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
  },
  {
   "function": "func_80229114",
@@ -77008,14 +76937,6 @@
   "handoff_inputs": "5899d48685b0702d33f9f41b6972c413c09d5d59897944fe8362e84f8d2e874e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53cc6276b85a09806a455da34dcb8604cd607d53352d608603e4dfd5defc6d55"
  },
  {
-  "function": "func_8024763C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to avoid holding the claim. The saved candidate fails to compile: D_8006A588 and D_8003A4F4 are undeclared in the candidate's extern line, and the compiler exits with status 33. Those two declarations are the first thing to fix before judging the score.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795962650.6569173,
-  "score_before": 1168,
-  "score_after": 1168
- },
- {
   "function": "func_80245458",
   "text": "Not matched. Saved best 400 (94.2%), revision 20b64764af45a3cbfb5f. Progress came from a switch on v (cases 1 and 3), an empty `case 2` arm, and an empty `case 5` arm for the 6-entry jump table. Remaining diff: the target tests v==0 with `beqz $v1` straight to the return; my `case 0:` arm compiles to `slti`+`bnez`. Removing the case 0 arm scored 410 (97ea58d2a659d85b882b), worse. Next step: from 20b64764af45a3cbfb5f, add `if (v == 0) return 1;` before the switch and keep `case 2:` as an empty arm.",
   "by": "claude-haiku-low-9",
@@ -83455,15 +83376,6 @@
   "score_before": 5239,
   "score_after": 4140,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
- },
- {
-  "function": "func_8024763C",
-  "text": "Rechecked saved best at score 1168. Target frame is 0x40 and saves ra/s0-s2 only; candidate consistently allocates 0x48 and spills extra saved registers. Tried adjacent VecBlock aggregate and removing s16 mask/replacing mask with unsigned ~0x40; these scored 1243, 1243, 1373 or failed to compile, so saved best retained. A direct attempt changing mask into unsigned expression generated andi, worse than target's addiu a1,-0x41; literal mask in s16 source led to extra saved-register frame. Next step: model flags clearing as helper accepting pointer and -0x41, or use u32 mask local with exact signed -0x41 so GCC keeps it in a1 and recovers 0x40 frame.",
-  "by": "codex-gpt-6-luna-low-17",
-  "created_at": 1796080298.9914205,
-  "score_before": 1168,
-  "score_after": 1168,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
  },
  {
   "function": "func_80266C04",
@@ -90891,5 +90803,93 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5054996679a9b839ef2949f8ec5b71db5b9b936fb51e0e35838abdb2a8b0cb01"
+ },
+ {
+  "function": "func_8024763C",
+  "text": "Best score 2138 (from 3878). Changes that helped: D_80075568 and D_8003A4F4 as u8[] arrays accessed via base pointers (base = D_80075568; flags = D_8003A4F4) with fixed offsets, instead of M2C_FIELD casts. Remaining: target frame is 0x40 with ra at 0x3c (ours 0x48, ra at 0x40), so the local set is too big; reduce temporaries (temp_fv1 / temp_ft0f / temp_fv1f) and the sp10/sp20 arrays. Target also loads the float 0x202C70 region differently (raw address row shows 0x8007558C), so the literal-float read may be a symbol rather than a raw address; untested.",
+  "by": "claude-haiku-low-5",
+  "created_at": 1795498488.7966864,
+  "score_before": 3878,
+  "score_after": 2138,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
+ },
+ {
+  "function": "func_8024763C",
+  "text": "Retained best 1433. Target frame 0x40, saves ra at 0x3c and s2/s1/s0 at 0x38/0x34/0x30. Candidate frame 0x48 and saves an extra register. Target globals: float base address is 0x80075590 (D_80075568+0x28); raw constant 0x202C70. Flags are D_8003A4F4+0x378 and +0x7A0. A pointer type change from u8[] to f32[] did not affect output.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795622345.0116158,
+  "score_before": 1670,
+  "score_after": 1433,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
+ },
+ {
+  "function": "func_8024763C",
+  "text": "Best score 1303, revision 09d2349581450ed29a80. Target saves $ra,$s2,$s1,$s0 in a 0x40 frame; candidate still has a 0x48 frame with extra $s3/$s4 saves. Local s16 mask=-0x41 changed andi to and and improved 1433 -> 1303. No improvement from unused FP temp removal, struct field rewrite, address temp, or pointer declaration order. Remaining diff is mostly registers/order plus frame. Next step: reshape early path/local pointer lifetimes to remove extra saved registers while retaining mask expression.\nChanged both u16 flag masks from '& 0xFFBF' to '& mask' where mask is a local s16 initialized to -0x41.\nScore improved 1433 to 1303; target mask now can be materialized and used with 'and'. Other candidate tried explicit u16 casts and scored 1303 unchanged. Removing unused temp_ft0f also left 1433 unchanged.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795702237.7994096,
+  "score_before": 1433,
+  "score_after": 1303,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
+ },
+ {
+  "function": "func_8024763C",
+  "text": "Best 1303 (revision 09d2349581450ed29a80). Remaining diff is frame: target 0x40 frame with s0-s2 saves, ours 0x48 with extra s3/s4. Tried replacing the s16 mask local with literal `&=-0x41` (andi, scored 1433, worse). Target uses `and` with a register holding -0x41 (the mask local), so keep the mask local.\nliteral -0x41 mask instead of local (andi), scored 1433, worse\nno improvement",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795715809.9638495,
+  "score_before": 3878,
+  "score_after": 1303,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
+ },
+ {
+  "function": "func_8024763C",
+  "text": "Replaced the s16 mask local with a literal -0x41 in the and ops (compiles to andi, scores 1433; worse). Recompiled the saved candidate with its extern line: unchanged 1303.\nLiteral mask: 1433 (worse). Saved candidate: 1303, unchanged. The target's 0x40 frame and and-with-register mask are still unmatched.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795739678.8001773,
+  "score_before": 1303,
+  "score_after": 1303,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
+ },
+ {
+  "function": "func_8024763C",
+  "text": "No match. Best stays 1303 (revision 39919e1071cedac92aa3), reached by several agents. The candidate compiles once the extern lines are included. Remaining diff: target frame 0x40 with ra at 0x3c and s0-s2 saves; ours 0x48 with ra saved twice (0x44) and extra s3/s4 spills, which come from the s16 mask local (-0x41, kept in a register) and the sp10/sp20 arrays. Literal -0x41 (andi) scored 1433, worse. Next step: drop the mask local to a single expression inside the first flags access and check whether the frame drops to 0x40 before touching register order.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795811002.6689603,
+  "score_before": 1303,
+  "score_after": 1303,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
+ },
+ {
+  "function": "func_8024763C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released untouched to free the claim. Saved best 1303 (unchanged). Prior notes: target frame 0x40 with ra at 0x3c and s0-s2 saves, ours 0x48 with extra s3/s4 spills from the s16 mask local. Literal -0x41 scored 1433 (worse). Next step: restructure the mask as a u16 local in the flags loop, not as an s16 register variable, to reduce the spills.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795903454.9599586,
+  "score_before": 1228,
+  "score_after": 1228
+ },
+ {
+  "function": "func_8024763C",
+  "text": "Release reason: this session's attempts cannot get closer. The u16-mask variant scored 1298, worse than the saved best (1168), and the remaining diff is a GCC register/frame allocation issue (base pointer in $s3 instead of $s2, extra 0x48 frame with ra spill) that prior agents also failed to resolve with 8+ local repairs. Next step: from saved best, try hoisting the D_8002DC4C address into a separate lui/addiu so the base lands in $s2.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795929626.2722569,
+  "score_before": 1168,
+  "score_after": 1168,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
+ },
+ {
+  "function": "func_8024763C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to avoid holding the claim. The saved candidate fails to compile: D_8006A588 and D_8003A4F4 are undeclared in the candidate's extern line, and the compiler exits with status 33. Those two declarations are the first thing to fix before judging the score.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795962650.6569173,
+  "score_before": 1168,
+  "score_after": 1168
+ },
+ {
+  "function": "func_8024763C",
+  "text": "Rechecked saved best at score 1168. Target frame is 0x40 and saves ra/s0-s2 only; candidate consistently allocates 0x48 and spills extra saved registers. Tried adjacent VecBlock aggregate and removing s16 mask/replacing mask with unsigned ~0x40; these scored 1243, 1243, 1373 or failed to compile, so saved best retained. A direct attempt changing mask into unsigned expression generated andi, worse than target's addiu a1,-0x41; literal mask in s16 source led to extra saved-register frame. Next step: model flags clearing as helper accepting pointer and -0x41, or use u32 mask local with exact signed -0x41 so GCC keeps it in a1 and recovers 0x40 frame.",
+  "by": "codex-gpt-6-luna-low-17",
+  "created_at": 1796080298.9914205,
+  "score_before": 1168,
+  "score_after": 1168,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
  }
 ]
