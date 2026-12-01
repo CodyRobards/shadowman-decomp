@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 /* identical to si_read_word in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in si_read_word in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_00102580[];
@@ -27,3 +27,4 @@ s32 si_read_word(s32 addr, s32 *out) {
     *out = val;
     return 0;
 }
+

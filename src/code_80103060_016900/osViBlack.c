@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 /* identical to osViBlack in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViBlack in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 func_80118330(s32 a0);
@@ -23,3 +23,4 @@ void osViBlack(s32 active)
     }
     func_80118350(saved_int);
 }
+
