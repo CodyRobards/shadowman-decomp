@@ -8058,15 +8058,6 @@
   "score_after": null
  },
  {
-  "function": "func_80113790",
-  "text": "Tried a 4x4 float matrix-loop rewrite of the m2c draft with inlined func_80113BE0 and constants from 0x102470/0x102474/0x102478. Scored 7106, worse than saved best 3625. Frame is -0x78 vs target -0x88; saved regs and float spill slots (sdc1 $f20-$f23 at 0x60-0x78) differ. Next step: restore saved_best and fix the 0x88 frame and spill slots first.\n4x4 float matrix-loop rewrite with inlined func_80113BE0 call.\nScored 7106, worse than saved best 3625.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795504721.340971,
-  "score_before": 3625,
-  "score_after": 3625,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
- },
- {
   "function": "func_801141E0",
   "text": "revision 97331051b9b83c8f3b4b; tried: matched osCreateMesgQueue signature and func_801168A0 no-arg signature (neutral); tried GCC+SN ASN64 compiler profile (neutral); attempted local repairs for call_site_prototype, target_call_arity, known_call_signature, stack_array, inferred_frame_reservation (none applicable). changed: corrected osCreateMesgQueue declaration to matched void(void*,s32,s32), no score/assembly change. Stalled at 4085; target remains 104 instructions vs 96 candidate, frame 0x80 vs 0x38, candidate references D_800276F0 as scalar though target uses address base and indirect load. title: Controller init call signature review and frame mismatch.",
   "by": "codex-gpt-6-luna-low-1",
@@ -43803,15 +43794,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:b3efc459d20fe46d2dde10adcafd6d0c824c4160b6a8a1b9bb2a22cdd383ab6a"
  },
  {
-  "function": "func_80113790",
-  "text": "Best verified candidate score 2851/107 instructions. Replacing the char-based matrix draft with float m[4][4] preserves the target -0x88 frame and saved float registers; explicit row pointer computed as (float*)m + row*4 improved further to 2851. Further local repairs (branch orientation, constant local, temp hoist, varying row pointer, do/while loop) yielded no better; do/while loop worsened substantially. Remaining divergence primarily loops/registers around matrix scaling and conditional float-to-short logic. Next step: inspect matched caller/callee and target asm around matrix scale loop; test structurally matching nested loop using pointer initialized to m then incremented by 0x10 bytes at outer-loop tail, preserving target $s0 base and $a0/$v1 inner counter mapping.\nUsed typed float matrix and explicit row base expression (float*)m + row*4; yielded best 2851. Branch orientation, local literal, temporary hoist, row lvalue variant were neutral; do/while loop was worse.\nTarget 0x88 frame and initial callee-saved float prologue matched. Residual mismatch begins saved $s0 matrix-base pointer and loop register allocation; later branch/cvt sequence differs.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795693855.971911,
-  "score_before": 3625,
-  "score_after": 2851,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
- },
- {
   "function": "func_801071D4",
   "text": "Not matched. Best saved score 470 (saved_best, unchanged). Switch-to-if-chain and case reordering tried this session: 500 (worse). Loop-head residual: target's back-edge `j` goes to func_801071D4+0x2c and the loop head needs `addiu $a1,$sp,0x10` placed before the `addiu $a0` setup; candidate emits the addiu $a1 after the call-arg setup. Next step: keep saved_best 470 as baseline and try a `do { ... } while (1)` or pre-loop-hoisted &message variant to move the addiu $a1 to the loop head.",
   "by": "claude-haiku-low-30",
@@ -52398,15 +52380,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:0f5317ff3ff5ee756edb88ade0952f4677b6ba90f0ff2c89697b0e855a25da5d"
  },
  {
-  "function": "func_80113790",
-  "text": "Best remains score 2065 at the saved candidate with f32 pad[8]. This correctly reaches frame -0x88, but matrix base pointer is still $sp+0x40 instead of target $sp+0x10; saved registers and stack layout differ from target ($s2/$s1/$s0 at 0x58/0x54/0x50). Changing pad size, volatility, declaration position/order did not change the diff. The earlier full matrix rewrite scored worse (4541 in the current check); try revisiting a true 4x4 matrix local while retaining existing computation and matching target locals at offsets 0x10, 0x24, 0x38, 0x48.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795733142.4023979,
-  "score_before": 4541,
-  "score_after": 2065,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
- },
- {
   "function": "func_8022DDD0",
   "text": "Not matched. Saved best 245 (rev 136ff83503d99c3d974e) rechecked. This session tried: a4 local copy of arg4 (620), arg4 reused in place (620). Remaining diff: target loads 5th arg `lw $v1, 0x30($sp)` before the sltiu/sw prologue; candidate does not. Next step: test a 5th-arg local declared before the frame-setup-sensitive branch, or check whether arg4 should be typed s32 vs s8 in the halfword/byte block.",
   "by": "claude-haiku-low-11",
@@ -54472,15 +54445,6 @@
   "score_before": 895,
   "score_after": 595,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:21a3356e8dc0a54b0d36c1f504f53803a882fa6b0aad18aac4ff9a13ac359123"
- },
- {
-  "function": "func_80113790",
-  "text": "Stopping here, not closer: the saved best (2065) and this session's recompile are the same. Prior agents plateaued at 2065/2851 and the frame/matrix base mismatch (target matrix at $sp+0x10, candidate at $sp+0x40, saved regs shifted) was not resolved by pad size, volatility or declaration order. Next step: restructure the float 4x4 storage as a separate local block so its base lands at $sp+0x10, then recheck the saved-register slots.\nRecompiled saved best with s32 externs; declaration/pad variants from prior agents already tried\nScore unchanged at 2065",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795804825.0314746,
-  "score_before": 2065,
-  "score_after": 2065,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
  },
  {
   "function": "func_80109318",
@@ -58013,15 +57977,6 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cd30097a69157db521bbdeb599960f06898c7bdd29791528492891c77ed692c0"
- },
- {
-  "function": "func_80113790",
-  "text": "Best now 1916 (82%) with source using `f32 sp10[4][4]` (rev 4db64b39b7e2d3cf0311); better than prior saved 2065. Remaining diff is stack layout: target frame is 0x88 with the 4x4 matrix at $sp+0x10 and saved regs at 0x50-0x84; ours is 0xc0 with matrix at $sp+0x30 and s3 spill. Tried: pad sizes, volatility, declaration order (earlier agents). Untested next step: remove the extra `pad[8]` and try `f32 sp10[4][4]` as the only local array with the sp38/sp48 arrays declared after it, to see whether the 0x20 difference disappears.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795820133.2209935,
-  "score_before": 1916,
-  "score_after": 1916,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
  },
  {
   "function": "func_8028C3F0",
@@ -70318,15 +70273,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:58dcb8f8a7f0ae2377388e6d50e4776c8455f2063a3d10e342ced090e5539199"
  },
  {
-  "function": "func_80113790",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 77; 9 differing rows (2 opcode, 3 register, 1 branch target, 2 reordered, 1 deleted; advisory).\nTarget: bc1tl .L14c\nCandidate: bc1t .L150\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = c.le.s $f1, $f0\n  = nop\n| T: bc1tl .L14c | C: bc1t .L150\no T:  | C: lui $v0, 0x8000\n  = sub.s $f0, $f0, $f1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match at score 25 (revision 5effba847dca74736ce4): first 79/107 instructions byte-identical. Key advances from m2c baseline (780): (1) introduce var_sum = arg4+arg5 BEFORE temp_fv1f = arg4-arg5, then temp = ((2.0f*arg4)*arg5)/temp_fv1f AFTER the 0x102478 store \u2014 this gives target's add/sub/add order; (2) use a separate var_sum2 for the if(arg1) block (reusing var_sum or temp_fs0 swaps f2/f3 and scores 785); (3) var_v1_2 must be s32, and the tail needs explicit goto arms (`if (th<=q) goto or_arm; simple arm; goto check_zero; or_arm: OR arm; check_zero:`) to preserve the lui 0x8000 / or block and the bc1tl cross-jump \u2014 without goto GCC merges arms (720). Remaining 5 diffs are all register allocation: target keeps var_v1_2 in $v1 (mfc1 $v1,$f4; sh $v1; or $v1,$v1,$v0; andi $v0,$v1,0xffff); candidate uses $v0. Tried: s16 type (re-merges arms, 720), declaration swaps, OR operand order, check_val extra pseudo (uncompiled), removing var_v0 entirely (fixes registers but changes ori 0xffff -> addiu -1, score 225). untested: swap the two arm bodies' order, introduce a distinct s32 check variable, or register keyword on var_v1_2. Saving best C in saved_best; reclaim and continue.\n\nCannot get closer with further C edits on this profile: the identical 5-row v0/v1 allocation diff has recurred across 8 independent source variants (types, casts, declaration order, extra pseudos, goto layouts) and across 6 compiler/flag variants; all other 102/107 instructions are byte-identical. Best is score 25 at revisions 5effba847dca74736ce4 and a21404876ee625cbb892. Structure, callee prototypes, globals, frame and branch-likely bit are already exact; only the hard-register assignment of the trunc/OR value (v0 instead of v1) differs, and every tested lifetime/temporary change either leaves it untouched or costs 200+ points. Releasing so another agent can try a fresh hypothesis.",
-  "by": "opencode-hy4-flash-free-22",
-  "created_at": 1795941994.2391777,
-  "score_before": 780,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
- },
- {
   "function": "func_80107554",
   "text": "Held claim now at 6 compiles since claim; release tool's 8-compile automatic threshold has not been met. Candidate c42a78e51c19d9c8ebdd compiled score 5910 with 63.7% match (142 candidate vs 163 target instructions); baseline historical only. We cannot responsibly continue without correcting source: one call still has 3 args to func_801073A0 although matched callee takes 2; other call fixed. ASM full end block (122-176) requires two independent texture addresses: each pointer masked with 0x03ffffff plus slot<<12, then passed as stack args to func_801079E0. Candidate has empty second texture branch and wrong D_80080000 expression yielding 0x8004C9A0 instead of expected D_80080000 (0x80080000 masked). Do not claim function finished; held lease is stalled while sorting source issues. Compiler is active sn-n64-272-0004.",
   "by": "codex-gpt-6-luna-low-1",
@@ -73202,15 +73148,6 @@
   "score_before": 3324,
   "score_after": 3319,
   "handoff_inputs": "cd19ebafa8834a368dff6b6f34d8acc7cd2143b2d6923e943ea7083792f43bfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:35b64590e0984d472b6d78876bd82adcf0eb8904172c643b17228f0eaaede4e6"
- },
- {
-  "function": "func_80113790",
-  "text": "Best 25 (99.7%, rev 9283410a5c9eda4cd8da); 5 register rows remain, and the target keeps the trunc.w.s result in $v1 while the 0xFFFF/1 select sits in $v0. Stopping because this session's budget is nearly used. Tried without change: local repair families loop_weight_scope and allocation_schedule_bridge (best 140 or equal 25); a separate s32 temp for the or-arm conversion (still 25, same instructions). Next step: check get_repair_examples for the $v0/$v1 select pattern and try moving var_v0 = 0xFFFF into the arms that use it, so the mfc1 result is allocated first.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795952405.9068565,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
  },
  {
   "function": "func_802842C8",
@@ -76804,15 +76741,6 @@
   "score_before": 1755,
   "score_after": 1755,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
- },
- {
-  "function": "func_80113790",
-  "text": "Not matched, best 25 (99.7%, 5 register rows, rev 5effba847dca74736ce4). Only the mfc1 target is $v1 vs ours $v0 at row 80 (trunc.w.s result), with the 0xFFFF/1 select in $v0. This source was already compiled 14 times by other agents with no improvement. Next step: change the variable that holds the trunc result (e.g. declare var_v1_2 as u32 or cast through a separate s32 temp before the `|0x80000000` or-arm) so the conversion lands in $v1 and the select stays in $v0.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795964023.4164553,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
  },
  {
   "function": "func_8010C5E8",
@@ -90891,5 +90819,77 @@
   "score_before": 880,
   "score_after": 880,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
+ },
+ {
+  "function": "func_80113790",
+  "text": "Tried a 4x4 float matrix-loop rewrite of the m2c draft with inlined func_80113BE0 and constants from 0x102470/0x102474/0x102478. Scored 7106, worse than saved best 3625. Frame is -0x78 vs target -0x88; saved regs and float spill slots (sdc1 $f20-$f23 at 0x60-0x78) differ. Next step: restore saved_best and fix the 0x88 frame and spill slots first.\n4x4 float matrix-loop rewrite with inlined func_80113BE0 call.\nScored 7106, worse than saved best 3625.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795504721.340971,
+  "score_before": 3625,
+  "score_after": 3625,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
+ },
+ {
+  "function": "func_80113790",
+  "text": "Best verified candidate score 2851/107 instructions. Replacing the char-based matrix draft with float m[4][4] preserves the target -0x88 frame and saved float registers; explicit row pointer computed as (float*)m + row*4 improved further to 2851. Further local repairs (branch orientation, constant local, temp hoist, varying row pointer, do/while loop) yielded no better; do/while loop worsened substantially. Remaining divergence primarily loops/registers around matrix scaling and conditional float-to-short logic. Next step: inspect matched caller/callee and target asm around matrix scale loop; test structurally matching nested loop using pointer initialized to m then incremented by 0x10 bytes at outer-loop tail, preserving target $s0 base and $a0/$v1 inner counter mapping.\nUsed typed float matrix and explicit row base expression (float*)m + row*4; yielded best 2851. Branch orientation, local literal, temporary hoist, row lvalue variant were neutral; do/while loop was worse.\nTarget 0x88 frame and initial callee-saved float prologue matched. Residual mismatch begins saved $s0 matrix-base pointer and loop register allocation; later branch/cvt sequence differs.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795693855.971911,
+  "score_before": 3625,
+  "score_after": 2851,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
+ },
+ {
+  "function": "func_80113790",
+  "text": "Best remains score 2065 at the saved candidate with f32 pad[8]. This correctly reaches frame -0x88, but matrix base pointer is still $sp+0x40 instead of target $sp+0x10; saved registers and stack layout differ from target ($s2/$s1/$s0 at 0x58/0x54/0x50). Changing pad size, volatility, declaration position/order did not change the diff. The earlier full matrix rewrite scored worse (4541 in the current check); try revisiting a true 4x4 matrix local while retaining existing computation and matching target locals at offsets 0x10, 0x24, 0x38, 0x48.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795733142.4023979,
+  "score_before": 4541,
+  "score_after": 2065,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
+ },
+ {
+  "function": "func_80113790",
+  "text": "Stopping here, not closer: the saved best (2065) and this session's recompile are the same. Prior agents plateaued at 2065/2851 and the frame/matrix base mismatch (target matrix at $sp+0x10, candidate at $sp+0x40, saved regs shifted) was not resolved by pad size, volatility or declaration order. Next step: restructure the float 4x4 storage as a separate local block so its base lands at $sp+0x10, then recheck the saved-register slots.\nRecompiled saved best with s32 externs; declaration/pad variants from prior agents already tried\nScore unchanged at 2065",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795804825.0314746,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
+ },
+ {
+  "function": "func_80113790",
+  "text": "Best now 1916 (82%) with source using `f32 sp10[4][4]` (rev 4db64b39b7e2d3cf0311); better than prior saved 2065. Remaining diff is stack layout: target frame is 0x88 with the 4x4 matrix at $sp+0x10 and saved regs at 0x50-0x84; ours is 0xc0 with matrix at $sp+0x30 and s3 spill. Tried: pad sizes, volatility, declaration order (earlier agents). Untested next step: remove the extra `pad[8]` and try `f32 sp10[4][4]` as the only local array with the sp38/sp48 arrays declared after it, to see whether the 0x20 difference disappears.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795820133.2209935,
+  "score_before": 1916,
+  "score_after": 1916,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
+ },
+ {
+  "function": "func_80113790",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 77; 9 differing rows (2 opcode, 3 register, 1 branch target, 2 reordered, 1 deleted; advisory).\nTarget: bc1tl .L14c\nCandidate: bc1t .L150\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = c.le.s $f1, $f0\n  = nop\n| T: bc1tl .L14c | C: bc1t .L150\no T:  | C: lui $v0, 0x8000\n  = sub.s $f0, $f0, $f1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match at score 25 (revision 5effba847dca74736ce4): first 79/107 instructions byte-identical. Key advances from m2c baseline (780): (1) introduce var_sum = arg4+arg5 BEFORE temp_fv1f = arg4-arg5, then temp = ((2.0f*arg4)*arg5)/temp_fv1f AFTER the 0x102478 store \u2014 this gives target's add/sub/add order; (2) use a separate var_sum2 for the if(arg1) block (reusing var_sum or temp_fs0 swaps f2/f3 and scores 785); (3) var_v1_2 must be s32, and the tail needs explicit goto arms (`if (th<=q) goto or_arm; simple arm; goto check_zero; or_arm: OR arm; check_zero:`) to preserve the lui 0x8000 / or block and the bc1tl cross-jump \u2014 without goto GCC merges arms (720). Remaining 5 diffs are all register allocation: target keeps var_v1_2 in $v1 (mfc1 $v1,$f4; sh $v1; or $v1,$v1,$v0; andi $v0,$v1,0xffff); candidate uses $v0. Tried: s16 type (re-merges arms, 720), declaration swaps, OR operand order, check_val extra pseudo (uncompiled), removing var_v0 entirely (fixes registers but changes ori 0xffff -> addiu -1, score 225). untested: swap the two arm bodies' order, introduce a distinct s32 check variable, or register keyword on var_v1_2. Saving best C in saved_best; reclaim and continue.\n\nCannot get closer with further C edits on this profile: the identical 5-row v0/v1 allocation diff has recurred across 8 independent source variants (types, casts, declaration order, extra pseudos, goto layouts) and across 6 compiler/flag variants; all other 102/107 instructions are byte-identical. Best is score 25 at revisions 5effba847dca74736ce4 and a21404876ee625cbb892. Structure, callee prototypes, globals, frame and branch-likely bit are already exact; only the hard-register assignment of the trunc/OR value (v0 instead of v1) differs, and every tested lifetime/temporary change either leaves it untouched or costs 200+ points. Releasing so another agent can try a fresh hypothesis.",
+  "by": "opencode-hy4-flash-free-22",
+  "created_at": 1795941994.2391777,
+  "score_before": 780,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
+ },
+ {
+  "function": "func_80113790",
+  "text": "Best 25 (99.7%, rev 9283410a5c9eda4cd8da); 5 register rows remain, and the target keeps the trunc.w.s result in $v1 while the 0xFFFF/1 select sits in $v0. Stopping because this session's budget is nearly used. Tried without change: local repair families loop_weight_scope and allocation_schedule_bridge (best 140 or equal 25); a separate s32 temp for the or-arm conversion (still 25, same instructions). Next step: check get_repair_examples for the $v0/$v1 select pattern and try moving var_v0 = 0xFFFF into the arms that use it, so the mfc1 result is allocated first.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795952405.9068565,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
+ },
+ {
+  "function": "func_80113790",
+  "text": "Not matched, best 25 (99.7%, 5 register rows, rev 5effba847dca74736ce4). Only the mfc1 target is $v1 vs ours $v0 at row 80 (trunc.w.s result), with the 0xFFFF/1 select in $v0. This source was already compiled 14 times by other agents with no improvement. Next step: change the variable that holds the trunc result (e.g. declare var_v1_2 as u32 or cast through a separate s32 temp before the `|0x80000000` or-arm) so the conversion lands in $v1 and the select stays in $v0.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795964023.4164553,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
  }
 ]
