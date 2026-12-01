@@ -8014,15 +8014,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
  },
  {
-  "function": "func_8010B17C",
-  "text": "Saved best 6935 (from the m2c-derived draft). I then tried a hand-written stub (8752, 34 of 104 insns) which is worse and not kept as best. Target structure: prologue saves s0-s3 and ra; s3 = arg0 + D_8004AEA8; if (s3 & 0xF0000000)==0x80000000 tail-calls func_801176C0 then func_8010B300; otherwise walks the list at D_8004E124 via next pointer at +0 with end at +8 and window 0x300; falls to block at D_8004E120 that unlinks via alUnlink and calls alLink/func_8010B28C or func_8010B288. Next step: rebuild the full control flow from the assembly (the loop, the two tail calls, the alUnlink/alLink pair) on top of the saved best, not the stub.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795504661.127227,
-  "score_before": 6935,
-  "score_after": 6935,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
- },
- {
   "function": "func_8010BF6C",
   "text": "Target explicitly loads D_80075568 offsets 0x24,0x28,0x2c to stack vector a at 0x10; second vector from D_8006A4FC offsets 0x24,28,2c to stack 0x20. Current best revision 26b77617c50101faf0b3 scored 3315 using first vector fields mistakenly from D_80075568+0,+4,+8; this improved score vs correct-looking offsets +0x24 etc (3615). Target still differs heavily at initial global pointer/loads; target global reference is symbol D_80075568, compiler emitted D_80075568+0x24. Struct typedef Vec3I exists only candidate-local, no shared edit. Local repair generation reported no applicable proposals for saved draft.\nModeled the call's two vector temporaries as Vec3I locals, changing the first vector loads from D_80075568+0x24/+0x28/+0x2c to +0/+4/+8.\nScore improved from 3855 historical / 4305 rechecked to 3315; other symbol extent adjustment was neutral. D_80075568 typed directly as Vec3I caused a compile error because pointer arithmetic expressions remained.",
   "by": "codex-gpt-6-luna-low-1",
@@ -43723,15 +43714,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
  },
  {
-  "function": "func_8010B17C",
-  "text": "Fresh get_candidate baseline 4940, matching saved best; repeated identical extern patch had no effect. Target has frame 0x38; s0 initialized zero before any other work and represents prior block/list node; s1 is current list cursor loaded from D_8004E124; s3 = arg0 + D_8004AEA8. Target range test uses sltu s3 < start then signed slt (start+0x300)<arg0+arg1, recording previous cursor in s0. Current draft emits 104 target vs 101 C insns but heavily differs because registers/branches diverge; fix live ranges/structured control flow first. Candidate type errors previously reported for D_8004E630/E648 appear stale; current baseline compiles.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795693404.9214025,
-  "score_before": 4940,
-  "score_after": 4940,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
- },
- {
   "function": "func_8010B918",
   "text": "get_candidate rechecked baseline at 3590; already best. First compile only repeated extern declaration. Main mismatch is global bases/array access ordering: target loads all globals into s2-s5 after initial list checks, where s2=&D_80075568, s3=&D_8004EC90, s4=&D_8004EC80, s5=&D_8004EC20. Draft loads those bases during nested condition evaluation and compiler shifts registers/objects. Target node current at 0x8(s1), entity is node[2], object at ent+0x18. Callback succeeds, then index int16 at ent+0x14; state tests 0/2 with D_8007AFE2 and D_8007AFA4; nested target = table[idx]->field +8. Target accesses index repeatedly as signed halfword; draft assigns to s16 idx then compiler transforms in later expressions. Could restructure with initialized base pointers after checking first list node, then preserve repeated signed halfword loads.",
   "by": "codex-gpt-6-luna-low-1",
@@ -51855,14 +51837,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6966d65ea38a99b118d01776479f63b8d9ae1a9e5b6526c7d2f5c0622de5718a"
  },
  {
-  "function": "func_8010B17C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so it is not held. Source for this candidate does not compile: D_8004E648 and D_8004E630 are used but not declared at the point of use (the extern lines are there but the compiler reports undeclared; check get_context declarations). Saved best 4940 (historical). Next step: fix the two global declarations first (or check them via get_context), then compile the saved best before changing logic.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795730249.134971,
-  "score_before": 4745,
-  "score_after": 4745
- },
- {
   "function": "func_8029B6C4",
   "text": "Callers provide two args: $a0 object/context and $a1 pointer to 3 floats (caller stack vector), proven by get_callers. Target immediately saves $a1 in $s1, then calls func_80296BC0 with $a0 preserved, $a1=0, &D_80036DA8 in $a2. The draft's one-arg prototype incorrectly places the vector in $a0. Adding second arg preserved it but C body still passes arg1 to allocator and uses arg1 as vector; need switch allocator to arg0 and vector reads to arg1, maintaining return value to emit $v0 at null check. Trials: extra void* arg and f32* arg scored 1305 (target 1205 baseline), void return regressed 1605 then restored. Raw constant mismatch target loads 0x215B94 but source candidate uses 0x215B9C for temp_fv0f mapping; inspect all global load scheduling.\nCaller-confirmed 2-arg signature trial and variants: (void*,void*) and (void*,f32*) both 1305; void return 1605 then back to 1305. No changes applied to argument uses yet.\nNo improved score. Need update call argument and vector source together; retain pointer return to match initial move $v0,$s0.",
   "by": "codex-gpt-6-luna-low-1",
@@ -57950,15 +57924,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b574c6ba04675b9d0ccf8d296dfc489e27086f18463e32f6408fef6a2b759ee3"
- },
- {
-  "function": "func_8010B17C",
-  "text": "Compiling source is now at score 2750 (rev bd83802704a6528b2301). The prior candidate did not compile: it used undeclared globals and struct typedefs. The fix is to declare D_8004E120 as u8[], D_8004E648/D_8004E630 as u8[], and use the typedefs Rec_var_s1 and Rec_temp_s1 at the top of the source. Remaining difference: the target starts with the D_8004AEA8 load and the D_8004E120 access, and the loop test order differs (target tests s1 for NULL after the `lw $v0,8($s1)` setup). Next step: restructure the initial loop as a for(;;) with the NULL check at the top, so the first loads match the target order.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795819574.8032672,
-  "score_before": 2750,
-  "score_after": 2750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
  },
  {
   "function": "func_80239D9C",
@@ -68612,14 +68577,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
  },
  {
-  "function": "func_8010B17C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: compile_and_diff failed twice with \"Saved files changed during the recheck\" (sync error, not a C result). Current draft (revision 0a9d0f9e7f74e9b79668) has its saved residual at the register choice: target keeps the sum in $s3 (addu $s3,$a0,$v0 then and with 0xF0000000), the draft uses $s2 and a move. Next step: recompile the revision once after sync; if the residual is still the $s2/$s3 swap, try holding `temp_s3` as the sum before the first mask test and reuse it for the 0xF0000000 check.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795934014.8163724,
-  "score_before": 1155,
-  "score_after": 1155
- },
- {
   "function": "func_8010C5E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The machine draft does not compile: sqrt is implicitly declared (type mismatch) and cc1 exits 33. Next step: declare `extern f64 sqrt(f64);` (or cast through a double temp with cvt.d.s before the sqrt) so the draft compiles, then judge the inline sqrt.d path; earlier best is 2618.",
   "by": "claude-haiku-low-3",
@@ -76822,15 +76779,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6966d65ea38a99b118d01776479f63b8d9ae1a9e5b6526c7d2f5c0622de5718a"
  },
  {
-  "function": "func_8010B17C",
-  "text": "Not matched. Saved draft rev 98434ee0a4e25d4925c1 scores 1155 (102 vs 104 insns). Tried: signed (s32) compare on `temp_s3 >= temp_v0` (rev 25336a5efe692f33edee), no score change. Residual is control flow: target uses `slt` plus a `beqz $a1` / `lui %hi(D_8004E120)` block ordering that the draft lacks, and the `addu $s3` vs `$s2` register choice follows from it. Next step: restructure the post-loop block (the `D_8004E120` base-pointer load and the `alUnlink` call ordering) before changing registers.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795963976.4527035,
-  "score_before": 1155,
-  "score_after": 1155,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
- },
- {
   "function": "func_8026EA40",
   "text": "Restored saved_best and recompiled unchanged; score 1120, 150 instructions, no improvement in 3/3 permitted trials. Target around source record lookup uses dynamic sllv $v0,$v1,$a2 where a2=1; candidate's D_80074BB0 * 0x34 emits sll by constant 1 and schedules D_8005276C store / D_8005EA14 load differently. Prior runs tried fence temp and artificial loop-backedge label but did not improve. Target sequence is shift index by runtime 1, add index, shift x4, add index, shift x4, add base. Next step: express record offset in staged terms to preserve a runtime shift operand and induce target's add/shift sequence; inspect call argument/store ordering as well.",
   "by": "codex-gpt-6-luna-low-7",
@@ -83027,15 +82975,6 @@
   "score_before": 1155,
   "score_after": 1155,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0f645d49aef15912f039807a51d1ffd870dd5c3076a232eb058011738991ad91"
- },
- {
-  "function": "func_8010B17C",
-  "text": "Saved candidate score 880; current experiment changing overlap comparison signedness (`if (temp_v1 < (s32)(temp_s3 + arg1))`) scored 1080. Target uses signed `slt $v0,$v1,$a0`, whereas u32 temp_v1 emitted `sltu`; however casts on both sides caused worse output. Main remaining diff begins with loop/null branch target: target `beqz $s1,0x88` with `lui $v0,%hi(D_8004E120)` delay slot; candidate branch target 0x84. First block also target keeps sum in $s3 and fills branch delay slot with `addu $a0,$s3,$a1`; saved candidate puts sum in $s2 then moves it. Next step: use a signed type for temp_v0/temp_v1 or compare `temp_v1` against an explicit signed local representing `temp_s3 + arg1`, then inspect whether loop and null path produce target signed slt and delay-slot layout.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796082042.0690455,
-  "score_before": 880,
-  "score_after": 880,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
  },
  {
   "function": "func_802308A4",
@@ -90891,5 +90830,66 @@
   "created_at": 1795940119.8829803,
   "score_before": 720,
   "score_after": 720
+ },
+ {
+  "function": "func_8010B17C",
+  "text": "Saved best 6935 (from the m2c-derived draft). I then tried a hand-written stub (8752, 34 of 104 insns) which is worse and not kept as best. Target structure: prologue saves s0-s3 and ra; s3 = arg0 + D_8004AEA8; if (s3 & 0xF0000000)==0x80000000 tail-calls func_801176C0 then func_8010B300; otherwise walks the list at D_8004E124 via next pointer at +0 with end at +8 and window 0x300; falls to block at D_8004E120 that unlinks via alUnlink and calls alLink/func_8010B28C or func_8010B288. Next step: rebuild the full control flow from the assembly (the loop, the two tail calls, the alUnlink/alLink pair) on top of the saved best, not the stub.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795504661.127227,
+  "score_before": 6935,
+  "score_after": 6935,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
+ },
+ {
+  "function": "func_8010B17C",
+  "text": "Fresh get_candidate baseline 4940, matching saved best; repeated identical extern patch had no effect. Target has frame 0x38; s0 initialized zero before any other work and represents prior block/list node; s1 is current list cursor loaded from D_8004E124; s3 = arg0 + D_8004AEA8. Target range test uses sltu s3 < start then signed slt (start+0x300)<arg0+arg1, recording previous cursor in s0. Current draft emits 104 target vs 101 C insns but heavily differs because registers/branches diverge; fix live ranges/structured control flow first. Candidate type errors previously reported for D_8004E630/E648 appear stale; current baseline compiles.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795693404.9214025,
+  "score_before": 4940,
+  "score_after": 4940,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
+ },
+ {
+  "function": "func_8010B17C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so it is not held. Source for this candidate does not compile: D_8004E648 and D_8004E630 are used but not declared at the point of use (the extern lines are there but the compiler reports undeclared; check get_context declarations). Saved best 4940 (historical). Next step: fix the two global declarations first (or check them via get_context), then compile the saved best before changing logic.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795730249.134971,
+  "score_before": 4745,
+  "score_after": 4745
+ },
+ {
+  "function": "func_8010B17C",
+  "text": "Compiling source is now at score 2750 (rev bd83802704a6528b2301). The prior candidate did not compile: it used undeclared globals and struct typedefs. The fix is to declare D_8004E120 as u8[], D_8004E648/D_8004E630 as u8[], and use the typedefs Rec_var_s1 and Rec_temp_s1 at the top of the source. Remaining difference: the target starts with the D_8004AEA8 load and the D_8004E120 access, and the loop test order differs (target tests s1 for NULL after the `lw $v0,8($s1)` setup). Next step: restructure the initial loop as a for(;;) with the NULL check at the top, so the first loads match the target order.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795819574.8032672,
+  "score_before": 2750,
+  "score_after": 2750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
+ },
+ {
+  "function": "func_8010B17C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: compile_and_diff failed twice with \"Saved files changed during the recheck\" (sync error, not a C result). Current draft (revision 0a9d0f9e7f74e9b79668) has its saved residual at the register choice: target keeps the sum in $s3 (addu $s3,$a0,$v0 then and with 0xF0000000), the draft uses $s2 and a move. Next step: recompile the revision once after sync; if the residual is still the $s2/$s3 swap, try holding `temp_s3` as the sum before the first mask test and reuse it for the 0xF0000000 check.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795934014.8163724,
+  "score_before": 1155,
+  "score_after": 1155
+ },
+ {
+  "function": "func_8010B17C",
+  "text": "Not matched. Saved draft rev 98434ee0a4e25d4925c1 scores 1155 (102 vs 104 insns). Tried: signed (s32) compare on `temp_s3 >= temp_v0` (rev 25336a5efe692f33edee), no score change. Residual is control flow: target uses `slt` plus a `beqz $a1` / `lui %hi(D_8004E120)` block ordering that the draft lacks, and the `addu $s3` vs `$s2` register choice follows from it. Next step: restructure the post-loop block (the `D_8004E120` base-pointer load and the `alUnlink` call ordering) before changing registers.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795963976.4527035,
+  "score_before": 1155,
+  "score_after": 1155,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
+ },
+ {
+  "function": "func_8010B17C",
+  "text": "Saved candidate score 880; current experiment changing overlap comparison signedness (`if (temp_v1 < (s32)(temp_s3 + arg1))`) scored 1080. Target uses signed `slt $v0,$v1,$a0`, whereas u32 temp_v1 emitted `sltu`; however casts on both sides caused worse output. Main remaining diff begins with loop/null branch target: target `beqz $s1,0x88` with `lui $v0,%hi(D_8004E120)` delay slot; candidate branch target 0x84. First block also target keeps sum in $s3 and fills branch delay slot with `addu $a0,$s3,$a1`; saved candidate puts sum in $s2 then moves it. Next step: use a signed type for temp_v0/temp_v1 or compare `temp_v1` against an explicit signed local representing `temp_s3 + arg1`, then inspect whether loop and null path produce target signed slt and delay-slot layout.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796082042.0690455,
+  "score_before": 880,
+  "score_after": 880,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
  }
 ]
