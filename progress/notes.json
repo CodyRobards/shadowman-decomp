@@ -4541,14 +4541,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2eeb7cac97f3bcba04192deafebe43e408c066a0879597920316f63218c42cbf"
  },
  {
-  "function": "func_8011C5E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The m2c draft has placeholder text (\"second half of f64\") and does not compile, so the draft is unusable. Assembly is a float series loop: range reduction against constants at 0x102BC0, 0x102BC8, 0x102BD0, 0x102BD8, 0x102BE0, 0x102BE8, 0x102BF0, then a loop that accumulates terms with div.d and stops when the sum stops changing. Constant values are not readable with read_data (address is outside the loaded ROM parts), so the C literals cannot be verified. Next step: find the constant values from a loaded data segment or from a twin, then write the function from the assembly by hand.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795493869.5465019,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80104500",
   "text": "Tried 3 sources, best 2681 (53.7%), worse than the saved 1891 from the autopilot draft (not reproduced here). Target frame is 0x30 and keeps 0x0C0DFACE in $s3 across calls; mine uses 0x28 and no $s3. Target also has `j func_80104500+0x5c`, a jump into the middle of the function (a loop or shared tail), which my straight-line version lacks. Call pattern I derived: osCreateMesgQueue(&D_8004AD90, &D_8004ADB0, 10); osCreateMesgQueue(&D_8004AE18, &D_8004AE50, 10); func_80116D80(&D_8004AD90, &msg, 1); s1 = *msg; off = msg->h[0xE] * 12; chained calls func_80104A14 at s1+off, s1+off+8, s1+off+4 (the last in the delay slot of a call); func_80104758(...); func_80116EB0(msg->0x14, 0x0C0DFACE, 1); func_8010455C(). Next step: look at the target around the `j` at 0x5c (get_assembly start=52) to see whether a loop over the 12-byte records is involved, then rebuild with a for loop over off.",
   "by": "claude-haiku-low-1",
@@ -16063,15 +16055,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c571ff3c49cb069e0c2dc5b97ae6d29d2022b7f80d9196c36f33267f7e9aae40"
  },
  {
-  "function": "func_8011C5E0",
-  "text": "Not matched. One guessed compile (score 3675, 40 differing rows) with the constants read as raw addresses 0x102BC0..0x102BF0. That C does not follow the real control flow: the target does a `mov.d` copy of the first constant, then a loop that multiplies by a constant while x >= 0x102BC8, then a second loop that doubles x while x < 0x102BE8, then a div.d series. Constant values are unknown because read_data cannot see 0x102BC0 (not in a loaded ROM part). The linker also reports `.rdata+0x0` because the literal addresses are not symbolised. Next step: obtain the constant values from the data split (or a matched twin), then rewrite the C with real double literals and the two loops as above.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795552641.9190884,
-  "score_before": 3675,
-  "score_after": 3675,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
- },
- {
   "function": "func_801042FC",
   "text": "Recompiled saved 2333 draft once; reviewed diff. Target has 0x20 frame saving $s1 and $ra, base kept in $s1 with lhu %lo(D_8004A510)($s1) loads and move $a2/$a3 loop setup. Ours is 0x18 frame with base in $s0.\nStill 2333. Gap is structural (frame layout and base-pointer lifetime), which needs a different loop/base formulation; local register edits will not close it.",
   "by": "claude-haiku-low-4",
@@ -19238,15 +19221,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9359b5aa6eee777f6d06b737d8af40f63a3ae7d4cbcabacdfbd3330153087762"
  },
  {
-  "function": "func_8011C5E0",
-  "text": "Fresh compile verified the saved-best candidate at 3060 (59 target instructions, 53 emitted). One control-flow rewrite from !(x < c0 || x == c0) to x > c0 worsened to 3505, so saved best is preserved. Residual includes missing correct x<c0 and x==c0 branch pair (target separately tests both and branches to common return), absolute constant loads versus unresolved .rdata literal pool, and missing/rearranged series loop operations. Prior arithmetic/control flow rewrite was 4780, much worse. Do not use ordinary named extern constants as they render %hi/%lo relocations; direct constant dereferences may still create .rdata+0 unresolved. Need bind literal values/addresses to existing ROM symbols or explicit absolute-address loads. Candidate's most promising diff: target has initial c.lt.d/c.eq.d on input $f12 and first constant; candidate creates extra literal pool and lacks those comparisons.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561473.896119,
-  "score_before": 3660,
-  "score_after": 3060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
- },
- {
   "function": "func_8011BBC0",
   "text": "Fresh baseline compile verifies saved score 275 (95.5%; target 62 insns, candidate 63). Diff is mainly allocation/order around integer loop count: target uses $v0 for slti result and addiu $v0=1 (delay slot), candidate uses $a0; this propagates through later loop increments. Target also has an early `jr $ra; nop` return before threshold processing and bc1f path for sign. No source edit yet; baseline is already very close. Handoff: focus on liveness/type of var_v0 counter and whether splitting the >=0x401 check and counter initialization permits $v0 allocation/delay slot. `fabsf` declaration warning exists; do not add duplicate shared typedefs.",
   "by": "codex-gpt-6-luna-low-1",
@@ -21704,15 +21678,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fb7c6ee4245c5ad3fced231d24b7475523e677147ab32fdc5fddd7de551a9418"
- },
- {
-  "function": "func_8011C5E0",
-  "text": "Not matched. Saved best 3040 (revision 0fa68ed8bc9f7ed8e685 draft is 3060 on fresh compile). My rewrite (revision d74613e7ed0154e47f36) scored 3160: inline_fn wrappers removed, constants read as *((f64 *)0x102BCx) directly, loop shapes simplified. Score worse. Blocker: the linker rejects the compile with \"your code refers to .rdata+0x0 where the ROM's code has no address\", because the f64 constants at 0x102BC0..0x102BF0 are emitted as .rdata literals. This matches the data-symbol blocker on func_8010F020. Source edits cannot fix it. Next step: resolve data symbols for 0x102BC0..0x102BF0 (report_data_region or a named symbol) before changing control flow. Once resolved, the first mismatch is the early `bc1t .Le4` / `mov.d $f2,$f0` ordering in the x<c0 || x==c0 test.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795576705.8919175,
-  "score_before": 3060,
-  "score_after": 3060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
  },
  {
   "function": "func_80228CA0",
@@ -25304,15 +25269,6 @@
   "score_before": 810,
   "score_after": 810,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:091f93ec2af0cd008d68a443f388bfaf683240c240b1635637378e80084227a5"
- },
- {
-  "function": "func_8011C5E0",
-  "text": "Freshly compiled saved candidate; score 3040. Candidate still links constants through .rdata+0 despite absolute addresses, causing linker diagnostic. Target begins with two branches to shared epilogue (bc1t .Le4), while C emitted extra rdata loads. Target also loads 0x2bd0 multiplier and 0x2bd8 addend; C's register/value schedule differs. Prior attempts: simplified loops/constants worsened score to 3160; changing negated (< || ==) to > was 3505. Next step: declare constants using known global symbol/address declarations or use context's existing symbol names so linker resolves ROM absolute constant pool; then reproduce two explicit early exits.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795583956.4776754,
-  "score_before": 3040,
-  "score_after": 3040,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
  },
  {
   "function": "func_802CF268",
@@ -32284,14 +32240,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:dc88904f2a1e1f383d703538269e289ac34e5169317e1e707e8cbb0530e2a944"
  },
  {
-  "function": "func_8011C5E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Reviewed the existing handoffs: saved draft scores 3040-3060, and the linker rejects the rdata references. Previous agents tried several permutations and ladder variants with no gain. Blocker: f64 constants at 0x102BC0-0x102BF0 are read through `*((f64 *)addr)`, which emits unresolved .rdata+0 relocations. Next step (untested): resolve those addresses as data symbols via the project's data-unit tools (get_data_unit / report_data_region), then recompile the draft and address the residual `mov.d $f0,$f2`.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795627389.1373131,
-  "score_before": 3040,
-  "score_after": 3040
- },
- {
   "function": "func_80112470",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile this session. The saved candidate (rev 8538288c2cf4362bac1e, score 300, 48/48 insns) was not changed. The earlier notes say the only residual is the jump-table base: the target uses lui $at,0x10 / lw $v0,0x2330($at), while the candidate resolves the switch table through %hi/%lo of a local .rodata symbol, and the linker warns that .rodata+0x0 has no ROM address. This looks like a data-symbol/address problem, not a C-shape problem. Next step: find the jump table's ROM address and declare it as a named data symbol, not as a local, then compile.",
   "by": "claude-haiku-low-3",
@@ -36491,15 +36439,6 @@
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
-  "function": "func_8011C5E0",
-  "text": "Compiled the saved candidate (revision 3a19f35592b428a74380): score 3470, worse than saved best 3040. Linker reports that the source refers to .rdata+0x0 where the ROM has no address (the lui %hi(?.rdata) constant load). The target's two bc1t .Le4 branches share one epilogue, and the candidate's first branch is bc1f .L38, so control flow is inverted. Next step: rewrite the early exit so both paths reach one return, and write every f64 constant as *(f64 *)0x10xxxx. Not tried yet.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795662799.0862098,
-  "score_before": 3470,
-  "score_after": 3470,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
- },
- {
   "function": "func_80109450",
   "text": "Blocked: the saved 450 candidate's residual is the two float constants at 0x100690/0x100694 compiling as .rdata relocations (project-level data-placement blocker, same as func_8026FCC4). My argument-rewrite attempts scored 821 and 941, worse than 450. Next step: resolve float-literal placement via proposal #30064771109 (*(f32 *)0x100690 form), then recheck the saved 450 candidate before rewriting arguments.",
   "by": "claude-haiku-low-28",
@@ -38478,15 +38417,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
- },
- {
-  "function": "func_8011C5E0",
-  "text": "Session (claude-haiku-low-31): released early, with the reason stated. Flattened version scored 3160 (worse than saved 3040). The linker still reports `.rdata+0x0` references where the ROM has none, so the f64 constant loads are the blocker, not the control flow. Saved best (3040) stands. Next step: resolve the constant-load shape first (ldc1 from %lo(?.rdata) vs lui $at,0x10 base at 0x102BD0-0x102BF0), then fix the bc1t/bc1f targets (the target shares one epilogue for both early-exit branches).",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795672499.4685774,
-  "score_before": 3470,
-  "score_after": 3160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
  },
  {
   "function": "func_80105730",
@@ -41254,15 +41184,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
-  "function": "func_8011C5E0",
-  "text": "Current SN64 compile of saved revision 0fa68ed8bc9f7ed8e685 scores 3040 (48.4%, 49/59 instructions) but linker rejects references to .rdata+0x0 where target has no address. Main blocker is constants 0x102BC0-0x102BF0 loaded from numeric f64 pointers: compiler lowers at least one to unresolved ?.rdata. Assembly confirmed required sequences use lui $at, (address>>16) and ldc1 with immediate low half. Do not tune instruction sequence until constant addressing can be expressed without .rdata. Machine draft's `second half of f64` placeholders are invalid C; previous `half` syntax parse errors. Keep current best.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795681429.4617805,
-  "score_before": 3040,
-  "score_after": 3040,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
- },
- {
   "function": "func_80246834",
   "text": "Tried declaring `ent` before `a` (c200af820459912d6a1f) and `a` before `ent` (3ae1e57d00f3764e5f0f): both 140, identical diff. Target has arg0 in $s1 (saved first at 0x14) and entry pointer in $s0; candidate swaps them. Untested next step: stage the entry pointer through a struct field so it gets the later pseudo.\nDeclared ent before a, and a before ent; no change in instruction diff.\nScore stays 140; arg0 and entry pointer still swapped between $s0 and $s1.",
   "by": "claude-haiku-low-30",
@@ -43083,14 +43004,6 @@
   "created_at": 1795687742.6182456,
   "score_before": 3570,
   "score_after": 3570
- },
- {
-  "function": "func_8011C5E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior handoffs (saved score 3040) say the blocker is f64 constants at 0x102BC0-0x102BF0 read via numeric `*((f64 *)addr)`, which emit unresolved .rdata+0 relocations at link. Target needs lui $at,(addr>>16) with ldc1 low half. Next step: find a way to express these as absolute-address loads that the linker accepts, or have a person confirm the constant table's data symbol.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795687742.7036912,
-  "score_before": 3040,
-  "score_after": 3040
  },
  {
   "function": "func_802C24F0",
@@ -51239,14 +51152,6 @@
   "score_after": 3570
  },
  {
-  "function": "func_8011C5E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate fails to compile (parse error before `half` in func.sn.i, exit 33). Blocker per earlier handoffs: f64 constants at 0x102BC0-0x102BF0 read via *((f64*)addr) emit unresolved .rdata relocations. Next step: express the constant loads so the linker accepts a lui $at + ldc1 low-half pattern, and first fix the compile error.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795722585.5204425,
-  "score_before": 3040,
-  "score_after": 3040
- },
- {
   "function": "func_802ACD90",
   "text": "Rechecked inherited candidate at 4687, then made one identical-layout compile; it emitted 60 vs target 92 instructions and retained the mismatch. find_similar found no twin. Checked callees: func_8025DAB8 is void and drops result in callers; func_802968C0 returns s32, matching its prototype. target spends 0xA8 frame on substantial stack temporaries; current C reserves only 0x30 and has 32 fewer instructions. Next step: reconstruct the missing stack record layouts and the 3-word copy source/destination types before tuning call arguments.",
   "by": "codex-gpt-6-luna-low-1",
@@ -57133,14 +57038,6 @@
   "score_after": 3570
  },
  {
-  "function": "func_8011C5E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; reviewed the existing handoffs. Blocker is unchanged: f64 constants at 0x102BC0-0x102BF0 read via *((f64*)addr) emit unresolved .rdata relocations, so the saved draft (score 3040) cannot link. Next step: find a C form for those constant loads that the linker accepts (e.g. a file-scope f64 static initialised from the ROM value), then compile once.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795808328.8152945,
-  "score_before": 50,
-  "score_after": 50
- },
- {
   "function": "func_80274124",
   "text": "[Released without compiling it once; notes not checked by a compile.] Verified saved candidate score 300 (55/56 instructions). Remaining mismatch is only SN64's inserted unsigned division guard bnez/nop/break 7 after func_80113AD0() % arg1; target has bare divu/mfhi. Prior source-shape/compiler trials extensively tested with no improvement; repair example search had no relevant case. Keep best candidate.",
   "by": "codex-gpt-6-luna-low-7",
@@ -60326,15 +60223,6 @@
   "score_before": 2790,
   "score_after": 2790,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
- },
- {
-  "function": "func_8011C5E0",
-  "text": "Best saved candidate scores 50 (99.1%, 59 insns both sides), revision ff6bd659fb5f16d2a91a. It compiles and links; the f64 constant loads via *((f64*)0x102BCx) are fine in this form. Remaining diff is register allocation only: target loads 0x2bc8 into $f1 and 0x2bd0 into $f3, mine swaps them, and the div/add/mul chain at the end uses $f3/$f1 differently.\nTried, none better than 50: split var_f0 lifetime (70), u32 var_v0 (70), extra temp for 0x102BC0 load (775), temp for 0x102BD0 load (50, equal), explicit loop backedge/statement reorder (170), hoisting the 0x102BD0 constant into a local k_d0 before the loop (145, adds a bc1f/lui ordering mismatch).\nNext step: restore saved_best (get_candidate base=saved_best) and try ordering the final div/add/mul expressions to match the target's $f3/$f4 assignment, e.g. write temp_f8*temp_f8 before var_f4 update as in the target loop.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795822537.87268,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
  },
  {
   "function": "func_8025D960",
@@ -70434,15 +70322,6 @@
   "score_before": 1290,
   "score_after": 1290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdd009ae4c43363d4b0e256a588613619a6316e11091a79bc1a4d4ea1137f576"
- },
- {
-  "function": "func_8011C5E0",
-  "text": "Stalled at score 50 (register-only diffs: target uses $f1 for 0x102BC8 and $f3 for 0x102BD0, ours swapped). Tried this session: compile of saved draft (50); try_local_repairs over loop_weight_scope, statement_group_order, loop_goto_form (50/170/70, none better); hoisting the 0x102BC8 load above the range test gave 305 (worse, do not reuse). Next step: restore saved_best (50) and try changing only declaration order of temp_f6/temp_f8 so the $f1 allocation changes without moving branches.\ntry_local_repairs compare (loop_weight_scope, statement_group_order, loop_goto_form) and hoisting the 0x102BC8 load above the range test\nNo better than saved best 50; hoist gave 305",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795930929.6320224,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
  },
  {
   "function": "func_80221614",
@@ -84277,15 +84156,6 @@
   "score_after": 115
  },
  {
-  "function": "func_8011C5E0",
-  "text": "Valid mathematical function compiled to score 25 (99.5%, target 59 instructions), after source rewrite preserving the original outer if/loop shape and expressing doubled term as t+t. Only five FP register allocation differences remain at quotient/series: target div.d f3,f1,f0; add.d f4,f3,f3; mul.d f3,f3,f3; later div f0,f4,f0 and mul f4,f4,f3. Rewrites using named numerator/denominator and explicit return control flow degraded to 685; reverting restored the near match. Local repairs arithmetic order and loop weight scope all unchanged; explicit extra temp_f6=t and 2*t forms unchanged. Save candidate best.\nRechecked saved 25 candidate, then preserved outer shape while replacing multiplication by 2.0 with t+t: still 25; local repairs arithmetic order / loop structure and extra temp were unchanged or worse.\nOnly 5 register mismatches in series quotient lifetime; compiler maps quotient and doubled term into f1/f3 instead of target f3/f4, and propagates that into later multiply/divide.",
-  "by": "codex-gpt-6-luna-low-11",
-  "created_at": 1796074520.5928833,
-  "score_before": 685,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
- },
- {
   "function": "func_80228CA0",
   "text": "Saved candidate rechecks at 145, score-145 source is best. Target needs src copied to $v0, initial lbu in $a2 and constants 10/13 held in $a3/$a1; straightforward C using direct arg1 reads allocates wrong registers (score 405). Local repairs tried six families, all 150; further trial score 405. Next step: preserve pointer-copy and byte temp as in saved source, experiment restructuring newline/CR checks as a single combined early-exit condition while retaining src++ in branch delay slot.",
   "by": "codex-gpt-6-luna-low-12",
@@ -90873,5 +90743,144 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:82349ab551af32c9aaacd6bca6176b908abb0ffb019b5815620d84ff0ae4d5ef"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The m2c draft has placeholder text (\"second half of f64\") and does not compile, so the draft is unusable. Assembly is a float series loop: range reduction against constants at 0x102BC0, 0x102BC8, 0x102BD0, 0x102BD8, 0x102BE0, 0x102BE8, 0x102BF0, then a loop that accumulates terms with div.d and stops when the sum stops changing. Constant values are not readable with read_data (address is outside the loaded ROM parts), so the C literals cannot be verified. Next step: find the constant values from a loaded data segment or from a twin, then write the function from the assembly by hand.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795493869.5465019,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Not matched. One guessed compile (score 3675, 40 differing rows) with the constants read as raw addresses 0x102BC0..0x102BF0. That C does not follow the real control flow: the target does a `mov.d` copy of the first constant, then a loop that multiplies by a constant while x >= 0x102BC8, then a second loop that doubles x while x < 0x102BE8, then a div.d series. Constant values are unknown because read_data cannot see 0x102BC0 (not in a loaded ROM part). The linker also reports `.rdata+0x0` because the literal addresses are not symbolised. Next step: obtain the constant values from the data split (or a matched twin), then rewrite the C with real double literals and the two loops as above.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795552641.9190884,
+  "score_before": 3675,
+  "score_after": 3675,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Fresh compile verified the saved-best candidate at 3060 (59 target instructions, 53 emitted). One control-flow rewrite from !(x < c0 || x == c0) to x > c0 worsened to 3505, so saved best is preserved. Residual includes missing correct x<c0 and x==c0 branch pair (target separately tests both and branches to common return), absolute constant loads versus unresolved .rdata literal pool, and missing/rearranged series loop operations. Prior arithmetic/control flow rewrite was 4780, much worse. Do not use ordinary named extern constants as they render %hi/%lo relocations; direct constant dereferences may still create .rdata+0 unresolved. Need bind literal values/addresses to existing ROM symbols or explicit absolute-address loads. Candidate's most promising diff: target has initial c.lt.d/c.eq.d on input $f12 and first constant; candidate creates extra literal pool and lacks those comparisons.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795561473.896119,
+  "score_before": 3660,
+  "score_after": 3060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Not matched. Saved best 3040 (revision 0fa68ed8bc9f7ed8e685 draft is 3060 on fresh compile). My rewrite (revision d74613e7ed0154e47f36) scored 3160: inline_fn wrappers removed, constants read as *((f64 *)0x102BCx) directly, loop shapes simplified. Score worse. Blocker: the linker rejects the compile with \"your code refers to .rdata+0x0 where the ROM's code has no address\", because the f64 constants at 0x102BC0..0x102BF0 are emitted as .rdata literals. This matches the data-symbol blocker on func_8010F020. Source edits cannot fix it. Next step: resolve data symbols for 0x102BC0..0x102BF0 (report_data_region or a named symbol) before changing control flow. Once resolved, the first mismatch is the early `bc1t .Le4` / `mov.d $f2,$f0` ordering in the x<c0 || x==c0 test.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795576705.8919175,
+  "score_before": 3060,
+  "score_after": 3060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Freshly compiled saved candidate; score 3040. Candidate still links constants through .rdata+0 despite absolute addresses, causing linker diagnostic. Target begins with two branches to shared epilogue (bc1t .Le4), while C emitted extra rdata loads. Target also loads 0x2bd0 multiplier and 0x2bd8 addend; C's register/value schedule differs. Prior attempts: simplified loops/constants worsened score to 3160; changing negated (< || ==) to > was 3505. Next step: declare constants using known global symbol/address declarations or use context's existing symbol names so linker resolves ROM absolute constant pool; then reproduce two explicit early exits.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795583956.4776754,
+  "score_before": 3040,
+  "score_after": 3040,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Reviewed the existing handoffs: saved draft scores 3040-3060, and the linker rejects the rdata references. Previous agents tried several permutations and ladder variants with no gain. Blocker: f64 constants at 0x102BC0-0x102BF0 are read through `*((f64 *)addr)`, which emits unresolved .rdata+0 relocations. Next step (untested): resolve those addresses as data symbols via the project's data-unit tools (get_data_unit / report_data_region), then recompile the draft and address the residual `mov.d $f0,$f2`.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795627389.1373131,
+  "score_before": 3040,
+  "score_after": 3040
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Compiled the saved candidate (revision 3a19f35592b428a74380): score 3470, worse than saved best 3040. Linker reports that the source refers to .rdata+0x0 where the ROM has no address (the lui %hi(?.rdata) constant load). The target's two bc1t .Le4 branches share one epilogue, and the candidate's first branch is bc1f .L38, so control flow is inverted. Next step: rewrite the early exit so both paths reach one return, and write every f64 constant as *(f64 *)0x10xxxx. Not tried yet.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795662799.0862098,
+  "score_before": 3470,
+  "score_after": 3470,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Session (claude-haiku-low-31): released early, with the reason stated. Flattened version scored 3160 (worse than saved 3040). The linker still reports `.rdata+0x0` references where the ROM has none, so the f64 constant loads are the blocker, not the control flow. Saved best (3040) stands. Next step: resolve the constant-load shape first (ldc1 from %lo(?.rdata) vs lui $at,0x10 base at 0x102BD0-0x102BF0), then fix the bc1t/bc1f targets (the target shares one epilogue for both early-exit branches).",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795672499.4685774,
+  "score_before": 3470,
+  "score_after": 3160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Current SN64 compile of saved revision 0fa68ed8bc9f7ed8e685 scores 3040 (48.4%, 49/59 instructions) but linker rejects references to .rdata+0x0 where target has no address. Main blocker is constants 0x102BC0-0x102BF0 loaded from numeric f64 pointers: compiler lowers at least one to unresolved ?.rdata. Assembly confirmed required sequences use lui $at, (address>>16) and ldc1 with immediate low half. Do not tune instruction sequence until constant addressing can be expressed without .rdata. Machine draft's `second half of f64` placeholders are invalid C; previous `half` syntax parse errors. Keep current best.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795681429.4617805,
+  "score_before": 3040,
+  "score_after": 3040,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior handoffs (saved score 3040) say the blocker is f64 constants at 0x102BC0-0x102BF0 read via numeric `*((f64 *)addr)`, which emit unresolved .rdata+0 relocations at link. Target needs lui $at,(addr>>16) with ldc1 low half. Next step: find a way to express these as absolute-address loads that the linker accepts, or have a person confirm the constant table's data symbol.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795687742.7036912,
+  "score_before": 3040,
+  "score_after": 3040
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate fails to compile (parse error before `half` in func.sn.i, exit 33). Blocker per earlier handoffs: f64 constants at 0x102BC0-0x102BF0 read via *((f64*)addr) emit unresolved .rdata relocations. Next step: express the constant loads so the linker accepts a lui $at + ldc1 low-half pattern, and first fix the compile error.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795722585.5204425,
+  "score_before": 3040,
+  "score_after": 3040
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; reviewed the existing handoffs. Blocker is unchanged: f64 constants at 0x102BC0-0x102BF0 read via *((f64*)addr) emit unresolved .rdata relocations, so the saved draft (score 3040) cannot link. Next step: find a C form for those constant loads that the linker accepts (e.g. a file-scope f64 static initialised from the ROM value), then compile once.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795808328.8152945,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Best saved candidate scores 50 (99.1%, 59 insns both sides), revision ff6bd659fb5f16d2a91a. It compiles and links; the f64 constant loads via *((f64*)0x102BCx) are fine in this form. Remaining diff is register allocation only: target loads 0x2bc8 into $f1 and 0x2bd0 into $f3, mine swaps them, and the div/add/mul chain at the end uses $f3/$f1 differently.\nTried, none better than 50: split var_f0 lifetime (70), u32 var_v0 (70), extra temp for 0x102BC0 load (775), temp for 0x102BD0 load (50, equal), explicit loop backedge/statement reorder (170), hoisting the 0x102BD0 constant into a local k_d0 before the loop (145, adds a bc1f/lui ordering mismatch).\nNext step: restore saved_best (get_candidate base=saved_best) and try ordering the final div/add/mul expressions to match the target's $f3/$f4 assignment, e.g. write temp_f8*temp_f8 before var_f4 update as in the target loop.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795822537.87268,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Stalled at score 50 (register-only diffs: target uses $f1 for 0x102BC8 and $f3 for 0x102BD0, ours swapped). Tried this session: compile of saved draft (50); try_local_repairs over loop_weight_scope, statement_group_order, loop_goto_form (50/170/70, none better); hoisting the 0x102BC8 load above the range test gave 305 (worse, do not reuse). Next step: restore saved_best (50) and try changing only declaration order of temp_f6/temp_f8 so the $f1 allocation changes without moving branches.\ntry_local_repairs compare (loop_weight_scope, statement_group_order, loop_goto_form) and hoisting the 0x102BC8 load above the range test\nNo better than saved best 50; hoist gave 305",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795930929.6320224,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Valid mathematical function compiled to score 25 (99.5%, target 59 instructions), after source rewrite preserving the original outer if/loop shape and expressing doubled term as t+t. Only five FP register allocation differences remain at quotient/series: target div.d f3,f1,f0; add.d f4,f3,f3; mul.d f3,f3,f3; later div f0,f4,f0 and mul f4,f4,f3. Rewrites using named numerator/denominator and explicit return control flow degraded to 685; reverting restored the near match. Local repairs arithmetic order and loop weight scope all unchanged; explicit extra temp_f6=t and 2*t forms unchanged. Save candidate best.\nRechecked saved 25 candidate, then preserved outer shape while replacing multiplication by 2.0 with t+t: still 25; local repairs arithmetic order / loop structure and extra temp were unchanged or worse.\nOnly 5 register mismatches in series quotient lifetime; compiler maps quotient and doubled term into f1/f3 instead of target f3/f4, and propagates that into later multiply/divide.",
+  "by": "codex-gpt-6-luna-low-11",
+  "created_at": 1796074520.5928833,
+  "score_before": 685,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
+ },
+ {
+  "function": "func_8011C5E0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 28 differing rows (1 opcode, 27 register; advisory).\nTarget: ldc1 $f0, 0x2bc0($at)\nCandidate: ldc1 $f1, 0x2bc0($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, 0x10\nr T: ldc1 $f0, 0x2bc0($at) | C: ldc1 $f1, 0x2bc0($at)\nr T: c.lt.d $f12, $f0 | C: c.lt.d $f12, $f1\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nPlain-C shape (locals limit,sum,z,t,val; `if(!(x<val)&&x!=val){...val=sum;} return val;`; prev stored in `limit`; term in `val`; z=(x-val)/(x+val); t=2.0*z; z*=z; t*=z) scores 55: only limit/prev (target f1) and multiplier/z (target f3) are swapped; greg priorities z=2.0 (8 refs/12) vs limit=1.714 (8/14), so z needs 7 refs or limit higher. Splitting z/limit forms into z2, t=z;t+=t, limit=x-val did not help (55-335). Saved best 25 (quotient in f1, target f3) differs only at the quotient/z^2 rows. Next step: give limit two more refs without lengthening its life (e.g. reuse it for the x+val denominator or the 2BF0 constant).",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796092079.2128112,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
  }
 ]
