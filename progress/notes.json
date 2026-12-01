@@ -6079,15 +6079,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:00eb0b0989eafdcc43e7051939c51d5b773095b03d83b87d6130204aea4212f9"
  },
  {
-  "function": "func_802C4E98",
-  "text": "Best score 105 (revision be006acc35f1a40136f3, plain globals). Only 2 rows differ: ours does lui $v0,%hi(D_8002D420) + lw %lo($v0) at the last read, target reuses $s0 (lui $s0 then lw %lo($s0)). Tried a s32 *__base_D_8002D420 = &D_8002D420 pointer: 960 (worse, it addiu's the base and drops %lo). Next step: keep plain globals and find a source shape that makes the compiler keep the hi half in a saved register across the 0x80 block, e.g. read D_8002D420 into a local once before the 0x80 branch. Not yet tried.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795496659.0824537,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
- },
- {
   "function": "func_802C4D0C",
   "text": "Best 105 (98.9%), saved. Remaining diff: target reuses $s0=%hi(D_8002D420) for all loads of D_8002D420 (no extra lui at start); ours emits an extra lui before the first lw. Tried a local `s32 flags = D_8002D420;` copy: worse (860), reloads/reorders differ. Next step: try keeping direct global reads but reorder the first `(D_8002D420 & 0x24)` test relative to the `0x800000` branch, or write the first condition as `D_8002D420 & 0x24 ^ 0x24`.",
   "by": "claude-haiku-low-2",
@@ -26203,15 +26194,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  },
  {
-  "function": "func_802C4E98",
-  "text": "Saved best rechecked 105; full equivalent rewrite scores same. Only mismatch is extra lui before last D_8002D420 load; target reuses s0 as %hi(D_8002D420) base. Pointer local probe previously worsened. No improvement, preserve best.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795585021.247524,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
- },
- {
   "function": "func_80237AA8",
   "text": "Compiled the saved best (rev af47b5424738d7acfa62, score 950) and a pointer-increment variant (p = D_800698A0 once, p += 0x5C; score 2235, worse). Not matched. Remaining diff is in the first loop: the target loads D_8006973C, tests it, then sets up the base with a single lui/lw pair and keeps the index in $a0 and count in $a1; the candidate computes p as base+i*0x5C and uses $a3 for -1. Next step (untested): keep the index-based loop, but write the store of -1 before the zeroing of +0x34 and +2, and use count from a local copy re-read after the branch.",
   "by": "claude-haiku-low-1",
@@ -43526,15 +43508,6 @@
   "score_after": 3680
  },
  {
-  "function": "func_802C4E98",
-  "text": "Current recheck of saved candidate e1804356d66e1a270a2d is 105 (approximately 98.9%). Local address hoist worsened to 1348; signedness and temporary variants were neutral. The only mismatch is redundant `lui $v0,%hi(D_8002D420)` before the later 0x80 flag load: target reuses `$s0` as the global base. Plain global reads are the best source; earlier pointer-local handoff also reported worse score. No repair found; preserve candidate.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795688980.952173,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
- },
- {
   "function": "func_802DE618",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged to keep effort low. Saved best 3169 (inherited m2c-based candidate) still stands. Target uses a 0x48-byte frame vs candidate 0x38, saves s0-s5, and keeps a local u16 array at sp+0x1A addressed through s0. Previous structured rewrite scored 3415 and explicit loop backedge 3644. Next step (untested): declare four stack u16 values individually and take the address of the array element so the frame grows to 0x48 before tuning control flow.",
   "by": "claude-haiku-low-3",
@@ -43866,15 +43839,6 @@
   "score_before": 1020,
   "score_after": 920,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:52857e654d4ac641cf3eeae500268ac42034d0e173555b144ae3829e420f611a"
- },
- {
-  "function": "func_802C4E98",
-  "text": "Pointer-base variant: __base_D_8002D420 = &D_8002D420 used for the flag tests. Compiled twice (revisions e45784a56266fcc14f2c and 71730c9c793719a816c8).\nUnchanged at 105; the extra lui before the last D_8002D420 load remains. Target uses $s0 as the base for that load.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795690473.7476227,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
  },
  {
   "function": "func_802DAA8C",
@@ -46018,14 +45982,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:9f3077e2f7c59ce7930abfe9baa731a570048e3a46e341f555ad670f066de0f9"
  },
  {
-  "function": "func_802C4E98",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; relying on the saved best (rev e1804356d66e1a270a2d, 105, ~98.9%). Only mismatch: target reuses $s0 as the global base for the later D_8002D420 (0x80 flag) load, while the candidate emits a redundant `lui $v0,%hi(D_8002D420)`. Tried by prior agents: local address hoist (1348, worse); signedness and temp variants neutral. Next step: write the function with a single `s32 *base = (s32*)&D_8002D420;`-style pointer used for all D_8002D420 reads so the compiler keeps the base in $s0, and check the 0x80 branch only.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795698370.9191773,
-  "score_before": 105,
-  "score_after": 105
- },
- {
   "function": "func_802212C0",
   "text": "Saved best 2220 (revision 428a785405f7883c0a7f) rechecked; includes u8 pad[8] to achieve target frame 0x50 and explicit (unsigned char)(c - 0x20), which improved score 2315\u21922220. Keep this. Widening pad to 16 regressed and moved frame to 0x58 (2337); removed pad also 2337. Narrowing arg3 to s16 was ineffective; declaration order, signed pointer, branch orientation, unused local had no gain. Remaining target uses $fp for arg1 limit, $s2 as string pointer, $s0 for mutable arg3; candidate allocates different registers and spills/reloads arg1 at 0x54(sp). Target saves incoming arg3 with sh $a3,0x20(sp), then lhu $s0,0x20(sp); candidate misses these and forms a different control-flow/string-load pattern. Try an explicit local for mutable coordinate with source structure forcing halfword spill/reload, and possibly equivalent while loop shaped around target blez/branch labels. Best candidate revision 428a785405f7883c0a7f.",
   "by": "codex-gpt-6-luna-low-1",
@@ -48161,15 +48117,6 @@
   "created_at": 1795708198.6130128,
   "score_before": 430,
   "score_after": 430
- },
- {
-  "function": "func_802C4E98",
-  "text": "Session (haiku-low-claude): compiled saved best and tried two variants. Saved best stays at 105 (98.9%). Only mismatch: target loads D_8002D420 via $s0 base (lui $s0 once, then lw %lo(D_8002D420)($s0)); candidate emits a redundant lui $v0 before the last lw. Tried: hoisted pointer __base_D_8002D420 = &D_8002D420 used for every flag test: 960, worse (compiler reloads the address per use and shifts the prologue). Next step: keep the saved 105 source and try hoisting only the final D_8002D420 read through a pointer declared at the top, leaving the other reads as named globals.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795708211.6146598,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
  },
  {
   "function": "func_802D5668",
@@ -53741,15 +53688,6 @@
   "score_before": 1895,
   "score_after": 1290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:65e7ee91f948e9edcaefec3989093a90f9d474cc3fa3f8ddf3a0217f0d69c72e"
- },
- {
-  "function": "func_802C4E98",
-  "text": "Session summary (claude-haiku-low-2): Re-compiled saved best (105, unchanged). Pointer-base variant for D_8002D420 scored 960, worse. Stopped at one claim: release was pushed back once until a compile was done, so this release follows that compile. Only remaining mismatch is the redundant lui $v0 before the final flag lw.\nPointer base `s32 *flags = &D_8002D420;` used for all D_8002D420 flag tests (claude-haiku-low-2)\nWorse: 960 (90.4%). Compiler emits lw $v0,($s0) with addiu $s0,$v0,%lo and extra stack spill of $s0; the target keeps lui $s0 + lw %lo(D_8002D420)($s0) and never uses the pointer as a stored value. Saved best 105 unchanged, the lui $v0 extra remains.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795731666.7339368,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
  },
  {
   "function": "func_802D9400",
@@ -59434,15 +59372,6 @@
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0418bf495b20c766de13435dae2e3ef8b3a0bac4c27fae60d02c11ffa1aabfaa"
  },
  {
-  "function": "func_802C4E98",
-  "text": "Score 105 (98.9%); sole diff rows 45-46: target reuses base in $s0 (`lw $v0,%lo(D_8002D420)($s0)`), candidate emits redundant `lui $v0,%hi(D_8002D420)`. Tried: simplify identical if/else \u2192 115 (branch structure is load-bearing); local pointer flags420 \u2192 105; full pointer base \u2192 960; local repairs 1348/493/105. Baseline restored.",
-  "by": "opencode-hy4-flash-free-14",
-  "created_at": 1795817015.2097015,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
- },
- {
   "function": "func_802CD2BC",
   "text": "Best score 650 (revision 13d5d84f3d8cf6d72319). The entire diff is the tail: target after `lw v0,0x18(v1); beqz v0,0x160` has `lui v0,%hi(D_8003AD50)` in the branch delay slot (ours `nop`), then DC load, `j func+0x168` with delay `lui v0,0x8004`, then an E0 block (`lui at,0x22; lwc1 f0,-0x7820(at)`) falling into a shared `swc1`. Our 650 C got there by a label_run_copy repair that inserted an unconditional `goto done;`, which made the E0 assignment dead code (GCC deleted 3 target instructions). Tried: nested if/else, else-if, negated conditions, gotos, local f32 v with single store, f32 *p pointer \u2014 all reverted to 680 or worse. search_flags: all 11 flag variants score 650; flags not the issue. Do not repeat those shape variants.",
   "by": "opencode-hy4-flash-free-17",
@@ -60795,15 +60724,6 @@
   "score_before": 3330,
   "score_after": 3100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af5303fa50988228716c2f6c00bcd33e216eb01ebd80a6e9f816aaa25fabb5c6"
- },
- {
-  "function": "func_802C4E98",
-  "text": "Re-verified saved candidate 8e797d96ac84d19ed16b: still score 105. Only remaining diff: target keeps $s0 as the base for the D_8002D420 load at the 0x80 test (`lw $v0,%lo(D_8002D420)($s0)`), candidate emits `lui $v0,%hi(D_8002D420)` again. Tried this session: local pointer `flags = &D_8002D420` used for the 0x80 test only -> 464 (worse; forces a stack frame of 0x28 and an extra $s1). Earlier agents tried full pointer base (960), simplified if/else (115), local flags (105). Next step: try hoisting the address into the function's first use site (before the 0x28 test) so $s0 is live across the if/else joins, or accept 105.\nlocal pointer flags=&D_8002D420 used only for the 0x80 test, and earlier full-pointer base\nscore 464 (worse) for the local pointer; 105 for the saved candidate",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795824128.56514,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
  },
  {
   "function": "func_802A793C",
@@ -67913,15 +67833,6 @@
   "score_before": 1215,
   "score_after": 1215,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e53dced9f08d0322a92b8a88eff878f59af3b9b54fc1c57cc64f2981eb4478cf"
- },
- {
-  "function": "func_802C4E98",
-  "text": "Tried a single function-top `s32 *base = &D_8002D420` used for all D_8002D420 reads (score 960, worse than saved 105). Target loads D_8002D420 via `lui $s0,%hi` once, then `lw $v0,%lo(...)($s0)` x3; a base pointer that is then re-derived per branch adds an extra `addiu`/frame spill. Saved best (105) remains the starting point. Next step: keep `$s0` = %hi(D_8002D420) live across the function, e.g. only the first read via a pointer and the 0x80 branch reading through the same pointer without a separate `lui`.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795880832.455062,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
  },
  {
   "function": "func_80277400",
@@ -76270,15 +76181,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9b050cd702fce02cee6253874fb29235b0c06cbb84106ad9e9a46c80e7f3a783"
- },
- {
-  "function": "func_802C4E98",
-  "text": "Compiled the candidate: 105 (same as its sibling func_802C4D0C). Only residual: target keeps $s0 = %hi(D_8002D420) live and emits lw %lo($s0) at the 0x80 check; ours emits a second lui $v0. Same pattern as func_802C4D0C, where local pointers and cast bases all scored worse (960, 464, 960). Next step (untested): look for a shared-base hint in the matched neighbours (find_similar), not another local pointer.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795954272.951425,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
  },
  {
   "function": "func_8023959C",
@@ -86171,15 +86073,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:43a077bb888097cfb686c65349a450b9e9b0a0172a8ed7bae87040950cf6e809"
  },
  {
-  "function": "func_802C4E98",
-  "text": "Shared struct for adjacent flags scored 433 and retained the extra lui; matched sibling's combined condition scored 105 unchanged. Cannot get closer with these address shapes.",
-  "by": "codex-gpt-6.1-terra-4",
-  "created_at": 1796082919.793535,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
- },
- {
   "function": "func_802CDB6C",
   "text": "Rechecked 305. Branch inversion and duplicating the join assignment were unchanged; substituting the full symbol scored 946 and masking its address scored 916. Remaining jump target and delay slot register differ.",
   "by": "codex-gpt-6.1-terra-5",
@@ -90873,5 +90766,112 @@
   "score_before": 675,
   "score_after": 675,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Best score 105 (revision be006acc35f1a40136f3, plain globals). Only 2 rows differ: ours does lui $v0,%hi(D_8002D420) + lw %lo($v0) at the last read, target reuses $s0 (lui $s0 then lw %lo($s0)). Tried a s32 *__base_D_8002D420 = &D_8002D420 pointer: 960 (worse, it addiu's the base and drops %lo). Next step: keep plain globals and find a source shape that makes the compiler keep the hi half in a saved register across the 0x80 block, e.g. read D_8002D420 into a local once before the 0x80 branch. Not yet tried.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795496659.0824537,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Saved best rechecked 105; full equivalent rewrite scores same. Only mismatch is extra lui before last D_8002D420 load; target reuses s0 as %hi(D_8002D420) base. Pointer local probe previously worsened. No improvement, preserve best.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795585021.247524,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Current recheck of saved candidate e1804356d66e1a270a2d is 105 (approximately 98.9%). Local address hoist worsened to 1348; signedness and temporary variants were neutral. The only mismatch is redundant `lui $v0,%hi(D_8002D420)` before the later 0x80 flag load: target reuses `$s0` as the global base. Plain global reads are the best source; earlier pointer-local handoff also reported worse score. No repair found; preserve candidate.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795688980.952173,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Pointer-base variant: __base_D_8002D420 = &D_8002D420 used for the flag tests. Compiled twice (revisions e45784a56266fcc14f2c and 71730c9c793719a816c8).\nUnchanged at 105; the extra lui before the last D_8002D420 load remains. Target uses $s0 as the base for that load.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795690473.7476227,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; relying on the saved best (rev e1804356d66e1a270a2d, 105, ~98.9%). Only mismatch: target reuses $s0 as the global base for the later D_8002D420 (0x80 flag) load, while the candidate emits a redundant `lui $v0,%hi(D_8002D420)`. Tried by prior agents: local address hoist (1348, worse); signedness and temp variants neutral. Next step: write the function with a single `s32 *base = (s32*)&D_8002D420;`-style pointer used for all D_8002D420 reads so the compiler keeps the base in $s0, and check the 0x80 branch only.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795698370.9191773,
+  "score_before": 105,
+  "score_after": 105
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Session (haiku-low-claude): compiled saved best and tried two variants. Saved best stays at 105 (98.9%). Only mismatch: target loads D_8002D420 via $s0 base (lui $s0 once, then lw %lo(D_8002D420)($s0)); candidate emits a redundant lui $v0 before the last lw. Tried: hoisted pointer __base_D_8002D420 = &D_8002D420 used for every flag test: 960, worse (compiler reloads the address per use and shifts the prologue). Next step: keep the saved 105 source and try hoisting only the final D_8002D420 read through a pointer declared at the top, leaving the other reads as named globals.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795708211.6146598,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Session summary (claude-haiku-low-2): Re-compiled saved best (105, unchanged). Pointer-base variant for D_8002D420 scored 960, worse. Stopped at one claim: release was pushed back once until a compile was done, so this release follows that compile. Only remaining mismatch is the redundant lui $v0 before the final flag lw.\nPointer base `s32 *flags = &D_8002D420;` used for all D_8002D420 flag tests (claude-haiku-low-2)\nWorse: 960 (90.4%). Compiler emits lw $v0,($s0) with addiu $s0,$v0,%lo and extra stack spill of $s0; the target keeps lui $s0 + lw %lo(D_8002D420)($s0) and never uses the pointer as a stored value. Saved best 105 unchanged, the lui $v0 extra remains.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795731666.7339368,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Score 105 (98.9%); sole diff rows 45-46: target reuses base in $s0 (`lw $v0,%lo(D_8002D420)($s0)`), candidate emits redundant `lui $v0,%hi(D_8002D420)`. Tried: simplify identical if/else \u2192 115 (branch structure is load-bearing); local pointer flags420 \u2192 105; full pointer base \u2192 960; local repairs 1348/493/105. Baseline restored.",
+  "by": "opencode-hy4-flash-free-14",
+  "created_at": 1795817015.2097015,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Re-verified saved candidate 8e797d96ac84d19ed16b: still score 105. Only remaining diff: target keeps $s0 as the base for the D_8002D420 load at the 0x80 test (`lw $v0,%lo(D_8002D420)($s0)`), candidate emits `lui $v0,%hi(D_8002D420)` again. Tried this session: local pointer `flags = &D_8002D420` used for the 0x80 test only -> 464 (worse; forces a stack frame of 0x28 and an extra $s1). Earlier agents tried full pointer base (960), simplified if/else (115), local flags (105). Next step: try hoisting the address into the function's first use site (before the 0x28 test) so $s0 is live across the if/else joins, or accept 105.\nlocal pointer flags=&D_8002D420 used only for the 0x80 test, and earlier full-pointer base\nscore 464 (worse) for the local pointer; 105 for the saved candidate",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795824128.56514,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Tried a single function-top `s32 *base = &D_8002D420` used for all D_8002D420 reads (score 960, worse than saved 105). Target loads D_8002D420 via `lui $s0,%hi` once, then `lw $v0,%lo(...)($s0)` x3; a base pointer that is then re-derived per branch adds an extra `addiu`/frame spill. Saved best (105) remains the starting point. Next step: keep `$s0` = %hi(D_8002D420) live across the function, e.g. only the first read via a pointer and the 0x80 branch reading through the same pointer without a separate `lui`.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795880832.455062,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Compiled the candidate: 105 (same as its sibling func_802C4D0C). Only residual: target keeps $s0 = %hi(D_8002D420) live and emits lw %lo($s0) at the 0x80 check; ours emits a second lui $v0. Same pattern as func_802C4D0C, where local pointers and cast bases all scored worse (960, 464, 960). Next step (untested): look for a shared-base hint in the matched neighbours (find_similar), not another local pointer.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795954272.951425,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
+ },
+ {
+  "function": "func_802C4E98",
+  "text": "Shared struct for adjacent flags scored 433 and retained the extra lui; matched sibling's combined condition scored 105 unchanged. Cannot get closer with these address shapes.",
+  "by": "codex-gpt-6.1-terra-4",
+  "created_at": 1796082919.793535,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
  }
 ]
