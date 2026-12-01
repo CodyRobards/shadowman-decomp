@@ -2964,15 +2964,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:209903f91d157497b572f6fe32c220a7d48ffc8898003aa9cc2b0fce8d6970fc"
  },
  {
-  "function": "func_802368F0",
-  "text": "Best 950 (70%). Target shape: dx=a1[0]-a0[0], dz=a1[2]-a0[2], dy=a1[1]-a0[1]; result = -(func_8011B7E0(dy, sqrt(dx*dx+dz*dz)) * *(f32*)0x2023DC); if (result < 0) result += *(f32*)0x2023E0. The sqrt is an inline sqrt.s in the call's delay slot with no errno check. __builtin_sqrtf adds a NaN check and an extra frame, so it scores 1287. Donor func_80236880 uses different constant addresses (0x2023D0/D4/D8), so don't copy its constants. search_flags found no better flags. Next step: find a sqrt spelling that emits a bare sqrt.s (for example a helper or macro that the compiler inlines without math-errno), then retry the 0x18 frame.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795489920.2046468,
-  "score_before": 1500,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
- },
- {
   "function": "func_80233DC4",
   "text": "Best 230 (93.0%) at rev c5f0e2c7ae769bac9b48: node=*(s32**)D_8005EA14; loop body inner=*(node+8)->0x6C, r=func_80233CD8(D_8005EA14,*inner), v=r->0x64, node=*node, D_8005E9EC=r, D_80061A10=v. Remaining: target loads node->next before storing D_8005E9EC, and the D_80061A10 store sits in the bnez delay slot. Tried: separate nx temp (490, worse).\nseparate nx temp for next node\n490 (worse)",
   "by": "claude-haiku-low-1",
@@ -20008,15 +19999,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a52783dfbe4b392ddb47b0a56ce41eeb5edbcf8cc33f7c282e930e6545ba7b47"
  },
  {
-  "function": "func_802368F0",
-  "text": "Verified inherited source at 950. Tried explicit 3D dx/dz/dy sum with __builtin_sqrtf and sqrtf; both scored 1260 and produced the same 40-insn sequence, with inline NaN handling. Target is 32 insns and calls sqrtf with accumulated X/Z squares plus Y square; sqrt.s is in the call delay slot. Restored saved best. Next step: use compiler_experiments or a typed helper/prototype that causes SN to emit inline sqrt.s on sqrtf call while preserving target accumulator register ordering.\nChanged the incorrect two-argument sqrtf input to a 3D squared-distance sum using __builtin_sqrtf and sqrtf; both emitted same 40-insn output, score 1260.\nTarget uses sqrtf call with sqrt.s in delay slot; tests introduced builtin NaN-check sequence; saved best restored at 950.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795562978.032382,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
- },
- {
   "function": "func_8023F818",
   "text": "Rechecked saved best score 135 (31/32 instructions). Target has an extra second load of p->y at offset 4 after denominator calculation and before division; this register reuse remains the main structural difference. Volatile struct changed result to 370; rewriting to compute all scaled values before stores changed to 670. Baseline source repeated score 135. Saved best restored.\nRecompiled saved best (135); volatile V raised to 370; precomputing scaled coordinate locals then stores scored 670.\nVolatile loads disrupted optimization. Main exact remaining target-only op is reload p->y before division; FPR allocation differences remain.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22504,15 +22486,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:183a4db1bfa7b6be3426ab3178fa73990d87e43337f4b49e74101a89d3923071"
  },
  {
-  "function": "func_802368F0",
-  "text": "Not matched; saved best 950 (inherited). Tried this session, all worse than 950: (1) dummy 2-arg sqrtf: 1177; (2) single sqrtf(f32) with inline 3-term sum: 1809; (3) sqrtf(f32) with dx/dy/dz locals: 1137. The target computes the sum in $f14 and calls sqrt.s inline in a call delay slot, with a 0x18 frame and no spill. Our versions add a 0x20 frame and sdc1 spills (the extra local and the sqrt guard `c.eq.s`/`bc1t` appear in our code). Next step: keep the saved 950 source, and only test a version where the dy term is computed after the call so the call's argument register is $f12 with no spill.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795577077.5188346,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
- },
- {
   "function": "func_80233D40",
   "text": "Best 405 (revision 5b70b895859989cdf9a6). Target has `ori $s1,$s1,0xFF` in the delay slot of the first jal, so the 0xFF OR happens before the first call on an uninitialized local; mine places it after. Tried: 0xFF vs 255 masks, separate mask local m (all still 405, no change). Next step: keep arg0 passed directly to all three calls, and try making the first call's result feed a fresh local while the 0xFF OR stays on the uninitialized local before it (x |= 0xFF; then x = x ... with call result in a separate temp).",
   "by": "claude-haiku-low-10",
@@ -24886,14 +24859,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:0655ebfa5aec8a620cb1c53e7f76ae8b99f9a8827e14a23dc4148bf1e7d5be4c"
  },
  {
-  "function": "func_802368F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; no new evidence. Inherited saved best 950 is from earlier attempts (sqrtf variants scored 1137 to 1809). Next step: test whether the target's sum is accumulated in $f14 with sqrt.s in the call delay slot by using a single expression `sqrtf(dx*dx + dy*dy + dz*dz)`-style grouping with explicit f32 locals, not a 2-arg sqrtf.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795581745.4929945,
-  "score_before": 950,
-  "score_after": 950
- },
- {
   "function": "func_80274124",
   "text": "Recompiled candidate with declared D_8007AFF8: saved and current recheck 300/56-target-instructions; candidate emits same body plus bnez $s1, branch and break 7 at target instruction 36. Target has bare `divu $zero,$v0,$s1; mfhi $v1` with no zero guard. This exactly matches blocker from func_802721D8 (and handoff points to it): source-level `% arg1` under sn-n64-281 injects guard. No edits improved it; saved revision f30ed7ee1635b8d66198 retained. Reusable discovery: the exact unchecked-divisor trap persists in two related functions, target function 80274124 uses `arg1` saved to $s1; likely requires compiler profile/source idiom that suppresses division guard, not unrelated control-flow changes.",
   "by": "codex-gpt-6-luna-low-4",
@@ -25511,15 +25476,6 @@
   "score_before": 27720,
   "score_after": 27720,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:9cc3b9917b54819f635eed59004e1f1ab1bae88e3f683664f258a01761d46026"
- },
- {
-  "function": "func_802368F0",
-  "text": "(a) inherited sqrtf(f32,f32) call form: 950 (saved best). (b) inline three-term sum of squares with __builtin_sqrtf: 1280, worse.\nNo improvement. Target has no sqrtf call and only two sub.s/mul.s pairs before one add.s and sqrt.s, so the three-term form cannot match. Plain C edits to these two candidates cannot get closer; the next move is a structural change.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795582987.7915742,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
  },
  {
   "function": "func_8023DF7C",
@@ -27229,15 +27185,6 @@
   "score_before": 10997,
   "score_after": 10997,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cdfb8d8eeabac4bd5910143e361615caf02dc26094531f865ab323a1f75eea96"
- },
- {
-  "function": "func_802368F0",
-  "text": "(1) sqrtf(dy, __builtin_sqrtf(dx*dx+dz*dz)): 1137. (2) sqrtf(dy, sqrtf(dx*dx+dz*dz, 0.0f)): 1177. Both worse than saved best 950.\nBuiltin sqrt adds a NaN check (c.eq.s/bc1t) and a 0x20 frame with sdc1 spills; the second form emits a real jal. Target has one jal sqrtf with sqrt.s in its delay slot and 0x18 frame.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795585124.827196,
-  "score_before": 1137,
-  "score_after": 1137,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
  },
  {
   "function": "func_80114380",
@@ -30042,15 +29989,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
-  "function": "func_802368F0",
-  "text": "Verified 525 (was 950) with the difference separated into locals: dz = arg1[2]-arg0[2]; dx = arg1[0]-arg0[0]; dy = dz*dz + dx*dx; var = -(sqrtf(dy, dx) * *(f32*)0x2023DC). Remaining: target loads ($a1) and ($a0) before computing the z diff in $f14 and then uses sqrt.s in $f14 with lwc1 $f12, 4($a0) x2 (the y component is read at offset 4, not 8). The draft's loads are at offsets 8 and 0. Next step: reorder the member reads so the offset-4 component (y) is subtracted first, with the sum built in $f14.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795589768.9526107,
-  "score_before": 1137,
-  "score_after": 525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
- },
- {
   "function": "func_8029B9F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best stays 660. The target draft has 8 params but the stack loads (0x44/0x48/0x4C from caller area) and the 0x215BB4 constant reload before the 0x58 store show the real order differs. Did not get to a new compile this session (low budget). Next step: rebuild the signature from stack-slot usage (args 4-7 at caller sp+0x10..0x1C) and reorder the 0x215BB0/0x215BB4 loads to follow the target's lwc1 sequence.",
   "by": "claude-haiku-low-1",
@@ -31817,15 +31755,6 @@
   "score_before": 1188,
   "score_after": 1188,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
-  "function": "func_802368F0",
-  "text": "Best now 345 (was 525): s = dx*dx + dz*dz with dx=a1[0]-a0[0], dz=a1[2]-a0[2], dy=a1[1]-a0[1], then var = -(sqrtf(dy, s) * K), with the usual `if (var < 0) var += K2`. The target has a bare sqrt.s on s in the jal delay slot (so the sqrt is applied to s before sqrtf is called). __builtin_sqrtf adds a NaN-check branch and a bigger frame (1137), so avoid it. Remaining diffs are sqrt.s and register order.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795619609.6016467,
-  "score_before": 525,
-  "score_after": 345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
  },
  {
   "function": "func_80106A90",
@@ -38423,15 +38352,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:be7b8cab356bbf207a4e57953554161edea2ec66e48fedce1d9ae116f11770b9"
  },
  {
-  "function": "func_802368F0",
-  "text": "Best this claim: 345 (89.2%). Source: f32 dx, dy, dz locals; s = dx*dx + dz*dz; var = -(__builtin_sqrtf(dy, s) * *(f32 *)0x2023DC); if (var < 0.0f) var += *(f32 *)0x2023E0; return var. The only remaining difference is the missing `sqrt.s $f14,$f14` before the 2-arg helper call (the target sqrt's `s` in the jal delay slot). The 2-arg `__builtin_sqrtf(f32,f32)` call is correct for the dy argument. Earlier `sqrtf(s)` form adds a NaN-check branch (score 1287), so do not use a library sqrtf.\nNext step (untested): make the sqrt a single-arg builtin on s in the argument position, e.g. `__builtin_sqrtf(dy, __builtin_sqrtf(s))` with a one-arg declaration, or a `sqrt` form that the compiler inlines without a NaN check; check `last_diff` for the sqrt.s row before retrying other changes. Saved best 170 is a different draft; compare current trials to 345.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795662937.671557,
-  "score_before": 1287,
-  "score_after": 345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
- },
- {
   "function": "func_80230834",
   "text": "Session attempt (haiku-low), no match, still 140 (95%). Tried: externs fixed; `saved = arg1` local; split base/off/p into separate assignments. All scored 140 with identical instructions. Why stopping: the diff is entirely register allocation (target keeps arg1 in $a3 and reuses $v0 for the global base), and these source-level changes do not alter it. Hypothesis not yet tested: the target's `move $a3,$a1` suggests arg1 is copied before a call that clobbers $a1, so try an explicit temp declared before the if, or swap the two call argument orders. Next step: test that once, then move on.",
   "by": "claude-haiku-low-23",
@@ -41291,15 +41211,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:816b4067a083f71eac500b70c3ad757023c8ef5769dedc5bc1fc62204f6b43d8"
  },
  {
-  "function": "func_802368F0",
-  "text": "Saved best 170 (rev 4a09cf49020db4499cab / rechecked a318c8d6c40ac0dc520f) has only 4 differing rows: target's `sqrt.s $f14,$f14` in the jal delay slot is missing, plus 2 register rows and add.s timing. Target calls the 2-arg helper __builtin_sqrtf(dy, sqrt(dx*dx+dz*dz)); our call passes raw sum. Trials this session (all worse): (1) one-arg `__builtin_sqrtf(s)` from context prototype with 2-arg helper renamed: score 1287, emits jal sqrtf + c.eq.s/bc1t NaN check, 0x20 frame and sdc1 spill; (2) explicit `f32 sqrtf(f32);`: also 1287, unresolved sqrtf symbol; (3) dx/dy/dz locals with raw sum: 345 (11 reg/order rows); (4) same with dy separated: 345, identical output. Diagnostic try_compiler: -ffast-math still emits jal ?sqrtf (no bare sqrt.s); -fno-trapping-math/-fno-math-errno rejected by profile; `__sqrtf` is an unresolved call (657 diagnostic); KMC still lacks sqrt.s. Need a source spelling or project macro that lowers to bare sqrt.s with no NaN guard before instruction-level tuning can converge.\none-arg __builtin_sqrtf(s) / sqrtf(s) / __sqrtf(s) and dx/dy/dz locals\none-arg builtin forms emit NaN check + spills (1287); locals-only forms reach 345 with 11 register rows; saved best remains 170",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795673916.1084228,
-  "score_before": 345,
-  "score_after": 170,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
- },
- {
   "function": "func_801133B0",
   "text": "Best 115, pure regalloc (23 rows): target var_t3\u2192t3,t1\u2192t1,t4\u2192t4,t5\u2192t5,t2\u2192t2; ours t3\u2192t1,t1\u2192t4,t4\u2192t2,t5\u2192t3,t2\u2192t5. var_t0\u2192t0,t6\u2192t6,t7\u2192t7 match. Target init order var_t0=0;var_t6=var_t4;var_t2=temp_v0 vs ours var_t6=var_t4;var_t0=0;var_t2=temp_v0. Tried: clean nested loops\u21923425; swap t5/t6 decls\u2192same 115 (already judged); local repairs\u2192125/neutral. Saved best 491526e0bfc658bd59b7.",
   "by": "opencode-hy4-flash-free-10",
@@ -43757,15 +43668,6 @@
   "score_before": 1150,
   "score_after": 1150,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fb5e07073519ca9e80f953e103c8b95dcd7edbccc2b365dbb4d57b93ec5fa003"
- },
- {
-  "function": "func_802368F0",
-  "text": "Unmatched; released at move-on. Target: dx=a1[0]-a0[0], dz=a1[2]-a0[2], s=dx*dx+dz*dz (dz squared first in some orderings), dy=a1[1]-a0[1] passed as first arg to a 2-arg builtin __builtin_sqrtf(dy, sqrt(s)), where sqrt.s sits in the jal delay slot. Then v=-(r*K1 @0x2023DC), if v<0 v+=K2 @0x2023E0. Best is the saved 170 (rev 4a09cf49020db4499cab). This session: prototype (f32,f32) with sqrtf(...) inner -> 1287 (sqrtf not a known symbol); unprototyped builtin -> 737 (f32 promoted to double via cvt.d.s); inlining s into the call with dy computed last -> 345 (missing sqrt.s; sqrt.s is never emitted for the single-expression form). Next step: find the spelling that makes the compiler emit sqrt.s for the inner value while keeping the 2-arg call; try the saved-170 source with the dx/dz/dy order from the target and only the inner sqrt changed.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795681958.0230923,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
  },
  {
   "function": "func_80273C5C",
@@ -48756,15 +48658,6 @@
   "score_before": 2341,
   "score_after": 2341,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
-  "function": "func_802368F0",
-  "text": "No match. Best saved 170 (rev 4a09cf49020d...); best compiled this session 345 (rev 75fa26f42f5c...). Tried: sqrt on the sum passed as the 2nd arg of a 2-arg __builtin_sqrtf(dy, s) gives 345, but no inline sqrt.s is emitted. Using sqrtf(s) inline gives 1287 and an unknown symbol `sqrtf`. Context.h declares `__builtin_sqrtf(f32)` 1-arg, which conflicts with the 2-arg prototype (warning only). Target: sum in $f14, `sqrt.s $f14,$f14` in the jal delay slot, dy in $f12. Next step: get the sqrt as an inline op on s before the call, e.g. a 1-arg sqrt that the compiler lowers to sqrt.s; the jal target must be taken as a 2-arg function. Do not use `sqrtf` unless rename_symbol resolves it.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795698591.1261148,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
  },
  {
   "function": "func_802B1A0C",
@@ -62192,15 +62085,6 @@
   "score_before": 2244,
   "score_after": 1281,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
- },
- {
-  "function": "func_802368F0",
-  "text": "Best verified score 170 (32 target insns, 4 differing rows): target computes s = dx*dx + dz*dz before loading arg1[1], then has `sqrt.s $f14,$f14` in the `jal sqrtf` delay slot; the saved best passes s directly and computes its add.s in the delay slot. Two lwc1 register swaps on the [2] loads follow from that. Tried this session: `sqrt(s)` via `f32 sqrt(f32)` -> 1144 (extra call/frame); `__builtin_sqrtf(s)` -> 1814 (c.eq.s NaN check + spills); block-scoped 2-arg sqrtf plus 1-arg builtin -> 1814 (identical output); function-pointer cast for 2-arg call -> 2118. All regressed; saved_best restored as continuation.",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795813312.0887015,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
  },
  {
   "function": "func_8011ACD8",
@@ -78488,14 +78372,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
  },
  {
-  "function": "func_802368F0",
-  "text": "Saved best score 170 retained. Existing handoff says target's dx\u00b2+dz\u00b2 sum is formed before loading dy, with sqrt.s in jal sqrtf delay slot; saved source's current two-argument sqrtf declaration/call is invalid under compiler (two arg diagnostic). Tried changing declaration to one-argument sqrtf; compiler still reports call has too many arguments, so restored saved best. No verified improvement.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795947887.5526485,
-  "score_before": 170,
-  "score_after": 170
- },
- {
   "function": "func_8011C0B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked to free the claim. Previous notes: the candidate's rdata constants (0x102AD0-0x102B38) are guessed and the symbols do not link. Next step: read_data at 0x102AD0-0x102B38 to get the real double values, define them as f64 globals, then re-judge the best candidate (3940) before changing the parser body.",
   "by": "claude-haiku-low-2",
@@ -88582,15 +88458,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  },
  {
-  "function": "func_802368F0",
-  "text": "Saved best remains score 170. One-argument sqrtf variants compile and score 1130\u20131350; moved on at 4/4. Target loads dx and dz, squares/sums, then computes dy for sqrtf argument setup; sqrt.s sum is in jal delay slot, result is scaled then negated and wrapped by a negative test. Current candidate diffs include result register allocation and multiply operand order. Next step: correct the call to sqrtf(dy) while preserving sum computation in the call delay slot, then test the target's precise `sum * scale` then negation expression and compare FPR allocation.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796076081.9678926,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
- },
- {
   "function": "func_80230BF4",
   "text": "Readable rewrite compile score 2215; candidate had symbol mistake D_80059890 for count; target count global is D_8005989C as a 32-bit load. Historical best 625; target begins lwu count then early zero-check, outer loop records at D_80059890 + i*8, on key match sweeps all records comparing IDs and clears matching entries.",
   "by": "codex-gpt-6-luna-low-14",
@@ -90841,5 +90708,138 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7f8e20c12a27fa0ee9bb78d1aa899aae1bb091fd4a254343b3e74f22f253f377"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Best 950 (70%). Target shape: dx=a1[0]-a0[0], dz=a1[2]-a0[2], dy=a1[1]-a0[1]; result = -(func_8011B7E0(dy, sqrt(dx*dx+dz*dz)) * *(f32*)0x2023DC); if (result < 0) result += *(f32*)0x2023E0. The sqrt is an inline sqrt.s in the call's delay slot with no errno check. __builtin_sqrtf adds a NaN check and an extra frame, so it scores 1287. Donor func_80236880 uses different constant addresses (0x2023D0/D4/D8), so don't copy its constants. search_flags found no better flags. Next step: find a sqrt spelling that emits a bare sqrt.s (for example a helper or macro that the compiler inlines without math-errno), then retry the 0x18 frame.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795489920.2046468,
+  "score_before": 1500,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Verified inherited source at 950. Tried explicit 3D dx/dz/dy sum with __builtin_sqrtf and sqrtf; both scored 1260 and produced the same 40-insn sequence, with inline NaN handling. Target is 32 insns and calls sqrtf with accumulated X/Z squares plus Y square; sqrt.s is in the call delay slot. Restored saved best. Next step: use compiler_experiments or a typed helper/prototype that causes SN to emit inline sqrt.s on sqrtf call while preserving target accumulator register ordering.\nChanged the incorrect two-argument sqrtf input to a 3D squared-distance sum using __builtin_sqrtf and sqrtf; both emitted same 40-insn output, score 1260.\nTarget uses sqrtf call with sqrt.s in delay slot; tests introduced builtin NaN-check sequence; saved best restored at 950.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795562978.032382,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Not matched; saved best 950 (inherited). Tried this session, all worse than 950: (1) dummy 2-arg sqrtf: 1177; (2) single sqrtf(f32) with inline 3-term sum: 1809; (3) sqrtf(f32) with dx/dy/dz locals: 1137. The target computes the sum in $f14 and calls sqrt.s inline in a call delay slot, with a 0x18 frame and no spill. Our versions add a 0x20 frame and sdc1 spills (the extra local and the sqrt guard `c.eq.s`/`bc1t` appear in our code). Next step: keep the saved 950 source, and only test a version where the dy term is computed after the call so the call's argument register is $f12 with no spill.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795577077.5188346,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; no new evidence. Inherited saved best 950 is from earlier attempts (sqrtf variants scored 1137 to 1809). Next step: test whether the target's sum is accumulated in $f14 with sqrt.s in the call delay slot by using a single expression `sqrtf(dx*dx + dy*dy + dz*dz)`-style grouping with explicit f32 locals, not a 2-arg sqrtf.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795581745.4929945,
+  "score_before": 950,
+  "score_after": 950
+ },
+ {
+  "function": "func_802368F0",
+  "text": "(a) inherited sqrtf(f32,f32) call form: 950 (saved best). (b) inline three-term sum of squares with __builtin_sqrtf: 1280, worse.\nNo improvement. Target has no sqrtf call and only two sub.s/mul.s pairs before one add.s and sqrt.s, so the three-term form cannot match. Plain C edits to these two candidates cannot get closer; the next move is a structural change.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795582987.7915742,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "(1) sqrtf(dy, __builtin_sqrtf(dx*dx+dz*dz)): 1137. (2) sqrtf(dy, sqrtf(dx*dx+dz*dz, 0.0f)): 1177. Both worse than saved best 950.\nBuiltin sqrt adds a NaN check (c.eq.s/bc1t) and a 0x20 frame with sdc1 spills; the second form emits a real jal. Target has one jal sqrtf with sqrt.s in its delay slot and 0x18 frame.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795585124.827196,
+  "score_before": 1137,
+  "score_after": 1137,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Verified 525 (was 950) with the difference separated into locals: dz = arg1[2]-arg0[2]; dx = arg1[0]-arg0[0]; dy = dz*dz + dx*dx; var = -(sqrtf(dy, dx) * *(f32*)0x2023DC). Remaining: target loads ($a1) and ($a0) before computing the z diff in $f14 and then uses sqrt.s in $f14 with lwc1 $f12, 4($a0) x2 (the y component is read at offset 4, not 8). The draft's loads are at offsets 8 and 0. Next step: reorder the member reads so the offset-4 component (y) is subtracted first, with the sum built in $f14.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795589768.9526107,
+  "score_before": 1137,
+  "score_after": 525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Best now 345 (was 525): s = dx*dx + dz*dz with dx=a1[0]-a0[0], dz=a1[2]-a0[2], dy=a1[1]-a0[1], then var = -(sqrtf(dy, s) * K), with the usual `if (var < 0) var += K2`. The target has a bare sqrt.s on s in the jal delay slot (so the sqrt is applied to s before sqrtf is called). __builtin_sqrtf adds a NaN-check branch and a bigger frame (1137), so avoid it. Remaining diffs are sqrt.s and register order.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795619609.6016467,
+  "score_before": 525,
+  "score_after": 345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Best this claim: 345 (89.2%). Source: f32 dx, dy, dz locals; s = dx*dx + dz*dz; var = -(__builtin_sqrtf(dy, s) * *(f32 *)0x2023DC); if (var < 0.0f) var += *(f32 *)0x2023E0; return var. The only remaining difference is the missing `sqrt.s $f14,$f14` before the 2-arg helper call (the target sqrt's `s` in the jal delay slot). The 2-arg `__builtin_sqrtf(f32,f32)` call is correct for the dy argument. Earlier `sqrtf(s)` form adds a NaN-check branch (score 1287), so do not use a library sqrtf.\nNext step (untested): make the sqrt a single-arg builtin on s in the argument position, e.g. `__builtin_sqrtf(dy, __builtin_sqrtf(s))` with a one-arg declaration, or a `sqrt` form that the compiler inlines without a NaN check; check `last_diff` for the sqrt.s row before retrying other changes. Saved best 170 is a different draft; compare current trials to 345.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795662937.671557,
+  "score_before": 1287,
+  "score_after": 345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Saved best 170 (rev 4a09cf49020db4499cab / rechecked a318c8d6c40ac0dc520f) has only 4 differing rows: target's `sqrt.s $f14,$f14` in the jal delay slot is missing, plus 2 register rows and add.s timing. Target calls the 2-arg helper __builtin_sqrtf(dy, sqrt(dx*dx+dz*dz)); our call passes raw sum. Trials this session (all worse): (1) one-arg `__builtin_sqrtf(s)` from context prototype with 2-arg helper renamed: score 1287, emits jal sqrtf + c.eq.s/bc1t NaN check, 0x20 frame and sdc1 spill; (2) explicit `f32 sqrtf(f32);`: also 1287, unresolved sqrtf symbol; (3) dx/dy/dz locals with raw sum: 345 (11 reg/order rows); (4) same with dy separated: 345, identical output. Diagnostic try_compiler: -ffast-math still emits jal ?sqrtf (no bare sqrt.s); -fno-trapping-math/-fno-math-errno rejected by profile; `__sqrtf` is an unresolved call (657 diagnostic); KMC still lacks sqrt.s. Need a source spelling or project macro that lowers to bare sqrt.s with no NaN guard before instruction-level tuning can converge.\none-arg __builtin_sqrtf(s) / sqrtf(s) / __sqrtf(s) and dx/dy/dz locals\none-arg builtin forms emit NaN check + spills (1287); locals-only forms reach 345 with 11 register rows; saved best remains 170",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795673916.1084228,
+  "score_before": 345,
+  "score_after": 170,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Unmatched; released at move-on. Target: dx=a1[0]-a0[0], dz=a1[2]-a0[2], s=dx*dx+dz*dz (dz squared first in some orderings), dy=a1[1]-a0[1] passed as first arg to a 2-arg builtin __builtin_sqrtf(dy, sqrt(s)), where sqrt.s sits in the jal delay slot. Then v=-(r*K1 @0x2023DC), if v<0 v+=K2 @0x2023E0. Best is the saved 170 (rev 4a09cf49020db4499cab). This session: prototype (f32,f32) with sqrtf(...) inner -> 1287 (sqrtf not a known symbol); unprototyped builtin -> 737 (f32 promoted to double via cvt.d.s); inlining s into the call with dy computed last -> 345 (missing sqrt.s; sqrt.s is never emitted for the single-expression form). Next step: find the spelling that makes the compiler emit sqrt.s for the inner value while keeping the 2-arg call; try the saved-170 source with the dx/dz/dy order from the target and only the inner sqrt changed.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795681958.0230923,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "No match. Best saved 170 (rev 4a09cf49020d...); best compiled this session 345 (rev 75fa26f42f5c...). Tried: sqrt on the sum passed as the 2nd arg of a 2-arg __builtin_sqrtf(dy, s) gives 345, but no inline sqrt.s is emitted. Using sqrtf(s) inline gives 1287 and an unknown symbol `sqrtf`. Context.h declares `__builtin_sqrtf(f32)` 1-arg, which conflicts with the 2-arg prototype (warning only). Target: sum in $f14, `sqrt.s $f14,$f14` in the jal delay slot, dy in $f12. Next step: get the sqrt as an inline op on s before the call, e.g. a 1-arg sqrt that the compiler lowers to sqrt.s; the jal target must be taken as a 2-arg function. Do not use `sqrtf` unless rename_symbol resolves it.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795698591.1261148,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Best verified score 170 (32 target insns, 4 differing rows): target computes s = dx*dx + dz*dz before loading arg1[1], then has `sqrt.s $f14,$f14` in the `jal sqrtf` delay slot; the saved best passes s directly and computes its add.s in the delay slot. Two lwc1 register swaps on the [2] loads follow from that. Tried this session: `sqrt(s)` via `f32 sqrt(f32)` -> 1144 (extra call/frame); `__builtin_sqrtf(s)` -> 1814 (c.eq.s NaN check + spills); block-scoped 2-arg sqrtf plus 1-arg builtin -> 1814 (identical output); function-pointer cast for 2-arg call -> 2118. All regressed; saved_best restored as continuation.",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795813312.0887015,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Saved best score 170 retained. Existing handoff says target's dx\u00b2+dz\u00b2 sum is formed before loading dy, with sqrt.s in jal sqrtf delay slot; saved source's current two-argument sqrtf declaration/call is invalid under compiler (two arg diagnostic). Tried changing declaration to one-argument sqrtf; compiler still reports call has too many arguments, so restored saved best. No verified improvement.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795947887.5526485,
+  "score_before": 170,
+  "score_after": 170
+ },
+ {
+  "function": "func_802368F0",
+  "text": "Saved best remains score 170. One-argument sqrtf variants compile and score 1130\u20131350; moved on at 4/4. Target loads dx and dz, squares/sums, then computes dy for sqrtf argument setup; sqrt.s sum is in jal delay slot, result is scaled then negated and wrapped by a negative test. Current candidate diffs include result register allocation and multiply operand order. Next step: correct the call to sqrtf(dy) while preserving sum computation in the call delay slot, then test the target's precise `sum * scale` then negation expression and compare FPR allocation.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796076081.9678926,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
  }
 ]
