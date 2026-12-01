@@ -26,7 +26,7 @@ extern s32 D_8005E9F0;
 extern s32 D_8005EA14;
 extern void *D_8005EA2C;
 
-s32 func_802329F0(void *arg0_in, f32 arg1, s32 arg2) {
+s32 func_802329F0(void *arg0_in, f32 arg1, u8 arg2) {
   void * arg0;
     f32 sp10[4];
     f32 temp_ft0;
@@ -47,9 +47,12 @@ s32 func_802329F0(void *arg0_in, f32 arg1, s32 arg2) {
             if (func_8023193C(sp10) & 1) {
                 return 0;
             }
-            goto block_6;
+            if (((arg2 & 4) == 0) || (D_8005E9F0 == 0) || (D_8002D2B0 == 0) || ((var_v0 = 0, (func_802D0B28(D_8005EA14, D_8002D2B4, 0) != 0)) && (temp_v0 = func_80232908(arg0), var_v0 = 1, (*(s32 *)(D_8002D2B0 + (temp_v0 >> 3)) == 0)) && (var_v0 = 0, (((1 >> (temp_v0 & 7)) & 1) == 0)))) {
+                var_v0 = 1;
+            }
+            /* Duplicate return node #13. Try simplifying control flow for better match */
+            return var_v0;
         }
-block_6:
         if (((arg2 & 4) == 0) || (D_8005E9F0 == 0) || (D_8002D2B0 == 0) || ((var_v0 = 0, (func_802D0B28(D_8005EA14, D_8002D2B4, 0) != 0)) && (temp_v0 = func_80232908(arg0), var_v0 = 1, (*(s32 *)(D_8002D2B0 + (temp_v0 >> 3)) == 0)) && (var_v0 = 0, (((1 >> (temp_v0 & 7)) & 1) == 0)))) {
             var_v0 = 1;
         }

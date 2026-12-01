@@ -23,6 +23,7 @@ extern s32 D_8006A5B4;
 
 void func_802416BC(s32 arg0, s32 arg1) {
     f32 temp_f0;
+    volatile f64 force_frame;
     s32 var_s2;
     s32 var_s3;
     void *temp_v1;

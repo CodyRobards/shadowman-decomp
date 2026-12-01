@@ -22,6 +22,7 @@ s32 func_8010B17C(s32 arg0, s32 arg1) {
     u32 temp_s3;
     u32 temp_s2;
     u32 temp_v0;
+    u32 temp_v1;
     s32 temp;
     s32 upd1;
 
@@ -34,9 +35,10 @@ s32 func_8010B17C(s32 arg0, s32 arg1) {
     }
     while (var_s1 != NULL) {
         temp_v0 = ((Rec_var_s1 *)var_s1)->m8;
+        temp_v1 = temp_v0 + 0x300;
         if (temp_s3 >= temp_v0) {
             var_s0_2 = var_s1;
-            if ((temp_v0 + 0x300) < (temp_s3 + arg1)) {
+            if ((s32)temp_v1 < (s32)(temp_s3 + arg1)) {
                 var_s1 = ((Rec_var_s1 *)var_s1)->m0;
                 continue;
             }

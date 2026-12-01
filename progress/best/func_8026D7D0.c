@@ -31,14 +31,15 @@ u32 func_8026D7D0(u8 *arg0)
     var_v0 = arg0;
     do
     {
-      var_v1 = *var_v0;
+      var_v1 = arg0[var_a3];
       if ((((var_v1 >= 0x30U) && (((u32) (var_v1 - 0x3A)) >= 7U)) && (((u32) (var_v1 - 0x5B)) >= 6U)) && (var_v1 < 0x7BU))
       {
         if (((u32) (var_v1 - 0x61)) < 0x1AU)
         {
           var_v1 &= 0xDF;
         }
-        var_a0 = (var_a0 ^ (var_v1 << (var_a3 & 7))) ^ var_a1;
+        var_a0 ^= var_v1 << (var_a3 & 7);
+        var_a0 ^= var_a1;
         temp_v1 = (var_v1 + var_a3) & 7;
         var_a2 = 0;
         if (temp_v1 != 0)

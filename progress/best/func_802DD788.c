@@ -13,7 +13,7 @@ s32 func_802DD788(void *arg0, s32 arg1, void *arg2) {
     unsigned int temp;
     unsigned int temp2;
 
-    temp = (unsigned int)arg1 >> 16;
+    temp = (unsigned int)((s32)arg1 >> 16);
     sh = temp;
     temp2 = (sh & 0xFF) >> 2;
     val = sh & 0xFFFF;

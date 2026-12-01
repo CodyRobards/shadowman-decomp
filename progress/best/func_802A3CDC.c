@@ -16,6 +16,7 @@ inline static char *inline_fn(void *arg0)
 
 void func_802A3CDC(void *arg0)
 {
+    s32 *__base_D_8007DB78;
   f32 __repair_store_0;
   f32 __repair_store_1;
   f32 __repair_store_2;
@@ -74,7 +75,8 @@ void func_802A3CDC(void *arg0)
   *((f32 *) (inline_fn(arg0) + 0)) = __repair_store_0;
   *((f32 *) (inline_fn(arg0) + 4)) = __repair_store_1;
   *((f32 *) (inline_fn(arg0) + 8)) = __repair_store_2;
-  temp_f0 = (*((f32 *) (inline_fn(arg0) + 0x54))) - (*((f32 *) (inline_fn(&D_8007DB78) + 0x14)));
+  __base_D_8007DB78 = &D_8007DB78;
+  temp_f0 = (*((f32 *) (inline_fn(arg0) + 0x54))) - (*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14)));
   temp_s2 = *((s32 **) (inline_fn(arg0) + 0x44));
   *((f32 *) (inline_fn(arg0) + 0x54)) = temp_f0;
   if (temp_f0 <= 0.0f)
@@ -91,15 +93,15 @@ void func_802A3CDC(void *arg0)
   *((f32 *) (inline_fn(arg0) + 0x20)) = (f32) (sp18[2] - (*((f32 *) (inline_fn(arg0) + 8))));
   if ((*((u8 *) (inline_fn(arg0) + 0x72))) == 1)
   {
-    var_f11 = (*((f32 *) (inline_fn(arg0) + 0x28))) - ((*((f32 *) (inline_fn(&D_8007DB78) + 0x14))) * (*((f32 *) 0x216118)));
+    var_f11 = (*((f32 *) (inline_fn(arg0) + 0x28))) - ((*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14))) * (*((f32 *) 0x216118)));
   }
   else
   {
-    var_f11 = (*((f32 *) (inline_fn(arg0) + 0x28))) + ((*((f32 *) (inline_fn(&D_8007DB78) + 0x14))) * (*((f32 *) 0x21611C)));
+    var_f11 = (*((f32 *) (inline_fn(arg0) + 0x28))) + ((*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14))) * (*((f32 *) 0x21611C)));
   }
   *((f32 *) (inline_fn(arg0) + 0x28)) = var_f11;
-  *((f32 *) (inline_fn(arg0) + 0x10)) = (f32) ((*((f32 *) (inline_fn(arg0) + 0x10))) + ((*((f32 *) (inline_fn(&D_8007DB78) + 0x14))) * (*((f32 *) 0x216120))));
-  *((f32 *) (inline_fn(arg0) + 0x4C)) = (f32) ((*((f32 *) (inline_fn(arg0) + 0x4C))) + ((*((f32 *) (inline_fn(&D_8007DB78) + 0x14))) * (*((f32 *) 0x216124))));
+  *((f32 *) (inline_fn(arg0) + 0x10)) = (f32) ((*((f32 *) (inline_fn(arg0) + 0x10))) + ((*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14))) * (*((f32 *) 0x216120))));
+  *((f32 *) (inline_fn(arg0) + 0x4C)) = (f32) ((*((f32 *) (inline_fn(arg0) + 0x4C))) + ((*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14))) * (*((f32 *) 0x216124))));
   temp_v0 = func_80296738(0xC);
   D_8002C1B0 = temp_v0;
   if ((temp_v0 != NULL) && (temp_s2 != NULL))

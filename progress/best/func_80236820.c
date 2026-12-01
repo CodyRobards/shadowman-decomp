@@ -25,7 +25,7 @@ void func_80236820(void) {
 
     var_a1 = 0;
     var_a0_entry = &D_800619E0;
-    var_v1 = &D_800619F0;
+    do { do { do { do { var_v1 = &D_800619F0; } while (0); } while (0); } while (0); } while (0);
     D_80061A04 = -1;
     D_80061A00 = -0x80;
     do {
@@ -33,6 +33,6 @@ void func_80236820(void) {
         *(s32 *)var_v1 = D_80061A04;
         var_v1 += 4;
         *(s32 *)var_a0 = D_80061A00;
-        var_a0 += 4;
+        /*__repair_update_run*/do { var_a0 += 4; } while (0);
     } while (var_a1 < 4);
 }

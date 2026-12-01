@@ -31,7 +31,7 @@ void func_802A2098(void *arg0)
   sp18[2] = __repair_fzero;
   sp18[0] = __repair_fzero;
   sp28[2] = temp_fv0f;
-  sp18[1] = func_8022EC3C(*((f32 *) 0x215FCC)) + (*((f32 *) 0x215FD0));
+  sp18[1] = func_8022EC3C() + (*((f32 *) 0x215FD0));
   if ((func_80113AD0() % 10) >= 5)
   {
     func_8029B14C(sp28, sp18, 0x3F666666, temp_fs0f, 2);
@@ -42,15 +42,15 @@ void func_802A2098(void *arg0)
     if ((*((f32 *) (((char *) arg0) + 0xC))) == 0.0f)
     {
       var_fs0f = *((f32 *) 0x215FD8);
-      var_fs0 = func_8022EC3C(*((f32 *) 0x215FD4), sp28) + var_fs0f;
- do { var_fv0 = func_8022EC3C(*((f32 *) 0x215FDC)); } while (0);
+      var_fs0 = func_8022EC3C() + var_fs0f;
+ do { var_fv0 = func_8022EC3C(); } while (0);
       var_a0_a1 = 0xF;
     }
     else
     {
       var_fs0f = *((f32 *) 0x215FE4);
-      var_fs0 = func_8022EC3C(*((f32 *) 0x215FE0), sp28) + var_fs0f;
-      var_fv0 = func_8022EC3C(*((f32 *) 0x215FE8));
+      var_fs0 = func_8022EC3C(*((f32 *) 0x215FE0)) + var_fs0f;
+      var_fv0 = func_8022EC3C();
       var_a0_a1 = 0x2C;
     }
     func_80299D50(var_a0_a1, sp28, sp18, var_fs0, var_fv0 + var_fs0f, 1);
@@ -61,15 +61,15 @@ void func_802A2098(void *arg0)
   {
     if ((*((f32 *) (((char *) arg0) + 0xC))) == 0.0f)
     {
-      var_fs0 = func_8022EC3C(*((f32 *) 0x215FEC), (f32 *) temp_a0) + (*((f32 *) 0x215FF0));
-      var_fv0_2 = func_8022EC3C(*((f32 *) 0x215FF4));
+      var_fs0 = func_8022EC3C() + (*((f32 *) 0x215FF0));
+      var_fv0_2 = func_8022EC3C();
       var_a0_2 = 3;
       func_80299D50(var_a0_2, sp28, sp18, var_fs0, var_fv0_2 + (*((f32 *) 0x216004)), 1);
     }
     else
     {
-      var_fs0 = func_8022EC3C(*((f32 *) 0x215FF8), (f32 *) temp_a0) + (*((f32 *) 0x215FFC));
-      var_fv0_2 = func_8022EC3C(*((f32 *) 0x216000));
+      var_fs0 = func_8022EC3C(*((f32 *) 0x215FF8)) + (*((f32 *) 0x215FFC));
+      var_fv0_2 = func_8022EC3C();
       __repair_phase_var_a0_2 = 0x2B;
       func_80299D50(__repair_phase_var_a0_2, sp28, sp18, var_fs0, var_fv0_2 + (*((f32 *) 0x216004)), 1);
     }

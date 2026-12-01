@@ -14,7 +14,7 @@ extern u8 D_8007DB78[];
 void func_802A0E30(void *arg0) {
     u8 *__base_D_8007DB78;
     void *p;
-    f32 k, t, t2, fs0, fs0f, fs0_2, fv0_2, fv0f_2, fv0_3, fv0f_3;
+    f32 k, t, t2, fs0f, fs0_2, fv0_2, fv0f_2, fv0_3, fv0f_3;
     s32 s2, v, a0, a2;
     u8 *e;
 
@@ -38,11 +38,11 @@ void func_802A0E30(void *arg0) {
     if (v != 0) {
         p = func_8021E37C(4);
         if (p != NULL) {
-            do { do { do { do { fs0 = *(f32 *)0x215F38; } while (0); } while (0); } while (0); } while (0);
+            do { do { do { do { t = *(f32 *)0x215F38; } while (0); } while (0); } while (0); } while (0);
             s2 = (s32)F(arg0, 0x58);
             fs0f = *(f32 *)0x215F3C;
-            fs0_2 = F(arg0, 0x4C) * (func_801132A0(F(arg0, 0x2C) * fs0) * fs0f);
-            fv0_2 = func_80113BE0(F(arg0, 0x2C) * fs0) * fs0f;
+            fs0_2 = F(arg0, 0x4C) * (func_801132A0(F(arg0, 0x2C) * t) * fs0f);
+            fv0_2 = func_80113BE0(F(arg0, 0x2C) * t) * fs0f;
             H(p, 4) = 0;
             H(p, 0x14) = 0;
             H(p, 0x24) = 0;

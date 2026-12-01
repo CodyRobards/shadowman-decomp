@@ -3,7 +3,7 @@ typedef struct OSTimer_s OSTimer;
 typedef struct OSMesgQueue_s OSMesgQueue;
 typedef void *OSMesg;
 struct OSTimer_s { OSTimer *next; OSTimer *prev; OSTime interval; OSTime value; OSMesgQueue *mq; OSMesg msg; };
-extern OSTimer *D_800285F0;
+extern OSTimer *__osTimerList;
 extern u32 D_80050440;
 extern s32 osGetCount(void);
 extern void __osSetCompare(u32);
@@ -17,10 +17,10 @@ void func_801173B0(void) {
     OSTime elapsed;
     OSTime oldTime;
 
-    if (D_800285F0->next == D_800285F0) return;
+    if (__osTimerList->next == __osTimerList) return;
     for (;;) {
-        do { do { do { timer = D_800285F0->next; } while (0); } while (0); } while (0);
-        if (timer == D_800285F0) {
+        do { do { do { timer = __osTimerList->next; } while (0); } while (0); } while (0);
+        if (timer == __osTimerList) {
             __osSetCompare(0);
             (*(s32 *)&D_80050440) = 0;
             return;

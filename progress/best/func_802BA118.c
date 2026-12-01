@@ -1,8 +1,8 @@
 extern u8 D_80036E30[];
 s32 func_802BA118(s32 arg0, u32 arg1)
 {
-  s32 var_v0_2_b1;
 s32 __repair_phase_var_v0_2_b1;
+  s32 var_v0_2_b1;
 
   s32 *__base_D_80036E30;
   char *var_v1;

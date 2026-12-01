@@ -14,7 +14,7 @@ s32 func_80232190(void *arg0, void *arg1)
   u16 temp_v0;
   void *temp_v0_2;
   void *var_v1;
-  temp_ft1 = *((f32 *) (((char *) arg0) + 0));
+  do { do { temp_ft1 = *((f32 *) (((char *) arg0) + 0)); } while (0); } while (0);
   do { do { temp_ft0f = *((f32 *) (((char *) arg0) + 4)); } while (0); } while (0);
   temp_fv1 = *((f32 *) (((char *) arg0) + 0xC));
   {
@@ -30,9 +30,9 @@ s32 func_80232190(void *arg0, void *arg1)
   }
   else
   {
-    temp_v0_2 = (void *) (*((s32 *) (((char *) arg1) + 0x14))); var_v1 = (void *)((u32) temp_v0_2); var_v1 = (void *)((char *)var_v1 + (s32)(0x10));
-    var_v0 = (*((s32 *) (((char *) arg1) + 0x1C))); loop_2:
-    temp_v0_2 = var_v0 + ((*((u16 *) (((char *) var_v1) + (-8)))) * 0x10);
+    temp_v0_2 = (void *) (*((s32 *) (((char *) arg1) + 0x14))); var_v1 = (u32) temp_v0_2 + 0x10;
+    loop_2:
+    temp_v0_2 = (*((s32 *) (((char *) arg1) + 0x1C))) + ((*((u16 *) (((char *) var_v1) + (-8)))) * 0x10);
 
     var_a2 += 1;
     if (fabsf(((((*((f32 *) (((char *) temp_v0_2) + 0))) * temp_ft1) + ((*((f32 *) (((char *) temp_v0_2) + 4))) * temp_ft0f)) + ((*((f32 *) (((char *) temp_v0_2) + 8))) * temp_ft0)) + (*((f32 *) (((char *) temp_v0_2) + 0xC)))) < temp_fv1)

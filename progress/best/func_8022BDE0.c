@@ -8,7 +8,7 @@ void func_8022BDE0(u8 *a) {
     u32 i;
     u8 temp;
     do { temp = a[4];
-    count = (u32)a[5] * (u32)temp;
+    do { count = (u32)a[5] * (u32)temp;
     p = *(s32 *)(a + 0x0c);
     stride = (u32)a[4] << 2;
     func_80103480(D_8005979C, p, count << 2);
@@ -19,5 +19,5 @@ void func_8022BDE0(u8 *a) {
             do { func_80103480(p + (i << 2), D_8005979C + offset, stride); } while (0);
             i += a[4];
         } while (i < count);
-    } } while (0);
+    } } while (0); } while (0);
 }

@@ -2,10 +2,13 @@ extern s32 func_80118330(void);
 extern void func_80118350(s32);
 extern u8 D_0011821C[];
 extern void *D_800285DC;
-void func_80116790(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_80116790(void *arg0_in, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+  void * arg0;
     void **__base_D_800285DC;
     s32 temp_v0; u32 temp_t3; void *temp_a0;
-    *(s32 *)((u8 *)arg0 + 0x38) = (s32)(arg3 >> 0x1F);
+    *(s32 *)((u8 *)arg0_in + 0x38) = (s32)(arg3 >> 0x1F);
+  arg0 = arg0_in;
+  arg0_in = 0;
     *(s32 *)((u8 *)arg0 + 0x3C) = arg3;
     *(s32 *)((u8 *)arg0 + 0x100) = (s32)((u32)D_0011821C >> 0x1F);
     *(s32 *)((u8 *)arg0 + 0x104) = (s32)D_0011821C;
@@ -32,7 +35,7 @@ void func_80116790(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     temp_v0 = func_80118330();
     do { do { do { do { __base_D_800285DC = &D_800285DC; } while (0); } while (0); } while (0); } while (0);
     temp_a0 = (*__base_D_800285DC);
-    *(void **)((u8 *)arg0 + 0xC) = temp_a0;
     (*__base_D_800285DC) = arg0;
+    *(void **)((u8 *)arg0 + 0xC) = temp_a0;
     do { func_80118350(temp_v0); } while (0);
 }

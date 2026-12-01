@@ -74,7 +74,7 @@ void func_802D5668(void)
         temp_v0 = temp_v1 + 3;
       }
     }
-    temp_a2_2 = ((temp_v1 - ((temp_v0 >> 2) * 4)) * 0x10) + inline_fn2();
+    temp_a2_2 = ((temp_v1 - ((temp_v0 >> 2) * 4)) * 4) + inline_fn2();
     if ((*((s32 *) (((char *) temp_a2_2) + 0))) != 0)
     {
       temp_a1_2 = *((void **) (((char *) (*((void **) (((char *) temp_a2_2) + 4)))) + 0xC));

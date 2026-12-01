@@ -13,9 +13,10 @@ void func_80229114(s32 arg0) {
     if (arg0 >= 0) {
         temp2 = *(f32 *)((char *)(&D_8002D178) + 4);
         temp = (f32) arg0 * temp2;
-        temp_fv0 = temp;
+        do { temp_fv0 = temp; } while (0);
+        do { do { do { temp = temp_fv0; } while (0); } while (0); } while (0);
         __base_D_8002D174 = &D_8002D174;
-        temp_fv0f = *(f32 *)0x201D78;
+        do { temp_fv0f = *(f32 *)0x201D78; } while (0);
         if (!(temp_fv0f <= temp_fv0)) {
             (*__base_D_8002D174) = (s32) temp_fv0;
             return;

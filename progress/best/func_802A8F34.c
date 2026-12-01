@@ -26,7 +26,7 @@ void func_802A8F34(s32 arg0) {
     union {
         unsigned char bytes[80];
         struct { f32 value; } view_sp10;
-        struct { unsigned char pad[4]; f32 value; } view_sp14;
+        f32 view_sp14_value;
         struct { unsigned char pad[8]; f32 value; } view_sp18;
         struct { unsigned char pad[16]; f32 value; } view_sp20;
         struct { unsigned char pad[20]; f32 value; } view_sp24;
@@ -41,10 +41,6 @@ void func_802A8F34(s32 arg0) {
         struct { unsigned char pad[60]; f32 value; } view_sp4C;
         struct { unsigned char pad[64]; f32 value; } view_sp50;
     } m2c_initial_frame;
-
-             
-             
-             
              
              
              
@@ -86,7 +82,7 @@ void func_802A8F34(s32 arg0) {
         M2C_FIELD(&m2c_initial_frame.view_sp10.value, f32 *, 4) = (f32) ((D_80036DB4 * m2c_initial_frame.view_sp3C.value) + (temp_ft2 * m2c_initial_frame.view_sp40.value) + (temp_ft1f * m2c_initial_frame.view_sp44.value));
         do { M2C_FIELD(&m2c_initial_frame.view_sp10.value, f32 *, 8) = (f32) ((D_80036DB4 * m2c_initial_frame.view_sp48.value) + (temp_ft2 * m2c_initial_frame.view_sp4C.value) + (temp_ft1f * m2c_initial_frame.view_sp50.value)); } while (0);
         m2c_initial_frame.view_sp10.value = temp_ft0f * temp_fs0;
-        m2c_initial_frame.view_sp14.value *= temp_fs0;
+        m2c_initial_frame.view_sp14_value *= temp_fs0;
         m2c_initial_frame.view_sp18.value *= temp_fs0;
         func_8029B4A0(arg0 + 0x54, &m2c_initial_frame.view_sp10.value, 0.95f, 2);
     }

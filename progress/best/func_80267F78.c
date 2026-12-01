@@ -23,7 +23,7 @@ extern u8 D_8007DB98;
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_80267A40(void);
 void func_80267B80(void *, s32, s32);
-void func_80268390(s32);
+void func_80268390(u32);
 int func_80268AF8(int);
 s32 func_80108B30(void);
 u32 func_80113AD0(void);
@@ -39,7 +39,7 @@ void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
     if ((D_800752D0 != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(D_80045440 > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && D_8007DB98 == 0))
         && (arg2 != 3 || !(D_80030E54 & 4)) && !(D_80075534 & 4)) {
         if (D_8007DB7F == 0) {
-            func_80268390((u32)argF);
+            func_80268390(argF);
         }
         if (func_80268AF8(1) <= 0) {
             func_80267B80(arg1, arg2, arg3);
@@ -89,7 +89,9 @@ void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
             if (arg3 >= 0x16) {
                 arg3 -= 0x16;
                 if (arg3 < 0x10) {
-                    pos.y += D_80044EB0[arg3].unk8;
+                    S44EB0 *entry = D_80044EB0;
+                    entry += arg3;
+                    pos.y += entry->unk8;
                 }
             } else if (arg3 >= 0) {
                 pos.x = D_80075558[arg3].unk24.x;

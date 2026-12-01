@@ -13,6 +13,7 @@ inline static char *inline_fn(void *arg0)
 
 void func_802A12A8(void *arg0)
 {
+  s32 key;
   s32 unksp13;
   s32 sp10;
   f32 temp_f0;
@@ -144,9 +145,10 @@ void func_802A12A8(void *arg0)
         }
         else
         {
+          key = (s32) (temp_f0_5 - temp_f7_5);
           do
           {
-            var_a3 = ((s32) (temp_f0_5 - temp_f7_5)) | 0x80000000;
+            var_a3 = (key) | 0x80000000;
             var_v0 = &D_8002C1B0;
           }
           while (0);

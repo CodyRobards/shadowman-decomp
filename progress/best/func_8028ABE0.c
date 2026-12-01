@@ -1,5 +1,5 @@
 extern void *D_8007AFF8;
-s32 func_80270E0C(void);
+s32 func_80270E0C(f32);
 void func_8028ABE0(void)
 {
   u32 m1 = 0xFFFEFFFF;
@@ -25,5 +25,5 @@ void func_8028ABE0(void)
   v = (v & m4);
   *(u32 *)(p + 0x44) = v;
   *(u32 *)(p + 0x48) = *(u32 *)(p + 0x48) | 0x1000;
-  func_80270E0C();
+  func_80270E0C(k);
 }

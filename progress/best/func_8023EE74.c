@@ -26,7 +26,14 @@ void func_8023EE74(void *arg0, void *arg1)
   f32 temp_fv1f_2;
   f32 temp_ft2;
   f32 temp_ft2f;
-  do { temp_ft0f = inline_fn((char *) arg0, 0); } while (0);
+  loop_goto_1:
+  {
+ temp_ft0f = inline_fn((char *) arg0, 0);
+  }
+  if (0)
+  {
+      goto loop_goto_1;
+  }
   temp_ft1f = inline_fn2(temp_ft0f, temp_ft0f);
   temp_fv1f = inline_fn((char *) arg0, 4);
   temp_ft1 = inline_fn2(temp_fv1f, temp_fv1f);
@@ -43,7 +50,7 @@ void func_8023EE74(void *arg0, void *arg1)
   temp_ft2 = temp_ft1f + temp_ft1;
   temp_ft2 -= temp_ft3;
   temp_ft1f -= temp_ft1;
-  temp_ft1 -= temp_fa0;
+  temp_ft1 = temp_fv1 - temp_fa0;
   temp_fv1 += temp_fa0;
   temp_ft0f = temp_ft0 - temp_fa0f;
   temp_ft0 += temp_fa0f;

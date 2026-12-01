@@ -8,8 +8,8 @@ void func_80297174(void *arg0, f32 arg1) {
     f32 temp_fv0f;
     f32 temp_fv1;
     f32 var_fv1f;
-    s32 temp_a0;
     s32 var_a1;
+    s32 temp_a0;
     f32 a18;
     f32 a20;
     f32 a1c;

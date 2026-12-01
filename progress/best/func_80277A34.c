@@ -21,33 +21,31 @@ void func_80277A34(void) {
     register u32 sp28;
     s32 sp2C;
     s32 sp30;
-    s32 temp_s1;
+    u16 temp_s1;
     void *temp_a1;
     
 
     if (func_8026E2F4(0x8A) == 0) {
         temp_s1 = (((__repair_record_D_8007B0B0*)D_8007B0B0)->field_9A);
         if (temp_s1 == 2) {
-void *__repair_cached_pointer = D_8007B0B4;
-
             (*(s32 **)((char *)((((__repair_record_D_8007B0B0*)D_8007B0B0)->field_10C)) + 0x34)) = D_800312D0;
             (*(s16 *)((char *)((((__repair_record_D_8007B0B0*)D_8007B0B0)->field_10C)) + 4)) = -1;
             (*(s16 *)((char *)((((__repair_record_D_8007B0B0*)D_8007B0B0)->field_10C)) + 2)) = -1;
             (*(s16 *)((char *)((((__repair_record_D_8007B0B0*)D_8007B0B0)->field_10C)) + 0)) = -1;
-            func_8023DF7C(__repair_cached_pointer, (((__repair_record_D_8007B0B0*)D_8007B0B0)->field_10C), 1, 0xA, 0xA, (s32) temp_s1);
+            func_8023DF7C(D_8007B0B4, (((__repair_record_D_8007B0B0*)D_8007B0B0)->field_10C), 1, 0xA, 0xA, (s32) temp_s1);
             temp_a1 = (((__repair_record_D_8007B0B0*)D_8007B0B0)->field_10C);
             (((__repair_record_D_8007B0B0*)D_8007B0B0)->field_90) = 1;
             (((__repair_record_temp_a1*)temp_a1)->field_1C) &= 0xFFFD;
             sp18[0] = (*(s32 *)((char *)(D_2142E8) + 0));
-            sp18[2] = (*(s32 *)((char *)(D_2142E8) + 8));
             sp18[1] = ((__repair_field_4 *)D_2142E8)->value;
+            sp18[2] = (*(s32 *)((char *)(D_2142E8) + 8));
             sp28 = (*(s32 *)((char *)(D_2142F4) + 0));
             sp2C = ((__repair_field_4 *)D_2142F4)->value;
             sp30 = (*(s32 *)((char *)(D_2142F4) + 8));
             ((struct { u8 pad[0x24]; s32 v; } *)(D_8007B0B4))->v = (s32) (*(s32 *)((char *)(D_2142E8) + 0));
             (*(__repair_words2 *)((char *)(D_8007B0B4) + 0x28)) = *(__repair_words2 *) ((s8 *) D_2142E8 + 0x4);
             (*(s32 *)((char *)(D_8007B0B4) + 0)) = (s32) (*(s32 *)((char *)(D_2142E8) + 0));
-            do { ((__repair_field_4 *)D_8007B0B4)->value = (s32) ((__repair_field_4 *)D_2142E8)->value;
+            ((__repair_field_4 *)D_8007B0B4)->value = (s32) ((__repair_field_4 *)D_2142E8)->value;
             (*(s32 *)((char *)(D_8007B0B4) + 8)) = (s32) (*(s32 *)((char *)(D_2142E8) + 8));
             (*(s32 *)((char *)(D_8007B0B4) + 0x18)) = (s32) (*(s32 *)((char *)(D_2142F4) + 0));
             (*(s32 *)((char *)(D_8007B0B4) + 0x1C)) = (s32) ((__repair_field_4 *)D_2142F4)->value;
@@ -64,7 +62,7 @@ void *__repair_cached_pointer = D_8007B0B4;
             (((__repair_record_D_8007B0B0*)D_8007B0B0)->field_9A) = temp_s1;
             if ((*(s8 *)((char *)(D_8007B0B4) + 0x71)) != 8) {
                 func_8027363C((*(s32 *)((char *)(D_8007B0B4) + 0x88)), 8);
-            } } while (0);
+            }
         }
     }
 }

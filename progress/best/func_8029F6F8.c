@@ -86,9 +86,7 @@ typedef struct {
 } Rec_func_8029F6F8_temp_v0_2;
 
 void func_8029F6F8(void *arg0) {
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
+    f32 sp30[3];
     f32 sp40;
     f32 sp44;
     f32 sp48;
@@ -124,9 +122,9 @@ void func_8029F6F8(void *arg0) {
     void *temp_v0_2;
 
     temp_f21 = *(f32 *)0x215E04;
-    sp30 = (((Rec_func_8029F6F8_arg0 *) arg0)->m0);
-    sp34 = (((Rec_func_8029F6F8_arg0 *) arg0)->m4);
-    sp38 = (((Rec_func_8029F6F8_arg0 *) arg0)->m8);
+    sp30[0] = (((Rec_func_8029F6F8_arg0 *) arg0)->m0);
+    sp30[1] = (((Rec_func_8029F6F8_arg0 *) arg0)->m4);
+    sp30[2] = (((Rec_func_8029F6F8_arg0 *) arg0)->m8);
     sp40 = (((Rec_func_8029F6F8_D_8005EA2C *) D_8005EA2C)->m0);
     sp44 = (((Rec_func_8029F6F8_D_8005EA2C *) D_8005EA2C)->m4);
     sp48 = (((Rec_func_8029F6F8_D_8005EA2C *) D_8005EA2C)->m8);
@@ -135,7 +133,7 @@ void func_8029F6F8(void *arg0) {
     if ((u32) D_8007BB20 < 0x32U) {
         if (temp_f0 <= 0.0f) {
             (((Rec_func_8029F6F8_arg0 *) arg0)->m5C) = *(f32 *)(f32 *)0x215E08;
-            (((Rec_func_8029F6F8_arg0 *) arg0)->m73) = (s8) (func_80232BD8(&sp30, 0x432A0000, 7) != 0);
+            (((Rec_func_8029F6F8_arg0 *) arg0)->m73) = (s8) (func_80232BD8(sp30, 0x432A0000, 7) != 0);
         }
         if (((((Rec_func_8029F6F8_arg0 *) arg0)->m54) != 0.0f) || (var_v0 = D_80052770 + 4, ((((Rec_func_8029F6F8_arg0 *) arg0)->m73) != 0))) {
             temp_v0 = D_8005EA2C + 0x3C;
@@ -195,14 +193,14 @@ block_12:
         temp_v0_3 = func_80296738(7);
         D_8002C1B0 = temp_v0_3;
         if (temp_v0_3 != 0) {
-            temp_f0 = sp30 - (((Rec_func_8029F6F8_D_8005EA2C *) D_8005EA2C)->m0);
-            sp30 = temp_f0;
-            temp_f0_5 = sp34 - (((Rec_func_8029F6F8_D_8005EA2C *) D_8005EA2C)->m4);
-            sp34 = temp_f0_5;
-            temp_f1_3 = sp38 - (((Rec_func_8029F6F8_D_8005EA2C *) D_8005EA2C)->m8);
+            temp_f0 = sp30[0] - (((Rec_func_8029F6F8_D_8005EA2C *) D_8005EA2C)->m0);
+            sp30[0] = temp_f0;
+            temp_f0_5 = sp30[1] - (((Rec_func_8029F6F8_D_8005EA2C *) D_8005EA2C)->m4);
+            sp30[1] = temp_f0_5;
+            temp_f1_3 = sp30[2] - (((Rec_func_8029F6F8_D_8005EA2C *) D_8005EA2C)->m8);
             temp_f11_4 = *(f32 *)0x215E14;
             var_f2 = (temp_f0 * temp_f0) + (temp_f0_5 * temp_f0_5) + (temp_f1_3 * temp_f1_3);
-            sp38 = temp_f1_3;
+            sp30[2] = temp_f1_3;
             if (!(var_f2 < temp_f11_4)) {
                 temp_f0_6 = *(f32 *)0x215E18;
                 if (temp_f0_6 < var_f2) {

@@ -22,30 +22,30 @@ extern u32 D_8005989C;
 void func_80230BF4(s32 arg0) {
     s32 var_v0;
     u32 var_a1;
-    u32 var_a1_2;
+    
     void *temp_v1;
     void *var_v1;
 
-    do { var_a1 = 0; } while (0);
+    do { /*__repair_loop_weight*/do { var_a1 = 0; } while (0); } while (0);
     if (D_8005989C != 0) {
-        var_v0 = 0 * 8;
+        do { var_v0 = 0 * 8; } while (0);
 loop_2:
         temp_v1 = var_v0 + D_80059890;
         if (M2C_FIELD(temp_v1, s32 *, 4) == arg0) {
-            var_a1_2 = 0;
+            do { do { do { var_a1 = 0; } while (0); } while (0); } while (0);
             if (D_8005989C != 0) {
                 do { var_v1 = D_80059890; } while (0);
                 do {
-                    var_a1_2 += 1;
+                    do { do { do { var_a1 += 1; } while (0); } while (0); } while (0);
                     if (M2C_FIELD(var_v1, u16 *, 0) == (M2C_FIELD(temp_v1, u16 *, 0) & 0xFFFF)) {
                         M2C_FIELD(var_v1, u16 *, 0) = 0xFFFFU;
                         M2C_FIELD(var_v1, s16 *, 2) = 0;
                     }
-                    var_v1 += 8;
-                } while (var_a1_2 < (u32) D_8005989C);
+                    do { var_v1 += 8; } while (0);
+                } while (var_a1 < (u32) D_8005989C);
             }
         } else {
-            do { do { do { var_a1 += 1; } while (0); } while (0); } while (0);
+            do { do { do { do { var_a1 += 1; } while (0); } while (0); } while (0); } while (0);
             var_v0 = var_a1 * 8;
             if (var_a1 >= (u32) D_8005989C) {
                 return;

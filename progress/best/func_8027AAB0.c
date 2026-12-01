@@ -49,9 +49,11 @@ void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     if (temp_ft0 > 0.0f) {
         temp_fv0f = *(f32 *)0x2144BC;
         do {
+            f32 temp;
+            temp = (var_fs2 + (m2c_initial_frame.view_sp1C.value * (*(f32 *)0x2144BC))) * arg3;
             var_fs1f = var_fs1f + (m2c_initial_frame.view_sp18.value * (*(f32 *)0x2144BC));
             var_fs1f = var_fs1f * arg3;
-            var_fs2 = (var_fs2 + (m2c_initial_frame.view_sp1C.value * (*(f32 *)0x2144BC))) * arg3;
+            var_fs2 = temp;
             var_fs2f = (var_fs2f + (m2c_initial_frame.view_sp20.value * (*(f32 *)0x2144BC))) * arg3;
             var_fv1f += *(f32 *)0x2144C0;
             var_fa0 += var_fs1f;

@@ -68,7 +68,7 @@ void func_802A75E4(void *arg0, void *arg1) {
         sp20[0] = temp_a3;
         sp20[1] = temp_t0;
         sp20[2] = temp_t1;
-        temp_fv0 = *var_v0;
+        do { temp_fv0 = *var_v0; } while (0);
         temp_ft0 = ((__repair_record_arg0*)arg0)->field_6C * temp_fv0;
         temp_fv0f = ((__repair_record_arg0*)arg0)->field_70 * temp_fv0;
         temp_fv1 = ((__repair_record_arg0*)arg0)->field_74 * temp_fv0;

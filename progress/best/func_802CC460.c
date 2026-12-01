@@ -29,7 +29,6 @@ extern s32 D_80075568;
 typedef struct { s32 a; s32 b; s32 c; } Words3;
 
 void func_802CC460(u32 arg0) {
-  u32 __repair_entry_temp_lo;
     f32 __repair_fzero = 0.0f;
 
     s32 *__base_D_80075568;
@@ -54,7 +53,6 @@ void func_802CC460(u32 arg0) {
     var_s1 = 0;
     temp_fs0f = *(f32 *)0x218708;
     do { { temp_fs0 = *(f32 *)0x21870C;
-    __repair_entry_temp_lo = temp_lo;
     temp_lo = arg0 / temp_div;
     sp60.a = D_80072BD4;
     sp60.b = D_80072BD8;
@@ -68,7 +66,7 @@ void func_802CC460(u32 arg0) {
         __base_D_80075568 = &D_80075568;
         if (((D_800754F0 + (*(f32 *)((u8 *)(*__base_D_80075568) + 0x28) - sp40[1])) - *(f32 *)0x218710) > (__repair_pin_0 = 0.0f)) {
             var_s0 = 0;
-            if (__repair_entry_temp_lo != 0) {
+            if (temp_lo != 0) {
                 do {
                     sp10[0] = sp40[0] + func_8022EBE8(temp_fs0f);
                     sp10[1] = sp40[1] + func_8022EBE8(temp_fs0f);
@@ -78,7 +76,7 @@ void func_802CC460(u32 arg0) {
                     var_s0 += 1;
                     sp20[2] = *(f32 *)((u8 *)(*__base_D_80075568) + 0x14) * func_8022EC3C(temp_fs0);
                     func_802978E4(sp10, sp20, D_8005E6E8);
-                } while (var_s0 < __repair_entry_temp_lo);
+                } while (var_s0 < temp_lo);
             }
         }
         var_s1 += 1;

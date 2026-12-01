@@ -40,12 +40,12 @@ void func_8021DFEC(void)
   void *temp_a1_3;
   void *temp_t1;
   void *temp_a2;
-  temp_a1_2 = D_8005387C;
   temp_a1 = D_800569A4;
+  temp_a1_2 = D_8005387C;
   temp_v1 = D_8005387C + 8;
   temp_t1 = D_80056998;
   D_800569A4 += 8;
-  do { *inline_fn(((char *) temp_a1) + 0) = 0xDF000000;
+  *inline_fn(((char *) temp_a1) + 0) = 0xDF000000;
   *((s32 *) (((char *) temp_a1) + 4)) = 0;
   *inline_fn(((char *) temp_a1_2) + 4) = (s32) D_800569A8;
   D_80056998 += 8;
@@ -53,7 +53,7 @@ void func_8021DFEC(void)
   D_8005387C = temp_v1;
   *inline_fn(((char *) temp_a1_2) + 0) = 0xDE000000;
   D_8005387C = temp_a0;
-  *((s32 *) (((char *) temp_t1) + 4)) = 0; } while (0);
+  *((s32 *) (((char *) temp_t1) + 4)) = 0;
   *inline_fn(((char *) temp_t1) + 0) = 0xDF000000;
   ((__repair_field_8 *) D_8005387C)->value = 0xDE000000;
   temp_a1_2 = temp_v1 + 0x10;
@@ -85,10 +85,11 @@ void func_8021DFEC(void)
       if (1)
       {
         *((s32 **) (((char *) temp_a1_3) + 0x18)) = D_80049C30;
-        __repair_rows: {
+        do
+        {
           temp_a2 = (D_8002C240 << 6) + __base_D_8002C1C0;
         }
-if (0) goto __repair_rows;
+        while (0);
       }
       if (D_80075F50)
       {

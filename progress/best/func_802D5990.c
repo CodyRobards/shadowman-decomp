@@ -33,7 +33,7 @@ void func_802D5990(s32 arg0) {
             while (func_80226F54(*var_s0) == 0) {
                 var_s0 += 1;
             }
-            while (func_80226F54(*var_s0) == 0 || (*var_s0 != 0xD && *var_s0 != 0)) {
+            while (func_80226F54(*var_s0) != 0 && *var_s0 != 0xD && *var_s0 != 0) {
                 var_s0 += 1;
             }
             temp_v0_2 = func_802D2130(func_80226FB0(temp_s1 & 0xFF) & 0xFF);
