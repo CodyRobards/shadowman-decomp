@@ -2,8 +2,6 @@ typedef struct { char pad0[8]; f32 unk8; char padC[8]; s32 unk14; s32 unk18; f32
 typedef struct { char pad0[0x30]; s32 unk30[2]; s32 unk38[2]; s32 unk40[2]; s8 unk48[4]; f32 unk4C[2]; f32 unk54[2]; s32 unk5C[2]; s32 unk64[2]; } S8007DB78;
 extern E200E6C *D_200E6C[];
 extern S8007DB78 D_8007DB78;
-extern f32 D_0020E328;
-extern f32 D_0020E32C;
 extern int func_8026B72C(int a);
 
 void func_8026B618(s32 arg0, s8 arg1)
@@ -17,12 +15,12 @@ void func_8026B618(s32 arg0, s8 arg1)
         if (e->unk32 == 1) {
             D_8007DB78.unk4C[arg0] = e->unk8;
         } else {
-            D_8007DB78.unk4C[arg0] = 0.1f;
+            D_8007DB78.unk4C[arg0] = *(f32 *)0x20E328;
         }
         if (e->unk35 == 1) {
             D_8007DB78.unk54[arg0] = e->unk1C;
         } else {
-            D_8007DB78.unk54[arg0] = 0.3f;
+            D_8007DB78.unk54[arg0] = *(f32 *)0x20E32C;
         }
         D_8007DB78.unk5C[arg0] = e->unk14;
         D_8007DB78.unk64[arg0] = e->unk18;
