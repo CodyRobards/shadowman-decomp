@@ -5480,15 +5480,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2c579813d3c5044bae4e73570ca3099e533eb18456b0b6eb3b31159b5dcf3ab6"
  },
  {
-  "function": "func_802B184C",
-  "text": "Best score 2188 uses a 0xB0 frame via `char frame_pad[0x40]` plus `sp10[0x18]`; using volatile result makes code 1 insn longer/worse, adding another pad or enlarging sp44 increases frame size and worsens score. Target uses `mtc1 zero,$fs0; mfc1 $a1,$fs0` for second arg, loads s32 fields +0x54/+58/+5c into stack 0x34/38/3c before func_802968C0, then initializes float locals via zero float. Current C models fields as f32 causing cvt.s.w and wrong placement; call currently must retain two args since prototype confirms. `sp44` intended output temp at sp+0x44; downstream stack data is wrong due local layout. Compile with a struct or arrays tailored to offsets, rather than arbitrary pads.\nAdded frame_pad[0x40] to bring stack size to 0xB0 (improved 2331 to 2188); tried volatile sp90, extra pad, widened sp44, s32 field-load casts, and removing an argument (compile error).\nBest candidate matches frame size but local slot mapping, integer-vs-float conversions, and call argument setup remain wrong. Current candidate b8f46bae... ties at score 2188.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795495473.1021829,
-  "score_before": 2331,
-  "score_after": 2188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
   "function": "func_80287608",
   "text": "Draft did not compile: the m2c expression `(u8)(D_8007AFF8+0x40) * 0x6C + D_212078` adds an array pointer to an int and then casts to f32. Fix the pointer arithmetic (the D_212078 offset should be applied to a byte pointer) before scoring anything. Not yet scored.",
   "by": "claude-haiku-low-2",
@@ -21665,15 +21656,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4ff649fb8073a238574d5114edb9c0fdedd36eaaf86840175a68b8e3a88bae4c"
  },
  {
-  "function": "func_802B184C",
-  "text": "Saved best revision 5f5fa21a3b6ccef87acf rechecks at 1188 (76.2%), improved from 2188 by raw 32-bit stores into sp28[3..5]. This exactly recovers the target lw/sw sequence for offsets 0x54/0x58/0x5C. Keep the char frame_pad[0x40], which yields target -0xB0 frame. Other experiments failed: volatile predicate local 1228; extra f64 padding 1335; zero argument variant scored same but not better. Remaining differences include `$f20` zero passed via mfc1 to `$a1`, target predicate spill `sw $v0,0x90($sp)` and branch offset, byte 0xFF at 0x80, and `$sp+0x44` pointer argument versus candidate `$sp+0x98`. Next explore typed stack object layout or zero source declared/used as f64 to induce `$f20`, without disturbing raw loads or frame.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795574897.0001068,
-  "score_before": 2228,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
   "function": "func_8010BABC",
   "text": "Session attempt (haiku-low): cleaned do-while rewrite with plain s8* casts compiled but scored 979, worse than saved best 589. First mismatch is the frame size (target 0x30, ours 0x38) and reordered D_8006A4FC loads. Next step: restore saved_best (589) and fix the 0x30 frame first: ra at 0x20, s3..s0 at 0x1c..0x10, f20 at 0x28.",
   "by": "claude-haiku-low-8",
@@ -23344,15 +23326,6 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:12fe83b863cb0f61c8214a1cea671c432f66f42f2d39ec5750acffe3edf31b57"
- },
- {
-  "function": "func_802B184C",
-  "text": "Recompiled saved revision 0b23b9dc4898a56ae284: score 1188 (76.2%), 50 target vs 47 insns. First real difference is the call setup: the target stores the result of func_80296738 to 0x90($sp), uses mfc1 $a1,$f20 and addiu $a1,$sp,0x44 for the call to func_802A5D00, and sets sb 0xFF to 0x80($sp). The candidate instead has move $a1,$zero and addiu $a1,$sp,0x98. The field loads are in the wrong order (target 0x54/0x58/0x5C into $v1/$t0/$t1 first, then stored). Earlier attempts (volatile predicate, extra f64 padding, zero-arg variant) were equal or worse.\nRecompiled saved candidate unchanged; read call-argument mismatch rows.\nNo change; score stays 1188.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795579240.9721413,
-  "score_before": 1188,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
  },
  {
   "function": "func_802B1914",
@@ -25475,15 +25448,6 @@
   "score_after": 2232
  },
  {
-  "function": "func_802B184C",
-  "text": "Not matched; saved best 1188 (76.2%), recompiled this session at 1188 with no change. Diff starts at the call setup: target stores func_80296738's result to 0x90($sp), passes &sp44 as addiu $a1,$sp,0x44, and sets sb 0xFF at 0x80($sp) via addiu/sb. Ours puts sp44 at 0x98 and passes move $a1,$zero-style setup, so the local layout order differs (sp44 should sit right after sp28[7] at 0x44). Next step: reorder locals so sp44 follows sp28, keep the frame at 0xB0, then fix the sp90 store order.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795583597.1925423,
-  "score_before": 1188,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
   "function": "func_802B167C",
   "text": "Stopping this session on effort budget. Compiled the inherited candidate once: score 919, same as saved best (already seen twice). Measured mismatch: stack layout. Target stores the arg0 copy at 0x34/0x38/0x3c with sp28 floats at 0x28..0x40, and stores the func_80296738 result at 0x90 (sw $v0,0x90($sp)) before sdc1 $f20,0xa8; ours stores the result at 0x98 and passes `move $a1,$zero` where target has `mfc1 $a1,$f20` and `addiu $a1,$sp,0x44`; target sets sb 0xff at 0x80 via addiu $v0,$zero,0xff. Next step: move the func_80296738 result local (sp90) to a 0x90 slot and make the 0x44 object the argument to func_802A5D00 with `mfc1 $a1,$f20` for the func_802A65D0 result, then recompile.",
   "by": "claude-haiku-low-3",
@@ -27071,15 +27035,6 @@
   "score_before": 195,
   "score_after": 195,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
-  "function": "func_802B184C",
-  "text": "Recompiled saved candidate (sp44 local, sp28 float array, sp80 byte flag, sp90 result)\nScore 1188 unchanged. Diff: target stores func_80296738 result to 0x90(sp) and passes &sp44 via addiu $a1,$sp,0x44 with mfc1 $a1,$f20; mine passes move $a1,$zero and sp44 at 0x98. Also the three 0x54/0x58/0x5C field loads land in 0x34/0x38/0x3C in target, mine uses different slots",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795585765.4679828,
-  "score_before": 1188,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
  },
  {
   "function": "func_80287608",
@@ -29385,15 +29340,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:3812b9f5f746fca194a380668f906cebf4b5d79b6b1f83a4accfdbf4448cfdc2"
  },
  {
-  "function": "func_802B184C",
-  "text": "Not matched. Best 1188 (76%), revision 882b4161152f. Already seen by 5 agents at this diff, so it's stalled. Remaining diff: target keeps a 0xb0 frame and a float temp zeroed (mtc1 $zero,$f20) then passed to func_802A5D00 via mfc1 $a1,$f20 with &sp44 as addiu $a1,$sp,0x44. Next step: model the sp44 slot as the float-temp argument (f32 local zeroed, passed by bit pattern), and load the three fields 0x54/0x58/0x5C into temporaries before any call.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795590007.1050093,
-  "score_before": 1188,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
   "function": "func_80245458",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unbuildable blank candidate; prior session noted the switch jump table jtbl_202930 is missing from imported data. Assembly uses indirect jr through that table at the state dispatch. Need restore/import table before compiling.",
   "by": "codex-gpt-6-luna-low-1",
@@ -30977,15 +30923,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:4fc08320727823541830ba556427963a5c8bb432c9b755336b8cccf03266f8b8"
  },
  {
-  "function": "func_802B184C",
-  "text": "Stalled at 1188 (76%) with saved candidate; re-verified this session, same score, no improvement. Remaining diff: target stores func_80296738 result to 0x90(sp) and passes &sp44 as addiu $a1,$sp,0x44 with mfc1 $a1,$f20 (float temp zeroed in $f20). Candidate passes move $a1,$zero and puts sp44 at 0x98. Also field loads 0x54/0x58/0x5C land in 0x34/0x38/0x3C in target. Next step: make sp44 a float-typed local whose address is passed (f32 sp44; pass (M2C_UNK*)&sp44 after a f32 store of 0.0f) and check whether mfc1 $a1 appears before the addiu.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795619589.054991,
-  "score_before": 1188,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
   "function": "func_80106A90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled successfully this session: the stored candidate fails to compile (func.sn.i:70 'called object is not a function'), from the final call through the integer-cast function pointer ((void (*)(s32, s32 *))0x80300000). Next step: call the address through a declared extern function (e.g. extern void func_80300000(s32, s32 *)) or a separate function-pointer variable, then compile to see the real diff against saved best 690.",
   "by": "claude-haiku-low-9",
@@ -31610,14 +31547,6 @@
   "score_before": 27720,
   "score_after": 27720,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:9cc3b9917b54819f635eed59004e1f1ab1bae88e3f683664f258a01761d46026"
- },
- {
-  "function": "func_802B184C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unstarted to avoid holding the lease. Saved best 1188 stays. Next step: model sp44 as the f32 temp passed via mfc1 $a1,$f20 with &sp44 as addiu $a1,$sp,0x44.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795622127.3970478,
-  "score_before": 1188,
-  "score_after": 1188
  },
  {
   "function": "func_8011D5C0",
@@ -35249,15 +35178,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:77a3d8f07437373cde09feb5dfc62db32b319cbd71d99556e12ef5a0fb037116"
  },
  {
-  "function": "func_802B184C",
-  "text": "Claude (haiku-low-24): recompiled saved candidate 5f5fa21a (1188). The `extern D_8002C7B4` error in the saved source did not reproduce; it compiles. Tried sp44 as f32 with `func_802A5D00(arg0+0x6C, &sp44)`: no change (1188, same diff). Remaining diff: target stores func_80296738 result at 0x90(sp), uses `mfc1 $a1,$f20` + `addiu $a1,$sp,0x44`, `addiu $v0,$zero,0xFF` before `sb`; candidate uses `move $a1,$zero` and sp at 0x98. Next step: pass a zeroed f32 temp by value through $a1 via mfc1 (make the call argument `*(s32 *)&zero`, not an address), and keep sp90 as the store target at 0x90.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795655388.9327488,
-  "score_before": 3087,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
   "function": "func_802CC388",
   "text": "Best 500 (rev 1686919647ad2e0cea67). Improvement found this session: rewrite the float accumulation as a single expression `temp = D_800754F0 + (D_80075590 - b.f[1]);` \u2014 this removes all four fp register-allocation diffs (520 -> 500). Only remaining diff is the target's bare signed `div $zero,$v0,$s0` with no zero-check, versus our `divu` + bnez/nop/break 7. Tried: signed callee decl (adds guard insns, 920), volatile s32/u32 divisor (830), -ffast-math/-O3/-mips2/-O1/-O0 and several compilers (all worse); prior agents tried many more. `*(f32 *)0x218704` is required for the absolute-address load.\nfloat accumulation expression rewrite (applied, score 500); signed and volatile divisor forms; flag/compiler sweeps\nrewriting the two-statement float accumulation into one constant-first expression fixed all four fp register rows; divisor experiments all regressed to 830-920",
   "by": "opencode-hy4-flash-free-13",
@@ -36030,15 +35950,6 @@
   "score_before": 2048,
   "score_after": 2048,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4ff649fb8073a238574d5114edb9c0fdedd36eaaf86840175a68b8e3a88bae4c"
- },
- {
-  "function": "func_802B184C",
-  "text": "Stalled at 1188 (76.2%). Tried: saved candidate recompiled unchanged; sp44 as f32 with (M2C_UNK*)&sp44 cast, no score change (same diff, 12th judged reach). Remaining target-only rows: sw $v0,0x90(sp); mfc1 $a1,$f20; addiu $a1,$sp,0x44; sb $v0,0x80(sp). Candidate still has move $a1,$zero / addiu $a1,$sp,0x98. Not tested: the sp44 value passed via mfc1 from $f20 (needs the float value computed into $f20 before the call, not a pointer arg). Next step: restructure so the second call argument is a float value moved to $a1 via mfc1, with the addiu $a1,$sp,0x44 belonging to a separate call.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795658182.8072546,
-  "score_before": 1188,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
  },
  {
   "function": "func_802727A0",
@@ -38668,15 +38579,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ac2e8aa7ade652e567c41935424f8ceac6303de72de7d99fb05c070bb7bd1620"
  },
  {
-  "function": "func_802B184C",
-  "text": "Session (haiku-low-26): compiled candidate 5f5fa21a3b6ccef87acf; it compiles and scores 1188 (76.2%), same as the saved best. The earlier \"D_8002C7B4 undeclared\" error came from the machine draft, not this candidate. This exact source was already judged 13 times by 9 agents, so I did not try variants. Remaining target-only rows: sw $v0,0x90(sp); mfc1 $a1,$f20; addiu $a1,$sp,0x44; sb $v0,0x80(sp). Next step: model sp44 as an f32 temporary whose value is passed through $f20 so the call gets mfc1 $a1,$f20, with &sp44 replaced by the 0x44 slot.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795670639.088411,
-  "score_before": 1188,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
   "function": "func_802B1914",
   "text": "Compiled once this session (rev 2dc1b48e...): score 2048, unchanged. Frame is the main gap: target addiu $sp,-0xb0 with s0/ra/f20 saved at 0xa0/0xa4/0xa8; draft uses -0x78. Target also needs mtc1 $zero,$f20 / mfc1 $a1,$f20 and lw of arg0+0x54/0x58/0x5c into v1/t0/t1 before the call, then beqz to 0xb4. Next step: rebuild locals so the frame is 0xb0 (add a local array or double block) with a zeroed double kept in $f20, then re-judge. Current source also uses an extern D_8002C824 that the header may not declare; check that first.",
   "by": "claude-haiku-low-29",
@@ -41195,14 +41097,6 @@
   "score_after": 27067
  },
  {
-  "function": "func_802B184C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read the saved C (revision 5f5fa21a3b6ccef87acf), not recompiled; saved best 1188 stays. Not tried: the sp44 change from the prior handoff. Next step: change `M2C_UNK sp44;` to `f32 sp44;` and pass &sp44 to func_802A5D00, to test whether the stack slot type changes the store/load pattern.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795678188.5036628,
-  "score_before": 1188,
-  "score_after": 1188
- },
- {
   "function": "func_8011D5C0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the saved candidate. The candidate is a 64-bit divide routine (normalize shift via D_102E00 table, then quotient-digit correction in 16-bit halves). It does not follow that algorithm cleanly: it has many temporaries and a broken `if` in the final branch, and it fails to compile on the undeclared D_102E00 in some paths. A fresh C rewrite of the whole routine from the assembly is likely needed rather than edits to this candidate. Next step: write a clean u64 divide reference from the assembly, starting with the normalize/shift block at the top, and compile that first.",
   "by": "claude-haiku-low-9",
@@ -42436,15 +42330,6 @@
   "score_before": 1405,
   "score_after": 1405,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:38ce40c652d77bd70db6f9ab84ce2cc28bd584701a10b0026f4afc98eea7afb7"
- },
- {
-  "function": "func_802B184C",
-  "text": "Best stays 1188 (76%). Tried sp44 as f32 with &sp44 cast to M2C_UNK*: same 1188, 14 prior judged. Target has an mfc1 $a1,$f20 arg producer and separate sp28 stores; our arg is `move $a1,$zero`. The draft's stack-slot ordering (0x74/0x78 vs target 0x34/0x38) suggests the sp28 indices or field copies need rewriting from the assembly, not from the draft. Next: rebuild the three 0x54/0x58/0x5C copies from the assembly before touching sp44.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795682337.9706535,
-  "score_before": 3087,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
  },
  {
   "function": "func_80118230",
@@ -46996,14 +46881,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:03bb8626b977a33adef0d034c2523da52f10721436c28a664fe4597c99bc2cca"
  },
  {
-  "function": "func_802B184C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked this session to avoid holding the lease. The saved candidate does not compile: D_8002C7B4 is used without a declaration in the current source (the extern is present in the candidate, so check the context header). Saved best 1188 stays. Next step (untested): fix the extern/declaration, then try the sp44 change from the earlier handoff (f32 sp44, passed as &sp44).",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795698115.953659,
-  "score_before": 1188,
-  "score_after": 1188
- },
- {
   "function": "func_8028160C",
   "text": "Not matched; best 1150 (rechecked). This exact source has been judged 19 times by other agents, so no need to repeat it. Diff: target loads D_8006A4FC into $v0 first and D_8007AFF8 into $s0 up front, then loads $a2 from D_8007AFF8 for the 0x44 read-modify-write, while the candidate interleaves $a1 as the base pointer and uses $v1 = -0x41 mask early. Target also computes the D_212078 address (lui $a1) before the func_80109918 arg setup, which the candidate does not. Next step: make the D_8007AFF8 pointer load a separate statement so it is held in $s0 and reused for the 0x44/0x48 accesses, and keep `a` (D_8006A4FC) as its own early load.",
   "by": "claude-haiku-low-10",
@@ -50792,15 +50669,6 @@
   "score_before": 3878,
   "score_after": 1303,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
- },
- {
-  "function": "func_802B184C",
-  "text": "Stalled at 1188 (76.2%). The saved candidate needs only the extern/declaration for D_8002C7B4 to compile. Tried, all with no effect on the diff: the saved candidate; sp44 as f32 passed as &sp44; sp44 as s32 with func_802A5D00 declared as (void *, s32 *). The remaining diff is the argument setup for func_802A5D00: the target does `mfc1 $a1,$f20` then `addiu $a1,$sp,0x44`, and stores `sw $v0,0x90($sp)` and `sb` of 0xFF at 0x80. Ours has `move $a1,$zero` and `addiu $a1,$sp,0x98`. Next step (untested): derive the $a1 value from a float bit-copy (f20 is the float 0.95f or 1.0f routed through an s32 local) instead of passing the address of a local, and check the sp44 offset against the frame layout.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795715931.3861017,
-  "score_before": 2822,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
  },
  {
   "function": "func_802534E0",
@@ -56271,15 +56139,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
  },
  {
-  "function": "func_802B184C",
-  "text": "Saved candidate (rev 512c936fccfcc568a871) compiles; best stays 1188. Tried sp44 as f32 (handoff suggestion): no change. Diff is in call argument setup: target has mfc1 $a1,$f20 and addiu $a1,$sp,0x44; candidate has move $a1,$zero and addiu $a1,$sp,0x98. Target also stores sw $v0,0x90($sp) and sb $v0,0x80($sp) with 0xff. Next step (untested): rewrite the call taking the f20 float bits and &sp44, and check whether the func_802A65D0 result is stored before the call.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795737668.2560992,
-  "score_before": 1188,
-  "score_after": 1188,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
   "function": "func_802C4D0C",
   "text": "Stuck at 105 (98.9%, target 99 insns vs 100). Only measured mismatch: an extra `lui $v0,%hi(D_8002D420)` before the second D_8002D420 read near the 0x80 check; the target keeps $s0 as the %hi base for all three `lw ...%lo(D_8002D420)($s0)`. Tried, none better: pointer local `s32 *flags=&D_8002D420` for all reads -> 960 (frame and branch order change); adding D_8002D420&0x40 to the D_8002D424 condition (worse, from an earlier agent). Reconfirmed the saved best (revision 6e603670b9d0a092b095) gives 105 in this session. Source has been tried 11 times by 7 agents. Next step (untested): split the 0x80 test into `s32 f = D_8002D420;` read once at the top of the 0x80 block and use `f & 0x80` there, or move the 0x80 block before the 0x2 block so the %hi base is first computed by the 0x24 check.",
   "by": "claude-haiku-low-6",
@@ -59378,15 +59237,6 @@
   "score_before": 3680,
   "score_after": 3680,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2369cf0953be9e87468128afc7cedf9ff8ca8eae71bb0dc8a7f47e874786f60c"
- },
- {
-  "function": "func_802B184C",
-  "text": "Restored saved best revision 5f5fa21a3b6ccef87acf (score 1113) rather than retaining neutral sp44 type edit. Tested M2C_UNK sp44 -> f32 sp44: score unchanged 1113, 47 vs target 50 instructions, warnings for pointer types. Target frame is 0xB0 and current frame_pad[0x40] preserves it; mismatch is notably move encoding addu vs move, D_8002C7B4 address base register, use of $fs0 vs $f20, $a1 zero source and changed stack argument. Better next experiment: use matched struct-copy advice for consecutive arg0+0x54 words (Words3 assignment) and consult function compiler profile (SN64 2.8.1) rather than current EGCS; preserve frame pad.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795810770.659987,
-  "score_before": 1113,
-  "score_after": 1113,
-  "handoff_inputs": "9136edb3f23200ff63870134a34044469bdcdb45e2ef37dc55359de78f693835:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
  },
  {
   "function": "func_802CD43C",
@@ -86554,15 +86404,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c6e86376c718edcb8625f307a819360fcdcd9ee745c4d68262f36e9d5faccb0e"
  },
  {
-  "function": "func_802B184C",
-  "text": "Saved candidate compiles at 1113 (77.7%, 47/50 instructions), first exact mismatch move $s0,$a0 encoding addu vs or. Making sp44 f32 had no effect. Repair batch yielded no gains; scalar type and inferred layout neutral; call wrapper worse. Difference indicates frame/volatile temp/local weighting, target stores return in sp90 then uses mfc1 $a1,$f20, sb 0xff likely local stack representation. No better candidate.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796077603.6789103,
-  "score_before": 1113,
-  "score_after": 1113,
-  "handoff_inputs": "9136edb3f23200ff63870134a34044469bdcdb45e2ef37dc55359de78f693835:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
   "function": "func_802B1914",
   "text": "No viable progress after baseline 2048; changes to zero literal f64 worsen score and frame, reverted saved best. Target frame -0xb0 likely requires padding/locals, f20 zero. Baseline compiled.",
   "by": "codex-gpt-6-luna-low-14",
@@ -90841,5 +90682,164 @@
   "score_before": 1593,
   "score_after": 1593,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Best score 2188 uses a 0xB0 frame via `char frame_pad[0x40]` plus `sp10[0x18]`; using volatile result makes code 1 insn longer/worse, adding another pad or enlarging sp44 increases frame size and worsens score. Target uses `mtc1 zero,$fs0; mfc1 $a1,$fs0` for second arg, loads s32 fields +0x54/+58/+5c into stack 0x34/38/3c before func_802968C0, then initializes float locals via zero float. Current C models fields as f32 causing cvt.s.w and wrong placement; call currently must retain two args since prototype confirms. `sp44` intended output temp at sp+0x44; downstream stack data is wrong due local layout. Compile with a struct or arrays tailored to offsets, rather than arbitrary pads.\nAdded frame_pad[0x40] to bring stack size to 0xB0 (improved 2331 to 2188); tried volatile sp90, extra pad, widened sp44, s32 field-load casts, and removing an argument (compile error).\nBest candidate matches frame size but local slot mapping, integer-vs-float conversions, and call argument setup remain wrong. Current candidate b8f46bae... ties at score 2188.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795495473.1021829,
+  "score_before": 2331,
+  "score_after": 2188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Saved best revision 5f5fa21a3b6ccef87acf rechecks at 1188 (76.2%), improved from 2188 by raw 32-bit stores into sp28[3..5]. This exactly recovers the target lw/sw sequence for offsets 0x54/0x58/0x5C. Keep the char frame_pad[0x40], which yields target -0xB0 frame. Other experiments failed: volatile predicate local 1228; extra f64 padding 1335; zero argument variant scored same but not better. Remaining differences include `$f20` zero passed via mfc1 to `$a1`, target predicate spill `sw $v0,0x90($sp)` and branch offset, byte 0xFF at 0x80, and `$sp+0x44` pointer argument versus candidate `$sp+0x98`. Next explore typed stack object layout or zero source declared/used as f64 to induce `$f20`, without disturbing raw loads or frame.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795574897.0001068,
+  "score_before": 2228,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Recompiled saved revision 0b23b9dc4898a56ae284: score 1188 (76.2%), 50 target vs 47 insns. First real difference is the call setup: the target stores the result of func_80296738 to 0x90($sp), uses mfc1 $a1,$f20 and addiu $a1,$sp,0x44 for the call to func_802A5D00, and sets sb 0xFF to 0x80($sp). The candidate instead has move $a1,$zero and addiu $a1,$sp,0x98. The field loads are in the wrong order (target 0x54/0x58/0x5C into $v1/$t0/$t1 first, then stored). Earlier attempts (volatile predicate, extra f64 padding, zero-arg variant) were equal or worse.\nRecompiled saved candidate unchanged; read call-argument mismatch rows.\nNo change; score stays 1188.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795579240.9721413,
+  "score_before": 1188,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Not matched; saved best 1188 (76.2%), recompiled this session at 1188 with no change. Diff starts at the call setup: target stores func_80296738's result to 0x90($sp), passes &sp44 as addiu $a1,$sp,0x44, and sets sb 0xFF at 0x80($sp) via addiu/sb. Ours puts sp44 at 0x98 and passes move $a1,$zero-style setup, so the local layout order differs (sp44 should sit right after sp28[7] at 0x44). Next step: reorder locals so sp44 follows sp28, keep the frame at 0xB0, then fix the sp90 store order.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795583597.1925423,
+  "score_before": 1188,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Recompiled saved candidate (sp44 local, sp28 float array, sp80 byte flag, sp90 result)\nScore 1188 unchanged. Diff: target stores func_80296738 result to 0x90(sp) and passes &sp44 via addiu $a1,$sp,0x44 with mfc1 $a1,$f20; mine passes move $a1,$zero and sp44 at 0x98. Also the three 0x54/0x58/0x5C field loads land in 0x34/0x38/0x3C in target, mine uses different slots",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795585765.4679828,
+  "score_before": 1188,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Not matched. Best 1188 (76%), revision 882b4161152f. Already seen by 5 agents at this diff, so it's stalled. Remaining diff: target keeps a 0xb0 frame and a float temp zeroed (mtc1 $zero,$f20) then passed to func_802A5D00 via mfc1 $a1,$f20 with &sp44 as addiu $a1,$sp,0x44. Next step: model the sp44 slot as the float-temp argument (f32 local zeroed, passed by bit pattern), and load the three fields 0x54/0x58/0x5C into temporaries before any call.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795590007.1050093,
+  "score_before": 1188,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Stalled at 1188 (76%) with saved candidate; re-verified this session, same score, no improvement. Remaining diff: target stores func_80296738 result to 0x90(sp) and passes &sp44 as addiu $a1,$sp,0x44 with mfc1 $a1,$f20 (float temp zeroed in $f20). Candidate passes move $a1,$zero and puts sp44 at 0x98. Also field loads 0x54/0x58/0x5C land in 0x34/0x38/0x3C in target. Next step: make sp44 a float-typed local whose address is passed (f32 sp44; pass (M2C_UNK*)&sp44 after a f32 store of 0.0f) and check whether mfc1 $a1 appears before the addiu.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795619589.054991,
+  "score_before": 1188,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unstarted to avoid holding the lease. Saved best 1188 stays. Next step: model sp44 as the f32 temp passed via mfc1 $a1,$f20 with &sp44 as addiu $a1,$sp,0x44.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795622127.3970478,
+  "score_before": 1188,
+  "score_after": 1188
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Claude (haiku-low-24): recompiled saved candidate 5f5fa21a (1188). The `extern D_8002C7B4` error in the saved source did not reproduce; it compiles. Tried sp44 as f32 with `func_802A5D00(arg0+0x6C, &sp44)`: no change (1188, same diff). Remaining diff: target stores func_80296738 result at 0x90(sp), uses `mfc1 $a1,$f20` + `addiu $a1,$sp,0x44`, `addiu $v0,$zero,0xFF` before `sb`; candidate uses `move $a1,$zero` and sp at 0x98. Next step: pass a zeroed f32 temp by value through $a1 via mfc1 (make the call argument `*(s32 *)&zero`, not an address), and keep sp90 as the store target at 0x90.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795655388.9327488,
+  "score_before": 3087,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Stalled at 1188 (76.2%). Tried: saved candidate recompiled unchanged; sp44 as f32 with (M2C_UNK*)&sp44 cast, no score change (same diff, 12th judged reach). Remaining target-only rows: sw $v0,0x90(sp); mfc1 $a1,$f20; addiu $a1,$sp,0x44; sb $v0,0x80(sp). Candidate still has move $a1,$zero / addiu $a1,$sp,0x98. Not tested: the sp44 value passed via mfc1 from $f20 (needs the float value computed into $f20 before the call, not a pointer arg). Next step: restructure so the second call argument is a float value moved to $a1 via mfc1, with the addiu $a1,$sp,0x44 belonging to a separate call.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795658182.8072546,
+  "score_before": 1188,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Session (haiku-low-26): compiled candidate 5f5fa21a3b6ccef87acf; it compiles and scores 1188 (76.2%), same as the saved best. The earlier \"D_8002C7B4 undeclared\" error came from the machine draft, not this candidate. This exact source was already judged 13 times by 9 agents, so I did not try variants. Remaining target-only rows: sw $v0,0x90(sp); mfc1 $a1,$f20; addiu $a1,$sp,0x44; sb $v0,0x80(sp). Next step: model sp44 as an f32 temporary whose value is passed through $f20 so the call gets mfc1 $a1,$f20, with &sp44 replaced by the 0x44 slot.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795670639.088411,
+  "score_before": 1188,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read the saved C (revision 5f5fa21a3b6ccef87acf), not recompiled; saved best 1188 stays. Not tried: the sp44 change from the prior handoff. Next step: change `M2C_UNK sp44;` to `f32 sp44;` and pass &sp44 to func_802A5D00, to test whether the stack slot type changes the store/load pattern.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795678188.5036628,
+  "score_before": 1188,
+  "score_after": 1188
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Best stays 1188 (76%). Tried sp44 as f32 with &sp44 cast to M2C_UNK*: same 1188, 14 prior judged. Target has an mfc1 $a1,$f20 arg producer and separate sp28 stores; our arg is `move $a1,$zero`. The draft's stack-slot ordering (0x74/0x78 vs target 0x34/0x38) suggests the sp28 indices or field copies need rewriting from the assembly, not from the draft. Next: rebuild the three 0x54/0x58/0x5C copies from the assembly before touching sp44.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795682337.9706535,
+  "score_before": 3087,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked this session to avoid holding the lease. The saved candidate does not compile: D_8002C7B4 is used without a declaration in the current source (the extern is present in the candidate, so check the context header). Saved best 1188 stays. Next step (untested): fix the extern/declaration, then try the sp44 change from the earlier handoff (f32 sp44, passed as &sp44).",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795698115.953659,
+  "score_before": 1188,
+  "score_after": 1188
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Stalled at 1188 (76.2%). The saved candidate needs only the extern/declaration for D_8002C7B4 to compile. Tried, all with no effect on the diff: the saved candidate; sp44 as f32 passed as &sp44; sp44 as s32 with func_802A5D00 declared as (void *, s32 *). The remaining diff is the argument setup for func_802A5D00: the target does `mfc1 $a1,$f20` then `addiu $a1,$sp,0x44`, and stores `sw $v0,0x90($sp)` and `sb` of 0xFF at 0x80. Ours has `move $a1,$zero` and `addiu $a1,$sp,0x98`. Next step (untested): derive the $a1 value from a float bit-copy (f20 is the float 0.95f or 1.0f routed through an s32 local) instead of passing the address of a local, and check the sp44 offset against the frame layout.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795715931.3861017,
+  "score_before": 2822,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Saved candidate (rev 512c936fccfcc568a871) compiles; best stays 1188. Tried sp44 as f32 (handoff suggestion): no change. Diff is in call argument setup: target has mfc1 $a1,$f20 and addiu $a1,$sp,0x44; candidate has move $a1,$zero and addiu $a1,$sp,0x98. Target also stores sw $v0,0x90($sp) and sb $v0,0x80($sp) with 0xff. Next step (untested): rewrite the call taking the f20 float bits and &sp44, and check whether the func_802A65D0 result is stored before the call.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795737668.2560992,
+  "score_before": 1188,
+  "score_after": 1188,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Restored saved best revision 5f5fa21a3b6ccef87acf (score 1113) rather than retaining neutral sp44 type edit. Tested M2C_UNK sp44 -> f32 sp44: score unchanged 1113, 47 vs target 50 instructions, warnings for pointer types. Target frame is 0xB0 and current frame_pad[0x40] preserves it; mismatch is notably move encoding addu vs move, D_8002C7B4 address base register, use of $fs0 vs $f20, $a1 zero source and changed stack argument. Better next experiment: use matched struct-copy advice for consecutive arg0+0x54 words (Words3 assignment) and consult function compiler profile (SN64 2.8.1) rather than current EGCS; preserve frame pad.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795810770.659987,
+  "score_before": 1113,
+  "score_after": 1113,
+  "handoff_inputs": "9136edb3f23200ff63870134a34044469bdcdb45e2ef37dc55359de78f693835:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
+ },
+ {
+  "function": "func_802B184C",
+  "text": "Saved candidate compiles at 1113 (77.7%, 47/50 instructions), first exact mismatch move $s0,$a0 encoding addu vs or. Making sp44 f32 had no effect. Repair batch yielded no gains; scalar type and inferred layout neutral; call wrapper worse. Difference indicates frame/volatile temp/local weighting, target stores return in sp90 then uses mfc1 $a1,$f20, sb 0xff likely local stack representation. No better candidate.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796077603.6789103,
+  "score_before": 1113,
+  "score_after": 1113,
+  "handoff_inputs": "9136edb3f23200ff63870134a34044469bdcdb45e2ef37dc55359de78f693835:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
  }
 ]
