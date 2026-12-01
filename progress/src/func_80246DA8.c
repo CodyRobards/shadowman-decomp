@@ -92,7 +92,7 @@ void func_80246DA8(Arg6DA8 *arg0) {
                     }
                     if (!(flags->unk2C & v)) {
                         node->unk28 = NULL;
-                        ((void **)node)[D_8007DB78.unk8E] = D_202C3C;
+                        *(void **)((s32)node + (D_8007DB78.unk8E << 2)) = D_202C3C;
                     }
                 }
                 node = node->unk34;
