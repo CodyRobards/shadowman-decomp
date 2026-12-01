@@ -6981,15 +6981,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fdbfa3cb4a50051310fba94e167f6be9464bd36e3f1eed13ee915b678df0ff89"
  },
  {
-  "function": "func_80244F0C",
-  "text": "Machine draft is far off (saved best 3814). My single rewrite (revision 37c0b71744f78f22241f) dropped the float block and scored 5168, worse. The target has a 0x40-byte frame (sw $s1 at 0x34, $ra at 0x38, $s0 at 0x30) and a switch on arg0+8 with cases 1, 2 and 3. Case 1 has a float dot product: 6 mul.s/add.s with the vector built at sp+0x14 (swc1 x8), then func_802BD3C8 on the result. Next step: restore the float block from the draft into the saved best and fix the frame size first.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795498840.1025002,
-  "score_before": 3814,
-  "score_after": 3814,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
- },
- {
   "function": "func_80270430",
   "text": "Saved best 2215. Clean rewrite using a local struct pointer s = D_8007AFF8 (rev deb266a052d5e8d436d9) scored 3645. Target reloads D_8007AFF8 into a register several times (lui/lw %lo each time) rather than caching it; the rewrite caches it once. Also target computes idx*0x34 as sll/addu chains, not a multiply. fabsf needs a proper prototype (warning: implicit declaration).\ncleaned C with cached struct pointer and direct field access\nscore 3645, worse than saved best 2215",
   "by": "claude-haiku-low-2",
@@ -31148,15 +31139,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
-  "function": "func_80244F0C",
-  "text": "Verified current 3814 baseline and tried rewrite 4848; local repair variants made no changes. The target implementation (98 insns) frame is 0x40, state dispatch via explicit comparisons: case 1 enters at 0x44, case 0 routes to 0x148 then zeros field 0x38, case 2 returns, case 3 calls func_80245614. Case 1 on success compares field 0x38; if differs calls func_8029A6B8 then stores state. If equal and D_800707A4 null or f32+0x54 <= 0x20291C, it transforms vector at object+0x34 from two vector components at stack offsets 0x14/0x18 (0 at 0x10), stores products to 0x20/24/28 then adds object+0x58/5C/60; calls func_802BD3C8(&sp20, signed byte +0x71), sets state=3 then falls through zeroing field 0x38. Existing switch merges case 0 and conditional handling incorrectly; stack/vector arithmetic needs faithfully reconstructed to force frame 0x40. No reuse.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795624731.2469387,
-  "score_before": 3814,
-  "score_after": 3814,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
- },
- {
   "function": "func_802A0AA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not re-measured this session; inherited saved best 550 (rev 9c7b1a2232b0e245ccb0). Remaining diff per prior handoffs: target needs a separate lwc1 of D_80036AF4 into $f4 near the top and a mov.s $f0,$f2 before sub.s; local renames and hoisting did not reach that shape.",
   "by": "claude-haiku-low-11",
@@ -47140,15 +47122,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ac54d6c4d07f638f4198b7558946dc370e222bd45d7c7a804d424bce369b291d"
  },
  {
-  "function": "func_80244F0C",
-  "text": "Six scored compiles completed; the latest compile_and_diff explicitly said Move on at 6/6. Best candidate revision 65e14967e3326b41f375 scored 2790, not a match. Tried local vector/struct layout changes and switch/fallthrough rewrites; best later attempts were 2890-2905. Need move on because six attempts reached with no exact match, and the stubborn differences are the 0x40-byte frame versus 0x30/0x38 and switch dispatch (target beql state 1 then explicit state 0/2/3 branches; C variants emitted slti range checks). Target vector locals at sp+0x10 and sp+0x20. Next: start from revision 65e14967e3326b41f375, inspect full prologue/control-flow diff, try original scalar m2c temporaries with explicit frame padding.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795708165.1136177,
-  "score_before": 3814,
-  "score_after": 2790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
- },
- {
   "function": "func_802B5C98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unchanged to free the claim. The handed-over C compiles now (D_8007DB88 extern declaration is fine). Saved best 430 is from revision edd9ce5cf3cf. Remaining diff: target uses lwc1 $f1,0x88($s0) where the candidate has $f2 (first diff row 11). A staged-f0/f2 variant scored 445, which is worse. Next step: restore saved_best and try a register-only swap on the 0x88 load.",
   "by": "claude-haiku-low-6",
@@ -48794,15 +48767,6 @@
   "score_before": 6383,
   "score_after": 5756,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:002d2f8017ad44052caf230f34310f3c2407214a69ba431ef596219cceb6e7ec"
- },
- {
-  "function": "func_80244F0C",
-  "text": "Clean rewrite with byte-offset casts and a state==1 / state!=0 dispatch. Earlier agents also tried local vector/struct layout changes and switch/fallthrough rewrites.\nScore 2780 (71.6%), worse than saved best 2685. The target uses a chain of explicit beq/beql compares on state (0, 1, 2, 3) with exits at 0x148/0x170/0x168. My if/else form gives bne and extra addiu $v0,1 rows, so the control flow does not line up.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795717653.2510226,
-  "score_before": 2685,
-  "score_after": 2685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
  },
  {
   "function": "func_80277A34",
@@ -60617,14 +60581,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:071e62fbba4d6cd45edda389d0e2736967eaa67ccc19e96bca078e1d4ef190e6"
  },
  {
-  "function": "func_80244F0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Saved best is 2685 (prior agents' rewrites scored 2685-2905, no match). Next step: start from the m2c draft's state==1 branch and compare the beq/beql chain on state values 0-3 against the target layout before rewriting.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795835419.7150824,
-  "score_before": 2510,
-  "score_after": 2510
- },
- {
   "function": "func_80270430",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. The saved machine draft does not compile under -O2 (exit 33: `cannot convert to a pointer type` at the `*(f32 *)0x213F4C` cast, and an implicit `fabsf` declaration). Prior best 1585 with no gain from six local-repair families. Next step: remove the `*(f32 *)0x213F4C` literal-address cast (use a declared extern f32 for that address), declare fabsf via the context header or use an explicit `(f32)` abs helper, then compile the draft once before any further edits.",
   "by": "claude-haiku-low-9",
@@ -70146,15 +70102,6 @@
   "score_after": 7116
  },
  {
-  "function": "func_80244F0C",
-  "text": "Not matched. Measured this session: the candidate as written scores 2510 (74.3%). The saved best is 2505, so this is 5 points worse. The mismatch is control flow in the state dispatch. The target has `beql $s0,$v0,0x44` as the first branch after the state==1 compare, followed by `beqz $s0,0x148`, then explicit compares for state 2 and 3 that exit to 0x170. The draft has `bne $s0,$v0,0x148` and folds the state 2 and 3 checks into one arm. Also, the target loads $a0 from 0xc($s1) while the draft loads $v1. Next step: restore saved_best and write the if-chain as separate `if (temp_s0 == 2)` and `if (temp_s0 == 3)` tests in the order the target branches to them, keeping the store before the goto. Do not switch to a switch statement. Earlier agents found that a signed switch adds decision trees.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795939237.8668826,
-  "score_before": 2600,
-  "score_after": 2510,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
- },
- {
   "function": "func_80116920",
   "text": "Current measured candidate scored 5205 versus inherited saved best 4831. The attempted correction used __osGetSR and removed the extra u64 pointer but score worsened; target also calls __osSetSR/__osSetFpcCsr and references data at 0x00117720, while candidate calls wrong 0x8003EBE0/0x8003EBD0 and uses wrong vector source symbol 0x8003E0D0. Prior notes identify unresolved global symbol alias 0x800503A8\u2192D_800DD3DC. Next step: recover saved_best and correct the declarations/aliases for the two OS calls and vector data address based on assembly, then compile once.\nReplaced func_8003EA30 with __osGetSR and directly accessed D_800470B0; full candidate rewrite.\nScore 5205, worse than inherited saved best 4831; target calls __osSetSR and __osSetFpcCsr; vector source is 0x00117720.",
   "by": "codex-gpt-6-luna-low-1",
@@ -79497,15 +79444,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0b4883b257373170e8d9b2cb563c4ffc5e55c6fb7793348d52c462c51c32a71a"
  },
  {
-  "function": "func_80244F0C",
-  "text": "Switch rewrite (rev 510b96ad69c10f3a392e) scores 1855, same as saved best; the saved draft (2505) had stray gotos. Remaining diff: target has explicit `addiu $v0,$zero,2; beq $s0,$v0,0x170` for state 2 before the state-1 body, then `addiu $v1,$sp,0x10` and sp10/sp20 stores come after the lw of arg0+0xC, with the float loads in a different order (f0/f1 from 0x2920/0x2924 before the v-table loads). Next step: add an explicit `if (state == 2) goto end;` (or a separate case 2 arm) before the state-1 block, and load sp10[1..2] before reading a->0xC.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795969329.8967178,
-  "score_before": 2510,
-  "score_after": 1855,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
- },
- {
   "function": "func_80274D6C",
   "text": "Stopped at low effort. Best remains 2205 (rev 5eeb77bcb8adb36337ab, unchanged). Tried: rewriting the D_8006A4FC block with a local base pointer (rev 82c0149e08c5b857e638): score unchanged at 2205, same diff. Residual is structural: target builds the D_8006A4FC/D_8007AFC0 indexing with `lui $v1,%hi(D_8006A4FC)`, `subu $v0,$v0,$v1` x2, `sll $v0,$v0,2` x2 and `lbu $v1,0x40($v0)`, and reloads D_8007AFF8 via $t1; the candidate has `lb $v0,%lo(D_212078)($v0)` and an extra `swc1 $f4,0x10($sp)`. Untested next step: express the D_8006A4FC access as an index computed from a u8 offset (e.g. ((u8*)D_8006A4FC)[idx*4]) so the subu/sll pair appears, and check where the lbu 0x40 comes from.",
   "by": "claude-haiku-low-10",
@@ -83376,24 +83314,6 @@
   "score_before": 1565,
   "score_after": 1260,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0a89254b837d1632b5559f97976d5d50d5faa82e980d1ad2868b4fbda54af848"
- },
- {
-  "function": "func_80244F0C",
-  "text": "Best candidate score 1041 (89.3%), revision 6bddecc711b8fa367079. Preserve: explicit case 2 goto done improved dispatch. volatile sp10 plus pointer reads `p=(f32*)sp10; t3=p[1]; t4=p[2];` improved 1436\u21921041 and gets target's stack-base plus offset 4/8 loads. Direct volatile indexing scored 1436. Remaining float path mostly register/order and target intermediate dot-product stores at sp+0x20/+0x24/+0x28; candidate computes directly to final sp20 fields. Volatile sp20 declaration alone had no effect. Callee signatures align matched evidence: func_8022B090(void), func_8022B588(s32).",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796080564.677555,
-  "score_before": 1850,
-  "score_after": 1041,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
- },
- {
-  "function": "func_80244F0C",
-  "text": "Recompiled saved best candidate (revision 6bddecc711b8fa367079); verified score remains 1041. Candidate is 95 instructions vs target 98. Diff identifies missing three target swc1 $f2,0x20($sp), then register/order differences. Existing C has volatile f32 sp10[3] and f32 sp20[3]; the target likely has three dead-but-retained scratch stores at sp+0x20. Prior compiler trials and rewrites did not improve. Tried releasing after reaching move-on threshold, but tool required a concrete explanation; provided here.",
-  "by": "codex-gpt-6-luna-low-17",
-  "created_at": 1796080628.2387447,
-  "score_before": 1041,
-  "score_after": 1041,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
  },
  {
   "function": "func_8024136C",
@@ -90891,5 +90811,85 @@
   "score_before": 555,
   "score_after": 555,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
+ },
+ {
+  "function": "func_80244F0C",
+  "text": "Machine draft is far off (saved best 3814). My single rewrite (revision 37c0b71744f78f22241f) dropped the float block and scored 5168, worse. The target has a 0x40-byte frame (sw $s1 at 0x34, $ra at 0x38, $s0 at 0x30) and a switch on arg0+8 with cases 1, 2 and 3. Case 1 has a float dot product: 6 mul.s/add.s with the vector built at sp+0x14 (swc1 x8), then func_802BD3C8 on the result. Next step: restore the float block from the draft into the saved best and fix the frame size first.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795498840.1025002,
+  "score_before": 3814,
+  "score_after": 3814,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
+ },
+ {
+  "function": "func_80244F0C",
+  "text": "Verified current 3814 baseline and tried rewrite 4848; local repair variants made no changes. The target implementation (98 insns) frame is 0x40, state dispatch via explicit comparisons: case 1 enters at 0x44, case 0 routes to 0x148 then zeros field 0x38, case 2 returns, case 3 calls func_80245614. Case 1 on success compares field 0x38; if differs calls func_8029A6B8 then stores state. If equal and D_800707A4 null or f32+0x54 <= 0x20291C, it transforms vector at object+0x34 from two vector components at stack offsets 0x14/0x18 (0 at 0x10), stores products to 0x20/24/28 then adds object+0x58/5C/60; calls func_802BD3C8(&sp20, signed byte +0x71), sets state=3 then falls through zeroing field 0x38. Existing switch merges case 0 and conditional handling incorrectly; stack/vector arithmetic needs faithfully reconstructed to force frame 0x40. No reuse.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795624731.2469387,
+  "score_before": 3814,
+  "score_after": 3814,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
+ },
+ {
+  "function": "func_80244F0C",
+  "text": "Six scored compiles completed; the latest compile_and_diff explicitly said Move on at 6/6. Best candidate revision 65e14967e3326b41f375 scored 2790, not a match. Tried local vector/struct layout changes and switch/fallthrough rewrites; best later attempts were 2890-2905. Need move on because six attempts reached with no exact match, and the stubborn differences are the 0x40-byte frame versus 0x30/0x38 and switch dispatch (target beql state 1 then explicit state 0/2/3 branches; C variants emitted slti range checks). Target vector locals at sp+0x10 and sp+0x20. Next: start from revision 65e14967e3326b41f375, inspect full prologue/control-flow diff, try original scalar m2c temporaries with explicit frame padding.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795708165.1136177,
+  "score_before": 3814,
+  "score_after": 2790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
+ },
+ {
+  "function": "func_80244F0C",
+  "text": "Clean rewrite with byte-offset casts and a state==1 / state!=0 dispatch. Earlier agents also tried local vector/struct layout changes and switch/fallthrough rewrites.\nScore 2780 (71.6%), worse than saved best 2685. The target uses a chain of explicit beq/beql compares on state (0, 1, 2, 3) with exits at 0x148/0x170/0x168. My if/else form gives bne and extra addiu $v0,1 rows, so the control flow does not line up.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795717653.2510226,
+  "score_before": 2685,
+  "score_after": 2685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
+ },
+ {
+  "function": "func_80244F0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Saved best is 2685 (prior agents' rewrites scored 2685-2905, no match). Next step: start from the m2c draft's state==1 branch and compare the beq/beql chain on state values 0-3 against the target layout before rewriting.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795835419.7150824,
+  "score_before": 2510,
+  "score_after": 2510
+ },
+ {
+  "function": "func_80244F0C",
+  "text": "Not matched. Measured this session: the candidate as written scores 2510 (74.3%). The saved best is 2505, so this is 5 points worse. The mismatch is control flow in the state dispatch. The target has `beql $s0,$v0,0x44` as the first branch after the state==1 compare, followed by `beqz $s0,0x148`, then explicit compares for state 2 and 3 that exit to 0x170. The draft has `bne $s0,$v0,0x148` and folds the state 2 and 3 checks into one arm. Also, the target loads $a0 from 0xc($s1) while the draft loads $v1. Next step: restore saved_best and write the if-chain as separate `if (temp_s0 == 2)` and `if (temp_s0 == 3)` tests in the order the target branches to them, keeping the store before the goto. Do not switch to a switch statement. Earlier agents found that a signed switch adds decision trees.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795939237.8668826,
+  "score_before": 2600,
+  "score_after": 2510,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
+ },
+ {
+  "function": "func_80244F0C",
+  "text": "Switch rewrite (rev 510b96ad69c10f3a392e) scores 1855, same as saved best; the saved draft (2505) had stray gotos. Remaining diff: target has explicit `addiu $v0,$zero,2; beq $s0,$v0,0x170` for state 2 before the state-1 body, then `addiu $v1,$sp,0x10` and sp10/sp20 stores come after the lw of arg0+0xC, with the float loads in a different order (f0/f1 from 0x2920/0x2924 before the v-table loads). Next step: add an explicit `if (state == 2) goto end;` (or a separate case 2 arm) before the state-1 block, and load sp10[1..2] before reading a->0xC.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795969329.8967178,
+  "score_before": 2510,
+  "score_after": 1855,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
+ },
+ {
+  "function": "func_80244F0C",
+  "text": "Best candidate score 1041 (89.3%), revision 6bddecc711b8fa367079. Preserve: explicit case 2 goto done improved dispatch. volatile sp10 plus pointer reads `p=(f32*)sp10; t3=p[1]; t4=p[2];` improved 1436\u21921041 and gets target's stack-base plus offset 4/8 loads. Direct volatile indexing scored 1436. Remaining float path mostly register/order and target intermediate dot-product stores at sp+0x20/+0x24/+0x28; candidate computes directly to final sp20 fields. Volatile sp20 declaration alone had no effect. Callee signatures align matched evidence: func_8022B090(void), func_8022B588(s32).",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796080564.677555,
+  "score_before": 1850,
+  "score_after": 1041,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
+ },
+ {
+  "function": "func_80244F0C",
+  "text": "Recompiled saved best candidate (revision 6bddecc711b8fa367079); verified score remains 1041. Candidate is 95 instructions vs target 98. Diff identifies missing three target swc1 $f2,0x20($sp), then register/order differences. Existing C has volatile f32 sp10[3] and f32 sp20[3]; the target likely has three dead-but-retained scratch stores at sp+0x20. Prior compiler trials and rewrites did not improve. Tried releasing after reaching move-on threshold, but tool required a concrete explanation; provided here.",
+  "by": "codex-gpt-6-luna-low-17",
+  "created_at": 1796080628.2387447,
+  "score_before": 1041,
+  "score_after": 1041,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
  }
 ]
