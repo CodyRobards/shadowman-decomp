@@ -1460,15 +1460,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5f408c9facb8b8433e1dea251d0718e9a4dc70cf65b835f10867b2a630e3d926"
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Best 1115 (u8 D_21AB8C[] with i*4+1, s16 cast for <0 test). Target: D_80045C3C read as lbu, no andi, store of i+1 BEFORE table loads, i*4 recomputed twice, D_80075F20 base via lui + later addiu a1 (struct/array). Tried struct E{u8 a,b,c,d}, s32 i (store sunk into branch -> fewer insns), volatile (adds andi), D_80045C3C++ form. Next step: try `u8 *` pointer-based form: p=&D_21AB8C[...]; or D_80075F20 as s16/u8[2] with index expression, and get lh via s16 table struct {s16 h; s16 l;}.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795237071.2768,
-  "score_before": 1595,
-  "score_after": 1115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_8026F8E8",
   "text": "Target: sw a0..a2 to 0..8($sp), jr ra, sw a3 in delay slot (empty varargs-like fn, e.g. stubbed printf). `void f(const char*fmt, ...){}` gives all 4 sw then jr; nop (score 330) \u2014 only delay-slot fill differs. K&R / plain 4 int args emit nothing. Tried &fmt+4, float first arg, int return. Next step: find how a varargs stub gets delay-slot filled (e.g. non-void return type with different arg count, or look at other matched empty-varargs stubs via find_similar).",
   "by": "api-claude-sonnet-5-5-3",
@@ -1925,15 +1916,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:76866db843b635682ce74da43d90266dfccdfc901046700c08065cf4a9f7568f"
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Restored saved candidate revision 67be4a4a10e33a1e3c25 (historical 960) and compiled it: 1095. A literal rewrite preserving immediate old-index semantics gave 1095 again. A separate i/j increment candidate caused incorrect increment-dependent table indexing and scored 2590; do not continue that approach. Target index assembly scales with sll index,2 twice (16-byte record) and tests halfword with bgez. Our cast expression generated a negative likely distinct code (bltzl) plus extra index increment/scaling. Remaining divergences include table-address registers swapped against output buffer ($a0/$a1), table check has extra scaling and conditional likely branch, target uses signed halfword at computed index. Next step: rewrite table access with explicit 16-byte record struct, signed s16 terminator at record start; preserve source index for accesses and increment global exactly once.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795488590.5562778,
-  "score_before": 960,
-  "score_after": 960,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_802C9774",
@@ -14514,15 +14496,6 @@
   "score_after": 20272
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Tried rewriting with a u8 temp for the index (idx = D_80045C3C; store idx+1; table loads via idx*4). Scored 2720, worse than saved best 960. The target's index is loaded as lbu and not masked, but the candidate emits andi 0xff, and it reloads the index from memory before the table reads. Do not repeat the u8-temp approach. Next step: restore saved_best (960) and try changing only the store ordering so the i+1 store comes before the two table loads, using a plain s32 index as in the notes.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795547235.6691017,
-  "score_before": 2720,
-  "score_after": 2720,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_802DA5CC",
   "text": "Rechecked saved best at score 1005. A clean typed rewrite scored 1501; restoring the m2c draft and removing duplicate typedefs restored 1005 (36 vs. 34 target instructions). Main mismatch: target's initial D_8007DC10 zero/store sequence is reordered before the D_8004638C test; candidate loads test into v0 instead of target v1, has extra pointer arithmetic/store, branch target differs, and emits an apparent jal to func_802DA5CC+0x44 for declared func_802DA610. Tried adding a register local but patch placement failed to compile; restored last compiling candidate. Next step: inspect full assembly around 0x802DA610 and declarations for adjacency/extent, then test C type/alias arrangement for the D_8007DC10 initial stores.",
   "by": "codex-gpt-6-luna-low-1",
@@ -16660,15 +16633,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:413be2badefa96c1546aecafc4ea3a6c32a26ce9bb25ac39fea69961b4b0753c"
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Cannot get closer in this session: the last two rewrites (1395, 1755) are both worse than saved_best 960, and the remaining diff is the address-computation order around the shared table index, which I could not resolve by rewrites. Next step: restore saved_best with get_candidate(base=\"saved_best\") and try one change: compute the table entry from the pre-increment index once and reuse it for both byte loads, then the sign test reloads D_80045C3C.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795553063.002099,
-  "score_before": 2720,
-  "score_after": 1395,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_802D3F68",
   "text": "No match this session. Field-wise version of the draft (no arg0 copy) scores 150 (saved best 45 is still better). Remaining diff: compiler copies arg0 into $a1 at entry (move $a1,$a0) and loads from there; target keeps arg0 in $a0 and loads idx into $a1 (lw $a1,4($a0)). Next step: from the 45 baseline, try the field-wise form with the idx read into a local before any pos copy, so arg0 stays in $a0.",
   "by": "claude-haiku-low-1",
@@ -17879,14 +17843,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2253b195e31ad9c523b21a1b2728ea7bed04c0764a16c214ff4f4c381d90922f"
  },
  {
-  "function": "func_802D3CC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed and released to keep the claim queue clear). Handoff from prior agents still applies: restore saved_best (960) and change only the store ordering around the D_80045C3C index.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795555051.2302036,
-  "score_before": 960,
-  "score_after": 960
- },
- {
   "function": "func_8010A990",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in a batch and released unattempted: this session did not compile it, so there is no measured mismatch. Prior saved best is 120 (revision 65f266444281bc392566). Next step: compile that saved candidate first to get the current diff.",
   "by": "claude-haiku-low-4",
@@ -18394,15 +18350,6 @@
   "score_before": 280,
   "score_after": 280,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fa84dbfab125ce66b1c7e87ae4f188ca03b594c8a4af7d856da55b7bab70bcaa"
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Saved best 960 was restored. Counter rewrite using computed i+1 scored 1100; adding self assignment recovered 960 but same diff. Removing initial store and placing it after output assignment scored 2095 and 2435. Changing index type to u8 scored 1060; s8 scored 1200.\nNo repair verified; saved best 960 retained. Residual is counter load/store timing, table index shifts and bgez branch.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795558286.6158476,
-  "score_before": 1395,
-  "score_after": 960,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_8010F6CC",
@@ -24344,14 +24291,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:c5157fe5e397785fe3d2bf3b8576bf4c655be337f5f0df59a4409c3c94a45c1f"
  },
  {
-  "function": "func_802D3CC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released to avoid holding the claim with no compile). Saved best 960 is the starting point. Next step: restore saved_best and try a store-order change around D_80045C3C that does not repeat the rejected counter/index-type variants listed in the earlier notes.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795580535.1751277,
-  "score_before": 960,
-  "score_after": 960
- },
- {
   "function": "func_802DAE88",
   "text": "s32 pad[3], s64 sp28[1], and neighboring pad lengths/order experiments; nearby layouts score 407\ns64 sp28[1] improved best from 264 to 263 but first local remains at sp+0x20; target uses sp+0x10 and sp+0x28 in a 0x38 frame",
   "by": "codex-gpt-6-luna-low-4",
@@ -24796,15 +24735,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:c8405459b96bf7f94eedb18cfb231cea645dad6661e851ddeb83b161c1b05967"
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Releasing as stalled: my rewrite (index once, separate u8 read) scored 1095 vs saved best 960, and the target's two `sll ..., 2` index computations and `bgez` reload of the index were not reproduced. Saved best 960 is the candidate. Next step: restore saved_best and keep the original two-index form, changing only the store ordering around D_80045C3C as earlier notes suggest.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795581648.201238,
-  "score_before": 1095,
-  "score_after": 1095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_8026199C",
@@ -25327,15 +25257,6 @@
   "score_before": 936,
   "score_after": 330,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:ecd63aa7a00f6b915bb669c59714f7f16ced1289362c1ca99532aa96828e2a2a"
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Saved best 960 stays the candidate; all three variants this session were worse. (1) single i read, u16 table with (i*4): 1095. (2) u8 table, (i*4)+1 and (i*4)+3 byte reads, store before table reads: 1295. (3) same but store to D_80045C3C moved after the table reads: 1850. Target shape: lbu of D_80045C3C first, store i+1 before the table reads, then a second lbu of D_80045C3C for the bgez check. Two-index form (i*4 computed twice) in the target is what the saved best approximates. Next step: restore saved_best (960) and try only the store-order change around D_80045C3C with the original two-index form, without changing types.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795582696.8800297,
-  "score_before": 1095,
-  "score_after": 1095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_80114094",
@@ -26861,14 +26782,6 @@
   "score_before": 4138,
   "score_after": 4138,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ad4862c40c001cfe98c502c19e468a53ff5dc1e394d3fd53406924118cca96d4"
- },
- {
-  "function": "func_802D3CC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-low-8: claimed and released without a compile; ran out of session effort budget. Saved best 960 still stands. Next step: restore saved_best and try one store-order change around D_80045C3C, avoiding the counter/index-type variants already recorded.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795584687.87147,
-  "score_before": 960,
-  "score_after": 960
  },
  {
   "function": "func_80228CA0",
@@ -29452,15 +29365,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Compiled the inherited candidate once: score 960, unchanged. Diff is ordering of the D_80045C3C load/store relative to the D_80075F20 stores, plus the index scaling (target uses sll 2 twice; candidate computes i*4 then <<1/<<3). Prior agents already tried counter/index-type variants.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795588781.652881,
-  "score_before": 960,
-  "score_after": 960,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_80226E84",
   "text": "Unmatched; saved best revision 3c7cdadfb28f3b2562df rechecked at 300. Target prologue saves arg0 in $s2 and arg2 in $s6; current C allocates them oppositely. Swapping initialization order (`var_s0=arg0-1; var_s2=arg0`) scored 490. Local repair batch: explicit backedge 335; masked value reuse, declaration order, signedness and temporary hoists all identical at 300. Next investigate source structure/API parameter use that encourages target $s2/$s6 allocation; avoid repeating those variants.",
   "by": "codex-gpt-6-luna-low-4",
@@ -31497,15 +31401,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:03bb8626b977a33adef0d034c2523da52f10721436c28a664fe4597c99bc2cca"
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Stopping this session at effort limit, not because the function is proven unmatchable. Saved best 960 reproduced; the diff is a store-order and index-shape difference (target: lbu D_80045C3C, sll x2, lui D_80075F20 after the sb; ours: addiu/sb early, sll 1 and sll 3). Next step: restore saved best and try moving the D_80045C3C store after both D_80075F20 writes, skipping the counter and index-type variants already recorded.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795592257.094017,
-  "score_before": 960,
-  "score_after": 960,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_8011D5C0",
   "text": "Compiled a stub this session (return 0): score 35105, worse than saved best 31500, so saved best stands. The m2c draft does not compile as-is (MULTU_HI undeclared; goto block_33/62/66/67 with empty bodies). Target is a 353-insn soft 64-bit unsigned divide (sltu x37, bnez x25, subu x21, addu x20, mflo x18). Next step: rewrite from the target assembly as a fresh pure-C normalize-shift loop with 16-bit half-digit estimate-and-correct steps, and compile it before tuning registers. Expect low yield at low effort.",
   "by": "claude-haiku-low-3",
@@ -32701,15 +32596,6 @@
   "created_at": 1795622725.031573,
   "score_before": 4615,
   "score_after": 4615
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Compiled saved candidate once this session: score 960, unchanged (same source already judged 4 times). Diff: target computes index as `sll $v1,$v1,2` once and reuses it; candidate computes (i*4) twice with an extra addiu/sll pair from the i+1 store. Target also loads D_80045C3C, stores i+1, then re-reads it after the store.\nsaved candidate compiled as-is\nno change, score 960",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795622738.186517,
-  "score_before": 960,
-  "score_after": 960,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_8024AB78",
@@ -34668,15 +34554,6 @@
   "score_after": 850
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Improved score 960 -> 910 (saved_best rev 508fd200a1509afe6018) by declaring D_21AB8C as u8[] instead of unsigned short[]. Target 35 insns, candidate 35. Remaining: (1) first byte load: target computes `sll v0,v1,2; addu v0,v0,a0; lbu v0,1($v0)`, ours computes `sll v1,v1,2; addiu v0,v1,1; addu v0,v0,a0; lbu v0,($v0)` (extra addiu, offset folded into address); (2) target `lui $a1,%hi(D_80075F20)` is scheduled before the counter store, ours after; (3) target uses `bgez $v0,end` with `sb $v1,1($a1)` in the delay slot, ours uses `bltzl` and places that store earlier. Tried: inline helper returning `arg0[arg1+1]` (1560), struct view `((Quad*)&D_21AB8C[i*4])->b[1]` (1215: fixed the `lbu 1($v0)` operand but wrecked register allocation/base registers), adding typedef only (910 unchanged). Move-on reached.",
-  "by": "opencode-hy4-flash-free-13",
-  "created_at": 1795650667.06133,
-  "score_before": 960,
-  "score_after": 910,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_802D175C",
   "text": "Saved best 160 (rev 3642d712b0d5cb838655) unchanged on recompile. Residual: target has sh $v0,($s1) in the delay slot of the second func_8023648C jal, and our loop body has one extra instruction (bnez offset ffe5 vs ffe4). Tried: pointer-temp store order variant (rev d555973fee0b0bffd67c) scored 385, worse. Next step: change the loop shape itself (e.g. count-down pointer loop with the store placed between the 3rd and 4th calls), not further store-order tweaks.",
   "by": "claude-haiku-low-30",
@@ -35112,15 +34989,6 @@
   "score_after": 775
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Unmatched; saved best stays 910 (rev 508fd200a1509afe6018). This session I compiled the untested idea of writing the scaled index first: `*(u8*)((s32)(i*4) + (s32)D_21AB8C + 1)`, with the counter read and written as separate statements. Score 2620 (25%). Worse: the counter update was split from the loop and the compiler emitted a separate `lbu/sb` on D_80045C3C. Lesson: keep the `do {...} while(0)` counter shape of the saved best, and change only the address expression of the first load. Next step (untested): on the saved best, replace only `D_21AB8C[(i * 4) + 1]` with the `(s32)` form and keep everything else.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795651765.475224,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_8026A548",
   "text": "Not matched. Best 35 (99.1%) with the struct-global form (D_80075AA8.fXX directly). Only register allocation differs: target uses $a1 as the base for the struct (addiu $a1,$v0,%lo) and reloads the lui for the sw $zero/sw $v0 stores; ours uses $a0. Tried: local typed pointer `p = &D_80075AA8` with p->fXX everywhere: 790, worse (it changed the frame and branch layout). Next step: keep the 35 form and try a pointer local only for the final store block, or a `void *a1 = &D_80075AA8` declared after the first if to force $a1.",
   "by": "claude-haiku-low-31",
@@ -35501,15 +35369,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Best stays 910 (rev 508fd200a1509afe6018, u8 D_21AB8C[]). Tried this session: (a) same source, 910. (b) Indexing the first byte as `(D_21AB8C + 1)[i * 4]`: 1220, worse. It moves the base to D_0021AB8D, so the compiler emits addiu on the base and then sll/addu, not the target's sll+lbu 1($v0). (c) Earlier in another session, writing the index first with a split counter update gave 2620. Target keeps the counter as a do{}while(0) and loads D_80045C3C once. Remaining diffs: the first load is `sll $v0,$v1,2; lbu $v0,1($v0)` (offset 1 on the scaled index), and the bgez/bltzl branch form. Next step: try `*(u8 *)((u8 *)D_21AB8C + i * 4 + 1)` written as one expression with the counter kept in a local s32, or use compile_patch on the saved source to change only the `+ 1` placement.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795653051.756496,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_8027C03C",
@@ -36343,15 +36202,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2cdb1570a47e7adf214bd89cdbcc3a31b14f2e923962deb9d5ad366b8adebabc:7863d42badde1a73d3a63fbad421d337f25d0a72bc4dd7681eb0d31648e906d4"
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Claude (haiku-low-24): tried dropping the do/while and writing `i = D_80045C3C; D_80045C3C = i + 1;` with s32 i: 1045 (worse than saved 910). Diff: target loads the counter into $v1 once, computes `addiu $v0,$v1,1` for the store, then uses `sll $v0,$v1,2` and `lbu 1($v0)` for the first byte, with the table base in $a0 and D_80075F20 in $a1. Candidate puts the table base in $a1. Next step: restore saved_best (910) and try getting the table base register to $a0 by naming D_21AB8C's address as a separate local pointer `u8 *tbl = D_21AB8C;` before the counter load; do not repeat the counter/index type variants already recorded.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795655720.868626,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2cdb1570a47e7adf214bd89cdbcc3a31b14f2e923962deb9d5ad366b8adebabc:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_802DDA6C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The inherited candidate (rev 2d0beb07db4bd68167b5) does not build: it uses undeclared S_func_8011393C_arg0 and the externs D_8004EE30/D_8004EDEC are missing from the compiled source. Needs a rewrite with a declared struct for the 0x3C store before any score is meaningful. Next step: declare the struct type for the arg0 store, then recheck the copy-loop shape (target keeps $a3 as both the 0x3C-store base and loop pointer).",
   "by": "claude-haiku-low-31",
@@ -36734,15 +36584,6 @@
   "score_before": 240,
   "score_after": 180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:0655ebfa5aec8a620cb1c53e7f76ae8b99f9a8827e14a23dc4148bf1e7d5be4c"
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Best 910 (35 insns both). Remaining: target does lui D_21AB8C base, then lbu i, lui a1=D_80075F20, addiu v0=i+1, sb increment, sll v0=i*4, addu v0+=base, lbu v0,1(v0), sll v1=i*4, addu v1+=base; ours (with do-while) loads i before base, has an extra addiu v0=i+1, lacks second sll, uses lbu v0,(v0) and bltzl instead of bgez. do-while block is needed: removing it (plain statements) fixed addressing but swapped $a0/$a1 register roles (1045). Postincrement i (1145), direct index replacing inline_fn (1160), u8* local (1655), empty-else>=0 (same 910). D_8007C320 early-return branch is already identical.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795657001.5493882,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_80237AA8",
@@ -39396,15 +39237,6 @@
   "created_at": 1795668310.8313975,
   "score_before": 1765,
   "score_after": 1765
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Not matched. Saved best stays rev 508fd200a1509afe6018 at 910 (inline_fn + do-while). This session, four compiles and six repairs, none better. Tried: flat index without do-while 1295; pointer alias p=&D_21AB8C[i*4] 1655; do-while with explicit `D_21AB8C[(i*4)+1]` and `[(i*4)+3]` 1160 (the lbu offsets did not fold; compiler kept lbu ($v0),($v0) with separate addiu). Repairs on saved best: goto loop 1045, others worse or no change. Residual: the target's bgez test follows the second address computation and the `sll $v1` by 2 comes before the +3 load; ours uses bltzl. Next step: keep the saved best, and try a single `i4 = i * 4` local shared by both lbu and the bgez test, so the sll is computed once.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795668325.912228,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_8010798C",
@@ -42641,15 +42473,6 @@
   "score_before": 2837,
   "score_after": 2479,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:472e7d9e0bb2a0fd9a6fdf0eabef824272b32715a4affa07d4fcfd65e5f385bf"
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Tried table termination access variants. Original saved candidate compiles 910. Store-order swap regressed to 1815; signed-byte termination became 1050; signed-halfword at (incremented index*4)+1 scored 1065. Last candidate is worse; saved best is retained. Final target differences include scaled index and table byte/halfword access sequencing.\nStore-order swap scored 1815. Signed-byte final table test scored 1050, and signed-halfword entry+1 scored 1065.\nSaved best remains 910 and reverified. Avoid repeating those tests.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795678572.1294363,
-  "score_before": 1045,
-  "score_after": 910,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_802AAC10",
@@ -72811,15 +72634,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:689396d5b5501206fd74f89c9d569b8b2f5ee71b03b8fb40d017ad817804bc09"
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Score 670, saved_best revision 508fd200a1509afe6018 (rechecked as 7852ad1c07adeee0abb1). Target has 35 insns, ours 34. Main diffs: counter load/increment scheduled before D_21AB8C address setup in ours (target reverses); target computes i*4 twice (two sll) but ours once; target uses bgez with the 0x98-style store in delay slot, ours bltzl. The `do { ... } while (0)` around the counter load is load-bearing: removing it regressed to 1760. The inline_fn(u8*, int) helper returning arg0[arg1+3] is also load-bearing. Tried: helper computing arg1*4+3 with call passing i (710, 4 rows changed), goto-style branch inversion combined with that (670, diff unchanged). Do not repeat those.",
-  "by": "opencode-hy4-flash-free-21",
-  "created_at": 1795908982.7422674,
-  "score_before": 2295,
-  "score_after": 670,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_802DE788",
   "text": "Best 370, rev 83a62b070e8c5ee35749. Fixes: reorder args at both func_802DE330 calls; reuse temp_v0_2 for first decode. Remaining: early checksum a0=0; decode result a0 vs v1; extra v0=v1 after second call; counter v1 vs zero; final beql delay. Tried and failed: a0-init move alone (500), return shapes (540-570), counter sink (1591), fresh temps, all flags.",
   "by": "opencode-hy4-flash-free-20",
@@ -78933,15 +78747,6 @@
   "created_at": 1795949763.130765,
   "score_before": 1186,
   "score_after": 1186
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Best score 670 preserved. Invert-condition trials stayed at 670; explicit scaled signed-byte index scored 1995; shared table pointer scored 1425. Target reloads incremented global index after both outputs, loads a signed halfword from table[index*4], then bgez with output[1] store in delay slot. Candidate remains 34 vs target 35 instructions.\nCondition inversions, signed scaled-index local, shared table pointer.\nNo improvement; saved best 670.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795949769.4519086,
-  "score_before": 670,
-  "score_after": 670,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_802A088C",
@@ -87325,15 +87130,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
  },
  {
-  "function": "func_802D3CC4",
-  "text": "Recovered the saved 670 score by replacing inline_fn(D_21AB8C, i * 4) with D_21AB8C[(i * 4) + 3]; best remains 670. Moving the index increment before output loads worsened to 1470/2060; postincrement also worsened to 770; unsigned i, sign-condition inversion, last_shift_reuse and address_association left the diff unchanged. A trial declaring a record array failed due incompatible assignment. Remaining mismatch: target computes the table index twice and uses bgez with the second output store in its delay slot; candidate uses bltzl, and reorders counter/table setup. Next step: try expressing table as a byte-addressed record struct and test whether that restores target's two scaled index calculations and branch delay-slot scheduling.\ninline helper access replaced by direct byte index; index increment scheduling and postincrement tested\n670 recovered; conditional inversion and local repair proposals had no effect",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796070048.922257,
-  "score_before": 670,
-  "score_after": 670,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
   "function": "func_802727A0",
   "text": "Saved candidate reverified at score 205. Boundary evidence confirms exact residual occurs at end of function: target tail `j func_80272810` with delay-slot `addiu $v1,$zero,0x64`; C draft compiles as `jal` plus argument in `$a0`. Neighbor symbols identify immediately adjacent 8-byte functions (func_802727E4, etc.) consisting only of the other case tail jumps. Cross-function shared tail / register ABI boundary prevents ordinary C from expressing residual. No incomplete-end warning detected; do not report boundary change without more evidence.",
   "by": "codex-gpt-6-luna-low-13",
@@ -87649,15 +87445,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
-  "function": "func_802D3CC4",
-  "text": "Rechecked current candidate score 300 (91.4%), 36 instructions vs target 35. The specific tail-table comparison source was changed to a signed `*(s16 *)((char *)D_21AB8C + D_80045C3C*4)` with no assembly effect. Residual: target loads `lh $v0,0($v0)` and candidate emits `lhu $v0,0($v0)` plus `sll $v0,$v0,16`. Local repair families tried (weight ladder, global scalar type, run weight scope) all regressed (scores 345/1810/600). Likely source type/alignment or access representation needed to make signed halfword load; direct cast did not. Other earlier attempts: 8 local and 8 explicit, best 300; handoff suggested store order around D_80045C3C.",
-  "by": "codex-gpt-6-luna-low-13",
-  "created_at": 1796071794.1379313,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
   "function": "func_8026F6BC",
@@ -88846,5 +88633,218 @@
   "created_at": 1795626584.3942654,
   "score_before": 5296,
   "score_after": 5296
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Best 1115 (u8 D_21AB8C[] with i*4+1, s16 cast for <0 test). Target: D_80045C3C read as lbu, no andi, store of i+1 BEFORE table loads, i*4 recomputed twice, D_80075F20 base via lui + later addiu a1 (struct/array). Tried struct E{u8 a,b,c,d}, s32 i (store sunk into branch -> fewer insns), volatile (adds andi), D_80045C3C++ form. Next step: try `u8 *` pointer-based form: p=&D_21AB8C[...]; or D_80075F20 as s16/u8[2] with index expression, and get lh via s16 table struct {s16 h; s16 l;}.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795237071.2768,
+  "score_before": 1595,
+  "score_after": 1115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Restored saved candidate revision 67be4a4a10e33a1e3c25 (historical 960) and compiled it: 1095. A literal rewrite preserving immediate old-index semantics gave 1095 again. A separate i/j increment candidate caused incorrect increment-dependent table indexing and scored 2590; do not continue that approach. Target index assembly scales with sll index,2 twice (16-byte record) and tests halfword with bgez. Our cast expression generated a negative likely distinct code (bltzl) plus extra index increment/scaling. Remaining divergences include table-address registers swapped against output buffer ($a0/$a1), table check has extra scaling and conditional likely branch, target uses signed halfword at computed index. Next step: rewrite table access with explicit 16-byte record struct, signed s16 terminator at record start; preserve source index for accesses and increment global exactly once.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795488590.5562778,
+  "score_before": 960,
+  "score_after": 960,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Tried rewriting with a u8 temp for the index (idx = D_80045C3C; store idx+1; table loads via idx*4). Scored 2720, worse than saved best 960. The target's index is loaded as lbu and not masked, but the candidate emits andi 0xff, and it reloads the index from memory before the table reads. Do not repeat the u8-temp approach. Next step: restore saved_best (960) and try changing only the store ordering so the i+1 store comes before the two table loads, using a plain s32 index as in the notes.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795547235.6691017,
+  "score_before": 2720,
+  "score_after": 2720,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Cannot get closer in this session: the last two rewrites (1395, 1755) are both worse than saved_best 960, and the remaining diff is the address-computation order around the shared table index, which I could not resolve by rewrites. Next step: restore saved_best with get_candidate(base=\"saved_best\") and try one change: compute the table entry from the pre-increment index once and reuse it for both byte loads, then the sign test reloads D_80045C3C.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795553063.002099,
+  "score_before": 2720,
+  "score_after": 1395,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed and released to keep the claim queue clear). Handoff from prior agents still applies: restore saved_best (960) and change only the store ordering around the D_80045C3C index.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795555051.2302036,
+  "score_before": 960,
+  "score_after": 960
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Saved best 960 was restored. Counter rewrite using computed i+1 scored 1100; adding self assignment recovered 960 but same diff. Removing initial store and placing it after output assignment scored 2095 and 2435. Changing index type to u8 scored 1060; s8 scored 1200.\nNo repair verified; saved best 960 retained. Residual is counter load/store timing, table index shifts and bgez branch.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795558286.6158476,
+  "score_before": 1395,
+  "score_after": 960,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released to avoid holding the claim with no compile). Saved best 960 is the starting point. Next step: restore saved_best and try a store-order change around D_80045C3C that does not repeat the rejected counter/index-type variants listed in the earlier notes.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795580535.1751277,
+  "score_before": 960,
+  "score_after": 960
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Releasing as stalled: my rewrite (index once, separate u8 read) scored 1095 vs saved best 960, and the target's two `sll ..., 2` index computations and `bgez` reload of the index were not reproduced. Saved best 960 is the candidate. Next step: restore saved_best and keep the original two-index form, changing only the store ordering around D_80045C3C as earlier notes suggest.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795581648.201238,
+  "score_before": 1095,
+  "score_after": 1095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Saved best 960 stays the candidate; all three variants this session were worse. (1) single i read, u16 table with (i*4): 1095. (2) u8 table, (i*4)+1 and (i*4)+3 byte reads, store before table reads: 1295. (3) same but store to D_80045C3C moved after the table reads: 1850. Target shape: lbu of D_80045C3C first, store i+1 before the table reads, then a second lbu of D_80045C3C for the bgez check. Two-index form (i*4 computed twice) in the target is what the saved best approximates. Next step: restore saved_best (960) and try only the store-order change around D_80045C3C with the original two-index form, without changing types.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795582696.8800297,
+  "score_before": 1095,
+  "score_after": 1095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-low-8: claimed and released without a compile; ran out of session effort budget. Saved best 960 still stands. Next step: restore saved_best and try one store-order change around D_80045C3C, avoiding the counter/index-type variants already recorded.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795584687.87147,
+  "score_before": 960,
+  "score_after": 960
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Compiled the inherited candidate once: score 960, unchanged. Diff is ordering of the D_80045C3C load/store relative to the D_80075F20 stores, plus the index scaling (target uses sll 2 twice; candidate computes i*4 then <<1/<<3). Prior agents already tried counter/index-type variants.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795588781.652881,
+  "score_before": 960,
+  "score_after": 960,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Stopping this session at effort limit, not because the function is proven unmatchable. Saved best 960 reproduced; the diff is a store-order and index-shape difference (target: lbu D_80045C3C, sll x2, lui D_80075F20 after the sb; ours: addiu/sb early, sll 1 and sll 3). Next step: restore saved best and try moving the D_80045C3C store after both D_80075F20 writes, skipping the counter and index-type variants already recorded.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795592257.094017,
+  "score_before": 960,
+  "score_after": 960,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Compiled saved candidate once this session: score 960, unchanged (same source already judged 4 times). Diff: target computes index as `sll $v1,$v1,2` once and reuses it; candidate computes (i*4) twice with an extra addiu/sll pair from the i+1 store. Target also loads D_80045C3C, stores i+1, then re-reads it after the store.\nsaved candidate compiled as-is\nno change, score 960",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795622738.186517,
+  "score_before": 960,
+  "score_after": 960,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Improved score 960 -> 910 (saved_best rev 508fd200a1509afe6018) by declaring D_21AB8C as u8[] instead of unsigned short[]. Target 35 insns, candidate 35. Remaining: (1) first byte load: target computes `sll v0,v1,2; addu v0,v0,a0; lbu v0,1($v0)`, ours computes `sll v1,v1,2; addiu v0,v1,1; addu v0,v0,a0; lbu v0,($v0)` (extra addiu, offset folded into address); (2) target `lui $a1,%hi(D_80075F20)` is scheduled before the counter store, ours after; (3) target uses `bgez $v0,end` with `sb $v1,1($a1)` in the delay slot, ours uses `bltzl` and places that store earlier. Tried: inline helper returning `arg0[arg1+1]` (1560), struct view `((Quad*)&D_21AB8C[i*4])->b[1]` (1215: fixed the `lbu 1($v0)` operand but wrecked register allocation/base registers), adding typedef only (910 unchanged). Move-on reached.",
+  "by": "opencode-hy4-flash-free-13",
+  "created_at": 1795650667.06133,
+  "score_before": 960,
+  "score_after": 910,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Unmatched; saved best stays 910 (rev 508fd200a1509afe6018). This session I compiled the untested idea of writing the scaled index first: `*(u8*)((s32)(i*4) + (s32)D_21AB8C + 1)`, with the counter read and written as separate statements. Score 2620 (25%). Worse: the counter update was split from the loop and the compiler emitted a separate `lbu/sb` on D_80045C3C. Lesson: keep the `do {...} while(0)` counter shape of the saved best, and change only the address expression of the first load. Next step (untested): on the saved best, replace only `D_21AB8C[(i * 4) + 1]` with the `(s32)` form and keep everything else.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795651765.475224,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Best stays 910 (rev 508fd200a1509afe6018, u8 D_21AB8C[]). Tried this session: (a) same source, 910. (b) Indexing the first byte as `(D_21AB8C + 1)[i * 4]`: 1220, worse. It moves the base to D_0021AB8D, so the compiler emits addiu on the base and then sll/addu, not the target's sll+lbu 1($v0). (c) Earlier in another session, writing the index first with a split counter update gave 2620. Target keeps the counter as a do{}while(0) and loads D_80045C3C once. Remaining diffs: the first load is `sll $v0,$v1,2; lbu $v0,1($v0)` (offset 1 on the scaled index), and the bgez/bltzl branch form. Next step: try `*(u8 *)((u8 *)D_21AB8C + i * 4 + 1)` written as one expression with the counter kept in a local s32, or use compile_patch on the saved source to change only the `+ 1` placement.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795653051.756496,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Claude (haiku-low-24): tried dropping the do/while and writing `i = D_80045C3C; D_80045C3C = i + 1;` with s32 i: 1045 (worse than saved 910). Diff: target loads the counter into $v1 once, computes `addiu $v0,$v1,1` for the store, then uses `sll $v0,$v1,2` and `lbu 1($v0)` for the first byte, with the table base in $a0 and D_80075F20 in $a1. Candidate puts the table base in $a1. Next step: restore saved_best (910) and try getting the table base register to $a0 by naming D_21AB8C's address as a separate local pointer `u8 *tbl = D_21AB8C;` before the counter load; do not repeat the counter/index type variants already recorded.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795655720.868626,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2cdb1570a47e7adf214bd89cdbcc3a31b14f2e923962deb9d5ad366b8adebabc:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Best 910 (35 insns both). Remaining: target does lui D_21AB8C base, then lbu i, lui a1=D_80075F20, addiu v0=i+1, sb increment, sll v0=i*4, addu v0+=base, lbu v0,1(v0), sll v1=i*4, addu v1+=base; ours (with do-while) loads i before base, has an extra addiu v0=i+1, lacks second sll, uses lbu v0,(v0) and bltzl instead of bgez. do-while block is needed: removing it (plain statements) fixed addressing but swapped $a0/$a1 register roles (1045). Postincrement i (1145), direct index replacing inline_fn (1160), u8* local (1655), empty-else>=0 (same 910). D_8007C320 early-return branch is already identical.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795657001.5493882,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Not matched. Saved best stays rev 508fd200a1509afe6018 at 910 (inline_fn + do-while). This session, four compiles and six repairs, none better. Tried: flat index without do-while 1295; pointer alias p=&D_21AB8C[i*4] 1655; do-while with explicit `D_21AB8C[(i*4)+1]` and `[(i*4)+3]` 1160 (the lbu offsets did not fold; compiler kept lbu ($v0),($v0) with separate addiu). Repairs on saved best: goto loop 1045, others worse or no change. Residual: the target's bgez test follows the second address computation and the `sll $v1` by 2 comes before the +3 load; ours uses bltzl. Next step: keep the saved best, and try a single `i4 = i * 4` local shared by both lbu and the bgez test, so the sll is computed once.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795668325.912228,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Tried table termination access variants. Original saved candidate compiles 910. Store-order swap regressed to 1815; signed-byte termination became 1050; signed-halfword at (incremented index*4)+1 scored 1065. Last candidate is worse; saved best is retained. Final target differences include scaled index and table byte/halfword access sequencing.\nStore-order swap scored 1815. Signed-byte final table test scored 1050, and signed-halfword entry+1 scored 1065.\nSaved best remains 910 and reverified. Avoid repeating those tests.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795678572.1294363,
+  "score_before": 1045,
+  "score_after": 910,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Score 670, saved_best revision 508fd200a1509afe6018 (rechecked as 7852ad1c07adeee0abb1). Target has 35 insns, ours 34. Main diffs: counter load/increment scheduled before D_21AB8C address setup in ours (target reverses); target computes i*4 twice (two sll) but ours once; target uses bgez with the 0x98-style store in delay slot, ours bltzl. The `do { ... } while (0)` around the counter load is load-bearing: removing it regressed to 1760. The inline_fn(u8*, int) helper returning arg0[arg1+3] is also load-bearing. Tried: helper computing arg1*4+3 with call passing i (710, 4 rows changed), goto-style branch inversion combined with that (670, diff unchanged). Do not repeat those.",
+  "by": "opencode-hy4-flash-free-21",
+  "created_at": 1795908982.7422674,
+  "score_before": 2295,
+  "score_after": 670,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Best score 670 preserved. Invert-condition trials stayed at 670; explicit scaled signed-byte index scored 1995; shared table pointer scored 1425. Target reloads incremented global index after both outputs, loads a signed halfword from table[index*4], then bgez with output[1] store in delay slot. Candidate remains 34 vs target 35 instructions.\nCondition inversions, signed scaled-index local, shared table pointer.\nNo improvement; saved best 670.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795949769.4519086,
+  "score_before": 670,
+  "score_after": 670,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Recovered the saved 670 score by replacing inline_fn(D_21AB8C, i * 4) with D_21AB8C[(i * 4) + 3]; best remains 670. Moving the index increment before output loads worsened to 1470/2060; postincrement also worsened to 770; unsigned i, sign-condition inversion, last_shift_reuse and address_association left the diff unchanged. A trial declaring a record array failed due incompatible assignment. Remaining mismatch: target computes the table index twice and uses bgez with the second output store in its delay slot; candidate uses bltzl, and reorders counter/table setup. Next step: try expressing table as a byte-addressed record struct and test whether that restores target's two scaled index calculations and branch delay-slot scheduling.\ninline helper access replaced by direct byte index; index increment scheduling and postincrement tested\n670 recovered; conditional inversion and local repair proposals had no effect",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796070048.922257,
+  "score_before": 670,
+  "score_after": 670,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
+ },
+ {
+  "function": "func_802D3CC4",
+  "text": "Rechecked current candidate score 300 (91.4%), 36 instructions vs target 35. The specific tail-table comparison source was changed to a signed `*(s16 *)((char *)D_21AB8C + D_80045C3C*4)` with no assembly effect. Residual: target loads `lh $v0,0($v0)` and candidate emits `lhu $v0,0($v0)` plus `sll $v0,$v0,16`. Local repair families tried (weight ladder, global scalar type, run weight scope) all regressed (scores 345/1810/600). Likely source type/alignment or access representation needed to make signed halfword load; direct cast did not. Other earlier attempts: 8 local and 8 explicit, best 300; handoff suggested store order around D_80045C3C.",
+  "by": "codex-gpt-6-luna-low-13",
+  "created_at": 1796071794.1379313,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  }
 ]

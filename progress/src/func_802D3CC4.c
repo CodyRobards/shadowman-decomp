@@ -19,7 +19,7 @@ void func_802D3CC4(void) {
     D_80075F20[0] = D_21AB8C[i].time;
     {
         u8 value = D_21AB8C[(u8)i].value;
-        s16 next = D_21AB8C[D_80045C3C].time;
+        s32 next = D_21AB8C[D_80045C3C].time;
 
         D_80075F20[1] = value;
         if (next < 0) {
