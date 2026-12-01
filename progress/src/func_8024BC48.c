@@ -26,8 +26,8 @@ void func_8024BC48(void *arg0) {
             func_80107D8C(0x1E, 0x1D, 1, 0x7F);
             func_80109318(0xF5, &D_8007558C, 0);
             func_80109918(temp_s0 + 0x24, 0x7F, 0x17C);
-            func_80266BA4(*(*(s32 **)((char *)(D_80030C58) + 0x10)), 2, &D_24BC14);
             (*__base_D_8002DC5C) = 1;
+            func_80266BA4(((struct { u8 pad[0x10]; struct { s32 unk0; } *unk10; } *)D_80030C58)->unk10->unk0, 2, &D_24BC14);
         }
         var_fv0 = (((__repair_record_temp_s0*)temp_s0)->field_1C);
         temp_fv0f = *(f32 *)0x202E88;
