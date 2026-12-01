@@ -7658,15 +7658,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:342fb46dda036984bfdec99c58d7d4e3fd0b8065c4b6ab0fda809061811e9fe7"
  },
  {
-  "function": "func_801159C8",
-  "text": "Best 500 (92%): clean rewrite of the m2c draft with 4 polling do-whiles. Remaining diffs: (1) the 0xA0000000 load. Target is `lw s1,0x38(arg0); addiu v0,0xBFC; lui v1,%hi(D_A0000000); or v0,v1; lw v0,%lo(D_A0000000)(v0)`. Using extern s32 D_A0000000 with (s32)&D_A0000000 in the OR gives a worse 600, and folding the symbol into the offset gives 855. (2) An extra `addiu a0,zero,1` before the last poll loop in the target. Next step: keep the 500 source (saved_best) and make the 1st poll loop pass `1` through a0 explicitly, e.g. store the value in a local before the loop, then test that alone.\nextern s32 D_A0000000 with OR of (s32)&D_A0000000; and folding into the lw offset\n600 and 855, both worse than 500",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795504135.1110919,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
- },
- {
   "function": "func_8011C4D0",
   "text": "Best 800 (87.8%), revision e3432a7a19d485791ee0. Structure: |x|<K1 returns K2; n=(s32)(|x|*K3); if n>=0x401 it returns K70 or K90 by compare with arg0 (the n>=0x401 branch comes first in the target, with bnel). Else series: t=(f32)n*float(0x102B98), r=K_A - t, sum=term=K_A, loop term*=r/i, sum+=term until unchanged, then doubled n times; return sum if K_A8<=x else K_B0/sum. Remaining diff: branch sense/order at the end (target uses bc1tl .L24 with mov.d in the delay slot, ours does mov.d then bc1t), and register choice f1 vs f0 for abs.",
   "by": "claude-haiku-low-3",
@@ -41837,15 +41828,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
  },
  {
-  "function": "func_801159C8",
-  "text": "Best candidate b5edca8760ed0086f04d, score 460. Six further compiles reached same diff/score. Variants: do/while tail loop, explicit mask assignment, if condition !=0 with offset local, volatile D_A0000000. None changed assembly. Target's divergent block is at the conditional address load: target emits branch delay-slot lui v1,%hi(D_A0000000), then lw v0,0x38(s1), addiu v0,v0,0xbfc, or v0,v0,v1, and lw v0,%lo(D_A0000000)(v0). Best emits extra lw v0,0x38(s1) and a separate lw v0,($v0), plus address base/load register mismatch. Also an extra addiu a0,zero,1 remains where target has nop. Proposed future experiment: model address as volatile memory-mapped pointer with a struct field at offset 0xBFC and test symbol-relative access, while retaining direct global references.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795686276.3327038,
-  "score_before": 500,
-  "score_after": 460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
- },
- {
   "function": "func_802D2EA4",
   "text": "Restored saved best and verified it at 3575 (49.6%). Recovered the target loop branch shape by changing for(;;) to do/while(1); score stayed 3575 and matched best. Tested helper signature change from func_802D2E34(s32) to matched definition's func_802D2E34(s32*); compiler still warns integer argument and output is identical, so argument expression remains uncorrected. Direct float load/store rewrite was worse (5990); saved best remains. Mismatch target loads D_21A15C[idx*5+4] into s1, then merges paths at +0xac; candidate instead loads D_800305B8 first and passes loaded scalar as a pointer to helper func_802D2F50, causing major call/output divergence. Further work should restructure around target's unified copy path and use pointer base 0x220000 / D_219B90 with count-derived vector offsets, while preserving loop sequence. No exact match.",
   "by": "codex-gpt-6-luna-low-7",
@@ -50910,15 +50892,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:164c303724c76cd1b198eec7362f5e120bb13a8d1bd90e652f5680c94ec18fb7"
  },
  {
-  "function": "func_801159C8",
-  "text": "Rechecked best 460 score. The remaining targeted address mismatch is isolated to the conditional block loading *(arg0+0x38): target has lw v0,0x38(s1); addiu v0,v0,0xBFC; or v0,v0,v1; lw v0,%lo(D_A0000000)(v0), with lui v1 in the preceding branch delay slot. Current code compiles the expression but produces the wrong address/load chain (extra dereference), and then has one extra addiu 1 near a polling loop. Tried staging base as u32 and the global as u32; exact assembly unchanged. Next: cast the combined address to volatile u32* and dereference once, using an integer expression for ((*(u32 *)(arg0+0x38)+0xBFC)|D_A0000000), then recheck the polling calls' literal 1 setup.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795725132.58403,
-  "score_before": 460,
-  "score_after": 460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
- },
- {
   "function": "func_80293068",
   "text": "Best retained revision 853438ba85478df4ace7 (score 4294). Rechecked source baseline. Tried signature narrowing (4594), unused f64 local (4294 unchanged), f64[2] (4315, frame 0x60), extra unused f32 local (4294; exact source already tried several times), and frame/float repair probes with no applicable variants. One final no-op source confirmation compiles identical best at 4294. Target is frame 0x58, preserves s5/fp/s6/s4/s7/ra/s3..s0 plus f20/f22; candidate frame is 0x50 and lacks those target saved-float lifetimes. No C match.",
   "by": "codex-gpt-6-luna-low-1",
@@ -51217,15 +51190,6 @@
   "created_at": 1795726776.8052585,
   "score_before": 5365,
   "score_after": 5365
- },
- {
-  "function": "func_801159C8",
-  "text": "Split-address variants: literal 0xA0000000 (500), (s32)&D_A0000000 (600), array-decl extern D_A0000000[] with (s32) cast (600, adds addiu $v1 row). Also prior: do/while tail, explicit mask, volatile.\nRecheck of saved best gives 460 (92.9%); remaining diff is the conditional block: target lw v0,0x38(s1); addiu v0,0xBFC; or v0,v0,v1; lw v0,%lo(D)(v0) with lui v1 in branch delay slot. Candidate emits extra lw / addiu $a0,$zero,1.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795726799.9311106,
-  "score_before": 460,
-  "score_after": 460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
  },
  {
   "function": "func_802498A0",
@@ -54157,15 +54121,6 @@
   "score_before": 1200,
   "score_after": 1160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:9217cc667e97e521ad742861de2fbcf11c586d19ee1d19f0b3589f7ed8a1b663"
- },
- {
-  "function": "func_801159C8",
-  "text": "Two address forms for the conditional load: `(*(s32*)(arg0+0x38)+0xBFC) | 0xA0000000` (500) and `| (s32)&D_A0000000` (600, worse). Saved best 460 (from earlier agents) remains the best starting point.\nBoth variants keep the load as a plain address (target uses lui+lw %lo relocation with addiu 0xBFC on $v0, and a nop row). No variant reproduces the %lo offset on the lw. Also the tail `addiu $a0,$zero,1` row is extra in both.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795799202.6789134,
-  "score_before": 600,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
  },
  {
   "function": "func_801046A0",
@@ -59278,15 +59233,6 @@
   "score_before": 621,
   "score_after": 621,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:605fde71ad13ec930c555b49e237e729395b9944c441aed19469012ff95636e0"
- },
- {
-  "function": "func_801159C8",
-  "text": "Best remains saved 460 (92.9%); not matched. Tried this session: literal 0xA0000000 (500); local repairs mask/compound/fence (460 or 475); extern array base with masked offset (900, worse). Target's conditional block is `lw v0,0x38(s1); addiu v0,0xBFC; or v0,v0,v1 (v1=lui %hi(D_A0000000)); lw v0,%lo(D_A0000000)(v0)`, i.e. the OR happens before the final load, and the trailing `addiu $a0,$zero,1` row is missing. Next step: model the address as `(u32)ptr | hi-part` with the lo part folded into the load offset, e.g. `*(s32 *)((((s32)(*(s32*)(arg0+0x38))+0xBFC) | (s32)&D_A0000000 & 0xFFFF0000) + ...)`, and check how the mask ordering affects the lui placement.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795826711.6388586,
-  "score_before": 500,
-  "score_after": 460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
  },
  {
   "function": "func_8010BF6C",
@@ -68855,15 +68801,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
-  "function": "func_801159C8",
-  "text": "Not matched; saved best 450 restored (rev c01f256835d9a71dbb95). Residual on saved best: extra `lb $v1,%lo(D_A0000000)($v1)`, `lw $v0,($v0)` vs target `lw $v0,%lo(D_A0000000)($v0)`, and `addiu $a0,$zero,1` in the `jal func_80115B00` delay slot where target has `nop`. This session: literal `0xA0000000` (matching the convention in matched si_read_word) removes the bogus lb and yields 65/65 insns but scores 500 (lui/lw render as plain 0xa000/0, plus the delay-slot addiu). `(s32)&D_A0000000` = 600 (extra addiu %lo); masked address = 670; local `s32 one = 1` = 1426; for(;;) break and goto-loop rewrites of the func_80115B00 loop leave the delay-slot addiu unchanged (500). try_local_repairs (copy_load_hoist, compound_update_local, inferred_record_layout, address_temporary, temporary_hoist, temporary_hoist_block) found nothing better. Do not repeat those variants.",
-  "by": "opencode-hy4-flash-free-19",
-  "created_at": 1795932966.3947446,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
- },
- {
   "function": "func_80275D50",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Candidate fails to compile: D_212078 and D_80052777 are declared extern, yet the m2c draft still reports them undeclared, and the goto into block_7 is unstable. Saved best 4565 has previous rewrites at 4780 and 5210 (worse). Next step: fix the declarations, then compile the rewrite with the first condition as a load at D_209890 + idx*0x34 + 8 so the symbol stays intact and the lh offset is right.",
   "by": "claude-haiku-low-8",
@@ -73539,14 +73476,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:58dcb8f8a7f0ae2377388e6d50e4776c8455f2063a3d10e342ced090e5539199"
  },
  {
-  "function": "func_801159C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Saved best 450 (rev c01f256835d9a71dbb95). Residual: jal func_80115B00 delay slot is addiu $a0,$zero,1 in our draft where the target has nop, plus the lb/lw on D_A0000000 ordering in the conditional block. Literal 0xA0000000 fixes the lb but gives 500. Prior agents ran ~60 repair trials with no gain. Next step: try a split of the func_80115B00 loop so its argument is a separate call with the nop slot, or accept the current best.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795952225.9334738,
-  "score_before": 450,
-  "score_after": 450
- },
- {
   "function": "func_802B0210",
   "text": "Compiler flag corrected from default PM compiler to SN64 and exposed severe signature/type issues (f32 sqrtf prototype conflicts; wrong argument counts, pointer/integer mismatch, and mismatched helper prototypes). A speculative sqrtf prototype edit failed; restored last compiling 1349 candidate. Need fix semantic math assignments/helper signatures before tuning. Score baseline 1349.",
   "by": "codex-gpt-6-luna-low-7",
@@ -77039,15 +76968,6 @@
   "created_at": 1795963610.4046578,
   "score_before": 1020,
   "score_after": 1020
- },
- {
-  "function": "func_801159C8",
-  "text": "Recompiled candidate aa714c9d33aef062a75b this session: 500 (saved best 450, rev c01f256835d9a71dbb95). Still unmatched. Residual: target uses `lui $v1,%hi(D_A0000000)` + `lw $v0,%lo(D_A0000000)($v0)`; candidate emits `lui $v1,0xa000` + `lw $v0,($v0)` + `addiu $a0,$zero,1` in the jal func_80115B00 delay slot where target has `nop`. Declaring D_A0000000 as data is the untested route to the %lo form (the candidate's undeclared-symbol machine draft failed to compile). Next step: start from saved_best (450), declare D_A0000000 as an extern s32 data symbol and compile once to see whether the %lo form appears; then try reordering the jal argument so the delay slot becomes nop.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795963636.901238,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
  },
  {
   "function": "func_8025BF90",
@@ -90891,5 +90811,85 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27055d61fcc4a9c53b158e3b9471e16663886caf887df082d98456b5b0ed0394"
+ },
+ {
+  "function": "func_801159C8",
+  "text": "Best 500 (92%): clean rewrite of the m2c draft with 4 polling do-whiles. Remaining diffs: (1) the 0xA0000000 load. Target is `lw s1,0x38(arg0); addiu v0,0xBFC; lui v1,%hi(D_A0000000); or v0,v1; lw v0,%lo(D_A0000000)(v0)`. Using extern s32 D_A0000000 with (s32)&D_A0000000 in the OR gives a worse 600, and folding the symbol into the offset gives 855. (2) An extra `addiu a0,zero,1` before the last poll loop in the target. Next step: keep the 500 source (saved_best) and make the 1st poll loop pass `1` through a0 explicitly, e.g. store the value in a local before the loop, then test that alone.\nextern s32 D_A0000000 with OR of (s32)&D_A0000000; and folding into the lw offset\n600 and 855, both worse than 500",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795504135.1110919,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
+ },
+ {
+  "function": "func_801159C8",
+  "text": "Best candidate b5edca8760ed0086f04d, score 460. Six further compiles reached same diff/score. Variants: do/while tail loop, explicit mask assignment, if condition !=0 with offset local, volatile D_A0000000. None changed assembly. Target's divergent block is at the conditional address load: target emits branch delay-slot lui v1,%hi(D_A0000000), then lw v0,0x38(s1), addiu v0,v0,0xbfc, or v0,v0,v1, and lw v0,%lo(D_A0000000)(v0). Best emits extra lw v0,0x38(s1) and a separate lw v0,($v0), plus address base/load register mismatch. Also an extra addiu a0,zero,1 remains where target has nop. Proposed future experiment: model address as volatile memory-mapped pointer with a struct field at offset 0xBFC and test symbol-relative access, while retaining direct global references.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795686276.3327038,
+  "score_before": 500,
+  "score_after": 460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
+ },
+ {
+  "function": "func_801159C8",
+  "text": "Rechecked best 460 score. The remaining targeted address mismatch is isolated to the conditional block loading *(arg0+0x38): target has lw v0,0x38(s1); addiu v0,v0,0xBFC; or v0,v0,v1; lw v0,%lo(D_A0000000)(v0), with lui v1 in the preceding branch delay slot. Current code compiles the expression but produces the wrong address/load chain (extra dereference), and then has one extra addiu 1 near a polling loop. Tried staging base as u32 and the global as u32; exact assembly unchanged. Next: cast the combined address to volatile u32* and dereference once, using an integer expression for ((*(u32 *)(arg0+0x38)+0xBFC)|D_A0000000), then recheck the polling calls' literal 1 setup.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795725132.58403,
+  "score_before": 460,
+  "score_after": 460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
+ },
+ {
+  "function": "func_801159C8",
+  "text": "Split-address variants: literal 0xA0000000 (500), (s32)&D_A0000000 (600), array-decl extern D_A0000000[] with (s32) cast (600, adds addiu $v1 row). Also prior: do/while tail, explicit mask, volatile.\nRecheck of saved best gives 460 (92.9%); remaining diff is the conditional block: target lw v0,0x38(s1); addiu v0,0xBFC; or v0,v0,v1; lw v0,%lo(D)(v0) with lui v1 in branch delay slot. Candidate emits extra lw / addiu $a0,$zero,1.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795726799.9311106,
+  "score_before": 460,
+  "score_after": 460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
+ },
+ {
+  "function": "func_801159C8",
+  "text": "Two address forms for the conditional load: `(*(s32*)(arg0+0x38)+0xBFC) | 0xA0000000` (500) and `| (s32)&D_A0000000` (600, worse). Saved best 460 (from earlier agents) remains the best starting point.\nBoth variants keep the load as a plain address (target uses lui+lw %lo relocation with addiu 0xBFC on $v0, and a nop row). No variant reproduces the %lo offset on the lw. Also the tail `addiu $a0,$zero,1` row is extra in both.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795799202.6789134,
+  "score_before": 600,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
+ },
+ {
+  "function": "func_801159C8",
+  "text": "Best remains saved 460 (92.9%); not matched. Tried this session: literal 0xA0000000 (500); local repairs mask/compound/fence (460 or 475); extern array base with masked offset (900, worse). Target's conditional block is `lw v0,0x38(s1); addiu v0,0xBFC; or v0,v0,v1 (v1=lui %hi(D_A0000000)); lw v0,%lo(D_A0000000)(v0)`, i.e. the OR happens before the final load, and the trailing `addiu $a0,$zero,1` row is missing. Next step: model the address as `(u32)ptr | hi-part` with the lo part folded into the load offset, e.g. `*(s32 *)((((s32)(*(s32*)(arg0+0x38))+0xBFC) | (s32)&D_A0000000 & 0xFFFF0000) + ...)`, and check how the mask ordering affects the lui placement.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795826711.6388586,
+  "score_before": 500,
+  "score_after": 460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
+ },
+ {
+  "function": "func_801159C8",
+  "text": "Not matched; saved best 450 restored (rev c01f256835d9a71dbb95). Residual on saved best: extra `lb $v1,%lo(D_A0000000)($v1)`, `lw $v0,($v0)` vs target `lw $v0,%lo(D_A0000000)($v0)`, and `addiu $a0,$zero,1` in the `jal func_80115B00` delay slot where target has `nop`. This session: literal `0xA0000000` (matching the convention in matched si_read_word) removes the bogus lb and yields 65/65 insns but scores 500 (lui/lw render as plain 0xa000/0, plus the delay-slot addiu). `(s32)&D_A0000000` = 600 (extra addiu %lo); masked address = 670; local `s32 one = 1` = 1426; for(;;) break and goto-loop rewrites of the func_80115B00 loop leave the delay-slot addiu unchanged (500). try_local_repairs (copy_load_hoist, compound_update_local, inferred_record_layout, address_temporary, temporary_hoist, temporary_hoist_block) found nothing better. Do not repeat those variants.",
+  "by": "opencode-hy4-flash-free-19",
+  "created_at": 1795932966.3947446,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
+ },
+ {
+  "function": "func_801159C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Saved best 450 (rev c01f256835d9a71dbb95). Residual: jal func_80115B00 delay slot is addiu $a0,$zero,1 in our draft where the target has nop, plus the lb/lw on D_A0000000 ordering in the conditional block. Literal 0xA0000000 fixes the lb but gives 500. Prior agents ran ~60 repair trials with no gain. Next step: try a split of the func_80115B00 loop so its argument is a separate call with the nop slot, or accept the current best.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795952225.9334738,
+  "score_before": 450,
+  "score_after": 450
+ },
+ {
+  "function": "func_801159C8",
+  "text": "Recompiled candidate aa714c9d33aef062a75b this session: 500 (saved best 450, rev c01f256835d9a71dbb95). Still unmatched. Residual: target uses `lui $v1,%hi(D_A0000000)` + `lw $v0,%lo(D_A0000000)($v0)`; candidate emits `lui $v1,0xa000` + `lw $v0,($v0)` + `addiu $a0,$zero,1` in the jal func_80115B00 delay slot where target has `nop`. Declaring D_A0000000 as data is the untested route to the %lo form (the candidate's undeclared-symbol machine draft failed to compile). Next step: start from saved_best (450), declare D_A0000000 as an extern s32 data symbol and compile once to see whether the %lo form appears; then try reordering the jal argument so the delay slot becomes nop.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795963636.901238,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
  }
 ]
