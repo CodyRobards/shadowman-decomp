@@ -4824,15 +4824,6 @@
   "score_after": 200
  },
  {
-  "function": "func_8029A6B8",
-  "text": "Recovered key target address: init guard is byte D_8007DB78+0x21 (not D_8007DB99). Rewrites using D_8007DB78 base generated worse code (score 3667/3115 vs saved 2922), likely because current header declares D_8007DB78 as char[] and candidate symbol/aliasing treatment causes address to resolve incorrectly. Saved best still wrongly reads D_8007DB99; target exact prologue uses base D_8007DB78. Floating temp ordering in saved attempt remains suspect: it writes field_54 from uninitialized temp then loads constant into field_50, while target loads once and stores same fv0 to 0x50 and 0x54.\nChanged flag check/store from D_8007DB99 to byte offset 0x21 from D_8007DB78; explicit split control flow compile scored 3115, better than prior experiment but worse than saved 2922.\nTarget expects base address D_8007DB78 and byte +0x21, yet output still used D_8007DB99; header symbol definition/addressing may be conflicting. Another version scored 3667.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795494321.711907,
-  "score_before": 2927,
-  "score_after": 2922,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
   "function": "func_802BA730",
   "text": "Best saved 265 (permuter). Two source forms rechecked this session: nested-if (280) and the single && form (280); both are 90% and differ only in registers. Remaining diff: target loads D_8002D420 through $v0 (lui $v0) and keeps the 0x28 constant in $t0 for both the compare and the 5th stack argument; ours uses $v1/$a0 and stores $a0 to 0x10($sp) earlier. Next step: restore saved_best (265) and try holding 0x28 in a single local used for both the compare and the stack argument, so the compiler reuses one register.",
   "by": "claude-haiku-low-2",
@@ -21567,15 +21558,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8b1159e015b60794caa4855c6a25c8022dfd6cf874e22318409054ff6b2e728"
  },
  {
-  "function": "func_8029A6B8",
-  "text": "Restored saved_best (2137) and explored sequential guard rewrite and alternate flag references. Rewrite scored 3271 with no improvement; target uses D_8007DB78 + returned pointer, 0x18 frame and byte offset 0x21, while candidate uses D_8007DB99 and 0x20 frame.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795574422.3358467,
-  "score_before": 3271,
-  "score_after": 3271,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
   "function": "func_8011412C",
   "text": "Tried a clean rewrite (struct Ent local, clear loop via u32* from D_8004EDF0+14 downward, count re-read in do/while). Scored 3095, worse than saved 1095. Target differences: clear loop uses a1=D_8004EDF0 with v0=a1+0x38 stepping -4 and a0 counter 14..0; the struct copy to the table is done with lwl/lwr/swl/swr (8-byte unaligned-style copy from stack), so the stack struct is at an offset the compiler treats as unaligned. Target sets e.b[0..3]=FF,01,04,01 via sb, e.h=0xFFFF via sh, e.c=FF,FF (same reg, -1). Next step: start from the saved 1095 draft and only change the stack-struct layout/copy (e.g., make the struct a packed char array copied with memcpy-style 8-byte copy), not the clear loop, which already matches.",
   "by": "claude-haiku-low-9",
@@ -23318,14 +23300,6 @@
   "score_before": 280,
   "score_after": 280,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5099c8cf1483ab1076cf1cf4fb6abfdea7d7d48dcd97dfc27b35d28ecef6fbd3"
- },
- {
-  "function": "func_8029A6B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by haiku-low-11 and released without compiling. Saved draft (score 2922 per prior handoff) left as-is. Residual: target has a `lui $v0, %hi(D_80075568)` where the draft has a nop, and the flag guard uses D_8007DB78+0x21 per prior notes. Next step: keep the saved draft, restore the D_80075568 load before the bnez, and judge with compile_and_diff.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795579097.6438124,
-  "score_before": 2137,
-  "score_after": 2137
  },
  {
   "function": "func_8028160C",
@@ -25544,15 +25518,6 @@
   "score_before": 645,
   "score_after": 645,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:ac2e8aa7ade652e567c41935424f8ceac6303de72de7d99fb05c070bb7bd1620"
- },
- {
-  "function": "func_8029A6B8",
-  "text": "Best 1785 (62.8%), saved from this claim. Flag is D_8007DB78[0x21], not D_8007DB99 (the old draft was wrong). Frame 0x18, saves s0 and ra. Remaining diffs: target keeps the base pointer in $a0 and returns via $v1; my copies from D_80075568+0x24/0x28/0x2C get wrong register/order and extra nops. Tried: flag rewrite (4300 -> 1785), copy-from-D_80075568 rewrite. Next step: keep the 1785 candidate, use a single base variable for both lbu/sb on the flag so it lives in $a0, and check the D_80075568 reload occurs after the second BC0 call.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795583567.1536307,
-  "score_before": 4300,
-  "score_after": 1785,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
  },
  {
   "function": "func_802B1914",
@@ -29472,15 +29437,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:689396d5b5501206fd74f89c9d569b8b2f5ee71b03b8fb40d017ad817804bc09"
  },
  {
-  "function": "func_8029A6B8",
-  "text": "Three compiles this session, all 575 (88.0%) with the same instruction diff: saved draft; flag via local `char *p`; and g = D_80075568 moved after the first store. None changed the register allocation. Residual: target keeps the flag base in $a0 (`addiu $a0,$v0,%lo(D_8007DB78)`) and the v-null temps in $v1, while the draft uses $v1 for the base and $a2 for temps. Next step: try a `void *` local for the flag base or split the v-null test into a separate block so the second `lui $v1,%hi(D_80075568)` is reused rather than re-emitted.\nreordered g = D_80075568 after first stores; local char *p for flag\nscore unchanged at 575; same register diff",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795589928.7116024,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
   "function": "func_80237AA8",
   "text": "Saved best 950 is the closest. Both pointer-form rewrites diverge in the first loop setup. Hard to reach 0 from here without a different loop shape.\npointer advanced in loop body (base += 0x5C), and count-down do-while on n with p += 0x5C\nscored 1115 and 2535, both worse than saved best 950; target loads count into $v0 and copies it to $a1 before beqz, and keeps the index in $a0 with the loop pointer computed afterwards",
   "by": "claude-haiku-low-10",
@@ -31242,15 +31198,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:4f719f0cbeb96ea3c7fe7a8652d8411f16d46bda7746ca06158727da0a922770"
  },
  {
-  "function": "func_8029A6B8",
-  "text": "Saved best 575 (revision 6361541eb26670f303a8) still stands. Tried this session: dropping the local g pointer and reading D_80075568 directly, with the flag check restructured (if !flag {...} return NULL). Scored 3470 (worse); the flag test and the early-return shape do not match the target's branch layout. Target keeps the flag base in $a0 and the NULL test on the func_80296BC0 result in $v1. Next step: keep the saved 575 source and work only on the register assignment for the flag base with try_local_repairs.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795619823.55172,
-  "score_before": 3470,
-  "score_after": 3470,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
   "function": "func_80118230",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released without new attempts. Prior agents: the m2c-style rewrite scores 2355, saved best 967 (revision d3082d87d5bf45b342e9). Target loads D_800285E0 into $s0 early and tail-jumps on the unlink-at-head path; the rewrite does not reproduce either. Next step: get_candidate(base=saved_best) and restructure the unlink loop so the head-unlink branch is a tail call to func_80118020.",
   "by": "claude-haiku-low-7",
@@ -32498,15 +32445,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:fb7c6ee4245c5ad3fced231d24b7475523e677147ab32fdc5fddd7de551a9418"
- },
- {
-  "function": "func_8029A6B8",
-  "text": "This session: saved draft recompiled at 575 (same diff). Tested a single s32 zero temporary for the two zero args of func_80296BC0: still 575, same instruction diff, so it does not change the allocation. Residual remains: target keeps flag base in $a0 and the zero/null temps in $v1; draft uses $v1 for the flag base and $a2 for zeros.\ns32 z = 0 temporary used for both zero args of func_80296BC0\nScore unchanged at 575; identical instruction diff",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795624704.1061537,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
  },
  {
   "function": "func_8010D988",
@@ -35417,15 +35355,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:2c579813d3c5044bae4e73570ca3099e533eb18456b0b6eb3b31159b5dcf3ab6"
  },
  {
-  "function": "func_8029A6B8",
-  "text": "Session (claude-haiku-low): stalled at 575 (88%). Three variants all score 575 with the same diff: saved best (6361541eb26670f303a8); `char *fl = D_8007DB78;` local (8b7fdcf7961530190e8a); `fl` assigned before the test (ebada6d408812d531569). Target loads the flag base into $a0 via `addiu $a0,$v0,%lo(D_8007DB78)` and uses $v1 for zero/null temps; candidate puts the base in $v1 and zeros in $a2. Earlier 3470 variant (dropping g, early-return shape) is worse. Next step: the `%lo` base register is set by the first address use, so try putting the D_8007DB78 base in a local that is first used after the NULL-check branch, or reorder the zeroing store `*(s32*)(v+0x28)=0` before the first flag access.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795655255.71125,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
   "function": "func_802B1914",
   "text": "Not matched. Recompiled the saved candidate (revision 2dc1b48efa5ef07421a1): score 2048, unchanged from the saved best. The gap is the frame: target is addiu $sp,-0xb0 with s0/ra at 0xa0/0xa4 and the double at 0xa8; ours is -0x78. Target also has mtc1 $zero,$f20 / mfc1 $a1,$f20 and loads 0x54/0x58/0x5c of arg0 into v1/t0/t1 before the stores. Next step: restructure the locals so the frame is 0xb0 (char[0x18] buffer, f32[7] array, zeroed f64 kept in $f20), then judge. Do not repeat the unused-f64-local edit; it has no effect.",
   "by": "claude-haiku-low-22",
@@ -36198,15 +36127,6 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cdfb8d8eeabac4bd5910143e361615caf02dc26094531f865ab323a1f75eea96"
- },
- {
-  "function": "func_8029A6B8",
-  "text": "Stalled at 575 (88%) after 4 compiles this session, all same diff. Tried: (a) saved best; (b) `char *fl = D_8007DB78;` local; (c) `s32 z = 0;` zero temp used for both zero args plus `fl` assigned before the test. Every variant gives identical instructions: target keeps the flag base in $a0 (`addiu $a0,$v0,%lo(D_8007DB78)`) and uses $v1 for the zero/null temps; candidate uses $v1 for the flag base and $a2 for the zeros. Next step (untested): the register swap is driven by the first two statements, so try the flag test written as `if (D_8007DB78[0x21] == 0)` with the store as a separate statement after a dummy-free reorder, or try a `u8 *fl` local instead of `char *`.",
-  "by": "claude-haiku-low-22",
-  "created_at": 1795658023.5235093,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
  },
  {
   "function": "func_802AAC10",
@@ -38844,15 +38764,6 @@
   "score_after": 685
  },
  {
-  "function": "func_8029A6B8",
-  "text": "Stalled at saved best 575 (88%). Tried a direct-global-read variant (no f/g locals, `*(f32*)0x215AC4` and `D_80075568+off` inline): scored 2175, worse. Target keeps the flag base in $a0 (`addiu $a0,$v0,%lo(D_8007DB78)`) and tests the returned pointer with `bnez $v1` after `move $v1,$v0`; ours puts the flag base in $v1 and uses `bnel $a0`. Next step: force the flag base into a long-lived local read before the first call (e.g. `char *fl = D_8007DB78; if (!fl[0x21]) {...}`), keep the returned value in `void *v` via a temporary, then compare the first differing row with last_diff.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795670479.2625022,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
   "function": "func_802B1C9C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond claim. Saved best 1685 (revision b73b4449d8767c20b2e1) recompiles unchanged. Draft fails to compile: D_8002C834 undeclared; declare it as extern s32 first. Residual: target spills $v0 to 0x90($sp) twice and branches beqz at 0xb4; ours has the spill at 0x9c and beqz at 0xbc, so the frame is wrong (target 0xb0). Target also zeroes a double with mtc1 $zero,$f20 / mfc1 $a1,$f20 which ours lacks. Next step: fix the stack-local sizes/order so the spill lands at 0x90 with frame 0xb0, then add the double zero. Same family as func_802B1914 and func_802B1AD4.",
   "by": "claude-haiku-low-24",
@@ -41407,15 +41318,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
-  "function": "func_8029A6B8",
-  "text": "Recompiled saved C this session: 575 (88%), same diff as the 14 prior compiles. Target keeps the flag base in $a0 after the lbu/sb on 0x21, and the call's zero args use $v1; candidate uses $v1 for the base and $a2 for zero temps. Not tried by me beyond the saved C. Next step: restructure so the flag-base pointer is a single local `u8 *fl` declared before the `if`, and assign the first call's result to $v1 via `r = func(...)` then `if (r == NULL)` (test against the returned value, not v).",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795678070.3271463,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
   "function": "func_802721D8",
   "text": "Best saved revision 742d0b4c6cdda72ae74d score 510. Recompiled same source; target signed `div $zero,$v0,$s0`; candidate uses `andi $s0,0xffff`, unsigned div with zero guards. Plain signed `%` in s16 gave score 800 due compiler guards. Previous profiles (SN variants and gcc alternatives) all insert divisor/overflow guards; no easy expression fix. Target prologue call has `addu $s0,$a0,$zero` in jal delay slot, then sign-extends divisor with sll/sra. Need find a compiler idiom generating bare signed div without guards.",
   "by": "codex-gpt-6-luna-low-7",
@@ -42639,15 +42541,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:183a4db1bfa7b6be3426ab3178fa73990d87e43337f4b49e74101a89d3923071"
- },
- {
-  "function": "func_8029A6B8",
-  "text": "Best 575 (88%). Tried `u8 *fl = D_8007DB78` local for flag base: still 575, same diff (15 prior judged). Target wants flag base in $a0 and the call's zero args in $v1, with bnez on $v1 after move. Next: pass the return of func_80296BC0 through a separate local declared before the if, so the test register is $v1 and the flag base stays in $a0.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795682034.2970927,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
  },
  {
   "function": "func_802225D8",
@@ -46213,15 +46106,6 @@
   "score_before": 2915,
   "score_after": 2915,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:d736405855b02efc3113f9c505bb890a57bb74cf4b8e29f139ec4ddfea0083d2"
- },
- {
-  "function": "func_8029A6B8",
-  "text": "Two more compiles this session, both still 575 with the same diff: (a) flag base as `fl = D_8007DB78` declared without init and assigned first; (b) separate `void *r` holding the first func_80296BC0 result, then `v = r`. Target keeps the flag base in $a0 (addiu $a0,$v0,%lo) while the candidate uses $v1. Next step: try putting the flag-base load directly in the `if` (`if (!D_8007DB78[0x21])`) and reuse `D_8007DB78 + 0x21` as the store address, so the base is not a named local at all.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795693992.8647645,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
  },
  {
   "function": "func_802C8B24",
@@ -51020,15 +50904,6 @@
   "score_before": 2822,
   "score_after": 1096,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:021721a54eded77436e5228246aeb415ddc807a8465a2aefbe1075c997cf92a9"
- },
- {
-  "function": "func_8029A6B8",
-  "text": "Plateaued at 575 (88%), same diff reached by 9 agents over 20 compiles. Remaining diff is register choice only: target keeps the flag base in $a0 and the func_80296BC0 result in $v1; candidate uses $v1 for the flag base and $a2 for temporaries. Local-declaration variants (fl pointer, separate r) did not change it. Next step: compile_variants with the return value held in a dedicated local declared before the flag test, or try_local_repairs(compare=true) on revision d1af91f0c35cad3eb7e8.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795715275.9550886,
-  "score_before": 2725,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
  },
  {
   "function": "func_802C72FC",
@@ -71111,15 +70986,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
  },
  {
-  "function": "func_8029A6B8",
-  "text": "Current rechecked baseline 205 (not historical 575; header inputs changed). Remaining 22 diff rows are one allocation swap: target keeps flag base D_8007DB78 in $a0 and result pointer v in $v1 (call result moved `addu $v1,$v0,$zero`, branches `bnez/beqz $v1`), candidate uses $v1 for flag base and $a1 for v, and emits one fewer `move $a0,$v1` (branch offsets 4 lower). greg dump: pseudo for v (19 refs) allocated first to $a1, flag-base pseudo to $v1, D_80036D58 base to $s0 (matches target). Tried with unchanged instruction output (205): char *fl local for flag base, u32 v, v declared last, local flag temp, passing v as the first call's two s32 args. Compiler/flag trials: sn-n64-281 205, sn-n64-272-0006 575, 0004 920, gcc-2.8.1-pm-sn-as 1210, KMC 2295; -fno-gcse doesn't compile. No gain from any source shape; Deep Permuter families also plateaued.\nlocal declaration/type variants plus passing v as first call's two s32 arguments\nall judged at 205 with identical instruction rows; first-call args from v did not change allocation",
-  "by": "opencode-hy4-flash-free-20",
-  "created_at": 1795910873.0586483,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
   "function": "func_8028C2E4",
   "text": "Matched with revision cd17011a16a78b50999b. Only change from the long-standing 365 baseline: swap the two D_80045930 stores so `D_80045930[0x20] = arg0;` comes BEFORE `D_80045930[0x21] = *(s32*)((s8*)D_8007AFF8 + 0x10C);`. This fixes the base register (v1), the 0x10C temp register (v0), and the ori t0 delay-slot placement. The four separate 0x44 update statements (not one combined expression) are required; combining them into one expression or |= chain scored 645.",
   "by": "opencode-hy4-flash-free-22",
@@ -86907,15 +86773,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c6e86376c718edcb8625f307a819360fcdcd9ee745c4d68262f36e9d5faccb0e"
  },
  {
-  "function": "func_8029A6B8",
-  "text": "Baseline 205 (47/48 insns); explicit ==0 rewrite same score, differing register allocation remains: target uses $v1 return pointer and $a0 flag base, candidate uses $a1 pointer and $v1 flag base; target appears to omit move $a0,$v1 before first call? Local repair batch families all worse/no improvement. Inline register asm rejected, not allowed. Saved best 756bc3614ea1b0b6a34a; current 205 source eda1feca84f8806e59cf.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796077564.8064337,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
   "function": "func_802B184C",
   "text": "Saved candidate compiles at 1113 (77.7%, 47/50 instructions), first exact mismatch move $s0,$a0 encoding addu vs or. Making sp44 f32 had no effect. Repair batch yielded no gains; scalar type and inferred layout neutral; call wrapper worse. Difference indicates frame/volatile temp/local weighting, target stores return in sp90 then uses mfc1 $a1,$f20, sb 0xff likely local stack representation. No better candidate.",
   "by": "codex-gpt-6-luna-low-14",
@@ -90841,5 +90698,148 @@
   "score_before": 571,
   "score_after": 571,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0df450d9e9bd79ec23babf4f3faf6177e1be7b82cb353cdf876316a8ef005323"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Recovered key target address: init guard is byte D_8007DB78+0x21 (not D_8007DB99). Rewrites using D_8007DB78 base generated worse code (score 3667/3115 vs saved 2922), likely because current header declares D_8007DB78 as char[] and candidate symbol/aliasing treatment causes address to resolve incorrectly. Saved best still wrongly reads D_8007DB99; target exact prologue uses base D_8007DB78. Floating temp ordering in saved attempt remains suspect: it writes field_54 from uninitialized temp then loads constant into field_50, while target loads once and stores same fv0 to 0x50 and 0x54.\nChanged flag check/store from D_8007DB99 to byte offset 0x21 from D_8007DB78; explicit split control flow compile scored 3115, better than prior experiment but worse than saved 2922.\nTarget expects base address D_8007DB78 and byte +0x21, yet output still used D_8007DB99; header symbol definition/addressing may be conflicting. Another version scored 3667.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795494321.711907,
+  "score_before": 2927,
+  "score_after": 2922,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Restored saved_best (2137) and explored sequential guard rewrite and alternate flag references. Rewrite scored 3271 with no improvement; target uses D_8007DB78 + returned pointer, 0x18 frame and byte offset 0x21, while candidate uses D_8007DB99 and 0x20 frame.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795574422.3358467,
+  "score_before": 3271,
+  "score_after": 3271,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by haiku-low-11 and released without compiling. Saved draft (score 2922 per prior handoff) left as-is. Residual: target has a `lui $v0, %hi(D_80075568)` where the draft has a nop, and the flag guard uses D_8007DB78+0x21 per prior notes. Next step: keep the saved draft, restore the D_80075568 load before the bnez, and judge with compile_and_diff.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795579097.6438124,
+  "score_before": 2137,
+  "score_after": 2137
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Best 1785 (62.8%), saved from this claim. Flag is D_8007DB78[0x21], not D_8007DB99 (the old draft was wrong). Frame 0x18, saves s0 and ra. Remaining diffs: target keeps the base pointer in $a0 and returns via $v1; my copies from D_80075568+0x24/0x28/0x2C get wrong register/order and extra nops. Tried: flag rewrite (4300 -> 1785), copy-from-D_80075568 rewrite. Next step: keep the 1785 candidate, use a single base variable for both lbu/sb on the flag so it lives in $a0, and check the D_80075568 reload occurs after the second BC0 call.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795583567.1536307,
+  "score_before": 4300,
+  "score_after": 1785,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Three compiles this session, all 575 (88.0%) with the same instruction diff: saved draft; flag via local `char *p`; and g = D_80075568 moved after the first store. None changed the register allocation. Residual: target keeps the flag base in $a0 (`addiu $a0,$v0,%lo(D_8007DB78)`) and the v-null temps in $v1, while the draft uses $v1 for the base and $a2 for temps. Next step: try a `void *` local for the flag base or split the v-null test into a separate block so the second `lui $v1,%hi(D_80075568)` is reused rather than re-emitted.\nreordered g = D_80075568 after first stores; local char *p for flag\nscore unchanged at 575; same register diff",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795589928.7116024,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Saved best 575 (revision 6361541eb26670f303a8) still stands. Tried this session: dropping the local g pointer and reading D_80075568 directly, with the flag check restructured (if !flag {...} return NULL). Scored 3470 (worse); the flag test and the early-return shape do not match the target's branch layout. Target keeps the flag base in $a0 and the NULL test on the func_80296BC0 result in $v1. Next step: keep the saved 575 source and work only on the register assignment for the flag base with try_local_repairs.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795619823.55172,
+  "score_before": 3470,
+  "score_after": 3470,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "This session: saved draft recompiled at 575 (same diff). Tested a single s32 zero temporary for the two zero args of func_80296BC0: still 575, same instruction diff, so it does not change the allocation. Residual remains: target keeps flag base in $a0 and the zero/null temps in $v1; draft uses $v1 for the flag base and $a2 for zeros.\ns32 z = 0 temporary used for both zero args of func_80296BC0\nScore unchanged at 575; identical instruction diff",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795624704.1061537,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Session (claude-haiku-low): stalled at 575 (88%). Three variants all score 575 with the same diff: saved best (6361541eb26670f303a8); `char *fl = D_8007DB78;` local (8b7fdcf7961530190e8a); `fl` assigned before the test (ebada6d408812d531569). Target loads the flag base into $a0 via `addiu $a0,$v0,%lo(D_8007DB78)` and uses $v1 for zero/null temps; candidate puts the base in $v1 and zeros in $a2. Earlier 3470 variant (dropping g, early-return shape) is worse. Next step: the `%lo` base register is set by the first address use, so try putting the D_8007DB78 base in a local that is first used after the NULL-check branch, or reorder the zeroing store `*(s32*)(v+0x28)=0` before the first flag access.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795655255.71125,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Stalled at 575 (88%) after 4 compiles this session, all same diff. Tried: (a) saved best; (b) `char *fl = D_8007DB78;` local; (c) `s32 z = 0;` zero temp used for both zero args plus `fl` assigned before the test. Every variant gives identical instructions: target keeps the flag base in $a0 (`addiu $a0,$v0,%lo(D_8007DB78)`) and uses $v1 for the zero/null temps; candidate uses $v1 for the flag base and $a2 for the zeros. Next step (untested): the register swap is driven by the first two statements, so try the flag test written as `if (D_8007DB78[0x21] == 0)` with the store as a separate statement after a dummy-free reorder, or try a `u8 *fl` local instead of `char *`.",
+  "by": "claude-haiku-low-22",
+  "created_at": 1795658023.5235093,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Stalled at saved best 575 (88%). Tried a direct-global-read variant (no f/g locals, `*(f32*)0x215AC4` and `D_80075568+off` inline): scored 2175, worse. Target keeps the flag base in $a0 (`addiu $a0,$v0,%lo(D_8007DB78)`) and tests the returned pointer with `bnez $v1` after `move $v1,$v0`; ours puts the flag base in $v1 and uses `bnel $a0`. Next step: force the flag base into a long-lived local read before the first call (e.g. `char *fl = D_8007DB78; if (!fl[0x21]) {...}`), keep the returned value in `void *v` via a temporary, then compare the first differing row with last_diff.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795670479.2625022,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Recompiled saved C this session: 575 (88%), same diff as the 14 prior compiles. Target keeps the flag base in $a0 after the lbu/sb on 0x21, and the call's zero args use $v1; candidate uses $v1 for the base and $a2 for zero temps. Not tried by me beyond the saved C. Next step: restructure so the flag-base pointer is a single local `u8 *fl` declared before the `if`, and assign the first call's result to $v1 via `r = func(...)` then `if (r == NULL)` (test against the returned value, not v).",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795678070.3271463,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Best 575 (88%). Tried `u8 *fl = D_8007DB78` local for flag base: still 575, same diff (15 prior judged). Target wants flag base in $a0 and the call's zero args in $v1, with bnez on $v1 after move. Next: pass the return of func_80296BC0 through a separate local declared before the if, so the test register is $v1 and the flag base stays in $a0.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795682034.2970927,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Two more compiles this session, both still 575 with the same diff: (a) flag base as `fl = D_8007DB78` declared without init and assigned first; (b) separate `void *r` holding the first func_80296BC0 result, then `v = r`. Target keeps the flag base in $a0 (addiu $a0,$v0,%lo) while the candidate uses $v1. Next step: try putting the flag-base load directly in the `if` (`if (!D_8007DB78[0x21])`) and reuse `D_8007DB78 + 0x21` as the store address, so the base is not a named local at all.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795693992.8647645,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Plateaued at 575 (88%), same diff reached by 9 agents over 20 compiles. Remaining diff is register choice only: target keeps the flag base in $a0 and the func_80296BC0 result in $v1; candidate uses $v1 for the flag base and $a2 for temporaries. Local-declaration variants (fl pointer, separate r) did not change it. Next step: compile_variants with the return value held in a dedicated local declared before the flag test, or try_local_repairs(compare=true) on revision d1af91f0c35cad3eb7e8.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795715275.9550886,
+  "score_before": 2725,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Current rechecked baseline 205 (not historical 575; header inputs changed). Remaining 22 diff rows are one allocation swap: target keeps flag base D_8007DB78 in $a0 and result pointer v in $v1 (call result moved `addu $v1,$v0,$zero`, branches `bnez/beqz $v1`), candidate uses $v1 for flag base and $a1 for v, and emits one fewer `move $a0,$v1` (branch offsets 4 lower). greg dump: pseudo for v (19 refs) allocated first to $a1, flag-base pseudo to $v1, D_80036D58 base to $s0 (matches target). Tried with unchanged instruction output (205): char *fl local for flag base, u32 v, v declared last, local flag temp, passing v as the first call's two s32 args. Compiler/flag trials: sn-n64-281 205, sn-n64-272-0006 575, 0004 920, gcc-2.8.1-pm-sn-as 1210, KMC 2295; -fno-gcse doesn't compile. No gain from any source shape; Deep Permuter families also plateaued.\nlocal declaration/type variants plus passing v as first call's two s32 arguments\nall judged at 205 with identical instruction rows; first-call args from v did not change allocation",
+  "by": "opencode-hy4-flash-free-20",
+  "created_at": 1795910873.0586483,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
+ },
+ {
+  "function": "func_8029A6B8",
+  "text": "Baseline 205 (47/48 insns); explicit ==0 rewrite same score, differing register allocation remains: target uses $v1 return pointer and $a0 flag base, candidate uses $a1 pointer and $v1 flag base; target appears to omit move $a0,$v1 before first call? Local repair batch families all worse/no improvement. Inline register asm rejected, not allowed. Saved best 756bc3614ea1b0b6a34a; current 205 source eda1feca84f8806e59cf.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796077564.8064337,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
  }
 ]
