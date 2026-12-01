@@ -6150,15 +6150,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:93c853595ba03db971176460373b7eeb27136781be8aadde9f1a0314251c023c"
  },
  {
-  "function": "func_802D5668",
-  "text": "One clean rewrite compiled at 2625 (79.3%), worse than the saved best 1331. Function is void, base = &D_8007C8B0 (16-byte entries, flag at +0, ptr at +4, values at +8/+0xC). Loop 1 bound is D_80052770+4 times 2, calls func_802D5620 and func_802D5864. Loop 2 runs i=0..3 with index (D_8007C8F0+i) mod 4 and calls func_8022117C. The mismatch is loop control flow: the target keeps base address loads (lui/addiu D_8007C8B0) before the first loop and uses the D_8007C8F8 index load into v1 earlier. Next step: restore saved_best, then rewrite the first loop's inner if/else so the sw of -1 lands in the delay slot of a branch-likely (beql) as in the target.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795497031.0742369,
-  "score_before": 1331,
-  "score_after": 1331,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
- },
- {
   "function": "func_8024EB78",
   "text": "Best 1370 (78.9%). Fixed: `*(0x2030BC)` is a float (lwc1/swc1), not u32. Still differs: call ordering in case 0 (target stores temp_v1 and 0x168 before the func_80109918 call; the a2=0x17b arg is set in the delay slot), and the `temp_s2+0x24` call arg. try_local_repairs variants (struct record, arity drop, integer lifetime rename) were all equal or worse. Next step: try reordering the two case-0 stores ahead of the float store, or split the call into a temp.",
   "by": "claude-haiku-low-4",
@@ -27992,15 +27983,6 @@
   "score_after": 580
  },
  {
-  "function": "func_802D5668",
-  "text": "Current-input baseline 1326 rechecked. Compiled typed-record/table-base alternative at same 1326: early table index still became scale 6 (\u00d764) vs target scale 4 (\u00d716), because candidate had D_8007C8F8*4 indexing s32*. It also exposed later second-loop args/stack spills differences. Selecting/compiling a regional rewrite then returned to saved best still 1326. Local-repair batches neutral or worse; move-on threshold passed. Target first loop explicitly uses D_8007C8F8 << 4 for 16-byte record entries. Region rewrite improves some second-loop rows but causes many first-loop register/order differences. Keep saved best 63588ecca1804af6aae7.\nTyped-table base alternative (score 1326) and local repair proposals; no better candidate. Current baseline 1326.\nAttempt typed record pointer with index D_8007C8F8 (not *4) to get byte stride 16; model table record as four words or struct, and isolate second loop pointers to avoid argument spills.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795589007.7706895,
-  "score_before": 1326,
-  "score_after": 1326,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
- },
- {
   "function": "func_8024FFAC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not re-tested this session; I relied on the two prior notes (score 600). Remaining diff is only the two float literals at ROM 0x203198/0x20319C (lui $at,0x20 + lwc1). Same blocker as func_80246AD0/func_80246BA0: needs the project's literal-placement convention, not a C change. Next step: look up how func_80246AD0 handles its float constants and apply that convention here.",
   "by": "claude-haiku-low-7",
@@ -43297,15 +43279,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
  },
  {
-  "function": "func_802D5668",
-  "text": "Saved best rechecked 1326. Explicitly scaling the row base to 16 bytes improved trial 1796\u21921476; rewriting first guard as byte-offset expression 16-byte record improved 1476\u21921346, but still worse than saved baseline. Unsigned byte pointer/index forms and inferred record layouts substantially regressed; loop/backedge restructuring reached 4002. Current best source remains original saved candidate (s32-indexed array), whose D_8007C8F8*4 element index emits \u00d764. Target emits \u00d716 at instructions 13 and 29; target row access is 16-byte record based. Next: model D_8007C8B0 as a byte-addressed 16-byte record table and express both row base and guard with a reusable typed record pointer, retaining original loop structure; test load order for initial D_8007C8F8 and table base.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795690985.112629,
-  "score_before": 1366,
-  "score_after": 1326,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
- },
- {
   "function": "func_802683B0",
   "text": "Current saved baseline rechecks at 1200. Local-repair hoist worsened 1460, unsigned type neutral, branch inversion 1350. Rewriting the offset field as explicit char-byte pointer retained 1200 with identical instructions. Stack/local declaration experiments also neutral. Target mismatch is source address folding: target loads D_80075518 base to v0, adds low offset into a1 then lhu 0x1c(a1), source folds as D_80075534 absolute. Later direct field access at offset 0 matches target; first access shape remains. Need a local pointer initialized from the base before the field condition and then reused in a way optimizer emits a1 base+0x1c; previous m2c (M2C_FIELD) folded it. Revision 1292ea7ece55af1f7bfa is the best candidate.",
   "by": "codex-gpt-6-luna-low-7",
@@ -47352,15 +47325,6 @@
   "created_at": 1795708198.6130128,
   "score_before": 430,
   "score_after": 430
- },
- {
-  "function": "func_802D5668",
-  "text": "Not matched. Best 1326 (89.5%), recheck confirmed 1326. Remaining diff is in the first loop: target scales the row index by 16 (sll 4), candidate by 64 (sll 6) because D_8007C8F8 * 4 indexes an s32*. Earlier agents tried byte-offset and typed-record forms (regressed or unchanged at 1326). I made no further edits this session. Next step: write the first-loop row pointer as (char *)inline_fn2() + D_8007C8F8 * 0x10 directly in the loop body (no temp), then check whether the second-loop argument/stack diff follows.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795708216.838523,
-  "score_before": 1326,
-  "score_after": 1326,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
  },
  {
   "function": "func_8011BBC0",
@@ -52686,15 +52650,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8570848af3f329ee5219d95213690d24a0d5033cfd74cf529ba837cd8a6f62ca"
  },
  {
-  "function": "func_802D5668",
-  "text": "Not matched. Recheck at saved best 1326 (89.5%). The 9 rows of the first loop differ: target scales the row index with `sll 4` (16-byte records), candidate with `sll 6` because `D_8007C8F8 * 4` indexes an s32*. Earlier agents tried byte-offset and typed-record forms with no gain. Next step: write the first loop's index as a 16-byte stride from the struct base (`(s32 *)` arithmetic on `inline_fn2()` with `D_8007C8F8 << 4`) and check the `lw $a1,0xc` / `lw $a2,0` load order against the target.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795731327.2012672,
-  "score_before": 1326,
-  "score_after": 1326,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
- },
- {
   "function": "func_80298710",
   "text": "Not matched; best score 20 (4 register rows, 51 insns). Remaining diff: target uses $a0 for the sll/addu/sll/subu chain at rows 28-31 (v1*3 then *16 minus *3 into $v1), ours uses $a1. Tried this session: separate r = angle - q*360 remainder (score 20, identical diff, no effect); earlier agents also tried separate q*3 temporary and float store reordering without gain. Same source judged 28 times already. Next step: try a different row, e.g. compute the *3 product via a struct-typed temporary or move the func_8022EC3C call before the 0x2C store, rather than more remainder/temporary variants.",
   "by": "claude-haiku-low-6",
@@ -56796,15 +56751,6 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
-  "function": "func_802D5668",
-  "text": "Not matched. Saved best remains 1326 (89.5%). My cleaned rewrite of the candidate (revision 29387e94a853157ebb28) scored 4430: it hoisted the base addresses differently (target loads D_8007C8B0 and D_8007C8F8 into $v0/$a1 first, then D_8007BF58 into $s6), and I swapped the $s2/$s3 pointer roles. Do not reuse that rewrite. Next step: restore saved_best and keep its first loop, changing only the row index to a 16-byte record stride so the loop uses sll 4 (the target's form).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795810369.4858227,
-  "score_before": 4430,
-  "score_after": 4430,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
  },
  {
   "function": "func_8024F920",
@@ -66793,15 +66739,6 @@
   "score_after": 3377
  },
  {
-  "function": "func_802D5668",
-  "text": "Not matched. Saved best 1326 (89.5%) is still the reference; I did not reproduce it. My compile of the rewritten candidate (revision 212afb38bd01b7b3411f, score 2499) is worse: 127 target vs 129 insns, frame 0x48 vs target 0x40, and the first loop's lui/addiu order differs. Next step: restore saved_best via get_candidate(base=\"saved_best\"), keep its first loop, and change only the first-loop row index to 16-byte records (sll 4) to fix the frame and register order. Do not reuse my rewrite: it drops the array-index form and gets the stack layout wrong.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795881394.2826693,
-  "score_before": 4430,
-  "score_after": 2499,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
- },
- {
   "function": "func_80251514",
   "text": "Stalled at 190 (candidate 9798d76333e2) vs saved best 115 (revision 02e06d27ece8). Remaining diff: target has `mov.s $f0,$f1` before the swc1 in case 0 that the candidate lacks; the rest are register/order differences that follow from it. Target loads s1 = arg->f8 first (lw $s1,8($a0)); candidate loads s0 first. Next step: restore saved_best with get_candidate(base=\"saved_best\") and try adding the mov.s via a local f32 copy in case 0 (f32 t = v; store t, not v).",
   "by": "claude-haiku-low-2",
@@ -67573,15 +67510,6 @@
   "score_before": 420,
   "score_after": 420,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7526a2d2f967aa9a4a5003f3c11c4b03d36c6b6fc32c665985176a3de2c1aaf4"
- },
- {
-  "function": "func_802D5668",
-  "text": "Not matched. Best 1326 (89.5%), restored from saved_best (revision 853d8037d91443466028 after one compile). Remaining diff is the row-index scaling: target uses `sll $v0,$v0,4` x3 where candidate has `sll ...,6`, which comes from the second loop's `(temp_v1 - ((temp_v0>>2)*4)) * 0x10` expression. Also `addiu $v1,$v1,-1` x2 and `lui $v0,0x10` are extra in the candidate. Tried this claim: try_local_repairs 6 variants (goto loop, record struct, temp reorder, unsigned base, branch flip) -- none better than 1326; the branch-flip variant gave 1726. Next step: rewrite the second loop's index as a single `temp_v1 & 3` (or a u32 shift) so the emitted shift is 4 and the lui is dropped; do not re-try the goto or struct repairs.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795903809.9949932,
-  "score_before": 2499,
-  "score_after": 1326,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
  },
  {
   "function": "func_801071D4",
@@ -83778,15 +83706,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b33aa7575c18905e2719924ee59f04dec2f501835553dad930385fd5077243cb"
  },
  {
-  "function": "func_802D5668",
-  "text": "Restored saved_best and freshly verified at 1326. Exact scoring fix: second-loop record indexing used *0x10, target is *4, changing expression `((temp_v1 - ((temp_v0 >> 2) * 4)) * 0x10)` to `... * 4` scored 1176 and improved substantially; try_local variant explicit backedge regressed badly, record-layout neutral, cfg lifetime +10. Remaining first mismatch target `sll ...,4` vs candidate `sll ...,6` in first loop indexing using D_8007C8F8. likely first loop index should be `*4` (not *16) based target assembly. Two extra decrement instructions / branch target also remain. Next step test first loop `D_8007C8F8 * 4` while preserving second-loop fix.\nChanged second-loop index scaling from *0x10 to *4; score improved saved-best 1326 to 1176.\nFirst mismatch shifted to first-loop D_8007C8F8 indexing: target shift 4, candidate shift 6; remaining 24 rows.",
-  "by": "codex-gpt-6-luna-low-17",
-  "created_at": 1796079321.6285765,
-  "score_before": 4002,
-  "score_after": 1176,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
- },
- {
   "function": "func_802DE000",
   "text": "Best remains 1264. Frame size/local offsets mismatch as above; explicit array rebase regressed. Flag-clear reorder regressed. Local repair engine had no applicable variants for frame-specific families.",
   "by": "codex-gpt-6-luna-low-16",
@@ -90891,5 +90810,86 @@
   "created_at": 1795968818.5493052,
   "score_before": 725,
   "score_after": 725
+ },
+ {
+  "function": "func_802D5668",
+  "text": "One clean rewrite compiled at 2625 (79.3%), worse than the saved best 1331. Function is void, base = &D_8007C8B0 (16-byte entries, flag at +0, ptr at +4, values at +8/+0xC). Loop 1 bound is D_80052770+4 times 2, calls func_802D5620 and func_802D5864. Loop 2 runs i=0..3 with index (D_8007C8F0+i) mod 4 and calls func_8022117C. The mismatch is loop control flow: the target keeps base address loads (lui/addiu D_8007C8B0) before the first loop and uses the D_8007C8F8 index load into v1 earlier. Next step: restore saved_best, then rewrite the first loop's inner if/else so the sw of -1 lands in the delay slot of a branch-likely (beql) as in the target.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795497031.0742369,
+  "score_before": 1331,
+  "score_after": 1331,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
+ },
+ {
+  "function": "func_802D5668",
+  "text": "Current-input baseline 1326 rechecked. Compiled typed-record/table-base alternative at same 1326: early table index still became scale 6 (\u00d764) vs target scale 4 (\u00d716), because candidate had D_8007C8F8*4 indexing s32*. It also exposed later second-loop args/stack spills differences. Selecting/compiling a regional rewrite then returned to saved best still 1326. Local-repair batches neutral or worse; move-on threshold passed. Target first loop explicitly uses D_8007C8F8 << 4 for 16-byte record entries. Region rewrite improves some second-loop rows but causes many first-loop register/order differences. Keep saved best 63588ecca1804af6aae7.\nTyped-table base alternative (score 1326) and local repair proposals; no better candidate. Current baseline 1326.\nAttempt typed record pointer with index D_8007C8F8 (not *4) to get byte stride 16; model table record as four words or struct, and isolate second loop pointers to avoid argument spills.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795589007.7706895,
+  "score_before": 1326,
+  "score_after": 1326,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
+ },
+ {
+  "function": "func_802D5668",
+  "text": "Saved best rechecked 1326. Explicitly scaling the row base to 16 bytes improved trial 1796\u21921476; rewriting first guard as byte-offset expression 16-byte record improved 1476\u21921346, but still worse than saved baseline. Unsigned byte pointer/index forms and inferred record layouts substantially regressed; loop/backedge restructuring reached 4002. Current best source remains original saved candidate (s32-indexed array), whose D_8007C8F8*4 element index emits \u00d764. Target emits \u00d716 at instructions 13 and 29; target row access is 16-byte record based. Next: model D_8007C8B0 as a byte-addressed 16-byte record table and express both row base and guard with a reusable typed record pointer, retaining original loop structure; test load order for initial D_8007C8F8 and table base.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795690985.112629,
+  "score_before": 1366,
+  "score_after": 1326,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
+ },
+ {
+  "function": "func_802D5668",
+  "text": "Not matched. Best 1326 (89.5%), recheck confirmed 1326. Remaining diff is in the first loop: target scales the row index by 16 (sll 4), candidate by 64 (sll 6) because D_8007C8F8 * 4 indexes an s32*. Earlier agents tried byte-offset and typed-record forms (regressed or unchanged at 1326). I made no further edits this session. Next step: write the first-loop row pointer as (char *)inline_fn2() + D_8007C8F8 * 0x10 directly in the loop body (no temp), then check whether the second-loop argument/stack diff follows.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795708216.838523,
+  "score_before": 1326,
+  "score_after": 1326,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
+ },
+ {
+  "function": "func_802D5668",
+  "text": "Not matched. Recheck at saved best 1326 (89.5%). The 9 rows of the first loop differ: target scales the row index with `sll 4` (16-byte records), candidate with `sll 6` because `D_8007C8F8 * 4` indexes an s32*. Earlier agents tried byte-offset and typed-record forms with no gain. Next step: write the first loop's index as a 16-byte stride from the struct base (`(s32 *)` arithmetic on `inline_fn2()` with `D_8007C8F8 << 4`) and check the `lw $a1,0xc` / `lw $a2,0` load order against the target.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795731327.2012672,
+  "score_before": 1326,
+  "score_after": 1326,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
+ },
+ {
+  "function": "func_802D5668",
+  "text": "Not matched. Saved best remains 1326 (89.5%). My cleaned rewrite of the candidate (revision 29387e94a853157ebb28) scored 4430: it hoisted the base addresses differently (target loads D_8007C8B0 and D_8007C8F8 into $v0/$a1 first, then D_8007BF58 into $s6), and I swapped the $s2/$s3 pointer roles. Do not reuse that rewrite. Next step: restore saved_best and keep its first loop, changing only the row index to a 16-byte record stride so the loop uses sll 4 (the target's form).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795810369.4858227,
+  "score_before": 4430,
+  "score_after": 4430,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
+ },
+ {
+  "function": "func_802D5668",
+  "text": "Not matched. Saved best 1326 (89.5%) is still the reference; I did not reproduce it. My compile of the rewritten candidate (revision 212afb38bd01b7b3411f, score 2499) is worse: 127 target vs 129 insns, frame 0x48 vs target 0x40, and the first loop's lui/addiu order differs. Next step: restore saved_best via get_candidate(base=\"saved_best\"), keep its first loop, and change only the first-loop row index to 16-byte records (sll 4) to fix the frame and register order. Do not reuse my rewrite: it drops the array-index form and gets the stack layout wrong.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795881394.2826693,
+  "score_before": 4430,
+  "score_after": 2499,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
+ },
+ {
+  "function": "func_802D5668",
+  "text": "Not matched. Best 1326 (89.5%), restored from saved_best (revision 853d8037d91443466028 after one compile). Remaining diff is the row-index scaling: target uses `sll $v0,$v0,4` x3 where candidate has `sll ...,6`, which comes from the second loop's `(temp_v1 - ((temp_v0>>2)*4)) * 0x10` expression. Also `addiu $v1,$v1,-1` x2 and `lui $v0,0x10` are extra in the candidate. Tried this claim: try_local_repairs 6 variants (goto loop, record struct, temp reorder, unsigned base, branch flip) -- none better than 1326; the branch-flip variant gave 1726. Next step: rewrite the second loop's index as a single `temp_v1 & 3` (or a u32 shift) so the emitted shift is 4 and the lui is dropped; do not re-try the goto or struct repairs.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795903809.9949932,
+  "score_before": 2499,
+  "score_after": 1326,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
+ },
+ {
+  "function": "func_802D5668",
+  "text": "Restored saved_best and freshly verified at 1326. Exact scoring fix: second-loop record indexing used *0x10, target is *4, changing expression `((temp_v1 - ((temp_v0 >> 2) * 4)) * 0x10)` to `... * 4` scored 1176 and improved substantially; try_local variant explicit backedge regressed badly, record-layout neutral, cfg lifetime +10. Remaining first mismatch target `sll ...,4` vs candidate `sll ...,6` in first loop indexing using D_8007C8F8. likely first loop index should be `*4` (not *16) based target assembly. Two extra decrement instructions / branch target also remain. Next step test first loop `D_8007C8F8 * 4` while preserving second-loop fix.\nChanged second-loop index scaling from *0x10 to *4; score improved saved-best 1326 to 1176.\nFirst mismatch shifted to first-loop D_8007C8F8 indexing: target shift 4, candidate shift 6; remaining 24 rows.",
+  "by": "codex-gpt-6-luna-low-17",
+  "created_at": 1796079321.6285765,
+  "score_before": 4002,
+  "score_after": 1176,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ab07148dd30bc8ccbb865faa1fd96d03d62e2fb276a2ffd7e103387734c49a1e"
  }
 ]
