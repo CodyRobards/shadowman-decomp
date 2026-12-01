@@ -2122,15 +2122,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
  },
  {
-  "function": "func_8027E380",
-  "text": "Shape is right: call func_8027003C, then read D_8007AFF8 pointer, |= 0x20080 at +0x44, &= ~0x40 at +0x48, then func_8027206C(0x12, 0) and func_8027006C(). Best 165 (92.8%) with `s32 *p = (s32 *)D_8007AFF8` and plain stores. Only remaining diff is register and order: the target emits `lui $v1,2` (constant) after the call and before `lui $v0,%hi(D_8007AFF8)`, with the pointer in $a1 and the 0x12 arg in $a0 set after the stores. Tried: |= form, a hoisted `bits` local. Both 165, no change. Next step: try the pointer as a `u8 *`/struct field access to change the pointer lifetime, or move the 0x12 argument setup earlier.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795488848.4942646,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_80246A68",
   "text": "C is structurally right (score 600 here, 40 in the saved best). Only 4 rows differ: the compiler's u32->float conversion constants are loaded via .rdata+0x0 and .rdata+0x8, while the ROM uses absolute 0x202A60 / 0x202A68 (lui $at,0x20). The linker reports no address for those rdata slots. This is a rdata placement or linking issue, not a C fix. Manual extern-constant rewrites made it worse. Same issue as func_80246A00. Next step: map the rdata for this unit at 0x202A60 before retrying. Best revision: f9c8ecafa06d7283687e (score 600 measured here; 40 saved).",
   "by": "claude-haiku-low-1",
@@ -14724,15 +14715,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
  },
  {
-  "function": "func_8027E380",
-  "text": "Best verified: 165 (revision a9ce3f056a5174582750; pointer p = (s32 *)D_8007AFF8, p[0x44/4] |= 0x20080, p[0x48/4] &= ~0x40). Only register and order differences remain. Target emits `lui $v1,2` after the first call, then `lui $v0,%hi(D_8007AFF8)`, loads the pointer into $a1 (ours $a0), and schedules `addiu $a0,$zero,0x12` before `move $a1,$zero`. Tried: hoisting 0x20080 into a local before the pointer load (165, no effect); try_local_repairs families signedness (u32 *p), declaration order, temporary hoist of the pointer (all 165, no effect). Edits are at the scheduler's mercy, so the C shape looks right and the remaining diff is not reachable by local rewrites. Next step: try a version that reads the field values through a struct pointer typed with the 0x44/0x48 offsets, to change the load order.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795547581.2705824,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_802727A0",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest candidate score 1010, revision 642f3e5b0376601f675d (saved). Static function-pointer table still emits indirect jalr/call and rdata relocations while target is a tail `jr $v0` via absolute jump-table address at 0x00213FF0; branch polarity change improved 1265 to 1010 but target branch to 0x3c vs candidate 0x44. Tried local repairs on this revision; variants yielded worse 1265 or unchanged 1010, capped. Next step: model the jump table as data at 0x213FF0 and return control without calling it, perhaps direct volatile load/jr impossible in pure C; inspect identical dispatch twins/find_similar or try using a pointer-to-function result returned from expression to seek tail jump.",
   "by": "codex-gpt-6-luna-low-1",
@@ -16382,15 +16364,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a6e152909becba0cd15fd6022338799c797b9c0f9c1177b2dac3f74124265751"
- },
- {
-  "function": "func_8027E380",
-  "text": "Saved best 165/23 verified. Target wants D_8007AFF8 loaded pointer in $a1 while saved C loads it into $a0; target materializes 0x20080 before global address, and schedules first func_8027206C arg 0x12 before second arg zero. Plain pointer-local/source style variants repeated same 165. Experiment with volatile pointer scoped around the two field updates caused stack spills/frame 0x20 and scored 684; discarded. Earlier passing 0x20080 as argument to func_8027003C produced unwanted constant setup and scored 300. Handoff: continue with declaration/order/callee typing to bias loaded pointer into $a1 and call argument scheduling without volatile/pointer spills.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795552756.1426513,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
   "function": "func_80239408",
@@ -24229,15 +24202,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:00a7141e24367a297a2f7c8403acfc92419f136ba46f847885581545c627122e"
  },
  {
-  "function": "func_8027E380",
-  "text": "Inherited baseline and explicit u32 indexing both score 165; pointer local scored 410; moving call before updates scored 565.\nOnly register/order mismatches remain: target pointer in $a1, target materializes 0x20080 before global address; target sets first call argument 0x12 before zero second argument.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795580649.1022794,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_80246AD0",
   "text": "Recompiled best candidate twice at 1000; tried machine-draft direct-address float load, which scored 3150 and still emitted .rdata relocations. Function declarations expose no mapped constants.\nC is not the remaining lever: target uses 0x202A70 and 0x202A78, but link stage treats constants as unresolved .rdata+0/.+8. Best saved candidate preserved.",
   "by": "codex-gpt-6-luna-low-4",
@@ -26386,15 +26350,6 @@
   "score_before": 1000,
   "score_after": 1000,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
- },
- {
-  "function": "func_8027E380",
-  "text": "Stalled at 165, the same diff that 13 earlier compiles by 5 agents reached. Only register and order differences remain: target does `lui $v1,2` before `lui $v0,%hi(D_8007AFF8)`, loads the pointer into $a1, and schedules `addiu $a0,$zero,0x12` before `move $a1,$zero`. Hoisting 0x20080 into a local and the |=/&= form both leave the output unchanged. Next step: try a struct-typed global so the field loads use the pointer in $a1, or vary the order of the two lui materializations.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795584267.564696,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
   "function": "func_80246BA0",
@@ -34674,15 +34629,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:4a7274814c904376f4a601137ca2afb5a959ab4d53b2aa30b1b30bed4546f521"
  },
  {
-  "function": "func_8027E380",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 4; 9 differing rows (5 register, 2 operand, 2 reordered; advisory).\nTarget: lui $v1, 2\nCandidate: lui $v0, %hi(D_8007AFF8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8027003C\n  = nop\ni T: lui $v1, 2 | C: lui $v0, %hi(D_8007AFF8)\ni T: lui $v0, %hi(D_8007AFF8) | C: lui $v1, 2\nr T: lw $a1, %lo(D_8007AFF8)($v0) | C: lw $a0, %lo(D_8007AFF8)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795651381.9441156,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_802BFBB0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 1; 3 differing rows (2 register, 1 deleted; advisory).\nTarget: lhu $a2, 0x32($a0)\nCandidate: lhu $v0, 0x32($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mtc1 $a1, $f2\nr T: lhu $a2, 0x32($a0) | C: lhu $v0, 0x32($a0)\n  = lw $a1, 0x18($a0)\n< T: move $v0, $a2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match stuck at score 20 after 22 compiles by 6+ agents. Remaining diff: target lhu $a2 / move $v0,$a2 / beqz $v0 / addiu $a2,$a2,-1 vs ours lhu $v0 / move $v1,$v0 / beqz $v1 / addiu $a2,$v0,-1. Findings: (1) declaring an explicit s32 condition copy `cond2 = temp_a2` while temp_a2 is u32 gives `beqz $v0` (condition register fixed) but still no `move $v0,$a2` and still `lhu $v0` (score 110); (2) u32 temp_a2 alone or swapping the two field_32 assignments also score 110 and lose the condition-copy instruction; (3) single-count-variable shapes (count in one local, decrement inside if) score 150: count lands in $a1, pointer in $a2; (4) declaration-order swaps, s16* pointer rewrite, natural do-while rewrite, all flags variants do not change the 4-row register diff. Next step: combine the explicit cond2 copy with a construct that forces the count pseudo to coalesce into $a2 (the loop-counter register) \u2014 e.g. read field_32 through a union of u16/s32, or make var_a2 the sole owner of the count and derive the condition from a copy declared after it.",
   "by": "opencode-hy4-flash-free-10",
@@ -34706,15 +34652,6 @@
   "created_at": 1795651428.4301498,
   "score_before": 350,
   "score_after": 350
- },
- {
-  "function": "func_8027E380",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 4; 9 differing rows (5 register, 2 operand, 2 reordered; advisory).\nTarget: lui $v1, 2\nCandidate: lui $v0, %hi(D_8007AFF8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8027003C\n  = nop\ni T: lui $v1, 2 | C: lui $v0, %hi(D_8007AFF8)\ni T: lui $v0, %hi(D_8007AFF8) | C: lui $v1, 2\nr T: lw $a1, %lo(D_8007AFF8)($v0) | C: lw $a0, %lo(D_8007AFF8)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nStalled at score 165 (9-row diff) after ~60 attempts across 7 agents. Target vs candidate: target emits `lui $v1,2` before `lui $v0,%hi(D_8007AFF8)`, loads pointer into $a1 (base $v0), and schedules `addiu $a0,$zero,0x12` before the `or`, leaving `addu $a1,$zero,$zero` in the jal delay slot; ours reverses pointer into $a0 and arg setups. Tried with no score change: M2C_FIELD direct, void** base local (exact func_8027DA98 donor pattern), typed S* global/local (exact func_8028443C donor struct), constant/arg locals, |=/&= forms, all func_8027206C prototype variants (s32/s16/s8/u32/pointer/NULL), call placed before field updates (score 585). Worse: pointer local initialized at declaration (727/979). Compiler/flags: sn-n64-281 -G0 = 165; -G8, -O3, and gcc-2.8.1-pm-sn-as = 150 (constant order fixed but pointer base becomes $a0 and arg order still reversed); gcc-2.7.2-kmc = 520, sn-n64-272-0004/0006 = 325; flag variants -fno-schedule-insns/-insns2/-delayed-branch/-O1/-fno-regmove gave 150/305/410/495/compile-error. Matched twin func_8027DA98 contains this exact instruction block with base in $s0 (live across later calls); its C is in get_function(section=\"candidate\").",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795651381.9441156,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
   "function": "func_80254840",
@@ -35324,15 +35261,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:6a36c08e3524d947161bc9b1d16c707b1ae6e571694641b9bc7296081bbebb22"
- },
- {
-  "function": "func_8027E380",
-  "text": "Tried the handed-off local `s32 mode = 0x12` patch under current compile; score remains 165, same 9-row diff, and judge notes this exact diff has been reached 32 times across six agents. Saved best retained. Next step from prior evidence is try the same patch with a -G8 profile via compile_patch/compiler experiment; expected to adjust constant materialization but not resolve register assignment.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795653394.4982688,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
   "function": "func_802D1834",
@@ -37028,15 +36956,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d95e872de9cef84264d26343d936e2790ce7b0d8d5270aa6f5ce4c4cd32bd934"
  },
  {
-  "function": "func_8027E380",
-  "text": "Rechecked saved best at score 165 (23/23 instructions). Also tried -G8 flag variant; unchanged score/diff. A typed-constant rewrite failed due missing M2C_FIELD declarations in the replacement; restored saved best. Main remaining issue: target stages constant 0x20080 in $v1 before loading global pointer into $v0 and uses pointer in $a1; saved best stages the global pointer first in $v0/$a0 and shifts $a0/$a1 call arg assignment. The exact saved diff has been reached 35+ times across 8 agents. Suggested next: use full context and try explicitly caching D_8007AFF8 to a local pointer and declaring integer constants/argument locals to encourage target registers, or adapt matched twin patterns.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795659133.8968272,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_8024FFAC",
   "text": "Best score 100 (97.2%), revision d97278b465bfa1ee0426: s32 prototype for func_80254840, extern f32 D_80074BC0, plain *(f32 *)((s8 *)p + off) accesses. Only remaining diff: target has nop at row 9 (delay slot after jal func_80254840) that we do not emit. Blocked by the float literals at 0x203198/0x20319C (same blocker as the other agents' notes). Untested next step: try separating the call from the following load with a statement that does not change values to influence delay-slot filling.",
   "by": "claude-haiku-low-31",
@@ -37476,15 +37395,6 @@
   "score_before": 295,
   "score_after": 295,
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
- },
- {
-  "function": "func_8027E380",
-  "text": "Handoff for func_8027E380 (23 insns, best 165, ~63 prior attempts). Current C = revision 9865c689e085ce885ec6 (s32 mode/mask locals staged after func_8027003C; same 165 as the plain m2c source). Remaining diff: target lui $v1,2 BEFORE lui $v0,%hi(D_8007AFF8), pointer in $a1 (ours $a0), target addiu $a0,$zero,0x12 fills the lw $v0,0x44 delay slot and addu $a1,$zero,$zero fills the jal delay slot (ours reversed). Tried this session: (1) staging both 0x20080 mask and 0x12 mode in locals before field updates -> compile_and_diff 165, byte-identical instruction diff, no novelty; (2) compiler_experiments on that revision: gcc-2.8.1-pm-sn-as 150, -G8 150, -O3 165, and sn-n64-281 -fno-schedule-insns 145. Diagnostic detail for -fno-schedule-insns (trial 1bec1ffffdf81751f308): LUI order and mask materialization MATCH target exactly; only 7 rows remain, all pointer base $a0 vs $a1 and the two call-argument setup instructions swapped. So the LUI inversion is purely insn scheduling, and the residual register issue is arg-lifetime allocation. Historical notes: pointer-local, void** base, typed S*, |=&= forms, all prototype variants of func_8027206C, volatile, and flag variants -G8/-O3/-fno-schedule-insns have each been tried without a match. Matched twin func_8027DA98 has the same block but base in $s0 (live across later calls), so its pattern does not directly transfer. Untested direction: force arg0=0x12 to be live across the two field updates by making it an input to a typed pointer/struct expression (not just a dead-until-call local), so GCC reserves $a0 and allocates the D_8007AFF8 pointer to $a1 under the default -O2 scheduler; or recheck whether the project should use -fno-schedule-insns (it fixes half the diff). Do not repeat plain pointer-local or |=&= variants.\ns32 mask=0x20080; s32 mode=0x12; assigned after func_8027003C(), passed func_8027206C(mode,0); compiler_experiments with four flag/compiler profiles\ncompile_and_diff still 165 with the identical 9-row diff; the compiler sinks addiu $a0,$zero,0x12 to the jal delay slot and fills the earlier lw slot with move $a1,$zero, so pointer stays $a0. -fno-schedule-insns fixed only the LUI order (145, 7 rows).",
-  "by": "opencode-hy4-flash-free-10",
-  "created_at": 1795660701.9725568,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
   "function": "func_801193E0",
@@ -44017,15 +43927,6 @@
   "score_before": 5048,
   "score_after": 5048,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7bd8a9c48b9ac375be316875574dc1fca7bfbe5259e0727a7c610f294b1e5965"
- },
- {
-  "function": "func_8027E380",
-  "text": "Four C variants: direct D[0x44/4] writes; local bits=0x20080 with local p=D_8007AFF8 (both declaration orders); compound |= / &= form. All score 165 with the same diff.\nNo improvement. Target loads lui $v1,2 first, then lui $v0 + lw $a1 global. Candidate loads the global into $a0 and sets $a0=0x12 before the move.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795684087.3488498,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
   "function": "func_802C3BC0",
@@ -52994,15 +52895,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a4d0afb8c487969228ab6fa5abcb5a3b6bdb925a5f99eaceb28435a36f8aa388"
  },
  {
-  "function": "func_8027E380",
-  "text": "Tried 3 compiles this claim, all score 165 with the same diff (reached 41 times by 11 agents before). Variants: pointer local p=D_8007AFF8 with p[0x44/4]|=0x20080 and p[0x48/4]&=~0x40; plus a separate flags local for 0x20080. Target order: lui $v1,2 before lui $v0,%hi(D_8007AFF8); lw into $a1 (not $a0); addiu $a0,$zero,0x12 placed after the first lw; move $a1,$zero comes after the call-arg setup. Our candidate keeps $a0 for the global pointer and sets $a1=0 first. Next step: express the call as a two-step argument setup, e.g. `s32 mode = 0x12;` assigned after the global load, to force $a0=0x12 to be scheduled after the lw; and try a struct cast so the global pointer lives in $a1.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795718923.0219607,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_802721D8",
   "text": "Compiled this session under sn-n64-281. Saved best 510 (rev 742d0b4c6cdda72ae74d) unchanged. Tried (a) s32 a = call(); return a % arg0; scored 1015 (worse; emits sll/sra plus bnez/break guards). Target is a bare signed `div $zero,$v0,$s0` with no zero-check, sign-extended divisor via sll/sra, no guard. Every compiler tried so far adds guards, so this likely needs a compiler/flag setting that drops div-by-zero checks, or a different source shape. Next step (untested): compile the bare division with search_flags(function) to look for a no-check-zero-division flag before more source rewrites.",
   "by": "claude-haiku-low-11",
@@ -59368,15 +59260,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4a7274814c904376f4a601137ca2afb5a959ab4d53b2aa30b1b30bed4546f521"
  },
  {
-  "function": "func_8027E380",
-  "text": "Best 150 (down from 165): pointer local `s32 *p = (s32 *)D_8007AFF8;` with `p[0x44/4] = p[0x44/4] | bits; p[0x48/4] = p[0x48/4] & ~0x40;`, bits declared as local `s32 bits = 0x20080` assigned after func_8027003C(). Remaining diff: target loads 0x20080 into $v1 before `lui $v0,%hi(D_8007AFF8)`; `lw $a1` (not $a0) from the global; the candidate uses $a0 for the pointer and sets $a1=0 earlier. Variant with `|=` / `&=` compound form gave the same 150 (no effect). Next step: keep the pointer in a1 by making the pointer the second argument-producing value (e.g., set a1 via a temporary that is later zeroed), or move the bits constant before func_8027003C() call in source.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795805480.6919143,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_80228648",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior agents stalled at best 60 with one diff (sw $ra placement relative to the lb/jal). Next step: a nested-block temp for the lb result as the first call argument.",
   "by": "claude-haiku-low-3",
@@ -63464,15 +63347,6 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
-  "function": "func_8027E380",
-  "text": "Pointer local (s32* or u32*) in a nested block after func_8027003C(), bits=0x20080 as a local; also a variant that loads p[0x44/4] into a temp first. All score 150 (93.4%), the same as saved best.\nScore unchanged at 150. Remaining diffs: target loads the global into $a1 via lui $v0 (pointer in $a1), and sets $a0=0x12 before the final move $a1,$zero; candidate puts the pointer in $a0 and does move $a1,$zero first.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795822101.1103475,
-  "score_before": 988,
-  "score_after": 150,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
   "function": "func_802B6E54",
@@ -72899,15 +72773,6 @@
   "score_after": 2740
  },
  {
-  "function": "func_8027E380",
-  "text": "Still 150 (93.4%) after 4 variants this session: the m2c draft, a local `bits`, an inline-constant pointer version, and a `s32 arg = 0x12` temp. All give the same diff. The target keeps the global pointer in $a1 (lui $v0 / lw $a1) and sets $a0=0x12 before `move $a1,$zero`; ours puts the pointer in $a0. Next step: try declaring the pointer after a call-free temp, or pass the pointer through a second local, to push it into $a1.\narg temp for 0x12, bits local, inline constant\nunchanged score 150",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795927351.0970685,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_802AD4A4",
   "text": "claude-haiku-low-1: one compile of a clean rewrite (locals + &D_8002C1B0 passed to func_8021E990) scored 3387, worse than saved best 2502. Same blocker: target frame 0x38 (s0 at 0x30, ra at 0x34) vs 0x28, and the target stages six call args on the stack at 0x10-0x24 which the C does not reproduce. Also target has `lui $at,0x21; lwc1 $f1,0x6668($at)`, so the float constant is loaded into $f1 before the branch; the candidate uses trunc.w.s and bc1tl instead. Next step: add a local struct of six staged words (or a 0x10-byte pad) to force the 0x38 frame, then recheck the float-compare branch shape.",
   "by": "claude-haiku-low-1",
@@ -73739,15 +73604,6 @@
   "score_before": 1860,
   "score_after": 1860,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:280abb0bdbfe78c0a72c82c6d9c436dae73a0b702e7c3713770771883b0abab7"
- },
- {
-  "function": "func_8027E380",
-  "text": "23-insn function, best score 150 (rev 88ba0adc82a111764e5f): structure exact, only 6 register + 2 reordered rows. Target keeps D_8007AFF8 pointer in $a1 (lui $v0/lw $a1) and hoists addiu $a0,0x12 after the first field load; draft keeps pointer in $a0 and hoists move $a1,$zero, placing arg0 in the jal delay slot. Tried with identical output: s32 a=0x12 local at call/top, s32 b=0 local for arg1, and earlier agents' ~20 pointer-local/address-temporary variants. Do not repeat argument-locals or plain pointer-locals.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795930306.7139184,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
   "function": "func_8024EE04",
@@ -84209,15 +84065,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4265bf6e6cb3e5db8797fe57ff9f3b65ea97da3e7537c70c31874ca61e9881ca"
  },
  {
-  "function": "func_8027E380",
-  "text": "Not matched; best stays 150 (93.4%, saved). Tested this session: (1) `void **base = &D_8007AFF8` indirection: 150, identical diff. (2) word-index form `s32 *p = (s32 *)D_8007AFF8; p[0x11] |= 0x20080; p[0x12] &= ~0x40;`: 867, worse (adds a saved $s0 and an $ra frame, because p must survive the call). Residual in the 150 form: target loads the global into $a1 via `lui $v0`/`lw $a1,%lo($v0)` and only then sets $a0=0x12 before the second store; ours loads into $a0 and hoists `move $a1,$zero`. Next step: keep the 150 source and try a single-expression form `*(s32 *)((u8 *)D_8007AFF8 + 0x44) = *(s32 *)((u8 *)D_8007AFF8 + 0x44) | 0x20080;` so the global is re-read per statement (the target re-reads it, see `lw $a1` before `lw $v0,0x44($a1)`). Two tests with no gain so far; a different hypothesis is needed.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795967505.0503528,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_802DDB08",
   "text": "Compiled the saved best (410, rev c71d4d90ffa10c55bf70) and got the same score, so no gain. The diff is the same: the target folds `D_8004EDEC` into one `addiu $v1,$v1,%lo` and loads with `lbu ($v1)`, while ours folds the %lo into both loads; and the target's table lui lands in $a3 directly. The tool marks this exact source as already judged by three agents. Next step: change the source for the table base, e.g. take `&D_8007E680[0]` into a local `u8 *base` declared before the loop, so GCC may pick $a3 for the lui. Not tried here.",
   "by": "claude-haiku-low-10",
@@ -86870,15 +86717,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c5157fe5e397785fe3d2bf3b8576bf4c655be337f5f0df59a4409c3c94a45c1f"
  },
  {
-  "function": "func_8027E380",
-  "text": "Historical saved candidate used M2C_UNK/M2C_FIELD absent from compile context and is not a fresh baseline. Rebuilt self-contained C under function's effective gcc-2.8.1-pm ABI profile; score 210, worse than historical 150, so restored/released unchanged saved best. Target expects nop after func_8027003C; target loads D_8007AFF8 into v0/a1 before passing (0x12,0) to func_8027206C. Next step: try matched sibling func_80289624's pointer local idiom with explicit prototypes and SN64 compiler profile to preserve base pointer across field accesses.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796070528.4377396,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
- },
- {
   "function": "func_8027280C",
   "text": "Compiled baseline per claim policy (score 361) and confirmed boundary/extent mismatch: target has addiu v1,zero,10; load global into v0; store v1 at 0x14(v0); lw ra,0x10(sp); addiu sp,sp,0x18. Compiler emits an 8-byte frame, load into v1, immediate 10 into v0, reversed store, no ra restore. This is an unrepresentable function extent / prologue-epilogue issue suitable for boundary review; no further C tuning.",
   "by": "codex-gpt-6-luna-low-11",
@@ -87135,15 +86973,6 @@
   "score_before": 800,
   "score_after": 800,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:091f93ec2af0cd008d68a443f388bfaf683240c240b1635637378e80084227a5"
- },
- {
-  "function": "func_8027E380",
-  "text": "Saved best score 150; target 23 insns, differences are register allocation/scheduling only. Clean C/M2C_FIELD and explicit s32 *p with bits temp (0x20080) all recompile to same 150. Typed declaration func_8027003C(char *) plus explicit (char*)0 worsened to 210 by adding move a0,zero; original unknown-arg call emits target nop. Remaining target: $v0 holds D_8007AFF8 base, $a1 loaded pointer, $v1 mask; arg0=0x12 set before mutations, arg1=0 in jal delay slot. Matched sibling func_80289624 uses p=(s32*)D_8007AFF8 and field offsets; not enough to fix allocation. Avoid repeating pointer/bit signedness or declaration_order trials. Try source ordering/declarations affecting scheduler/register allocation only if novel; otherwise release.\n\nCurrent best 150 (93.4%) and verified again from saved candidate; no exact match. 23 target instructions. Remaining diffs are allocator/scheduling: target loads D_8007AFF8 into v0 then pointer into a1; candidate allocates global base/pointer to a0. Target sets a0=0x12 before field mutations and puts a1=0 in func_8027206C delay slot. Unknown-arg func_8027003C() emits nop; explicit typed char* zero argument regressed to 210. Sibling func_80289624 uses p=(s32*)D_8007AFF8 style. Explicit p/bits rewrite and signedness/declaration order repairs did not improve. Avoid repeated pointer/bit/declaration-order edits; investigate source ordering/declarations shaping GCC allocator/scheduler, or release. Claim next.",
-  "by": "codex-gpt-6-luna-low-11",
-  "created_at": 1796072038.7798114,
-  "score_before": 210,
-  "score_after": 150,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
   "function": "func_80296BC0",
@@ -88855,5 +88684,176 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7d8b355f7db855b086a1482674deb0cc29c90cca7e5ce170e87aa936f51d0892"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Shape is right: call func_8027003C, then read D_8007AFF8 pointer, |= 0x20080 at +0x44, &= ~0x40 at +0x48, then func_8027206C(0x12, 0) and func_8027006C(). Best 165 (92.8%) with `s32 *p = (s32 *)D_8007AFF8` and plain stores. Only remaining diff is register and order: the target emits `lui $v1,2` (constant) after the call and before `lui $v0,%hi(D_8007AFF8)`, with the pointer in $a1 and the 0x12 arg in $a0 set after the stores. Tried: |= form, a hoisted `bits` local. Both 165, no change. Next step: try the pointer as a `u8 *`/struct field access to change the pointer lifetime, or move the 0x12 argument setup earlier.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795488848.4942646,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Best verified: 165 (revision a9ce3f056a5174582750; pointer p = (s32 *)D_8007AFF8, p[0x44/4] |= 0x20080, p[0x48/4] &= ~0x40). Only register and order differences remain. Target emits `lui $v1,2` after the first call, then `lui $v0,%hi(D_8007AFF8)`, loads the pointer into $a1 (ours $a0), and schedules `addiu $a0,$zero,0x12` before `move $a1,$zero`. Tried: hoisting 0x20080 into a local before the pointer load (165, no effect); try_local_repairs families signedness (u32 *p), declaration order, temporary hoist of the pointer (all 165, no effect). Edits are at the scheduler's mercy, so the C shape looks right and the remaining diff is not reachable by local rewrites. Next step: try a version that reads the field values through a struct pointer typed with the 0x44/0x48 offsets, to change the load order.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795547581.2705824,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Saved best 165/23 verified. Target wants D_8007AFF8 loaded pointer in $a1 while saved C loads it into $a0; target materializes 0x20080 before global address, and schedules first func_8027206C arg 0x12 before second arg zero. Plain pointer-local/source style variants repeated same 165. Experiment with volatile pointer scoped around the two field updates caused stack spills/frame 0x20 and scored 684; discarded. Earlier passing 0x20080 as argument to func_8027003C produced unwanted constant setup and scored 300. Handoff: continue with declaration/order/callee typing to bias loaded pointer into $a1 and call argument scheduling without volatile/pointer spills.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795552756.1426513,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Inherited baseline and explicit u32 indexing both score 165; pointer local scored 410; moving call before updates scored 565.\nOnly register/order mismatches remain: target pointer in $a1, target materializes 0x20080 before global address; target sets first call argument 0x12 before zero second argument.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795580649.1022794,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Stalled at 165, the same diff that 13 earlier compiles by 5 agents reached. Only register and order differences remain: target does `lui $v1,2` before `lui $v0,%hi(D_8007AFF8)`, loads the pointer into $a1, and schedules `addiu $a0,$zero,0x12` before `move $a1,$zero`. Hoisting 0x20080 into a local and the |=/&= form both leave the output unchanged. Next step: try a struct-typed global so the field loads use the pointer in $a1, or vary the order of the two lui materializations.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795584267.564696,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 4; 9 differing rows (5 register, 2 operand, 2 reordered; advisory).\nTarget: lui $v1, 2\nCandidate: lui $v0, %hi(D_8007AFF8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8027003C\n  = nop\ni T: lui $v1, 2 | C: lui $v0, %hi(D_8007AFF8)\ni T: lui $v0, %hi(D_8007AFF8) | C: lui $v1, 2\nr T: lw $a1, %lo(D_8007AFF8)($v0) | C: lw $a0, %lo(D_8007AFF8)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795651381.9441156,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 4; 9 differing rows (5 register, 2 operand, 2 reordered; advisory).\nTarget: lui $v1, 2\nCandidate: lui $v0, %hi(D_8007AFF8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8027003C\n  = nop\ni T: lui $v1, 2 | C: lui $v0, %hi(D_8007AFF8)\ni T: lui $v0, %hi(D_8007AFF8) | C: lui $v1, 2\nr T: lw $a1, %lo(D_8007AFF8)($v0) | C: lw $a0, %lo(D_8007AFF8)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nStalled at score 165 (9-row diff) after ~60 attempts across 7 agents. Target vs candidate: target emits `lui $v1,2` before `lui $v0,%hi(D_8007AFF8)`, loads pointer into $a1 (base $v0), and schedules `addiu $a0,$zero,0x12` before the `or`, leaving `addu $a1,$zero,$zero` in the jal delay slot; ours reverses pointer into $a0 and arg setups. Tried with no score change: M2C_FIELD direct, void** base local (exact func_8027DA98 donor pattern), typed S* global/local (exact func_8028443C donor struct), constant/arg locals, |=/&= forms, all func_8027206C prototype variants (s32/s16/s8/u32/pointer/NULL), call placed before field updates (score 585). Worse: pointer local initialized at declaration (727/979). Compiler/flags: sn-n64-281 -G0 = 165; -G8, -O3, and gcc-2.8.1-pm-sn-as = 150 (constant order fixed but pointer base becomes $a0 and arg order still reversed); gcc-2.7.2-kmc = 520, sn-n64-272-0004/0006 = 325; flag variants -fno-schedule-insns/-insns2/-delayed-branch/-O1/-fno-regmove gave 150/305/410/495/compile-error. Matched twin func_8027DA98 contains this exact instruction block with base in $s0 (live across later calls); its C is in get_function(section=\"candidate\").",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795651381.9441156,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Tried the handed-off local `s32 mode = 0x12` patch under current compile; score remains 165, same 9-row diff, and judge notes this exact diff has been reached 32 times across six agents. Saved best retained. Next step from prior evidence is try the same patch with a -G8 profile via compile_patch/compiler experiment; expected to adjust constant materialization but not resolve register assignment.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795653394.4982688,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Rechecked saved best at score 165 (23/23 instructions). Also tried -G8 flag variant; unchanged score/diff. A typed-constant rewrite failed due missing M2C_FIELD declarations in the replacement; restored saved best. Main remaining issue: target stages constant 0x20080 in $v1 before loading global pointer into $v0 and uses pointer in $a1; saved best stages the global pointer first in $v0/$a0 and shifts $a0/$a1 call arg assignment. The exact saved diff has been reached 35+ times across 8 agents. Suggested next: use full context and try explicitly caching D_8007AFF8 to a local pointer and declaring integer constants/argument locals to encourage target registers, or adapt matched twin patterns.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795659133.8968272,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Handoff for func_8027E380 (23 insns, best 165, ~63 prior attempts). Current C = revision 9865c689e085ce885ec6 (s32 mode/mask locals staged after func_8027003C; same 165 as the plain m2c source). Remaining diff: target lui $v1,2 BEFORE lui $v0,%hi(D_8007AFF8), pointer in $a1 (ours $a0), target addiu $a0,$zero,0x12 fills the lw $v0,0x44 delay slot and addu $a1,$zero,$zero fills the jal delay slot (ours reversed). Tried this session: (1) staging both 0x20080 mask and 0x12 mode in locals before field updates -> compile_and_diff 165, byte-identical instruction diff, no novelty; (2) compiler_experiments on that revision: gcc-2.8.1-pm-sn-as 150, -G8 150, -O3 165, and sn-n64-281 -fno-schedule-insns 145. Diagnostic detail for -fno-schedule-insns (trial 1bec1ffffdf81751f308): LUI order and mask materialization MATCH target exactly; only 7 rows remain, all pointer base $a0 vs $a1 and the two call-argument setup instructions swapped. So the LUI inversion is purely insn scheduling, and the residual register issue is arg-lifetime allocation. Historical notes: pointer-local, void** base, typed S*, |=&= forms, all prototype variants of func_8027206C, volatile, and flag variants -G8/-O3/-fno-schedule-insns have each been tried without a match. Matched twin func_8027DA98 has the same block but base in $s0 (live across later calls), so its pattern does not directly transfer. Untested direction: force arg0=0x12 to be live across the two field updates by making it an input to a typed pointer/struct expression (not just a dead-until-call local), so GCC reserves $a0 and allocates the D_8007AFF8 pointer to $a1 under the default -O2 scheduler; or recheck whether the project should use -fno-schedule-insns (it fixes half the diff). Do not repeat plain pointer-local or |=&= variants.\ns32 mask=0x20080; s32 mode=0x12; assigned after func_8027003C(), passed func_8027206C(mode,0); compiler_experiments with four flag/compiler profiles\ncompile_and_diff still 165 with the identical 9-row diff; the compiler sinks addiu $a0,$zero,0x12 to the jal delay slot and fills the earlier lw slot with move $a1,$zero, so pointer stays $a0. -fno-schedule-insns fixed only the LUI order (145, 7 rows).",
+  "by": "opencode-hy4-flash-free-10",
+  "created_at": 1795660701.9725568,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Four C variants: direct D[0x44/4] writes; local bits=0x20080 with local p=D_8007AFF8 (both declaration orders); compound |= / &= form. All score 165 with the same diff.\nNo improvement. Target loads lui $v1,2 first, then lui $v0 + lw $a1 global. Candidate loads the global into $a0 and sets $a0=0x12 before the move.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795684087.3488498,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Tried 3 compiles this claim, all score 165 with the same diff (reached 41 times by 11 agents before). Variants: pointer local p=D_8007AFF8 with p[0x44/4]|=0x20080 and p[0x48/4]&=~0x40; plus a separate flags local for 0x20080. Target order: lui $v1,2 before lui $v0,%hi(D_8007AFF8); lw into $a1 (not $a0); addiu $a0,$zero,0x12 placed after the first lw; move $a1,$zero comes after the call-arg setup. Our candidate keeps $a0 for the global pointer and sets $a1=0 first. Next step: express the call as a two-step argument setup, e.g. `s32 mode = 0x12;` assigned after the global load, to force $a0=0x12 to be scheduled after the lw; and try a struct cast so the global pointer lives in $a1.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795718923.0219607,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Best 150 (down from 165): pointer local `s32 *p = (s32 *)D_8007AFF8;` with `p[0x44/4] = p[0x44/4] | bits; p[0x48/4] = p[0x48/4] & ~0x40;`, bits declared as local `s32 bits = 0x20080` assigned after func_8027003C(). Remaining diff: target loads 0x20080 into $v1 before `lui $v0,%hi(D_8007AFF8)`; `lw $a1` (not $a0) from the global; the candidate uses $a0 for the pointer and sets $a1=0 earlier. Variant with `|=` / `&=` compound form gave the same 150 (no effect). Next step: keep the pointer in a1 by making the pointer the second argument-producing value (e.g., set a1 via a temporary that is later zeroed), or move the bits constant before func_8027003C() call in source.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795805480.6919143,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Pointer local (s32* or u32*) in a nested block after func_8027003C(), bits=0x20080 as a local; also a variant that loads p[0x44/4] into a temp first. All score 150 (93.4%), the same as saved best.\nScore unchanged at 150. Remaining diffs: target loads the global into $a1 via lui $v0 (pointer in $a1), and sets $a0=0x12 before the final move $a1,$zero; candidate puts the pointer in $a0 and does move $a1,$zero first.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795822101.1103475,
+  "score_before": 988,
+  "score_after": 150,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Still 150 (93.4%) after 4 variants this session: the m2c draft, a local `bits`, an inline-constant pointer version, and a `s32 arg = 0x12` temp. All give the same diff. The target keeps the global pointer in $a1 (lui $v0 / lw $a1) and sets $a0=0x12 before `move $a1,$zero`; ours puts the pointer in $a0. Next step: try declaring the pointer after a call-free temp, or pass the pointer through a second local, to push it into $a1.\narg temp for 0x12, bits local, inline constant\nunchanged score 150",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795927351.0970685,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "23-insn function, best score 150 (rev 88ba0adc82a111764e5f): structure exact, only 6 register + 2 reordered rows. Target keeps D_8007AFF8 pointer in $a1 (lui $v0/lw $a1) and hoists addiu $a0,0x12 after the first field load; draft keeps pointer in $a0 and hoists move $a1,$zero, placing arg0 in the jal delay slot. Tried with identical output: s32 a=0x12 local at call/top, s32 b=0 local for arg1, and earlier agents' ~20 pointer-local/address-temporary variants. Do not repeat argument-locals or plain pointer-locals.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795930306.7139184,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Not matched; best stays 150 (93.4%, saved). Tested this session: (1) `void **base = &D_8007AFF8` indirection: 150, identical diff. (2) word-index form `s32 *p = (s32 *)D_8007AFF8; p[0x11] |= 0x20080; p[0x12] &= ~0x40;`: 867, worse (adds a saved $s0 and an $ra frame, because p must survive the call). Residual in the 150 form: target loads the global into $a1 via `lui $v0`/`lw $a1,%lo($v0)` and only then sets $a0=0x12 before the second store; ours loads into $a0 and hoists `move $a1,$zero`. Next step: keep the 150 source and try a single-expression form `*(s32 *)((u8 *)D_8007AFF8 + 0x44) = *(s32 *)((u8 *)D_8007AFF8 + 0x44) | 0x20080;` so the global is re-read per statement (the target re-reads it, see `lw $a1` before `lw $v0,0x44($a1)`). Two tests with no gain so far; a different hypothesis is needed.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795967505.0503528,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Historical saved candidate used M2C_UNK/M2C_FIELD absent from compile context and is not a fresh baseline. Rebuilt self-contained C under function's effective gcc-2.8.1-pm ABI profile; score 210, worse than historical 150, so restored/released unchanged saved best. Target expects nop after func_8027003C; target loads D_8007AFF8 into v0/a1 before passing (0x12,0) to func_8027206C. Next step: try matched sibling func_80289624's pointer local idiom with explicit prototypes and SN64 compiler profile to preserve base pointer across field accesses.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796070528.4377396,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
+ },
+ {
+  "function": "func_8027E380",
+  "text": "Saved best score 150; target 23 insns, differences are register allocation/scheduling only. Clean C/M2C_FIELD and explicit s32 *p with bits temp (0x20080) all recompile to same 150. Typed declaration func_8027003C(char *) plus explicit (char*)0 worsened to 210 by adding move a0,zero; original unknown-arg call emits target nop. Remaining target: $v0 holds D_8007AFF8 base, $a1 loaded pointer, $v1 mask; arg0=0x12 set before mutations, arg1=0 in jal delay slot. Matched sibling func_80289624 uses p=(s32*)D_8007AFF8 and field offsets; not enough to fix allocation. Avoid repeating pointer/bit signedness or declaration_order trials. Try source ordering/declarations affecting scheduler/register allocation only if novel; otherwise release.\n\nCurrent best 150 (93.4%) and verified again from saved candidate; no exact match. 23 target instructions. Remaining diffs are allocator/scheduling: target loads D_8007AFF8 into v0 then pointer into a1; candidate allocates global base/pointer to a0. Target sets a0=0x12 before field mutations and puts a1=0 in func_8027206C delay slot. Unknown-arg func_8027003C() emits nop; explicit typed char* zero argument regressed to 210. Sibling func_80289624 uses p=(s32*)D_8007AFF8 style. Explicit p/bits rewrite and signedness/declaration order repairs did not improve. Avoid repeated pointer/bit/declaration-order edits; investigate source ordering/declarations shaping GCC allocator/scheduler, or release. Claim next.",
+  "by": "codex-gpt-6-luna-low-11",
+  "created_at": 1796072038.7798114,
+  "score_before": 210,
+  "score_after": 150,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  }
 ]
