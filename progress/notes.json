@@ -6772,15 +6772,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:64b34886e4c750a938522c2ef396adbd70b07fe5a1dbb92eb8c48d70e3c67b25"
  },
  {
-  "function": "func_8026ED38",
-  "text": "Best improved from 2705 to 1095, current candidate revision 6a7d269c30e47e3d697b (saved best); later edits returned 1095 unchanged. Key source loop must be do-while decrement `} while (--n != 0);`; this yields target frame -0x28 and 5 fewer emitted instructions vs for-loop. Previous attempted `if (n != 0) do {` was syntactically incomplete; recovered and completed with do-while tail. Current remaining diff: target preserves pointer in s2, uses loop pointer in s0; target decrements s2 count and computes global table address into s4 via addiu; candidate uses s3 advancing pointer and direct global load offset. Target early compare uses sra a1 after sll; candidate uses a0, despite same parameter types. Two args untouched / unused locals etc no output effect.\nReplace for loop with decrementing do-while; then unused locals and explicit signed cast hypotheses.\nLoop form improved 1912 to 1095; no other subsequent changes moved score.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795498489.4981084,
-  "score_before": 2705,
-  "score_after": 1095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
- },
- {
   "function": "func_8024E1F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked. The m2c draft (candidate revision 9c3a0cd82ac5e07b6433) has the right shape: s0 = arg0->8, s1 = s0->0x6C, and a state counter at s1+0 that is checked against 6 and 0x12D. Next step: compile the draft as-is, then fix the field types (0x24 is u32, 0x28 f32, 0x2C s32) before touching control flow.",
   "by": "claude-haiku-low-1",
@@ -46042,15 +46033,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:efbd6fcb25a037610100634ac7c0044482dd3669bd92f36e910c423c64377ada"
  },
  {
-  "function": "func_8026ED38",
-  "text": "Saved best rechecked 1095; local repairs: explicit loop backedge 3522, u16 key neutral 1095, address temporary 1495 (removed 0 mismatch sites, introduced 2). A further compile of the saved source remained 1095 and confirmed the compiler already reached this exact source repeatedly. Target has an early s16 sign-extension into $a1 and branches to shared epilogue; current source's sra/beq allocate $a0 and branch to the later location. The target loop also keeps count in $v1 and decrements $s2 before looping; candidate uses bnez $s2 and increments output pointer directly. Next step: try preserving the early arg1 sign-extended local/register through the call setup, then model the loop as output pointer initialized to base+0x34 and a decrementing count.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795702716.983183,
-  "score_before": 1095,
-  "score_after": 1095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
- },
- {
   "function": "func_802296C4",
   "text": "Best candidate revision 4450aa7c1ba4f5d257d6 scored 1590 (best of attempts). Handwritten C switch reconstructs all 9 arms; target table data is unavailable: read_data(0x00201DB0,48) reports address not in a loaded ROM part. The target prologue references D_00201DB0 and the u32-to-f32 path uses D_00201DD8, so the generated switch table/constant remain unresolved in .rdata; ordinary C switching reaches 83% instruction match but cannot resolve to target data without overlay/table coverage. Case 6 still differs in low-word shift/rounding argument setup and comparison branch shape.",
   "by": "codex-gpt-6-luna-low-1",
@@ -51276,15 +51258,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:703b8696e9c12d602f07c55cbc7884448004ad1c3e4e16c3425f7965d907729d"
  },
  {
-  "function": "func_8026ED38",
-  "text": "Still 1095 after two more compiles this session. (1) Direct global `D_800312B4` read: unchanged 1095. (2) Declared as array `extern s32 D_800312B4[]` and read `[0]`: unchanged 1095, same diff. Remaining diff: target takes the global's address (`lui $v0,%hi; addiu $s4,$v0,%lo`) then `addu $v0,$v0,$s4; lw $v0,($v0)`, which suggests the read is indexed off a base so the loop hoists the address into $s4. Target also has `move $v1,$s2` x3 and `addiu $s2,$s2,-1` x2 (counter in $s2 with extra copies), which the candidate lacks. Next step: keep the counter in a separate variable (`k = n; ... } while (--k != 0);`) so $s2 holds the copy, or read the global through a local pointer set before the loop.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795726289.1213233,
-  "score_before": 1707,
-  "score_after": 1095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
- },
- {
   "function": "func_8010B354",
   "text": "Stalled at score 110 (64 vs 65 insns). The single real difference is the missing `move $s2, $v0` after the head load: the target keeps the base in $v0 for `lw $s0, 4($v0)` and copies it to $s2 later. Source-level attempts failed: the saved candidate (rev e3d14ca1e3776aa9d1b3) was already judged 27 times; integer-address staging (`u32 addr = (u32)D_8004E120; base = (void **)addr;`, rev 723c52ef1b00d3526902) gave the same 110 with the same diff. Earlier rejected: explicit byte-offset head load, volatile aliasing, counted-for loop, stack argument record. Next step: try forcing a separate pointer local for the head, e.g. `void **head = base; var_s0_2 = head[1];` after a `base` copy, or split `base[2]` into its own local, to see if the target's $v0-then-$s2 copy appears. Low-effort session; not tried further.",
   "by": "claude-haiku-low-2",
@@ -54197,15 +54170,6 @@
   "score_before": 10253,
   "score_after": 7108,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
- },
- {
-  "function": "func_8026ED38",
-  "text": "Best 795 (rev f66bd46af4b8226d8ede). Tried moving n-- to the end of the loop body with do/while(n!=0): still 795, no change. Remaining diff: target keeps counter in $s2 and does move $v1,$s2 x3 + addiu $s2,-1 + sw $v0,-0x2c($s0) + bnez $v0; candidate uses addu $v1,$v0,$s4 and sw $v1,8($v0). Next step: fold i+0x8 into the store offset by indexing with a separate pointer (e.g. s32 *q = (s32*)(i+8); q[k]=...) instead of the k*4 arithmetic.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795740360.1085074,
-  "score_before": 795,
-  "score_after": 795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
  },
  {
   "function": "func_8025A3D8",
@@ -60659,15 +60623,6 @@
   "created_at": 1795835419.7150824,
   "score_before": 2510,
   "score_after": 2510
- },
- {
-  "function": "func_8026ED38",
-  "text": "Best revision c00f4d9483af1c9e1f76 (score 670, 92.4%). Tried the record-pointer variant (s8 *rec advanced by 0x38): identical 670 and the same diff, so it doesn't reach the target's `sw $v0,-0x2c($s0)` shape. Why I stopped: the remaining 10 rows are the store base and loop-counter register ordering; the target's -0x2c store offset implies the id slot is written through a different base expression than k*4 indexing, which needs a different source hypothesis (maybe the id store happens before the counter decrement in the other block). Next step: check the target block at `sw $v0,-0x2c($s0)` with get_assembly(focus=\"mismatch\") and move the id store to the block tail.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795835481.3437023,
-  "score_before": 785,
-  "score_after": 670,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
  },
  {
   "function": "func_80270430",
@@ -70131,15 +70086,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
  },
  {
-  "function": "func_8026ED38",
-  "text": "Best score 555 (93.7%, 84 vs 89 insns). Source: the draft compiles once the `k` and `D_800312B4` declarations are present. The best variant walks a `u8 *r = (u8 *)(i + 0x34)` base and stores at r-0x2c .. r+0x0, uses `t = n; n = n - 1;` with `while (t != 0)`, and reads D_800312B4[k] directly. Remaining diff: target keeps a 0x24-byte frame that saves $ra and $s4 (the table pointer lives in $s4), and the loop counter sits in $s2 with `move $v1,$s2` x2 + `addiu $s2,-1`. Tried and worse: a hoisted `tbl = D_800312B4` local (615). Next step: restore the 555 variant and make the table pointer a callee-saved live value (e.g. `s32 *tbl = D_800312B4` declared before the loop, used only inside it), without changing the store offsets.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795939023.1242175,
-  "score_before": 670,
-  "score_after": 555,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
- },
- {
   "function": "func_8024A970",
   "text": "Compiled this session with the saved draft: score 3380 (65.1%), 97 target insns vs 95. The compile now links, with a $gp-relative warning: the source needs -G0 behaviour, so the draft's D_80052770 accesses use %gp_rel. Main diffs: target loads the state pointer from 0x6c first and uses a jump table at D_00202E18 (ours uses D_80052774 for the counter-decrement); the target's `lw $a2,0x68($a1)` and `addiu $a3,$a1,0x68` order differ; a store via $a0 vs $a2 in cases 0/3/4. Next step: make the counter-decrement global a distinct extern (D_00202E18 vs D_80052774) so the jump-table lui/addiu matches, then fix case-ordering of the 0x68 loads.",
   "by": "claude-haiku-low-4",
@@ -79496,15 +79442,6 @@
   "score_before": 4981,
   "score_after": 3261,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:972e4659796be34527ba67b0a1a3d1c4ac9160fe32cfbb302db1d71a738fa968"
- },
- {
-  "function": "func_8026ED38",
-  "text": "Best stays 555 (84 vs 89 insns, saved candidate compiles as stored). Remaining diff: target keeps a 0x24-byte frame saving $ra and $s4, and has a `move $v1,$s2` / `addiu $s2,$s2,-1` / `beqz $v1` loop-counter shape. Tried and worse: `while (n-- != 0)` form (750); hoisting D_800312B4 into a function-top `s32 *tbl` local (920, it drops the $ra save). Next step: keep the saved 555 source and test a separate counter that is decremented after the loop-body calls (e.g. `s32 cnt = n;` and `cnt--` at loop end) to get the $s2 loop shape, rather than changing the table pointer.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795969142.7967403,
-  "score_before": 555,
-  "score_after": 555,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
  },
  {
   "function": "func_8024E1F8",
@@ -90891,5 +90828,68 @@
   "score_before": 1168,
   "score_after": 1168,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1bfc4cc44a0870867f63710b774dee169f22e3e262e8fb87d583da36339b8789"
+ },
+ {
+  "function": "func_8026ED38",
+  "text": "Best improved from 2705 to 1095, current candidate revision 6a7d269c30e47e3d697b (saved best); later edits returned 1095 unchanged. Key source loop must be do-while decrement `} while (--n != 0);`; this yields target frame -0x28 and 5 fewer emitted instructions vs for-loop. Previous attempted `if (n != 0) do {` was syntactically incomplete; recovered and completed with do-while tail. Current remaining diff: target preserves pointer in s2, uses loop pointer in s0; target decrements s2 count and computes global table address into s4 via addiu; candidate uses s3 advancing pointer and direct global load offset. Target early compare uses sra a1 after sll; candidate uses a0, despite same parameter types. Two args untouched / unused locals etc no output effect.\nReplace for loop with decrementing do-while; then unused locals and explicit signed cast hypotheses.\nLoop form improved 1912 to 1095; no other subsequent changes moved score.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795498489.4981084,
+  "score_before": 2705,
+  "score_after": 1095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
+ },
+ {
+  "function": "func_8026ED38",
+  "text": "Saved best rechecked 1095; local repairs: explicit loop backedge 3522, u16 key neutral 1095, address temporary 1495 (removed 0 mismatch sites, introduced 2). A further compile of the saved source remained 1095 and confirmed the compiler already reached this exact source repeatedly. Target has an early s16 sign-extension into $a1 and branches to shared epilogue; current source's sra/beq allocate $a0 and branch to the later location. The target loop also keeps count in $v1 and decrements $s2 before looping; candidate uses bnez $s2 and increments output pointer directly. Next step: try preserving the early arg1 sign-extended local/register through the call setup, then model the loop as output pointer initialized to base+0x34 and a decrementing count.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795702716.983183,
+  "score_before": 1095,
+  "score_after": 1095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
+ },
+ {
+  "function": "func_8026ED38",
+  "text": "Still 1095 after two more compiles this session. (1) Direct global `D_800312B4` read: unchanged 1095. (2) Declared as array `extern s32 D_800312B4[]` and read `[0]`: unchanged 1095, same diff. Remaining diff: target takes the global's address (`lui $v0,%hi; addiu $s4,$v0,%lo`) then `addu $v0,$v0,$s4; lw $v0,($v0)`, which suggests the read is indexed off a base so the loop hoists the address into $s4. Target also has `move $v1,$s2` x3 and `addiu $s2,$s2,-1` x2 (counter in $s2 with extra copies), which the candidate lacks. Next step: keep the counter in a separate variable (`k = n; ... } while (--k != 0);`) so $s2 holds the copy, or read the global through a local pointer set before the loop.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795726289.1213233,
+  "score_before": 1707,
+  "score_after": 1095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
+ },
+ {
+  "function": "func_8026ED38",
+  "text": "Best 795 (rev f66bd46af4b8226d8ede). Tried moving n-- to the end of the loop body with do/while(n!=0): still 795, no change. Remaining diff: target keeps counter in $s2 and does move $v1,$s2 x3 + addiu $s2,-1 + sw $v0,-0x2c($s0) + bnez $v0; candidate uses addu $v1,$v0,$s4 and sw $v1,8($v0). Next step: fold i+0x8 into the store offset by indexing with a separate pointer (e.g. s32 *q = (s32*)(i+8); q[k]=...) instead of the k*4 arithmetic.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795740360.1085074,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
+ },
+ {
+  "function": "func_8026ED38",
+  "text": "Best revision c00f4d9483af1c9e1f76 (score 670, 92.4%). Tried the record-pointer variant (s8 *rec advanced by 0x38): identical 670 and the same diff, so it doesn't reach the target's `sw $v0,-0x2c($s0)` shape. Why I stopped: the remaining 10 rows are the store base and loop-counter register ordering; the target's -0x2c store offset implies the id slot is written through a different base expression than k*4 indexing, which needs a different source hypothesis (maybe the id store happens before the counter decrement in the other block). Next step: check the target block at `sw $v0,-0x2c($s0)` with get_assembly(focus=\"mismatch\") and move the id store to the block tail.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795835481.3437023,
+  "score_before": 785,
+  "score_after": 670,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
+ },
+ {
+  "function": "func_8026ED38",
+  "text": "Best score 555 (93.7%, 84 vs 89 insns). Source: the draft compiles once the `k` and `D_800312B4` declarations are present. The best variant walks a `u8 *r = (u8 *)(i + 0x34)` base and stores at r-0x2c .. r+0x0, uses `t = n; n = n - 1;` with `while (t != 0)`, and reads D_800312B4[k] directly. Remaining diff: target keeps a 0x24-byte frame that saves $ra and $s4 (the table pointer lives in $s4), and the loop counter sits in $s2 with `move $v1,$s2` x2 + `addiu $s2,-1`. Tried and worse: a hoisted `tbl = D_800312B4` local (615). Next step: restore the 555 variant and make the table pointer a callee-saved live value (e.g. `s32 *tbl = D_800312B4` declared before the loop, used only inside it), without changing the store offsets.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795939023.1242175,
+  "score_before": 670,
+  "score_after": 555,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
+ },
+ {
+  "function": "func_8026ED38",
+  "text": "Best stays 555 (84 vs 89 insns, saved candidate compiles as stored). Remaining diff: target keeps a 0x24-byte frame saving $ra and $s4, and has a `move $v1,$s2` / `addiu $s2,$s2,-1` / `beqz $v1` loop-counter shape. Tried and worse: `while (n-- != 0)` form (750); hoisting D_800312B4 into a function-top `s32 *tbl` local (920, it drops the $ra save). Next step: keep the saved 555 source and test a separate counter that is decremented after the loop-body calls (e.g. `s32 cnt = n;` and `cnt--` at loop end) to get the $s2 loop shape, rather than changing the table pointer.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795969142.7967403,
+  "score_before": 555,
+  "score_after": 555,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d8baef32163ff1cc70a6a76e6506269e2b06718ba1778a6c2d6345d3b688a58c"
  }
 ]
