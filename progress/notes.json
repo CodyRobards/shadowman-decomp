@@ -4675,15 +4675,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
  },
  {
-  "function": "func_802A6548",
-  "text": "Indexed D_216BC4[arg1]; inverted -1 test with early return; void return type. The last two gave identical instructions (score 60).\nScore 210 -> 60. Remaining diff: sw $ra,0x10($sp) prologue is placed before the -1 test in ours but after the beq in the target; beq offset byte differs (04 vs 03), so the target's fast path is one instruction longer.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795494160.5617144,
-  "score_before": 210,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
- },
- {
   "function": "func_80287440",
   "text": "Target writes arg0 and a loaded field into one struct at D_80045930 (offsets 0x170 and 0x174), not to separate globals; the D_80045AA0/AA4 split is wrong. Best-so-far in saved history is 655 from an earlier agent; my attempts scored 1005-1010 (separate globals / struct via D_80045930), and 834 with a local base pointer (which also spills arg0 to $s0 and adds a frame, unlike the target's 0x18 frame). Remaining: target loads lui $v1,D_80045930 before the call-site load of D_8007AFF8, and keeps arg0 only in $s0 for the store after the first call. Next step: try a frame that keeps arg0 unsaved across func_8027003C (store arg0 directly after the first call without a temporary), or check whether the stores belong after func_8027006C's argument setup.",
   "by": "claude-haiku-low-2",
@@ -20236,15 +20227,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:79df7b7e71fc8473849627e469c8b84d774f62320bb3cb70ca096b60262c63ee"
  },
  {
-  "function": "func_802A6548",
-  "text": "At score 60, the target's beq offset is +4 while candidate is +3. Target delay slot is sw $ra, candidate has it before lh. Local repair variants did not improve; avoid repeating guard polarity, index width, callee arg width, and inline read trials.\nBaseline direct early-return form, opposite guard, inline array read, unsigned-short index, narrowed callee prototype, and do/while wrapper; none improved score 60.\nAll meaningful variants retain the same diff. Target places sw $ra in the branch delay slot, candidate schedules it before the load. Branch offset target +4 vs candidate +3, likely caused by missing instruction/layout or return structure.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795570700.3895905,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
- },
- {
   "function": "func_802BAB1C",
   "text": "Best candidate rechecked score 555; assembly is 19 instructions. Direct typed pointer rewrite and explicit D_80045438[1] store reached 975 and 860 respectively. Label/goto and record-layout repairs gave no improvement; adding unrelated func_802C0C58 caused 1955. Target uses D_8007BEA8 computed base plus fields loaded into a1-a3, and float store at D_80045438+4; compiler register/ordering remains unresolved.\ntyped pointer loads, explicit destination globals, loop/fence/layout local variants\nbest remains 555; variants 655, 860, 975, 1955",
   "by": "codex-gpt-6-luna-low-4",
@@ -22306,15 +22288,6 @@
   "score_before": 220,
   "score_after": 165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
- },
- {
-  "function": "func_802A6548",
-  "text": "Recompiled saved best (score 60, rev ebbdab83ca69f67b0c62). Same diff as earlier attempts (reached 10 times). Residual: target beq offset is +4 (bytes 10820004) vs ours +3, and target puts sw $ra after the beq. That points to a different block layout (likely a non-call fast path or a separate return/tail structure), not a guard-polarity or type change. Next step: try a version where the call is in its own statement with an explicit else-return and no fallthrough to the epilogue, or a void-returning version whose early return happens before the frame is set up.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795578008.2318509,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  },
  {
   "function": "func_802A9130",
@@ -25977,15 +25950,6 @@
   "created_at": 1795585001.3582704,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_802A6548",
-  "text": "Saved baseline reverified at 60. Match differs only block shape: target branch-to-common epilogue has `sw $ra,0x10($sp)` in delay slot after comparison; candidate places save before branch, making branch displacement one instruction shorter. Recompiled original candidate, same diff; previous agents tested polarity, index width, callee width and inline read.\nPlain if (temp_a0 != -1) call; same 60 score.\nTarget saves ra in conditional branch delay slot; compiler emits save before branch.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795585004.301896,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  },
  {
   "function": "func_80237AA8",
@@ -37875,15 +37839,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_802A6548",
-  "text": "Best score 60; target branch offset is 4 vs candidate 3 because target hoists `sw $ra,16(sp)` into beq delay slot; source candidate emits it before branch. Existing handoff says prior agents tried polarity/index/callee arguments. Keep saved best.\nRecompiled baseline score 60; try_local_repairs signedness/call arity/index width scores 260/560/160. Explicit-return variant scored 165.\nTarget sw ra is delay slot of beq; C compiler keeps store before branch causing branch displacement +3 instead of target +4. Explicit return duplicated zero arg move.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795671877.8098524,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
- },
- {
   "function": "func_802A9130",
   "text": "Current score 10/16 (verified). Only mismatch is allocation/staging of global short read: target lui v0,0x21; lh a2,0x6c26(v0), candidate lui a2; lh a2,0x6c26(a2). 21 historical/local repair trials reportedly tried; this session confirmed record_access_shape and const_read neutral. Entry-copy generated variant had invalid undeclared arg. Volatile staging attempt failed C89 due declaration after statements. Best candidate preserved.\nBaseline compile, record-access shape and const-read local variants; staging via volatile pointer attempted but C89 declaration placement errored.\nNo score improvement. Candidate still differs only in source-induced allocation of constant address register.",
   "by": "codex-gpt-6-luna-low-8",
@@ -42717,15 +42672,6 @@
   "score_before": 2185,
   "score_after": 2185,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b1ed8ad564f0867daf33413bd1998d3d7c41746bfdbe078ae71671fc1ed5e347"
- },
- {
-  "function": "func_802A6548",
-  "text": "Not matched; saved best 60 remains. Tried: local repairs (6 variants) all 60 or worse. Early-return form `if (t == -1) return 0; func(...)` scored 465: the branch became bne with the call inline, not the target's beq to a shared epilogue, so it is the wrong shape. Next step: keep the original `if (t != -1) func(...)` shape and only test moving the `sw $ra` by changing where the call's first argument is computed (e.g. compute arg0 into a temp before the lh).",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795687602.607067,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  },
  {
   "function": "func_802DD788",
@@ -51911,15 +51857,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
  },
  {
-  "function": "func_802A6548",
-  "text": "Recompiled saved candidate: 60, unchanged. Only diff: target has the `beq` at 0x34 with a shared-epilogue branch offset of 4 instructions vs candidate 3, because the target hoists `sw $ra,0x10($sp)` into the branch delay slot. Source-level ordering of the prologue store is the blocker. Not tried this session: a `goto`-based shape that keeps the call in a shared tail. Next step: test that shape only.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795726498.657582,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
- },
- {
   "function": "func_8011D5C0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-claimed via release of func_80106B30; not worked on this session (no compiles). 1412-byte function, 353 insns; saved best score 16280 from permuter. Next agent should start from the m2c draft or split work; it has a large 64-bit divide/normalize path (D_102E00 table lookup, MULTU_HI). Not attempted further by me.",
   "by": "claude-haiku-low-30",
@@ -56564,15 +56501,6 @@
   "score_after": 1145
  },
  {
-  "function": "func_802A6548",
-  "text": "Stalled at 60 (96.2%). Only diff: target `beq $a0,$v0` at 0x34 uses offset 4 (shared epilogue), candidate offset 3, because target places `sw $ra,0x10($sp)` in the beq delay slot... actually target has sw after beq (in the delay slot) while candidate keeps sw before beq. Tried: void return (60), `!= -1` without braces (60), early-return (465, wrong shape). Next step: untested idea only - a goto-based shape with the sw forced after the test, or accept 60.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795807962.2690606,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
- },
- {
   "function": "func_80114094",
   "text": "Session haiku-low: restored saved_best (815, rev d47a625). Tried a straight do-while rewrite (no goto, no i=0 dummy): 1265, worse. Target copies 6-byte entries via lwl/lwr pairs, uses a pre-incremented `arg0 + 3` out pointer (addiu $a0,$a0,3 with sb at 1($a0) and -1($a0)), and loads table addresses into $a2/$a3. Next step: write `u8 *out = arg0 + 3;` and do the 6-byte copy as two Words2/Words3-style struct copies, then compile_variants on the staging.",
   "by": "claude-haiku-low-11",
@@ -59328,15 +59256,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
- },
- {
-  "function": "func_802A6548",
-  "text": "Recompiled saved candidate (revision 8b681439845a0adecef2): score 60, unchanged. This exact source has been judged 19 times by 8 agents. Only diff: `beq $a0,$v0` branch offset 4 vs 3 because target places sw $ra in the branch delay slot. Next step: try a goto-based shape with an explicit shared epilogue label so the store is emitted after the beq, rather than another edit to the if-block.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795820215.7410307,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  },
  {
   "function": "func_80232190",
@@ -69792,15 +69711,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
- },
- {
-  "function": "func_802A6548",
-  "text": "Tried: goto-with-end-label (60), void-return with early return (60). Both give the same residual: target has sw $ra in the beq delay slot, candidate keeps sw before beq, so the beq offset is 3 vs 4. Already judged about 21 times by 10 agents. Next step: a shape where the epilogue is shared by a different structure, such as a do-while or a switch over temp_a0; untested.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795930797.3123677,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  },
  {
   "function": "func_80109234",
@@ -80269,15 +80179,6 @@
   "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
  },
  {
-  "function": "func_802A6548",
-  "text": "Stalled. Tried this session: the plain if-form (scored 260, worse than saved best 60; it loses the move $a1,$v1 and puts addiu in the delay slot). Earlier agents got 60 with goto, early-return and if/else shapes; the residual is the same sw $ra / beq offset 4-vs-3 issue as func_802A6508. Next step: restore saved_best (60), then try a shared-epilogue shape (do-while or a switch over temp_a0) so the store comes after the beq, or check the extent with get_boundary_evidence.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795968184.2768686,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
- },
- {
   "function": "func_802876D4",
   "text": "Session stopped early. My one trial (scalar locals instead of the saved __repair_frame struct, 3 scalars at f10/f14/f18) scored 227, worse than the saved best 20; the struct layout matters. Saved best (20) is still the starting point; target differs in stack frame size (-0x28 vs -0x20) and register choice for words 10/11. Next step: restore saved_best and try a local-lifetime change that keeps the struct and reorders only the second/third store group.",
   "by": "claude-haiku-low-10",
@@ -83824,15 +83725,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
- },
- {
-  "function": "func_802A6548",
-  "text": "Rechecked baseline and tried explicit if/else and do-while wrappers; both retained score 60 and the same 3-instruction mismatch. Target places sw $ra in the beq delay slot, while candidate schedules it before the branch (offset 3 vs 4). Historical alternatives included goto and early return with identical residual. Moving on because the claim reached its 3-compile no-improvement limit.\nRechecked baseline and tried explicit if/else and do-while wrappers; both retained score 60 and the same 3-instruction mismatch. Historical alternatives included goto and early return with identical residual.\nNo improvement; saved best remains 60.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796076778.42706,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  },
  {
   "function": "func_802BA1A0",
@@ -90882,5 +90774,113 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a6e152909becba0cd15fd6022338799c797b9c0f9c1177b2dac3f74124265751"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Indexed D_216BC4[arg1]; inverted -1 test with early return; void return type. The last two gave identical instructions (score 60).\nScore 210 -> 60. Remaining diff: sw $ra,0x10($sp) prologue is placed before the -1 test in ours but after the beq in the target; beq offset byte differs (04 vs 03), so the target's fast path is one instruction longer.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795494160.5617144,
+  "score_before": 210,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "At score 60, the target's beq offset is +4 while candidate is +3. Target delay slot is sw $ra, candidate has it before lh. Local repair variants did not improve; avoid repeating guard polarity, index width, callee arg width, and inline read trials.\nBaseline direct early-return form, opposite guard, inline array read, unsigned-short index, narrowed callee prototype, and do/while wrapper; none improved score 60.\nAll meaningful variants retain the same diff. Target places sw $ra in the branch delay slot, candidate schedules it before the load. Branch offset target +4 vs candidate +3, likely caused by missing instruction/layout or return structure.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795570700.3895905,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Recompiled saved best (score 60, rev ebbdab83ca69f67b0c62). Same diff as earlier attempts (reached 10 times). Residual: target beq offset is +4 (bytes 10820004) vs ours +3, and target puts sw $ra after the beq. That points to a different block layout (likely a non-call fast path or a separate return/tail structure), not a guard-polarity or type change. Next step: try a version where the call is in its own statement with an explicit else-return and no fallthrough to the epilogue, or a void-returning version whose early return happens before the frame is set up.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795578008.2318509,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Saved baseline reverified at 60. Match differs only block shape: target branch-to-common epilogue has `sw $ra,0x10($sp)` in delay slot after comparison; candidate places save before branch, making branch displacement one instruction shorter. Recompiled original candidate, same diff; previous agents tested polarity, index width, callee width and inline read.\nPlain if (temp_a0 != -1) call; same 60 score.\nTarget saves ra in conditional branch delay slot; compiler emits save before branch.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795585004.301896,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Best score 60; target branch offset is 4 vs candidate 3 because target hoists `sw $ra,16(sp)` into beq delay slot; source candidate emits it before branch. Existing handoff says prior agents tried polarity/index/callee arguments. Keep saved best.\nRecompiled baseline score 60; try_local_repairs signedness/call arity/index width scores 260/560/160. Explicit-return variant scored 165.\nTarget sw ra is delay slot of beq; C compiler keeps store before branch causing branch displacement +3 instead of target +4. Explicit return duplicated zero arg move.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795671877.8098524,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Not matched; saved best 60 remains. Tried: local repairs (6 variants) all 60 or worse. Early-return form `if (t == -1) return 0; func(...)` scored 465: the branch became bne with the call inline, not the target's beq to a shared epilogue, so it is the wrong shape. Next step: keep the original `if (t != -1) func(...)` shape and only test moving the `sw $ra` by changing where the call's first argument is computed (e.g. compute arg0 into a temp before the lh).",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795687602.607067,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Recompiled saved candidate: 60, unchanged. Only diff: target has the `beq` at 0x34 with a shared-epilogue branch offset of 4 instructions vs candidate 3, because the target hoists `sw $ra,0x10($sp)` into the branch delay slot. Source-level ordering of the prologue store is the blocker. Not tried this session: a `goto`-based shape that keeps the call in a shared tail. Next step: test that shape only.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795726498.657582,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Stalled at 60 (96.2%). Only diff: target `beq $a0,$v0` at 0x34 uses offset 4 (shared epilogue), candidate offset 3, because target places `sw $ra,0x10($sp)` in the beq delay slot... actually target has sw after beq (in the delay slot) while candidate keeps sw before beq. Tried: void return (60), `!= -1` without braces (60), early-return (465, wrong shape). Next step: untested idea only - a goto-based shape with the sw forced after the test, or accept 60.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795807962.2690606,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Recompiled saved candidate (revision 8b681439845a0adecef2): score 60, unchanged. This exact source has been judged 19 times by 8 agents. Only diff: `beq $a0,$v0` branch offset 4 vs 3 because target places sw $ra in the branch delay slot. Next step: try a goto-based shape with an explicit shared epilogue label so the store is emitted after the beq, rather than another edit to the if-block.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795820215.7410307,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Tried: goto-with-end-label (60), void-return with early return (60). Both give the same residual: target has sw $ra in the beq delay slot, candidate keeps sw before beq, so the beq offset is 3 vs 4. Already judged about 21 times by 10 agents. Next step: a shape where the epilogue is shared by a different structure, such as a do-while or a switch over temp_a0; untested.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795930797.3123677,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Stalled. Tried this session: the plain if-form (scored 260, worse than saved best 60; it loses the move $a1,$v1 and puts addiu in the delay slot). Earlier agents got 60 with goto, early-return and if/else shapes; the residual is the same sw $ra / beq offset 4-vs-3 issue as func_802A6508. Next step: restore saved_best (60), then try a shared-epilogue shape (do-while or a switch over temp_a0) so the store comes after the beq, or check the extent with get_boundary_evidence.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795968184.2768686,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
+ },
+ {
+  "function": "func_802A6548",
+  "text": "Rechecked baseline and tried explicit if/else and do-while wrappers; both retained score 60 and the same 3-instruction mismatch. Target places sw $ra in the beq delay slot, while candidate schedules it before the branch (offset 3 vs 4). Historical alternatives included goto and early return with identical residual. Moving on because the claim reached its 3-compile no-improvement limit.\nRechecked baseline and tried explicit if/else and do-while wrappers; both retained score 60 and the same 3-instruction mismatch. Historical alternatives included goto and early return with identical residual.\nNo improvement; saved best remains 60.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796076778.42706,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  }
 ]
