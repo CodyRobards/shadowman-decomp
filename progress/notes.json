@@ -6141,15 +6141,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c8284cdd7d6208968d07363e199034f59bf28dd6850da94d9d7ae65b30b55229"
  },
  {
-  "function": "func_802CD8A8",
-  "text": "Best score 1300; full rewrites improved from 2061 via explicit `(s32)((*(f32*)0x21880C - ((f32)val * *(f32*)0x218808)) + *(f32*)0x218810) < D_80075542`, but no exact match. Last 6 compile trials no better; target remaining differences include branch target at first flag test, target loads D_80075518 base and `lh 0x2A` after float sum (not D_80075542 for this threshold), target's later D_8002D420 load; function pointer/jump paths differ. Current best source at fa526748ccfa2f6d4362 (score 1300). Next step: retain target's direct branch structure and declare D_80075518 as a struct/array so compiler emits `addiu a1, base; lh v1,0x2A(a1)` after floating calculation; adjust float threshold and branch expression ordering from assembly.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795496700.09057,
-  "score_before": 2061,
-  "score_after": 1300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
- },
- {
   "function": "func_802C30D8",
   "text": "Best saved score 3610 (historical). Current draft (rev ffa0bc3e233a78e34a46, 3965) is worse. Target keeps D_8007BDB8 as a base pointer in $v1 and reloads D_80075568 separately; the draft's first branch compare and the else-if (D_80045418 > *(0x2183C0)) order are now right. Next step: rebuild the else-branch with a single base pointer `char *p = D_8007BDB8`, and read D_80075568 as its own pointer after the distance test, not before. Not yet tried.",
   "by": "claude-haiku-low-4",
@@ -26098,15 +26089,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:28f3c66476ef90cdb0ec0672e3fdfc39b3e0efa6fb7d7f3de343c63d49185593"
  },
  {
-  "function": "func_802CD8A8",
-  "text": "Compiled the saved best full source; current score 1300 matches historical. Target difference is the second/branch-side logic: C's C flow makes short-circuit early checks branch to 0xbc rather than target 0xc8. Exact target computes float threshold from literal addresses, truncates to int, loads D_80075518 pointer into a1, then lh 0x2A(a1), and uses distinct target labels where successful branch calls func_80264660 and jumps into the D_8002D420 test. Candidate's pointer/goto model produces wrong address at diff row 36. Keep saved best; next study target control flow/asm and ensure final struct/pointer setup mirrors path.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795584883.1965103,
-  "score_before": 1300,
-  "score_after": 1300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
- },
- {
   "function": "func_80279730",
   "text": "Hoisting the four 0x2143D0/D4/D8/DC float loads into f32 locals (score 1301) is worse than saved best 1163. Output still has move $a1,$zero x2 before the call; target has none and reuses $a1 for mfhi. Next step: from saved best 1163, try making the zero int args plain constants in a different order to avoid the move $a1,$zero; do not hoist float loads again.",
   "by": "claude-haiku-low-3",
@@ -43553,15 +43535,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  },
  {
-  "function": "func_802CD8A8",
-  "text": "Best retained is revision a3c725e068193ab160f0, score 985 (89.8%, 97 target vs 98 candidate instructions); saved source rechecked at 985. Current edits changing threshold from D_80075542 to *(s16 *)(D_80075518+0x2A) scored 1105 and did not improve. Although target assembly clearly loads D_80075518 then lh 0x2a before truncating threshold, source expression altered FPR allocation/order and address computations; do not keep these variants. Local repair attempts/address temporaries were neutral. Remaining mismatch centers on target FP register choices and ordering around multiply/sub/add/trunc, early branch target 0xc8 vs 0xbc in original flow, plus final D_8007DBC0 / D_80075518 branch layout; best candidate has final jump at +0x138 vs target +0x130. Next experiment: keep best source and try an explicit preloaded signed short local from D_80075518[0x2A] before the FP expression, alongside separately typed float temporaries arranged to force target FPRs; preserve target short load before truncation.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795688889.3188126,
-  "score_before": 2061,
-  "score_after": 985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
- },
- {
   "function": "func_8010CDA8",
   "text": "Function remains at score 875. No local repair improvement; local repair batch failed because input draft's union is rejected by current compiler. A plausible typed rewrite also failed: Item layout omitted unk_1C. Target entry sequence saves/copies arg0 to s3 between global base load and ra spill. Next step: typed rewrite with accurate item layout and saved arg0 use at final call.",
   "by": "codex-gpt-6-luna-low-1",
@@ -46088,15 +46061,6 @@
   "score_after": 420
  },
  {
-  "function": "func_802CD8A8",
-  "text": "Stalled at 985 (saved best rev a3c725e068193ab160f0, 10 differing rows). Tried this session: (a) D_80075542 -> *(s16*)(D_80075518+0x2A) gave 1105 (worse, earlier). (b) Added local `s16 thr = ((s16*)D_80075518)[0x15];` before the final condition: score unchanged at 985. Remaining diffs: target does `lui $v0,0x8003` then `lh $v1,0x2a($a1)` with $a1 from D_80075518 before the lh; candidate emits two %hi(D_80075542) forms; D_80075568 loads and the float `add.s` order differ. Next step: the target's threshold comes from a single load through the D_80075518 pointer, so the other agent should restructure the first if-chain (the `goto check` path) rather than the final condition, since the final-condition edits are no-ops.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795698329.1936288,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
- },
- {
   "function": "func_802D54EC",
   "text": "Releasing on purpose: the saved best (2420) is the same source already tried 9 times by 5 agents, and the branch-order fix from a prior agent scored worse (3835). Remaining diff is control-flow layout needing a different if-structure, which I did not find in this session. Next step: restructure the t==0/t==1 tests as a nested if (t==1 check first with beq, then beqz on t==0) and check the shared `j +0x104` tail; the last agent's note has the full layout.",
   "by": "claude-haiku-low-2",
@@ -47009,15 +46973,6 @@
   "score_before": 7250,
   "score_after": 5581,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:972e4659796be34527ba67b0a1a3d1c4ac9160fe32cfbb302db1d71a738fa968"
- },
- {
-  "function": "func_802CD8A8",
-  "text": "Recompiled saved candidate rev a3c725e068193ab160f0: score 985, unchanged. Target loads threshold as `lh $v1,0x2a($a1)` with $a1=D_80075518+lo (same address as D_80075542); candidate loads via separate lui/%lo(D_80075542). Already tried by prior agents: D_80075542 -> *(s16*)(D_80075518+0x2A) (1105), extra local thr (985), and this session's recompile. Next step: restructure so the final compare reads through p only (p = D_80075518 on the else path), dropping the separate D_80075542 global reference, and check the two `lui $a0,%hi(D_80075568)` vs target's ordering in the first call block.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795702448.0193744,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
  },
  {
   "function": "func_802DC87C",
@@ -48092,14 +48047,6 @@
   "score_after": 10
  },
  {
-  "function": "func_802CD8A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Saved candidate (rev a3c725e068193ab160f0, score 985) is unchanged from earlier agents' notes. Remaining diff is the threshold load: target does lui $v0,0x8003 then lh $v1,0x2a($a1) with $a1 = D_80075518 base; candidate uses a separate lui/%lo(D_80075542). Already tried by earlier agents: D_80075542 -> *(s16*)(D_80075518+0x2A) (1105, worse) and a local threshold (985, unchanged). Next step: compile the saved candidate once, read last_diff, and try expressing the threshold through the p pointer in the final condition only.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795707386.1917446,
-  "score_before": 985,
-  "score_after": 985
- },
- {
   "function": "func_80225AF0",
   "text": "Rechecked machine draft baseline was unavailable historically; explicit rewrite with three per-block updates reached score 330 (97.1%, 114 vs 117 target instructions), and remains best saved. Numerous lifetime/cast/pointer changes did not improve, with two variants regressing severely (3030, 2795) due to wrong $a0/$a2 assignments. Target each block carries input in $a3, accumulated flags in $a2, cursor loaded into $v0, moves old cursor to $a0 for stores, increments/stores cursor through $v0. Current best emits cursor load directly into $a0 and omits the move. Next step: express global cursor as u32* and split cursor increment/store order while preserving `p = *global; *global = p+2; *p=...; *(p+1)=0`, then check register allocation.",
   "by": "codex-gpt-6-luna-low-1",
@@ -48647,15 +48594,6 @@
   "score_before": 2960,
   "score_after": 2936,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:369637c5f1ad5f939e18dc08120277277b4f98a3703ddd2ad663f4ce273f647d"
- },
- {
-  "function": "func_802CD8A8",
-  "text": "Compiled the saved candidate (rev a3c725e068193ab160f0): score 985 (89.8%), unchanged from earlier agents. The compile works once the extern block is complete (D_8007DBC0 and D_800458CC declared, as in my source here). Remaining diff: the threshold load. Target does `lui $v0,0x8003` then `lh $v1,0x2a($a1)` with $a1 = D_80075518 base, reusing the same register for the later calls; candidate emits `lui %hi(D_80075542)` and `lh %lo(D_80075542)($v0)` twice, and the argument setup (D_80075568/D_80075518 lui+addiu) is reordered. Already tried by earlier agents: D_80075542 -> *(s16*)(D_80075518+0x2A) (1105), a local threshold (985). Next step (untested): compute `p` from D_80075518 once before the first call and read the threshold from `p`, so the load is shared with the argument setup.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795709963.6572554,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
  },
  {
   "function": "func_802A5110",
@@ -55107,15 +55045,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5dad94de6e05cf13e0114a9232b1675721251f9db36368b9e783366ddab8fb0f"
  },
  {
-  "function": "func_802CD8A8",
-  "text": "Session claude-haiku-low-8: recompiled candidate rev a3c725e068193ab160f0, score 985 (unchanged). Remaining diff is the threshold load: target `lui $v0,0x8003` + `lh $v1,0x2a($a1)` with $a1 = D_80075518; candidate emits `lui $v0,%hi(D_80075542)` twice + `lh %lo(D_80075542)($v0)`. The candidate needs its extern block complete (D_8007DBC0, D_800458CC) before it compiles. Not tried this session: any form that keeps the base pointer live across the first branch. Next step: write the threshold read as `lh` through a base pointer that is assigned once (`p = (s32*)D_80075518` before the first branch) and used in both branches, so the compiler cannot fold the offset into an absolute %lo.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795737567.868083,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
- },
- {
   "function": "func_802C8DBC",
   "text": "Best verified compile remains 7670 from corrected candidate that removed the false self-call and kept the real func_80239C38(f32*, f32*) call. Caller reads show this function's return unused. I tested explicit if/else to model target join; score and instruction diff were unchanged. Earlier candidate variants for layout/record view/address hoist all scored worse. Remaining first mismatch is prologue save ordering; target's two matrix paths use stack offsets 0x58/0x5c/0x60, while the candidate overuses union views and emits different temporaries. Need structural recovery of the source stack variable layout to proceed, beyond bounded call/argument correction.\nRemoved bogus self-call (best 7670); branch explicit if/else (unchanged); layout/view/hoist variants 10530/9725/8575.\nNo further call or argument correction justified: real call prototype is two f32 pointers and callers ignore result.",
   "by": "codex-gpt-6-luna-low-1",
@@ -58065,15 +57994,6 @@
   "score_before": 12884,
   "score_after": 12884,
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:229ef709332bb19d5aa9e907d13bddb0762e62d28d1ccc19d070328eca72af3a"
- },
- {
-  "function": "func_802CD8A8",
-  "text": "claude-haiku-low-6: cannot get closer at low effort. Compiled the saved candidate (revision 75b0c95b38d7440ea94a, score 985, same as saved best, already reached 9 times by earlier agents). The remaining diff is the threshold load plus D_80075568 argument placement, which the earlier attempts have not changed. Next step for a higher-effort agent: test p = D_80075518 in the else-arm with the lh through p (not through D_80075542), then move the D_80075568 setup to the call after the compare.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795810485.4174104,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
  },
  {
   "function": "func_80277400",
@@ -70247,15 +70167,6 @@
   "score_before": 9904,
   "score_after": 9904,
   "handoff_inputs": "3f6b0f2b2f0d29e82ebebed258ad6230862f8ff82782ba21bf60528aa2957fb5:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4d810ccee91dd85fa7cb69514e9ad2615a63e4b1b98c20a609d0e01d0a70c3a1"
- },
- {
-  "function": "func_802CD8A8",
-  "text": "Tried the handoff step: read threshold as *(s16*)(D_80075518+0x2a) in the final if. Score 1245, worse than saved best 985. The compiler still emits lui/%lo(D_80075542) for the threshold, so the lh is not using the D_80075518 base. Not yet tried: keep D_80075542 as the threshold but reorder the else-arm so the D_80075568 argument setup comes after the lh. Next step: test that reorder on the saved 985 candidate, not on this one.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795928772.9101334,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
  },
  {
   "function": "func_80253F08",
@@ -85499,15 +85410,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2369cf0953be9e87468128afc7cedf9ff8ca8eae71bb0dc8a7f47e874786f60c"
  },
  {
-  "function": "func_802CD8A8",
-  "text": "Saved best revision 791bb64192953bc5e4ea, score 700. Replacing D_80075542 with *(s16 *)0x8003002A in the first float-vs-halfword comparison removed two mismatches. Other tested literal pointer forms / argument substitutions either scored 720 or worse; do not use those as baseline. Remaining central mismatch is expression/address scheduling around float constants at 0x218808, 0x21880C, 0x218810 and merging the first/second branch paths; several register and branch displacement differences follow. Next step: try structuring the initial checks as nested `if` blocks with a shared `check` label, but make the final comparison reference the exact halfword through a char* based at 0x80030000, and preserve original argument pointers in both calls.\nRechecked inherited baseline and repaired threshold read to *(s16 *)0x8003002A; alternate direct pointer argument to first call measured 720, constants at wrong base measured 1150.\nThe threshold address correction improved 985\u2192700; later structural trials did not beat saved score. Move-on reached 6/6.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796079133.8274717,
-  "score_before": 2355,
-  "score_after": 700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
- },
- {
   "function": "func_802CF0B0",
   "text": "Best saved candidate remains score 1020. Tried local shift variable (unused, no diff change), shifting index by local variable (score 1030/worse), register volatile shift (1502/worse), register pointer p (same 1020), and moving D_8004567C store before helper call (1600/worse). Remaining exact mismatch includes target sllv $v0,$v0,$a1 with $a1=2 vs candidate sll; target sets up D_80045680 and float fields first, loads D_8005EA0C and D_80030C58, then sllv, then loads nested entry and stores D_8004567C in func_80266BA4 delay slot. Also target first tests D_8002D424 before frame setup and keeps D_80075518 in $s0. Next experiment: reconstruct helper args using an explicit runtime `shift` source linked to the same 2 argument and explore whether compiler retains a1 rather than folds; preserve saved source order for D_8004567C.",
   "by": "codex-gpt-6-luna-low-9",
@@ -90873,5 +90775,103 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e89164cbde8a8eac669b91193c8fff0d75abb6094e3bdbc8caa5ef1fa1a3a0d7"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "Best score 1300; full rewrites improved from 2061 via explicit `(s32)((*(f32*)0x21880C - ((f32)val * *(f32*)0x218808)) + *(f32*)0x218810) < D_80075542`, but no exact match. Last 6 compile trials no better; target remaining differences include branch target at first flag test, target loads D_80075518 base and `lh 0x2A` after float sum (not D_80075542 for this threshold), target's later D_8002D420 load; function pointer/jump paths differ. Current best source at fa526748ccfa2f6d4362 (score 1300). Next step: retain target's direct branch structure and declare D_80075518 as a struct/array so compiler emits `addiu a1, base; lh v1,0x2A(a1)` after floating calculation; adjust float threshold and branch expression ordering from assembly.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795496700.09057,
+  "score_before": 2061,
+  "score_after": 1300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "Compiled the saved best full source; current score 1300 matches historical. Target difference is the second/branch-side logic: C's C flow makes short-circuit early checks branch to 0xbc rather than target 0xc8. Exact target computes float threshold from literal addresses, truncates to int, loads D_80075518 pointer into a1, then lh 0x2A(a1), and uses distinct target labels where successful branch calls func_80264660 and jumps into the D_8002D420 test. Candidate's pointer/goto model produces wrong address at diff row 36. Keep saved best; next study target control flow/asm and ensure final struct/pointer setup mirrors path.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795584883.1965103,
+  "score_before": 1300,
+  "score_after": 1300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "Best retained is revision a3c725e068193ab160f0, score 985 (89.8%, 97 target vs 98 candidate instructions); saved source rechecked at 985. Current edits changing threshold from D_80075542 to *(s16 *)(D_80075518+0x2A) scored 1105 and did not improve. Although target assembly clearly loads D_80075518 then lh 0x2a before truncating threshold, source expression altered FPR allocation/order and address computations; do not keep these variants. Local repair attempts/address temporaries were neutral. Remaining mismatch centers on target FP register choices and ordering around multiply/sub/add/trunc, early branch target 0xc8 vs 0xbc in original flow, plus final D_8007DBC0 / D_80075518 branch layout; best candidate has final jump at +0x138 vs target +0x130. Next experiment: keep best source and try an explicit preloaded signed short local from D_80075518[0x2A] before the FP expression, alongside separately typed float temporaries arranged to force target FPRs; preserve target short load before truncation.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795688889.3188126,
+  "score_before": 2061,
+  "score_after": 985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "Stalled at 985 (saved best rev a3c725e068193ab160f0, 10 differing rows). Tried this session: (a) D_80075542 -> *(s16*)(D_80075518+0x2A) gave 1105 (worse, earlier). (b) Added local `s16 thr = ((s16*)D_80075518)[0x15];` before the final condition: score unchanged at 985. Remaining diffs: target does `lui $v0,0x8003` then `lh $v1,0x2a($a1)` with $a1 from D_80075518 before the lh; candidate emits two %hi(D_80075542) forms; D_80075568 loads and the float `add.s` order differ. Next step: the target's threshold comes from a single load through the D_80075518 pointer, so the other agent should restructure the first if-chain (the `goto check` path) rather than the final condition, since the final-condition edits are no-ops.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795698329.1936288,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "Recompiled saved candidate rev a3c725e068193ab160f0: score 985, unchanged. Target loads threshold as `lh $v1,0x2a($a1)` with $a1=D_80075518+lo (same address as D_80075542); candidate loads via separate lui/%lo(D_80075542). Already tried by prior agents: D_80075542 -> *(s16*)(D_80075518+0x2A) (1105), extra local thr (985), and this session's recompile. Next step: restructure so the final compare reads through p only (p = D_80075518 on the else path), dropping the separate D_80075542 global reference, and check the two `lui $a0,%hi(D_80075568)` vs target's ordering in the first call block.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795702448.0193744,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Saved candidate (rev a3c725e068193ab160f0, score 985) is unchanged from earlier agents' notes. Remaining diff is the threshold load: target does lui $v0,0x8003 then lh $v1,0x2a($a1) with $a1 = D_80075518 base; candidate uses a separate lui/%lo(D_80075542). Already tried by earlier agents: D_80075542 -> *(s16*)(D_80075518+0x2A) (1105, worse) and a local threshold (985, unchanged). Next step: compile the saved candidate once, read last_diff, and try expressing the threshold through the p pointer in the final condition only.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795707386.1917446,
+  "score_before": 985,
+  "score_after": 985
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "Compiled the saved candidate (rev a3c725e068193ab160f0): score 985 (89.8%), unchanged from earlier agents. The compile works once the extern block is complete (D_8007DBC0 and D_800458CC declared, as in my source here). Remaining diff: the threshold load. Target does `lui $v0,0x8003` then `lh $v1,0x2a($a1)` with $a1 = D_80075518 base, reusing the same register for the later calls; candidate emits `lui %hi(D_80075542)` and `lh %lo(D_80075542)($v0)` twice, and the argument setup (D_80075568/D_80075518 lui+addiu) is reordered. Already tried by earlier agents: D_80075542 -> *(s16*)(D_80075518+0x2A) (1105), a local threshold (985). Next step (untested): compute `p` from D_80075518 once before the first call and read the threshold from `p`, so the load is shared with the argument setup.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795709963.6572554,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "Session claude-haiku-low-8: recompiled candidate rev a3c725e068193ab160f0, score 985 (unchanged). Remaining diff is the threshold load: target `lui $v0,0x8003` + `lh $v1,0x2a($a1)` with $a1 = D_80075518; candidate emits `lui $v0,%hi(D_80075542)` twice + `lh %lo(D_80075542)($v0)`. The candidate needs its extern block complete (D_8007DBC0, D_800458CC) before it compiles. Not tried this session: any form that keeps the base pointer live across the first branch. Next step: write the threshold read as `lh` through a base pointer that is assigned once (`p = (s32*)D_80075518` before the first branch) and used in both branches, so the compiler cannot fold the offset into an absolute %lo.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795737567.868083,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "claude-haiku-low-6: cannot get closer at low effort. Compiled the saved candidate (revision 75b0c95b38d7440ea94a, score 985, same as saved best, already reached 9 times by earlier agents). The remaining diff is the threshold load plus D_80075568 argument placement, which the earlier attempts have not changed. Next step for a higher-effort agent: test p = D_80075518 in the else-arm with the lh through p (not through D_80075542), then move the D_80075568 setup to the call after the compare.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795810485.4174104,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "Tried the handoff step: read threshold as *(s16*)(D_80075518+0x2a) in the final if. Score 1245, worse than saved best 985. The compiler still emits lui/%lo(D_80075542) for the threshold, so the lh is not using the D_80075518 base. Not yet tried: keep D_80075542 as the threshold but reorder the else-arm so the D_80075568 argument setup comes after the lh. Next step: test that reorder on the saved 985 candidate, not on this one.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795928772.9101334,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
+ },
+ {
+  "function": "func_802CD8A8",
+  "text": "Saved best revision 791bb64192953bc5e4ea, score 700. Replacing D_80075542 with *(s16 *)0x8003002A in the first float-vs-halfword comparison removed two mismatches. Other tested literal pointer forms / argument substitutions either scored 720 or worse; do not use those as baseline. Remaining central mismatch is expression/address scheduling around float constants at 0x218808, 0x21880C, 0x218810 and merging the first/second branch paths; several register and branch displacement differences follow. Next step: try structuring the initial checks as nested `if` blocks with a shared `check` label, but make the final comparison reference the exact halfword through a char* based at 0x80030000, and preserve original argument pointers in both calls.\nRechecked inherited baseline and repaired threshold read to *(s16 *)0x8003002A; alternate direct pointer argument to first call measured 720, constants at wrong base measured 1150.\nThe threshold address correction improved 985\u2192700; later structural trials did not beat saved score. Move-on reached 6/6.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796079133.8274717,
+  "score_before": 2355,
+  "score_after": 700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d9895155ede909a8a847928329fc606b0b174b43a2017371e2148689c9eecbda"
  }
 ]
