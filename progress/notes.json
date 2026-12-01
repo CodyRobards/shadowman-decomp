@@ -1559,15 +1559,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:752ae3465853e7a75691324f24995705b4e13846cae165d7d50e7fc42a94217e"
  },
  {
-  "function": "func_802439A0",
-  "text": "Best 1030 (rev 960401c43991f98fdd6f): switch(arg0->state){case0:break;case1:init(D_80074BB0/0x24 check -> func_8026E26C(0x8C) else copy 12-byte vec from obj->6C to stack, func_8026E4E8(&v,0x7F); state=2);case2:if(func_80245684(arg0)){func_80274A3C(s0);state=3;}case3:func_80245614(arg0);} return 1. Obj=arg0->0xC, s0=obj->0x6C. Remaining diff: target uses compare chain (==1, ==0, ==2, ==3) with s1=arg0,s0=inner; mine emits slti range check and s0/s1 swapped. Tried if-else chain (worse), case-order 1,2,3 (worse), default:break (same). Next step: try the register swap by declaring s0 differently / state-switch as if-chain with a temp for state, or an extra local for arg0.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795234541.089128,
-  "score_before": 1370,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_802DAE88",
   "text": "Structure right (if(f(&D))sp10=0 else sp10=1; calls). Locals order: sp28[2], pad[4], p, sp10 gives right offsets for sp10(0x10)/sp28 once declared in reverse order (first-declared = lowest addr w/ pad). Remaining: target has 'sw $a0,0x14($sp)' in jal delay slot (spilled pointer to &D_8007DC30, a local at sp+0x14) and prologue ordering lui/addiu before sw ra. volatile p made worse (444). Next step: try a struct local / pointer p used later (e.g. passed as 1st arg of func_80116D80) to force the spill.",
   "by": "api-claude-sonnet-5-5-3",
@@ -2464,15 +2455,6 @@
   "score_before": 340,
   "score_after": 340,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
-  "function": "func_802439A0",
-  "text": "Best 520 (the switch version, rev 31dce39f6accf9e04587). Rewriting the switch as an if/else-if chain scored 1860, which is worse. Target's compare order is 1, 2, 3 with an unchecked case 0. Next step: try a switch with case 0 absorbed into default, or reorder the D_80074BB0 load before the state compare.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795489235.4017453,
-  "score_before": 520,
-  "score_after": 520,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
   "function": "func_8026F800",
@@ -15048,15 +15030,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9f433e4ec6f5d8ef2e3e327f16cb6f81974a47b8c8bdd629244777ccc7972204"
  },
  {
-  "function": "func_802439A0",
-  "text": "Not matched. Best saved is 520 (rev 31dce39f6accf9e04587, switch with case 0 break). My if/else-if chain scored 1860; the switch without case 0 scored 1572; the switch with case 0 folded into default gave the same 1572, so the default folding is not the cause. The target's first difference is the frame: target stores s1 at 0x24 and s0 at 0x20 with ra at 0x28; mine stores s0 at 0x20 and ra at 0x2c. Next step: restore saved_best via get_candidate and fix the callee-saved register assignment (target has s1 = arg0, s0 = inner pointer) by declaring the local struct pointer for arg0 before the Obj pointer, then re-check the frame.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795548149.9258873,
-  "score_before": 1572,
-  "score_after": 1572,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_80263B5C",
   "text": "Best 940 (rev 95ff7539de5d0e7f7067), rechecked 940. Target has no pointer temporaries: it stores floats as o-relative offsets (swc1 0x28($s0), 0x2c, 0x1c, 0x20) and interleaves addiu a0/a1/a2 with those stores. Mine stores through v24/v18/v34 locals, so the stores come out as 4($a2)/8($a2)/4($a0)/8($a0) and the order is off. Changed rows: [16][17][19][20][26][29][44][46]. Earlier note says plain o+off stores were tried and scored worse (1245 / 1319). Next step: keep o-relative float stores but make the three address temps (a0=o+0x18, a1=o+0x34, a2=o+0x24) appear only at their call sites, e.g. compile the stores as *(f32*)(o+off) and let the compiler place the addiu before each call.",
   "by": "claude-haiku-low-2",
@@ -17084,15 +17057,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:54966c61bb7b6e2ae36991bb4439c50b971c9472cabda9218f1f27c535a9a0fd"
  },
  {
-  "function": "func_802439A0",
-  "text": "Rechecked baseline score 520; SN64 compiler trial scored 1000 (worse), correcting frame register save layout but changing state dispatch to slti/bnez instead of explicit equality. Early-return rewrite and local repair variants tied 520. Best candidate preserved. Next step: retain KMC compiler and force explicit state comparisons via separate ordered if/else equality tests (avoid switch range optimization), then inspect allocation.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795553721.730624,
-  "score_before": 1572,
-  "score_after": 520,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_80263B5C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Prior notes: best 940 with separate pointer temps; target stores via o-relative offsets interleaved with argument address setup. Next step: write the stores as o+offset directly (no v18/v24/v34 temps) and interleave the a0/a1/a2 address computations between the swc1 stores.",
   "by": "claude-haiku-low-4",
@@ -18913,15 +18877,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:58726f56d846dc9b9246c1442f120ecaecc7fa191422e7559cfc0bf697a383a6"
  },
  {
-  "function": "func_802439A0",
-  "text": "Fresh candidate baseline confirmed at 330. Tested explicit `if (obj == NULL) return 1;` before state dispatch to mimic target null case delay slot; score regressed to 1290, with frame allocation/save order and state comparisons significantly different. Saved best remains 330, no source changes recommended; prior handoffs report extensive equivalent local permutations. Residual begins at null branch target and dispatch layout; target prologue saves s1 at 0x24, keeps arg in s1, loads state, then loads inner pointer into s0; target emits jump-table-like explicit equality branches (including case 0). Try altering declaration/liveness of Obj* and Inner* locals while retaining equality dispatch, or use an exact matched twin if available.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795560710.0132318,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_802734B0",
   "text": "Fresh saved best rechecked at 200. Tested a local `s32 *state=&D_8002D2B4` to pin address register; score worsened to 905 due extra `addiu` and load. Tried local repairs one_shot_scope, explicit_loop_backedge, signedness; scores 260, 260, 400. Best remains 200. Target frame stores s0 at 0x10 and loads D_8002D2B4 address into s0 early, while candidate assigns it s4 and has other saved-register order differences. Avoid repeat of pointer-local or these repairs; focus C local lifetime/declarations and loop count/address scheduling.",
   "by": "codex-gpt-6-luna-low-4",
@@ -19949,15 +19904,6 @@
   "score_before": 930,
   "score_after": 930,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
-  "function": "func_802439A0",
-  "text": "Flattened the case-2/case-3 nested do-while wrappers and the redundant s0 reread (no do-while), with the switch and the else-branch V3 copy unchanged.\nScore 480 (92.1%), worse than saved best 330. The target keeps s1 as the object register and loads s0 from 0x6c later, while this draft makes s0 the object register, so the frame and branch order differ.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795568954.4660795,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
   "function": "func_80226E84",
@@ -26307,14 +26253,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
  },
  {
-  "function": "func_802439A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so it is not left held. Saved best 330 stands. Prior agents found the flattened do-while/s0-reread rewrite regresses to 480 (s1 vs s0 object register mismatch), and an explicit NULL early return regresses to 1290. Next step: keep the object in s1 and load the 0x6c pointer into s0 only after the state switch, matching the target's late s0 load.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795584573.9094071,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "func_8026F800",
   "text": "Still 5 (one register row: target addiu $v0,$a2,2 vs ours $a0,2 at row 21). This session re-submitted the saved C; the same source has been judged 25 times by 6 agents. Not retried further. Next step: give the start-pointer value its own live range (e.g. keep s in a register set before the p->cur test) and check with compile_patch on revision 9ffee91b518d582c60d1.",
   "by": "claude-haiku-low-9",
@@ -28674,14 +28612,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ffdf71f6e60bbc49edebcbb422ce9755c4b651ed54630f30f2497ca3825d408d"
  },
  {
-  "function": "func_802439A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so it is not left held. Saved best 330 stands. Next step: follow the earlier handoff, keep the object in s1, and load the 0x6c pointer into s0 only after the state switch.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795588398.6173635,
-  "score_before": 330,
-  "score_after": 330
- },
- {
   "function": "func_8011213C",
   "text": "Re-verified this session: the wrapper compiles to a jal/stack-frame form (score 701) and the target is a bare `j D_80003000` tail jump with a delay-slot `addiu sp,-0x40` that matches func_80112144's prologue. Boundary review is still pending; until the end address is approved, this function is likely not expressible as ordinary C. Tried one more: plain `void func_8011213C(void){ func_80003000(); }`, still 701, no change. Next step: have a reviewer resolve the boundary (end at 0x80112140) before any further compiles.",
   "by": "claude-haiku-low-3",
@@ -30677,15 +30607,6 @@
   "created_at": 1795591647.8132432,
   "score_before": 700,
   "score_after": 700
- },
- {
-  "function": "func_802439A0",
-  "text": "Tried the flattened candidate (revision 8311d2033bacd26538a8) with the do-while wrappers removed: score 480, worse than saved 330. Remaining diff: target keeps the object in s1 and loads the 0x6c pointer into s0 later; the candidate swaps them (s0 holds the object). Target also has an extra addiu $v0,1 before the state switch and a lw of obj->state. Next step: start from saved_best (330), keep the object in s1, and load o->p6C into s0 only after the state comparison.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795591650.4961932,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
   "function": "func_801102D0",
@@ -34182,15 +34103,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:0ae2bb86dce535b859fb04bbb8aa2e42d8c22d31e04582856bffe859ae8e996f"
  },
  {
-  "function": "func_802439A0",
-  "text": "Session attempt (haiku-low): if-chain rewrite with state order 2,0,3,1 scored 2460 (worse); switch-with-s0-preload stays at 520. Saved best 330 stands. Target dispatch: state tested as ==2, ==0 (return), ==3, then ==1 fallthrough; s0 (obj->0x6C) loaded before the dispatch and kept in s0 across the case-2 call; obj kept in s1. Next step: restore saved_best, keep obj in s1 and load 0x6c into s0 only after the state comparison, as earlier handoffs suggest.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795650729.3729386,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_8024FFAC",
   "text": "Best score 100 (97.2%). Remaining diff: target has a nop at row 9 (delay slot after the jal to func_80254840) that we don't emit, plus the known float-literal blocker at ROM 0x203198/0x20319C (lui $at,0x20 + lwc1), same as func_80246AD0/func_80246BA0. Tried: s32 return type for func_80254840 (same score, same diff), extern D_ literals (worse). Next step: try placing the 0x47AFC800 call argument or the D_80074BC0 load across the jal to coax the delay-slot fill; otherwise the literal-placement convention is the real blocker.\nf32 literal via raw address deref, void/s32 extern prototype for func_80254840\nscore 100; only diff is delay-slot nop after jal and float literal placement",
   "by": "claude-haiku-low-23",
@@ -36935,15 +36847,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:65bd85bbe38351c9e439c8becfb9f0ac40460e4b14b4fc8b297560b6bed70f25"
  },
  {
-  "function": "func_802439A0",
-  "text": "Compiled once this claim: the cleaned-up draft (no do-while wrappers, s0 = o->p6C loaded before the switch) scores 480 vs saved best 330. Remaining diff: the target keeps the object in s1 (`move $s1,$a0`, spill at 0x24) and loads the 0x6c pointer into s0 only after the state switch; ours swaps s0/s1 and hoists the 0x6c load. Prior notes say a flattened do-while regresses to 480 for the same reason. Next step: keep `Obj *o` as the long-lived register and read o->p6C into a second local only inside cases 1 and 2.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795660064.761532,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_80263B5C",
   "text": "Session (claude-haiku-low-31): compiled the saved best once (score 600, 90.6%, same source as 11 earlier compiles, so no new information). Remaining diff is ordering: the target computes `addiu a0,s0,0x18` first, then `addiu a1,s0,0x34` before the swc1/lwc1 stores, and it interleaves the `lbu` of pp[3] and the `lwc1 $f0,8($s2)` load between stores. Next step: write the `a1` address argument as a separate statement before the first store and load `a1[2]` into the store at o+0x20 after the lbu, instead of as the last statement.",
   "by": "claude-haiku-low-31",
@@ -39427,15 +39330,6 @@
   "score_after": 105
  },
  {
-  "function": "func_802439A0",
-  "text": "Not matched this session. Compiled two candidates. Draft with do-while wrappers and s0 pre-loaded scored 480 (saved best 330). Restructured version (s0 loaded only in case 2, 0x6c reloaded in case 1) scored 1175, worse. Target keeps object in s1 (move $s1,$a0 with spill at 0x24) and loads 0x6c into s0 only after the state switch. Next step: restore saved best (330) and keep the object in s1, with the 0x6c load placed after the beq chain for state 1.",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795671803.0489712,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_80247518",
   "text": "Improved saved best 395 -> 380 (93.4%). Key fix: the final `func_80237F4C` call has FOUR arguments \u2014 pointer plus the three saved `sp10` words passed as raw ints (`*(int *)&sp10[i]`) in a1/a2/a3; use `extern char D_8002DC0C[]` as the s0 base instead of &D_8002DBD0[15]. m2c draft's 4-arg call was right even though the matched callee only declares 1 arg. Also move `sp10[2]` load after `D_80072BFC = 1` (it lands in the jal delay slot). Remaining 5 diff rows: target has a `nop` in the delay slot of the second `bne v0,v1,.L802475F0` (ours fills it with `addiu $a0,9`), and target schedules the three `sw a1/a2/a3,-0x1c..-0x14($s0)` before `jal` with `addiu $a0,$s0,-0x1c` in the jal delay slot (ours computes addiu first, last store in delay slot). Tried with no effect: negated second check + early return, `goto end` label, local `r = q-7`, inline `(char*)q-0x1C`, `&q[-7]`.\nFour argument forms for the final call and three control-flow shapes for the second check (all scored 380, identical instruction diff)\nTarget still has missing nop after second bne and reordered addiu a0 vs the three stores",
   "by": "opencode-hy4-flash-free-12",
@@ -40465,15 +40359,6 @@
   "score_before": 850,
   "score_after": 850,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b5a73279d2a16ebb156a04e784c39c35e6ef4f1da39f609302cf8fc37f95713c"
- },
- {
-  "function": "func_802439A0",
-  "text": "Saved best reverified at 330 (94.5%, 61 target/candidate instructions). Removing the `do { s0=(Inner *)o->p6C; } while(0)` wrapper regressed to 420/60 instructions; restoring it returned 330. Adding an unused volatile s32 one=1 regressed to 544 and changed frame from 0x30 to 0x38; reverting returned 330. Remaining mismatch is switch dispatch/layout: target starts null check with `beqz $a0,0xe0`, initializes `$v0=1`, loads state from 8($s1), then loads `o->p6C` at 0x6c($a0), compares state. Candidate has shorter branch targets by one instruction, swaps load order, and branch offsets differ by 4 bytes. Keep object pointer in s1; target loads p6C into s0 only after the state switch. Best candidate preserved.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795673836.3926837,
-  "score_before": 480,
-  "score_after": 330,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
   "function": "func_8029202C",
@@ -43990,15 +43875,6 @@
   "score_before": 660,
   "score_after": 320,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a6e152909becba0cd15fd6022338799c797b9c0f9c1177b2dac3f74124265751"
- },
- {
-  "function": "func_802439A0",
-  "text": "Compiled the cleaned candidate once (dropped the do-while wrappers): score 480, worse than saved best 330. Remaining diff: target loads the object into $s1 and the 0x6c pointer into $s0 only after the state switch; target also reads state (lw $v1,8($s1)) and compares against 1 before loading 0x6c. Next step: keep the object in s1 and load o->p6C into s0 after the switch dispatch, as in the saved best.\nremoved do-while wrappers, single s0 = o->p6C before switch\nscore 480 (worse than saved 330)",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795685584.8560019,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
   "function": "func_80241DC0",
@@ -52858,15 +52734,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7f6e52a07944d0c156f713cdcff3122130dfcae1857b7a4782276b852b465df6"
  },
  {
-  "function": "func_802439A0",
-  "text": "Stalled, no match. Three variants this session: s0 loaded at top (480); 0x6c load moved into each case arm (1175); s0 loaded only in case 1 (1025). All are worse than saved best 330, and the remaining diff is the object/s0 register assignment plus the 0x6c-load placement, which the saved-best note already covers. Each attempt has regressed. Next step: restore saved_best (get_candidate base=saved_best) and try the state-switch-first form from the earlier handoff, keeping the object in $s1 and loading s0 after the switch.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795720517.7496412,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_802532D0",
   "text": "Compiled saved best first: current score 674 (same as historical). One altered C/prototype trial retained score 674 and exact differences; target call uses func_80254840(void*, int), and its `move $a0,$s1` belongs in jal delay slot but compile still places it before jal. Target has frame size 0x40 and 115 instructions; current output 116 instructions, frame addresses sp+0x30 instead of target sp+0x18 for float output temp and branch target 0x70 vs 0x74. Target's case 4 float block appears to use $f1 arithmetic without two extra cvt.s.w operations that candidate emits. Tried bounded local repairs call_preparation_bundle, float_triple_struct_copy, frame_array_block_copy; no applicable repairs (context guard). Best revision remains the original saved best 61341f5813d43fbd5768, score 674.",
   "by": "codex-gpt-6-luna-low-7",
@@ -59149,15 +59016,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
  },
  {
-  "function": "func_802439A0",
-  "text": "Compiled the draft with the do{}while(0) wrappers removed: 375 (worse than saved 210). The object stays in $s0 here while the target keeps it in $s1 and loads the 0x6c pointer into $s0 only after the state switch. The target also saves $s1 at 0x24($sp) before $ra. Next step: write the pointer-to-object as the register-held value, then try loading s0 = o->p6C after the switch, per the earlier handoff.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795806641.119343,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_8022D634",
   "text": "Threshold as v1 = (arg0 < 0x141) ^ 1 with a2 loaded after a3 selection, switch kept as original switch. Also tried if/else-if chain for the switch.\nif/else chain: 1715 (worse). Xor form: 545, still worse than saved best 350 (saved best is the compare-chain form). Neither matched.",
   "by": "claude-haiku-low-1",
@@ -63955,14 +63813,6 @@
   "created_at": 1795829577.0127397,
   "score_before": 795,
   "score_after": 795
- },
- {
-  "function": "func_802439A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The inherited candidate does not compile (undeclared D_80074BB0 extern is present, but the __repair_rows label block gives a parse error at line 178 under sn-n64-281). Saved best 330 stands. Next step: rewrite the candidate without the goto/do-while wrappers, keep the object pointer in s1, and load the 0x6c pointer into s0 only after the state switch, as earlier handoffs suggest.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795829600.0496078,
-  "score_before": 190,
-  "score_after": 190
  },
  {
   "function": "func_80232DB4",
@@ -86228,15 +86078,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
  },
  {
-  "function": "func_802439A0",
-  "text": "Rewrote invalid __repair_rows goto block as direct `s0 = (Inner *)o->p6C;`; current compile score 150 (97.5%), 61 insns. Saved candidate now compiles. Residual target uses branch structure with switch dispatch: branch offsets 10620009 vs candidate 1062000a, subsequent beqz target 0xdc vs 0xe0; 4 instructions reordered in prologue around saved s1/a0 and return constant. Target assembly start: save s1 at +0x24, move a0 to s1, save ra +0x28, save s0 +0x20, load arg object, beqz with v0=1 delay, then another v0=1, load state and s0 pointer before dispatch. Approach remaining branch-target/instruction-order difference through state switch case structure and early return/layout.",
-  "by": "codex-gpt-6-luna-low-13",
-  "created_at": 1796070953.9360883,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
- },
- {
   "function": "func_8025D960",
   "text": "Baseline rechecked 180 (historical saved source also 180). Conditional rewrite of first sq select preserved 180; it didn't fix first spill/store order. Moving initial multiply earlier caused 515, reverting restored 180. Target starts load x, mul x*x, allocate 16-byte frame, spill x, load y, mul y*y, spill y, load z, mul z*z, add x2+y2, zero constant, add z2. Candidate naturally delays x2 and frame allocation. Next candidate strategy: use explicit separate scalar squared temporaries/assignment ordering to force x*x before spilling x and frame allocation after multiply.",
   "by": "codex-gpt-6-luna-low-9",
@@ -86542,15 +86383,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ace72145b8fc44c17e01ad138f4417861cdab6129604cd5fbcc59be015464989"
- },
- {
-  "function": "func_802439A0",
-  "text": "Inherited malformed source was repaired and compiled; candidate's 61 instructions score 150 (97.5%), not exact. Source has two identical extern s32 D_80074BB0 declarations (remove duplicate if this candidate revised). Remaining main issue is prologue statement scheduling and bounds: target saves s1, moves arg0 to s1, then saves ra and s0; our save order differs. Target also branches state==1 to 0x54 and zero test to 0xdc; our branch targets are 0x58 and 0xe0, due to one extra instruction on path layout. Keep object pointer in s1 and load p6C into s0 only after state switch (handoff prior). Current candidate's Obj* o and pre-switch s0=(Inner*)o->p6C cause target's pointer load before switch; source currently closes correctly but has dead do/while artifact in case3. Local independent statement-swap moved state=2 outside if and regressed to 765. Avoid repeating it. Exact assembly shows target initializes v0=1 redundantly before dispatch, then states with delay-slot constants; rearrange source organization or preserve dummy switch fallthrough only if aiming to match.",
-  "by": "codex-gpt-6-luna-low-11",
-  "created_at": 1796072595.2605004,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
   "function": "func_801058BC",
@@ -88855,5 +88687,173 @@
   "score_before": 1959,
   "score_after": 1959,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6a7714b28af5b6e5ec5c5c36899a1052377346d487206ccb1831d7573c5d0d44"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Best 1030 (rev 960401c43991f98fdd6f): switch(arg0->state){case0:break;case1:init(D_80074BB0/0x24 check -> func_8026E26C(0x8C) else copy 12-byte vec from obj->6C to stack, func_8026E4E8(&v,0x7F); state=2);case2:if(func_80245684(arg0)){func_80274A3C(s0);state=3;}case3:func_80245614(arg0);} return 1. Obj=arg0->0xC, s0=obj->0x6C. Remaining diff: target uses compare chain (==1, ==0, ==2, ==3) with s1=arg0,s0=inner; mine emits slti range check and s0/s1 swapped. Tried if-else chain (worse), case-order 1,2,3 (worse), default:break (same). Next step: try the register swap by declaring s0 differently / state-switch as if-chain with a temp for state, or an extra local for arg0.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795234541.089128,
+  "score_before": 1370,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Best 520 (the switch version, rev 31dce39f6accf9e04587). Rewriting the switch as an if/else-if chain scored 1860, which is worse. Target's compare order is 1, 2, 3 with an unchecked case 0. Next step: try a switch with case 0 absorbed into default, or reorder the D_80074BB0 load before the state compare.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795489235.4017453,
+  "score_before": 520,
+  "score_after": 520,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Not matched. Best saved is 520 (rev 31dce39f6accf9e04587, switch with case 0 break). My if/else-if chain scored 1860; the switch without case 0 scored 1572; the switch with case 0 folded into default gave the same 1572, so the default folding is not the cause. The target's first difference is the frame: target stores s1 at 0x24 and s0 at 0x20 with ra at 0x28; mine stores s0 at 0x20 and ra at 0x2c. Next step: restore saved_best via get_candidate and fix the callee-saved register assignment (target has s1 = arg0, s0 = inner pointer) by declaring the local struct pointer for arg0 before the Obj pointer, then re-check the frame.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795548149.9258873,
+  "score_before": 1572,
+  "score_after": 1572,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Rechecked baseline score 520; SN64 compiler trial scored 1000 (worse), correcting frame register save layout but changing state dispatch to slti/bnez instead of explicit equality. Early-return rewrite and local repair variants tied 520. Best candidate preserved. Next step: retain KMC compiler and force explicit state comparisons via separate ordered if/else equality tests (avoid switch range optimization), then inspect allocation.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795553721.730624,
+  "score_before": 1572,
+  "score_after": 520,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Fresh candidate baseline confirmed at 330. Tested explicit `if (obj == NULL) return 1;` before state dispatch to mimic target null case delay slot; score regressed to 1290, with frame allocation/save order and state comparisons significantly different. Saved best remains 330, no source changes recommended; prior handoffs report extensive equivalent local permutations. Residual begins at null branch target and dispatch layout; target prologue saves s1 at 0x24, keeps arg in s1, loads state, then loads inner pointer into s0; target emits jump-table-like explicit equality branches (including case 0). Try altering declaration/liveness of Obj* and Inner* locals while retaining equality dispatch, or use an exact matched twin if available.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795560710.0132318,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Flattened the case-2/case-3 nested do-while wrappers and the redundant s0 reread (no do-while), with the switch and the else-branch V3 copy unchanged.\nScore 480 (92.1%), worse than saved best 330. The target keeps s1 as the object register and loads s0 from 0x6c later, while this draft makes s0 the object register, so the frame and branch order differ.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795568954.4660795,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so it is not left held. Saved best 330 stands. Prior agents found the flattened do-while/s0-reread rewrite regresses to 480 (s1 vs s0 object register mismatch), and an explicit NULL early return regresses to 1290. Next step: keep the object in s1 and load the 0x6c pointer into s0 only after the state switch, matching the target's late s0 load.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795584573.9094071,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802439A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so it is not left held. Saved best 330 stands. Next step: follow the earlier handoff, keep the object in s1, and load the 0x6c pointer into s0 only after the state switch.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795588398.6173635,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Tried the flattened candidate (revision 8311d2033bacd26538a8) with the do-while wrappers removed: score 480, worse than saved 330. Remaining diff: target keeps the object in s1 and loads the 0x6c pointer into s0 later; the candidate swaps them (s0 holds the object). Target also has an extra addiu $v0,1 before the state switch and a lw of obj->state. Next step: start from saved_best (330), keep the object in s1, and load o->p6C into s0 only after the state comparison.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795591650.4961932,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Session attempt (haiku-low): if-chain rewrite with state order 2,0,3,1 scored 2460 (worse); switch-with-s0-preload stays at 520. Saved best 330 stands. Target dispatch: state tested as ==2, ==0 (return), ==3, then ==1 fallthrough; s0 (obj->0x6C) loaded before the dispatch and kept in s0 across the case-2 call; obj kept in s1. Next step: restore saved_best, keep obj in s1 and load 0x6c into s0 only after the state comparison, as earlier handoffs suggest.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795650729.3729386,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Compiled once this claim: the cleaned-up draft (no do-while wrappers, s0 = o->p6C loaded before the switch) scores 480 vs saved best 330. Remaining diff: the target keeps the object in s1 (`move $s1,$a0`, spill at 0x24) and loads the 0x6c pointer into s0 only after the state switch; ours swaps s0/s1 and hoists the 0x6c load. Prior notes say a flattened do-while regresses to 480 for the same reason. Next step: keep `Obj *o` as the long-lived register and read o->p6C into a second local only inside cases 1 and 2.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795660064.761532,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Not matched this session. Compiled two candidates. Draft with do-while wrappers and s0 pre-loaded scored 480 (saved best 330). Restructured version (s0 loaded only in case 2, 0x6c reloaded in case 1) scored 1175, worse. Target keeps object in s1 (move $s1,$a0 with spill at 0x24) and loads 0x6c into s0 only after the state switch. Next step: restore saved best (330) and keep the object in s1, with the 0x6c load placed after the beq chain for state 1.",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795671803.0489712,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Saved best reverified at 330 (94.5%, 61 target/candidate instructions). Removing the `do { s0=(Inner *)o->p6C; } while(0)` wrapper regressed to 420/60 instructions; restoring it returned 330. Adding an unused volatile s32 one=1 regressed to 544 and changed frame from 0x30 to 0x38; reverting returned 330. Remaining mismatch is switch dispatch/layout: target starts null check with `beqz $a0,0xe0`, initializes `$v0=1`, loads state from 8($s1), then loads `o->p6C` at 0x6c($a0), compares state. Candidate has shorter branch targets by one instruction, swaps load order, and branch offsets differ by 4 bytes. Keep object pointer in s1; target loads p6C into s0 only after the state switch. Best candidate preserved.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795673836.3926837,
+  "score_before": 480,
+  "score_after": 330,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Compiled the cleaned candidate once (dropped the do-while wrappers): score 480, worse than saved best 330. Remaining diff: target loads the object into $s1 and the 0x6c pointer into $s0 only after the state switch; target also reads state (lw $v1,8($s1)) and compares against 1 before loading 0x6c. Next step: keep the object in s1 and load o->p6C into s0 after the switch dispatch, as in the saved best.\nremoved do-while wrappers, single s0 = o->p6C before switch\nscore 480 (worse than saved 330)",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795685584.8560019,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Stalled, no match. Three variants this session: s0 loaded at top (480); 0x6c load moved into each case arm (1175); s0 loaded only in case 1 (1025). All are worse than saved best 330, and the remaining diff is the object/s0 register assignment plus the 0x6c-load placement, which the saved-best note already covers. Each attempt has regressed. Next step: restore saved_best (get_candidate base=saved_best) and try the state-switch-first form from the earlier handoff, keeping the object in $s1 and loading s0 after the switch.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795720517.7496412,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Compiled the draft with the do{}while(0) wrappers removed: 375 (worse than saved 210). The object stays in $s0 here while the target keeps it in $s1 and loads the 0x6c pointer into $s0 only after the state switch. The target also saves $s1 at 0x24($sp) before $ra. Next step: write the pointer-to-object as the register-held value, then try loading s0 = o->p6C after the switch, per the earlier handoff.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795806641.119343,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The inherited candidate does not compile (undeclared D_80074BB0 extern is present, but the __repair_rows label block gives a parse error at line 178 under sn-n64-281). Saved best 330 stands. Next step: rewrite the candidate without the goto/do-while wrappers, keep the object pointer in s1, and load the 0x6c pointer into s0 only after the state switch, as earlier handoffs suggest.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795829600.0496078,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Rewrote invalid __repair_rows goto block as direct `s0 = (Inner *)o->p6C;`; current compile score 150 (97.5%), 61 insns. Saved candidate now compiles. Residual target uses branch structure with switch dispatch: branch offsets 10620009 vs candidate 1062000a, subsequent beqz target 0xdc vs 0xe0; 4 instructions reordered in prologue around saved s1/a0 and return constant. Target assembly start: save s1 at +0x24, move a0 to s1, save ra +0x28, save s0 +0x20, load arg object, beqz with v0=1 delay, then another v0=1, load state and s0 pointer before dispatch. Approach remaining branch-target/instruction-order difference through state switch case structure and early return/layout.",
+  "by": "codex-gpt-6-luna-low-13",
+  "created_at": 1796070953.9360883,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
+ },
+ {
+  "function": "func_802439A0",
+  "text": "Inherited malformed source was repaired and compiled; candidate's 61 instructions score 150 (97.5%), not exact. Source has two identical extern s32 D_80074BB0 declarations (remove duplicate if this candidate revised). Remaining main issue is prologue statement scheduling and bounds: target saves s1, moves arg0 to s1, then saves ra and s0; our save order differs. Target also branches state==1 to 0x54 and zero test to 0xdc; our branch targets are 0x58 and 0xe0, due to one extra instruction on path layout. Keep object pointer in s1 and load p6C into s0 only after state switch (handoff prior). Current candidate's Obj* o and pre-switch s0=(Inner*)o->p6C cause target's pointer load before switch; source currently closes correctly but has dead do/while artifact in case3. Local independent statement-swap moved state=2 outside if and regressed to 765. Avoid repeating it. Exact assembly shows target initializes v0=1 redundantly before dispatch, then states with delay-slot constants; rearrange source organization or preserve dummy switch fallthrough only if aiming to match.",
+  "by": "codex-gpt-6-luna-low-11",
+  "created_at": 1796072595.2605004,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  }
 ]
