@@ -7239,15 +7239,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:002d2f8017ad44052caf230f34310f3c2407214a69ba431ef596219cceb6e7ec"
  },
  {
-  "function": "func_80241504",
-  "text": "Typed rewrite (pointer-cast fields, no M2C macros) compiles, score 4976 (54.7%). Target reads arg4 (f32) from the caller's stack at 0x10($sp) and has no frame on its path, while the candidate calls func_80241614 with a frame (addiu sp -0x18, sw ra). The target's first differing row is the stack-argument load; the call to func_80241614 probably sits on a different path or is a tail call. Next step: restructure so the func_80241614 call is a tail-call/ return-expression, and make arg4 a stack-passed f32 (check the prototype with guess_struct / find_similar for arg order before changing the signature).\nTyped rewrite with pointer-cast field access, no M2C macros\nCompiles; score 4976 (54.7%), 95 differing rows, frame and call-order mismatch",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795499253.3692894,
-  "score_before": 4976,
-  "score_after": 4976,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
- },
- {
   "function": "func_802541E4",
   "text": "Best 2055 (81.4%). Target case 0 reuses one loaded float (lw $t0,0x28($s1)) for both stores to s0+4 and s0+0x10 and an s32 load of 0x24 in $a3; my C reloads through f0 with swc1 each time. Tried hoisting loads into locals (a3, f0): no change. Next step: write case 0 so the 0x28 value is read once into an f32 local and stored to both destinations, and check the case-0 switch dispatch ('addiu $v0,$zero,-1' at the case 0 block start is missing in mine).",
   "by": "claude-haiku-low-3",
@@ -39226,15 +39217,6 @@
   "score_after": 27067
  },
  {
-  "function": "func_80241504",
-  "text": "Saved best revision d75f9afc448b6b877c4f scores 1285. Rechecked unchanged at 1285 after restoring candidate; two return paths still differ from target. Target begins with bc1f to continued work and puts add.s $fv1f,$fv1f,$ft0 in that branch delay slot; best C still emits bc1t to a separate early return. Splitting the squared-distance accumulation before the first if worsened score to 1980 and changed FP allocation. Two direct attempts without M2C_FIELD preamble failed compile; later corrected and verified saved baseline. Tried explicit accumulation after the early return check; worse (1980).\nSplit temp_fv1f final squared term into an += statement after the first early return check; score worsened 1285 to 1980.\nNo improvement; target delay slot still unresolved. Best candidate remains at 1285.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795676604.9545321,
-  "score_before": 1285,
-  "score_after": 1285,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
- },
- {
   "function": "func_801193E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-low, 2026-11-26): Not compiled. Saved best 646 (34 insns) is kept; the shown m2c candidate is not the best. Prior notes: target keeps s0=a2 and s1=a3, takes s2/s3 from stack 0x38/0x3c, and spills a1 to 0x14(sp); explicit s64 return and storage variants were all worse (971 to 1580). Next step (untested): start from saved_best via get_candidate(base=\"saved_best\") and change only the argument list order of the two callees so a1 is spilled and a2/a3 are the live pair.",
   "by": "claude-haiku-low-1",
@@ -48563,15 +48545,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
-  "function": "func_80241504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Current verified best 645 at revision 457880c606ae1aa6a0b1, improved from 1285 by rewriting first test to direct `< radiusSquared` return, preserving following far endpoint test. Target initial branch is bc1f to continuation with `add.s $fv1f,$fv1f,$ft0` in delay slot. Try sum as sequential accumulator assigned from second distance squared before branch, perhaps then condition `<` return to produce target branch polarity/delay scheduling. Saved draft has stale typo temp_ft1f undeclared; compile succeeded despite? Check source before editing.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795717188.0276072,
-  "score_before": 1285,
-  "score_after": 645,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
- },
- {
   "function": "func_8024953C",
   "text": "Not matched. Best saved score 740 (95 target insns) is the candidate to keep; the source I recompiled this session (the one with explicit s32 casts and no M2C macros) scored 841, which is worse, so do not use it as a base. Target differs mainly in stack layout: target saves $ra at 0x40 and uses $s0/$s1 for loop state, while candidates save $ra at 0x44 and use $s2. Target materialises `addiu $v0,$zero,1` before the loop body, which candidates place elsewhere. Next step: from the 740 source, try making var_s1 a loop-carried pointer-free counter declared after the first func_80299D50 call, and check whether a pad local (0x10 frame trick from shared notes) is needed to shift the spill slots.",
   "by": "claude-haiku-low-10",
@@ -48915,15 +48888,6 @@
   "created_at": 1795718643.5777209,
   "score_before": 2820,
   "score_after": 2820
- },
- {
-  "function": "func_80241504",
-  "text": "Stalled at 645 (94.1%). Two compiles this claim, no gain: (1) re-measured saved C, 645; (2) moved the arg2+arg4 sum and its square after the first-component subtractions, still 645 with identical diff. Target loads $a2 into $f19 and computes add.s into $f15, then loads the 4($a1)/4($a0) pair before 0($a1)/0($a0); ours loads 0 offsets first and uses $f16/$f0. Register allocation and load order differ throughout. Untested next step: split the sum into `f32 r = arg4; r += arg2;` declared before the first subtraction so the add happens against the y-diff's register.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795718697.2988114,
-  "score_before": 645,
-  "score_after": 645,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
  },
  {
   "function": "func_80250394",
@@ -59120,15 +59084,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c2d901b569f0477f14f0c9e5a2ee1ab57f26768d29ae393d9fa7e32ee8eb8506"
  },
  {
-  "function": "func_80241504",
-  "text": "Recompiled the inherited C with the temporaries declared and the redundant `farther:` label removed: score 230 (97.9%), down from the inherited 645. Target 110 insns, ours 110. What remains is register allocation only (46 rows): target puts arg2 in $f19 and computes add.s into $f15, and loads the 4-offset fields into $f17/$f16 before the 0-offset ones. Next step: try temporaries for the arg4+arg2 sum and the 4-offset loads with try_local_repairs, keeping the statement order as in this revision.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795825457.9552972,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
- },
- {
   "function": "func_802532D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not compiled by me yet. Saved best is 674 (rev 1424891646d131af12a7). Earlier agents report the target's `move $a0,$s1` sits in the func_80254840 jal delay slot, but candidates keep it before the branch; a struct out-param variant scored 970 (worse). Target frame 0x40, 115 insns.",
   "by": "claude-haiku-low-6",
@@ -67986,15 +67941,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2051553e73281ac18e5179a95258ac938e819d51971e039ac209e0e5ddfec6a"
  },
  {
-  "function": "func_80241504",
-  "text": "Best saved_best rev 87b117e8e2635834818d, score 230; 46 remaining rows are FP register allocation only. First diff: target mtc1 $a2,$f19 / add.s $f15,$f0,$f19 / mul.s $f15,$f15,$f15; ours mtc1 $a2,$f16 / add.s $f0,$f0,$f16 / mul.s $f15,$f0,$f0. Target allocates about 3 more FP pseudos before the arg2 copy, pushing most values 2-4 registers higher. Tried (all judged, no gain): in-place square -> 245 (sum+square coalesced into $f12); union s32->f32 bitcopy of arg2 -> same 230; single-expression square -> 230; inline sq helper -> 230; removing inline_fn entirely -> 670 (load order changed); Vec3 struct-pointer accesses -> 230; moving the radius sum after first component -> 230; local repairs (branch_orientation, default_into_else, split_scalar_lifetime) no gain; -O3, -fno-gcse, -fno-schedule-insns2 and sn-n64-272-0004 no gain.",
-  "by": "opencode-hy4-flash-free-21",
-  "created_at": 1795929242.0976398,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
- },
- {
   "function": "func_80104060",
   "text": "Session (claude-haiku-low-9): the saved candidate compiled after I rewrote it with explicit extern decls and plain do/while walks, but it scores 1700 (worse than saved best 510). Target: lui/lw of D_8004AD78 into $v1, beqz to skip, then a loop that re-reads *v1 until zero, then the same for D_8004AD7C. Diff starts at the first lui/lw of the global, with a `beql` vs `beqz` difference and a missing `move $a0,$zero` x3. Next step: restore the saved best (get_candidate base=saved_best), then try a loop shape with the null test on the loaded global value (`v = D_8004AD78; if (v) { do { v = *v; } while (v); }`) written so the first load is the global value itself, not a re-read.",
   "by": "claude-haiku-low-9",
@@ -73237,14 +73183,6 @@
   "score_after": 50
  },
  {
-  "function": "func_80241504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; released unworked at low effort. Saved best rev 87b117e8e2635834818d (score 230). Remaining 46 rows are FP register allocation only (target puts arg2 in $f19 and loads the 4-offset fields into $f17/$f16 first). Next step: compiler_passes(greg) to find which extra FP pseudos the ROM allocates before the arg2 copy.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795951154.9592094,
-  "score_before": 230,
-  "score_after": 230
- },
- {
   "function": "func_80113BE0",
   "text": "Stopping this session: the saved best (265, rev b4fece91976715210b5e) reproduced exactly and was already reached 6 times, so I did not resubmit it. Remaining 23 rows are FP register allocation plus two reorders: the early poly block (ROM has xx in $f3, y in $f2, coef loads in $f0; ours has xx in $f0), a nop before mul.s $f3,$f12,$f12 with the lui of D_1024B0 after it, and the tail. Next step: compute xx from xarg before the D_1024B0 loads so the early square lands in $f3, then judge with compile_patch.",
   "by": "claude-haiku-low-2",
@@ -76785,14 +76723,6 @@
   "score_before": 3059,
   "score_after": 3059,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a4d0afb8c487969228ab6fa5abcb5a3b6bdb925a5f99eaceb28435a36f8aa388"
- },
- {
-  "function": "func_80241504",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unworked. Handoff from prior agents still applies: best rev 87b117e8e2635834818d (score 230), remaining 46 rows are FP register allocation (target puts arg2 in $f19 before the 4-offset loads into $f17/$f16). Next step: compiler_passes(greg) to find the extra FP pseudos allocated before the arg2 copy.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795963142.4075878,
-  "score_before": 230,
-  "score_after": 230
  },
  {
   "function": "func_80278B74",
@@ -90891,5 +90821,75 @@
   "score_before": 450,
   "score_after": 450,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0313e47f4e06f5848a804a0231c20818a9755c36cb09d98da7c85bc357364a42"
+ },
+ {
+  "function": "func_80241504",
+  "text": "Typed rewrite (pointer-cast fields, no M2C macros) compiles, score 4976 (54.7%). Target reads arg4 (f32) from the caller's stack at 0x10($sp) and has no frame on its path, while the candidate calls func_80241614 with a frame (addiu sp -0x18, sw ra). The target's first differing row is the stack-argument load; the call to func_80241614 probably sits on a different path or is a tail call. Next step: restructure so the func_80241614 call is a tail-call/ return-expression, and make arg4 a stack-passed f32 (check the prototype with guess_struct / find_similar for arg order before changing the signature).\nTyped rewrite with pointer-cast field access, no M2C macros\nCompiles; score 4976 (54.7%), 95 differing rows, frame and call-order mismatch",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795499253.3692894,
+  "score_before": 4976,
+  "score_after": 4976,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
+ },
+ {
+  "function": "func_80241504",
+  "text": "Saved best revision d75f9afc448b6b877c4f scores 1285. Rechecked unchanged at 1285 after restoring candidate; two return paths still differ from target. Target begins with bc1f to continued work and puts add.s $fv1f,$fv1f,$ft0 in that branch delay slot; best C still emits bc1t to a separate early return. Splitting the squared-distance accumulation before the first if worsened score to 1980 and changed FP allocation. Two direct attempts without M2C_FIELD preamble failed compile; later corrected and verified saved baseline. Tried explicit accumulation after the early return check; worse (1980).\nSplit temp_fv1f final squared term into an += statement after the first early return check; score worsened 1285 to 1980.\nNo improvement; target delay slot still unresolved. Best candidate remains at 1285.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795676604.9545321,
+  "score_before": 1285,
+  "score_after": 1285,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
+ },
+ {
+  "function": "func_80241504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Current verified best 645 at revision 457880c606ae1aa6a0b1, improved from 1285 by rewriting first test to direct `< radiusSquared` return, preserving following far endpoint test. Target initial branch is bc1f to continuation with `add.s $fv1f,$fv1f,$ft0` in delay slot. Try sum as sequential accumulator assigned from second distance squared before branch, perhaps then condition `<` return to produce target branch polarity/delay scheduling. Saved draft has stale typo temp_ft1f undeclared; compile succeeded despite? Check source before editing.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795717188.0276072,
+  "score_before": 1285,
+  "score_after": 645,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
+ },
+ {
+  "function": "func_80241504",
+  "text": "Stalled at 645 (94.1%). Two compiles this claim, no gain: (1) re-measured saved C, 645; (2) moved the arg2+arg4 sum and its square after the first-component subtractions, still 645 with identical diff. Target loads $a2 into $f19 and computes add.s into $f15, then loads the 4($a1)/4($a0) pair before 0($a1)/0($a0); ours loads 0 offsets first and uses $f16/$f0. Register allocation and load order differ throughout. Untested next step: split the sum into `f32 r = arg4; r += arg2;` declared before the first subtraction so the add happens against the y-diff's register.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795718697.2988114,
+  "score_before": 645,
+  "score_after": 645,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
+ },
+ {
+  "function": "func_80241504",
+  "text": "Recompiled the inherited C with the temporaries declared and the redundant `farther:` label removed: score 230 (97.9%), down from the inherited 645. Target 110 insns, ours 110. What remains is register allocation only (46 rows): target puts arg2 in $f19 and computes add.s into $f15, and loads the 4-offset fields into $f17/$f16 before the 0-offset ones. Next step: try temporaries for the arg4+arg2 sum and the 4-offset loads with try_local_repairs, keeping the statement order as in this revision.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795825457.9552972,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
+ },
+ {
+  "function": "func_80241504",
+  "text": "Best saved_best rev 87b117e8e2635834818d, score 230; 46 remaining rows are FP register allocation only. First diff: target mtc1 $a2,$f19 / add.s $f15,$f0,$f19 / mul.s $f15,$f15,$f15; ours mtc1 $a2,$f16 / add.s $f0,$f0,$f16 / mul.s $f15,$f0,$f0. Target allocates about 3 more FP pseudos before the arg2 copy, pushing most values 2-4 registers higher. Tried (all judged, no gain): in-place square -> 245 (sum+square coalesced into $f12); union s32->f32 bitcopy of arg2 -> same 230; single-expression square -> 230; inline sq helper -> 230; removing inline_fn entirely -> 670 (load order changed); Vec3 struct-pointer accesses -> 230; moving the radius sum after first component -> 230; local repairs (branch_orientation, default_into_else, split_scalar_lifetime) no gain; -O3, -fno-gcse, -fno-schedule-insns2 and sn-n64-272-0004 no gain.",
+  "by": "opencode-hy4-flash-free-21",
+  "created_at": 1795929242.0976398,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2c3bba74477c12a6d99b3dc8a46587ac3822487ba971c3f35e1ae9e9626b894"
+ },
+ {
+  "function": "func_80241504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; released unworked at low effort. Saved best rev 87b117e8e2635834818d (score 230). Remaining 46 rows are FP register allocation only (target puts arg2 in $f19 and loads the 4-offset fields into $f17/$f16 first). Next step: compiler_passes(greg) to find which extra FP pseudos the ROM allocates before the arg2 copy.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795951154.9592094,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "func_80241504",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unworked. Handoff from prior agents still applies: best rev 87b117e8e2635834818d (score 230), remaining 46 rows are FP register allocation (target puts arg2 in $f19 before the 4-offset loads into $f17/$f16). Next step: compiler_passes(greg) to find the extra FP pseudos allocated before the arg2 copy.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795963142.4075878,
+  "score_before": 230,
+  "score_after": 230
  }
 ]
