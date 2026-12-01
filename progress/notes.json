@@ -7728,15 +7728,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:6b39cf6f75b77dceed6ee2f1af9135175b9257d25b56b4afccc03348b19b7258"
  },
  {
-  "function": "sqrtf",
-  "text": "Best 3910 (47.8%) with the m2c draft as-is, unchanged after one compile. Target uses tail jumps (j) to func_8011B834/func_8011B878 and a single mov.s/div.s path; the draft emits jal+nop and lui-heavy constant loads. Next step: rewrite the early-return paths as tail calls with no temporaries, then re-judge the xori $a0 sign handling.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795504251.8503573,
-  "score_before": 3910,
-  "score_after": 3910,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
- },
- {
   "function": "func_80104F44",
   "text": "Recovered compileable C by correcting invalid indexed expression `*((temp_a3 * 4) + (*(s32 **)(arg0+0x14)))` to `*(s32 *)(*(s32 **)(arg0+0x14) + temp_a3*4)`. This compiled and scored 1370 (81.9%, 77 candidate vs 76 target instructions). Another bounded edit adding `register` to temp_a3 did not change the diff; current candidate remains 1370. Remaining mismatch begins at how the compiler allocates page index: target uses `$a3` from `srl $a3,$v1,14` through compare/store, while C draft gets `$a1` and later inserts a move to `$a3`; dominant remaining differences occur in switch/control-flow lowering around magic constants and final byte access. Current draft's final `return *(s32 *)(buffer + (index & 0x3fff))` probably wrong width: target clearly loads `lbu`, so first fix to test after reclaim is cast result to u8 / make return value use byte load. Next step: change final dereference to `*(u8 *)...` and judge once, then address switch lowering.",
   "by": "codex-gpt-6-luna-low-1",
@@ -42535,15 +42526,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c47be54d55fda674bd07c1a2fd3a03e8db5fcbb74d819501ad712506b683cdc5"
  },
  {
-  "function": "sqrtf",
-  "text": "Current baseline reverified at 1995 (75 insns target). Tried handoff-inspired condensed/tail-call rewrite: score regressed to 3730 and omitted polynomial approximation. Restored last compiling candidate, not saved best, after a syntax-error experiment. Saved best m2c draft remains preserved and currently rechecked 1995. Target confirmed early sign-normalization branches, conditional mov.s in operand ordering, and division path uses bc1fl delay-slot subtraction + jump with div in delay slot. No reusable knowledge submitted.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795688623.0731878,
-  "score_before": 1995,
-  "score_after": 1995,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
- },
- {
   "function": "func_802C147C",
   "text": "Stalled at saved best 5235 (39.1%). Target stores s1 at 0x1c($sp) and uses it as loop count, s7 = D_8002DBD0, cursor base is D_8004568C in $s0. Candidate conflates cursor and counter (addiu 0x90 in delay slots). Variants tried this session: same source (5235), local repairs 4 trials best 5235. Next step: write the loop as separate cursor (s0 += 0x90) and counter (s1) with the D_8002DBD0 compare hoisted before the loop, and check the callee-saved spill order (s1 at 0x1c, s7 at 0x34) against the target.\nsame C with pointer-cursor and counter kept as separate variables; compile_and_diff unchanged at 5235\nscore 5235 unchanged; diff still shows s2/s5/s4 spill order instead of target s1/s7",
   "by": "claude-haiku-low-11",
@@ -51447,14 +51429,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
  },
  {
-  "function": "sqrtf",
-  "text": "Compiled the m2c-style candidate once: compile error, D_102950 undeclared and the name conflicts with the built-in __builtin_sqrtf. Saved best remains the m2c draft at 3910. Untested next step: declare D_102950 as a proper table (get_function section=declarations), rename the function to match its real symbol, then apply the handoff's tail-call rewrite of the early-return paths.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795728197.9484122,
-  "score_before": 1385,
-  "score_after": 1385
- },
- {
   "function": "func_80109318",
   "text": "Saved best remains score 1690. Shared func_80108908 call experiment scored 2160; changing func_80108D1C prototype based on its matched f32 return scored 2220. Local parameter-mask/assigned-call-scope/reassigned-local-inline variants scored 2205/1690/2195. Target after func_80108D1C loads its return value as an s32 from the table into a1, then performs trunc.w.s on global fv0 into a3, jumps to the common call setup. Candidate has no correct shared flow; branch at first mismatch still goes to 0x110 vs target 0x98. The f32 prototype is correct for func_80108D1C itself but not as the second call's argument type here; target passes the table word as integer and the return float is discarded. Next experiment: recover revision 60db75b5219e264f386e and change func_80108D1C call to a statement (discard its f32 return), then pass *(s32 *)(D_8001E5B0 + index * 12) to func_80108908's fourth integer argument while setting its third/fourth args per target as separate branch-prepared a3 value; inspect delay-slot flow before another broad rewrite.",
   "by": "codex-gpt-6-luna-low-7",
@@ -51800,15 +51774,6 @@
   "created_at": 1795729609.2699525,
   "score_before": 3930,
   "score_after": 3930
- },
- {
-  "function": "sqrtf",
-  "text": "Not matched. Best compiling candidate scores 1540 (79%), worse than saved best 1385 from the older m2c-based source. Two attempts this session: (1) the `extern f32 D_102950[]` version compiles; the first mismatch is `bc1fl .L8c` / `j sqrtf+0x98` in the target against `bc1tl .L94` in ours, and the constant loads are re-lui'd each time. (2) a `f32 *tbl = (f32 *)0x102930` version had a paren-count parse error and was not fixed. Next step: restore saved_best, then restructure the polynomial-plus-branch layout to match the `bc1fl` early exit before touching registers.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795729686.9959276,
-  "score_before": 1995,
-  "score_after": 1540,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
  },
  {
   "function": "func_8010B5DC",
@@ -54516,15 +54481,6 @@
   "score_before": 185,
   "score_after": 170,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:6ca7c5afb9fef6f4665af177c23560294d64fae7ffc3779671627f2108d5d959"
- },
- {
-  "function": "sqrtf",
-  "text": "Best remains 1385 (saved, older m2c-based source); restored-from-saved not yet tried. Tried: hoisting D_102930 via a named extern (D_102930[0]) gave 1685, worse than 1540. Target loads the table base once (lui $v1,0x10; addiu $v0,$v1,%lo(D_00102930)) and reuses it for lwc1 $f0,0x2930($v1); branch is bc1fl to .L8c then j sqrtf+0x98. Next step: restore saved_best (1385) and rewrite the coefficient block to use a single base pointer local so the compiler emits one lui before the polynomial. The name clash with built-in sqrtf gives a conflicting-types warning; consider checking whether a rename is needed.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795804635.7072833,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
  },
  {
   "function": "func_8010C5E8",
@@ -57863,15 +57819,6 @@
   "score_before": 1090,
   "score_after": 1090,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2211f41cfaf29b3330d1826cef4d7486a05a2c8c8ae78a0ba129f0c5984a6c8"
- },
- {
-  "function": "sqrtf",
-  "text": "Claude-haiku-low: compiled the m2c-based source once with the typedef/extern fixed (D_102950 as f32 array). Score 1540 (80 vs 75 insns), worse than saved best 1385. Mismatch: target uses one `bc1fl .L8c` then `j sqrtf+0x98` tail jump and loads the table base once via `addiu $v0,$v1,%lo(D_00102930)`; candidate reloads `lui $at,0x10` for each constant and emits `bc1tl .L94`. Untested next step: restore saved_best (1385) and rewrite the final clamp/polynomial so the table base is a single local pointer (`f32 *tbl = (f32 *)0x102930;`) and the sign branch is written so GCC emits bc1fl.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795819027.146521,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
  },
  {
   "function": "func_8026F288",
@@ -66236,15 +66183,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
-  "function": "sqrtf",
-  "text": "Best verified score 1025, revision 88e0b697603626959123 (improved from saved 1385). Rewriting the ratio conditional as `if (var_fv1f < var_fa0 * *(f32*)0x102990) { var_fa0_2 = var_fv1f / var_fa0; goto sqrt_tail; } var_a0 ^= 1; var_fa0_2=(var_fa0-var_fv1f)/(var_fv1f+var_fa0); sqrt_tail:;` improves the early branch layout. Remaining largest issue is coefficient table addresses: target loads base once with `lui $v1,0x10; addiu $v0,$v1,%lo(D_00102930)` and reads offsets 0x1c..0; original candidate uses absolute constant pointers which generate repeated `lui $at,0x10`. Incorrect array indexing for D_102950 generated raw address 0x0010001C instead of target base around 0x0010294C; avoid that expression. Target addresses: D_00102930 polynomial coefficient block, threshold at 0x00102990, and D_102950 is the 16-entry final offset table. Target has bc1fl at ratio branch, `j sqrtf+0x98` with division in delay slot for the alternate branch, and zero-input path joins return at +0x98. Further improvement likely needs declared table symbols/labels that resolve to actual addresses and encourage common base register. Function name sqrtf triggers builtin prototype warning; compiler still succeeds. Attempted proper extern array declarations failed due candidate-local M2C_UNK mismatch and invalid pointer-plus syntax, so saved best remains revision 88e0...",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795901799.6808767,
-  "score_before": 1540,
-  "score_after": 1025,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
- },
- {
   "function": "func_8010EE1C",
   "text": "Best current verified score 590. Two safe edits removed artificial no-op do-while wrappers around b=D_80075518 and p=*(b+0x40)+0x2C; this restores 590. Reversing helper arg order produced score 1961; using 100.0f instead of raw 0x42C80000 scored 720; while(cnt!=0) shape scored 610. Target still differs in reordered outer helper args/setup and loop branch: target beqz count then bnez backedge (branch delay does decrement), while candidate's if/goto yields beqz offset +0x10 and jump. A malformed do-while attempt failed parsing; saved best restored.",
   "by": "codex-gpt-6-luna-low-7",
@@ -67595,14 +67533,6 @@
   "score_before": 1925,
   "score_after": 1925,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b33aa7575c18905e2719924ee59f04dec2f501835553dad930385fd5077243cb"
- },
- {
-  "function": "sqrtf",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. The saved best (1020-1025) is the handoff's rewrite with the early-branch goto. The residual is the lui/%lo split for the table at 0x102930: the target uses `lui $v1,0x10` plus `addiu $v0,$v1,%lo(D_00102930)` and loads 0x18/0x1c from $v0, while the draft uses `lui $at` and loads directly from $at. Next step: write the coefficient base as one local pointer (`f32 *tbl = (f32 *)0x102930;`) so the hi-half is computed once, then compile once to see if the residual changes.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795928292.9664094,
-  "score_before": 1020,
-  "score_after": 1020
  },
  {
   "function": "func_8010BABC",
@@ -76777,14 +76707,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
  },
  {
-  "function": "sqrtf",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim clean. The machine draft fails to compile (D_102950 undeclared, and the name clashes with the built-in sqrtf). Next step: declare the table at 0x102950 as a proper array, rename the function to its real symbol, then apply the handoff's early-goto/tail rewrite.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795963610.4046578,
-  "score_before": 1020,
-  "score_after": 1020
- },
- {
   "function": "func_8025BF90",
   "text": "Target body is 216 instructions and computes 0x34-byte record accesses from D_209890; it ends with indirect jump through absent jtbl_209F50 indexed by D_80074BB0-1. Prior drafts cannot materialize jump cases without importing table data. I tried redraft with record/table declarations; it still produced a cut switch. A minimal table-dispatch sketch failed compile due undeclared D_80072CB0, and I restored saved stub. Best score remains 19670; no useful full-body improvement.",
   "by": "codex-gpt-6-luna-low-1",
@@ -83068,15 +82990,6 @@
   "score_before": 2250,
   "score_after": 2250,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:97cc3cec96a9246bd6a946346a1009ab77e8be839833322a5994ebc6159f31ec"
- },
- {
-  "function": "sqrtf",
-  "text": "Improved from historical 1020 to verified best 720 by declaring D_102930 as f32[8] and D_102950 as f32[16], preserving descending polynomial expression. Target coefficient base sequence is lui v1,0x10; addiu v0,v1,%lo(D_102930), then loads offsets 0x1c..0. Indexed-array source formed unwanted base/offset relocation and allocated f2 instead of target f3. Attempted explicit pointer shift (D_102930+4) and sequential loads; scores 1055 and compile errors for malformed dense expression. Restored saved_best score 720.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796081589.5484154,
-  "score_before": 720,
-  "score_after": 720,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
  },
  {
   "function": "func_80109918",
@@ -90891,5 +90804,92 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4e64698e8197f19434245ddba28bf0cfb2676cd5bd0a022376e59f0e1dfaf9e9"
+ },
+ {
+  "function": "sqrtf",
+  "text": "Best 3910 (47.8%) with the m2c draft as-is, unchanged after one compile. Target uses tail jumps (j) to func_8011B834/func_8011B878 and a single mov.s/div.s path; the draft emits jal+nop and lui-heavy constant loads. Next step: rewrite the early-return paths as tail calls with no temporaries, then re-judge the xori $a0 sign handling.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795504251.8503573,
+  "score_before": 3910,
+  "score_after": 3910,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
+ },
+ {
+  "function": "sqrtf",
+  "text": "Current baseline reverified at 1995 (75 insns target). Tried handoff-inspired condensed/tail-call rewrite: score regressed to 3730 and omitted polynomial approximation. Restored last compiling candidate, not saved best, after a syntax-error experiment. Saved best m2c draft remains preserved and currently rechecked 1995. Target confirmed early sign-normalization branches, conditional mov.s in operand ordering, and division path uses bc1fl delay-slot subtraction + jump with div in delay slot. No reusable knowledge submitted.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795688623.0731878,
+  "score_before": 1995,
+  "score_after": 1995,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
+ },
+ {
+  "function": "sqrtf",
+  "text": "Compiled the m2c-style candidate once: compile error, D_102950 undeclared and the name conflicts with the built-in __builtin_sqrtf. Saved best remains the m2c draft at 3910. Untested next step: declare D_102950 as a proper table (get_function section=declarations), rename the function to match its real symbol, then apply the handoff's tail-call rewrite of the early-return paths.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795728197.9484122,
+  "score_before": 1385,
+  "score_after": 1385
+ },
+ {
+  "function": "sqrtf",
+  "text": "Not matched. Best compiling candidate scores 1540 (79%), worse than saved best 1385 from the older m2c-based source. Two attempts this session: (1) the `extern f32 D_102950[]` version compiles; the first mismatch is `bc1fl .L8c` / `j sqrtf+0x98` in the target against `bc1tl .L94` in ours, and the constant loads are re-lui'd each time. (2) a `f32 *tbl = (f32 *)0x102930` version had a paren-count parse error and was not fixed. Next step: restore saved_best, then restructure the polynomial-plus-branch layout to match the `bc1fl` early exit before touching registers.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795729686.9959276,
+  "score_before": 1995,
+  "score_after": 1540,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
+ },
+ {
+  "function": "sqrtf",
+  "text": "Best remains 1385 (saved, older m2c-based source); restored-from-saved not yet tried. Tried: hoisting D_102930 via a named extern (D_102930[0]) gave 1685, worse than 1540. Target loads the table base once (lui $v1,0x10; addiu $v0,$v1,%lo(D_00102930)) and reuses it for lwc1 $f0,0x2930($v1); branch is bc1fl to .L8c then j sqrtf+0x98. Next step: restore saved_best (1385) and rewrite the coefficient block to use a single base pointer local so the compiler emits one lui before the polynomial. The name clash with built-in sqrtf gives a conflicting-types warning; consider checking whether a rename is needed.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795804635.7072833,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
+ },
+ {
+  "function": "sqrtf",
+  "text": "Claude-haiku-low: compiled the m2c-based source once with the typedef/extern fixed (D_102950 as f32 array). Score 1540 (80 vs 75 insns), worse than saved best 1385. Mismatch: target uses one `bc1fl .L8c` then `j sqrtf+0x98` tail jump and loads the table base once via `addiu $v0,$v1,%lo(D_00102930)`; candidate reloads `lui $at,0x10` for each constant and emits `bc1tl .L94`. Untested next step: restore saved_best (1385) and rewrite the final clamp/polynomial so the table base is a single local pointer (`f32 *tbl = (f32 *)0x102930;`) and the sign branch is written so GCC emits bc1fl.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795819027.146521,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
+ },
+ {
+  "function": "sqrtf",
+  "text": "Best verified score 1025, revision 88e0b697603626959123 (improved from saved 1385). Rewriting the ratio conditional as `if (var_fv1f < var_fa0 * *(f32*)0x102990) { var_fa0_2 = var_fv1f / var_fa0; goto sqrt_tail; } var_a0 ^= 1; var_fa0_2=(var_fa0-var_fv1f)/(var_fv1f+var_fa0); sqrt_tail:;` improves the early branch layout. Remaining largest issue is coefficient table addresses: target loads base once with `lui $v1,0x10; addiu $v0,$v1,%lo(D_00102930)` and reads offsets 0x1c..0; original candidate uses absolute constant pointers which generate repeated `lui $at,0x10`. Incorrect array indexing for D_102950 generated raw address 0x0010001C instead of target base around 0x0010294C; avoid that expression. Target addresses: D_00102930 polynomial coefficient block, threshold at 0x00102990, and D_102950 is the 16-entry final offset table. Target has bc1fl at ratio branch, `j sqrtf+0x98` with division in delay slot for the alternate branch, and zero-input path joins return at +0x98. Further improvement likely needs declared table symbols/labels that resolve to actual addresses and encourage common base register. Function name sqrtf triggers builtin prototype warning; compiler still succeeds. Attempted proper extern array declarations failed due candidate-local M2C_UNK mismatch and invalid pointer-plus syntax, so saved best remains revision 88e0...",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795901799.6808767,
+  "score_before": 1540,
+  "score_after": 1025,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
+ },
+ {
+  "function": "sqrtf",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. The saved best (1020-1025) is the handoff's rewrite with the early-branch goto. The residual is the lui/%lo split for the table at 0x102930: the target uses `lui $v1,0x10` plus `addiu $v0,$v1,%lo(D_00102930)` and loads 0x18/0x1c from $v0, while the draft uses `lui $at` and loads directly from $at. Next step: write the coefficient base as one local pointer (`f32 *tbl = (f32 *)0x102930;`) so the hi-half is computed once, then compile once to see if the residual changes.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795928292.9664094,
+  "score_before": 1020,
+  "score_after": 1020
+ },
+ {
+  "function": "sqrtf",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim clean. The machine draft fails to compile (D_102950 undeclared, and the name clashes with the built-in sqrtf). Next step: declare the table at 0x102950 as a proper array, rename the function to its real symbol, then apply the handoff's early-goto/tail rewrite.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795963610.4046578,
+  "score_before": 1020,
+  "score_after": 1020
+ },
+ {
+  "function": "sqrtf",
+  "text": "Improved from historical 1020 to verified best 720 by declaring D_102930 as f32[8] and D_102950 as f32[16], preserving descending polynomial expression. Target coefficient base sequence is lui v1,0x10; addiu v0,v1,%lo(D_102930), then loads offsets 0x1c..0. Indexed-array source formed unwanted base/offset relocation and allocated f2 instead of target f3. Attempted explicit pointer shift (D_102930+4) and sequential loads; scores 1055 and compile errors for malformed dense expression. Restored saved_best score 720.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796081589.5484154,
+  "score_before": 720,
+  "score_after": 720,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
  }
 ]
