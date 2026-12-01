@@ -5471,15 +5471,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:021721a54eded77436e5228246aeb415ddc807a8465a2aefbe1075c997cf92a9"
  },
  {
-  "function": "func_802B1C9C",
-  "text": "Draft stack layout is wrong. Target frame is 0xb0 with sdc1 $f20 at 0xa8($sp), mtc1 $zero,$f20 used as a zero, and sw of the arg0->0x54/0x58 values at 0x34/0x38($sp). My 0x90 frame with an f32 sp28[7] array scores 2373, worse than the saved best 1733. Next step: model the 0x54/0x58/0x5C loads as a s32 temp copy into locals, and add a double local for the zero that is kept in $f20.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795495461.9098642,
-  "score_before": 1733,
-  "score_after": 1733,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
- },
- {
   "function": "func_802B167C",
   "text": "Best 2331 (53%). Frame is the main gap: target addiu $sp,-0xb0 with s0 saved at 0xa0($sp); candidate frame is 0x70. Recompile with a larger local set (~0x40 more bytes, e.g. extra f32/f64 locals) before tuning registers. Swapping sp28 to doubles is untested. Compile re-judged the same source as already seen, so no new score.\nre-compiled unchanged candidate\nno score change (2331)",
   "by": "claude-haiku-low-2",
@@ -21708,15 +21699,6 @@
   "score_after": 260
  },
  {
-  "function": "func_802B1C9C",
-  "text": "Target frame 0xb0; saved draft frame differed. volatile s32 sp90 improved 1733 to 1694 and emitted s0 save, but candidate frame 0xa8 and spill offset 0x94 vs target 0x90; branch delay/beqz and fs0 zero argument remain different. volatile unsigned int produced identical diff. No untried local repair families.\nRechecked saved baseline score 1733. volatile s32 sp90 improved to 1694 and emitted target sw s0 save, but frame is 0xa8 and spill at sp+0x94. Changing to volatile unsigned int gave identical diff. Stack/frame/call local repair families returned no untried applicable variants.\nBest revision ca2c47f6dd88bc3f30be retained at score 1694; equivalent unsigned type diff also recorded.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795575089.991792,
-  "score_before": 1694,
-  "score_after": 1694,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
- },
- {
   "function": "func_801069C0",
   "text": "Best 200 (95.9%), revision 55840b640ce2a741a038. Source: obj=func_801043F8(0x230); if (arg3==0xA && arg2==0x7A) base=(s32)D_8004CA38 else base=func_801043F8(arg1*8,3,0); func_80116790(obj,arg3,arg0,0,base+arg1*8,arg2); func_801171A0(obj); return obj. Still missing: the target's `addiu a1,zero,3` and `move a2,zero` as a distinct pair before the shared call. The goto-shared form (a114c0d) also scores 200 with the same diff. Tried worse: nested if (250), local idx/cls copies (840). Next step: compile a version where the second call is written with an explicit arg setup that the compiler cannot CSE with the first call, e.g. separate temporaries for the 3 and 0 constants, to see if the pair is emitted in the else block only.",
   "by": "claude-haiku-low-7",
@@ -23459,14 +23441,6 @@
   "score_before": 5915,
   "score_after": 2420,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9f3077e2f7c59ce7930abfe9baa731a570048e3a46e341f555ad670f066de0f9"
- },
- {
-  "function": "func_802B1C9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unchanged so the claim does not block others. Same shape as func_802B0488: target frame 0xb0 with sdc1 $f20 at 0xa8, zero-double argument via mtc1 $zero,$f20, and loads from arg0 +0x54/0x58/0x5C copied to stack at 0x34/0x38/0x3c. Saved best 1733. Next step: check the frame-size and f20 double local first, using func_802B0488's findings as the template.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795579393.532174,
-  "score_before": 1694,
-  "score_after": 1694
  },
  {
   "function": "func_802BFAE8",
@@ -25537,15 +25511,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:2dabae0aa16d4278a8940dfc7235f442de2880d18dfd7e66dc81154eb807bf50"
  },
  {
-  "function": "func_802B1C9C",
-  "text": "Best saved: 1685 (revision b73b4449d8767c20b2e1), down from 1694 by changing char sp44[0x30] to [0x38]. Target frame is 0xb0 and ours is 0xa8, so the stack layout is still off. Target also has a zero-double argument via mtc1 $zero,$f20 that we do not reproduce, and the 0x54/0x58/0x5C loads go to stack in a different order. Next step: give the local frame an extra 8-byte slot to reach 0xb0, then check whether the f20 double local is a separate variable from sp28.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795583679.2713997,
-  "score_before": 1694,
-  "score_after": 1685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
- },
- {
   "function": "func_80287608",
   "text": "Not matched. Saved best 1201 is still the best. Two rewrites this session: a version with base/ent locals scored 3313 (too many saved s-regs, frame 0x30 vs target 0x18); a version using D_8007B1E0 directly with the inlined D_212078 index scored 1591 (frame 0x20, bgtz vs target bgtzl, return-value reuse in a3). Target keeps only s0 and ra, and v0 feeds a3 directly (v+0x16), so v must not be spilled. The 0x6C multiply is shl/sub chain (x*7*4*... = 108x). The 0x64 multiply is (3x*8+x)*4 = 100x. Next step: restore saved_best, then change only the second-call branch to a `bgtzl`-style early-out and drop the fall-through return so the first call's v>0 jumps straight to the body.",
   "by": "claude-haiku-low-8",
@@ -27097,14 +27062,6 @@
   "score_before": 645,
   "score_after": 550,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ac2e8aa7ade652e567c41935424f8ceac6303de72de7d99fb05c070bb7bd1620"
- },
- {
-  "function": "func_802B1C9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim doesn't block others. Same family as func_802B1914, which I checked this session: the saved draft's frame is wrong (0xa8 vs the target's 0xb0), the float constants 1.0f/0.95f through .rdata fail to link at the function address, and the target zeroes a double via mtc1/mfc1 into $f20 saved at 0xa8($sp). Next step: fix the frame to 0xb0 with a double local first, then judge the float-constant lowering.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795585741.2399411,
-  "score_before": 1685,
-  "score_after": 1685
  },
  {
   "function": "func_80221728",
@@ -29578,15 +29535,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:2dabae0aa16d4278a8940dfc7235f442de2880d18dfd7e66dc81154eb807bf50"
  },
  {
-  "function": "func_802B1C9C",
-  "text": "claude-haiku-low-10: compiled saved candidate once (score 1685, unchanged, 52 vs 50 insns). Differences: target stores $v0 to 0x90($sp) twice and has beqz before mtc1 $zero,$f20; candidate stores to 0x9c. Not tried further at low effort. Next step: reproduce the 0x90 sp slot for the volatile temp and check the beqz/mtc1 ordering.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795590273.0216753,
-  "score_before": 1685,
-  "score_after": 1685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
- },
- {
   "function": "func_80244A58",
   "text": "Compiled inherited candidate once; score 3308 (same best). Confirmed boundary evidence: extent 0x120 bytes is complete; terminal return/delay slot within boundary is normal. Main obstacle remains absent jump table at 0x2028F0; attempted extern `D_002028F0[5]` resolves to ?.rdata and linker reports no ROM address. Diff also shows target frame 0x38 with stack floats at sp+0x18 (callee writes three floats there); candidate frame 0x30 and uses f20 spill, likely wrong floating local model. Next step: restore jump-table data/import at 0x2028F0 or derive switch manually and avoid fake extern; after that model required local float buffer at sp+0x18 to achieve frame 0x38.",
   "by": "codex-gpt-6-luna-low-1",
@@ -31540,15 +31488,6 @@
   "score_before": 520,
   "score_after": 520,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:12fe83b863cb0f61c8214a1cea671c432f66f42f2d39ec5750acffe3edf31b57"
- },
- {
-  "function": "func_802B1C9C",
-  "text": "claude-haiku-low-8: Compiled saved candidate once (f1f0d11445f5dabb4fe6, score 1685, unchanged). Still differs in stack layout: target stores $v0 to 0x90($sp) twice and branches beqz $v0,0xb4; candidate uses 0x9c and 0xbc. Also target has mtc1 $zero,$f20 / mfc1 $a1,$f20 zero-double sequence absent from candidate. Next step: change the sp74/sp90 declaration so the temp_v0 spill lands at 0x90 (try moving sp90 above sp74 or dropping the volatile on sp90), then compile once.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795621671.5494113,
-  "score_before": 1685,
-  "score_after": 1685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
  },
  {
   "function": "func_801193E0",
@@ -35408,15 +35347,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2cdb1570a47e7adf214bd89cdbcc3a31b14f2e923962deb9d5ad366b8adebabc:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
  },
  {
-  "function": "func_802B1C9C",
-  "text": "Re-compiled saved candidate b73b4449d8767c20b2e1 unchanged: score 1685 (66.3%). Target spills $v0 to 0x90($sp) twice and has beqz $v0,0xb4; candidate uses 0x9c and beqz at 0xbc. Target has mtc1 $zero,$f20 / mfc1 $a1,$f20 that candidate lacks. Next step: change the stack-local layout (sp90/sp74/sp28 sizes or order) so the spill slot lands at 0x90 with frame 0xb0, then re-check the zero-double via mtc1/mfc1 into $f20.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795655820.4419503,
-  "score_before": 1685,
-  "score_after": 1685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
- },
- {
   "function": "func_80279730",
   "text": "Tried a rewrite with s16 timer, no do/while, and a cast-wrapped store: still 1301 (saved best 1163 is better, from the earlier handoff). Remaining diff: target does the four float-constant loads (lui $at,0x21 + lwc1 for 0x2143D0/D4/D8/DC) right after the mult, before the stack stores, and passes 0 args without the extra `move $a1,$zero` x3 and `sw $zero,0x18($sp)` shape. Next step: restore saved_best (1163) and try getting the float args into locals declared after the call (`f32 fa = *(f32*)0x2143DC;` etc.) so GCC schedules the loads after mfhi.",
   "by": "claude-haiku-low-27",
@@ -38682,14 +38612,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cdfb8d8eeabac4bd5910143e361615caf02dc26094531f865ab323a1f75eea96"
- },
- {
-  "function": "func_802B1C9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond claim. Saved best 1685 (revision b73b4449d8767c20b2e1) recompiles unchanged. Draft fails to compile: D_8002C834 undeclared; declare it as extern s32 first. Residual: target spills $v0 to 0x90($sp) twice and branches beqz at 0xb4; ours has the spill at 0x9c and beqz at 0xbc, so the frame is wrong (target 0xb0). Target also zeroes a double with mtc1 $zero,$f20 / mfc1 $a1,$f20 which ours lacks. Next step: fix the stack-local sizes/order so the spill lands at 0x90 with frame 0xb0, then add the double zero. Same family as func_802B1914 and func_802B1AD4.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795670492.0327885,
-  "score_before": 1685,
-  "score_after": 1685
  },
  {
   "function": "func_80237708",
@@ -42956,15 +42878,6 @@
   "score_before": 280,
   "score_after": 265,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c3ba0ee9b8f6b99a246c71b7a04d32c62f83ba339e6e6bf6573c02386d22d9e9"
- },
- {
-  "function": "func_802B1C9C",
-  "text": "Stuck at 1685 (66.3%); compile of the saved candidate reproduced it, and this exact source was already tried 8 times by 5 agents. Frame is the core problem: target spills $v0 to 0x90($sp) and branches beqz at 0xb4 (frame 0xb0); candidate spills to 0x9c and branches at 0xbc. Target also hoists the three arg0 field loads (0x54/0x58/0x5c) and the zeroed f20 double before the first call. Next step: try shrinking the sp44 pad or the sp74 array so the spill lands at 0x90, before attempting register or order edits.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795683986.859345,
-  "score_before": 3087,
-  "score_after": 1685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
  },
  {
   "function": "func_8011E320",
@@ -47551,15 +47464,6 @@
   "score_after": 1655
  },
  {
-  "function": "func_802B1C9C",
-  "text": "Tried 2 compiles. (1) Declared `extern s32 D_8002C834;` and replaced inline_fn with plain *(f32*) reads: compiles, score 1685 (same as saved best). Residual: target spills $v0 to 0x90($sp), frame 0xb0, beqz at 0xb4; ours spills at 0x9c, beqz at 0xbc. (2) Added `char pad[16]; if (0) pad[0]=0;`: score 1699, worse, frame became 0xc0. The target frame is smaller than the draft, so the pad is the wrong direction. Next step: shrink the frame (remove or shrink sp44[0x38] / sp10[0x18] locals, or check whether sp28[7] is really 7 floats) before tuning float order.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795700103.4129066,
-  "score_before": 1685,
-  "score_after": 1685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
- },
- {
   "function": "func_80297748",
   "text": "Saved best 1392 reproduces (same source, recompiled once). Remaining diff: target has frame 0x38 with sdc1 $f20 at 0x20($sp), ldc1 $f22 at 0x30($sp), and keeps cvt.s.w in $f21 across the first jal; ours uses cvt.d.w with a 0x30 frame. Prior tries: extra unused f64 local (no effect); f32 temp for the 0x21590C term (1712, worse). Next step: make the first float multiply take a f32 int-converted value (cvt.s.w) held in a callee-saved reg across the jal, and add a second saved f64 to reach frame 0x38.",
   "by": "claude-haiku-low-10",
@@ -51157,15 +51061,6 @@
   "score_before": 841,
   "score_after": 841,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0b4883b257373170e8d9b2cb563c4ffc5e55c6fb7793348d52c462c51c32a71a"
- },
- {
-  "function": "func_802B1C9C",
-  "text": "Two compiles this claim, neither better than saved best 1685 (revision b73b4449d8767c20b2e1). (1) Saved candidate recompiled unchanged: 1685, already judged at this best by 7 agents. Target spills $v0 to 0x90($sp) and branches beqz at 0xb4; ours spills to 0x9c and branches at 0xbc. (2) Added `u8 pad[16]; if (0) pad[0]=0;` per the frame-padding trick: frame went 0xb0 to 0xc0 and score worsened to 1693, so the pad is wrong here (the candidate frame is already too large). Next step: restore saved best and shrink the frame, e.g. drop sp80/sp10 sizes or remove sp44 (0x38) to get a 0xb0 frame, then recheck the $v0 spill offset 0x90 before touching float code.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795717205.654529,
-  "score_before": 2822,
-  "score_after": 1685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
  },
  {
   "function": "func_80275274",
@@ -56242,14 +56137,6 @@
   "score_before": 3565,
   "score_after": 1340,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1863ea9aadbf6f1aefbdea5cd0d58ea1cc11d32b3da62c67a833f6b19a400dfa"
- },
- {
-  "function": "func_802B1C9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Same family as func_802B0488: the target frame is 0xb0 with s0/ra at 0xa0/0xa4 and an sdc1 $f20 spill at 0xa8, but the saved draft gets the frame wrong. Its D_8002C834 is undeclared, so declare it extern first. Next step: add a 0x10 pad (u8 pad[16]; if(0) pad[0]=0;) or an f64 local to reach frame 0xb0, and keep the Words3 whole-struct copy of arg0+0x54..0x5c.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795737154.5276444,
-  "score_before": 1685,
-  "score_after": 1685
  },
  {
   "function": "func_80250C2C",
@@ -86712,15 +86599,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a3cf18b903de71c0c6150f5fc195abd6db806b4267b8187c95614c0bf06d4c76"
  },
  {
-  "function": "func_802B1C9C",
-  "text": "Target frame 0xB0 with s0/ra/fs0 at 0xA0/0xA4/0xA8. Target branch delay slot stores v0 at sp+0x90; draft spills/reloads ahead of branch and treats field loads as float loads/stores rather than integer lw/sw. Target call buffer is sp+0x44, size 0x38. Avoid further blind array extent changes. Next experiment: model three fields as s32 loads/staging (not float inline function) and branch-scoped f32 zero to elicit mtc1/mfc1 fs0, preserving frame.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796077783.9980936,
-  "score_before": 1593,
-  "score_after": 1593,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
- },
- {
   "function": "func_802BFAE8",
   "text": "Kept saved best revision 9c12fb1ff1eb9e4ea6e7 (rechecked score 630). Rewrote from assembly twice: flat indexed loop (score 800) and initial-zero-guarded loop with live count reload (765); neither beat saved candidate. Target has an initial count check, then processes three signed 16-bit values per record with float multiply/truncation. Next: start from saved best or m2c draft, inspect full target-vs-best diff, test a distinct register-allocation/source-shape hypothesis.",
   "by": "codex-gpt-6-luna-low-17",
@@ -90841,5 +90719,127 @@
   "score_before": 992,
   "score_after": 992,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e2eb2bf9d91204ad1a0a2c2969a7ee9dc12aa925f98380197872a9cea8256b73"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "Draft stack layout is wrong. Target frame is 0xb0 with sdc1 $f20 at 0xa8($sp), mtc1 $zero,$f20 used as a zero, and sw of the arg0->0x54/0x58 values at 0x34/0x38($sp). My 0x90 frame with an f32 sp28[7] array scores 2373, worse than the saved best 1733. Next step: model the 0x54/0x58/0x5C loads as a s32 temp copy into locals, and add a double local for the zero that is kept in $f20.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795495461.9098642,
+  "score_before": 1733,
+  "score_after": 1733,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "Target frame 0xb0; saved draft frame differed. volatile s32 sp90 improved 1733 to 1694 and emitted s0 save, but candidate frame 0xa8 and spill offset 0x94 vs target 0x90; branch delay/beqz and fs0 zero argument remain different. volatile unsigned int produced identical diff. No untried local repair families.\nRechecked saved baseline score 1733. volatile s32 sp90 improved to 1694 and emitted target sw s0 save, but frame is 0xa8 and spill at sp+0x94. Changing to volatile unsigned int gave identical diff. Stack/frame/call local repair families returned no untried applicable variants.\nBest revision ca2c47f6dd88bc3f30be retained at score 1694; equivalent unsigned type diff also recorded.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795575089.991792,
+  "score_before": 1694,
+  "score_after": 1694,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unchanged so the claim does not block others. Same shape as func_802B0488: target frame 0xb0 with sdc1 $f20 at 0xa8, zero-double argument via mtc1 $zero,$f20, and loads from arg0 +0x54/0x58/0x5C copied to stack at 0x34/0x38/0x3c. Saved best 1733. Next step: check the frame-size and f20 double local first, using func_802B0488's findings as the template.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795579393.532174,
+  "score_before": 1694,
+  "score_after": 1694
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "Best saved: 1685 (revision b73b4449d8767c20b2e1), down from 1694 by changing char sp44[0x30] to [0x38]. Target frame is 0xb0 and ours is 0xa8, so the stack layout is still off. Target also has a zero-double argument via mtc1 $zero,$f20 that we do not reproduce, and the 0x54/0x58/0x5C loads go to stack in a different order. Next step: give the local frame an extra 8-byte slot to reach 0xb0, then check whether the f20 double local is a separate variable from sp28.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795583679.2713997,
+  "score_before": 1694,
+  "score_after": 1685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim doesn't block others. Same family as func_802B1914, which I checked this session: the saved draft's frame is wrong (0xa8 vs the target's 0xb0), the float constants 1.0f/0.95f through .rdata fail to link at the function address, and the target zeroes a double via mtc1/mfc1 into $f20 saved at 0xa8($sp). Next step: fix the frame to 0xb0 with a double local first, then judge the float-constant lowering.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795585741.2399411,
+  "score_before": 1685,
+  "score_after": 1685
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "claude-haiku-low-10: compiled saved candidate once (score 1685, unchanged, 52 vs 50 insns). Differences: target stores $v0 to 0x90($sp) twice and has beqz before mtc1 $zero,$f20; candidate stores to 0x9c. Not tried further at low effort. Next step: reproduce the 0x90 sp slot for the volatile temp and check the beqz/mtc1 ordering.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795590273.0216753,
+  "score_before": 1685,
+  "score_after": 1685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "claude-haiku-low-8: Compiled saved candidate once (f1f0d11445f5dabb4fe6, score 1685, unchanged). Still differs in stack layout: target stores $v0 to 0x90($sp) twice and branches beqz $v0,0xb4; candidate uses 0x9c and 0xbc. Also target has mtc1 $zero,$f20 / mfc1 $a1,$f20 zero-double sequence absent from candidate. Next step: change the sp74/sp90 declaration so the temp_v0 spill lands at 0x90 (try moving sp90 above sp74 or dropping the volatile on sp90), then compile once.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795621671.5494113,
+  "score_before": 1685,
+  "score_after": 1685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "Re-compiled saved candidate b73b4449d8767c20b2e1 unchanged: score 1685 (66.3%). Target spills $v0 to 0x90($sp) twice and has beqz $v0,0xb4; candidate uses 0x9c and beqz at 0xbc. Target has mtc1 $zero,$f20 / mfc1 $a1,$f20 that candidate lacks. Next step: change the stack-local layout (sp90/sp74/sp28 sizes or order) so the spill slot lands at 0x90 with frame 0xb0, then re-check the zero-double via mtc1/mfc1 into $f20.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795655820.4419503,
+  "score_before": 1685,
+  "score_after": 1685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond claim. Saved best 1685 (revision b73b4449d8767c20b2e1) recompiles unchanged. Draft fails to compile: D_8002C834 undeclared; declare it as extern s32 first. Residual: target spills $v0 to 0x90($sp) twice and branches beqz at 0xb4; ours has the spill at 0x9c and beqz at 0xbc, so the frame is wrong (target 0xb0). Target also zeroes a double with mtc1 $zero,$f20 / mfc1 $a1,$f20 which ours lacks. Next step: fix the stack-local sizes/order so the spill lands at 0x90 with frame 0xb0, then add the double zero. Same family as func_802B1914 and func_802B1AD4.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795670492.0327885,
+  "score_before": 1685,
+  "score_after": 1685
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "Stuck at 1685 (66.3%); compile of the saved candidate reproduced it, and this exact source was already tried 8 times by 5 agents. Frame is the core problem: target spills $v0 to 0x90($sp) and branches beqz at 0xb4 (frame 0xb0); candidate spills to 0x9c and branches at 0xbc. Target also hoists the three arg0 field loads (0x54/0x58/0x5c) and the zeroed f20 double before the first call. Next step: try shrinking the sp44 pad or the sp74 array so the spill lands at 0x90, before attempting register or order edits.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795683986.859345,
+  "score_before": 3087,
+  "score_after": 1685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "Tried 2 compiles. (1) Declared `extern s32 D_8002C834;` and replaced inline_fn with plain *(f32*) reads: compiles, score 1685 (same as saved best). Residual: target spills $v0 to 0x90($sp), frame 0xb0, beqz at 0xb4; ours spills at 0x9c, beqz at 0xbc. (2) Added `char pad[16]; if (0) pad[0]=0;`: score 1699, worse, frame became 0xc0. The target frame is smaller than the draft, so the pad is the wrong direction. Next step: shrink the frame (remove or shrink sp44[0x38] / sp10[0x18] locals, or check whether sp28[7] is really 7 floats) before tuning float order.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795700103.4129066,
+  "score_before": 1685,
+  "score_after": 1685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "Two compiles this claim, neither better than saved best 1685 (revision b73b4449d8767c20b2e1). (1) Saved candidate recompiled unchanged: 1685, already judged at this best by 7 agents. Target spills $v0 to 0x90($sp) and branches beqz at 0xb4; ours spills to 0x9c and branches at 0xbc. (2) Added `u8 pad[16]; if (0) pad[0]=0;` per the frame-padding trick: frame went 0xb0 to 0xc0 and score worsened to 1693, so the pad is wrong here (the candidate frame is already too large). Next step: restore saved best and shrink the frame, e.g. drop sp80/sp10 sizes or remove sp44 (0x38) to get a 0xb0 frame, then recheck the $v0 spill offset 0x90 before touching float code.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795717205.654529,
+  "score_before": 2822,
+  "score_after": 1685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Same family as func_802B0488: the target frame is 0xb0 with s0/ra at 0xa0/0xa4 and an sdc1 $f20 spill at 0xa8, but the saved draft gets the frame wrong. Its D_8002C834 is undeclared, so declare it extern first. Next step: add a 0x10 pad (u8 pad[16]; if(0) pad[0]=0;) or an f64 local to reach frame 0xb0, and keep the Words3 whole-struct copy of arg0+0x54..0x5c.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795737154.5276444,
+  "score_before": 1685,
+  "score_after": 1685
+ },
+ {
+  "function": "func_802B1C9C",
+  "text": "Target frame 0xB0 with s0/ra/fs0 at 0xA0/0xA4/0xA8. Target branch delay slot stores v0 at sp+0x90; draft spills/reloads ahead of branch and treats field loads as float loads/stores rather than integer lw/sw. Target call buffer is sp+0x44, size 0x38. Avoid further blind array extent changes. Next experiment: model three fields as s32 loads/staging (not float inline function) and branch-scoped f32 zero to elicit mtc1/mfc1 fs0, preserving frame.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796077783.9980936,
+  "score_before": 1593,
+  "score_after": 1593,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
  }
 ]
