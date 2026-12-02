@@ -20,8 +20,8 @@ void func_80114380(u8 arg0)
         i--;
     } while (i >= 0);
     q = D_8004EDF0;
-    dst = (u8 *)q;
     q[15] = 1;
+    dst = (u8 *)q;
     i = 0;
     cnt = &D_8004EDEC;
     pat.b[0] = 0xFF;
