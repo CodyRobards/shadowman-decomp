@@ -5561,15 +5561,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0b4df0e03a4360014a73b27a3fa79c75b6bb8e5f7d66b4590614a533a6fa916f"
  },
  {
-  "function": "func_80299248",
-  "text": "Tried a hand-cleaned m2c draft (plain f32 stores through (u8*) offsets, one reused temp for 0x215A10). Score 870 (83.5%), worse than saved best 390. Target loads D_80036BE0 into $a2 with $a1=0, so the argument order to func_80296BC0 looks wrong in my version (I passed 0 first). Next step: swap the argument order to match the target register use, retest, and start from saved_best (390) if it regresses.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795495675.061371,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
- },
- {
   "function": "func_8028BF20",
   "text": "Best score 210 (96.1%), revision c57b3e9ef6f97655bbde. Remaining diff: the target loads D_8007AFF8 into $v0 (lw $v0,%lo(D_8007AFF8)($v0)) and reuses $v0 for the 0xC0/0x84 field loads, while mine loads into $v1. Also the target computes the 0x84 float before the 0xC0 check in some order. Tried: a local-base rewrite of the D_8007AFF8 uses; no change. Next step: try storing D_8007AFF8 in a local pointer before the first 0xC0 test so the first load's destination register changes.\nrewrite of D_8007AFF8 uses with a local base; no score change\nscore unchanged at 210",
   "by": "claude-haiku-low-2",
@@ -21617,15 +21608,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5598cea428a0fe4211a73a5c2a3cd1c19e40385ec2b2d2825b1355ef93aadfe7"
  },
  {
-  "function": "func_80299248",
-  "text": "Saved/rechecked best score 390 (92.6%), target 53 vs draft 54 instructions. ABI declaration ordering is unresolved: target call setup is a1=0 and a2=&D_80036BE0, whereas saved source declaration/call produces a0=0, a1=&D_80036BE0. Swapping prototype params caused same score and same diff, while casts/argument swap variants scored 640 and 925. Thus C call order alone did not shift regs; likely actual callee has an extra leading/hidden argument or variadic/prototype mismatch. Other residuals are mostly ordering of operations, including loading 0x215A10 before a call and matching 0x215A14 value to f1. Do not repeat simple prototype swap.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795575756.926765,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
- },
- {
   "function": "func_801133B0",
   "text": "Session (haiku-low-1): restored saved_best 91f9ca1e65d965383bfc (re-verified 405). try_local_repairs on it: 6 variants, best equal 405 (loop-var swap of var_t0/var_t1), others 420-425. No improvement. Target begins 'move $t3,$zero' then 'move $t1,$zero' and 'move $t7,$a0'; candidate instead uses t5 for row base. Next step: try a version where the outer loop is a pointer over arg0 held in t7 (var_a0 kept as a separate register from the inner loop pointer), with the inner accumulate written as sp[] += via a temp reused per row.",
   "by": "claude-haiku-low-1",
@@ -23460,15 +23442,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
-  "function": "func_80299248",
-  "text": "Not matched. Best C at saved revision 8d6aa6368a89bf053dd5 scored 445 (saved best 390 from another source). Fixed: call is func_80296BC0(a0, 0, &D_80036BE0) with a0 passed through, so signature takes void *a0. Remaining diff: prologue/stack and float scheduling. Hoisting 0x215A0C into a temp scored 582 (adds saved fp reg), so reverted. Next step: start from saved_best 390 and fix the 0x215A08/0x215A0C load order, not the temp.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795580010.8937376,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
- },
- {
   "function": "func_80297174",
   "text": "Tried a clean redraft (D_8007DB88 declared as extern s32, read as f32 at +4). It compiles but scores 2375, worse than saved best 2080. Target scales the loop by 0x66666667 magic-multiply quotient (lui/ori/mult), and the draft emits trunc.w.s/mfc1 with different register order, so the loop-count derivation is the main mismatch. Next step: start from saved best revision af9fc4da25ec0cfc9220 and only change how temp_a0 is computed (e.g. divide-by-10 written as an explicit (s32)scale/10 with scale declared before the multiply) rather than the store section.",
   "by": "claude-haiku-low-8",
@@ -25138,15 +25111,6 @@
   "created_at": 1795583414.9083061,
   "score_before": 840,
   "score_after": 840
- },
- {
-  "function": "func_80299248",
-  "text": "Best saved candidate remains historical score 390 (revision 4d634b1838633c56aaf0); recheck as needed. Current hand rewrite scored 1120. Replacing aggregate copy at +0xC with individual copy stores from fields 0,4,8 scored 490 then 460; still worse, but shows target does explicit loads and writes +0xC,+0x10,+0x14. Its corresponding target loads are into v1,a3,t0; candidate used v0,v1,a0. Candidate 460 also has third func_8022EBE8 call before final stores, unlike target where swc1 to +0x38 occurs before copy-load block. Call declaration exploration had stale/errors; no valid verdict. Next step: restore best and reorder copy stores as separate statements after swc1 +0x38, then see whether allocator emits target registers/schedule.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795583436.2523923,
-  "score_before": 1120,
-  "score_after": 460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
  },
  {
   "function": "func_8028D5F0",
@@ -27921,15 +27885,6 @@
   "score_before": 1010,
   "score_after": 1010,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:e2eb2bf9d91204ad1a0a2c2969a7ee9dc12aa925f98380197872a9cea8256b73"
- },
- {
-  "function": "func_80299248",
-  "text": "Two bounded tries this session, neither matched. (1) Draft with `*(f32*)` field writes and the 0xC/0x10/0x14 copy as three s32 copies: score 460, first mismatch is the func_80296BC0 call. Target loads &D_80036BE0 into $a2 and zero into $a1, so the call looks like three args (a0 earlier, a1=0, a2=&D). (2) Changing the prototype to (s32, s32, void*) and passing (0, 0, &D_80036BE0): score 550, worse. Target has no `move $a0,$zero` before the call, so a0 is not a literal 0 there. Next step: recover the true a0 source (value live into the function, or a global) before changing the call again. Also the 0xC copy is the 12-byte aggregate-copy note from the prior handoff; try __repair_words3 copy as one struct assignment.\nRecovered-typed draft (score 460) and a 3-arg prototype passing literal 0,0 (score 550, worse)\nBoth unmatched; first mismatch is the func_80296BC0 call argument setup (target: lui $a2 / move $a1,$zero, no move $a0)",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795587763.6638367,
-  "score_before": 460,
-  "score_after": 460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
  },
  {
   "function": "func_802B7270",
@@ -37796,14 +37751,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
-  "function": "func_80299248",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 390 (unchanged from prior sessions). Target calls func_8022EBE8 repeatedly and reuses the last call's $fv0 for two adjacent stores (0x28 and 0x2C): the draft calls it separately for each field, which is the likely residual. Next step: write the 0x28/0x2C pair as one call result stored twice, then check the 0x30/0x34 pair the same way. Also verify func_80296BC0 arguments (the notes flag the extra pointer argument).",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795667432.1443233,
-  "score_before": 390,
-  "score_after": 390
  },
  {
   "function": "func_8022ADB0",
@@ -93058,5 +93005,67 @@
   "score_before": 1881,
   "score_after": 370,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80299248",
+  "text": "Tried a hand-cleaned m2c draft (plain f32 stores through (u8*) offsets, one reused temp for 0x215A10). Score 870 (83.5%), worse than saved best 390. Target loads D_80036BE0 into $a2 with $a1=0, so the argument order to func_80296BC0 looks wrong in my version (I passed 0 first). Next step: swap the argument order to match the target register use, retest, and start from saved_best (390) if it regresses.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795495675.061371,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
+ },
+ {
+  "function": "func_80299248",
+  "text": "Saved/rechecked best score 390 (92.6%), target 53 vs draft 54 instructions. ABI declaration ordering is unresolved: target call setup is a1=0 and a2=&D_80036BE0, whereas saved source declaration/call produces a0=0, a1=&D_80036BE0. Swapping prototype params caused same score and same diff, while casts/argument swap variants scored 640 and 925. Thus C call order alone did not shift regs; likely actual callee has an extra leading/hidden argument or variadic/prototype mismatch. Other residuals are mostly ordering of operations, including loading 0x215A10 before a call and matching 0x215A14 value to f1. Do not repeat simple prototype swap.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795575756.926765,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
+ },
+ {
+  "function": "func_80299248",
+  "text": "Not matched. Best C at saved revision 8d6aa6368a89bf053dd5 scored 445 (saved best 390 from another source). Fixed: call is func_80296BC0(a0, 0, &D_80036BE0) with a0 passed through, so signature takes void *a0. Remaining diff: prologue/stack and float scheduling. Hoisting 0x215A0C into a temp scored 582 (adds saved fp reg), so reverted. Next step: start from saved_best 390 and fix the 0x215A08/0x215A0C load order, not the temp.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795580010.8937376,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
+ },
+ {
+  "function": "func_80299248",
+  "text": "Best saved candidate remains historical score 390 (revision 4d634b1838633c56aaf0); recheck as needed. Current hand rewrite scored 1120. Replacing aggregate copy at +0xC with individual copy stores from fields 0,4,8 scored 490 then 460; still worse, but shows target does explicit loads and writes +0xC,+0x10,+0x14. Its corresponding target loads are into v1,a3,t0; candidate used v0,v1,a0. Candidate 460 also has third func_8022EBE8 call before final stores, unlike target where swc1 to +0x38 occurs before copy-load block. Call declaration exploration had stale/errors; no valid verdict. Next step: restore best and reorder copy stores as separate statements after swc1 +0x38, then see whether allocator emits target registers/schedule.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795583436.2523923,
+  "score_before": 1120,
+  "score_after": 460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
+ },
+ {
+  "function": "func_80299248",
+  "text": "Two bounded tries this session, neither matched. (1) Draft with `*(f32*)` field writes and the 0xC/0x10/0x14 copy as three s32 copies: score 460, first mismatch is the func_80296BC0 call. Target loads &D_80036BE0 into $a2 and zero into $a1, so the call looks like three args (a0 earlier, a1=0, a2=&D). (2) Changing the prototype to (s32, s32, void*) and passing (0, 0, &D_80036BE0): score 550, worse. Target has no `move $a0,$zero` before the call, so a0 is not a literal 0 there. Next step: recover the true a0 source (value live into the function, or a global) before changing the call again. Also the 0xC copy is the 12-byte aggregate-copy note from the prior handoff; try __repair_words3 copy as one struct assignment.\nRecovered-typed draft (score 460) and a 3-arg prototype passing literal 0,0 (score 550, worse)\nBoth unmatched; first mismatch is the func_80296BC0 call argument setup (target: lui $a2 / move $a1,$zero, no move $a0)",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795587763.6638367,
+  "score_before": 460,
+  "score_after": 460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
+ },
+ {
+  "function": "func_80299248",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 390 (unchanged from prior sessions). Target calls func_8022EBE8 repeatedly and reuses the last call's $fv0 for two adjacent stores (0x28 and 0x2C): the draft calls it separately for each field, which is the likely residual. Next step: write the 0x28/0x2C pair as one call result stored twice, then check the 0x30/0x34 pair the same way. Also verify func_80296BC0 arguments (the notes flag the extra pointer argument).",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795667432.1443233,
+  "score_before": 390,
+  "score_after": 390
+ },
+ {
+  "function": "func_80299248",
+  "text": "Best verified 25, revision 457235efc477cc4805f5. Keep six calls: jal delay slots store previous return, and f2C is third return. Preload 215A10 before third call (180\u219260); preload 215A0C before byte clear (60\u219225). Only adjacent float loads swapped and f4C value in f1 instead of f0. Volatile loads scored 520\u2013840. Next step: test distinct local for f4C and explicit ordering of the two nonvolatile loads.",
+  "by": "codex-gpt-6.2-sol-low-3",
+  "created_at": 1796188929.9614537,
+  "score_before": 180,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
  }
 ]
