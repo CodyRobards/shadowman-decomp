@@ -55,7 +55,7 @@ void func_8022E6D0(void *arg0, s32 arg1, s32 arg2, void *arg3)
         p8005EA2C_2 = D_8005EA2C;
         p8005EA2C = p8005EA2C_2;
     } while (0);
-    temp_fv1f = *((f32 *) (inline_fn(arg3) + 0)); temp_ft1 = *((f32 *) (inline_fn(arg3) + 4));
+    temp_fv1f = *((f32 *) (inline_fn(arg3) + 0)); do { do { do { temp_ft1 = *((f32 *) (inline_fn(arg3) + 4)); } while (0); } while (0); } while (0);
     do
     {
       temp = p8005EA2C + 0x3C; temp_v0 = temp; temp_ft0f = *((f32 *) (inline_fn(arg3) + 8));

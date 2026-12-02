@@ -29,7 +29,18 @@ s32 func_802DA6E0(void)
   temp_s2 = *((s32 *) (inline_fn(&D_8007DC30) + 0x3E0));
   switch ((u32) temp_s2)
   {
-    case 1:
+    case 0:
+      if (__repair_phase_temp_v1 != 0)
+    {
+      return __repair_phase_temp_v1;
+    }
+      *((s32 *) (inline_fn(&D_8007DC30) + 0x3E0)) = 0;
+      *((s32 *) (inline_fn(&D_8007DC10) + 0)) = 0;
+      *((u8 *) (inline_fn(&D_8007DC10) + 5)) = (u8) (*((u8 *) (inline_fn(&D_8007DC30) + 0x3EB)));
+      *((void **) (inline_fn(&D_8007DC10) + 0x14)) = (void *) ((((*((u8 *) (inline_fn(&D_8007DC30) + 0x3EB))) & 0xFF) * 0x3C) + (((u8 *) (&D_8007DC30)) + 0x38));
+      func_80116EB0(&D_8005901C, &D_80046380, 1);
+      return 1;
+  case 1:
       if (__repair_phase_temp_v1 == 6)
     {
       do
@@ -80,19 +91,6 @@ s32 func_802DA6E0(void)
       return 1;
     }
       return __repair_phase_var_v0;
-
-    case 0:
-      if (__repair_phase_temp_v1 != 0)
-    {
-      return __repair_phase_temp_v1;
-    }
-      *((s32 *) (inline_fn(&D_8007DC30) + 0x3E0)) = 0;
-      *((s32 *) (inline_fn(&D_8007DC10) + 0)) = 0;
-      *((u8 *) (inline_fn(&D_8007DC10) + 5)) = (u8) (*((u8 *) (inline_fn(&D_8007DC30) + 0x3EB)));
-      *((void **) (inline_fn(&D_8007DC10) + 0x14)) = (void *) ((((*((u8 *) (inline_fn(&D_8007DC30) + 0x3EB))) & 0xFF) * 0x3C) + (((u8 *) (&D_8007DC30)) + 0x38));
-      func_80116EB0(&D_8005901C, &D_80046380, 1);
-      return 1;
-
     case 2:
       temp_v1 = __repair_phase_temp_v1;
       if (__repair_phase_temp_v1 == 0)
@@ -110,11 +108,9 @@ s32 func_802DA6E0(void)
 
     }
       return temp_v1;
-
     default:
       return 1;
-
-  }
+    }
 
 }
 

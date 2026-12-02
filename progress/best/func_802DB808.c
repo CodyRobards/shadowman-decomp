@@ -36,6 +36,7 @@ extern M2C_UNK D_8007E480;
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0xc0, 0xc4, 0xc8, 0xcc, 0xd0, 0xd4, 0xd8, 0xdc, 0xe0, 0xe4, 0xf0, 0xf4, 0x100, 0x104, 0x110, 0x114, 0x120, 0x124, 0x128, 0x12c], gap at: 0xe8. */
 void func_802DB808(s32 arg0) {
+    s32 *__base_D_8002C1B0;
     f32 sp30[3];
     f32 sp40[3];
     f32 sp50[3];
@@ -95,7 +96,8 @@ void func_802DB808(s32 arg0) {
     temp_f28 = *(f32 *)0x2D7D84;
     temp_f23 = *(f32 *)0x2D7D88;
     spA0 = 3;
-    D_8002C1B0 = temp_v0;
+    __base_D_8002C1B0 = &D_8002C1B0;
+    (*__base_D_8002C1B0) = temp_v0;
     func_802397D0(D_8005EA2C + 0x3C);
     func_80239864(&D_8002D330, D_8005EA2C + 0x3C);
     temp_s0 = (u32) (arg0 & 0xFF) >> 2;
@@ -133,7 +135,7 @@ loop_1:
     var_f21 = 0.0f;
     temp_f24 = (temp_f28 / (f32) D_2D7D7C) * *(f32 *)0x2D7DA4;
     temp_v0_2 = func_8021E37C(4);
-    if ((temp_v0_2 != 0) && (temp_f7_3 = *(f32 *)0x2D7DA8, temp_f20_2 = *(f32 *)0x2D7DB0, sp70[1] = 0.0f, temp_f2 = temp_f24 + temp_f7_3 + *(f32 *)0x2D7DAC, sp70[2] = 0, sp70[0] = temp_f7_3, sp80[0] = temp_f2, temp_f3 = *(s32 *)(var_s6 + &D_8007E080), sp80[2] = 0, sp30[0] = temp_f7_3, sp30[1] = temp_f23, sp30[2] = 0, sp40[0] = temp_f7_3, sp40[1] = -temp_f23, sp40[2] = 0, sp50[0] = temp_f2, sp50[2] = 0, sp60[0] = temp_f2, sp60[2] = 0, sp80[1] = temp_f3, sp50[1] = temp_f3 + temp_f23, sp60[1] = temp_f3 - temp_f23, func_80222C6C(temp_v0_2, sp30[0], temp_f23, 0, 0, M2C_BITWISE(s64, temp_f20_2), M2C_BITWISE(f32, spAF), (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x40), temp_f22 = *(f32 *)0x2D7DB4, func_80222C6C(temp_v0_2 + 0x10, sp40[0], sp40[1], sp40[2], 0, (s64) temp_f22, temp_f20_2, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x40), temp_f20_3 = *(f32 *)0x2D7DB8, func_80222C6C(temp_v0_2 + 0x20, sp60[0], sp60[1], sp60[2], 0, (s64) temp_f22, temp_f20_3, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x40), var_s3 = 0, func_80222C6C(temp_v0_2 + 0x30, sp50[0], sp50[1], sp50[2], 0, M2C_BITWISE(s64, temp_f20_3), M2C_BITWISE(f32, spAF), (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x40), func_80222D10(temp_v0_2, 4, 4, D_8002C1B0 + 0x40, sp90), temp_v0_3 = func_8021E37C(0x1E * 4), var_s2_2 = 1, (temp_v0_3 != 0))) {
+    if ((temp_v0_2 != 0) && (temp_f7_3 = *(f32 *)0x2D7DA8, temp_f20_2 = *(f32 *)0x2D7DB0, sp70[1] = 0.0f, temp_f2 = temp_f24 + temp_f7_3 + *(f32 *)0x2D7DAC, sp70[2] = 0, sp70[0] = temp_f7_3, sp80[0] = temp_f2, temp_f3 = *(s32 *)(var_s6 + &D_8007E080), sp80[2] = 0, sp30[0] = temp_f7_3, sp30[1] = temp_f23, sp30[2] = 0, sp40[0] = temp_f7_3, sp40[1] = -temp_f23, sp40[2] = 0, sp50[0] = temp_f2, sp50[2] = 0, sp60[0] = temp_f2, sp60[2] = 0, sp80[1] = temp_f3, sp50[1] = temp_f3 + temp_f23, sp60[1] = temp_f3 - temp_f23, func_80222C6C(temp_v0_2, sp30[0], temp_f23, 0, 0, M2C_BITWISE(s64, temp_f20_2), M2C_BITWISE(f32, spAF), (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x40), temp_f22 = *(f32 *)0x2D7DB4, func_80222C6C(temp_v0_2 + 0x10, sp40[0], sp40[1], sp40[2], 0, (s64) temp_f22, temp_f20_2, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x40), temp_f20_3 = *(f32 *)0x2D7DB8, func_80222C6C(temp_v0_2 + 0x20, sp60[0], sp60[1], sp60[2], 0, (s64) temp_f22, temp_f20_3, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x40), var_s3 = 0, func_80222C6C(temp_v0_2 + 0x30, sp50[0], sp50[1], sp50[2], 0, M2C_BITWISE(s64, temp_f20_3), M2C_BITWISE(f32, spAF), (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x40), func_80222D10(temp_v0_2, 4, 4, (*__base_D_8002C1B0) + 0x40, sp90), temp_v0_3 = func_8021E37C(0x1E * 4), var_s2_2 = 1, (temp_v0_3 != 0))) {
         if (1 < 0x1E) {
             var_s1_2 = temp_v0_3;
             var_v0 = 1 * 4;
@@ -172,18 +174,18 @@ loop_1:
                 temp_s1 = var_s1_2 + 0x10;
                 var_s3 = var_s3 + 1 + 1 + 1 + 1;
                 var_s2_2 += 1;
-                func_80222C6C(var_s1_2, sp30[0], sp30[1], sp30[2], 0, 0, var_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x30);
+                func_80222C6C(var_s1_2, sp30[0], sp30[1], sp30[2], 0, 0, var_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x30);
                 temp_s1_2 = temp_s1 + 0x10;
                 var_f21 += temp_f27;
-                func_80222C6C(temp_s1, sp40[0], sp40[1], sp40[2], 0, (s64) temp_f22, var_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x30);
+                func_80222C6C(temp_s1, sp40[0], sp40[1], sp40[2], 0, (s64) temp_f22, var_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x30);
                 temp_s1_3 = temp_s1_2 + 0x10;
-                func_80222C6C(temp_s1_2, sp60[0], sp60[1], sp60[2], 0, (s64) temp_f22, var_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x30);
+                func_80222C6C(temp_s1_2, sp60[0], sp60[1], sp60[2], 0, (s64) temp_f22, var_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x30);
                 var_s1_2 = temp_s1_3 + 0x10;
-                func_80222C6C(temp_s1_3, sp50[0], sp50[1], sp50[2], 0, 0, var_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x30);
+                func_80222C6C(temp_s1_3, sp50[0], sp50[1], sp50[2], 0, 0, var_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x30);
                 var_v0 = var_s2_2 * 4;
             } while (var_s2_2 < 0x1E);
         }
-        func_80222D10(temp_v0_3, var_s3, 4, D_8002C1B0 + 0x30, sp90);
+        func_80222D10(temp_v0_3, var_s3, 4, (*__base_D_8002C1B0) + 0x30, sp90);
         temp_v0_4 = func_8021E37C(4);
         if (temp_v0_4 != 0) {
             temp_f3_2 = sp80[1];
@@ -209,14 +211,14 @@ loop_1:
             sp80[0] = temp_f2_2;
             sp50[0] = temp_f2_2;
             sp60[0] = temp_f2_2;
-            func_80222C6C(temp_v0_4, sp30[0], temp_f7_4, sp70[2], 0, (s64) temp_f22_2, temp_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x40);
-            func_80222C6C(temp_v0_4 + 0x10, sp40[0], sp40[1], sp40[2], 0, (s64) sp70[2], temp_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x40);
+            func_80222C6C(temp_v0_4, sp30[0], temp_f7_4, sp70[2], 0, (s64) temp_f22_2, temp_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x40);
+            func_80222C6C(temp_v0_4 + 0x10, sp40[0], sp40[1], sp40[2], 0, (s64) sp70[2], temp_f21, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x40);
             temp_f21_2 = *(f32 *)0x2D7DC8;
             spA0 -= 1;
-            func_80222C6C(temp_v0_4 + 0x20, sp60[0], sp60[1], sp60[2], 0, (s64) sp70[2], temp_f21_2, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x40);
+            func_80222C6C(temp_v0_4 + 0x20, sp60[0], sp60[1], sp60[2], 0, (s64) sp70[2], temp_f21_2, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x40);
             spAF += spB7;
-            func_80222C6C(temp_v0_4 + 0x30, sp50[0], sp50[1], sp50[2], 0, (s64) temp_f22_2, temp_f21_2, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, D_8002C1B0 + 0x40);
-            func_80222D10(temp_v0_4, 4, 4, D_8002C1B0 + 0x40, sp90);
+            func_80222C6C(temp_v0_4 + 0x30, sp50[0], sp50[1], sp50[2], 0, (s64) temp_f22_2, temp_f21_2, (s32) spAF, (s32) spAF, (s32) spAF, (s32) spAF, (*__base_D_8002C1B0) + 0x40);
+            func_80222D10(temp_v0_4, 4, 4, (*__base_D_8002C1B0) + 0x40, sp90);
             var_s6 -= 0x80;
             if (spA0 < 0) {
 

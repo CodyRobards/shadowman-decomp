@@ -32,6 +32,7 @@ unsigned int func_802C7ABC(void)
   s32 *temp_a0;
   s32 *temp_s0;
   s32 *var_a0;
+  s32 *var_a0_entry;
   s32 var_a2;
   s32 var_a2_2;
   f32 temp_fs0;
@@ -70,7 +71,7 @@ unsigned int func_802C7ABC(void)
     if ((var_s2 == 0) && (var_s1 == 0))
     {
       var_a2 = 0x12;
-      var_a0 = &D_80075568;
+      var_a0_entry = &D_80075568;
       var_v0_arm = 0x28;
       goto block_53;
     }
@@ -81,7 +82,7 @@ unsigned int func_802C7ABC(void)
         if (var_s2 == 0)
         {
           var_a2 = 0x12;
-          var_a0 = &D_80075568;
+          var_a0_entry = &D_80075568;
           var_v0_arm = 0x28;
           goto block_53;
         }
@@ -89,7 +90,7 @@ unsigned int func_802C7ABC(void)
       }
       if (((*((s16 *) (((char *) (&D_80075518)) + 4))) == 0x19) && (var_s1 == 0))
       {
-        var_a0 = &D_80075568;
+        var_a0_entry = &D_80075568;
         var_a2 = 0x12;
         var_v0_arm = 0x28;
         goto block_53;

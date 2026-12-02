@@ -66,8 +66,8 @@ void func_802A8F34(s32 arg0) {
         do { goto loop_goto_1; } while (0);
     }
     do {
-    {
-        var_s2 += 1;
+    {/*__repair_loop_weight*/do {
+        var_s2 += 1;} while (0);
         temp_ret = func_80113AD0();
         m2c_initial_frame.view_sp20.value = (f32) (temp_ret % 360);
         temp_ret_2 = func_80113AD0((temp_ret / 360) * 3);
@@ -77,6 +77,7 @@ void func_802A8F34(s32 arg0) {
         func_80239AEC(&m2c_initial_frame.view_sp20.value, &m2c_initial_frame.view_sp30.value, (temp_ret_3 / 360) * 3);
         temp_ft2 = M2C_FIELD(temp_s4, f32 *, 4);
         temp_ft1f = M2C_FIELD(temp_s4, f32 *, 8);
+        (void)&temp_ft0f;
         temp_ft0f = (D_80036DB4 * m2c_initial_frame.view_sp30.value) + (temp_ft2 * m2c_initial_frame.view_sp34.value) + (temp_ft1f * m2c_initial_frame.view_sp38.value);
         m2c_initial_frame.view_sp10.value = temp_ft0f;
         M2C_FIELD(&m2c_initial_frame.view_sp10.value, f32 *, 4) = (f32) ((D_80036DB4 * m2c_initial_frame.view_sp3C.value) + (temp_ft2 * m2c_initial_frame.view_sp40.value) + (temp_ft1f * m2c_initial_frame.view_sp44.value));

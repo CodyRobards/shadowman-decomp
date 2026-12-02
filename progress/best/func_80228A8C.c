@@ -43,19 +43,21 @@ void func_80228A8C(void) {
     u16 *var_a0;
     void *temp_v0;
     void *temp_v1;
+    int temp;
 
     sp10 = D_201424;
     func_8023040C(0);
     M2C_FIELD(&D_8007DB68, s32 *, 0xC) = (s32) (M2C_FIELD(&D_8007DB68, s32 *, 0xC) & ~0x7F00);
     func_80266BA4(D_8002E0A0, 0x10, &D_109620);
     func_80109D88();
+    D_8004DF42 = 0;
     func_8022B588(&D_8007DC30);
     func_8022B090();
-    D_8004DF42 = 0;
+    temp = D_8002C110 * D_8002C112;
     var_t0 = D_8002C11C;
     var_a0 = *((((D_8002C240 + 1) % 2) * 4) + &D_8002C114);
-    var_a3 = 0;
-    if ((D_8002C110 * D_8002C112) > 0) {
+    if (temp > 0) {
+        var_a3 = 0;
         do {
             *var_t0 = *var_a0 | 1;
             var_a0 += 1;

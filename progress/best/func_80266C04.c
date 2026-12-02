@@ -16,8 +16,8 @@ void func_80266C04(s32 arg0, s32 arg1_in) {
 
     func_80260F00();
     if (arg0 & 1) {
-        do { func_80266BA4(*(s32 *)(*(s32 *)((D_8002D2B4 * 4) + D_80030C5C)), arg0, arg1);
-        v = D_80074CF8; } while (0);
+        { func_80266BA4(*(s32 *)(*(s32 *)((D_8002D2B4 * 4) + D_80030C5C)), arg0, arg1);
+        v = D_80074CF8; }
         if (v != -1) {
             p = &D_80074CF8;
             do {
@@ -30,12 +30,12 @@ void func_80266C04(s32 arg0, s32 arg1_in) {
     arg0 &= ~1;
     if (arg0 != 0) {
         func_80266BA4(*(s32 *)(*(s32 *)((D_8002D2B4 * 4) + D_80030C58)), arg0, arg1);
-        v = D_80074CF8;
+        do { v = D_80074CF8; } while (0);
         if (v != -1) {
             p = &D_80074CF8;
             do {
                 p++;
-                do { func_80266BA4(*(s32 *)((((struct __rows_D_80030C58_4 *)D_80030C58)->e[v].m0)), arg0, arg1); } while (0);
+                func_80266BA4(*(s32 *)((((struct __rows_D_80030C58_4 *)D_80030C58)->e[v].m0)), arg0, arg1);
                 v = *p;
             } while (v != -1);
         }

@@ -28,7 +28,7 @@ f64 func_8011C350(f64 arg0, f64 arg1) {
     var_f0 = temp_f6;
     if (var_f12 != temp_f6) {
         if (var_f12 < temp_f6) {
-            temp_f0_2 = (f64) temp_f7;
+            do { do { do { temp_f0_2 = (f64) temp_f7; } while (0); } while (0); } while (0);
             var_condition_bit = arg1 == temp_f0_2;
             if (arg1 != temp_f0_2) {
                 return temp_f6;

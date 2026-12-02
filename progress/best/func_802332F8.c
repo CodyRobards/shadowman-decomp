@@ -81,9 +81,8 @@ void func_802332F8(s32 arg0, s32 arg1, s32 arg2, void *arg3)
       goto block_19;
     }
     block_19:
-    var_a2 += 1;
-
     var_a3_2 += 0x28;
+    var_a2 += 1;
     if (var_a2 >= (*((s16 *) (((char *) D_8005E9F0) + 0x20))))
     {
     }

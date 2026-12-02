@@ -76,8 +76,8 @@ void func_80235470(s32 arg0, f32 arg1, void *arg2)
             if (var_a3 < 0x3E8)
             {
               *var_v1 = temp_a0;
-              *((s32 *) (((char *) var_a1) + 4)) = var_t0;
-              *((void **) (((char *) var_a1) + 0)) = arg2; var_a1 += 0xC; var_v1 += 0xC;
+              do { *((s32 *) (((char *) var_a1) + 4)) = var_t0;
+              *((void **) (((char *) var_a1) + 0)) = arg2; } while (0); var_a1 += 0xC; var_v1 += 0xC;
               __repair_rows_: {
                 var_a3 += 1;
               }

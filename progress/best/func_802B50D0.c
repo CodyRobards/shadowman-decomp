@@ -253,9 +253,9 @@ void func_802B50D0(void *arg0)
               spA8[6] = 0.0f;
               func_80239A94(var_f23);
               var_s7 = 0;
-              var_s0 = temp_v0;
               if ((spF8[1] - 1) > 0)
               {
+                var_s0 = temp_v0;
                 spF8[2] = 0xC;
                 var_s4 = 0;
                 loop_goto_1:

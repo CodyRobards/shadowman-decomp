@@ -72,8 +72,8 @@ void func_8023F364(void *arg0, void *arg1, void *arg2, f32 arg3) {
         temp_f20 = func_8023F2B0(temp_f21, var_f20);
         temp_f0 = func_8023F2B0(temp_f21, temp_f27 - var_f20);
         temp_f0_2 = temp_f27 / sqrtf((temp_f0 * temp_f0) + (temp_f20 * temp_f20) + (2.0f * temp_f0 * temp_f20 * var_f22));
-        var_f5 = temp_f0 * temp_f0_2;
         var_f20 = temp_f20 * temp_f0_2;
+        var_f5 = temp_f0 * temp_f0_2;
     } else {
         var_f5 = temp_f27 - var_f20;
     }

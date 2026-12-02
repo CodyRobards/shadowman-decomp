@@ -182,8 +182,8 @@ void func_802C5D04(void) {
         sp28[1] = temp_f17_8;
         sp28[2] = temp_f2_6;
         temp_f20 = sp18[0];
-        sp28[0] = temp_f3_6 + M2C_FIELD(temp_s0_2, f32 *, 0x24);
         sp28[1] = temp_f17_8 + M2C_FIELD(temp_s0_2, f32 *, 0x28);
+        sp28[0] = temp_f3_6 + M2C_FIELD(temp_s0_2, f32 *, 0x24);
         sp28[2] = temp_f2_6 + M2C_FIELD(temp_s0_2, f32 *, 0x2C);
         sp18[0] = M2C_FIELD(temp_v0_2, f32 *, -0x10);
         sp18[1] = M2C_FIELD(temp_v0_2, f32 *, -0xC);

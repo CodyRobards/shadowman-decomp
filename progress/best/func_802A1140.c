@@ -34,7 +34,7 @@ void *func_802A1140(s32 arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5
         { M2C_FIELD(temp_v0, s8 *, 0x68) = (s8) arg7; }
         { M2C_FIELD(temp_v0, s8 *, 0x69) = (s8) arg8; }
         do { M2C_FIELD(temp_v0, s8 *, 0x6A) = (s8) arg9; } while (0);
-        do { M2C_FIELD(temp_v0, f32 *, 0x5C) = arg2; } while (0);
+        { M2C_FIELD(temp_v0, f32 *, 0x5C) = arg2; }
         do { M2C_FIELD(temp_v0, s32 *, 0x6C) = arg5; } while (0);
         do { M2C_FIELD(temp_v0, s32 *, 0x24) = 0; } while (0);
         do { M2C_FIELD(temp_v0, f32 *, 0x4C) = *(f32 *)(f32 *)0x215F48; } while (0);

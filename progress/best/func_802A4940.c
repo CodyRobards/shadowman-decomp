@@ -80,21 +80,21 @@ void func_802A4940(void *arg0) {
     void *temp_v0_gc;
     void *temp_v0_2;
 
-    temp_fv0 = (*(f32 *)0x21617C) + (((((Rec_func_802A4940_arg0 *) arg0)->m54) * *(f32 *)0x216178));
+    temp_fv0 = ((((((Rec_func_802A4940_arg0 *) arg0)->m54) * *(f32 *)0x216178))) + ((*(f32 *)0x21617C));
     temp_fv0f = *(f32 *)0x216180;
     if (temp_fv0f > temp_fv0) {
         var_s1 = (s32) temp_fv0;
     } else {
-        var_s1 = (s32) (temp_fv0 - temp_fv0f) | 0x80000000;
+        var_s1 = (s32) (temp_fv0 - temp_fv0f); var_s1 = var_s1 | 0x80000000;
     }
     temp_fv0f_2 = (((Rec_func_802A4940_arg0 *) arg0)->mC);
     if (temp_fv0f_2 <= 0.0f) {
         var_s2 = 0;
         if (var_s1 != 0) {
-            temp_fs1 = *(f32 *)0x216184;
             temp_fs0 = *(f32 *)0x216190;
-            temp_fs2 = *(f32 *)0x21618C;
             temp_fs0f = *(f32 *)0x216188;
+            temp_fs2 = *(f32 *)0x21618C;
+            temp_fs1 = *(f32 *)0x216184;
             do {
                 temp_v0 = func_802A3AD0(&D_80075568, func_80113AD0() % 2);
                 if (temp_v0 != NULL) {
@@ -105,7 +105,8 @@ void func_802A4940(void *arg0) {
                     (((Rec_func_802A4940_temp_v0 *) temp_v0_gc)->m20) = func_8022EBE8(temp_fs1);
                 }
                 temp_v0_2 = func_802A5EC4(&D_80075568, &D_80036B1C, &D_21782C, 0, 1, 0);
-                if (temp_v0_2 != NULL) {
+                if (temp_v0_2 == NULL) goto skip_join_1;
+                 {
                     if ((u32) var_s1 >= 5U) {
                         temp_fv0_2 = func_8022EBE8(*(f32 *)0x216198);
                         (((Rec_func_802A4940_temp_v0_2 *) temp_v0_2)->m6C) = temp_fv0_2;
@@ -153,7 +154,7 @@ void func_802A4940(void *arg0) {
                     (((Rec_func_802A4940_temp_v0_2 *) temp_v0_2)->m70) = *(f32 *)(f32 *)0x2161A8;
                     (((Rec_func_802A4940_temp_v0_2 *) temp_v0_2)->m58) = (f32) ((((Rec_func_802A4940_temp_v0_2 *) temp_v0_2)->m58) + (func_8022EC3C(*(f32 *)0x2161AC) + *(f32 *)0x2161B0));
                 }
-                var_s2 += 1;
+                do { skip_join_1: var_s2 += 1; } while (0);
             } while (var_s2 < (u32) var_s1);
         }
         if ((u32) var_s1 >= 5U) {

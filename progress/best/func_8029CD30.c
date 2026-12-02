@@ -28,10 +28,10 @@ extern char D_8002C63C[];
 extern char D_8007DB78[];
 
 void func_8029CD30(void *arg0) {
+    char *__base_D_8002C63C;
     char sp10[0x18];
-    s32 sp28[7];
+    s32 sp28[8];
     s32 pad_stack[32];
-    s32 sp44;
     f32 sp68;
     f32 sp6C;
     f32 sp70;
@@ -71,11 +71,12 @@ void func_8029CD30(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x54) = temp_f0_2;
         M2C_FIELD(arg0, s8 *, 0x73) = (s8) ((u8) M2C_FIELD(arg0, s8 *, 0x73) + 1);
     }
-    temp_v0 = func_80296738(M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x6C) * 0x10) + D_8002C63C), s32 *, 8));
+    __base_D_8002C63C = D_8002C63C;
+    temp_v0 = func_80296738(M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x6C) * 0x10) + __base_D_8002C63C), s32 *, 8));
     sp90 = temp_v0;
     if (temp_v0 != 0) {
-        sp28[3] = M2C_FIELD(arg0, s32 *, 0);
         sp28[4] = M2C_FIELD(arg0, s32 *, 4);
+        sp28[3] = M2C_FIELD(arg0, s32 *, 0);
         sp28[5] = M2C_FIELD(arg0, s32 *, 8);
         sp28[0] = M2C_FIELD(arg0, s32 *, 0x24);
         sp28[1] = M2C_FIELD(arg0, s32 *, 0x28);
@@ -95,7 +96,7 @@ void func_8029CD30(void *arg0) {
             }
         }
         sp28[6] = M2C_FIELD(arg0, f32 *, 0x4C);
-        func_8025DAB8(sp28, &sp44);
+        func_8025DAB8(sp28, &sp28[7]);
         if (M2C_FIELD(arg0, s8 *, 0x73) != 2) {
             var_a1 = 2;
             var_a2 = 4;
@@ -113,7 +114,7 @@ void func_8029CD30(void *arg0) {
             spB0 = temp_f2;
             spA0 = ((M2C_FIELD(arg0, f32 *, 0x50) - M2C_FIELD(arg0, f32 *, 0x54)) * temp_f3) + temp_f2;
             spC0 = ((M2C_FIELD(arg0, f32 *, 0x50) - M2C_FIELD(arg0, f32 *, 0x54)) * temp_f3) + temp_f2;
-            func_80239974(&sp44, &spA0, &sp44);
+            func_80239974(&sp28[7], &spA0, &sp28[7]);
             sp70 = 0.0f;
             sp6C = 0.0f;
             sp68 = 0.0f;

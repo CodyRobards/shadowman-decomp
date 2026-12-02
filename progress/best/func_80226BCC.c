@@ -69,6 +69,7 @@ typedef struct {
 } Rec_func_80226BCC_D_8005EA2C;
 
 void func_80226BCC(void) {
+    void *p8005EA2C_2;
     void *p8005EA2C;
     char sp10[0x40];
     s32 temp_s2;
@@ -133,11 +134,15 @@ block_10:
 block_13:
                     (((Rec_func_80226BCC_D_8005EA2C *) D_8005EA2C)->m60) = (f32) ((((Rec_func_80226BCC_D_8005EA2C *) D_8005EA2C)->m60) - M2C_FIELD(&D_80059410, f32 *, 0));
                     do {
-                        p8005EA2C = D_8005EA2C;
+                        p8005EA2C_2 = D_8005EA2C;
+                        p8005EA2C = p8005EA2C_2;
                         (((Rec_func_80226BCC_D_8005EA2C *) p8005EA2C)->m64) = (f32) ((((Rec_func_80226BCC_D_8005EA2C *) p8005EA2C)->m64) - M2C_FIELD(&D_80059410, f32 *, 4));
                     } while (0);
-                    p8005EA2C = D_8005EA2C;
-                    (((Rec_func_80226BCC_D_8005EA2C *) p8005EA2C)->m68) = (f32) ((((Rec_func_80226BCC_D_8005EA2C *) p8005EA2C)->m68) - M2C_FIELD(&D_80059410, f32 *, 8));
+                    do {
+                        p8005EA2C_2 = D_8005EA2C;
+                        p8005EA2C = p8005EA2C_2;
+                        (((Rec_func_80226BCC_D_8005EA2C *) p8005EA2C)->m68) = (f32) ((((Rec_func_80226BCC_D_8005EA2C *) p8005EA2C)->m68) - M2C_FIELD(&D_80059410, f32 *, 8));
+                    } while (0);
                 }
             }
         }

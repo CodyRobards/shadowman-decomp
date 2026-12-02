@@ -141,9 +141,9 @@ block_7:
                 (*(f32 *)((s8 *)temp_s1 + 0xC)) = temp_a3_2;
                 (*(f32 *)((s8 *)temp_s1 + 0x10)) = (f32) (*(f32 *)((s8 *)temp_s0 + 0x28));
                 (*(f32 *)((s8 *)temp_s1 + 0x14)) = (f32) (*(f32 *)((s8 *)temp_s0 + 0x2C));
-                temp_s0_3 = temp_s0 + 0x24;
                 if (temp_v0 & 0xFF) {
-                    func_80109318(0x19A, temp_s0_3, 0, temp_a3_2);
+                    temp_s0_3 = temp_s0 + 0x24;
+                    do { func_80109318(0x19A, temp_s0_3, 0, temp_a3_2); } while (0);
                     (*(s32 *)((s8 *)temp_s1 + 0x1C)) = func_80109918(temp_s0_3, 0x7F, 0x19B);
                 }
                 (*(s32 *)((s8 *)temp_s1 + 0)) = 1;
@@ -152,7 +152,7 @@ block_7:
     } else {
         temp_fv0 = (((f32) (*(s32 *)((s8 *)&D_80052770 + 4)) * *(f32 *)0x202E54)) + ((*(f32 *)((s8 *)temp_s1 + 0x18)));
         temp_fv0f_2 = *(f32 *)0x202E58;
-        D_8002DC40 = temp_v1;
+        do { D_8002DC40 = temp_v1; } while (0);
         (*(f32 *)((s8 *)temp_s1 + 0x18)) = temp_fv0;
         if (temp_fv0f_2 <= temp_fv0) {
             (*(s32 *)((s8 *)temp_s1 + 0)) = 3;
@@ -176,7 +176,7 @@ block_41:
         temp_ft0 = (var_fv1f * (*(f32 *)((s8 *)temp_s0 + 0x34))) + (temp_ft1 * (*(f32 *)((s8 *)temp_v0_2 + 4))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_2 + 8)));
         sp20[0] = temp_ft0;
         sp20[1] = (var_fv1f * (*(f32 *)((s8 *)temp_v0_2 + 0xC))) + (temp_ft1 * (*(f32 *)((s8 *)temp_v0_2 + 0x10))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_2 + 0x14)));
-        sp20[2] = (var_fv1f * (*(f32 *)((s8 *)temp_v0_2 + 0x18))) + (temp_ft1 * (*(f32 *)((s8 *)temp_v0_2 + 0x1C))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_2 + 0x20)));
+        sp20[2] = (temp_ft1 * (*(f32 *)((s8 *)temp_v0_2 + 0x1C))) + (var_fv1f * (*(f32 *)((s8 *)temp_v0_2 + 0x18))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_2 + 0x20)));
         (*(f32 *)((s8 *)temp_s0 + 0x24)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 0xC)) + temp_ft0);
         (*(f32 *)((s8 *)temp_s0 + 0x28)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 0x10)) + sp20[1]);
         (*(f32 *)((s8 *)temp_s0 + 0x2C)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 0x14)) + sp20[2]);

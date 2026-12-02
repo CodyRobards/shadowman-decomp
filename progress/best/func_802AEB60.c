@@ -77,11 +77,11 @@ void func_802AEB60(void *arg0) {
                         if (var_s0 != (*temp_s1 - 2)) {
                             temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x34);
                             if (temp_f20 > temp_f0_2) {
-                                var_a3_2 = (s32) temp_f0_2 + var_s0;
+                                var_a3_2 = (s32) temp_f0_2; var_a3_2 += var_s0;
                             } else {
-                                var_a3_2 = ((s32) (temp_f0_2 - temp_f20) | 0x80000000); var_a3_2 += var_s0;
+                                var_a3_2 = (s32) (temp_f0_2 - temp_f20); var_a3_2 = var_a3_2 | 0x80000000; var_a3_2 += var_s0;
                             }
-                            var_a3 = (var_a3_2 & 1) + 1;
+                            var_a3 = (var_a3_2 & 1); var_a3 += 1;
                         }
                     }
                     temp_v1 = 0x40 - ((u32) (var_s0 << 6) / (u32) *temp_s1);
@@ -91,8 +91,8 @@ void func_802AEB60(void *arg0) {
                     }
                     func_8022E848(temp_s1 + var_s2, temp_s1 + var_s3, (f32) var_f4, var_a3, 0xFF, 0x46, 0, sp20);
                     var_s3 += 0xC;
-                    var_s0 += 1;
                     var_s2 += 0xC;
+                    var_s0 += 1;
                 }
 if (var_s0 < (u32) (*temp_s1 - 1)) goto __repair_rows;
             }

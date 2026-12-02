@@ -85,6 +85,7 @@ typedef struct {
 } Rec_func_802245B8_temp_v0_4;
 
 void func_802245B8(void *unused, void *arg1) {
+    void *p8005387C_2;
     void *p8005387C;
     char sp10[0x40];
     s32 temp_v0;
@@ -102,7 +103,7 @@ void func_802245B8(void *unused, void *arg1) {
     if (func_802228F0(D_8005EA2C + 0x3C, sp10) != 0) {
         temp_v0 = func_8021D4C0();
         if (temp_v0 != 0) {
-            do { do { do { func_8011365C(sp10, temp_v0); } while (0); } while (0); } while (0);
+            do { do { do { do { func_8011365C(sp10, temp_v0); } while (0); } while (0); } while (0); } while (0);
             if (((((Rec_func_802245B8_arg1 *) arg1)->m3C) & 8) && (D_80069838 != 0)) {
                 var_s0 = func_8021E344(D_80069838 + 6);
                 if (var_s0 != NULL) {
@@ -134,20 +135,26 @@ block_8:
                     (((Rec_func_802245B8_var_a1_2 *) var_a1)->m0) = 0xDA380000;
                     (((Rec_func_802245B8_var_a1_2 *) var_a1)->m4) = temp_v0;
                     (((Rec_func_802245B8_var_a1_2 *) var_a1)->m8) = 0xDF000000;
-                    M2C_FIELD((var_a1 + 8), s32 *, 4) = *(s32 *)((s8 *)arg1 + 0x4C);
+                    do { do { do { do { M2C_FIELD((var_a1 + 8), s32 *, 4) = *(s32 *)((s8 *)arg1 + 0x4C); } while (0); } while (0); } while (0); } while (0);
                     if (((s32) (((Rec_func_802245B8_arg1 *) arg1)->m3C) & 0x7F) == 1) {
                         if ((((Rec_func_802245B8_arg1 *) arg1)->m40) != NULL) {
-                            do { func_802255D4(var_s4 & 0xFFFF); } while (0);
-                            do { do { func_80225910(var_s1 & 0xFFFF); } while (0); } while (0);
+                            do { do { func_802255D4(var_s4 & 0xFFFF); } while (0); } while (0);
+                            do { do { do { func_80225910(var_s1 & 0xFFFF); } while (0); } while (0); } while (0);
                             {
-                                p8005387C = D_8005387C;
+                                p8005387C_2 = D_8005387C;
+                                p8005387C = p8005387C_2;
                                 { void *__fence_p8005387C; { __fence_p8005387C = p8005387C; } temp_v0_2 = __fence_p8005387C + 8; }
                             }
-                            p8005387C = D_8005387C;
+                            p8005387C_2 = D_8005387C;
+                            p8005387C = p8005387C_2;
                             (((Rec_func_802245B8_D_8005387C *) p8005387C)->m0) = 0xDE000000;
-                            p8005387C = D_8005387C;
+                            do {
+                                p8005387C_2 = D_8005387C;
+                                p8005387C = p8005387C_2;
+                            } while (0);
                             (((Rec_func_802245B8_D_8005387C *) p8005387C)->m4) = var_s0;
-                            p8005387C = D_8005387C;
+                            p8005387C_2 = D_8005387C;
+                            p8005387C = p8005387C_2;
                             (((Rec_func_802245B8_D_8005387C *) p8005387C)->m8) = 0xDE000000;
                             D_8005387C = temp_v0_2;
                             var_a1 = (((Rec_func_802245B8_arg1 *) arg1)->m40);

@@ -1,42 +1,41 @@
-extern char D_8004EE28[];
+extern s32 D_8004EE28[];
 extern u8 D_8004EDEC;
-extern s32 D_8004EDF0;
+extern s32 D_8004EDF0[];
+typedef struct { u8 b[8]; } Buf8;
 
-typedef struct {
-    u8 b[6];
-    s8 tail[2];
-} Buf8;
-
-void func_80114380(void)
+void func_80114380(u8 arg0)
 {
     Buf8 pat;
-    register s32 i;
-    s32 *slot;
-    s32 *slot_entry;
+    s32 i;
+    s32 *p;
     u8 *dst;
+    u8 *cnt;
+    s32 *q;
 
-    i = 0xE;
-    dst = (u8 *)D_8004EE28;
-    slot_entry = (s32 *)(dst + 0x38);
+    i = 14;
+    p = D_8004EE28;
     do {
-        *slot = 0;
-        slot -= 1;
-        i -= 1;
+        *p = 0;
+        p--;
+        i--;
     } while (i >= 0);
-
-    D_8004EDF0 = 1;
-
+    q = D_8004EDF0;
+    dst = (u8 *)q;
+    q[15] = 1;
+    i = 0;
+    cnt = &D_8004EDEC;
     pat.b[0] = 0xFF;
-    pat.b[2] = 4;
-    *(u16 *)&pat.tail[0] = -1;
-    pat.b[3] = 1;
     pat.b[1] = 1;
-    pat.tail[1] = -1;
-    pat.b[4] = 0xFFFF;
-
-    for (i = 0; i < D_8004EDEC; i++) {
+    pat.b[2] = 3;
+    pat.b[3] = arg0;
+    pat.b[4] = 0xFF;
+    pat.b[5] = 0xFF;
+    pat.b[6] = 0xFF;
+    pat.b[7] = 0xFF;
+    while (i < *cnt) {
         *(Buf8 *)dst = pat;
         dst += 8;
+        i++;
     }
     *dst = 0xFE;
 }

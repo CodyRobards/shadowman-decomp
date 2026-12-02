@@ -1,87 +1,47 @@
-u32 func_8026D7D0(u8 *arg0)
-{
-  s32 temp_a0;
-  s32 temp_v0;
-  s32 var_v0_2;
-  u32 temp_v1;
-  u32 var_a0;
-  u32 var_a1;
-  u32 var_a2;
-  u32 var_a3;
-  u8 *var_v0;
-  s32 var_v1;
-  temp_v0 = str_len(arg0);
-  do
-  {
-    do
-    {
-      do
-      {
-        var_a1 = (temp_v0 << 0xD) | temp_v0;
-      }
-      while (0);
-    }
-    while (0);
-  }
-  while (0);
-  var_a3 = 0;
-  var_a0 = 0;
-  if (temp_v0 != 0)
-  {
-    var_v0 = arg0;
-    do
-    {
-      var_v1 = arg0[var_a3];
-      if ((((var_v1 >= 0x30U) && (((u32) (var_v1 - 0x3A)) >= 7U)) && (((u32) (var_v1 - 0x5B)) >= 6U)) && (var_v1 < 0x7BU))
-      {
-        if (((u32) (var_v1 - 0x61)) < 0x1AU)
-        {
-          var_v1 &= 0xDF;
-        }
-        var_a0 ^= var_v1 << (var_a3 & 7);
-        var_a0 ^= var_a1;
-        temp_v1 = (var_v1 + var_a3) & 7;
-        var_a2 = 0;
-        if (temp_v1 != 0)
-        {
-          var_v0_2 = var_a0 & 0x80000000;
-          __repair_rows:
-          {
-            temp_a0 = var_a0 * 2;
-            if (var_v0_2 != 0)
-            {
-              var_a0 = temp_a0 | 1;
-            }
-            else
-            {
- do { var_a0 = temp_a0 & (~1); } while (0);
-            }
-            if (var_a1 & 1)
-            {
-              var_a1 = (var_a1 >> 1) | 0x80000000;
-            }
-            else
-            {
-              var_a1 = (var_a1 >> 1) & 0x7FFFFFFF;
-            }
-            var_a2 += 1;
-            var_v0_2 = var_a0 & 0x80000000;
-          }
+extern s32 str_len(u8 *);
 
-          if (var_a2 < temp_v1)
-          {
-            do
-            {
-              goto __repair_rows;
-            }
-            while (0);
-          }
+u32 func_8026D7D0(u8 *arg0) {
+    u32 k;
+    u32 h;
+    u32 len;
+    u32 i;
+    u32 c;
+    u32 n;
+    
+    u32 t;
+u32 __repair_phase_t;
+
+    len = str_len(arg0);
+    k = (len << 13) | len;
+    h = 0;
+    for (i = 0; i < len; i++) {
+        c = arg0[i];
+        if (c < 0x30) continue;
+        if (c - 0x3A < 7) continue;
+        if (c - 0x5B < 6) continue;
+        if (c >= 0x7B) continue;
+        if (c - 0x61 < 0x1A) {
+            c &= 0xDF;
         }
-      }
-      var_a3 += 1;
-      var_v0 = &arg0[var_a3];
+        h ^= c << (i & 7);
+        h ^= k;
+        n = (c + i) & 7;
+        for (c = 0; c < n; c++) {
+            t = h & 0x80000000;
+            h <<= 1;
+            if (t) {
+                h |= 1;
+            } else {
+                h &= ~1;
+            }
+            __repair_phase_t = k & 1;
+            k >>= 1;
+            if (__repair_phase_t) {
+                k |= 0x80000000;
+            } else {
+                k &= 0x7FFFFFFF;
+            }
+        }
     }
-    while (var_a3 < ((u32) temp_v0));
-  }
-  return var_a0;
+    return h;
 }

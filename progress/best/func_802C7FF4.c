@@ -14,11 +14,14 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
 f32 func_802401D0();
 extern s32 D_8006A5B4;
 extern char D_80075598[];
 
+/* Warning: Gap in callee-saved word stack region.
+ * Saved: [0x40, 0x44, 0x50, 0x54], gap at: 0x48. */
 s32 func_802C7FF4(void) {
     f32 sp10;
     f32 sp14;
@@ -40,13 +43,13 @@ s32 func_802C7FF4(void) {
     void *temp_v0;
     void *temp_v0_2;
 
-    do { do { do { do { temp_v0 = D_80075598 + 4; } while (0); } while (0); } while (0); } while (0);
     sp10 = 0.0f;
     sp14 = *(f32 *)0x21856C;
     sp18 = *(f32 *)0x218570;
     temp_f9 = M2C_FIELD(&sp10, f32 *, 4);
     temp_f3 = M2C_FIELD(&sp10, f32 *, 8);
     temp_f21 = *(f32 *)0x218574;
+    temp_v0 = D_80075598 + 4;
     temp_f6 = (temp_f9 * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_f3 * M2C_FIELD(temp_v0, f32 *, 8));
     temp_f4 = (temp_f9 * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_f3 * M2C_FIELD(temp_v0, f32 *, 0x14));
     temp_v0_2 = temp_v0 - 0x34;
@@ -59,11 +62,11 @@ s32 func_802C7FF4(void) {
     sp38 = temp_f3_2;
     sp20[0] = temp_f6;
     sp20[1] = temp_f4;
-    sp20[2] = temp_f9_2;
+    do { sp20[2] = temp_f9_2; } while (0);
     sp20[0] = temp_f6 + temp_f2;
-    sp34 = temp_f0;
-    sp20[2] = temp_f9_2 + temp_f3_2;
     sp20[1] = temp_f0;
+    sp34 = temp_f0;
+    { sp20[2] = temp_f9_2 + temp_f3_2; }
     if ((func_802401D0(temp_v0 - 0x10, &sp30, temp_f21, &D_8006A5B4) != sp10) || (var_v0 = 1, (func_802401D0(&sp30, sp20, temp_f21) != sp10))) {
         return 0;
     }

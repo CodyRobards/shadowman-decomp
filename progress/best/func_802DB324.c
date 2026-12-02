@@ -45,11 +45,11 @@ void func_802DB324(void *arg0) {
     if (temp_fv0f <= temp_fv0) {
         var_s3 = 0;
         sp23 = (s32) (temp_fv0 - temp_fv0f) | 0x80000000;
-        var_s2 = 0;
         func_80221CE8((M2C_UNK *)0x100000, *((M2C_FIELD(&D_8007DB78, u8 *, 0x8E) * 4) + &D_80046500), 0x64, 0x37, 2, M2C_UNALIGNED32(sp20), sp28, sp2C);
         func_80221CE8((M2C_UNK *)0x100000, *((M2C_FIELD(&D_8007DB78, u8 *, 0x8E) * 4) + &D_80046518), 0x64, 0x37, 0, M2C_UNALIGNED32(sp20), sp28, sp2C);
         var_s1 = &D_8006A4D0;
         var_s4 = (*(u8 *)0x100F80 & 0x7F) + 0x37;
+        var_s2 = 0;
         do {
             if (*var_s1 != 0) {
                 func_80221CE8((M2C_UNK *)0x100000, *((M2C_FIELD(&D_8007DB78, u8 *, 0x8E) * 4) + var_s2 + &D_80046398), 0x64, var_s4, 2, M2C_UNALIGNED32(sp20), sp28, sp2C);

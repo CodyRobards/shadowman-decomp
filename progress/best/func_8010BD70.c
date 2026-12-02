@@ -5,6 +5,7 @@ extern s32 D_8006A4FC;
 extern void *D_8007AFF8;
 
 s32 func_8010BD70(void *arg0, s32 arg1) {
+    void *p8007AFF8;
     s32 a1;
     void *a2;
     void *a2_b1;
@@ -20,7 +21,8 @@ s32 func_8010BD70(void *arg0, s32 arg1) {
         *(u8 *)((s8 *)arg0 + 0x67) = 0;
         return func_8010BE98(arg0, arg1) & 0xFF;
     }
-    a2 = *(void **)((s8 *)D_8007AFF8 + 0x10C);
+    p8007AFF8 = D_8007AFF8;
+    a2 = *(void **)((s8 *)p8007AFF8 + 0x10C);
     a1 = *(s16 *)((s8 *)a2 + 4);
     s1 = *(u16 *)((s8 *)tbl + a1 * 4 + 2);
     if (*(s16 *)((s8 *)*(void **)((s8 *)a2 + 0x30) + a1 * 0x38 + 0x2E) == 1) {
@@ -30,10 +32,14 @@ s32 func_8010BD70(void *arg0, s32 arg1) {
     } else if (!(*(u16 *)((s8 *)a2 + 0x1C) & 2)) {
         return 0;
     }
-    temp_a0 = *(s32 *)((s8 *)D_8007AFF8 + 0x108);
+    p8007AFF8 = D_8007AFF8;
+    temp_a0 = *(s32 *)((s8 *)p8007AFF8 + 0x108);
     if (temp_a0 != 0) {
-        func_80109A1C(temp_a0, a1, a2, D_8007AFF8);
-        *(s32 *)((s8 *)D_8007AFF8 + 0x108) = 0;
+        void *p8007AFF8_a1;
+        p8007AFF8_a1 = D_8007AFF8;
+        func_80109A1C(temp_a0, a1, a2, p8007AFF8_a1);
+        p8007AFF8_a1 = D_8007AFF8;
+        *(s32 *)((s8 *)p8007AFF8_a1 + 0x108) = 0;
     }
     do { func_8023DF7C(D_8006A4FC, *(void **)((s8 *)D_8007AFF8 + 0x10C), arg1, 0xA, s1, 2); } while (0);
     a2_b1 = *(void **)((s8 *)D_8007AFF8 + 0x10C);

@@ -30,8 +30,8 @@ void func_802A5D00(void *arg0, void *arg1) {
         *(f32 *)((u8 *)arg1 + 0x1c) = -y;
         *(f32 *)((u8 *)arg1 + 0x20) = zero;
         *(f32 *)((u8 *)arg1 + 0x18) = zero;
-        *(f32 *)((u8 *)arg1 + 0xc) = zero;
         *(f32 *)((u8 *)arg1 + 8) = zero;
+        *(f32 *)((u8 *)arg1 + 0xc) = zero;
         *(f32 *)((u8 *)arg1 + 4) = zero;
         return;
     }

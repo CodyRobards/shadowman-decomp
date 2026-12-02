@@ -28,6 +28,7 @@ extern s32 D_8007DB88;
 void func_80297BDC(void *arg0) {
     f32 __repair_store_0;
     f32 __repair_store_1;
+    f32 __repair_store_1_1;
     
     f32 sp18[3];
     f32 sp28[13];
@@ -41,14 +42,13 @@ void func_80297BDC(void *arg0) {
     s32 var_t0;
     void *temp_v0;
     void *temp_v0_2;
-    void *temp_v0_3;
     void *temp_v0_4;
     void *var_v1;
 
     __repair_store_0 = (f32) ((*(f32 *)((s8 *)arg0 + 0x4C)) + (*(f32 *)((s8 *)arg0 + 0xC)));
-    __repair_store_1 = (f32) ((*(f32 *)((s8 *)arg0 + 0xC)) * *(f32 *)0x215940);
-    (*(f32 *)((s8 *)arg0 + 0x4C)) = __repair_store_0;
-    (*(f32 *)((s8 *)arg0 + 0xC)) = __repair_store_1;
+    __repair_store_1_1 = (f32) ((*(volatile f32 *)((s8 *)arg0 + 0xC)) * *(f32 *)0x215940);
+    (*(volatile f32 *)((s8 *)arg0 + 0x4C)) = __repair_store_0;
+    (*(f32 *)((s8 *)arg0 + 0xC)) = __repair_store_1_1;
     __repair_store_1 = (*(f32 *)((s8 *)arg0 + 0x54)) - (*(f32 *)((s8 *)&D_8007DB88 + 4));
     (*(f32 *)((s8 *)arg0 + 0x54)) = __repair_store_1;
     if (__repair_store_1 <= 0.0f) {
@@ -64,24 +64,24 @@ void func_80297BDC(void *arg0) {
             sp28[12] = temp_f10;
             var_t0 = 3; if (temp_f10 != 0) {
                 sp28[2] = -(*(f32 *)((s8 *)arg0 + 0x4C));
-                sp28[0] = -(*(f32 *)((s8 *)arg0 + 0x4C));
                 sp28[1] = 0.0f;
+                sp28[0] = -(*(f32 *)((s8 *)arg0 + 0x4C));
                 sp28[3] = (*(f32 *)((s8 *)arg0 + 0x4C));
                 sp28[4] = 0.0f;
                 sp28[5] = -(*(f32 *)((s8 *)arg0 + 0x4C));
                 sp28[7] = 0.0f;
+                sp28[10] = 0.0f;
                 sp28[6] = (*(f32 *)((s8 *)arg0 + 0x4C));
                 var_v1 = temp_v0 + 0x30;
                 sp28[8] = (*(f32 *)((s8 *)arg0 + 0x4C));
                 var_a1 = 0x24;
-                sp28[10] = 0.0f;
                 sp28[9] = -(*(f32 *)((s8 *)arg0 + 0x4C));
                 temp_t1 = temp_f10 - 0x100;
                 sp28[11] = (*(f32 *)((s8 *)arg0 + 0x4C));
-                do {
-                    temp_v0_3 = var_a1 + sp18;
-                    temp_v0_4 = temp_v0_3 + 0x10;
-                    temp_f3 = (*(f32 *)((s8 *)temp_v0_3 + 0x10));
+                loop_0: {
+                    temp_v0_2 = (void *)(var_a1); temp_v0_2 = (void *)((char *)temp_v0_2 + (s32)(sp18));
+                    temp_v0_4 = temp_v0_2 + 0x10;
+                    temp_f3 = (*(f32 *)((s8 *)temp_v0_2 + 0x10));
                     temp_f8 = (*(f32 *)((s8 *)temp_v0_4 + 4));
                     temp_f7 = (*(f32 *)((s8 *)temp_v0_4 + 8));
                     temp_f4 = (temp_f3 * (*(f32 *)((s8 *)&D_8002D390 + 0))) + (temp_f8 * (*(f32 *)((s8 *)&D_8002D390 + 4))) + (temp_f7 * (*(f32 *)((s8 *)&D_8002D390 + 8)));
@@ -94,7 +94,7 @@ void func_80297BDC(void *arg0) {
                     var_t0 -= 1;
                     (*(s16 *)((s8 *)var_v1 + 4)) = (s16) (s32) ((sp18[2] + (*(f32 *)((s8 *)arg0 + 8))) - (*(f32 *)((s8 *)D_8005EA2C + 8)));
                     var_v1 -= 0x10;
-                } while (var_t0 != -1);
+                } if (var_t0 != -1) { goto loop_0; }
                 (*(s16 *)((s8 *)temp_v0 + 6)) = 0;
                 (*(s16 *)((s8 *)temp_v0 + 0xA)) = 0;
                 (*(s16 *)((s8 *)temp_v0 + 8)) = 0;
@@ -103,8 +103,9 @@ void func_80297BDC(void *arg0) {
                 (*(s16 *)((s8 *)temp_v0 + 0x1A)) = 0;
                 (*(s32 *)((s8 *)temp_v0 + 0x1C)) = temp_t1;
                 (*(s16 *)((s8 *)temp_v0 + 0x26)) = 0;
-                do { (*(s16 *)((s8 *)temp_v0 + 0x18)) = (s16) ((*(u8 *)((s8 *)D_8002C1B0 + 4)) << 6); } while (0);
+                (*(s16 *)((s8 *)temp_v0 + 0x18)) = (s16) ((*(u8 *)((s8 *)D_8002C1B0 + 4)) << 6);
                 (*(s16 *)((s8 *)temp_v0 + 0x28)) = (s16) ((*(u8 *)((s8 *)D_8002C1B0 + 4)) << 6);
+                do { } while (0);
                 (*(s32 *)((s8 *)temp_v0 + 0x2C)) = temp_t1;
                 (*(s16 *)((s8 *)temp_v0 + 0x36)) = 0;
                 (*(s16 *)((s8 *)temp_v0 + 0x38)) = 0;

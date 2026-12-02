@@ -6,9 +6,9 @@ s32 func_8011E3A8(f32 arg0) {
     s32 temp_ret;
     s32 temp;
 
-    do { if (!(arg0 < (__repair_pin_0 = 0.0f))) {
+    do { do { if (!(arg0 < (__repair_pin_0 = 0.0f))) {
         return func_8011E150();
-    } } while (0);
+    } } while (0); } while (0);
     do { temp_ret = func_8011E150(-arg0);
     temp = -(s32) (u32) (u64) temp_ret; } while (0);
     return -temp_ret - (temp != 0);

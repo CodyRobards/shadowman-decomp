@@ -6,7 +6,7 @@ s32 func_8022D634(unsigned char arg0, s32 arg1)
   s32 a3;
   s32 a2;
   a3 = 0xF0;
-  a2 = D_80000300;
+  do { a2 = D_80000300; } while (0);
   if (a2 == 0)
   {
     a3 = 0x100;

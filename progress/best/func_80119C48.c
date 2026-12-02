@@ -20,6 +20,7 @@ s32 func_80118630();
 s32 func_8011B51C();
 extern s32 D_800286A0;
 
+typedef struct { u8 pad_0[0x28]; s32 * f28; u8 pad_2C[0xC]; s32 f38; } PtrRec_temp_s4;
 void *func_80119C48(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 *__base_D_800286A0;
     s32 var_s3;
@@ -30,6 +31,7 @@ void *func_80119C48(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 temp_v1_2;
     s32 var_a2;
     s32 var_s2;
+    s32 var_s2_entry;
     s32 var_s5;
     void *temp_s0;
     void *temp_s4;
@@ -39,13 +41,13 @@ void *func_80119C48(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4) {
     void *var_s1;
 
     var_a0 = arg0;
+    var_s1 = (void *)((s32)arg3);
     var_a2 = arg2;
-    var_s1 = arg4;
     var_s5 = var_a2;
     temp_s4 = var_a0;
     var_s3 = *arg1;
     var_a1 = var_s1;
-    if (*M2C_FIELD(temp_s4, s32 **, 0x28) == 0) {
+    if (*((PtrRec_temp_s4 *) temp_s4)->f28 == 0) {
         M2C_FIELD(var_a1, s32 *, 0) = (s32) ((var_s3 & 0xFFFFFF) | 0x02000000);
         M2C_FIELD(var_a1, s32 *, 4) = (s32) (var_s5 * 2);
         return var_s1 + 8;
@@ -53,27 +55,28 @@ void *func_80119C48(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4) {
     var_s0 = var_s1 - 4;
     if (var_s5 != 0) {
 loop_5:
-        var_s2 = var_s5;
-        if (M2C_FIELD(temp_s4, s32 *, 0x38) == 0) {
+        var_s2_entry = var_s5;
+        if (((PtrRec_temp_s4 *) temp_s4)->f38 == 0) {
             temp_v0 = func_8011B51C((s32) var_a0);
             __base_D_800286A0 = &D_800286A0;
             (*__base_D_800286A0) = temp_v0;
-            if (temp_v0 != 0) {
-                func_80118630(temp_v0, 0x200);
-                M2C_FIELD(temp_s4, s32 *, 0x38) = 0x100;
-                goto block_8;
-            }
-            M2C_FIELD(var_s1, s32 *, 0) = (s32) ((var_s3 & 0xFFFFFF) | 0x02000000);
+            if (temp_v0 == 0) {
+            do { M2C_FIELD(var_s1, s32 *, 0) = (s32) ((var_s3 & 0xFFFFFF) | 0x02000000); } while (0);
             M2C_FIELD(var_s1, s32 *, 4) = (s32) (var_s5 * 2);
             return var_s1 + 8;
         }
+            else {
+                func_80118630(temp_v0, 0x200);
+                ((PtrRec_temp_s4 *) temp_s4)->f38 = 0x100;
+                goto block_8;
+            }}
 block_8:
-        temp_v1 = M2C_FIELD(temp_s4, s32 *, 0x38);
+        temp_v1 = ((PtrRec_temp_s4 *) temp_s4)->f38;
         if (temp_v1 < var_s5) {
             var_s2 = temp_v1;
         }
         var_a2 = (*__base_D_800286A0) & 7;
-        temp_a0 = (var_s2 * 2) + var_a2;
+        temp_a0 = var_s2 * 2;/*__repair_loop_weight*/do { temp_a0 = temp_a0 + var_a2;} while (0);
         temp_v1_2 = var_s3 & 7;
         if (temp_v1_2 != 0) {
             var_a1 = 8 - temp_v1_2;
@@ -94,11 +97,12 @@ block_8:
             M2C_FIELD(var_s0, s32 *, 0) = (s32) ((var_s3 << 0x10) | ((var_s2 * 2) & 0xFFFF));
         }
         var_s5 -= var_s2;
-        do { temp_v0_2 = var_s2 * 2;
+        temp_v0_2 = var_s2 * 2;
+do {
         var_s3 += temp_v0_2; } while (0);
-        var_a0 = M2C_FIELD(temp_s4, s32 *, 0x38) - var_s2;
+        var_a0 = ((PtrRec_temp_s4 *) temp_s4)->f38 - var_s2;
         (*__base_D_800286A0) += temp_v0_2;
-        M2C_FIELD(temp_s4, s32 *, 0x38) = (s32) var_a0;
+        ((PtrRec_temp_s4 *) temp_s4)->f38 = (s32) var_a0;
         if (var_s5 == 0) {
             goto block_17;
         }

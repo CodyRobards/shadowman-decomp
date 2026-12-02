@@ -65,7 +65,7 @@ void func_80241838(void *arg0, void *arg1, f32 arg2, void *arg3) {
     M2C_FIELD(arg3, f32 *, 0x4C) = (f32) (M2C_FIELD(arg3, f32 *, 0xC) + arg2);
     M2C_FIELD(arg3, f32 *, 0x48) = (f32) (M2C_FIELD(arg3, f32 *, 0x14) - arg2);
     temp = temp_f15_3 * temp_f15_3;
-    temp_f3 = (temp_f0_4 * temp_f0_4) + (temp_f15_2 * temp_f15_2) + temp;
+    temp_f3 = (temp_f15_2 * temp_f15_2) + (temp_f0_4 * temp_f0_4) + temp;
     M2C_FIELD(arg3, f32 *, 0x50) = (f32) (M2C_FIELD(arg3, f32 *, 0x10) + arg2);
     M2C_FIELD(arg3, f32 *, 0x54) = (f32) (M2C_FIELD(arg3, f32 *, 0x14) + arg2);
     M2C_FIELD(arg3, f32 *, 0x6C) = (f32) (M2C_FIELD(arg3, f32 *, 4) + (M2C_FIELD(arg3, f32 *, 0x20) * temp_f0_5));
@@ -79,8 +79,7 @@ void func_80241838(void *arg0, void *arg1, f32 arg2, void *arg3) {
     temp_f15_4 = M2C_FIELD(arg3, f32 *, 0x58) + arg2;
     D_8006A5B0 = 0;
     M2C_FIELD(arg3, f32 *, 0x60) = (f32) (*(f32 *)0x2027A4 / M2C_FIELD(arg3, f32 *, 0x5C));
-    __repair_rows: { do { M2C_FIELD(arg3, f32 *, 0x74) = (f32) (2.0f * temp_f3_2); } while (0); }
-if (0) goto __repair_rows;
+    do { do { M2C_FIELD(arg3, f32 *, 0x74) = (f32) (2.0f * temp_f3_2); } while (0); } while (0);
     M2C_FIELD(arg3, f32 *, 0x7C) = temp_f15_4;
     M2C_FIELD(arg3, f32 *, 0x64) = temp_f15_4;
 }

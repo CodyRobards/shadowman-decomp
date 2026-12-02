@@ -92,7 +92,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     temp_s0_2 = (*((s32 *) (((char *) (*((s32 **) (((char *) arg2) + 0)))) + 0x1C))) + ((*((u16 *) (((char *) (*((s32 **) (((char *) arg2) + 4)))) + 8))) * 0x10);
     temp_f12 = *((f32 *) (inline_fn(temp_s0_2) + 0));
     temp_f0 = *((f32 *) (inline_fn(temp_s0_2) + 8));
-    sp18[0] = sqrtf(sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -(*((f32 *) (((char *) temp_s0_2) + 4))), arg0);
+    sp18[0] = sqrtf(sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -(*((f32 *) (((char *) temp_s0_2) + 4))));
     sp18[1] = sqrtf(-(*((f32 *) (((char *) temp_s0_2) + 0))), -(*((f32 *) (inline_fn(temp_s0_2) + 8))));
     sp18[2] = 0;
     func_8025DAB8(sp18, sp68);
@@ -125,7 +125,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp38[2] = temp;
     sp38[0] = temp;
     sp28[2] = (*((f32 *) (inline_fn(&D_8006A510) + 0x88))) - ((*((f32 *) (((char *) temp_s0_2) + 8))) * temp_f1_2);
-    temp_f20_5 = *((f32 *) 0x216384);
+    do { temp_f20_5 = *((f32 *) 0x216384);
     sp38[1] = func_8022EC3C(temp_f21_2) + (*((f32 *) 0x216380));
     temp_f20_6 = func_8022EC3C(temp_f20_5) + (*((f32 *) 0x216388));
     func_80299D50(3, sp28, sp38, temp_f20_6, func_8022EC3C(temp_f20_5) + (*((f32 *) 0x21638C)), 1);
@@ -134,7 +134,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     {
       func_802B6E54(arg0);
       *((u8 *) (((char *) arg0) + 0x50)) = (u8) ((*((u8 *) (((char *) arg0) + 0x50))) | 4);
-    }
+    } } while (0);
   }
   *((s32 *) (((char *) arg0) + 0x30)) = 0;
 }

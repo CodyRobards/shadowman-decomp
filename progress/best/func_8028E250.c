@@ -40,7 +40,7 @@ void func_8028E250(void)
   *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0xC0)) = (f32) (*((f32 *) (((char *) var_a0) + 0x1C)));
   if (temp_s0 != NULL)
   {
- do { temp_v0_2 = ((__repair_record_temp_s0 *) temp_s0)->field_0; *((u16 *) (((char *) (*__base_D_8007AFF8)) + 0x90)) = temp_v0_2; temp_v0 = (u16) (*((u16 *) (((char *) (*__base_D_8007AFF8)) + 0x90))); *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x70)) = (f32) (*((f32 *) (((char *) (((((__repair_record_temp_s0 *) temp_s0)->field_0 & 0xFFFF) * 0x34) + D_80036944)) + 4))); *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x74)) = (f32) (*((f32 *) (((char *) ((temp_v0 * 0x34) + D_80036944)) + 8))); } while (0);
+ do { do { temp_v0_2 = ((__repair_record_temp_s0 *) temp_s0)->field_0; *((u16 *) (((char *) (*__base_D_8007AFF8)) + 0x90)) = temp_v0_2; temp_v0 = (u16) (*((u16 *) (((char *) (*__base_D_8007AFF8)) + 0x90))); *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x70)) = (f32) (*((f32 *) (((char *) (((((__repair_record_temp_s0 *) temp_s0)->field_0 & 0xFFFF) * 0x34) + D_80036944)) + 4))); *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x74)) = (f32) (*((f32 *) (((char *) ((temp_v0 * 0x34) + D_80036944)) + 8))); } while (0);
     *((s32 *) (((char *) (*__base_D_8007AFF8)) + 0x44)) &= ~0x40;
     *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x78)) = (f32) (*((f32 *) (((char *) ((temp_v0 * 0x34) + D_80036944)) + 0xC)));
     do
@@ -51,7 +51,7 @@ void func_8028E250(void)
     var_a0 = *__base_D_8007AFF8;
     var_s0 = temp_s0 + 2;
     *((s32 *) (((char *) var_a0) + 0xC4)) = (double) ((s32) (*((s32 *) 0x21551C)));
-    temp_v1_2 = var_a0;
+    temp_v1_2 = var_a0; } while (0);
     if (((__repair_record_temp_s0 *) temp_s0)->field_2 != (-1))
     {
       var_a0 = (void *) (-1);

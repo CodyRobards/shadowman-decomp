@@ -34,7 +34,7 @@ extern s32 D_800458AC;
 extern s32 D_80074BB0;
 extern s32 D_80075518;
 extern s32 D_80075568;
-extern s32 D_8007558C;
+extern u8 D_8007558C[];
 
 struct __rows___base_D_209890_34 { struct { char p0[0x8]; s16 m8; char pa[0x2a]; } e[1]; };
 void func_802C8128(void) {
@@ -46,8 +46,8 @@ void func_802C8128(void) {
     s32 var_s2;
     s32 temp;
 
-    var_s2 = (s32) func_802C9F60(&D_8007558C);
-    var_s1 = (s32) func_802CA1E4(&D_8007558C);
+    var_s2 = (s32) func_802C9F60(D_8007558C);
+    var_s1 = (s32) func_802CA1E4(D_8007558C);
     __base_D_8002DBD0 = &D_8002DBD0;
     if ((*(s32 *)((s8 *)__base_D_8002DBD0 + 8)) != 0) {
         var_s2 = 0;
@@ -61,15 +61,15 @@ void func_802C8128(void) {
         if (D_800458AC == 0) {
             if ((*(s16 *)((s8 *)D_80075518 + 4)) == 0x43) {
                 D_800458AC = 1;
-                func_802C81E4(&D_8007558C - 0x24, &D_80075518);
+                func_802C81E4(D_8007558C - 0x24, &D_80075518);
                 return;
             }
-            temp_a0 = &D_8007558C - 0x24;
+            temp_a0 = D_8007558C - 0x24;
             if ((*(s16 *)((s8 *)D_80075518 + 4)) == 0x42) {
-                func_802C81E4(temp_a0, &D_80075518);
+                func_802C81E4((D_8007558C - 0x24), &D_80075518);
                 return;
             }
-            func_8023DF7C(temp_a0, &D_80075518, 0x5B, 0xA, 0, 2);
+            func_8023DF7C((D_8007558C - 0x24), &D_80075518, 0x5B, 0xA, 0, 2);
             goto block_13;
         }
         goto block_14;
@@ -169,7 +169,7 @@ block_87:
             return;
         }
         if ((*(s16 *)((s8 *)D_80075518 + 4)) == 0x43) {
-            func_802C87E0(&D_80075568, &D_80075518);
+            do { func_802C87E0(&D_80075568, &D_80075518); } while (0);
             return;
         }
         if ((*(s16 *)((s8 *)D_80075518 + 4)) == 0x42) {

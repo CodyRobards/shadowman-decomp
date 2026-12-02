@@ -5,7 +5,8 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
+#define M2C_FIELD_PTR(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
@@ -30,7 +31,6 @@ extern M2C_UNK D_8007BEB8;
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x58, 0x5c, 0x60, 0x64, 0x70, 0x74, 0x80, 0x84], gap at: 0x68. */
 void func_802673F0(void *arg0) {
-    M2C_UNK *__base_D_8002D360;
     M2C_UNK *hoist_D_800453D8;
     union {
         unsigned char bytes[64];
@@ -66,8 +66,9 @@ void func_802673F0(void *arg0) {
     s32 index;
     s32 *base;
 
-    do { temp_fs1 = M2C_FIELD(arg0, f32 *, 0xC); } while (0);
+    temp_fs1 = M2C_FIELD(arg0, f32 *, 0xC);
     temp_fs1f = M2C_FIELD(arg0, f32 *, 0x10);
+    do { } while (0);
     index = M2C_FIELD(&D_80075518, s16 *, 0);
     base = (s32 *)M2C_FIELD(&D_80075518, s32 *, 0x30);
     temp_s1 = (void *) ((index * 14) + (s32) base);
@@ -75,20 +76,20 @@ void func_802673F0(void *arg0) {
     temp_fs0 = func_8011BA50(M2C_FIELD(temp_s1, f32 *, 0x24), D_80074BC0, M2C_FIELD(&D_80075518, s16 *, 0));
     func_802399E4();
     func_80239A3C(M2C_FIELD(&D_80075568, f32 *, 0x1C));
-    __base_D_8002D360 = &D_8002D360;
-    func_802398C8(&D_8002D390, __base_D_8002D360, &m2c_initial_frame.view_sp28.value);
+    func_802398C8(&D_8002D390, (&D_8002D360), &m2c_initial_frame.view_sp28.value);
     func_8023A0DC(M2C_FIELD(temp_s1, f32 *, 0xC), M2C_FIELD(temp_s1, f32 *, 0x10), M2C_FIELD(temp_s1, s32 *, 0x14), &m2c_initial_frame.view_sp18.value, &m2c_initial_frame.view_sp28.value);
     temp_fv1f = M2C_FIELD(temp_s1, f32 *, 0x24);
     do { do { temp_fv0f = *(f32 *)0x20DF28; } while (0); } while (0);
     var_ft1 = temp_fv0f;
     if (temp_fv1f != temp_fv0f) {
-        var_ft1 = (temp_fv1f * (temp_fv0f - temp_fs0)) / (temp_fv0f - temp_fv1f);
+        var_ft1 = (temp_fv1f * (temp_fv0f - temp_fs0));
+        var_ft1 /= ((temp_fv0f - temp_fv1f));
     }
     D_80030E40 = 0;
-    do { temp_fs1_2 = (temp_fs1 * temp_fs0) + (var_ft1 * m2c_initial_frame.view_sp18.value); } while (0);
+    { temp_fs1_2 = (temp_fs1 * temp_fs0) + (var_ft1 * m2c_initial_frame.view_sp18.value); }
     M2C_FIELD(arg0, f32 *, 0xC) = temp_fs1_2;
     temp_fv1 = temp_fs1_2 * D_80074BC0;
-    M2C_FIELD(arg0, f32 *, 0x10) = (f32) ((temp_fs1f * temp_fs0) + (var_ft1 * m2c_initial_frame.view_sp1C.value));
+    M2C_FIELD_PTR(arg0, f32 *, 0x10) = (f32) ((temp_fs1f * temp_fs0) + (var_ft1 * m2c_initial_frame.view_sp1C.value));
     M2C_FIELD(arg0, f32 *, 0x14) = (f32) ((temp_fs0f * temp_fs0) + (var_ft1 * m2c_initial_frame.view_sp20.value));
     hoist_D_800453D8 = &D_800453D8;
     M2C_FIELD(hoist_D_800453D8, f32 *, 0x1C) = temp_fv1;
@@ -98,7 +99,7 @@ void func_802673F0(void *arg0) {
     temp_ft0f = M2C_FIELD(&D_8007BE68, f32 *, 4) * temp_fv0;
     temp_fv0f_2 = M2C_FIELD(&D_8007BE68, f32 *, 8) * temp_fv0;
     M2C_FIELD(hoist_D_800453D8, f32 *, 0x20) = temp_ft0;
-    temp_fv1_2 = temp_fv1 + temp_fv1f_2;
+    do { temp_fv1_2 = temp_fv1 + temp_fv1f_2; } while (0);
     M2C_FIELD(&D_8007BE68, f32 *, 0) = temp_fv1f_2;
     M2C_FIELD(&D_8007BE68, f32 *, 4) = temp_ft0f;
     M2C_FIELD(&D_8007BE68, f32 *, 8) = temp_fv0f_2;
@@ -114,7 +115,7 @@ void func_802673F0(void *arg0) {
     temp_fv0f_3 = temp_ft1 + temp_fv0f_2;
     M2C_FIELD(hoist_D_800453D8, f32 *, 0x20) = temp_ft0_2;
     M2C_FIELD(hoist_D_800453D8, f32 *, 0x24) = temp_ft1;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x24) = temp_fv0f_3;
     M2C_FIELD(hoist_D_800453D8, f32 *, 0x20) = temp_fv0_2;
+    M2C_FIELD(hoist_D_800453D8, f32 *, 0x24) = temp_fv0f_3;
     M2C_FIELD(hoist_D_800453D8, f32 *, 0x24) = (f32) (temp_fv0f_3 + temp_fv1_3);
 }

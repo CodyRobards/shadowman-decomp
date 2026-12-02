@@ -48,7 +48,7 @@ void func_8027C0EC(void) {
     temp_v1 = func_80113AD0() % 30;
     temp_fv1 = *(f32 *)0x214624;
     do { temp_fs0_2 = temp_fs0 - temp_fv1; } while (0);
-    __base_D_80075568 = &D_80075568;
+    do { do { do { do { __base_D_80075568 = &D_80075568; } while (0); } while (0); } while (0); } while (0);
     sp18[0] = (M2C_FIELD(__base_D_80075568, f32 *, 0x24) - M2C_FIELD(D_8006A4FC, f32 *, 0x24)) + temp_fs0_2;
     temp_fa0 = ((M2C_FIELD(__base_D_80075568, f32 *, 0x28) - M2C_FIELD(D_8006A4FC, f32 *, 0x28)) - temp_fs0f) + ((f32) (temp_v1 + 1) - temp_fv1);
     sp18[1] = temp_fa0;

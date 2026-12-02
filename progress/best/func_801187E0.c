@@ -24,6 +24,7 @@ extern u8 D_80028620;
 extern u8 D_80028644;
 
 s32 func_801187E0(s32 (*arg0)(s32, u8 *, s32), s32 arg1, u8 *arg2, s32 arg3) {
+    M2C_UNK *__base_D_102690;
     s8 *__base_D_102698;
     S_func_80118D24_arg0 sp10;
     char sp48[0x20];
@@ -34,11 +35,6 @@ s32 func_801187E0(s32 (*arg0)(s32, u8 *, s32), s32 arg1, u8 *arg2, s32 arg3) {
     s32 temp_v0_3;
     s32 temp_v1;
     s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s0_4;
-    s32 var_s0_5;
-    s32 var_s0_6;
     s32 var_s1_2;
     s32 var_s1_3;
     s32 var_s1_4;
@@ -86,16 +82,30 @@ block_5:
 block_9:
         var_s2 += 1;
         if (var_s1 != 0) {
+            var_v0 = 0;
             sp10.unk_30 = 0;
-loop_11:
-            temp_v0 = func_80118778(&D_102690, *var_s2);
+__base_D_102690 = &D_102690;
+    loop_11:
+            temp_v0 = func_80118778(__base_D_102690, *var_s2);
             if (temp_v0 != 0) {
                 var_s2 += 1;
                 __base_D_102698 = D_102698;
-                sp10.unk_30 |= *(s32 *)(((temp_v0 - (s32) &D_102690) * 4) + __base_D_102698);
+                sp10.unk_30 |= *(s32 *)(((temp_v0 - (s32) __base_D_102690) * 4) + __base_D_102698);
                 goto loop_11;
             }
-            if (*var_s2 != 0x2A) {
+            if (*var_s2 == 0x2A) {
+                temp_v0_2 = (arg3 + 3) & ~3;
+                temp_a0 = *(s32 *)temp_v0_2;
+                arg3 = temp_v0_2 + 4;
+                sp10.unk_28 = temp_a0;
+                if (temp_a0 < 0) {
+do {
+                    sp10.unk_28 = -temp_a0;
+                    sp10.unk_30 |= 4;
+} while (0);
+}
+                var_s2 += 1;
+            } else {
                 sp10.unk_28 = 0;
 loop_22:
                 if ((u32) (*var_s2 - 0x30) < 0xAU) {
@@ -105,22 +115,17 @@ loop_22:
                     }
                     goto loop_22;
                 }
-            } else {
-                temp_v0_2 = (arg3 + 3) & ~3;
-                temp_a0 = *(s32 *)temp_v0_2;
-                arg3 = temp_v0_2 + 4;
-                sp10.unk_28 = temp_a0;
-                if (temp_a0 < 0) {
-                    sp10.unk_28 = -temp_a0;
-                    sp10.unk_30 |= 4;
-                }
-                var_s2 += 1;
             }
             if (*var_s2 != 0x2E) {
                 sp10.unk_24 = -1;
             } else {
                 var_s2 += 1;
-                if (*var_s2 != 0x2A) {
+                if (*var_s2 == 0x2A) {
+                    var_s2 += 1;
+                    temp_v0_3 = (arg3 + 3) & ~3;
+                    { sp10.unk_24 = *(s32 *)temp_v0_3; }
+                    arg3 = temp_v0_3 + 4;
+                } else {
                     sp10.unk_24 = 0;
 loop_32:
                     if ((u32) (*var_s2 - 0x30) < 0xAU) {
@@ -130,14 +135,8 @@ loop_32:
                         }
                         goto loop_32;
                     }
-                } else {
-                    var_s2 += 1;
-                    temp_v0_3 = (arg3 + 3) & ~3;
-                    do { sp10.unk_24 = *(s32 *)temp_v0_3; } while (0);
-                    arg3 = temp_v0_3 + 4;
                 }
             }
-            var_v0 = 0;
             if (func_80118778(&D_1026B0, *var_s2) != 0) {
                 var_s2 += 1;
                 var_v0 = var_s2[-1];
@@ -158,18 +157,18 @@ loop_32:
                 var_s1_2 = temp_a0_2;
                 var_v0_2 = (u32) var_s1_2 < 0x21U;
 loop_42:
-                var_s0_2 = 0x20;
+                var_s0 = 0x20;
                 if (var_v0_2 != 0) {
-                    var_s0_2 = var_s1_2;
+                    var_s0 = var_s1_2;
                 }
-                if (var_s0_2 <= 0) {
-                    var_s1_2 -= var_s0_2;
+                if (var_s0 <= 0) {
+                    var_s1_2 -= var_s0;
                     goto block_49;
                 }
-                var_s3 = arg0(var_s3, &D_80028620, var_s0_2);
-                var_s1_2 -= var_s0_2;
+                var_s3 = arg0(var_s3, &D_80028620, var_s0);
+                var_s1_2 -= var_s0;
                 if (var_s3 != 0) {
-                    sp10.unk_2C += var_s0_2;
+                    sp10.unk_2C += var_s0;
 block_49:
                     var_v0_2 = (u32) var_s1_2 < 0x21U;
                     if (var_s1_2 <= 0) {
@@ -191,18 +190,18 @@ block_53:
                         var_s1_3 = sp10.unk_10;
                         var_v0_3 = (u32) var_s1_3 < 0x21U;
 loop_55:
-                        var_s0_3 = 0x20;
+                        var_s0 = 0x20;
                         if (var_v0_3 != 0) {
-                            var_s0_3 = var_s1_3;
+                            var_s0 = var_s1_3;
                         }
-                        if (var_s0_3 <= 0) {
-                            var_s1_3 -= var_s0_3;
+                        if (var_s0 <= 0) {
+                            var_s1_3 -= var_s0;
                             goto block_62;
                         }
-                        var_s3 = arg0(var_s3, &D_80028644, var_s0_3);
-                        var_s1_3 -= var_s0_3;
+                        var_s3 = arg0(var_s3, &D_80028644, var_s0);
+                        var_s1_3 -= var_s0;
                         if (var_s3 != 0) {
-                            sp10.unk_2C += var_s0_3;
+                            sp10.unk_2C += var_s0;
 block_62:
                             var_v0_3 = (u32) var_s1_3 < 0x21U;
                             if (var_s1_3 <= 0) {
@@ -224,18 +223,18 @@ block_66:
                                 var_s1_4 = sp10.unk_18;
                                 var_v0_4 = (u32) var_s1_4 < 0x21U;
 loop_68:
-                                var_s0_4 = 0x20;
+                                var_s0 = 0x20;
                                 if (var_v0_4 != 0) {
-                                    var_s0_4 = var_s1_4;
+                                    var_s0 = var_s1_4;
                                 }
-                                if (var_s0_4 <= 0) {
-                                    var_s1_4 -= var_s0_4;
+                                if (var_s0 <= 0) {
+                                    var_s1_4 -= var_s0;
                                     goto block_75;
                                 }
-                                var_s3 = arg0(var_s3, &D_80028644, var_s0_4);
-                                var_s1_4 -= var_s0_4;
+                                var_s3 = arg0(var_s3, &D_80028644, var_s0);
+                                var_s1_4 -= var_s0;
                                 if (var_s3 != 0) {
-                                    sp10.unk_2C += var_s0_4;
+                                    sp10.unk_2C += var_s0;
 block_75:
                                     var_v0_4 = (u32) var_s1_4 < 0x21U;
                                     if (var_s1_4 <= 0) {
@@ -257,18 +256,18 @@ block_79:
                                         var_s1_5 = sp10.unk_20;
                                         var_v0_5 = (u32) var_s1_5 < 0x21U;
 loop_81:
-                                        var_s0_5 = 0x20;
+                                        var_s0 = 0x20;
                                         if (var_v0_5 != 0) {
-                                            var_s0_5 = var_s1_5;
+                                            var_s0 = var_s1_5;
                                         }
-                                        if (var_s0_5 <= 0) {
-                                            var_s1_5 -= var_s0_5;
+                                        if (var_s0 <= 0) {
+                                            var_s1_5 -= var_s0;
                                             goto block_88;
                                         }
-                                        var_s3 = arg0(var_s3, &D_80028644, var_s0_5);
-                                        var_s1_5 -= var_s0_5;
+                                        var_s3 = arg0(var_s3, &D_80028644, var_s0);
+                                        var_s1_5 -= var_s0;
                                         if (var_s3 != 0) {
-                                            sp10.unk_2C += var_s0_5;
+                                            sp10.unk_2C += var_s0;
 block_88:
                                             var_v0_5 = (u32) var_s1_5 < 0x21U;
                                             if (var_s1_5 <= 0) {
@@ -282,18 +281,18 @@ block_89:
                                         if ((sp10.unk_30 & 4) && (var_s1_6 = sp10.unk_28, (sp10.unk_28 > 0))) {
                                             var_v0_6 = (u32) var_s1_6 < 0x21U;
 loop_92:
-                                            var_s0_6 = 0x20;
+                                            var_s0 = 0x20;
                                             if (var_v0_6 != 0) {
-                                                var_s0_6 = var_s1_6;
+                                                var_s0 = var_s1_6;
                                             }
-                                            if (var_s0_6 <= 0) {
-                                                var_s1_6 -= var_s0_6;
+                                            if (var_s0 <= 0) {
+                                                var_s1_6 -= var_s0;
                                                 goto block_99;
                                             }
-                                            var_s3 = arg0(var_s3, &D_80028620, var_s0_6);
-                                            var_s1_6 -= var_s0_6;
+                                            var_s3 = arg0(var_s3, &D_80028620, var_s0);
+                                            var_s1_6 -= var_s0;
                                             if (var_s3 != 0) {
-                                                sp10.unk_2C += var_s0_6;
+                                                sp10.unk_2C += var_s0;
 block_99:
                                                 var_v0_6 = (u32) var_s1_6 < 0x21U;
                                                 if (var_s1_6 <= 0) {

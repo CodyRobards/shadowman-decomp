@@ -31,7 +31,6 @@ s32 func_80103E10(void) {
     void *temp_v0_2;
     void *temp_v0_3;
     void *var_a0;
-    void *var_a0_2;
     s32 temp;
     s32 temp2;
 
@@ -68,12 +67,12 @@ loop_7:
         goto loop_7;
     }
 block_13:
-    var_a0_2 = D_8004AD70;
-    if (var_a0_2 != NULL) {
+    var_a0 = D_8004AD70;
+    if (var_a0 != NULL) {
         for (;;) {
-            if (M2C_FIELD(var_a0_2, u8 *, 0xC) == 2) {
+            if (M2C_FIELD(var_a0, u8 *, 0xC) == 2) {
                 
-                M2C_FIELD(var_a0_2, u8 *, 0xC) = 0U;
+                M2C_FIELD(var_a0, u8 *, 0xC) = 0U;
                 temp_v0_3 = func_80103878(0x7D0, 4, 0);
                 do { func_8011BA20((var_a1 = 0, temp_v0_3), 0, 0x7D0); } while (0);
                 var_v0 = 0 << 0x10;
@@ -93,8 +92,8 @@ block_13:
                 M2C_FIELD(temp_v0_3, s8 *, 0xC) = 2;
                 return func_80103E24(temp_a0, var_a1);
             }
-            var_a0_2 = M2C_FIELD(var_a0_2, void **, 0x10);
-            if (var_a0_2 == NULL) {
+            var_a0 = M2C_FIELD(var_a0, void **, 0x10);
+            if (var_a0 == NULL) {
                 /* Duplicate return node #22. Try simplifying control flow for better match */
                 return 0;
             }

@@ -1,11 +1,16 @@
 extern float D_8007DB8C; extern int D_80036B1C; extern int D_80036B20; extern int D_80036B24;
 s32 func_80113AD0(void); f32 func_8022EC3C(f32); void *func_80296BC0(void *,void *,void *);
 extern char D_80036D80[]; extern f32 D_8005E6E8; extern char D_8007DB78[];
-void func_802981B4(void *arg0) {
- f32 z=0.0f; f32 fs0,fv0; long ret; void *v;
+void func_802981B4(void *arg0_in) {
+  void * arg0;
+    f32 __repair_fzero = 0.0f;
+
+ f32 z= __repair_fzero; f32 fs0,fv0; long ret; void *v;
+  arg0 = arg0_in;
+  arg0_in = 0;
  (*(f32*)((char*)arg0+0)) += (*(f32*)((char*)arg0+0x18))*(*(f32*)(D_8007DB78+0x14));
- (*(f32*)((char*)arg0+4)) += (*(f32*)((char*)arg0+0x1C))*(*(f32*)(D_8007DB78+0x14));
  (*(f32*)((char*)arg0+8)) += (*(f32*)((char*)arg0+0x20))*(*(f32*)(D_8007DB78+0x14));
+ (*(f32*)((char*)arg0+4)) += (*(f32*)((char*)arg0+0x1C))*(*(f32*)(D_8007DB78+0x14));
  (*(f32*)((char*)arg0+0x24)) += (*(f32*)((char*)arg0+0x30));
  (*(f32*)((char*)arg0+0x30)) *= *(f32*)0x215980;
  (*(f32*)((char*)arg0+0x1C)) -= (*(f32*)(D_8007DB78+0x14)) * *(f32*)0x215984;

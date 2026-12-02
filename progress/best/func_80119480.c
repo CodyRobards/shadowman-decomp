@@ -4,17 +4,14 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
 {
   volatile unsigned int sp20;
   s16 temp_s6;
-  unsigned int var_s4;
+  
   s32 temp_a3;
   s32 temp_s1;
   s32 temp_v1_2;
   s32 temp_v1_3;
   s32 temp_v1_6;
   s32 var_a0;
-  s32 var_a0_2;
   s32 var_a2;
-  s32 var_a2_2;
-  s32 var_a2_3;
   s32 var_s1;
   s32 var_s3;
   s32 var_s4_2;
@@ -91,15 +88,15 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
         *((s32 *) (((char *) arg0) + 0x3C)) = (s32) ((*((u32 *) (((char *) arg0) + 0x1C))) & 0xF);
       }
       while (0);
-      *((u32 *) (((char *) arg0) + 0x38)) = __repair_phase_temp_a1;
       *((s32 *) (((char *) arg0) + 0x44)) = (s32) ((*((s32 *) (((char *) (*((s32 **) (((char *) arg0) + 0x28)))) + 0))) + (((__repair_phase_temp_a1 >> 4) + 1) * 9));
-      var_s4 = *arg1;
+      *((u32 *) (((char *) arg0) + 0x38)) = __repair_phase_temp_a1;
+      __repair_phase_temp_a1 = *arg1;
       if (var_s1 < var_s5)
       {
         do
         {
-          temp_v1_3 = var_s4 + ((1 + var_s3) << 5);
-          var_s4 += var_s1 * 2;
+          temp_v1_3 = __repair_phase_temp_a1 + ((1 + var_s3) << 5);
+          __repair_phase_temp_a1 += var_s1 * 2;
           temp_s6 = temp_v1_3 & (~0x1F);
           temp_v1_3 = *((u32 *) (((char *) arg0) + 0x24));
           var_s5 -= var_s1;
@@ -113,15 +110,15 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
           {
             var_s1 = (s32) temp_v1_5;
           }
-          var_a2_2 = var_s1 + ((*((s32 *) (((char *) arg0) + 0x3C))) - 0x10);
-          if (var_a2_2 < 0)
+          var_a2 = var_s1 + ((*((s32 *) (((char *) arg0) + 0x3C))) - 0x10);
+          if (var_a2 < 0)
           {
-            var_a2_2 = 0;
+            var_a2 = 0;
           }
-          var_s3 = ((s32) (var_a2_2 + 0xF)) >> 4;
-          temp_v0 = func_80119FE4(var_s2, arg0, var_a2_2, var_s3 * 9, (s32) temp_s6, 0, (*((s32 *) (((char *) arg0) + 0x40))) | 2);
-          *((s32 *) (((char *) temp_v0) + 4)) = (s32) ((var_s4 << 0x10) | ((var_s1 * 2) & 0xFFFF));
+          var_s3 = ((s32) (var_a2 + 0xF)) >> 4;
+          temp_v0 = func_80119FE4(var_s2, arg0, var_a2, var_s3 * 9, (s32) temp_s6, 0, (*((s32 *) (((char *) arg0) + 0x40))) | 2);
           *((s32 *) (((char *) temp_v0) + 0)) = (s32) (((temp_s6 + ((*((s32 *) (((char *) arg0) + 0x3C))) * 2)) & 0xFFFFFF) | 0x0A000000);
+          *((s32 *) (((char *) temp_v0) + 4)) = (s32) ((__repair_phase_temp_a1 << 0x10) | ((var_s1 * 2) & 0xFFFF));
           var_s2 = temp_v0 + 8;
         }
         while (var_s1 < var_s5);
@@ -132,13 +129,13 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
       return var_s2;
     }
     temp_a0 = *((s32 **) (((char *) arg0) + 0x28));
-    var_a0_2 = ((*((s32 *) (((char *) arg0) + 0x44))) + temp_a3) - ((*((s32 *) (((char *) temp_a0) + 0))) + (*((s32 *) (((char *) temp_a0) + 4))));
+    var_a0 = ((*((s32 *) (((char *) arg0) + 0x44))) + temp_a3) - ((*((s32 *) (((char *) temp_a0) + 0))) + (*((s32 *) (((char *) temp_a0) + 4))));
     temp_s1 = var_s3 * 0x10;
-    if (var_a0_2 < 0)
+    if (var_a0 < 0)
     {
-      var_a0_2 = 0;
+      var_a0 = 0;
     }
-    var_s4_2 = (var_a0_2 / 9) * 0x10;
+    var_s4_2 = (var_a0 / 9) * 0x10;
     temp_v1_6 = temp_s1 + var_s6;
     if (temp_v1_6 < var_s4_2)
     {
@@ -147,7 +144,7 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
     if ((var_s4_2 - (var_s4_2 & 0xF)) < var_s5)
     {
       sp20 = 1;
-      var_s2_3 = func_80119FE4(var_s2_3, arg0, temp_s1 - var_s4_2, temp_a3 - var_a0_2, (s32) (*arg1), 0, *((s32 *) (((char *) arg0) + 0x40)));
+      var_s2_3 = func_80119FE4(var_s2_3, arg0, temp_s1 - var_s4_2, temp_a3 - var_a0, (s32) (*arg1), 0, *((s32 *) (((char *) arg0) + 0x40)));
       if ((*((s32 *) (((char *) arg0) + 0x3C))) != 0)
       {
         *arg1 = ((u16) (*arg1)) + ((*((u16 *) (((char *) arg0) + 0x3E))) * 2);
@@ -171,15 +168,15 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
       *((s32 *) (((char *) arg0) + 0x3C)) = 0;
       if (sp20 != 0)
       {
-        var_a2_3 = ((var_s6 + temp_s1) - var_s4_2) * 2;
+        var_a2 = ((var_s6 + temp_s1) - var_s4_2) * 2;
       }
       else
       {
-        var_a2_3 = 0;
+        var_a2 = 0;
       }
       var_s2_2 = var_s2_3 + 8;
+      *((s32 *) (((char *) var_s2_3) + 0)) = (s32) (((var_a2 + (*arg1)) & 0xFFFFFF) | 0x02000000);
       *((s32 *) (((char *) var_s2_3) + 4)) = (s32) (var_s4_2 * 2);
-      *((s32 *) (((char *) var_s2_3) + 0)) = (s32) (((var_a2_3 + (*arg1)) & 0xFFFFFF) | 0x02000000);
       goto block_40;
     }
     return var_v0;

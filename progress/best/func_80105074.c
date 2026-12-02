@@ -18,6 +18,7 @@ extern s32 *D_8004ADE0;
 
 typedef struct { unsigned char pad[12]; int value; } __repair_field_C;
 void func_80105074(s32 *arg0, s32 arg1, void *arg2) {
+    int flag;
     s32 * __repair_hoisted;
 
     u32 sp10;
@@ -59,7 +60,8 @@ u32 __repair_result_temp_v0;
     for (;;) {
         temp_v0 = func_80104A14(var_s2);
         if (sp10 >= temp_v0) {
-            if (temp_v0 < 0x524E4301U) {
+            flag = temp_v0 < 0x524E4301U;
+            if (flag) {
                 if (temp_v0 != 0x454E4421) {
                     if (temp_v0 != 0x46494C4C) {
 do { temp_v0_2 = var_s1 * 4; } while (0);
@@ -78,7 +80,9 @@ do { temp_v0_2 = var_s1 * 4; } while (0);
             if ((temp_v0 <= 0x524E5802U)) {
                 if ((temp_v0 >= 0x524E5801U)) {
     block_16:
-                    temp_v0_3 = var_s1 * 4;
+                    flag = var_s1 * 4;
+                    temp_v0_3 = flag;
+                    flag = temp_v0_3;
                     do { var_s1 += 1; } while (0);
                     *(temp_v0_3 + M2C_FIELD(arg2, s32 **, 0x14)) = var_s2;
                     var_s2 += ((u32) (func_80104A14(var_s2 + 8) + 0x19) >> 3) * 8;

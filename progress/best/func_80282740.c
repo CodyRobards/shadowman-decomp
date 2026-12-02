@@ -63,6 +63,7 @@ void func_80282740(void) {
                 M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, -0x5008), s16 *, 0x9C) = 0x1F4;
                 func_8023DF7C(D_8006A4FC, M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, -0x5008), s32 *, 0x10C), 1, 0, 0, 2);
                 if ((u32) (func_80113AD0() % 6) < 6U) {
+                    { long long phantom_wide = temp_v1; }
                     return;
                 }
             }

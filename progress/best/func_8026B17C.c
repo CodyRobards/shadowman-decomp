@@ -38,11 +38,11 @@ void func_8026B17C(void *arg0) {
     f32 temp_fv0f;
     s32 temp_s4;
     s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 var_a0;
+    
+    u32 var_a0;
     s32 var_s5;
     s32 var_v1;
-    u32 var_s2;
+    
     s32 var_v0;
     void *temp_a0;
     void *temp_s0;
@@ -52,12 +52,11 @@ void func_8026B17C(void *arg0) {
     void *temp_s7;
     void *temp_v0;
     void *temp_v1;
-    void *join_arg;
 
     __base_D_8002C63C = 0;
 
     temp_s4 = (*(s16 *)((s8 *)arg0 + 0x14));
-    { u32 bb; u8 *bp; do { bb = temp_s4; } while (0); bp = D_8007DB78; temp_s0 = bp + bb * 4; }
+    { u32 bb; u8 *bp;  bb = temp_s4;  bp = D_8007DB78; temp_s0 = bp + bb * 4; }
     if ((*(s32 *)((s8 *)temp_s0 + 0x30)) != -1) {
         temp_v1 = *(s32 *)(((*(s32 *)((s8 *)temp_s0 + 0x30)) * 4) + D_200E6C) + (func_8026B72C(temp_s4) * 0x38);
         if (temp_v1 != NULL) {
@@ -66,7 +65,7 @@ void func_8026B17C(void *arg0) {
             var_a0 = (u32) temp_fv0;
             temp_s7 = (*(s32 *)((s8 *)temp_v1 + 4)) + (var_a0 * 8);
             if (temp_s7 != NULL) {
-                var_s2 = 0;
+                var_a0 = 0;
                 if ((*(u8 *)((s8 *)temp_s7 + 0)) != 0) {
                     { u8 *bp = D_8007DB78; u32 bb; do { bb = temp_s4; } while (0); temp_s3 = bp + bb * 4; }
                     temp_fs0 = *(f32 *)0x20E318;
@@ -83,25 +82,22 @@ void func_8026B17C(void *arg0) {
                             temp_v1_2 = (*(s32 *)((s8 *)temp_s3 + 0x5C));
                             if (temp_v1_2 == -1) {
                                 (*(f32 *)((s8 *)temp_s0_2 + 0x30)) = (f32) (*(f32 *)((s8 *)temp_s3 + 0x4C));
-                            } else if ((temp_v1_2 >= 0) && (var_s2 == temp_v1_2)) {
+                            } else if ((temp_v1_2 >= 0) && (var_a0 == temp_v1_2)) {
                                 (*(f32 *)((s8 *)temp_s0_2 + 0x30)) = (f32) (*(f32 *)((s8 *)temp_s3 + 0x4C));
                             } else {
                                 (*(f32 *)((s8 *)temp_s0_2 + 0x30)) = *(f32 *)(f32 *)0x20E31C;
                             }
-                            temp_v1_3 = (*(s32 *)((s8 *)temp_s3 + 0x64));
-                            if (temp_v1_3 == -1) {
+                            temp_v1_2 = (*(s32 *)((s8 *)temp_s3 + 0x64));
+                            if (temp_v1_2 == -1) {
                                 temp_fv0_2 = (*(f32 *)((s8 *)temp_s3 + 0x54));
                                 if (temp_fs0 <= temp_fv0_2) {
-                                    join_arg = temp_s0_2;
-                                    join_arg = temp_s0_2;
-                                    join_arg = temp_s0_2;
                                     var_v0 = (s32) (temp_fv0_2 - temp_fs0) | 0x80000000;
                                     goto block_31;
                                 }
                                 (*(u8 *)((s8 *)temp_s0_2 + 0x70)) = (u8) (s32) temp_fv0_2;
                             } else {
                                 var_v0 = 0xFF;
-                                if ((temp_v1_3 >= 0) && (var_s2 == temp_v1_3)) {
+                                if ((temp_v1_2 >= 0) && (var_a0 == temp_v1_2)) {
                                     temp_fv0_3 = (*(f32 *)((s8 *)temp_s3 + 0x54));
                                     if (temp_fs0 <= temp_fv0_3) {
                                         var_v0 = (s32) (temp_fv0_3 - temp_fs0) | 0x80000000;
@@ -110,7 +106,7 @@ void func_8026B17C(void *arg0) {
                                     (*(u8 *)((s8 *)temp_s0_2 + 0x70)) = (u8) (s32) temp_fv0_3;
                                 } else {
 block_31:
-                                    (*(u8 *)((s8 *)join_arg + 0x70)) = var_v0;
+                                    (*(u8 *)((s8 *)temp_s0_2 + 0x70)) = var_v0;
                                 }
                             }
                             if ((*(u8 *)((s8 *)temp_s1 + 0xD)) == 1) {
@@ -137,14 +133,14 @@ block_31:
                                     } while (var_v1 < (s32) (*(u16 *)((s8 *)temp_a0 + 0x3A)));
                                 }
                             }
-                            if (temp_s4 != 1) {
-                                (*(f32 *)((s8 *)temp_s0_2 + 0x18)) = 0.0f;
-                                (*(f32 *)((s8 *)temp_s0_2 + 0x20)) = 0.0f;
-                                (*(f32 *)((s8 *)temp_s0_2 + 0x1C)) = *(f32 *)(f32 *)0x20E324;
-                            } else {
+                            if (temp_s4 == 1) {
                                 (*(f32 *)((s8 *)temp_s0_2 + 0x1C)) = 0.0f;
                                 (*(f32 *)((s8 *)temp_s0_2 + 0x20)) = 0.0f;
                                 (*(f32 *)((s8 *)temp_s0_2 + 0x18)) = *(f32 *)(f32 *)0x20E320;
+                            } else {
+                                (*(f32 *)((s8 *)temp_s0_2 + 0x18)) = 0.0f;
+                                (*(f32 *)((s8 *)temp_s0_2 + 0x20)) = 0.0f;
+                                (*(f32 *)((s8 *)temp_s0_2 + 0x1C)) = *(f32 *)(f32 *)0x20E324;
                             }
                             if ((*(u8 *)((s8 *)temp_s1 + 0x10)) & 1) {
                                 (*(f32 *)((s8 *)temp_s0_2 + 0x18)) = (f32) (func_80113AD0() % 360);
@@ -153,16 +149,16 @@ block_31:
                                 (*(f32 *)((s8 *)temp_s0_2 + 0x1C)) = (f32) (func_80113AD0() % 360);
                             }
                             if ((*(u8 *)((s8 *)temp_s1 + 0x10)) & 4) {
-                                (*(f32 *)((s8 *)temp_s0_2 + 0x20)) = (f32) (func_80113AD0(temp_s4) % 360);
+                                (*(f32 *)((s8 *)temp_s0_2 + 0x20)) = (f32) (func_80113AD0() % 360);
                             }
-                            func_8026B75C(temp_s4, temp_s0_2, var_s2);
+                            func_8026B75C(temp_s4, temp_s0_2, var_a0);
                             if ((*(u8 *)((s8 *)temp_s1 + 0)) == 3) {
                                 (*(s32 *)((s8 *)temp_s0_2 + 0x80)) += ((*(u8 *)((s8 *)temp_s1 + 0xF)) * 0x10);
                             }
                             var_s5 += 0x14;
                             func_8024727C(temp_s0_2, (*(s16 *)((s8 *)arg0 + 0x14)));
-                            var_s2 += 1;
-                            if (var_s2 < (u8) (*(u8 *)((s8 *)temp_s7 + 0))) {
+                            var_a0 += 1;
+                            if (var_a0 < (u8) (*(u8 *)((s8 *)temp_s7 + 0))) {
                                 continue;
                             }
                         }

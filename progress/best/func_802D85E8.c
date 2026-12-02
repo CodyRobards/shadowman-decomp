@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math -fno-schedule-insns -fno-strength-reduce, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -47,6 +47,7 @@ extern s32 D_8007E050;
 extern s32 D_8007E064;
 
 void func_802D85E8(s32 arg0) {
+    M2C_UNK *__base_D_8000031C;
     u8 sp10;                                        /* compiler-managed */
     u8 sp11;
     s8 sp13;
@@ -122,8 +123,9 @@ void func_802D85E8(s32 arg0) {
     }
     var_t0 = &D_80030630;
     sp14 = (s8) var_a3;
-    sp15 = M2C_FIELD(&D_8000031C, u8 *, 7);
-    sp16 = M2C_FIELD(&D_8000031C, u8 *, 0xA);
+    __base_D_8000031C = &D_8000031C;
+    sp15 = M2C_FIELD(__base_D_8000031C, u8 *, 7);
+    sp16 = M2C_FIELD(__base_D_8000031C, u8 *, 0xA);
     M2C_FIELD(temp_v0, M2C_UNK *, 4) = M2C_UNALIGNED32(sp10);
     M2C_FIELD(temp_a2, s8 *, 4) = sp14;
     M2C_FIELD(temp_a2, s8 *, 5) = (s8) sp15;
@@ -149,7 +151,7 @@ void func_802D85E8(s32 arg0) {
         }
         *var_a0 = var_v1_2;
         var_a1 += 1;
-        var_t0 += 0x20;
+        var_t0 += 8;
     } while (var_a1 < 0x1E);
     temp_a2_3 = temp_a2_2 + 4;
     M2C_FIELD(temp_a2_2, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(&D_8004EC20, M2C_UNK *, 0));
@@ -202,7 +204,7 @@ void func_802D85E8(s32 arg0) {
             M2C_FIELD(var_a0_3, M2C_UNK *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(var_v1_5, M2C_UNK *, 0xC));
             var_v1_5 += 0x10;
             var_a0_3 += 0x10;
-        } while (var_v1_5 != (&D_80075B14 + 0x8));
+        } while (var_v1_5 != (&D_80075B14 + 0x20));
     } else {
         do {
             M2C_FIELD(var_a0_3, s32 *, 0) = (s32) M2C_FIELD(var_v1_5, s32 *, 0);
@@ -211,7 +213,7 @@ void func_802D85E8(s32 arg0) {
             M2C_FIELD(var_a0_3, s32 *, 0xC) = (s32) M2C_FIELD(var_v1_5, s32 *, 0xC);
             var_v1_5 += 0x10;
             var_a0_3 += 0x10;
-        } while (var_v1_5 != (&D_80075B14 + 0x8));
+        } while (var_v1_5 != (&D_80075B14 + 0x20));
     }
     M2C_FIELD(var_a0_3, M2C_UNK *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_v1_5, M2C_UNK *, 0));
     M2C_FIELD(var_a0_3, M2C_UNK *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_v1_5, M2C_UNK *, 4));

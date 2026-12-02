@@ -65,6 +65,7 @@ extern s32 D_8007E068;
 extern s32 D_8007E06C;
 extern s32 D_8007E070;
 
+typedef struct { s32 w[4]; } __repair_words4;
 void func_802D8C10(s32 arg0, void *arg1) {
     s32 sp11;
     s32 sp12;
@@ -181,10 +182,7 @@ void func_802D8C10(s32 arg0, void *arg1) {
         } while (var_v1_3 != (var_s0 + 0x30));
     } else {
         do {
-            M2C_FIELD(var_a0, s32 *, 0) = (s32) M2C_FIELD(var_v1_3, s32 *, 0);
-            M2C_FIELD(var_a0, s32 *, 4) = (s32) M2C_FIELD(var_v1_3, s32 *, 4);
-            M2C_FIELD(var_a0, s32 *, 8) = (s32) M2C_FIELD(var_v1_3, s32 *, 8);
-            M2C_FIELD(var_a0, s32 *, 0xC) = (s32) M2C_FIELD(var_v1_3, s32 *, 0xC);
+            M2C_FIELD(var_a0, __repair_words4 *, 0x0) = *(__repair_words4 *) ((s8 *) var_v1_3 + 0x0);
             var_v1_3 += 0x10;
             var_a0 += 0x10;
         } while (var_v1_3 != (var_s0 + 0x30));

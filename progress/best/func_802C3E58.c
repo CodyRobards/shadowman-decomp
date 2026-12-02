@@ -21,8 +21,6 @@ void func_802C3E58(void)
   f32 sp38[3];
   f32 temp_ft0f;
   f32 temp_ft1;
-  f32 temp_fv0;
-  f32 temp_fv0_2;
   f32 temp_fv0f;
   f32 temp_fv0f_2;
   f32 temp_fv1f;
@@ -53,12 +51,12 @@ void func_802C3E58(void)
     sp28[0] = temp_fv1f + (*((f32 *) (((char *) temp_s1) + 0x24)));
     sp28[1] = (*((f32 *) (((char *) temp_s1) + 0x28))) + temp_ft1;
     sp28[2] = (*((f32 *) (((char *) temp_s1) + 0x2C))) + temp_fv0f_2;
-    temp_fv0 = func_802BAAF8(temp_s3 - 0x10, sp28, 0x3F800000);
+    temp_fv1f = func_802BAAF8(temp_s3 - 0x10, sp28, 0x3F800000);
     __base_D_8006A510 = &D_8006A510;
-    if (((((*((void **) (((char *) __base_D_8006A510) + 0x90))) != NULL) && (temp_fv0 != sp18[0])) && ((*((u8 *) (((char *) (*((void **) (((char *) __base_D_8006A510) + 0x90)))) + 1))) & 8)) && (func_802C3E08() != 0))
+    if (((((*((void **) (((char *) __base_D_8006A510) + 0x90))) != NULL) && (temp_fv1f != sp18[0])) && ((*((u8 *) (((char *) (*((void **) (((char *) __base_D_8006A510) + 0x90)))) + 1))) & 8)) && (func_802C3E08() != 0))
     {
-      temp_fv0_2 = func_802C880C(*((void **) (((char *) __base_D_8006A510) + 0x90)));
-      var_fv0f = fabsf((*((f32 *) (((char *) temp_s1) + 0x1C))) - temp_fv0_2);
+      temp_fv0f_2 = func_802C880C(*((void **) (((char *) __base_D_8006A510) + 0x90)));
+      var_fv0f = fabsf((*((f32 *) (((char *) temp_s1) + 0x1C))) - temp_fv0f_2);
       if ((*((f32 *) 0x218424)) < var_fv0f)
       {
         var_fv0f = (*((f32 *) 0x218428)) - var_fv0f;
@@ -69,7 +67,7 @@ void func_802C3E58(void)
         sp38[1] = *((f32 *) (((char *) (&D_218414)) + 4));
         sp38[2] = *((f32 *) (((char *) (&D_218414)) + 8));
         func_802C0C1C(1);
-        *((f32 *) (((char *) temp_s1) + 0x1C)) = temp_fv0_2;
+        *((f32 *) (((char *) temp_s1) + 0x1C)) = temp_fv0f_2;
         func_8023DF7C(temp_s1, &D_80075518, 0x8E, 0xA, 0x1E, 2);
         *((f32 *) (((char *) temp_s1) + 0x10)) = sp18[0];
         *((f32 *) (((char *) (&D_8007BE68)) + 0)) = (f32) (((sp38[0] * (*((f32 *) (((char *) (&D_80075598)) + 4)))) + (sp38[1] * (*((f32 *) (((char *) temp_s3) + 4))))) + (sp38[2] * (*((f32 *) (((char *) temp_s3) + 8)))));

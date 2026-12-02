@@ -50,8 +50,8 @@ void func_8023FA1C(void *arg0, void *arg1, void *arg2)
   if ((temp_f9 * temp_f9) < temp_f12)
   {
     temp_f2 = sqrtf(temp_f12) + temp_f9;
-    temp_f17_2 = (temp_f10 * temp_f6) - (temp_f4 * temp_f7);
     temp_f4_2 = (temp_f4 * temp_f8) - (temp_f6 * temp_f11);
+    temp_f17_2 = (temp_f10 * temp_f6) - (temp_f4 * temp_f7);
     temp_f3 = (temp_f11 * temp_f7) - (temp_f8 * temp_f10);
     ;
     temp_f1 = (*((f32 *) 0x2026C8)) / sqrtf((((temp_f2 * temp_f2) + (temp_f17_2 * temp_f17_2)) + (temp_f4_2 * temp_f4_2)) + (temp_f3 * temp_f3));
@@ -70,10 +70,10 @@ void func_8023FA1C(void *arg0, void *arg1, void *arg2)
       var_f1 = temp_f13;
       var_v1 = 1;
     }
-    if (temp_f17 < var_f1)
+    do { if (temp_f17 < var_f1)
     {
       var_v1 = 2;
-    }
+    } } while (0);
     temp_f0 = (*((f32 *) 0x2026CC)) / sqrtf(temp_f14);
     temp_f11_2 = temp_f11 * temp_f0;
     temp_f10_2 = temp_f10 * temp_f0;

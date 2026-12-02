@@ -43,16 +43,16 @@ void func_802B2798(void *arg0) {
     temp_fv0 = func_8022EBE8(temp_fs0, (temp_ret / 360) * 3);
     M2C_FIELD(arg0, f32 *, 0x98) = temp_fv0;
     if (temp_fv0 < 0.0f) {
-        var_fv0 = temp_fv0 - temp_fs0;
+        do { var_fv0 = temp_fv0 - temp_fs0; } while (0);
     } else {
-        var_fv0 = temp_fv0 + temp_fs0;
+        do { do { do { var_fv0 = temp_fv0 + temp_fs0; } while (0); } while (0); } while (0);
     }
     M2C_FIELD(arg0, f32 *, 0x98) = var_fv0;
     temp_v0 = func_80103878(0x330, 2, 0);
     if (temp_v0 == NULL) {
         M2C_FIELD(arg0, void **, 0xC) = NULL;
     } else {
-        M2C_FIELD(arg0, void **, 0xC) = temp_v0;
+        do { M2C_FIELD(arg0, void **, 0xC) = temp_v0; } while (0);
         temp_a0 = temp_v0 + 0x28;
         M2C_FIELD(temp_v0, void **, 0x20) = temp_a0;
         temp_a0_2_1 = temp_a0 + 8;

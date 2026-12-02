@@ -43,11 +43,9 @@ void func_80278B74(s32 arg0)
   u16 temp_v0;
   u32 temp_v0_2;
   void *temp_v0_3;
-  do
   {
     func_8027003C();
   }
-  while (0);
   *((s32 *) (inline_fn(&D_80045930) + 0x134)) = arg0;
   temp_a2 = *((s32 *) (inline_fn(D_8007AFF8) + 0x10C));
   *((s8 *) (inline_fn(&D_8007AFE0) + 1)) = 0;
@@ -65,9 +63,9 @@ void func_80278B74(s32 arg0)
   temp_v0_2 &= 0xFFFF;
   temp_v0_3 = func_8010B5CC(temp_v0 & 0xFFFF, temp_v0_2);
   D_8007B0C0 = temp_v0_3;
+  D_8004EC84 = 0;
   D_8004EC28 = -1;
   *((s8 *) (inline_fn(temp_v0_3) + 0)) = 4;
-  D_8004EC84 = 0;
   func_80270090(2);
   func_8026F6BC(0x2E);
   func_8026F6BC(7);

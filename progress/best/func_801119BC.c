@@ -48,9 +48,9 @@ void *func_801119BC(void *arg0, u16 *arg1, s16 *arg2, s32 arg3, s32 arg4, void *
     temp_v0 = M2C_FIELD(temp_s0, void *(**)(void *, u16 *, s32, s32, void *), 4)(temp_s0, arg1, arg3, arg4, arg5);
     temp_s2 = temp_v0 + 8;
     M2C_FIELD(temp_v0, s32 *, 0) = (s32) (*arg1 | 0x08000000);
-    do { M2C_FIELD(temp_v0, s32 *, 4) = (s32) (((*arg2 + 0x440) << 0x10) | ((arg3 * 2) & 0xFFFF)); } while (0);
-    M2C_FIELD(temp_v0, s32 *, 8) = (s32) (((*arg2 + 0x580) & 0xFFFF) | 0x08080000);/*__repair_loop_weight*/do {
-    temp_v0_2 = *arg2;} while (0);
+    M2C_FIELD(temp_v0, s32 *, 4) = (s32) (((*arg2 + 0x440) << 0x10) | ((arg3 * 2) & 0xFFFF));
+    M2C_FIELD(temp_v0, s32 *, 8) = (s32) (((*arg2 + 0x580) & 0xFFFF) | 0x08080000);
+    temp_v0_2 = *arg2;
     M2C_FIELD(temp_s2, s32 *, 4) = (s32) (((temp_v0_2 + 0x6C0) << 0x10) | ((temp_v0_2 + 0x800) & 0xFFFF));
     var_s2 = temp_s2 + 8;
     if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {
@@ -72,10 +72,9 @@ void *func_801119BC(void *arg0, u16 *arg1, s16 *arg2, s32 arg3, s32 arg4, void *
         M2C_FIELD(temp_s2_2, s32 *, 8) = (s32) (M2C_FIELD(arg0, u16 *, 0x28) | 0x09020000);
         M2C_FIELD(temp_s2_3, s32 *, 4) = (s32) ((M2C_FIELD(arg0, u16 *, 0x26) << 0x10) | M2C_FIELD(arg0, u16 *, 0x24));
         M2C_FIELD(temp_s2_3, s32 *, 8) = (s32) (M2C_FIELD(arg0, u16 *, 0x2E) | 0x09000000);
-        __repair_rows: { do { M2C_FIELD(temp_s2_4, s32 *, 4) = (s32) ((M2C_FIELD(arg0, u16 *, 0x2C) << 0x10) | M2C_FIELD(arg0, u16 *, 0x2A)); } while (0); }
-if (0) goto __repair_rows;
+        do { do { M2C_FIELD(temp_s2_4, s32 *, 4) = (s32) ((M2C_FIELD(arg0, u16 *, 0x2C) << 0x10) | M2C_FIELD(arg0, u16 *, 0x2A)); } while (0); } while (0);
         var_s2 = temp_s2_5 + 8;
-        M2C_FIELD(temp_s2_4, s32 *, 8) = (s32) (M2C_FIELD(arg0, u16 *, 0x20) | 0x09080000);
+        do { do { M2C_FIELD(temp_s2_4, s32 *, 8) = (s32) (M2C_FIELD(arg0, u16 *, 0x20) | 0x09080000); } while (0); } while (0);
         var_s0 = var_s2;
         do { do { M2C_FIELD(temp_s2_5, s32 *, 4) = (s32) M2C_FIELD(arg0, u16 *, 0x22); } while (0); } while (0);
         var_v0 = 0x03090000;

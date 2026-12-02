@@ -7,6 +7,7 @@ inline static char *inline_fn(int arg0, char *arg1)
 
 void *func_802D52D8(void *arg0)
 {
+    s32 *__base_jtbl_21ACB0;
   char *__base_D_80045930;
   s32 temp_v1_2;
   u32 temp_v1;
@@ -18,7 +19,8 @@ void *func_802D52D8(void *arg0)
     __base_D_80045930 = (void *) (*((s32 *) (((s8 *) arg0) + 4))); temp_v1 = ((u32) __base_D_80045930) - 3;
     if (temp_v1 < 0x10U)
     {
-      return *((s32 *) inline_fn(temp_v1 * 4, &jtbl_21ACB0));
+      __base_jtbl_21ACB0 = &jtbl_21ACB0;
+      return *((s32 *) inline_fn(temp_v1 * 4, __base_jtbl_21ACB0));
     }
   }
   while (0);

@@ -17,30 +17,31 @@ extern f32 m2c_fbits;
 #endif
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-M2C_UNK func_80254840(void *, M2C_UNK);             /* extern */
+s32 func_80254840(void *, f32);             /* extern */
 
 extern s32 jtbl_203140[];
-M2C_UNK func_8024FB70(void *arg0) {
+s32 func_8024FB70(void *arg0) {
     s32 var_v0;
     u32 *temp_s1;
     u32 temp_v1;
     void *temp_s2;
 
-    temp_s2 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    temp_s1 = M2C_FIELD(temp_s2, u32 **, 0x6C);
+    temp_s2 = (*(s32 **)((s8 *)arg0 + 8));
+    temp_s1 = (*(u32 **)((s8 *)temp_s2 + 0x6C));
     temp_v1 = *temp_s1;
     if (temp_v1 != 1) {
         var_v0 = temp_v1 < 7U;
         if (temp_v1 != 3) {
-            func_80254840(temp_s2, 0x471C4000);
+            func_80254840(temp_s2, 40000.0f);
             goto block_3;
         }
     } else {
-block_3:
-        var_v0 = *temp_s1 < 7U;
+temp_v1 = *((*(u32 **)((s8 *)temp_s2 + 0x6C))); block_3:
+        var_v0 = temp_v1 < 7U;
     }
-    if (var_v0 != 0) {
+    if (var_v0 != 0) { goto __repair_guard_body; }
+return &jtbl_203140;
+__repair_guard_body: {
         return ((s32 *)jtbl_203140)[*temp_s1];
     }
-    return &jtbl_203140;
 }

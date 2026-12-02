@@ -47,16 +47,12 @@ extern char D_8007558C[];
 extern char D_80075598[];
 extern char D_8007BDE8[];
 
+typedef struct { f32 x, y, z; } F32x3;
 void func_80265858(s32 arg0) {
-    s32 sp18;
-    s32 sp1C;
+    s32 sp18[3];
     f32 sp20;
-    f32 sp28;
-    f32 sp2C;
-    f32 sp30;
-    f32 sp38;
-    f32 sp3C;
-    f32 sp40;
+    f32 sp28[3];
+    f32 sp38[3];
     s32 var_a1;
     f32 temp_fs0;
     f32 temp_ft0;
@@ -64,55 +60,57 @@ void func_80265858(s32 arg0) {
     f32 var_fv0f;
     s32 *var_v0;
     void *temp_v0;
+    f32 temp;
+    s32 temp2;
 
     if (arg0 != 0) {
         var_v0 = (s32 *)0x80070000;
-        if (arg0 != 1) {
+        if (arg0 != 1) {/*__repair_loop_weight*/do {
 
+  temp2 = *var_v0;} while (0);
         } else {
-            sp18 = D_80036B90;
-            sp1C = D_80036B94;
+            sp18[1] = D_80036B90;
+            sp18[2] = D_80036B94;
             do { sp20 = D_80036B98; } while (0);
             var_a1 = 0xD;
-            func_8023E724(D_80075518, var_a1, &sp18, &sp28);
-            var_v0 = &D_800752D0;
+            func_8023E724(D_80075518, var_a1, &sp18[1], sp28);
+            temp2 = *(&D_800752D0);
         }
     } else {
-        sp18 = D_80036B84;
-        sp1C = D_80036B88;
+        sp18[1] = D_80036B84;
+        sp18[2] = D_80036B88;
         do { sp20 = D_80036B8C; } while (0);
         var_a1 = 9;
-        func_8023E724(D_80075518, var_a1, &sp18, &sp28);
-        var_v0 = &D_800752D0;
+        do { func_8023E724(D_80075518, var_a1, &sp18[1], sp28); } while (0);
+        temp2 = *(&D_800752D0);
     }
-    temp_fs0 = *(f32 *)0x20DEC4;
-    sp18 = 0;
-    sp1C = 0;
+    temp = *(f32 *)0x20DEC4;
+    temp_fs0 = temp;
+    sp18[1] = 0;
+    sp18[2] = 0;
     sp20 = temp_fs0;
-    if (*var_v0 != 0) {
-        sp28 = M2C_FIELD(D_8005EA2C, f32 *, 0);
-        sp2C = M2C_FIELD(D_8005EA2C, f32 *, 4);
-        sp30 = M2C_FIELD(D_8005EA2C, f32 *, 8);
-        do { func_80265E80(&sp28, arg0); } while (0);
-        var_fv0f = D_8007BB18 - sp30;
-        sp38 = D_8007BB10 - sp28;
-        sp3C = D_8007BB14 - sp2C;
+    if (temp2 != 0) {
+        *(F32x3 *)&sp28[0] = *(F32x3 *)((char *)(D_8005EA2C) + 0x0);
+        func_80265E80(sp28, arg0);
+        var_fv0f = D_8007BB18 - sp28[2];
+        sp38[0] = D_8007BB10 - sp28[0];
+        sp38[1] = D_8007BB14 - sp28[1];
         goto block_11;
     }
     if (*((arg0 * 4) + D_8007BDE8) != 0) {
-        func_802645F0(arg0, &sp38, &sp28);
-        sp38 *= temp_fs0;
-        sp3C *= temp_fs0;
-        sp40 *= temp_fs0;
+        func_802645F0(arg0, sp38, sp28);
+        sp38[0] *= temp_fs0;
+        sp38[1] *= temp_fs0;
+        sp38[2] *= temp_fs0;
     } else {
         temp_v0 = D_80075598 + 4;
-        temp_fv0f = M2C_FIELD(&sp18, f32 *, 4);
-        temp_ft0 = M2C_FIELD(&sp18, f32 *, 8);
+        temp_fv0f = M2C_FIELD(&sp18[1], f32 *, 4);
+        temp_ft0 = M2C_FIELD(&sp18[1], f32 *, 8);
         var_fv0f = (temp_fv0f * M2C_FIELD(temp_v0, f32 *, 0x1C)) + (temp_ft0 * M2C_FIELD(temp_v0, f32 *, 0x20));
-        sp38 = (temp_fv0f * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_ft0 * M2C_FIELD(temp_v0, f32 *, 8));
-        sp3C = (temp_fv0f * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(temp_v0, f32 *, 0x14));
+        sp38[0] = (temp_fv0f * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_ft0 * M2C_FIELD(temp_v0, f32 *, 8));
+        sp38[1] = (temp_fv0f * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(temp_v0, f32 *, 0x14));
 block_11:
-        sp40 = var_fv0f;
+        sp38[2] = var_fv0f;
     }
     if (!(M2C_FIELD(((D_8007551C * 0x38) + D_80075548), u16 *, 4) & 0x20)) {
         D_8006A5B4 = 3;
@@ -122,13 +120,13 @@ block_11:
             func_802401D0(D_8007558C);
         }
         if (D_8006A588 != 0) {
-            sp28 = D_8006A590;
-            sp2C = D_8006A594;
-            sp30 = D_8006A598;
+            sp28[0] = D_8006A590;
+            sp28[1] = D_8006A594;
+            sp28[2] = D_8006A598;
         }
     }
-    if (func_802A5EC4(&sp28, &sp38, D_21784C, 0, 0, 0) == 0) {
-        func_802A6548(&sp28, 0x48);
+    if (func_802A5EC4(sp28, sp38, D_21784C, 0, 0, 0) == 0) {
+        func_802A6548(sp28, 0x48);
         *(arg0 + D_80030EA4) = 0;
     } else {
         *(arg0 + D_80030EA4) = 1;

@@ -23,8 +23,8 @@ void func_802A982C(void *arg0) {
     p = func_80103878(0xA8, 2, 0);
     *(char **)(c + 0xC) = p; } while (0);
     if (p != NULL) {
-        *(char **)(p + 0x20) = p + 0x28;
-        *(char **)(p + 0x28) = p + 0x30;
+        do { *(char **)(p + 0x20) = p + 0x28;
+        *(char **)(p + 0x28) = p + 0x30; } while (0);
         *(char **)(*(char **)(p + 0x20) + 4) = p + 0x6C;
         *(s32 *)(p + 4) = 0;
         *(s32 *)(p + 0) = 0;

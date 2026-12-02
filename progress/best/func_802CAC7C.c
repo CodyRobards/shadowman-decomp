@@ -58,9 +58,9 @@ void func_802CAC7C(void)
   temp_s1 = temp_v0 - 0x34;
   temp_fv1f_2 = (temp_fv1f * (*((f32 *) (((s8 *) temp_v0) + 0x1C)))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_v0) + 0x20))));
   sp28[0] = temp_ft0;
-  sp28[1] = temp_fv0f;
   sp28[2] = temp_fv1f_2;
-  temp_fs0 = sp18[0];
+  do { sp28[1] = temp_fv0f; } while (0);
+  do { temp_fs0 = sp18[0];
   {
     void *__fence_temp_s1;
     do
@@ -70,14 +70,14 @@ void func_802CAC7C(void)
     while (0);
     sp28[0] = temp_ft0 + (*((f32 *) (((s8 *) __fence_temp_s1) + 0x24)));
   }
-  sp28[1] = temp_fv0f + (*((f32 *) (((s8 *) temp_s1) + 0x28)));
+  do { do { do { sp28[1] = temp_fv0f + (*((f32 *) (((s8 *) temp_s1) + 0x28))); } while (0); } while (0); } while (0);
   sp28[2] = temp_fv1f_2 + (*((f32 *) (((s8 *) temp_s1) + 0x2C)));
   sp18[0] = *((f32 *) (((s8 *) temp_v0) + (-0x10)));
   sp18[1] = *((f32 *) (((s8 *) temp_v0) + (-0xC)));
-  sp18[2] = *((s32 *) (((s8 *) temp_v0) + (-8)));
+  do { sp18[2] = *((s32 *) (((s8 *) temp_v0) + (-8))); } while (0);
   sp18[1] += temp_ft1f;
   temp_fv0 = func_802BAAF8(sp18, sp28, 0x3F800000);
-  D_80061A10 = D_8006A59C;
+  D_80061A10 = D_8006A59C; } while (0);
   if ((D_8006A5A0 != 0) && (temp_fv0 != temp_fs0))
   {
     var_s0 = 0;

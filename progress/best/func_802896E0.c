@@ -45,13 +45,13 @@ void func_802896E0(void) {
     func_8023A0DC(0.0f, 0.0f, 110.0f, sp20, (u8 *)D_8006A4FC + 0x34);
     sp20[0] += (*(f32 *)((s8 *)D_8006A4FC + 0x24));
     temp_fv0f = *(f32 *)0x215198;
-    sp30[0] = sp40[0];
     sp20[1] += (*(f32 *)((s8 *)D_8006A4FC + 0x28)) + *(f32 *)0x215194;
     temp = *(f32 *)((s8 *)D_8006A4FC + 0x2C);
+    sp30[0] = sp40[0];
     sp30[1] = sp40[0];
     sp30[2] = sp40[0];
     sp20[2] += temp;
-    func_802A1A98(sp20, sp30, sp40, 0x14, temp_fv0f, temp_fv0f, 0);
+    do { func_802A1A98(sp20, sp30, sp40, 0x14, temp_fv0f, temp_fv0f, 0); } while (0);
     temp_fs0 = (f32) ((func_80113AD0() % 60) + 1);
     do { temp_v1 = func_80113AD0() % 60; } while (0);
     hoist_D_80075568 = &D_80075568;

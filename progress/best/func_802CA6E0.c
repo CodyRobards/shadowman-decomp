@@ -53,9 +53,9 @@ f32 func_802CA6E0(void *arg0)
   temp_fv0 = sp18 + ((__repair_record_arg0 *) arg0)->field_8;
   temp_fv0f = sp14 + ((__repair_record_arg0 *) arg0)->field_4;
   do { sp14 = temp_fv0f; } while (0);
+  sp20[1] = temp_fv0f - temp_fs0f;
   D_8006A5B4 = 3;
   sp20[0] = temp_ft0f_2;
-  sp20[1] = temp_fv0f - temp_fs0f;
   sp18 = temp_fv0;
   sp20[2] = temp_fv0;
   {

@@ -81,16 +81,17 @@ void func_80275D50(u8 arg0, s32 arg1)
     }
     else
     {
-      ((PtrRec_temp_a0 *) temp_a0)->f57 = (s8) ((PtrRec_temp_a0 *) temp_a0)->f58; temp_a0_2 = *var_a1_2; arg1 = *((s32 *) (((char *) temp_a0_2) + 0x48));
+      ((PtrRec_temp_a0 *) temp_a0)->f57 = (s8) ((PtrRec_temp_a0 *) temp_a0)->f58; temp_a0_2 = *var_a1_2; var_a0_3 = *((s32 *) (((char *) temp_a0_2) + 0x48)); arg1=var_a0_3;
       if (arg1 & 0x20000)
       {
         *((s32 *) (((char *) temp_a0_2) + 0x48)) = inline_fn(arg1); var_a0_3 = temp_s1 & 0xFF;
+        func_8026F6BC(var_a0_3);
       }
       else
       {
         *((s32 *) (((char *) temp_a0_2) + 0x48)) = arg1 | 0x20000; var_a0_3 = arg0;
+        func_8026F6BC(var_a0_3);
       }
-      func_8026F6BC(var_a0_3);
     }
   }
 }

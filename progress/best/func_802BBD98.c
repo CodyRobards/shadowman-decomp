@@ -92,12 +92,12 @@ block_37:
                     } else {
                         var_a2 = 0x55;
                     }
-                    goto block_17;
-                }
-                if (M2C_FIELD(&D_8002DBD0, s32 *, 0x18) == 0) {
-                    var_a2 = 0x54;
-block_17:
                     func_8023DF7C(&D_80075568, &D_80075518, var_a2, 0xA, 0x19, 2);
+                } else {
+                    if (M2C_FIELD(&D_8002DBD0, s32 *, 0x18) == 0) {
+                        var_a2 = 0x54;
+                        func_8023DF7C(&D_80075568, &D_80075518, var_a2, 0xA, 0x19, 2);
+                    }
                 }
                 temp_f0 = M2C_FIELD(&D_80075568, f32 *, 0x24) - M2C_FIELD(temp_v0, f32 *, 0x24);
                 temp_f4 = M2C_FIELD(&D_80075568, f32 *, 0x28) - M2C_FIELD(temp_v0, f32 *, 0x28);

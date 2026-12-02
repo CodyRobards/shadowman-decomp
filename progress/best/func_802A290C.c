@@ -35,7 +35,7 @@ void func_802A290C(void *arg0) {
                     do {
                         sp18[0] = *(f32 *)(p - 8);
                         do { sp18[1] = *(f32 *)(p - 4);
-                        sp18[2] = *(f32 *)p;
+                        { u8 *__fence_p; do { __fence_p = p; } while (0); sp18[2] = *(f32 *)__fence_p; }
                         if (func_80241504(D_8007BAE8, D_8007BBC0, 0x40000000, sp18, fk) != 0) {
 do {
                             *(F32x3 *)D_8007BB10 = *(F32x3 *)sp18;

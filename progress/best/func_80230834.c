@@ -12,14 +12,11 @@ void func_80230834(s16 arg0, s32 arg1)
   char *base = D_800598A0;
   s32 off = arg0 * 0x28;
   char *p = base + off;
-  if (!((*((u16 *) p)) & 1))
-  {
+  do { if (!((*((u16 *) p)) & 1)) {
     func_80230698(p, inline_fn(base) + off);
-  }
-  else
-  {
+  return;} } while (0);
     *((s32 *) (p + 4)) = D_80052764;
     func_80230D28(p, arg1);
-  }
+  
 }
 

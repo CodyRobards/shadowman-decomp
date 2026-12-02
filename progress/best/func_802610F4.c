@@ -29,6 +29,7 @@ void func_80260F00();
 s32 func_802D0B28();
 
 void func_802610F4(s32 arg0) {
+    s32 *__base_D_80030C5C;
     s32 *__base_D_80030C58;
     __typeof__(D_80074CF8) mode;
     s32 *p;
@@ -36,11 +37,19 @@ void func_802610F4(s32 arg0) {
     s32 idx;
     s5 = D_8005EA0C;
     if (func_802D0B28(D_8005EA14, arg0, 0) != 0) {
-        idx = arg0 * 4;
-        do { __base_D_80030C58 = &D_80030C58; } while (0);
-        func_8023934C(*(s32 *)((u8 *)(idx * 1 + (int)(*__base_D_80030C58))));
+         idx = arg0 * 4; 
+        __base_D_80030C58 = &D_80030C58;
+        loop_goto_2:
+        {
+ func_8023934C(*(s32 *)((u8 *)(idx * 1 + (int)(*__base_D_80030C58))));
+        }
+        if (0)
+        {
+            goto loop_goto_2;
+        }
         func_8023934C(D_8002E0A0);
-        func_8023934C(*(s32 *)((u8 *)D_80030C5C + idx));
+        do { __base_D_80030C5C = &D_80030C5C;
+ func_8023934C(*(s32 *)((u8 *)(*__base_D_80030C5C) + idx)); } while (0);
         func_8023934C(D_8002D490);
         func_80260F00();
         loop_goto_1:
@@ -56,13 +65,14 @@ void func_802610F4(s32 arg0) {
             do {
                 do { idx = *p * 4; } while (0);
                 if (func_802D0B28(D_8005EA14, *p, 0) != 0) {
-                    func_8023934C(*(s32 *)((u8 *)(*__base_D_80030C58) + idx));
-                    func_8023934C(*(s32 *)((u8 *)D_80030C5C + idx));
+                    do { func_8023934C(*(s32 *)((u8 *)(*__base_D_80030C58) + idx)); } while (0);
+                    do { func_8023934C(*(s32 *)((u8 *)(*__base_D_80030C5C) + idx)); } while (0);
+                  { s32 *__fence_p; do { do { do { do { __fence_p = p; } while (0); } while (0); } while (0); } while (0); __fence_p++; }
                 } else {
-                    func_80239774(*(s32 *)((u8 *)(*__base_D_80030C58) + idx));
-                    func_80239774(*(s32 *)((u8 *)D_80030C5C + idx));
+                    do { func_80239774(*(s32 *)((u8 *)(*__base_D_80030C58) + idx)); } while (0);
+                    do { func_80239774(*(s32 *)((u8 *)(*__base_D_80030C5C) + idx)); } while (0);
+                  { s32 *__fence_p; do { do { do { do { __fence_p = p; } while (0); } while (0); } while (0); } while (0); __fence_p++; }
                 }
-                { s32 *__fence_p; do { do { do { do { __fence_p = p; } while (0); } while (0); } while (0); } while (0); __fence_p++; }
             } while (*p != -1);
         }
         if (func_802D0B28(D_8005EA14, s5, 0) == 0) {

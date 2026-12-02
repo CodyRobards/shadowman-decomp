@@ -14,21 +14,29 @@ extern s8 D_80027800;
 extern s8 D_80027850;
 extern volatile u32 D_A4400000;
 void func_80115D60(void) {
-    s8 *base = D_80027720;
+    s32 sum;
+    s8 *base;
     Rec_func_80115D60_D_80027784 *ptr;
-    func_8011BA20(base, 0, 0x60);
-    D_80027784 = base + 0x30;
-    *(s16 *)(base + 0x32) = 1;
+    do { base = D_80027720; } while (0);
+    do { func_8011BA20(base, 0, 0x60); } while (0);
+    do { D_80027784 = base + 0x30; } while (0);
+    do { D_80027780 = base; } while (0);
+    sum = base + 0x32;
+    *(s16 *)sum = 1;
     *(s16 *)(base + 2) = 1;
-    D_80027780 = base;
     *(u32 *)(base + 0x34) = 0x80000000;
     *(u32 *)(base + 4) = 0x80000000;
-    if (D_80000300 == 0) {
-        *(s8 **)(base + 0x38) = &D_80027800;
-    } else if (D_80000300 == 2) {
-        *(s8 **)(base + 0x38) = &D_80027850;
-    } else {
-        *(s8 **)(base + 0x38) = &D_800277B0;
+    switch (D_80000300) {
+        sum = base + 0x38;
+        case 0:
+            *(s8 **)(base + 0x38) = &D_80027800;
+            break;
+        default:
+            *(s8 **)(base + 0x38) = &D_800277B0;
+            break;
+        case 2:
+            *(s8 **)sum = &D_80027850;
+            break;
     }
     ptr = D_80027784;
     *(s16 *)ptr = 0x20;

@@ -35,13 +35,15 @@ void func_802C1EB4();
 void func_802C296C(void) {
     void *temp_a0;
     s8 *base;
-    s32 sum;
+    s32 sum_1;
+    s32 sum_2;
 
     base = (s8 *)&D_80075518;
-    if (!(M2C_FIELD(base, s32 *, 0x1C) & 0x01040000) && (D_800458F0 == 0) && !(M2C_FIELD(base, u16 *, 0x1C) & 0x400) && (D_8007DB9B == 0) && !(M2C_FIELD(((M2C_FIELD(base, s16 *, 4) * 0x38) + M2C_FIELD(base, s32 *, 0x30)), u16 *, 4) & 0x10) && (D_800753E4 == 0)) {
-        if (D_80030E34 >= 3) {
-            goto block_8;
-        }
+    if ((M2C_FIELD(base, s32 *, 0x1C) & 0x01040000) || (D_800458F0 != 0) || (M2C_FIELD(base, u16 *, 0x1C) & 0x400) || (D_8007DB9B != 0) || (M2C_FIELD(((M2C_FIELD(base, s16 *, 4) * 0x38) + M2C_FIELD(base, s32 *, 0x30)), u16 *, 4) & 0x10) || (D_800753E4 != 0) || (D_80030E34 >= 3)) {
+        D_8007BDF0 = 0;
+        return;
+    }
+    {
         if ((M2C_FIELD(base, s16 *, 0) != -1) && (M2C_FIELD(((M2C_FIELD(base, s16 *, 0) * 0x38) + M2C_FIELD(base, s32 *, 0x30)), u16 *, 4) & 2)) {
             *(s32 *)(void * *)(D_8007BDE8 + 8) = (void *) *(void * *)(D_8007BDE8 + 0);
             return;
@@ -50,8 +52,8 @@ void func_802C296C(void) {
             *(s32 *)(void * *)(D_8007BDE8 + 8) = (void *) *(void * *)(D_8007BDE8 + 4);
             return;
         }
-        sum = D_8007BDE8 + 0;
-        if (*(s32 *)(void * *)sum != NULL) {
+        sum_1 = D_8007BDE8 + 0;
+        if (*(s32 *)(void * *)sum_1 != NULL) {
             *(s32 *)(void * *)(D_8007BDE8 + 8) = (void *) *(void * *)(D_8007BDE8 + 0);
             return;
         }
@@ -64,8 +66,8 @@ void func_802C296C(void) {
         D_8007BEB4 = *(f32 *)0x218380;
         D_80044E9C = *(f32 *)0x218384;
         if (*(s32 *)(void * *)(D_8007BDE8 + 8) != NULL) {
-            sum = D_8007BDE8 + 8;
-            temp_a0 = M2C_FIELD(*(s32 *)(void * *)sum, void **, 0x88);
+            sum_2 = D_8007BDE8 + 8;
+            temp_a0 = M2C_FIELD(*(s32 *)(void * *)sum_2, void **, 0x88);
             *(s32 *)(void * *)(D_8007BDE8 + 8) = NULL;
             if (M2C_FIELD(temp_a0, s16 *, 0x16) != 0x10) {
                 func_802C1EB4(temp_a0, M2C_FIELD(temp_a0, s32 *, 8));

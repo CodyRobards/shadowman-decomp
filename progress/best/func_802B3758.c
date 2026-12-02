@@ -236,12 +236,12 @@ block_27:
         temp_fv1_5 = (*(f32 *)((s8 *)arg0 + 0x58)) - ((*(f32 *)((s8 *)arg0 + 0x70)) * var_fv1f);
         spDC = temp_fv1_5;
         temp_fv0_2 = spC8 - temp_fv0f_4;
-        temp_fv0f_5 = spCC - temp_fv1_5;
+        temp_fv1_5 = spCC - temp_fv1_5;
         spE8 = temp_fv0_2;
         spF8 = temp_fv0_2 / temp_fs1f;
-        spEC = temp_fv0f_5;
+        spEC = temp_fv1_5;
         temp_fv1f = (*(f32 *)((s8 *)arg0 + 0x5C)) - ((*(f32 *)((s8 *)arg0 + 0x74)) * var_fv1f);
-        spFC = temp_fv0f_5 / temp_fs1f;
+        spFC = temp_fv1_5 / temp_fs1f;
         temp_fv0_3 = spD0 - temp_fv1f;
         spE0 = temp_fv1f;
         spF0 = temp_fv0_3;

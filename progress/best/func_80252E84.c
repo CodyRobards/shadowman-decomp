@@ -18,6 +18,7 @@ extern M2C_UNK D_80075568;
 
 typedef struct { int value; } __repair_field_0;
 void func_80252E84(void *arg0) {
+    M2C_UNK *__base_D_80075568;
     s32 __repair_store_0;
     f32 __repair_store_1;
     s32 __repair_store_2;
@@ -69,7 +70,8 @@ void func_80252E84(void *arg0) {
             temp = D_80074BC0 * *(f32 *)0x203348;
             temp_fv0f = temp;
             M2C_FIELD(temp_a1, f32 *, 0x28) = (f32) (M2C_FIELD(temp_a1, f32 *, 0x28) + temp_fv0f);
-            M2C_FIELD(&D_80075568, f32 *, 0x28) = (f32) (M2C_FIELD(&D_80075568, f32 *, 0x28) + temp_fv0f);
+            __base_D_80075568 = &D_80075568;
+            M2C_FIELD(__base_D_80075568, f32 *, 0x28) = (f32) (M2C_FIELD(__base_D_80075568, f32 *, 0x28) + temp_fv0f);
             if (M2C_FIELD(temp_a1, f32 *, 0x28) > M2C_FIELD(temp_a0, f32 *, 0x10)) {
                 M2C_FIELD(temp_a1, f32 *, 0x28) = M2C_FIELD(temp_a0, f32 *, 0x10);
                 ((__repair_field_0 *)temp_a0)->value = 5U;

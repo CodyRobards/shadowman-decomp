@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
@@ -30,8 +30,8 @@ void func_80233578(u16 *arg0, s32 arg1) {
     var_s5 = arg0;
     var_s6 = arg1;
     var_s3 = var_s5 + 0x18;
-    do {
-        var_s6 -= 1;
+    __repair_rows: {
+        do { var_s6 -= 1; } while (0);
         M2C_FIELD(var_s3, u16 *, -0x16) = func_8023648C(D_8005E9FC);
         M2C_FIELD(var_s3, u16 *, -0x14) = func_8023648C(D_8005E9FC);
         ((__repair_record_var_s3*)var_s3)->field_2 = func_8023648C(D_8005E9FC);
@@ -44,7 +44,7 @@ void func_80233578(u16 *arg0, s32 arg1) {
         *(u16 *)var_s5 = func_8023648C(D_8005E9FC);
         var_s5 += 0x22;
         do { do { temp_v0 = ((__repair_record_var_s3*)var_s3)->field_2; } while (0); } while (0);
-        do { do { M2C_FIELD(var_s3, s16 *, -0xA) = (s16) (temp_v0 - temp_s0); } while (0); } while (0);
+        do { do { do { M2C_FIELD(var_s3, s16 *, -0xA) = (s16) (temp_v0 - temp_s0); } while (0); } while (0); } while (0);
         temp_v0_2 = ((__repair_record_var_s3*)var_s3)->field_4;
         do { do { do { M2C_FIELD(var_s3, s16 *, -8) = (s16) (temp_v0 + temp_s0);
         do { do { M2C_FIELD(var_s3, s16 *, -6) = (s16) (temp_v0_2 - temp_s1); } while (0); } while (0); } while (0); } while (0); } while (0);
@@ -55,5 +55,6 @@ void func_80233578(u16 *arg0, s32 arg1) {
         M2C_FIELD(var_s3, s16 *, -2) = (s16) (temp_v0_3 - temp_s2);
         ((__repair_record_var_s3*)var_s3)->field_0 = (s16) (temp_v0_3 + temp_s2);
         var_s3 += 0x22;
-    } while (var_s6 != 0);
+    }
+if (var_s6 != 0) goto __repair_rows;
 }

@@ -4,7 +4,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
 extern u32 m2c_bits;
@@ -49,7 +49,7 @@ s16 func_8023E4F8(s32 arg0, void *arg1, s32 arg2, u16 *arg3) {
     void *var_t3;
     void *var_t4;
 
-  int late_zero;
+  
     {
     __repair_field_base = M2C_FIELD(D_80061A10, s32 *, 0x18);
     var_t7 = 0xFF;
@@ -60,8 +60,8 @@ s16 func_8023E4F8(s32 arg0, void *arg1, s32 arg2, u16 *arg3) {
     var_v1 = D_800619D4 + temp_v0;
     var_a0 = __repair_field_base + temp_v0;
     }
-    late_zero = 0;
-    if (arg2 > late_zero) {
+    
+    if ((0) < arg2) {
         temp_ft1 = *(f32 *)0x20262C;
         var_t0 = var_t2 + 4;
         var_t4 = var_a0 + 4;

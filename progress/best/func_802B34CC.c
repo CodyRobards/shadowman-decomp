@@ -30,6 +30,7 @@ extern M2C_UNK D_8007DB88;
  * Saved: [0x50, 0x54, 0x58, 0x5c, 0x60, 0x64, 0x68, 0x78, 0x7c, 0x80, 0x84], gap at: 0x6c. */
 typedef struct { f32 x, y, z; } F32x3;
 void func_802B34CC(void *arg0) {
+    M2C_UNK *__base_D_8007DB78;
     f32 sp30[3];
     f32 sp40[3];
     f32 temp_f0;
@@ -52,9 +53,9 @@ void func_802B34CC(void *arg0) {
         do { func_802A6808(arg0); } while (0);
         *(F32x3 *)&sp30[0] = *(F32x3 *)((char *)(arg0) + 0x6C);
         temp_f5 = *(f32 *)0x216A18;
-        sp30[0] *= temp_f5;
-        sp30[1] *= temp_f5;
-        sp30[2] *= temp_f5;
+        sp30[0] *= (*(f32 *)0x216A18);
+        sp30[1] *= (*(f32 *)0x216A18);
+        sp30[2] *= (*(f32 *)0x216A18);
         sp40[0] = M2C_FIELD(arg0, f32 *, 0x54) - M2C_FIELD(arg0, f32 *, 0x6C);
         var_s3 = 0;
         sp40[1] = M2C_FIELD(arg0, f32 *, 0x58) - M2C_FIELD(arg0, f32 *, 0x70);
@@ -83,8 +84,9 @@ void func_802B34CC(void *arg0) {
             sp40[2] += sp30[2];
         } while (var_s3 < 8U);
     }
-    do { M2C_FIELD(arg0, f32 *, 0x8C) = (f32) (M2C_FIELD(arg0, f32 *, 0x8C) + (M2C_FIELD(arg0, f32 *, 0x98) * M2C_FIELD(&D_8007DB78, f32 *, 0x14))); } while (0);
-    M2C_FIELD(arg0, f32 *, 0x68) = (f32) (M2C_FIELD(arg0, f32 *, 0x68) + (2.0f * M2C_FIELD(&D_8007DB78, f32 *, 0x14)));
+    do { __base_D_8007DB78 = &D_8007DB78;
+ M2C_FIELD(arg0, f32 *, 0x8C) = (f32) (M2C_FIELD(arg0, f32 *, 0x8C) + (M2C_FIELD(arg0, f32 *, 0x98) * M2C_FIELD(__base_D_8007DB78, f32 *, 0x14))); } while (0);
+    M2C_FIELD(arg0, f32 *, 0x68) = (f32) (M2C_FIELD(arg0, f32 *, 0x68) + (2.0f * M2C_FIELD(__base_D_8007DB78, f32 *, 0x14)));
     if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
         func_802A6448(arg0);
     }

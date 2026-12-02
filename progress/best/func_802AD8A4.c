@@ -44,11 +44,11 @@ void func_802AD8A4(void *arg0) {
                     }
                     sp48[3] = *(s32 *)((u8 *)arg0 + 0x54);
                     sp48[4] = *(s32 *)((u8 *)arg0 + 0x58);
-                    sp48[5] = *(s32 *)((u8 *)arg0 + 0x5C);
                     sp48[0] = *(s32 *)((u8 *)arg0 + 0x84);
+                    sp48[5] = *(s32 *)((u8 *)arg0 + 0x5C);
                     sp48[1] = *(s32 *)((u8 *)arg0 + 0x88);
                     sp48[2] = *(s32 *)((u8 *)arg0 + 0x8C);
-                    sp94 = func_802968C0(0x11, 0);
+                    do { sp94 = func_802968C0(0x11, 0);
                     sp9C = 0;
                     sp98 = 0;
                     spA0 = 0xFF;
@@ -56,7 +56,7 @@ void func_802AD8A4(void *arg0) {
                     sp48[6] = temp_f5 - ((*(f32 *)((u8 *)arg0 + 0x30) / *(f32 *)((u8 *)arg0 + 0x2C)) * temp_f5);
                     func_8025DAB8(sp48, &sp64);
                     func_8025DCDC(temp_v0_3 & 0xFF, temp_v0_3 & 0xFF, temp_v0_3 & 0xFF, temp_v0_3 & 0xFF);
-                    func_8025DD7C(&sp30, 6, 0x46, -1);
+                    func_8025DD7C(&sp30, 6, 0x46, -1); } while (0);
                 }
             }
             break;

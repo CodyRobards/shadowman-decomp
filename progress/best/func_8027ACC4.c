@@ -45,7 +45,7 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2)
   sp50[2] += temp3;
   sp40[1] = sp60[0];
   sp40[2] = sp60[0];
-  {
+  do { {
     func_802A1A98(sp50, sp40, sp60, 0x14, temp_f5, temp_f5, 0);
   }
   temp2 = (s8 *) (&D_80075568);
@@ -58,7 +58,7 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2)
   if (var_f5 < sp60[0])
   {
     var_f5 += *((f32 *) 0x2144E4);
-  }
+  } } while (0);
   temp_f0 = *((f32 *) 0x2144E8);
   if (temp_f0 < var_f5)
   {

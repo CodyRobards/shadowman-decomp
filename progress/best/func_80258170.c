@@ -57,22 +57,25 @@ void func_80258170(void *arg0)
       var_a1 = 0;
       if ((*((s16 *) (((char *) D_8005E9F0) + 0x22))) > 0)
       {
-        temp_fv1f = *((f32 *) 0x203804);
         var_v1 = var_a0 + 0x14;
-        __repair_rows:
+        temp_fv1f = *((f32 *) 0x203804);
+        for (;;)
+        {
         {
           if ((((*((s16 *) var_a0)) == 2) && (temp_fv1f < ((*((f32 *) (((char *) var_v1) + (-0xC)))) - (*((f32 *) (((char *) var_v1) + (-0x10))))))) && (temp_fv1f < ((*((f32 *) (((char *) var_v1) + 4))) - (*((f32 *) (((char *) var_v1) + 0))))))
           {
             ((__repair_record_temp_s0 *) temp_s0)->field_C = var_a0;
           }
-          var_a0 += 0x1C;
           var_v1 += 0x1C;
+          var_a0 += 0x1C;
           var_a1 += 1;
         }
 
         if (var_a1 < (*((s16 *) (((char *) D_8005E9F0) + 0x22))))
         {
-          goto __repair_rows;
+          continue;
+        }
+        break;
         }
       }
       D_8005E9F0 = temp_s5;

@@ -29,10 +29,10 @@ unsigned char func_8024B914(void *arg0)
   f32 temp_f2_2;
   f32 temp_f5;
   f32 temp_f5_2;
-  f32 temp_f5_4;
   s16 temp_v0;
   s32 temp_a1;
   s32 temp_a2;
+  s32 sep_temp_a2;
   void *temp_s4;
   void *temp_s5;
   void *temp_v0_2;
@@ -79,13 +79,13 @@ unsigned char func_8024B914(void *arg0)
   }
   else
   {
-    temp_a2 = (*((s32 *) (((char *) temp_s4) + 4))) + (*((s32 *) (((char *) (&D_80052770)) + 4)));
+    temp_a2 = (*((s32 *) (((char *) temp_s4) + 4))); sep_temp_a2 = ((*((s32 *) (((char *) (&D_80052770)) + 4)))) + temp_a2; temp_a2 = sep_temp_a2;
     *((s32 *) (((char *) temp_s4) + 4)) = temp_a2;
     if ((*((s32 *) (((char *) temp_s4) + 0x18))) == 0)
     {
-      temp_v0_2 = temp_s5 + 0x34;
       if ((((s32) (*((s32 *) (((char *) temp_s4) + 0x14)))) / 2) < temp_a2)
       {
+        temp_v0_2 = temp_s5 + 0x34;
         *((s32 *) (((char *) temp_s4) + 0x18)) = temp_a1;
         sp18[0] = *((f32 *) (((char *) temp_s5) + 0x24));
         temp_f5_2 = *((f32 *) 0x202E80);
@@ -126,14 +126,14 @@ unsigned char func_8024B914(void *arg0)
       ((__repair_field_10 *) temp_s4)->value = 2;
       *((s32 *) (((char *) temp_s4) + 4)) = 0;
       func_80109318(0x1B2, temp_s5 + 0x24, 0);
-      temp_f5_4 = *((f32 *) (((char *) temp_s4) + 8));
+      temp_f5_2 = *((f32 *) (((char *) temp_s4) + 8));
       temp_f2_2 = *((f32 *) 0x202E84);
-      if (temp_f2_2 < temp_f5_4)
+      if (temp_f2_2 < temp_f5_2)
       {
         temp_f0_5 = *((f32 *) (((char *) temp_s4) + 0xC));
         if (temp_f2_2 < temp_f0_5)
         {
-          *((f32 *) (((char *) temp_s4) + 8)) = (f32) (temp_f5_4 - temp_f2_2);
+          *((f32 *) (((char *) temp_s4) + 8)) = (f32) (temp_f5_2 - temp_f2_2);
           *((f32 *) (((char *) temp_s4) + 0xC)) = (f32) (temp_f0_5 - temp_f2_2);
           *((f32 *) (((char *) temp_s5) + 0x1C)) = (f32) ((*((f32 *) (((char *) temp_s5) + 0x1C))) - temp_f2_2);
         }

@@ -230,7 +230,7 @@ loop_11:
                             temp_s3 = sp147;
                             temp_s0 = var_s0 & 0xFF;
                             sp147 -= sp14F;
-                            func_80222C6C(sp150[4], spC0[0], spC0[1], spC0[2], 0, 0.0f, var_f20, temp_s2, temp_s1_2, temp_s0, (s32) temp_s3, D_8002C1B0 + 0x30);
+                            func_80222C6C(sp150[4], spC0[0], spC0[1], spC0[2], 0, 0.0f, var_f20, temp_s2, temp_s1_2, temp_s0, (s32) temp_s3, (s8 *) D_8002C1B0 + 0x30);
                             temp_s1_3 = sp150[1] * 0x10;
                             p8002C1B0 = D_8002C1B0;
                             func_80222C6C(sp138 + (temp_s1_3 + 0x10), spD0[0], spD0[1], spD0[2], 0, temp_f26, var_f20, temp_s2, temp_s1_2, temp_s0, (s32) temp_s3, p8002C1B0 + 0x30);

@@ -30,8 +30,8 @@ void func_8024953C(void) {
     f32 temp_fs1;
     s32 var_s1;
 
-    func_8011BA20(sp18, 0, 0xC);
     var_s1 = 0;
+    func_8011BA20(sp18, 0, 0xC);
     temp_fs1 = *(f32 *)0x202D58;
     temp_fs0f = *(f32 *)0x202D5C;
     temp_fs0 = func_8022EC3C(*(f32 *)0x202D54) + *(f32 *)0x202D60;

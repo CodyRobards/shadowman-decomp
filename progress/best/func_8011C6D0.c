@@ -41,7 +41,7 @@ for (;;)
       continue;
      }
     }
-    var_s0--;
+    { u8 *__fence_var_s0; do { __fence_var_s0 = var_s0; } while (0); __fence_var_s0--; }
     goto block_27;
    }
 break;

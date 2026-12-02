@@ -29,11 +29,11 @@ after_round:
         k = (s32) n;
         r = (f64) k - *(f64 *)0x102448;
         do { x = (a - r * *(f64 *)0x102420) - r * *(f64 *)0x102428;
-        p = x * x;
+        do { p = x * x;
         poly = ((*(f64 *)(tbl + 0x20)) * p + *(f64 *)(tbl + 0x18)) * p + *(f64 *)(tbl + 0x10);
         poly = poly * p;
         poly = poly + *(f64 *)(tbl + 0x8);
-        t = (x * p) * poly;
+        t = (x * p) * poly; } while (0);
         if (k & 1) {
             return -(f32) (x + t);
         }

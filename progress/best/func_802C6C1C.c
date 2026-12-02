@@ -36,11 +36,13 @@ typedef struct {
 } Rec_func_802C6C1C_D_80075518;
 
 void func_802C6C1C(void) {
+    __typeof__(D_8007551C) mode;
     f32 temp_fv0, temp_fv0_2, temp_fv0f, temp_fv0f_2, temp_fv0f_3;
     f32 temp_fv0f_4, temp_fv0f_5, temp_fv0f_6, temp_fv0f_7;
     f32 temp_fv1, temp_fv1_2, temp_fv1f, temp_fv1f_2;
 
-    if (D_8007551C != 6) {
+    do { do { mode = D_8007551C; } while (0); } while (0);
+    if (mode != 6) {
         if (D_8007551C != 7) {
             func_802C6CF0(D_80075518);
             return;

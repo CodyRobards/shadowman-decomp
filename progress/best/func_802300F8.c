@@ -53,7 +53,7 @@ void func_802300F8(void) {
     s32 var_a3;
     s32 var_v0;
     u16 *var_v1;
-    s32 temp_s1;
+    
     u16 temp_v0;
     u16 temp_v1_2;
     u32 var_a1;
@@ -66,6 +66,7 @@ void func_802300F8(void) {
     void *temp_v0_3;
     void *temp_v1;
     void *temp_v1_3;
+    u16 temp;
 
     if ((D_80059874 != 0) && (var_s2 = -1U, var_s0 = 0, (D_80059880 != 0))) {
         var_v0 = 0 * 8;
@@ -77,7 +78,8 @@ for (;;)
         } else {
             var_s0 += (((Rec_func_802300F8_temp_v1 *) temp_v1)->m2);
             var_v0 = var_s0 * 8;
-            if (var_s0 < (u16) D_80059880) {
+            temp = (u16) D_80059880;
+            if (var_s0 < temp) {
                 continue;
             }
         }
@@ -92,9 +94,9 @@ for (;;)
                 if (!(temp_v0 & 0x8000)) {
                     do { var_a3 = 1; } while (0);
                     if (var_s2 != -1U) {
-                        temp_s1 = (((Rec_func_802300F8_temp_a2 *) temp_a2)->m2);
+                        var_v0 = (((Rec_func_802300F8_temp_a2 *) temp_a2)->m2);
                         var_a1 = 0;
-                        if (temp_s1 != 0) {
+                        if (var_v0 != 0) {
                             var_v0_2 = var_s2;
                             __repair_rows: {
                                 temp_v1_2 = *(s32 *)((var_v0_2 * 8) + D_80059874);
@@ -104,7 +106,7 @@ for (;;)
                                 var_a1 += 1;
                                 var_v0_2 = var_s2 + var_a1;
                             }
-if (var_a1 < temp_s1) goto __repair_rows;
+if (var_a1 < var_v0) goto __repair_rows;
                         }
                         if (var_a3 == 0) {
                             u16 *var_v1_a1;
@@ -113,8 +115,8 @@ if (var_a1 < temp_s1) goto __repair_rows;
                         }
                         func_80103480(M2C_FIELD(((var_s2 * 8) + D_80059874), s32 *, 4), M2C_FIELD(((var_s0 * 8) + D_80059874), s32 *, 4));
                         var_a1 = 0;
-                        if (temp_s1 != 0) {
-                            var_v1_2 = var_s2;
+                        if (var_v0 != 0) {
+                            do { var_v1_2 = var_s2; } while (0);
                             do {
                                 temp_v0_2 = ((var_s0 + var_a1) * 8) + D_80059874;
                                 temp_v1_3 = (var_v1_2 * 8) + D_80059874;
@@ -123,8 +125,8 @@ if (var_a1 < temp_s1) goto __repair_rows;
                                 (((Rec_func_802300F8_temp_v1_3 *) temp_v1_3)->m2) = (u16) (((Rec_func_802300F8_temp_v0_2 *) temp_v0_2)->m2);
                                 (((Rec_func_802300F8_temp_v0_2 *) temp_v0_2)->m0) = 0xFFFFU;
                                 (((Rec_func_802300F8_temp_v0_2 *) temp_v0_2)->m2) = 0U;
-                                var_v1_2 = var_s2 + var_a1;
-                            } while (var_a1 < temp_s1);
+                                do { var_v1_2 = var_s2 + var_a1; } while (0);
+                            } while (var_a1 < var_v0);
                         }
                         func_80230048(M2C_FIELD(((var_s0 * 8) + D_80059874), s32 *, 4), M2C_FIELD(((var_s2 * 8) + D_80059874), s32 *, 4));
                         temp_v0_3 = (var_s2 * 8) + D_80059874;

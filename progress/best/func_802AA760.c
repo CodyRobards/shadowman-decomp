@@ -69,8 +69,8 @@ void func_802AA760(void *arg0) {
     temp_f5 = *(f32 *)0x21647C;
     temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x94);
     temp_f0_3 = M2C_FIELD(arg0, f32 *, 0x98);
-    M2C_FIELD(arg0, f32 *, 0x84) = (f32) (M2C_FIELD(arg0, f32 *, 0x84) + M2C_FIELD(arg0, f32 *, 0x90));
     M2C_FIELD(arg0, f32 *, 0x88) = (f32) (M2C_FIELD(arg0, f32 *, 0x88) + temp_f0_2);
+    M2C_FIELD(arg0, f32 *, 0x84) = (f32) (M2C_FIELD(arg0, f32 *, 0x84) + M2C_FIELD(arg0, f32 *, 0x90));
     M2C_FIELD(arg0, f32 *, 0x8C) = (f32) (M2C_FIELD(arg0, f32 *, 0x8C) + temp_f0_3);
     M2C_FIELD(arg0, f32 *, 0x90) = (f32) (M2C_FIELD(arg0, f32 *, 0x90) * temp_f5);
     M2C_FIELD(arg0, f32 *, 0x94) = (f32) (temp_f0_2 * temp_f5);

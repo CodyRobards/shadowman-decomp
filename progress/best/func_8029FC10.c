@@ -20,18 +20,16 @@ extern void * D_8007BAF4[3];
 extern s32 D_8007BB20;
 extern char D_8007DB78[];
 void func_8029FC10(void) {
-  s32 __repair_entry_temp_v1;
     s32 temp_v1;
     char *var_v1;
     void *temp_v0;
     s32 var_a1;
     void *temp_s0;
     void *var_a0;
-    s32 sentinel;
     s32 *table;
     char *flags;
     table = &D_80074CF8;
-    sentinel = -1;
+    
     flags = D_8007DB78;
     var_a0 = D_8007BAF4[0];
     D_8007BB20 = 0;
@@ -41,25 +39,24 @@ void func_8029FC10(void) {
             temp_s0 = M2C_FIELD(var_a0, void **, 0x3C);
             if ((temp_v0 != 0) && (temp_v0 == D_80036BE8)) {
                 temp_v1 = M2C_FIELD(var_a0, s16 *, 0x70);
-                var_a1 = 1;
-                if (temp_v1 != sentinel) {
+                do { var_a1 = 1; } while (0);
+                if (temp_v1 != -1) {
                     if (temp_v1 != D_8002D2B4) {
-                        var_a1 = 0;
-                        if (*table != sentinel) {
-                            __repair_entry_temp_v1 = temp_v1;
+                        do { var_a1 = 0; } while (0);
+                        if (*table != -1) {
                             var_v1 = (char *) table;
 loop_8:
                             var_v1 += 4;
-                            if (*(s32 *)var_v1 == __repair_entry_temp_v1) {
-                                var_a1 = 1;
-                            } else if (*(s32 *)var_v1 != sentinel) {
+                            if (*(s32 *)var_v1 == temp_v1) {
+                                do { var_a1 = 1; } while (0);
+                            } else if (*(s32 *)var_v1 != -1) {
                                 goto loop_8;
                             }
                         }
                     }
                 }
-                if ((var_a1 == 1) && (flags[0x23] == 0) && (flags[0xB] == 0)) {
-                    func_8029F6F8(var_a0);
+                if ((var_a1 == 1) && (D_8007DB78[0x23] == 0) && (D_8007DB78[0xB] == 0)) {
+                    func_8029F6F8(var_a0, var_a1);
                 }
             }
             var_a0 = temp_s0;

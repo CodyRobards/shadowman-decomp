@@ -18,7 +18,7 @@ s32 func_8026F288(u8 arg0, f32 arg1) {
     u8 *entry;
 
     *(s32 *)((u8 *)D_8007AFF8 + 0x44) |= 0x80000000;
-    do { temp_f0 = func_80272260(D_8007AFF8);
+    do { do { temp_f0 = func_80272260(D_8007AFF8);
     if (temp_f0 < *(f32 *)0x213ED0 || *(f32 *)0x213ED4 < temp_f0) {
         func_80270090(arg0 & 0xFF);
         return 1;
@@ -48,7 +48,7 @@ s32 func_8026F288(u8 arg0, f32 arg1) {
     do {
         p8006A4FC = D_8006A4FC;
         D_8007AFC0[2] = *(f32 *)&((u32 *)p8006A4FC)[11];
-    } while (0);
+    } while (0); } while (0);
     func_8026FCC4(*(s32 *)&D_8007AFC0[0], D_8007AFC0[1], *(s32 *)&D_8007AFC0[2], *(s32 *)&D_8007AFD0[0], D_8007AFD0[1], *(s32 *)&D_8007AFD0[2], *(f32 *)0x213EE4);
     return 0;
 }

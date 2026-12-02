@@ -31,15 +31,15 @@ void func_8029BF94(f32 *arg0) {
     s32 *var_v1;
     s32 temp_a0;
     s32 temp_a0_2;
-    s32 var_v0;
+    u16 var_v0;
     s8 temp_v1;
-    u16 temp_s3;
     u32 var_s0;
     s8 *temp;
+    f32 temp2;
 
-    temp_s3 = *(u16 *)&D_8005EA0C;
+    var_v0 = *(u16 *)&D_8005EA0C;
     *(s32 *)&D_8005EA0C = -1;
-    do { func_8029706C(*(u8 *)((s8 *)arg0 + 0x72), arg0); } while (0);
+    func_8029706C(*(u8 *)((s8 *)arg0 + 0x72), arg0);
     temp_v1 = *(s8 *)((s8 *)arg0 + 0x73);
     if (temp_v1 == 0) {
         temp_fv0_2 = arg0[0x54 / 4] - ((S_func_8011393C_arg0*)D_8007DB78)->unk_14;
@@ -47,8 +47,9 @@ void func_8029BF94(f32 *arg0) {
         if (temp_fv0_2 <= 0.0f) {
             arg0[0x54 / 4] = 0.0f;
         }
+        temp2 = arg0[0x54 / 4];
         temp_fs0 = *(f32 *)0x215BE4;
-        if (arg0[0x54 / 4] <= temp_fs0) {
+        if (temp2 <= temp_fs0) {
             if ((func_80268E6C(5, -0x64) == -0x64) || (D_8007DB78[9] == 1)) {
                 D_80036AF0 = 1;
                 if (D_80036B10[*(u8 *)((s8 *)arg0 + 0x72)] == 0) {
@@ -113,7 +114,7 @@ block_32:
             var_v1 = &D_8005EA0C;
         }
 block_33:
-        var_v0 = temp_s3 << 0x10;
+        var_v0 = var_v0 << 0x10;
     } else {
         var_v1 = (s32 *)0x80060000;
         if (temp_v1 == 1) {
@@ -142,8 +143,7 @@ block_33:
             }
             goto block_33;
         } else {
-            var_v0 = temp_s3 << 0x10;
-        }
+            goto block_33;}
     }
     *var_v1 = var_v0 >> 0x10;
 }

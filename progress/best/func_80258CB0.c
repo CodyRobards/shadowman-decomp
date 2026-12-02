@@ -6,6 +6,9 @@ extern s32 func_8026E26C(s32);
 extern s32 func_8026E2F4(s32);
 void func_80258CB0(void *arg0)
 {
+  s32 count;
+  s32 count_1;
+  s32 count_2;
   u8 *s2 = *((u8 **) (((u8 *) arg0) + 8));
   s32 *s0 = *((s32 **) (s2 + 0x6C));
   s32 state = *s0;
@@ -15,19 +18,19 @@ void func_80258CB0(void *arg0)
     {
       s32 *entry = *((s32 **) (((*((s8 *) (s2 + 0x71))) << 2) + D_80030C58));
       s32 node = *entry;
-      if (node != 0)
+      do { do { do { if (node != 0)
       {
-        s32 saved = s0[1];
-        if (saved == 0)
+        count_1 = s0[1];
+        if (count_1 == 0)
         {
-          while ((node != 0) && (saved == 0))
+          while ((node != 0) && (count_1 == 0))
           {
             if ((*((s16 *) (node + 0x14))) == 0x216)
             {
               s0[1] = node;
             }
             node = *((s32 *) node);
-            saved = s0[1];
+            count_2 = s0[1];
           }
 
         }
@@ -35,7 +38,7 @@ void func_80258CB0(void *arg0)
         {
           s0[0] = 1;
         }
-      }
+      } } while (0); } while (0); } while (0);
       if (s0[0] == 1)
       {
         *((f32 *) (s0 + 2)) = *((f32 *) (s2 + 0x18));
@@ -60,7 +63,7 @@ void func_80258CB0(void *arg0)
 
     case 2:
     {
-      s32 count = D_80052770[1];
+      count = D_80052770[1];
       if (count != 0)
       {
         f32 *a = (f32 *) (s0 + 4);
@@ -102,7 +105,7 @@ void func_80258CB0(void *arg0)
 
     case 3:
     {
-      s32 count = D_80052770[1];
+      count = D_80052770[1];
       if (count != 0)
       {
         f32 step = *((f32 *) (s2 + 0x18));

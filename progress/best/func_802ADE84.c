@@ -79,7 +79,6 @@ void func_802ADE84(void *arg0)
   s32 var_v0;
   s32 var_v1;
   s32 temp_v1;
-  u32 temp_v0_3;
   void *temp_a0;
   void *temp_s1;
   void *temp_v0;
@@ -200,10 +199,9 @@ if (0) goto __repair_rows_;
     }
     ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m8 = (f32) (((Rec_func_802ADE84_arg0 *) arg0)->m54 - ((Rec_func_802ADE84_arg0 *) arg0)->m6C);
     ((Rec_func_802ADE84_temp_s1 *) temp_s1)->mC = (f32) (((Rec_func_802ADE84_arg0 *) arg0)->m58 - ((Rec_func_802ADE84_arg0 *) arg0)->m70);
-    temp_v0_3 = ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m0 + 1;
-    ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m0 = temp_v0_3;
+    ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m0 = (((Rec_func_802ADE84_temp_s1 *) temp_s1)->m0 + 1);
     ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m10 = (f32) (((Rec_func_802ADE84_arg0 *) arg0)->m5C - ((Rec_func_802ADE84_arg0 *) arg0)->m74);
-    if (inline_fn(temp_v0_3, 0xDU))
+    if (inline_fn((((Rec_func_802ADE84_temp_s1 *) temp_s1)->m0 + 1), 0xDU))
     {
       ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m0 = 0xCU;
     }

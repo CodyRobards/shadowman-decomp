@@ -52,7 +52,7 @@ u32 func_8011C8B0(u8 *arg0, u8 **arg1, s32 arg2) {
             do { arg0--; } while (0);
             break;
         }
-        __repair_val_1 = __repair_val_1 * arg2; do { do { do { __repair_val_1 += d; } while (0); } while (0); } while (0);
+        __repair_val_1 = __repair_val_1 * arg2; __repair_val_1 += d;
     }
     if (arg1 != NULL) {
         *arg1 = arg0;

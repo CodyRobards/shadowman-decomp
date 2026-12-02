@@ -82,7 +82,7 @@ void func_8021DDE8(void)
   s32 var_v1_2;
   void *temp_a0;
   void *temp_a1;
-  void *temp_a1_2;
+  
   void *temp_a2;
   void *temp_a3;
   void *temp_a3_2;
@@ -93,13 +93,17 @@ void func_8021DDE8(void)
   void *temp_v1;
   s32 temp;
   void *temp2;
-  temp = D_8002C240 * 0x1888;
+  s32 temp3;
+  s32 temp4;
+  temp3 = D_8002C240 * 0x1888;
+  temp = temp3;
   temp_v0 = temp;
   temp_a2 = temp_v0 + (&D_80053910);
   D_80053878 = temp_a2 + 0x1000;
-  temp_t5 = temp_v0 + ((&D_80053910) + 0x1000);
-  D_8005699C = temp_t5;
+  temp4 = temp_v0 + 0x1000;
+  temp_t5 = temp4 + (&D_80053910);
   D_80053880 = temp_a2;
+  D_8005699C = temp_t5;
   temp2 = temp_t5 + 0x400;
   D_80053884 = temp2;
   temp_v0_2 = temp_v0 + ((&D_80053910) + 0x1400);
@@ -109,16 +113,16 @@ void func_8021DDE8(void)
   D_800569A0 = temp_v0_2 + 0x400;
   temp_a0 = temp_a2 + 0x10;
   temp_a1 = temp_a2 + 0x18;
-  ((Rec_func_8021DDE8_temp_a2 *) temp_a2)->m0 = 0xDB060000;
   D_8005387C = temp_a2;
   D_8005387C = temp_t1;
+  ((Rec_func_8021DDE8_temp_a2 *) temp_a2)->m0 = 0xDB060000;
   D_8005387C = temp_a0;
   D_8005387C = temp_a1;
   D_8005387C = temp_a2 + 0x20;
   temp_t0 = temp_t5 + 8;
   ((Rec_func_8021DDE8_temp_a2 *) temp_a2)->m4 = (unsigned int) 0;
-  ((Rec_func_8021DDE8_temp_a2 *) temp_a2)->m8 = 0xDB060004;
   D_80056998 = temp_t5;
+  ((Rec_func_8021DDE8_temp_a2 *) temp_a2)->m8 = 0xDB060004;
   temp_a3 = temp_t5 + 0x10;
   D_80056998 = temp_t0;
   D_80056998 = temp_a3;
@@ -143,14 +147,14 @@ void func_8021DDE8(void)
   ((Rec_func_8021DDE8_temp_t5 *) temp_t5)->m10 = 0xE200001C;
   ((Rec_func_8021DDE8_temp_a3 *) temp_a3)->m4 = var_v1;
   temp_v1 = D_80056998;
-  temp_a1_2 = D_800569A4;
+  temp_a0 = D_800569A4;
   temp_a3_2 = D_800569A4 + 8;
   D_80056998 += 8;
   ((Rec_func_8021DDE8_temp_v1 *) temp_v1)->m4 = 0x80;
   ((Rec_func_8021DDE8_temp_v1 *) temp_v1)->m0 = 0xE3001801;
   D_800569A4 = temp_a3_2;
-  ((Rec_func_8021DDE8_temp_a1_2 *) temp_a1_2)->m0 = 0xE7000000;
-  ((Rec_func_8021DDE8_temp_a1_2 *) temp_a1_2)->m4 = 0;
+  ((Rec_func_8021DDE8_temp_a1_2 *) temp_a0)->m0 = 0xE7000000;
+  ((Rec_func_8021DDE8_temp_a1_2 *) temp_a0)->m4 = 0;
   if (D_800591E0 & 0x40)
   {
     var_v1_2 = 0x553078;

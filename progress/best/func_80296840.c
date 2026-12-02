@@ -13,25 +13,26 @@ void func_80296840(s32 arg0, s32 arg1) {
     s32 var_a1;
     u32 var_t0;
 
-    var_t0 = 0;
+    /*__repair_loop_weight*/__repair_rows: { var_t0 = 0; }
+if (0) goto __repair_rows;
     var_a2 = D_200468;
     var_a3 = D_8002C63C;
 loop_1:
     (*(s32 *)((char *)(var_a3) + 0)) = (s32) (*(s32 *)((char *)(var_a2) + 8));
     temp_v1 = (*(s16 *)((char *)(var_a2) + 4));
     (*(s32 *)((char *)(var_a3) + 4)) = (s32) temp_v1;
-    if (temp_v1 != 0) {
+    do { if (temp_v1 != 0) {
         (*(s8 *)((char *)(var_a3) + 0xD)) = 1;
     } else {
         (*(s8 *)((char *)(var_a3) + 0xD)) = 0;
-    }
-    var_a1 = 0;
+    } } while (0);
+    do { var_a1 = 0; } while (0);
     if ((*(s16 *)((char *)(var_a2) + 4)) > 0) {
         loop_goto_1:
         {
 do{
             temp_v0 = var_a1 * 4;}while(0);
-            var_a1 += 1;
+            do { var_a1 += 1; } while (0);
             var_a0 = (*(s32 *)((char *)(var_a2) + 8));
             *(s32 *)(temp_v0 + var_a0) = 0;
         }
@@ -41,8 +42,8 @@ do{
         }
     }
     var_a2 += 0xC;
-    var_t0 += 1;
-    var_a3 += 0x10;
+    do { var_t0 += 1; } while (0);
+    do { /*__repair_update_run*/do { do { do { var_a3 += 0x10; } while (0); } while (0); } while (0); } while (0);
     if (var_t0 >= 0x28U) {
         return;
     }

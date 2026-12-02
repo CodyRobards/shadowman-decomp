@@ -13,7 +13,7 @@ s32 func_802DC650(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 sp20[0x100];
     s32 sp120;
     s16 sp124;
-    u8 sp126;
+    
     s8 sp128;
     s16 sp12A;
     u8 sp12F[0x11];
@@ -30,7 +30,8 @@ s32 __repair_phase_v0;
     s32 v1;
     s32 v1_2;
     u32 s0;
-    u8 s1;
+    u8 s1_1;
+    u8 s1_2;
     u8 s1_w1;
     u8 s3;
     sp144 = 0;
@@ -54,9 +55,9 @@ __repair_guard_body: {
                     if (sp140 == -1) {
                       return 5;
                     }
-                    v0_w2 = func_80114D60(*(s32 *)((u8 *)arg0+4),*(s32 *)((u8 *)arg0+8),(*(u16 *)((u8 *)arg0+0x5E)+*(u16 *)((u8 *)&sp140+2)) & 0xFFFF,&sp120);
+                    do { v0_w2 = func_80114D60(*(s32 *)((u8 *)arg0+4),*(s32 *)((u8 *)arg0+8),(*(u16 *)((u8 *)arg0+0x5E)+*(u16 *)((u8 *)&sp140+2)) & 0xFFFF,&sp120); } while (0);
                     if (v0_w2 == 0) {
-                        s1=sp127; s3=sp126; s0=s3 & 0xFF;
+                        s1_1=sp127; s3=s1_1; s0=s3 & 0xFF;
                         if (s0 < *(u8 *)((u8 *)arg0+0x64)) {
                             do {
                                 v0_w3=func_802DE974(arg0,sp20,0,s0);
@@ -72,7 +73,7 @@ __repair_guard_body: {
                             if(s3 >= *(u8 *)((u8 *)arg0+0x64)) return 3;
                             v1=15; 
                             do { sp12F[v1+1]=0; v1--; } while(v1>=0);
-                            sp120=0; sp124=0; sp126=0; sp12A=0;
+                            sp120=0; sp124=0; s1_2=0; sp12A=0;
                             v1_2=3;
                             do { ((u8 *)&unksp123)[v1_2+0xC]=0; v1_2--; } while(v1_2>=0);
                             sp128=0;

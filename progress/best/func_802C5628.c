@@ -77,12 +77,13 @@ void func_802C5628(void) {
         sp20 = 0;
         temp_f7 = D_8007559C * temp_f0;
         sp18 = temp_f0;
-        do { temp_f17 = M2C_FIELD(&sp18, f32 *, 4); } while (0);
+        { temp_f17 = M2C_FIELD(&sp18, f32 *, 4); }
         temp_f12 = M2C_FIELD(temp_v0, f32 *, 4);
         temp_f6 = M2C_FIELD(&sp18, f32 *, 8);
         temp_f11 = M2C_FIELD(temp_v0, f32 *, 8);
         temp_f4 = M2C_FIELD(temp_v0, f32 *, 0xC) * temp_f0;
         temp_f9 = M2C_FIELD(temp_v0, f32 *, 0x10);
+        do { } while (0);
         temp_f10 = M2C_FIELD(temp_v0, f32 *, 0x14);
         temp_f3 = M2C_FIELD(temp_v0, f32 *, 0x18) * temp_f0;
         temp_f15 = M2C_FIELD(temp_v0, f32 *, 0x1C);

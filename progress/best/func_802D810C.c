@@ -49,10 +49,7 @@ inline static char *inline_fn(int arg0)
 
 void func_802D810C(void)
 {
-  s32 sp18;
-  s32 sp1C;
-  s32 sp20;
-  s32 sp24;
+  s32 sp18[4];
   volatile long sp28;
   s32 *var_v1;
   s32 *var_a0;
@@ -63,13 +60,13 @@ void func_802D810C(void)
   u16 temp_a0;
   u32 temp;
   {
-    long long phantom_wide = sp18;
+    long long phantom_wide = sp18[0];
   }
-  sp18 = *((s32 *) (((char *) (&D_2D6D80)) + 0));
-  sp1C = *((s32 *) (((char *) (&D_2D6D80)) + 4));
-  sp20 = *((s32 *) (((char *) (&D_2D6D80)) + 8));
-  sp24 = *((s32 *) (((char *) (&D_2D6D80)) + 0xC));
- do { sp28 = *((s32 *) (((char *) (&D_2D6D80)) + 0x10)); func_80109D88(); D_8002D18C = func_80221E98(0x35); func_80225570(); func_802DB660(); *((void **) (((char *) (&D_8007DB68)) + 0)) = func_8022ADB0(&D_8004ADF8, 0, &sp18); *((s32 *) (((char *) (&D_8007DB68)) + 0xC)) = 0x708; *((s32 *) (((char *) (&D_8007DB68)) + 4)) = 0; *((u16 *) (&D_80000320)) = 0; *((s32 *) (((char *) (&D_8007DB68)) + 0xC)) = (s32) ((((s32) (*((s32 *) (((char *) (&D_8007DB68)) + 0xC)))) & 0xFFFF7FFF) & (~0x7F00)); func_8022E66C(-0x7F01, 0xFFFF7FFF); } while (0);
+  sp18[0] = *((s32 *) (((char *) (&D_2D6D80)) + 0));
+  sp18[1] = *((s32 *) (((char *) (&D_2D6D80)) + 4));
+  sp18[2] = *((s32 *) (((char *) (&D_2D6D80)) + 8));
+  sp18[3] = *((s32 *) (((char *) (&D_2D6D80)) + 0xC));
+ do { sp28 = *((s32 *) (((char *) (&D_2D6D80)) + 0x10)); func_80109D88(); D_8002D18C = func_80221E98(0x35); func_80225570(); func_802DB660(); *((void **) (((char *) (&D_8007DB68)) + 0)) = func_8022ADB0(&D_8004ADF8, 0, &sp18[0]); *((s32 *) (((char *) (&D_8007DB68)) + 0xC)) = 0x708; *((s32 *) (((char *) (&D_8007DB68)) + 4)) = 0; *((u16 *) (&D_80000320)) = 0; *((s32 *) (((char *) (&D_8007DB68)) + 0xC)) = (s32) ((((s32) (*((s32 *) (((char *) (&D_8007DB68)) + 0xC)))) & 0xFFFF7FFF) & (~0x7F00)); func_8022E66C(-0x7F01, 0xFFFF7FFF); } while (0);
   if ((*((s32 *) inline_fn(0x90))) != 3)
   {
     func_80268E9C();

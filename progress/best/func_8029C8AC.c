@@ -14,6 +14,7 @@ extern f32 D_8007DB78[];
 typedef struct { f32 x, y, z; } F32x3;
 void func_8029C8AC(void *arg0) {
     u8 *__base_D_8002C63C;
+    s32 n_3;
     char sp10[0x18];
     f32 sp28[7];
     s32 sp44[4];
@@ -35,6 +36,7 @@ void func_8029C8AC(void *arg0) {
     f32 temp_f7;
     f32 temp_f7_2;
     f32 *fp;
+  s32 sp80_copy;
 
     fp = (f32 *)arg0;
     fp[0] = fp[0] + fp[6] * D_8007DB78[5];
@@ -78,10 +80,11 @@ void func_8029C8AC(void *arg0) {
             }
             func_8025DAB8((u8 *)arg0 + 0x24, sp44);
             var_a0 = 0;
+            n_3 = 3;
             do {
                 spA0[var_a0] = 0.0f;
                 var_a0 += 1;
-            } while (var_a0 < 3);
+            } while (var_a0 < n_3);
             spA0[0] = ((f32 *)temp_s0)[0];
             spA0[1] = ((f32 *)temp_s0)[1];
             spA0[2] = ((f32 *)temp_s0)[2];
@@ -93,16 +96,17 @@ void func_8029C8AC(void *arg0) {
             func_802398C8(D_8005EA2C + 0x3C, sp44, D_8005EA2C + 0x3C);
             temp_a1 = *(u16 *)((u8 *)temp_v0 + 0x3A);
             var_a0_2 = 0;
-            if (temp_a1 != 0) {
+            if (temp_a1 > var_a0_2) {
                 var_v1_2 = (u8 *)(*(s32 *)((u8 *)temp_v0 + 0x28)) + 4;
-                do {
+                loop_1: {
+                    temp_v0_2 = sp80;
                     var_a0_2 += 1;
-                    var_v1_2[3] = sp80;
-                    var_v1_2[2] = sp80;
-                    var_v1_2[1] = sp80;
-                    var_v1_2[0] = sp80;
+                    var_v1_2[0] = temp_v0_2;
+                    var_v1_2[3] = temp_v0_2;
+                    var_v1_2[2] = temp_v0_2;
+                    var_v1_2[1] = temp_v0_2;
                     var_v1_2 += 8;
-                } while (var_a0_2 < temp_a1);
+                } if (var_a0_2 < temp_a1) { goto loop_1; }
             }
             
             func_802244AC(sp10, 1);

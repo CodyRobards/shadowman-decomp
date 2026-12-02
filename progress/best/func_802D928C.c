@@ -18,6 +18,7 @@ extern s32 D_8007E038;
 extern u8 D_8007DC15;
 volatile char func_802D928C(void *arg0)
 {
+    s32 *__base_D_8007E044;
   s32 sp10[2];
   s8 sp1A[4];
   s32 sp30[8];
@@ -45,12 +46,13 @@ volatile char func_802D928C(void *arg0)
         func_802295C0(arg0, D_8007E050);
         break;
 
+      __base_D_8007E044 = &D_8007E044;
       case 2:
-        func_802295C0(arg0, D_8007E044);
+        func_802295C0(arg0, (*(&D_8007E044)));
         break;
 
       case 3:
-        func_802295C0(arg0, D_8007E044);
+        func_802295C0(arg0, (*__base_D_8007E044));
         break;
 
       case 4:

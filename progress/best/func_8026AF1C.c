@@ -35,8 +35,10 @@ void func_8026AF1C(s32 arg0) {
     void *temp_v1;
     void *temp_v1_2;
     void *temp_v1_3;
+    s32 temp;
 
-    temp_a2 = (void *) (((arg0 * 4)) + (s32) D_8007DB78);
+    temp = (s32) D_8007DB78;
+    temp_a2 = (void *) (((arg0 + (arg0 * 3))) + temp);
     temp_a0 = (*(s32 *)((s8 *)temp_a2 + 0x30));
     if (temp_a0 != -1) {
         temp_s0 = (D_200E6C)[temp_a0] + (((*(u8 *)((s8 *)((arg0 * 4) + D_8007DB78) + 0x48))) * 0x38);

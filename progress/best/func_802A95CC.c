@@ -34,8 +34,6 @@ void func_802A95CC(void *arg0, s32 arg1, void *arg2) {
     f32 temp_fs0_2;
     f32 temp_fs0_3;
     f32 temp_fs0f;
-    f32 temp_fs0f_2;
-    f32 temp_fs1f;
     u32 var_s0;
     u8 *var_v0;
     void *temp_a1;
@@ -73,17 +71,17 @@ block_10:
         temp_fs0f = *(f32 *)0x216418;
         func_80299D50(0x40, arg0 + 0x54, D_80036B1C, temp_fs0, func_8022EC3C(temp_fs0f) + temp_fs0f, 1);
     } else {
-        temp_fs0f_2 = *(f32 *)0x216420;
+        temp_fs0f = *(f32 *)0x216420;
         temp_fs0_2 = *(f32 *)0x216424;
-        temp_fs1f = *(f32 *)0x216428;
+        temp_fs0 = *(f32 *)0x216428;
         func_80299D50(0x40, arg0 + 0x54, D_80036B1C, 8.0f, func_8022EC3C(temp_fs0_2) + temp_fs0_2, 1);
         do {
             *(F32x3 *)&sp18[0] = *(F32x3 *)((char *)(arg0) + 0x54);
-            sp18[0] += func_8022EBE8(temp_fs0f_2);
-            sp18[1] += func_8022EBE8(temp_fs0f_2);
+            sp18[0] += func_8022EBE8(temp_fs0f);
+            sp18[1] += func_8022EBE8(temp_fs0f);
             var_s0 += 1;
-            sp18[2] += func_8022EBE8(temp_fs0f_2);
-            temp_fs0_3 = func_8022EC3C(*(f32 *)0x21642C) + temp_fs1f;
+            sp18[2] += func_8022EBE8(temp_fs0f);
+            temp_fs0_3 = func_8022EC3C(*(f32 *)0x21642C) + temp_fs0;
             func_80299D50(0x40, sp18, D_80036B1C, temp_fs0_3, func_8022EC3C(*(f32 *)0x216430) + temp_fs0_2, 1);
         } while (var_s0 < 6U);
     }

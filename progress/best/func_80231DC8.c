@@ -65,8 +65,9 @@ for (;;)
                 /* fallthrough */
             default:
             case 6:
-                do { do { func_801186D0(arg0, sp10, &D_2022CC, *(((s16) *(u16 *)var_s1 * 4) + &D_8002D290)); } while (0); } while (0);
+                do { func_801186D0(arg0, sp10, &D_2022CC, *(((s16) *(u16 *)var_s1 * 4) + &D_8002D290)); } while (0);
                 func_80220F7C((((*(f32 *)((s8 *)var_s0 + 6)) - ((*(f32 *)((s8 *)var_s0 + 2)))) * temp_fs0) + ((*(f32 *)((s8 *)var_s0 + 2))), (((*(f32 *)((s8 *)var_s0 + 0xE)) - ((*(f32 *)((s8 *)var_s0 + 0xA)))) * temp_fs0) + ((*(f32 *)((s8 *)var_s0 + 0xA))), ((M2C_BITWISE(f32, (*(f32 *)((s8 *)var_s0 + 0x12))) - (*(f32 *)((s8 *)var_s0 + 0x16))) * temp_fs0) + (*(f32 *)((s8 *)var_s0 + 0x16)), sp10);
+                do { } while (0);
                 break;
             }
         }
@@ -77,7 +78,8 @@ for (;;)
                 if (flag) {
                     if (temp_v1_2 == 3) {
                         D_8005E9CC = 0;
-                        goto block_26;
+                        var_s0 += 0x1C;
+                        goto block_27;
                     }
                     var_s0 += 0x1C;
                     goto block_27;
@@ -98,7 +100,8 @@ for (;;)
                             func_80237AA8(temp_a0);
                         }
                     } else {
-                        goto block_26;
+                        var_s0 += 0x1C;
+                        goto block_27;
                     }
                 }
             } else {
@@ -111,7 +114,8 @@ for (;;)
                     var_s0 += 0x1C;
                     func_802D10F0(temp_a0_2);
                 } else {
-                    goto block_26;
+                    var_s0 += 0x1C;
+                    goto block_27;
                 }
                 goto block_27;
             }
@@ -119,8 +123,8 @@ for (;;)
 block_26:
             var_s0 += 0x1C;
 block_27:
-            var_s2 += 1;
             var_s1 += 0x1C;
+            var_s2 += 1;
             if (var_s2 >= (((__repair_record_D_8005E9F0*)D_8005E9F0)->field_22)) {
 
             } else {

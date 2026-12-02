@@ -60,6 +60,7 @@ s32 func_80112470(S0 *arg0, s32 arg1, s32 arg2) {
     case 8:
     case 9:
         return 0;
+    case 0:
     default:
         break;
     }

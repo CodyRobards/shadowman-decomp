@@ -23,7 +23,9 @@ M2C_UNK func_802A6508(M2C_UNK, f32);                /* extern */
 void func_802A6588(s32, void *);              /* extern */
 extern s32 D_80036B1C[3];
 
+typedef struct { s32 v[3]; } Block3_s32;
 void func_802B6C20(void *arg0, s32 arg1, void *arg2) {
+    u8 key;
     f32 temp_fa0;
     f32 temp_fv0;
     f32 temp_fv0_2;
@@ -33,12 +35,11 @@ void func_802B6C20(void *arg0, s32 arg1, void *arg2) {
 
     if (arg1 == 3) {
         temp_fv0 = *(f32 *)0x216B44;
-        do { M2C_FIELD(arg0, u8 *, 0x51) = (u8) (M2C_FIELD(arg0, u8 *, 0x51) + 1); } while (0);
+        key = (u8) (M2C_FIELD(arg0, u8 *, 0x51) + 1);
+        do { M2C_FIELD(arg0, u8 *, 0x51) = key; } while (0);
         M2C_FIELD(arg0, f32 *, 0x2C) = temp_fv0;
         M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
-        M2C_FIELD(arg0, s32 *, 0x84) = D_80036B1C[0];
-        M2C_FIELD(arg0, s32 *, 0x88) = D_80036B1C[1];
-        M2C_FIELD(arg0, s32 *, 0x8C) = D_80036B1C[2];
+        *((Block3_s32 *) (((char *) arg0) + 0x84)) = *((Block3_s32 *) (&D_80036B1C[0]));
         if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
             func_802A6508(0x3F, M2C_FIELD(&D_80036B1C, f32 *, 0));
             M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) | 4);
@@ -57,7 +58,7 @@ void func_802B6C20(void *arg0, s32 arg1, void *arg2) {
         temp_s0 = M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 0), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 4), u16 *, 8) * 0x10);
         temp_fa0 = M2C_FIELD(temp_s0, f32 *, 0);
         temp_fv0_3 = M2C_FIELD(temp_s0, f32 *, 8);
-        M2C_FIELD(arg0, f32 *, 0x84) = sqrtf(sqrtf((temp_fa0 * temp_fa0) + (temp_fv0_3 * temp_fv0_3)), -M2C_FIELD(temp_s0, f32 *, 4), arg0);
+        M2C_FIELD(arg0, f32 *, 0x84) = sqrtf(sqrtf((temp_fa0 * temp_fa0) + (temp_fv0_3 * temp_fv0_3)), -M2C_FIELD(temp_s0, f32 *, 4));
         M2C_FIELD(arg0, f32 *, 0x88) = sqrtf(-M2C_FIELD(temp_s0, f32 *, 0), -M2C_FIELD(temp_s0, f32 *, 8));
         M2C_FIELD(arg0, s32 *, 0x8C) = 0;
         M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) | 4);

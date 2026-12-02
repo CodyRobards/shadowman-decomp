@@ -19,7 +19,7 @@ extern Timer D_8007DB78;
 extern s32 D_8002C1B0;
 extern s32 D_8007BAB4;
 s32 func_80296738();
-s32 func_80297174();
+s32 func_80297174(s32, f32);
 void func_8021E990(f32,f32,s32*,u8,f32,f32,s32);
 typedef struct { float field_0; float field_4; float field_8; unsigned char pad_C[12]; float field_18; float field_1C; float field_20; unsigned char pad_24[40]; float field_4C; float field_50; float field_54; float field_58; } __repair_record_arg0;
 void func_8029C5E4(void *arg0) {
@@ -30,7 +30,7 @@ void func_8029C5E4(void *arg0) {
  ((__repair_record_arg0*)arg0)->field_4 += ((__repair_record_arg0*)arg0)->field_1C*D_8007DB78.dt;
  ((__repair_record_arg0*)arg0)->field_8 += ((__repair_record_arg0*)arg0)->field_20*D_8007DB78.dt;
  ((__repair_record_arg0*)arg0)->field_1C -= D_8007DB78.dt * *((f32*)0x215C34);
- func_80297174(arg0, 0x3F63D70A);
+ func_80297174(arg0, 0.89f);
  temp_fv0=((__repair_record_arg0*)arg0)->field_54-D_8007DB78.dt;
  ((__repair_record_arg0*)arg0)->field_54=temp_fv0;
  if(temp_fv0<=0.0f) ((__repair_record_arg0*)arg0)->field_54=0.0f;

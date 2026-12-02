@@ -1,3 +1,4 @@
+struct W3 { s32 a, b, c; };
 extern s32 D_8002C794;
 s32 func_80296738(s32 arg0);
 s32 func_802968C0(s32 arg0, f32 arg1);
@@ -26,7 +27,7 @@ void func_802A9474(void *arg0) {
     f32 temp_fv0f;
     s32 temp_v0;
     s32 hi;
-    register s32 var_s1;
+    s32 var_s1;
 
     if (0) pad[0] = 0;
     temp_fv0 = (*(f32 *)((u8 *)arg0 + 0x30) / *(f32 *)((u8 *)arg0 + 0x2C)) * *(f32 *)0x216408;
@@ -43,9 +44,7 @@ void func_802A9474(void *arg0) {
         sp90 = (s32 *)temp_v0;
         if (temp_v0 != 0) {
             sp90 = (s32 *)(temp_v0 + ((s32)*(f32 *)((u8 *)arg0 + 0x60) * 0x10));
-            sp34 = *(s32 *)((u8 *)arg0 + 0x54);
-            sp38 = *(s32 *)((u8 *)arg0 + 0x58);
-            sp3C = *(s32 *)((u8 *)arg0 + 0x5C);
+            *(struct W3 *)&sp34 = *(struct W3 *)((u8 *)arg0 + 0x54);
             sp74 = func_802968C0(0x15, 0);
             sp30 = 0.0f;
             sp28 = 0.0f;

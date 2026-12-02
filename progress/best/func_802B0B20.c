@@ -77,15 +77,15 @@ void func_802B0B20(void *arg0, s32 arg1, void *arg2) {
         func_802A6588(arg0, arg2);
         sp18[0] = *(f32 *)(base + 0x80) + func_8022EBE8(temp_fs0_5);
         sp18[1] = *(f32 *)(base + 0x84) + func_8022EBE8(temp_fs0_5);
-        temp_fs2 = *(f32 *)0x2168E4;
         sp18[2] = *(f32 *)(base + 0x88) + func_8022EBE8(temp_fs0_5);
-        temp_fs1 = *(f32 *)0x2168E8;
         temp_fs1f = *(f32 *)0x2168EC;
+        temp_fs2 = *(f32 *)0x2168E4;
         temp_fs0_6 = func_8022EC3C(temp_fs2) + temp_fs1f;
         temp_fs0f_2 = *(f32 *)0x2168F0;
+        temp_fs1 = *(f32 *)0x2168E8;
         func_80299D50(3, sp18, &D_80036DE4, temp_fs0_6, func_8022EC3C(temp_fs1) + temp_fs0f_2, 1);
         temp_fs0_7 = func_8022EC3C(temp_fs2) + temp_fs1f;
-        do { func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0_7, func_8022EC3C(temp_fs1) + temp_fs0f_2, 3); } while (0);
+        { func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0_7, func_8022EC3C(temp_fs1) + temp_fs0f_2, 3); }
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
         return;
     }
@@ -95,10 +95,10 @@ void func_802B0B20(void *arg0, s32 arg1, void *arg2) {
         sp18[1] = *(f32 *)(base + 0x84) + func_8022EBE8(temp_fs0_8);
         temp_fs2_2 = *(f32 *)0x2168F8;
         sp18[2] = *(f32 *)(base + 0x88) + func_8022EBE8(temp_fs0_8);
-        temp_fs1_2 = *(f32 *)0x2168FC;
         temp_fs1f_2 = *(f32 *)0x216900;
         temp_fs0_9 = func_8022EC3C(temp_fs2_2) + temp_fs1f_2;
         temp_fs0f_3 = *(f32 *)0x216904;
+        temp_fs1_2 = *(f32 *)0x2168FC;
         func_80299D50(3, sp18, &D_80036DE4, temp_fs0_9, func_8022EC3C(temp_fs1_2) + temp_fs0f_3, 1);
         temp_fs0_10 = func_8022EC3C(temp_fs2_2) + temp_fs1f_2;
         do { func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0_10, func_8022EC3C(temp_fs1_2) + temp_fs0f_3, 3); } while (0);

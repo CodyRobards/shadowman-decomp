@@ -20,7 +20,8 @@ extern char D_80036CC0[];
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x20, 0x24, 0x28, 0x2c, 0x30, 0x38, 0x3c, 0x48, 0x4c], gap at: 0x40. */
-void *func_8029E4BC(s32 arg0, f32 arg1) {
+void *func_8029E4BC(s32 arg0, f32 arg1_in) {
+  f32 arg1;
     f32 __repair_fzero = 0.0f;
 
     f32 __repair_pin_0;
@@ -35,6 +36,8 @@ void *func_8029E4BC(s32 arg0, f32 arg1) {
     u32 var_s0;
     void *temp_v0;
     void *temp_v0_2;
+  arg1 = arg1_in;
+  arg1_in = 0;
 
     temp_v0 = func_80296BC0(arg0, 0, D_80036CC0);
     if (temp_v0 != NULL) {
@@ -50,9 +53,11 @@ void *func_8029E4BC(s32 arg0, f32 arg1) {
         M2C_FIELD(temp_v0, f32 *, 0x28) = __repair_fzero;
         M2C_FIELD(temp_v0, f32 *, 0x24) = __repair_fzero;
         if (!(temp_fv1f <= arg1)) {
+do {
             var_s1 = (s32) arg1;
             var_v0 = (u32) var_s1 < 0x15U;
-        } else {
+} while (0);
+} else {
             var_s1 = (s32) (arg1 - temp_fv1f) | 0x80000000;
             var_v0 = (u32) var_s1 < 0x15U;
         }
@@ -69,12 +74,13 @@ void *func_8029E4BC(s32 arg0, f32 arg1) {
             M2C_FIELD(temp_v0_2, void **, 4) = (void *) (temp_v0_2 + 8);
             M2C_FIELD(temp_v0_2, s32 *, 0) = var_s1;
             if (var_s1 != 0) {
-                temp_fv1f = *(f32 *)0x215D70;
+                f32 temp_fv1f_a1;
+                temp_fv1f_a1 = *(f32 *)0x215D70;
                 temp_fs0 = *(f32 *)0x215D74;
 do { {
-                    sp10[0] = func_8022EBE8(temp_fv1f);
-                    sp10[1] = func_8022EBE8(temp_fv1f);
-                    sp10[2] = func_8022EBE8(temp_fv1f);
+                    sp10[0] = func_8022EBE8(temp_fv1f_a1);
+                    sp10[1] = func_8022EBE8(temp_fv1f_a1);
+                    sp10[2] = func_8022EBE8(temp_fv1f_a1);
                     if (sp10[0] < (__repair_pin_0 = 0.0f)) {
                         sp10[0] = sp10[0] - temp_fs0;
                     } else {

@@ -18,8 +18,10 @@ void func_801173B0(void) {
     OSTime oldTime;
 
     if (__osTimerList->next == __osTimerList) return;
-    for (;;) {
-        do { do { do { timer = __osTimerList->next; } while (0); } while (0); } while (0);
+    loop_goto_1:
+    if (1)
+    {
+        timer = __osTimerList->next;
         if (timer == __osTimerList) {
             __osSetCompare(0);
             (*(s32 *)&D_80050440) = 0;
@@ -29,17 +31,18 @@ void func_801173B0(void) {
         (*(s32 *)&D_80050440) = osGetCount();
         if (timer->value > elapsed) {
             timer->value -= elapsed;
-            do { __osSetTimerIntr(timer->value); } while (0);
+            { __osSetTimerIntr(timer->value); }
             return;
         }
-        do { do { do { timer->prev->next = timer->next; } while (0); } while (0); } while (0);
-        do { do { do { timer->next->prev = timer->prev; } while (0); } while (0); } while (0);
-        do { do { do { timer->next = 0; } while (0); } while (0); } while (0);
-        do { do { do { timer->prev = 0; } while (0); } while (0); } while (0);
+        { { { timer->prev->next = timer->next; } } }
+        { { { timer->next->prev = timer->prev; } } }
+        { { { timer->next = 0; } } }
+        { { { timer->prev = 0; } } }
         if (timer->mq != 0) func_80116EB0(timer->mq, timer->msg, 0);
         if (timer->interval != 0) {
-            do { do { do { timer->value = timer->interval; } while (0); } while (0); } while (0);
-            do { do { do { __osInsertTimer(timer); } while (0); } while (0); } while (0);
+            { { { timer->value = timer->interval; } } }
+            { { { __osInsertTimer(timer); } } }
         }
+        goto loop_goto_1;
     }
 }

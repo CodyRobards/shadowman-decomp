@@ -33,12 +33,12 @@ void func_802AC4FC(void *arg0)
   *((s32 *) inline_fn2(arg0, 0x40)) = 7;
   *((f32 *) inline_fn2(arg0, 0x34)) = *((f32 *) ((f32 *) 0x2165F8));
   sp10[1] = *((f32 *) inline_fn2(arg0, 0x6C));
-  sp10[2] = *((s32 *) inline_fn2(arg0, 0x70));
   sp10[3] = *((f32 *) inline_fn2(arg0, 0x74));
+  sp10[2] = *((s32 *) inline_fn2(arg0, 0x70));
   temp_f0 = *((f32 *) 0x2165FC);
-  sp10[1] *= temp_f0;
-  sp10[2] *= temp_f0;
   sp10[3] *= temp_f0;
+  sp10[2] *= temp_f0;
+  sp10[1] *= temp_f0;
   temp_a3 = *((f32 *) inline_fn2(arg0, 0x54));
   temp_t0 = *((f32 *) inline_fn2(arg0, 0x58));
   temp_t1 = *((f32 *) inline_fn2(arg0, 0x5C));

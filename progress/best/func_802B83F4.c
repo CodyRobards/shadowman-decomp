@@ -22,11 +22,12 @@ f32 func_8022EBE8(f32);                             /* extern */
 f32 func_8022EC3C();
 s32 func_8023E724();
 s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32); /* extern */
-s32 func_8029B14C(f32 *, f32 *, s32, f32, s32); /* extern */
+s32 func_8029B14C(f32 *, f32 *, f32, f32, s32); /* extern */
 extern u8 D_217D88[];
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x58, 0x5c, 0x60, 0x64, 0x68, 0x6c, 0x70, 0x74, 0x80, 0x84, 0x90, 0x94], gap at: 0x78. */
+typedef struct { f32 x, y, z; } F32x3;
 void func_802B83F4(void *arg0, void *arg1, void *arg2) {
     u8 *base_D_217D88 = D_217D88;
     f32 __repair_fzero = 0.0f;
@@ -65,21 +66,20 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
     var_s0 = 0;
     if (temp_s2 != NULL) {
         if ((*(s16 *)((s8 *)temp_s2 + 0x3E)) != 0) {
-            temp_v0 = var_s4;
             temp_fs1 = *(f32 *)0x217D94;
             temp_fs0f = *(f32 *)0x217D98;
             temp_fs1f = *(f32 *)0x217D9C;
             do {
-                func_8023E724(temp_s2, var_s0, sp18, sp28);
+                do { func_8023E724(temp_s2, var_s0, sp18, sp28); } while (0);
                 sp48[0] = sp28[0] + func_8022EBE8(temp_fs1);
                 sp48[1] = sp28[1] + func_8022EBE8(temp_fs1);
                 sp48[2] = sp28[2] + func_8022EBE8(temp_fs1);
                 if (((*(u8 *)((s8 *)arg0 + 0x16)) == 1) && ((*(s32 **)((s8 *)arg0 + 0x20)) != NULL)) {
-                    temp_fv1 = (sp28[0] - (*(f32 *)((s8 *)temp_v0 + 0))) * temp_fs0f;
+                    temp_fv1 = (sp28[0] - (*(f32 *)((s8 *)((char *) (var_s4) + var_s0 * 0xC) + 0))) * temp_fs0f;
                     sp38[0] = temp_fv1;
-                    temp_fv0 = (sp28[1] - (*(f32 *)((s8 *)temp_v0 + 4))) * temp_fs0f;
+                    temp_fv0 = (sp28[1] - (*(f32 *)((s8 *)((char *) (var_s4) + var_s0 * 0xC) + 4))) * temp_fs0f;
                     sp38[1] = temp_fv0;
-                    temp_fv0f = (sp28[2] - (*(f32 *)((s8 *)temp_v0 + 8))) * temp_fs0f;
+                    temp_fv0f = (sp28[2] - (*(f32 *)((s8 *)((char *) (var_s4) + var_s0 * 0xC) + 8))) * temp_fs0f;
                     sp28[0] -= temp_fv1;
                     sp28[1] -= temp_fv0;
                     sp38[2] = temp_fv0f;
@@ -89,22 +89,19 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
                     sp38[1] = func_8022EC3C(*(f32 *)0x217DA8) + *(f32 *)0x217DAC;
                 }
                 if ((func_80113AD0() % 10) >= 5) {
-                    func_8029B14C(sp28, sp38, 0x3F666666, 15.0f, 2);
+                    func_8029B14C(sp28, sp38, 0.9f, 15.0f, 2);
                 } else {
                     temp_fs0 = func_8022EC3C(*(f32 *)0x217DB0) + temp_fs1f;
                     func_80299D50(0x2C, sp28, sp38, temp_fs0, func_8022EC3C(*(f32 *)0x217DB4) + temp_fs1f, 1);
                 }
                 if (var_s4 != NULL) {
-                    (*(f32 *)((s8 *)temp_v0 + 0)) = sp28[0];
-                    (*(f32 *)((s8 *)temp_v0 + 4)) = sp28[1];
-                    (*(f32 *)((s8 *)temp_v0 + 8)) = sp28[2];
+                    *(F32x3 *)((char *)(((char *) (var_s4) + var_s0 * 0xC)) + 0x0) = *(F32x3 *)&sp28[0];
                 }
                 temp_ret = func_80113AD0();
                 if ((temp_ret % 10) >= 9) {
                     temp_fs0_2 = func_8022EC3C(*(f32 *)0x217DB8, (f32 *) (temp_ret / 10)) + *(f32 *)0x217DBC;
                     func_80299D50(0x2B, sp28, sp38, temp_fs0_2, func_8022EC3C(*(f32 *)0x217DC0) + *(f32 *)0x217DC4, 1);
                 }
-                temp_v0 += 0xC;
                 var_s0 += 1;
             } while (var_s0 < (u32) (*(s16 *)((s8 *)temp_s2 + 0x3E)));
         }
@@ -119,7 +116,7 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
             var_s0 += 1;
             sp48[2] = (*(f32 *)((s8 *)arg2 + 0x2C)) + func_8022EBE8(temp_fs0f_2);
             temp_fs0_3 = func_8022EC3C(*(f32 *)0x217DCC) + temp_fs0f_2;
-            func_8029B14C(sp28, sp38, 0x3F7AE148, temp_fs0_3, (func_80113AD0() % 2) + 1);
+            func_8029B14C(sp28, sp38, 0.98f, temp_fs0_3, (func_80113AD0() % 2) + 1);
         } while (var_s0 < 0xAU);
     }
 }

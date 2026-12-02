@@ -30,12 +30,12 @@ void func_802C5B44(void) {
     if ((func_802C4308() == 0) || (D_8002D420[0] & 1)) {
         func_802C651C();
         func_802C5290();
-        temp_v0 = (void *)(D_8007559C + 0);
         temp_ft1f = *(f32 *)0x2184C4;
         sp18[0] = 0.0f;
         sp18[1] = temp_ft1f;
         sp18[2] = *(f32 *)0x2184C8;
         { f32 *p = (f32 *)sp18; temp_fv1f = p[1]; temp_ft0f = p[2]; }
+        temp_v0 = (void *)(D_8007559C + 0);
         temp_ft0 = (temp_fv1f * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 8));
         temp_fv0f = (temp_fv1f * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 0x14));
         temp_s0 = temp_v0 - 0x34;
@@ -45,7 +45,8 @@ void func_802C5B44(void) {
         sp28[1] = temp_fv0f;
         temp_fs0 = sp18[0];
         sp28[0] = temp_ft0 + M2C_FIELD(temp_s0, f32 *, 0x24);
-        { void *__fence_temp_s0; do { __fence_temp_s0 = temp_s0; } while (0); sp28[1] = temp_fv0f + M2C_FIELD(__fence_temp_s0, f32 *, 0x28); }
+        { void *__fence_temp_s0; __repair_rows: { __fence_temp_s0 = temp_s0; }
+if (0) goto __repair_rows; sp28[1] = temp_fv0f + M2C_FIELD(__fence_temp_s0, f32 *, 0x28); }
         sp28[2] = temp_fv1f_2 + M2C_FIELD(temp_s0, f32 *, 0x2C);
         { struct V { s32 x, y, z; }; *(struct V *)sp18 = *(struct V *)((char *)temp_v0 - 0x10); }
         sp18[1] += temp_ft1f;

@@ -23,11 +23,11 @@ void *pad_80112140(void *arg0_in, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
         list = *(void ***)((u8 *)arg0 + 0x1C);
         do {
             void *obj = *list;
-            list++;
-            do { i++;
+            do { list++; } while (0);
+            { i++;
             cb = *(void *(**)(void *, s32, s32, s32, void *))((u8 *)obj + 4);
             q = cb(obj, arg1, arg2, arg3, p);
-            *(s32 *)q = 0x08000000; } while (0);
+            *(s32 *)q = 0x08000000; }
             *((s32 *)q + 1) = len & 0xFFFF;
             *((s32 *)q + 2) = 0x0C007FFF;
             *((s32 *)((u8 *)q + 8) + 1) = 0x06C00440;

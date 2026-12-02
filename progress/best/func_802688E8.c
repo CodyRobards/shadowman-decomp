@@ -75,6 +75,7 @@ void func_802688E8(void) {
     void *temp_v0_3;
     void *temp_v0_4;
     void *temp;
+    void *temp_a2;
 
     if ((D_800305A0 != 0) && (D_8007DB98 == 0)) {
         func_802D0B28(D_8005EA14, D_8002D2B4, 0);
@@ -104,15 +105,15 @@ void func_802688E8(void) {
                 ((__repair_record_hoist_D_80075610*)hoist_D_80075610)->field_1C = (f32) (((__repair_record_hoist_D_80075610*)hoist_D_80075610)->field_1C + *(f32 *)0x20E1D4);
                 func_8023B094(hoist_D_80075610);
                 func_802397D0(D_8005EA2C + 0x3C);
-                temp_a0 = (D_8005EA2C + 0x3C);
-                func_802398C8(temp_a0, D_80075610 + 0x34, temp_a0);
+                temp_a2 = (D_8005EA2C + 0x3C);
+                func_802398C8(temp_a2, D_80075610 + 0x34, temp_a2);
                 D_8002C1B0 = ((__repair_record_hoist_D_80075610*)hoist_D_80075610)->field_80;
                 func_80223F4C(hoist_D_80075610, 1);
                 func_8023981C(D_8005EA2C + 0x3C);
+                temp_v0_4 = (void *)(D_8005387C); temp_v0_4 = (void *)((char *)temp_v0_4 + (s32)(8));
                 temp_a0 = D_8005387C;
-                temp_v0_4 = D_8005387C + 8;
-                (((Rec_func_802688E8_temp_a0_2 *) temp_a0)->m0) = 0xE7000000;
                 D_8005387C = temp_v0_4;
+                (((Rec_func_802688E8_temp_a0_2 *) temp_a0)->m0) = 0xE7000000;
                 D_8005387C = temp_v0_4 + 8;
                 (((Rec_func_802688E8_temp_a0_2 *) temp_a0)->m4) = 0;
                 (((Rec_func_802688E8_D_8005387C *) D_8005387C)->m8) = 0xD9FFFFFF;

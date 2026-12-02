@@ -5,7 +5,8 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
+#define M2C_FIELD_PTR(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
 extern u32 m2c_bits;
@@ -67,9 +68,12 @@ s32 func_8026F078(s32 arg0) {
         temp_f3 = func_80272260();
         if (!(D_8007B0A4 > 0.0f)) {
             if (!(temp_f3 < M2C_FIELD(&D_8007B008, f32 *, 4))) {
-                if (D_8007B010 >= temp_f3) {
+                if (D_8007B010 < temp_f3) {
+                    goto block_6;
+                }
+                else {
                 M2C_FIELD(&D_8007AFD0, M2C_UNK32 *, 0) = (M2C_UNK32) M2C_FIELD(&D_80075568, M2C_UNK32 *, 0x24);
-                M2C_FIELD(&D_8007AFD0, M2C_UNK32 *, 8) = (M2C_UNK32) M2C_FIELD(&D_80075568, M2C_UNK32 *, 0x2C);
+                M2C_FIELD_PTR(&D_8007AFD0, M2C_UNK32 *, 8) = (M2C_UNK32) M2C_FIELD(&D_80075568, M2C_UNK32 *, 0x2C);
                 M2C_FIELD(&D_8007AFD0, f32 *, 4) = (f32) (M2C_FIELD(&D_80075568, f32 *, 0x28) + *(f32 *)0x213EC4);
                 p8006A4FC = D_8006A4FC;
                 M2C_FIELD(&D_8007AFC0, M2C_UNK32 *, 0) = (M2C_UNK32) (((Rec_func_8026F078_D_8006A4FC *) p8006A4FC)->m24);
@@ -82,10 +86,7 @@ s32 func_8026F078(s32 arg0) {
                 } while (0);
                 func_8026FCC4(M2C_FIELD(&D_8007AFC0, M2C_UNK32 *, 0), M2C_FIELD(&D_8007AFC0, f32 *, 4), M2C_FIELD(&D_8007AFC0, M2C_UNK32 *, 8), M2C_FIELD(&D_8007AFD0, M2C_UNK32 *, 0), M2C_FIELD(&D_8007AFD0, f32 *, 4), M2C_FIELD(&D_8007AFD0, M2C_UNK32 *, 8), *(f32 *)0x213ECC);
                 goto block_9;
-            }
-                else {
-                    goto block_6;
-                }}
+            }}
             goto block_7;
         }
 block_6:

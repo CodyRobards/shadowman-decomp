@@ -33,7 +33,8 @@ extern void *D_80073360;
 extern s32 D_80074BB0;
 
 struct __rows_D_209890_34 { struct { char p0[0x8]; s16 m8; char pa[0x2a]; } e[1]; };
-s32 func_80261DB8(void *arg0, s32 arg1) {
+s32 func_80261DB8(void *arg0_in, s32 arg1) {
+  void * arg0;
     f32 sp18[3];
     f32 sp28[3];
     s32 var_a0;
@@ -48,11 +49,13 @@ s32 func_80261DB8(void *arg0, s32 arg1) {
     void *temp_v0_2;
     void *var_a2_2;
 
-    sp18[0] = (*(f32 *)((s8 *)arg0 + 4));
+    sp18[0] = (*(f32 *)((s8 *)arg0_in + 4));
+  arg0 = arg0_in;
     sp18[1] = (*(f32 *)((s8 *)arg0 + 8));
     sp18[2] = (*(f32 *)((s8 *)arg0 + 0xC));
-    do { { sp28[0] = (f32) (*(s32 *)((s8 *)arg0 + 0x10)); }
-} while (0);
+    __repair_rows: { { sp28[0] = (f32) (*(s32 *)((s8 *)arg0 + 0x10)); }
+}
+if (0) goto __repair_rows;
     sp28[1] = (f32) (*(s32 *)((s8 *)arg0 + 0x14));
     sp28[2] = 0;
     switch (arg1) {                                 /* irregular */

@@ -48,21 +48,21 @@ void func_80109DBC(void)
           break;
         case 1:
           c = func_8023646C(D_8005E9FC);
-          a = func_8023648C(D_8005E9FC);
+          do { do { a = func_8023648C(D_8005E9FC);
           b = func_8023646C(D_8005E9FC);
           r = func_80113AD0() % c;
           do { while (--c != 0xFF)
           {
-            if (c == __repair_entry_r)
+            do { do { do { if (c == __repair_entry_r)
             {
-              do { do { func_80109870(p, func_8023648C(D_8005E9FC), a, b); } while (0); } while (0);
+              do { do { do { do { do { func_80109870(p, func_8023648C(D_8005E9FC), a, b); } while (0); } while (0); } while (0); } while (0); } while (0);
             }
             else
             {
               func_8023648C(D_8005E9FC);
-            }
+            } } while (0); } while (0); } while (0);
           } } while (0);
-          p++; z += 3;
+          p++; z += 3; } while (0); } while (0);
           break;
         default:
           p++; z += 3;

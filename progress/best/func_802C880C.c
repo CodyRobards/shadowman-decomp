@@ -50,7 +50,7 @@ f32 func_802C880C(void *arg0, s32 arg1, s32 arg2) {
                 temp_v1_2 = M2C_FIELD((((M2C_FIELD(arg0, u16 *, 6) + var_a2) * 6) + M2C_FIELD(D_8006A59C, s32 *, 0x20)), u16 *, 6) * 6;
                 temp_ft0 = *(f32 *)(temp_v1_2 + M2C_FIELD(D_8006A59C, s32 *, 0x18)) - *(f32 *)(temp_v1 + M2C_FIELD(D_8006A59C, s32 *, 0x18));
                 temp_fv1f = (f32) M2C_FIELD((temp_v1_2 + M2C_FIELD(D_8006A59C, s32 *, 0x18)), s16 *, 4) - (f32) M2C_FIELD((temp_v1 + M2C_FIELD(D_8006A59C, s32 *, 0x18)), s16 *, 4);
-                temp_fv1 = (temp_ft0 * temp_ft0) + (temp_fv1f * temp_fv1f);
+                temp_fv1 = ((temp_fv1f * temp_fv1f)) + ((temp_ft0 * temp_ft0));
                 if (var_fa1 < temp_fv1) {
                     var_fa1 = temp_fv1;
                     var_fa0 = temp_ft0;

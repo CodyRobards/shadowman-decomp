@@ -20,7 +20,6 @@ void func_8026DC98(s32 arg0, s32 arg1, s16 *arg2) {
     s16 var_s6;
     s32 temp_v0_3;
     s32 temp_v1;
-    s32 var_s1;
     void *var_s2;
     void *var_s2_entry;
 
@@ -28,9 +27,9 @@ void func_8026DC98(s32 arg0, s32 arg1, s16 *arg2) {
     *(Words8 *)sp = D_00211DE4;
     temp_a1 = arg1 - 1;
     var_s6 = temp_a1;
-    if (temp_a1 != -1) {
+    do { if (temp_a1 != -1) {
         var_s2_entry = arg2 + 4;
-        do { do {
+        do {
             *(s16 *)var_s5 = func_8023648C(arg0);
             *(s32 *)var_s2 = 0;
             func_8023646C(arg0);
@@ -38,10 +37,11 @@ void func_8026DC98(s32 arg0, s32 arg1, s16 *arg2) {
             do { temp_s0 = func_8023646C(arg0); } while (0);
             temp_v1 = func_80113AD0() % temp_s0;
             *(s16 *)((u8 *)var_s2 - 2) = -1;
-            do { temp_s0_2 = temp_s0 - 1;
+            { do { temp_s0_2 = temp_s0 - 1;
             var_s3 = temp_s0_2;
-            var_s1 = temp_v1;
             if (temp_s0_2 != -1) {
+                s32 var_s1;
+                do { var_s1 = temp_v1; } while (0);
                 do {
                     if ((var_s1 << 0x10) == 0) {
                         *(s16 *)((u8 *)var_s2 - 2) = func_8023648C(arg0);
@@ -62,8 +62,8 @@ void func_8026DC98(s32 arg0, s32 arg1, s16 *arg2) {
             }
             var_s2 = (u8 *)var_s2 + 0xC;
             temp_v0 = var_s6 - 1;
-            var_s6 = temp_v0; } while (0);
+            var_s6 = temp_v0; } while (0); }
             var_s5 += 0xC;
-        } while (temp_v0 != -1); } while (0);
-    }
+        } while (temp_v0 != -1);
+    } } while (0);
 }

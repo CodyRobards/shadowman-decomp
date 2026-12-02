@@ -3,79 +3,61 @@ s32 func_8011BF20();
 extern char D_100530[];
 extern char D_100534[];
 extern s32 D_8001E410;
-extern char D_8004A440[];
-u8 *func_801032F0(f32 arg0, s16 arg1)
+extern char D_8004A440[][20];
+inline static char *inline_fn(char (*arg0)[20], s32 arg1)
 {
-  s32 *__base_D_8001E410;
-  char *__base_D_8004A440;
-  char sp10[0x20];
-  f32 temp_fv0;
-  f32 var_fv1;
-  s32 temp_a0;
-  s32 key;
-  s32 key_copy;
-  s32 var_v1;
-  s32 var_v1_2;
-  u8 *temp_s2;
-  __base_D_8001E410 = &D_8001E410;
-  __base_D_8004A440 = D_8004A440;
-  temp_a0 = (*(&D_8001E410)) * 0x14;
-  temp_s2 = temp_a0 + __base_D_8004A440;
-  temp_a0 = (*__base_D_8001E410) + 1;
-  *__base_D_8001E410 = temp_a0;
-  if (temp_a0 >= 0xA)
-  {
-    *__base_D_8001E410 = 0;
-  }
-  func_801186D0(temp_s2, D_100530, (s32) arg0);
-  if (arg1 != 0)
-  {
-    temp_a0 = arg1 - 1;
-    var_fv1 = *((f32 *) 0x100538);
-    if (temp_a0 > 0)
-    {
-      temp_fv0 = var_fv1;
-      var_v1 = 1;
- do { key_copy = key; key = temp_a0; } while (0);
-      do
-      {
-        var_fv1 *= temp_fv0;
-        var_v1 += 1;
-      }
-      while (var_v1 < key_copy);
-    }
-    func_801186D0(sp10, D_100534, (s32) ((arg0 * var_fv1) - (((f32) ((s32) arg0)) * var_fv1)));
-    func_8011BF20(temp_s2, sp10);
-    __base_D_8004A440 = temp_s2 + 1;
-    if ((*temp_s2) != 0x2E)
-    {
-      do
-      {
-        __base_D_8004A440 += 1;
-      }
-      while ((*((u8 *) __base_D_8004A440)) != 0x2E);
-    }
-    var_v1_2 = 0;
-    if ((*((u8 *) __base_D_8004A440)) != 0)
-    {
-      do
-      {
-        __base_D_8004A440 += 1;
-        var_v1_2 += 1;
-      }
-      while ((*((u8 *) __base_D_8004A440)) != 0);
-    }
-    if (var_v1_2 < arg1)
-    {
-      do
-      {
-        *((u8 *) __base_D_8004A440) = 0x30;
-        var_v1_2 += 1;
-        __base_D_8004A440 += 1;
-      }
-      while (var_v1_2 < arg1);
-    }
-    *((u8 *) __base_D_8004A440) = 0;
-  }
-  return temp_s2;
+  return arg0[arg1];
 }
+
+char *func_801032F0(f32 value, s16 digits)
+{
+  char buf[0x20];
+  char *str;
+  char *p;
+  f32 scale;
+  s32 i;
+  s32 n;
+  n = D_8001E410;
+  str = D_8004A440[n];
+  do
+  {
+    n++;
+    D_8001E410 = n; p = str;
+    if ((n = n < 10) == 0)
+    {
+      D_8001E410 = 0;
+    }
+    func_801186D0(str, D_100530, (s32) value);
+    if (digits != 0)
+    {
+      scale = *((f32 *) 0x100538);
+      for (i = 0; i < (digits - 1); i++)
+      {
+        scale *= *((f32 *) 0x100538);
+      }
+
+      func_801186D0(buf, D_100534, (s32) ((value * scale) - (((f32) ((s32) value)) * scale)));
+      func_8011BF20(p, buf);
+      while ((*(p++)) != '.')
+      {
+      }
+
+      i = 0;
+      while ((*p) != 0)
+      {
+        p++;
+        i++;
+      }
+
+      for (n = digits; i < n; i++)
+      {
+        *(p++) = '0';
+      }
+
+      *p = 0;
+    }
+    return str;
+  }
+  while (0);
+}
+

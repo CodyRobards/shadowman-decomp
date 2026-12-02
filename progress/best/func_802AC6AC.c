@@ -51,11 +51,11 @@ void func_802AC6AC(void *arg0)
     var_s0 = 0;
     if ((((((*((f32 *) (((char *) temp_v0_2) + 0))) * (*((f32 *) (((char *) arg0) + 0x54)))) + ((*((f32 *) (((char *) temp_v0_2) + 4))) * (*((f32 *) (((char *) arg0) + 0x58))))) + ((*((f32 *) (((char *) temp_v0_2) + 8))) * (*((f32 *) (((char *) arg0) + 0x5C))))) + (*((f32 *) (((char *) arg0) + 0x84)))) > 0.0f)
     {
-      *((F32x3 *) (&sp28[0])) = *((F32x3 *) (((char *) arg0) + 0x54));
+      do { *((F32x3 *) (&sp28[0])) = *((F32x3 *) (((char *) arg0) + 0x54)); } while (0);
       sp28[0] -= 2.0f * (*((f32 *) (((char *) arg0) + 0x6C)));
-      temp_fs0f = *((f32 *) 0x216608);
       sp28[1] -= 2.0f * (*((f32 *) (((char *) arg0) + 0x70)));
       temp_fs1f = *((f32 *) 0x21660C);
+      temp_fs0f = *((f32 *) 0x216608);
       temp_fv1 = *((f32 *) 0x216610);
       sp28[2] -= 2.0f * (*((f32 *) (((char *) arg0) + 0x74)));
       func_80299D50(0x29, sp28, &D_80036B1C, 8.0f, func_8022EC3C(temp_fv1) + temp_fv1, 1);

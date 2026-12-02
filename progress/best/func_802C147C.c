@@ -47,34 +47,31 @@ typedef struct {
     f32 m20;
 } Rec_func_802C147C_var_s0;
 
+struct __rows_D_80030C58_4 { struct { s32 m0; } e[1]; };
 void func_802C147C(s32 arg0) {
     char *var_s0;
     s32 temp_a3;
     u32 var_s1;
     s32 *cfg;
-    Trip *__base_D_80045680;
 
-    __base_D_80045680 = &D_80045680;
 
-    cfg = (s32 *) D_8002DBD0;
     var_s1 = 0;
-    { { { { var_s0 = (s32 *) D_8004568C; } } } }
-    do {
-        if (((((Rec_func_802C147C_var_s0 *) var_s0)->m8) == 0) && (cfg[1] == (((Rec_func_802C147C_var_s0 *) var_s0)->m0))) {
-            temp_a3 = (((Rec_func_802C147C_var_s0 *) var_s0)->m4);
-            (*__base_D_80045680).a = (((Rec_func_802C147C_var_s0 *) var_s0)->mC);
-            (*__base_D_80045680).b = (((Rec_func_802C147C_var_s0 *) var_s0)->m10);
-            (*__base_D_80045680).c = (((Rec_func_802C147C_var_s0 *) var_s0)->m14);
+    cfg = (s32 *) D_8002DBD0;
+    { { { {  } } } }
+    for (; var_s1 < 14U; var_s1++) {
+        if (((((Rec_func_802C147C_var_s0 *) (((s32 *) D_8004568C) + var_s1 * 36))->m8) == 0) && (cfg[1] == (((Rec_func_802C147C_var_s0 *) (((s32 *) D_8004568C) + var_s1 * 36))->m0))) {
+            (D_80045680).a = (((Rec_func_802C147C_var_s0 *) (((s32 *) D_8004568C) + var_s1 * 36))->mC);
+            temp_a3 = (((Rec_func_802C147C_var_s0 *) (((s32 *) D_8004568C) + var_s1 * 36))->m4);
+            (D_80045680).c = (((Rec_func_802C147C_var_s0 *) (((s32 *) D_8004568C) + var_s1 * 36))->m14);
+            (D_80045680).b = (((Rec_func_802C147C_var_s0 *) (((s32 *) D_8004568C) + var_s1 * 36))->m10);
             D_80045678 = 0;
+            D_80044E9C = (((Rec_func_802C147C_var_s0 *) (((s32 *) D_8004568C) + var_s1 * 36))->m1C);
+            D_8007BDA0 = (((Rec_func_802C147C_var_s0 *) (((s32 *) D_8004568C) + var_s1 * 36))->m20);
             D_8004567C.value = temp_a3;
-            D_80044E9C = (((Rec_func_802C147C_var_s0 *) var_s0)->m1C);
-            D_8007BDA0 = (((Rec_func_802C147C_var_s0 *) var_s0)->m20);
-            func_80266BA4(*(s32 *)*(s32 *)((D_800755D9 * 4) + D_80030C58), 2, D_2C1034);
+            func_80266BA4(*(s32 *)(((struct __rows_D_80030C58_4 *)D_80030C58)->e[D_800755D9].m0), 2, D_2C1034);
             if ((D_80045678 != 0) && (arg0 != 0)) {
-                func_8023DF7C(D_80075568, D_80075518, (((Rec_func_802C147C_var_s0 *) var_s0)->m18), 0xA, 0x28, 2);
+                func_8023DF7C(D_80075568, D_80075518, (((Rec_func_802C147C_var_s0 *) (((s32 *) D_8004568C) + var_s1 * 36))->m18), 0xA, 0x28, 2);
             }
         }
-        var_s1 += 1;
-        var_s0 += 0x24;
-    } while (var_s1 < 0xEU);
+    }
 }

@@ -9,6 +9,7 @@ void func_8022C02C(void *arg0_in)
   int temp_v1_2;
   do { arg0 = arg0_in;
   var_a3 = 0;
+  var_lo = *(volatile s32 *)((char *)arg0 + 0xC);
   if ((*(u8 *)((char *)arg0 + 5)) != 0)
   {
     do
@@ -40,4 +41,3 @@ void func_8022C02C(void *arg0_in)
   }
   func_80103480(*(s32 *)((char *)arg0 + 0xC), D_8005979C, ((*(u8 *)((char *)arg0 + 4)) * (*(u8 *)((char *)arg0 + 5))) * 4, var_a3); } while (0);
 }
-

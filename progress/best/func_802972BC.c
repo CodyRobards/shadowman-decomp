@@ -35,8 +35,7 @@ void func_802972BC(Rec_func_802972BC_arg0 *arg0)
   v10 = *((Vec3 *) (&arg0->m0));
   do
   {
-    k = ((f32 *) (p = &D_8007DB78[0]))[5];
-    v20.a = inline_fn(v10) + (arg0->m18 * k);
+    v20.a = inline_fn(v10) + (arg0->m18 * (k = ((f32 *) (p = &D_8007DB78[0]))[5]));
     v20.b = v10.b + (arg0->m1C * k);
     v20.c = v10.c + (arg0->m20 * k);
     func_802403D4((f32 *) (&v10), (f32 *) (&v20), 1.0f);

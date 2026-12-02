@@ -18,7 +18,7 @@ void func_8026B858(s32 arg0) {
     f32 t;
     u32 w;
 
-    func_802428D8();
+    do { func_802428D8();
     __base_D_8007DB78 = D_8007DB78;
     ent = __base_D_8007DB78 + arg0 * 0x10;
     sp.a = 0;
@@ -31,7 +31,7 @@ void func_8026B858(s32 arg0) {
         w = (u32)(s32)(t - *(f32 *)0x0020E350) | 0x80000000;
     } else {
         w = (u32)(s32)t;
-    }
+    } } while (0);
     do { func_8026C95C(9, 0, 0x13, 0, kind, &sp, D_80030FA8, w & 0xFF, 6, 0.0f, (f32)D_8005276C + (f32)D_8005276C, *(f32 *)((__base_D_8007DB78 + arg0 * 0x10) + 0x78)); } while (0);
 
     sp.b = -sp.b;

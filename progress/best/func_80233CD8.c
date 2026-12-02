@@ -21,21 +21,20 @@ void *func_80233CD8(s32 arg0, s32 arg1) {
     s32 __repair_store_2;
     s32 *var_a0;
     void *temp_v1;
-    s32 *__base_D_8005EA30;
 
-    __base_D_8005EA30 = D_8005EA30;
 
     var_a0 = *D_8005EA14;
     if (*var_a0 != NULL) {
-loop_1:
+for (;;)
+{
         temp_v1 = M2C_FIELD(var_a0, void **, 8);
         if (*M2C_FIELD(temp_v1, s32 **, 0x6C) == arg1) {
             __repair_store_0 = (s32) M2C_FIELD(temp_v1, s32 *, 0x24);
             __repair_store_1 = (s32) M2C_FIELD(temp_v1, s32 *, 0x28);
             __repair_store_2 = (s32) M2C_FIELD(temp_v1, s32 *, 0x2C);
-            M2C_FIELD(__base_D_8005EA30, s32 *, 0) = __repair_store_0;
-            M2C_FIELD(__base_D_8005EA30, s32 *, 4) = __repair_store_1;
-            M2C_FIELD(__base_D_8005EA30, s32 *, 8) = __repair_store_2;
+            M2C_FIELD(D_8005EA30, s32 *, 0) = __repair_store_0;
+            M2C_FIELD(D_8005EA30, s32 *, 4) = __repair_store_1;
+            M2C_FIELD(D_8005EA30, s32 *, 8) = __repair_store_2;
             return temp_v1;
         }
         var_a0 = M2C_FIELD(var_a0, s32 **, 0);
@@ -43,7 +42,9 @@ loop_1:
             /* Duplicate return node #4. Try simplifying control flow for better match */
             return NULL;
         }
-        goto loop_1;
+        continue;
+break;
+}
     }
     return NULL;
 }

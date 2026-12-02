@@ -1,3 +1,4 @@
+static __inline__ int __repair_inline(s32 a, s32 b) { return a < b; }
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,7 +19,7 @@ extern f32 m2c_fbits;
 
 void *func_80233CD8();
 s32 func_8026E4E8();
-extern s32 D_8005EA14;
+extern f32 D_8005EA14;
 extern s32 D_80074BB0;
 extern s16 D_80075F80;
 
@@ -40,15 +41,16 @@ void func_8026E82C(void *arg0, s32 arg1) {
         if (var_s2 < 3) {
             var_s1 = 1;
             if (var_s2 != 1) {
-                var_v0 = temp_s3 > 1;
+                var_v0 = __repair_inline(1, temp_s3);
             } else {
                 var_s2 = 0x11;
                 goto block_11;
             }
-        } else if (var_s2 != 3) {
-            var_s1 = 1;
+        } else /*__repair_loop_weight*/do {do {do { var_s1 = 1; } while (0);} while (0);} while (0);
+        if (var_s2 != 3) {
+            
             if (var_s2 != 0x10) {
-                var_v0 = temp_s3 > 1;
+                var_v0 = __repair_inline(1, temp_s3);
             } else {
                 var_s2 = 0;
                 goto block_11;
@@ -60,7 +62,7 @@ void func_8026E82C(void *arg0, s32 arg1) {
     } else {
         var_s2 = 0x12;
 block_11:
-        var_v0 = temp_s3 > 1;
+        var_v0 = __repair_inline(1, temp_s3);
         var_s1 = 1;
     }
     if (var_v0 != 0) {

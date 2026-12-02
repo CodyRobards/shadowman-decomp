@@ -39,6 +39,7 @@ extern M2C_UNK D_8007BD50;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x70, 0x74, 0x78, 0x7c, 0x80, 0x84, 0x88, 0x8c, 0x90, 0x94, 0xa0, 0xa4, 0xb0, 0xb4], gap at: 0x98. */
+typedef struct { f32 __repair_v[3]; } __repair_vec3;
 void func_802ABC34(void *arg0, s32 arg1, void *arg2) {
     f32 sp20[3];
     f32 sp30[3];
@@ -130,9 +131,7 @@ void func_802ABC34(void *arg0, s32 arg1, void *arg2) {
                             M2C_FIELD(temp_v1, M2C_UNK **, 0) = temp_s4;
                             M2C_FIELD(temp_v1, M2C_UNK **, 4) = temp_s5;
                             M2C_FIELD(temp_v1, s8 *, 8) = 1;
-                            M2C_FIELD(arg0, f32 *, 0x60) = (f32) M2C_FIELD(temp_s5, f32 *, 0);
-                            M2C_FIELD(arg0, f32 *, 0x64) = (f32) M2C_FIELD(temp_s5, f32 *, 4);
-                            M2C_FIELD(arg0, f32 *, 0x68) = (f32) M2C_FIELD(temp_s5, f32 *, 8);
+                            (*(__repair_vec3 *) ((s8 *) (arg0) + 0x60)) = (*(__repair_vec3 *) ((s8 *) (temp_s5) + 0));
                             temp_f0 = *(M2C_UNK32 *)0x216594;
                             temp_a0 = M2C_FIELD(arg0, s32 *, 0x1C);
                             M2C_FIELD(arg0, s8 *, 0x51) = (s8) ((u8) M2C_FIELD(arg0, s8 *, 0x51) + 1);
@@ -148,9 +147,7 @@ void func_802ABC34(void *arg0, s32 arg1, void *arg2) {
                         }
                     } else {
                         temp_f0_2 = *(M2C_UNK32 *)0x216598;
-                        M2C_FIELD(arg0, f32 *, 0x60) = (f32) M2C_FIELD(D_8005EA2C, f32 *, 0);
-                        M2C_FIELD(arg0, f32 *, 0x64) = (f32) M2C_FIELD(D_8005EA2C, f32 *, 4);
-                        M2C_FIELD(arg0, f32 *, 0x68) = (f32) M2C_FIELD(D_8005EA2C, f32 *, 8);
+                        (*(__repair_vec3 *) ((s8 *) (arg0) + 0x60)) = (*(__repair_vec3 *) ((s8 *) (D_8005EA2C) + 0));
                         M2C_FIELD(arg0, M2C_UNK32 *, 0x2C) = temp_f0_2;
                         M2C_FIELD(arg0, M2C_UNK32 *, 0x30) = temp_f0_2;
                         goto block_41;

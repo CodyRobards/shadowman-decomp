@@ -27,7 +27,7 @@ void func_802C15D4(s32 arg0) {
   if (((u8)((__repair_record_var_s0*)var_s0)->field_8==1)&&(*(s32*)D_8002DBD0==((__repair_record_var_s0*)var_s0)->field_0)) {
    D_80045678=0;
    D_8004567C=((__repair_record_var_s0*)var_s0)->field_4;
-   D_80044E9C=((__repair_record_var_s0*)var_s0)->field_1C;  D_8007BDA0=((__repair_record_var_s0*)var_s0)->field_20; D_80045680 = *(Trip *)(var_s0 + 3);
+   D_8007BDA0=((__repair_record_var_s0*)var_s0)->field_20;  D_80045680 = *(Trip *)(var_s0 + 3); D_80044E9C=((__repair_record_var_s0*)var_s0)->field_1C;
    func_80266BA4(*(s32*)(((struct __rows_D_80030C58_4 *)D_80030C58)->e[D_800755D9].m0), 2);
    if((D_80045678!=0)&&(arg0!=0)) func_8023DF7C(D_80075568,D_80075518,((__repair_record_var_s0*)var_s0)->field_18,0xA,0x28,2);
   }

@@ -18,9 +18,9 @@ void func_802D2EA4(u8 *arg0) {
         }
     }
     p0=&D_219B90[count*2][0];
-    p1=&D_219B90[count*2+1][0];
-    a=p0[0]; b=p0[1]; c=p0[2];
-    d=p1[0]; e=p1[1]; f=p1[2];
+    p1=&D_219B90[(count + (count * 1))+1][0];
+    do { a=p0[0]; b=p0[1]; c=p0[2];
+    d=p1[0]; } while (0); e=p1[1]; f=p1[2];
     *(f32 *)(arg0+0x24)=a; *(f32 *)(arg0+0x28)=b; *(f32 *)(arg0+0x2c)=c;
     *(f32 *)(arg0+0x18)=d; *(f32 *)(arg0+0x1c)=e; *(f32 *)(arg0+0x20)=f;
 }

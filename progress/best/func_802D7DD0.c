@@ -24,6 +24,7 @@ inline static void *inline_fn(void *arg0, int arg1)
 
 void func_802D7DD0(void)
 {
+    s32 *__base_D_8000031C;
   void *__repair_gptr0;
   void *temp_a1_2;
   void *temp_a2;
@@ -31,7 +32,7 @@ void func_802D7DD0(void)
   void *temp_v1;
   void *temp;
   func_80230DF8(1);
-  func_8022F084();
+  do { func_8022F084();
   {
     void *temp;
     __repair_gptr0 = D_80056998;
@@ -39,28 +40,28 @@ void func_802D7DD0(void)
     temp_v0 = temp;
     *((s32 *) inline_fn((s8 *) D_80056998, 4)) = 0;
     *((s32 *) inline_fn((s8 *) __repair_gptr0, 0)) = 0xE7000000;
-    __repair_gptr0 = (void *) temp_v0; __repair_gptr0 = (void *) inline_fn((char *) __repair_gptr0, (s32) 8);
+    __repair_gptr0 = (void *) inline_fn((char *) ((void *) temp_v0), (s32) 8);
     *((s32 *) inline_fn((s8 *) temp_v0, 4)) = 0x200004;
     temp = inline_fn(temp_v0, 0x10);
     temp_a2 = temp;
     D_80056998 = temp_v0;
     D_80056998 = __repair_gptr0;
     *((s32 *) inline_fn((s8 *) D_80056998, 8)) = 0xD9FFFFFF;
-    *((s32 *) inline_fn((s8 *) temp_v0, 8)) = 0xE2001D00;
     *((s32 *) inline_fn((s8 *) __repair_gptr0, 4)) = 4;
+    *((s32 *) inline_fn((s8 *) temp_v0, 8)) = 0xE2001D00;
     temp_a1_2 = inline_fn(temp_v0, 0x18);
     *((s32 *) inline_fn((s8 *) temp_v0, 0x10)) = 0xE3000C00;
     *((s32 *) inline_fn((s8 *) temp_a2, 4)) = 0x80000;
     temp_v1 = inline_fn(temp_v0, 0x20);
     D_80056998 = temp_a2;
     D_80056998 = temp_a1_2;
-    D_80056998 = temp_v1;
     *((s32 *) inline_fn((s8 *) temp_v0, 0x18)) = 0xFC119623;
+    D_80056998 = temp_v1;
     *((s32 *) inline_fn((s8 *) temp_a1_2, 4)) = 0xFF2FFFFF;
     *((s32 *) inline_fn((s8 *) temp_v0, 0x20)) = 0xE200001C;
     *((s32 *) inline_fn((s8 *) temp_v1, 4)) = 0x504240;
     D_80056998 = inline_fn(temp_v0, 0x28);
-  }
+  } } while (0);
   if (((*((s32 *) inline_fn((s8 *) (&D_8007DB68), 0xC))) & 0x7F00) != 0x200)
   {
     func_8021FB8C(0, 0, D_8002C110, D_8002C112, 0x140, 0xF0, (*((s32 *) inline_fn((s8 *) (&D_8007DB68), 8))) + 0x200, *((s32 *) inline_fn((s8 *) (&D_8007DB68), 8)), 0, 1, 0xFF, 0xFF, 0xFF, 0xFF);
@@ -71,11 +72,12 @@ void func_802D7DD0(void)
     if ((*((s32 *) inline_fn((s8 *) (&D_8007DB68), 0xC))) & 0x7F00)
     {
       D_8002C1BC = 1;
+      __base_D_8000031C = &D_8000031C;
+      *((u16 *) inline_fn((s8 *) (__base_D_8000031C), 4)) = (u16) (*((*((u16 *) inline_fn((s8 *) (__base_D_8000031C), 4))) + (&D_80046008)));
       D_80052778 = &D_2D8010;
-      *((u16 *) inline_fn((s8 *) (&D_8000031C), 4)) = (u16) (*((*((u16 *) inline_fn((s8 *) (&D_8000031C), 4))) + (&D_80046008)));
     }
     else
-      if (func_80229F98(&D_8000031C) == 0)
+      if (func_80229F98(__base_D_8000031C) == 0)
     {
       func_8022DDD0(4, 0x3C, 0, 0, 0);
       if (D_8007DC04 != 5)

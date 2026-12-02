@@ -50,7 +50,6 @@ void func_8023512C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
              
     f32 temp_ft3f;
     f32 temp_fv0;
-    f32 temp_fv0_2;
     f32 temp_fv0_3;
     f32 temp_fv0_4;
     f32 temp_fv0_5;
@@ -59,7 +58,6 @@ void func_8023512C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     f32 temp_fv0_8;
     f32 temp_fv0f;
     f32 temp_fv1;
-    s32 var_s2;
     s32 var_v1;
     void *temp_a0;
     void *temp_v0;
@@ -91,16 +89,17 @@ void func_8023512C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     m2c_initial_frame.view_sp3C.value = (m2c_initial_frame.view_sp3C.value + M2C_FIELD(arg0, f32 *, 0x5C)) - M2C_FIELD(arg1, f32 *, 0x5C);
     m2c_initial_frame.view_sp40.value = (m2c_initial_frame.view_sp40.value + M2C_FIELD(arg0, f32 *, 0x60)) - M2C_FIELD(arg1, f32 *, 0x60);
     func_80239FCC(&m2c_initial_frame.view_sp38.value, &m2c_initial_frame.view_sp48.value, arg1 + 0x34);
-    temp_fv0_2 = m2c_initial_frame.view_sp28.value - m2c_initial_frame.view_sp48.value;
+    temp_fv0 = m2c_initial_frame.view_sp28.value - m2c_initial_frame.view_sp48.value;
     temp_fv0_3 = m2c_initial_frame.view_sp2C.value - m2c_initial_frame.view_sp4C.value;
     temp_fv0_4 = m2c_initial_frame.view_sp30.value - m2c_initial_frame.view_sp50.value;
-    temp_ft3f = m2c_initial_frame.view_sp24.value * m2c_initial_frame.view_sp24.value * *(f32 *)0x2023A8;
-    var_s2 = arg3 - 1;
-    if (((temp_fv0_2 * temp_fv0_2) + (temp_fv0_3 * temp_fv0_3) + (temp_fv0_4 * temp_fv0_4)) < ((m2c_initial_frame.view_sp34.value * m2c_initial_frame.view_sp34.value) + temp_ft3f)) {
+    temp_ft3f = m2c_initial_frame.view_sp24.value * m2c_initial_frame.view_sp24.value;
+    temp_ft3f *= (*(f32 *)0x2023A8);
+    arg3 -= 1;
+    if (((temp_fv0 * temp_fv0) + (temp_fv0_3 * temp_fv0_3) + (temp_fv0_4 * temp_fv0_4)) < ((m2c_initial_frame.view_sp34.value * m2c_initial_frame.view_sp34.value) + temp_ft3f)) {
         temp_a0 = M2C_FIELD(arg1, void **, 0x64);
         D_80061A10 = temp_a0;
-        var_v1 = M2C_FIELD(temp_a0, s32 *, 0x14) + (arg2 * 0x12);
-        if (var_s2 != -1) {
+        do { var_v1 = M2C_FIELD(temp_a0, s32 *, 0x14) + (arg2 * 0x12);
+        if (arg3 != -1) {
             var_a1 = var_v1 + 0x10;
 loop_3:
             if (!(M2C_FIELD(var_a1, u8 *, -0xF) & 1) && (temp_v0 = M2C_FIELD(temp_a0, s32 *, 0x1C) + (M2C_FIELD(var_a1, u16 *, -8) * 0x10), (fabsf((M2C_FIELD(temp_v0, f32 *, 0) * m2c_initial_frame.view_sp48.value) + (M2C_FIELD(temp_v0, f32 *, 4) * m2c_initial_frame.view_sp4C.value) + (M2C_FIELD(temp_v0, f32 *, 8) * m2c_initial_frame.view_sp50.value) + M2C_FIELD(temp_v0, f32 *, 0xC)) < m2c_initial_frame.view_sp24.value)) && (temp_fv0_5 = (f32) M2C_FIELD(var_a1, u16 *, 0), temp_fv0_6 = m2c_initial_frame.view_sp48.value - (f32) M2C_FIELD(var_a1, s16 *, -6), temp_fv0_7 = m2c_initial_frame.view_sp4C.value - (f32) M2C_FIELD(var_a1, s16 *, -4), temp_fv0_8 = m2c_initial_frame.view_sp50.value - (f32) M2C_FIELD(var_a1, s16 *, -2), (((temp_fv0_6 * temp_fv0_6) + (temp_fv0_7 * temp_fv0_7) + (temp_fv0_8 * temp_fv0_8)) < ((temp_fv0_5 * temp_fv0_5) + temp_ft3f)))) {
@@ -116,12 +115,12 @@ loop_3:
             } else {
 block_8:
                 var_a1 += 0x12;
-                var_s2 -= 1;
+                arg3 -= 1;
                 var_v1 += 0x12;
-                if (var_s2 != -1) {
+                if (arg3 != -1) {
                     goto loop_3;
                 }
             }
-        }
+        } } while (0);
     }
 }

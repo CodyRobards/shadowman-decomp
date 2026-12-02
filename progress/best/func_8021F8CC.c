@@ -84,10 +84,10 @@ void func_8021F8CC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
             unksp27 = 0x1000;
         }
         temp_fv0f = (f32) unksp27;
-        if (temp_fv0f < ((f32) ((s16) sp16 * (s16) sp1E) * (temp_fv1 = *(s32 *)(((arg11 & 0xFFFF) + ((arg11 & 0xFFFF) * 3)) + D_800569E0)))) {
+        if (temp_fv0f < ((f32) ((s16) sp16 * (s16) ((u16) arg7)) * (temp_fv1 = *(s32 *)(((arg11 & 0xFFFF) + ((arg11 & 0xFFFF) * 3)) + D_800569E0)))) {
             temp_ft1f_5 = (s32) (temp_fv0f / ((f32) (s16) sp16 * temp_fv1));
             (((Rec_func_8021F8CC_temp_v0 *) temp_v0)->m16) = 3;
-            D_800569CC = D_800569CC  + ((s16) ((s32) (((s16) sp1E + (s16) temp_ft1f_5) - 1) / (s16) temp_ft1f_5) * 0xB) + 1;
+            D_800569CC = ((D_800569CC)) + ((((s16) ((s32) (((s16) sp1E + (s16) temp_ft1f_5) - 1) / (s16) temp_ft1f_5) * 0xB) + 1));
             return;
         }
         (((Rec_func_8021F8CC_temp_v0 *) temp_v0)->m16) = 2;

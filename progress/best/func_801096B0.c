@@ -34,10 +34,9 @@ void func_801096B0(void *arg0)
     {
       var_s1 = var_s1 >> 2;
     }
-    temp_v0 = var_s1 < 0xFA1;
     if (inline_fn(temp_s0) & 0x800000)
     {
-      if (temp_v0 == 0)
+      if ((var_s1 < 0xFA1) == 0)
       {
         var_v0 = (*((s16 *) (((char *) temp_s0) + 0xC))) - var_s1;
         if (var_v0 < 0)
@@ -46,7 +45,7 @@ void func_801096B0(void *arg0)
         }
         if (var_v0 >= 0x1F5)
         {
-          func_80108A18(*((u8 *) (((char *) temp_s0) + 4)), (s16) (*((u16 *) (((char *) temp_s0) + 6))), 0, 0x3F, (s32) ((s16) var_s1), *((f32 *) 0x100698));
+          do { func_80108A18(*((u8 *) (((char *) temp_s0) + 4)), (s16) (*((u16 *) (((char *) temp_s0) + 6))), 0, 0x3F, (s32) ((s16) var_s1), *((f32 *) 0x100698)); } while (0);
           *((s16 *) (((char *) temp_s0) + 0xC)) = (s16) var_s1;
         }
       }
@@ -63,7 +62,7 @@ void func_801096B0(void *arg0)
       }
     }
     else
-      if (temp_v0 == 0)
+      if ((var_s1 < 0xFA1) == 0)
     {
       temp_v0_2 = func_80108908((s16) (*((u16 *) (((char *) temp_s0) + 6))), 0, 0x3F, (s16) var_s1, *((f32 *) 0x10069C), 1);
       *((s8 *) (((char *) temp_s0) + 4)) = temp_v0_2;

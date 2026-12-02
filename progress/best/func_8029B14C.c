@@ -14,16 +14,13 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
-f32 func_8022EBE8(f32);                             /* extern */
-f32 func_8022EC3C(f32);                             /* extern */
+f32 func_8022EBE8(f32);
+f32 func_8022EC3C(f32);
 s32 func_80239AEC();
 void *func_80296BC0();
 extern char D_80036D98[];
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x60, 0x64, 0x68, 0x78, 0x7c, 0x80, 0x84], gap at: 0x6c. */
 typedef struct {
     f32 m0;
     f32 m4;
@@ -40,7 +37,7 @@ typedef struct {
     f32 m58;
     f32 m5C;
     char pad60[0xC];
-    u32 m6C;
+    s32 m6C;
     char pad70[0x2];
     s8 m72;
 } Rec_func_8029B14C_temp_v0;
@@ -70,14 +67,6 @@ void *func_8029B14C(s32 arg0, void *arg1, f32 arg2, f32 arg3, s32 arg4) {
         struct { unsigned char pad[60]; f32 value; } view_sp4C;
         struct { unsigned char pad[64]; f32 value; } view_sp50;
     } m2c_initial_frame;
-
-             
-             
-             
-             
-             
-             
-             
     f32 temp_fs0;
     f32 temp_fs0_2;
     f32 temp_ft1;
@@ -115,9 +104,8 @@ void *func_8029B14C(s32 arg0, void *arg1, f32 arg2, f32 arg3, s32 arg4) {
         m2c_initial_frame.view_sp20.value = (temp_fv1 * m2c_initial_frame.view_sp30.value) + (temp_ft1f * m2c_initial_frame.view_sp34.value) + (temp_ft1 * m2c_initial_frame.view_sp38.value);
         m2c_initial_frame.view_sp24.value = temp_fv0f_2;
         m2c_initial_frame.view_sp28.value = (temp_fv1 * m2c_initial_frame.view_sp48.value) + (temp_ft1f * m2c_initial_frame.view_sp4C.value) + (temp_ft1 * m2c_initial_frame.view_sp50.value);
-        __repair_rows: { temp_fv0_2 = func_8022EC3C(*(f32 *)0x215B64) + *(f32 *)0x215B68; }
-if (0) goto __repair_rows;
-        do { (((Rec_func_8029B14C_temp_v0 *) temp_v0)->m18) = (f32) (m2c_initial_frame.view_sp20.value * temp_fv0_2); } while (0);
+        temp_fv0_2 = func_8022EC3C(*(f32 *)0x215B64) + *(f32 *)0x215B68;
+        (((Rec_func_8029B14C_temp_v0 *) temp_v0)->m18) = (f32) (m2c_initial_frame.view_sp20.value * temp_fv0_2);
         temp_copy = (f32) (((Rec_func_8029B14C_temp_v0 *) temp_v0)->m4C);
         (((Rec_func_8029B14C_temp_v0 *) temp_v0)->m1C) = (f32) (temp_fv0f_2 * temp_fv0_2);
         (((Rec_func_8029B14C_temp_v0 *) temp_v0)->m5C) = arg2;
@@ -125,7 +113,7 @@ if (0) goto __repair_rows;
         (((Rec_func_8029B14C_temp_v0 *) temp_v0)->m50) = arg3;
         (((Rec_func_8029B14C_temp_v0 *) temp_v0)->mC) = temp_copy;
         (((Rec_func_8029B14C_temp_v0 *) temp_v0)->m72) = (s8) arg4;
-        do { (((Rec_func_8029B14C_temp_v0 *) temp_v0)->m20) = (f32) (m2c_initial_frame.view_sp28.value * temp_fv0_2); } while (0);
+        (((Rec_func_8029B14C_temp_v0 *) temp_v0)->m20) = (f32) (m2c_initial_frame.view_sp28.value * temp_fv0_2);
     }
     return temp_v0;
 }

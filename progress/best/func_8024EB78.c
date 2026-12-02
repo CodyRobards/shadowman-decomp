@@ -24,7 +24,7 @@ void func_8024EB78(void *arg0) {
             case 0:
                 *(s32 *)temp_s0 = temp_v1;
                 ((__repair_record_temp_s0*)temp_s0)->field_4 = 0x168;
-                *(f32 *)((s8 *)temp_a2 + 0x1C) = *(f32 *)0x2030BC;
+                do { *(f32 *)((s8 *)temp_a2 + 0x1C) = *(f32 *)0x2030BC; } while (0);
                 ((__repair_record_temp_s0*)temp_s0)->field_8 = func_80109918((s8 *)temp_s2 + 0x24, 0x7F, 0x17B);
                 return;
             case 2:

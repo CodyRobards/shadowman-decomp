@@ -3,6 +3,9 @@ f32 func_8022EBE8(f32);
 void *func_80296BC0(const void *, s32, s32 *);
 s32 func_8029B6C4(f32 *, f32 *);
 extern s32 D_80036CC8;
+typedef struct { f32 v; } Field_f32;
+typedef struct { s32 v; } Field_s32;
+typedef struct { void * v; } Field_void;
 void func_80298994(const void *arg1)
 {
   f32 sp10[3];
@@ -20,9 +23,9 @@ void func_80298994(const void *arg1)
   }
   if (temp_v0 != NULL)
   {
-    *((f32 *) (((char *) temp_v0) + 0x4C)) = (f32) (*((f32 *) 0x2159DC));
+    (((Field_f32 *) (((char *) temp_v0) + 0x4C))->v) = (f32) (*((f32 *) 0x2159DC));
     temp_v0_2 = func_80103878(0x84, 2, 0);
-    *((void **) (((char *) temp_v0) + 0x44)) = temp_v0_2;
+    (((Field_void *) (((char *) temp_v0) + 0x44))->v) = temp_v0_2;
     if (temp_v0_2 != NULL)
     {
       do
@@ -40,14 +43,14 @@ void func_80298994(const void *arg1)
       while (0);
       temp_fs0f = *((f32 *) 0x2159E0);
       temp_fs0 = *((f32 *) 0x2159E4);
-      *((s32 *) (((char *) temp_v0) + 0xC)) = (s32) (*((const s32 *) (((char *) arg1) + 0)));
-      *((s32 *) (((char *) temp_v0) + 0x10)) = (s32) (*((const s32 *) (((char *) arg1) + 4)));
-      *((s32 *) (((char *) temp_v0) + 0x14)) = (s32) (*((const s32 *) (((char *) arg1) + 8)));
+      (((Field_s32 *) (((char *) temp_v0) + 0xC))->v) = (s32) (*((const s32 *) (((char *) arg1) + 0)));
+      (((Field_s32 *) (((char *) temp_v0) + 0x10))->v) = (s32) (*((const s32 *) (((char *) arg1) + 4)));
       temp_fv0 = *((f32 *) 0x2159E8);
-      *((f32 *) (((char *) temp_v0) + 0x50)) = temp_fv0;
-      *((f32 *) (((char *) temp_v0) + 0x54)) = temp_fv0;
-      *((s32 *) (((char *) temp_v0_2) + 0)) = 0;
-      *((s32 *) (((char *) temp_v0_2) + 4)) = 0;
+      (((Field_s32 *) (((char *) temp_v0) + 0x14))->v) = (s32) (*((const s32 *) (((char *) arg1) + 8)));
+      (((Field_f32 *) (((char *) temp_v0) + 0x50))->v) = temp_fv0;
+      (((Field_f32 *) (((char *) temp_v0) + 0x54))->v) = temp_fv0;
+      (((Field_s32 *) (((char *) temp_v0_2) + 0))->v) = 0;
+      (((Field_s32 *) (((char *) temp_v0_2) + 4))->v) = 0;
       do
       {
         sp20[0] = func_8022EBE8(temp_fs0f);

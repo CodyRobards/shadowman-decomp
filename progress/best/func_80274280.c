@@ -17,6 +17,10 @@ inline static s32 inline_fn(Obj *arg0)
 
 void func_80274280(void)
 {
+  void *p8007AFF8_1;
+  void *p8007AFF8_2;
+  void *p8007AFF8_3;
+  void *p8007AFF8_4;
   u8 *__base_D_212078;
   f32 a[3];
   f32 b[3];
@@ -26,19 +30,20 @@ void func_80274280(void)
   {
     if (!(((Obj *) D_8007AFF8)->flags & 0x04000000))
     {
-      func_8023A0DC(0.0f, 0.0f, 0, a, (f32 *) (((u8 *) D_8006A4FC) + 0x34));
+      do { func_8023A0DC(0.0f, 0.0f, 0, a, (f32 *) (((u8 *) D_8006A4FC) + 0x34)); } while (0);
       a[0] += *((f32 *) (((u8 *) D_8006A4FC) + 0x24));
       a[2] += *((f32 *) (((u8 *) D_8006A4FC) + 0x2C));
       __base_D_212078 = D_212078;
-      temp = __base_D_212078 + ((*((u8 *) (((u8 *) D_8007AFF8) + 0x40))) * 0x6C);
+      p8007AFF8_1 = D_8007AFF8;
+      temp = __base_D_212078 + ((*((u8 *) (((u8 *) p8007AFF8_1) + 0x40))) * 0x6C);
       a[1] += (*((f32 *) (((u8 *) D_8006A4FC) + 0x28))) + (*((f32 *) (temp + 0x38)));
-      scale = (f32) (*((u8 *) ((__base_D_212078 + ((*((u8 *) (((u8 *) D_8007AFF8) + 0x40))) * 0x6C)) + 0x3C)));
-      do
+      do {
+          p8007AFF8_2 = D_8007AFF8;
+          scale = (f32) (*((u8 *) ((__base_D_212078 + ((*((u8 *) (((u8 *) p8007AFF8_2) + 0x40))) * 0x6C)) + 0x3C)));
+      } while (0);
       {
         func_8023A0DC(0.0f, 0.0f, 0, (f32 *) (((u8 *) D_8006A4FC) + 0x34), b);
       }
-      while (0);
-      do
       {
         D_800311F0 = 1;
         b[0] += a[0]; b[1] += a[1]; b[2] += a[2];
@@ -46,16 +51,17 @@ void func_80274280(void)
         D_800311F0 = 0;
         if (D_8006A588 == 1)
         {
-          ((Obj *) D_8007AFF8)->flags |= 0x04000000;
+          p8007AFF8_3 = D_8007AFF8;
+          ((Obj *) p8007AFF8_3)->flags |= 0x04000000;
         }
       }
-      while (0);
     }
     if (inline_fn((Obj *) D_8007AFF8) & 0x04000000)
     {
       if (inline_fn((Obj *) D_8007AFF8) & 0x100)
       {
-        ((Obj *) D_8007AFF8)->flags &= ~0x100;
+        p8007AFF8_4 = D_8007AFF8;
+        ((Obj *) p8007AFF8_4)->flags &= ~0x100;
       }
     }
   }

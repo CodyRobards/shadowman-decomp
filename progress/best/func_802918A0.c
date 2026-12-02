@@ -26,7 +26,7 @@ void func_802918A0(void) {
         player[0] = D_8006A4FC[9]; player[1] = D_8006A4FC[10]; player[2] = D_8006A4FC[11];
         target[0] = object[1]; target[1] = object[2] + z_offset; target[2] = object[3];
         distance = fabsf(player[0] - target[0]) + fabsf(player[2] - target[2]);
-        do { if (__repair_entry_distance < best_dist) {
+        do { do { do { do { if (__repair_entry_distance < best_dist) {
           func_80240418(player, target, *(s32 *)&radius, 3);
           collision = D_8006A510[0x78 / 4];
           if (collision == 1) {
@@ -36,7 +36,7 @@ void func_802918A0(void) {
             best_dist = __repair_entry_distance;
             if (D_8006A510[0x78 / 4] == collision) D_8007AFF8->best = id;
           }
-        } } while (0);
+        } } while (0); } while (0); } while (0); } while (0);
       }
       i = next;
     } while ((s16)D_8007AFF8->count >= i);

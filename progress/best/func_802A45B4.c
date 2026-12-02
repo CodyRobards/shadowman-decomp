@@ -36,8 +36,8 @@ typedef struct
 } __repair_record_temp_v0_2;
 void func_802A45B4(void *arg0)
 {
-  volatile long long pad;
-  s32 sp18;
+  long long pad;
+  u8 sp18[0x10];
   f32 temp_fs0;
   f32 temp_fv0;
   f32 temp_fv0_2;
@@ -79,13 +79,13 @@ void func_802A45B4(void *arg0)
       if ((func_80113AD0() % 10) >= 5)
       {
         temp_fs0 = *((f32 *) 0x216168);
-        temp_v0_2 = func_802A16D4(&D_80036B1C, &D_80036B1C, temp_fs0, &sp18);
+        temp_v0_2 = func_802A16D4(&D_80036B1C, &D_80036B1C, temp_fs0, sp18);
         if (temp_v0_2 != NULL)
         {
           ((__repair_record_temp_v0_2 *) temp_v0_2)->field_0 = (f32) ((*((f32 *) (((char *) arg0) + 0))) + func_8022EBE8(temp_fs0));
           ((__repair_record_temp_v0_2 *) temp_v0_2)->field_8 = (f32) ((*((f32 *) (((char *) arg0) + 8))) + func_8022EBE8(temp_fs0));
-          ((__repair_record_temp_v0_2 *) temp_v0_2)->field_20 = 0.0f;
           ((__repair_record_temp_v0_2 *) temp_v0_2)->field_18 = 0.0f;
+          ((__repair_record_temp_v0_2 *) temp_v0_2)->field_20 = 0.0f;
           ((__repair_record_temp_v0_2 *) temp_v0_2)->field_1C = (f32) (*((f32 *) 0x21616C));
           ((__repair_record_temp_v0_2 *) temp_v0_2)->field_4 = (f32) (*((f32 *) (((char *) arg0) + 4)));
         }

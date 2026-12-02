@@ -46,6 +46,7 @@ extern char D_8007558C[];
 extern char D_80075598[];
 extern char D_8007BDE8[];
 
+typedef struct { f32 x, y, z; } F32x3;
 void func_802668BC(s32 arg0) {
     s32 sp18[3];
     f32 sp28[3];
@@ -60,12 +61,14 @@ void func_802668BC(s32 arg0) {
     s32 *var_v0;
     void *temp_v0;
 
-    sp48[0] = M2C_FIELD(D_20DEF0, s32 *, 0);
-    sp48[1] = M2C_FIELD(D_20DEF0, s32 *, 4);
-    sp48[2] = M2C_FIELD(D_20DEF0, f32 *, 8);
-    sp58[0] = M2C_FIELD(D_20DEFC, s32 *, 0);
-    sp58[1] = M2C_FIELD(D_20DEFC, s32 *, 4);
-    sp58[2] = M2C_FIELD(D_20DEFC, f32 *, 8);
+    s32 *p0 = (s32 *)D_20DEF0;
+    s32 *p1 = (s32 *)D_20DEFC;
+    s32 temp;
+    s32 temp2;
+    f32 temp3;
+    temp = p0[0];
+    sp48[0] = temp; sp48[1] = p0[1]; sp48[2] = p0[2];
+    sp58[0] = p1[0]; temp2 = p1[1]; { sp58[1] = temp2; } sp58[2] = p1[2];
     if (arg0 != 0) {
         s32 var_a1_arm;
         var_v0 = (s32 *)0x80070000;
@@ -79,9 +82,7 @@ void func_802668BC(s32 arg0) {
             goto block_5;
         }
     } else {
-        sp18[0] = sp48[0];
-        sp18[1] = sp48[1];
-        sp18[2] = sp48[2];
+        *(F32x3 *)&sp18[0] = *(F32x3 *)&sp48[0];
         var_a1 = 9;
 block_5:
         func_8023E724(D_80075518, var_a1, sp18, sp28);
@@ -93,17 +94,16 @@ block_5:
     sp18[2] = temp_f20;
     if (*var_v0 != 0) {
         f32 var_f9_arm;
-        sp28[0] = M2C_FIELD(D_8005EA2C, f32 *, 0);
-        sp28[1] = M2C_FIELD(D_8005EA2C, f32 *, 4);
-        sp28[2] = M2C_FIELD(D_8005EA2C, f32 *, 8);
-        do { do { do { func_80265E80(sp28, arg0); } while (0); } while (0); } while (0);
+        *(F32x3 *)&sp28[0] = *(F32x3 *)((char *)(D_8005EA2C) + 0x0);
+        { { { func_80265E80(sp28, arg0); } } }
         var_f9_arm = D_8007BB18 - sp28[2];
         sp38[0] = D_8007BB10 - sp28[0];
-        sp38[1] = D_8007BB14 - sp28[1];
+        temp3 = sp28[1];
+        sp38[1] = D_8007BB14 - temp3;
         goto block_11;
     }
     if (*(s32 *)((arg0 * 4) + D_8007BDE8) != 0) {
-        do { do { do { func_802645F0(arg0, sp38, sp28); } while (0); } while (0); } while (0);
+        { { { func_802645F0(arg0, sp38, sp28); } } }
         sp38[0] *= temp_f20;
         sp38[1] *= temp_f20;
         sp38[2] *= temp_f20;
@@ -133,5 +133,5 @@ block_11:
     if (func_802A5EC4(sp28, sp38, D_21794C, 0, 0, 0) == 0) {
         func_802A6548(sp28, 0x48);
     }
-    do { do { do { func_8026B618(arg0, 1); } while (0); } while (0); } while (0);
+    { { { func_8026B618(arg0, 1); } } }
 }

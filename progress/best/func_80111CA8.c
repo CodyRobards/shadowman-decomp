@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,16 +14,17 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
-extern M2C_UNK D_102238;
+extern char D_102238[];
 
 typedef struct { s32 w[4]; } __repair_words4;
-s16 func_80111CA8(f64 arg0, f64 arg1, s32 arg4, s16 *arg5) {
+s16 func_80111CA8(f64 arg0, f64 arg1, s32 arg2, s32 arg3, s32 arg4, s16 *arg5) {
 int __repair_constant = 0x10;
 
     u8 sp[256];
     s32 sp40;
-    M2C_UNK *var_v0;
+    char *var_v0;
     f64 temp_f0;
     f64 temp_f0_2;
     f64 temp_f14;
@@ -37,7 +37,6 @@ int __repair_constant = 0x10;
     f64 var_f12_2;
     f64 var_f14;
     f64 var_f4;
-    f64 var_f4_2;
     s32 temp_f5;
     s32 var_a0;
     s32 var_v0_2;
@@ -63,14 +62,14 @@ int __repair_constant = 0x10;
         var_f12 = temp_f4;
     }
     var_v1 = sp;
-    var_v0 = &D_102238;
+    var_v0 = D_102238;
     do { {
         M2C_FIELD(var_v1, __repair_words4 *, 0x0) = *(__repair_words4 *) ((s8 *) var_v0 + 0x0);
-        var_v0 += __repair_constant;
+        var_v0 += 0x10;
         var_v1 += __repair_constant;
     }
 temp = var_f14 / var_f12;
-} while (var_v0 != (&D_102238 + 0x40));
+} while (var_v0 != (D_102238 + 0x40));
     temp_f14 = temp;
     var_a0 = (s32) ((f64) (*(f32 *)0x102278 / (f32) arg4) * *(f64 *)0x102290);
     sp40 = 0;
@@ -99,23 +98,25 @@ temp = var_f14 / var_f12;
             var_f12_2 = -var_f12_2;
         }
     }
-    var_f4_2 = *(f64 *)0x1022D8;
+    var_f4 = *(f64 *)0x1022D8;
     temp2 = sp + (((s32) (var_f12_2 * *(f64 *)0x1022C0) - 8) * 8);
-    var_f0 = (((*temp2 + (f64) sp40) * *(f64 *)0x1022C8) / *(f64 *)0x1022D0);
-    var_f0 += var_f4_2;
+    var_f0 = (*temp2) + ((f64) sp40);
+    var_f0 = var_f0 * (*(f64 *)0x1022C8);
+    var_f0 = var_f0 / (*(f64 *)0x1022D0);
+    var_f0 += var_f4;
     if (var_a0 != 0) {
         var_v0_2 = var_a0 & 1;
         __repair_rows__: {
             var_a0 = var_a0 >> 1;
             if (var_v0_2 != 0) {
-                var_f4_2 *= var_f0;
+                var_f4 *= var_f0;
             }
             var_f0 *= var_f0;
             var_v0_2 = var_a0 & 1;
         }
 if (var_a0 != 0) goto __repair_rows__;
     }
-    temp_f4_2 = var_f4_2 * var_f4_2;
+    temp_f4_2 = var_f4 * var_f4;
     temp_f4_3 = temp_f4_2 * temp_f4_2;
     temp_f4_4 = temp_f4_3 * temp_f4_3;
     temp_f5 = (s32) temp_f4_4;

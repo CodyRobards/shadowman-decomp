@@ -103,12 +103,10 @@ s32 func_80260888(s32 arg0)
       func_8023DF7C(D_8007558C - 0x24, D_80075518, 0x39, 0xA, 0, 2);
       __index_D_80030610 = 0x71;
     }
-    do
     {
       func_80108AAC(__index_D_80030610, 0x3F, 0x7FFF);
       func_802A376C(var_s3);
     }
-    while (0);
     func_8026E26C(9);
     var_v0 = var_s3;
     if (var_s1 >= 2)

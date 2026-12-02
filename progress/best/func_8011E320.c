@@ -14,7 +14,7 @@ f64 func_8011E320(s32 arg0, s32 arg1)
     neg = 1;
   }
   dx = (f64) hi;
-  if (hi < 0)
+  do { if (hi < 0)
   {
     dx += *(f64 *)0x103040;
   }
@@ -29,6 +29,6 @@ f64 func_8011E320(s32 arg0, s32 arg1)
   if (neg)
   {
     result = -result;
-  }
+  } } while (0);
   return result;
 }

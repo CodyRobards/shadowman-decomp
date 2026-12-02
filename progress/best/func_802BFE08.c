@@ -104,6 +104,7 @@ extern u8 D_8007DC05;
 
 typedef struct { u8 pad_0[0xC]; s32 fC; s32 f10; s32 f14; u8 pad_18[0xC]; M2C_UNK32 f24; M2C_UNK32 f28; M2C_UNK32 f2C; u8 pad_30[0x34]; M2C_UNK * f64; u8 pad_68[0x4]; s16 * f6C; u8 pad_70[0x1]; s8 f71; u8 pad_72[0x6]; u16 f78; u8 pad_7A[0x4]; u16 f7E; s32 f80; } PtrRec_hoist_D_80075568;
 void func_802BFE08(void) {
+  void *D_8007BDA8_arg;
     M2C_UNK *__base_D_21A15C;
     u8 *__base_D_209890;
     M2C_UNK *hoist_D_80075568;
@@ -270,9 +271,10 @@ block_34:
     ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->fC = 0;
     ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f10 = 0;
     ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f14 = 0;
-    do { M2C_FIELD(&D_8007BDA8, s32 *, 0) = (s32) ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->fC;
-    M2C_FIELD(&D_8007BDA8, s32 *, 4) = (s32) ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f10;
-    M2C_FIELD(&D_8007BDA8, s32 *, 8) = (s32) ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f14;
+    D_8007BDA8_arg = &D_8007BDA8;
+    do { M2C_FIELD(D_8007BDA8_arg, s32 *, 0) = (s32) ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->fC;
+    M2C_FIELD(D_8007BDA8_arg, s32 *, 4) = (s32) ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f10;
+    M2C_FIELD(D_8007BDA8_arg, s32 *, 8) = (s32) ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f14;
     M2C_FIELD(&D_8007BDB8, M2C_UNK32 *, 0) = (M2C_UNK32) ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f24;
     M2C_FIELD(&D_8007BDB8, M2C_UNK32 *, 4) = (M2C_UNK32) ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f28; } while (0);
     M2C_FIELD(&D_8007BDB8, M2C_UNK32 *, 8) = (M2C_UNK32) ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f2C;

@@ -159,8 +159,10 @@ void func_802AF0B8(void *arg0) {
 
                 } else {
                     temp_f12 = *(f32 *)0x2167E8;
+                    /*__repair_loop_weight*/__repair_rows: {do {do { var_s1 = 0; } while (0);} while (0);}
+if (0) goto __repair_rows;
                     if (temp_f12 < (((Rec_func_802AF0B8_arg0 *) arg0)->m30)) {
-                        var_s1 = 0;
+                        
                         if (*(f32 *)0x2167EC < func_8022EC3C(temp_f12)) {
                             temp_f20 = *(f32 *)0x2167F0;
                             sp30[0] = (((Rec_func_802AF0B8_arg0 *) arg0)->m54);

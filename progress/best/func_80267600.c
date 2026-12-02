@@ -58,7 +58,7 @@ void func_80267600(void) {
         if (D_80044FB8 == 0) {
             *(volatile f32 *)&D_800754F0 = (D_8005E6E8 - D_80075590) + *(f32 *)0x20DF30;
         } else {
-            *(volatile f32 *)&D_800754F0 = (D_8005E6E8 - M2C_FIELD(&D_80075568, f32 *, 4)) + *(f32 *)0x20DF34;
+            *(volatile f32 *)&D_800754F0 = (D_8005E6E8 - M2C_FIELD(((M2C_UNK *) ((u8 *) &D_80075518 + 0x50)), f32 *, 4)) + *(f32 *)0x20DF34;
         }
         temp = 0.0f;
         sp18 = temp;
@@ -67,7 +67,7 @@ void func_80267600(void) {
         func_8023E724(&D_80075518, D_80072BD0, &sp10, &sp20);
         if (sp24 < D_8005E6E8) {
             if (D_80030ED8 == 0) {
-                if (M2C_FIELD(&D_80075568, f32 *, 0x10) < *(f32 *)0x20DF38) {
+                if (M2C_FIELD(((M2C_UNK *) ((u8 *) &D_80075518 + 0x50)), f32 *, 0x10) < *(f32 *)0x20DF38) {
                     sp30 = M2C_FIELD(&D_80075568, f32 *, 0x24);
                     sp34 = M2C_FIELD(&D_80075568, s32 *, 0x28);
                     sp38 = M2C_FIELD(&D_80075568, f32 *, 0x2C);
@@ -115,6 +115,7 @@ block_16:
                     temp_a0 = temp_ret_2 / 50;
                     sp38 = M2C_FIELD(&D_80075568, f32 *, 0x2C) + (f32) ((func_80113AD0(temp_a0) % 50) - 0x19);
                     func_80297AF4(&sp30);
+                    do { } while (0);
                     var_v0 = (s32 *)0x80060000;
                 }
             }

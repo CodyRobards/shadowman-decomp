@@ -34,7 +34,7 @@ s32 func_80108630(void) {
         }
         var_s4 += 1;
         var_s1 += 0xC;
-        if (var_s4 >= 0x10) {
+        do { if (var_s4 >= 0x10) {
 for (;;)
 {
             do
@@ -53,7 +53,7 @@ for (;;)
 break;
 }
             return temp_v0;
-        }
+        } } while (0);
         continue;
         break;
     }

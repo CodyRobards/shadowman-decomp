@@ -36,9 +36,9 @@ void func_80291C08(void *arg0, void *arg1)
   temp_f5 = *((f32 *) (((char *) temp_v1) + 8));
   sp30[1] = ((temp_f3 * (*((f32 *) (((char *) temp_v0) + 0xC)))) + (temp_f6 * (*((f32 *) (((char *) temp_v0) + 0x10))))) + (temp_f5 * (*((f32 *) (((char *) temp_v0) + 0x14))));
   sp30[2] = (temp_f5 * (*((f32 *) (((char *) temp_v0) + 0x20)))) + ((temp_f3 * (*((f32 *) (((char *) temp_v0) + 0x18)))) + (temp_f6 * (*((f32 *) (((char *) temp_v0) + 0x1C)))));
+  sp30[0] = ((temp_f3 * (*((f32 *) (((char *) temp_v0) + 0)))) + (temp_f6 * (*((f32 *) (((char *) temp_v0) + 4))))) + ((*((f32 *) (((char *) temp_v0) + 8))) * temp_f5);
   sp50[0] = (*((f32 *) (((char *) arg1) + 0))) - sp20[0];
   sp50[1] = (*((f32 *) (((char *) arg1) + 4))) - sp20[1];
-  sp30[0] = ((temp_f3 * (*((f32 *) (((char *) temp_v0) + 0)))) + (temp_f6 * (*((f32 *) (((char *) temp_v0) + 4))))) + ((*((f32 *) (((char *) temp_v0) + 8))) * temp_f5);
   sp50[2] = (*((f32 *) (((char *) arg1) + 8))) - sp20[2];
   func_80234B70(sp50);
   temp_f0 = func_8011B910((f64) ((*((f32 *) (((char *) arg0) + 0x1C))) * (*((f32 *) 0x2157B0))));

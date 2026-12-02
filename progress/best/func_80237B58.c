@@ -118,9 +118,7 @@ void func_80237B58(void *arg0, void *arg1) {
                         temp_fv0f_2 = temp_fs2f + (temp_ft0_3 * temp_fs3);
                         if (var_fv1 < (temp_fv0f_2 * temp_fv0f_2)) {
                             temp_fv1f_2 = temp_fs0f - (sqrtf(var_fv1) / temp_fv0f_2);
-                            /*__repair_loop_weight*/do {
                             var_v0 = (s32) (temp_fv1f_2 * temp_fv1f_2 * (temp_fs0f - (temp_ft0_3 * (temp_fs0f / temp_ft1f))) * temp_fs2);
-                            } while (0);
                             if (var_v0 != 0) {
                                 var_s4 += 1;
                             }

@@ -41,9 +41,8 @@ void func_80296A28(void) {
     M2C_UNK *var_a2;
     s32 var_a0;
     s32 var_a1;
-    s32 var_a1_2;
-    s32 var_a1_3;
-    s8 *var_a0_2;
+    s8 *var_a0_2_1;
+    s8 *var_a0_2_2;
     void *temp_v0;
     void *var_v1;
 
@@ -59,23 +58,23 @@ void func_80296A28(void) {
     D_8007BB1C = temp_v0;
     D_8007BB28 = temp_v0;
     D_8007BAF4 = 0;
-    __repair_rows: {
+do { {
         M2C_FIELD(var_v1, void **, 0x3C) = (void *) (temp_v0 + var_a0);
         var_a0 += 0x74;
         var_a1 += 1;
         var_v1 += 0x74;
     }
-if (__repair_inline(0x18F, var_a1)) goto __repair_rows;
-    var_a0_2 = &D_8007BB30 + 0x15;
+} while (__repair_inline(0x18F, var_a1));
+    var_a0_2_1 = (void *)(&D_8007BB30); var_a0_2_2 = (void *)((char *)var_a0_2_1 + (s32)(0x15));
     (((struct __rows_D_8007BB1C_74 *)D_8007BB1C)->e[var_a1].m3c) = 0;
-    var_a1_2 = 0x15;
+    var_a1 = 0x15;
     do { {
-        *var_a0_2 = 0;
-        var_a1_2 -= 1;
-        var_a0_2 -= 1;
+        *var_a0_2_2 = 0;
+        var_a1 -= 1;
+        var_a0_2_2 -= 1;
     }
-} while (var_a1_2 >= 0);
-     var_a1_3 = 0; 
+} while (var_a1 >= 0);
+     var_a1 = 0; 
     do { var_a2 = &D_8007BB00; } while (0);
     D_80036B08 = 0;
     D_80036B0C = 0;
@@ -99,10 +98,10 @@ if (__repair_inline(0x18F, var_a1)) goto __repair_rows;
     M2C_FIELD(&D_8007BAB0, s8 *, 1) = 0;
     M2C_FIELD(&D_8007BAB0, s8 *, 2) = 0;
     do {
-        M2C_FIELD(var_a2, s8 *, var_a1_3 * 1 + 3) = 0xFF;
-        M2C_FIELD(var_a2, s8 *, var_a1_3 * 1 + 2) = 0xFF;
-        M2C_FIELD(var_a2, s8 *, var_a1_3 * 1) = 0xFF;
-        M2C_FIELD(var_a2, s8 *, var_a1_3 * 1 + 1) = 0xFF;
-        do { do { do { var_a1_3 += 1; } while (0); } while (0); } while (0);
-    } while (__repair_inline(4, var_a1_3));
+        M2C_FIELD(var_a2, s8 *, var_a1 * 1 + 3) = 0xFF;
+        M2C_FIELD(var_a2, s8 *, var_a1 * 1 + 2) = 0xFF;
+        M2C_FIELD(var_a2, s8 *, var_a1 * 1) = 0xFF;
+        M2C_FIELD(var_a2, s8 *, var_a1 * 1 + 1) = 0xFF;
+        do { do { do { var_a1 += 1; } while (0); } while (0); } while (0);
+    } while (__repair_inline(4, var_a1));
 }

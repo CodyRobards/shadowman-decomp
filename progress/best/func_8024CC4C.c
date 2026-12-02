@@ -16,25 +16,28 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
-f32 sqrtf(f32, f32, s32);                 /* extern */
+f32 sqrtf(f32, f32);                 /* extern */
 s32 func_80109DB4();
 s32 func_8023DF7C();
 s32 func_80267F78(f32, s32 *, s32, s32); /* extern */
 s32 func_802A52E4();
 s32 func_802C0C1C();
 extern s32 D_80030E54;
-extern s32 D_80044EB0;
+extern u8 D_80044EB0[];
 extern u8 D_8005EA80[];
 extern s32 D_80061A10;
 extern s32 D_80075518;
 extern s32 D_80075568;
-extern s32 D_8007558C;
+extern u8 D_8007558C[];
 extern s32 D_8007BE08;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x58, 0x5c, 0x60, 0x64, 0x70, 0x74], gap at: 0x68. */
 typedef struct { s32 w[3]; } __repair_words3;
+typedef struct { f32 x, y, z; } F32x3;
 void func_8024CC4C(void *arg0) {
+    u8 *base_D_80044EB0 = D_80044EB0;
+    s32 temp_copy;
     s32 sp18[3];
     f32 sp28[3];
     f32 sp3C;
@@ -43,7 +46,6 @@ void func_8024CC4C(void *arg0) {
     f32 temp_fa0;
     f32 temp_fa1;
     f32 temp_fs0;
-    f32 temp_fs0f;
     f32 temp_ft0;
     f32 temp_fv0;
     f32 temp_fv0_2;
@@ -70,7 +72,7 @@ void func_8024CC4C(void *arg0) {
 
     temp_s1 = (*(s32 **)((s8 *)arg0 + 8));
     temp_s2 = (*(s32 **)((s8 *)temp_s1 + 0x6C));
-    if (((*(s32 *)((s8 *)temp_s2 + 0)) == 0) && ((*(s32 *)((s8 *)D_80044EB0 + 0x160)) != 0) && ((*(s16 *)((s8 *)D_80044EB0 + 0x176)) != 0) && (temp_v0 = ((*(s16 *)((s8 *)D_80044EB0 + 0x178)) * 0xC) + D_8005EA80, temp_a0 = (*(s32 *)((s8 *)temp_v0 + 4)), D_80061A10 = (*(s32 *)((s8 *)temp_v0 + 0)), (temp_a0 == temp_s1))) {
+    if (((*(s32 *)((s8 *)temp_s2 + 0)) == 0) && ((*(s32 *)(base_D_80044EB0 + 0x160)) != 0) && ((*(s16 *)(base_D_80044EB0 + 0x176)) != 0) && (temp_v0 = ((*(s16 *)(base_D_80044EB0 + 0x178)) * 0xC) + D_8005EA80, temp_a0 = (*(s32 *)((s8 *)temp_v0 + 4)), D_80061A10 = (*(s32 *)((s8 *)temp_v0 + 0)), (temp_a0 == temp_s1))) {
         if (D_80030E54 & 1) {
             temp_fa0 = (((S_func_8011393C_arg0*)temp_s1)->unk_00) - (*(f32 *)((s8 *)D_80075568 + 0x24));
             temp_fv0f = (*(f32 *)((s8 *)temp_s1 + 4)) - (*(f32 *)((s8 *)D_80075568 + 0x28));
@@ -80,15 +82,15 @@ void func_8024CC4C(void *arg0) {
             temp_fa1 = (*(f32 *)((s8 *)temp_s1 + 8)) - (*(f32 *)((s8 *)D_80075568 + 0x2C));
             sp50 = temp_fa1;
             temp = temp_fv0f * temp_fv0f;
-            temp_fs0f = (temp_fa0 * temp_fa0) + temp + (temp_fv0 * temp_fv0);
-            temp_fv0_2 = sqrtf(temp_fa0, temp_fa1, temp_a0) * *(f32 *)0x202F9C;
+            temp_fv0f = (temp_fa0 * temp_fa0) + temp + (temp_fv0 * temp_fv0);
+            temp_fv0_2 = sqrtf(temp_fa0, temp_fa1) * *(f32 *)0x202F9C;
             temp_fs0 = *(f32 *)0x202FA0;
             var_fv0f = fabsf((*(f32 *)((s8 *)D_80075568 + 0x1C)) - temp_fv0_2);
             sp3C = temp_fv0_2;
             if (temp_fs0 < var_fv0f) {
                 var_fv0f -= temp_fs0;
             }
-            if (((var_fv0f < *(f32 *)0x202FA4) || (*(f32 *)0x202FA8 < var_fv0f)) && (temp_fs0f < *(f32 *)0x202FAC)) {
+            if (((var_fv0f < *(f32 *)0x202FA4) || (*(f32 *)0x202FA8 < var_fv0f)) && (temp_fv0f < *(f32 *)0x202FAC)) {
                 func_802C0C1C(1);
                 func_802A52E4(1, 9);
                 func_802A52E4(1, 0xD);
@@ -149,15 +151,14 @@ void func_8024CC4C(void *arg0) {
                     temp_fv0_3_a1 = temp_fv1f_3_a1 - (*(f32 *)((s8 *)D_80075568 + 0x2C));
                     (*(f32 *)((s8 *)D_8007BE08 + 4)) = (f32) (temp_fv0f_3_a1 - (*(f32 *)((s8 *)D_80075568 + 0x28)));
                     sp28[2] = temp_fv1f_3_a1;
-                    (*(f32 *)((s8 *)D_80075568 + 0x24)) = sp28[0];
-                    (*(f32 *)((s8 *)D_80075568 + 0x28)) = sp28[1];
-                    (*(f32 *)((s8 *)D_80075568 + 0x2C)) = sp28[2];
+                    *(F32x3 *)((char *)(D_80075568) + 0x24) = *(F32x3 *)&sp28[0];
                     (*(f32 *)((s8 *)D_8007BE08 + 8)) = temp_fv0_3_a1;
                 } else if ((var_fv0f_2 < *(f32 *)0x202FC4) || (*(f32 *)0x202FC8 < var_fv0f_2)) {
                     (*(s32 *)((s8 *)temp_s2 + 0)) = 2;
                     (*(s32 *)((s8 *)temp_s2 + 0xC)) = (s32) (*(s32 *)((s8 *)temp_s1 + 0x24));
+                    temp_copy = (s32) (*(s32 *)((s8 *)temp_s1 + 0x2C));
                     (*(s32 *)((s8 *)temp_s2 + 0x10)) = (s32) (*(s32 *)((s8 *)temp_s1 + 0x28));
-                    (*(s32 *)((s8 *)temp_s2 + 0x14)) = (s32) (*(s32 *)((s8 *)temp_s1 + 0x2C));
+                    (*(s32 *)((s8 *)temp_s2 + 0x14)) = temp_copy;
                     func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
                     var_v0_2 = -1;
                     (*(f32 *)((s8 *)D_80075568 + 0x1C)) = (f32) (*(f32 *)((s8 *)temp_s1 + 0x1C));
@@ -185,16 +186,14 @@ void func_8024CC4C(void *arg0) {
                     temp_fv0_3 = temp_fv1f_3 - (*(f32 *)((s8 *)D_80075568 + 0x2C));
                     (*(f32 *)((s8 *)D_8007BE08 + 4)) = (f32) (temp_fv0f_3 - (*(f32 *)((s8 *)D_80075568 + 0x28)));
                     sp28[2] = temp_fv1f_3;
-                    (*(f32 *)((s8 *)D_80075568 + 0x24)) = sp28[0];
-                    (*(f32 *)((s8 *)D_80075568 + 0x28)) = sp28[1];
-                    (*(f32 *)((s8 *)D_80075568 + 0x2C)) = sp28[2];
+                    *(F32x3 *)((char *)(D_80075568) + 0x24) = *(F32x3 *)&sp28[0];
                     (*(f32 *)((s8 *)D_8007BE08 + 8)) = temp_fv0_3;
                 }
             }
         } else if ((*(s16 *)((s8 *)D_80075518 + 4)) != 0x90) {
             func_80109DB4(0);
-            func_80267F78(*(f32 *)0x202FD0, &D_8007558C, 3, 0);
-            func_8023DF7C(&D_8007558C - 0x24, &D_80075518, 0x90, 0xA, 0, 2);
+            func_80267F78(*(f32 *)0x202FD0, D_8007558C, 3, 0);
+            func_8023DF7C(D_8007558C - 0x24, &D_80075518, 0x90, 0xA, 0, 2);
         }
     }
 }

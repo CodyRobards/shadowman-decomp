@@ -17,60 +17,58 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80113AD0();                             /* extern */
-M2C_UNK func_8023A0DC(); /* extern */
+s32 func_8023A0DC(); /* extern */
 f32 func_802759C4(f32);                             /* extern */
-M2C_UNK func_802A1A98(f32 *, f32 *, f32 *, M2C_UNK, f32, f32, s32); /* extern */
-M2C_UNK func_802A5EC4(f32 *, f32 *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
-extern M2C_UNK D_217B6C;
+s32 func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32); /* extern */
+s32 func_802A5EC4(f32 *, f32 *, s32 *, s32, s32, s32); /* extern */
+extern s32 D_217B6C;
 extern void *D_8006A4FC;
-extern M2C_UNK D_80075568;
+extern s32 D_80075568;
 extern void *D_8007AFF8;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x60, 0x64, 0x68, 0x78, 0x7c, 0x80, 0x84], gap at: 0x6c. */
 void func_802823C4(f32 arg0_in, f32 arg1, void *arg2) {
-  f32 arg0;
-    M2C_UNK *__base_D_80075568;
+    s32 *__base_D_80075568;
     f32 sp20[3];
     f32 sp30[3];
     f32 sp40[3];
     f32 sp50[3];
     f32 temp_fv0f;
-    f32 temp_fv1f;
     s32 temp_v1;
-  arg0 = arg0_in;
+    f32 temp;
 
     sp40[0] = 0.0f;
     sp40[2] = 0;
-    sp40[1] = M2C_FIELD(D_8006A4FC, f32 *, 0x1C) - *(f32 *)0x214BCC;
+    sp40[1] = (*(f32 *)((s8 *)D_8006A4FC + 0x1C)) - *(f32 *)0x214BCC;
     func_8023A0DC(sp40[0], sp20, D_8006A4FC + 0x34);
-    sp20[0] += M2C_FIELD(D_8006A4FC, f32 *, 0x24);
-    sp20[1] += M2C_FIELD(D_8006A4FC, f32 *, 0x28) - arg1;
-    temp_fv0f = *(f32 *)0x214BD0;
+    sp20[0] += (*(f32 *)((s8 *)D_8006A4FC + 0x24));
+    sp20[1] += (*(f32 *)((s8 *)D_8006A4FC + 0x28)) - arg1;
+    do { temp_fv0f = *(f32 *)0x214BD0; } while (0);
     sp30[0] = sp40[0];
-    do { } while (0);
     sp30[1] = sp40[0];
     sp30[2] = sp40[0];
-    sp20[2] += M2C_FIELD(D_8006A4FC, f32 *, 0x2C);
+    temp = *(f32 *)((s8 *)D_8006A4FC + 0x2C);
+    sp20[2] += temp;
     do { func_802A1A98(sp20, sp30, sp40, 0x14, temp_fv0f, temp_fv0f, 0); } while (0);
-    if (sp40[0] < arg0) {
-        if (arg0 < *(f32 *)0x214BD4) {
+    if (sp40[0] < arg0_in) {
+        if (arg0_in < *(f32 *)0x214BD4) {
             f32 temp_fv0f_a1;
             do { temp_fv0f_a1 = (f32) ((func_80113AD0() % 60) + 1); } while (0);
             do { temp_v1 = func_80113AD0() % 60; } while (0);
             __base_D_80075568 = &D_80075568;
-            temp_fv1f = *(f32 *)0x214BD8;
-            temp_fv0f = temp_fv0f_a1 - temp_fv1f;
-            sp50[0] = (M2C_FIELD(__base_D_80075568, f32 *, 0x24) - M2C_FIELD(D_8006A4FC, f32 *, 0x24)) + temp_fv0f;
-            sp50[1] = ((M2C_FIELD(__base_D_80075568, f32 *, 0x28) - M2C_FIELD(D_8006A4FC, f32 *, 0x28)) - *(f32 *)0x214BDC) + ((f32) (temp_v1 + 1) - temp_fv1f);
-            sp50[2] = (M2C_FIELD(__base_D_80075568, f32 *, 0x2C) - M2C_FIELD(D_8006A4FC, f32 *, 0x2C)) - temp_fv0f;
+            temp = *(f32 *)0x214BD8;
+            temp_fv0f = temp_fv0f_a1 - temp;
+            sp50[0] = ((*(f32 *)((s8 *)__base_D_80075568 + 0x24)) - (*(f32 *)((s8 *)D_8006A4FC + 0x24))) + temp_fv0f;
+            sp50[1] = (((*(f32 *)((s8 *)__base_D_80075568 + 0x28)) - (*(f32 *)((s8 *)D_8006A4FC + 0x28))) - *(f32 *)0x214BDC) + ((f32) (temp_v1 + 1) - temp);
+            sp50[2] = ((*(f32 *)((s8 *)__base_D_80075568 + 0x2C)) - (*(f32 *)((s8 *)D_8006A4FC + 0x2C))) - temp_fv0f;
         } else {
             goto block_4;
         }
     } else {
 block_4:
-        func_8023A0DC(arg0, NULL, arg2, sp50, D_8006A4FC + 0x34);
+        func_8023A0DC(arg0_in, NULL, arg2, sp50, D_8006A4FC + 0x34);
     }
     sp50[1] = func_802759C4(sp50[1]);
-    func_802A5EC4(sp20, sp50, &D_217B6C, 0, 1, (s32) M2C_FIELD(D_8007AFF8, u8 *, 0x40));
+    func_802A5EC4(sp20, sp50, &D_217B6C, 0, 1, (s32) (*(u8 *)((s8 *)D_8007AFF8 + 0x40)));
 }

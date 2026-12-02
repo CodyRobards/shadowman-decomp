@@ -11,6 +11,7 @@ extern s32 D_8005E9F4;
 extern char D_80075568[];
 void func_802BE0A8(void)
 {
+    float *__base_D_80075590;
   char *var_s0;
   f32 temp_fs0;
   f32 temp_fs0_2;
@@ -38,9 +39,15 @@ void func_802BE0A8(void)
     do
     {
       temp_v1 = *((s16 *) var_s2);
-      if (!(temp_v1 != 2))
+      switch (temp_v1)
       {
-        if (func_802BDF08(D_8007558C, D_80075590 - temp_fs0f, D_80075594, var_s1, temp_fs0) != 0)
+      default:
+        var_s0 += 0x1C;
+      
+        break;
+      __base_D_80075590 = &D_80075590;
+      case 2:
+        if (func_802BDF08(D_8007558C, (*__base_D_80075590) - temp_fs0f, D_80075594, var_s1, temp_fs0) != 0)
         {
           if (D_8005E9F4 == 0)
           {
@@ -58,19 +65,12 @@ void func_802BE0A8(void)
         }
         else
         {
-          block_18:
-          var_s0 += 0x1C;
-
+            goto block_18;
         }
-      }
-      else
-        if (temp_v1 != 6)
-      {
-        var_s0 += 0x1C;
-      }
-      else
-      {
-        if (func_802BDF08(D_8007558C, D_80075590 - temp_fs0f, D_80075594, var_s1, temp_fs0) != 0)
+      
+        break;
+      case 6:
+        if (func_802BDF08(D_8007558C, (*__base_D_80075590) - temp_fs0f, D_80075594, var_s1, temp_fs0) != 0)
         {
           if (D_8005E9F4 == 0)
           {
@@ -88,7 +88,12 @@ void func_802BE0A8(void)
           D_8005E9D8 = 1;
         }
         goto block_18;
-      }
+      
+        break;
+      block_18:
+          var_s0 += 0x1C;
+          break;
+}
       do
       {
         var_s1 += 0x1C;
@@ -114,12 +119,12 @@ void func_802BE0A8(void)
     do
     {
       temp_s0 = *((void **) (((char *) var_s1_2) + 8));
-      if ((temp_s0 != NULL) && (func_80231D44(D_8007558C, D_80075590 - temp_fs0_2, D_80075594, temp_s0) != 0))
+      do { if ((temp_s0 != NULL) && (func_80231D44(D_8007558C, (*__base_D_80075590) - temp_fs0_2, D_80075594, temp_s0) != 0))
       {
         D_8005E6E8 = *((f32 *) (((char *) temp_s0) + 0xC));
         D_8005E9F4 = 1;
         D_8005E9D8 = 1;
-      }
+      } } while (0);
       var_s1_2 = *((void **) (((char *) var_s1_2) + 0));
     }
     while (var_s1_2 != NULL);

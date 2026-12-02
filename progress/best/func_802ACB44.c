@@ -60,7 +60,7 @@ void func_802ACB44(void *arg0)
       while (0);
       vec[0] += func_8022EBE8(fs1f);
       vec[2] += func_8022EBE8(fs1f);
-      vec[1] = inline_fn(vec) + func_8022EC3C(fs1);
+      vec[1] = func_8022EC3C(fs1) + inline_fn(vec);
       vec[4] = func_8022EBE8(fs0f);
       vec[5] = func_8022EBE8(fs0f);
       vec[6] = func_8022EBE8(fs0f);

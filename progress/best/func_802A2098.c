@@ -53,7 +53,7 @@ void func_802A2098(void *arg0)
       var_fv0 = func_8022EC3C();
       var_a0_a1 = 0x2C;
     }
-    func_80299D50(var_a0_a1, sp28, sp18, var_fs0, var_fv0 + var_fs0f, 1);
+    do { func_80299D50(var_a0_a1, sp28, sp18, var_fs0, var_fv0 + var_fs0f, 1); } while (0);
   }
   var_a0 = func_80113AD0();
   temp_a0 = var_a0 / 10;
@@ -79,6 +79,6 @@ void func_802A2098(void *arg0)
   *((f32 *) (((char *) arg0) + 0x54)) = temp_fv0;
   if (temp_fv0 <= 0.0f)
   {
-    *((f32 *) (((char *) arg0) + 0x54)) = __repair_fzero;
+    *((f32 *) (((char *) arg0) + 0x54)) = (0.0f);
   }
 }

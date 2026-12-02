@@ -38,7 +38,7 @@ s16 func_8010D490(void *arg0, s32 arg1, s32 arg2) {
     s32 var_v0;
     u16 var_s2;
 
-    do { var_s2 = -1U; } while (0);
+    do { do { do { do { var_s2 = -1U; } while (0); } while (0); } while (0); } while (0);
     *(F32x3 *)&sp10[0] = *(F32x3 *)((char *)(arg0) + 0x0);
     var_f21 = *(f32 *)0x102024;
     sp10[1] += *(f32 *)0x102028;

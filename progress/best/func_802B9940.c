@@ -35,6 +35,7 @@ void func_802B9940(void *arg0, void *arg1) {
         temp_s3 = *(void **)((u8 *)arg1 + 0x10C);
         if (temp_fv1 > 0.0f) {
             var_v0_entry = (f32 *)&D_8007DB88[1];
+            /*__repair_loop_weight*/do {do {do { var_s0 = 0; } while (0);} while (0);} while (0);
             if (temp_s3 != NULL) {
                 temp_v1 = *(s16 *)((u8 *)temp_s3 + 0x3E);
                 temp_fv0f = (f32)temp_v1;
@@ -45,7 +46,7 @@ void func_802B9940(void *arg0, void *arg1) {
                 if (temp_v1 < var_s1) {
                     var_s1 = temp_v1;
                 }
-                var_s0 = 0;
+                
                 if (var_s1 > 0) {
                     temp_fs0f = *(f32 *)0x217E9C;
                     temp_fs1f = *(f32 *)0x217EA0;

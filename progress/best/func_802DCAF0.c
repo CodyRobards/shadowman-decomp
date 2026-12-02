@@ -23,6 +23,8 @@ s32 func_802DED94(void *);                          /* extern */
 #define sp116 (*(s32 *)(sp + 0x116))
 #define unksp117 (*(s32 *)(sp + 0x117))
 s32 func_802DCAF0(void *arg0, s32 arg1, void *arg2) {
+char *__repair_addr;
+
     u8 sp[288];
     s32 temp_v1;
     
@@ -111,17 +113,19 @@ block_23:
                                         M2C_FIELD(arg2, s32 *, 4) = sp110;
                                         var_v1 = arg2;
                                         do {
-                                            temp_v0 = M2C_FIELD((&sp110 + var_s1), u8 *, 0x10);
+__repair_addr = (char *)((&sp110 + var_s1));
+
+                                            temp_v0 = M2C_FIELD(__repair_addr, u8 *, 0x10);
                                             var_s1 += 1;
-                                            M2C_FIELD(var_v1, u8 *, 0xE) = temp_v0;
+                                            do { do { do { M2C_FIELD(var_v1, u8 *, 0xE) = temp_v0; } while (0); } while (0); } while (0);
                                             var_v1 = arg2 + var_s1;
                                         } while (var_s1 < 0x10);
                                         var_a0_2 = 0;
-                                        var_v1_2 = arg2;
+                                        do { do { do { var_v1_2 = arg2; } while (0); } while (0); } while (0);
                                         do {
                                             temp_v0_2 = M2C_FIELD((&sp110 + var_a0_2), u8 *, 0xC);
                                             var_a0_2 += 1;
-                                            M2C_FIELD(var_v1_2, u8 *, 0xA) = temp_v0_2;
+                                            do { do { do { M2C_FIELD(var_v1_2, u8 *, 0xA) = temp_v0_2; } while (0); } while (0); } while (0);
                                             var_v1_2 = arg2 + var_a0_2;
                                         } while (var_a0_2 < 4);
                                         var_v0 = 0;

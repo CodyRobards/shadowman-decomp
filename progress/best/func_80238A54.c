@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
 extern u32 m2c_bits;
@@ -60,17 +60,19 @@ s32 func_80238A54(void *arg0, void *arg1) {
     void *var_a2;
     void *var_t0;
     void *temp;
+    void *temp2;
 
     if (D_80069750 == 0) {
         return 0;
     }
-    temp = arg0 + 8;
+    temp2 = arg0 + 8;
+    temp = temp2;
     var_a3 = 0;
     var_t0 = temp;
     (((Rec_func_80238A54_arg0 *) arg0)->m0) = 0xDB020000;
     (((Rec_func_80238A54_arg0 *) arg0)->m4) = (s32) (D_80069838 * 0x18);
     if (D_80069838 > 0) {
-        var_a2 = var_t0 - 4;
+        do { var_a2 = var_t0 - 4; } while (0);
         do {
             temp_a0 = var_a3 * 0x10;
             temp_v1 = D_80069750 + temp_a0;
@@ -82,12 +84,12 @@ s32 func_80238A54(void *arg0, void *arg1) {
             sp0[2] = temp_fv1;
             __repair_narrow_0 = (s8) (s32) ((temp_fv0f * (((Rec_func_80238A54_arg1 *) arg1)->m0)) + (temp_fv1f * (((Rec_func_80238A54_arg1 *) arg1)->m4)) + (temp_fv1 * (((Rec_func_80238A54_arg1 *) arg1)->m8)));
             (((Rec_func_80238A54_temp_v1 *) temp_v1)->m10) = __repair_narrow_0;
-            do { do { do { __repair_narrow_1 = (s8) (s32) ((sp0[0] * (((Rec_func_80238A54_arg1 *) arg1)->m10)) + (temp_fv1f * (((Rec_func_80238A54_arg1 *) arg1)->m14)) + (sp0[2] * (((Rec_func_80238A54_arg1 *) arg1)->m18))); } while (0); } while (0); } while (0);
+            __repair_narrow_1 = (s8) (s32) ((sp0[0] * (((Rec_func_80238A54_arg1 *) arg1)->m10)) + (temp_fv1f * (((Rec_func_80238A54_arg1 *) arg1)->m14)) + (sp0[2] * (((Rec_func_80238A54_arg1 *) arg1)->m18)));
             M2C_FIELD((D_80069750 + temp_a0), s8 *, 0x11) = __repair_narrow_1;
             var_a2 += 8;
-            var_t0 += 8;
+            do { var_t0 += 8; } while (0);
             var_a3 += 1;
-            M2C_FIELD((D_80069750 + temp_a0), s8 *, 0x12) = (s8) (s32) ((temp_fv0f * (((Rec_func_80238A54_arg1 *) arg1)->m20)) + (sp0[1] * (((Rec_func_80238A54_arg1 *) arg1)->m24)) + (sp0[2] * (((Rec_func_80238A54_arg1 *) arg1)->m28)));
+            do { M2C_FIELD((D_80069750 + temp_a0), s8 *, 0x12) = (s8) (s32) ((temp_fv0f * (((Rec_func_80238A54_arg1 *) arg1)->m20)) + (sp0[1] * (((Rec_func_80238A54_arg1 *) arg1)->m24)) + (sp0[2] * (((Rec_func_80238A54_arg1 *) arg1)->m28))); } while (0);
             M2C_FIELD(var_a2, s32 *, -4) = (s32) (((((var_a3 * 3) + 3) & 0xFF) << 8) | 0xDC08000A);
             do { } while (0);
             M2C_FIELD(var_a2, s32 *, 0) = (s32) (D_80069750 + (temp_a0 + 8));

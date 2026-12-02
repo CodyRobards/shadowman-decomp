@@ -9,8 +9,7 @@ s32 __osSiRawStartDma();
 s32 func_80116D80();
 u32 func_802DCE50();
 
-u32 func_80115120(s32 arg0, s32 arg1, s32 arg2_in, s32 arg3, s32 arg4) {
-  s32 arg2;
+u32 func_80115120(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 frame[40];
     s32 var_s2 = 2;
     u32 var_s0;
@@ -19,8 +18,6 @@ u32 func_80115120(s32 arg0, s32 arg1, s32 arg2_in, s32 arg3, s32 arg4) {
     s32 *src;
     s32 *dst;
     s32 i;
-  arg2 = arg2_in;
-  arg2_in = 0;
 
     if ((arg4 == 1) || ((n = arg2 & 0xFFFF) >= 7U) || (n == 0)) {
         func_80115764();
@@ -43,19 +40,19 @@ loop_4:
                 dst[1] = src[1];
                 dst[2] = src[2];
                 dst[3] = src[3];
-                /*__repair_update_run*/do { src += 4;
-                dst += 4; } while (0);
+                src += 4;
+                dst += 4;
             } while (src != end);
         }
         var_s0 = (u32)(frame[2] & 0xC0) >> 4;
-        do { if (var_s0 != 0) {
+        if (var_s0 != 0) {
             var_s0 = 1;
         } else if ((func_80115528(arg3) & 0xFF) != frame[38]) {
             var_s0 = func_802DCE50(arg0, arg1);
             if (var_s0 == 0) {
                 var_s0 = 4;
             }
-        } } while (0);
+        }
         if (var_s0 == 4 && (var_s2 -= 1) >= 0) {
             goto loop_4;
         }

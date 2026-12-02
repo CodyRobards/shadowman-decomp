@@ -21,10 +21,15 @@ f64 func_8011BDB0(f64 arg0)
   f64 p_11;
   f64 p_12;
   s32 n;
-  f64 c = *((f64 *) 0x102A60);
-  f64 half = *((f64 *) 0x102A68);
-  f64 scaled = arg0 * half;
-  f64 base = *((f64 *) 0x102A70);
+  f64 c;
+  f64 half;
+  f64 scaled;
+  f64 base;
+  c = *((f64 *) 0x102A60);
+  do { half = *((f64 *) 0x102A68); } while (0);
+  scaled = half;
+  scaled *= arg0;
+  base = *((f64 *) 0x102A70);
   if (c <= arg0)
   {
     base = scaled + (*((f64 *) 0x102A78));

@@ -22,11 +22,10 @@ void func_802ACF00(void *arg0, s32 arg1, void *arg2) {
     u32 i;
     f32 c0;
     f32 c1;
-    f32 c2;
     f32 c3;
     c0 = *(f32 *)0x216644;
     i = 0;
-    c2 = *(f32 *)0x21664C;
+    
     f = c0;
     c1 = *(f32 *)0x216648;
     c3 = *(f32 *)0x216650;
@@ -35,7 +34,7 @@ void func_802ACF00(void *arg0, s32 arg1, void *arg2) {
         sp20[1] = func_8022EBE8(f);
         sp20[2] = func_8022EBE8(f);
         fs = func_8022EC3C(c1) + c1;
-        func_8029B9F8((u8 *)arg0 + 0x54, sp20, 0.98f, fs, c2, 4, (f32)((func_80113AD0() % 7) + 1), 0);
+        func_8029B9F8((u8 *)arg0 + 0x54, sp20, 0.98f, fs, (*(f32 *)0x21664C), 4, (f32)((func_80113AD0() % 7) + 1), 0);
     }
     i = 0;
     g = *(f32 *)0x216654;
@@ -69,7 +68,7 @@ void func_802ACF00(void *arg0, s32 arg1, void *arg2) {
         u8 *s0 = *(u8 **)((u8 *)(*(void **)arg2) + 0x1C) + *(u16 *)((u8 *)(*(void **)((u8 *)arg2 + 4)) + 8) * 0x10;
         f32 fa0 = *(f32 *)s0;
         f32 fv0 = *(f32 *)(s0 + 8);
-        *(f32 *)((u8 *)arg0 + 0x84) = sqrtf(sqrtf(fa0 * fa0 + fv0 * fv0), -*(f32 *)(s0 + 4), arg0);
+        *(f32 *)((u8 *)arg0 + 0x84) = sqrtf(sqrtf(fa0 * fa0 + fv0 * fv0), -*(f32 *)(s0 + 4));
         *(f32 *)((u8 *)arg0 + 0x88) = sqrtf(-*(f32 *)s0, -*(f32 *)(s0 + 8));
         *(s32 *)((u8 *)arg0 + 0x8C) = 0;
         *((u8 *)arg0 + 0x50) |= 4;

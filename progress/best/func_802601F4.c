@@ -3,6 +3,8 @@ extern u8 D_80030630[];
 extern u8 D_80074C48[];
 
 s32 func_802601F4(s32 arg0) {
+int __repair_constant = 8;
+
     u8 *__base_D_80030630;
     u8 *var_s0;
     u8 *counts;
@@ -29,7 +31,7 @@ loop_1:
             break;
         case 20:
             t = --counts[0];
-            if ((s8) t > 0) var_s0[3] |= 8;
+            do { do { if ((s8) t > 0) var_s0[3] |= __repair_constant; } while (0); } while (0);
             break;
         case 1:
             t = --counts[2];

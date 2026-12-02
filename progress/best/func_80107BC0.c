@@ -26,29 +26,31 @@ void func_80107BC0(void) {
     s32 var_a0;
     
     void *temp_a2;
+    void *temp_a2_1;
+    void *temp_a2_2;
     void *temp_v0;
     void *var_v0;
     f32 temp_fv0;
     s32 temp_v1;
-    void *temp_a2_2;
 
     alHeapInit(&D_8004DA70, func_801043F8(0x16C00, 3, 0), 0x16C00);
     osCreateMesgQueue(&D_8004DF20, &D_8004DE90, 0x20);
     var_a0 = 0xF;
-    do { temp_a2 = (char *)&D_8004DAE0 + 0xB4; } while (0);
+    temp_a2_1 = (void *)((char *)&D_8004DAE0); temp_a2 = (void *)((char *)temp_a2_1 + (s32)(0xB4));
     temp_fv0 = *(f32 *)0x100580;
     D_8004DF18 = -1;
+    do { } while (0);
     *(s32 *)((char *)&D_8004DA90 + 0) = 0;
     *(s32 *)((char *)&D_8004DA90 + 0xC) = 0;
     *(s32 *)((char *)&D_8004DA90 + 8) = 0;
     *(s16 *)((char *)&D_8004DA90 + 0x18) = -1;
     *(f32 *)((char *)&D_8004DF10 + 0) = temp_fv0;
     *(f32 *)((char *)&D_8004DF10 + 4) = temp_fv0;
-    do {
+    loop_0: {
         *(s32 *)((char *)temp_a2 + 0x68) = 0;
         var_a0 -= 1;
         temp_a2 -= 0xC;
-    } while (var_a0 >= 0);
+    } if (var_a0 >= 0) { goto loop_0; }
     var_a0 = 0x1F;
     var_v0 = (char *)&D_8004DAE0 + 0x26C;
     do {

@@ -14,13 +14,11 @@ void func_80285594(void) {
     s32 q;
 
     func_8027003C();
-    p8007AFF8 = D_8007AFF8;
-    *(s8 *)(p8007AFF8 + 0x3B) = 2;
-    p8007AFF8 = D_8007AFF8;
-    *(s16 *)(p8007AFF8 + 0x90) = 0;
     {
         f32 fa = *(f32 *)0x214E8C;
         f32 fb = *(f32 *)0x214E90;
+        *(s8 *)(D_8007AFF8 + 0x3B) = 2;
+        *(s16 *)(D_8007AFF8 + 0x90) = 0;
         p8007AFF8 = D_8007AFF8;
         *(f32 *)(p8007AFF8 + 0xC0) = fa;
         p8007AFF8 = D_8007AFF8;

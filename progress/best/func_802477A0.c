@@ -1,31 +1,71 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-M2C_UNK func_80234BEC(f32 *, f32 *, f32 *);
-extern f32 D_80073318[3],D_80073350[3]; extern s32 D_80073364; extern f32 D_80074BC0; extern f32 D_80075568[12],D_8007BEB8[3];
-void func_802477A0(void) {
-    struct { f32 a[4]; f32 b[4]; f32 c[4]; } t;
-    f32 q, temp, temp2;
-    if (D_80073364) {
-        t.a[0]=D_80073350[0] * *(f32*)0x202C74;
-        q=*(f32*)0x202C74;
-        t.a[1]=D_80073350[1]*q; t.a[2]=D_80073350[2]*q;
-        temp=D_80073318[0]; t.b[0]=D_80075568[9]-temp;
-        t.b[1]=D_80075568[10]-D_80073318[1];
-        temp2=D_80073318[2]; t.b[2]=D_80075568[11]-temp2;
-        D_80075568[6]+=D_80073350[0]*D_80074BC0;
-        D_80075568[7]+=D_80073350[1]*D_80074BC0;
-        D_80075568[8]+=D_80073350[2]*D_80074BC0;
-        func_80234BEC(t.a,t.c,t.b);
-        D_80073364=0;
-        D_8007BEB8[0]=D_80074BC0*t.b[0];
-        D_8007BEB8[1]=D_80074BC0*t.b[1];
-        D_8007BEB8[2]=D_80074BC0*t.b[2];
-    }
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+} V3_477A0;
+typedef struct 
+{
+  V3_477A0 unk0;
+  V3_477A0 unkC;
+  V3_477A0 unk18;
+  V3_477A0 unk24;
+} S_75568;
+void func_80234BEC(V3_477A0 *, V3_477A0 *, V3_477A0 *);
+extern V3_477A0 D_80073318;
+extern V3_477A0 D_80073350;
+extern s32 D_80073364;
+extern f32 D_80074BC0;
+extern S_75568 D_80075568;
+extern V3_477A0 D_8007BEB8;
+inline static void scale_477A0(V3_477A0 *d, V3_477A0 *v, f32 s)
+{
+  d->x = v->x * s;
+  d->y = v->y * s;
+  d->z = v->z * s;
 }
+
+inline static void sub_477A0(V3_477A0 *d, V3_477A0 *a, V3_477A0 *b)
+{
+  d->x = a->x - b->x;
+  d->y = a->y - b->y;
+  d->z = a->z - b->z;
+}
+
+inline static void add_477A0(V3_477A0 *d, V3_477A0 *a, V3_477A0 *b)
+{
+  d->x = a->x + b->x;
+  d->y = a->y + b->y;
+  d->z = a->z + b->z;
+}
+
+inline static f32 inline_fn()
+{
+  return D_80073318.y;
+}
+
+void func_802477A0(void)
+{
+  V3_477A0 a;
+  V3_477A0 out;
+  V3_477A0 diff;
+  if (D_80073364)
+  {
+    a.x = D_80073350.x * (*((f32 *) 0x202C74));
+    a.y = D_80073350.y * (*((f32 *) 0x202C74));
+    a.z = D_80073350.z * (*((f32 *) 0x202C74));
+    D_80075568.unk18.x += D_80073350.x * D_80074BC0;
+    D_80075568.unk18.y += D_80073350.y * D_80074BC0;
+    D_80075568.unk18.z += D_80073350.z * D_80074BC0;
+    D_80073364 = D_80073364;
+    diff.x = D_80075568.unk24.x - D_80073318.x;
+    diff.y = D_80075568.unk24.y - inline_fn();
+    diff.z = D_80075568.unk24.z - D_80073318.z;
+    func_80234BEC(&a, &diff, &out);
+    D_80073364 = 0;
+    D_8007BEB8.x = D_80074BC0 * out.x;
+    D_8007BEB8.y = D_80074BC0 * out.y;
+    D_8007BEB8.z = D_80074BC0 * out.z;
+  }
+}
+

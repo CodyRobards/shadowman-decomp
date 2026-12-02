@@ -1,31 +1,12 @@
-void func_801056DC(s32 *arg0, s32 arg1)
+typedef struct { s32 a; s32 pad; u16 b; u16 pad2; s32 c; s16 d; } E;
+void func_801056DC(E *arg0, s32 arg1)
 {
-  char *var_v1;
-  s32 temp_a1;
-  s32 var_a2;
-  void *var_a0;
-  temp_a1 = arg1 - 1;
-  var_a2 = temp_a1;
-  do { var_v1 = arg0; } while (0);
-  if ((temp_a1 & 0xFF) != 0xFF)
-  {
-    var_a0 = (void *) ((0xC) + (s32) arg0);
-    do
-    {
-      {
-        {
-          *((s32 *) var_v1) = 0;
-          *((u16 *) (((char *) var_a0) + (-8))) = 0xFFFF;
-          *((s32 *) (((char *) var_a0) + (-4))) = 0;
-          *((s16 *) (((char *) var_a0) + 0)) = 0;
-          var_a0 += 0x10;
-          temp_a1 = var_a2 - 1;
-          var_a2 = temp_a1;
-          var_v1 += 0x10;
-        }
-      }
-    }
-    while ((temp_a1 & 0xFF) != 0xFF);
+  u8 i;
+  for (i = arg1 - 1; i != 0xFF; i--) {
+    arg0->a = 0;
+    arg0->b = 0xFFFF;
+    arg0->c = 0;
+    arg0->d = 0;
+    arg0 = (E *)((char *)arg0 + 0x10);
   }
 }
-

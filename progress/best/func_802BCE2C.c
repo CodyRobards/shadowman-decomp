@@ -143,7 +143,7 @@ void func_802BCE2C(void) {
     if (temp_s2 != 0) {
         var_v1 = var_a0_2 + 8;
         temp_ft1 = *(f32 *)0x218110;
-        do {
+        loop_1: {
             temp_fv1f_2 = (*var_a0_2 - sp70[0]) * temp_ft1;
             sp80[0] = temp_fv1f_2;
             sp80[1] = (M2C_FIELD(var_v1, f32 *, -4) - sp70[1]) * temp_ft1;
@@ -168,7 +168,7 @@ void func_802BCE2C(void) {
             var_a1_2 += 1;
             var_v1 += 0x10;
             var_a0_2 += 0x10;
-        } while (var_a1_2 < (s32) temp_s2);
+        } if (var_a1_2 < (s32) temp_s2) { goto loop_1; }
     }
     var_v0 = &D_80045438 + 4;
     if (!(*(f32 *)0x218124 < D_80045440)) {

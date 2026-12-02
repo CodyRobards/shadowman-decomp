@@ -50,9 +50,9 @@ void func_802CC460(u32 arg0) {
     if (0) {
         pad[0] = 0;
     }
-    var_s1 = 0;
+    do { var_s1 = 0; } while (0);
     temp_fs0f = *(f32 *)0x218708;
-    do { { temp_fs0 = *(f32 *)0x21870C;
+    { { temp_fs0 = *(f32 *)0x21870C;
     temp_lo = arg0 / temp_div;
     sp60.a = D_80072BD4;
     sp60.b = D_80072BD8;
@@ -79,7 +79,7 @@ void func_802CC460(u32 arg0) {
                 } while (var_s0 < temp_lo);
             }
         }
-        var_s1 += 1;
+        do { var_s1 += 1; } while (0);
     } while (var_s1 < 3U); }
-} while (0);
+}
 }

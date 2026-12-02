@@ -53,7 +53,7 @@ void func_802CA958(void)
   temp_ft0 = (temp_fv1f * (*((f32 *) (((s8 *) temp_v0) + 4)))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_v0) + 8))));
   temp_fv0f = (temp_fv1f * (*((f32 *) (((s8 *) temp_v0) + 0x10)))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_v0) + 0x14))));
   temp_s1 = temp_v0 - 0x34;
-  temp_fv1f_2 = (temp_fv1f * (*((f32 *) (((s8 *) temp_v0) + 0x1C)))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_v0) + 0x20))));
+  temp_fv1f_2 = (temp_fv1f * (*((f32 *) (((s8 *) temp_v0) + 0x1C)))) + ((*((f32 *) (((s8 *) temp_v0) + 0x20))) * temp_ft0f);
   sp28[0] = temp_ft0;
   sp28[1] = temp_fv0f;
   do
@@ -63,10 +63,10 @@ void func_802CA958(void)
   sp28[2] = temp_fv1f_2;
   temp_fs0 = sp18;
   {
-    sp28[0] = temp_ft0 + (*((f32 *) (((s8 *) temp_s1) + 0x24)));
+    do { sp28[0] = temp_ft0 + (*((f32 *) (((s8 *) temp_s1) + 0x24))); } while (0);
   }
-  sp28[1] = temp_fv0f + (*((f32 *) (((s8 *) temp_s1) + 0x28)));
-  sp28[2] = temp_fv1f_2 + (*((f32 *) (((s8 *) temp_s1) + 0x2C)));
+  do { sp28[1] = temp_fv0f + (*((f32 *) (((s8 *) temp_s1) + 0x28))); } while (0);
+  do { sp28[2] = temp_fv1f_2 + (*((f32 *) (((s8 *) temp_s1) + 0x2C))); } while (0);
   sp18 = *((f32 *) (((s8 *) temp_v0) + (-0x10)));
   sp1C = *((f32 *) (((s8 *) temp_v0) + (-0xC)));
   sp20 = *((s32 *) (((s8 *) temp_v0) + (-8)));
@@ -84,7 +84,7 @@ void func_802CA958(void)
       temp_fs0f = *((f32 *) 0x218660);
       do
       {
-        var_fv0 = func_802C880C(D_8006A5A0) - (*((f32 *) (((s8 *) temp_s1) + 0x1C)));
+        do { var_fv0 = func_802C880C(D_8006A5A0) - (*((f32 *) (((s8 *) temp_s1) + 0x1C))); } while (0);
         if (temp_fs1f < var_fv0)
         {
           var_fv0 -= temp_fs0;

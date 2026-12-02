@@ -60,8 +60,8 @@ extern M2C_UNK D_8007DC30;
 void func_8025EB34(void) {
   void *D_8002DBD0_arg;
     M2C_UNK *var_a0;
-    u16 temp_v1_2;
-    s8 var_a1;
+    s32 temp_v1_2;
+    s32 var_a1;
     u8 temp_v1;
 u8 __repair_result_temp_v1;
     
@@ -137,13 +137,13 @@ u8 __repair_result_temp_v1;
     func_8025F12C(0x17, M2C_FIELD(&D_80074C48, s8 *, 1));
     func_8025F12C(0x14, M2C_FIELD(&D_80074C48, s8 *, 0));
     func_8025F12C(1, M2C_FIELD(&D_80074C48, s8 *, 2));
-    var_a1 = 0;
-    do { var_a0 = &D_80030630; } while (0);
+    /*__repair_loop_weight*/do {  var_a1 = 0;  } while (0);
+    { var_a0 = &D_80030630; }
     M2C_FIELD(&D_80074C3A, s8 *, 1) = -1;
     M2C_FIELD(&D_80074C3A, s8 *, 0) = -1;
     D_8002DBD0_arg = &D_8002DBD0;
     D_80074C33 = 0;
-    do {
+    loop_0: {
         do { __repair_result_temp_v1 = M2C_FIELD(var_a0, u8 *, 3); } while (0);
         if (__repair_result_temp_v1 & 0x30) {
             do { M2C_FIELD(var_a0, u8 *, 3) = (u8) ((__repair_result_temp_v1 & 0xCF) | 8); } while (0);
@@ -166,7 +166,7 @@ u8 __repair_result_temp_v1;
             temp_v1 = (M2C_FIELD(var_a0, u8 *, 3) & 0xF7) | 0x20;
 block_36:
             M2C_FIELD(var_a0, u8 *, 3) = temp_v1;
-        var_a1 += 1; } else { var_a1 += 1; }
-        do { var_a0 += 8; } while (0);
-    } while (var_a1 < 0x1E);
+        do { do { var_a1 += 1; } while (0); } while (0); } else { do { do { var_a1 += 1; } while (0); } while (0); }
+        do { do { do { var_a0 += 8; } while (0); } while (0); } while (0);
+    } if (var_a1 < 0x1E) { goto loop_0; }
 }

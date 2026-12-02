@@ -8,6 +8,8 @@ extern s32 D_80036948;
 extern s32 D_80036950;
 s32 func_80292ACC(s32 arg0, s32 arg1)
 {
+s32 __repair_operand;
+
   short sentinel_neg0 = -1;
   f32 temp_fv0;
   f32 temp_fv0_2;
@@ -26,7 +28,8 @@ s32 func_80292ACC(s32 arg0, s32 arg1)
   void *var_a1;
   s32 temp;
   s32 *temp2;
-  var_a1 = D_80036944 + (arg1 * 0x34);
+  __repair_operand = D_80036944;
+  var_a1 = (arg1 * 0x34) + __repair_operand;
   var_v1 = *((s32 *) (((char *) var_a1) + 0x24));
   var_a2 = 0;
   if (var_v1 != sentinel_neg0)

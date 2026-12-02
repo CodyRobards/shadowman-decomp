@@ -67,10 +67,10 @@ f32 func_802CA45C(void *arg0_in) {
     temp_ft1 = (*(f32 *)((s8 *)sp10 + 8));
     temp_fv1f = ((*(f32 *)((s8 *)&D_8002D390 + 0)) * temp_ft3) + (temp_ft1f * (*(f32 *)((s8 *)&D_8002D390 + 4))) + (temp_ft1 * (*(f32 *)((s8 *)&D_8002D390 + 8)));
     temp_fv0f = ((*(f32 *)((s8 *)&D_8002D390 + 0xC)) * temp_ft3) + (temp_ft1f * (*(f32 *)((s8 *)&D_8002D390 + 0x10))) + (temp_ft1 * (*(f32 *)((s8 *)&D_8002D390 + 0x14)));
-    temp_fv1 = ((*(f32 *)((s8 *)&D_8002D390 + 0x18)) * temp_ft3) + (temp_ft1f * (*(f32 *)((s8 *)&D_8002D390 + 0x1C))) + (temp_ft1 * (*(f32 *)((s8 *)&D_8002D390 + 0x20)));
+    temp_fv1 = ((temp_ft1f * (*(f32 *)((s8 *)&D_8002D390 + 0x1C))) + (temp_ft1 * (*(f32 *)((s8 *)&D_8002D390 + 0x20)))) + (((*(f32 *)((s8 *)&D_8002D390 + 0x18)) * temp_ft3));
     sp20[0] = temp_fv1f;
-    sp20[1] = temp_fv0f;
     sp20[2] = temp_fv1;
+    sp20[1] = temp_fv0f;
     temp_fv1f_2 = (((__repair_record_arg0*)arg0)->field_0);
     temp_fv1f_2 += temp_fv1f;
     sp20[0] = temp_fv1f_2;
@@ -78,7 +78,8 @@ f32 func_802CA45C(void *arg0_in) {
     temp_fv0f = *(f32 *)0x218620;
     sp20[1] = temp_fv0f_2;
     D_8006A5B4 = 3;
-    temp_fv1_2 = temp_fv1 + (((__repair_record_arg0*)arg0)->field_8);
+    temp_fv1_2 = (((__repair_record_arg0*)arg0)->field_8);
+    temp_fv1_2 += temp_fv1;
     sp30[0] = temp_fv1f_2;
     sp30[1] = temp_fv0f_2 - temp_fv0f;
     sp20[2] = temp_fv1_2;

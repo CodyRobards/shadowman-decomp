@@ -23,10 +23,10 @@ f32 func_80113BE0(f32 arg0)
       f32 t_arm;
       if (v1 >= 0xE6)
       {
-        xx_arm = xarg * xarg;
-        y_arm = xx_arm;
-        p_arm = ((((D_1024B0[4] * y_arm) + D_1024B0[3]) * y_arm) + D_1024B0[2]) * y_arm;
-        t_arm = xarg * xx_arm;
+        xx = xarg * xarg;
+        y = xx;
+        p_arm = ((((D_1024B0[4] * y) + D_1024B0[3]) * y) + D_1024B0[2]) * y;
+        t_arm = xarg * xx;
         return xarg + (t_arm * ((f32) (p_arm + D_1024B0[1])));
       }
       return xarg;
@@ -45,7 +45,7 @@ f32 func_80113BE0(f32 arg0)
       n = (s32) r;
       d = (f64) ((f32) n);
       xarg = (f32) (((f64) xarg) - (d * (*((f64 *) 0x1024E0))));
-      xarg = (f32) (((f64) xarg) - (d * (*((f64 *) 0x1024E8))));
+      xarg = (f32) (((f64) xarg) - ((*((f64 *) 0x1024E8)) * d));
       xx = xarg * xarg;
       y = xx;
       p = ((((D_1024B0[4] * y) + D_1024B0[3]) * y) + D_1024B0[2]) * y;
@@ -61,3 +61,4 @@ f32 func_80113BE0(f32 arg0)
   while (0);
   return *((f32 *) 0x1024F0);
 }
+

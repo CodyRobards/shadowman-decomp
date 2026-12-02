@@ -122,9 +122,8 @@ void func_8025F250(void)
         D_80044E9A = 0;
         D_8002D424 = 0;
         func_80268E6C(4, -0x7530);
-        __base_D_25D6EC = &D_25D6EC;
-        D_80074C44 = __base_D_25D6EC;
-        var_v1 = (s32 **) 0x80050000;
+        D_80074C44 = __base_D_25D6EC = &D_25D6EC;
+        do { var_v1 = (s32 **) 0x80050000; } while (0);
         D_8002C1BC = 1;
         goto block_23;
       }

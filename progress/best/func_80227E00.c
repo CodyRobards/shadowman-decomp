@@ -110,7 +110,9 @@ void func_80227E00(void *arg0) {
     }
     if (M2C_FIELD(&D_80074BB0, s32 *, 0) != 0x15) {
         u8 *temp;
-        temp_f21 = *(f32 *)0x2013F4;
+        f32 temp2;
+        temp2 = *(f32 *)0x2013F4;
+        temp_f21 = temp2;
         func_8021F8CC(*(f32 *)0x2013F0, temp_f21, 0.0f, 0.0f, D_8002D200, D_8002D204, 0x20, 0x22, M2C_FIELD(D_80059644, s32 *, 0x10) + 0x20, M2C_FIELD(D_80059644, s32 *, 0x10), 0, 0, (s32) sp48, (s32) sp49, (s32) sp4A, (s32) sp4B);
         var_s0_3 = M2C_FIELD(&D_80074BB0, s16 *, 2);
         if (M2C_FIELD(&D_80074BB0, s16 *, 2) >= 0x10) {

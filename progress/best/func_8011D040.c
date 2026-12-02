@@ -14,12 +14,13 @@ extern char D_102D00[];
 static inline int repair_nonzero(int value) { return value != 0; }
 u32 func_8011D040(s32 arg0,s32 arg1,s32 arg2,s32 arg3){
   s32 __repair_var_a2_q, __repair_var_a2_arm;
-u8 sp[24]; s32 temp_a2,temp_a2_2,temp_s1,temp_t0,temp_t1,temp_t3,temp_t4,temp_t5,temp_t8,temp_t8_2,temp_v0;
+u8 sp[8]; s32 temp_a2,temp_a2_2,temp_s1,temp_t0,temp_t1,temp_t3,temp_t4,temp_t5,temp_t8,temp_t8_2,temp_v0;
 s32 var_a0,var_a0_2,var_a0_3,var_a0_4,var_a1,var_a2,var_a3,var_s2,var_t0,var_t2,var_t3,var_t5,var_t6,var_v0;
-u32 temp_a0,temp_a0_2,temp_a0_3,temp_a0_4,temp_a1,temp_a1_2,temp_a2_3,temp_lo,temp_lo_2,temp_lo_3,temp_lo_4,temp_lo_5,temp_lo_6,temp_t1_2,temp_t2,temp_t2_2,temp_t2_3,temp_t3_2,temp_v1,temp_v1_2,temp_v1_3,temp_v1_4;
+u32 temp_a0, temp_a0_2, temp_a0_3, temp_a0_4, temp_a1, temp_a1_2, temp_a2_3, temp_lo, temp_lo_2, temp_lo_3, temp_lo_4, temp_lo_5, temp_lo_6, temp_t1_2, temp_t2, temp_t2_3, temp_t3_2, temp_v1, temp_v1_2, temp_v1_3, temp_v1_4;
+u16 temp_t2_2;
 u32 var_a0_5,var_a1_2,var_a2_2,var_a3_2,var_t2_2,var_t7,var_v1,var_v1_2,var_v1_3,var_v1_4,var_v1_5,var_v1_6;
 s32 temp;
-var_a0=arg0;var_a1=arg1;var_a2=arg2;var_a3=arg3;var_s2=0;
+do { var_a0=arg0; } while (0);var_a1=arg1;var_a2=arg2;var_a3=arg3;var_s2=0;
 if(var_a0<0){var_s2=-1; temp = -var_a0;temp_t1=-var_a1;var_a0=temp-(temp_t1!=0);var_a1=temp_t1;}
 var_t0=var_a3;if(var_a2<0){temp_t3=-var_a3;var_a2=-var_a2-(temp_t3!=0); __repair_var_a2_q = var_a2;var_a3=temp_t3;temp_t3=0;var_t0=var_a3;}
 var_t3=var_a1;var_t2=var_a0;
@@ -29,5 +30,7 @@ temp_a1_2=(u32)var_t0>>16;temp_a2_2=var_t0&0xFFFF;temp_lo_3=((u32)var_t2/temp_a1
 else if((u32)var_t2<(u32)var_a2){sp0=var_t2;sp4=var_a1;}
 else{
 __repair_var_a2_arm = __repair_var_a2_q;if((u32)__repair_var_a2_arm<=0xFFFFU)var_a0_4=((u32)__repair_var_a2_q>=0x100U)*8;else{var_a0_4=0x18;if((u32)__repair_var_a2_q<=0xFFFFFFU)var_a0_4=0x10;}temp_t5=0x20-(*(((u32)__repair_var_a2_q>>var_a0_4)+D_102D00)+var_a0_4);temp_t8_2=0x20-temp_t5;if(temp_t5==0){temp_a0_2=var_t3-var_t0;if(((u32)__repair_var_a2_q<(u32)var_t2)||((u32)var_t3>=(u32)var_t0)){var_t2=(var_t2-__repair_var_a2_q)-((u32)var_t3<temp_a0_2);var_t3=temp_a0_2;}var_t7=var_t3;if(sp!=NULL){var_t6=var_t2;goto block_66;}}
-else{temp_t1_2=(__repair_var_a2_q<<temp_t5)|((u32)var_t0>>temp_t8_2);temp_t0=var_t0<<temp_t5;temp_a0_3=(u32)var_t2>>temp_t8_2;temp_t2_2=(var_t2<<temp_t5)|((u32)var_t3>>temp_t8_2);temp_a2_3=temp_t1_2>>16;var_a3_2=temp_a0_3/temp_a2_3;temp_t4=temp_t1_2&0xFFFF;temp_lo_5=var_a3_2*temp_t4;var_v1_5=((temp_a0_3%temp_a2_3)<<16)|(temp_t2_2>>16);temp_t3_2=var_t3<<temp_t5;if(var_v1_5<temp_lo_5){var_v1_5+=temp_t1_2;var_a3_2-=1;if((var_v1_5>=temp_t1_2)&&(var_v1_5<temp_lo_5)){var_a3_2-=1;var_v1_5+=temp_t1_2;}}temp_v1_3=var_v1_5-temp_lo_5;var_a0_5=temp_v1_3/temp_a2_3;temp_lo_6=var_a0_5*temp_t4;var_v1_6=((temp_v1_3%temp_a2_3)<<16)|(temp_t2_2&0xFFFF);if((var_v1_6<temp_lo_6)&&(var_v1_6+=temp_t1_2,var_a0_5-=1,((var_v1_6<temp_t1_2)==0))){var_t2_2=var_v1_6-temp_lo_6;if(var_v1_6<temp_lo_6){var_a0_5-=1;var_v1_6+=temp_t1_2;var_t2_2=var_v1_6-temp_lo_6;}}else{var_t2_2=var_v1_6-temp_lo_6;}temp_v0=(var_a3_2<<16)|var_a0_5;var_a2_2=((u64)temp_v0*(u64)temp_t0)>>32;var_a1_2=temp_v0*temp_t0;if((var_t2_2<var_a2_2)||((var_a2_2==var_t2_2)&&(temp_t3_2<var_a1_2))){temp_a0_4=var_a1_2-temp_t0;var_a2_2=(var_a2_2-temp_t1_2)-(var_a1_2<temp_a0_4);var_a1_2=temp_a0_4;}temp_v1_4=temp_t3_2-var_a1_2;if(sp!=NULL){temp_t2_3=(var_t2_2-var_a2_2)-(temp_t3_2<temp_v1_4);var_t7=(temp_t2_3<<temp_t8_2)|(temp_v1_4>>temp_t5);var_t6=temp_t2_3>>temp_t5;block_66:M2C_FIELD(sp,s32*,0)=var_t6;M2C_FIELD(sp,u32*,4)=var_t7;}}}
+else{temp_t1_2=(__repair_var_a2_q<<temp_t5)|((u32)var_t0>>temp_t8_2);temp_t0=var_t0<<temp_t5;temp_a0_3=(u32)var_t2>>temp_t8_2;temp_t2_2=(var_t2<<temp_t5)|((u32)var_t3>>temp_t8_2);temp_a2_3=temp_t1_2>>16;var_a3_2=temp_a0_3/temp_a2_3;temp_t4=temp_t1_2&0xFFFF;temp_lo_5=var_a3_2*temp_t4;var_v1_5 = (temp_t2_2>>16);
+var_v1_5 |= ((temp_a0_3%temp_a2_3)) << 16;temp_t3_2=var_t3<<temp_t5;if(var_v1_5<temp_lo_5){var_v1_5+=temp_t1_2;var_a3_2-=1;if((var_v1_5>=temp_t1_2)&&(var_v1_5<temp_lo_5)){var_a3_2-=1;var_v1_5+=temp_t1_2;}}temp_v1_3=var_v1_5-temp_lo_5;var_a0_5=temp_v1_3/temp_a2_3;temp_lo_6=var_a0_5*temp_t4;var_v1_6=((temp_v1_3%temp_a2_3)<<16)|(temp_t2_2&0xFFFF);if((var_v1_6<temp_lo_6)&&(var_v1_6+=temp_t1_2,var_a0_5-=1,((var_v1_6<temp_t1_2)==0))){var_t2_2=var_v1_6-temp_lo_6;if(var_v1_6<temp_lo_6){var_a0_5-=1;var_v1_6+=temp_t1_2;var_t2_2=var_v1_6-temp_lo_6;}}else{var_t2_2=var_v1_6-temp_lo_6;}temp_v0=(var_a3_2<<16)|var_a0_5;var_a2_2=((u64)temp_v0*(u64)temp_t0)>>32;var_a1_2=temp_v0*temp_t0;if((var_t2_2<var_a2_2)||((var_a2_2==var_t2_2)&&(temp_t3_2<var_a1_2))){temp_a0_4=var_a1_2-temp_t0;var_a2_2=(var_a2_2-temp_t1_2)-(var_a1_2<temp_a0_4);var_a1_2=temp_a0_4;}temp_v1_4=temp_t3_2-var_a1_2;if(sp!=NULL){temp_t2_3=(var_t2_2-var_a2_2)-(temp_t3_2<temp_v1_4);var_t7 = (temp_t2_3) << temp_t8_2;
+var_t7 |= (temp_v1_4>>temp_t5);var_t6=temp_t2_3>>temp_t5;block_66:M2C_FIELD(sp,s32*,0)=var_t6;M2C_FIELD(sp,u32*,4)=var_t7;}}}
 if(var_s2!=0){temp_s1=-(s32)sp4;sp0=-(s32)sp0-(temp_s1!=0);sp4=temp_s1;}return sp0;}

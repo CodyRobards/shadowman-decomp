@@ -36,7 +36,6 @@ void func_80289890(void) {
     f32 temp_fs0;
     f32 temp_fs0_2;
     f32 temp_fs0f;
-    f32 temp_fv1f;
     s32 temp_v1;
 
     temp_fs0f = *(f32 *)0x2151A4;
@@ -55,10 +54,10 @@ void func_80289890(void) {
     temp_fs0 = (f32) ((func_80113AD0() % 60) + 1);
     do { temp_v1 = func_80113AD0() % 60; } while (0);
     hoist_D_80075568 = &D_80075568;
-    temp_fv1f = *(f32 *)0x2151AC;
-    temp_fs0_2 = temp_fs0 - temp_fv1f;
+    temp_fs0f = *(f32 *)0x2151AC;
+    temp_fs0_2 = temp_fs0 - temp_fs0f;
     sp50[0] = ((*(f32 *)((s8 *)hoist_D_80075568 + 0x24)) - (*(f32 *)((s8 *)D_8006A4FC + 0x24))) + temp_fs0_2;
-    sp50[1] = (((*(f32 *)((s8 *)hoist_D_80075568 + 0x28)) - (*(f32 *)((s8 *)D_8006A4FC + 0x28))) - *(f32 *)0x2151B0) + ((f32) (temp_v1 + 1) - temp_fv1f);
+    sp50[1] = (((*(f32 *)((s8 *)hoist_D_80075568 + 0x28)) - (*(f32 *)((s8 *)D_8006A4FC + 0x28))) - *(f32 *)0x2151B0) + ((f32) (temp_v1 + 1) - temp_fs0f);
     sp50[2] = ((*(f32 *)((s8 *)hoist_D_80075568 + 0x2C)) - (*(f32 *)((s8 *)D_8006A4FC + 0x2C))) - temp_fs0_2;
     func_802A5EC4(sp20, sp50, &D_217AEC, 0, 1, (s32) (*(u8 *)((s8 *)D_8007AFF8 + 0x40)));
 }

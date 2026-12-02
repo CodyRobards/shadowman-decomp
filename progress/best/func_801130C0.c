@@ -9,7 +9,7 @@ Gfx *func_801130C0(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
     if (obj == 0) {
         func_80116750(&D_1023D0, &D_1023D4, 0x22);
     }
-    do { g = ((Gfx *(*)(void *, void *, s32, void *, s32))(*(void **)((u8 *)obj + 4)))(obj, arg1, arg2, arg3, arg4); } while (0);
+    do { do { g = ((Gfx *(*)(void *, void *, s32, void *, s32))(*(void **)((u8 *)obj + 4)))(obj, arg1, arg2, arg3, arg4); } while (0);
     {
         Gfx *_g = g++;
         _g->w0 = 0x08000000;
@@ -25,7 +25,7 @@ Gfx *func_801130C0(void *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4) {
         _g->w0 = 0x08000000;
         _g->w1 = (arg2 * 4) & 0xFFFF;
     }
-    { Gfx *__fence_g; do { __fence_g = g; } while (0); __fence_g->w0 = 0x06000000; }
+    { Gfx *__fence_g; do { __fence_g = g; } while (0); __fence_g->w0 = 0x06000000; } } while (0);
     g->w1 = *(s32 *)((u8 *)arg0 + 0x14);
     return g + 1;
 }

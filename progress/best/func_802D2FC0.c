@@ -36,6 +36,7 @@ extern u8 D_8007C340;
 extern char D_8007DB78[];
 
 s32 func_802D2FC0(void) {
+    char *__base_D_21A15C;
     s32 *var_v1;
     s32 temp_a3;
     s32 *temp_v1_3;
@@ -91,7 +92,8 @@ s32 func_802D2FC0(void) {
         } while (*(u8 *)var_s2 != 0x30);
     }
     if ((u32) (D_8007DC04 - 4) < 2U) {
-        temp_v1 = (M2C_FIELD(((D_800305B8 * 0x14) + D_21A15C), s32 *, 0x10) * 4) + D_80045BC0;
+        __base_D_21A15C = D_21A15C;
+        temp_v1 = (M2C_FIELD(((D_800305B8 * 0x14) + __base_D_21A15C), s32 *, 0x10) * 4) + D_80045BC0;
         M2C_FIELD(var_s2, u8 *, 2) = (u8) M2C_FIELD(*temp_v1, u8 *, 0);
         M2C_FIELD(var_s2, u8 *, 3) = (u8) M2C_FIELD(*temp_v1, u8 *, 1);
         goto block_15;

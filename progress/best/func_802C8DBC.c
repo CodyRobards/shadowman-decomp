@@ -30,7 +30,7 @@ void func_802C8DBC(void) {
         unsigned char bytes[96];
         struct { f32 value; } view_sp10;
         f32 view_sp14_value;
-        struct { unsigned char pad[8]; f32 value; } view_sp18;
+        f32 view_sp18_value;
         struct { unsigned char pad[16]; f32 value; } view_sp20;
         struct { unsigned char pad[20]; f32 value; } view_sp24;
         struct { unsigned char pad[24]; f32 value; } view_sp28;
@@ -49,8 +49,8 @@ void func_802C8DBC(void) {
 
     m2c_initial_frame.view_sp30.value = 0.0f;
     m2c_initial_frame.view_sp34.value = 0.0f;
-    D_80044E90 = 1;
     m2c_initial_frame.view_sp38.value = (*(f32 *)((s8 *)&D_8007BD90 + 4));
+    D_80044E90 = 1;
     m2c_initial_frame.view_sp20.value = m2c_initial_frame.view_sp30.value;
     m2c_initial_frame.view_sp24.value = m2c_initial_frame.view_sp34.value;
     m2c_initial_frame.view_sp28.value = m2c_initial_frame.view_sp38.value;
@@ -71,12 +71,12 @@ void func_802C8DBC(void) {
         m2c_initial_frame.view_sp38.value = (*(f32 *)((s8 *)p8007BE7C + 0x20));
         m2c_initial_frame.view_sp30.value += (*(f32 *)((s8 *)temp_a1 + 0xC)) * D_80074BC0;
         m2c_initial_frame.view_sp34.value += (*(f32 *)((s8 *)temp_a1 + 0x10)) * D_80074BC0;
-        D_8007BED0 += (*(f32 *)((s8 *)temp_a1 + 0x10)) * D_80074BC0;
+        D_8007BED0 = ((*(f32 *)((s8 *)temp_a1 + 0x10)) * D_80074BC0) + D_8007BED0;
         m2c_initial_frame.view_sp38.value += (*(f32 *)((s8 *)temp_a1 + 0x14)) * D_80074BC0;
         func_80239C38(&m2c_initial_frame.view_sp30.value, &m2c_initial_frame.view_sp40.value);
         m2c_initial_frame.view_sp28.value = (*(f32 *)((s8 *)&D_8007BD90 + 4));
-        m2c_initial_frame.view_sp10.value = m2c_initial_frame.view_sp20.value * m2c_initial_frame.view_sp40.value + m2c_initial_frame.view_sp24.value * m2c_initial_frame.view_sp44.value + (*(f32 *)((s8 *)&D_8007BD90 + 4)) * m2c_initial_frame.view_sp48.value;
-        (*(f32 *)((s8 *)&m2c_initial_frame.view_sp10.value + 4)) = m2c_initial_frame.view_sp20.value * m2c_initial_frame.view_sp4C.value + m2c_initial_frame.view_sp24.value * m2c_initial_frame.view_sp50.value + (*(f32 *)((s8 *)&D_8007BD90 + 4)) * m2c_initial_frame.view_sp54.value;
+        m2c_initial_frame.view_sp10.value = (m2c_initial_frame.view_sp24.value * m2c_initial_frame.view_sp44.value + (*(f32 *)((s8 *)&D_8007BD90 + 4)) * m2c_initial_frame.view_sp48.value) + (m2c_initial_frame.view_sp20.value * m2c_initial_frame.view_sp40.value);
+        (*(f32 *)((s8 *)&m2c_initial_frame.view_sp10.value + 4)) = (m2c_initial_frame.view_sp24.value * m2c_initial_frame.view_sp50.value + (*(f32 *)((s8 *)&D_8007BD90 + 4)) * m2c_initial_frame.view_sp54.value) + (m2c_initial_frame.view_sp20.value * m2c_initial_frame.view_sp4C.value);
         return;
     }
     temp_v0 = D_8007BE7C + 0x34;
@@ -91,7 +91,7 @@ void func_802C8DBC(void) {
     (*(s32 *)((s8 *)__base_D_80075568 + 0x10)) = 0;
     (*(f32 *)((s8 *)__base_D_80075568 + 0x28)) = temp_fv0f_2;
     (*(f32 *)((s8 *)__base_D_800453D8 + 0x4C)) = temp_fv0f_2;
-    temp_fv0 = (*(f32 *)((s8 *)D_8007BE7C + 0x2C)) + m2c_initial_frame.view_sp18.value;
+    temp_fv0 = (*(f32 *)((s8 *)D_8007BE7C + 0x2C)) + m2c_initial_frame.view_sp18_value;
     (*(f32 *)((s8 *)__base_D_80075568 + 0x2C)) = temp_fv0;
     (*(f32 *)((s8 *)__base_D_800453D8 + 0x50)) = temp_fv0;
 }

@@ -9,7 +9,8 @@ s32 func_80230D28(void *, void **);
 s32 func_80104980(s16, void *, void *, void *);
 s32 func_802309B8(void);
 
-u32 func_80230698(s16 arg0, void **arg1) {
+u32 func_80230698(s16 arg0, void **arg1_in) {
+  void ** arg1;
   u32 __repair_entry_count;
   void *D_8004ADE8_arg;
     u16 *slot;
@@ -19,6 +20,7 @@ u32 func_80230698(s16 arg0, void **arg1) {
     u32 i;
     u32 *rec;
     u8 *temp;
+  arg1 = arg1_in;
 
     temp = (u8 *)&D_800598A0;
     slot = (u16 *)(temp + arg0 * 0x28);
@@ -27,9 +29,9 @@ u32 func_80230698(s16 arg0, void **arg1) {
     }
     D_8004ADE8_arg = &D_8004ADE8;
     while (1) {
-        obj = func_80230AA8(func_80104BC0((void *)D_8004ADE8_arg, arg0), arg0 & 0xFFFF);
+        obj = func_80230AA8(func_80104BC0((void *)D_8004ADE8_arg, arg0), (u16) arg0);
         func_80230D28(slot, arg1);
-        __repair_entry_count = count;
+        do { __repair_entry_count = count;
         count = __repair_entry_count; if (obj != NULL) {
             *arg1 = obj;
             func_80104980(arg0, obj, (void *)D_8004ADE8_arg, (void *)&D_8004AE18);
@@ -48,7 +50,7 @@ u32 func_80230698(s16 arg0, void **arg1) {
             slot[0] |= 1;
             frame[0] = 0;
             return D_8002C1B4;
-        }
+        } } while (0);
         if (!(func_802309B8() & 0xFF)) {
             *arg1 = NULL;
             goto __shared_return_0;

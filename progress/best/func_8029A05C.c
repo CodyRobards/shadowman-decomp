@@ -1,8 +1,24 @@
-void *func_8021E37C(s32);
-s32 func_8021E81C(void *, s32, s32, s32, s32, void *);
-s32 func_8025DAB8(void *, f32 *);
-void *func_80296738(s32);
-s32 func_8029A314(s32, void *, u32);
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+void *func_8021E37C();
+s32 func_8021E81C();
+s32 func_8025DAB8();
+void *func_80296738();
+s32 func_8029A314();
 extern void *D_8002C1B0;
 extern void *D_8005EA2C;
 extern s32 D_8007DB78;
@@ -37,6 +53,7 @@ typedef struct
 } Rec_func_8029A05C_temp_v0_2;
 void func_8029A05C(void *arg0)
 {
+    s32 *__base_D_8007DB78;
   f32 __repair_operand;
   union 
   {
@@ -126,9 +143,8 @@ void func_8029A05C(void *arg0)
       f32 value;
     } view_sp78;
   } m;
-  f32 *var_v1;
+  char *var_v1;
   f32 temp_fv0;
-  f32 temp_fv0_2;
   f32 temp_fv0_3;
   f32 temp_fv0_4;
   f32 temp_fv0_5;
@@ -140,12 +156,13 @@ void func_8029A05C(void *arg0)
   void *temp_v0;
   void *temp_v0_2;
   void *var_a0;
-  *((f32 *) (((char *) arg0) + 0)) = (*((f32 *) (((char *) arg0) + 0))) + ((*((f32 *) (((char *) arg0) + 0x18))) * (*((f32 *) (((char *) (&D_8007DB78)) + 0x14))));
-  *((f32 *) (((char *) arg0) + 4)) = (*((f32 *) (((char *) arg0) + 4))) + ((*((f32 *) (((char *) arg0) + 0x1C))) * (*((f32 *) (((char *) (&D_8007DB78)) + 0x14))));
+  __base_D_8007DB78 = &D_8007DB78;
+  *((f32 *) (((char *) arg0) + 0)) = (*((f32 *) (((char *) arg0) + 0))) + ((*((f32 *) (((char *) arg0) + 0x18))) * (*((f32 *) (((char *) (__base_D_8007DB78)) + 0x14))));
+  *((f32 *) (((char *) arg0) + 4)) = (((*((f32 *) (((char *) arg0) + 0x1C))) * (*((f32 *) (((char *) (__base_D_8007DB78)) + 0x14))))) + ((*((f32 *) (((char *) arg0) + 4))));
   *((f32 *) (((char *) arg0) + 0x4C)) = (*((f32 *) (((char *) arg0) + 0x4C))) + (*((f32 *) 0x215A8C));
-  *((f32 *) (((char *) arg0) + 8)) = (*((f32 *) (((char *) arg0) + 8))) + ((*((f32 *) (((char *) arg0) + 0x20))) * (*((f32 *) (((char *) (&D_8007DB78)) + 0x14))));
-  __repair_operand = *((f32 *) (((char *) arg0) + 0x58));
-  temp_fv0 = __repair_operand + ((*((f32 *) (((char *) arg0) + 0x5C))) * (*((f32 *) (((char *) (&D_8007DB78)) + 0x14)))); temp_fv0f = (f32) (((s32) (*((f32 *) (((char *) arg0) + 0x50)))) - 1);
+  *((f32 *) (((char *) arg0) + 8)) = (*((f32 *) (((char *) arg0) + 8))) + ((*((f32 *) (((char *) arg0) + 0x20))) * (*((f32 *) (((char *) (__base_D_8007DB78)) + 0x14))));
+  do { __repair_operand = *((f32 *) (((char *) arg0) + 0x58)); } while (0);
+  temp_fv0f = (f32) (((s32) (*((f32 *) (((char *) arg0) + 0x50)))) - 1); temp_fv0 = __repair_operand + ((*((f32 *) (((char *) arg0) + 0x5C))) * (*((f32 *) (((char *) (__base_D_8007DB78)) + 0x14))));
   *((f32 *) (((char *) arg0) + 0x58)) = temp_fv0;
   if (temp_fv0f < temp_fv0)
   {
@@ -160,7 +177,7 @@ void func_8029A05C(void *arg0)
       func_8025DAB8(((s8 *) arg0) + 0x24, &m.view_sp58.value);
     }
     while (0);
-    var_a2 = 0; var_a0 = temp_v0_2; temp_fv0_2 = -(*((f32 *) (((char *) arg0) + 0x4C))); m.view_sp2C.value = temp_fv0_2; m.view_sp20.value = temp_fv0_2; temp_fv0_3 = *((f32 *) (((char *) arg0) + 0x4C)); m.view_sp44.value = temp_fv0_3; m.view_sp38.value = temp_fv0_3; temp_fv0_4 = -(*((f32 *) (((char *) arg0) + 0x4C))); m.view_sp3C.value = temp_fv0_4; m.view_sp18.value = temp_fv0_4; temp_fv0_5 = *((f32 *) (((char *) arg0) + 0x4C)); var_v1 = &m.view_sp18.value; m.view_sp30.value = temp_fv0_5; m.view_sp24.value = temp_fv0_5;
+    var_a2 = 0; var_a0 = temp_v0_2; temp_fv0 = -(*((f32 *) (((char *) arg0) + 0x4C))); do { m.view_sp2C.value = temp_fv0; } while (0); do { m.view_sp20.value = temp_fv0; } while (0); temp_fv0_3 = *((f32 *) (((char *) arg0) + 0x4C)); m.view_sp44.value = temp_fv0_3; m.view_sp38.value = temp_fv0_3; temp_fv0_4 = -(*((f32 *) (((char *) arg0) + 0x4C))); m.view_sp3C.value = temp_fv0_4; m.view_sp18.value = temp_fv0_4; temp_fv0_5 = *((f32 *) (((char *) arg0) + 0x4C)); var_v1 = &m.view_sp18.value; m.view_sp30.value = temp_fv0_5; m.view_sp24.value = temp_fv0_5;
     __repair_rows:
     {
       temp_fv1f = (((*((f32 *) (((char *) var_v1) + 0))) * m.view_sp58.value) + ((*((f32 *) (((char *) var_v1) + 8))) * m.view_sp60.value)) + (*((f32 *) (((char *) arg0) + 0))); m.view_sp48.value = temp_fv1f; m.view_sp4C.value = (((*((f32 *) (((char *) var_v1) + 0))) * m.view_sp64.value) + ((*((f32 *) (((char *) var_v1) + 8))) * m.view_sp6C.value)) + (*((f32 *) (((char *) arg0) + 4))); m.view_sp50.value = (((*((f32 *) (((char *) var_v1) + 0))) * m.view_sp70.value) + ((*((f32 *) (((char *) var_v1) + 8))) * m.view_sp78.value)) + (*((f32 *) (((char *) arg0) + 8)));

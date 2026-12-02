@@ -116,6 +116,8 @@ void func_8024249C(void) {
     void *temp_t1;
     void *temp_t2;
     void *temp_v1;
+    void *temp_v1_b1;
+    void *cursor_next;
 
     if (D_8005E9F0 != 0) {
         if (D_80075F50 & 2) {
@@ -146,9 +148,10 @@ void func_8024249C(void) {
         D_8005387C = temp_a1;
         (((Rec_func_8024249C_D_8005387C *) D_8005387C)->m8) = 0xE200001C;
         (((Rec_func_8024249C_temp_v1 *) temp_v1)->m4) = 0x552230;
-        D_8005387C = temp_v1 + 0x10;
+        cursor_next = temp_v1 + 0x10;
+        D_8005387C = cursor_next;
         (((Rec_func_8024249C_temp_v1 *) temp_v1)->m8) = 0xFC121824;
-        (((Rec_func_8024249C_temp_a2_2 *) temp_a1)->m4) = 0xFF33FFFF;
+        (*((s32 *) (((char *) temp_a1) + 0x4))) = 0xFF33FFFF;
         D_80056998 += 8;
         (((Rec_func_8024249C_temp_a3_3 *) temp_a3_3)->m0) = 0xFC121824;
         (((Rec_func_8024249C_temp_a3_3 *) temp_a3_3)->m4) = 0xFF33FFFF;
@@ -157,10 +160,10 @@ void func_8024249C(void) {
         {
             if (D_8007DB98 == 0) {
                 temp_a1 = D_8005387C + 8;
-                temp_t2 = D_800569A4;
                 (((Rec_func_8024249C_D_8005387C *) D_8005387C)->m0) = 0xE3000A01;
                 (((Rec_func_8024249C_D_8005387C *) D_8005387C)->m4) = 0x100000;
                 temp_a3 = temp_a1 + 8;
+                temp_t2 = D_800569A4;
                 D_800569A4 += 8;
                 temp_a2 = temp_a1 + 0x10;
                 (((Rec_func_8024249C_D_8005387C *) D_8005387C)->m8) = 0xE200001C;
@@ -194,18 +197,19 @@ void func_8024249C(void) {
                 return;
             }
           D_8002C1BD = 0;
-        temp_v1 = D_8005387C + 8;
+        temp_v1_b1 = D_8005387C + 8;
         temp_a3_3 = D_80056998;
         (((Rec_func_8024249C_D_8005387C *) D_8005387C)->m4) = 0x200005;
-        temp_a1 = temp_v1 + 8;
+        temp_a1 = temp_v1_b1 + 8;
         (((Rec_func_8024249C_D_8005387C *) D_8005387C)->m0) = 0xD9FFFFFF;
-        D_8005387C = temp_v1;
+        D_8005387C = temp_v1_b1;
         D_8005387C = temp_a1;
         (((Rec_func_8024249C_D_8005387C *) D_8005387C)->m8) = 0xE200001C;
-        (((Rec_func_8024249C_temp_v1 *) temp_v1)->m4) = 0x552230;
-        D_8005387C = temp_v1 + 0x10;
-        (((Rec_func_8024249C_temp_v1 *) temp_v1)->m8) = 0xFC121824;
-        (((Rec_func_8024249C_temp_a2_2 *) temp_a1)->m4) = 0xFF33FFFF;
+        (((Rec_func_8024249C_temp_v1 *) temp_v1_b1)->m4) = 0x552230;
+        cursor_next = temp_v1_b1 + 0x10;
+        D_8005387C = cursor_next;
+        (((Rec_func_8024249C_temp_v1 *) temp_v1_b1)->m8) = 0xFC121824;
+        (*((s32 *) (((char *) temp_a1) + 0x4))) = 0xFF33FFFF;
         D_80056998 += 8;
         (((Rec_func_8024249C_temp_a3_3 *) temp_a3_3)->m0) = 0xFC121824;
         (((Rec_func_8024249C_temp_a3_3 *) temp_a3_3)->m4) = 0xFF33FFFF;

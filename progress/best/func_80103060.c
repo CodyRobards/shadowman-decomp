@@ -54,7 +54,7 @@ void func_80103060(M2C_UNK *arg1) {
     __osGetSR();
     base = (u8 *)&D_8007DB78;
     *(s32 *)(base + 0x90) = 0;
-    base[0x8E] = 0;
+    { u8 *__fence_base; do { __fence_base = base; } while (0); __fence_base[0x8E] = 0; }
     if (D_8000030C == 1) {
         hoist_D_8000031C = &D_8000031C;
         var_a0_2 = M2C_FIELD(hoist_D_8000031C, s32 *, 0);
@@ -68,7 +68,7 @@ block_7:
         var_a0_2 = 0x0C0DFACE;
         M2C_FIELD(hoist_D_8000031C, s16 *, 4) = 0;
         M2C_FIELD(hoist_D_8000031C, s16 *, 6) = 0;
-        M2C_FIELD(hoist_D_8000031C, s32 *, 0) = 0x0C0DFACE;
+        { M2C_UNK *__fence_hoist_D_8000031C; do { __fence_hoist_D_8000031C = hoist_D_8000031C; } while (0); M2C_FIELD(__fence_hoist_D_8000031C, s32 *, 0) = 0x0C0DFACE; }
         M2C_FIELD(hoist_D_8000031C, s16 *, 8) = 0x1E;
         M2C_FIELD(hoist_D_8000031C, s8 *, 0xA) = 0;
     }

@@ -54,7 +54,7 @@ void func_80115EA0(s32 arg0) {
         temp_v0 = func_80116880(0);
         if (temp_v0 < arg0) {
             var_s3 = temp_v0;
-            func_80117040(0, arg0);
+            do { func_80117040(0, arg0); } while (0);
         }
         temp_v0_2 = __osDisableInt();
         M2C_FIELD(&D_80027790, s32 *, 0) = 1;

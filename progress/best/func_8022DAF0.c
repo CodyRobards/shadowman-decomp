@@ -32,6 +32,7 @@ extern s16 D_800597B8;
 extern char D_800597C8[];
 extern s32 D_80059818;
 
+typedef struct { unsigned char pad_0[4]; unsigned short field_4; unsigned short field_6; } __repair_record_temp_v1_3;
 void func_8022DAF0(s32 arg0) {
     char *__base_D_8002D214;
     char *__base_D_800278A0;
@@ -49,7 +50,6 @@ void func_8022DAF0(s32 arg0) {
     s32 temp_v1;
     u8 temp_v1_2;
     s32 var_a0;
-    u16 temp_v1_4;
     u32 temp_v1_5;
     void *temp_a0_2;
     void *temp_v1_3;
@@ -72,11 +72,10 @@ void func_8022DAF0(s32 arg0) {
     }
     __base_D_201FD0 = D_201FD0;
     temp_v1_3 = (temp_s0 * 8) + __base_D_201FD0;
-    D_8002C110 = *(u16 *)((u8 *)temp_v1_3 + 4);
-    temp_v1_4 = *(u16 *)((u8 *)temp_v1_3 + 6);
-    D_8002C112 = temp_v1_4;
+    D_8002C110 = ((__repair_record_temp_v1_3*)temp_v1_3)->field_4;
+    D_8002C112 = ((__repair_record_temp_v1_3*)temp_v1_3)->field_6;
     D_8002C1BC = 1;
-    temp_v0 = func_8022D634(D_8002C110 & 0xFFFF, temp_v1_4 & 0xFFFF);
+    temp_v0 = func_8022D634(D_8002C110 & 0xFFFF, D_8002C112 & 0xFFFF);
     var_a1 = (s32 *)D_800597C8;
     __base_D_2020CC = D_2020CC;
     __base_D_800278A0 = D_800278A0;
@@ -84,14 +83,14 @@ void func_8022DAF0(s32 arg0) {
     D_800597B8 = temp_v0;
     temp_a0_2 = (u8 *)var_v1 + 0x50;
     D_8002D210 = var_v1;
-    do {
+    loop_0: {
         var_a1[0] = *(s32 *)var_v1;
+        var_a1[3] = *((s32 *)var_v1 + 3);
         var_a1[1] = *((s32 *)var_v1 + 1);
         var_a1[2] = *((s32 *)var_v1 + 2);
-        var_a1[3] = *((s32 *)var_v1 + 3);
         var_v1 = (u8 *)var_v1 + 0x10;
         var_a1 += 4;
-    } while (var_v1 != temp_a0_2);
+    } if (var_v1 != temp_a0_2) { goto loop_0; }
     __base_D_8002D214 = D_8002D214;
     func_8022D6A8(*(s32 *)((D_800597B8 * 4) + __base_D_8002D214), D_8002C110, D_8002C112);
     func_8022D91C(0,  0);

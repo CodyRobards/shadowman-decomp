@@ -18,12 +18,14 @@ extern u8 D_8007DC29, D_80059088, D_8004638C;
 extern s32 D_8007E03C, D_8007E038, D_8007E044, D_8007E050;
 s32 func_802DA6E0();
 void func_802DA5CC();
-void func_802295C0();
+void func_802295C0(void *arg0, s32 arg1);
 void func_802D980C(void *arg0) {
+    __typeof__(D_80059088) mode;
  s32 value;
  if (D_8007DC29 != 0) {
-   if (D_80059088 == 1) { do { func_802295C0(arg0); } while (0); return; }
-   func_802295C0(arg0, D_8007E03C);
+   do { do { mode = D_80059088; } while (0); } while (0);
+   if (mode == 1) { if (D_80059088 != 1) func_802295C0(arg0, D_8007E03C); return; }
+   do { func_802295C0(arg0, D_8007E03C); } while (0);
    return;
  }
  value = func_802DA6E0();

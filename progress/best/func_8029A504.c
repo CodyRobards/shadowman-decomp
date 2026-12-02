@@ -44,10 +44,10 @@ void func_8029A504(void *arg0) {
         do { do { FIELD(sp, f32, 0x40) = FIELD(arg0, f32, 0x4C); } while (0); } while (0);
         temp_fv0_2 = (f32)FIELD(arg0, f64, 0x50) * *(f32 *)0x215ABC;
         temp_fv0f_2 = *(f32 *)0x215AC0;
-        if (temp_fv0f_2 > temp_fv0_2) {
-            FIELD(sp, s32, 0xA0) = (s32)temp_fv0_2;
+        if (temp_fv0f_2 <= temp_fv0_2) {
+            do { do { do { FIELD(sp, s32, 0xA0) = (s32)(temp_fv0_2 - temp_fv0f_2) | 0x80000000; } while (0); } while (0); } while (0);
         } else {
-            FIELD(sp, s32, 0xA0) = (s32)(temp_fv0_2 - temp_fv0f_2) | 0x80000000;
+            do { FIELD(sp, s32, 0xA0) = (s32)temp_fv0_2; } while (0);
         }
         FIELD(sp, u8, 0x80) = FIELD(sp, u8, 0xA3);
         FIELD(sp, s32, 0x90) = func_80296738(8) + 0x10;

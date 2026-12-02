@@ -8,6 +8,11 @@ extern s32 D_80031110;
 extern s32 D_8005EA14;
 extern s32 D_80074BB0;
 extern s16 D_80075F80;
+inline static int inline_fn(s32 arg0)
+{
+  return arg0 == 1;
+}
+
 s8 func_8026E698(void *arg0)
 {
   s32 sp10[3];
@@ -27,7 +32,7 @@ s8 func_8026E698(void *arg0)
     if (var_s2 < 3)
     {
       var_s1 = 1;
-      if (var_s2 == 1)
+      if (inline_fn(var_s2))
       {
         var_s2 = 0x11;
         goto block_12;
@@ -87,7 +92,7 @@ s8 func_8026E698(void *arg0)
       block_21:
       var_s0 += 5;
 
-      if ((var_s1 + 1) > temp_s3)
+      if ((var_s1 + 1) >= (temp_s3 + 1))
       {
         goto block_22;
       }

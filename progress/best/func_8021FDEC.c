@@ -31,30 +31,30 @@ void func_8021FDEC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, u
   s16 temp_fv1f;
   s32 var_a1;
   void *temp_v0;
-  sp20 = arg10;
+  do { sp20 = arg10; } while (0);
   temp_fv1f = arg2;
   (void) (&sp1E);
   sp1E = arg3;
   if ((((((arg11 & 0xFF) && (arg0 < ((s32) D_8002C110))) && ((arg0 + arg2) >= 0)) && (arg1 < ((s32) D_8002C112))) && ((arg1 + arg3) >= 0)) && ((temp_v0 = func_8021F804(), temp_v0 != NULL)))
   {
+    do { do { ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m0 = arg0;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m2 = arg1;
-    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m0 = arg0;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m4 = arg2;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m6 = arg3;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m8 = arg2;
-    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->mA = arg3;
+    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->mA = arg3; } while (0);
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->mC = arg4;
     do
     {
       ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m14 = (s8) arg6;
     }
     while (0);
-    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m15 = (s8) arg7;
+    do { ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m15 = (s8) arg7;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m18 = (s8) arg8;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m19 = (s8) arg9;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m10 = arg5;
-    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m1B = (s8) arg11;
-    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m1A = arg8;
+    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m1B = (s8) arg11; } while (0); } while (0);
+    do { ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m1A = arg8;
     if (arg5 != 0)
     {
       var_a1 = 0x800;
@@ -77,6 +77,6 @@ void func_8021FDEC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, u
       return;
     }
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m16 = 0;
-    D_800569CC += 0xC;
+    D_800569CC += 0xC; } while (0);
   }
 }

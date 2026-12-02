@@ -29,18 +29,22 @@ void *func_802A3AD0(s32 arg0) {
 
     r = func_80296BC0(arg0, 0, &D_80036C08);
     if (r != NULL) {
-        r->m73 = 0;
         temp = *(f32 *)0x2160F8;
         r->m58 = temp;
         r->m50 = *(f32 *)0x2160FC;
         r->m54 = *(f32 *)0x2160FC;
+        r->m73 = 0;
         temp2 = 0.0f;
         r->m2C = temp2;
         r->m24 = temp2;
         *(u32 *)&r->m18 = D_80036B1C[0];
-        *(u32 *)&r->m1C = D_80036B1C[1];
         *(u32 *)&r->m20 = D_80036B1C[2];
-        p = func_80103878(0x9C, 2, 0);
+        *(u32 *)&r->m1C = D_80036B1C[1];
+        do
+        {
+          p = func_80103878(0x9C, 2, 0);
+        }
+        while (0);
         r->m44 = p;
         if (p != NULL) {
             *(s32 *)p = 0;

@@ -22,7 +22,7 @@ M2C_UNK func_8025DD7C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 func_80296738(s32);                             /* extern */
 s32 func_802968C0(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_802A5D00(void *, M2C_UNK *);           /* extern */
-f32 func_802A65D0(void *, M2C_UNK, M2C_UNK);        /* extern */
+f32 func_802A65D0(void *, f32, f32);        /* extern */
 extern s32 D_8002C874;
 extern s32 D_8002C884;
 
@@ -55,7 +55,7 @@ s32 __repair_phase_sp90;
         sp74[1] = 0;
         sp80 = 0xFF;
         __repair_phase_sp90 = func_80296738(D_8002C884);
-        sp28[6] = func_802A65D0(arg0, 0x3F800000, 0x3F733333);
+        sp28[6] = func_802A65D0(arg0, 1.0f, 0.95f);
         func_802A5D00(arg0 + 0x6C, sp44);
         if (__repair_phase_sp90 != 0) {
             func_8025DD7C(sp10, 2, 6, -1);

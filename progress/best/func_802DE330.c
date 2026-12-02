@@ -22,16 +22,18 @@ s32 func_802DED94();
 s32 osGetCount();
 
 s32 func_802DE330(void *arg0, void *arg1, u8 *arg2) {
+  u32 guard_value;
     u8 sp18;
     u8 sp38;
     s32 temp_copy;
+    s32 temp_copy1;
     u16 sp58[4];
     s32 temp_v0;
     s32 var_s0;
     s32 var_s0_2;
     
 s32 __repair_phase_var_s0_3;
-    s32 var_s0_4;
+    
     s32 var_v0;
 s32 __repair_phase_var_v0;
     char *var_s1_2;
@@ -43,6 +45,7 @@ s32 __repair_phase_var_v0;
     u8 *var_v0_5;
     u8 var_s1;
     s32 temp;
+    s32 temp2;
 
     /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0);} while (0);
     if ((M2C_FIELD(arg0, u8 *, 0x65) == 0) || (M2C_FIELD(arg0, u8 *, 0x65) = 0U, var_v0 = func_802DED94(), (var_v0 == 0))) {
@@ -51,16 +54,17 @@ s32 __repair_phase_var_v0;
         M2C_FIELD(arg2, s32 *, 4) = osGetCount();
         M2C_FIELD(arg2, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 8);
         M2C_FIELD(arg2, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 0xC);
+        temp_copy1 = (s32) M2C_FIELD(arg1, s32 *, 0x10);
         __repair_phase_var_s0_3 = (s32) M2C_FIELD(arg1, s32 *, 0x14);
-        M2C_FIELD(arg2, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0x10);
+        M2C_FIELD(arg2, s32 *, 0x10) = temp_copy1;
         M2C_FIELD(arg2, s32 *, 0x14) = __repair_phase_var_s0_3;
         for (;;) {
             M2C_FIELD(arg0, u8 *, 0x65) = var_s1;
             var_v0 = func_802DED94(arg0);
             if (var_v0 == 0) {
                 var_v0 = func_80114D60(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0, &sp18);
-                var_s0 = 1;
                 if (var_v0 == 0) {
+                    var_s0 = 1;
                     sp18 = var_s1 | 0x80;
                     var_v0_2 = &sp18 + 1;
                     do { {
@@ -104,7 +108,8 @@ loop_10:
                                 }
 block_18:
                                 var_s1 += 1;
-                                if ((s32) var_s1 >= 0x3E) {
+                                temp2 = (s32) var_s1;
+                                if (temp2 >= 0x3E) {
                                     goto block_19;
                                 }
                                 continue;
@@ -139,22 +144,24 @@ loop_23:
                                 if (var_v0 == 0) {
                                     var_s1_2 += 2;
                                     if (var_s0 >= 4) {
+                                        s32 var_s0_a1;
+                                        var_s0_a1 = 0;
                                         temp_v0 = func_80114D60(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, &sp18);
-                                        var_s0_4 = 0;
                                         if (temp_v0 != 0) {
                                             return temp_v0;
                                         }
                                         var_v0_5 = &sp18;
+var_s0_a1 += 1;
 loop_29:
-                                        var_s0_4 += 1;
-                                        if (*var_v0_5 == arg2[var_s0_4]) {
-                                            var_v0_5 = &(&sp18)[var_s0_4];
-                                            if (var_s0_4 >= 0x20) {
-                                                __repair_phase_var_v0 = 0;
+                                        if (*var_v0_5 == arg2[var_s0_a1]) {
+                                            var_v0_5 = &(&sp18)[var_s0_a1];
+                                            guard_value = (var_s0_a1 >= 0x20);
+                                            __repair_phase_var_v0 = 0;
+                                            if (guard_value) {
                                                 /* Duplicate return node #32. Try simplifying control flow for better match */
                                                 return __repair_phase_var_v0;
                                             }
-                                            goto loop_29;
+                                            var_s0_a1 += 1; goto loop_29;
                                         }
                                         return 0xA;
                                     }

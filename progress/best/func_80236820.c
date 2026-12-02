@@ -13,26 +13,23 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_800619E0;
-extern s32 D_800619F0;
+extern u8 D_800619F0[];
 extern s32 D_80061A00;
 extern s32 D_80061A04;
 
 void func_80236820(void) {
-    char *var_a0;
     char *var_a0_entry;
     char *var_v1;
     s32 var_a1;
 
     var_a1 = 0;
     var_a0_entry = &D_800619E0;
-    do { do { do { do { var_v1 = &D_800619F0; } while (0); } while (0); } while (0); } while (0);
+    { { { {  } } } }
     D_80061A04 = -1;
     D_80061A00 = -0x80;
-    do {
-        var_a1 += 1;
-        *(s32 *)var_v1 = D_80061A04;
-        var_v1 += 4;
-        *(s32 *)var_a0 = D_80061A00;
-        /*__repair_update_run*/do { var_a0 += 4; } while (0);
-    } while (var_a1 < 4);
+    for (; var_a1 < 4; var_a1++) {
+        *(s32 *)((D_800619F0) + var_a1 * 4) = D_80061A04;
+        *(s32 *)var_a0_entry = D_80061A00;
+        /*__repair_update_run*/{ var_a0_entry += 4; }
+    }
 }

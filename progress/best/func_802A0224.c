@@ -55,6 +55,7 @@ void func_802A0224(void *arg0) {
     f64 temp_fs0_6;
     s32 temp_v0;
     s32 var_v1;
+    f32 temp;
 
     temp_fs0 = *(f32 *)0x215E74;
     M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0xC) + func_8022EBE8(temp_fs0));
@@ -101,8 +102,8 @@ block_12:
         M2C_FIELD(var_s0, s8 *, 3) = (s8) var_v1;
         do { func_80113BE0((f32) (D_8005276C * 4) * temp_fs0_2); } while (0);
         temp_fs0_3 = (f64) (f64) M2C_FIELD(arg0, f32 *, 0);
-        do { func_8011B910((f64) ((f32) (D_8005276C * 4) * temp_fs0_2));
-        func_8022EF10((f32) temp_fs0_3, (f32) (temp_fs0_3 + ((f64) temp_fv0 * (f64) temp_fs1f)), temp_fs2f, temp_fs3, 0, 0x86, var_s0); } while (0);
+        do { temp = (f32) temp_fs0_3; do { do { do { func_8011B910((f64) ((f32) (D_8005276C * 4) * temp_fs0_2));
+        func_8022EF10(temp, (f32) (temp_fs0_3 + ((f64) temp_fv0 * (f64) temp_fs1f)), temp_fs2f, temp_fs3, 0, 0x86, var_s0); } while (0); } while (0); } while (0); } while (0);
         M2C_FIELD(var_s0, s8 *, 0xF) = 0x14;
         M2C_FIELD(var_s0, s8 *, 0xB) = 0x14;
         M2C_FIELD(var_s0, s8 *, 7) = 0x14;

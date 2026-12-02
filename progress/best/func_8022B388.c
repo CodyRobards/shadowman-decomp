@@ -4,9 +4,10 @@ extern s32 D_8002D1B4;
 extern s32 D_8002D1C0;
 extern s32 D_8005901C;
 extern f32 D_80059738[20];
-extern f32 D_80059780;
+extern f32 D_80059780[];
 s32 func_8022B388(void)
 {
+  f32 held_D_80059780;
   u16 *h = (volatile u16 *) D_80059738;
   f32 *f = (volatile f32 *) D_80059738;
   u8 *b = (volatile u8 *) D_80059738;
@@ -53,10 +54,11 @@ s32 func_8022B388(void)
       }
     }
   }
-  if ((!((*((f32 *) 0x201E60)) <= D_80059780)) && (!(D_80059780 <= 0.0f)))
-  {
-    v = 0;
+  held_D_80059780 = D_80059780[0];
+  if (!((!((*((f32 *) 0x201E60)) <= held_D_80059780)) && (!(held_D_80059780 <= 0.0f)))) {
+      return v;
   }
+    v = 0;
   return v;
 }
 

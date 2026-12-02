@@ -47,7 +47,7 @@ void func_80242BDC(void) {
     var_s5 = 0;
     if (D_8002D484 > 0) {
         s32 temp_s0_arm;
-        hoist_D_80075568 = &D_80075568;
+        do { hoist_D_80075568 = &D_80075568; } while (0);
         var_s3 = &D_8006A9D8;
         do {
             temp_s1 = M2C_FIELD(var_s3, void **, 0x10);
@@ -62,7 +62,9 @@ void func_80242BDC(void) {
                     var_s3 += 0x50;
                 } else {
                     M2C_FIELD(M2C_FIELD(temp_s4, void **, 0x84), s16 *, 0x14) = 0;
-                    if (M2C_FIELD(temp_s1, s32 *, 0xC) == D_8005EA0C) {
+                    if (D_8005EA0C != M2C_FIELD(temp_s1, s32 *, 0xC)) {
+                        goto block_35;
+                    } else {
                         if (M2C_FIELD(temp_s1, s32 *, 0) & 1) {
                             sp10 = M2C_FIELD(temp_s1, f32 *, 0x28);
                             sp14 = M2C_FIELD(temp_s1, f32 *, 0x2C);
@@ -120,8 +122,6 @@ block_33:
                         case 2:
                             goto block_33;
                         }
-                    } else {
-                        goto block_35;
                     }
                 }
             } else {
@@ -131,17 +131,14 @@ block_35:
             var_s5 += 1;
         } while (var_s5 < D_8002D484);
     }
-    var_a1 = 0;
-    if (D_8002D480 > 0) {
-        var_a0_2 = &D_800707A8;
-        do {
+    {
+      for (var_a1 = 0; var_a1 < D_8002D480; var_a1++)
+      {
             (void)&temp_s0;
-            temp_s0 = (((Rec_func_80242BDC_var_a0_2 *) var_a0_2)->m0);
+            temp_s0 = (((Rec_func_80242BDC_var_a0_2 *) ((char *) (&D_800707A8) + var_a1 * 0x5C))->m0);
             if (temp_s0 & 0x80) {
-                (((Rec_func_80242BDC_var_a0_2 *) var_a0_2)->m4) = (s32) (((temp_s0 & 0x20) == 0) * 2);
+                (((Rec_func_80242BDC_var_a0_2 *) ((char *) (&D_800707A8) + var_a1 * 0x5C))->m4) = (s32) (((temp_s0 & 0x20) == 0) * 2);
             }
-            var_a1 += 1;
-            var_a0_2 += 0x5C;
-        } while (var_a1 < D_8002D480);
+      }
     }
 }

@@ -24,7 +24,8 @@ s32 *func_8011AA2C(s32 arg0) {
     int *__base_D_800286B0;
     f32 temp_fs0;
     f32 temp_fs1;
-    union { s32 * pointer; s32 value; } __repair_phase_storage;
+    s32 *__repair_phase_storage_pointer;
+    s32 __repair_phase_storage_value;
     s32 *temp_v0;
     char *var_v1;
     s32 temp_a1;
@@ -38,15 +39,15 @@ s32 *func_8011AA2C(s32 arg0) {
     s32 var_v1_2;
 
     temp_s2 = arg0 >> 1;
-    var_s1 = 0;
+    /*__repair_loop_weight*/ var_s1 = 0; 
     if (temp_s2 > 0) {
         temp_fs1 = *(f32 *)0x102870;
         do {
             temp_fs0 = ((f32) var_s1 * temp_fs1) / (f32) arg0;
             temp_s0 = var_s1 * 4;
-            __base_D_800286B0 = &D_800286B0;
+            do { __base_D_800286B0 = &D_800286B0; } while (0);
             *(s32 *)(temp_s0 + (*__base_D_800286B0)) = func_801132A0(temp_fs0);
-            var_s1 += 1;
+            do { var_s1 += 1; } while (0);
             *(s32 *)(temp_s0 + D_800286B4) = -func_80113BE0(temp_fs0);
         } while (var_s1 < temp_s2);
     }
@@ -56,32 +57,32 @@ s32 *func_8011AA2C(s32 arg0) {
     {
       *(s32 *)var_v1 = var_s1;
     }
-    var_a2 = 1;
-    var_a3_2 = 1;
+    do { var_a2 = 1; } while (0);
+    do { var_a3_2 = 1; } while (0);
     if (temp_t1 > 0) {
         do {
             if (var_a3_2 < var_a2) {
-                __repair_phase_storage.pointer = (((s32) (var_a2 - 1) / 2) * 4) + *(s32 *)(s32 * *)((*__base_D_800286B0) + 8);
-                temp_v0 = (((s32) (var_a3_2 - 1) / 2) * 4) + *(s32 *)(s32 * *)((*__base_D_800286B0) + 8);
-                temp_a1 = *__repair_phase_storage.pointer;
-                *__repair_phase_storage.pointer = *temp_v0;
+                do { __repair_phase_storage_pointer = (((s32) (var_a2 - 1) / 2) * 4) + *(s32 *)(s32 * *)((*__base_D_800286B0) + 8); } while (0);
+                do { temp_v0 = (((s32) (var_a3_2 - 1) / 2) * 4) + *(s32 *)(s32 * *)((*__base_D_800286B0) + 8); } while (0);
+                temp_a1 = *__repair_phase_storage_pointer;
+                *__repair_phase_storage_pointer = *temp_v0;
                 *temp_v0 = temp_a1;
             }
-            var_v1_2 = arg0;
+            do { var_v1_2 = arg0;
             if (arg0 >= 2) {
-                __repair_phase_storage.value = var_v1_2 < var_a2;
+                __repair_phase_storage_value = var_v1_2 < var_a2;
 loop_12:
-                if (__repair_phase_storage.value != 0) {
-                    var_a2 -= var_v1_2;
+                if (__repair_phase_storage_value != 0) {
+                    do { var_a2 -= var_v1_2; } while (0);
                     var_v1_2 = var_v1_2 >> 1;
-                    __repair_phase_storage.value = var_v1_2 < var_a2;
+                    __repair_phase_storage_value = var_v1_2 < var_a2;
                     if (var_v1_2 >= 2) {
                         goto loop_12;
                     }
                 }
-            }
-            var_a3_2 += 2;
-            var_a2 += var_v1_2;
+            } } while (0);
+            do { var_a3_2 += 2; } while (0);
+            do { var_a2 += var_v1_2; } while (0);
         } while (temp_t1 >= var_a3_2);
     }
     D_800286BC = arg0;

@@ -46,7 +46,7 @@ void func_802C903C(void)
   temp2 = (s8 *) sp18;
   temp_ft1f = *((f32 *) (temp2 + 4));
   temp_ft2 = *((f32 *) (temp2 + 8));
-  temp = (&D_80075568) + 0x24;
+  temp = (void *)((&D_80075568)); temp = (void *)((char *)temp + (s32)(0x24));
   temp_s2 = temp;
   temp_fv1f = ((sp18[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 4))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 8))));
   temp_fs0 = *((f32 *) 0x218598);
@@ -76,7 +76,7 @@ void func_802C903C(void)
   }
   if ((((u32) ((*((u8 *) (((s8 *) temp_s3) + 0x28))) - 2)) >= 2U) && ((*((s32 *) (((s8 *) (&D_80052770)) + 4))) >= (func_80113AD0() & 0x1F)))
   {
-    func_80109318(0x130, temp_s2, 0);
+    do { func_80109318(0x130, temp_s2, 0); } while (0);
   }
   if (D_8007BE30 == (-1))
   {

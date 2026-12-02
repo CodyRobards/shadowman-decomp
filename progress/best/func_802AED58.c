@@ -33,7 +33,6 @@ extern u8 D_8007BD5C;
  * Saved: [0x70, 0x74, 0x78, 0x7c, 0x80, 0x84, 0x90, 0x94, 0xa0, 0xa4], gap at: 0x88. */
 typedef struct { f32 x, y, z; } F32x3;
 void func_802AED58(void *arg0_in, s32 arg1, void *arg2) {
-  s32 sentinel_const0 = 1;
   void * arg0;
     f32 sp20[3];
     f32 sp30[3];
@@ -48,19 +47,19 @@ void func_802AED58(void *arg0_in, s32 arg1, void *arg2) {
     void *temp_a1;
     void *temp_s0;
     void *temp;
-  do { arg0 = arg0_in; } while (0);
+  { arg0 = arg0_in; }
   arg0_in = 0;
 
     if (arg1 == 2) {
-        do { do { func_802A6588(arg0, arg2); } while (0); } while (0);
-        if (D_8007BD5C != sentinel_const0) {
-            M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        { { do { do { func_802A6588(arg0, arg2); } while (0); } while (0); } }
+        if (D_8007BD5C != 1) {
+            (*(s32 *)((s8 *)arg0 + 0x30)) = 0;
         }
         goto block_11;
     }
-    if (arg1 == sentinel_const0) {
-        temp_a1 = M2C_FIELD(arg2, s32 **, 8);
-        func_802BA1E4(M2C_FIELD(temp_a1, s32 *, 0x6C), temp_a1, arg0);
+    if (arg1 == 1) {
+        temp_a1 = (*(s32 **)((s8 *)arg2 + 8));
+        func_802BA1E4((*(s32 *)((s8 *)temp_a1 + 0x6C)), temp_a1, arg0);
         func_802A6508(arg0, 6);
         if (D_8007BD5C == arg1) {
         goto block_11;
@@ -69,19 +68,19 @@ void func_802AED58(void *arg0_in, s32 arg1, void *arg2) {
             goto block_10;
         }}
     if (arg1 == 0) {
-        if (D_8007BD5C != sentinel_const0) {
+        if (D_8007BD5C != 1) {
 block_10:
-            M2C_FIELD(arg0, f32 *, 0x2C) = 0.0f;
-            M2C_FIELD(arg0, s32 *, 0x30) = 0;
+            (*(volatile f32 *)((s8 *)arg0 + 0x2C)) = 0.0f;
+            (*(volatile s32 *)((s8 *)arg0 + 0x30)) = 0;
         }
 block_11:
         var_s0 = 0;
         if (arg1 == 0) {
-            temp_s0 = M2C_FIELD(M2C_FIELD(arg2, s32 **, 0), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(arg2, s32 **, 4), u16 *, 8) * 0x10);
-            temp_fa0 = M2C_FIELD(temp_s0, f32 *, 0);
-            temp_fv0 = M2C_FIELD(temp_s0, f32 *, 8);
-            sp20[0] = func_8011B7E0(sqrtf((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0)), -M2C_FIELD(temp_s0, f32 *, 4));
-            sp20[1] = func_8011B7E0(-M2C_FIELD(temp_s0, f32 *, 0), -M2C_FIELD(temp_s0, f32 *, 8));
+            temp_s0 = (*(s32 *)((s8 *)(*(s32 **)((s8 *)arg2 + 0)) + 0x1C)) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)arg2 + 4)) + 8)) * 0x10);
+            temp_fa0 = (*(f32 *)((s8 *)temp_s0 + 0));
+            temp_fv0 = (*(f32 *)((s8 *)temp_s0 + 8));
+            sp20[0] = func_8011B7E0(sqrtf((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0)), -(*(f32 *)((s8 *)temp_s0 + 4)));
+            sp20[1] = func_8011B7E0(-(*(f32 *)((s8 *)temp_s0 + 0)), -(*(f32 *)((s8 *)temp_s0 + 8)));
             sp20[2] = 0;
             func_8025DAB8(sp20, sp40);
             temp = arg0 + 0x54;

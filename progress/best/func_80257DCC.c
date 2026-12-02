@@ -26,9 +26,9 @@ void func_80257DCC(void *arg0) {
             return;
         *(s32 *)(temp_s0 + 4) = *(s16 *)(temp_s1 + 0x7A);
         }
-        pos = *(f32 *)(temp_s1 + 0x28);
-        *(s16 *)(temp_s1 + 0x7A) = 0;
         *(f32 *)(temp_s0 + 8) = ((f32 *)&q)[*(s32 *)(temp_s0 + 4)];
+        *(s16 *)(temp_s1 + 0x7A) = 0;
+        pos = *(f32 *)(temp_s1 + 0x28);
         *(f32 *)(temp_s0 + 0x10) = pos;
         *(s32 *)(temp_s0 + 0) = 1;
         return;
@@ -56,7 +56,7 @@ void func_80257DCC(void *arg0) {
             f32 c1 = *(f32 *)0x2037E4;
             f32 c2 = *(f32 *)0x2037E8;
             do {
-                temp_fv0f = c1 * (c0 - *(f32 *)(temp_s0 + 0xC));
+                temp_fv0f = (c0 - *(f32 *)(temp_s0 + 0xC)) * c1;
                 if (*(f32 *)(temp_s0 + 8) < temp_fv0f) {
                     *(f32 *)(temp_s0 + 8) = *(f32 *)(temp_s0 + 8) + c2;
                 } else {
@@ -69,8 +69,8 @@ void func_80257DCC(void *arg0) {
         temp_fv0f_2 = *(f32 *)(temp_s0 + 0xC);
         if (*(f32 *)0x2037EC < temp_fv0f_2) {
             *(f32 *)(temp_s0 + 0xC) = *(f32 *)0x2037EC;
-            *(s32 *)(temp_s0 + 0) = 4;
             func_80109318(0x1C7, temp_s1 + 0x24, 0, D_2037C8[3]);
+            *(s32 *)(temp_s0 + 0) = 4;
         }
         *(f32 *)(temp_s1 + 0x28) = *(f32 *)(temp_s0 + 0xC);
         return;

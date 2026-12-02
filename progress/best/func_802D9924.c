@@ -186,13 +186,13 @@ loop_44:
                         M2C_FIELD(var_s0, u16 *, 0x1E) = (u16) (temp_a0_2 | 0x80);
                     }
 block_55:
-                    if (M2C_FIELD(var_s1, u8 *, 0x5A) == 0) {
+                    if (M2C_FIELD(var_s1, u8 *, 0x5A) != 0) {
+                        func_801186D0(*(s32 *)(var_s0 + (D_8007DC06 * 4)), D_2D6E08, var_s3, var_s4);
+                    } else {
 block_57:
                         if (M2C_FIELD(var_s1, s16 *, 0x58) == sentinel_const0) {
                         }
                         func_801186D0(*(s32 *)(var_s0 + (D_8007DC06 * 4)), D_2D6E10, var_s3, var_s4);
-                    } else {
-                        func_801186D0(*(s32 *)(var_s0 + (D_8007DC06 * 4)), D_2D6E08, var_s3, var_s4);
                     }
                     var_s0 = M2C_FIELD(var_s0, s32 **, 0x34);
                     var_s1 += 0x3C;

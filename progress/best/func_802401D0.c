@@ -19,15 +19,17 @@ typedef struct
   unsigned char pad_68[4];
   int field_6C;
 } __repair_record_D_8005E9EC;
-f32 func_802401D0(s32 arg0, s32 arg1, s32 arg2)
+f32 func_802401D0(s32 arg0, s32 arg1_in, s32 arg2)
 {
+  s32 arg1;
   char *var_a0;
   char *var_v0;
   char *var_v0_2;
-  unsigned int pad;
+  volatile unsigned int pad;
   char *var_v1;
   f32 var_fv0;
   void *temp_a0;
+  arg1 = arg1_in;
   D_8006A5B8 += 1;
   temp_a0 = ((__repair_record_D_8005E9EC *) D_8005E9EC)->field_64;
   D_80061A10 = temp_a0;

@@ -42,32 +42,32 @@ void func_8029D2F8(void *arg0) {
     s32 sp74[3];
     s8 sp80;
     s32 sp90;
-    f32 spA0;
-    f32 spA4;
-    f32 spA8;
+    f32 spA0[3];
     s32 var_s0;
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
     f32 temp_f0_4;
     f32 temp_f7;
-    f32 temp_f7_2;
     s32 temp_v0;
     s32 var_a0;
     f32 temp;
 
     if (M2C_FIELD(arg0, s8 *, 0x73) == 0) {
-        __base_D_8007DB8C = &D_8007DB8C;
-        M2C_FIELD(arg0, f32 *, 0x28) += ((*__base_D_8007DB8C) * *(f32 *)0x215CB4);
+        f32 temp_f7_a1;
+        float *__base_D_8007DB8C_a1;
+        __base_D_8007DB8C_a1 = &D_8007DB8C;
+        M2C_FIELD(arg0, f32 *, 0x28) += ((*__base_D_8007DB8C_a1) * *(f32 *)0x215CB4);
         __base_D_80075568 = D_80075568;
+        do { } while (0);
         temp_f0 = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(__base_D_80075568, f32 *, 0x24);
-        spA0 = temp_f0;
+        spA0[0] = temp_f0;
         temp_f0_2 = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(__base_D_80075568, f32 *, 0x28);
-        spA4 = temp_f0_2;
-        temp_f7 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(__base_D_80075568, f32 *, 0x2C);
-        spA8 = temp_f7;
+        spA0[1] = temp_f0_2;
+        temp_f7_a1 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(__base_D_80075568, f32 *, 0x2C);
+        spA0[2] = temp_f7_a1;
         temp = *(f32 *)0x215CB8;
-        if (((temp_f0 * temp_f0) + (temp_f0_2 * temp_f0_2) + (temp_f7 * temp_f7)) < temp) {
+        if (((temp_f0 * temp_f0) + (temp_f0_2 * temp_f0_2) + (temp_f7_a1 * temp_f7_a1)) < temp) {
             func_80260AAC();
             M2C_FIELD(arg0, s8 *, 0x73) = (s8) ((u8) M2C_FIELD(arg0, s8 *, 0x73) + 1);
         }
@@ -97,12 +97,12 @@ void func_8029D2F8(void *arg0) {
         var_a0 = 0xFF;
         if (M2C_FIELD(arg0, s8 *, 0x73) != 0) {
             temp_f0_4 = (M2C_FIELD(arg0, f32 *, 0x54) / M2C_FIELD(arg0, f32 *, 0x50)) * *(f32 *)0x215CC4;
-            temp_f7_2 = *(f32 *)0x215CC8;
+            temp_f7 = *(f32 *)0x215CC8;
             var_s0 = 6;
-            if (!(temp_f7_2 <= temp_f0_4)) {
+            if (!(temp_f7 <= temp_f0_4)) {
                 func_8025DCDC((s32) temp_f0_4 & 0xFF, 0xFF, 0xFF, 0xFF);
             } else {
-                var_a0 = (s32) (temp_f0_4 - temp_f7_2); var_a0 = var_a0 | 0x80000000;
+                var_a0 = (s32) (temp_f0_4 - temp_f7); var_a0 = var_a0 | 0x80000000;
                 goto block_11;
             }
         } else {

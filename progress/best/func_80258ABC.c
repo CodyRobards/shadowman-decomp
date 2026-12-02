@@ -13,6 +13,7 @@ s32 func_8026E2F4(s32);
 typedef struct { s32 field_0; unsigned char pad_4[8]; f32 field_C; } S;
 extern s32 D_80052774;
 void func_80258ABC(void *arg0) {
+ void *var_a02;
  f32 temp_fs0,temp_fs0f,temp_fs1,temp_fs1f,temp_fs2,temp_fv0,temp_fv0_2,temp_fv0f,temp_fv0f_2;
  s32 temp_v1,var_s2; void *temp_s0,*temp_s1,*var_a0,*var_a1,*var_a2;
  temp_s0=M2C_FIELD(arg0,void **,8); temp_s1=M2C_FIELD(temp_s0,void **,0x6C); temp_v1=((S*)temp_s1)->field_0;
@@ -38,7 +39,7 @@ void func_80258ABC(void *arg0) {
  var_s2-=1;
  } while(var_s2!=0);
  }
- var_a0=temp_s0+0x18; var_a1=temp_s0+0x34; var_a2=temp_s0+0x24;
- func_8023B630(var_a0,var_a1,var_a2); break;
+ var_a02=temp_s0+0x18; var_a1=temp_s0+0x34; var_a2=temp_s0+0x24;
+ func_8023B630(var_a02,var_a1,var_a2); break;
  }
 }

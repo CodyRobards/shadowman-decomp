@@ -39,6 +39,7 @@ M2C_UNK *func_8028334C(void *arg0) {
     f32 temp_fv0f;
     s32 temp_s0;
     s32 temp_s2;
+    s32 temp_s2_1;
     s32 temp_v1;
     s32 temp_v1_2;
     
@@ -109,8 +110,8 @@ if (0) goto __repair_rows;
         } else {
             __repair_phase_temp_a0_2 = temp_a0 + M2C_FIELD(temp_s1, u8 *, 1);
             if ((u32) temp_v1 < __repair_phase_temp_a0_2) {
-                temp_s2 = temp_s2 & 0xFF;
-                switch (temp_s2) {                /* switch 3; irregular */
+                temp_s2_1 = temp_s2 & 0xFF;
+                switch (temp_s2_1) {                /* switch 3; irregular */
                 case 0:                             /* switch 3 */
                     var_a1 = &D_800336A8;
                     goto block_28;

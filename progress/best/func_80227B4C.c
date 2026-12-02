@@ -40,7 +40,7 @@ void func_80227B4C(void) {
             if (flag) {
                 var_f0 += temp_f28;
             }
-            var_f0_2 = temp_f24 * temp_f25 * (f32) var_f0;
+            var_f0_2 = temp_f25 * temp_f24 * (f32) var_f0;
             var_f0_2 *= temp_f21;
             if (!(var_f0_2 <= temp_f21)) {
                 var_f0_2 = temp_f21;

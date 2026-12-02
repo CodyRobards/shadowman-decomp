@@ -44,14 +44,15 @@ f32 func_802C9F60(void *arg0_in)
   f32 temp_fv1f_3;
   f32 temp_fv1f_4;
   f32 var_fv0;
+  s8 *temp2;
   __base_D_80075568 = &D_80075568;
   arg0 = arg0_in;
   func_80239A3C(*((f32 *) (((s8 *) __base_D_80075568) + 0x1C)));
   temp_fs0f = *((f32 *) 0x2185DC);
   sp10[1] = temp_fs0f;
-  sp10[2] = *((f32 *) 0x2185E4);
   temp_ft3 = *((f32 *) 0x2185E0);
   sp10[0] = temp_ft3;
+  sp10[2] = *((f32 *) 0x2185E4);
   {
     s8 *temp;
     temp = (s8 *) sp10;
@@ -59,7 +60,8 @@ f32 func_802C9F60(void *arg0_in)
       temp_ft1f = *((f32 *) (temp + 4));
     }
   }
-  temp_ft1 = *((f32 *) (((s8 *) sp10) + 8));
+  temp2 = (s8 *) sp10;
+  temp_ft1 = *((f32 *) (temp2 + 8));
   temp_fv1f = (((*((f32 *) (((s8 *) (&D_8002D390)) + 0))) * temp_ft3) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 4))))) + (temp_ft1 * (*((f32 *) (((s8 *) (&D_8002D390)) + 8))));
   temp_fv0f_1 = (((*((f32 *) (((s8 *) (&D_8002D390)) + 0xC))) * temp_ft3) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x10))))) + (temp_ft1 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x14))));
   temp_fv1 = (((*((f32 *) (((s8 *) (&D_8002D390)) + 0x18))) * temp_ft3) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x1C))))) + (temp_ft1 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x20))));

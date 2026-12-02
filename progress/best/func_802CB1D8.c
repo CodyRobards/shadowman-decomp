@@ -190,8 +190,8 @@ block_45:
         sp48[1] = temp_fv1f;
         sp48[2] = temp_fv0f_2;
         sp48[0] = temp_fv1_3 + (*(f32 *)((s8 *)temp_s0_2 + 0x24));
-        sp48[1] = temp_fv1f + (*(f32 *)((s8 *)temp_s0_2 + 0x28));
         sp48[2] = temp_fv0f_2 + (*(f32 *)((s8 *)temp_s0_2 + 0x2C));
+        sp48[1] = temp_fv1f + (*(f32 *)((s8 *)temp_s0_2 + 0x28));
         func_802401D0(temp_v0_3 - 0x10, sp48, 0x3F800000);
         if (D_8006A588 == 0) {
             if (func_802C7FF4() != 0) {

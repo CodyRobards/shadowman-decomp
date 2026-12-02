@@ -19,7 +19,7 @@ void *func_8022F630(void *arg0) {
     s32 temp_a1;
     s32 var_s0;
     u16 var_a3;
-    u16 var_a3_3;
+    s32 var_a3_3;
     u32 var_a1_3;
     u32 var_a1_4;
     u32 var_a3_2;

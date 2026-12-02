@@ -15,7 +15,6 @@ void func_8025A3D8(void *arg0) {
     void *temp_s0;
     s32 *temp_s1;
     s32 *var_a0;
-    s32 *var_a0_1;
     s32 var_a1;
     s32 *p;
 
@@ -23,16 +22,15 @@ void func_8025A3D8(void *arg0) {
     temp_s1 = *(s32 **)((u8 *)temp_s0 + 0x6C);
     if (*temp_s1 == 0) {
         *(s16 *)((u8 *)temp_s0 + 0x7A) = 0;
-        var_a0_1 = (void *)(&D_80072C50); var_a0 = (void *)((char *)var_a0_1 + (s32)(4));
+        var_a0 = (void *)(&D_80072C50); var_a0 = (void *)((char *)var_a0 + (s32)(4));
         *(u16 *)((u8 *)temp_s0 + 0x78) = *(u16 *)((u8 *)temp_s0 + 0x78) | 1;
         var_a1 = 4;
         *temp_s1 = 1;
-        __repair_rows: {
+        do {
             *var_a0 = 0;
             var_a1 -= 1;
             var_a0 -= 1;
-        }
-if (var_a1 >= 0) goto __repair_rows;
+        } while (var_a1 >= 0);
         if (func_8026E2F4(func_8025A390(D_80074BB0)) != 0) {
             *(u16 *)((u8 *)temp_s0 + 0x7E) = *(u16 *)((u8 *)temp_s0 + 0x7E) & 0xFBFF;
             *temp_s1 = 2;

@@ -18,6 +18,7 @@ void func_802470A0(s32 arg0, s32 arg1) {
     f32 c;
     f32 d;
     f32 e;
+    void *temp;
 
     (rec = (Rec *)(D_8002DBD0 + arg1 * 0x10))->obj = func_8026A828(D_8007558C, D_8007558C - 0xC, arg0, 0, arg1);
     func_802393D4(rec->obj, D_80075510);
@@ -30,17 +31,18 @@ void func_802470A0(s32 arg0, s32 arg1) {
     if (arg1 == 1) {
 u8 *p;
 
-        p = (void *)(D_203A10); p = (void *)((char *)p + (s32)(arg0 * 0x2C));
+        temp = (void *)(D_203A10);
+        p = temp; p = (void *)((char *)p + (s32)(arg0 * 0x2C));
         do { c = *(f32 *)0x202C50;
         *(f32 *)((u8 *)ent + 0x18) = c;
+        *(f32 *)((u8 *)ent + 0x24) = *(f32 *)(p + 0xC);
         *(s32 *)((u8 *)ent + 0x1C) = 0;
         *(s32 *)((u8 *)ent + 0x20) = 0;
-        *(f32 *)((u8 *)ent + 0x24) = *(f32 *)(p + 0xC);
         *(f32 *)((u8 *)ent + 0x28) = -*(f32 *)(p + 0x10);
         *(f32 *)((u8 *)ent + 0x2C) = -*(f32 *)(p + 0x14);
-        if (arg0 == 6) {
+        do { if (arg0 == 6) {
             *(f32 *)((u8 *)ent + 0x28) = *(f32 *)0x202C54;
-        }
+        } } while (0);
         if (arg0 == 0x14) {
             *(f32 *)((u8 *)ent + 0x28) = *(f32 *)0x202C58;
         }

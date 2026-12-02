@@ -48,9 +48,8 @@ typedef struct
 void func_8025AAE4(void *arg0)
 {
   void *D_203964_arg;
-  s32 sp30[9];
+  s32 sp30[10];
   f32 sp50;
-  s32 sp54;
   f32 sp58;
   f32 temp_fs0;
   f32 temp_fs0f;
@@ -126,7 +125,7 @@ void func_8025AAE4(void *arg0)
         if (temp_fv1 < temp_fs1)
         {
           var_s1 = 0xA;
-          sp54 = 0;
+          sp30[9] = 0;
           ((PtrRec_temp_s0 *) temp_s0)->f28 = temp_fs1;
           do
           {

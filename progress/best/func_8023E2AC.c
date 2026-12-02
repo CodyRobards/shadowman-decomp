@@ -64,7 +64,6 @@ void func_8023E2AC(void *arg0, void *arg1)
   s32 var_s2;
   s32 var_s4;
   s32 var_s5;
-  s32 var_s5_2;
   s32 var_s6;
   u16 temp_a0;
   u16 temp_a2;
@@ -72,7 +71,6 @@ void func_8023E2AC(void *arg0, void *arg1)
   void *temp_s7;
   void *var_s0;
   void *var_s3;
-  void *var_v1;
   D_80061A10 = ((Rec_func_8023E2AC_arg0 *) arg0)->m64;
   temp_v1 = ((Rec_func_8023E2AC_arg0 *) arg0)->m80;
   temp_s7 = ((Rec_func_8023E2AC_arg1 *) arg1)->m48;
@@ -81,28 +79,27 @@ void func_8023E2AC(void *arg0, void *arg1)
   {
     var_s5 = 0;
     func_802397D0(D_8005EA2C + 0x3C);
-    var_v1 = D_8005EA2C;
     do
     {
+      ((Rec_func_8023E2AC_var_v1 *) ((void *)((u8 *)D_8005EA2C + (var_s5 - 1) * 4)))->m3C = (f32) (((Rec_func_8023E2AC_var_v1 *) ((void *)((u8 *)D_8005EA2C + (var_s5 - 1) * 4)))->m3C * (*((f32 *) 0x202628)));
       var_s5 += 1;
-      ((Rec_func_8023E2AC_var_v1 *) var_v1)->m3C = (f32) (((Rec_func_8023E2AC_var_v1 *) var_v1)->m3C * (*((f32 *) 0x202628)));
-      var_v1 += 4;
     }
     while (var_s5 < 0xC);
     var_s4 = 0xFF;
     var_s6 = ((Rec_func_8023E2AC_arg1 *) arg1)->m40;
-    var_s5_2 = 0;
+    var_s5 = 0;
     sp40 = 0;
     if (((Rec_func_8023E2AC_temp_s7 *) temp_s7)->m0 != 0)
     {
-      var_s3 = ((Rec_func_8023E2AC_temp_s7 *) temp_s7)->m8 + 6;
+      var_s3 = ((Rec_func_8023E2AC_temp_s7 *) temp_s7)->m8;
+      var_s3 += 6;
       do
       {
-        func_802398C8(D_8005EA2C + 0x3C, var_s6, sp10);
+        do { func_802398C8(D_8005EA2C + 0x3C, var_s6, sp10); } while (0);
         var_s4 &= func_8023E4F8(*((u16 *) (((s8 *) var_s3) + 2)), sp10, *((u16 *) (((s8 *) var_s3) + (-2))), &sp40);
         if ((*((u16 *) (((s8 *) var_s3) + 0))) != 0)
         {
-          var_s2 = 0;
+      var_s2 = 0;
           {
             void *__fence_temp_s7;
             do
@@ -115,7 +112,6 @@ void func_8023E2AC(void *arg0, void *arg1)
           if (inline_fn(((s8 *) var_s3) + 0))
           {
             var_s0 = var_s1 + 6;
-            do
             {
               do
               {
@@ -124,14 +120,13 @@ void func_8023E2AC(void *arg0, void *arg1)
               }
               while (var_s2 < ((s32) (*((u16 *) (((s8 *) var_s3) + 0)))));
             }
-            while (0);
           }
         }
-        var_s5_2 += 1;
         var_s3 += 0xC;
+        var_s5 += 1;
         var_s6 += 0x40;
       }
-      while (var_s5_2 < ((s32) ((Rec_func_8023E2AC_temp_s7 *) temp_s7)->m0));
+      while (var_s5 < ((s32) ((Rec_func_8023E2AC_temp_s7 *) temp_s7)->m0));
     }
     if (arg0 == (&D_80075568))
     {

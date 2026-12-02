@@ -39,10 +39,10 @@ int *__repair_home0 = &arg0;
     func_80234B70(sp10);
     temp_fv1f = sp10[0] * (f32) M2C_FIELD(D_8007AFF8, u8 *, 0x3E);
     sp10[0] = temp_fv1f;
-    temp_fv1 = sp10[2] * (f32) M2C_FIELD(D_8007AFF8, u8 *, 0x3E);
-    sp10[2] = temp_fv1;
+    do { temp_fv1 = sp10[2] * (f32) M2C_FIELD(D_8007AFF8, u8 *, 0x3E); } while (0);
+    do { do { do { sp10[2] = temp_fv1; } while (0); } while (0); } while (0);
     temp_fv1f_2 = temp_fv1f + M2C_BITWISE(f32, (*__repair_home0));
-    { sp10[0] = temp_fv1f_2; }
+    { do { sp10[0] = temp_fv1f_2; } while (0); }
     sp10[1] += arg1 + D_8007AFE4;
     temp_fv1_2 = temp_fv1 + arg2;
     sp20[1] = arg1 - *(f32 *)0x21412C;

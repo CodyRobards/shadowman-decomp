@@ -49,7 +49,8 @@ s32 func_80108EEC(void) {
  D_80044E90=0;
  if (*(s16 *)(base+0x16)==0) return -1;
  result=-1; obj=NULL; best=0.0f; i=0; p=base;
-loop:
+for (;;)
+{
  d=(((Rec_func_80108EEC_p *) p)->m1C); idx=result<<16;
  if(d!=(void *)-1) {
   c=(((Rec_func_80108EEC_p *) p)->m24);
@@ -69,10 +70,12 @@ loop:
     }
    }
    i++;p+=0xC;
-   if(i<5)goto loop;
+   if(i<5)continue;
    idx=result<<16;
   }
  }
+break;
+}
  idx=idx>>16;
  if(idx!=-1) {
   if(obj==NULL) return *(idx+D_8004DF50);
