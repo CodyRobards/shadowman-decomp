@@ -5454,14 +5454,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0df450d9e9bd79ec23babf4f3faf6177e1be7b82cb353cdf876316a8ef005323"
  },
  {
-  "function": "func_80287608",
-  "text": "Draft did not compile: the m2c expression `(u8)(D_8007AFF8+0x40) * 0x6C + D_212078` adds an array pointer to an int and then casts to f32. Fix the pointer arithmetic (the D_212078 offset should be applied to a byte pointer) before scoring anything. Not yet scored.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795495490.234479,
-  "score_before": 1881,
-  "score_after": 1881
- },
- {
   "function": "func_802BFAE8",
   "text": "Best candidate 705/50 instructions (rechecked). Main arithmetic/loop matches, including three signed halfword scaling ops per row. My alternate pointer-temp rewrite scored 1855; restore saved best. Local repair variants assignment_at_use and inferred_record_layout were neutral (705); structured_backedge regressed to 1860. Remaining diff: target begins `addu a2,zero,zero; lui a1,%hi(D_800755CC)` before loading the D_80072C18/D_80075560 chain; candidate places loop counter init later, and materializes D_800755CC after computing row address. Target then uses a3 for row struct, a1 for global table ptr, v0 for table load; best candidate allocates a1/v1/a0 differently, yielding 14 mismatch rows and score 705.",
   "by": "codex-gpt-6-luna-low-4",
@@ -21510,15 +21502,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
  },
  {
-  "function": "func_80287608",
-  "text": "Correcting pointer arithmetic and using an s32 result local recovered a current score of 1591, but still trails historical saved 1201. Other attempted explicit result/branch form scored 3898; declaration variants had no score effect. Current residual includes stack frame -0x20 vs target -0x18 and target uses bgtzl $v0 after first call with delay-slot addiu a2,7, then blez $v0 after second. Next step: preserve the score-1591 candidate and restructure short-circuit conditional to reproduce target's branch-likely and delay-slot constant argument; inspect actual callee prototype.\nConverted malformed m2c pointer arithmetic to byte pointer indexing, used s32 result local; score improved 3898\u21921591. Explicit branch rewrite scored worse.\nCurrent residual: stack frame -0x20 not -0x18, branch bgtz/move a0 differs from target bgtzl $v0; target sets a2=7 in delay slot.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795575345.0103571,
-  "score_before": 3408,
-  "score_after": 1591,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
- },
- {
   "function": "func_8028C2E4",
   "text": "Saved best remains score 420 from prior agent; rechecked current candidate still scores 420. Local repair batch statement swap (555), do-while wrapper (1900), and inferred record layout (1545) were all worse. Declaring explicit Obj structure/array base produced score 2349, mostly from extra stack frame. Changing first func_8026F6BC argument to flags-field address scored 580, also worse; introduced extra pointer addiu. Target residual at saved best is mostly register allocation/order: immediate masks expected in $a2/$a3/$t0, D_80045930 base expected in $v1, object pointer in $a1. Target has a 0x18 frame and first func_8026F6BC call with sw $v0,0x44($a1) in its delay slot. No reusable global convention established.\nRechecked the saved best at 420. Tried statement swap, do-while wrapper, explicit inferred record layout, and passing flags-field address as first func_8026F6BC argument; all worse.\nExplicit struct and global-base local force a 0x20 frame; flags-field call argument adds a pointer adjustment. Saved candidate remains best, with register allocation residual.",
   "by": "codex-gpt-6-luna-low-4",
@@ -23369,15 +23352,6 @@
   "created_at": 1795579728.4313772,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_80287608",
-  "text": "Not matched. Saved best 1201 (saved_best) is still the best. This session's rewrites: two-call `if (base[0x66]==0 && (f1(...)>0 || f2(...)>0))` with direct global indexing scores 1386 (best of this session, 2678f3f45ff8d00d65b7); using a literal 0x16 for the third arg instead of v+0x16 removes the real return-value dependency, so v+0x16 must stay. Local pointer variant scores 3313. Residual: target frame 0x18 vs ours 0x20, and target uses bgtzl with delay-slot addiu a2,7 which the compiler does not reproduce. Next step: restore saved_best and test whether the $v0 return value can be kept live by writing `s32 v = f1(...); if (v <= 0) v = f2(...);` with a separate `if (v > 0)` body.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795579741.2825174,
-  "score_before": 1591,
-  "score_after": 1386,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
  },
  {
   "function": "func_8029B4A0",
@@ -25370,15 +25344,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:447eaeb2c82b1d1f66f69d21faf2b489966b081c1ae0c8f8c99e9d9e182a7789"
  },
  {
-  "function": "func_80287608",
-  "text": "Not matched. Saved best 1201 is still the best. Two rewrites this session: a version with base/ent locals scored 3313 (too many saved s-regs, frame 0x30 vs target 0x18); a version using D_8007B1E0 directly with the inlined D_212078 index scored 1591 (frame 0x20, bgtz vs target bgtzl, return-value reuse in a3). Target keeps only s0 and ra, and v0 feeds a3 directly (v+0x16), so v must not be spilled. The 0x6C multiply is shl/sub chain (x*7*4*... = 108x). The 0x64 multiply is (3x*8+x)*4 = 100x. Next step: restore saved_best, then change only the second-call branch to a `bgtzl`-style early-out and drop the fall-through return so the first call's v>0 jumps straight to the body.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795583682.8278906,
-  "score_before": 3313,
-  "score_after": 1591,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
- },
- {
   "function": "func_80106F38",
   "text": "Current recheck reached 430/56 instructions. Saved source baseline preserved. The main residual is D_8004CA1C addressing: target forms symbol address with lui/addiu then tests it; candidate loads from symbol address. An attempted extern type change to s32 was instruction-identical and emitted pointer warning. Other visible differences cluster at prologue register allocation/source entry ordering. Reversed arg0/temp_v1 order was not properly compiled (patch accidentally left a literal backslash newline); no result. Local probes for cfg integer lifetimes, final shift reuse and declaration order did not improve (485 or unchanged).\nChanged D_8004CA1C declaration from extern s32 * to extern s32; score/diff unchanged (430), pointer warning.\nNo instruction change; target addiu symbol address versus candidate lw remains. Current candidate 58c4ddfc0205dc58c30e is compiling, valid baseline.",
   "by": "codex-gpt-6-luna-low-4",
@@ -26919,14 +26884,6 @@
   "score_before": 1188,
   "score_after": 1188,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4498b5662bd28e9dfe25c12ab1c0120edc8adbd565b0d238a3cc79fc46851757"
- },
- {
-  "function": "func_80287608",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unstarted to leave the claim clean. Saved best is 1201 (per prior handoff). Note from previous agent: the m2c draft's `(u8)(D_8007AFF8+0x40)*0x6C + D_212078` expression adds an array pointer to an int; fix the pointer arithmetic before scoring. Next step: restart from the saved best, not the m2c draft.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795585796.1222773,
-  "score_before": 1201,
-  "score_after": 1201
  },
  {
   "function": "func_8026A5E8",
@@ -29473,15 +29430,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:e3d651c1c266f3ebe9fab6dee71a5fa3a7bb187b89ed6043f8183b7a839135f0"
  },
  {
-  "function": "func_80287608",
-  "text": "Stopping at low effort: the saved best (1201) is still the best after 2 clean rewrites (3313, 1591). The blocker is frame/register layout (target frame 0x18, only $s0/$ra saved; my drafts use 0x20-0x30). Next step: restart from saved best (get_candidate base=saved_best) and make the single live pointer match the target's $s0 usage, then compile before any further rewrite.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795590297.4677083,
-  "score_before": 3313,
-  "score_after": 1591,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
- },
- {
   "function": "func_8028C208",
   "text": "Re-verified saved candidate (rev dbc59450b3580e8904eb): score 2095, unchanged, not matched. Target loads the 0x22088/0xFFFEFFFF/0x02000002 constants in a3/a2/t0 before the first halfword store and reloads D_8007AFF8 into v1 after the lui; mine uses a0/a3 for the constants and a1 for the base. The first differing row is `addiu $v1,$zero,-1` (target) vs `ori $a3,$a3,0xffff` (mine). Next step: make the -1 halfword value a separate local (u16 neg1 = 0xFFFF / s16 -1) so the compiler materializes it via addiu into v1, then retry the constant ordering. Stopped at low effort; no further compiles spent after verification.",
   "by": "claude-haiku-low-4",
@@ -31245,15 +31193,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:c9fe64ca127e98dd24d54f0f2b50e92366b32c72e4fb8346d407137a7bde87df"
  },
  {
-  "function": "func_80287608",
-  "text": "Best is 1125 (77.9%), from C that reads D_8007B1E0 directly on each access (no base temp). The remaining diff is control flow at the `||`/shared body: the target uses bgtzl to jump into the body with a2=7 in the delay slot, and mine emits `move $a3,$v0` twice and tests $a3. Tried, all still 1125: nested `if (v<=0)` with early return; second-call-in-else then `if (v>0)` with `n=7` local. Next step: the target's shared body suggests the first call's result is tested with `> 0` directly into the body (bgtzl), so try a single `if (v > 0) goto body;` form with an explicit label, or a `do {} while(0)` wrapper. Not attempted: any other compiler flag.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795620996.8389413,
-  "score_before": 2848,
-  "score_after": 1125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
- },
- {
   "function": "func_802BA3A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session (I only read the target). Target asm: args arg0/arg1/arg2 stay live across the jal to func_8023A0DC in callee-saved FP regs (fs0, fs0f, fs1) and are scaled by the constant at 0x217F34 AFTER the call (lui/lwc1 $ft0 then mul.s). The 0x217F34 scale is loaded after the call, not before. Then s0 -= 0x34 and the three float fields at 0x24/0x28/0x2C of s0 are updated, followed by three lh/sub/trunc/sh updates on D_80075558 at 0x38/0x3A/0x3C. Frame is 0x48 with sw $ra at 0x2c, $s0 at 0x10 arg slot. Untested next step: make the three scaled values locals computed after the call (arg*scale), keep the 0x217F34 constant as a float literal read after the call, and only then fix the callee prototype.",
   "by": "claude-haiku-low-3",
@@ -32411,15 +32350,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
- },
- {
-  "function": "func_80287608",
-  "text": "Best 490 (90.3%) this session, from saved 1201/1881. Current C uses a separate s32 w for the second call result and copies into v only on the fallthrough path. Residual: target has `bgtzl $v0, 0x50` (branch-likely on first-call result, delay slot addiu $a2,$zero,7); ours copies v into $a3 (`move $a3,$v0`) and branches on $a3.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795625328.8449872,
-  "score_before": 630,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
  },
  {
   "function": "func_8028AC90",
@@ -37744,15 +37674,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:752ae3465853e7a75691324f24995705b4e13846cae165d7d50e7fc42a94217e"
  },
  {
-  "function": "func_80287608",
-  "text": "Best saved 490 (candidate 624053c2a69fbe46e1bc). Target keeps the second func_8010EE1C result in $v0 and tests it with bgtzl/blez; the candidate copies it to $a3 first, which causes the register-only diffs. Tried folding the second result into v (no w local): 630, worse. Untested next step: restore the saved best and change only the D_212078 base-load order relative to the call-argument setup.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795666103.5379558,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
- },
- {
   "function": "func_802B5C98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unchanged because the MCP server was timing out and I was stopping. The saved C has `D_8007DB88` declared as `extern char[]` and the compile failed with 'undeclared' on the earlier draft; recheck the declaration before any further compile. Next step: fix the D_8007DB88 declaration, then compile the saved 430 source once and try the 0x8C store ordering from the previous handoffs.",
   "by": "claude-haiku-low-26",
@@ -42211,14 +42132,6 @@
   "score_before": 2540,
   "score_after": 2540,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:bdd009ae4c43363d4b0e256a588613619a6316e11091a79bc1a4d4ea1137f576"
- },
- {
-  "function": "func_80287608",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unstarted. The current candidate does not compile: `D_212078` is declared as `u8[]` but the expression `(__base_D_212078 + D_8007AFF8[0x40] * 0x6C)` uses it as a base pointer, and `D_8006A4FC + 0x24` adds to an s32 extern. Next step: fix the pointer arithmetic, declare D_212078 as a byte array with a struct-like element stride of 0x6C, and recompile before scoring the saved best of 1201.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795682094.9823754,
-  "score_before": 490,
-  "score_after": 490
  },
  {
   "function": "func_8021DD60",
@@ -50820,15 +50733,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e7f19249e4da2efe1423fd8031b95968487eff68f851ce09887c48807bd63aab"
  },
  {
-  "function": "func_80287608",
-  "text": "Not matched; saved best 490 stays. Rewrote from assembly: no base local (reload D_8007B1E0 each use, else extra s-regs and a 0x28 frame), the rest as the saved draft. Best rewrite 1120 (78%): the diff is the branch on v. Target uses bgtzl with `addiu $a2,$zero,7` in its delay slot, then `addiu $a3,$v0,0x16`. Candidate uses a move/bgtz and sets a2 later. A goto variant also gave 1120.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795714811.7464607,
-  "score_before": 1881,
-  "score_after": 1120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
- },
- {
   "function": "func_802C15D4",
   "text": "Not matched (best this session 4600 at 47.1%; saved best 3332 remains). Target loop: s0 = record pointer stepping 0x24 bytes, 14 iterations (sltiu 0xE); record: +0 id (compared to *(D_8002DBD0+0x14)), +4 f4, +8 u8 flag==1, +0xC..0x14 Trip copied to D_80045680, +0x18 s32 passed to func_8023DF7C, +0x1C/+0x20 f32 to D_80044E9C/D_8007BDA0. Call func_80266BA4(*(s32*)(*(D_80030C58+D_800755D9*4)), 2, D_002C1034) with a2 materialised before the store block. arg0 is kept in $fp (saved at 0x38), which my rewrites did not reproduce; the saved candidate instead uses $s7 for it.\nclean pointer-walk loop with local char *g = D_8002DBD0 and Rec struct (id, f4, flag, Trip t, f18, f1c, f20), 0x24 stride\n47.1% (4600); first mismatch is prologue: target saves $fp at 0x38 and moves arg0 into $fp; candidate uses $s2 for the sw and register set differs",
   "by": "claude-haiku-low-8",
@@ -56610,15 +56514,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:deb3db8beb859c10836d848fd58d7241ae07e048f398445d707931e268ea7bb1"
  },
  {
-  "function": "func_80287608",
-  "text": "Compiles now (score 490, same as saved best). Fixed the D_212078 error by indexing it as a byte array: D_212078[D_8007AFF8[0x40] * 0x6C + 0x24] * 0x64. Remaining diff: target keeps v in $v0 and tests it with bgtzl/blez on $v0 directly, and computes a3 = v+0x16 only after the branch joins. Mine copies v into $a3 early (move $a3,$v0 twice). Tried merging w into v (single variable, no w): scored 630, worse. Next step: try a version where the second call's result is held in a separate variable and the first call's v is consumed by the branch before any copy, or try reordering the f32 arg expression so the D_212078 address load comes before the a3 computation.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795737982.1202176,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
- },
- {
   "function": "func_802228F0",
   "text": "Verified saved baseline score 700/292 bytes. Target reloads arg1+0x30 into fv1 before range tests; candidate reuses the earlier value and omits the lwc1. Relocating 0x200184 earlier worsened to 2070; statement group order and float temp merge left score unchanged.",
   "by": "codex-gpt-6-luna-low-7",
@@ -59558,15 +59453,6 @@
   "score_before": 1860,
   "score_after": 1860,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dccfaa58686281dd6c07c312452b275a237e8ae134b69bdb682a2cbca4a5c17b"
- },
- {
-  "function": "func_80287608",
-  "text": "Restored saved best revision 624053c2a69fbe46e1bc (score 480) before release. Fixed malformed array indexing to byte pointer offset `*((base + index*0x6C) + 0x24)`; compiles, score remained 480 and yields target's byte load/scale arithmetic. Tested equivalent condition `v < 1` vs `v <= 0`; no score/diff change. Next: target uses bgtzl $v0 directly to short-circuit after first positive call, while current C emits redundant move $a3,$v0 and branch to a later target. Restructure without assigning v in a separate if: express `if ((v = call(...)) > 0 || (v = call(...)) > 0) { ... }`, use v directly as argument, and revisit extern types/pointer forms for D_212078/global D_8006A4FC so globals and delays schedule as target.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795810910.7574494,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
  },
  {
   "function": "func_802D928C",
@@ -63581,14 +63467,6 @@
   "created_at": 1795833211.7017515,
   "score_before": 3125,
   "score_after": 3125
- },
- {
-  "function": "func_80287608",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without a compile. The saved best (480) is the candidate that compiles; the other saved candidate has a compile error for undeclared D_212078 and D_8006A4FC. Next step: compile the saved best as-is, then check whether the target's `bgtzl $v0` short-circuit after the first positive call can be expressed as `if (v > 0)` before the second call.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795833236.627079,
-  "score_before": 480,
-  "score_after": 480
  },
  {
   "function": "func_802D5FA4",
@@ -86722,15 +86600,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2dabae0aa16d4278a8940dfc7235f442de2880d18dfd7e66dc81154eb807bf50"
  },
  {
-  "function": "func_80287608",
-  "text": "Corrected globals/types and call argument: D_00212078 is an array base; D_8006A4FC should be passed at +0x24. Recompiled source improved from 1580 to 605 to 495, but did not beat inherited historical 480. Remaining differences: target keeps first call result in v0 and uses bgtzl/blez v0; candidates keep it in a3 and branch at different offsets. Direct || versus nested if produced same 495 diff. Next step: recover saved_best and try making each call expression directly feed the condition without a named result local, while preserving target delay-slot constant 7.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796077849.3918338,
-  "score_before": 1580,
-  "score_after": 495,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
- },
- {
   "function": "func_802B0140",
   "text": "Saved candidate remains score 1514 after two local-repair batches (signedness, declaration_order, merge_integer_lifetimes, temporary_hoist); all six trials tied baseline. Matched callee func_802968C0 is confirmed s32 func(s32, f32), so its caller declaration is correct. The main mismatch starts with saving func_80296738's return in sp+0x90 in the target's branch delay slot, then loading arg0 offsets 0x54/58/5C into v1/t0/t1 before the next call; candidate instead starts call setup at the first difference and loads offsets in a different order. Next step: represent the 0x54/0x58/0x5C reads as a single 3-word struct copy into stack +0x34 before func_802968C0 to encourage target load/store ordering.",
   "by": "codex-gpt-6-luna-low-17",
@@ -89214,15 +89083,6 @@
   "created_at": 1796152422.6806257,
   "score_before": 570,
   "score_after": 570
- },
- {
-  "function": "func_80287608",
-  "text": "Best 370 (revision 71e0af9be487ebc28686, saved). Only 4 rows differ: target has `bgtzl $v0` with `addiu $a2,$zero,7` in delay slot and `addiu $a3,$v0,0x16` later; mine has `bgtz` with `addiu $a3,$v0,0x16` in the slot. Source shape: D_212078 as 0x6C-stride struct array (u8 at 0x24); `a = v + 0x16` assigned right after each call, then `if (v <= 0)`. Tried: a assigned after merge (475), single v (630). Next step: get the a3 add to occur after the 7 load, e.g. pass `7` via a local assigned before the first call, or compute a after the check in both branches via goto-free duplicated call blocks.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796152467.2588313,
-  "score_before": 1881,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
  },
  {
   "function": "func_802B33D8",
@@ -93058,5 +92918,145 @@
   "score_before": 280,
   "score_after": 280,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5099c8cf1483ab1076cf1cf4fb6abfdea7d7d48dcd97dfc27b35d28ecef6fbd3"
+ },
+ {
+  "function": "func_80287608",
+  "text": "Draft did not compile: the m2c expression `(u8)(D_8007AFF8+0x40) * 0x6C + D_212078` adds an array pointer to an int and then casts to f32. Fix the pointer arithmetic (the D_212078 offset should be applied to a byte pointer) before scoring anything. Not yet scored.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795495490.234479,
+  "score_before": 1881,
+  "score_after": 1881
+ },
+ {
+  "function": "func_80287608",
+  "text": "Correcting pointer arithmetic and using an s32 result local recovered a current score of 1591, but still trails historical saved 1201. Other attempted explicit result/branch form scored 3898; declaration variants had no score effect. Current residual includes stack frame -0x20 vs target -0x18 and target uses bgtzl $v0 after first call with delay-slot addiu a2,7, then blez $v0 after second. Next step: preserve the score-1591 candidate and restructure short-circuit conditional to reproduce target's branch-likely and delay-slot constant argument; inspect actual callee prototype.\nConverted malformed m2c pointer arithmetic to byte pointer indexing, used s32 result local; score improved 3898\u21921591. Explicit branch rewrite scored worse.\nCurrent residual: stack frame -0x20 not -0x18, branch bgtz/move a0 differs from target bgtzl $v0; target sets a2=7 in delay slot.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795575345.0103571,
+  "score_before": 3408,
+  "score_after": 1591,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "Not matched. Saved best 1201 (saved_best) is still the best. This session's rewrites: two-call `if (base[0x66]==0 && (f1(...)>0 || f2(...)>0))` with direct global indexing scores 1386 (best of this session, 2678f3f45ff8d00d65b7); using a literal 0x16 for the third arg instead of v+0x16 removes the real return-value dependency, so v+0x16 must stay. Local pointer variant scores 3313. Residual: target frame 0x18 vs ours 0x20, and target uses bgtzl with delay-slot addiu a2,7 which the compiler does not reproduce. Next step: restore saved_best and test whether the $v0 return value can be kept live by writing `s32 v = f1(...); if (v <= 0) v = f2(...);` with a separate `if (v > 0)` body.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795579741.2825174,
+  "score_before": 1591,
+  "score_after": 1386,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "Not matched. Saved best 1201 is still the best. Two rewrites this session: a version with base/ent locals scored 3313 (too many saved s-regs, frame 0x30 vs target 0x18); a version using D_8007B1E0 directly with the inlined D_212078 index scored 1591 (frame 0x20, bgtz vs target bgtzl, return-value reuse in a3). Target keeps only s0 and ra, and v0 feeds a3 directly (v+0x16), so v must not be spilled. The 0x6C multiply is shl/sub chain (x*7*4*... = 108x). The 0x64 multiply is (3x*8+x)*4 = 100x. Next step: restore saved_best, then change only the second-call branch to a `bgtzl`-style early-out and drop the fall-through return so the first call's v>0 jumps straight to the body.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795583682.8278906,
+  "score_before": 3313,
+  "score_after": 1591,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unstarted to leave the claim clean. Saved best is 1201 (per prior handoff). Note from previous agent: the m2c draft's `(u8)(D_8007AFF8+0x40)*0x6C + D_212078` expression adds an array pointer to an int; fix the pointer arithmetic before scoring. Next step: restart from the saved best, not the m2c draft.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795585796.1222773,
+  "score_before": 1201,
+  "score_after": 1201
+ },
+ {
+  "function": "func_80287608",
+  "text": "Stopping at low effort: the saved best (1201) is still the best after 2 clean rewrites (3313, 1591). The blocker is frame/register layout (target frame 0x18, only $s0/$ra saved; my drafts use 0x20-0x30). Next step: restart from saved best (get_candidate base=saved_best) and make the single live pointer match the target's $s0 usage, then compile before any further rewrite.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795590297.4677083,
+  "score_before": 3313,
+  "score_after": 1591,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "Best is 1125 (77.9%), from C that reads D_8007B1E0 directly on each access (no base temp). The remaining diff is control flow at the `||`/shared body: the target uses bgtzl to jump into the body with a2=7 in the delay slot, and mine emits `move $a3,$v0` twice and tests $a3. Tried, all still 1125: nested `if (v<=0)` with early return; second-call-in-else then `if (v>0)` with `n=7` local. Next step: the target's shared body suggests the first call's result is tested with `> 0` directly into the body (bgtzl), so try a single `if (v > 0) goto body;` form with an explicit label, or a `do {} while(0)` wrapper. Not attempted: any other compiler flag.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795620996.8389413,
+  "score_before": 2848,
+  "score_after": 1125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "Best 490 (90.3%) this session, from saved 1201/1881. Current C uses a separate s32 w for the second call result and copies into v only on the fallthrough path. Residual: target has `bgtzl $v0, 0x50` (branch-likely on first-call result, delay slot addiu $a2,$zero,7); ours copies v into $a3 (`move $a3,$v0`) and branches on $a3.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795625328.8449872,
+  "score_before": 630,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "Best saved 490 (candidate 624053c2a69fbe46e1bc). Target keeps the second func_8010EE1C result in $v0 and tests it with bgtzl/blez; the candidate copies it to $a3 first, which causes the register-only diffs. Tried folding the second result into v (no w local): 630, worse. Untested next step: restore the saved best and change only the D_212078 base-load order relative to the call-argument setup.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795666103.5379558,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unstarted. The current candidate does not compile: `D_212078` is declared as `u8[]` but the expression `(__base_D_212078 + D_8007AFF8[0x40] * 0x6C)` uses it as a base pointer, and `D_8006A4FC + 0x24` adds to an s32 extern. Next step: fix the pointer arithmetic, declare D_212078 as a byte array with a struct-like element stride of 0x6C, and recompile before scoring the saved best of 1201.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795682094.9823754,
+  "score_before": 490,
+  "score_after": 490
+ },
+ {
+  "function": "func_80287608",
+  "text": "Not matched; saved best 490 stays. Rewrote from assembly: no base local (reload D_8007B1E0 each use, else extra s-regs and a 0x28 frame), the rest as the saved draft. Best rewrite 1120 (78%): the diff is the branch on v. Target uses bgtzl with `addiu $a2,$zero,7` in its delay slot, then `addiu $a3,$v0,0x16`. Candidate uses a move/bgtz and sets a2 later. A goto variant also gave 1120.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795714811.7464607,
+  "score_before": 1881,
+  "score_after": 1120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "Compiles now (score 490, same as saved best). Fixed the D_212078 error by indexing it as a byte array: D_212078[D_8007AFF8[0x40] * 0x6C + 0x24] * 0x64. Remaining diff: target keeps v in $v0 and tests it with bgtzl/blez on $v0 directly, and computes a3 = v+0x16 only after the branch joins. Mine copies v into $a3 early (move $a3,$v0 twice). Tried merging w into v (single variable, no w): scored 630, worse. Next step: try a version where the second call's result is held in a separate variable and the first call's v is consumed by the branch before any copy, or try reordering the f32 arg expression so the D_212078 address load comes before the a3 computation.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795737982.1202176,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "Restored saved best revision 624053c2a69fbe46e1bc (score 480) before release. Fixed malformed array indexing to byte pointer offset `*((base + index*0x6C) + 0x24)`; compiles, score remained 480 and yields target's byte load/scale arithmetic. Tested equivalent condition `v < 1` vs `v <= 0`; no score/diff change. Next: target uses bgtzl $v0 directly to short-circuit after first positive call, while current C emits redundant move $a3,$v0 and branch to a later target. Restructure without assigning v in a separate if: express `if ((v = call(...)) > 0 || (v = call(...)) > 0) { ... }`, use v directly as argument, and revisit extern types/pointer forms for D_212078/global D_8006A4FC so globals and delays schedule as target.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795810910.7574494,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without a compile. The saved best (480) is the candidate that compiles; the other saved candidate has a compile error for undeclared D_212078 and D_8006A4FC. Next step: compile the saved best as-is, then check whether the target's `bgtzl $v0` short-circuit after the first positive call can be expressed as `if (v > 0)` before the second call.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795833236.627079,
+  "score_before": 480,
+  "score_after": 480
+ },
+ {
+  "function": "func_80287608",
+  "text": "Corrected globals/types and call argument: D_00212078 is an array base; D_8006A4FC should be passed at +0x24. Recompiled source improved from 1580 to 605 to 495, but did not beat inherited historical 480. Remaining differences: target keeps first call result in v0 and uses bgtzl/blez v0; candidates keep it in a3 and branch at different offsets. Direct || versus nested if produced same 495 diff. Next step: recover saved_best and try making each call expression directly feed the condition without a named result local, while preserving target delay-slot constant 7.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796077849.3918338,
+  "score_before": 1580,
+  "score_after": 495,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
+ },
+ {
+  "function": "func_80287608",
+  "text": "Best 370 (revision 71e0af9be487ebc28686, saved). Only 4 rows differ: target has `bgtzl $v0` with `addiu $a2,$zero,7` in delay slot and `addiu $a3,$v0,0x16` later; mine has `bgtz` with `addiu $a3,$v0,0x16` in the slot. Source shape: D_212078 as 0x6C-stride struct array (u8 at 0x24); `a = v + 0x16` assigned right after each call, then `if (v <= 0)`. Tried: a assigned after merge (475), single v (630). Next step: get the a3 add to occur after the 7 load, e.g. pass `7` via a local assigned before the first call, or compute a after the check in both branches via goto-free duplicated call blocks.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796152467.2588313,
+  "score_before": 1881,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
  }
 ]
