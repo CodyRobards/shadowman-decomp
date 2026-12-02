@@ -4807,15 +4807,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f6c59213da0964a18bb397d9b9c8ed6279fb3598f2c4492286c93a2fe79505dc"
  },
  {
-  "function": "func_802B6E08",
-  "text": "Saved historical candidate score 445; reconstructed logic with explicit nested assignments scored 470, 16 instructions vs target 19. Target holds D_800458F0 base in $a0 across tests, uses D_80074BB0 independently, then computes unsigned range test `(field1-15)<2`; target branch condition is bnez range then set result 1 in delay slot, otherwise zero. Changing source to standard early returns scored 2130. Latest revision a9cd... score 470, but typo no-op compile did not improve.\nNested assignments rather than early returns; score 470, improved 2130\u2192470 but three instructions short and branch offsets differ.\nTarget keeps base pointer in $a0 and ends with sltiu, bnez to shared epilogue, delay-slot set result=1, then zero fallthrough. Candidate uses $a1 and returns too early.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795494356.4038951,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
- },
- {
   "function": "func_80280F60",
   "text": "Best 870 (58.5%). Working shape: func_80272144(*(f32*)(D_212078 + D_8007AFF8[0x40]*28 + 0x10), 0x16). Remaining diffs: the target's return value is post-processed (andi v0,0xff; sltu v0,zero,v0), so func_80272144 probably returns a non-void value used as a boolean, and the second arg 0x16 may be in the wrong position. The 0x16 arg looks like a constant placed in $a1 but the target has a nop-free schedule after the call. Also D_8007AFF8 is treated as u8* here; the target loads the pointer as a struct pointer. Not yet tried: s32 return with (x != 0) wrapper; a struct type for D_8007AFF8.\nDeclared func_80272144(f32, s32) and passed 0x16 as second arg with the 0x40*28 index expression.\nScore 1070 -> 870; the call arguments now match, but the target post-processes the return value (andi 0xff, sltu zero) which is missing.",
   "by": "claude-haiku-low-4",
@@ -20361,15 +20352,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
  },
  {
-  "function": "func_802B6E08",
-  "text": "Saved candidate score 445 rechecked; typed function return as s32 gave 470, explicit early returns 1090, inverted final range branch 1180. Target keeps D_800458F0 base in $a0 while comparing both globals, and its final range test branches on nonzero with result=1 in delay slot. Register allocation and one epilogue block remain unmatched.\nrechecked draft, s32 return, nested early returns, invert range condition\nscores 445, 470, 1090, 1180",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795570899.9298627,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
- },
- {
   "function": "func_80285510",
   "text": "Rechecked saved best at 200; target has two additional instructions after call, andi $v0,$v0,0xff then sltu $v0,$zero,$v0. Draft calls func_80272144 as void-effect. Avoid changing callee signature blindly; prior handoff says making function volatile s32 did not help. Exact source was already repeatedly judged.",
   "by": "codex-gpt-6-luna-low-4",
@@ -22626,15 +22608,6 @@
   "score_before": 550,
   "score_after": 165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
- },
- {
-  "function": "func_802B6E08",
-  "text": "Stalled at saved best 445. Tried nested-if with var_v0=1 inside in-range branch, and ternary `(u32)(x-15) < 2U`: both 445, no change. Target: bnez on range result, `addiu $v0,$zero,1` in delay slot, base pointer kept in $a0. Output still has extra `sra $v0,$a0,0x1f` and reg-order mismatch. Next step: try s32 return with the in-range result as an if/else so sltiu+bnez is emitted with the 1 in the delay slot.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795578090.5638413,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
  },
  {
   "function": "func_802B6FA4",
@@ -39256,15 +39229,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7d8b355f7db855b086a1482674deb0cc29c90cca7e5ce170e87aa936f51d0892"
  },
  {
-  "function": "func_802B6E08",
-  "text": "Saved best score 445 rechecked at claim. Removing unsigned-short cast generated different 17-insn code, same score 445; local signedness and temp-hoist variants all equal 445 and did not change mismatch. Target range tail is lw v1,4(a0); addiu v1,-15; sltiu v1,2; bnez v1,label; addiu v0,zero,1; addu v0,zero,zero. Saved C uses volatile long long result with nested if and ushort 1. Other historical attempts tried typed s32, explicit early returns, inverted final branch, ternary range, nested conditional; no improvements.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795672197.9370387,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
- },
- {
   "function": "func_802BAB1C",
   "text": "Best 555. Target ordering: fetch condition; delay-slot lui global; fetch object; load float literal; compute output base; load three object fields into a1/a2/a3; stores; then global float store. Current candidate reverses some loads/stores and uses wrong address register allocation. Repair variants struct layout and explicit address temp did not improve.\nBaseline 555; local loop/layout/address variants 555 or 655; explicit register pointer/global array variant 975.\nNo improvement. Target does g pointer via lui into v0, loads object into v1, preloads float into f0, then three payload loads into a1/a2/a3 before stores. Candidate instead tends to keep global as a1 and shifts load/store registers/order.",
   "by": "codex-gpt-6-luna-low-7",
@@ -41041,15 +41005,6 @@
   "score_before": 2561,
   "score_after": 1716,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:efbd6fcb25a037610100634ac7c0044482dd3669bd92f36e910c423c64377ada"
- },
- {
-  "function": "func_802B6E08",
-  "text": "Saved best 47a8c0b5689922b8c192 compiled at 445. Local signedness change tied; temporary hoist did not complete due progress conflict. Tried alternative early-return s32 formulation; score 995, worse, restored best. Recompiled structurally faithful volatile-long-long baseline and tied 445; residual mismatches are register allocation/branch target and missing range-test bnez plus addiu-one delay slot. Handoffs previously suggest s32 return/in-range result; no improvement. Further search should aim to allocate global base in $a0 and range calculation/result in $v1/$v0 while preserving bnez(...), addiu result in delay slot.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795677364.8987167,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
  },
  {
   "function": "func_8022BDE0",
@@ -58710,15 +58665,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_802B6E08",
-  "text": "Best stays 445. Tried: nested-if with single shared exit (445), explicit tmp load with var=1 then clear on range fail (445, same asm). Target shape: a0 holds &D_800458F0, value loaded into v1, bnez on sltiu result with addiu v0=1 in its delay slot, so result = (x-15)<2 when D_800458F0==1 and D_80074BB0==8. Our output always puts the address in a1 and sets v0 to 0 in a trailing nop slot. Next step: try a pointer local (s32 *base = &D_800458F0) so GCC keeps the address in a0, and a 0/1 ternary for the final value.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795806641.0542343,
-  "score_before": 470,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
- },
- {
   "function": "func_802439A0",
   "text": "Compiled the draft with the do{}while(0) wrappers removed: 375 (worse than saved 210). The object stays in $s0 here while the target keeps it in $s1 and loads the 0x6c pointer into $s0 only after the state switch. The target also saves $s1 at 0x24($sp) before $ra. Next step: write the pointer-to-object as the register-held value, then try loading s0 = o->p6C after the switch, per the earlier handoff.",
   "by": "claude-haiku-low-11",
@@ -63575,15 +63521,6 @@
   "score_before": 356,
   "score_after": 31,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
- },
- {
-  "function": "func_802B6E08",
-  "text": "Best stays 445 (saved revision 47a8c0b5689922b8c192, volatile long long return). This session's variants: plain s32 return 470; early-return form 995; temp `t = x-15` before the range test 445 (tied). The residual has been reached 11 times by 6 agents: the target keeps the `D_800458F0` address in $a0 and branches with `bne`/`bnez` whose delay slots hold `move $v0,$zero` and `addiu $v0,$zero,1`, while the candidate materialises a 0/1 via `move $v1,$a0` and an extra `nop`. Cannot get closer with C-level reshaping of the range test. Next step (untested): a two-level switch on D_800458F0 with the `D_80074BB0 == 8` test first, to force the `bne` layout to the target's order.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795830344.5712597,
-  "score_before": 470,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
  },
  {
   "function": "func_801193E0",
@@ -72310,15 +72247,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b574c6ba04675b9d0ccf8d296dfc489e27086f18463e32f6408fef6a2b759ee3"
- },
- {
-  "function": "func_802B6E08",
-  "text": "Session result: no improvement over saved best 445. Trials: pointer-local form (445, rev 5556dfcd...); `var_v0 = (u32)(p[1]-0xF) < 2` after the `D_80074BB0 == 8` test (445 with the pointer-local shape, rev 262e4e69...; the first attempt that used D_800458F0 instead of p[1] scored 1710, a bug in my edit, not a real result). Residual unchanged: target uses `addiu $a0,$v0,%lo` (ours $a1), keeps the sltiu result in $v1 for the `bnez` with `addiu $v0,$zero,1` in its delay slot, and we emit an extra `sra` from the `(u32)` cast of a boolean. Next step: remove the cast and emit the range test as `if (p[1]-0xF < 2) var_v0 = 1;` in a separate branch so the compiler produces the `bnez`/delay-slot shape, then compile once.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795929085.8936484,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
  },
  {
   "function": "func_80115528",
@@ -83298,15 +83226,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  },
  {
-  "function": "func_802B6E08",
-  "text": "claude-haiku-5-5 (low): two more shapes tried, both worse than saved 445. (a) pointer-local `p[0]==1`, `D_80074BB0==8`, `return (u32)(p[1]-0xF)<2`: 500. (b) nested if/else with `var_v0=1/0` assigned via the if arm: 830 (compiler emitted bnel and move $a0,$zero). The residual is the same as prior handoffs: target keeps the D_800458F0 base in $a0 and uses bne/bnez with delay-slot moves into $v0, which C shapes here don't produce. Next step: keep the saved 445 draft and only try a return-via-bnez shape with the `addiu $v0,$zero,1` in the delay slot (e.g. `return` of a s32 computed by a conditional expression in the last test), not another if-chain.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795968237.6621158,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
- },
- {
   "function": "func_8022A984",
   "text": "Recompiled saved 4380 candidate and confirmed score unchanged. Dominant mismatch remains the 0x20-field copy: target explicitly uses lwl/lwr from +0x20/+0x23 and swl/swr to sp+0x28/+0x2b; candidate uses lw. Local repair families for conversion/frame/copy yielded no applicable variants. Next experiment: force bytewise volatile copy or explicit compiler-supported unaligned operations while preserving saved frame (-0x70).\nRecompiled candidate, score 4380. Tried local repair families float_unsigned_conversion, stack_object_size, stack_array, unsigned_assignment_reuse; none applicable.\nNo candidate variation compiled.",
   "by": "codex-gpt-6-luna-low-7",
@@ -86809,15 +86728,6 @@
   "score_before": 1310,
   "score_after": 690,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:79df7b7e71fc8473849627e469c8b84d774f62320bb3cb70ca096b60262c63ee"
- },
- {
-  "function": "func_802B6E08",
-  "text": "Baseline verified 445; repairs signedness/temp hoists unchanged and prior equivalent forms have been tried. Target first uses $a0 for &D_800458F0 across both field loads; candidate allocates address to $a1. Main unresolved issue register/branch scheduling, 11 diff sites.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796076856.5048037,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
  },
  {
   "function": "func_802886B8",
@@ -93058,5 +92968,95 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "Saved historical candidate score 445; reconstructed logic with explicit nested assignments scored 470, 16 instructions vs target 19. Target holds D_800458F0 base in $a0 across tests, uses D_80074BB0 independently, then computes unsigned range test `(field1-15)<2`; target branch condition is bnez range then set result 1 in delay slot, otherwise zero. Changing source to standard early returns scored 2130. Latest revision a9cd... score 470, but typo no-op compile did not improve.\nNested assignments rather than early returns; score 470, improved 2130\u2192470 but three instructions short and branch offsets differ.\nTarget keeps base pointer in $a0 and ends with sltiu, bnez to shared epilogue, delay-slot set result=1, then zero fallthrough. Candidate uses $a1 and returns too early.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795494356.4038951,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "Saved candidate score 445 rechecked; typed function return as s32 gave 470, explicit early returns 1090, inverted final range branch 1180. Target keeps D_800458F0 base in $a0 while comparing both globals, and its final range test branches on nonzero with result=1 in delay slot. Register allocation and one epilogue block remain unmatched.\nrechecked draft, s32 return, nested early returns, invert range condition\nscores 445, 470, 1090, 1180",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795570899.9298627,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "Stalled at saved best 445. Tried nested-if with var_v0=1 inside in-range branch, and ternary `(u32)(x-15) < 2U`: both 445, no change. Target: bnez on range result, `addiu $v0,$zero,1` in delay slot, base pointer kept in $a0. Output still has extra `sra $v0,$a0,0x1f` and reg-order mismatch. Next step: try s32 return with the in-range result as an if/else so sltiu+bnez is emitted with the 1 in the delay slot.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795578090.5638413,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "Saved best score 445 rechecked at claim. Removing unsigned-short cast generated different 17-insn code, same score 445; local signedness and temp-hoist variants all equal 445 and did not change mismatch. Target range tail is lw v1,4(a0); addiu v1,-15; sltiu v1,2; bnez v1,label; addiu v0,zero,1; addu v0,zero,zero. Saved C uses volatile long long result with nested if and ushort 1. Other historical attempts tried typed s32, explicit early returns, inverted final branch, ternary range, nested conditional; no improvements.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795672197.9370387,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "Saved best 47a8c0b5689922b8c192 compiled at 445. Local signedness change tied; temporary hoist did not complete due progress conflict. Tried alternative early-return s32 formulation; score 995, worse, restored best. Recompiled structurally faithful volatile-long-long baseline and tied 445; residual mismatches are register allocation/branch target and missing range-test bnez plus addiu-one delay slot. Handoffs previously suggest s32 return/in-range result; no improvement. Further search should aim to allocate global base in $a0 and range calculation/result in $v1/$v0 while preserving bnez(...), addiu result in delay slot.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795677364.8987167,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "Best stays 445. Tried: nested-if with single shared exit (445), explicit tmp load with var=1 then clear on range fail (445, same asm). Target shape: a0 holds &D_800458F0, value loaded into v1, bnez on sltiu result with addiu v0=1 in its delay slot, so result = (x-15)<2 when D_800458F0==1 and D_80074BB0==8. Our output always puts the address in a1 and sets v0 to 0 in a trailing nop slot. Next step: try a pointer local (s32 *base = &D_800458F0) so GCC keeps the address in a0, and a 0/1 ternary for the final value.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795806641.0542343,
+  "score_before": 470,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "Best stays 445 (saved revision 47a8c0b5689922b8c192, volatile long long return). This session's variants: plain s32 return 470; early-return form 995; temp `t = x-15` before the range test 445 (tied). The residual has been reached 11 times by 6 agents: the target keeps the `D_800458F0` address in $a0 and branches with `bne`/`bnez` whose delay slots hold `move $v0,$zero` and `addiu $v0,$zero,1`, while the candidate materialises a 0/1 via `move $v1,$a0` and an extra `nop`. Cannot get closer with C-level reshaping of the range test. Next step (untested): a two-level switch on D_800458F0 with the `D_80074BB0 == 8` test first, to force the `bne` layout to the target's order.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795830344.5712597,
+  "score_before": 470,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "Session result: no improvement over saved best 445. Trials: pointer-local form (445, rev 5556dfcd...); `var_v0 = (u32)(p[1]-0xF) < 2` after the `D_80074BB0 == 8` test (445 with the pointer-local shape, rev 262e4e69...; the first attempt that used D_800458F0 instead of p[1] scored 1710, a bug in my edit, not a real result). Residual unchanged: target uses `addiu $a0,$v0,%lo` (ours $a1), keeps the sltiu result in $v1 for the `bnez` with `addiu $v0,$zero,1` in its delay slot, and we emit an extra `sra` from the `(u32)` cast of a boolean. Next step: remove the cast and emit the range test as `if (p[1]-0xF < 2) var_v0 = 1;` in a separate branch so the compiler produces the `bnez`/delay-slot shape, then compile once.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795929085.8936484,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "claude-haiku-5-5 (low): two more shapes tried, both worse than saved 445. (a) pointer-local `p[0]==1`, `D_80074BB0==8`, `return (u32)(p[1]-0xF)<2`: 500. (b) nested if/else with `var_v0=1/0` assigned via the if arm: 830 (compiler emitted bnel and move $a0,$zero). The residual is the same as prior handoffs: target keeps the D_800458F0 base in $a0 and uses bne/bnez with delay-slot moves into $v0, which C shapes here don't produce. Next step: keep the saved 445 draft and only try a return-via-bnez shape with the `addiu $v0,$zero,1` in the delay slot (e.g. `return` of a s32 computed by a conditional expression in the last test), not another if-chain.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795968237.6621158,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
+ },
+ {
+  "function": "func_802B6E08",
+  "text": "Baseline verified 445; repairs signedness/temp hoists unchanged and prior equivalent forms have been tried. Target first uses $a0 for &D_800458F0 across both field loads; candidate allocates address to $a1. Main unresolved issue register/branch scheduling, 11 diff sites.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796076856.5048037,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
  }
 ]
