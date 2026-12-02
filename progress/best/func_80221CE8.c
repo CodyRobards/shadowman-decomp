@@ -22,19 +22,15 @@ void func_80221CE8(u8 *arg0, u8 *arg1, u32 arg2, s16 arg3, char flags, u32 packe
   f32 g1;
   s0 = arg2;
   s3 = arg3;
-  __repair_rows: {
-    s4 = arg2;
-    if (flags & 1)
-    {
-      s0 = ((u32) (0x140 - ((s16) func_80221788()))) >> 1;
-    }
-    else
-      if (flags & 2)
-    {
-      s0 -= func_80221788(arg0, arg1);
-    }
+  s4 = arg2;
+  if (flags & 1)
+  {
+    s0 = ((u32) (0x140 - ((s16) func_80221788()))) >> 1;
   }
-if (0) goto __repair_rows;
+  else if (flags & 2)
+  {
+    s0 -= func_80221788(arg0, arg1);
+  }
   c = inline_fn(arg1);
   do
   {
@@ -49,10 +45,9 @@ if (0) goto __repair_rows;
         {
           s0 = ((u32) (0x140 - ((s16) func_80221788(arg0, s1)))) >> 1;
         }
-        else
-          if (flags & 2)
+        else if (flags & 2)
         {
-          do { s0 = s4 - func_80221788(arg0, s1); } while (0);
+          s0 = s4 - func_80221788(arg0, s1);
         }
         else
         {
@@ -62,12 +57,10 @@ if (0) goto __repair_rows;
       }
       else
       {
- do { s0 += func_802217EC(arg0, (s16) s0, s3, (u8) (c - 0x20), fa, fb, g0, g1, inline_fn(pk), pk[1], pk[2], pk[3]); } while (0);
+        s0 += func_802217EC(arg0, (s16) s0, s3, (u8) (c - 0x20), fa, fb, g0, g1, inline_fn(pk), pk[1], pk[2], pk[3]);
       }
       c = *s1;
       s1++;
     }
-
-  }
-  while (0);
+  } while (0);
 }

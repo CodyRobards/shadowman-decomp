@@ -34,6 +34,7 @@ void func_8022F9D8(void *arg0) {
     void *temp_v1;
     u16 temp;
     s8 *temp2;
+    u32 temp3;
 
     var_s2 = 0;
     temp2 = (s8 *)arg0;
@@ -43,7 +44,7 @@ loop_1:
     if ((*(s32 *)((s8 *)arg0 + 8)) != 0) {
         (*(s32 *)((s8 *)temp_v1 + 0x1C)) = (s32) D_80052764;
     } else {
-        func_8022F7F8(temp_v1);
+        do { do { func_8022F7F8(temp_v1); } while (0); } while (0);
     }
     if (D_8005987C != 0) {
         var_a0 = 0;
@@ -55,10 +56,11 @@ loop_1:
         func_8022FBA0(var_a0);
         func_802300F8();
         if (var_s2 >= 0x65U) {
-            var_s2 = (D_80059880 << 8) - func_8022FF14(0);
+            temp_s0 = (D_80059880 << 8) - func_8022FF14(0);
+            temp3 = temp_s0 >> 0xA;
             temp_s0 = func_8022FF14(1) >> 0xA;
-            temp_s1_2 = (var_s2 >> 0xA) - temp_s0;
-            func_801186D0(&sp18, &D_20220C, temp_s1_2, temp_s0, func_8022FFB8());
+            temp_s1_2 = temp3 - temp_s0;
+            do { do { do { func_801186D0(&sp18, &D_20220C, temp_s1_2, temp_s0, func_8022FFB8()); } while (0); } while (0); } while (0);
         }
         if (D_8005987C != 0) {
             goto loop_1;

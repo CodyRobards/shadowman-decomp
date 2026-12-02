@@ -37,7 +37,6 @@ void func_8025ADD4(void *arg0) {
     f32 temp_fs0_2;
     f32 temp_fs0_3;
     f32 temp_fs0f;
-    f32 temp_fs0f_2;
     f32 temp_fs1;
     f32 temp_fv0;
     f32 temp_fv0_2;
@@ -129,16 +128,16 @@ if (var_v0 != 0) goto __repair_rows;
                 if (temp_v1_3 < 0xA) {
                     temp_fs1 = *(f32 *)0x2039D4;
                     sp38[0] += func_8022EBE8();
-                    temp_fs0f_2 = *(f32 *)0x2039D8;
+                    temp_fs0f = *(f32 *)0x2039D8;
                     temp_fv0f = sp38[2] + func_8022EBE8();
                     sp28[2] = __repair_fzero;
                     sp28[0] = __repair_fzero;
                     sp38[2] = temp_fv0f;
                     sp28[1] = func_8022EC3C(temp_fs1);
-                    temp_fs0 = func_8022EC3C(temp_fs0f_2) + *(f32 *)0x2039DC;
+                    temp_fs0 = func_8022EC3C(temp_fs0f) + *(f32 *)0x2039DC;
                     M2C_FIELD(func_80299D50(0x2C, sp38, sp28, temp_fs0, func_8022EC3C(*(f32 *)0x2039E0) + *(f32 *)0x2039E4, 1), s16 *, 0x70) = -1;
                     sp28[1] = func_8022EC3C(temp_fs1);
-                    temp_fs0_2 = func_8022EC3C(temp_fs0f_2) + *(f32 *)0x2039E8;
+                    temp_fs0_2 = func_8022EC3C(temp_fs0f) + *(f32 *)0x2039E8;
                     M2C_FIELD(func_80299D50(0xF, sp38, sp28, temp_fs0_2, func_8022EC3C(*(f32 *)0x2039EC) + *(f32 *)0x2039F0, 1), s16 *, 0x70) = -1;
                     return;
                 }

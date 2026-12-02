@@ -64,8 +64,8 @@ void func_802387D8(void *arg0, f32 *arg2, void *arg3) {
             var_a0 = D_8006989C - 1;
             var_a1 = &D_80069758;
             if (var_a0 != sentinel_neg0) {
-                __repair_entry_var_t0 = var_t0;
                 var_a2 = &sp14;
+                __repair_entry_var_t0 = var_t0;
                 var_v1 = &D_80069758 + 0x14;
                 loop_1: {
                     temp_fv0f_3 = (f32) *__repair_entry_var_t0 * *var_a1;

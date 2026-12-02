@@ -17,14 +17,16 @@ extern f32 m2c_fbits;
 #endif
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-extern M2C_UNK jtbl_21ABD8;
+extern s32 jtbl_21ABD8;
 
-void *func_802D472C(void *arg0) {
+void *func_802D472C(void *arg0_in) {
+  void * arg0;
     u32 temp_v1;
+  arg0 = arg0_in;
 
-    temp_v1 = M2C_FIELD(arg0, u32 *, 4);
+    do { temp_v1 = (*(u32 *)((s8 *)arg0 + 4));
     if (temp_v1 >= 0x2FU) {
         return arg0 + 0x2C;
-    }
+    } } while (0);
     return *(s32 *)((temp_v1 * 4) + &jtbl_21ABD8);
 }

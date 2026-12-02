@@ -39,7 +39,7 @@ void func_8029D2F8(void *arg0) {
     f32 sp38;
     f32 sp3C;
     f32 sp40;
-    s32 sp74[3];
+    
     s8 sp80;
     s32 sp90;
     f32 spA0[3];
@@ -83,6 +83,7 @@ void func_8029D2F8(void *arg0) {
     temp_v0 = func_80296738(D_8002C6C4);
     sp90 = temp_v0;
     if (temp_v0 != 0) {
+      s32 sp74[3];
         sp34 = M2C_FIELD(arg0, f32 *, 0);
         sp38 = M2C_FIELD(arg0, f32 *, 4);
         sp3C = M2C_FIELD(arg0, f32 *, 8);

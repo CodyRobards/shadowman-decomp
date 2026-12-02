@@ -86,8 +86,8 @@ void func_80265858(s32 arg0) {
     }
     temp = *(f32 *)0x20DEC4;
     temp_fs0 = temp;
-    sp18[1] = 0;
     sp18[2] = 0;
+    sp18[1] = 0;
     sp20 = temp_fs0;
     if (temp2 != 0) {
         *(F32x3 *)&sp28[0] = *(F32x3 *)((char *)(D_8005EA2C) + 0x0);
@@ -107,8 +107,8 @@ void func_80265858(s32 arg0) {
         temp_fv0f = M2C_FIELD(&sp18[1], f32 *, 4);
         temp_ft0 = M2C_FIELD(&sp18[1], f32 *, 8);
         var_fv0f = (temp_fv0f * M2C_FIELD(temp_v0, f32 *, 0x1C)) + (temp_ft0 * M2C_FIELD(temp_v0, f32 *, 0x20));
-        sp38[0] = (temp_fv0f * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_ft0 * M2C_FIELD(temp_v0, f32 *, 8));
         sp38[1] = (temp_fv0f * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(temp_v0, f32 *, 0x14));
+        sp38[0] = (temp_fv0f * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_ft0 * M2C_FIELD(temp_v0, f32 *, 8));
 block_11:
         sp38[2] = var_fv0f;
     }

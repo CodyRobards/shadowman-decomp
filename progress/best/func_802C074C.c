@@ -17,23 +17,26 @@ extern f32 m2c_fbits;
 #endif
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-s32 func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_80075518;
+s32 func_8023DF7C(s32 *, s32 *, s32, s32); /* extern */
+extern s32 D_80075518;
 extern void *D_8007555C;
-extern M2C_UNK D_80075568;
-extern M2C_UNK jtbl_218208;
+extern s32 D_80075568;
+extern s32 jtbl_218208;
 
 s32 func_802C074C(s32 arg0, s32 arg1, s32 arg2) {
     u32 temp_v1;
+    void **__base_D_8007555C;
+
+    __base_D_8007555C = &D_8007555C;
 
     temp_v1 = arg0 + 1;
     if (temp_v1 < 0x20U) {
         return *(s32 *)((temp_v1 * 4) + &jtbl_218208);
     }
     if (arg1 != 0) {
-        M2C_FIELD(D_8007555C, s32 *, 0x20C) = 0;
+        (*(s32 *)((s8 *)(*__base_D_8007555C) + 0x20C)) = 0;
     } else {
-        M2C_FIELD(D_8007555C, s32 *, 0x14C) = 0;
+        (*(s32 *)((s8 *)(*__base_D_8007555C) + 0x14C)) = 0;
     }
     return func_8023DF7C(&D_80075568, &D_80075518, -1, 0xA);
 }

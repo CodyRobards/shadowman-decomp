@@ -16,6 +16,7 @@ inline static s32 *inline_fn()
 
 s32 func_802BAC20(f32 arg0, f32 arg1)
 {
+    s32 *__base_D_8003A4F4;
   unsigned char *__repair_addr;
   s32 *hoist_D_800453D8;
   u8 sp[104];
@@ -46,7 +47,8 @@ s32 func_802BAC20(f32 arg0, f32 arg1)
   *((f32 *) (((char *) sp) + 0x18)) = arg1;
   temp = inline_fn() + 0x24;
   temp_s3 = temp;
-  __repair_addr = (char *) ((D_8007551C * 0x38) + (&D_8003A4F4));
+  __base_D_8003A4F4 = &D_8003A4F4;
+  __repair_addr = (char *) ((D_8007551C * 0x38) + (__base_D_8003A4F4));
   temp2 = *((f32 *) (((char *) sp) + 0x10));
   do { if ((*((f32 *) (((char *) __repair_addr) + 0x14))) < temp2)
   {
@@ -60,9 +62,9 @@ s32 func_802BAC20(f32 arg0, f32 arg1)
   hoist_D_800453D8 = &D_800453D8;
   *((f32 *) (((char *) hoist_D_800453D8) + 0x20)) = arg0;
   *((f32 *) (((char *) hoist_D_800453D8) + 0x14)) = arg0;
-  *((f32 *) (((char *) hoist_D_800453D8) + 4)) = *((f32 *) (((char *) inline_fn()) + 0x24));
   *((f32 *) (((char *) hoist_D_800453D8) + 8)) = *((f32 *) (((char *) inline_fn()) + 0x28));
   *((f32 *) (((char *) hoist_D_800453D8) + 0xC)) = *((f32 *) (((char *) inline_fn()) + 0x2C));
+  *((f32 *) (((char *) hoist_D_800453D8) + 4)) = *((f32 *) (((char *) inline_fn()) + 0x24));
   temp_fv0f = (((*((f32 *) (((char *) sp) + 0x10))) * (*((f32 *) (((char *) (&D_8002D390)) + 0x18)))) + (temp2 * (*((f32 *) (((char *) (&D_8002D390)) + 0x1C))))) + (temp_ft2f * (*((f32 *) (((char *) (&D_8002D390)) + 0x20))));
   *((f32 *) (((char *) sp) + 0x20)) = (f64) ((((*((f32 *) (((char *) sp) + 0x10))) * (*((f32 *) (((char *) (&D_8002D390)) + 0xC)))) + (temp2 * (*((f32 *) (((char *) (&D_8002D390)) + 0x10))))) + (temp_ft2f * (*((f32 *) (((char *) (&D_8002D390)) + 0x14)))));
   temp_ft2f = (-temp_fv0f) * temp_ft0f;

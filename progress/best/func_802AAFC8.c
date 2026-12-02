@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_8022EBE8(f32);                             /* extern */
-M2C_UNK func_8023F58C(M2C_UNK *, f32 *, void *);    /* extern */
-M2C_UNK func_8023F818(M2C_UNK *, f32);          /* extern */
-M2C_UNK func_8023FA1C(f32 *, f32 *, M2C_UNK *);     /* extern */
+s32 func_8023F58C(s32 *, f32 *, void *);    /* extern */
+s32 func_8023F818(s32 *, f32);          /* extern */
+s32 func_8023FA1C(f32 *, f32 *, s32 *);     /* extern */
 f32 func_8025D960(f32 *);                           /* extern */
-M2C_UNK func_802A6808(void *);                      /* extern */
-extern M2C_UNK D_8007DB78;
-extern M2C_UNK D_8007DB88;
+s32 func_802A6808(void *);                      /* extern */
+extern s32 D_8007DB78;
+extern s32 D_8007DB88;
 
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
 typedef struct {
@@ -75,17 +75,17 @@ typedef struct {
 } Rec_func_802AAFC8_sp48;
 
 void func_802AAFC8(void *arg0) {
-    M2C_UNK *__base_D_8007DB78;
+    s32 *__base_D_8007DB78;
     f32 k_0p97814;
     f32 sp10[3];
     f32 sp20;
     f32 sp24;
     f32 sp28;
-    M2C_UNK sp30;
+    s32 sp30;
     u32 sp40;
     void *sp48;
     void *sp44;
-    M2C_UNK (*temp_v0_4)(void *);
+    s32 (*temp_v0_4)(void *);
     f32 *var_v0;
     f32 temp_f0;
     f32 temp_f20;
@@ -143,10 +143,11 @@ void func_802AAFC8(void *arg0) {
         sp40 = temp_t1;
     } while (temp_t1 < 5U);
     if (!((((Rec_func_802AAFC8_arg0 *) arg0)->m50) & 4)) {
-        do { do { func_802A6808(arg0); } while (0); } while (0);
+        do { func_802A6808(arg0); } while (0);
         var_v0 = &D_8007DB88 + 4;
-        if (M2C_FIELD((((((Rec_func_802AAFC8_arg0 *) arg0)->m44) * 0x50) + M2C_FIELD((((Rec_func_802AAFC8_arg0 *) arg0)->m8), s32 *, 8)), u8 *, 0x33) & 1) {
-            (((Rec_func_802AAFC8_arg0 *) arg0)->m70) = (f32) ((((Rec_func_802AAFC8_arg0 *) arg0)->m70) - (M2C_FIELD(&D_8007DB88, f32 *, 4) * *(f32 *)0x2164F8));
+        do { } while (0);
+        if ((*(u8 *)((s8 *)(((((Rec_func_802AAFC8_arg0 *) arg0)->m44) * 0x50) + (*(s32 *)((s8 *)(((Rec_func_802AAFC8_arg0 *) arg0)->m8) + 8))) + 0x33)) & 1) {
+            (((Rec_func_802AAFC8_arg0 *) arg0)->m70) = (f32) ((((Rec_func_802AAFC8_arg0 *) arg0)->m70) - ((*(f32 *)((s8 *)&D_8007DB88 + 4)) * *(f32 *)0x2164F8));
         } else {
             goto block_23;
         }
@@ -219,7 +220,7 @@ block_23:
         (((Rec_func_802AAFC8_arg0 *) arg0)->m30) = 0.0f;
     }
     if ((((Rec_func_802AAFC8_arg0 *) arg0)->m30) <= 0.0f) {
-        temp_v0_4 = M2C_FIELD(sp44, M2C_UNK (**)(void *), 0x18);
+        temp_v0_4 = (*(s32 (**)(void *))((s8 *)sp44 + 0x18));
         if (temp_v0_4 != NULL) {
             do { do { temp_v0_4(arg0); } while (0); } while (0);
         }

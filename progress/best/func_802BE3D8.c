@@ -593,8 +593,8 @@ loop_32:
                     }
                     if (D_8007BDEC != NULL) {
                         if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDEC *) D_8007BDEC)->m88), s32 *, 0x18) == 1) {
-                            var_a0_2 = 0;
                             var_v1_3 = sp30;
+                            var_a0_2 = 0;
                             do {
                                 (((Rec_func_802BE3D8_var_v1_3 *) var_v1_3)->m0) = 0x37;
                                 (((Rec_func_802BE3D8_var_v1_3 *) var_v1_3)->m1) = 0x32;

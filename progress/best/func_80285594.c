@@ -8,6 +8,7 @@ extern char *D_8006A4FC;
 extern char *D_8007AFF8;
 
 void func_80285594(void) {
+    char *p8007AFF8_2;
     char *p8007AFF8;
     char *__repair_gptr1;
     s32 temp;
@@ -17,11 +18,15 @@ void func_80285594(void) {
     {
         f32 fa = *(f32 *)0x214E8C;
         f32 fb = *(f32 *)0x214E90;
-        *(s8 *)(D_8007AFF8 + 0x3B) = 2;
-        *(s16 *)(D_8007AFF8 + 0x90) = 0;
-        p8007AFF8 = D_8007AFF8;
+        p8007AFF8_2 = D_8007AFF8;
+        *(s8 *)(p8007AFF8_2 + 0x3B) = 2;
+        p8007AFF8_2 = D_8007AFF8;
+        *(s16 *)(p8007AFF8_2 + 0x90) = 0;
+        p8007AFF8_2 = D_8007AFF8;
+        p8007AFF8 = p8007AFF8_2;
         *(f32 *)(p8007AFF8 + 0xC0) = fa;
-        p8007AFF8 = D_8007AFF8;
+        p8007AFF8_2 = D_8007AFF8;
+        p8007AFF8 = p8007AFF8_2;
         *(f32 *)(p8007AFF8 + 0xBC) = fb;
     }
     func_8023204C(*(f32 *)(D_8006A4FC + 0x24), *(f32 *)(D_8006A4FC + 0x28), *(s32 *)(D_8006A4FC + 0x2C));

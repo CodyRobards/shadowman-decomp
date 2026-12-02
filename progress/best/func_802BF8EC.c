@@ -12,6 +12,7 @@ typedef struct { char pad0[0x8]; void *m8; char padC[0x4]; void *m10; } V0T;
 typedef struct { char pad0[0x18]; s32 m18; f32 m1C; s32 m20; s32 m24; f32 m28; f32 m2C; char pad30[0x34]; void *m64; } T0T;
 typedef struct { char pad0[0x3C]; u16 m3C; } T1T;
 
+typedef struct { u16 v; } Field_u16;
 void func_802BF8EC(void) {
     s32 *__base_D_80075510;
     u8 *__base_D_8007558C;
@@ -25,6 +26,7 @@ void func_802BF8EC(void) {
     void *t0b;
     
     f32 temp;
+    f32 temp2;
 
     __base_D_8007558C = D_8007558C;
     s2 = __base_D_8007558C - 0xC;
@@ -32,8 +34,9 @@ void func_802BF8EC(void) {
     __base_D_80075510 = &D_80075510;
     func_802393D4(v0, (*__base_D_80075510));
     { t0 = ((V0T *)v0)->m8;
+    temp2 = *(f32 *)0x2181C0;
     f20 = *(f32 *)0x2181BC;
-    temp = *(f32 *)0x2181C0;
+    temp = temp2;
     f21 = temp;
     ((V0T *)v0)->m10 = D_2BF5B4;
     t1 = ((T0T *)t0)->m64;
@@ -44,7 +47,7 @@ void func_802BF8EC(void) {
     ((T0T *)t0)->m1C = f21;
     ((T0T *)t0)->m20 = 0;
     D_8007BE14 = -1;
-    *((u16 *) (((char *) t1) + 0x3C)) = (u16)(*((u16 *) (((char *) t1) + 0x3C)) & 0xFFFB);
+    *((u16 *) (((char *) t1) + 0x3C)) = (u16)((((Field_u16 *) (((char *) t1) + 0x3C))->v) & 0xFFFB);
     *(s32 *)(D_8007BE38 + 0) = 0;
     *(f32 *)(D_8007BE38 + 4) = *(f32 *)0x2181C8;
     *(f32 *)(D_8007BE38 + 8) = *(f32 *)0x2181C4;
@@ -59,5 +62,5 @@ void func_802BF8EC(void) {
     ((T0T *)t0b)->m18 = 0;
     ((T0T *)t0b)->m1C = f21;
     ((T0T *)t0b)->m20 = 0;
-    *((u16 *) (((char *) v1) + 0x3C)) = (u16)(*((u16 *) (((char *) v1) + 0x3C)) & 0xFFFB); }
+    *((u16 *) (((char *) v1) + 0x3C)) = (u16)((((Field_u16 *) (((char *) v1) + 0x3C))->v) & 0xFFFB); }
 }

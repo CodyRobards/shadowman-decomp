@@ -102,7 +102,7 @@ char *__repair_addr;
     if (temp_v1 < 0x1DU) {
         return *(s32 *)((temp_v1 * 4) + &jtbl_20E290);
     }
-    { u8 *bp = D_203A10; temp_s0 = bp + arg2 * 0x2C; }
+    { u8 *bp = D_203A10; temp_s0 = (void *)(bp); temp_s0 = (void *)((char *)temp_s0 + (s32)(arg2 * 0x2C)); }
     temp_v0_2 = func_8021DD0C((((Rec_func_8026A828_temp_s0 *) temp_s0)->m0), (((Rec_func_8026A828_temp_s0 *) temp_s0)->m6));
     ((PtrRec_temp_v0 *) temp_v0)->f80 = temp_v0_2;
     D_8002C1B0 = temp_v0_2;

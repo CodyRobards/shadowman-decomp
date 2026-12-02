@@ -84,8 +84,7 @@ void func_80237F4C(void *arg0) {
             temp_fv0f = *(f32 *)0x202460;
             temp_fa1 = (M2C_FIELD(arg0, f32 *, 0x10) - temp_ft0) / temp_fv1f;
             sp20[2] = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(&D_8005EA30, f32 *, 8);
-            __repair_rows: { temp_t3 = M2C_FIELD(D_8005E9F0, s16 *, 0x20); }
-if (0) goto __repair_rows;
+            do { temp_t3 = M2C_FIELD(D_8005E9F0, s16 *, 0x20); } while (0);
             if (temp_t3 != 0) {
                 var_t3 = temp_t3 - 1;
                 var_t2 = (void *) ((8) + (s32) var_t5);

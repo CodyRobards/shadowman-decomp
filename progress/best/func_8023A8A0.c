@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u8 *func_80103878(u8, M2C_UNK, M2C_UNK);            /* extern */
-u8 *func_801043F8(u8, M2C_UNK, M2C_UNK);            /* extern */
+u8 *func_801043F8(s32, M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80104458(s32, s16);                    /* extern */
 s32 func_80104C50(s32, s16);                        /* extern */
 M2C_UNK func_80104DE0(s32);                         /* extern */
@@ -101,7 +101,7 @@ void func_8023A8A0(void *arg0, u8 arg1) {
     s16 temp_fp;
     s16 temp_s6;
     s16 temp_v0_3;
-    s16 temp_v0_6;
+    s32 temp_v0_6;
     s16 temp_v0_8;
     s16 var_s0;
     s32 temp_s3;
@@ -246,7 +246,7 @@ block_18:
             *temp_v0_9 = (u8) temp_v0_6;
             M2C_FIELD((((Rec_func_8023A8A0_var_v1 *) var_v1)->m2C), u8 *, 1) = func_8023648C(temp_v0);
             M2C_FIELD((((Rec_func_8023A8A0_var_v1 *) var_v1)->m2C), u8 **, 4) = func_801043F8(M2C_FIELD((((Rec_func_8023A8A0_var_v1 *) var_v1)->m2C), u8 *, 1), 2, 0);
-            var_s3 = func_801043F8((u16) (((Rec_func_8023A8A0_var_v1 *) var_v1)->m32) * (M2C_FIELD((((Rec_func_8023A8A0_var_v1 *) var_v1)->m2C), u8 *, 0) * 6), 2, 0);
+            var_s3 = func_801043F8((((Rec_func_8023A8A0_var_v1 *) var_v1)->m32) * (M2C_FIELD((((Rec_func_8023A8A0_var_v1 *) var_v1)->m2C), u8 *, 0) * 6), 2, 0);
         }
         temp_v0_10 = (((Rec_func_8023A8A0_var_v1 *) var_v1)->m2C);
         func_80104EC4((((Rec_func_8023A8A0_temp_v0_10 *) temp_v0_10)->m4), 1, (((Rec_func_8023A8A0_temp_v0_10 *) temp_v0_10)->m1), temp_v0);

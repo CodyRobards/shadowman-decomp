@@ -69,6 +69,7 @@ void func_8029617C(void) {
     
     s32 var_s0;
     s32 var_s1;
+s32 __repair_result_var_s1;
     s32 var_s4;
     void *temp_a1;
     void *temp_a1_2;
@@ -131,7 +132,7 @@ block_22:
                     sp30 = M2C_FIELD(temp_a2, f32 *, 0x800);
                     sp34 = M2C_FIELD(temp_a2, f32 *, 0x804);
                     sp38 = M2C_FIELD(temp_a2, f32 *, 0x808);
-                    func_80239AEC(D_80036964 + var_s4, &sp40, temp_a2);
+                    do { func_80239AEC(D_80036964 + var_s4, &sp40, temp_a2); } while (0);
                     temp_v0_5 = D_80036964 + var_s0;
                     M2C_FIELD(temp_v0_5, f32 *, 0x1400) += *(f32 *)0x2158A4;
                     M2C_FIELD(temp_v0_5, f32 *, 0x1404) = M2C_BITWISE(f64, (M2C_FIELD(temp_v0_5, f32 *, 0x1408) + temp_fs0));
@@ -158,9 +159,9 @@ block_22:
                     var_s0 += 0xC; } while (0); } while (0); } while (0);
                 } while (var_s1 < 0x100);
             }
-            var_s1 = M2C_FIELD(D_80036964, s32 *, 0x2014);
-            if (var_s1 > 0) {
-                M2C_FIELD(D_80036964, s32 *, 0x2014) = (s32) (var_s1 - 2);
+            __repair_result_var_s1 = M2C_FIELD(D_80036964, s32 *, 0x2014);
+            if (__repair_result_var_s1 > 0) {
+                M2C_FIELD(D_80036964, s32 *, 0x2014) = (s32) (__repair_result_var_s1 - 2);
             }
             {
             func_802947B4();break;}

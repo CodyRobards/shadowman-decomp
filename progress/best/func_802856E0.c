@@ -23,12 +23,12 @@ void func_802856E0(void) {
         if (fs0 == 0.0f) fs0 = fs1;
         fv1 = func_80271DE0(*(f32 *)0x214EA0, *(f32 *)(cfg + 0x30), fs1);
         if (fv1 == 0.0f) fv1 = fs1;
-        do { if (fs0 < fs1 || fv1 < fs1) {
-            if (*(f32 *)0x214EA4 < fabsf(fs0 - fv1) || *(f32 *)(D_8007AFF8 + 0xBC) < *(f32 *)0x214EA8) {
+        do { do { do { do { if (fs0 < fs1 || fv1 < fs1) {
+            do { if (*(f32 *)0x214EA4 < fabsf(fs0 - fv1) || *(f32 *)(D_8007AFF8 + 0xBC) < *(f32 *)0x214EA8) {
                 *(f32 *)(D_8007AFF8 + 0xBC) = (fs0 < fv1) ? *(f32 *)0x214EAC : *(f32 *)0x214EB0;
-            }
+            } } while (0);
             *(f32 *)((u8 *)D_8006A4FC + 0x1C) += *(f32 *)(D_8007AFF8 + 0xBC);
             func_80270090(2);
-        } } while (0);
+        } } while (0); } while (0); } while (0); } while (0);
     }
 }

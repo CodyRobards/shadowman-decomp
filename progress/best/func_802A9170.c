@@ -5,6 +5,7 @@ s32 func_802A5D00(void *, f32 *);
 s32 func_802A6448(void *);
 s32 func_802A6808();
 extern s32 D_8007DB88;
+typedef struct { s32 x, y, z; } Vec3w;
 typedef struct 
 {
   u8 pad_0[0x8];
@@ -25,10 +26,10 @@ typedef struct
 } PtrRec_arg0;
 void func_802A9170(void *arg0)
 {
-  f32 sp38[3];
   f32 sp28[3];
+  f32 sp38[3];
   f32 sp48[3];
-  f32 sp58[9];
+  f32 sp58[12];
   f32 temp_f0;
   f32 temp_f0_2;
   f32 temp_f11;
@@ -53,21 +54,15 @@ void func_802A9170(void *arg0)
   {
     ((PtrRec_arg0 *) arg0)->f60 = 0.0f;
   }
-  func_802A5D00(arg0 + 0x6C, sp58);
-  sp38[0] = ((PtrRec_arg0 *) arg0)->f6C;
-  sp38[1] = ((PtrRec_arg0 *) arg0)->f70;
-  sp38[2] = ((PtrRec_arg0 *) arg0)->f74;
+  do { func_802A5D00((u8 *)arg0 + 0x6C, sp58); } while (0);
+  *(Vec3w *)sp38 = *(Vec3w *)&((PtrRec_arg0 *) arg0)->f6C;
   temp_f1 = *((f32 *) 0x2163DC);
-  {
-    {
-      var_s1 = 0;
-    }
-  }
+  var_s1 = 0;
   temp_f22 = *((f32 *) 0x2163E0);
   temp_f21 = *((f32 *) 0x2163E4);
-  sp38[0] *= temp_f1;
-  sp38[1] *= temp_f1;
-  sp38[2] *= temp_f1;
+  sp38[0] *= (*((f32 *) 0x2163DC));
+  sp38[1] *= (*((f32 *) 0x2163DC));
+  sp38[2] *= (*((f32 *) 0x2163DC));
   for (; var_s1 < 3U; var_s1++)
   {
     s8 *temp;
@@ -115,4 +110,3 @@ void func_802A9170(void *arg0)
     func_802A6448(arg0);
   }
 }
-

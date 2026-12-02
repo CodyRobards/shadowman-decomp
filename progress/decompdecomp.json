@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796189415.385609,
- "revision": 25819,
+ "saved_at": 1796230730.468819,
+ "revision": 27912,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -8143,7 +8143,9 @@
     "-mno-split-addresses"
    ]
   },
-  "32100484:2150290596": {
+  "98224:2148627376": {
+   "vram": 2148627376,
+   "function": "func_801173B0",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -8153,64 +8155,13 @@
     "-meb",
     "-mcpu=VR4300",
     "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_802AD4A4",
-   "vram": 2150290596
+    "-mfp64",
+    "-mno-split-addresses"
+   ]
   }
  },
  "instructions": "",
- "knowledge": [
-  "Shadowman SN64: when the only residual is an inserted `bnez; nop; break 7` after a div/divu, do not keep rewriting the division in C: the guard appears for every divide shape tried (including constant and |1 divisors) at O0-O2. Match the rest, record that sole residual, and treat it as an assembler-configuration question. If moves differ as daddu versus addu, check the same C with try_compiler sn-n64-281 and the project's default flags.",
-  "SN64 GCC (Shadowman) order-row fix: when a fixed-address global scalar store (`lui $v0,%hi(D); sw $aN,%lo(D)($v0)`) comes out *before* two pointer-cast loads but the target has those loads first and the store after them, rewrite the loads as struct-member accesses (`((struct { u8 pad[...]; s16 field; } *)p)->field`) instead of `*((s16 *)((char *)p + off))`. Raw casts may alias a scalar global and stay behind the store; MEM_IN_STRUCT accesses cannot conflict with a fixed-address scalar, so sched hoists them above the store. Do-while fences and volatile stores did not work here."
- ],
- "knowledge_evidence": {
-  "Shadowman SN64: when the only residual is an inserted `bnez; nop; break 7` after a div/divu, do not keep rewriting the division in C: the guard appears for every divide shape tried (including constant and |1 divisors) at O0-O2. Match the rest, record that sole residual, and treat it as an assembler-configuration question. If moves differ as daddu versus addu, check the same C with try_compiler sn-n64-281 and the project's default flags.": {
-   "model": [
-    {
-     "by": "claude-opus-max-8",
-     "value": "opus"
-    },
-    {
-     "by": "opencode-hy4-flash-free-33",
-     "value": "hy4-flash-free"
-    }
-   ],
-   "text": [
-    {
-     "by": "claude-opus-max-8",
-     "value": "func_80105730 rev ecbd27fa0629eb522e9e: gcc-2.8.1-pm 200 (daddu moves + guard); sn-n64-281 300 with only the 3 guard insns inserted. Probes under sn-n64-281: u32/u32, s32/s32, %, divisor constant 60 at O1, divisor|1, if(b==0) guarded, O0 - all guarded. That asn64 makes the expansion is inferred from this, not observed in its input."
-    },
-    {
-     "by": "opencode-hy4-flash-free-33",
-     "value": "func_802721D8 target is a bare signed `div $zero,$v0,$s0` after sign-extending both s16 operands; saved unsigned-modulo C scores 610 with `divu`+bnez guard. All signed s16/s32 `%` formulations score 1115 (14 mismatch rows, 4 inserted guard insns). Diagnostic trials: -fno-trapping-math, -funsafe-math-optimizations, -fno-signed-zeros rejected by cc1; -ffast-math 2242-4507; sn-n64-272-0001/0004/0006 all 890. func_80105730 has the same bare-divu residual (score 300) across profiles."
-    }
-   ]
-  },
-  "SN64 GCC (Shadowman) order-row fix: when a fixed-address global scalar store (`lui $v0,%hi(D); sw $aN,%lo(D)($v0)`) comes out *before* two pointer-cast loads but the target has those loads first and the store after them, rewrite the loads as struct-member accesses (`((struct { u8 pad[...]; s16 field; } *)p)->field`) instead of `*((s16 *)((char *)p + off))`. Raw casts may alias a scalar global and stay behind the store; MEM_IN_STRUCT accesses cannot conflict with a fixed-address scalar, so sched hoists them above the store. Do-while fences and volatile stores did not work here.": {
-   "model": [
-    {
-     "by": "opencode-hy4-flash-free-34",
-     "value": "hy4-flash-free"
-    },
-    {
-     "by": "codex-gpt-6.2-sol-low-1",
-     "value": "gpt-6.2-sol#low"
-    }
-   ],
-   "text": [
-    {
-     "by": "opencode-hy4-flash-free-34",
-     "value": "func_80246834: baseline score 60 (only 2 reordered rows: sw global before lh idx / lw array vs target after). Score 0 after changing `idx = *(s16 *)((char *)arg0 + 0x14)` and `ent = *(char **)(sub + 4) + ...` to `((S_A *)arg0)->idx` and `((S_B *)sub)->arr`. `do {} while (0)` fences scored 905; volatile store variants stayed at 60."
-    },
-    {
-     "by": "codex-gpt-6.2-sol-low-1",
-     "value": "func_8028160C verified byte-identical at b42d95f2161633d3e3e3 after converting raw offset accesses through both globals to typed struct fields. The previously misplaced global-address materialization moved to the target positions; corroborates that struct-member MEM changes scheduling relative to raw pointer-cast accesses."
-    }
-   ]
-  }
- },
+ "knowledge": [],
  "claim_order": "",
  "priority": [],
  "auto_compiler": true,
@@ -8275,14 +8226,13 @@
   "local_source_30064773721": "common_local_source_30064773721.h",
   "local_source_30064773727": "common_local_source_30064773727.h",
   "local_source_30064773728": "common_local_source_30064773728.h",
-  "local_source_30064773729": "common_local_source_30064773729.h",
-  "code_802947B4_1E9D084": "common_code_802947B4_1E9D084.h"
+  "local_source_30064773729": "common_local_source_30064773729.h"
  },
  "functions": {
   "func_80103060": {
    "vram": 2148544608,
-   "best_score": 1511,
-   "best_by": "permuter-30064771073"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_80103170": {
    "vram": 2148544880,
@@ -8321,8 +8271,8 @@
   },
   "func_80103660": {
    "vram": 2148546144,
-   "best_score": 4225,
-   "best_by": "permuter"
+   "best_score": 4030,
+   "best_by": "permuter-30064771082-lane-2"
   },
   "func_80103878": {
    "vram": 2148546680,
@@ -8356,8 +8306,8 @@
   },
   "func_80103BD8": {
    "vram": 2148547544,
-   "best_score": 2090,
-   "best_by": "permuter-30064771089"
+   "best_score": 2070,
+   "best_by": "permuter-30064771089-lane-1"
   },
   "func_80103E10": {
    "vram": 2148548112,
@@ -8411,8 +8361,8 @@
   },
   "func_801041C4": {
    "vram": 2148549060,
-   "best_score": 2555,
-   "best_by": "permuter-30064771100"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_801042FC": {
    "vram": 2148549372,
@@ -8542,7 +8492,7 @@
   "func_80105074": {
    "vram": 2148552820,
    "best_score": 1581,
-   "best_by": "permuter-30064771126"
+   "best_by": "permuter-30064771126-lane-0"
   },
   "func_8010526C": {
    "vram": 2148553324,
@@ -8571,8 +8521,8 @@
   },
   "func_801056DC": {
    "vram": 2148554460,
-   "best_score": 395,
-   "best_by": "claude-sonnet-5-5-5"
+   "best_score": 245,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80105730": {
    "vram": 2148554544,
@@ -8711,7 +8661,7 @@
   },
   "func_801064BC": {
    "vram": 2148558012,
-   "best_score": 610,
+   "best_score": 565,
    "best_by": "permuter-30064771159"
   },
   "func_801066B0": {
@@ -8761,8 +8711,8 @@
   },
   "func_80106B30": {
    "vram": 2148559664,
-   "best_score": 1525,
-   "best_by": "permuter-30064771169"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_80106C34": {
    "vram": 2148559924,
@@ -8866,8 +8816,8 @@
   },
   "func_80107E64": {
    "vram": 2148564580,
-   "best_score": 28865,
-   "best_by": "autopilot"
+   "best_score": 28590,
+   "best_by": "permuter-30064771195-lane-1"
   },
   "func_8010830C": {
    "vram": 2148565772,
@@ -8897,7 +8847,7 @@
   "func_80108630": {
    "vram": 2148566576,
    "best_score": 13483,
-   "best_by": "permuter-30064771201"
+   "best_by": "permuter-30064771201-lane-0"
   },
   "func_801088D4": {
    "vram": 2148567252,
@@ -8956,8 +8906,8 @@
   },
   "func_80108EEC": {
    "vram": 2148568812,
-   "best_score": 1634,
-   "best_by": "permuter-30064771213"
+   "best_score": 1512,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80109080": {
    "vram": 2148569216,
@@ -8971,8 +8921,8 @@
   },
   "func_80109318": {
    "vram": 2148569880,
-   "best_score": 1690,
-   "best_by": "permuter"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_80109450": {
    "vram": 2148570192,
@@ -9001,8 +8951,8 @@
   },
   "func_80109918": {
    "vram": 2148571416,
-   "best_score": 1090,
-   "best_by": "permuter"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_80109A1C": {
    "vram": 2148571676,
@@ -9136,8 +9086,8 @@
   },
   "func_8010AB90": {
    "vram": 2148576144,
-   "best_score": 5048,
-   "best_by": "permuter-30064771249"
+   "best_score": 4380,
+   "best_by": "permuter-30064771249-lane-3"
   },
   "func_8010AF18": {
    "vram": 2148577048,
@@ -9231,8 +9181,8 @@
   },
   "func_8010BD70": {
    "vram": 2148580720,
-   "best_score": 920,
-   "best_by": "permuter-30064771269"
+   "best_score": 405,
+   "best_by": "permuter-30064771269-lane-0"
   },
   "func_8010BE98": {
    "vram": 2148581016,
@@ -9261,8 +9211,8 @@
   },
   "func_8010C5E8": {
    "vram": 2148582888,
-   "best_score": 2618,
-   "best_by": "autopilot"
+   "best_score": 1575,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8010C7A4": {
    "vram": 2148583332,
@@ -9271,8 +9221,8 @@
   },
   "func_8010C8C8": {
    "vram": 2148583624,
-   "best_score": 3557,
-   "best_by": "permuter-30064771277"
+   "best_score": 3027,
+   "best_by": "permuter-30064771277-lane-3"
   },
   "func_8010CACC": {
    "vram": 2148584140,
@@ -9281,8 +9231,8 @@
   },
   "func_8010CDA8": {
    "vram": 2148584872,
-   "best_score": 815,
-   "best_by": "permuter-30064771279"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_8010CED8": {
    "vram": 2148585176,
@@ -9336,8 +9286,8 @@
   },
   "func_8010D6F8": {
    "vram": 2148587256,
-   "best_score": 2710,
-   "best_by": "permuter-30064771290"
+   "best_score": 2170,
+   "best_by": "permuter-30064771290-lane-3"
   },
   "func_8010D988": {
    "vram": 2148587912,
@@ -9351,8 +9301,8 @@
   },
   "func_8010E590": {
    "vram": 2148590992,
-   "best_score": 4429,
-   "best_by": "permuter"
+   "best_score": 4261,
+   "best_by": "permuter-30064771293-lane-0"
   },
   "func_8010E7D8": {
    "vram": 2148591576,
@@ -9456,8 +9406,8 @@
   },
   "func_8010F290": {
    "vram": 2148594320,
-   "best_score": 26455,
-   "best_by": "permuter-30064771314"
+   "best_score": 26000,
+   "best_by": "permuter-30064771314-lane-0"
   },
   "func_8010F6CC": {
    "vram": 2148595404,
@@ -9616,8 +9566,8 @@
   },
   "func_80110C50": {
    "vram": 2148600912,
-   "best_score": 9980,
-   "best_by": "permuter"
+   "best_score": 9435,
+   "best_by": "permuter-30064771352-lane-3"
   },
   "alLoadNew": {
    "vram": 2148602084,
@@ -9661,8 +9611,8 @@
   },
   "func_80111470": {
    "vram": 2148602992,
-   "best_score": 25677,
-   "best_by": "permuter-30064773762"
+   "best_score": 25187,
+   "best_by": "permuter-30064773762-lane-3"
   },
   "func_801119BC": {
    "vram": 2148604348,
@@ -9671,8 +9621,8 @@
   },
   "func_80111CA8": {
    "vram": 2148605096,
-   "best_score": 3097,
-   "best_by": "permuter-30064771362"
+   "best_score": 2982,
+   "best_by": "permuter-30064771362-lane-2"
   },
   "func_80111EF8": {
    "vram": 2148605688,
@@ -9701,8 +9651,8 @@
   },
   "pad_80112140": {
    "vram": 2148606272,
-   "best_score": 2175,
-   "best_by": "permuter-30064773761"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_80112144": {
    "vram": 2148606276,
@@ -9731,8 +9681,8 @@
   },
   "func_801128D4": {
    "vram": 2148608212,
-   "best_score": 9597,
-   "best_by": "permuter-30064771374"
+   "best_score": 9547,
+   "best_by": "permuter-30064771374-lane-0"
   },
   "func_80112AB0": {
    "vram": 2148608688,
@@ -9781,8 +9731,8 @@
   },
   "func_801132A0": {
    "vram": 2148610720,
-   "best_score": 920,
-   "best_by": "permuter-30064771384"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_801133B0": {
    "vram": 2148610992,
@@ -9846,8 +9796,8 @@
   },
   "func_80113D80": {
    "vram": 2148613504,
-   "best_score": 880,
-   "best_by": "permuter-30064771398"
+   "best_score": 20,
+   "best_by": "permuter"
   },
   "func_80113EA0": {
    "vram": 2148613792,
@@ -9911,13 +9861,13 @@
   },
   "func_80114878": {
    "vram": 2148616312,
-   "best_score": 23530,
-   "best_by": "autopilot"
+   "best_score": 22055,
+   "best_by": "permuter"
   },
   "func_80114D60": {
    "vram": 2148617568,
-   "best_score": 7256,
-   "best_by": "permuter-30064771412"
+   "best_score": 7111,
+   "best_by": "permuter-30064771412-lane-1"
   },
   "func_80114D64": {
    "vram": 2148617572,
@@ -9926,8 +9876,8 @@
   },
   "func_80114F90": {
    "vram": 2148618128,
-   "best_score": 2585,
-   "best_by": "permuter-30064771413"
+   "best_score": 2545,
+   "best_by": "permuter-30064771413-lane-0"
   },
   "func_80115120": {
    "vram": 2148618528,
@@ -9936,8 +9886,8 @@
   },
   "func_80115340": {
    "vram": 2148619072,
-   "best_score": 5427,
-   "best_by": "permuter-30064771415"
+   "best_score": 5377,
+   "best_by": "permuter-30064771415-lane-1"
   },
   "func_801154E0": {
    "vram": 2148619488,
@@ -10061,8 +10011,8 @@
   },
   "func_80116010": {
    "vram": 2148622352,
-   "best_score": 3946,
-   "best_by": "permuter-30064771439"
+   "best_score": 905,
+   "best_by": "permuter-30064771439-lane-1"
   },
   "func_80116190": {
    "vram": 2148622736,
@@ -10091,8 +10041,8 @@
   },
   "func_80116410": {
    "vram": 2148623376,
-   "best_score": 14004,
-   "best_by": "permuter-30064771445"
+   "best_score": 11663,
+   "best_by": "permuter-30064771445-lane-2"
   },
   "func_80116750": {
    "vram": 2148624208,
@@ -10106,8 +10056,8 @@
   },
   "func_80116790": {
    "vram": 2148624272,
-   "best_score": 408,
-   "best_by": "codex-gpt-6.2-sol-low-2"
+   "best_score": 400,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80116870": {
    "vram": 2148624496,
@@ -10126,8 +10076,8 @@
   },
   "func_80116920": {
    "vram": 2148624672,
-   "best_score": 7947,
-   "best_by": "permuter-30064771452"
+   "best_score": 7812,
+   "best_by": "permuter-30064771452-lane-0"
   },
   "si_read_word": {
    "vram": 2148625216,
@@ -10176,8 +10126,8 @@
   },
   "func_801171A0": {
    "vram": 2148626848,
-   "best_score": 1020,
-   "best_by": "codex-gpt-6-luna-low-7"
+   "best_score": 830,
+   "best_by": "claude-sonnet-5-5-low-2"
   },
   "func_801172C0": {
    "vram": 2148627136,
@@ -10191,8 +10141,8 @@
   },
   "func_801173B0": {
    "vram": 2148627376,
-   "best_score": 1947,
-   "best_by": "permuter-30064771464"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "__osSetTimerIntr": {
    "vram": 2148627788,
@@ -10256,8 +10206,8 @@
   },
   "func_801187E0": {
    "vram": 2148632544,
-   "best_score": 6320,
-   "best_by": "permuter-30064771494"
+   "best_score": 5693,
+   "best_by": "permuter-30064771494-lane-3"
   },
   "func_80118D24": {
    "vram": 2148633892,
@@ -10286,23 +10236,23 @@
   },
   "func_80119480": {
    "vram": 2148635776,
-   "best_score": 3253,
-   "best_by": "permuter-30064773763"
+   "best_score": 3218,
+   "best_by": "permuter-30064773763-lane-2"
   },
   "func_801198C4": {
    "vram": 2148636868,
-   "best_score": 3170,
-   "best_by": "permuter-30064771500"
+   "best_score": 2900,
+   "best_by": "permuter-30064771500-lane-2"
   },
   "func_80119C48": {
    "vram": 2148637768,
-   "best_score": 4610,
-   "best_by": "permuter-30064771501"
+   "best_score": 4330,
+   "best_by": "permuter-30064771501-lane-0"
   },
   "func_80119E54": {
    "vram": 2148638292,
    "best_score": 1055,
-   "best_by": "permuter-30064771502"
+   "best_by": "permuter-30064771502-lane-0"
   },
   "func_80119FE4": {
    "vram": 2148638692,
@@ -10316,13 +10266,13 @@
   },
   "func_8011A334": {
    "vram": 2148639540,
-   "best_score": 8473,
-   "best_by": "permuter-30064771505"
+   "best_score": 7015,
+   "best_by": "permuter-30064771505-lane-1"
   },
   "func_8011A738": {
    "vram": 2148640568,
    "best_score": 3140,
-   "best_by": "permuter-30064771506"
+   "best_by": "permuter-30064771506-lane-0"
   },
   "func_8011A8C4": {
    "vram": 2148640964,
@@ -10331,7 +10281,7 @@
   },
   "func_8011AA2C": {
    "vram": 2148641324,
-   "best_score": 2348,
+   "best_score": 2215,
    "best_by": "permuter-30064771508"
   },
   "func_8011ABB4": {
@@ -10341,13 +10291,13 @@
   },
   "func_8011ACD8": {
    "vram": 2148642008,
-   "best_score": 2070,
-   "best_by": "permuter-30064771510"
+   "best_score": 680,
+   "best_by": "permuter-30064771510-lane-3"
   },
   "func_8011AE5C": {
    "vram": 2148642396,
-   "best_score": 22113,
-   "best_by": "claude-haiku-low-4"
+   "best_score": 21622,
+   "best_by": "permuter-30064771511-lane-2"
   },
   "func_8011B1EC": {
    "vram": 2148643308,
@@ -10399,15 +10349,15 @@
    "matched_by": "you",
    "readable": false
   },
-  "func_8011B5DC": {
-   "vram": 2148644316,
-   "best_score": 3741,
-   "best_by": "permuter"
+  "func_8011B5E0": {
+   "vram": 2148644320,
+   "best_score": 2526,
+   "best_by": "autopilot"
   },
   "func_8011B670": {
    "vram": 2148644464,
-   "best_score": 560,
-   "best_by": "claude-sonnet-5-5-1"
+   "best_score": 505,
+   "best_by": "permuter-30064771523-lane-3"
   },
   "sqrtf": {
    "vram": 2148644832,
@@ -10416,8 +10366,8 @@
   },
   "func_8011B910": {
    "vram": 2148645136,
-   "best_score": 1150,
-   "best_by": "permuter-30064771525"
+   "best_score": 185,
+   "best_by": "permuter-30064771525-lane-3"
   },
   "func_8011BA20": {
    "vram": 2148645408,
@@ -10431,7 +10381,7 @@
   },
   "func_8011BA50": {
    "vram": 2148645456,
-   "best_score": 1815,
+   "best_score": 100,
    "best_by": "permuter"
   },
   "func_8011BBC0": {
@@ -10456,13 +10406,13 @@
   },
   "func_8011C0B0": {
    "vram": 2148647088,
-   "best_score": 2290,
-   "best_by": "permuter-30064771531"
+   "best_score": 1330,
+   "best_by": "permuter-30064771531-lane-1"
   },
   "func_8011C350": {
    "vram": 2148647760,
-   "best_score": 2252,
-   "best_by": "permuter-30064771532"
+   "best_score": 425,
+   "best_by": "permuter"
   },
   "func_8011C4D0": {
    "vram": 2148648144,
@@ -10481,13 +10431,13 @@
   },
   "func_8011C6D0": {
    "vram": 2148648656,
-   "best_score": 2465,
-   "best_by": "permuter-30064773765"
+   "best_score": 2265,
+   "best_by": "permuter-30064773765-lane-3"
   },
   "func_8011C8B0": {
    "vram": 2148649136,
-   "best_score": 1635,
-   "best_by": "permuter-30064771536"
+   "best_score": 1090,
+   "best_by": "permuter-30064771536-lane-2"
   },
   "func_8011CA50": {
    "vram": 2148649552,
@@ -10501,8 +10451,8 @@
   },
   "func_8011D040": {
    "vram": 2148651072,
-   "best_score": 8565,
-   "best_by": "permuter-30064771538"
+   "best_score": 8210,
+   "best_by": "permuter-30064771538-lane-0"
   },
   "func_8011D5C0": {
    "vram": 2148652480,
@@ -10526,8 +10476,8 @@
   },
   "func_8011E150": {
    "vram": 2148655440,
-   "best_score": 5545,
-   "best_by": "permuter-30064771542"
+   "best_score": 3755,
+   "best_by": "permuter-30064771542-lane-1"
   },
   "func_8011E320": {
    "vram": 2148655904,
@@ -10536,8 +10486,8 @@
   },
   "func_8011E3A8": {
    "vram": 2148656040,
-   "best_score": 1235,
-   "best_by": "permuter-30064771544-lane-2"
+   "best_score": 1620,
+   "best_by": "autopilot"
   },
   "func_8011E3FC": {
    "vram": 2148656124,
@@ -10561,7 +10511,7 @@
   },
   "func_8021D5A0": {
    "vram": 2149701024,
-   "best_score": 25302,
+   "best_score": 25157,
    "best_by": "permuter"
   },
   "func_8021DCC4": {
@@ -10581,12 +10531,12 @@
   },
   "func_8021DDE8": {
    "vram": 2149703144,
-   "best_score": 7350,
-   "best_by": "permuter-30064771553"
+   "best_score": 6690,
+   "best_by": "permuter-30064771553-lane-0"
   },
   "func_8021DFEC": {
    "vram": 2149703660,
-   "best_score": 5036,
+   "best_score": 4891,
    "best_by": "permuter-30064771554"
   },
   "func_8021E1B8": {
@@ -10626,8 +10576,8 @@
   },
   "func_8021E3F0": {
    "vram": 2149704688,
-   "best_score": 14825,
-   "best_by": "permuter-30064771562"
+   "best_score": 13040,
+   "best_by": "permuter-30064771562-lane-1"
   },
   "func_8021E744": {
    "vram": 2149705540,
@@ -10641,13 +10591,13 @@
   },
   "func_8021E990": {
    "vram": 2149706128,
-   "best_score": 7100,
-   "best_by": "permuter-30064771565"
+   "best_score": 5360,
+   "best_by": "permuter-30064771565-lane-2"
   },
   "func_8021ECEC": {
    "vram": 2149706988,
-   "best_score": 8110,
-   "best_by": "permuter-30064771566"
+   "best_score": 7840,
+   "best_by": "permuter-30064771566-lane-0"
   },
   "func_8021F064": {
    "vram": 2149707876,
@@ -10676,8 +10626,8 @@
   },
   "func_8021F4D0": {
    "vram": 2149709008,
-   "best_score": 7110,
-   "best_by": "permuter-30064771572"
+   "best_score": 6965,
+   "best_by": "permuter-30064771572-lane-3"
   },
   "func_8021F804": {
    "vram": 2149709828,
@@ -10691,23 +10641,23 @@
   },
   "func_8021FB8C": {
    "vram": 2149710732,
-   "best_score": 2004,
-   "best_by": "permuter-30064771575"
+   "best_score": 1849,
+   "best_by": "permuter-30064771575-lane-2"
   },
   "func_8021FDEC": {
    "vram": 2149711340,
-   "best_score": 1958,
-   "best_by": "permuter-30064771576"
+   "best_score": 1779,
+   "best_by": "permuter"
   },
   "func_80220028": {
    "vram": 2149711912,
-   "best_score": 6235,
-   "best_by": "permuter-30064771577"
+   "best_score": 5531,
+   "best_by": "permuter-30064771577-lane-0"
   },
   "func_802203FC": {
    "vram": 2149712892,
    "best_score": 4405,
-   "best_by": "permuter-30064771578"
+   "best_by": "permuter-30064771578-lane-0"
   },
   "func_802206D4": {
    "vram": 2149713620,
@@ -10721,8 +10671,8 @@
   },
   "func_80220B14": {
    "vram": 2149714708,
-   "best_score": 14925,
-   "best_by": "permuter-30064771581"
+   "best_score": 14825,
+   "best_by": "permuter-30064771581-lane-3"
   },
   "func_80220F7C": {
    "vram": 2149715836,
@@ -10771,8 +10721,8 @@
   },
   "func_802217EC": {
    "vram": 2149717996,
-   "best_score": 1641,
-   "best_by": "permuter-30064771591"
+   "best_score": 1755,
+   "best_by": "permuter-30064771591-lane-1"
   },
   "func_80221990": {
    "vram": 2149718416,
@@ -10781,13 +10731,13 @@
   },
   "func_80221A50": {
    "vram": 2149718608,
-   "best_score": 8836,
-   "best_by": "permuter-30064771593"
+   "best_score": 8446,
+   "best_by": "permuter"
   },
   "func_80221CE8": {
    "vram": 2149719272,
-   "best_score": 1284,
-   "best_by": "permuter-30064771594"
+   "best_score": 1294,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80221E98": {
    "vram": 2149719704,
@@ -10796,8 +10746,8 @@
   },
   "func_80221EF0": {
    "vram": 2149719792,
-   "best_score": 4455,
-   "best_by": "permuter-30064771596"
+   "best_score": 2855,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80222088": {
    "vram": 2149720200,
@@ -10866,8 +10816,8 @@
   },
   "func_80222A14": {
    "vram": 2149722644,
-   "best_score": 1815,
-   "best_by": "permuter-30064771610"
+   "best_score": 1480,
+   "best_by": "permuter-30064771610-lane-0"
   },
   "func_80222BA8": {
    "vram": 2149723048,
@@ -10881,13 +10831,13 @@
   },
   "func_80222D10": {
    "vram": 2149723408,
-   "best_score": 26568,
-   "best_by": "permuter-30064771613"
+   "best_score": 23660,
+   "best_by": "permuter-30064771613-lane-2"
   },
   "func_802234F4": {
    "vram": 2149725428,
-   "best_score": 36620,
-   "best_by": "permuter-30064771614"
+   "best_score": 35220,
+   "best_by": "permuter-30064771614-lane-2"
   },
   "func_80223F4C": {
    "vram": 2149728076,
@@ -10906,28 +10856,28 @@
   },
   "func_802245B8": {
    "vram": 2149729720,
-   "best_score": 3190,
-   "best_by": "permuter-30064771618"
+   "best_score": 2410,
+   "best_by": "permuter-30064771618-lane-3"
   },
   "func_80224820": {
    "vram": 2149730336,
-   "best_score": 1775,
-   "best_by": "permuter-30064771619"
+   "best_score": 1650,
+   "best_by": "claude-haiku-low-38"
   },
   "func_802249B0": {
    "vram": 2149730736,
-   "best_score": 9076,
-   "best_by": "permuter-30064771620"
+   "best_score": 8156,
+   "best_by": "permuter-30064771620-lane-0"
   },
   "func_80224CFC": {
    "vram": 2149731580,
    "best_score": 5135,
-   "best_by": "permuter-30064771621"
+   "best_by": "permuter-30064771621-lane-0"
   },
   "func_802250C4": {
    "vram": 2149732548,
-   "best_score": 2576,
-   "best_by": "permuter-30064771622"
+   "best_score": 2506,
+   "best_by": "permuter-30064771622-lane-0"
   },
   "func_80225428": {
    "vram": 2149733416,
@@ -11001,12 +10951,12 @@
   },
   "func_80225E2C": {
    "vram": 2149735980,
-   "best_score": 15435,
-   "best_by": "permuter-30064771637"
+   "best_score": 13088,
+   "best_by": "permuter"
   },
   "func_802262A4": {
    "vram": 2149737124,
-   "best_score": 27130,
+   "best_score": 26280,
    "best_by": "permuter-30064771638"
   },
   "func_80226B74": {
@@ -11066,8 +11016,8 @@
   },
   "func_80227064": {
    "vram": 2149740644,
-   "best_score": 62013,
-   "best_by": "permuter-30064771650"
+   "best_score": 59887,
+   "best_by": "permuter-30064771650-lane-2"
   },
   "func_80227B30": {
    "vram": 2149743408,
@@ -11086,8 +11036,8 @@
   },
   "func_80227E00": {
    "vram": 2149744128,
-   "best_score": 755,
-   "best_by": "permuter-30064771654"
+   "best_score": 740,
+   "best_by": "permuter-30064771654-lane-0"
   },
   "func_8022839C": {
    "vram": 2149745564,
@@ -11176,8 +11126,8 @@
   },
   "func_80228CE0": {
    "vram": 2149747936,
-   "best_score": 2300,
-   "best_by": "claude-haiku-low-11"
+   "best_score": 2176,
+   "best_by": "permuter"
   },
   "func_80228ED0": {
    "vram": 2149748432,
@@ -11341,8 +11291,8 @@
   },
   "func_8022A3B4": {
    "vram": 2149753780,
-   "best_score": 10517,
-   "best_by": "permuter-30064771705"
+   "best_score": 10253,
+   "best_by": "permuter-30064771705-lane-1"
   },
   "func_8022A7EC": {
    "vram": 2149754860,
@@ -11471,8 +11421,8 @@
   },
   "func_8022BDE0": {
    "vram": 2149760480,
-   "best_score": 290,
-   "best_by": "codex-gpt-6.2-sol-low-2"
+   "best_score": 70,
+   "best_by": "permuter"
   },
   "func_8022BE9C": {
    "vram": 2149760668,
@@ -11506,13 +11456,13 @@
   },
   "func_8022C360": {
    "vram": 2149761888,
-   "best_score": 11767,
-   "best_by": "permuter-30064771738"
+   "best_score": 9565,
+   "best_by": "permuter-30064771738-lane-2"
   },
   "func_8022C730": {
    "vram": 2149762864,
-   "best_score": 67151,
-   "best_by": "permuter-30064771739"
+   "best_score": 66656,
+   "best_by": "permuter"
   },
   "func_8022D404": {
    "vram": 2149766148,
@@ -11547,12 +11497,12 @@
   "func_8022D6A8": {
    "vram": 2149766824,
    "best_score": 475,
-   "best_by": "permuter-30064771746"
+   "best_by": "permuter-30064771746-lane-0"
   },
   "func_8022D91C": {
    "vram": 2149767452,
-   "best_score": 9805,
-   "best_by": "codex-gpt-6-luna-low-1"
+   "best_score": 8473,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8022DAF0": {
    "vram": 2149767920,
@@ -11571,8 +11521,8 @@
   },
   "func_8022DEB0": {
    "vram": 2149768880,
-   "best_score": 47475,
-   "best_by": "permuter-30064771751"
+   "best_score": 47058,
+   "best_by": "permuter-30064771751-lane-1"
   },
   "func_8022E618": {
    "vram": 2149770776,
@@ -11591,8 +11541,8 @@
   },
   "func_8022E6D0": {
    "vram": 2149770960,
-   "best_score": 2356,
-   "best_by": "permuter-30064771755"
+   "best_score": 2261,
+   "best_by": "permuter-30064771755-lane-2"
   },
   "func_8022E848": {
    "vram": 2149771336,
@@ -11626,8 +11576,8 @@
   },
   "func_8022EF10": {
    "vram": 2149773072,
-   "best_score": 480,
-   "best_by": "codex-gpt-6.2-sol-low-3"
+   "matched_by": "permuter-30064771762-lane-3",
+   "readable": false
   },
   "func_8022EFF4": {
    "vram": 2149773300,
@@ -11646,8 +11596,8 @@
   },
   "func_8022F17C": {
    "vram": 2149773692,
-   "best_score": 2485,
-   "best_by": "permuter-30064771766"
+   "best_score": 1950,
+   "best_by": "permuter-30064771766-lane-3"
   },
   "func_8022F360": {
    "vram": 2149774176,
@@ -11656,7 +11606,7 @@
   },
   "func_8022F430": {
    "vram": 2149774384,
-   "best_score": 2000,
+   "best_score": 1925,
    "best_by": "permuter-30064771768"
   },
   "func_8022F60C": {
@@ -11696,8 +11646,8 @@
   },
   "func_8022F9D8": {
    "vram": 2149775832,
-   "best_score": 1155,
-   "best_by": "permuter-30064771776"
+   "best_score": 1150,
+   "best_by": "permuter-30064771776-lane-0"
   },
   "func_8022FAE8": {
    "vram": 2149776104,
@@ -11737,7 +11687,7 @@
   "func_802300F8": {
    "vram": 2149777656,
    "best_score": 1575,
-   "best_by": "permuter-30064771784"
+   "best_by": "permuter-30064771784-lane-0"
   },
   "func_8023033C": {
    "vram": 2149778236,
@@ -11766,8 +11716,8 @@
   },
   "func_80230698": {
    "vram": 2149779096,
-   "best_score": 2690,
-   "best_by": "permuter-30064771790"
+   "best_score": 2686,
+   "best_by": "permuter-30064771790-lane-2"
   },
   "func_80230834": {
    "vram": 2149779508,
@@ -11851,8 +11801,8 @@
   },
   "func_80231198": {
    "vram": 2149781912,
-   "best_score": 1580,
-   "best_by": "permuter-30064771807"
+   "best_score": 1145,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80231380": {
    "vram": 2149782400,
@@ -11877,7 +11827,7 @@
   "func_80231A5C": {
    "vram": 2149784156,
    "best_score": 1665,
-   "best_by": "permuter-30064771812"
+   "best_by": "permuter-30064771812-lane-0"
   },
   "func_80231C20": {
    "vram": 2149784608,
@@ -11901,8 +11851,8 @@
   },
   "func_80232190": {
    "vram": 2149786000,
-   "best_score": 1275,
-   "best_by": "permuter-30064771817"
+   "best_score": 1310,
+   "best_by": "permuter-30064771817-lane-0"
   },
   "func_802322A4": {
    "vram": 2149786276,
@@ -11921,8 +11871,8 @@
   },
   "func_80232414": {
    "vram": 2149786644,
-   "best_score": 3925,
-   "best_by": "permuter-30064771820"
+   "best_score": 3825,
+   "best_by": "permuter-30064771820-lane-0"
   },
   "func_80232664": {
    "vram": 2149787236,
@@ -11941,8 +11891,8 @@
   },
   "func_802329F0": {
    "vram": 2149788144,
-   "best_score": 1140,
-   "best_by": "codex-gpt-6-luna-low-17"
+   "best_score": 1035,
+   "best_by": "permuter-30064771824-lane-2"
   },
   "func_80232B4C": {
    "vram": 2149788492,
@@ -12011,8 +11961,8 @@
   },
   "func_80233578": {
    "vram": 2149791096,
-   "best_score": 892,
-   "best_by": "permuter-30064771840"
+   "best_score": 930,
+   "best_by": "permuter-30064771840-lane-0"
   },
   "func_802336A4": {
    "vram": 2149791396,
@@ -12031,8 +11981,8 @@
   },
   "func_80233B0C": {
    "vram": 2149792524,
-   "best_score": 785,
-   "best_by": "permuter-30064771844"
+   "best_score": 750,
+   "best_by": "permuter-30064771844-lane-3"
   },
   "func_80233CD8": {
    "vram": 2149792984,
@@ -12051,18 +12001,18 @@
   },
   "func_80233E50": {
    "vram": 2149793360,
-   "best_score": 2330,
-   "best_by": "codex-gpt-6-luna-low-7"
+   "best_score": 2315,
+   "best_by": "permuter-30064771848-lane-3"
   },
   "func_80233F78": {
    "vram": 2149793656,
-   "best_score": 3890,
-   "best_by": "permuter-30064771849"
+   "best_score": 3885,
+   "best_by": "permuter-30064771849-lane-2"
   },
   "func_802341E4": {
    "vram": 2149794276,
-   "best_score": 7595,
-   "best_by": "permuter-30064771850"
+   "best_score": 7585,
+   "best_by": "permuter-30064771850-lane-0"
   },
   "func_80234780": {
    "vram": 2149795712,
@@ -12111,18 +12061,18 @@
   },
   "func_8023512C": {
    "vram": 2149798188,
-   "best_score": 5953,
-   "best_by": "permuter-30064771860"
+   "best_score": 5765,
+   "best_by": "permuter-30064771860-lane-3"
   },
   "func_80235470": {
    "vram": 2149799024,
    "best_score": 1375,
-   "best_by": "permuter-30064771861"
+   "best_by": "permuter-30064771861-lane-0"
   },
   "func_8023567C": {
    "vram": 2149799548,
-   "best_score": 55860,
-   "best_by": "permuter-30064771862"
+   "best_score": 55760,
+   "best_by": "permuter-30064771862-lane-0"
   },
   "func_80235F38": {
    "vram": 2149801784,
@@ -12131,8 +12081,8 @@
   },
   "func_80235FD8": {
    "vram": 2149801944,
-   "best_score": 4457,
-   "best_by": "permuter-30064771864"
+   "best_score": 4250,
+   "best_by": "permuter-30064771864-lane-1"
   },
   "func_802363A0": {
    "vram": 2149802912,
@@ -12236,8 +12186,8 @@
   },
   "func_80236B64": {
    "vram": 2149804900,
-   "best_score": 4965,
-   "best_by": "permuter-30064771885"
+   "best_score": 5155,
+   "best_by": "permuter-30064771885-lane-3"
   },
   "func_80236CC8": {
    "vram": 2149805256,
@@ -12281,8 +12231,8 @@
   },
   "func_80237054": {
    "vram": 2149806164,
-   "best_score": 9389,
-   "best_by": "permuter-30064771894"
+   "best_score": 9133,
+   "best_by": "permuter-30064771894-lane-0"
   },
   "func_80237428": {
    "vram": 2149807144,
@@ -12346,7 +12296,7 @@
   },
   "func_80237F4C": {
    "vram": 2149809996,
-   "best_score": 16692,
+   "best_score": 10490,
    "best_by": "permuter-30064771907"
   },
   "func_802383C0": {
@@ -12356,8 +12306,8 @@
   },
   "func_80238548": {
    "vram": 2149811528,
-   "best_score": 5769,
-   "best_by": "permuter-30064771909"
+   "best_score": 5759,
+   "best_by": "permuter-30064771909-lane-3"
   },
   "func_802387D0": {
    "vram": 2149812176,
@@ -12366,8 +12316,8 @@
   },
   "func_802387D8": {
    "vram": 2149812184,
-   "best_score": 3486,
-   "best_by": "permuter-30064771911"
+   "best_score": 3337,
+   "best_by": "permuter-30064771911-lane-0"
   },
   "func_80238A54": {
    "vram": 2149812820,
@@ -12376,8 +12326,8 @@
   },
   "func_80238C28": {
    "vram": 2149813288,
-   "best_score": 7712,
-   "best_by": "permuter-30064771913"
+   "best_score": 7422,
+   "best_by": "permuter-30064771913-lane-3"
   },
   "func_8023904C": {
    "vram": 2149814348,
@@ -12551,8 +12501,8 @@
   },
   "func_8023A208": {
    "vram": 2149818888,
-   "best_score": 40560,
-   "best_by": "codex-gpt-6-luna-low-4"
+   "best_score": 40312,
+   "best_by": "permuter-30064771949-lane-3"
   },
   "func_8023A864": {
    "vram": 2149820516,
@@ -12561,8 +12511,8 @@
   },
   "func_8023A8A0": {
    "vram": 2149820576,
-   "best_score": 5937,
-   "best_by": "permuter-30064771951"
+   "best_score": 5412,
+   "best_by": "permuter-30064771951-lane-2"
   },
   "func_8023AF20": {
    "vram": 2149822240,
@@ -12626,8 +12576,8 @@
   },
   "func_8023C450": {
    "vram": 2149827664,
-   "best_score": 23650,
-   "best_by": "permuter-30064771964"
+   "best_score": 22500,
+   "best_by": "permuter-30064771964-lane-1"
   },
   "func_8023CA10": {
    "vram": 2149829136,
@@ -12641,8 +12591,8 @@
   },
   "func_8023CA64": {
    "vram": 2149829220,
-   "best_score": 2915,
-   "best_by": "permuter-30064771967"
+   "best_score": 2575,
+   "best_by": "permuter-30064771967-lane-2"
   },
   "func_8023CD3C": {
    "vram": 2149829948,
@@ -12656,8 +12606,8 @@
   },
   "func_8023D030": {
    "vram": 2149830704,
-   "best_score": 13933,
-   "best_by": "permuter-30064771970"
+   "best_score": 13923,
+   "best_by": "permuter-30064771970-lane-0"
   },
   "func_8023DCBC": {
    "vram": 2149833916,
@@ -12676,13 +12626,13 @@
   },
   "func_8023E2AC": {
    "vram": 2149835436,
-   "best_score": 2045,
-   "best_by": "permuter-30064771974"
+   "best_score": 1130,
+   "best_by": "permuter-30064771974-lane-3"
   },
   "func_8023E4F8": {
    "vram": 2149836024,
-   "best_score": 560,
-   "best_by": "permuter-30064771975"
+   "best_score": 545,
+   "best_by": "permuter-30064771975-lane-3"
   },
   "func_8023E724": {
    "vram": 2149836580,
@@ -12706,8 +12656,8 @@
   },
   "func_8023EB4C": {
    "vram": 2149837644,
-   "best_score": 770,
-   "best_by": "permuter-30064771980"
+   "best_score": 1795,
+   "best_by": "permuter-30064771980-lane-1"
   },
   "func_8023EC64": {
    "vram": 2149837924,
@@ -12761,8 +12711,8 @@
   },
   "func_8023F818": {
    "vram": 2149840920,
-   "best_score": 1860,
-   "best_by": "permuter-30064771991"
+   "best_score": 990,
+   "best_by": "permuter-30064771991-lane-1"
   },
   "func_8023F898": {
    "vram": 2149841048,
@@ -12776,8 +12726,8 @@
   },
   "func_8023FC14": {
    "vram": 2149841940,
-   "best_score": 16727,
-   "best_by": "codex-gpt-6-luna-low-7"
+   "best_score": 16722,
+   "best_by": "permuter-30064771994-lane-0"
   },
   "func_8023FF04": {
    "vram": 2149842692,
@@ -12786,8 +12736,8 @@
   },
   "func_802401D0": {
    "vram": 2149843408,
-   "best_score": 4190,
-   "best_by": "permuter-30064771996"
+   "best_score": 4095,
+   "best_by": "permuter-30064771996-lane-2"
   },
   "func_802403D4": {
    "vram": 2149843924,
@@ -12826,8 +12776,8 @@
   },
   "func_80240BC4": {
    "vram": 2149845956,
-   "best_score": 2728,
-   "best_by": "permuter-30064772004"
+   "best_score": 2719,
+   "best_by": "permuter-30064772004-lane-3"
   },
   "func_80241070": {
    "vram": 2149847152,
@@ -12836,8 +12786,8 @@
   },
   "func_80241120": {
    "vram": 2149847328,
-   "best_score": 1860,
-   "best_by": "permuter-30064772006"
+   "best_score": 1855,
+   "best_by": "permuter-30064772006-lane-2"
   },
   "func_802412CC": {
    "vram": 2149847756,
@@ -12876,8 +12826,8 @@
   },
   "func_80241C88": {
    "vram": 2149850248,
-   "best_score": 2475,
-   "best_by": "permuter-30064772014"
+   "best_score": 2405,
+   "best_by": "permuter-30064772014-lane-1"
   },
   "func_80241DC0": {
    "vram": 2149850560,
@@ -12896,8 +12846,8 @@
   },
   "func_80241EF8": {
    "vram": 2149850872,
-   "best_score": 1855,
-   "best_by": "permuter-30064772018"
+   "best_score": 1075,
+   "best_by": "claude-haiku-low-38"
   },
   "func_802420E0": {
    "vram": 2149851360,
@@ -12961,8 +12911,8 @@
   },
   "func_80242BDC": {
    "vram": 2149854172,
-   "best_score": 2096,
-   "best_by": "permuter-30064772031"
+   "best_score": 2076,
+   "best_by": "permuter-30064772031-lane-0"
   },
   "func_80242E68": {
    "vram": 2149854824,
@@ -13081,8 +13031,8 @@
   },
   "func_80243B08": {
    "vram": 2149858056,
-   "best_score": 12902,
-   "best_by": "permuter-30064772055"
+   "best_score": 12877,
+   "best_by": "permuter-30064772055-lane-3"
   },
   "func_80243D30": {
    "vram": 2149858608,
@@ -13116,13 +13066,13 @@
   },
   "func_8024423C": {
    "vram": 2149859900,
-   "best_score": 43490,
-   "best_by": "autopilot"
+   "best_score": 43345,
+   "best_by": "permuter-30064772062-lane-0"
   },
   "func_80244924": {
    "vram": 2149861668,
-   "best_score": 1445,
-   "best_by": "autopilot"
+   "best_score": 470,
+   "best_by": "permuter-30064772063-lane-0"
   },
   "func_80244A58": {
    "vram": 2149861976,
@@ -13226,8 +13176,8 @@
   },
   "func_80245898": {
    "vram": 2149865624,
-   "best_score": 1485,
-   "best_by": "permuter-30064772084"
+   "best_score": 1260,
+   "best_by": "permuter-30064772084-lane-0"
   },
   "func_80245D04": {
    "vram": 2149866756,
@@ -13436,8 +13386,8 @@
   },
   "func_80248D18": {
    "vram": 2149879064,
-   "best_score": 41160,
-   "best_by": "permuter-30064772126"
+   "best_score": 40962,
+   "best_by": "permuter-30064772126-lane-1"
   },
   "func_8024938C": {
    "vram": 2149880716,
@@ -13456,8 +13406,8 @@
   },
   "func_8024953C": {
    "vram": 2149881148,
-   "best_score": 740,
-   "best_by": "permuter-30064772130"
+   "best_score": 760,
+   "best_by": "claude-haiku-low-38"
   },
   "func_802496B8": {
    "vram": 2149881528,
@@ -13501,8 +13451,8 @@
   },
   "func_8024A454": {
    "vram": 2149885012,
-   "best_score": 2941,
-   "best_by": "permuter-30064772139"
+   "best_score": 2791,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8024A5B8": {
    "vram": 2149885368,
@@ -13551,8 +13501,8 @@
   },
   "func_8024B05C": {
    "vram": 2149888092,
-   "best_score": 6390,
-   "best_by": "permuter-30064772149"
+   "best_score": 6380,
+   "best_by": "permuter-30064772149-lane-3"
   },
   "func_8024B434": {
    "vram": 2149889076,
@@ -13561,8 +13511,8 @@
   },
   "func_8024B4B0": {
    "vram": 2149889200,
-   "best_score": 1076,
-   "best_by": "permuter-30064772151"
+   "best_score": 951,
+   "best_by": "permuter-30064772151-lane-2"
   },
   "func_8024B720": {
    "vram": 2149889824,
@@ -13581,8 +13531,8 @@
   },
   "func_8024B914": {
    "vram": 2149890324,
-   "best_score": 3617,
-   "best_by": "permuter-30064772155"
+   "best_score": 3595,
+   "best_by": "permuter-30064772155-lane-0"
   },
   "func_8024BC14": {
    "vram": 2149891092,
@@ -13611,8 +13561,8 @@
   },
   "func_8024C060": {
    "vram": 2149892192,
-   "best_score": 1738,
-   "best_by": "permuter-30064772161"
+   "best_score": 1648,
+   "best_by": "permuter-30064772161-lane-2"
   },
   "func_8024C440": {
    "vram": 2149893184,
@@ -13631,13 +13581,13 @@
   },
   "func_8024CC4C": {
    "vram": 2149895244,
-   "best_score": 5339,
-   "best_by": "permuter-30064772165"
+   "best_score": 5279,
+   "best_by": "permuter-30064772165-lane-3"
   },
   "func_8024D0B0": {
    "vram": 2149896368,
-   "best_score": 5478,
-   "best_by": "permuter-30064772166"
+   "best_score": 4738,
+   "best_by": "permuter-30064772166-lane-3"
   },
   "func_8024D44C": {
    "vram": 2149897292,
@@ -13691,8 +13641,8 @@
   },
   "func_8024E8D0": {
    "vram": 2149902544,
-   "best_score": 1811,
-   "best_by": "permuter"
+   "best_score": 1805,
+   "best_by": "permuter-30064772177-lane-0"
   },
   "func_8024EB78": {
    "vram": 2149903224,
@@ -13736,8 +13686,8 @@
   },
   "func_8024F158": {
    "vram": 2149904728,
-   "best_score": 2856,
-   "best_by": "permuter-30064772186"
+   "best_score": 2775,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8024F2DC": {
    "vram": 2149905116,
@@ -13861,8 +13811,8 @@
   },
   "func_80250834": {
    "vram": 2149910580,
-   "best_score": 20696,
-   "best_by": "permuter-30064772211"
+   "best_score": 20398,
+   "best_by": "permuter-30064772211-lane-1"
   },
   "func_80250BF0": {
    "vram": 2149911536,
@@ -13921,8 +13871,8 @@
   },
   "func_80251BD4": {
    "vram": 2149915604,
-   "best_score": 4508,
-   "best_by": "permuter-30064772223"
+   "best_score": 4383,
+   "best_by": "permuter-30064772223-lane-2"
   },
   "func_80251E40": {
    "vram": 2149916224,
@@ -14006,8 +13956,8 @@
   },
   "func_802536E8": {
    "vram": 2149922536,
-   "best_score": 15680,
-   "best_by": "permuter"
+   "best_score": 15540,
+   "best_by": "permuter-30064772240-lane-2"
   },
   "func_80253984": {
    "vram": 2149923204,
@@ -14036,8 +13986,8 @@
   },
   "func_80253F08": {
    "vram": 2149924616,
-   "best_score": 15703,
-   "best_by": "permuter-30064772246"
+   "best_score": 15695,
+   "best_by": "permuter-30064772246-lane-2"
   },
   "func_802541E4": {
    "vram": 2149925348,
@@ -14106,8 +14056,8 @@
   },
   "func_8025676C": {
    "vram": 2149934956,
-   "best_score": 46364,
-   "best_by": "permuter-30064772260"
+   "best_score": 45914,
+   "best_by": "permuter-30064772260-lane-1"
   },
   "func_80257068": {
    "vram": 2149937256,
@@ -14146,8 +14096,8 @@
   },
   "func_80257DCC": {
    "vram": 2149940684,
-   "best_score": 1740,
-   "best_by": "permuter-30064772268"
+   "best_score": 1735,
+   "best_by": "permuter-30064772268-lane-0"
   },
   "func_80258000": {
    "vram": 2149941248,
@@ -14176,8 +14126,8 @@
   },
   "func_80258ABC": {
    "vram": 2149943996,
-   "best_score": 1978,
-   "best_by": "permuter-30064772274"
+   "best_score": 1678,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80258CB0": {
    "vram": 2149944496,
@@ -14206,8 +14156,8 @@
   },
   "func_802594A4": {
    "vram": 2149946532,
-   "best_score": 25658,
-   "best_by": "permuter-30064772280"
+   "best_score": 25598,
+   "best_by": "permuter-30064772280-lane-3"
   },
   "func_80259A2C": {
    "vram": 2149947948,
@@ -14216,8 +14166,8 @@
   },
   "func_80259AB8": {
    "vram": 2149948088,
-   "best_score": 13042,
-   "best_by": "permuter-30064772282"
+   "best_score": 12187,
+   "best_by": "permuter-30064772282-lane-2"
   },
   "func_80259F34": {
    "vram": 2149949236,
@@ -14246,8 +14196,8 @@
   },
   "func_8025A550": {
    "vram": 2149950800,
-   "best_score": 12293,
-   "best_by": "permuter-30064772288"
+   "best_score": 10624,
+   "best_by": "permuter-30064772288-lane-1"
   },
   "func_8025A9C0": {
    "vram": 2149951936,
@@ -14261,8 +14211,8 @@
   },
   "func_8025ADD4": {
    "vram": 2149952980,
-   "best_score": 5690,
-   "best_by": "permuter-30064772291"
+   "best_score": 5680,
+   "best_by": "permuter-30064772291-lane-1"
   },
   "func_8025B2E8": {
    "vram": 2149954280,
@@ -14326,13 +14276,18 @@
   },
   "func_8025BF90": {
    "vram": 2149957520,
-   "best_score": 2465,
-   "best_by": "permuter-30064772304"
+   "best_score": 2065,
+   "best_by": "permuter-30064772304-lane-1"
   },
   "func_8025C2B0": {
    "vram": 2149958320,
    "matched_by": "permuter-30064772305",
    "readable": false
+  },
+  "pad_8025C438": {
+   "vram": 2149958712,
+   "best_score": 2575,
+   "best_by": "permuter-30064773774-lane-1"
   },
   "func_8025C444": {
    "vram": 2149958724,
@@ -14371,13 +14326,13 @@
   },
   "func_8025C8FC": {
    "vram": 2149959932,
-   "best_score": 6470,
-   "best_by": "permuter-30064772314"
+   "best_score": 6205,
+   "best_by": "permuter-30064772314-lane-2"
   },
   "func_8025CAA4": {
    "vram": 2149960356,
-   "best_score": 6230,
-   "best_by": "permuter-30064772315"
+   "best_score": 5980,
+   "best_by": "permuter-30064772315-lane-1"
   },
   "func_8025CD54": {
    "vram": 2149961044,
@@ -14401,8 +14356,8 @@
   },
   "func_8025CF80": {
    "vram": 2149961600,
-   "best_score": 7097,
-   "best_by": "permuter-30064772320"
+   "best_score": 6894,
+   "best_by": "permuter-30064772320-lane-0"
   },
   "func_8025D2AC": {
    "vram": 2149962412,
@@ -14491,8 +14446,8 @@
   },
   "func_8025E214": {
    "vram": 2149966356,
-   "best_score": 21022,
-   "best_by": "permuter-30064772338"
+   "best_score": 20379,
+   "best_by": "permuter-30064772338-lane-1"
   },
   "func_8025E928": {
    "vram": 2149968168,
@@ -14501,8 +14456,8 @@
   },
   "func_8025EB34": {
    "vram": 2149968692,
-   "best_score": 4660,
-   "best_by": "permuter-30064772340"
+   "best_score": 4465,
+   "best_by": "permuter-30064772340-lane-2"
   },
   "func_8025EEF4": {
    "vram": 2149969652,
@@ -14511,8 +14466,8 @@
   },
   "func_8025EF64": {
    "vram": 2149969764,
-   "best_score": 2135,
-   "best_by": "codex-gpt-6-luna-low-1"
+   "best_score": 1090,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8025F12C": {
    "vram": 2149970220,
@@ -14677,7 +14632,7 @@
   "func_80260CA0": {
    "vram": 2149977248,
    "best_score": 745,
-   "best_by": "claude-sonnet-5-5-1"
+   "best_by": "permuter-30064772375-lane-3"
   },
   "func_80260E74": {
    "vram": 2149977716,
@@ -14777,7 +14732,7 @@
   "func_80261DB8": {
    "vram": 2149981624,
    "best_score": 2755,
-   "best_by": "permuter-30064772395"
+   "best_by": "permuter-30064772395-lane-0"
   },
   "func_80262088": {
    "vram": 2149982344,
@@ -14801,8 +14756,8 @@
   },
   "func_80262844": {
    "vram": 2149984324,
-   "best_score": 230,
-   "best_by": "permuter-30064772400"
+   "best_score": 135,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80262994": {
    "vram": 2149984660,
@@ -14846,8 +14801,8 @@
   },
   "func_802630C8": {
    "vram": 2149986504,
-   "best_score": 31410,
-   "best_by": "permuter-30064772409"
+   "best_score": 29765,
+   "best_by": "permuter-30064772409-lane-0"
   },
   "func_80263B5C": {
    "vram": 2149989212,
@@ -14876,8 +14831,8 @@
   },
   "func_80263DFC": {
    "vram": 2149989884,
-   "best_score": 4010,
-   "best_by": "permuter-30064772415"
+   "best_score": 3950,
+   "best_by": "permuter-30064772415-lane-0"
   },
   "func_8026413C": {
    "vram": 2149990716,
@@ -14886,8 +14841,8 @@
   },
   "func_80264180": {
    "vram": 2149990784,
-   "best_score": 16670,
-   "best_by": "permuter-30064772417"
+   "best_score": 15457,
+   "best_by": "permuter-30064772417-lane-0"
   },
   "func_802645F0": {
    "vram": 2149991920,
@@ -14906,8 +14861,8 @@
   },
   "func_80264698": {
    "vram": 2149992088,
-   "best_score": 23099,
-   "best_by": "permuter-30064772421"
+   "best_score": 22285,
+   "best_by": "permuter-30064772421-lane-0"
   },
   "func_80264CF8": {
    "vram": 2149993720,
@@ -14961,8 +14916,8 @@
   },
   "func_8026554C": {
    "vram": 2149995852,
-   "best_score": 4003,
-   "best_by": "permuter-30064772432"
+   "best_score": 3613,
+   "best_by": "permuter-30064772432-lane-0"
   },
   "func_802657F8": {
    "vram": 2149996536,
@@ -14981,8 +14936,8 @@
   },
   "func_80265858": {
    "vram": 2149996632,
-   "best_score": 6003,
-   "best_by": "permuter-30064772436"
+   "best_score": 5597,
+   "best_by": "permuter-30064772436-lane-2"
   },
   "func_80265B30": {
    "vram": 2149997360,
@@ -15016,8 +14971,8 @@
   },
   "func_80265F64": {
    "vram": 2149998436,
-   "best_score": 2868,
-   "best_by": "permuter-30064772443"
+   "best_score": 2856,
+   "best_by": "permuter-30064772443-lane-3"
   },
   "func_8026627C": {
    "vram": 2149999228,
@@ -15031,8 +14986,8 @@
   },
   "func_802662B4": {
    "vram": 2149999284,
-   "best_score": 5562,
-   "best_by": "permuter-30064772446"
+   "best_score": 5542,
+   "best_by": "permuter-30064772446-lane-0"
   },
   "func_802666E4": {
    "vram": 2150000356,
@@ -15061,8 +15016,8 @@
   },
   "func_802668BC": {
    "vram": 2150000828,
-   "best_score": 7873,
-   "best_by": "permuter-30064772452"
+   "best_score": 7641,
+   "best_by": "permuter-30064772452-lane-2"
   },
   "func_80266BA4": {
    "vram": 2150001572,
@@ -15086,13 +15041,13 @@
   },
   "func_80266F18": {
    "vram": 2150002456,
-   "best_score": 11596,
-   "best_by": "permuter-30064772457"
+   "best_score": 10146,
+   "best_by": "permuter-30064772457-lane-3"
   },
   "func_802673F0": {
    "vram": 2150003696,
-   "best_score": 4116,
-   "best_by": "permuter-30064772458"
+   "best_score": 3966,
+   "best_by": "permuter-30064772458-lane-3"
   },
   "func_80267600": {
    "vram": 2150004224,
@@ -15151,8 +15106,8 @@
   },
   "func_80268678": {
    "vram": 2150008440,
-   "best_score": 1215,
-   "best_by": "permuter-30064772470"
+   "best_score": 1086,
+   "best_by": "permuter-30064772470-lane-0"
   },
   "func_80268840": {
    "vram": 2150008896,
@@ -15211,8 +15166,8 @@
   },
   "func_802690B4": {
    "vram": 2150011060,
-   "best_score": 3024,
-   "best_by": "permuter-30064772482"
+   "best_score": 2719,
+   "best_by": "permuter-30064772482-lane-0"
   },
   "func_802691D0": {
    "vram": 2150011344,
@@ -15236,8 +15191,8 @@
   },
   "func_80269374": {
    "vram": 2150011764,
-   "best_score": 6488,
-   "best_by": "autopilot"
+   "best_score": 2319,
+   "best_by": "claude-haiku-low-38"
   },
   "func_802694BC": {
    "vram": 2150012092,
@@ -15246,13 +15201,13 @@
   },
   "func_80269604": {
    "vram": 2150012420,
-   "best_score": 2036,
-   "best_by": "codex-gpt-6-luna-low-7"
+   "best_score": 1769,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8026974C": {
    "vram": 2150012748,
-   "best_score": 2025,
-   "best_by": "claude-haiku-low-9"
+   "best_score": 1955,
+   "best_by": "permuter-30064772490-lane-3"
   },
   "func_80269894": {
    "vram": 2150013076,
@@ -15371,18 +15326,18 @@
   },
   "func_8026A828": {
    "vram": 2150017064,
-   "best_score": 33419,
-   "best_by": "permuter-30064772514"
+   "best_score": 33414,
+   "best_by": "permuter-30064772514-lane-0"
   },
   "func_8026AF1C": {
    "vram": 2150018844,
-   "best_score": 2085,
-   "best_by": "permuter-30064772515"
+   "best_score": 1875,
+   "best_by": "permuter-30064772515-lane-1"
   },
   "func_8026B17C": {
    "vram": 2150019452,
-   "best_score": 2856,
-   "best_by": "permuter-30064772516"
+   "best_score": 2671,
+   "best_by": "permuter-30064772516-lane-0"
   },
   "func_8026B618": {
    "vram": 2150020632,
@@ -15411,8 +15366,8 @@
   },
   "func_8026B858": {
    "vram": 2150021208,
-   "best_score": 3268,
-   "best_by": "permuter-30064772522"
+   "best_score": 2918,
+   "best_by": "permuter-30064772522-lane-2"
   },
   "func_8026BA68": {
    "vram": 2150021736,
@@ -15421,8 +15376,8 @@
   },
   "func_8026C95C": {
    "vram": 2150025564,
-   "best_score": 3784,
-   "best_by": "permuter-30064772524"
+   "best_score": 3506,
+   "best_by": "permuter-30064772524-lane-3"
   },
   "func_8026CB44": {
    "vram": 2150026052,
@@ -15431,13 +15386,13 @@
   },
   "func_8026CB74": {
    "vram": 2150026100,
-   "best_score": 9400,
-   "best_by": "permuter-30064772526"
+   "best_score": 7640,
+   "best_by": "permuter-30064772526-lane-1"
   },
   "func_8026CF68": {
    "vram": 2150027112,
-   "best_score": 3196,
-   "best_by": "permuter-30064772527"
+   "best_score": 3191,
+   "best_by": "permuter-30064772527-lane-1"
   },
   "func_8026D244": {
    "vram": 2150027844,
@@ -15471,8 +15426,8 @@
   },
   "func_8026DC98": {
    "vram": 2150030488,
-   "best_score": 2125,
-   "best_by": "permuter-30064772534"
+   "best_score": 2030,
+   "best_by": "permuter-30064772534-lane-2"
   },
   "func_8026DE6C": {
    "vram": 2150030956,
@@ -15556,13 +15511,13 @@
   },
   "func_8026E698": {
    "vram": 2150033048,
-   "best_score": 3093,
-   "best_by": "permuter-30064772551"
+   "best_score": 3048,
+   "best_by": "permuter-30064772551-lane-0"
   },
   "func_8026E82C": {
    "vram": 2150033452,
-   "best_score": 2576,
-   "best_by": "permuter-30064772552"
+   "best_score": 1990,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8026E9C4": {
    "vram": 2150033860,
@@ -15576,8 +15531,8 @@
   },
   "func_8026EA40": {
    "vram": 2150033984,
-   "best_score": 985,
-   "best_by": "permuter-30064772555"
+   "best_score": 945,
+   "best_by": "permuter-30064772555-lane-2"
   },
   "func_8026EC98": {
    "vram": 2150034584,
@@ -15616,8 +15571,8 @@
   },
   "func_8026F288": {
    "vram": 2150036104,
-   "best_score": 2735,
-   "best_by": "permuter-30064772563"
+   "best_score": 2600,
+   "best_by": "permuter-30064772563-lane-1"
   },
   "func_8026F480": {
    "vram": 2150036608,
@@ -15656,8 +15611,8 @@
   },
   "func_8026FB38": {
    "vram": 2150038328,
-   "best_score": 6604,
-   "best_by": "permuter-30064772571"
+   "best_score": 6554,
+   "best_by": "permuter-30064772571-lane-2"
   },
   "func_8026FCC4": {
    "vram": 2150038724,
@@ -15671,8 +15626,8 @@
   },
   "func_8026FDD8": {
    "vram": 2150039000,
-   "best_score": 4318,
-   "best_by": "codex-gpt-6-luna-low-7"
+   "best_score": 4061,
+   "best_by": "permuter-30064772574-lane-2"
   },
   "func_8027003C": {
    "vram": 2150039612,
@@ -15726,8 +15681,8 @@
   },
   "func_802705B8": {
    "vram": 2150041016,
-   "best_score": 18095,
-   "best_by": "permuter-30064772585"
+   "best_score": 16845,
+   "best_by": "permuter-30064772585-lane-2"
   },
   "func_80270E0C": {
    "vram": 2150043148,
@@ -15761,8 +15716,8 @@
   },
   "func_80271C9C": {
    "vram": 2150046876,
-   "best_score": 3321,
-   "best_by": "permuter-30064772592"
+   "best_score": 3107,
+   "best_by": "permuter-30064772592-lane-1"
   },
   "func_80271DE0": {
    "vram": 2150047200,
@@ -15879,6 +15834,11 @@
    "best_score": 400,
    "best_by": "opencode-hy4-flash-free-10"
   },
+  "func_8027280C": {
+   "vram": 2150049804,
+   "best_score": 320,
+   "best_by": "autopilot"
+  },
   "func_80272828": {
    "vram": 2150049832,
    "matched_by": "autopilot",
@@ -15886,8 +15846,8 @@
   },
   "func_80272830": {
    "vram": 2150049840,
-   "best_score": 19696,
-   "best_by": "permuter-30064772619"
+   "best_score": 18122,
+   "best_by": "permuter-30064772619-lane-1"
   },
   "func_80272F38": {
    "vram": 2150051640,
@@ -15951,13 +15911,13 @@
   },
   "func_802738C8": {
    "vram": 2150054088,
-   "best_score": 3372,
-   "best_by": "permuter-30064772632"
+   "best_score": 3263,
+   "best_by": "permuter-30064772632-lane-0"
   },
   "func_80273A60": {
    "vram": 2150054496,
-   "best_score": 3640,
-   "best_by": "permuter-30064772633"
+   "best_score": 3632,
+   "best_by": "permuter-30064772633-lane-1"
   },
   "func_80273BCC": {
    "vram": 2150054860,
@@ -15971,8 +15931,8 @@
   },
   "func_80273E28": {
    "vram": 2150055464,
-   "best_score": 1022,
-   "best_by": "permuter-30064772636"
+   "best_score": 1012,
+   "best_by": "permuter-30064772636-lane-3"
   },
   "func_80273FB8": {
    "vram": 2150055864,
@@ -16031,13 +15991,13 @@
   },
   "func_802747B0": {
    "vram": 2150057904,
-   "best_score": 1770,
-   "best_by": "permuter-30064772648"
+   "best_score": 775,
+   "best_by": "permuter-30064772648-lane-1"
   },
   "func_802748D4": {
    "vram": 2150058196,
-   "best_score": 1215,
-   "best_by": "claude-haiku-low-3"
+   "best_score": 1120,
+   "best_by": "permuter-30064772649-lane-1"
   },
   "func_802749F8": {
    "vram": 2150058488,
@@ -16126,8 +16086,8 @@
   },
   "func_802757B4": {
    "vram": 2150062004,
-   "best_score": 4895,
-   "best_by": "permuter-30064772667"
+   "best_score": 4730,
+   "best_by": "permuter-30064772667-lane-3"
   },
   "func_802759AC": {
    "vram": 2150062508,
@@ -16191,8 +16151,8 @@
   },
   "func_802761B0": {
    "vram": 2150064560,
-   "best_score": 5309,
-   "best_by": "permuter-30064772680"
+   "best_score": 5174,
+   "best_by": "permuter-30064772680-lane-2"
   },
   "func_802763B4": {
    "vram": 2150065076,
@@ -16216,7 +16176,7 @@
   },
   "func_80277528": {
    "vram": 2150069544,
-   "best_score": 2065,
+   "best_score": 1950,
    "best_by": "permuter-30064772685"
   },
   "func_802776D8": {
@@ -16226,8 +16186,8 @@
   },
   "func_80277800": {
    "vram": 2150070272,
-   "best_score": 1220,
-   "best_by": "permuter-30064772687"
+   "best_score": 1715,
+   "best_by": "permuter-30064772687-lane-0"
   },
   "func_80277950": {
    "vram": 2150070608,
@@ -16236,13 +16196,13 @@
   },
   "func_80277A34": {
    "vram": 2150070836,
-   "best_score": 3165,
-   "best_by": "permuter-30064772689"
+   "best_score": 3670,
+   "best_by": "permuter-30064772689-lane-2"
   },
   "func_80277BF0": {
    "vram": 2150071280,
-   "best_score": 7911,
-   "best_by": "permuter-30064772690"
+   "best_score": 7841,
+   "best_by": "permuter-30064772690-lane-0"
   },
   "func_80277F10": {
    "vram": 2150072080,
@@ -16336,8 +16296,8 @@
   },
   "func_8027A6A0": {
    "vram": 2150082208,
-   "best_score": 3047,
-   "best_by": "permuter-30064772710"
+   "best_score": 2633,
+   "best_by": "permuter-30064772710-lane-1"
   },
   "func_8027A7B0": {
    "vram": 2150082480,
@@ -16466,8 +16426,8 @@
   },
   "func_8027F07C": {
    "vram": 2150101116,
-   "best_score": 1835,
-   "best_by": "permuter-30064772737"
+   "best_score": 1575,
+   "best_by": "permuter-30064772737-lane-3"
   },
   "func_8027F250": {
    "vram": 2150101584,
@@ -16476,8 +16436,8 @@
   },
   "func_8027F2E0": {
    "vram": 2150101728,
-   "best_score": 21067,
-   "best_by": "permuter-30064772739"
+   "best_score": 15327,
+   "best_by": "permuter-30064772739-lane-3"
   },
   "func_8027F888": {
    "vram": 2150103176,
@@ -16496,7 +16456,7 @@
   },
   "func_8027FCC0": {
    "vram": 2150104256,
-   "best_score": 43625,
+   "best_score": 43282,
    "best_by": "permuter-30064772743"
   },
   "func_80280478": {
@@ -16506,8 +16466,8 @@
   },
   "func_80280700": {
    "vram": 2150106880,
-   "best_score": 2572,
-   "best_by": "permuter-42949674714"
+   "best_score": 2157,
+   "best_by": "permuter-30064772745-lane-0"
   },
   "func_80280E18": {
    "vram": 2150108696,
@@ -16526,8 +16486,8 @@
   },
   "func_80280FE4": {
    "vram": 2150109156,
-   "best_score": 220,
-   "best_by": "codex-gpt-6.2-sol-low-1"
+   "best_score": 60,
+   "best_by": "permuter"
   },
   "func_802810D0": {
    "vram": 2150109392,
@@ -16586,8 +16546,8 @@
   },
   "func_802823C4": {
    "vram": 2150114244,
-   "best_score": 6674,
-   "best_by": "permuter-30064772761"
+   "best_score": 6668,
+   "best_by": "permuter-30064772761-lane-1"
   },
   "func_802825E4": {
    "vram": 2150114788,
@@ -16601,8 +16561,8 @@
   },
   "func_80282740": {
    "vram": 2150115136,
-   "best_score": 3294,
-   "best_by": "permuter-30064772764"
+   "best_score": 2610,
+   "best_by": "codex-gpt-6-luna-low-20"
   },
   "func_80282A24": {
    "vram": 2150115876,
@@ -16617,12 +16577,12 @@
   "func_8028334C": {
    "vram": 2150118220,
    "best_score": 3660,
-   "best_by": "permuter-30064772767"
+   "best_by": "permuter-30064772767-lane-0"
   },
   "func_80283660": {
    "vram": 2150119008,
-   "best_score": 1940,
-   "best_by": "permuter-30064772768"
+   "best_score": 1890,
+   "best_by": "permuter-30064772768-lane-0"
   },
   "func_80283840": {
    "vram": 2150119488,
@@ -16646,8 +16606,8 @@
   },
   "func_80283A14": {
    "vram": 2150119956,
-   "best_score": 515,
-   "best_by": "restored"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_80283AD0": {
    "vram": 2150120144,
@@ -16661,8 +16621,8 @@
   },
   "func_80283BE0": {
    "vram": 2150120416,
-   "best_score": 34709,
-   "best_by": "permuter-30064772776"
+   "best_score": 34499,
+   "best_by": "permuter-30064772776-lane-2"
   },
   "func_802841B4": {
    "vram": 2150121908,
@@ -16687,7 +16647,7 @@
   "func_80284500": {
    "vram": 2150122752,
    "best_score": 1630,
-   "best_by": "permuter-30064772781"
+   "best_by": "permuter-30064772781-lane-0"
   },
   "func_80284744": {
    "vram": 2150123332,
@@ -16711,8 +16671,8 @@
   },
   "func_802853B0": {
    "vram": 2150126512,
-   "best_score": 1623,
-   "best_by": "codex-gpt-6-luna-low-1"
+   "best_score": 565,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80285510": {
    "vram": 2150126864,
@@ -16726,13 +16686,13 @@
   },
   "func_80285594": {
    "vram": 2150126996,
-   "best_score": 270,
-   "best_by": "claude-sonnet-5-5-4"
+   "best_score": 205,
+   "best_by": "permuter-30064772789-lane-3"
   },
   "func_802856E0": {
    "vram": 2150127328,
-   "best_score": 1615,
-   "best_by": "permuter-30064772790"
+   "best_score": 1450,
+   "best_by": "permuter-30064772790-lane-0"
   },
   "func_802858A8": {
    "vram": 2150127784,
@@ -16756,8 +16716,8 @@
   },
   "func_80285D10": {
    "vram": 2150128912,
-   "best_score": 31736,
-   "best_by": "permuter"
+   "best_score": 31327,
+   "best_by": "permuter-30064772795-lane-0"
   },
   "func_8028633C": {
    "vram": 2150130492,
@@ -16791,13 +16751,13 @@
   },
   "func_802866B0": {
    "vram": 2150131376,
-   "best_score": 5983,
-   "best_by": "permuter-30064772802"
+   "best_score": 4448,
+   "best_by": "permuter-30064772802-lane-3"
   },
   "func_80286870": {
    "vram": 2150131824,
-   "best_score": 4742,
-   "best_by": "permuter-30064772803"
+   "best_score": 4337,
+   "best_by": "permuter-30064772803-lane-0"
   },
   "func_802869DC": {
    "vram": 2150132188,
@@ -16946,8 +16906,8 @@
   },
   "func_8028AD6C": {
    "vram": 2150149484,
-   "best_score": 7532,
-   "best_by": "permuter-30064772832"
+   "best_score": 4120,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8028BDA0": {
    "vram": 2150153632,
@@ -17016,8 +16976,8 @@
   },
   "func_8028C94C": {
    "vram": 2150156620,
-   "best_score": 21420,
-   "best_by": "permuter-30064772846"
+   "best_score": 21380,
+   "best_by": "permuter-30064772846-lane-2"
   },
   "func_8028CD34": {
    "vram": 2150157620,
@@ -17041,8 +17001,8 @@
   },
   "func_8028D27C": {
    "vram": 2150158972,
-   "best_score": 3477,
-   "best_by": "codex-gpt-6-luna-low-1"
+   "best_score": 2242,
+   "best_by": "permuter-30064772851-lane-1"
   },
   "func_8028D3D0": {
    "vram": 2150159312,
@@ -17061,23 +17021,23 @@
   },
   "func_8028D6A0": {
    "vram": 2150160032,
-   "best_score": 24432,
-   "best_by": "permuter-30064772855"
+   "best_score": 24033,
+   "best_by": "permuter-30064772855-lane-1"
   },
   "func_8028DD98": {
    "vram": 2150161816,
-   "best_score": 2681,
-   "best_by": "permuter-30064772856"
+   "best_score": 2631,
+   "best_by": "permuter-30064772856-lane-0"
   },
   "func_8028DEC0": {
    "vram": 2150162112,
-   "best_score": 1350,
-   "best_by": "codex-gpt-6.2-sol-low-2"
+   "best_score": 850,
+   "best_by": "permuter-30064772857-lane-2"
   },
   "func_8028DFC0": {
    "vram": 2150162368,
-   "best_score": 850,
-   "best_by": "permuter-30064772858"
+   "best_score": 1185,
+   "best_by": "permuter-30064772858-lane-0"
   },
   "func_8028E114": {
    "vram": 2150162708,
@@ -17101,18 +17061,18 @@
   },
   "func_8028F624": {
    "vram": 2150168100,
-   "best_score": 3125,
-   "best_by": "permuter-30064772863"
+   "best_score": 3075,
+   "best_by": "permuter-30064772863-lane-2"
   },
   "func_8028F77C": {
    "vram": 2150168444,
-   "best_score": 3470,
-   "best_by": "permuter-30064772864"
+   "best_score": 3275,
+   "best_by": "permuter-30064772864-lane-1"
   },
   "func_8028F8E0": {
    "vram": 2150168800,
-   "best_score": 2640,
-   "best_by": "permuter-30064772865"
+   "best_score": 2085,
+   "best_by": "permuter-30064772865-lane-2"
   },
   "func_8028FA44": {
    "vram": 2150169156,
@@ -17131,13 +17091,13 @@
   },
   "func_802901A4": {
    "vram": 2150171044,
-   "best_score": 650,
-   "best_by": "permuter-30064772869"
+   "best_score": 375,
+   "best_by": "permuter-30064772869-lane-1"
   },
   "func_80290320": {
    "vram": 2150171424,
-   "best_score": 2936,
-   "best_by": "autopilot"
+   "best_score": 2324,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8029045C": {
    "vram": 2150171740,
@@ -17161,8 +17121,8 @@
   },
   "func_80290BE0": {
    "vram": 2150173664,
-   "best_score": 61804,
-   "best_by": "permuter-30064772875"
+   "best_score": 61009,
+   "best_by": "permuter-30064772875-lane-1"
   },
   "func_802916D8": {
    "vram": 2150176472,
@@ -17191,8 +17151,8 @@
   },
   "func_80291C08": {
    "vram": 2150177800,
-   "best_score": 5455,
-   "best_by": "permuter-30064772881"
+   "best_score": 5307,
+   "best_by": "permuter-30064772881-lane-2"
   },
   "func_80291F6C": {
    "vram": 2150178668,
@@ -17246,8 +17206,8 @@
   },
   "func_802925D8": {
    "vram": 2150180312,
-   "best_score": 1715,
-   "best_by": "permuter-30064772892"
+   "best_score": 1685,
+   "best_by": "permuter-30064772892-lane-1"
   },
   "func_80292830": {
    "vram": 2150180912,
@@ -17256,18 +17216,18 @@
   },
   "func_80292884": {
    "vram": 2150180996,
-   "best_score": 860,
-   "best_by": "codex-gpt-6.2-sol-low-1"
+   "best_score": 300,
+   "best_by": "claude-sonnet-5-5-low-1"
   },
   "func_8029297C": {
    "vram": 2150181244,
-   "best_score": 760,
-   "best_by": "permuter-30064772895"
+   "best_score": 340,
+   "best_by": "permuter-30064772895-lane-2"
   },
   "func_80292ACC": {
    "vram": 2150181580,
-   "best_score": 1295,
-   "best_by": "permuter-30064772896"
+   "best_score": 1015,
+   "best_by": "permuter-30064772896-lane-1"
   },
   "func_80292CDC": {
    "vram": 2150182108,
@@ -17296,12 +17256,12 @@
   },
   "func_802947B4": {
    "vram": 2150188980,
-   "best_score": 24974,
-   "best_by": "permuter-30064772902"
+   "best_score": 22920,
+   "best_by": "permuter-30064772902-lane-2"
   },
   "func_80294F10": {
    "vram": 2150190864,
-   "best_score": 18272,
+   "best_score": 17326,
    "best_by": "permuter-30064772903"
   },
   "func_80295544": {
@@ -17311,8 +17271,8 @@
   },
   "func_80295904": {
    "vram": 2150193412,
-   "best_score": 10719,
-   "best_by": "permuter-30064772905"
+   "best_score": 10189,
+   "best_by": "permuter-30064772905-lane-3"
   },
   "func_80295D78": {
    "vram": 2150194552,
@@ -17326,8 +17286,8 @@
   },
   "func_8029617C": {
    "vram": 2150195580,
-   "best_score": 10169,
-   "best_by": "permuter-30064772908"
+   "best_score": 10064,
+   "best_by": "permuter-30064772908-lane-0"
   },
   "func_802965A0": {
    "vram": 2150196640,
@@ -17381,8 +17341,8 @@
   },
   "func_80296A28": {
    "vram": 2150197800,
-   "best_score": 1405,
-   "best_by": "permuter-30064772919"
+   "best_score": 4885,
+   "best_by": "permuter-30064772919-lane-0"
   },
   "func_80296BC0": {
    "vram": 2150198208,
@@ -17436,8 +17396,8 @@
   },
   "func_802973F4": {
    "vram": 2150200308,
-   "best_score": 9696,
-   "best_by": "permuter-30064772930"
+   "best_score": 9268,
+   "best_by": "permuter-30064772930-lane-2"
   },
   "func_80297748": {
    "vram": 2150201160,
@@ -17456,8 +17416,8 @@
   },
   "func_8029798C": {
    "vram": 2150201740,
-   "best_score": 1311,
-   "best_by": "permuter-30064772934"
+   "best_score": 1281,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80297AF4": {
    "vram": 2150202100,
@@ -17466,8 +17426,8 @@
   },
   "func_80297BDC": {
    "vram": 2150202332,
-   "best_score": 3472,
-   "best_by": "permuter-30064772936"
+   "best_score": 3272,
+   "best_by": "permuter-30064772936-lane-0"
   },
   "func_80297EB4": {
    "vram": 2150203060,
@@ -17482,7 +17442,7 @@
   "func_80297F98": {
    "vram": 2150203288,
    "best_score": 3235,
-   "best_by": "permuter-30064772939"
+   "best_by": "permuter-30064772939-lane-0"
   },
   "func_802981B4": {
    "vram": 2150203828,
@@ -17506,8 +17466,8 @@
   },
   "func_802987DC": {
    "vram": 2150205404,
-   "best_score": 4312,
-   "best_by": "permuter-30064772944"
+   "best_score": 4252,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80298994": {
    "vram": 2150205844,
@@ -17516,8 +17476,8 @@
   },
   "func_80298AF4": {
    "vram": 2150206196,
-   "best_score": 23038,
-   "best_by": "autopilot"
+   "best_score": 22103,
+   "best_by": "permuter-30064772946-lane-2"
   },
   "func_802991FC": {
    "vram": 2150207996,
@@ -17531,8 +17491,8 @@
   },
   "func_8029931C": {
    "vram": 2150208284,
-   "best_score": 28669,
-   "best_by": "permuter-30064772949"
+   "best_score": 27100,
+   "best_by": "permuter-30064772949-lane-0"
   },
   "func_80299D2C": {
    "vram": 2150210860,
@@ -17546,8 +17506,8 @@
   },
   "func_80299DE0": {
    "vram": 2150211040,
-   "best_score": 2400,
-   "best_by": "permuter-30064772952"
+   "best_score": 1976,
+   "best_by": "claude-haiku-low-38"
   },
   "func_80299FB0": {
    "vram": 2150211504,
@@ -17556,8 +17516,8 @@
   },
   "func_8029A05C": {
    "vram": 2150211676,
-   "best_score": 4150,
-   "best_by": "permuter-30064772954"
+   "best_score": 4015,
+   "best_by": "permuter-30064772954-lane-1"
   },
   "func_8029A354": {
    "vram": 2150212436,
@@ -17566,8 +17526,8 @@
   },
   "func_8029A504": {
    "vram": 2150212868,
-   "best_score": 4062,
-   "best_by": "permuter-30064772956"
+   "best_score": 3842,
+   "best_by": "permuter-30064772956-lane-2"
   },
   "func_8029A6B8": {
    "vram": 2150213304,
@@ -17591,8 +17551,8 @@
   },
   "func_8029AD6C": {
    "vram": 2150215020,
-   "best_score": 4990,
-   "best_by": "permuter-30064772961"
+   "best_score": 4865,
+   "best_by": "permuter-30064772961-lane-0"
   },
   "func_8029B0F8": {
    "vram": 2150215928,
@@ -17601,13 +17561,13 @@
   },
   "func_8029B14C": {
    "vram": 2150216012,
-   "best_score": 1413,
-   "best_by": "permuter-30064772963"
+   "best_score": 1167,
+   "best_by": "permuter-30064772963-lane-0"
   },
   "func_8029B328": {
    "vram": 2150216488,
-   "best_score": 1859,
-   "best_by": "permuter-30064772964"
+   "best_score": 1122,
+   "best_by": "permuter-30064772964-lane-2"
   },
   "func_8029B4A0": {
    "vram": 2150216864,
@@ -17616,8 +17576,8 @@
   },
   "func_8029B570": {
    "vram": 2150217072,
-   "best_score": 3437,
-   "best_by": "permuter-30064772966"
+   "best_score": 2614,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8029B6C4": {
    "vram": 2150217412,
@@ -17626,8 +17586,8 @@
   },
   "func_8029B880": {
    "vram": 2150217856,
-   "best_score": 1868,
-   "best_by": "permuter-30064772968"
+   "best_score": 1122,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8029B9F8": {
    "vram": 2150218232,
@@ -17681,8 +17641,8 @@
   },
   "func_8029C8AC": {
    "vram": 2150221996,
-   "best_score": 2729,
-   "best_by": "permuter-30064772979"
+   "best_score": 2709,
+   "best_by": "permuter-30064772979-lane-2"
   },
   "func_8029CBA4": {
    "vram": 2150222756,
@@ -17701,8 +17661,8 @@
   },
   "func_8029CD30": {
    "vram": 2150223152,
-   "best_score": 4869,
-   "best_by": "permuter-30064772983"
+   "best_score": 4864,
+   "best_by": "permuter-30064772983-lane-2"
   },
   "func_8029CFA0": {
    "vram": 2150223776,
@@ -17721,8 +17681,8 @@
   },
   "func_8029D2F8": {
    "vram": 2150224632,
-   "best_score": 2372,
-   "best_by": "permuter-30064772987"
+   "best_score": 2369,
+   "best_by": "permuter-30064772987-lane-0"
   },
   "func_8029D51C": {
    "vram": 2150225180,
@@ -17731,8 +17691,8 @@
   },
   "func_8029D5E0": {
    "vram": 2150225376,
-   "best_score": 12844,
-   "best_by": "permuter-30064772989"
+   "best_score": 5446,
+   "best_by": "permuter-30064772989-lane-3"
   },
   "func_8029DA00": {
    "vram": 2150226432,
@@ -17742,7 +17702,7 @@
   "func_8029DB24": {
    "vram": 2150226724,
    "best_score": 3348,
-   "best_by": "permuter-30064772991"
+   "best_by": "permuter-30064772991-lane-0"
   },
   "func_8029DEF4": {
    "vram": 2150227700,
@@ -17751,8 +17711,8 @@
   },
   "func_8029E020": {
    "vram": 2150228000,
-   "best_score": 11974,
-   "best_by": "permuter-30064772993"
+   "best_score": 11389,
+   "best_by": "permuter-30064772993-lane-3"
   },
   "func_8029E488": {
    "vram": 2150229128,
@@ -17761,13 +17721,13 @@
   },
   "func_8029E4BC": {
    "vram": 2150229180,
-   "best_score": 2357,
-   "best_by": "permuter-30064772995"
+   "best_score": 2262,
+   "best_by": "permuter-30064772995-lane-2"
   },
   "func_8029E6A8": {
    "vram": 2150229672,
-   "best_score": 6482,
-   "best_by": "permuter-30064772996"
+   "best_score": 6284,
+   "best_by": "permuter-30064772996-lane-1"
   },
   "func_8029EA68": {
    "vram": 2150230632,
@@ -17781,8 +17741,8 @@
   },
   "func_8029EBBC": {
    "vram": 2150230972,
-   "best_score": 8047,
-   "best_by": "permuter-30064772999"
+   "best_score": 7599,
+   "best_by": "permuter-30064772999-lane-0"
   },
   "func_8029EEBC": {
    "vram": 2150231740,
@@ -17791,8 +17751,8 @@
   },
   "func_8029F170": {
    "vram": 2150232432,
-   "best_score": 11210,
-   "best_by": "permuter-30064773001"
+   "best_score": 10760,
+   "best_by": "permuter-30064773001-lane-3"
   },
   "func_8029F644": {
    "vram": 2150233668,
@@ -17801,8 +17761,8 @@
   },
   "func_8029F6F8": {
    "vram": 2150233848,
-   "best_score": 12136,
-   "best_by": "permuter"
+   "best_score": 11534,
+   "best_by": "permuter-30064773003-lane-3"
   },
   "func_8029FB2C": {
    "vram": 2150234924,
@@ -17816,8 +17776,8 @@
   },
   "func_8029FC10": {
    "vram": 2150235152,
-   "best_score": 1931,
-   "best_by": "permuter-30064773006"
+   "best_score": 1861,
+   "best_by": "claude-haiku-low-38"
   },
   "func_8029FD28": {
    "vram": 2150235432,
@@ -17826,8 +17786,8 @@
   },
   "func_8029FE00": {
    "vram": 2150235648,
-   "best_score": 7142,
-   "best_by": "permuter"
+   "best_score": 6897,
+   "best_by": "permuter-30064773008-lane-2"
   },
   "func_802A0170": {
    "vram": 2150236528,
@@ -17886,13 +17846,13 @@
   },
   "func_802A1140": {
    "vram": 2150240576,
-   "best_score": 551,
-   "best_by": "permuter-30064773020"
+   "best_score": 407,
+   "best_by": "permuter-30064773020-lane-1"
   },
   "func_802A12A8": {
    "vram": 2150240936,
-   "best_score": 4510,
-   "best_by": "permuter-30064773021"
+   "best_score": 4505,
+   "best_by": "permuter-30064773021-lane-1"
   },
   "func_802A16D4": {
    "vram": 2150242004,
@@ -17926,8 +17886,8 @@
   },
   "func_802A1DE0": {
    "vram": 2150243808,
-   "best_score": 2455,
-   "best_by": "permuter-30064773028"
+   "best_score": 2035,
+   "best_by": "permuter-30064773028-lane-1"
   },
   "func_802A1FCC": {
    "vram": 2150244300,
@@ -17951,8 +17911,8 @@
   },
   "func_802A241C": {
    "vram": 2150245404,
-   "best_score": 11810,
-   "best_by": "permuter-30064773033"
+   "best_score": 9985,
+   "best_by": "permuter-30064773033-lane-3"
   },
   "func_802A28B8": {
    "vram": 2150246584,
@@ -17981,8 +17941,8 @@
   },
   "func_802A2E54": {
    "vram": 2150248020,
-   "best_score": 24120,
-   "best_by": "permuter-30064773039"
+   "best_score": 20997,
+   "best_by": "permuter-30064773039-lane-1"
   },
   "func_802A3554": {
    "vram": 2150249812,
@@ -18026,8 +17986,8 @@
   },
   "func_802A3CDC": {
    "vram": 2150251740,
-   "best_score": 26313,
-   "best_by": "permuter"
+   "best_score": 21908,
+   "best_by": "permuter-30064773048-lane-0"
   },
   "func_802A44C0": {
    "vram": 2150253760,
@@ -18106,7 +18066,7 @@
   },
   "func_802A5738": {
    "vram": 2150258488,
-   "best_score": 220,
+   "best_score": 100,
    "best_by": "permuter"
   },
   "func_802A58D0": {
@@ -18171,8 +18131,8 @@
   },
   "func_802A6508": {
    "vram": 2150262024,
-   "best_score": 60,
-   "best_by": "codex-gpt-6-luna-low-1"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_802A6548": {
    "vram": 2150262088,
@@ -18206,8 +18166,8 @@
   },
   "func_802A706C": {
    "vram": 2150264940,
-   "best_score": 8088,
-   "best_by": "permuter-30064773084"
+   "best_score": 7623,
+   "best_by": "permuter-30064773084-lane-2"
   },
   "func_802A73A8": {
    "vram": 2150265768,
@@ -18216,8 +18176,8 @@
   },
   "func_802A75E4": {
    "vram": 2150266340,
-   "best_score": 11260,
-   "best_by": "permuter"
+   "best_score": 10497,
+   "best_by": "permuter-30064773086-lane-1"
   },
   "func_802A793C": {
    "vram": 2150267196,
@@ -18246,8 +18206,8 @@
   },
   "func_802A7D38": {
    "vram": 2150268216,
-   "best_score": 1989,
-   "best_by": "permuter-30064773092"
+   "best_score": 1880,
+   "best_by": "claude-haiku-low-38"
   },
   "func_802A7E94": {
    "vram": 2150268564,
@@ -18281,8 +18241,8 @@
   },
   "func_802A811C": {
    "vram": 2150269212,
-   "best_score": 2869,
-   "best_by": "permuter-30064773099"
+   "best_score": 2069,
+   "best_by": "permuter-30064773099-lane-2"
   },
   "func_802A84D8": {
    "vram": 2150270168,
@@ -18322,7 +18282,7 @@
   "func_802A8F34": {
    "vram": 2150272820,
    "best_score": 1765,
-   "best_by": "permuter-30064773107"
+   "best_by": "permuter-30064773107-lane-0"
   },
   "func_802A9130": {
    "vram": 2150273328,
@@ -18331,13 +18291,13 @@
   },
   "func_802A9170": {
    "vram": 2150273392,
-   "best_score": 1858,
-   "best_by": "permuter-30064773109"
+   "best_score": 330,
+   "best_by": "permuter-30064773109-lane-2"
   },
   "func_802A9474": {
    "vram": 2150274164,
-   "best_score": 625,
-   "best_by": "claude-sonnet-5-5-1"
+   "best_score": 550,
+   "best_by": "permuter-30064773110-lane-0"
   },
   "func_802A95CC": {
    "vram": 2150274508,
@@ -18351,13 +18311,13 @@
   },
   "func_802A9950": {
    "vram": 2150275408,
-   "best_score": 3114,
-   "best_by": "permuter-30064773113"
+   "best_score": 2879,
+   "best_by": "permuter-30064773113-lane-2"
   },
   "func_802A9D24": {
    "vram": 2150276388,
-   "best_score": 22142,
-   "best_by": "permuter-30064773114"
+   "best_score": 20554,
+   "best_by": "permuter-30064773114-lane-1"
   },
   "func_802AA3E0": {
    "vram": 2150278112,
@@ -18382,7 +18342,7 @@
   "func_802AA760": {
    "vram": 2150279008,
    "best_score": 8114,
-   "best_by": "permuter-30064773119"
+   "best_by": "permuter-30064773119-lane-0"
   },
   "func_802AAC10": {
    "vram": 2150280208,
@@ -18396,8 +18356,8 @@
   },
   "func_802AAD2C": {
    "vram": 2150280492,
-   "best_score": 846,
-   "best_by": "permuter-30064773122"
+   "best_score": 630,
+   "best_by": "claude-haiku-low-38"
   },
   "func_802AAE58": {
    "vram": 2150280792,
@@ -18406,13 +18366,13 @@
   },
   "func_802AAFC8": {
    "vram": 2150281160,
-   "best_score": 7656,
-   "best_by": "permuter-30064773124"
+   "best_score": 7591,
+   "best_by": "permuter-30064773124-lane-3"
   },
   "func_802AB484": {
    "vram": 2150282372,
-   "best_score": 33446,
-   "best_by": "permuter-30064773125"
+   "best_score": 32283,
+   "best_by": "permuter-30064773125-lane-1"
   },
   "func_802ABC34": {
    "vram": 2150284340,
@@ -18436,8 +18396,8 @@
   },
   "func_802AC970": {
    "vram": 2150287728,
-   "best_score": 300,
-   "best_by": "autopilot"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802ACA50": {
    "vram": 2150287952,
@@ -18491,8 +18451,8 @@
   },
   "func_802AD6AC": {
    "vram": 2150291116,
-   "best_score": 2898,
-   "best_by": "permuter-30064773141"
+   "best_score": 2832,
+   "best_by": "claude-haiku-low-38"
   },
   "func_802AD8A4": {
    "vram": 2150291620,
@@ -18506,8 +18466,8 @@
   },
   "func_802ADCB4": {
    "vram": 2150292660,
-   "best_score": 1690,
-   "best_by": "permuter-30064773144"
+   "best_score": 1635,
+   "best_by": "permuter-30064773144-lane-1"
   },
   "func_802ADE1C": {
    "vram": 2150293020,
@@ -18516,8 +18476,8 @@
   },
   "func_802ADE84": {
    "vram": 2150293124,
-   "best_score": 2710,
-   "best_by": "permuter-30064773146"
+   "best_score": 2685,
+   "best_by": "permuter-30064773146-lane-2"
   },
   "func_802AE290": {
    "vram": 2150294160,
@@ -18561,13 +18521,13 @@
   },
   "func_802AE960": {
    "vram": 2150295904,
-   "best_score": 1467,
-   "best_by": "permuter-30064773155"
+   "best_score": 3227,
+   "best_by": "permuter-30064773155-lane-2"
   },
   "func_802AEB60": {
    "vram": 2150296416,
    "best_score": 2465,
-   "best_by": "permuter-30064773156"
+   "best_by": "permuter-30064773156-lane-0"
   },
   "func_802AED58": {
    "vram": 2150296920,
@@ -18586,13 +18546,13 @@
   },
   "func_802AF0B8": {
    "vram": 2150297784,
-   "best_score": 33184,
-   "best_by": "permuter"
+   "best_score": 32504,
+   "best_by": "permuter-30064773160-lane-3"
   },
   "func_802AF97C": {
    "vram": 2150300028,
-   "best_score": 8694,
-   "best_by": "permuter-30064773161"
+   "best_score": 6449,
+   "best_by": "permuter-30064773161-lane-3"
   },
   "func_802AFCC8": {
    "vram": 2150300872,
@@ -18671,8 +18631,8 @@
   },
   "func_802B0550": {
    "vram": 2150303056,
-   "best_score": 3730,
-   "best_by": "permuter-30064773177"
+   "best_score": 3520,
+   "best_by": "permuter-30064773177-lane-1"
   },
   "func_802B0958": {
    "vram": 2150304088,
@@ -18711,8 +18671,8 @@
   },
   "func_802B10D8": {
    "vram": 2150306008,
-   "best_score": 2255,
-   "best_by": "permuter-30064773185"
+   "best_score": 1930,
+   "best_by": "permuter-30064773185-lane-1"
   },
   "func_802B14C8": {
    "vram": 2150307016,
@@ -18796,8 +18756,8 @@
   },
   "func_802B1F74": {
    "vram": 2150309748,
-   "best_score": 20333,
-   "best_by": "permuter-30064773202"
+   "best_score": 19767,
+   "best_by": "permuter-30064773202-lane-2"
   },
   "func_802B266C": {
    "vram": 2150311532,
@@ -18821,8 +18781,8 @@
   },
   "func_802B2A48": {
    "vram": 2150312520,
-   "best_score": 27833,
-   "best_by": "permuter"
+   "best_score": 23085,
+   "best_by": "permuter-30064773207-lane-0"
   },
   "func_802B3330": {
    "vram": 2150314800,
@@ -18846,8 +18806,8 @@
   },
   "func_802B3758": {
    "vram": 2150315864,
-   "best_score": 39140,
-   "best_by": "permuter"
+   "best_score": 36940,
+   "best_by": "permuter-30064773212-lane-1"
   },
   "func_802B4194": {
    "vram": 2150318484,
@@ -18871,8 +18831,8 @@
   },
   "func_802B471C": {
    "vram": 2150319900,
-   "best_score": 2809,
-   "best_by": "permuter"
+   "best_score": 2489,
+   "best_by": "permuter-30064773217-lane-0"
   },
   "func_802B4AD4": {
    "vram": 2150320852,
@@ -18901,8 +18861,8 @@
   },
   "func_802B50D0": {
    "vram": 2150322384,
-   "best_score": 27503,
-   "best_by": "permuter"
+   "best_score": 27012,
+   "best_by": "permuter-30064773223-lane-3"
   },
   "func_802B5A60": {
    "vram": 2150324832,
@@ -19016,8 +18976,8 @@
   },
   "func_802B7470": {
    "vram": 2150331504,
-   "best_score": 8010,
-   "best_by": "permuter-30064773246"
+   "best_score": 7710,
+   "best_by": "permuter-30064773246-lane-1"
   },
   "func_802B7760": {
    "vram": 2150332256,
@@ -19051,8 +19011,8 @@
   },
   "func_802B87E8": {
    "vram": 2150336488,
-   "best_score": 23643,
-   "best_by": "permuter-30064773253"
+   "best_score": 22949,
+   "best_by": "permuter-30064773253-lane-3"
   },
   "func_802B9794": {
    "vram": 2150340500,
@@ -19067,12 +19027,12 @@
   "func_802B9940": {
    "vram": 2150340928,
    "best_score": 715,
-   "best_by": "permuter-30064773256"
+   "best_by": "permuter-30064773256-lane-0"
   },
   "func_802B9B60": {
    "vram": 2150341472,
-   "best_score": 1608,
-   "best_by": "permuter-30064773257"
+   "best_score": 1518,
+   "best_by": "permuter-30064773257-lane-1"
   },
   "func_802B9E10": {
    "vram": 2150342160,
@@ -19091,8 +19051,8 @@
   },
   "func_802BA118": {
    "vram": 2150342936,
-   "best_score": 165,
-   "best_by": "permuter-30064773261-lane-0"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_802BA180": {
    "vram": 2150343040,
@@ -19101,8 +19061,8 @@
   },
   "func_802BA1A0": {
    "vram": 2150343072,
-   "best_score": 320,
-   "best_by": "codex-gpt-6.2-sol-low-1"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_802BA1E4": {
    "vram": 2150343140,
@@ -19221,13 +19181,13 @@
   },
   "func_802BA6BC": {
    "vram": 2150344380,
-   "best_score": 435,
-   "best_by": "permuter-30064773287-lane-0"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_802BA730": {
    "vram": 2150344496,
-   "best_score": 270,
-   "best_by": "permuter-42949675234"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_802BA7A0": {
    "vram": 2150344608,
@@ -19246,8 +19206,8 @@
   },
   "func_802BA800": {
    "vram": 2150344704,
-   "best_score": 7645,
-   "best_by": "permuter-30064773292"
+   "best_score": 7515,
+   "best_by": "permuter-30064773292-lane-0"
   },
   "func_802BAAF8": {
    "vram": 2150345464,
@@ -19266,18 +19226,18 @@
   },
   "func_802BAC20": {
    "vram": 2150345760,
-   "best_score": 9317,
-   "best_by": "permuter-30064773296"
+   "best_score": 9114,
+   "best_by": "permuter-30064773296-lane-1"
   },
   "func_802BAF28": {
    "vram": 2150346536,
-   "best_score": 4234,
-   "best_by": "permuter-30064773297"
+   "best_score": 4069,
+   "best_by": "permuter-30064773297-lane-1"
   },
   "func_802BB408": {
    "vram": 2150347784,
-   "best_score": 8054,
-   "best_by": "permuter-30064773298"
+   "best_score": 6969,
+   "best_by": "permuter-30064773298-lane-2"
   },
   "func_802BB6C4": {
    "vram": 2150348484,
@@ -19291,8 +19251,8 @@
   },
   "func_802BBAEC": {
    "vram": 2150349548,
-   "best_score": 5174,
-   "best_by": "permuter-30064773301"
+   "best_score": 5156,
+   "best_by": "permuter-30064773301-lane-0"
   },
   "func_802BBD98": {
    "vram": 2150350232,
@@ -19301,8 +19261,8 @@
   },
   "func_802BC2F4": {
    "vram": 2150351604,
-   "best_score": 6895,
-   "best_by": "permuter-30064773303"
+   "best_score": 6855,
+   "best_by": "permuter-30064773303-lane-2"
   },
   "func_802BC4A4": {
    "vram": 2150352036,
@@ -19326,13 +19286,13 @@
   },
   "func_802BCB58": {
    "vram": 2150353752,
-   "best_score": 10734,
-   "best_by": "permuter-30064773308"
+   "best_score": 10716,
+   "best_by": "permuter-30064773308-lane-0"
   },
   "func_802BCE2C": {
    "vram": 2150354476,
-   "best_score": 9937,
-   "best_by": "permuter"
+   "best_score": 9287,
+   "best_by": "permuter-30064773309-lane-3"
   },
   "func_802BD278": {
    "vram": 2150355576,
@@ -19356,13 +19316,13 @@
   },
   "func_802BD70C": {
    "vram": 2150356748,
-   "best_score": 15582,
-   "best_by": "permuter-30064773314"
+   "best_score": 14922,
+   "best_by": "permuter-30064773314-lane-3"
   },
   "func_802BDD60": {
    "vram": 2150358368,
    "best_score": 1978,
-   "best_by": "permuter-30064773315"
+   "best_by": "permuter-30064773315-lane-0"
   },
   "func_802BDF08": {
    "vram": 2150358792,
@@ -19386,8 +19346,8 @@
   },
   "func_802BE3D8": {
    "vram": 2150360024,
-   "best_score": 39569,
-   "best_by": "permuter-30064773320"
+   "best_score": 39559,
+   "best_by": "permuter-30064773320-lane-0"
   },
   "func_802BF468": {
    "vram": 2150364264,
@@ -19406,8 +19366,8 @@
   },
   "func_802BF8EC": {
    "vram": 2150365420,
-   "best_score": 1660,
-   "best_by": "permuter-30064773324"
+   "best_score": 1060,
+   "best_by": "permuter-30064773324-lane-0"
   },
   "func_802BFA74": {
    "vram": 2150365812,
@@ -19421,8 +19381,8 @@
   },
   "func_802BFAE8": {
    "vram": 2150365928,
-   "best_score": 450,
-   "best_by": "codex-gpt-6.2-sol-low-2"
+   "best_score": 60,
+   "best_by": "permuter"
   },
   "func_802BFBB0": {
    "vram": 2150366128,
@@ -19436,8 +19396,8 @@
   },
   "func_802BFE08": {
    "vram": 2150366728,
-   "best_score": 18155,
-   "best_by": "permuter"
+   "best_score": 17660,
+   "best_by": "permuter-30064773330-lane-0"
   },
   "func_802C0674": {
    "vram": 2150368884,
@@ -19446,8 +19406,8 @@
   },
   "func_802C074C": {
    "vram": 2150369100,
-   "best_score": 28858,
-   "best_by": "autopilot"
+   "best_score": 28784,
+   "best_by": "permuter-30064773332-lane-3"
   },
   "func_802C0C1C": {
    "vram": 2150370332,
@@ -19481,8 +19441,8 @@
   },
   "func_802C1034": {
    "vram": 2150371380,
-   "best_score": 3136,
-   "best_by": "permuter-30064773339"
+   "best_score": 3126,
+   "best_by": "permuter-30064773339-lane-1"
   },
   "func_802C13A8": {
    "vram": 2150372264,
@@ -19491,13 +19451,13 @@
   },
   "func_802C147C": {
    "vram": 2150372476,
-   "best_score": 2525,
-   "best_by": "codex-gpt-6.2-sol-low-1"
+   "best_score": 150,
+   "best_by": "claude-haiku-low-38"
   },
   "func_802C15D4": {
    "vram": 2150372820,
-   "best_score": 2402,
-   "best_by": "permuter-30064773342"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802C1730": {
    "vram": 2150373168,
@@ -19526,13 +19486,13 @@
   },
   "func_802C1EB4": {
    "vram": 2150375092,
-   "best_score": 1855,
-   "best_by": "permuter"
+   "best_score": 1710,
+   "best_by": "permuter-30064773348-lane-2"
   },
   "func_802C24F0": {
    "vram": 2150376688,
-   "best_score": 1955,
-   "best_by": "codex-gpt-6-luna-low-1"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_802C2654": {
    "vram": 2150377044,
@@ -19541,8 +19501,8 @@
   },
   "func_802C296C": {
    "vram": 2150377836,
-   "best_score": 1335,
-   "best_by": "permuter-30064773351"
+   "best_score": 60,
+   "best_by": "claude-sonnet-5-5-low-2"
   },
   "func_802C2B4C": {
    "vram": 2150378316,
@@ -19551,8 +19511,8 @@
   },
   "func_802C2CC0": {
    "vram": 2150378688,
-   "best_score": 2985,
-   "best_by": "permuter-30064773353"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802C2E48": {
    "vram": 2150379080,
@@ -19571,13 +19531,13 @@
   },
   "func_802C30D8": {
    "vram": 2150379736,
-   "best_score": 2450,
-   "best_by": "permuter-30064773357"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802C3274": {
    "vram": 2150380148,
-   "best_score": 11852,
-   "best_by": "permuter-30064773358"
+   "best_score": 11742,
+   "best_by": "permuter-30064773358-lane-0"
   },
   "func_802C37B4": {
    "vram": 2150381492,
@@ -19602,7 +19562,7 @@
   "func_802C3934": {
    "vram": 2150381876,
    "best_score": 4590,
-   "best_by": "permuter-30064773363"
+   "best_by": "permuter-30064773363-lane-0"
   },
   "func_802C3BC0": {
    "vram": 2150382528,
@@ -19636,8 +19596,8 @@
   },
   "func_802C413C": {
    "vram": 2150383932,
-   "best_score": 1865,
-   "best_by": "permuter"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_802C4308": {
    "vram": 2150384392,
@@ -19681,8 +19641,8 @@
   },
   "func_802C49AC": {
    "vram": 2150386092,
-   "best_score": 5142,
-   "best_by": "permuter-30064773379"
+   "best_score": 5138,
+   "best_by": "permuter-30064773379-lane-3"
   },
   "func_802C4C2C": {
    "vram": 2150386732,
@@ -19716,13 +19676,13 @@
   },
   "func_802C54E4": {
    "vram": 2150388964,
-   "best_score": 1095,
-   "best_by": "codex-gpt-6.2-sol-low-2"
+   "matched_by": "permuter-30064773386-lane-0",
+   "readable": false
   },
   "func_802C5628": {
    "vram": 2150389288,
-   "best_score": 5774,
-   "best_by": "permuter-30064773387"
+   "best_score": 5759,
+   "best_by": "permuter-30064773387-lane-0"
   },
   "func_802C587C": {
    "vram": 2150389884,
@@ -19736,8 +19696,8 @@
   },
   "func_802C5B44": {
    "vram": 2150390596,
-   "best_score": 2490,
-   "best_by": "permuter-30064773390"
+   "best_score": 160,
+   "best_by": "claude-sonnet-5-5-low-1"
   },
   "func_802C5D04": {
    "vram": 2150391044,
@@ -19846,8 +19806,8 @@
   },
   "func_802C77B4": {
    "vram": 2150397876,
-   "best_score": 3696,
-   "best_by": "permuter-30064773412"
+   "best_score": 3511,
+   "best_by": "permuter-30064773412-lane-1"
   },
   "func_802C7A50": {
    "vram": 2150398544,
@@ -19856,8 +19816,8 @@
   },
   "func_802C7ABC": {
    "vram": 2150398652,
-   "best_score": 10335,
-   "best_by": "permuter"
+   "best_score": 9765,
+   "best_by": "permuter-30064773414-lane-3"
   },
   "func_802C7F40": {
    "vram": 2150399808,
@@ -19866,8 +19826,8 @@
   },
   "func_802C7FF4": {
    "vram": 2150399988,
-   "best_score": 1835,
-   "best_by": "codex-gpt-6.2-sol-low-1"
+   "best_score": 993,
+   "best_by": "permuter-30064773416-lane-0"
   },
   "func_802C8128": {
    "vram": 2150400296,
@@ -19971,8 +19931,8 @@
   },
   "func_802CA45C": {
    "vram": 2150409308,
-   "best_score": 2397,
-   "best_by": "permuter-30064773437"
+   "best_score": 2392,
+   "best_by": "permuter-30064773437-lane-0"
   },
   "func_802CA6E0": {
    "vram": 2150409952,
@@ -19986,8 +19946,8 @@
   },
   "func_802CAC7C": {
    "vram": 2150411388,
-   "best_score": 2991,
-   "best_by": "permuter-30064773440"
+   "best_score": 2841,
+   "best_by": "permuter-30064773440-lane-3"
   },
   "func_802CAFA0": {
    "vram": 2150412192,
@@ -20006,8 +19966,8 @@
   },
   "func_802CB1D8": {
    "vram": 2150412760,
-   "best_score": 15106,
-   "best_by": "permuter"
+   "best_score": 15015,
+   "best_by": "permuter-30064773444-lane-1"
   },
   "func_802CB820": {
    "vram": 2150414368,
@@ -20026,8 +19986,8 @@
   },
   "func_802CBD70": {
    "vram": 2150415728,
-   "best_score": 1964,
-   "best_by": "permuter-30064773448"
+   "best_score": 1210,
+   "best_by": "permuter-30064773448-lane-1"
   },
   "func_802CBEEC": {
    "vram": 2150416108,
@@ -20081,8 +20041,8 @@
   },
   "func_802CC720": {
    "vram": 2150418208,
-   "best_score": 4747,
-   "best_by": "permuter-30064773459"
+   "best_score": 4637,
+   "best_by": "permuter-30064773459-lane-3"
   },
   "func_802CC9D8": {
    "vram": 2150418904,
@@ -20116,8 +20076,8 @@
   },
   "func_802CCD90": {
    "vram": 2150419856,
-   "best_score": 5488,
-   "best_by": "permuter-30064773466"
+   "best_score": 4838,
+   "best_by": "permuter-30064773466-lane-0"
   },
   "func_802CD170": {
    "vram": 2150420848,
@@ -20306,8 +20266,8 @@
   },
   "func_802CEBA4": {
    "vram": 2150427556,
-   "best_score": 570,
-   "best_by": "codex-gpt-6.2-sol-low-3"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802CECE4": {
    "vram": 2150427876,
@@ -20351,8 +20311,8 @@
   },
   "func_802CF0B0": {
    "vram": 2150428848,
-   "best_score": 1020,
-   "best_by": "permuter-30064773513"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802CF228": {
    "vram": 2150429224,
@@ -20417,7 +20377,7 @@
   "func_802D0614": {
    "vram": 2150434324,
    "best_score": 1870,
-   "best_by": "permuter-30064773525"
+   "best_by": "permuter-30064773525-lane-0"
   },
   "func_802D0850": {
    "vram": 2150434896,
@@ -20426,13 +20386,13 @@
   },
   "func_802D0868": {
    "vram": 2150434920,
-   "best_score": 12350,
-   "best_by": "permuter"
+   "best_score": 12115,
+   "best_by": "permuter-30064773527-lane-1"
   },
   "func_802D0B28": {
    "vram": 2150435624,
-   "best_score": 6720,
-   "best_by": "permuter-30064773528"
+   "best_score": 6600,
+   "best_by": "permuter-30064773528-lane-1"
   },
   "func_802D0FFC": {
    "vram": 2150436860,
@@ -20501,8 +20461,8 @@
   },
   "func_802D1F64": {
    "vram": 2150440804,
-   "best_score": 1995,
-   "best_by": "permuter-30064773542"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_802D20C0": {
    "vram": 2150441152,
@@ -20566,8 +20526,8 @@
   },
   "func_802D2EA4": {
    "vram": 2150444708,
-   "best_score": 750,
-   "best_by": "codex-gpt-6.2-sol-low-3"
+   "best_score": 465,
+   "best_by": "claude-sonnet-5-5-low-2"
   },
   "func_802D2FC0": {
    "vram": 2150444992,
@@ -20606,8 +20566,8 @@
   },
   "func_802D33E4": {
    "vram": 2150446052,
-   "best_score": 11704,
-   "best_by": "permuter"
+   "best_score": 11104,
+   "best_by": "permuter-30064773564-lane-2"
   },
   "func_802D3708": {
    "vram": 2150446856,
@@ -20891,8 +20851,8 @@
   },
   "func_802D472C": {
    "vram": 2150450988,
-   "best_score": 37645,
-   "best_by": "autopilot"
+   "best_score": 37600,
+   "best_by": "permuter-30064773621-lane-2"
   },
   "func_802D4D30": {
    "vram": 2150452528,
@@ -21081,8 +21041,8 @@
   },
   "func_802D65E8": {
    "vram": 2150458856,
-   "best_score": 2400,
-   "best_by": "permuter-30064773659"
+   "best_score": 2356,
+   "best_by": "permuter-30064773659-lane-0"
   },
   "func_802D688C": {
    "vram": 2150459532,
@@ -21106,8 +21066,8 @@
   },
   "func_802D7DD0": {
    "vram": 2150464976,
-   "best_score": 4168,
-   "best_by": "permuter"
+   "best_score": 3923,
+   "best_by": "permuter-30064773664-lane-0"
   },
   "func_802D8010": {
    "vram": 2150465552,
@@ -21116,8 +21076,8 @@
   },
   "func_802D810C": {
    "vram": 2150465804,
-   "best_score": 8274,
-   "best_by": "permuter"
+   "best_score": 7074,
+   "best_by": "permuter-30064773666-lane-3"
   },
   "func_802D8510": {
    "vram": 2150466832,
@@ -21126,13 +21086,13 @@
   },
   "func_802D85E8": {
    "vram": 2150467048,
-   "best_score": 43377,
-   "best_by": "permuter"
+   "best_score": 35299,
+   "best_by": "permuter-30064773668-lane-3"
   },
   "func_802D8C10": {
    "vram": 2150468624,
-   "best_score": 49253,
-   "best_by": "permuter"
+   "best_score": 37544,
+   "best_by": "permuter-30064773669-lane-1"
   },
   "func_802D9178": {
    "vram": 2150470008,
@@ -21146,8 +21106,8 @@
   },
   "func_802D928C": {
    "vram": 2150470284,
-   "best_score": 2612,
-   "best_by": "permuter-30064773672"
+   "matched_by": "claude-sonnet-5-5-low-2",
+   "readable": false
   },
   "func_802D9400": {
    "vram": 2150470656,
@@ -21176,13 +21136,13 @@
   },
   "func_802D980C": {
    "vram": 2150471692,
-   "best_score": 320,
-   "best_by": "codex-gpt-6.2-sol-low-1"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802D9924": {
    "vram": 2150471972,
-   "best_score": 23550,
-   "best_by": "permuter"
+   "best_score": 20056,
+   "best_by": "permuter-30064773679-lane-1"
   },
   "func_802D9E20": {
    "vram": 2150473248,
@@ -21216,8 +21176,8 @@
   },
   "func_802DA2BC": {
    "vram": 2150474428,
-   "best_score": 6685,
-   "best_by": "permuter-30064773686"
+   "best_score": 6645,
+   "best_by": "permuter-30064773686-lane-2"
   },
   "func_802DA4C4": {
    "vram": 2150474948,
@@ -21346,8 +21306,8 @@
   },
   "func_802DC050": {
    "vram": 2150482000,
-   "best_score": 4613,
-   "best_by": "permuter-30064773712"
+   "best_score": 4045,
+   "best_by": "permuter-30064773712-lane-2"
   },
   "func_802DC3F4": {
    "vram": 2150482932,
@@ -21366,8 +21326,8 @@
   },
   "func_802DC87C": {
    "vram": 2150484092,
-   "best_score": 1585,
-   "best_by": "permuter-30064773716"
+   "best_score": 635,
+   "best_by": "permuter-30064773716-lane-3"
   },
   "func_802DCA1C": {
    "vram": 2150484508,
@@ -21406,8 +21366,8 @@
   },
   "func_802DD200": {
    "vram": 2150486528,
-   "best_score": 8758,
-   "best_by": "permuter"
+   "best_score": 7675,
+   "best_by": "permuter-30064773724-lane-2"
   },
   "func_802DD63C": {
    "vram": 2150487612,
@@ -21416,8 +21376,8 @@
   },
   "func_802DD788": {
    "vram": 2150487944,
-   "best_score": 1215,
-   "best_by": "permuter-30064773726"
+   "best_score": 215,
+   "best_by": "permuter-30064773726-lane-2"
   },
   "func_802DD8F0": {
    "vram": 2150488304,
@@ -21436,28 +21396,28 @@
   },
   "func_802DDBC0": {
    "vram": 2150489024,
-   "best_score": 9300,
-   "best_by": "permuter"
+   "best_score": 9050,
+   "best_by": "permuter-30064773730-lane-0"
   },
   "func_802DE000": {
    "vram": 2150490112,
-   "best_score": 1264,
-   "best_by": "permuter-30064773731"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802DE1B0": {
    "vram": 2150490544,
-   "best_score": 2995,
-   "best_by": "permuter"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802DE330": {
    "vram": 2150490928,
    "best_score": 5492,
-   "best_by": "permuter-30064773733"
+   "best_by": "permuter-30064773733-lane-0"
   },
   "func_802DE618": {
    "vram": 2150491672,
-   "best_score": 2269,
-   "best_by": "permuter-30064773734"
+   "matched_by": "claude-sonnet-5-5-low-1",
+   "readable": false
   },
   "func_802DE788": {
    "vram": 2150492040,
@@ -22051,7 +22011,7 @@
    "name": "func_80106240",
    "vram": 2148557376,
    "size": 140,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_801062CC",
@@ -23791,7 +23751,7 @@
    "name": "func_80115EA0",
    "vram": 2148621984,
    "size": 368,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80115EA4",
@@ -23941,7 +23901,7 @@
    "name": "func_801171A0",
    "vram": 2148626848,
    "size": 276,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_801172C0",
@@ -24330,7 +24290,13 @@
   {
    "name": "func_8011B5DC",
    "vram": 2148644316,
-   "size": 148,
+   "size": 4,
+   "status": "open"
+  },
+  {
+   "name": "func_8011B5E0",
+   "vram": 2148644320,
+   "size": 144,
    "status": "open"
   },
   {
@@ -24487,16 +24453,22 @@
    "name": "func_8011E320",
    "vram": 2148655904,
    "size": 136,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_8011E3A8",
    "vram": 2148656040,
-   "size": 88,
-   "status": "open"
+   "size": 84,
+   "status": "asm"
   },
   {
    "name": "func_8011E3FC",
+   "vram": 2148656124,
+   "size": 4,
+   "status": "open"
+  },
+  {
+   "name": "boundary_tail_8011E3FC",
    "vram": 2148656124,
    "size": 4,
    "status": "open"
@@ -30973,7 +30945,7 @@
    "name": "func_80272810_18ed586ae75370f8",
    "vram": 2150049808,
    "size": 24,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_80272828",
@@ -36427,7 +36399,7 @@
    "name": "func_802CF620",
    "vram": 2150430240,
    "size": 4084,
-   "status": "open"
+   "status": "asm"
   },
   {
    "name": "func_802D0614",
@@ -38106,6 +38078,18 @@
    "asm_code": "3 agents (claude-haiku-low, codex-gpt-6-luna-low) found no C makes it: Repeated prior attempts and current candidate indicate break 1,2 is not expressible via C/toolchain; __builtin_trap calls out, so treat as handwritten assert stub."
   },
   {
+   "name": "func_80106240",
+   "vram": 2148557376,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (codex-gpt-6.2-sol-low-3), approved by you: Candidate reverified at 500 with only the assertion sites divergent. ROM contains explicit `break 1, 2` after the queue capacity check at 0x80106288 and after the send result check at 0x801062B8, with control flow continuing after each. Forcing a zero divisor emits `break 7` and extra instructions; __builtin_trap and __builtin_break compile as calls, and volatile placeholders use loads. The two standalone identical trap encodings are consistent with an inline assembly assertion macro. An undocumented compiler intrinsic cannot be ruled out.",
+     "t": 1796189499.801173
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (codex-gpt-6.2-sol-low-3), approved by you: Candidate reverified at 500 with only the assertion sites divergent. ROM contains explicit `break 1, 2` after the queue capacity check at 0x80106288 and after the send result check at 0x801062B8, with control flow continuing after each. Forcing a zero divisor emits `break 7` and extra instructions; __builtin_trap and __builtin_break compile as calls, and volatile placeholders use loads. The two standalone identical trap encodings are consistent with an inline assembly assertion macro. An undocumented compiler intrinsic cannot be ruled out."
+  },
+  {
    "name": "func_801062CC",
    "vram": 2148557516,
    "not_c": {
@@ -38533,6 +38517,30 @@
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
+   "name": "func_80115EA0",
+   "vram": 2148621984,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (claude-sonnet-5-5-low-2), approved by you: This is libultra osCreateViManager. It calls __osTimerServicesInit and osCreateMesgQueue(queue, buf, 5), sets up two messages with type 13 and 14, registers events 7 and 3, raises the thread priority, disables interrupts, fills a 0x1C-byte device manager struct at D_80027790, then creates and starts a thread with entry 0x00116010. Register moves in the target are addu, while the game profile (sn-n64-281 -mips3) emits daddu, so it appears to be a prebuilt SDK object built with another profile. A note on the neighbour __osSetTimerIntr says it matches with gcc-2.7.2-kmc -mgp32 -mfp32 -O2. I did not trial that profile on this function, so a match under it is not ruled out.",
+     "t": 1796192695.9542625
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (claude-sonnet-5-5-low-2), approved by you: This is libultra osCreateViManager. It calls __osTimerServicesInit and osCreateMesgQueue(queue, buf, 5), sets up two messages with type 13 and 14, registers events 7 and 3, raises the thread priority, disables interrupts, fills a 0x1C-byte device manager struct at D_80027790, then creates and starts a thread with entry 0x00116010. Register moves in the target are addu, while the game profile (sn-n64-281 -mips3) emits daddu, so it appears to be a prebuilt SDK object built with another profile. A note on the neighbour __osSetTimerIntr says it matches with gcc-2.7.2-kmc -mgp32 -mfp32 -O2. I did not trial that profile on this function, so a match under it is not ruled out."
+  },
+  {
+   "name": "func_801171A0",
+   "vram": 2148626848,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (claude-sonnet-5-5-low-2), approved by you: Body is libultra osStartThread: calls __osDisableInt/__osRestoreInt, switches on thread state at +0x10 (1 stopped, 8 waiting), enqueues on run queue D_800285D8, compares running thread D_800285E0 priority. Plain C of that shape scores 830 with the unit's sn-n64-281 profile; remaining rows are address materialisation: target has unsplit `lui $a1; lw $a1,%lo($a1)` and `lui $s1; addiu $s1,$s1` that never enter delay slots, whereas this profile splits %hi/%lo. A constant-address load reproduces the lw form but no C does so for the symbol address. Suggests SDK code built with another compiler or without split addresses (alternatively test gcc-2.7.2-kmc or -mno-split-addresses on this unit).",
+     "t": 1796192726.1954699
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (claude-sonnet-5-5-low-2), approved by you: Body is libultra osStartThread: calls __osDisableInt/__osRestoreInt, switches on thread state at +0x10 (1 stopped, 8 waiting), enqueues on run queue D_800285D8, compares running thread D_800285E0 priority. Plain C of that shape scores 830 with the unit's sn-n64-281 profile; remaining rows are address materialisation: target has unsplit `lui $a1; lw $a1,%lo($a1)` and `lui $s1; addiu $s1,$s1` that never enter delay slots, whereas this profile splits %hi/%lo. A constant-address load reproduces the lw form but no C does so for the symbol address. Suggests SDK code built with another compiler or without split addresses (alternatively test gcc-2.7.2-kmc or -mno-split-addresses on this unit)."
+  },
+  {
    "name": "__osTimerServicesInit",
    "vram": 2148627704,
    "verified_assembly": {
@@ -38803,6 +38811,30 @@
    "asm_code": "you set it aside as library code: agent proposal (claude-sonnet-5-5-5), approved by you: Compiler runtime library code: an unsigned 64-bit divide (libgcc __udivdi3 shape). Args are two 64-bit values ($a0:$a1 / $a2:$a3), result returned in $v0:$v1. It works on 32-bit halves, indexes a byte leading-zero table (D_102E00) after the 0xFFFF/0xFFFFFF range tests, normalises, does two 16-bit quotient-digit steps per word with divu (and break 7 guards), and checks the final multu product to correct the quotient. All 3 callers (func_80106B30, func_80119190, func_8011B460) consume a 64-bit result; func_80106B30 computes (x<<6)/3000, a cycle-to-time conversion."
   },
   {
+   "name": "func_8011E320",
+   "vram": 2148655904,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (codex-gpt-6.2-sol-low-2), approved by you: Instruction sequence is the libgcc signed DI-to-DF conversion algorithm (__floatdidf): two O32 argument words, borrow-adjusted 64-bit negation, unsigned correction of each signed word converted with cvt.d.w, two multiplications of high word by the same scale, addition of low word, and final sign restoration. Historical trial compiling (f64)(s64)arg0 emits jal __floatdidf. The consecutive sra ...,0 and dead sign extension sra ...,31 before high-word conversion further indicate compiler runtime lowering.",
+     "t": 1796189522.8239982
+    }
+   },
+   "asm_code": "you set it aside as library code: agent proposal (codex-gpt-6.2-sol-low-2), approved by you: Instruction sequence is the libgcc signed DI-to-DF conversion algorithm (__floatdidf): two O32 argument words, borrow-adjusted 64-bit negation, unsigned correction of each signed word converted with cvt.d.w, two multiplications of high word by the same scale, addition of low word, and final sign restoration. Historical trial compiling (f64)(s64)arg0 emits jal __floatdidf. The consecutive sra ...,0 and dead sign extension sra ...,31 before high-word conversion further indicate compiler runtime lowering."
+  },
+  {
+   "name": "func_8011E3A8",
+   "vram": 2148656040,
+   "asm_code": "writes s1 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write",
+   "not_c": {
+    "claude-sonnet-5-5-1": {
+     "model": "claude-sonnet-5-5",
+     "why": "Not compiled. Start boundary warning: the first 2 words (0x8011E3A8) are probably padding, and func_80229840 points at 0x8011E3B0. Needs boundary review before any tuning.",
+     "t": 1796166040.7388198
+    }
+   }
+  },
+  {
    "name": "func_80232DA4",
    "vram": 2149789092,
    "not_c": {
@@ -39061,6 +39093,11 @@
    "asm_code": "reads v1 before setting it: compiled code gets its arguments in a0-a3"
   },
   {
+   "name": "func_80272810_18ed586ae75370f8",
+   "vram": 2150049808,
+   "asm_code": "reads v1 before setting it: compiled code gets its arguments in a0-a3"
+  },
+  {
    "name": "func_80279A5C",
    "vram": 2150079068,
    "asm_code": "writes s0 before saving it: compiled code keeps callee-saved registers for its caller and saves one before its first write"
@@ -39142,6 +39179,18 @@
     }
    },
    "asm_code": "you set it aside: agent proposal (opencode-hy4-flash-free-18), approved by you: Target prologue (get_assembly lines 0-9) is `jal func_80113AD0; div $zero,$v0,$s0; mfhi $v1; bnez $v1,end` \u2014 a bare signed DIV with no zero/overflow guard. Every C remainder form under the project's sn-n64-281 -O2 emits either `divu ...; bnez; nop; break 7` (u32 %, score 500) or `div ...; bne $at; break 6/7` (s32 %, score 900). Rechecked this session: score 500 with exactly 4 differing rows (`div` vs `divu` + 3 inserted guard insns); all other 50 instructions match byte-for-byte. Prior agents tested both-operand casts, all 11 sn-n64-281 flag variants (including -fno-trapv, rejected by the compiler), -O0/-O1/-O3, and 10 other compilers (ido 7.1/5.3, gcc-2.7.2-kmc, gcc-2.8.1-pm/-sn-as, sn-n64-272-0001/0004/0006/970404, gcc-egcs 2.91.66/1.1.2-4); all are worse than 500. The guard-free signed divide cannot be expressed in standard C for this compiler, so this function likely came from hand-written assembly or an inline-asm remainder macro."
+  },
+  {
+   "name": "func_802CF620",
+   "vram": 2150430240,
+   "not_c": {
+    "you": {
+     "model": "you",
+     "why": "agent proposal (api-qwen3-coder-30b-1), approved by you: This is a complex bytecode interpreter function that's proving difficult to match exactly. The current approach of trying to manually rewrite it isn't working well due to register allocation and compiler optimization differences. Looking at the assembly, this appears to be processing some kind of bytecode/VM instruction stream, where it reads opcodes and processes different branches based on those values. This is likely related to a game's scripting system or bytecode interpreter. Rather than spending more time trying to manually match it exactly, I'll set this aside for now and try a different approach - perhaps looking at similar functions or getting more insight into what this function should actually do.",
+     "t": 1796189535.0536065
+    }
+   },
+   "asm_code": "you set it aside: agent proposal (api-qwen3-coder-30b-1), approved by you: This is a complex bytecode interpreter function that's proving difficult to match exactly. The current approach of trying to manually rewrite it isn't working well due to register allocation and compiler optimization differences. Looking at the assembly, this appears to be processing some kind of bytecode/VM instruction stream, where it reads opcodes and processes different branches based on those values. This is likely related to a game's scripting system or bytecode interpreter. Rather than spending more time trying to manually match it exactly, I'll set this aside for now and try a different approach - perhaps looking at similar functions or getting more insight into what this function should actually do."
   },
   {
    "name": "func_802D2A48",

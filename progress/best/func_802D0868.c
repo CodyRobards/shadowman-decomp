@@ -18,8 +18,8 @@ s32 func_802D0868(void) {
     for (i = 0, e = D_8007BEF0; i <= D_8005E9D4; i++, e++) {
         a = e->a;
         if (a != 0 && ((temp = a->f3e == 1) != 0)) {
-            a->f14 = 0; b = e->b; a->f18 = 0; b->f10 = 0; a->f20 = 0; a->f24 = 0;
-            a->f28 = 0; a->f1c = 0; b->f1c = 0;
+            a->f14 = 0; b = e->b; a->f18 = 0; b->f10 = 0; a->f20 = 0; a->f1c = 0;
+            a->f24 = 0; a->f28 = 0; b->f1c = 0;
             D_800458D4 = e->f1c;
             a->f3e = 0;
             e->f1c = -1;
@@ -30,7 +30,7 @@ s32 func_802D0868(void) {
     }
     temp = D_80075568[0x71];
     if (temp != -1) {
-        for (index = 0, e = D_8007BEF0; index <= D_8005E9D4; index++, e++) {
+        for (index = 0, e = D_8007BEF0; index <= D_8005E9D4; e++, index++) {
             if (e->a == 0 || e->f1c == -1 || D_80075568[0x71] == index) continue;
             a = e->a; b = e->b;
             a->f18 = 0; a->f14 = 0; a->f20 = 0; a->f24 = 0; a->f28 = 0; a->f1c = 0;
@@ -40,17 +40,22 @@ s32 func_802D0868(void) {
             return D_800458D4;
         }
     } else {
-        for (i = 0, e = D_8007BEF0; i <= D_8005E9D4; e++, i++) {
+        i = 0, e = D_8007BEF0;
+        loop_goto_1:
+        if (i <= D_8005E9D4)
+        {
             a = e->a;
             if (a != 0 && e->f1c != -1 && D_8002D2B4 != i) {
                 a->f14 = 0;
                 b = e->b;
- a->f20 = 0; a->f24 = 0; a->f1c = 0; a->f18 = 0; a->f28 = 0;
+ a->f20 = 0; a->f1c = 0; a->f24 = 0; a->f18 = 0; a->f28 = 0;
                 b->f10 = 0; b->f1c = 0;
                 D_800458D4 = e->f1c; a->f3e = 0; e->f1c = -1;
                 D_800458D0 = D_800458D4;
                 return D_800458D4;
             }
+            e++, i++;
+            goto loop_goto_1;
         }
     }
     D_800458D0 = D_800458D4;

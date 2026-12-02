@@ -71,8 +71,8 @@ void func_802CAC7C(void)
     sp28[0] = temp_ft0 + (*((f32 *) (((s8 *) __fence_temp_s1) + 0x24)));
   }
   do { do { do { sp28[1] = temp_fv0f + (*((f32 *) (((s8 *) temp_s1) + 0x28))); } while (0); } while (0); } while (0);
-  sp28[2] = temp_fv1f_2 + (*((f32 *) (((s8 *) temp_s1) + 0x2C)));
   sp18[0] = *((f32 *) (((s8 *) temp_v0) + (-0x10)));
+  sp28[2] = temp_fv1f_2 + (*((f32 *) (((s8 *) temp_s1) + 0x2C)));
   sp18[1] = *((f32 *) (((s8 *) temp_v0) + (-0xC)));
   do { sp18[2] = *((s32 *) (((s8 *) temp_v0) + (-8))); } while (0);
   sp18[1] += temp_ft1f;

@@ -1,71 +1,40 @@
-s32 func_802DE974(void *, void *, unsigned int, s32);
+s32 func_802DE974(void *, void *, s32, s32);
 
-s32 func_802DD788(void *arg0_in, s32 arg1, void *arg2) {
-  void * arg0;
+s32 func_802DD788(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 count;
-    unsigned char i;
-    s32 start;
+    u8 i;
     s32 k;
-    unsigned short *p;
-    unsigned int sh;
-    unsigned int val;
-    unsigned int hi;
-    unsigned int base;
-    unsigned int temp;
-    unsigned int temp2;
+    s32 r;
+    s32 start;
+    s32 slot;
+
+    arg1 >>= 16;
     count = 0;
     i = 0;
-  arg0 = arg0_in;
+    slot = ((u32)(arg1 & 0xFF) >> 2) + (((((u32)arg1 & 0xFFFF) >> 8) & 7) << 5);
 
-    temp = (unsigned int)((s32)arg1 >> 16);
-    sh = temp;
-    temp2 = (sh & 0xFF) >> 2;
-    val = sh & 0xFFFF;
-    hi = val >> 8;
-    base = temp2 + ((hi & 7) << 5);
-
-    if (*(unsigned char *)((unsigned char *)arg0 + 0x64) == 0) {
-        return count;
-    }
-    loop_goto_1:
-    if (1)
-    {
+    for (; i < arg0[0x64]; i++) {
         start = 1;
         if (i == 0) {
-            do { start = *(s32 *)((unsigned char *)arg0 + 0x60); } while (0);
+            start = *(s32 *)(arg0 + 0x60);
         }
-        if (i == hi || ((((unsigned char *)arg2)[base + 0x101] >> (i & 7)) & 1)) {
-            if (i != ((unsigned char *)arg2)[0x100]) {
-                do { k = func_802DE974(arg0, arg2, 0, i); } while (0);
-                if (k != 0 && k != 3) {
-                    return k;
+        if (i == (((u32)arg1 & 0xFFFF) >> 8) || (((arg2 + slot)[0x101] >> (i & 7)) & 1)) {
+            if (i != arg2[0x100]) {
+                r = func_802DE974(arg0, arg2, 0, i);
+                if (r != 0 && r != 3) {
+                    return r;
                 }
-                ((unsigned char *)arg2)[0x100] = i;
+                arg2[0x100] = i;
             }
-            if (count >= 2) {
-                return 2;
-            }
-            k = start;
-            do { do { do { p = (unsigned short *)((unsigned char *)arg2 + k * 2); } while (0); } while (0);
-            while (k < 0x80 && count < 2) {
-                if (*p == val) {
+            for (k = start; count < 2 && k < 0x80; k++) {
+                if (((u16 *)arg2)[k] == (arg1 & 0xFFFF)) {
                     count++;
                 }
-                p++;
-                k++;
             }
-            i++;
             if (count >= 2) {
                 return 2;
-            } } while (0);
-        } else {
-            i++;
+            }
         }
-        if (!(i < ((unsigned char *)arg0)[0x64])) {
-            goto loop_goto_end_1;
-        }
-        goto loop_goto_1;
     }
-    loop_goto_end_1:;
     return count;
 }

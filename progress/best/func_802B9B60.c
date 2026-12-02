@@ -4,7 +4,7 @@ f32 func_8022EBE8(f32);
 f32 func_8022EC3C(f32);
 void func_80299D50(s32, f32 *, f32 *, f32, f32, s32);
 void func_802A1140(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-void func_802B9B60(s32 arg0, s32 arg1, void *arg2)
+void func_802B9B60(s32 arg0, volatile unsigned int arg1, void *arg2)
 {
   f32 sp30[3];
   f32 sp40;

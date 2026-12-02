@@ -131,10 +131,10 @@ void func_8024CC4C(void *arg0) {
                     (*(s32 *)((s8 *)temp_s2 + 8)) = var_v0_2_a1;
                     temp_v0_2_a1 = temp_s1 + 0x34;
                     sp18[0] = 0;
-                    sp18[1] = 0;
                     sp18[2] = var_fv0_a1;
                     temp_fv1f_a1 = (*(f32 *)((s8 *)sp18 + 4));
                     temp_ft0_a1 = (*(f32 *)((s8 *)sp18 + 8));
+                    sp18[1] = 0;
                     temp_fv1_a1 = (temp_fv1f_a1 * (*(f32 *)((s8 *)temp_v0_2_a1 + 4))) + (temp_ft0_a1 * (*(f32 *)((s8 *)temp_v0_2_a1 + 8)));
                     sp28[0] = temp_fv1_a1;
                     temp_fv0f_2_a1 = (temp_fv1f_a1 * (*(f32 *)((s8 *)temp_v0_2_a1 + 0x10)));
@@ -166,10 +166,10 @@ void func_8024CC4C(void *arg0) {
                     (*(s32 *)((s8 *)temp_s2 + 8)) = var_v0_2;
                     temp_v0_2 = temp_s1 + 0x34;
                     sp18[0] = 0;
-                    sp18[1] = 0;
                     sp18[2] = var_fv0;
                     temp_fv1f = (*(f32 *)((s8 *)sp18 + 4));
                     temp_ft0 = (*(f32 *)((s8 *)sp18 + 8));
+                    sp18[1] = 0;
                     temp_fv1 = (temp_fv1f * (*(f32 *)((s8 *)temp_v0_2 + 4))) + (temp_ft0 * (*(f32 *)((s8 *)temp_v0_2 + 8)));
                     sp28[0] = temp_fv1;
                     temp_fv0f_2 = (temp_fv1f * (*(f32 *)((s8 *)temp_v0_2 + 0x10)));

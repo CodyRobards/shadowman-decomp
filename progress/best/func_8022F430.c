@@ -28,6 +28,7 @@ u32 __repair_phase___repair_phase_var_a0_3;
 void *__repair_phase_var_a1;
   void *var_v1;
   void *var_v1_3;
+  s32 *temp;
   func_8022F60C();
   if (((u32) D_80000318) > 0x400000U)
   {
@@ -79,9 +80,10 @@ void *__repair_phase_var_a1;
       __repair_phase___repair_phase_var_a0_3 = 0;
       __base_D_8003A4F4 = D_8003A4F4;
       __repair_phase_var_a1 = D_80059870; } while (0);
+      temp = (s32 *) (((char *) __repair_phase_var_a1) + 0);
       temp_a2 = *((s16 *) (((char *) ((var_v1_2 * 0x38) + __base_D_8003A4F4)) + 0x2C));
       loop_12:
-      if ((*((s32 *) (((char *) __repair_phase_var_a1) + 0))) != D_8004AE48)
+      if ((*temp) != D_8004AE48)
       {
         __repair_phase___repair_phase_var_a0_3 += 1;
         goto block_19;

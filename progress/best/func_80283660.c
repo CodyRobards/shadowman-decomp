@@ -61,8 +61,8 @@ void func_80283660(s32 arg0) {
     *(s32 *)(temp_s0 + 0x78) = *(s32 *)(temp_s0 + 0x7C);
     *(u16 *)(D_8007AFF8 + 0x9E) = *(u16 *)(D_8007AFF8 + 0x5A);
     *(char **)(temp_s0 + 0x68) = D_80033140;
-    *(char **)(temp_s0 + 0x70) = D_800337F4;
     *(s32 *)(temp_s0 + 0x130) = -1;
+    *(char **)(temp_s0 + 0x70) = D_800337F4;
     *(char **)(temp_s0 + 0x3C) = D_8004EC30;
     *(char **)(temp_s0 + 0x44) = D_8004ED10;
     *(char **)(temp_s0 + 0x120) = D_80033840;

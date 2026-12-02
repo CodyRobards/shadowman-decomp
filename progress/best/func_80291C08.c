@@ -12,9 +12,9 @@ void func_80291C08(void *arg0, void *arg1)
   s32 *__base_D_80075568;
   f32 sp20[3];
   f32 sp30[3];
-  s32 sp40[3];
   f32 sp50[3];
   f32 *var_a1;
+  s32 sp40[3];
   f32 temp_f10;
   f32 temp_f10_2;
   f32 temp_f2;
@@ -80,8 +80,8 @@ void func_80291C08(void *arg0, void *arg1)
     var_a1 = sp30;
     sp30[1] = temp_f10_2;
     temp_f2_4 = (*((f32 *) (((char *) __base_D_80075568) + 0x2C))) - (*((f32 *) (((char *) D_8006A4FC) + 0x2C)));
-    sp30[0] = temp_f2 + ((*((f32 *) (((char *) __base_D_80075568) + 0xC))) * temp_f2_3);
     sp30[1] = temp_f10_2 + ((*((f32 *) (((char *) __base_D_80075568) + 0x10))) * temp_f2_3);
+    sp30[0] = temp_f2 + ((*((f32 *) (((char *) __base_D_80075568) + 0xC))) * temp_f2_3);
     sp30[2] = temp_f2_4;
     sp30[2] = temp_f2_4 + ((*((f32 *) (((char *) __base_D_80075568) + 0x14))) * temp_f2_3);
     func_802A5EC4(sp20, var_a1, ((*((s32 *) (((char *) arg0) + 0x20))) << 5) + D_2177EC, 0, 1, (s32) (*((u8 *) (((char *) D_8007AFF8) + 0x40))));

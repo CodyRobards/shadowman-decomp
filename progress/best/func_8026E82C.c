@@ -1,93 +1,47 @@
-static __inline__ int __repair_inline(s32 a, s32 b) { return a < b; }
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-
-void *func_80233CD8();
-s32 func_8026E4E8();
-extern f32 D_8005EA14;
 extern s32 D_80074BB0;
 extern s16 D_80075F80;
+extern s32 D_8005EA14;
+void *func_80233CD8();
+void func_8026E4E8();
 
-void func_8026E82C(void *arg0, s32 arg1) {
-    s32 sp10[3];
-    s16 *var_s0;
-    s32 temp_s3;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_v0;
-    void *temp_v0;
+void func_8026E82C(f32 *arg0, s32 arg1) {
+    s32 pos[3];
+    s32 state;
+    s32 n;
+    s32 i;
+    u8 *e;
+    void *t;
 
-    var_s2 = D_80074BB0;
-    sp10[0] = (s32) M2C_FIELD(arg0, f32 *, 0);
-    sp10[1] = (s32) M2C_FIELD(arg0, f32 *, 4);
-    temp_s3 = D_80075F80;
-    sp10[2] = (s32) M2C_FIELD(arg0, f32 *, 8);
-    if (var_s2 != 2) {
-        if (var_s2 < 3) {
-            var_s1 = 1;
-            if (var_s2 != 1) {
-                var_v0 = __repair_inline(1, temp_s3);
-            } else {
-                var_s2 = 0x11;
-                goto block_11;
-            }
-        } else /*__repair_loop_weight*/do {do {do { var_s1 = 1; } while (0);} while (0);} while (0);
-        if (var_s2 != 3) {
-            
-            if (var_s2 != 0x10) {
-                var_v0 = __repair_inline(1, temp_s3);
-            } else {
-                var_s2 = 0;
-                goto block_11;
-            }
-        } else {
-            var_s2 = 0x13;
-            goto block_11;
+    pos[0] = (s32) arg0[0];
+    pos[1] = (s32) arg0[1];
+    pos[2] = (s32) arg0[2];
+    state = D_80074BB0;
+    n = D_80075F80;
+
+    if (state == 2) {
+        state = 0x12;
+    } else if (state < 3) {
+        if (state == 1) {
+            state = 0x11;
         }
-    } else {
-        var_s2 = 0x12;
-block_11:
-        var_v0 = __repair_inline(1, temp_s3);
-        var_s1 = 1;
+    } else if (state == 3) {
+        state = 0x13;
+    } else if (state == 0x10) {
+        state = 0;
     }
-    if (var_v0 != 0) {
-        var_s0 = D_80075F80 + 0xA;
-loop_14:
-        if (M2C_FIELD(var_s0, u8 *, 6) != var_s2) {
-            var_s1 += 1;
-            goto block_22;
+
+    for (i = 1; i < n; i++) {
+        e = (u8 *) &D_80075F80 + 10 * i;
+        if (e[6] != state) {
+            continue;
         }
-        temp_v0 = func_80233CD8(D_8005EA14, M2C_FIELD(var_s0, u8 *, 8));
-        var_s1 += 1;
-        if ((sp10[0] == (M2C_FIELD(var_s0, s16 *, 0) + (s32) M2C_FIELD(temp_v0, f32 *, 0x24))) && (sp10[1] == (M2C_FIELD(var_s0, s16 *, 2) + (s32) M2C_FIELD(temp_v0, f32 *, 0x28)))) {
-            if (sp10[2] == (M2C_FIELD(var_s0, s16 *, 4) + (s32) M2C_FIELD(temp_v0, f32 *, 0x2C))) {
-                M2C_FIELD(var_s0, s8 *, 7) = arg1;
-                return;
-            }
-            goto block_22;
+        t = func_80233CD8(D_8005EA14, e[8]);
+        if (pos[0] == *(s16 *) e + (s32) *(f32 *) ((u8 *) t + 0x24) &&
+            pos[1] == *(s16 *) (e + 2) + (s32) *(f32 *) ((u8 *) t + 0x28) &&
+            pos[2] == *(s16 *) (e + 4) + (s32) *(f32 *) ((u8 *) t + 0x2C)) {
+            e[7] = arg1;
+            return;
         }
-block_22:
-        var_s0 += 5;
-        if (var_s1 >= temp_s3) {
-            goto block_23;
-        }
-        goto loop_14;
     }
-block_23:
     func_8026E4E8(arg0, arg1);
 }

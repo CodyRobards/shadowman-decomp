@@ -1,4 +1,4 @@
-f32 sqrtf();
+f32 sqrtf(f32, f32);
 f32 func_8022EBE8(f32);
 f32 func_8022EC3C(f32);
 s32 func_8025DAB8(f32 *, s32 *);
@@ -27,7 +27,6 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   f32 sp88[3];
   f32 sp98;
   f32 temp_f0;
-  f32 temp_f0_2;
   f32 temp_f0_3;
   f32 temp_f0_4;
   f32 temp_f11;
@@ -96,7 +95,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     temp_s0_2 = (*((s32 *) (((char *) (*((s32 **) (((char *) arg2) + 0)))) + 0x1C))) + ((*((u16 *) (((char *) (*((s32 **) (((char *) arg2) + 4)))) + 8))) * 0x10);
     temp_f12 = *((f32 *) (((char *) temp_s0_2) + 0));
     temp_f0 = *((f32 *) (((char *) temp_s0_2) + 8));
-    sp18[0] = sqrtf(sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -(*((f32 *) (((char *) temp_s0_2) + 4))), 5);
+    sp18[0] = sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0), -(*((f32 *) (((char *) temp_s0_2) + 4))));
     sp18[1] = sqrtf(-(*((f32 *) (((char *) temp_s0_2) + 0))), -(*((f32 *) (((char *) temp_s0_2) + 8))));
     sp18[2] = 0;
     func_8025DAB8(sp18, sp58);
@@ -112,14 +111,14 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     sp38[0] = temp_f9;
     sp38[1] = temp_f2;
     sp38[2] = temp_f11;
-    temp_f0_2 = *((f32 *) (((char *) temp_s0_2) + 0));
-    sp48[0] = temp_f0_2;
+    temp_f0 = *((f32 *) (((char *) temp_s0_2) + 0));
+    sp48[0] = temp_f0;
     temp_f0_3 = *((f32 *) (((char *) temp_s0_2) + 4));
     sp48[1] = temp_f0_3;
     temp_f0_4 = *((f32 *) (((char *) temp_s0_2) + 8));
     sp48[2] = temp_f0_4;
     temp_f2_2 = *((f32 *) (((char *) temp_s0_2) + 0xC));
-    temp_f9_2 = ((((temp_f9 * temp_f0_2) + (temp_f2 * temp_f0_3)) + (temp_f11 * temp_f0_4)) + temp_f2_2) * (*((f32 *) 0x216348));
+    temp_f9_2 = ((((temp_f9 * temp_f0) + (temp_f2 * temp_f0_3)) + (temp_f11 * temp_f0_4)) + temp_f2_2) * (*((f32 *) 0x216348));
     sp48[3] = temp_f2_2;
     sp28[0] = (*((f32 *) (inline_fn() + 0x80))) - ((*((f32 *) (((char *) temp_s0_2) + 0))) * temp_f9_2);
     sp28[1] = (*((f32 *) (inline_fn() + 0x84))) - ((*((f32 *) (((char *) temp_s0_2) + 4))) * temp_f9_2);

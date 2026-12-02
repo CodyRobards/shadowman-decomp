@@ -19,10 +19,11 @@ f32 func_80273A54(M2C_UNK *, void *, M2C_UNK *);    /* extern */
 extern M2C_UNK D_212078;
 extern void *D_8006A4FC;
 extern M2C_UNK D_8006A510;
-extern f32 D_8007AFE4;
+extern f32 D_8007AFE4[];
 extern void *D_8007AFF8;
 
 f32 func_802738C8(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+    f32 held_D_8007AFE4;
     M2C_UNK *__base_D_8006A510;
 int *__repair_home0 = &arg0;
 
@@ -42,8 +43,9 @@ int *__repair_home0 = &arg0;
     do { temp_fv1 = sp10[2] * (f32) M2C_FIELD(D_8007AFF8, u8 *, 0x3E); } while (0);
     do { do { do { sp10[2] = temp_fv1; } while (0); } while (0); } while (0);
     temp_fv1f_2 = temp_fv1f + M2C_BITWISE(f32, (*__repair_home0));
+    held_D_8007AFE4 = D_8007AFE4[0];
     { do { sp10[0] = temp_fv1f_2; } while (0); }
-    sp10[1] += arg1 + D_8007AFE4;
+    sp10[1] += arg1 + held_D_8007AFE4;
     temp_fv1_2 = temp_fv1 + arg2;
     sp20[1] = arg1 - *(f32 *)0x21412C;
     sp10[2] = temp_fv1_2;

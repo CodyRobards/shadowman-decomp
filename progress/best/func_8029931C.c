@@ -416,9 +416,11 @@ void func_8029931C(void *arg0, void *arg1) {
                             var_s0 += 1;
                             (((Rec_func_8029931C_temp_v1_3 *) temp_v1_3)->m4) = (s16) (s32) sp70[2];
                             if (var_s0 == 0xF) {
+do {
                                 var_a2 = var_s2;
                                 var_s0 = 0;
-                            }
+} while (0);
+}
                             var_f20_2 += temp_f21_2;
                             temp_f2_6 = (((Rec_func_8029931C_var_a2 *) var_a2)->m8) - (((Rec_func_8029931C_arg0 *) arg0)->m0);
                             temp_f4_2 = temp_f2_6 - var_f20_2;

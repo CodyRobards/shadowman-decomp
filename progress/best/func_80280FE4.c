@@ -44,10 +44,14 @@ void func_80280FE4(void)
   s32 temp2;
   s32 temp3;
   f32 temp;
+  f32 temp4;
+  s32 temp5;
   func_8027003C();
-  D_8007AFF8->s90 = 0; temp = *((f32 *) 0x214AD4); D_8007AFF8->x3b = 1; D_8007AFF8->fbc = temp; D_8007AFF8->sa2 = 0x32;
+  D_8007AFF8->s90 = 0; temp4 = *((f32 *) 0x214AD4); temp = temp4; D_8007AFF8->x3b = 1; D_8007AFF8->fbc = temp;
+ if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { }
+  D_8007AFF8->sa2 = 0x32;
   D_8007AFF8->b0 = D_8006A4FC->x; D_8007AFF8->b4 = D_8006A4FC->y; D_8007AFF8->b8 = D_8006A4FC->z; D_8007AFF8->s92 = 3;
-  r = func_80113AD0(); temp2 = (((s32) (inline_fn(r) >> 32)) >> 2) - (r >> 31); D_8007AFF8->flags |= 0x20000; D_8007AFF8->flags |= 0x20000080;
+  r = func_80113AD0(); temp5 = r % 10; temp2 = (((s32) (inline_fn(r) >> 32)) >> 2) - (r >> 31); D_8007AFF8->flags |= 0x20000; D_8007AFF8->flags |= 0x20000080;
   D_8007AFF8->s9c = r % 10;
   D_8007AFF8->sa6 = func_80113AD0() & 0x7e;
   func_8027206C(4, 0x4b);

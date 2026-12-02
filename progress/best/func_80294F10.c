@@ -127,7 +127,7 @@ loop_3:
             if (temp_v1 >= 0xC1) {
                 temp_fs0_2 = *(f32 *)0x21586C;
                 var_s3 = arg1;
-                do { {
+                do {
                     sp40 = (M2C_FIELD(arg0, f32 *, 0x2000) - M2C_FIELD(var_s3, f32 *, 0)) * temp_fs0_2;
                     sp44 = (M2C_FIELD(arg0, f32 *, 0x2004) - M2C_FIELD(var_s3, f32 *, 4)) * temp_fs0_2;
                     sp48 = (M2C_FIELD(arg0, f32 *, 0x2008) - M2C_FIELD(var_s3, f32 *, 8)) * temp_fs0_2;
@@ -155,8 +155,7 @@ loop_3:
                         } while (var_s1_2 >= 0);
                     }
                     var_s3 += 0xC;
-                }
-} while ((s32) var_s3 < (s32) (arg1 + 0x30));
+                } while ((s32) var_s3 < (s32) (arg1 + 0x30));
             }
         }
         var_s1_3 = 0;
@@ -191,8 +190,8 @@ loop_3:
                 if (D_8002C1B0 != 0) {
                     func_8021E990(temp_ft0f, sp54, D_8007B342, D_8007B343, temp_fv0f_3, temp_fs0_3, temp_fs0_3, *(f32 *)0x215888, (s32) D_8007B340, (s32) D_8007B341, (s32) D_8007B342, (s32) D_8007B343);
                 }
-                var_s0_3 += 0xC;/*__repair_loop_weight*/do {do {do {
-                var_s1_3 += 1;} while (0);} while (0);} while (0);
+                var_s0_3 += 0xC;
+                var_s1_3 += 1;
                 var_s2_2 += 0xC;
             } while (var_s1_3 < M2C_FIELD(arg0, s32 *, 0x2014));
         }

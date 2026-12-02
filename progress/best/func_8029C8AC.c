@@ -93,9 +93,9 @@ void func_8029C8AC(void *arg0) {
             sp68[1] = fp[1];
             sp68[2] = fp[2];
             func_802397D0(D_8005EA2C + 0x3C);
+            var_a0_2 = 0;
             func_802398C8(D_8005EA2C + 0x3C, sp44, D_8005EA2C + 0x3C);
             temp_a1 = *(u16 *)((u8 *)temp_v0 + 0x3A);
-            var_a0_2 = 0;
             if (temp_a1 > var_a0_2) {
                 var_v1_2 = (u8 *)(*(s32 *)((u8 *)temp_v0 + 0x28)) + 4;
                 loop_1: {
@@ -105,8 +105,7 @@ void func_8029C8AC(void *arg0) {
                     var_v1_2[3] = temp_v0_2;
                     var_v1_2[2] = temp_v0_2;
                     var_v1_2[1] = temp_v0_2;
-                    var_v1_2 += 8;
-                } if (var_a0_2 < temp_a1) { goto loop_1; }
+                } do { var_v1_2 += 8; if (var_a0_2 < temp_a1) { goto loop_1; } } while (0);
             }
             
             func_802244AC(sp10, 1);

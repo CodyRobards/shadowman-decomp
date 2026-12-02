@@ -90,7 +90,7 @@ void *func_8021E3F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
             M2C_FIELD(temp_t6_2, s32 *, 4) = 0;
             M2C_FIELD(temp_t6_2, s32 *, 8) = 0xF4000000;
             temp_v1 = (((s32) (arg5 << 0x10) >> 0xE) - 4) & 0xFFF;
-            M2C_FIELD(temp_t6_3, s32 *, 4) = (s32) ((((temp_a0 * 2) & 0xFFF) << 0xC) | (temp_v1 | 0x07000000));
+            do { M2C_FIELD(temp_t6_3, s32 *, 4) = (s32) ((((temp_a0 * 2) & 0xFFF) << 0xC) | (temp_v1 | 0x07000000)); } while (0);
             M2C_FIELD(temp_t6_3, s32 *, 8) = 0xE7000000;
             M2C_FIELD(temp_t6_4, s32 *, 4) = 0;
             M2C_FIELD(temp_t6_4, s32 *, 8) = (s32) (temp_a3 | (temp_a1_3 | 0xF5000000));
@@ -138,9 +138,9 @@ void *func_8021E3F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         var_t5 = temp_t6_18;
         var_t6 = temp_t6_18 + 8;
         var_v0 = (arg2 & 7); var_a2 = var_v0 << 0x15;
-        var_a1 = (s16) arg4 - 1;
+        var_v1 = (s16) arg4 - 1;
         var_v0_arm = (((s32) (((s16) arg4 * 2) + 7) >> 3) & 0x1FF) << 9;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (var_a2 | ((var_a1 & 0xFFF) | 0xFD100000));
+        M2C_FIELD(arg0, s32 *, 0) = (s32) (var_a2 | ((var_v1 & 0xFFF) | 0xFD100000));
         var_v1 = 0xF5100000;
         goto block_11;
     }

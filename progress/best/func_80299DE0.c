@@ -29,7 +29,7 @@ void func_80299DE0(f32 *arg0) {
         arg0[7] = temp3 - (g[5]) * *(f32 *)0x215A7C;
     }
     temp_fv0f = arg0[0x58 / 4] + arg0[0x5C / 4] * (g[5]);
-    temp_fv0 = (f32)(*(s32 *)((u8 *)arg0 + 0x50) - 1);
+    temp_fv0 = (f32)((s32)arg0[0x50 / 4] - 1);
     arg0[0x58 / 4] = temp_fv0f;
     if (temp_fv0 < temp_fv0f) {
         arg0[0x58 / 4] = temp_fv0;
@@ -51,7 +51,7 @@ void func_80299DE0(f32 *arg0) {
     } else {
         a3 = 16;
     }
-    func_8021E990(arg0[0], arg0[1], (s32)arg0[2], (f32)a3, *(f32 *)0x215A84,
+    do { do { do { func_8021E990(arg0[0], arg0[1], (s32)arg0[2], (f32)a3, *(f32 *)0x215A84,
                   arg0[0x4C / 4], D_80036B28[0], D_80036B28[1], D_80036B28[2],
-                  sp30, (D_8002C1B0) + (idx << 4));
+                  sp30, (D_8002C1B0) + (idx << 4)); } while (0); } while (0); } while (0);
 }

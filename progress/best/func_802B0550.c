@@ -107,7 +107,7 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
   if (arg1 == 0)
   {
     temp_fs0_8 = *((f32 *) 0x2168A0);
-    sp18[0] = (*((f32 *) (inline_fn(&D_8006A510) + 0x80))) + func_8022EBE8(temp_fs0_8);
+    sp18[0] = func_8022EBE8(temp_fs0_8) + (*((f32 *) (inline_fn(&D_8006A510) + 0x80)));
     sp18[1] = (*((f32 *) (((char *) (&D_8006A510)) + 0x84))) + func_8022EBE8(temp_fs0_8);
     temp_fs2_2 = *((f32 *) 0x2168A4);
     sp18[2] = (*((f32 *) (((char *) (&D_8006A510)) + 0x88))) + func_8022EBE8(temp_fs0_8);

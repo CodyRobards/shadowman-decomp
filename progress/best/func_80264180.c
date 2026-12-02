@@ -23,7 +23,7 @@ extern int D_80052774;
 
 f32 func_801132A0(f32);                             /* extern */
 f32 func_80113BE0(f32);                             /* extern */
-s32 func_80236A18(void *, f32 *, void *, f32);  /* extern */
+s32 func_80236A18(void *, f32 *, void *);  /* extern */
 extern f32 D_80030C70;
 extern char D_80052770[];
 extern s32 D_80072C1C;
@@ -80,9 +80,7 @@ void func_80264180(void *arg0) {
     f32 sp20;
     f32 sp24;
     f32 sp28;
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
+    f32 sp30[3];
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f1;
@@ -129,8 +127,8 @@ s32 *var_v0_2;
 block_12:
         temp_v0_3 = (*var_v0_2 << 6) + *var_v1;
         sp18 = D_80075594 + var_f0;
-        sp20 = (((Rec_func_80264180_temp_v0_3 *) temp_v0_3)->m24);
-        sp24 = (((Rec_func_80264180_temp_v0_3 *) temp_v0_3)->m28);
+        do { sp20 = (((Rec_func_80264180_temp_v0_3 *) temp_v0_3)->m24); } while (0);
+        do { sp24 = (((Rec_func_80264180_temp_v0_3 *) temp_v0_3)->m28); } while (0);
         sp28 = (((Rec_func_80264180_temp_v0_3 *) temp_v0_3)->m2C);
         var_v0 = &D_80074E60;
     } else {
@@ -144,9 +142,9 @@ block_12:
                 temp_f2 = temp_f21_2 + *(f32 *)0x20DE10;
                 temp_f4 = *(f32 *)0x20DE14 - temp_f21_2;
                 temp_f7 = (temp_f2 * D_8007559C) + (temp_f4 * (((Rec_func_80264180_temp_v0 *) temp_v0)->m4)) + (temp_f2 * (((Rec_func_80264180_temp_v0 *) temp_v0)->m8));
-                sp38 = temp_f2;
-                sp30 = temp_f2;
-                sp34 = temp_f4;
+                sp30[2] = temp_f2;
+                sp30[0] = temp_f2;
+                sp30[1] = temp_f4;
                 sp10 = temp_f7;
                 M2C_FIELD(&sp10, f32 *, 4) = (f32) ((temp_f2 * (((Rec_func_80264180_temp_v0 *) temp_v0)->mC)) + (temp_f4 * (((Rec_func_80264180_temp_v0 *) temp_v0)->m10)) + (temp_f2 * (((Rec_func_80264180_temp_v0 *) temp_v0)->m14)));
                 temp_v0_2 = temp_v0 - 0x34;
@@ -212,7 +210,7 @@ loop_18:
         (((Rec_func_80264180_arg0 *) arg0)->m4) = (f32) (((Rec_func_80264180_arg0 *) arg0)->m10);
         (((Rec_func_80264180_arg0 *) arg0)->m8) = (f32) (((Rec_func_80264180_arg0 *) arg0)->m14);
     }
-    func_80236A18(arg0, &sp20, arg0 + 0x18, var_a3);
+    func_80236A18(arg0, &sp20, arg0 + 0x18);
     (((Rec_func_80264180_arg0 *) arg0)->m18) = (f32) -(((Rec_func_80264180_arg0 *) arg0)->m18);
     (((Rec_func_80264180_arg0 *) arg0)->m1C) = (f32) -(((Rec_func_80264180_arg0 *) arg0)->m1C);
     (((Rec_func_80264180_arg0 *) arg0)->m24) = (f32) (((Rec_func_80264180_arg0 *) arg0)->m18);

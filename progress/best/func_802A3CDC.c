@@ -272,6 +272,7 @@ void func_802A3CDC(void *arg0)
               var_f5 += *((f32 *) 0x21614C);
               if (var_a3 == ((*((u32 *) (inline_fn(temp_s2) + 0))) - 2))
               {
+do {
                 temp_v1_7 = var_a2_2 + 0x20;
                 *((s16 *) (inline_fn(temp_v1_7) + 6)) = 0;
                 *((s16 *) (inline_fn(temp_v1_7) + 8)) = (s16) ((*((u8 *) (inline_fn(D_8002C1B0) + 0x34))) << 6);
@@ -287,7 +288,8 @@ void func_802A3CDC(void *arg0)
                 *((s8 *) (inline_fn(var_v1) + 0xC)) = 0;
                 *((s8 *) (inline_fn(var_v1) + 0xD)) = 0;
                 *((s8 *) (inline_fn(var_v1) + 0xE)) = 0;
-              }
+} while (0);
+}
               else
               {
                 temp_v1_8 = var_a2_2 + 0x20;

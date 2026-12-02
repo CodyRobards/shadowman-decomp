@@ -26,6 +26,7 @@ extern void *D_8005EA2C;
 extern s32 D_8007DB88;
 
 void func_80297BDC(void *arg0) {
+    void *p8002C1B0;
     f32 __repair_store_0;
     f32 __repair_store_1;
     f32 __repair_store_1_1;
@@ -60,8 +61,8 @@ void func_80297BDC(void *arg0) {
         D_8002C1B0 = temp_v0_2;
         if (temp_v0_2 != NULL) {
             func_80239A3C((*(f32 *)((s8 *)arg0 + 0x28)));
-            temp_f10 = (s32) (((*(f32 *)((s8 *)arg0 + 0x54)) / (*(f32 *)((s8 *)arg0 + 0x50))) * *(f32 *)0x215944);
-            sp28[12] = temp_f10;
+            do { temp_f10 = (s32) (((*(f32 *)((s8 *)arg0 + 0x54)) / (*(f32 *)((s8 *)arg0 + 0x50))) * *(f32 *)0x215944); } while (0);
+            do { sp28[12] = temp_f10; } while (0);
             var_t0 = 3; if (temp_f10 != 0) {
                 sp28[2] = -(*(f32 *)((s8 *)arg0 + 0x4C));
                 sp28[1] = 0.0f;
@@ -103,15 +104,21 @@ void func_80297BDC(void *arg0) {
                 (*(s16 *)((s8 *)temp_v0 + 0x1A)) = 0;
                 (*(s32 *)((s8 *)temp_v0 + 0x1C)) = temp_t1;
                 (*(s16 *)((s8 *)temp_v0 + 0x26)) = 0;
-                (*(s16 *)((s8 *)temp_v0 + 0x18)) = (s16) ((*(u8 *)((s8 *)D_8002C1B0 + 4)) << 6);
-                (*(s16 *)((s8 *)temp_v0 + 0x28)) = (s16) ((*(u8 *)((s8 *)D_8002C1B0 + 4)) << 6);
+                p8002C1B0 = D_8002C1B0;
+                (*(s16 *)((s8 *)temp_v0 + 0x18)) = (s16) ((*(u8 *)((s8 *)p8002C1B0 + 4)) << 6);
+                p8002C1B0 = D_8002C1B0;
+                (*(s16 *)((s8 *)temp_v0 + 0x28)) = (s16) ((*(u8 *)((s8 *)p8002C1B0 + 4)) << 6);
                 do { } while (0);
                 (*(s32 *)((s8 *)temp_v0 + 0x2C)) = temp_t1;
                 (*(s16 *)((s8 *)temp_v0 + 0x36)) = 0;
                 (*(s16 *)((s8 *)temp_v0 + 0x38)) = 0;
-                (*(s16 *)((s8 *)temp_v0 + 0x2A)) = (s16) ((*(u8 *)((s8 *)D_8002C1B0 + 5)) << 6);
+                do {
+                    p8002C1B0 = D_8002C1B0;
+                    (*(s16 *)((s8 *)temp_v0 + 0x2A)) = (s16) ((*(u8 *)((s8 *)p8002C1B0 + 5)) << 6);
+                } while (0);
                 (*(s32 *)((s8 *)temp_v0 + 0x3C)) = temp_t1;
-                (*(s16 *)((s8 *)temp_v0 + 0x3A)) = (s16) ((*(u8 *)((s8 *)D_8002C1B0 + 5)) << 6);
+                p8002C1B0 = D_8002C1B0;
+                (*(s16 *)((s8 *)temp_v0 + 0x3A)) = (s16) ((*(u8 *)((s8 *)p8002C1B0 + 5)) << 6);
                 if (D_8002C1B0 != NULL) {
                     func_8021E81C(temp_v0, 0, 0, 4, 0, D_8002C1B0);
                 }

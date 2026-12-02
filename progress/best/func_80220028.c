@@ -19,10 +19,11 @@ extern f32 m2c_fbits;
 void *func_8021E3F0();
 extern u16 D_8002C110;
 extern u16 D_8002C112;
+extern u16 D_8002C110;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x18, 0x1c, 0x20, 0x28, 0x2c, 0x40, 0x44, 0x48, 0x4c], gap at: 0x30. */
-void *func_80220028(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11) {
+void *func_80220028(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11) {
     f32 temp_fv0;
     f32 temp_fv0_10;
     f32 temp_fv0_11;
@@ -152,7 +153,7 @@ void *func_80220028(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s32 arg5, 
     if (!(temp_fv0f_10 <= temp_fv0_12)) {
         M2C_FIELD(temp_a0_4, s32 *, 4) = (s32) ((var_v1_4 << 0x10) | (s32) temp_fv0_12 & 0xFFFF);
     } else {
-        M2C_FIELD(temp_a0_4, s32 *, 4) = (s32) ((var_v1_4 << 0x10) | ((s32) (temp_fv0_12 - temp_fv0f_10) | 0x80000000) & 0xFFFF);
+        do { M2C_FIELD(temp_a0_4, s32 *, 4) = (s32) ((var_v1_4 << 0x10) | ((s32) (temp_fv0_12 - temp_fv0f_10) | 0x80000000) & 0xFFFF); } while (0);
     }
     M2C_FIELD(temp_a0_4, s32 *, 8) = 0xE0000000;
     M2C_FIELD(temp_a0, s32 *, 4) = 0;

@@ -19,6 +19,11 @@ typedef struct
   unsigned char pad_68[4];
   int field_6C;
 } __repair_record_D_8005E9EC;
+inline static s8 *inline_fn(unsigned char arg0)
+{
+  return (s8 *) arg0;
+}
+
 f32 func_802401D0(s32 arg0, s32 arg1_in, s32 arg2)
 {
   s32 arg1;
@@ -43,7 +48,7 @@ f32 func_802401D0(s32 arg0, s32 arg1_in, s32 arg2)
   {
     func_80241838(arg0, arg1, arg2, &D_8006A510);
     var_fv0 = 0.0f;
-    if ((*((f32 *) (((s8 *) D_8006A510) + 0x58))) != 0.0f)
+    if ((*((f32 *) (inline_fn(D_8006A510) + 0x58))) != 0.0f)
     {
       func_80240A80(0);
       func_80241A24(&D_8006A510);
@@ -73,7 +78,7 @@ f32 func_802401D0(s32 arg0, s32 arg1_in, s32 arg2)
     {
       func_8024059C(arg0, arg1);
       var_fv0 = 0.0f;
-      if ((*((f32 *) (((s8 *) D_8006A510) + 0x58))) != 0.0f)
+      if ((*((f32 *) (inline_fn(D_8006A510) + 0x58))) != 0.0f)
       {
         func_802412CC();
         goto block_10;
@@ -84,13 +89,16 @@ f32 func_802401D0(s32 arg0, s32 arg1_in, s32 arg2)
       block_10:
       if ((D_8006A5B4 & 3) == 3)
       {
-        if ((*((f32 *) (((s8 *) D_8006A5C0) + 0x7C))) < D_8006A6DC)
+        if ((*((f32 *) (inline_fn(D_8006A5C0) + 0x7C))) < D_8006A6DC)
         {
-          do
+          loop_goto_1:
           {
             var_v1 = &D_8006A510;
           }
-          while (0);
+          if (0)
+          {
+              goto loop_goto_1;
+          }
           var_v0_2 = &D_8006A5C0;
           __repair_rows_:
           {
@@ -101,15 +109,20 @@ f32 func_802401D0(s32 arg0, s32 arg1_in, s32 arg2)
             var_v0_2 += 0x10;
           }
 
-          do { var_v1 += 0x10; if (var_v0_2 != (D_8006A5C0 + 0xA0))
+          do
           {
-            goto __repair_rows_;
-          } } while (0);
+            var_v1 += 0x10;
+            if (var_v0_2 != (D_8006A5C0 + 0xA0))
+            {
+              goto __repair_rows_;
+            }
+          }
+          while (0);
         }
       }
 
       var_fv0 = 0.0f;
-      if ((*((f32 *) (((s8 *) D_8006A510) + 0x7C))) != (*((f32 *) (((s8 *) D_8006A510) + 0x64))))
+      if ((*((f32 *) (((s8 *) D_8006A510) + 0x7C))) != (*((f32 *) (inline_fn(D_8006A510) + 0x64))))
       {
         var_fv0 = *((f32 *) (((s8 *) D_8006A510) + 0x7C));
       }

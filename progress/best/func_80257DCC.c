@@ -41,7 +41,7 @@ void func_80257DCC(void *arg0) {
         return;
     case 2:
         temp_fv0 = *(f32 *)(temp_s0 + 8) - *(f32 *)0x2037DC;
-        *(f32 *)(temp_s0 + 8) = temp_fv0;
+        do { *(f32 *)(temp_s0 + 8) = temp_fv0; } while (0);
         if (temp_fv0 < 0.0f) {
             *(f32 *)(temp_s0 + 8) = 0.0f;
             func_80109318(0x1C6, temp_s1 + 0x24, 0, D_2037C8[3]);

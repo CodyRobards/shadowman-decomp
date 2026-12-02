@@ -159,7 +159,7 @@ void func_8029A05C(void *arg0)
   __base_D_8007DB78 = &D_8007DB78;
   *((f32 *) (((char *) arg0) + 0)) = (*((f32 *) (((char *) arg0) + 0))) + ((*((f32 *) (((char *) arg0) + 0x18))) * (*((f32 *) (((char *) (__base_D_8007DB78)) + 0x14))));
   *((f32 *) (((char *) arg0) + 4)) = (((*((f32 *) (((char *) arg0) + 0x1C))) * (*((f32 *) (((char *) (__base_D_8007DB78)) + 0x14))))) + ((*((f32 *) (((char *) arg0) + 4))));
-  *((f32 *) (((char *) arg0) + 0x4C)) = (*((f32 *) (((char *) arg0) + 0x4C))) + (*((f32 *) 0x215A8C));
+  *((f32 *) (((char *) arg0) + 0x4C)) = ((*((f32 *) 0x215A8C))) + ((*((f32 *) (((char *) arg0) + 0x4C))));
   *((f32 *) (((char *) arg0) + 8)) = (*((f32 *) (((char *) arg0) + 8))) + ((*((f32 *) (((char *) arg0) + 0x20))) * (*((f32 *) (((char *) (__base_D_8007DB78)) + 0x14))));
   do { __repair_operand = *((f32 *) (((char *) arg0) + 0x58)); } while (0);
   temp_fv0f = (f32) (((s32) (*((f32 *) (((char *) arg0) + 0x50)))) - 1); temp_fv0 = __repair_operand + ((*((f32 *) (((char *) arg0) + 0x5C))) * (*((f32 *) (((char *) (__base_D_8007DB78)) + 0x14))));

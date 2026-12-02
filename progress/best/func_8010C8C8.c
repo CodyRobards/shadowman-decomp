@@ -10,6 +10,7 @@ inline static f32 inline_fn(int arg0)
 
 s16 func_8010C8C8(void *arg0, f32 arg1)
 {
+    s32 *__base_D_8006A510;
   u8 sp10[0x8];
   u8 sp18[0x248];
   u8 sp268[0x18];
@@ -92,7 +93,8 @@ s32 __repair_phase___repair_phase_var_a0;
           sp270[2] = *((f32 *) (((char *) temp_v1) + 0xC));
           func_80240418(arg0, sp270, 1.0f, 3);
           var_v0_2 -= 1;
-          if ((*((s32 *) (((char *) (&D_8006A510)) + 0x78))) == 0)
+          __base_D_8006A510 = &D_8006A510;
+          if ((*((s32 *) (((char *) (__base_D_8006A510)) + 0x78))) == 0)
           {
             var_v0 = *((s16 *) __repair_phase___repair_phase_var_a0);
             if (temp_v0 < var_v0)

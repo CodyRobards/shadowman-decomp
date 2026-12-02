@@ -8,8 +8,7 @@ extern s32 D_80036948;
 extern s32 D_80036950;
 s32 func_80292ACC(s32 arg0, s32 arg1)
 {
-s32 __repair_operand;
-
+  s32 __repair_operand;
   short sentinel_neg0 = -1;
   f32 temp_fv0;
   f32 temp_fv0_2;
@@ -78,13 +77,13 @@ s32 __repair_operand;
     temp_fv0 = (*((f32 *) (((char *) temp_v1) + 0xC))) - (*((f32 *) (((char *) temp_v0) + 0xC)));
     temp_fv0_2 = (((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f)) + (temp_fv0 * temp_fv0)) * (*((f32 *) 0x2157FC));
     temp_fv0f_2 = *((f32 *) 0x215800);
-    if (temp_fv0f_2 <= temp_fv0_2)
+    if (!(temp_fv0f_2 <= temp_fv0_2))
     {
-      var_a0 = (s32) (temp_fv0_2 - temp_fv0f_2); var_a0 = var_a0 | 0x80000000;
+      var_a0 = (s32) temp_fv0_2;
     }
     else
     {
-      var_a0 = (s32) temp_fv0_2;
+      var_a0 = (s32) (temp_fv0_2 - temp_fv0f_2); var_a0 = var_a0 | 0x80000000;
     }
     if (var_a0 == 0)
     {

@@ -36,6 +36,7 @@ void *func_8029E4BC(s32 arg0, f32 arg1_in) {
     u32 var_s0;
     void *temp_v0;
     void *temp_v0_2;
+    void *temp_v0_2_arm;
   arg1 = arg1_in;
   arg1_in = 0;
 
@@ -70,9 +71,10 @@ do {
         temp_v0_2 = func_80103878(var_a0 + 8, 2, 0);
         M2C_FIELD(temp_v0, void **, 0x44) = temp_v0_2;
         if (temp_v0_2 != NULL) {
+            temp_v0_2_arm = temp_v0_2;
             var_s0 = 0;
-            M2C_FIELD(temp_v0_2, void **, 4) = (void *) (temp_v0_2 + 8);
-            M2C_FIELD(temp_v0_2, s32 *, 0) = var_s1;
+            M2C_FIELD(temp_v0_2_arm, void **, 4) = (void *) (temp_v0_2_arm + 8);
+            M2C_FIELD(temp_v0_2_arm, s32 *, 0) = var_s1;
             if (var_s1 != 0) {
                 f32 temp_fv1f_a1;
                 temp_fv1f_a1 = *(f32 *)0x215D70;
@@ -98,7 +100,7 @@ do { {
                     }
                     temp_v1 = var_s0 * 4;
                     var_s0 += 1;
-                    *(s32 *)(temp_v1 + (s32)M2C_FIELD(temp_v0_2, void **, 4)) = func_80299248(sp10);
+                    *(s32 *)(temp_v1 + (s32)M2C_FIELD(temp_v0_2_arm, void **, 4)) = func_80299248(sp10);
                 }
 } while (var_s0 < (u32) var_s1);
                 return temp_v0;

@@ -62,8 +62,9 @@ u32 __repair_phase_temp_v1;
         temp_v1 = M2C_FIELD(arg0, u32 *, 0x20);
         temp_s0 = var_s6 * 2;
         if (temp_v1 < (u32) (var_s6 + temp_a0)) {
-            do { { var_s4 = temp_v1 - temp_a0; }
-} while (0);
+            __repair_rows_: { { var_s4 = temp_v1 - temp_a0; }
+}
+if (0) goto __repair_rows_;
             if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
                 temp_a0 = var_s4 * 2;
                 if (var_s4 > 0) {
@@ -123,7 +124,7 @@ u32 __repair_phase_temp_v1;
                             var_s1 += 8;
                             var_s3 += 8;
                             M2C_FIELD(var_s1, s32 *, -4) = (s32) (((var_s5 + temp_a2 + var_a0) & 0xFFFFFF) | 0x0A000000);
-                            M2C_FIELD(var_s1, s32 *, 0) = (s32) ((var_s5 << 0x10) | ((var_s4 * 2) & 0xFFFF));
+                            do { M2C_FIELD(var_s1, s32 *, 0) = (s32) ((var_s5 << 0x10) | ((var_s4 * 2) & 0xFFFF)); } while (0);
                             var_v0_2 = var_s4 < var_s6;
                         }
                         var_v0 = var_s4 * 2;
@@ -151,11 +152,11 @@ if (var_v0_2 != 0) goto __repair_rows;
                 var_a3 = M2C_FIELD(arg0, s32 (**)(), 0x30)(temp_a0_4, temp_s0_6, M2C_FIELD(arg0, s32 *, 0x34));
                 var_a2_2 = var_a3 & 7;
                 temp_s0_6 += var_a2_2;
-                temp_a0_5 = var_s3;
+                do { temp_a0_5 = var_s3; } while (0);
                 temp_s3_2 = var_s3 + 8;
                 temp_a1_2 = temp_s3_2;
                 var_s3 = temp_s3_2 + 8;
-                M2C_FIELD(temp_a0_5, s32 *, 4) = (s32) ((temp_s0_6 - ((temp_s0_6 & 7) - 8)) & 0xFFFF);
+                do { M2C_FIELD(temp_a0_5, s32 *, 4) = (s32) ((temp_s0_6 - ((temp_s0_6 & 7) - 8)) & 0xFFFF); } while (0);
                 M2C_FIELD(temp_a0_5, s32 *, 0) = (s32) (*arg1 | 0x08000000);
                 M2C_FIELD(temp_a1_2, s32 *, 0) = 0x04000000;
                 M2C_FIELD(temp_a1_2, s32 *, 4) = (s32) (var_a3 - var_a2_2);

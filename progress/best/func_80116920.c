@@ -18,7 +18,8 @@ void func_80116920(void) {
  s32 pifStatus; u32 ramSize=0;
  u64 *p=(u64 *)&D_800470B0;
  s32 *temp;
- do { D_800503A8=1; *temp=1; } while (0);
+ *temp=1;
+ D_800503A8=1;
  __osSetSR(__osGetSR()|0x20000000);
  temp = (s32*)(D_800D5702+0x7cda);
  __osSetFpcCsr(0x01000800);

@@ -4,7 +4,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
 extern u32 m2c_bits;
@@ -62,7 +62,7 @@ loop_5:
             (*__base_D_800286A0) = temp_v0;
             if (temp_v0 == 0) {
             do { M2C_FIELD(var_s1, s32 *, 0) = (s32) ((var_s3 & 0xFFFFFF) | 0x02000000); } while (0);
-            M2C_FIELD(var_s1, s32 *, 4) = (s32) (var_s5 * 2);
+            do { M2C_FIELD(var_s1, s32 *, 4) = (s32) (var_s5 * 2); } while (0);
             return var_s1 + 8;
         }
             else {

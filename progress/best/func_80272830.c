@@ -1,20 +1,4 @@
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
 void *func_801043F8();
@@ -61,7 +45,7 @@ void *func_80272830(void *arg0, void *arg1, u8 arg2, u8 arg3, u16 *arg4, u8 arg5
     u8 sp28;
     void *sp2C;
     s32 (*temp_v0_7)(void *);
-    s32 *temp_s3;
+    s32 __repair_index;
     s32 temp_a0;
     s32 temp_a2;
     s32 temp_s0;
@@ -137,8 +121,8 @@ block_7:
         temp_s5 = (*(s32 *)((s8 *)temp_s2 + 0x58));
         (*(u8 *)((s8 *)temp_v0_2 + 0x40)) = sp28;
         (*(u8 *)((s8 *)D_8007AFB0 + 0x3F)) = (u8) D_8007B0A8;
-        (*(s32 *)((s8 *)D_8007AFB0 + 0x110)) = 0;
         (*(f32 *)((s8 *)D_8007AFB0 + 0x6C)) = *(f32 *)(f32 *)0x21410C;
+        (*(s32 *)((s8 *)D_8007AFB0 + 0x110)) = 0;
         (*(s8 *)((s8 *)D_8007AFB0 + 0x3C)) = 2;
         (*(s16 *)((s8 *)D_8007AFB0 + 0x16)) = -1;
         (*(s16 *)((s8 *)D_8007AFB0 + 0x20)) = -1;
@@ -148,10 +132,10 @@ block_7:
         (*(u8 *)((s8 *)D_8007AFB0 + 0x41)) = (u8) (*(u8 *)((s8 *)temp_s2 + 0x48));
         (*(u16 *)((s8 *)D_8007AFB0 + 0x5A)) = (u16) (*(u16 *)((s8 *)temp_s2 + 4));
         if (temp_s5 != 0) {
-            temp_s3 = ((*(s16 *)((s8 *)temp_s2 + 0x68)) * 4) + D_8007B018;
-            if (*temp_s3 == 0) {
-                *temp_s3 = func_8026ED38(D_8004ADF8, (s16) ((u16) (*(s16 *)((s8 *)temp_s2 + 0x68)) + 0x36));
-                func_8026E0BC(D_8004ADF8, (*(s16 *)((s8 *)temp_s2 + 0x66)), *temp_s3, *(s32 *)(sp28 + D_212038), temp_s5);
+            __repair_index = *(s16 *)((s8 *)temp_s2 + 0x68);
+            if (((s32 *) D_8007B018)[__repair_index] == 0) {
+                ((s32 *) D_8007B018)[__repair_index] = func_8026ED38(D_8004ADF8, (s16) ((u16) (*(s16 *)((s8 *)temp_s2 + 0x68)) + 0x36));
+                do { func_8026E0BC(D_8004ADF8, (*(s16 *)((s8 *)temp_s2 + 0x66)), ((s32 *) D_8007B018)[__repair_index], *(s32 *)(sp28 + D_212038), temp_s5); } while (0);
             }
             func_8023DCBC(temp_s5);
             temp_v0_3 = func_801043F8(0x50, 2, 0);
@@ -166,7 +150,7 @@ block_7:
             (*(s16 *)((s8 *)temp_v0_3 + 0x22)) = -1;
             (*(s16 *)((s8 *)temp_v0_3 + 0x20)) = -1;
             (*(s16 *)((s8 *)temp_v0_3 + 0x1E)) = -1;
-            (*(s32 *)((s8 *)temp_v0_3 + 0x30)) = (s32) *temp_s3;
+            (*(s32 *)((s8 *)temp_v0_3 + 0x30)) = (s32) ((s32 *) D_8007B018)[__repair_index];
             temp_v0_4 = func_8023CA10((*(s32 *)((s8 *)temp_s2 + 0x4C)), (*(s16 *)((s8 *)temp_s2 + 0x64)));
             (*(u16 **)((s8 *)temp_v0_3 + 0x48)) = temp_v0_4;
             func_8023CD3C(temp_v0_4, (*(s32 *)((s8 *)temp_v0 + 0x64)));
@@ -200,7 +184,7 @@ block_7:
             (*(s16 *)((s8 *)D_8007AFB0 + 0x1A)) = (s16) var_a0;
         }
         (*(s8 *)((s8 *)D_8007AFB0 + 0x51)) = 3;
-        (*(s8 *)((s8 *)D_8007AFB0 + 0x53)) = (s8) (func_80113AD0((u16) var_a0) % 10);
+        (*(s8 *)((s8 *)D_8007AFB0 + 0x53)) = (s8) (func_80113AD0() % 10);
         (*(u8 *)((s8 *)D_8007AFB0 + 0x40)) = sp28;
         temp_a2 = (*(s32 *)((s8 *)D_8007AFB0 + 0x48));
         (*(s32 *)((s8 *)D_8007AFB0 + 0x44)) |= 0x08000102;
@@ -261,8 +245,8 @@ block_7:
             func_80274A3C(temp_a0_2);
         }
         (*(s16 *)((s8 *)temp_v0 + 0x78)) = -1;
-        func_8023B094(temp_v0);
-        func_802BA2CC(sp2C, temp_v0);
+        do { do { do { func_8023B094(temp_v0);
+        func_802BA2CC(sp2C, temp_v0); } while (0); } while (0); } while (0);
         var_v0 = sp2C;
     }
     return var_v0;

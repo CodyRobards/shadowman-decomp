@@ -38,10 +38,14 @@ inline static char *inline_fn(u8 arg0, char *arg1)
 
 void func_8025E214(void)
 {
+  s32 __repair_entry_var_t0;
   u8 sp40[4];
   char sp48[0x100];
   s32 *var_a0;
   s32 *var_a0_2;
+  u8 inline_fn_arg0;
+  u8 inline_fn_arg0_;
+  u8 inline_fn_arg0__;
   s32 var_a3;
   f32 temp_fv0;
   f32 temp_fv0_2;
@@ -49,7 +53,8 @@ void func_8025E214(void)
   f32 temp_fv1;
   f64 var_fv0f;
   f64 var_fv0f_2;
-  s16 temp_a3;
+  s32 temp_a3;
+  s16 temp_a3_byte;
   s16 temp_v0_2;
   s32 *temp_v1;
   s32 temp_a0_3;
@@ -107,7 +112,8 @@ void func_8025E214(void)
   }
   temp_v1 = (((((u8) D_80074C33) >> 2) + 0x1A) * 4) + D_80074C20;
   func_8021F8CC((f32) ((D_80074C34 * 0x1F) + 0x56), (f32) temp_a1, (s32 *) temp_a0, temp_a1, 0, 0, D_8002D200, D_8002D204, 0x20, 0x18, (*temp_v1) + 0x20, *temp_v1, 0, 0, (s32) sp40[0], (s32) sp40[1], (s32) sp40[2], 0xFF);
-  temp_a0_2 = inline_fn(D_80074C36 << 5, D_80030630);
+  inline_fn_arg0 = D_80074C36 << 5;
+  temp_a0_2 = inline_fn_arg0 + D_80030630;
   temp_a0 = *((u8 *) (((char *) temp_a0_2) + 3));
   if ((temp_a0 & 8) && (temp_a0 & D_80074C32))
   {
@@ -153,8 +159,10 @@ void func_8025E214(void)
     if (temp_a0_4 == 0)
     {
       temp_a2 = D_80074C36 << 5;
-      temp_v1_3 = inline_fn(temp_a2, D_80030630);
+      inline_fn_arg0_ = temp_a2;
+      temp_v1_3 = inline_fn_arg0_ + D_80030630;
       temp_a3 = *((s16 *) (((char *) temp_v1_3) + 6));
+      temp_a3_byte = temp_a3;
       if (temp_a3 != (-1))
       {
         func_801186D0(sp48, D_20B078, *((s32 *) (((char *) inline_fn((D_8007DC06 * 4) + temp_a2, D_80030630)) + 8)), (s32) temp_a3);
@@ -170,7 +178,7 @@ void func_8025E214(void)
         {
           var_a1 = *((s32 *) (((char *) inline_fn((D_8007DC06 * 4) + temp_a2, D_80030630)) + 8));
         }
-        func_8011BFB0(sp48, var_a1, temp_a2, temp_a3);
+        func_8011BFB0(sp48, var_a1, temp_a2, temp_a3_byte);
         var_a3 = 0xCD;
       }
       block_37:
@@ -213,13 +221,15 @@ void func_8025E214(void)
     temp_fv0_2 = *((f32 *) 0x20B2AC);
     func_80221CE8(var_a0_2, sp48, 0, var_a3, 1, *((s32 *) ((u8 *) sp40)), temp_fv0_2, temp_fv0_2);
   }
+  var_s6 = 0;
   var_s4 = 0;
   var_s7 = 0;
-  var_s6 = 0;
-  loop_41:
+  for (;;)
+  {
   var_s3 = 0;
 
-  var_s1 = inline_fn(var_s4 << 5, D_80030630);
+  inline_fn_arg0__ = var_s4 << 5;
+  var_s1 = inline_fn_arg0__ + D_80030630;
   var_s2 = 0;
   loop_42:
   if (var_s4 < 0x1E)
@@ -229,6 +239,7 @@ void func_8025E214(void)
       temp_v1_4 = *((u8 *) (((char *) var_s1) + 3));
       if (temp_v1_4 & 0x38)
       {
+        __repair_entry_var_t0 = var_t0;
         var_t0 = 0x28;
         if (temp_v1_4 & 0x10)
         {
@@ -241,8 +252,8 @@ void func_8025E214(void)
           var_a1_2 = 0x5F;
           goto block_50;
         }
-        var_a1_2 = var_s6 + 0x1A;
         var_t0 = var_s2 + 0x56;
+        var_a1_2 = var_s6 + 0x1A;
         if (temp_v1_4 & D_80074C32)
         {
           block_50:
@@ -261,7 +272,7 @@ void func_8025E214(void)
         }
         do
         {
-          func_8021F8CC((f32) var_t0, (f32) var_a1_2, (s32 *) var_a1_2, 0, 0, D_8002D200, D_8002D204, 0x20, 0x18, (*((s32 *) (((u8 *) D_80074C20) + ((*((u8 *) (((char *) var_s1) + 2))) * 4)))) + 0x20, *((s32 *) (((u8 *) D_80074C20) + ((*((u8 *) (((char *) var_s1) + 2))) * 4))), 0, 0, (s32) sp40[0], (s32) sp40[1], (s32) sp40[2], (s32) sp40[3]);
+          func_8021F8CC((f32) __repair_entry_var_t0, (f32) var_a1_2, (s32 *) var_a1_2, 0, 0, D_8002D200, D_8002D204, 0x20, 0x18, (*((s32 *) (((u8 *) D_80074C20) + ((*((u8 *) (((char *) var_s1) + 2))) * 4)))) + 0x20, *((s32 *) (((u8 *) D_80074C20) + ((*((u8 *) (((char *) var_s1) + 2))) * 4))), 0, 0, (s32) sp40[0], (s32) sp40[1], (s32) sp40[2], (s32) sp40[3]);
         }
         while (0);
       }
@@ -276,13 +287,15 @@ void func_8025E214(void)
       var_s6 += 0x1B;
       if (var_s7 < 6)
       {
-        goto loop_41;
+        continue;
       }
     }
     else
     {
       goto loop_42;
     }
+  }
+  break;
   }
 
 }

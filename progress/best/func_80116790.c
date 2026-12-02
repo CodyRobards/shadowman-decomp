@@ -23,11 +23,10 @@ extern Thread *D_800285DC;
 void func_80116790(Thread *thread, s32 id, s32 entry, s32 arg, s32 stack, s32 priority) {
     s64 sp = (s64)stack - 16;
     s64 argument = arg;
-    s64 cleanup = (s32)D_0011821C;
     Thread *head;
     s32 mask;
 
-    thread->ra = cleanup;
+    thread->ra = (s32)D_0011821C;
     thread->id = id;
     thread->next = 0;
     thread->queue = 0;
@@ -40,7 +39,7 @@ void func_80116790(Thread *thread, s32 id, s32 entry, s32 arg, s32 stack, s32 pr
     thread->state = 1;
     thread->flags = 0;
     thread->priority = priority;
-    thread->sp = (s64)stack - 16;
+    thread->sp = sp;
     mask = func_80118330();
     head = D_800285DC;
     D_800285DC = thread;

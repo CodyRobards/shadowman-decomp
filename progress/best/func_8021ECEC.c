@@ -62,9 +62,8 @@ void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
     var_fv1 = 0.0f;
     var_ft2f = arg2 * (temp_fv0 / ((f32) temp_a0));
   }
-  if (var_fv1f < 0.0f)
+  temp_fv0_2 = -var_fv1f; if (var_fv1f < 0.0f)
   {
-    temp_fv0_2 = -var_fv1f;
     var_fv1f = 0.0f;
     var_ft0 = arg3 * (temp_fv0_2 / ((f32) temp_v0_2));
   }

@@ -1,43 +1,14 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void func_8023F818(void *arg0, f32 arg1) {
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f7;
-    f32 temp;
-
-    if (M2C_FIELD(arg0, f32 *, 0) < arg1) {
-        temp_f1 = M2C_FIELD(arg0, f32 *, 4);
-        temp_f0 = M2C_FIELD(arg0, f32 *, 8);
-        temp_f2 = M2C_FIELD(arg0, f32 *, 0xC);
-        temp = (temp_f1 * temp_f1) + (temp_f0 * temp_f0);
-        temp_f0_2 = sqrtf((*(f32 *)0x2026B4 - (arg1 * arg1)) / (temp + (temp_f2 * temp_f2)));
-        temp_f7 = M2C_FIELD(arg0, f32 *, 4) * temp_f0_2;
-        temp_f2_2 = M2C_FIELD(arg0, f32 *, 8) * temp_f0_2;
-        temp_f1_2 = M2C_FIELD(arg0, f32 *, 0xC) * temp_f0_2;
-        M2C_FIELD(arg0, f32 *, 0) = arg1;
-        M2C_FIELD(arg0, f32 *, 4) = temp_f7;
-        M2C_FIELD(arg0, f32 *, 8) = temp_f2_2;
-        M2C_FIELD(arg0, f32 *, 0xC) = temp_f1_2;
+extern f32 D_802026B4;
+void func_8023F818(f32 *p, f32 arg1) {
+    f32 a, b, c, s;
+    if (p[0] < arg1) {
+        a = p[1];
+        b = p[2];
+        c = p[3];
+        s = (D_802026B4 - arg1 * arg1) / (a * a + b * b + c * c);
+        p[0] = arg1;
+        p[1] = a * s;
+        p[3] = c * s;
+        p[2] = b * s;
     }
 }

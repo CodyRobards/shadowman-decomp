@@ -105,8 +105,8 @@ unsigned char func_8024B914(void *arg0)
         sp28[2] = (*((f32 *) (((char *) temp_v0_2) + 0x20))) * temp_f5_2;
         *((F32x3 *) (&sp48[0])) = *((F32x3 *) (&sp18[0]));
         sp18[0] += temp_f0_4;
-        sp18[1] += temp_f0_5;
         sp18[2] = temp_f0_3 + sp28[2];
+        sp18[1] += temp_f0_5;
         func_802A5EC4(sp18, sp28, &D_21788C, 0, 2, 0);
         temp_f0_5 = -sp28[0];
         temp_f0_4 = -sp28[2];

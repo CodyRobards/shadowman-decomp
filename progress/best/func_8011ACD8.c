@@ -1,6 +1,47 @@
 void func_8011ACD8(f32 *d, s32 n, s32 scale, f32 *w1, f32 *w2, s32 *perm) {
- s32 i,k,I,t4,t5,t6,t7,N2; f32 c1,ss,cre,cim,tr,ti,sc,tmp;
- for(i=0;i<n;i++) if(i<perm[i]) { tmp=d[i*2]; d[i*2]=d[perm[i]*2]; d[perm[i]*2]=tmp; tmp=d[i*2+1]; d[i*2+1]=d[perm[i]*2+1]; d[perm[i]*2+1]=tmp; }
- do { t6=2;t7=1; } while (0);t5=n>>1;N2=n*2;
- { sc=(f32)scale; if(t5>0) { do { for(k=0;k<t7;k++) { do { c1=w1[k*t5];ss=sc*w2[k*t5];t4=t6*2;for(I=2*k;I<N2;I+=t4) { do {do { tmp=d[I];cre=d[I+t6];cim=d[I+t6+1];tr=c1*cre-ss*cim;ti=c1*cim+ss*cre;d[I+t6]=tmp-tr;cim=d[I+1]; } while (0);d[I+t6+1]=cim-ti;}while(0);d[I]=tmp+tr;d[I+1]=cim+ti;}}while(0);}t5>>=1;t6*=2;t7*=2;}while(t5>0);}}
+    s32 i, k, j, step, half, size, mul;
+    f32 c, s, tr, ti, tmp;
+
+    for (i = 0; i < n; i++) {
+        if (i < perm[i]) {
+            tr = d[i * 2];
+            d[i * 2] = d[perm[i] * 2];
+            d[perm[i] * 2] = tr;
+            tr = d[i * 2 + 1];
+            d[i * 2 + 1] = d[perm[i] * 2 + 1];
+            d[perm[i] * 2 + 1] = tr;
+        }
+    }
+    size = 2;
+    mul = 1;
+    half = n >> 1;
+    n <<= 1;
+    while (half > 0) {
+        f32 *p1;
+        f32 *p2;
+        p1 = w1;
+        do { p2 = w2; } while (0);
+        k = 0;
+        if (k < mul)
+        {
+        loop_0: {
+            c = *p1;
+            s = (f32)scale * *p2;
+            step = size * 2;
+            for (j = k * 2; j < n; j += step) {
+                tr = c * d[j + size] - s * d[j + size + 1];
+                ti = c * d[j + size + 1] + s * d[j + size];
+                d[j + size] = d[j] - tr;
+                d[j + size + 1] = d[j + 1] - ti;
+                d[j] += tr;
+                d[j + 1] += ti;
+            }
+        next_k:
+          k++, p1 += half, p2 += half;
+        } if (k < mul) { goto loop_0; }
+        }
+        half >>= 1;
+        mul *= 2;
+        size *= 2;
+    }
 }

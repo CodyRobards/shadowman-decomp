@@ -16,6 +16,7 @@ void func_80221A50(void *arg0, u8 *arg1, s16 arg2, s16 arg3, u16 arg4_in, s32 ar
   u8 *var_s1 = sp20;
   u8 *var_s3 = arg1;
   u8 temp_a0;
+  s32 var_s2_copy;
   arg5 = arg5_in;
   arg4_in = 0;
   arg4 = arg4_in;
@@ -52,7 +53,8 @@ void func_80221A50(void *arg0, u8 *arg1, s16 arg2, s16 arg3, u16 arg4_in, s32 ar
           {
             do
             {
-              func_80221CE8(arg0, sp20, arg2, var_s2, arg4, M2C_UNALIGNED32(arg5), arg6, arg7);
+              var_s2_copy = var_s2;
+              func_80221CE8(arg0, sp20, arg2, var_s2_copy, arg4, M2C_UNALIGNED32(arg5), arg6, arg7);
             }
             while (0);
             var_s1 = sp20; var_s0 = 0; var_s2 += (*((u8 *) (((char *) arg0) + 0))) & 0x7f;

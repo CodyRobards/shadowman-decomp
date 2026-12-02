@@ -58,10 +58,10 @@ s32 __repair_result_temp_a0;
         if ((*(s32 *)((s8 *)&D_80052770 + 4)) > 0) {
             do {
                 var_f20 = var_f20 + (sp18[2]);
-                var_f20 = var_f20 * temp_f23;
                 var_f29 += sp18[1];
                 var_f22 = var_f22 + (sp18[0]);
                 var_f22 = var_f22 * temp_f23;
+                var_f20 = var_f20 * temp_f23;
                 if ((*(u16 *)((s8 *)(*(s32 **)((s8 *)D_8007AFF8 + 0x10C)) + 0x1C)) & 0x20) {
                     var_f29 *= temp_f23;
                 }

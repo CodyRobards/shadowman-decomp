@@ -143,11 +143,21 @@ typedef struct
   f32 mC0;
   f32 mC4;
 } Rec_func_802B87E8_temp_v0_9;
-typedef struct { f32 x, y, z; } F32x3;
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+} F32x3;
+inline static f32 inline_fn(f32 *arg0)
+{
+  return arg0[0];
+}
+
 void func_802B87E8(void *arg0, void *arg1, void *arg2)
 {
-    char *__base_D_800373B8;
-    char *__base_D_212078;
+  char *__base_D_800373B8;
+  char *__base_D_212078;
   f32 sp30[3];
   f32 sp40[3];
   f32 sp50[3];
@@ -201,7 +211,7 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
   s32 temp_ret_2;
   s32 temp_ret_3;
   s32 temp_ret_4;
-s32 __repair_result_temp_ret_4;
+  s32 __repair_result_temp_ret_4;
   s32 temp_ret_5;
   s32 temp_ret_6;
   s32 temp_ret_7;
@@ -221,15 +231,12 @@ s32 __repair_result_temp_ret_4;
   u32 temp_lo;
   u32 temp_v0_2;
   u32 temp_v1;
-  
-u32 __repair_phase_temp_v1_2;
-  
+  u32 __repair_phase_temp_v1_2;
   u32 var_s1_3;
   u32 var_s2;
   u32 var_s2_2;
   u32 var_s3;
   u32 var_s4;
-  
   u8 temp_v0_3;
   s32 temp_v1_3;
   u8 temp_v1_6;
@@ -482,9 +489,11 @@ u32 __repair_phase_temp_v1_2;
         loop_57:
         temp_v0_4 = func_8021E37C(5);
 
-        do {
-            var_s2_2 = 0;
-        } while (0);
+        do
+        {
+          var_s2_2 = 0;
+        }
+        while (0);
         if (temp_v0_4 != 0)
         {
           var_s1_4 = 0;
@@ -505,7 +514,7 @@ u32 __repair_phase_temp_v1_2;
           sp80[2] = 0;
           sp80[1] = 0.0f;
           sp80[0] = 0.0f;
-          *(F32x3 *)&sp90[0] = *(F32x3 *)&sp80[0];
+          *((F32x3 *) (&sp90[0])) = *((F32x3 *) (&sp80[0]));
           sp160[6] = 0xF9;
           sp160[10] = 0xEA;
           sp160[0] = 0xFF;
@@ -572,18 +581,18 @@ u32 __repair_phase_temp_v1_2;
             sp160[15] = 0;
             sp160[19] = 0xBE;
           }
-          *(F32x3 *)&spA0[0] = *(F32x3 *)&sp80[0];
+          *((F32x3 *) (&spA0[0])) = *((F32x3 *) (&sp80[0]));
           spA0[0] -= temp_f22_3;
-          *(F32x3 *)&spA0[3] = *(F32x3 *)&sp90[0];
+          *((F32x3 *) (&spA0[3])) = *((F32x3 *) (&sp90[0]));
           spA0[3] = (spA0[3] - temp_f22_3) - temp_f23_2;
           spA0[4] -= sp90[1] * temp_f24_2;
-          *(F32x3 *)&spA0[6] = *(F32x3 *)&sp90[0];
+          *((F32x3 *) (&spA0[6])) = *((F32x3 *) (&sp90[0]));
           spA0[9] = sp90[0];
           spA0[10] = sp90[1];
           spA0[11] = sp90[2];
           spA0[9] = (spA0[9] + temp_f22_3) + temp_f23_2;
           spA0[10] -= sp90[1] * temp_f24_2;
-          spA0[12] = sp80[0];
+          spA0[12] = inline_fn(sp80);
           spA0[13] = sp80[1];
           spA0[14] = sp80[2];
           var_s3_3 = temp_v0_4;
@@ -600,7 +609,7 @@ u32 __repair_phase_temp_v1_2;
             temp_v0_8 = temp_v0_7 + 0xB0;
             ((Rec_func_802B87E8_temp_v0_7 *) temp_v0_7)->mB0 = (f32) (((temp_f9 * sp130[0]) + (temp_f5 * sp130[1])) + (temp_f4 * sp130[2]));
             ((Rec_func_802B87E8_temp_v0_8 *) temp_v0_8)->m4 = (f32) (((temp_f9 * sp130[3]) + (temp_f5 * sp130[4])) + (temp_f4 * sp130[5]));
-            temp_a3 = (spE0) + var_s1_4;
+            temp_a3 = spE0 + var_s1_4;
             ((Rec_func_802B87E8_temp_v0_8 *) temp_v0_8)->m8 = (f32) (((temp_f9 * sp130[6]) + (temp_f5 * sp130[7])) + (temp_f4 * sp130[8]));
             ((Rec_func_802B87E8_temp_a3 *) temp_a3)->m0 += sp120[0];
             ((Rec_func_802B87E8_temp_a3 *) temp_a3)->m4 += sp120[1];

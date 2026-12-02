@@ -96,7 +96,7 @@ block_7:
                     (*(f32 *)((s8 *)temp_s0 + 0x28)) = (f32) (*(f32 *)((s8 *)temp_s1 + 0x10));
                     (*(f32 *)((s8 *)temp_s0 + 0x2C)) = (f32) (*(f32 *)((s8 *)temp_s1 + 0x14));
                     if (temp_v0 & 0xFF) {
-                        func_80109318(0x199, temp_s0 + 0x24, 0, temp_a3);
+                        func_80109318(0x199, temp_s0 + 0x24, 0);
                         temp_a0 = (*(s32 *)((s8 *)temp_s1 + 0x1C));
                         if (temp_a0 != 0) {
                             func_80109A1C(temp_a0);
@@ -143,7 +143,7 @@ block_7:
                 (*(f32 *)((s8 *)temp_s1 + 0x14)) = (f32) (*(f32 *)((s8 *)temp_s0 + 0x2C));
                 if (temp_v0 & 0xFF) {
                     temp_s0_3 = temp_s0 + 0x24;
-                    do { func_80109318(0x19A, temp_s0_3, 0, temp_a3_2); } while (0);
+                    do { func_80109318(0x19A, temp_s0_3, 0); } while (0);
                     (*(s32 *)((s8 *)temp_s1 + 0x1C)) = func_80109918(temp_s0_3, 0x7F, 0x19B);
                 }
                 (*(s32 *)((s8 *)temp_s1 + 0)) = 1;

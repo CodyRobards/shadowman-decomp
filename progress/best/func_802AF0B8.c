@@ -127,7 +127,6 @@ void func_802AF0B8(void *arg0) {
     s8 temp_v1;
     u32 var_s1;
     u32 var_s1_3;
-    u32 var_s1_4;
     u32 var_s1_5;
     u32 var_s1_6;
     void *temp_a0;
@@ -159,10 +158,8 @@ void func_802AF0B8(void *arg0) {
 
                 } else {
                     temp_f12 = *(f32 *)0x2167E8;
-                    /*__repair_loop_weight*/__repair_rows: {do {do { var_s1 = 0; } while (0);} while (0);}
-if (0) goto __repair_rows;
                     if (temp_f12 < (((Rec_func_802AF0B8_arg0 *) arg0)->m30)) {
-                        
+                        var_s1 = 0;
                         if (*(f32 *)0x2167EC < func_8022EC3C(temp_f12)) {
                             temp_f20 = *(f32 *)0x2167F0;
                             sp30[0] = (((Rec_func_802AF0B8_arg0 *) arg0)->m54);
@@ -254,7 +251,7 @@ if (0) goto __repair_rows;
             if ((((Rec_func_802AF0B8_arg0 *) arg0)->m1C) == 0) {
                 (((Rec_func_802AF0B8_arg0 *) arg0)->m1C) = func_80109918(arg0 + 0x54, 0x7F, *(s16 *)0x216BC6);
             }
-            var_s1_4 = 0;
+            var_s1_3 = 0;
             temp_f20_6 = *(f32 *)0x21678C;
             var_s2 = temp_s6;
             do {
@@ -282,9 +279,9 @@ if (0) goto __repair_rows;
                     (((Rec_func_802AF0B8_temp_a0 *) temp_a0)->m8) = (f32) ((sp50[0] * sp60[6]) + (sp50[1] * sp60[7]) + (sp50[2] * sp60[8]));
                     func_802AFD70(temp_a0, arg0);
                 }
-                var_s1_4 += 1;
+                var_s1_3 += 1;
                 var_s2 += 4;
-            } while (var_s1_4 < 0xAU);
+            } while (var_s1_3 < 0xAU);
             if ((((Rec_func_802AF0B8_arg0 *) arg0)->m30) <= *(f32 *)0x216798) {
                 temp_f0_3 = *(f32 *)0x21679C;
                 (((Rec_func_802AF0B8_arg0 *) arg0)->m51) = (s8) ((u8) (((Rec_func_802AF0B8_arg0 *) arg0)->m51) + 1);

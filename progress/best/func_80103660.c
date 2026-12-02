@@ -103,8 +103,8 @@ s32 func_80103660(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
               while (0);
               *((s32 *) (((char *) temp_s1) + 8)) = temp_s3;
               *((s32 *) (((char *) temp_s1) + 0xC)) = (s32) (((*((s32 *) (((char *) temp_s1) + 0xC))) & 0xFF000000) | (arg0 & 0xFFFFFF));
-              *__base_D_8004AD88 = temp_s1;
               *((s8 *) (((char *) temp_s1) + 0xC)) = (((u8) (*((s32 *) (((char *) temp_s1) + 0xC)))) | arg3);
+              *__base_D_8004AD88 = temp_s1;
               temp_v0_2 = *((u32 *) (((char *) __repair_entry_var_s0_2) + 0xC));
               *__base_D_8004AD84 = __repair_entry_var_s0_2;
               temp_a0_3 = (temp_v0_2 & 0xFF000000) | (((temp_v0_2 & 0xFFFFFF) - temp_a0) & 0xFFFFFF);

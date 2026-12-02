@@ -43,14 +43,14 @@ void func_80241EF8(void) {
     u8 temp_v0_4;
 
     var_t1 = &D_8006A920;
-    /*__repair_loop_weight*/do {do {do { var_t2 = 0; } while (0);} while (0);} while (0);
+    var_t2 = 0;
     var_a2 = &D_8006A920 + 1;
     do {
         var_t0 = (*(s32 *)((s8 *)&D_80052770 + 4));
         if (var_t0 != 0) {
             __repair_entry_var_a2 = var_a2;
             do {
-                if ((*var_t1 != 0) && (temp_v1 = (*(u16 *)((s8 *)var_a2 + 5)), (*(u16 *)((s8 *)__repair_entry_var_a2 + 5)) = (u16) (temp_v1 - 1), (temp_v1 & 0x8000))) {
+                if ((*var_t1 != 0) && (temp_v1 = (*(u16 *)((s8 *)var_a2 + 5)), (*(u16 *)((s8 *)__repair_entry_var_a2 + 5)) = (u16) (temp_v1 - 1), ((s32) (temp_v1 << 0x10) < 0))) {
                     (*(u16 *)((s8 *)__repair_entry_var_a2 + 5)) = (u16) (*(u16 *)((s8 *)__repair_entry_var_a2 + 3));
                     if ((*(u8 *)((s8 *)__repair_entry_var_a2 + 2)) == 0) {
                         var_a1 = 0;
@@ -106,13 +106,13 @@ block_20:
                 }
             } while (var_t0 != 0);
         }
-        var_t1 += 0xC;
-        var_t2 += 1;
         var_a2 += 0xC;
+        var_t2 += 1;
+        var_t1 += 0xC;
     } while (var_t2 < 8);
     temp_v1_4 = (*(u16 *)((s8 *)&D_8006A710 + 0)) - ((*(s32 *)((s8 *)&D_80052770 + 4)) * 8);
     (*(u16 *)((s8 *)&D_8006A710 + 0)) = temp_v1_4;
-    if (temp_v1_4 & 0x8000) {
+    if ((s16) temp_v1_4 < 0) {
         (*(u16 *)((s8 *)&D_8006A710 + 0)) = (u16) (temp_v1_4 + 0x1000);
     }
     (*(f32 *)((s8 *)&D_8006A710 + 4)) = (f32) ((*(f32 *)((s8 *)&D_8006A710 + 4)) + (D_80074BC0 * *(f32 *)0x2027B0));

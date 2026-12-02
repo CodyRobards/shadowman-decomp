@@ -17,29 +17,29 @@ extern f32 m2c_fbits;
 #endif
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-s32 func_80268AF8(M2C_UNK);                         /* extern */
-s32 func_8026E2F4(M2C_UNK);                         /* extern */
+s32 func_80268AF8(s32);                         /* extern */
+s32 func_8026E2F4(s32);                         /* extern */
 s32 func_8026F8FC();                                /* extern */
-M2C_UNK func_80270090(M2C_UNK);                     /* extern */
-M2C_UNK func_80270E5C();                            /* extern */
-M2C_UNK func_80272260();                            /* extern */
-M2C_UNK func_80273BCC();                            /* extern */
+s32 func_80270090(s32);                     /* extern */
+s32 func_80270E5C();                            /* extern */
+s32 func_80272260();                            /* extern */
+s32 func_80273BCC();                            /* extern */
 void *func_80273E28();                              /* extern */
-s16 func_80275C80(M2C_UNK);                         /* extern */
-M2C_UNK func_80275D50(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80276050();                            /* extern */
+s16 func_80275C80(s32);                         /* extern */
+s32 func_80275D50(s32, s32);            /* extern */
+s32 func_80276050();                            /* extern */
 void *func_802D2180(s32);                           /* extern */
-M2C_UNK func_802D2B40(M2C_UNK);                     /* extern */
-extern M2C_UNK D_8002DBD0;
+s32 func_802D2B40(s32);                     /* extern */
+extern s32 D_8002DBD0;
 extern s32 D_800458F0;
-extern M2C_UNK D_80052770;
+extern s32 D_80052770;
 extern s32 D_8006A4FC;
 extern s8 D_8007AFBC;
 extern void *D_8007AFF8;
 extern f32 D_8007B264;
 extern f32 D_8007B268;
 extern f32 D_8007B26C;
-extern M2C_UNK jtbl_215718;
+extern s32 jtbl_215718;
 
 typedef struct {
     char pad0[0x20];
@@ -57,39 +57,51 @@ typedef struct {
 } Rec_func_80290BE0_D_8007AFF8;
 
 void *func_80290BE0(void) {
+    void *p8007AFF8;
+    __typeof__(D_800458F0) mode;
     f32 temp_f0;
-    f32 temp_f4;
     s16 temp_v0;
     s32 var_v0;
     u8 temp_v1;
     u8 temp_v1_2;
-    M2C_UNK *__base_D_80052770;
+    s32 *__base_D_80052770;
 
     __base_D_80052770 = &D_80052770;
 
     D_8007AFBC = 0;
-    if (D_800458F0 == 1) {
+    do { mode = D_800458F0; } while (0);
+    if (mode == 1) {
         func_80276050();
         return func_802D2180(D_8006A4FC);
     }
     if (!((((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m44) & 0x10000000) && (func_8026E2F4(0x8B) == 0)) {
+void *__branch_p8007AFF8;
+
         func_802D2B40(9);
-        (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m44) = (s32) ((((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m44) & ~0x10);
+        __branch_p8007AFF8 = D_8007AFF8;
+        (((Rec_func_80290BE0_D_8007AFF8 *) __branch_p8007AFF8)->m44) = (s32) ((((Rec_func_80290BE0_D_8007AFF8 *) __branch_p8007AFF8)->m44) & ~0x10);
         return D_8007AFF8;
     }
     func_80273BCC();
     var_v0 = func_8026F8FC() & 0xFF;
     if (var_v0 != 0) {
+void *__branch_p8007AFF8_;
+
         func_80270E5C();
         func_80272260();
         temp_f0 = *(f32 *)0x215710;
         D_8007B264 = temp_f0;
         D_8007B268 = temp_f0;
-        D_8007B26C = temp_f0;
-        temp_f4 = (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->mCC);
-        (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m48) = (s32) ((((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m48) | 0x4000);
-        if (temp_f4 <= 0.0f) {
-            temp_v1_2 = (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->m3B);
+        do {
+            D_8007B26C = temp_f0;
+            __branch_p8007AFF8_ = D_8007AFF8;
+            temp_f0 = (((Rec_func_80290BE0_D_8007AFF8 *) __branch_p8007AFF8_)->mCC);
+        } while (0);
+        __branch_p8007AFF8_ = D_8007AFF8;
+        (((Rec_func_80290BE0_D_8007AFF8 *) __branch_p8007AFF8_)->m48) = (s32) ((((Rec_func_80290BE0_D_8007AFF8 *) __branch_p8007AFF8_)->m48) | 0x4000);
+        if (temp_f0 <= 0.0f) {
+            __branch_p8007AFF8_ = D_8007AFF8;
+            temp_v1_2 = (((Rec_func_80290BE0_D_8007AFF8 *) __branch_p8007AFF8_)->m3B);
             if ((temp_v1_2 != 0) && (((s32) temp_v1_2 < 0) || ((s32) temp_v1_2 >= 0xF) || ((s32) temp_v1_2 < 0xD))) {
                 temp_v0 = func_80275C80(1);
                 if ((temp_v0 & 0xFFFF) != 0xFFFF) {
@@ -101,14 +113,14 @@ void *func_80290BE0(void) {
                 }
             }
         } else {
-            (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->mCC) = (f32) (temp_f4 - (f32) M2C_FIELD(__base_D_80052770, s32 *, 4));
+            (((Rec_func_80290BE0_D_8007AFF8 *) D_8007AFF8)->mCC) = (f32) (temp_f0 - (f32) (*(s32 *)((s8 *)__base_D_80052770 + 4)));
         }
         if (func_80268AF8(5) != 0) {
-            if (M2C_FIELD(&D_8002DBD0, s32 *, 4) == 0xA) {
+            if ((*(s32 *)((s8 *)&D_8002DBD0 + 4)) == 0xA) {
 
             }
-            if (M2C_FIELD(&D_8002DBD0, s32 *, 0x14) == 0xA) {
-                if (M2C_FIELD(&D_8002DBD0, s32 *, 0x1C) != 0) {
+            if ((*(s32 *)((s8 *)&D_8002DBD0 + 0x14)) == 0xA) {
+                if ((*(s32 *)((s8 *)&D_8002DBD0 + 0x1C)) != 0) {
 
                 }
             }

@@ -88,7 +88,6 @@ void func_802C1034(void *arg0) {
     f32 temp_f0_4;
     f32 temp_f0_5;
     f32 temp_f0_6;
-    f32 temp_f12_2;
     f32 temp_f2;
     f32 temp_f3;
     f32 temp_f4;
@@ -146,9 +145,9 @@ if (0) goto __repair_rows;
                     (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m24) = (f32) ((((Rec_func_802C1034_temp_s0 *) temp_s0)->m24) + sp30[0]);
                     (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m2C) = (f32) ((((Rec_func_802C1034_temp_s0 *) temp_s0)->m2C) + sp30[2]);
                 }
-                temp_f12_2 = (((Rec_func_802C1034_temp_s0 *) temp_s0)->m0) - (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m24);
+                temp_f0_3 = (((Rec_func_802C1034_temp_s0 *) temp_s0)->m0) - (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m24);
                 do { temp_f0_5 = (((Rec_func_802C1034_temp_s0 *) temp_s0)->m8) - (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m2C); } while (0);
-                temp_f0_6 = (f32) (func_8011B670((f64) temp_f12_2, (f64) temp_f0_5, D_8004567C, temp_f12_2, temp_f0_5) * *(f64 *)0x218298);
+                temp_f0_6 = (f32) (func_8011B670((f64) temp_f0_3, (f64) temp_f0_5, D_8004567C, temp_f0_3, temp_f0_5) * *(f64 *)0x218298);
                 (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m1C) = temp_f0_6;
                 (((Rec_func_802C1034_hoist_D_80075568 *) hoist_D_80075568)->m1C) = (f32) (temp_f0_6 + D_8007BDA0);
                 func_8023B094(hoist_D_80075568);

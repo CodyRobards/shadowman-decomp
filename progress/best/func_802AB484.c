@@ -25,7 +25,7 @@ s32 func_802A5D00();
 f32 func_802A65D0(void *, f32, f32);                /* extern */
 s32 func_802B6E08();
 extern s32 *D_8002C1B0;
-extern s32 D_80036B1C;
+extern u8 D_80036B1C[];
 extern s32 *D_8005E90C;
 extern void *D_8005EA2C;
 extern s32 jtbl_216510;
@@ -33,11 +33,12 @@ extern s32 jtbl_216510;
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0xc8, 0xcc, 0xd0, 0xd4, 0xd8, 0xdc, 0xe0, 0xe4, 0xe8, 0xec, 0xf8, 0xfc], gap at: 0xf0. */
 s32 func_802AB484(void *arg0) {
+    u8 *base_D_80036B1C = D_80036B1C;
     u8 sp18[0x34];
     s32 sp30[7];
     u8 sp4C[0x3C];
     s32 sp80[2];
-    s8 sp88;
+    u8 sp88;
     s32 *sp98;
     f32 spA8[3];
     f32 spB8[3];
@@ -80,10 +81,10 @@ s32 func_802AB484(void *arg0) {
     s32 var_s7;
     s32 var_v0_2;
     s32 var_v0_3;
-    s8 var_a0;
+    u8 var_a0;
     u8 var_a3;
-    s8 var_s1;
-    s8 var_s2;
+    u8 var_s1;
+    u8 var_s2;
     
     u32 temp_a0;
     u32 temp_v0_2;
@@ -121,9 +122,9 @@ s32 func_802AB484(void *arg0) {
                 sp30[3] = (*(s32 *)((s8 *)arg0 + 0x54));
                 sp30[4] = (*(s32 *)((s8 *)arg0 + 0x58));
                 sp30[5] = (*(s32 *)((s8 *)arg0 + 0x5C));
-                sp30[0] = (*(s32 *)((s8 *)D_80036B1C + 0));
-                sp30[1] = (*(s32 *)((s8 *)D_80036B1C + 4));
-                sp30[2] = (*(s32 *)((s8 *)D_80036B1C + 8));
+                sp30[0] = (*(s32 *)(base_D_80036B1C + 0));
+                sp30[1] = (*(s32 *)(base_D_80036B1C + 4));
+                sp30[2] = (*(s32 *)(base_D_80036B1C + 8));
                 sp80[1] = 0;
                 sp80[0] = 0;
                 temp_f20 = *(f32 *)0x216544;
@@ -238,8 +239,8 @@ loop_41:
                             var_a1 += 1;
                             (*(s16 *)((s8 *)temp_v1 + 4)) = (s16) (s32) (spB8[2] - (*(f32 *)((s8 *)D_8005EA2C + 8)));
                             temp_v0 = temp_fp + ((var_a1 * 0xC) + var_s7);
-                            temp_t3_2 = (*(f32 *)((s8 *)temp_v0 + 0xC));
                             temp_t4_2 = (*(f32 *)((s8 *)temp_v0 + 0x10));
+                            temp_t3_2 = (*(f32 *)((s8 *)temp_v0 + 0xC));
                             temp_t5_2 = (*(f32 *)((s8 *)temp_v0 + 0x14));
                             spB8[0] = temp_t3_2;
                             spB8[1] = temp_t4_2;

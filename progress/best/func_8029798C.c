@@ -5,23 +5,18 @@ s32 func_80297AF4(void *);
 extern s32 D_8002C1B0;
 extern s32 D_80036B28;
 extern s32 D_8007DB78;
-typedef struct 
-{
-  f32 v;
-} Field_f32;
-typedef struct 
-{
-  s32 v;
-} Field_s32;
+typedef struct { f32 v; } Field_f32;
+typedef struct { s32 v; } Field_s32;
 void func_8029798C(void *arg0)
 {
-  f32 __repair_fzero = 0.0f;
+  f32 zero;
   s32 *__base_D_8007DB78;
   f32 __repair_cmp_l;
   f32 __repair_cmp_r;
   f32 temp_fv0f;
   register f32 temp_fv1;
   register s32 temp_v0;
+  zero = 0.0f;
   __base_D_8007DB78 = &D_8007DB78;
   ((Field_f32 *) (((char *) arg0) + 0))->v = (f32) (((Field_f32 *) (((char *) arg0) + 0))->v + (((Field_f32 *) (((char *) arg0) + 0x18))->v * ((Field_f32 *) (((char *) __base_D_8007DB78) + 0x14))->v));
   ((Field_f32 *) (((char *) arg0) + 4))->v = (f32) (((Field_f32 *) (((char *) arg0) + 4))->v + (((Field_f32 *) (((char *) arg0) + 0x1C))->v * ((Field_f32 *) (((char *) __base_D_8007DB78) + 0x14))->v));
@@ -38,9 +33,9 @@ void func_8029798C(void *arg0)
   __repair_cmp_l = ((Field_f32 *) (((char *) arg0) + 0x34))->v;
   if (__repair_cmp_l < __repair_cmp_r)
   {
-    ((Field_f32 *) (((char *) arg0) + 0x50))->v = 0.0f;
+    ((Field_f32 *) (((char *) arg0) + 0x50))->v = zero;
     func_80297AF4(arg0);
-    ((Field_f32 *) (((char *) arg0) + 0x54))->v = 0.0f;
+    ((Field_f32 *) (((char *) arg0) + 0x54))->v = zero;
   }
   temp_v0 = func_80296738(0x1B);
   D_8002C1B0 = temp_v0;
@@ -58,4 +53,3 @@ void func_8029798C(void *arg0)
     }
   }
 }
-

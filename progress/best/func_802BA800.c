@@ -140,9 +140,9 @@ for (;;)
         temp_v0_2 = *(u16 *)var_a2_2 * 6;
         temp_v1_3 = *var_v1_3 * 6;
         temp_f1_3 = *(f32 *)(s32 *)(temp_v1_3 + var_t2);
-        temp_f6_2 = temp_f1_3 - *(f32 *)(s32 *)(temp_v0_2 + var_t2);
+        do { temp_f6_2 = temp_f1_3 - *(f32 *)(s32 *)(temp_v0_2 + var_t2); } while (0);
         temp_f9_3 = *(f32 *)(s32 *)(temp_v1_3 + var_t1);
-        temp_f4_3 = *(f32 *)(s32 *)(temp_v0_2 + var_t1) - temp_f9_3;
+        do { temp_f4_3 = *(f32 *)(s32 *)(temp_v0_2 + var_t1) - temp_f9_3; } while (0);
         var_v1_3 = var_a2_2;
         if (!(((temp_f9_3 * temp_f6_2) + (temp_f1_3 * temp_f4_3)) < ((var_f12 * temp_f6_2) + (var_f14 * temp_f4_3)))) {
             var_t0 -= 1;

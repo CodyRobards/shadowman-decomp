@@ -28,8 +28,8 @@ extern M2C_UNK D_B1DEFBE0;
 extern M2C_UNK D_B1ECF9D0;
 
 void func_801064BC(void) {
-    M2C_UNK *__base_D_B1DEFBE0;
     M2C_UNK *var_s0;
+    M2C_UNK *var_s0_2;
     u32 var_s1;
     
     s32 var_s1_2;
@@ -44,7 +44,7 @@ void func_801064BC(void) {
     func_80106490(D_8004B420 + 0x1380, 0xFF, 0x200);
     func_80106490(D_8004B420 + 0x928, 0xFF, 0x900);
     var_s1 = 0;
-    __repair_rows: {
+    do {
         {
             M2C_FIELD(var_s0, u16 *, 0x1580) = 0xFFFF;
             M2C_FIELD(var_s0, u8 *, 0x1582) = 0xFF;
@@ -52,17 +52,17 @@ void func_801064BC(void) {
             var_s0 += 4;
             var_s1 += 1;
         }
-    }
-if (var_s1 < 0x1FU) goto __repair_rows;
+    } while (var_s1 < 0x1FU);
     var_s1_2 = 0;
-    var_s0 = D_8004B420;
-    temp_s3 = D_8004B420 + 0x1378;
+    var_s0_2 = D_8004B420;
     var_s2 = D_8004B420 + 0x928;
+    temp_s3 = D_8004B420 + 0x1378;
     M2C_FIELD(D_8004B420, s32 *, 0x137C) = 0;
     M2C_FIELD(D_8004B420, s32 *, 0x1378) = 0;
     do {
         func_801073F4(temp_s3, var_s2);
-        M2C_FIELD(var_s0, u8 *, var_s1_2 * 4 + 0x932) = var_s1_2;
+        M2C_FIELD(var_s0_2, u8 *, 0x932) = var_s1_2;
+        var_s0_2 += 4;
         var_s1_2 += 1;
         var_s2 += 0x10;
     } while (var_s1_2 < 0x90U);
@@ -72,14 +72,13 @@ if (var_s1 < 0x1FU) goto __repair_rows;
     osCreateMesgQueue(temp_s3 - 0x118, temp_s3 - 0x100, 8);
     temp_s0 = temp_s3 - 0x1378;
     M2C_FIELD(temp_s0, u16 *, 0x1600) = 0x200;
-    __base_D_B1DEFBE0 = &D_B1DEFBE0;
-    M2C_FIELD(temp_s0, u16 *, 0x1602) = (u16) ((u32) ((&D_B1ECF9D0 - __base_D_B1DEFBE0) - 1) >> 0xC);
-    M2C_FIELD(temp_s0, M2C_UNK **, 0x1608) = __base_D_B1DEFBE0;
+    M2C_FIELD(temp_s0, u16 *, 0x1602) = (u16) ((u32) ((&D_B1ECF9D0 - &D_B1DEFBE0) - 1) >> 0xC);
+    M2C_FIELD(temp_s0, M2C_UNK **, 0x1608) = &D_B1DEFBE0;
     M2C_FIELD(temp_s0, void **, 0x160C) = (void *) (temp_s3 + 8);
     M2C_FIELD(temp_s0, s32 *, 0x1604) = 0;
     M2C_FIELD(temp_s0, s32 *, 0x15FC) = 0;
     if ((u32) (*(s32 *)&D_80000318) > 0x5FFFFFU) {
-        func_801062CC(__base_D_B1DEFBE0, 0x80600000, M2C_FIELD(temp_s0, u16 *, 0x1602) << 0xC);
+        func_801062CC(&D_B1DEFBE0, 0x80600000, M2C_FIELD(temp_s0, u16 *, 0x1602) << 0xC);
         func_801079E0(0, 0x1FE000, 0x200000, 0x600000, -1, 7);
         M2C_FIELD(temp_s0, u16 *, 0x1614) = 1;
     }

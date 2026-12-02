@@ -1,28 +1,34 @@
-struct Tab84 { u8 pad[0xC]; volatile u32 mod; s32 mul; };
-extern struct Tab84 D_80036920;
-extern s32 D_80036934;
-extern s32 D_80036940;
+typedef struct { s32 pad0; s32 pad4; s32 f8; u32 fC; s32 f10; } Ctx;
+extern Ctx D_80036920;
+extern s32 *D_80036934;
+extern u32 *D_80036940;
 extern u32 D_80036948;
-extern s32 D_8003694C;
+extern s32 *D_8003694C;
 extern s32 D_80036950;
-void func_80292CDC(s32);
-u32 func_80292884(void) {
-    s32 *s0; u32 hi; u32 *slot; u32 s2; u32 n; s32 a0; u32 *v1;
-    hi = D_80036948 % D_80036920.mod;
-    do {do {do { n = 0; } while (0);} while (0);} while (0);
-    slot = (u32 *)(D_80036940 + hi * 4);
-    s2 = *((u32 *)(D_80036940 + hi * 4));
-    *((u32 *)(D_80036940 + hi * 4)) = 0;
-    D_80036950 -= s2;
-    s0 = (s32 *)(D_80036934 + hi * D_80036920.mul * 4);
-    if (s2 != 0) {
-        do {
-            a0 = *s0;
-            v1 = (u32 *)(D_8003694C + a0 * 4);
-            if (*v1 == -1) { *v1 = D_80036948; func_80292CDC(a0); }
-            n++;
-            do { s0++; } while (0);
-        } while (n < s2);
+u32 func_80292CDC(s32);
+s32 func_80292884(void)
+{
+  u32 slot;
+  u32 count;
+  u32 i;
+  s32 *list;
+  s32 id;
+  s32 stride;
+  slot = D_80036948 % D_80036920.fC;
+  i = 0;
+  stride = D_80036920.f10;
+  count = D_80036940[slot];
+  D_80036940[slot] = 0;
+  D_80036950 -= count;
+  list = &D_80036934[slot * stride];
+  for (; i < count; i++)
+  {
+    id = list[i];
+    if (D_8003694C[id] == -1)
+    {
+      D_8003694C[id] = D_80036948;
+      func_80292CDC(id);
     }
-    return s2;
+  }
+  return count;
 }

@@ -15,12 +15,13 @@ if(func_80245684(a)) { func_80109318(0x170,(char*)b+0x24,0); a->acc=0; a->state=
 break;
 case 1: break;
 case 2: {
-s32 k=D_80052774; s32 x=a->acc+(k<<2); a->acc=x;
+s32 k=D_80052774; s32 x=a->acc+(k*3); a->acc=x;
 if(a->lim<x)a->state=3;
-{ f32 out[3]; func_8023A0DC(0.0f,0.0f,(f32)(D_80052774<<2),out,(char*)b+0x34);
-*(f32*)((char*)b+0x24)-=out[0]; *(f32*)((char*)b+0x28)-=out[1]; *(f32*)((char*)b+0x2C)-=out[2]; }
+{ f32 out[3]; func_8023A0DC(0.0f,0.0f,(f32)(D_80052774*3),out,(char*)b+0x34);
+*(f32*)((char*)b+0x24)+=out[0]; *(f32*)((char*)b+0x28)+=out[1]; *(f32*)((char*)b+0x2C)+=out[2]; }
 break; }
-case 3: func_80245614(a); *(s16*)((char*)b+0x7A)=0; break;
+*(s16*)((char*)b+0x7A)=1;
+case 3: func_80245614(a);  break;
 case 4: break;
 }
 return 1;

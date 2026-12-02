@@ -8,7 +8,6 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
   s32 temp_a3;
   s32 temp_s1;
   s32 temp_v1_2;
-  s32 temp_v1_3;
   s32 temp_v1_6;
   s32 var_a0;
   s32 var_a2;
@@ -95,14 +94,14 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
       {
         do
         {
-          temp_v1_3 = __repair_phase_temp_a1 + ((1 + var_s3) << 5);
+          temp_v1_2 = __repair_phase_temp_a1 + ((1 + var_s3) << 5);
           __repair_phase_temp_a1 += var_s1 * 2;
-          temp_s6 = temp_v1_3 & (~0x1F);
-          temp_v1_3 = *((u32 *) (((char *) arg0) + 0x24));
+          temp_s6 = temp_v1_2 & (~0x1F);
+          var_s3 = *((u32 *) (((char *) arg0) + 0x24));
           var_s5 -= var_s1;
-          if ((temp_v1_3 != (-1U)) && (temp_v1_3 != 0))
+          if ((var_s3 != (-1U)) && (var_s3 != 0))
           {
-            *((u32 *) (((char *) arg0) + 0x24)) = (u32) (temp_v1_3 - 1);
+            *((u32 *) (((char *) arg0) + 0x24)) = (u32) (var_s3 - 1);
           }
           temp_v1_5 = (*((u32 *) (((char *) arg0) + 0x20))) - (*((u32 *) (((char *) arg0) + 0x1C)));
           var_s1 = var_s5;

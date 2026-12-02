@@ -126,7 +126,7 @@ void func_8029E020(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0) -= (temp_f3 * temp_f2);
         M2C_FIELD(arg0, f32 *, 4) -= (sp30[1] * temp_f2);
         M2C_FIELD(arg0, f32 *, 8) -= (sp30[2] * temp_f2);
-        M2C_FIELD(arg0, f32 *, 0x28) += (D_8007DB8C * *(f32 *)0x215D44);
+        do { do { M2C_FIELD(arg0, f32 *, 0x28) += (D_8007DB8C * *(f32 *)0x215D44); } while (0); } while (0);
         temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x54) - D_8007DB8C;
         M2C_FIELD(arg0, f32 *, 0x54) = temp_f0_2;
         if (temp_f0_2 <= 0.0f) {
@@ -138,7 +138,7 @@ void func_8029E020(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
     }
     if ((D_8007DB98 == 0) || (M2C_FIELD(arg0, s8 *, 0x73) != 0)) {
-        func_8029DB24(arg0);
+        do { do { func_8029DB24(arg0); } while (0); } while (0);
         var_s2 = 4;
         if (M2C_FIELD(arg0, s8 *, 0x73) != 0) {
             temp_f0_3 = (M2C_FIELD(arg0, f32 *, 0x54) / M2C_FIELD(arg0, f32 *, 0x50)) * *(f32 *)0x215D48;
@@ -161,7 +161,7 @@ void func_8029E020(void *arg0) {
                 var_v0 = (s32 *)0x80030000;
             } else {
                 var_v0 = &D_8002C1B0;
-                var_v1_2 = (s32) (temp_f0_4 - temp_f7_2) | 0x80000000;
+                var_v1_2 = (s32) (temp_f0_4 - temp_f7_2); var_v1_2 = var_v1_2 | 0x80000000;
             }
             temp_a2 = *var_v0;
             D_8007BB0F = (s8) var_v1_2;
@@ -169,7 +169,7 @@ void func_8029E020(void *arg0) {
             D_8007BB0B = (s8) var_v1_2;
             D_8007BB07 = (s8) var_v1_2;
             if (temp_a2 != 0) {
-                func_8021E990(M2C_FIELD(arg0, f32 *, 0), M2C_FIELD(arg0, f32 *, 4), D_8007BB01, D_8007BB02, M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg0, f32 *, 0x4C), M2C_FIELD(arg0, f32 *, 0x4C), *(f32 *)0x215D58, (s32) D_8007BB00, (s32) D_8007BB01, (s32) D_8007BB02, (s32) D_8007BB03, temp_a2);
+                do { do { func_8021E990(M2C_FIELD(arg0, f32 *, 0), M2C_FIELD(arg0, f32 *, 4), D_8007BB01, D_8007BB02, M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg0, f32 *, 0x4C), M2C_FIELD(arg0, f32 *, 0x4C), *(f32 *)0x215D58, (s32) D_8007BB00, (s32) D_8007BB01, (s32) D_8007BB02, (s32) D_8007BB03, temp_a2); } while (0); } while (0);
             }
         }
         temp_v0_2 = func_80296738(D_8002C704);

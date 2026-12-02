@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80118778(M2C_UNK *, u8);                   /* extern */
-extern M2C_UNK D_102690;
+s32 func_80118778(s32 *, u8);                   /* extern */
+extern s32 D_102690;
 extern s8 D_102698[];
-extern M2C_UNK D_1026B0;
+extern s32 D_1026B0;
 extern u8 D_80028620;
 extern u8 D_80028644;
 
 s32 func_801187E0(s32 (*arg0)(s32, u8 *, s32), s32 arg1, u8 *arg2, s32 arg3) {
-    M2C_UNK *__base_D_102690;
+    s32 *__base_D_102690;
     s8 *__base_D_102698;
     S_func_80118D24_arg0 sp10;
     char sp48[0x20];
@@ -85,14 +85,17 @@ block_9:
             var_v0 = 0;
             sp10.unk_30 = 0;
 __base_D_102690 = &D_102690;
-    loop_11:
+    for (;;)
+    {
             temp_v0 = func_80118778(__base_D_102690, *var_s2);
             if (temp_v0 != 0) {
                 var_s2 += 1;
                 __base_D_102698 = D_102698;
                 sp10.unk_30 |= *(s32 *)(((temp_v0 - (s32) __base_D_102690) * 4) + __base_D_102698);
-                goto loop_11;
+                continue;
             }
+    break;
+    }
             if (*var_s2 == 0x2A) {
                 temp_v0_2 = (arg3 + 3) & ~3;
                 temp_a0 = *(s32 *)temp_v0_2;
@@ -107,13 +110,14 @@ do {
                 var_s2 += 1;
             } else {
                 sp10.unk_28 = 0;
-loop_22:
-                if ((u32) (*var_s2 - 0x30) < 0xAU) {
+                for (;;) {
+                    if ((u32) (*var_s2 - 0x30) >= 0xAU) {
+                        break;
+                    }
                     var_s2 += 1;
                     if (sp10.unk_28 < 0x3E7) {
                         sp10.unk_28 = ((sp10.unk_28 * 0xA) + var_s2[-1]) - 0x30;
                     }
-                    goto loop_22;
                 }
             }
             if (*var_s2 != 0x2E) {

@@ -61,6 +61,7 @@ void func_8026554C(s32 arg0) {
     s32 *var_v0;
     void *temp_v0;
     s32 temp;
+    s8 *temp2;
 
     switch (arg0) {
         default:
@@ -103,8 +104,9 @@ if (0) goto __repair_rows;
         } else {
             f32 var_f9_a1;
             temp_v0 = D_80075598 + 4;
-            temp_f9 = (*(f32 *)((s8 *)sp18 + 4));
-            temp_f4 = (*(f32 *)((s8 *)sp18 + 8));
+            temp2 = (s8 *)sp18;
+            temp_f9 = (*(f32 *)(temp2 + 4));
+            temp_f4 = (*(f32 *)(temp2 + 8));
             var_f9_a1 = (temp_f9 * (*(f32 *)((s8 *)temp_v0 + 0x1C))) + (temp_f4 * (*(f32 *)((s8 *)temp_v0 + 0x20)));
             sp38[2] = var_f9_a1;
             sp38[0] = (temp_f9 * (*(f32 *)((s8 *)temp_v0 + 4))) + (temp_f4 * (*(f32 *)((s8 *)temp_v0 + 8)));

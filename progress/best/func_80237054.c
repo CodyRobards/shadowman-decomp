@@ -57,6 +57,7 @@ void func_80237054(void *arg0) {
     void *temp_v1_2;
     void *var_t2;
     void *var_t3;
+    f32 temp;
 
     temp_f5 = M2C_FIELD(arg0, f32 *, 0x14);
     if (temp_f5 != 0.0f) {
@@ -100,7 +101,8 @@ loop_6:
                         if (temp_f13_2 != 0.0f) {
                             sp20 = temp_f0_6 / temp_f13_2;
                         }
-                        temp_f11_5 = *(f32 *)0x202414 - (temp_f13_2 / temp_f5);
+                        temp = *(f32 *)0x202414;
+                        temp_f11_5 = temp - (temp_f13_2 / temp_f5);
                         temp_f11_6 = temp_f11_5 * temp_f11_5 * sp20;
                         if ((u32) D_80069720 < 0xFA0U) {
                             if (M2C_FIELD(temp_a2, u8 *, 3) == 0) {

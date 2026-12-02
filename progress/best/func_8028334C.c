@@ -52,7 +52,7 @@ u32 __repair_phase_temp_a0_2;
     sp60 = 0;
     if (M2C_FIELD(arg0, u8 *, 1) == 0) {
         temp_fv0f = *(f32 *)0x214CD4;
-        if (!(temp_fv0f <= D_80075590)) {
+        if (!(D_80075590 >= temp_fv0f)) {
             if (temp_fv0f <= M2C_FIELD(D_8006A4FC, f32 *, 0x28)) {
                 goto block_4;
             }

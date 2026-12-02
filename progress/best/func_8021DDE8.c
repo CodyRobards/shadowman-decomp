@@ -110,10 +110,10 @@ void func_8021DDE8(void)
   D_800569A4 = temp_v0_2;
   D_800569A8 = temp_v0_2;
   temp_t1 = temp_a2 + 8;
-  D_800569A0 = temp_v0_2 + 0x400;
   temp_a0 = temp_a2 + 0x10;
   temp_a1 = temp_a2 + 0x18;
   D_8005387C = temp_a2;
+  D_800569A0 = temp_v0_2 + 0x400;
   D_8005387C = temp_t1;
   ((Rec_func_8021DDE8_temp_a2 *) temp_a2)->m0 = 0xDB060000;
   D_8005387C = temp_a0;

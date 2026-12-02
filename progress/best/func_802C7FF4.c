@@ -16,9 +16,9 @@ s32 func_802C7FF4(void) {
     in.x = 0.0f;
     in.y = *(f32 *)0x21856C;
     in.z = *(f32 *)0x218570;
-    out.x = pi->y * m[0][1] + pi->z * m[0][2];
     out.y = pi->y * m[1][1] + pi->z * m[1][2];
     out.z = pi->y * m[2][1] + pi->z * m[2][2];
+    out.x = pi->x * 0 + pi->y * m[0][1] + pi->z * m[0][2];
     c = *(f32 *)0x218574;
     zero = pi->x;
     o = (Obj *)((char *)m - 0x34);

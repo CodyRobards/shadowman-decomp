@@ -109,8 +109,8 @@ s16 func_8023E4F8(s32 arg0, void *arg1, s32 arg2, u16 *arg3) {
             p8005EA2C = D_8005EA2C;
             temp_fv0f_3 = ((PtrRec_var_t0 *) var_t0)->f0 * M2C_FIELD(p8005EA2C, f32 *, 0xD4) * var_fv1;
             var_t2 += 0x10;
-            var_v1 += 6;
             var_t0 += 0x10;
+            var_v1 += 6;
             M2C_FIELD(var_t3, s16 *, 0) = (s16) (s32) var_fv1;
             p8005EA2C = D_8005EA2C;
             do { M2C_FIELD(var_t3, s16 *, -2) = (s16) (s32) (temp_fv0f_3 + M2C_FIELD(p8005EA2C, f32 *, 0xE4)); } while (0);

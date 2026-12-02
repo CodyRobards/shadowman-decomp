@@ -6,8 +6,7 @@ int func_801128D4(int *a0, int a1, int a2, volatile int a3)
   switch (a3)
   {
     case 0:
-      *((unsigned *) (a0[8] + ((a1 * 3) * 8))) = a2 & (~7);
-      break;
+ do { *((unsigned *) (a0[8] + ((a1 * 3) * 8))) = a2 & (~7); break; } while (0);
       do
     {
       case 1:
@@ -37,4 +36,3 @@ int func_801128D4(int *a0, int a1, int a2, volatile int a3)
   }
 
 }
-

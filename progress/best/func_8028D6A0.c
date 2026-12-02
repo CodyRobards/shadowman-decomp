@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
 s32 func_80109318(s32, void *, s32, s32); /* extern */
-s32 func_80113AD0(void *);                          /* extern */
+s32 func_80113AD0(void);                          /* extern */
 s32 func_8023B094(void *);                          /* extern */
 s32 func_8026F8FC(void *);                          /* extern */
 s32 func_80270090(s32);                     /* extern */
@@ -44,7 +44,6 @@ s32 func_8028D6A0(void) {
     f32 temp_f20;
     f32 temp_f20_2;
     f32 var_f2;
-    f32 var_f2_2;
     s32 temp_ret;
     s32 temp_v1_2;
     s32 var_v0;
@@ -66,7 +65,7 @@ s32 func_8028D6A0(void) {
             temp_v0 = (*(u16 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0xA0)) - D_80052776;
             (*(u16 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0xA0)) = __repair_store_halfword(temp_v0);
             if ((s16) temp_v0 < 0) {
-                temp_ret = func_80113AD0((*(s32 **)((s8 *)&D_8007AFF8 + 0)));
+                temp_ret = func_80113AD0();
                 (*(u16 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0xA0)) = (u16) ((temp_ret % 127) + 0x7F);
                 func_80109318(0x34, D_8006A4FC + 0x24, 0, temp_ret / 127);
             }
@@ -86,11 +85,11 @@ s32 func_8028D6A0(void) {
                     temp_f0 = func_80272260();
                     var_f2 = temp_f0;
                     if (temp_f0 < 0.0f) {
-                        var_f2 += *(f32 *)0x215444;
+                        do { var_f2 += *(f32 *)0x215444; } while (0);
                     }
                     temp_f0_2 = *(f32 *)0x215448;
                     if (temp_f0_2 < var_f2) {
-                        var_f2 -= temp_f0_2;
+                        do { do { do { var_f2 -= temp_f0_2; } while (0); } while (0); } while (0);
                     }
                     if ((*(f32 *)0x21544C < var_f2) && (var_f2 < *(f32 *)0x215450)) {
                         (*(s8 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0x5C)) = (s8) (s32) ((f32) (*(s8 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0x5C)) * *(f32 *)0x215454);
@@ -101,7 +100,7 @@ s32 func_8028D6A0(void) {
                     temp_a0_2 = (*(s8 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0x5C));
                     (*(f32 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0xD0)) = *(f32 *)(f32 *)0x215458;
                     if (temp_a0_2 != 0) {
-                        temp_f20_2 = (f32) fabs((f64) temp_a0_2);
+                        do { temp_f20_2 = (f32) fabs((f64) temp_a0_2); } while (0);
                         if (temp_f20_2 < func_802712B0((*(f32 *)((s8 *)D_8006A4FC + 0x1C)), (f32) (*(u16 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0x2C)), temp_a0_2)) {
                             func_80270E0C((f32) (*(s8 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + (-0x5008))) + 0x5C)));
                             if ((*(u16 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + (-0x5008))) + 0x96)) == 1) {
@@ -121,15 +120,15 @@ s32 func_8028D6A0(void) {
             if (temp_v1 < 0x16U) {
                 return *(s32 *)((temp_v1 * 4) + &jtbl_215460);
             }
-            var_f2_2 = (*(f32 *)0x2154D8) + ((*(f32 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0x84)));
-            if (var_f2_2 < 0.0f) {
-                var_f2_2 += *(f32 *)0x2154DC;
+            var_f2 = (*(f32 *)0x2154D8) + ((*(f32 *)((s8 *)(*(s32 **)((s8 *)&D_8007AFF8 + 0)) + 0x84)));
+            if (var_f2 < 0.0f) {
+                var_f2 += *(f32 *)0x2154DC;
             }
             temp_f0_3 = *(f32 *)0x2154E0;
-            if (temp_f0_3 < var_f2_2) {
-                var_f2_2 -= temp_f0_3;
+            if (temp_f0_3 < var_f2) {
+                var_f2 -= temp_f0_3;
             }
-            (*(f32 *)((s8 *)D_8006A4FC + 0x1C)) = var_f2_2;
+            (*(f32 *)((s8 *)D_8006A4FC + 0x1C)) = var_f2;
             var_v0 = func_8023B094(D_8006A4FC);
             /* Duplicate return node #62. Try simplifying control flow for better match */
             return var_v0;

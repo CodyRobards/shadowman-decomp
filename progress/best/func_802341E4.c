@@ -92,7 +92,7 @@ void func_802341E4(void *arg0) {
         (*(f32 *)((s8 *)arg0 + 8)) = (f32) ((*(f32 *)((s8 *)&D_80075568 + 0x2C)) + sp20[2]);
         func_80236A18(arg0, &D_80075568 + 0x24, sp20);
         temp_fv1f = *(f32 *)0x202304;
-        do { temp_fv0f_2 = temp_fv1f - sp20[0]; } while (0);
+        do { do { do { temp_fv0f_2 = temp_fv1f - sp20[0]; } while (0); } while (0); } while (0);
         sp20[0] = M2C_BITWISE(f64, (temp_fv1f - sp20[1]));
         (*(f32 *)((s8 *)arg0 + 0x24)) = temp_fv0f_2;
         do { temp_fv1_2 = (*(f32 *)((s8 *)arg0 + 0x18)); } while (0);

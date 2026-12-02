@@ -30,6 +30,7 @@ inline static char *inline_fn2(s32 *arg0)
 
 void func_802BCB58(void)
 {
+    f32 __repair_pin_0 = 0.0f;
   u8 sp[72];
   f32 *p;
   f32 t0;
@@ -57,10 +58,10 @@ void func_802BCB58(void)
           goto block_3;
         }
         t0_a1 = (*((f32 *) (inline_fn2(D_8007BDF0) + 0))) - (*((f32 *) (inline_fn2(&D_80075568) + 0x24))); sp20 = t0_a1; t1 = (*((f32 *) (inline_fn2(D_8007BDF0) + 4))) - (*((f32 *) (inline_fn2(&D_80075568) + 0x28))); sp24 = t1; t2 = (*((f32 *) (inline_fn2(D_8007BDF0) + 8))) - (*((f32 *) (inline_fn2(&D_80075568) + 0x2C))); t3 = sqrtf((t0_a1 * t0_a1) + (t2 * t2)); sp28 = t2;
-        if (t3 != 0.0f)
+        if (t3 != (__repair_pin_0 = 0.0f))
         {
           t4 = *((f32 *) 0x21808C); sp10 = func_8011B7E0(-t1, t3) * t4;
-          if (sp28 != 0.0f)
+          if (sp28 != (__repair_pin_0 = 0.0f))
           {
             sp14 = func_8011B7E0(sp20, sp28) * t4;
           }

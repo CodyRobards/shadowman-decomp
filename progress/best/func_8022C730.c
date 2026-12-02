@@ -56,8 +56,11 @@ void *func_8022C730(s32 arg0, void *arg1, char arg2)
   }
   temp_s0 = func_80104F44(temp_s3) & 0xFF;
   func_80104EC4(&sp10[2], 4, 1, temp_s3);
-  var_s7 = arg1;
-  if (arg1 == NULL)
+  if (arg1 != NULL)
+  {
+    var_s7 = arg1;
+  }
+  else
   {
     if ((arg2 & 0xFF) == 1)
     {
@@ -117,8 +120,9 @@ void *func_8022C730(s32 arg0, void *arg1, char arg2)
     }
     *((s16 *) (inline_fn(var_s0) + 2)) = -1;
     *((u8 *) (inline_fn(var_s0) + 0)) = (s32) (((s32) (*((u8 *) (inline_fn(var_s0) + 0)))) & 0xFF80FFFF);
-    *((u8 *) (inline_fn(var_s0) + 4)) = (s32) ((((s32) (*((u8 *) (inline_fn(var_s0) + 4)))) & (~0x7F00)) | (((func_8022C2A0(*((u8 *) (((char *) var_s0) + 4))) & 0x7F) << 1) << 7));
-    temp_v1_2 += 1;
+    *((u8 *) (inline_fn(var_s0) + 4)) = (s32) ((((s32) (*((u8 *) (inline_fn(var_s0) + 4)))) & (~0x7F00)) | (((func_8022C2A0(*((u8 *) (((char *) var_s0) + 4))) & 0x7F) << 1) << 7));/*__repair_loop_weight*/__repair_rows: {do {do {
+    temp_v1_2 += 1;} while (0);} while (0);}
+if (0) goto __repair_rows;
     *((u8 *) (((char *) var_s0) + 4)) = (s32) ((func_8022C2A0(*((u8 *) (inline_fn(var_s0) + 5))) & 0x7F) | (((s32) (*((u8 *) (inline_fn(var_s0) + 4)))) & (~0x7F)));
     var_s0 += 0x10;
     if (temp_v1_2 >= var_fp)

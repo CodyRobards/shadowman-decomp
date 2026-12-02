@@ -61,6 +61,7 @@ void func_8029AD6C(void *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
 
+    do {
     temp_f7 = *(f32 *)0x215B20;
     M2C_FIELD(arg0, f32 *, 0x30) = (f32) (M2C_FIELD(arg0, f32 *, 0x30) * temp_f7);
     M2C_FIELD(arg0, f32 *, 0x34) = (f32) (M2C_FIELD(arg0, f32 *, 0x34) * temp_f7);
@@ -68,6 +69,7 @@ void func_8029AD6C(void *arg0) {
     __base_D_8007DB78 = &D_8007DB78;
     temp_f0 = M2C_FIELD(arg0, f32 *, 0x54) - M2C_FIELD(__base_D_8007DB78, f32 *, 0x14);
     M2C_FIELD(arg0, f32 *, 0x54) = temp_f0;
+    } while (0);
     if (temp_f0 <= 0.0f) {
         M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
     }
@@ -116,10 +118,10 @@ if (0) goto __repair_rows;
             sp2C = M2C_FIELD(arg0, f32 *, 0x28);
             sp30 = M2C_FIELD(arg0, f32 *, 0x2C);
             sp7C = 0;
-            sp78 = 0;
+            
             sp80 = 0xFF;
             sp40 = M2C_FIELD(arg0, f32 *, 0x4C);
-            func_8025DAB8(&sp28, sp44);
+            func_8025DAB8((sp78 = 0, &sp28), sp44);
             var_a2 = 4;
             if (M2C_FIELD(arg0, s8 *, 0x73) == 1) {
                 temp_f0_5 = (M2C_FIELD(arg0, f32 *, 0x54) / M2C_FIELD(arg0, f32 *, 0x50)) * *(f32 *)0x215B48;

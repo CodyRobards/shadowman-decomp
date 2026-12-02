@@ -32,7 +32,6 @@ void func_802BAF28(f32 arg0, s32 arg1, u16 *arg2, void *arg3)
   char *var_t1;
   s32 *var_t2;
   f32 temp_f0;
-  f32 temp_f0_2;
   f32 temp_f20;
   f32 temp_f2;
   f32 temp_f2_3;
@@ -46,7 +45,6 @@ void func_802BAF28(f32 arg0, s32 arg1, u16 *arg2, void *arg3)
   f32 temp_f9_3;
   f32 var_f12;
   f32 var_f12_entry;
-  f32 var_f12_2;
   f32 var_f12_2_1;
   f32 var_f14;
   f32 var_f8;
@@ -199,23 +197,23 @@ void func_802BAF28(f32 arg0, s32 arg1, u16 *arg2, void *arg3)
             sp10[2] = *((f32 *) (((s8 *) D_80075568) + 0x2C));
             *((F32x3 *) (&sp20[0])) = *((F32x3 *) (((char *) D_80075568) + 0xC));
             func_80234B70(var_f12,  sp20,  &D_80075568);
-            temp_f0_2 = *((f32 *) 0x217F94);
-            temp_f2_3 = sp20[1] * temp_f0_2;
-            temp_f9_3 = sp20[0] * temp_f0_2;
+            var_f12 = *((f32 *) 0x217F94);
+            temp_f2_3 = sp20[1] * var_f12;
+            temp_f9_3 = sp20[0] * var_f12;
             temp_f20 = *((f32 *) 0x217F98);
-            temp_f8_2 = sp20[2] * temp_f0_2;
+            temp_f8_2 = sp20[2] * var_f12;
             sp20[0] = temp_f9_3;
             sp20[1] = temp_f2_3;
             sp20[2] = temp_f8_2;
             sp20[0] = temp_f9_3 + sp10[0];
             sp20[1] = temp_f2_3 + sp10[1];
             sp20[2] = temp_f8_2 + sp10[2];
-            var_f12_2 = temp_f20;
+            temp_f2_3 = temp_f20;
             if (func_802BAAF8(sp10, sp20, temp_f20) == 0.0f)
             {
               var_f14 = *((f32 *) 0x217F9C);
               block_43:
-              func_802BAC20(var_f12_2, var_f14);
+              func_802BAC20(temp_f2_3, var_f14);
 
             }
           }

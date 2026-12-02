@@ -16,11 +16,15 @@ void func_80221EF0(void) {
     void *var_a1;
     u8 *var_s0;
     u8 *base = D_80059086;
+    u32 w0, w1, w2;
 
     temp_a0 = func_80118570(1);
-    ((UnalW *)(base + 0))->w = ((UnalW *)(base - 0x162))->w;
-    ((UnalW *)(base + 4))->w = ((UnalW *)(base - 0x15E))->w;
-    ((UnalW *)(base + 8))->w = ((UnalW *)(base - 0x15A))->w;
+    w0 = ((UnalW *)(base - 0x162))->w;
+    w1 = ((UnalW *)(base - 0x15E))->w;
+    w2 = ((UnalW *)(base - 0x15A))->w;
+    ((UnalW *)(base + 0))->w = w0;
+    ((UnalW *)(base + 4))->w = w1;
+    ((UnalW *)(base + 8))->w = w2;
     ((UnalW *)(base + 0xC))->w = ((UnalW *)(base - 0x156))->w;
     ((UnalW *)(base + 0x10))->w = ((UnalW *)(base - 0x152))->w;
     ((UnalW *)(base + 0x14))->w = ((UnalW *)(base - 0x14E))->w;

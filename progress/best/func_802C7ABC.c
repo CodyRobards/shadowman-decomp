@@ -23,6 +23,7 @@ extern s32 D_80075598;
 extern s32 D_800755F8;
 unsigned int func_802C7ABC(void)
 {
+  s32 *__base_D_80044EB0;
   s32 *__base_D_80030E40;
   s32 *__base_D_8002DBD0;
   s32 sp18;
@@ -67,7 +68,7 @@ unsigned int func_802C7ABC(void)
   }
   if ((*((s16 *) (((char *) (&D_80075518)) + 0x2E))) >= 0x10)
   {
-    s32 var_v0_arm;
+    volatile unsigned int var_v0_arm;
     if ((var_s2 == 0) && (var_s1 == 0))
     {
       var_a2 = 0x12;
@@ -112,10 +113,11 @@ unsigned int func_802C7ABC(void)
     block_25:
     func_802C77B4();
 
-    if ((*((s16 *) (((char *) (&D_80044EB0)) + 0x11E))) != 0)
+    __base_D_80044EB0 = &D_80044EB0;
+    if ((*((s16 *) (((char *) __base_D_80044EB0) + 0x11E))) != 0)
     {
       var_s1_2 = 0;
-      var_s0 = (&D_80044EB0) + 0x108;
+      var_s0 = (void *) ((0x108) + (s32) __base_D_80044EB0);
       temp_fs0 = *((f32 *) 0x21855C);
       temp_fs0f = *((f32 *) 0x218560);
       for (;;)

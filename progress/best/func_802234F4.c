@@ -98,7 +98,7 @@ inline static void vertex_cmd(Cmd *g, s32 count, Vert *v)
   g->w1 = (u32) v;
 }
 
-inline static void texture_cmd(Cmd **gp, u8 temp_t4, s16 sp26, u8 sp18)
+inline static void texture_cmd(Cmd **gp, u32 temp_t4, s16 sp26, u8 sp18)
 {
   Cmd *temp_a0_9;
   Cmd *temp_a1_3;
@@ -621,7 +621,7 @@ Vert *func_802234F4(Cmd *arg0, Vert *arg1, Mesh *arg2, Face *arg3, s32 arg4, u8 
   u8 sp10;
   Vert *sp14;
   s32 sp18;
-  s16 sp26;
+  u16 sp26;
   Cmd *temp_a0_9;
   Cmd *temp_a1_3;
   Cmd *temp_t2;
@@ -673,8 +673,8 @@ Vert *func_802234F4(Cmd *arg0, Vert *arg1, Mesh *arg2, Face *arg3, s32 arg4, u8 
   s32 temp_t2_22;
   s32 temp_v0_2;
   s32 temp_v0_4;
-  s32 temp_v0_6;
-  s32 temp_v1;
+  u8 temp_v0_6;
+  u8 temp_v1;
   s32 temp_v1_3;
   s32 temp_v1_4;
   s32 var_a0;
@@ -713,7 +713,7 @@ Vert *func_802234F4(Cmd *arg0, Vert *arg1, Mesh *arg2, Face *arg3, s32 arg4, u8 
   void *var_a1_3;
   void *var_a1_5;
   s32 temp;
-  u16 temp2;
+  u8 *temp2;
   var_t8 = arg3;
   var_s1 = NULL;
   sp26 = -1;
@@ -728,7 +728,7 @@ Vert *func_802234F4(Cmd *arg0, Vert *arg1, Mesh *arg2, Face *arg3, s32 arg4, u8 
     {
       if ((!((*((volatile u8 *) ((-5) + ((char *) var_t9)))) & 4)) && ((*((volatile u16 *) (((char *) var_t8) + 0))) & 0x80))
       {
-        temp_v1 = var_t5 & 0xFF;
+        temp_v1 = var_t5;
         if ((temp_v1 + var_t8->count) >= 0x21)
         {
           if (var_s1 != NULL)
@@ -745,10 +745,11 @@ Vert *func_802234F4(Cmd *arg0, Vert *arg1, Mesh *arg2, Face *arg3, s32 arg4, u8 
           arg0 = BYTE_ADD(var_s1, 8);
         }
         texture_start = arg0;
-        temp_t4 = *((volatile u8 *) (((char *) var_t9) + (-4)));
-        temp2 = (u16) temp_t4;
+        temp2 = (volatile u8 *) (((char *) var_t9) + (-4));
+        temp_t4 = *temp2;
+        sp26 = (u16) temp_t4;
         texture_cmd(&arg0, temp_t4, sp26, sp18);
-        sp26 = temp2;
+        sp26 = sp26;
         geometry_cmd(&arg0, &arg1, arg2, var_t8, var_t9, var_t5, sp10);
         var_t5 += var_t8->count;
       }
@@ -765,5 +766,5 @@ Vert *func_802234F4(Cmd *arg0, Vert *arg1, Mesh *arg2, Face *arg3, s32 arg4, u8 
   temp_a0_9->w1 = 0x40;
   arg0 = BYTE_ADD(temp_v0_5, 8);
   temp_v0_5->w0 = 0xDF000000;
- do { temp_v0_5->w1 = 0; if (var_s1 != NULL) { temp_v0_6 = var_t5 & 0xFF; vertex_cmd(var_s1, temp_v0_6, sp14); } func_8021E3BC((s32) arg0); return arg1; } while (0);
+ do { temp_v0_5->w1 = 0; if (var_s1 != NULL) { temp_v0_6 = var_t5; vertex_cmd(var_s1, temp_v0_6, sp14); } func_8021E3BC((s32) arg0); return arg1; } while (0);
 }

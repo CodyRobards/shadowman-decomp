@@ -95,7 +95,7 @@ s32 func_8025BF90(s32 arg0) {
     s16 temp_a1_2;
     s16 temp_a1_3;
     s16 temp_a1_4;
-    s16 temp_a1_5;
+    s32 temp_a1_5;
     s16 temp_a1_6;
     s16 temp_a1_7;
     s32 var_v0;

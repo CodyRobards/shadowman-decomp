@@ -26,6 +26,7 @@ extern void *D_8007AFF8;
 extern M2C_UNK jtbl_214D00;
 
 s32 func_80283BE0(void) {
+    M2C_UNK *__base_jtbl_214D00;
     s32 var_v0;
     u8 temp_v1;
     M2C_UNK *temp;
@@ -37,7 +38,8 @@ s32 func_80283BE0(void) {
         func_80272260();
         temp_v1 = M2C_FIELD(D_8007AFF8, u8 *, 0x3B);
         if (temp_v1 < 0x1BU) {
-            temp = (temp_v1 * 3) + &jtbl_214D00;
+            __base_jtbl_214D00 = &jtbl_214D00;
+            temp = (temp_v1 * 3) + __base_jtbl_214D00;
             return *(s32 *)(temp_v1 + temp);
         }
         var_v0 = func_80273E28();

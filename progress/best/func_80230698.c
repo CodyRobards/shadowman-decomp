@@ -27,7 +27,7 @@ u32 func_80230698(s16 arg0, void **arg1_in) {
     if (slot[0] & 1) {
         goto __shared_return_0;
     }
-    D_8004ADE8_arg = &D_8004ADE8;
+    do { do { D_8004ADE8_arg = &D_8004ADE8; } while (0); } while (0);
     while (1) {
         obj = func_80230AA8(func_80104BC0((void *)D_8004ADE8_arg, arg0), (u16) arg0);
         func_80230D28(slot, arg1);

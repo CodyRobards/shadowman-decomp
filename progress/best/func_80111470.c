@@ -30,7 +30,7 @@ int *__repair_home3 = &arg3;
 
     s16 sp18;
     u16 sp1A;
-    s16 temp_v1;
+    s32 temp_v1;
     
     s32 temp_fp;
     s32 temp_s2;

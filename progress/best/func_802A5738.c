@@ -14,6 +14,9 @@ void func_802A5738(void *arg0)
   f32 fv0;
   s32 ret;
   unsigned short t;
+  u8 flags;
+  u8 cnt;
+  f32 base;
   union 
   {
     u32 u;
@@ -28,11 +31,16 @@ void func_802A5738(void *arg0)
   if ((*((s8 *) (((char *) arg0) + 0x73))) == 0)
   {
     *((u8 *) (((char *) arg0) + 0x68)) = 0xFF;
-    *((f32 *) (((char *) arg0) + 0x60)) = *((f32 *) 0x21625C);
+    flags = *((u8 *) (((char *) arg0) + 0x72));
+    base = *((f32 *) 0x21625C);
     *((s8 *) (((char *) arg0) + 0x69)) = 0;
     *((s8 *) (((char *) arg0) + 0x6A)) = 0;
-    *((u8 *) (((char *) arg0) + 0x72)) |= 4;
-    *((s8 *) (((char *) arg0) + 0x73)) += 1;
+    cnt = *((u8 *) (((char *) arg0) + 0x73));
+ do { flags |= 4; } while (0);
+    cnt += 1;
+    *((u8 *) (((char *) arg0) + 0x72)) = flags;
+    *((f32 *) (((char *) arg0) + 0x60)) = base;
+    *((u8 *) (((char *) arg0) + 0x73)) = cnt;
   }
   ret = func_80113AD0();
   var_v0 = (f32 *) (D_8007DB88 + 4);
@@ -54,4 +62,3 @@ void func_802A5738(void *arg0)
     *((f32 *) (((char *) arg0) + 0x54)) = 0.0f;
   }
 }
-

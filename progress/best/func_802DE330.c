@@ -21,6 +21,7 @@ s32 func_80115120();
 s32 func_802DED94();
 s32 osGetCount();
 
+typedef struct { unsigned char pad_0[4]; int field_4; int field_8; unsigned char pad_C[89]; unsigned char field_65; } __repair_record_arg0;
 s32 func_802DE330(void *arg0, void *arg1, u8 *arg2) {
   u32 guard_value;
     u8 sp18;
@@ -48,7 +49,7 @@ s32 __repair_phase_var_v0;
     s32 temp2;
 
     /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0);} while (0);
-    if ((M2C_FIELD(arg0, u8 *, 0x65) == 0) || (M2C_FIELD(arg0, u8 *, 0x65) = 0U, var_v0 = func_802DED94(), (var_v0 == 0))) {
+    if ((((__repair_record_arg0*)arg0)->field_65 == 0) || (((__repair_record_arg0*)arg0)->field_65 = 0U, var_v0 = func_802DED94(), (var_v0 == 0))) {
         M2C_FIELD(arg2, s32 *, 0) = -1;
         
         M2C_FIELD(arg2, s32 *, 4) = osGetCount();
@@ -59,10 +60,10 @@ s32 __repair_phase_var_v0;
         M2C_FIELD(arg2, s32 *, 0x10) = temp_copy1;
         M2C_FIELD(arg2, s32 *, 0x14) = __repair_phase_var_s0_3;
         for (;;) {
-            M2C_FIELD(arg0, u8 *, 0x65) = var_s1;
+            ((__repair_record_arg0*)arg0)->field_65 = var_s1;
             var_v0 = func_802DED94(arg0);
             if (var_v0 == 0) {
-                var_v0 = func_80114D60(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0, &sp18);
+                var_v0 = func_80114D60(((__repair_record_arg0*)arg0)->field_4, ((__repair_record_arg0*)arg0)->field_8, 0, &sp18);
                 if (var_v0 == 0) {
                     var_s0 = 1;
                     sp18 = var_s1 | 0x80;
@@ -73,10 +74,10 @@ s32 __repair_phase_var_v0;
                         var_v0_2 = &(&sp18)[var_s0];
                     }
 } while (var_s0 < 0x20);
-                    var_v0 = func_80115120(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0U, &sp18, 0);
+                    var_v0 = func_80115120(((__repair_record_arg0*)arg0)->field_4, ((__repair_record_arg0*)arg0)->field_8, 0U, &sp18, 0);
                     if (var_v0 == 0) {
                         var_s0_2 = 0;
-                        var_v0 = func_80114D60(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0, &sp38);
+                        var_v0 = func_80114D60(((__repair_record_arg0*)arg0)->field_4, ((__repair_record_arg0*)arg0)->field_8, 0, &sp38);
                         if (var_v0 == 0) {
                             var_v0_3 = &sp38;
 loop_10:
@@ -92,10 +93,10 @@ loop_10:
                             if (var_s0_2 == 0x20) {
                                 temp = (s32) var_s1;
                                 if (temp > 0) {
-                                    M2C_FIELD(arg0, u8 *, 0x65) = 0U;
+                                    ((__repair_record_arg0*)arg0)->field_65 = 0U;
                                     var_v0 = func_802DED94(arg0);
                                     if (var_v0 == 0) {
-                                        var_v0 = func_80114D60(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0, &sp18);
+                                        var_v0 = func_80114D60(((__repair_record_arg0*)arg0)->field_4, ((__repair_record_arg0*)arg0)->field_8, 0, &sp18);
                                         if (var_v0 == 0) {
                                             if (sp18 == 0x80) {
                                                 goto block_18;
@@ -115,7 +116,7 @@ block_18:
                                 continue;
                             }
 block_19:
-                            M2C_FIELD(arg0, u8 *, 0x65) = 0U;
+                            ((__repair_record_arg0*)arg0)->field_65 = 0U;
                             var_v0 = func_802DED94(arg0);
                             if (var_v0 == 0) {
                                 M2C_FIELD(arg2, u8 *, 0x1A) = var_s1;
@@ -139,14 +140,14 @@ block_19:
                                 sp58[2] = 4;
                                 sp58[3] = 6;
 loop_23:
-                                var_v0 = func_80115120(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), *(u16 *)var_s1_2, arg2, 1);
+                                var_v0 = func_80115120(((__repair_record_arg0*)arg0)->field_4, ((__repair_record_arg0*)arg0)->field_8, *(u16 *)var_s1_2, arg2, 1);
                                 var_s0 += 1;
                                 if (var_v0 == 0) {
                                     var_s1_2 += 2;
                                     if (var_s0 >= 4) {
                                         s32 var_s0_a1;
                                         var_s0_a1 = 0;
-                                        temp_v0 = func_80114D60(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, &sp18);
+                                        temp_v0 = func_80114D60(((__repair_record_arg0*)arg0)->field_4, ((__repair_record_arg0*)arg0)->field_8, 1, &sp18);
                                         if (temp_v0 != 0) {
                                             return temp_v0;
                                         }

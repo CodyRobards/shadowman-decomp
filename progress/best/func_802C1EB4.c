@@ -14,7 +14,7 @@ extern s32 D_800755F8;
 extern s32 D_8007BDE8;
 extern s32 D_8007BDFC;
 extern s32 D_8007BE18;
-extern s32 D_8007BE70;
+extern u8 D_8007BE70[];
 extern f32 D_8007BEB4;
 void func_802C1EB4(void *arg0, void *arg1)
 {
@@ -241,7 +241,7 @@ void func_802C1EB4(void *arg0, void *arg1)
                   var_fs0f_2 *= *((f32 *) 0x2182FC);
                 }
                 while (0);
-                var_s0 = (&D_8007BE70) + 4;
+                var_s0 = (D_8007BE70) + 4;
               }
               if ((*var_s0) < var_fs0f_2)
               {
@@ -259,7 +259,7 @@ void func_802C1EB4(void *arg0, void *arg1)
                   {
                     do
                     {
-                      *((f32 *) (((s8 *) (&D_8007BE70)) + 4)) = var_fs0f_2;
+                      *((f32 *) (((s8 *) (D_8007BE70)) + 4)) = var_fs0f_2;
                     }
                     while (0);
                     (&D_8007BDE8)[D_8004588C] = arg1;

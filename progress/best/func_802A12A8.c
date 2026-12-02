@@ -158,7 +158,7 @@ void func_802A12A8(void *arg0)
         *((s16 *) (((char *) temp_v0_2) + 0x16)) = 0;
         temp_v1 = (((var_v1_2 << 0x18) + ((var_a0 & 0xFF) << 0x10)) + ((var_t0 & 0xFF) << 8)) + unksp13;
         *((s32 *) (inline_fn(temp_v0_2) + 0xC)) = temp_v1;
-        temp_a2 = (var_a3 * 0x10) + (*var_v0);
+        temp_a2 = ((*var_v0)) + ((var_a3 * 0x10));
         *((s16 *) (inline_fn(temp_v0_2) + 8)) = (s16) ((*((u8 *) (inline_fn(temp_a2) + 4))) << 6);
         *((s16 *) (inline_fn(temp_v0_2) + 0x18)) = (s16) ((*((u8 *) (inline_fn(temp_a2) + 4))) << 6);
         *((s32 *) (inline_fn(temp_v0_2) + 0x1C)) = temp_v1;

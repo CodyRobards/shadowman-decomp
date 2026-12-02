@@ -71,11 +71,11 @@ void func_802C5628(void) {
     if ((func_802C4308() == 0) || (D_8002D420 & 4)) {
         func_802C5290();
         func_802C651C();
-        temp_v0 = D_80075598 + 4;
         temp_f0 = *(f32 *)0x21849C;
         sp1C = 0;
         sp20 = 0;
         temp_f7 = D_8007559C * temp_f0;
+        temp_v0 = D_80075598 + 4;
         sp18 = temp_f0;
         { temp_f17 = M2C_FIELD(&sp18, f32 *, 4); }
         temp_f12 = M2C_FIELD(temp_v0, f32 *, 4);

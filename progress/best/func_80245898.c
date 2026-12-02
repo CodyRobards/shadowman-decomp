@@ -70,7 +70,7 @@ do {
     if (D_8005E9D4 >= 0) {
         temp_ft0f = *(f64 *)0x202950;
         var_t0 = (void **)D_80030C58;
-        do {
+        loop_1: {
             var_v0 = *var_t0;
             while (var_v0 != NULL) {
                 temp_v1_3 = *(s32 *)((s8 *)var_v0 + 0x18);
@@ -86,9 +86,9 @@ do {
                 }
                 var_v0 = *(void **)var_v0;
             }
-            var_t1 += 1;
             var_t0 += 1;
-        } while (D_8005E9D4 >= var_t1);
+            var_t1 += 1;
+        } if (D_8005E9D4 >= var_t1) { goto loop_1; }
     }
     if (var_a3 != NULL) {
         *arg1 = var_a3;

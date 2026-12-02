@@ -59,9 +59,9 @@ f32 func_802CA45C(void *arg0_in) {
     func_80239A3C((*(f32 *)((s8 *)__base_D_80075568 + 0x1C)));
     temp_fs0f = *(f32 *)0x218614;
     temp_ft3 = *(f32 *)0x218618;
+    sp10[0] = temp_ft3;
     sp10[2] = *(f32 *)0x21861C;
     sp10[1] = temp_fs0f;
-    sp10[0] = temp_ft3;
     do {
   s8 *temp; temp = (s8 *)sp10; do { temp_ft1f = (*(f32 *)(temp + 4)); } while (0); } while (0);
     temp_ft1 = (*(f32 *)((s8 *)sp10 + 8));

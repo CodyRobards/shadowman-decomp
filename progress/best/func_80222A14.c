@@ -110,8 +110,8 @@ temp_t0_2 = 0;
         temp_t0_3 = temp_a0 + 8;
         (((Rec_func_80222A14_D_8005387C *) D_8005387C)->m8) = 0xF7000000;
         D_8005387C = temp_t0_3;
-        D_8005387C = temp_a0 + 0x10;
         (((Rec_func_80222A14_temp_a2 *) temp_a0)->m4) = 0x10001;
+        D_8005387C = temp_a0 + 0x10;
         (((Rec_func_80222A14_temp_a2 *) temp_a0)->m8) = (s32) (0xF6000000 | (temp_a3_2 & 0x3FF) << 0xE | ((D_8002C112 - 1) & 0x3FF) * 4);
         (((Rec_func_80222A14_temp_a1_2 *) temp_t0_3)->m4) = 0;
     }

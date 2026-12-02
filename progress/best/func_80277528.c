@@ -44,9 +44,9 @@ s32 __repair_operand;
           *((s16 *) (((char *) D_8007AFF8) + 0x16)) = var_a1_1;
           *((s16 *) (((char *) D_8007AFF8) + 0x1A)) = var_a1_1;
           (*D_8007AFF8_slot_18) = var_a1_1;
-          *((s8 *) (((char *) D_8007AFF8) + 0x4F)) = 0;
           *((s32 *) (((char *) D_8007AFF8) + 0x44)) = (s32) (((*((s32 *) (((char *) D_8007AFF8) + 0x44))) & (~0x800)) & (~0x400));
           *((f32 *) (((char *) D_8007AFF8) + 0x6C)) = *((f32 *) ((f32 *) 0x2142C0));
+          *((s8 *) (((char *) D_8007AFF8) + 0x4F)) = 0;
           goto block_10;
         }
         temp_v1 = (u16) (*((s16 *) (((char *) D_8007AFF8) + 0x24)));

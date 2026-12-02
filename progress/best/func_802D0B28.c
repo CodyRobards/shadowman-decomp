@@ -40,6 +40,7 @@ extern M2C_UNK D_8007BF28;
 extern M2C_UNK D_8007BF30;
 
 typedef struct { u8 pad_0[0x12]; u16 f12; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; s32 f28; u8 pad_2C[0xC]; u16 f38; u16 f3A; u8 pad_3C[0x2]; s8 f3E; } PtrRec_D_80061A10;
+typedef struct { u8 pad_0[0x10]; s32 f10; void * f14; u8 pad_18[0x4]; u16 f1C; } PtrRec_temp_a2_2;
 s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
     s32 temp_a2;
     s32 temp_s0;
@@ -89,7 +90,7 @@ s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
                         temp_a1 = M2C_FIELD(temp_v0_2, void **, 0x64);
                         D_8005E9F0 = temp_a2_2;
                         D_80061A10 = temp_a1;
-                        M2C_FIELD(temp_a2_2, void **, 0x14) = temp_a1;
+                        ((PtrRec_temp_a2_2 *) temp_a2_2)->f14 = temp_a1;
                         D_800458D0 = (s32) M2C_FIELD(((arg1 * 0x28) + D_8007BEF0), s8 *, 0x1C);
                         M2C_FIELD(temp_a1, s32 *, 0x18) = (s32) (&D_8007BEF8)[D_800458D0];
                         M2C_FIELD(temp_a1, s32 *, 0x14) = (s32) (&D_8007BF00)[D_800458D0];
@@ -97,8 +98,8 @@ s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
                         M2C_FIELD(temp_a1, s32 *, 0x20) = (s32) (&D_8007BF10)[D_800458D0];
                         M2C_FIELD(temp_a1, s32 *, 0x24) = (s32) (&D_8007BF28)[D_800458D0];
                         M2C_FIELD(temp_a1, s32 *, 0x28) = (s32) (&D_8007BF30)[D_800458D0];
-                        M2C_FIELD(temp_a2_2, u16 *, 0x1C) = (u16) D_800458E2;
-                        M2C_FIELD(temp_a2_2, s32 *, 0x10) = (s32) (&D_8007BF18)[D_800458D0];
+                        ((PtrRec_temp_a2_2 *) temp_a2_2)->f1C = (u16) D_800458E2;
+                        ((PtrRec_temp_a2_2 *) temp_a2_2)->f10 = (s32) (&D_8007BF18)[D_800458D0];
                         M2C_FIELD(temp_a1, s8 *, 0x3E) = 2;
                         D_8005E9C8 = ((PtrRec_D_80061A10 *) D_80061A10)->f24;
                         D_8005EA08 = (s32) ((PtrRec_D_80061A10 *) D_80061A10)->f38;

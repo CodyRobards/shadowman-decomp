@@ -64,6 +64,7 @@ void func_8023E2AC(void *arg0, void *arg1)
   s32 var_s2;
   s32 var_s4;
   s32 var_s5;
+  s32 var_s5_1;
   s32 var_s6;
   u16 temp_a0;
   u16 temp_a2;
@@ -77,14 +78,11 @@ void func_8023E2AC(void *arg0, void *arg1)
   D_8002C1B0 = temp_v1;
   if (temp_v1 != 0)
   {
-    var_s5 = 0;
+    var_s5_1 = 0;
     func_802397D0(D_8005EA2C + 0x3C);
-    do
-    {
-      ((Rec_func_8023E2AC_var_v1 *) ((void *)((u8 *)D_8005EA2C + (var_s5 - 1) * 4)))->m3C = (f32) (((Rec_func_8023E2AC_var_v1 *) ((void *)((u8 *)D_8005EA2C + (var_s5 - 1) * 4)))->m3C * (*((f32 *) 0x202628)));
-      var_s5 += 1;
+    for (; var_s5_1 < 12; var_s5_1++) {
+      ((Rec_func_8023E2AC_var_v1 *) ((void *)((u8 *)D_8005EA2C + (var_s5_1 - 1) * 4)))->m3C = (f32) (*((f32 *) (((char *) ((void *)((u8 *)D_8005EA2C + (var_s5_1 - 1) * 4))) + 0x3C)) * (*((f32 *) 0x202628)));
     }
-    while (var_s5 < 0xC);
     var_s4 = 0xFF;
     var_s6 = ((Rec_func_8023E2AC_arg1 *) arg1)->m40;
     var_s5 = 0;
@@ -93,20 +91,17 @@ void func_8023E2AC(void *arg0, void *arg1)
     {
       var_s3 = ((Rec_func_8023E2AC_temp_s7 *) temp_s7)->m8;
       var_s3 += 6;
-      do
-      {
-        do { func_802398C8(D_8005EA2C + 0x3C, var_s6, sp10); } while (0);
+      loop_1: {
+        { func_802398C8(D_8005EA2C + 0x3C, var_s6, sp10); }
         var_s4 &= func_8023E4F8(*((u16 *) (((s8 *) var_s3) + 2)), sp10, *((u16 *) (((s8 *) var_s3) + (-2))), &sp40);
         if ((*((u16 *) (((s8 *) var_s3) + 0))) != 0)
         {
       var_s2 = 0;
           {
             void *__fence_temp_s7;
-            do
             {
               __fence_temp_s7 = temp_s7;
             }
-            while (0);
             var_s1 = ((*((u16 *) (((s8 *) var_s3) + 4))) * 0x3C) + ((Rec_func_8023E2AC_temp_s7 *) __fence_temp_s7)->mC;
           }
           if (inline_fn(((s8 *) var_s3) + 0))
@@ -125,8 +120,7 @@ void func_8023E2AC(void *arg0, void *arg1)
         var_s3 += 0xC;
         var_s5 += 1;
         var_s6 += 0x40;
-      }
-      while (var_s5 < ((s32) ((Rec_func_8023E2AC_temp_s7 *) temp_s7)->m0));
+      } if (var_s5 < ((s32) ((Rec_func_8023E2AC_temp_s7 *) temp_s7)->m0)) { goto loop_1; }
     }
     if (arg0 == (&D_80075568))
     {

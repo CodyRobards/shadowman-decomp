@@ -161,7 +161,7 @@ void func_8021D5A0(void) {
     func_80222A14(temp_a0, temp_a1, temp_a2, 0xDC080008);
     temp_v0_2 = D_8002C240 * 0x1888;
     temp_fv0 = (f32) D_8002C110 / (f32) D_8002C112;
-    func_8011393C(temp_v0_2 + &D_800538C8, temp_v0_2 + (&D_800538C8 + 0x40), *(f32 *)0x20006C / temp_fv0, temp_fv0, M2C_FIELD(&D_800527C0, f32 *, 4), M2C_FIELD(&D_800527C0, f32 *, 0), temp_fs0);
+    func_8011393C(temp_v0_2 + &D_800538C8, temp_v0_2 + (&D_800538C8 + 0x10), *(f32 *)0x20006C / temp_fv0, temp_fv0, M2C_FIELD(&D_800527C0, f32 *, 4), M2C_FIELD(&D_800527C0, f32 *, 0), temp_fs0);
     temp_a1_2 = D_8002C240 * 0x1888;
     func_8011365C(temp_a1_2 + &D_800538C8, temp_a1_2 + &D_80053888);
     temp_t2 = D_8005387C;

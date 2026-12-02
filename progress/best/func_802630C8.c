@@ -270,10 +270,10 @@ void func_802630C8(void *arg0) {
             var_f6 = D_80030C70;
             var_f20 = M2C_FIELD(&D_80030C68, f32 *, 4);
         }
-        temp_v1 = (D_80030E34 * 0x1C) + &D_80030D44;
         __repair_store_0 = (f32) (((PtrRec_arg0 *) arg0)->f0 + ((((PtrRec_arg0 *) arg0)->fC - ((PtrRec_arg0 *) arg0)->f0) / var_f6));
         __repair_store_1 = (f32) (((PtrRec_arg0 *) arg0)->f4 + ((((PtrRec_arg0 *) arg0)->f10 - ((PtrRec_arg0 *) arg0)->f4) / var_f6));
         __repair_store_2 = (f32) (((PtrRec_arg0 *) arg0)->f8 + ((((PtrRec_arg0 *) arg0)->f14 - ((PtrRec_arg0 *) arg0)->f8) / var_f6));
+        temp_v1 = (D_80030E34 * 0x1C) + &D_80030D44;
         ((PtrRec_arg0 *) arg0)->f0 = __repair_store_0;
         ((PtrRec_arg0 *) arg0)->f4 = __repair_store_1;
         ((PtrRec_arg0 *) arg0)->f8 = __repair_store_2;
@@ -322,10 +322,7 @@ block_74:
         temp_f15_4 = ((PtrRec_arg0 *) arg0)->f28 - temp_f3_5;
         temp_f2_3 = fabsf(temp_f15_4);
         if (temp_f15_4 >= 0.0f) {
-            if (!(*(f32 *)0x20DDB4 < temp_f2_3)) {
-                var_f0_3 = temp_f3_5 + (temp_f2_3 / var_f20);
-                goto block_88;
-            }
+            if (*(f32 *)0x20DDB4 < temp_f2_3) {
             do { temp_f15_5 = *(f32 *)0x20DDB8; } while (0);
             temp_f0_4 = temp_f3_5 - ((temp_f15_5 - temp_f2_3) / var_f20);
             ((PtrRec_arg0 *) arg0)->f1C = temp_f0_4;
@@ -333,7 +330,11 @@ block_74:
                 var_f0_3 = temp_f0_4 + temp_f15_5;
                 goto block_88;
             }
-        } else {
+        }
+            else {
+                var_f0_3 = temp_f3_5 + (temp_f2_3 / var_f20);
+                goto block_88;
+            }} else {
             if (!(*(f32 *)0x20DDBC < temp_f2_3)) {
                 var_f0_3 = temp_f3_5 - (temp_f2_3 / var_f20);
                 goto block_88;

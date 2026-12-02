@@ -7,7 +7,7 @@ extern signed char D_8007DC14;
 extern int D_8007E04C;
 extern volatile unsigned int D_8007E026;
 extern unsigned int D_8007E030;
-extern unsigned char D_8007E018;
+extern volatile unsigned int D_8007E018;
 typedef void *OSMesg;
 typedef struct OSMesgQueue_s OSMesgQueue;
 s32 func_80116D80(OSMesgQueue *, OSMesg *, s32);
@@ -41,8 +41,8 @@ s32 func_802DA2BC(void *arg0)
   D_8007E04C = (s32) ((*((s32 *) (((char *) D_8007DB68) + 8))) + 0x4B0);
   D_8007DC10 = 0;
   D_8007DC14 = 0;
-  func_80116EB0((OSMesgQueue *)D_8005901C, (OSMesg)&D_8007E038, 1);
-  func_80116D80((OSMesgQueue *)D_8007DC30, (OSMesg *)&sp10, 1);
+  func_80116EB0((OSMesgQueue *) D_8005901C, (OSMesg) (&D_8007E038), 1);
+  func_80116D80((OSMesgQueue *) D_8007DC30, (OSMesg *) (&sp10), 1);
   temp_v0 = func_802D9EC4(sp10);
   D_8004638C = 0;
   temp_v1_2 = temp_v0 - 2;
@@ -76,3 +76,4 @@ s32 func_802DA2BC(void *arg0)
   D_8007DC29 = 1;
   return 1;
 }
+

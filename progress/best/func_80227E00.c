@@ -59,7 +59,7 @@ void func_80227E00(void *arg0) {
     s16 var_s0_3;
     s32 var_s1;
     s32 temp_v0_4;
-    s32 temp_v0_5;
+    u16 temp_v0_5;
     s32 var_v0;
     s8 temp_v0;
     s32 var_s0;

@@ -27,17 +27,17 @@ void func_802A9474(void *arg0) {
     f32 temp_fv0f;
     s32 temp_v0;
     s32 hi;
-    s32 var_s1;
+    u8 var_s1;
 
     if (0) pad[0] = 0;
     temp_fv0 = (*(f32 *)((u8 *)arg0 + 0x30) / *(f32 *)((u8 *)arg0 + 0x2C)) * *(f32 *)0x216408;
     temp_fv0f = *(f32 *)0x21640C;
     if (!(temp_fv0f <= temp_fv0)) {
-        var_s1 = (s32)temp_fv0 & 0xFF;
+        var_s1 = (s32)temp_fv0;
     } else {
         hi = (s32)(temp_fv0 - temp_fv0f) | 0x80000000;
         sp34 = hi;
-        var_s1 = hi & 0xFF;
+        var_s1 = hi;
     }
     if (var_s1 != 0) {
         temp_v0 = func_80296738(D_8002C794);

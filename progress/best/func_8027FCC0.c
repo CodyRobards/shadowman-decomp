@@ -44,10 +44,8 @@ void *func_8027FCC0(void) {
         do { do { do { do { temp_v0_2 = M2C_FIELD(D_8007AFF8, u16 *, 0xAC); } while (0); } while (0); } while (0); } while (0);
         M2C_FIELD(D_8007AFF8, u16 *, 0xAC) = (u16) (temp_v0_2 - 1);
         if ((temp_v0_2 << 0x10) <= 0) {
-void *__repair_cached_pointer = D_8006A4FC;
-
             M2C_FIELD(D_8007AFF8, u16 *, 0xAC) = 0x14U;
-            func_8023204C(M2C_FIELD(__repair_cached_pointer, f32 *, 0x24), M2C_FIELD(D_8006A4FC, f32 *, 0x28), D_8007AFF8);
+            func_8023204C(M2C_FIELD(D_8006A4FC, f32 *, 0x24), M2C_FIELD(D_8006A4FC, f32 *, 0x28), D_8007AFF8);
             M2C_FIELD(D_8007AFF8, f32 *, 0xB4) = (f32) (held_D_8005E9E0 - *(f32 *)0x214980);
             return D_8007AFF8;
         }

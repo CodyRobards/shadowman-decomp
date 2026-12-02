@@ -85,6 +85,8 @@ typedef struct {
 } Rec_func_802245B8_temp_v0_4;
 
 void func_802245B8(void *unused, void *arg1) {
+    void *p800569A4;
+    void *p80056998;
     void *p8005387C_2;
     void *p8005387C;
     char sp10[0x40];
@@ -93,7 +95,6 @@ void func_802245B8(void *unused, void *arg1) {
     s32 var_s4;
     void *temp_a0;
     void *temp_v0_2;
-    void *temp_v0_3;
     void *temp_v0_4;
     void *var_a1;
     void *var_s0;
@@ -103,7 +104,7 @@ void func_802245B8(void *unused, void *arg1) {
     if (func_802228F0(D_8005EA2C + 0x3C, sp10) != 0) {
         temp_v0 = func_8021D4C0();
         if (temp_v0 != 0) {
-            do { do { do { do { func_8011365C(sp10, temp_v0); } while (0); } while (0); } while (0); } while (0);
+            do { do { do { do { do { func_8011365C(sp10, temp_v0); } while (0); } while (0); } while (0); } while (0); } while (0);
             if (((((Rec_func_802245B8_arg1 *) arg1)->m3C) & 8) && (D_80069838 != 0)) {
                 var_s0 = func_8021E344(D_80069838 + 6);
                 if (var_s0 != NULL) {
@@ -139,11 +140,11 @@ block_8:
                     if (((s32) (((Rec_func_802245B8_arg1 *) arg1)->m3C) & 0x7F) == 1) {
                         if ((((Rec_func_802245B8_arg1 *) arg1)->m40) != NULL) {
                             do { do { func_802255D4(var_s4 & 0xFFFF); } while (0); } while (0);
-                            do { do { do { func_80225910(var_s1 & 0xFFFF); } while (0); } while (0); } while (0);
+                            do { do { do { do { func_80225910(var_s1 & 0xFFFF); } while (0); } while (0); } while (0); } while (0);
                             {
                                 p8005387C_2 = D_8005387C;
                                 p8005387C = p8005387C_2;
-                                { void *__fence_p8005387C; { __fence_p8005387C = p8005387C; } temp_v0_2 = __fence_p8005387C + 8; }
+                                { void *__fence_p8005387C; { __fence_p8005387C = p8005387C; } temp_v0_2 = (void *)(__fence_p8005387C); temp_v0_2 = (void *)((char *)temp_v0_2 + (s32)(8)); }
                             }
                             p8005387C_2 = D_8005387C;
                             p8005387C = p8005387C_2;
@@ -164,22 +165,34 @@ block_8:
                         if ((((Rec_func_802245B8_arg1 *) arg1)->m44) != NULL) {
                             func_80225660(var_s4 & 0xFFFF, var_a1);
                             func_802259B0(var_s1 & 0xFFFF);
-                            temp_v0_3 = D_80056998 + 8;
-                            (((Rec_func_802245B8_D_80056998 *) D_80056998)->m0) = 0xDE000000;
-                            (((Rec_func_802245B8_D_80056998 *) D_80056998)->m4) = var_s0;
-                            (((Rec_func_802245B8_D_80056998 *) D_80056998)->m8) = 0xDE000000;
+                            p80056998 = D_80056998;
+                            temp_v0_2 = p80056998 + 8;
+                            p80056998 = D_80056998;
+                            (((Rec_func_802245B8_D_80056998 *) p80056998)->m0) = 0xDE000000;
+                            do {
+                                p80056998 = D_80056998;
+                                (((Rec_func_802245B8_D_80056998 *) p80056998)->m4) = var_s0;
+                            } while (0);
+                            p80056998 = D_80056998;
+                            (((Rec_func_802245B8_D_80056998 *) p80056998)->m8) = 0xDE000000;
+                            D_80056998 = temp_v0_2;
                             var_a1 = (((Rec_func_802245B8_arg1 *) arg1)->m44);
-                            D_80056998 = temp_v0_3;
-                            D_80056998 = temp_v0_3 + 8;
-                            (((Rec_func_802245B8_temp_v0_3 *) temp_v0_3)->m4) = var_a1;
+                            D_80056998 = temp_v0_2 + 8;
+                            (((Rec_func_802245B8_temp_v0_3 *) temp_v0_2)->m4) = var_a1;
                         }
                         if ((((Rec_func_802245B8_arg1 *) arg1)->m48) != 0) {
                             func_802256EC(var_s4 & 0xFFFF, var_a1);
                             func_80225A50(var_s1 & 0xFFFF);
-                            temp_v0_4 = D_800569A4 + 8;
-                            (((Rec_func_802245B8_D_800569A4 *) D_800569A4)->m0) = 0xDE000000;
-                            (((Rec_func_802245B8_D_800569A4 *) D_800569A4)->m4) = var_s0;
-                            (((Rec_func_802245B8_D_800569A4 *) D_800569A4)->m8) = 0xDE000000;
+                            do {
+                                p800569A4 = D_800569A4;
+                                temp_v0_4 = p800569A4 + 8;
+                            } while (0);
+                            p800569A4 = D_800569A4;
+                            (((Rec_func_802245B8_D_800569A4 *) p800569A4)->m0) = 0xDE000000;
+                            p800569A4 = D_800569A4;
+                            (((Rec_func_802245B8_D_800569A4 *) p800569A4)->m4) = var_s0;
+                            p800569A4 = D_800569A4;
+                            (((Rec_func_802245B8_D_800569A4 *) p800569A4)->m8) = 0xDE000000;
                             D_800569A4 = temp_v0_4;
                             D_800569A4 = temp_v0_4 + 8;
                             (((Rec_func_802245B8_temp_v0_4 *) temp_v0_4)->m4) = (s32) (((Rec_func_802245B8_arg1 *) arg1)->m48);

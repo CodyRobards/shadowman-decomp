@@ -99,12 +99,13 @@ void func_8026B17C(void *arg0) {
                                 var_v0 = 0xFF;
                                 if ((temp_v1_2 >= 0) && (var_a0 == temp_v1_2)) {
                                     temp_fv0_3 = (*(f32 *)((s8 *)temp_s3 + 0x54));
-                                    if (temp_fs0 <= temp_fv0_3) {
+                                    if (temp_fs0 > temp_fv0_3) {
+                                    (*(u8 *)((s8 *)temp_s0_2 + 0x70)) = (u8) (s32) temp_fv0_3;
+                                }
+                                    else {
                                         var_v0 = (s32) (temp_fv0_3 - temp_fs0) | 0x80000000;
                                         goto block_31;
-                                    }
-                                    (*(u8 *)((s8 *)temp_s0_2 + 0x70)) = (u8) (s32) temp_fv0_3;
-                                } else {
+                                    }} else {
 block_31:
                                     (*(u8 *)((s8 *)temp_s0_2 + 0x70)) = var_v0;
                                 }

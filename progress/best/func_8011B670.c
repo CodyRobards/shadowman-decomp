@@ -31,7 +31,7 @@ f64 func_8011B670(f64 arg0, f64 arg1) {
         k -= 2;
         i -= 1;
     } while (i > 0);
-    res = x / (acc + *(f64 *)0x1028F8);
+    do { res = x / (acc + *(f64 *)0x1028F8); } while (0);
     if (*(f64 *)0x1028F8 < q) {
         res = *(f64 *)0x102900 - res;
     }

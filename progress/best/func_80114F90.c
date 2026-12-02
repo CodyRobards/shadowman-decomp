@@ -20,8 +20,8 @@ void func_80114F90(s32 n, s32 mode) {
         p.b[0x10 + i] = fill;
     }
     for (i = 0; i < n; i++) {
-        dst[i] = 0;
+        { u8 *__fence_dst; do { __fence_dst = dst; } while (0); __fence_dst[i] = 0; }
     }
-    *(P *)(dst + 0x10) = p;
+    do { *(P *)(dst + 0x10) = p; } while (0);
     dst[0x28] = 0xfe;
 }

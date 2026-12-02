@@ -17,16 +17,19 @@ extern f32 m2c_fbits;
 #endif
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-extern M2C_UNK jtbl_2028B0;
+extern s32 jtbl_2028B0;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x68, 0x6c, 0x70, 0x74, 0x78, 0x7c, 0x80, 0x84, 0x90, 0x94], gap at: 0x88. */
+struct __rows___base_jtbl_2028B0_4 { struct { s32 m0; } e[1]; };
 s32 func_8024423C(void *arg0) {
+    s32 *__base_jtbl_2028B0;
     u32 temp_v1;
 
-    temp_v1 = M2C_FIELD(arg0, u32 *, 8);
+    temp_v1 = (*(u32 *)((s8 *)arg0 + 8));
     if (temp_v1 >= 5U) {
         return 1;
     }
-    return *(s32 *)((temp_v1 * 4) + &jtbl_2028B0);
+    __base_jtbl_2028B0 = &jtbl_2028B0;
+    return (((struct __rows___base_jtbl_2028B0_4 *)__base_jtbl_2028B0)->e[temp_v1].m0);
 }

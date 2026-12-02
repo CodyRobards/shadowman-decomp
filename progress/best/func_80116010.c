@@ -1,82 +1,72 @@
-extern int D_80050438;
-extern volatile int D_8005043C;
-void *func_80116190();
-s32 func_80116410();
-s32 func_80116D80();
-s32 func_80116EB0();
-s32 func_801173B0();
-s32 osGetCount();
+typedef struct { u16 pad; u16 retraceCount; u8 pad4[0xC]; void *msgq; void *msg; } ViCtx;
+typedef struct { s32 a, b, c; void *evtQueue; } DevMgr;
 extern u16 D_8004F0E0;
-extern s32 D_80050430;
-extern s32 D_80050434;
-inline static char *inline_fn(void *arg0, int arg1)
-{
-  return ((char *) arg0) + arg1;
-}
+extern u32 D_80050430;
+extern u32 D_80050434;
+extern u64 D_80050438;
+extern ViCtx *func_80116190(void);
+extern void func_80116410(void);
+extern s32 func_80116D80(void *, void *, s32);
+extern s32 func_80116EB0(void *, void *, s32);
+extern void func_801173B0(void);
+extern u32 osGetCount(void);
 
-void func_80116010(void *arg0)
-{
-  void *__repair_entry_temp_v0_3;
-    int *__base_D_80050438;
+void func_80116010(void *arg) {
+    ViCtx *vc;
+    DevMgr *dm;
+    u16 *mb;
+    s32 first;
+    u32 count;
+
+    u16 *retrace;
+    u32 *intr;
+    u32 *base;
+    u64 *time;
     u16 *__base_D_8004F0E0;
-  u16 *sp10;
-  s32 temp_a0;
-  s32 temp_v0_4;
-  s32 temp_v1_2;
-  u16 temp_v0;
-  u16 temp_v0_2;
-  u16 temp_v1;
-  u32 temp_s0_2;
-  u32 temp_v1_3;
-  void *temp_v0_3;
-  s32 timer_enabled;
-  timer_enabled = 0;
-  do { do { do { sp10 = NULL; } while (0); } while (0); } while (0); temp_v0 = *((u16 *) inline_fn(func_80116190(), 2)); do { do { do { __base_D_8004F0E0 = &D_8004F0E0; } while (0); } while (0); } while (0);
- (*__base_D_8004F0E0) = temp_v0;
-  if (!(temp_v0 & 0xFFFF))
-  {
-    (*__base_D_8004F0E0) = 1;
-  }
-  for (;;)
-  {
-    do
-    {
-      do { do { do { do { do { do { do { func_80116D80(*((s32 *) inline_fn(arg0, 0xC)), &sp10, 1); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+
+
+    mb = 0;
+    first = 0;
+    vc = func_80116190();
+    retrace = (__base_D_8004F0E0 = &D_8004F0E0);
+    *retrace = vc->retraceCount;
+    if (*retrace == 0) {
+        *retrace = 1;
     }
-    while (0);
-    temp_v1 = *sp10;
-    if (temp_v1 == 0xD)
+    dm = (DevMgr *) arg;
+    intr = &D_80050434;
+    base = &D_80050430;
+    time = &D_80050438;
+    loop_goto_1:
+    if (1)
     {
-      func_80116410();
-      temp_v0_2 = (*__base_D_8004F0E0) - 1; (*__base_D_8004F0E0) = temp_v0_2;
-      if (!(temp_v0_2 & 0xFFFF))
-      {
-        __repair_entry_temp_v0_3 = temp_v0_3;
-        temp_v0_3 = func_80116190(); do { temp_a0 = *((s32 *) inline_fn(__repair_entry_temp_v0_3, 0x10)); } while (0);
-        if (temp_a0)
-        {
-          do { func_80116EB0(temp_a0, *((s32 *) inline_fn(temp_v0_3, 0x14)), 0); } while (0);
+        func_80116D80(dm->evtQueue, &mb, 1);
+        switch (*mb) {
+        case 0xD:
+            func_80116410();
+            (*__base_D_8004F0E0)--;
+            if (*retrace == 0) {
+                vc = func_80116190();
+                if (vc->msgq != 0) {
+                    func_80116EB0(vc->msgq, vc->msg, 0);
+                }
+                *retrace = vc->retraceCount;
+            }
+            (*intr)++;
+            if (first) {
+                count = osGetCount();
+                D_80050438 = count;
+                first = 0;
+            }
+            count = *base;
+            *base = osGetCount();
+            count = *base - count;
+            *time = *time + count;
+            break;
+        case 0xE:
+            func_801173B0();
+            break;
         }
-        (*__base_D_8004F0E0) = *((u16 *) (((char *) temp_v0_3) + 2));
-      }
-      D_80050434 += 1;
-      if (timer_enabled)
-      {
-        temp_v1_2 = osGetCount(); do { do { do { do { __base_D_80050438 = &D_80050438; } while (0); } while (0); } while (0); } while (0);
- (*__base_D_80050438) = 0; D_8005043C = temp_v1_2;
-      }
-      temp_v0_4 = osGetCount(); do { temp_a0 = D_80050430; } while (0);
-      D_80050430 = temp_v0_4; temp_s0_2 = temp_v0_4 - temp_a0; temp_v1_3 = D_8005043C + temp_s0_2; (*__base_D_80050438) += temp_v1_3 < temp_s0_2; D_8005043C = temp_v1_3;
-      continue;
+        goto loop_goto_1;
     }
-    if (temp_v1 != 0xE)
-    {
-      continue;
-    }
-    func_801173B0();
-    continue;
-    break;
-  }
-
 }
-

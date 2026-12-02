@@ -21,8 +21,7 @@ void func_8026C95C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5,
   s32 sp74;
   s32 sp78;
   volatile unsigned long sp7C;
-  s32 sp80;
-  s32 sp84;
+  s32 sp80[2];
   s8 sp88;
   s32 sp98;
   f32 spA8;
@@ -31,6 +30,7 @@ void func_8026C95C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5,
   f32 spF8;
   f32 *temp_a0;
   f64 var_f4;
+  f32 temp;
   func_8011BA20(&spD8, 0, 0x30);
   __repair_rows:
   {
@@ -48,8 +48,8 @@ void func_8026C95C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5,
       goto __repair_rows_;
     }
     sp30[5] = 0;
-    sp80 = 0;
-    sp84 = 0;
+    sp80[0] = 0;
+    sp80[1] = 0;
     sp30[6] = *((f32 *) 0x20E490);
     do
     {
@@ -71,8 +71,9 @@ void func_8026C95C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5,
   sp7C = func_802968C0(arg0, (f32) var_f4);
   func_8026CB74(sp18, arg7 & 0xFF, arg9, arg10, arg11);
   func_8026CB44(sp18, arg3 & 0xFFFF);
+  temp = *((volatile f32 *) (((char *) arg6) + 4));
   spD8 = *((volatile f32 *) (((char *) arg6) + 0));
-  spE8 = *((volatile f32 *) (((char *) arg6) + 4));
+  spE8 = temp;
   spF8 = *((f32 *) (((char *) arg6) + 8));
   func_802397D0(D_8005EA2C + 0x3C);
   func_80239AEC(sp30, sp4C);

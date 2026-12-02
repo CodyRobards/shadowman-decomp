@@ -68,6 +68,7 @@ void func_802662B4(s32 arg0) {
     s32 *var_v0;
     s32 temp_s0;
     void *temp_v0;
+    s8 *temp;
 
     func_8011BA20(sp48, 0, 0xC);
     func_8011BA20(sp58, 0, 0xC);
@@ -106,7 +107,8 @@ void func_802662B4(s32 arg0) {
         sp38[2] *= temp_f20;
     } else if (D_800755F8 == 0) {
         do { temp_v0 = D_80075598 + 4; } while (0);
-        temp_f2 = (*(f32 *)((s8 *)sp18 + 4));
+        temp = (s8 *)sp18;
+        temp_f2 = (*(f32 *)(temp + 4));
         temp_f9 = (*(f32 *)((s8 *)sp18 + 8));
         sp38[0] = (temp_f2 * (*(f32 *)((s8 *)temp_v0 + 4))) + (temp_f9 * (*(f32 *)((s8 *)temp_v0 + 8)));
         sp38[1] = (temp_f2 * (*(f32 *)((s8 *)temp_v0 + 0x10))) + (temp_f9 * (*(f32 *)((s8 *)temp_v0 + 0x14)));

@@ -52,6 +52,7 @@ typedef struct {
     void *m20;
 } Rec_func_802B2A48_temp_fp;
 
+typedef struct { f32 x, y, z; } F32x3;
 void func_802B2A48(void *arg0) {
     M2C_UNK *p8002C1B0;
     char sp30[0x18];
@@ -108,6 +109,7 @@ void func_802B2A48(void *arg0) {
     u8 var_s2;
     void *temp_fp;
     void *temp_s1;
+    s32 temp;
 
     temp_v0 = func_80296738(D_8002C844);
     spB0 = temp_v0;
@@ -151,8 +153,9 @@ void func_802B2A48(void *arg0) {
             sp13E = 0xFF;
             var_f22 = 2.0f * (((Rec_func_802B2A48_arg0 *) arg0)->m8C);
             temp_f25 = temp_f1 / (f32) temp_t5;
+            temp = temp_t5 - 1;
             sp14F = (u8) ((s32) spA0 / temp_t5);
-            if ((temp_t5 - 1) > 0) {
+            if (temp > 0) {
                 temp_f23 = *(f32 *)0x216A0C;
                 temp_f26 = temp_f1;
                 sp150[2] = 0;
@@ -189,9 +192,7 @@ loop_11:
                                 sp100[1] = temp_f2_2 + (M2C_FIELD(M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0), f32 *, 4) - (((Rec_func_802B2A48_arg0 *) arg0)->m58));
                                 sp100[2] = temp_f4 + (M2C_FIELD(M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0), f32 *, 8) - (((Rec_func_802B2A48_arg0 *) arg0)->m5C));
                             } else {
-                                sp100[0] = sp100[3];
-                                sp100[1] = sp100[4];
-                                sp100[2] = sp100[5];
+                                *(F32x3 *)&sp100[0] = *(F32x3 *)&sp100[3];
                             }
                             var_f21 += (f32) (0x168 / sp150[3]);
                             func_80239A94(var_f21);
@@ -208,12 +209,8 @@ loop_11:
                             sp100[3] = temp_f2_3 + (M2C_FIELD((sp150[6] + M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0xC) - (((Rec_func_802B2A48_arg0 *) arg0)->m54));
                             sp100[4] = temp_f15_2 + (M2C_FIELD((sp150[6] + M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0x10) - (((Rec_func_802B2A48_arg0 *) arg0)->m58));
                             sp100[5] = temp_f4_2 + (M2C_FIELD((sp150[6] + M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0x14) - (((Rec_func_802B2A48_arg0 *) arg0)->m5C));
-                            spD0[0] = sp100[0];
-                            spD0[1] = sp100[1];
-                            spD0[2] = sp100[2];
-                            spC0[0] = spD0[0];
-                            spC0[1] = spD0[1];
-                            spC0[2] = spD0[2];
+                            *(F32x3 *)&spD0[0] = *(F32x3 *)&sp100[0];
+                            *(F32x3 *)&spC0[0] = *(F32x3 *)&spD0[0];
                             spC0[1] += temp_f23;
                             spD0[1] -= temp_f23;
                             if (sp150[0] == 0) {
@@ -238,12 +235,8 @@ loop_11:
     temp_s6 = temp_s5;
                             temp_s5 = sp13D & 0xFF;
                             temp_s4 = sp13E & 0xFF;
-                            spF0[0] = sp100[3];
-                            spF0[1] = sp100[4];
-                            spF0[2] = sp100[5];
-                            spE0[0] = spF0[0];
-                            spE0[1] = spF0[1];
-                            spE0[2] = spF0[2];
+                            *(F32x3 *)&spF0[0] = *(F32x3 *)&sp100[3];
+                            *(F32x3 *)&spE0[0] = *(F32x3 *)&spF0[0];
                             var_f20 += temp_f25;
                             sp150[5] += 0xC;
                             temp_f0_3 = spF0[1] - temp_f23;

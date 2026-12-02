@@ -23,7 +23,7 @@ void func_8021F4D0(void)
   void *temp_s0_10;
   void *temp_s0_3;
   void *temp_s0_4;
-  void *temp_s0_5;
+  
   void *temp_s0_6;
   void *temp_s0_7;
   void *temp_s0_8;
@@ -47,8 +47,8 @@ void func_8021F4D0(void)
         *((void **) (((s8 *) temp_a2) + 4)) = temp_v0_2;
         temp_a1_entry = temp_v0_2 + 8;
         D_80056998 += __repair_constant;
-        *((s32 *) (((s8 *) temp_a2) + 0)) = 0xDE000000;
         *((s32 *) (((s8 *) temp_v0_2) + 0)) = 0xE200001C;
+        *((s32 *) (((s8 *) temp_a2) + 0)) = 0xDE000000;
         *((s32 *) (((s8 *) temp_v0_2) + 4)) = 0x504A50;
         func_8011365C(&D_80058EA8, temp_v0, temp_a2);
         var_s0 = temp_a1_entry + 8;
@@ -90,21 +90,21 @@ void func_8021F4D0(void)
               {
                 var_s0 = func_8021F1FC(var_s0, var_s1);
               }
-              temp_s0_5 = var_s0 + 8;
+              temp_a1 = var_s0 + 8;
               if ((*((u16 *) (((s8 *) var_s1) + 0))) & 2)
               {
-                temp_s0_6 = temp_s0_5 + 8;
+                temp_s0_6 = temp_a1 + 8;
                 temp_s0_7 = temp_s0_6 + 8;
                 var_s2 = __repair_constant;
                 *((s32 *) (((s8 *) var_s0) + 0)) = 0xE7000000;
                 *((s32 *) (((s8 *) var_s0) + 4)) = 0;
                 *((s32 *) (((s8 *) var_s0) + 8)) = 0xFC119623;
-                *((s32 *) (((s8 *) temp_s0_5) + 4)) = 0xFF2FFFFF;
-                *((s32 *) (((s8 *) temp_s0_5) + 8)) = 0xE3000C00;
+                *((s32 *) (((s8 *) temp_a1) + 4)) = 0xFF2FFFFF;
+                *((s32 *) (((s8 *) temp_a1) + 8)) = 0xE3000C00;
                 *((s32 *) (((s8 *) temp_s0_6) + 4)) = 0;
-                *((s32 *) (((s8 *) (temp_s0_5 + 8)) + 8)) = 0xE2001D00;
+                *((s32 *) (((s8 *) (temp_a1 + 8)) + 8)) = 0xE2001D00;
                 *((s32 *) (((s8 *) temp_s0_7) + 4)) = 4;
-                var_s0 = func_8021F43C(temp_s0_7 + 8, var_s1, temp_s0_5, 0xFF2FFFFF);
+                var_s0 = func_8021F43C(temp_s0_7 + 8, var_s1, temp_a1, 0xFF2FFFFF);
               }
             }
             var_s1 = *((void **) (((s8 *) var_s1) + 8));
@@ -117,10 +117,10 @@ void func_8021F4D0(void)
           temp_s0_8 = var_s0 + 8;
           temp_t0 = temp_s0_8;
           temp_s0_9 = temp_s0_8 + 8;
-          temp_a1 = temp_s0_9;
           temp_s0_10 = temp_s0_9 + 8;
           temp_v1 = temp_s0_10;
           var_s0 = temp_s0_10 + 8;
+          temp_a1 = temp_s0_9;
           *((s32 *) (((s8 *) temp_a3) + 0)) = 0xE7000000;
           *((s32 *) (((s8 *) temp_a3) + 4)) = 0;
           *((s32 *) (((s8 *) temp_t0) + 0)) = 0xFC119623;

@@ -99,7 +99,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
     var_s2 = 0;
     do {
         if (*(s32 *)(var_s2 + (*(s32 *)((s8 *)D_800453D8 + 0x2C))) != 0) {
-            temp_s0 = sp18 + var_s4;
+            temp_s0 = (void *)(sp18); temp_s0 = (void *)((char *)temp_s0 + (s32)(var_s4));
             func_8023A0DC((*(f32 *)((s8 *)var_s1 + 4)), (*(f32 *)((s8 *)var_s1 + 8)), (*(s32 *)((s8 *)var_s1 + 0xC)), temp_s0, temp_v0);
             (*(f32 *)((s8 *)temp_s0 + 0)) = (f32) ((*(f32 *)((s8 *)temp_s0 + 0)) + (*(f32 *)((s8 *)temp_s6 + 0x24)));
             (*(f32 *)((s8 *)temp_s0 + 4)) = (f32) ((*(f32 *)((s8 *)temp_s0 + 4)) + (*(f32 *)((s8 *)temp_s6 + 0x28)));

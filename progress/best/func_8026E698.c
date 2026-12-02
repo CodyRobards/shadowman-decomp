@@ -39,7 +39,7 @@ s8 func_8026E698(void *arg0)
       }
       else
       {
-        var_v0 = __repair_inline(1, temp_s3);
+        do { var_v0 = __repair_inline(1, temp_s3); } while (0);
       }
     }
     else

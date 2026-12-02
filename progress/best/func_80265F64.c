@@ -41,12 +41,17 @@ inline static s8 *inline_fn2()
   return (s8 *) (&D_80075518);
 }
 
+inline static s8 *inline_fn23(void *arg0)
+{
+  return ((s8 *) arg0) + 0x1C;
+}
+
 void func_80265F64(s32 arg0)
 {
   s32 sp48[4];
+  f32 sp28[4];
   s32 sp18[2];
   f32 sp20;
-  f32 sp28[4];
   f32 sp38[4];
   s32 frame_pad[2];
   f32 temp_fs0;
@@ -106,7 +111,7 @@ void func_80265F64(s32 arg0)
     sp38[0] *= temp_fs0; sp38[1] *= temp_fs0; sp38[2] *= temp_fs0;
     goto join_80266144;
   }
-  temp_v0 = ((s8 *) (&D_80075598)) + 4; temp_fv0f = *((f32 *) (((s8 *) sp18) + 4)); temp_ft0 = *((f32 *) (((s8 *) sp18) + 8)); sp38[0] = (temp_fv0f * (*((f32 *) (((s8 *) temp_v0) + 4)))) + (temp_ft0 * (*((f32 *) (((s8 *) temp_v0) + 8)))); sp38[1] = (temp_fv0f * (*((f32 *) (((s8 *) temp_v0) + 0x10)))) + (temp_ft0 * (*((f32 *) (((s8 *) temp_v0) + 0x14)))); sp38[2] = (temp_fv0f * (*((f32 *) (((s8 *) temp_v0) + 0x1C)))) + (temp_ft0 * (*((f32 *) (((s8 *) temp_v0) + 0x20))));
+  temp_v0 = ((s8 *) (&D_80075598)) + 4; temp_fv0f = *((f32 *) (((s8 *) sp18) + 4)); temp_ft0 = *((f32 *) (((s8 *) sp18) + 8)); sp38[0] = (temp_fv0f * (*((f32 *) (((s8 *) temp_v0) + 4)))) + (temp_ft0 * (*((f32 *) (8 + ((s8 *) temp_v0))))); sp38[1] = (temp_fv0f * (*((f32 *) (((s8 *) temp_v0) + 0x10)))) + (temp_ft0 * (*((f32 *) (((s8 *) temp_v0) + 0x14)))); sp38[2] = (temp_fv0f * (*((f32 *) inline_fn23(temp_v0)))) + (temp_ft0 * (*((f32 *) (((s8 *) temp_v0) + 0x20))));
   join_80266144:
   if (!((*((u16 *) (((s8 *) (((*((s16 *) (inline_fn2() + 4))) * 0x38) + (*((s32 *) (inline_fn2() + 0x30))))) + 4))) & 0x20))
   {

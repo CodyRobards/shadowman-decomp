@@ -24,7 +24,8 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
   f32 temp_fs5;
   f32 temp_fv0;
   f32 temp_fv0_2;
-  f32 temp_fv0_3;
+  f32 temp_fv0_3_1;
+  f32 temp_fv0_3_2;
   f32 var_fa0;
   s16 temp_a0_2;
   s32 temp_s6;
@@ -94,22 +95,22 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
         var_v1 = (s32) temp_fv0_2;
       }
       *((s8 *) (((s8 *) temp_v1) + 5)) = (s8) var_v1;
-      temp_fv0_3 = temp_fs1f * ((f32) var_v0);
-      temp_fv0_3 = temp_fv0_3 * (*((f32 *) 0x20E508));
+      temp_fv0_3_1 = temp_fs1f * ((f32) var_v0);
+      temp_fv0_3_2 = temp_fv0_3_1 * (*((f32 *) 0x20E508));
       temp_v1_2 = (temp_s1 * 8) + temp_s6;
       *((u8 *) (((s8 *) temp_v1_2) + 6)) = 0xFF;
-      if (!(temp_fs2f <= temp_fv0_3))
+      if (!(temp_fs2f <= temp_fv0_3_2))
       {
         do
         {
-          var_v0 = (s32) temp_fv0_3;
+          var_v0 = (s32) temp_fv0_3_2;
           var_fa0 = temp_fs0f + temp_fs2;
         }
         while (0);
       }
       else
       {
-        var_v0 = ((s32) (temp_fv0_3 - temp_fs2f)) | 0x80000000;
+        var_v0 = ((s32) (temp_fv0_3_2 - temp_fs2f)) | 0x80000000;
  do { var_fa0 = temp_fs0f + temp_fs2; } while (0);
       }
       temp_fs0f_2 = temp_fs0 * (*((f32 *) 0x20E50C));

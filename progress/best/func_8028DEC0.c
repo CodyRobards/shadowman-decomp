@@ -6,12 +6,11 @@ void func_8028DEC0(void) {
  if(list) {
    idx=(u32)func_80113AD0() % (u32)*(u16*)((u8*)D_8007AFF8+0x94);
    list += (s16)idx;
-   id=*list; entry=&D_80036944[id];
-   x=entry->x; *(f32*)((u8*)D_8007AFF8+0xB0)=x;
-   y=entry->y; *(u16*)((u8*)D_8007AFF8+0x90)=*list;
-   *(f32*)((u8*)D_8007AFF8+0xB4)=y;
-   z=entry->z;
+   id=*list;    x=D_80036944[id].x; *(f32*)((u8*)D_8007AFF8+0xB0)=x;
+   y=D_80036944[id].y; *(u16*)((u8*)D_8007AFF8+0x90)=*list;
+   z=D_80036944[id].z;
    *(s16*)((u8*)D_8007AFF8+0xA2)=0x1E;
+   *(f32*)((u8*)D_8007AFF8+0xB4)=y;
    *(s16*)((u8*)D_8007AFF8+0x9E)=0; *(s16*)((u8*)D_8007AFF8+0x92)=0;
    *(f32*)((u8*)D_8007AFF8+0x70)=*(f32*)((u8*)D_8007AFF8+0xB0);
    *(f32*)((u8*)D_8007AFF8+0xB8)=z;

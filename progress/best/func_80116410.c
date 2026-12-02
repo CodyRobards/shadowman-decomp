@@ -42,10 +42,13 @@ void func_80116410(void) {
     void *var_t8;
     s32 temp;
     unsigned int temp2;
+    void **__base_D_80027780;
+
+    __base_D_80027780 = &D_80027780;
 
     temp_fp = D_80027784;
     temp_a3 = (*(s32 **)((s8 *)temp_fp + 8));
-    temp = *(s32 *)0xA4400010 & 1;
+    temp = *(volatile s32 *)0xA4400010 & 1;
     temp_s7 = temp;
     sp18 = temp_a3;
     var_a3 = temp_a3;
@@ -66,7 +69,7 @@ void func_80116410(void) {
         if (temp_f5 <= temp_f0) {
             s32 var_v0_a1;
             s32 var_v1_a1;
-            temp2 = (s32) (temp_f0 - temp_f5) | 0x80000000;
+            do { temp2 = (s32) (temp_f0 - temp_f5) | 0x80000000; } while (0);
             var_v1_a1 = temp2;
             var_v0_a1 = temp_s7 * 4;
             (*(s32 *)((s8 *)temp_fp + 0x2C)) = var_v1_a1;
@@ -74,7 +77,7 @@ void func_80116410(void) {
         } else {
             s32 var_v0_a2;
             s32 var_v1_a2;
-            var_v1_a2 = (s32) temp_f0;
+            do { var_v1_a2 = (s32) temp_f0; } while (0);
             var_v0_a2 = temp_s7 * 4;
             (*(s32 *)((s8 *)temp_fp + 0x2C)) = var_v1_a2;
             (*(s32 *)((s8 *)temp_fp + 0x2C)) = (s32) ((*(s32 *)((s8 *)temp_fp + 0x2C)) | ((*(s32 *)((s8 *)(var_a3 + ((var_v0_a2 + temp_s7) * 4)) + 0x2C)) & ~0xFFF));
@@ -100,22 +103,22 @@ void func_80116410(void) {
     }
     var_t8 = temp_fp;
     sp14 = (s32 *)0xA4400008;
-    var_t4 = D_80027780;
+    var_t4 = (*__base_D_80027780);
     sp1C = var_t8 + 0x30;
     *(void **)0xA4400004 = var_a1;
-    D_80027780 = var_t8;
+    (*__base_D_80027780) = var_t8;
     temp_v0_2 = var_a3 + (temp_s7 * 0x14);
     *sp14 = (*(s32 *)((s8 *)var_a3 + 8));
     *(s32 *)0xA4400014 = (*(s32 *)((s8 *)var_a3 + 0xC));
-    *(s32 *)0xA4400018 = (*(s32 *)((s8 *)var_a3 + 0x10));
-    *(s32 *)0xA440001C = (*(s32 *)((s8 *)var_a3 + 0x14));
-    *(s32 *)0xA4400020 = (*(s32 *)((s8 *)var_a3 + 0x18));
-    *(s32 *)0xA4400024 = sp10;
-    *(s32 *)0xA4400028 = (*(s32 *)((s8 *)temp_v0_2 + 0x30));
-    *(s32 *)0xA440002C = (*(s32 *)((s8 *)temp_v0_2 + 0x34));
-    *(s32 *)0xA440000C = (*(s32 *)((s8 *)temp_v0_2 + 0x38));
-    *(s32 *)0xA4400030 = (*(s32 *)((s8 *)var_t8 + 0x20));
-    *(s32 *)0xA4400034 = (*(s32 *)((s8 *)var_t8 + 0x2C));
+    *(volatile s32 *)0xA4400018 = (*(s32 *)((s8 *)var_a3 + 0x10));
+    *(volatile s32 *)0xA440001C = (*(s32 *)((s8 *)var_a3 + 0x14));
+    *(volatile s32 *)0xA4400020 = (*(s32 *)((s8 *)var_a3 + 0x18));
+    *(volatile s32 *)0xA4400024 = sp10;
+    *(volatile s32 *)0xA4400028 = (*(s32 *)((s8 *)temp_v0_2 + 0x30));
+    *(volatile s32 *)0xA440002C = (*(s32 *)((s8 *)temp_v0_2 + 0x34));
+    *(volatile s32 *)0xA440000C = (*(s32 *)((s8 *)temp_v0_2 + 0x38));
+    *(volatile s32 *)0xA4400030 = (*(s32 *)((s8 *)var_t8 + 0x20));
+    *(volatile s32 *)0xA4400034 = (*(s32 *)((s8 *)var_t8 + 0x2C));
     D_A4400000 = (*(s32 *)((s8 *)var_t8 + 0xC));
     D_80027784 = var_t4;
     __repair_rows: {

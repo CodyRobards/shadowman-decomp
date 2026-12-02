@@ -7,7 +7,7 @@ void func_80227064(void)
   s32 unset_a0;
   s32 unset_a1;
   s32 unset_a2;
-  s32 sp10;
+  u8 sp10[0xCC];
   s32 *spD8;
   volatile unsigned char spDC;
   s8 spE0;
@@ -16,15 +16,13 @@ void func_80227064(void)
   s32 temp_v0;
   s32 temp_v1_3;
   long long var_s2;
-  s32 var_v0;
+  u8 var_v0;
   s32 var_v1;
   u32 temp_v1_4;
   u8 *temp_s3;
-  u8 *var_s3;
   u8 *var_s4;
   u8 temp_a0;
   u8 temp_s0;
-  u8 temp_s0_2;
   u8 temp_s1;
   u8 temp_s1_2;
   u8 temp_v1;
@@ -32,7 +30,7 @@ void func_80227064(void)
   temp_s3 = unset_a0;
   var_s4 = unset_a1;
   temp_s1 = *temp_s3;
-  var_s3 = temp_s3 + 1;
+  temp_s3 += 1;
   arg2 = unset_a2;
   if (temp_s1 != 0)
   {
@@ -44,7 +42,7 @@ void func_80227064(void)
   }
   if ((*var_s4) != 0)
   {
-    spF4 = &sp10;
+    spF4 = sp10;
     loop_5:
     if ((func_80227024(*var_s4) == 0) && ((temp_v0 = str_len(var_s4), var_v1 = temp_v0 - 1, temp_v0 > 0)))
     {
@@ -54,8 +52,8 @@ void func_80227064(void)
         var_s4 += 1;
         if (var_s1 == (*var_s4))
         {
-          var_s1 = *var_s3;
-          var_s3 += 1;
+          var_s1 = *temp_s3;
+          temp_s3 += 1;
           if (var_s1 != 0)
           {
           }
@@ -80,28 +78,24 @@ void func_80227064(void)
         {
           if (func_80226F54(temp_a0) != 0)
           {
-            loop_16:
+            for (;;)
+            {
             if (func_80226F54(var_s1) != 0)
             {
-              temp_s1_2 = *var_s3;
-              var_s3 += 1;
-              if (temp_s1_2 != 0)
-              {
-                var_s1 = temp_s1_2;
-              }
-              else
-              {
-                var_s1 = 0;
-              }
-              goto loop_16;
+              temp_s1_2 = *temp_s3;
+              temp_s3 += 1;
+              if (temp_s1_2 == 0) { var_s1 = 0; } else { var_s1 = temp_s1_2; }
+              continue;
+            }
+            break;
             }
 
             goto block_219;
           }
           if (var_s1 == (temp_s0 & 0xFF))
           {
-            var_s1 = *var_s3;
-            var_s3 += 1;
+            var_s1 = *temp_s3;
+            temp_s3 += 1;
             if (var_s1 != 0)
             {
             }
@@ -140,23 +134,20 @@ void func_80227064(void)
         {
           if ((*var_s4) != 0)
           {
-            spD8 = spF4;
-            temp_s0_2 = *var_s4;
-            var_v0 = temp_s0_2 & 0xFF;
-            temp_v1_3 = var_v0;
             var_s4 += 1;
+            spD8 = spF4;
+            var_v0 = var_s4[-1];
+            temp_v1_3 = var_v0;
             if ((temp_v1_3 != 0x5B) && (temp_v1_3 != 0x63))
             {
-              var_v0 = temp_s0_2 & 0xFF;
               if (temp_v1_3 != 0x6E)
               {
                 loop_49:
-                var_v0 = temp_s0_2 & 0xFF;
 
                 if (func_80226F54(var_s1) != 0)
                 {
-                  var_s1 = *var_s3;
-                  var_s3 += 1;
+                  var_s1 = *temp_s3;
+                  temp_s3 += 1;
                   if (var_s1 != 0)
                   {
                   }
@@ -166,7 +157,6 @@ void func_80227064(void)
             }
             else
             {
-              var_v0 = temp_s0_2 & 0xFF;
             }
             if (((u32) (var_v0 - 0x25)) < 0x54U)
             {

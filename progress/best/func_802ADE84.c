@@ -126,8 +126,8 @@ void func_802ADE84(void *arg0)
           sp28[0] *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
           sp28[1] *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
           sp28[2] *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
-          ((Rec_func_802ADE84_arg0 *) arg0)->m6C = sp28[0];
           ((Rec_func_802ADE84_arg0 *) arg0)->m70 = sp28[1];
+          ((Rec_func_802ADE84_arg0 *) arg0)->m6C = sp28[0];
           ((Rec_func_802ADE84_arg0 *) arg0)->m74 = sp28[2];
         }
       }

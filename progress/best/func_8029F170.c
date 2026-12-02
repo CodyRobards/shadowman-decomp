@@ -54,10 +54,11 @@ extern void *D_8002C1B0; extern s32 D_8005EA14; extern void *D_8005EA2C; extern 
 typedef struct { unsigned char pad_0[4]; float field_4; float field_8; float field_C; float field_10; float field_14; float field_18; float field_1C; float field_20; float field_24; float field_28; float field_2C; } __repair_record_temp_v0;
 void func_8029F170(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
 u8 sp[248]; f32 *var_v1_2; f32 temp_fa0,temp_fs0,temp_fs0_2,temp_ft0,temp_ft0f,temp_ft1,temp_ft2,temp_fv0,temp_fv0f,temp_fv1_2,temp_fv1_3,temp_fv1f,temp_fv1f_2,temp_fv1f_3,temp_fv1f_4,temp_fv1f_5,temp_t1,temp_t2,temp_t3; f64 temp_fv1; s32 var_a2,var_v1; void *temp_s1,*temp_v0,*temp_v0_2,*temp_v0_3,*var_a0;
+  s8 *temp;
 temp_fv1f=(*(f32*)((s8 *)arg0 + 0)); temp_ft1=(*(f32*)((s8 *)arg0 + 4)); temp_v0=D_8005EA2C+0x3C; temp_ft0f=(*(f32*)((s8 *)arg0 + 8));
 temp_ft2=(temp_fv1f*(((__repair_record_temp_v0*)temp_v0)->field_C))+(temp_ft1*(((__repair_record_temp_v0*)temp_v0)->field_10))+(temp_ft0f*(((__repair_record_temp_v0*)temp_v0)->field_14))+(((__repair_record_temp_v0*)temp_v0)->field_28); (*(f32*)((s8 *)&sp18 + 4))=temp_ft2;
-temp_ft0=(temp_ft1*(((__repair_record_temp_v0*)temp_v0)->field_4)) + (temp_fv1f*(*(f32*)((s8 *)D_8005EA2C + 0x3C))) + (temp_ft0f*(((__repair_record_temp_v0*)temp_v0)->field_8)) + (((__repair_record_temp_v0*)temp_v0)->field_24);
-temp_fv1f_2=(temp_fv1f*(((__repair_record_temp_v0*)temp_v0)->field_18))+(temp_ft1*(((__repair_record_temp_v0*)temp_v0)->field_1C))+(temp_ft0f*(((__repair_record_temp_v0*)temp_v0)->field_20))+(((__repair_record_temp_v0*)temp_v0)->field_2C); var_v1=0; sp18=temp_ft0; (*(f32*)((s8 *)&sp18 + 8))=temp_fv1f_2;
+temp_ft0=(temp_ft1*(((__repair_record_temp_v0*)temp_v0)->field_4))  + (temp_fv1f*(*(f32*)((s8 *)D_8005EA2C + 0x3C))) + (((__repair_record_temp_v0*)temp_v0)->field_24) + (temp_ft0f*(((__repair_record_temp_v0*)temp_v0)->field_8));
+temp_fv1f_2=(temp_fv1f*(((__repair_record_temp_v0*)temp_v0)->field_18))+(temp_ft1*(((__repair_record_temp_v0*)temp_v0)->field_1C))+(temp_ft0f*(((__repair_record_temp_v0*)temp_v0)->field_20))+(((__repair_record_temp_v0*)temp_v0)->field_2C); var_v1=0; sp18=temp_ft0; temp = (s8 *)&sp18; (*(f32*)(temp + 8))=temp_fv1f_2;
 if(temp_fv1f_2<temp_ft0)var_v1=1; if(temp_fv1f_2<temp_ft2)var_v1|=8; temp_fv1f_3=-temp_fv1f_2; if(temp_ft0<temp_fv1f_3)var_v1|=2; if(temp_ft2<temp_fv1f_3)var_v1|=4;
 if(!(var_v1&~8)){ temp_t1=(*(f32*)((s8 *)arg0 + 0)); temp_t2=(*(f32*)((s8 *)arg0 + 4)); temp_t3=(*(f32*)((s8 *)arg0 + 8)); sp24=temp_t1;sp28=temp_t2;sp2C=temp_t3;sp18=temp_t1;sp1C=temp_t2;sp20=temp_t3;sp28-=arg1;
 if(func_802D0B28(D_8005EA14,D_800755D9,0)!=0){D_8006A5B4=arg4;temp_fs0=func_802403D4(&sp18,&sp24,0x3F800000);temp_v0_2=func_80296738(0x1A);D_8002C1B0=temp_v0_2;

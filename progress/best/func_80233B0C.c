@@ -8,7 +8,7 @@ extern void *D_80061A10;
 extern u8 D_8007DB7D;
 void func_80233B0C(s32 arg0)
 {
-  s32 key_copy;
+  char key_copy;
   char *__repair_entry_var_a2;
   short var_t4;
   s32 var_t3;
@@ -55,14 +55,18 @@ void func_80233B0C(s32 arg0)
             {
               var_t1 = temp_v1_2;
             }
-            do { if (var_t0_1 < temp_v1_2)
+            do
             {
-              var_t0_1 = temp_v1_2;
-            } } while (0);
+              if (var_t0_1 < temp_v1_2)
+              {
+                var_t0_1 = temp_v1_2;
+              }
+            }
+            while (0);
             var_a1 += 1;
             var_a0 += 6;
           }
-          while (var_a1 < (key_copy));
+          while (var_a1 < key_copy);
         }
         var_t4 += *((u8 *) var_a2);
         var_a2 += 0x12;

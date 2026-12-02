@@ -40,10 +40,10 @@ void func_8021DFEC(void)
   void *temp_a1_3;
   void *temp_t1;
   void *temp_a2;
-  temp_a1_2 = D_8005387C;
-  temp_v1 = D_8005387C + 8;
-  temp_a1 = D_800569A4;
   temp_t1 = D_80056998;
+  temp_a1_2 = D_8005387C;
+  temp_a1 = D_800569A4;
+  temp_v1 = D_8005387C + 8;
   D_800569A4 += 8;
   do { *inline_fn(((char *) temp_a1) + 0) = 0xDF000000;
   *((s32 *) (((char *) temp_a1) + 4)) = 0;
@@ -61,7 +61,7 @@ void func_8021DFEC(void)
   *((s32 *) (((char *) temp_v1) + 4)) = (s32) D_8005699C;
   ((__repair_field_8 *) temp_v1)->value = 0xE9000000;
   *inline_fn(((char *) temp_a0) + 4) = 0;
-  D_8005387C = temp_v1 + 0x18;
+  D_8005387C = (s8 *) temp_v1 + 0x18;
   *inline_fn(((char *) temp_v1) + 0x10) = 0xDF000000;
   *((s32 *) (((char *) temp_a1_2) + 4)) = 0;
   func_8021E344(1);

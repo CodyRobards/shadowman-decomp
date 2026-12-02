@@ -37,11 +37,11 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         temp_a2 = arg2 & 0xFFFF;
         var_t2 = D_800619D4;
         var_a3 = 0;
-        if (temp_a2 != 0) {
+        do { if (temp_a2 != 0) {
             temp_ft2 = *(f32 *)0x2001A0;
             var_t0 = var_t2 + 4;
-            var_a0 = (s8 *) var_t1 + 0xC;
             var_a1 = var_v1 + 4;
+            var_a0 = (s8 *) var_t1 + 0xC;
             do {
                 temp_ft2f = (f32) *var_v1;
                 temp_ft1 = (f32) *(s16 *)((u8 *)var_a1 - 2);
@@ -86,7 +86,7 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 var_t0 += 6;
                 var_t2 += 6;
             } while (var_a3 < temp_a2);
-        }
+        } } while (0);
         var_v0 = 0;
         if ((var_t3 << 0x10) == 0) {
             var_v0 = 1;
@@ -101,7 +101,7 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (temp_a2_2 != 0) {
         var_a0_2 = (s8 *) var_t1 + 0xC;
         var_a1_2 = var_v1 + 4;
-        do {
+        loop_1: {
             temp_ft2f_2 = (f32) *var_v1;
             temp_ft1_2 = (f32) *(s16 *)((u8 *)var_a1_2 - 2);
             temp_ft1f_2 = (f32) *(s16 *)var_a1_2;
@@ -117,7 +117,7 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             *(f32 *)var_a0_2 = 0.0f;
             *(f32 *)((u8 *)var_a0_2 - 8) = temp_fv1_3 * temp_fs1;
             var_a0_2 += 0x10;
-        } while (var_a3_2 < temp_a2_2);
+        } if (var_a3_2 < temp_a2_2) { goto loop_1; }
     }
     var_v0 = 1;
     return var_v0;

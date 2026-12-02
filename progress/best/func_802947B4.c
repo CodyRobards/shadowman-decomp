@@ -154,7 +154,7 @@ void func_802947B4(void) {
                 var_s0 = var_s3 + 0x3C;
                 sp50 = __repair_fzero;
                 sp54 = __repair_fzero;
-                do {
+                loop_1: {
                     temp_ret = func_80113AD0();
                     sp58 = (f32) (temp_ret % 360);
                     func_80239AEC(&sp50, &sp70, (temp_ret / 360) * 3);
@@ -187,9 +187,9 @@ void func_802947B4(void) {
                     sp68 = temp_fv1;
                     sp60 = temp_fv1f_2;
                     sp64 = temp_fv0f_2 + sp44;
-                    sp68 = temp_fv1 + sp48;
                     *(s16 *)var_s3 = (s16) (s32) (temp_fv1f_2 - M2C_FIELD(D_8005EA2C, f32 *, 0));
                     M2C_FIELD(var_s0, s16 *, -0x3A) = (s16) (s32) (sp64 - M2C_FIELD(D_8005EA2C, f32 *, 4));
+                    sp68 = temp_fv1 + sp48;
                     M2C_FIELD(var_s0, s16 *, -0x38) = (s16) (s32) (sp68 - M2C_FIELD(D_8005EA2C, f32 *, 8));
                     sp34 += temp_fs0;
                     sp38 -= *(f32 *)0x21585C;
@@ -225,8 +225,10 @@ void func_802947B4(void) {
                     sp64 = temp_fv0_2;
                     sp68 = temp_fv1f_4 + sp48;
                     M2C_FIELD(var_s0, s16 *, -0x1C) = (s16) (s32) (temp_ft0_4 - M2C_FIELD(D_8005EA2C, f32 *, 0));
-                    M2C_FIELD(var_s0, s16 *, -0x1A) = (s16) (s32) (temp_fv0_2 - M2C_FIELD(D_8005EA2C, f32 *, 4));
-                    M2C_FIELD(var_s0, s16 *, -0x18) = (s16) (s32) (sp68 - M2C_FIELD(D_8005EA2C, f32 *, 8));
+                    { char *__fence_var_s0; do { __fence_var_s0 = var_s0; } while (0); M2C_FIELD(__fence_var_s0, s16 *, -0x1A) = (s16) (s32) (temp_fv0_2 - M2C_FIELD(D_8005EA2C, f32 *, 4)); }
+                    do {
+                        M2C_FIELD(var_s0, s16 *, -0x18) = (s16) (s32) (sp68 - M2C_FIELD(D_8005EA2C, f32 *, 8));
+                    } while (0);
                     sp34 -= temp_fs0;
                     temp_ft1f_2 = M2C_FIELD(&sp30, f32 *, 4);
                     temp_ft1_2 = M2C_FIELD(&sp30, f32 *, 8);
@@ -238,10 +240,10 @@ void func_802947B4(void) {
                     temp_fv1f_5 = (sp30 * sp88) + (temp_ft1f_2 * sp8C) + (temp_ft1_2 * sp90);
                     sp60 = temp_ft3_2;
                     temp_fv0f_4 = temp_fv1f_5 + sp48;
-                    sp64 = temp_fv1_5 + sp44;
                     sp68 = temp_fv1f_5;
                     sp68 = temp_fv0f_4;
                     M2C_FIELD(var_s0, s16 *, -0xC) = (s16) (s32) (temp_ft3_2 - M2C_FIELD(D_8005EA2C, f32 *, 0));
+                    sp64 = temp_fv1_5 + sp44;
                     M2C_FIELD(var_s0, s16 *, -0xA) = (s16) (s32) (sp64 - M2C_FIELD(D_8005EA2C, f32 *, 4));
                     M2C_FIELD(var_s0, s16 *, -0x36) = 0;
                     M2C_FIELD(var_s0, s16 *, -8) = (s16) (s32) (temp_fv0f_4 - M2C_FIELD(D_8005EA2C, f32 *, 8));
@@ -266,7 +268,7 @@ void func_802947B4(void) {
                     var_s2_2 -= 1;
                     var_s0 += 0x40;
                     var_s3 += 0x40;
-                } while (var_s2_2 > 0);
+                } if (var_s2_2 > 0) { goto loop_1; }
                 var_s4 -= 1;
                 if (var_s4 >= 0) {
                     continue;

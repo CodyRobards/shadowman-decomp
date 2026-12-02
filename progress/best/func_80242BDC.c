@@ -61,7 +61,7 @@ void func_80242BDC(void) {
                     }
                     var_s3 += 0x50;
                 } else {
-                    M2C_FIELD(M2C_FIELD(temp_s4, void **, 0x84), s16 *, 0x14) = 0;
+                    do { M2C_FIELD(M2C_FIELD(temp_s4, void **, 0x84), s16 *, 0x14) = 0; } while (0);
                     if (D_8005EA0C != M2C_FIELD(temp_s1, s32 *, 0xC)) {
                         goto block_35;
                     } else {
@@ -84,7 +84,7 @@ void func_80242BDC(void) {
                                     var_a0 = 0;
                                     M2C_FIELD(temp_s1, s32 *, 4) = 1;
                                     if (!(M2C_FIELD(temp_s1, s32 *, 0) & 0x80)) {
-                                        temp_v0 = M2C_FIELD(temp_s4, void **, 0x88);
+                                        do { do { do { temp_v0 = M2C_FIELD(temp_s4, void **, 0x88); } while (0); } while (0); } while (0);
                                         if (temp_v0 != NULL) {
                                             var_v0 = 0;
                                             if (M2C_FIELD(temp_v0, s16 *, 0x14) == 0xD9) {

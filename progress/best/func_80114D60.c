@@ -35,7 +35,7 @@ short __repair_constant = 2;
   dst=(s32 *)frame;
   {
    s32 *end=src+8;
-   do { dst += 4; do { dst[-4]=src[0]; dst[-3]=src[1]; dst[-2]=src[2]; dst[-1]=src[3]; } while (0); src+=4;  } while(src!=end);
+   do { dst += 4; do { dst[-4]=src[0]; dst[-3]=src[1]; dst[-1]=src[3]; dst[-2]=src[2]; } while (0); src+=4;  } while(src!=end);
   }
   result=(u32)(frame[2]&0xc0)>>4;
   if(result) result=1;

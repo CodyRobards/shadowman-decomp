@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 
 f32 func_8022EBE8(f32);                     /* extern */
 f32 func_8022EC3C(f32);                             /* extern */
-s32 func_80299D50(s32, f32 *, s32 *, f32, f32, s32); /* extern */
-s32 func_8029CFA0(f32 *, s32 *, f32, f32);  /* extern */
+void *func_80299D50(s32, s32, s32, f32, f32, s32); /* extern */
+void *func_8029CFA0(s32, s32, f32, f32);  /* extern */
 s32 func_802A64B0();
 s32 func_802A6588();
 s32 func_802B6E54();
@@ -34,6 +34,8 @@ extern s32 D_8007BD50;
  * Saved: [0x38, 0x3c, 0x40, 0x44, 0x50, 0x54, 0x60, 0x64, 0x68, 0x6c], gap at: 0x48. */
 typedef struct { f32 x, y, z; } F32x3;
 void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
+char *__repair_addr;
+
     f32 sp18[3];
     f32 sp28[3];
     f32 temp_fs0;
@@ -62,7 +64,7 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
         temp_a1 = (*(s32 **)((s8 *)arg2 + 8));
         temp_s0 = (*(s32 **)((s8 *)temp_a1 + 0x6C));
         func_802BA1E4(temp_s0, temp_a1, arg0);
-        *(F32x3 *)&sp28[0] = *(F32x3 *)((char *)(D_8007BD50) + 0x0);
+        *(F32x3 *)&sp28[0] = *(F32x3 *)((char *)&D_8007BD50 + 0x0);
         if (func_802BA1A0((*(u8 *)((s8 *)temp_s0 + 0x40))) != 2) {
             temp_fs0 = *(f32 *)0x216910;
             sp28[0] += func_8022EBE8(temp_fs0);
@@ -89,7 +91,9 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
         sp18[0] = (*(f32 *)((s8 *)D_8006A510 + 0x80)) + func_8022EBE8(temp_fs0_5);
         sp18[1] = (*(f32 *)((s8 *)D_8006A510 + 0x84)) + func_8022EBE8(temp_fs0_5);
         temp_fs2 = *(f32 *)0x216938;
-        sp18[2] = (*(f32 *)((s8 *)D_8006A510 + 0x88)) + func_8022EBE8(temp_fs0_5);
+__repair_addr = (char *)((s8 *)D_8006A510 + 0x88);
+
+        sp18[2] = (*(f32 *)(__repair_addr)) + func_8022EBE8(temp_fs0_5);
         temp_fs1f = *(f32 *)0x216940;
         temp_fs0_6 = func_8022EC3C(temp_fs2) + temp_fs1f;
         temp_fs0f_2 = *(f32 *)0x216944;

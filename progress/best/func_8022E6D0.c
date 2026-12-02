@@ -9,6 +9,11 @@ inline static char *inline_fn(void *arg0)
   return (char *) arg0;
 }
 
+inline static f32 inline_fn2(char *arg0)
+{
+  return *((f32 *) (arg0 + 0x24));
+}
+
 void func_8022E6D0(void *arg0, s32 arg1, s32 arg2, void *arg3)
 {
   void *p8005EA2C_2;
@@ -51,11 +56,26 @@ void func_8022E6D0(void *arg0, s32 arg1, s32 arg2, void *arg3)
   if (D_8002C1B0 != 0)
   {
     void *temp;
-    do {
-        p8005EA2C_2 = D_8005EA2C;
-        p8005EA2C = p8005EA2C_2;
-    } while (0);
-    temp_fv1f = *((f32 *) (inline_fn(arg3) + 0)); do { do { do { temp_ft1 = *((f32 *) (inline_fn(arg3) + 4)); } while (0); } while (0); } while (0);
+    do
+    {
+      p8005EA2C_2 = D_8005EA2C;
+      p8005EA2C = p8005EA2C_2;
+    }
+    while (0);
+    temp_fv1f = *((f32 *) (inline_fn(arg3) + 0));
+    do
+    {
+      do
+      {
+        do
+        {
+          temp_ft1 = *((f32 *) (inline_fn(arg3) + 4));
+        }
+        while (0);
+      }
+      while (0);
+    }
+    while (0);
     do
     {
       temp = p8005EA2C + 0x3C; temp_v0 = temp; temp_ft0f = *((f32 *) (inline_fn(arg3) + 8));
@@ -63,7 +83,7 @@ void func_8022E6D0(void *arg0, s32 arg1, s32 arg2, void *arg3)
       *((f32 *) (inline_fn(&frame.s18_value) + 4)) = (((temp_fv1f * (*((f32 *) (inline_fn(temp_v0) + 0xC)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 0x10))))) + (temp_ft0f * (*((f32 *) (inline_fn(temp_v0) + 0x14))))) + (*((f32 *) (inline_fn(temp_v0) + 0x28))); p8005EA2C = p8005EA2C_2;
     }
     while (0);
-    temp_ft0 = (((temp_fv1f * (*((f32 *) (inline_fn(p8005EA2C) + 0x3C)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 4))))) + (temp_ft0f * (*((f32 *) (inline_fn(temp_v0) + 8))))) + (*((f32 *) (inline_fn(temp_v0) + 0x24)));
+    temp_ft0 = (((temp_fv1f * (*((f32 *) (inline_fn(p8005EA2C) + 0x3C)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 4))))) + (temp_ft0f * (*((f32 *) (inline_fn(temp_v0) + 8))))) + inline_fn2(inline_fn(temp_v0));
     var_a2 = arg0; frame.s18_value = temp_ft0;
     *((f32 *) (inline_fn(&frame.s18_value) + 8)) = (((temp_fv1f * (*((f32 *) (inline_fn(temp_v0) + 0x18)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0) + 0x1C))))) + (temp_ft0f * (*((f32 *) (inline_fn(temp_v0) + 0x20))))) + (*((f32 *) (inline_fn(temp_v0) + 0x2C)));
     do

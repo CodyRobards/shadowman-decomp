@@ -49,10 +49,10 @@ void func_8021FDEC(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, u
       ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m14 = (s8) arg6;
     }
     while (0);
-    do { ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m15 = (s8) arg7;
-    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m18 = (s8) arg8;
-    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m19 = (s8) arg9;
+    do { ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m18 = (s8) arg8;
+    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m15 = (s8) arg7;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m10 = arg5;
+    ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m19 = (s8) arg9;
     ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m1B = (s8) arg11; } while (0); } while (0);
     do { ((Rec_func_8021FDEC_temp_v0 *) temp_v0)->m1A = arg8;
     if (arg5 != 0)

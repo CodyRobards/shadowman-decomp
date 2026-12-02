@@ -60,8 +60,7 @@ s32 func_802DDBC0(void *arg0, s32 arg1, u8 arg2, s32 arg3, s32 arg4, s32 *arg5) 
                         var_v0_w2 = 5;
                         if (!(arg3 & 0x1F)) {
                             var_v0_w2 = 5;
-                            if ((*(s32 *)((s8 *)arg0 + 0)) & 1) {
-                                var_v1 = 2;
+                            var_v1 = 2; if ((*(s32 *)((s8 *)arg0 + 0)) & 1) {
                                 if (func_802DECCC(arg0) == 2) {
                                     goto block_8;
                                 }

@@ -27,11 +27,9 @@ int __repair_constant = 0x10;
     char *var_v0;
     f64 temp_f0;
     f64 temp_f0_2;
-    f64 temp_f14;
     f64 temp_f4;
     f64 temp_f4_2;
     f64 temp_f4_3;
-    f64 temp_f4_4;
     f64 var_f0;
     f64 var_f12;
     f64 var_f12_2;
@@ -70,14 +68,14 @@ int __repair_constant = 0x10;
     }
 temp = var_f14 / var_f12;
 } while (var_v0 != (D_102238 + 0x40));
-    temp_f14 = temp;
+    var_f14 = temp;
     var_a0 = (s32) ((f64) (*(f32 *)0x102278 / (f32) arg4) * *(f64 *)0x102290);
     sp40 = 0;
-    if (temp_f14 == *(f64 *)0x102298) {
-        var_f12_2 = temp_f14;
+    if (var_f14 == *(f64 *)0x102298) {
+        var_f12_2 = var_f14;
     } else {
         temp_f0 = *(f64 *)0x1022A0;
-        var_f4 = fabs(temp_f14);
+        var_f4 = fabs(var_f14);
         if (temp_f0 <= var_f4) {
             do {
                 {
@@ -94,7 +92,7 @@ temp = var_f14 / var_f12;
             } while (var_f4 < temp_f0_2);
         }
         var_f12_2 = var_f4;
-        if (!(*(f64 *)0x1022B8 < temp_f14)) {
+        if (!(*(f64 *)0x1022B8 < var_f14)) {
             var_f12_2 = -var_f12_2;
         }
     }
@@ -118,8 +116,8 @@ if (var_a0 != 0) goto __repair_rows__;
     }
     temp_f4_2 = var_f4 * var_f4;
     temp_f4_3 = temp_f4_2 * temp_f4_2;
-    temp_f4_4 = temp_f4_3 * temp_f4_3;
-    temp_f5 = (s32) temp_f4_4;
-    *arg5 = (s16) (s32) ((temp_f4_4 - (f64) (f32) (s16) temp_f5) * *(f64 *)0x1022E0);
+    temp_f4_2 = temp_f4_3 * temp_f4_3;
+    temp_f5 = (s32) temp_f4_2;
+    *arg5 = (s16) (s32) ((temp_f4_2 - (f64) (f32) (s16) temp_f5) * *(f64 *)0x1022E0);
     return (s16) temp_f5;
 }

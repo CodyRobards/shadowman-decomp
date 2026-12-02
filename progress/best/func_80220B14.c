@@ -43,7 +43,6 @@ void func_80220B14(void) {
     void *temp_t3_13;
     void *temp_t3_14;
     void *temp_t3_15;
-    void *temp_t3_16;
     void *temp_t3_17;
     void *temp_t3_2;
     void *temp_t3_3;
@@ -191,9 +190,9 @@ if (var_s4 < M2C_FIELD(var_s2, s16 *, 6)) goto __repair_rows;
             }
             temp_a0_4 = var_t3;
             if (var_s3 != 0) {
-                temp_t3_16 = (void *) ((8) + (s32) var_t3);
-                temp_a1 = temp_t3_16;
-                temp_t3_17 = (void *) ((8) + (s32) temp_t3_16);
+                temp_t3_15 = (void *) ((8) + (s32) var_t3);
+                temp_a1 = temp_t3_15;
+                temp_t3_17 = (void *) ((8) + (s32) temp_t3_15);
                 temp_v1_5 = temp_t3_17;
                 var_t3 = (void *) ((8) + (s32) temp_t3_17);
                 M2C_FIELD(temp_a0_4, s32 *, 0) = 0xE7000000;

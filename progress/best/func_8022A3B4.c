@@ -33,7 +33,7 @@ void func_8022A3B4(s32 arg0, u16 arg1, u16 arg2, void *arg3, void *arg4, s32 arg
  s16 temp_a1; s16 var_a2_2; s32 temp_a3; s32 temp_v1_2; s32 var_a2; s32 var_a3;
  u16 temp_a0; u16 temp_v1; u16 temp_v1_3; u16 var_s1; u16 var_s4; u16 var_s5; u16 var_s7; u16 var_v0;
  u8 *temp_s3; void *temp_s0; void *var_s2;
- var_s2=arg3; var_s7=arg1; var_s5=arg2; sp136=(u16)arg5;
+ var_s7=arg1; var_s5=arg2; sp136=(u16)arg5; var_s2=arg3;
  func_8022A358(arg0,(s16)arg5,&sp128,&sp12C);
  temp_fs0f=func_8022A308(arg0,(s16)arg5);
  if(var_s2!=NULL){ temp_fs0=*(f32*)0x201E38; do {
@@ -54,7 +54,8 @@ var_fa0 = var_fa0 * (*(f32*)0x201E3C/((*(f32*)((s8 *)temp_s0 + 0x10))-temp_fv0_2
  if(temp_a3!=0){if((*(u16*)((s8 *)temp_s0 + 8))&0x20){var_a2=(((struct __rows_var_s2_4 *)var_s2)->e[D_8007DC06].m0);var_a3=*(s32*)(((((s32)var_fa0*6)+D_8007DC06)*4)+temp_a3);var_a1=D_201E28;}
  else{var_a3=*(s32*)(((s32)var_fa0*4)+temp_a3);var_a2=(((struct __rows_var_s2_4 *)var_s2)->e[D_8007DC06].m0);var_a1=D_201E28;}}
  else {temp_a1=(*(s16*)((s8 *)temp_s0 + 0xA));if(temp_a1!=0){var_a1=D_201E28;var_a2=(((struct __rows_var_s2_4 *)var_s2)->e[D_8007DC06].m0);var_a3=func_801032F0(var_fa0,&sp20,temp_a1, var_a3);}
- else{var_a1=D_201E30;var_a2=(((struct __rows_var_s2_4 *)var_s2)->e[D_8007DC06].m0);var_a3=(s32)var_fa0;}}
+ else{
+ s32 var_a3;var_a1=D_201E30;var_a2=(((struct __rows_var_s2_4 *)var_s2)->e[D_8007DC06].m0);var_a3=(s32)var_fa0;}}
  do { func_801186D0(&sp20,var_a1,var_a2); } while (0);var_s0=&sp20;}
  else var_s0=*(s32**)(var_s2+((D_8007DC06 << 2)));
  if(!((*(u16*)((s8 *)var_s2 + 0x1E))&0x100)||(D_8005E6C0!=0)){temp_v1_3=(*(u16*)((s8 *)var_s2 + 0x1C));

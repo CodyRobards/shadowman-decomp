@@ -61,7 +61,7 @@ void func_80266F18(void *arg0) {
     f32 var_f25;
     f32 var_f6;
     s16 temp_s3;
-    s16 var_a0;
+    s32 var_a0;
     s32 temp_s6;
     s32 var_a0_2;
     s32 var_s0;
@@ -74,10 +74,10 @@ void func_80266F18(void *arg0) {
     temp_f22 = (*(f32 *)((s8 *)arg0 + 0xC));
     temp_f20 = (*(f32 *)((s8 *)arg0 + 0x10));
     temp_s6 = (*(s32 *)((s8 *)&D_80075518 + 0x30));
-    temp_s3 = (*(s16 *)((s8 *)&D_80075518 + 4));
-    temp_s0 = (temp_s3 * 0x38) + temp_s6;
-    temp_f25 = (*(f32 *)((s8 *)arg0 + 0x14));
+    do { temp_s3 = (*(s16 *)((s8 *)&D_80075518 + 4)); } while (0);
+    do { temp_s0 = (temp_s3 * 0x38) + temp_s6; } while (0);
     var_s4 = 0;
+    temp_f25 = (*(f32 *)((s8 *)arg0 + 0x14));
     temp_f23 = func_8011BA50((*(f32 *)((s8 *)temp_s0 + 0x24)));
     func_8023A0DC((*(f32 *)((s8 *)temp_s0 + 0xC)), (*(f32 *)((s8 *)temp_s0 + 0x10)), (*(s32 *)((s8 *)temp_s0 + 0x14)), sp18, arg0 + 0x34);
     var_s5 = 0;

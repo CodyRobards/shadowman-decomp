@@ -30,18 +30,13 @@ void func_8023512C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
         struct { unsigned char pad[20]; f32 value; } view_sp2C;
         struct { unsigned char pad[24]; f32 value; } view_sp30;
         struct { unsigned char pad[28]; f32 value; } view_sp34;
-        struct { unsigned char pad[32]; f32 value; } view_sp38;
+        f32 view_sp38_value;
         struct { unsigned char pad[36]; f32 value; } view_sp3C;
         struct { unsigned char pad[40]; f32 value; } view_sp40;
         struct { unsigned char pad[48]; f32 value; } view_sp48;
         struct { unsigned char pad[52]; f32 value; } view_sp4C;
         struct { unsigned char pad[56]; f32 value; } view_sp50;
     } m2c_initial_frame;
-
-             
-             
-             
-             
              
              
              
@@ -84,11 +79,11 @@ void func_8023512C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     temp_fv1 = M2C_FIELD(arg0, f32 *, 0x10);
     temp_fv0 = M2C_FIELD(arg0, f32 *, 0x14);
     m2c_initial_frame.view_sp24.value += sqrtf((temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0));
-    func_8023A0DC(m2c_initial_frame.view_sp18.value, m2c_initial_frame.view_sp1C.value, &m2c_initial_frame.view_sp18.value, m2c_initial_frame.view_sp20.value, &m2c_initial_frame.view_sp38.value, arg0 + 0x34);
-    m2c_initial_frame.view_sp38.value = (m2c_initial_frame.view_sp38.value + M2C_FIELD(arg0, f32 *, 0x58)) - M2C_FIELD(arg1, f32 *, 0x58);
+    func_8023A0DC(m2c_initial_frame.view_sp18.value, m2c_initial_frame.view_sp1C.value, &m2c_initial_frame.view_sp18.value, m2c_initial_frame.view_sp20.value, &m2c_initial_frame.view_sp38_value, arg0 + 0x34);
+    m2c_initial_frame.view_sp38_value = (m2c_initial_frame.view_sp38_value + M2C_FIELD(arg0, f32 *, 0x58)) - M2C_FIELD(arg1, f32 *, 0x58);
     m2c_initial_frame.view_sp3C.value = (m2c_initial_frame.view_sp3C.value + M2C_FIELD(arg0, f32 *, 0x5C)) - M2C_FIELD(arg1, f32 *, 0x5C);
     m2c_initial_frame.view_sp40.value = (m2c_initial_frame.view_sp40.value + M2C_FIELD(arg0, f32 *, 0x60)) - M2C_FIELD(arg1, f32 *, 0x60);
-    func_80239FCC(&m2c_initial_frame.view_sp38.value, &m2c_initial_frame.view_sp48.value, arg1 + 0x34);
+    func_80239FCC(&m2c_initial_frame.view_sp38_value, &m2c_initial_frame.view_sp48.value, arg1 + 0x34);
     temp_fv0 = m2c_initial_frame.view_sp28.value - m2c_initial_frame.view_sp48.value;
     temp_fv0_3 = m2c_initial_frame.view_sp2C.value - m2c_initial_frame.view_sp4C.value;
     temp_fv0_4 = m2c_initial_frame.view_sp30.value - m2c_initial_frame.view_sp50.value;

@@ -14,6 +14,7 @@ typedef struct {
 } Frame48;
 
 s32 func_8028DD98(s32 arg0, f32 arg1) {
+    void *p8007AFF8;
     char *__base_D_212078;
     Frame48 fr;
     f32 temp_fv0f;
@@ -25,7 +26,8 @@ s32 func_8028DD98(s32 arg0, f32 arg1) {
         return 1;
     }
     base = D_80075568;
-    ap = (char *)D_8007AFF8;
+    p8007AFF8 = D_8007AFF8;
+    ap = (char *)p8007AFF8;
     do { temp_fv0f = *(f32 *)0x2154E4;
     if (*(f32 *)(ap + 0x6C) != temp_fv0f) {
         *(f32 *)(ap + 0x6C) = temp_fv0f;
@@ -34,7 +36,8 @@ s32 func_8028DD98(s32 arg0, f32 arg1) {
     fr.f1 = *(f32 *)(base + 0x28) + *(f32 *)0x2154E8;
     cur = (char *)D_8006A4FC; } while (0);
     __base_D_212078 = D_212078;
-    temp_fv0f = *(f32 *)(cur + 0x28) + *(f32 *)((*(u8 *)(ap + 0x40) * 0x6C) + (__base_D_212078 + 0x30)) + *(f32 *)0x2154EC;
+    p8007AFF8 = D_8007AFF8;
+    temp_fv0f = *(f32 *)(cur + 0x28) + *(f32 *)((*(u8 *)(((char *)p8007AFF8) + 0x40) * 0x6C) + (__base_D_212078 + 0x30)) + *(f32 *)0x2154EC;
     func_8026FCC4(*(s32 *)(base + 0x24), fr.f1, *(s32 *)(base + 0x2C), *(s32 *)(cur + 0x24), temp_fv0f, *(s32 *)(cur + 0x2C), *(f32 *)0x2154F0);
     return 0;
 }
