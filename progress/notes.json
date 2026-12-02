@@ -4888,15 +4888,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8500b7fa3a4cc3dbd7730d0a9c71cabd4d4fa6d4bc8f2cbd8945ff41ab6ca6f0"
  },
  {
-  "function": "func_802876D4",
-  "text": "Best 1140 (48.1%) \u2014 restore via get_candidate(base=\"saved_best\"); saved_best is the 1140 source (revision 6268426b8fcf25d362c9): struct {s32 f10; s32 f14; s32 f18;} copied from D_80075568[9..11], then *(f32*)&f14 += *(f32*)0x214FFC, then func_8010E590(D_80034B78, &frame). The target copies D_80075568 fields into the frame as integer words, then does the float add on the stored word; the frame is at sp+0x10 and the call is through a0/a1. Mismatch left: the target computes the base address lui/addiu into $v0 and loads 0x24/0x28/0x2c into $v1/$a2/$a3 before any stores; mine uses $v1 and loads 0x28 first. Tried: wrapping loads in temporaries (no change, 1140); float-typed f14 field (2245, worse). Next step: write the three loads as one block before the stores with the struct's f10 from a temp of type s32 and f14 from the same base, so the compiler orders lw 0x24/0x28/0x2c ahead of the sw's.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795494500.2606983,
-  "score_before": 1650,
-  "score_after": 1140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
- },
- {
   "function": "func_802886B8",
   "text": "Best 450. Target: frame 0x18 with ra; calls func_8027003C, then loads obj from D_8007AFF8 and ORs 0x10 into +0x48 and 0x22088 into +0x44; calls func_8027206C(6,0x4B,0x22088) and func_8027006C. Mismatch: compiler emits lui/ori of 0x22088 twice; target keeps one a2 value live into the or. A local flags var, or flags set before obj, gave 766 or 450. Next step: try the constant as a shared local declared before func_8027003C.",
   "by": "claude-haiku-low-1",
@@ -20406,15 +20397,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5cd1f2c5d8681aca49902318e9e06dbe1a139e4ec5ca44aebd83ac64660eaadb"
  },
  {
-  "function": "func_802876D4",
-  "text": "Score 20 verified; exact core address/load pattern obtained with `s32 *src; src = D_80075568; frame.f10 = src[9]; frame.f14 = src[10]; frame.f18 = src[11];` then float add and call. Remaining only register allocation for words at offsets 0x28/0x2c: target loads into a2/a3 and stores from them; candidate uses a0/v0. Failed/worse: float frame (1750), pointer arithmetic +24 offsets (875), unsigned words (same 20), declaration/temp changes (no improvement); call do-while scope regresses. Keep baseline 38a6c41dc3b7bc275537, not later experimental candidates.\nExplicit global pointer local recovers exact 22-instruction shape and score 20. Wider u32 words retained same register diff; adding call scope caused 910; float struct score 1750.\nRemaining only load/store register assignment for the second and third words (target a2/a3, C a0/v0).",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795571055.7927237,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
- },
- {
   "function": "func_8028C494",
   "text": "Target contains movn $zero,$zero,$s0 followed by trap tge $zero,$sp,409 then two jr $ra/nop pairs; ordinary C trap macro lowers to a helper call and does not reproduce these instructions. The remaining local constant and call scope repairs both scored 1200.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22653,14 +22635,6 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
- },
- {
-  "function": "func_802876D4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a short session and released without compiling. Best saved candidate is the score-20 version (see the handoff notes). Next step: start from get_candidate(base=\"saved_best\") and fix only the register allocation of the 0x28/0x2c word copies (target uses a2/a3).",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795578110.1831903,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_802B6FA4",
@@ -26702,15 +26676,6 @@
   "score_before": 2355,
   "score_after": 2355,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
-  "function": "func_802876D4",
-  "text": "Saved best score 20 reverified repeatedly. Target\u2019s only mismatches: loads from source offsets 0x28/0x2c go directly to $a2/$a3 and then store to stack offsets 0x14/0x18; candidate loads into $a0/$v0. Declaration ordering, signedness, statement swaps, explicit loop/backedge, hoisting, and typed pointer/source alias all failed or regressed; preserve saved revision 38a6c41dc3b7bc275537.\ntyped s32* source alias; equal output; statement order / local repair variants no improvement.\nNo known change preserves exact code while influencing register allocation.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795585197.4449177,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
  },
  {
   "function": "func_802304E0",
@@ -39469,15 +39434,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d9cdb9a6c47bd59b8ea0d15891501d9666841aafe9f7c90a1b7465d6fe29b691"
  },
  {
-  "function": "func_802876D4",
-  "text": "Saved candidate rechecked 20. Target only mismatch is four regs: target lw $a2/$a3 from offsets 0x28/0x2c then sw stack 0x14/0x18; candidate uses $a0/$v0. Local families declaration order, signedness, temp hoist and block temp: neutral/worse; loops worsened. Typed source struct read preserved same diff. Attempted inline register binding was rejected by policy; no asm allowed.\nCompile/recheck saved source; local repair families; typed source struct; inline binding rejected.\nNo improvement; typed source same diff. Keep do/while. Candidate best 20.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795672470.4554281,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
- },
- {
   "function": "func_8011C5E0",
   "text": "Session (claude-haiku-low-31): released early, with the reason stated. Flattened version scored 3160 (worse than saved 3040). The linker still reports `.rdata+0x0` references where the ROM has none, so the f64 constant loads are the blocker, not the control flow. Saved best (3040) stands. Next step: resolve the constant-load shape first (ldc1 from %lo(?.rdata) vs lui $at,0x10 base at 0x102BD0-0x102BF0), then fix the bc1t/bc1f targets (the target shares one epilogue for both early-exit branches).",
   "by": "claude-haiku-low-31",
@@ -40634,15 +40590,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "func_802876D4",
-  "text": "Rechecked saved best score 20 (4 register-only differences). declaration_order scored 32, signedness tied, temporary-hoist auto variant invalid initializer; struct-copy rewrite incompatible struct types. Current best is restored revision 38a6c41dc3b7bc275537. Next step: test a shared named Words3 struct type for source and destination assignment or source pointer cast to encourage target $a2/$a3 loads.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795675237.4335043,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
  },
  {
   "function": "func_8028C3F0",
@@ -54406,15 +54353,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ff16d82b220b51450fe910a9223df8794c49e838cdc8304ed63ee8ebee39d6dd"
  },
  {
-  "function": "func_802876D4",
-  "text": "Saved best (score 20, 4 register-only diffs: target uses a2/a3 for the 0x28/0x2c word copies) remains the best. Rejected this session: Words3 struct copy (810, addresses via $t0 with offsets 0/4/8 from D_8007558C); pointer-indexed p[0..2] (875, same addressing problem). Both reach D_8007558C instead of D_80075568+0x24, so the base offset is wrong. Next step: keep the saved-best scalar form and try a struct typed as D_80075568 with fields starting at index 9 so the base stays %lo(D_80075568).",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795726924.9532142,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
- },
- {
   "function": "func_80108908",
   "text": "Rechecked inherited saved candidate at 1417; local return/guard variants no gain/worsened. New typed record attempt with arg5 s32 and s32* record was 1942, so worse. Target clearly reads arg5 as stack byte lbu $s0,0x47($sp) (likely u8/s8 parameter), then computes andi 0xff after successful allocator. Original candidate uses u8 arg5 and raw byte stores; preserve it. Main mismatch is early prologue/stack and allocator return register allocation; compile budget reached move-on. No claim remains after release. Next possibility is adjust local record pointer/callee return type based on func_801088D4 exact declaration s32*, and target D_8004DF20 is OSMesgQueue*.\n\nSaved best 1417 rechecked; guard/return reshapes no benefit. Typed struct and s32 arg5 experiment scored 1942, worse. Target loads arg5 via lbu from stack offset 0x47; original u8 arg5 likely necessary. Exhausted move-on budget; next experiment could use s32* allocator result and exact OSMesgQueue* queue type while preserving u8 arg5 and best control flow.",
   "by": "codex-gpt-6-luna-low-7",
@@ -59178,15 +59116,6 @@
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:37f2589e22d1bebb2abcd625c192512eacb115638a71d863f7350c3b2e1e556f"
  },
  {
-  "function": "func_802876D4",
-  "text": "Best stays 20 (99.0%). Target uses $a2/$a3 for words 10/11 in the copy to the frame; candidate uses $a0/$v0. Tried: separate s32 temporaries a/b/c loaded before copying into the frame struct (20, same diff). Next step: try loading words 10 and 11 directly into the frame members in the reverse order, or a struct copy of words 9-11 into a temp with the float add applied afterward.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795808207.2406785,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
- },
- {
   "function": "func_801102D0",
   "text": "Session haiku-low: restored saved_best (45) and recompiled: still 45 (99%). This exact source was already reached 31 times, so it is a plateau. Diff is register allocation only: target keeps the synth pointer in $s4 and the delay in $s3 (sw $s4,0x20(sp) first, move $s4,$a0), while mine swaps them. Next step: stage the sink load through a local or struct field (see share_knowledge #30064771141) and try a different statement order for the unitDelay/synthTime loads, not another declaration reorder.",
   "by": "claude-haiku-low-11",
@@ -62085,15 +62014,6 @@
   "created_at": 1795820342.7044463,
   "score_before": 1340,
   "score_after": 1340
- },
- {
-  "function": "func_802876D4",
-  "text": "Tried reverse-order loads of words 9-11 into the frame (f18 first): score 41, worse than saved best 20. It shifts the frame slots (sw to 0x10/0x14/0x18 reordered), so it is not the fix. Saved best (20) remains the starting point; diff is register choice for words 10/11 ($a2/$a3 in target). Next step: keep the saved best and try a struct copy of words 9-11 as one Words3-style assignment (see shared guidance) into __repair_frame.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795820367.1858847,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
  },
  {
   "function": "func_80262ADC",
@@ -73818,15 +73738,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:79df7b7e71fc8473849627e469c8b84d774f62320bb3cb70ca096b60262c63ee"
  },
  {
-  "function": "func_802876D4",
-  "text": "Session (claude-haiku-5-5): compiled the saved best (score 20, 4 register diffs: target a2/a3 for words 10/11, we use a0/v0). Tried Words3 struct-copy of D_80075568[9..11] into a single local: score 810, worse (compiler loads via $t0 base). Not retried further. Next step: try a local-lifetime change that keeps the three scalar loads but reorders only the second/third store group, not the struct copy.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795937760.4930859,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
- },
- {
   "function": "func_802A0B68",
   "text": "Compiles at revision 9ee6545c5694a8eb6d06, score 1944 (same as saved best). Residual: frame -0x38 vs target -0x40; saved regs at 0x18.. vs 0x20..; target loads 4($s0)/8($s0) into t0/t1 that ours lacks. Next step: raise frame by 0x8 (extra 8-byte local), then add the sp10/sp14/sp18 loads from arg0 offsets 4 and 8.",
   "by": "claude-haiku-low-3",
@@ -83387,15 +83298,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
  },
  {
-  "function": "func_802876D4",
-  "text": "Session stopped early. My one trial (scalar locals instead of the saved __repair_frame struct, 3 scalars at f10/f14/f18) scored 227, worse than the saved best 20; the struct layout matters. Saved best (20) is still the starting point; target differs in stack frame size (-0x28 vs -0x20) and register choice for words 10/11. Next step: restore saved_best and try a local-lifetime change that keeps the struct and reorders only the second/third store group.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795968234.611133,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
- },
- {
   "function": "func_802B6E08",
   "text": "claude-haiku-5-5 (low): two more shapes tried, both worse than saved 445. (a) pointer-local `p[0]==1`, `D_80074BB0==8`, `return (u32)(p[1]-0xF)<2`: 500. (b) nested if/else with `var_v0=1/0` assigned via the if arm: 830 (compiler emitted bnel and move $a0,$zero). The residual is the same as prior handoffs: target keeps the D_800458F0 base in $a0 and uses bne/bnez with delay-slot moves into $v0, which C shapes here don't produce. Next step: keep the saved 445 draft and only try a return-via-bnez shape with the `addiu $v0,$zero,1` in the delay slot (e.g. `return` of a s32 computed by a conditional expression in the last test), not another if-chain.",
   "by": "claude-haiku-low-9",
@@ -86961,15 +86863,6 @@
   "score_before": 1725,
   "score_after": 845,
   "handoff_inputs": "9104def72e05eff942cecdea325d12da554f88265c6d376cd86584d905738c15:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d736405855b02efc3113f9c505bb890a57bb74cf4b8e29f139ec4ddfea0083d2"
- },
- {
-  "function": "func_802876D4",
-  "text": "Verified score 20 candidate retained. Four register mismatches remain: target uses a2/a3 for outgoing copied words; candidate uses a0/v0. Local repairs, initializer reorder, volatility, and block copy gave no improvement; block copy worsened to 1735, then saved best was restored and recompiled. Moving on after 12/20 attempts with no improvement.\nLocal repairs scored 620/1140; initializer reorder 41; volatile fields/store and &frame.f10 were neutral. Block-copy rewrite scored 1735; restored and recompiled 20-point best.\nNo improvement; four register substitutions remain.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796076995.3197603,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
  },
  {
   "function": "func_802BA730",
@@ -93058,5 +92951,112 @@
   "score_before": 900,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4f719f0cbeb96ea3c7fe7a8652d8411f16d46bda7746ca06158727da0a922770"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Best 1140 (48.1%) \u2014 restore via get_candidate(base=\"saved_best\"); saved_best is the 1140 source (revision 6268426b8fcf25d362c9): struct {s32 f10; s32 f14; s32 f18;} copied from D_80075568[9..11], then *(f32*)&f14 += *(f32*)0x214FFC, then func_8010E590(D_80034B78, &frame). The target copies D_80075568 fields into the frame as integer words, then does the float add on the stored word; the frame is at sp+0x10 and the call is through a0/a1. Mismatch left: the target computes the base address lui/addiu into $v0 and loads 0x24/0x28/0x2c into $v1/$a2/$a3 before any stores; mine uses $v1 and loads 0x28 first. Tried: wrapping loads in temporaries (no change, 1140); float-typed f14 field (2245, worse). Next step: write the three loads as one block before the stores with the struct's f10 from a temp of type s32 and f14 from the same base, so the compiler orders lw 0x24/0x28/0x2c ahead of the sw's.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795494500.2606983,
+  "score_before": 1650,
+  "score_after": 1140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Score 20 verified; exact core address/load pattern obtained with `s32 *src; src = D_80075568; frame.f10 = src[9]; frame.f14 = src[10]; frame.f18 = src[11];` then float add and call. Remaining only register allocation for words at offsets 0x28/0x2c: target loads into a2/a3 and stores from them; candidate uses a0/v0. Failed/worse: float frame (1750), pointer arithmetic +24 offsets (875), unsigned words (same 20), declaration/temp changes (no improvement); call do-while scope regresses. Keep baseline 38a6c41dc3b7bc275537, not later experimental candidates.\nExplicit global pointer local recovers exact 22-instruction shape and score 20. Wider u32 words retained same register diff; adding call scope caused 910; float struct score 1750.\nRemaining only load/store register assignment for the second and third words (target a2/a3, C a0/v0).",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795571055.7927237,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a short session and released without compiling. Best saved candidate is the score-20 version (see the handoff notes). Next step: start from get_candidate(base=\"saved_best\") and fix only the register allocation of the 0x28/0x2c word copies (target uses a2/a3).",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795578110.1831903,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Saved best score 20 reverified repeatedly. Target\u2019s only mismatches: loads from source offsets 0x28/0x2c go directly to $a2/$a3 and then store to stack offsets 0x14/0x18; candidate loads into $a0/$v0. Declaration ordering, signedness, statement swaps, explicit loop/backedge, hoisting, and typed pointer/source alias all failed or regressed; preserve saved revision 38a6c41dc3b7bc275537.\ntyped s32* source alias; equal output; statement order / local repair variants no improvement.\nNo known change preserves exact code while influencing register allocation.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795585197.4449177,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Saved candidate rechecked 20. Target only mismatch is four regs: target lw $a2/$a3 from offsets 0x28/0x2c then sw stack 0x14/0x18; candidate uses $a0/$v0. Local families declaration order, signedness, temp hoist and block temp: neutral/worse; loops worsened. Typed source struct read preserved same diff. Attempted inline register binding was rejected by policy; no asm allowed.\nCompile/recheck saved source; local repair families; typed source struct; inline binding rejected.\nNo improvement; typed source same diff. Keep do/while. Candidate best 20.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795672470.4554281,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Rechecked saved best score 20 (4 register-only differences). declaration_order scored 32, signedness tied, temporary-hoist auto variant invalid initializer; struct-copy rewrite incompatible struct types. Current best is restored revision 38a6c41dc3b7bc275537. Next step: test a shared named Words3 struct type for source and destination assignment or source pointer cast to encourage target $a2/$a3 loads.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795675237.4335043,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Saved best (score 20, 4 register-only diffs: target uses a2/a3 for the 0x28/0x2c word copies) remains the best. Rejected this session: Words3 struct copy (810, addresses via $t0 with offsets 0/4/8 from D_8007558C); pointer-indexed p[0..2] (875, same addressing problem). Both reach D_8007558C instead of D_80075568+0x24, so the base offset is wrong. Next step: keep the saved-best scalar form and try a struct typed as D_80075568 with fields starting at index 9 so the base stays %lo(D_80075568).",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795726924.9532142,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Best stays 20 (99.0%). Target uses $a2/$a3 for words 10/11 in the copy to the frame; candidate uses $a0/$v0. Tried: separate s32 temporaries a/b/c loaded before copying into the frame struct (20, same diff). Next step: try loading words 10 and 11 directly into the frame members in the reverse order, or a struct copy of words 9-11 into a temp with the float add applied afterward.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795808207.2406785,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Tried reverse-order loads of words 9-11 into the frame (f18 first): score 41, worse than saved best 20. It shifts the frame slots (sw to 0x10/0x14/0x18 reordered), so it is not the fix. Saved best (20) remains the starting point; diff is register choice for words 10/11 ($a2/$a3 in target). Next step: keep the saved best and try a struct copy of words 9-11 as one Words3-style assignment (see shared guidance) into __repair_frame.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795820367.1858847,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Session (claude-haiku-5-5): compiled the saved best (score 20, 4 register diffs: target a2/a3 for words 10/11, we use a0/v0). Tried Words3 struct-copy of D_80075568[9..11] into a single local: score 810, worse (compiler loads via $t0 base). Not retried further. Next step: try a local-lifetime change that keeps the three scalar loads but reorders only the second/third store group, not the struct copy.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795937760.4930859,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Session stopped early. My one trial (scalar locals instead of the saved __repair_frame struct, 3 scalars at f10/f14/f18) scored 227, worse than the saved best 20; the struct layout matters. Saved best (20) is still the starting point; target differs in stack frame size (-0x28 vs -0x20) and register choice for words 10/11. Next step: restore saved_best and try a local-lifetime change that keeps the struct and reorders only the second/third store group.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795968234.611133,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
+ },
+ {
+  "function": "func_802876D4",
+  "text": "Verified score 20 candidate retained. Four register mismatches remain: target uses a2/a3 for outgoing copied words; candidate uses a0/v0. Local repairs, initializer reorder, volatility, and block copy gave no improvement; block copy worsened to 1735, then saved best was restored and recompiled. Moving on after 12/20 attempts with no improvement.\nLocal repairs scored 620/1140; initializer reorder 41; volatile fields/store and &frame.f10 were neutral. Block-copy rewrite scored 1735; restored and recompiled 20-point best.\nNo improvement; four register substitutions remain.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796076995.3197603,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
  }
 ]
