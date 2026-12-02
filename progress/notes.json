@@ -5283,15 +5283,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e31dde268eb57aa4e97f910c454c6048052e5cfda294305a6ffa702da9e0428c"
  },
  {
-  "function": "func_802A07D0",
-  "text": "Not matched. Best saved is 400 (from earlier attempt; the m2c draft scored 1340). Target keeps arg2/arg3 live in $f20/$f21 across the func_80296BC0 call, so the frame is 0x30 with f20/f21 spilled at 0x20/0x28. Tried: (a) m2c draft cleaned to plain pointer arithmetic, 1340; (b) struct copy of 3 words from arg1 to +0x18 with 0x215EC4 as the second float, 1382, which made frame size 0x38 and spilled f21/f22 instead. Next step: force arg2/arg3 to be read before the func_80296BC0 call (e.g., copy them into locals at function entry) so the compiler keeps them in f20/f21, and check that the second float constant is 0x215EC8 (the target reads 0x5ec8 at the end, 0x5ec4 earlier).",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795495282.597416,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5099c8cf1483ab1076cf1cf4fb6abfdea7d7d48dcd97dfc27b35d28ecef6fbd3"
- },
- {
   "function": "func_8029CBF8",
   "text": "Best 1380 (70%) is the saved source. The 1550 variants lose the frame/ra save and test arg0 instead of the fn pointer. Pre-loading the fn pointer changed nothing.",
   "by": "claude-haiku-low-1",
@@ -21153,15 +21144,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a4f9e7312ae7f42df52683f7e57d86f7301f2e4dbd58d235703b355b233b814d"
  },
  {
-  "function": "func_802A07D0",
-  "text": "Rechecked original saved candidate scored 675 under current inputs (historical saved score 280 was from changed inputs and not comparable). Correcting the addend from *(f32*)0x215EC8 to *(f32*)0x215EC4 improved to 400. Giving that corrected value a named temp yielded 535; reverting the temp form restored 400. Remaining residual is float load/order/register assignment: target loads 0x215EC4 into f12 before the later call path and loads 0x215EC8 after; target then loads object +0x5C to f1, subtracts f1 from f2, adds f2 to f0, multiplies into f1, and stores f1 at +0x54. Current score 400 source computes equivalent arithmetic but address loads/register use are ordered differently. Reapplying corrected-address candidate after saved-best restore kept score 400. Moved on at 4/4.\ncorrect 0x215EC4 addend scored 400; separate temp for 0x215EC4 scored 535; restored corrected address returned 400\nconstant/address correction is validated and saved; temp-based variant worsened",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795573893.010893,
-  "score_before": 280,
-  "score_after": 280,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5099c8cf1483ab1076cf1cf4fb6abfdea7d7d48dcd97dfc27b35d28ecef6fbd3"
- },
- {
   "function": "func_80291F6C",
   "text": "Saved best rechecked at 4277. Added an unused volatile f64, score 4279; removing it restored 4277. Candidate has four %61 operations across two calls; KMC emits break-7 checks and compares instead of target raw div/mfhi. The target loads global floats at 0x2157C8/CC; source includes those values. Tried compiler_experiments with KMC -mno-check-zero-division (unsupported/no compile) and SN-281 (same score 4277). Existing saved best is retained.",
   "by": "codex-gpt-6-luna-low-1",
@@ -23073,15 +23055,6 @@
   "score_before": 4651,
   "score_after": 1790,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ab44adbe70ed71d93641ee52d8828e912ab779e624be3236a626641a26cc2d1f"
- },
- {
-  "function": "func_802A07D0",
-  "text": "Not matched. Saved best 280 unchanged. Tried: (a) post-call 0x215EC8 load with word-copy struct, 1800 (worse); (b) dropped arg3 param and read 0x215EC4 as a global, 807 (worse). Target keeps arg3 live in a callee-saved float across func_80296BC0 (sdc1 $f21 spill, 0x30 frame, mtc1 $a3,$f21), which neither variant reproduces. Further edits here are unlikely to close the gap without a new hypothesis about that spill.\nPost-call 0x215EC8 load, and dropping arg3 in favour of a global 0x215EC4 read.\nBoth worse (1800 and 807). Saved best 280 unchanged.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795579096.114996,
-  "score_before": 280,
-  "score_after": 280,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5099c8cf1483ab1076cf1cf4fb6abfdea7d7d48dcd97dfc27b35d28ecef6fbd3"
  },
  {
   "function": "func_8029A6B8",
@@ -93058,5 +93031,32 @@
   "score_before": 1055,
   "score_after": 280,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:fb5e07073519ca9e80f953e103c8b95dcd7edbccc2b365dbb4d57b93ec5fa003"
+ },
+ {
+  "function": "func_802A07D0",
+  "text": "Not matched. Best saved is 400 (from earlier attempt; the m2c draft scored 1340). Target keeps arg2/arg3 live in $f20/$f21 across the func_80296BC0 call, so the frame is 0x30 with f20/f21 spilled at 0x20/0x28. Tried: (a) m2c draft cleaned to plain pointer arithmetic, 1340; (b) struct copy of 3 words from arg1 to +0x18 with 0x215EC4 as the second float, 1382, which made frame size 0x38 and spilled f21/f22 instead. Next step: force arg2/arg3 to be read before the func_80296BC0 call (e.g., copy them into locals at function entry) so the compiler keeps them in f20/f21, and check that the second float constant is 0x215EC8 (the target reads 0x5ec8 at the end, 0x5ec4 earlier).",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795495282.597416,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5099c8cf1483ab1076cf1cf4fb6abfdea7d7d48dcd97dfc27b35d28ecef6fbd3"
+ },
+ {
+  "function": "func_802A07D0",
+  "text": "Rechecked original saved candidate scored 675 under current inputs (historical saved score 280 was from changed inputs and not comparable). Correcting the addend from *(f32*)0x215EC8 to *(f32*)0x215EC4 improved to 400. Giving that corrected value a named temp yielded 535; reverting the temp form restored 400. Remaining residual is float load/order/register assignment: target loads 0x215EC4 into f12 before the later call path and loads 0x215EC8 after; target then loads object +0x5C to f1, subtracts f1 from f2, adds f2 to f0, multiplies into f1, and stores f1 at +0x54. Current score 400 source computes equivalent arithmetic but address loads/register use are ordered differently. Reapplying corrected-address candidate after saved-best restore kept score 400. Moved on at 4/4.\ncorrect 0x215EC4 addend scored 400; separate temp for 0x215EC4 scored 535; restored corrected address returned 400\nconstant/address correction is validated and saved; temp-based variant worsened",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795573893.010893,
+  "score_before": 280,
+  "score_after": 280,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5099c8cf1483ab1076cf1cf4fb6abfdea7d7d48dcd97dfc27b35d28ecef6fbd3"
+ },
+ {
+  "function": "func_802A07D0",
+  "text": "Not matched. Saved best 280 unchanged. Tried: (a) post-call 0x215EC8 load with word-copy struct, 1800 (worse); (b) dropped arg3 param and read 0x215EC4 as a global, 807 (worse). Target keeps arg3 live in a callee-saved float across func_80296BC0 (sdc1 $f21 spill, 0x30 frame, mtc1 $a3,$f21), which neither variant reproduces. Further edits here are unlikely to close the gap without a new hypothesis about that spill.\nPost-call 0x215EC8 load, and dropping arg3 in favour of a global 0x215EC4 read.\nBoth worse (1800 and 807). Saved best 280 unchanged.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795579096.114996,
+  "score_before": 280,
+  "score_after": 280,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5099c8cf1483ab1076cf1cf4fb6abfdea7d7d48dcd97dfc27b35d28ecef6fbd3"
  }
 ]
