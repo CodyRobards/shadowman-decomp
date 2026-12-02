@@ -815,15 +815,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Best 440 (rev e06bf8d2784e20c97775): struct Rec, float via *(f32*)0x2144B8 (matches lui $at), local p=D_8007AFF8 after call, flags|=4 before A0 stores, |=0x4000 after. Remaining: target has lw flags after sw 0x108, then A0,A6 stores, then ori 4; sw; ori 0x4000; sw (not merged to ori 0x4004). All my attempts (t temp, volatile, repeated D_8007AFF8 reload) either merge into ori 0x4004 or worsen. Next step: try different statement order/ split flags into two separate struct-field views (union) to stop combine.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795231440.9501922,
-  "score_before": 1895,
-  "score_after": 440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_8027C03C",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 25; 8 differing rows (4 register, 2 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: sra $a0, $v0, 0x1f\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ori $v1, $v1, 0x409\n  = mult $v0, $v1\n> T:  | C: sra $a0, $v0, 0x1f\ni T: addiu $a0, $zero, 0x11 | C: addiu $a1, $zero, 0xa\n< T: sra $a1, $v0, 0x1f | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-claude-sonnet-5-5-3",
@@ -2542,15 +2533,6 @@
   "score_before": 395,
   "score_after": 395,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e5e6f2b1b0fece12a50fe327d585c06145fa3e7a3b457bac8a3152eb16135a28"
- },
- {
-  "function": "func_8027AA00",
-  "text": "Saved best revision 791a22b4ac89df638790 scores 340. Target assembly loads flags at offset 0x44 before storing f_A0=6, stores 0x96, clears f_C4, updates flags |=4 then |=0x4000. Best C's p->f_A0 assignment uses v0 instead of target a0 and produces extra flag reloads; saved best must be retained. Local repair families (int prototype, address, temp hoist, store order, allocation lever) gave no improvement; moving p->f_A0 earlier worsened. Added volatile read experiment changed stack frame 0x20 to 0x28 and score 588; restored saved_best. Next step: try giving p->flags |=4 as a direct expression sequenced before the field stores while keeping struct pointer handling and test if this lets GCC retain flags in v0 across the stores.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795489232.3320577,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_802439A0",
@@ -14965,15 +14947,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:87a511c418d3bbc985994e4246cfbaf1e015e0a34c23e48f2311d0975d6f2d2a"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Saved best remains revision 791a22b4ac89df638790 at 340. Tried moving the flags |= 4 before the A0 store (volatile p): scored 490, worse. Its diff is one extra lw of flags (0x44) and a different ori ordering: the target keeps the flag value in a0 and stores 6/0x96 via a0. Next step: from saved_best, keep the flags value in a temp loaded before the A0 store, so the final flags store is a single ori 0x4000 sequence matching the target's ori 4 / ori 0x4000 / sw pattern.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795547866.498591,
-  "score_before": 490,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_8025D4C4",
   "text": "Best 150 (95.1%). Remaining diff: target loads the head D_80074BA4 into $s0 and reads (s0) for the first `beqz`, then reuses $s0 for the swap; mine reloads through $v0 and uses $v1/$a1 for the swap. Tried: explicit `head` variable (still 150, same asm). Next step: keep the head pointer live across the whole function (e.g. store head in a saved register and do the swap via that register), or try swapping the order of the two globals' loads.",
   "by": "claude-haiku-low-6",
@@ -16958,15 +16931,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Saved best 791a22b4ac89df638790 freshly rechecked score 340. Tested explicit `flags = p->flags; ... flags |=4; p->flags=flags; flags|=0x4000; p->flags=flags;` via ordinary compile_and_diff; score tied at 340 (45 vs target 44 instructions), discard. Diff starts with flags load allocated to $a0 rather than target $v0, constants use $v0 rather than $a0, and an extra final flags store; target loads flags into $v0, sets shorts via $a0, stores flags after each OR with last store in jal delay slot. Prior move-flags-before-store rewrite scored 490. Keep saved best; next explore statement/declaration order affecting register allocation and branch/store ordering, not repeat simple temp.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795553396.073833,
-  "score_before": 490,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_80267A40",
   "text": "Current candidate scores 740; saved best 720. Target does a signed `x % 3` (sra/subu trick) then tests the remainder with beq/slti/beqz/bnez in a different block order than the draft's if/else-if chain: target's first branch is `beq $v1,$v0` (remainder == 0 path to the 0x2F/0x2D tail), and it materialises D_80075568 in $a0 after the branch, not before. Next step: restore saved_best and try a switch-like form with case 0 separated, keeping the three calls in target order.",
   "by": "claude-haiku-low-6",
@@ -18369,15 +18333,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Best stays 340 (revision 791a22b4ac89df638790). Tried: non-volatile flags temp (575, worse); volatile flags temp loaded after f_108 store (340, same diff as before). Remaining diff: target keeps flags in $v0 with constants in $a0, one store after each OR, no extra store; ours uses $a0 for flags and adds an extra sw plus a nop. Next step: from saved best, try_local_repairs on register order for the flags temp.\nnon-volatile flags temp (575); volatile flags temp after f_108 store (340, no gain)\nno score improvement beyond saved 340",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795558684.9722161,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_80254840",
   "text": "Rewrote with typed pointers and explicit *(void**) loads; current-profile compiles scored 465 (0x28 frame, s1/s2 used, s3 holds arg0) and 830-1356 for other rewrites.\nNo improvement; saved 135 remains best. Candidate 465 is worse.",
   "by": "claude-haiku-low-1",
@@ -18997,15 +18952,6 @@
   "created_at": 1795560419.052977,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_8027AA00",
-  "text": "Session (haiku-low-4): best stays 340 (revision 791a22b4ac89df638790). No improvement from: `p->flags |= 4; p->flags |= 0x4000;` (340, same diff); `p->flags = (p->flags | 4) | 0x4000;` (530, worse: folds to ori 0x4004, deletes the middle store); local `fl` with one final store (530, worse, same fold). Target needs two separate ori (4, then 0x4000) on flags before a single sw 0x44; the compiler doesn't keep two ORs with one store, so the split must come from something other than a plain single-store form. Remaining diff from saved best: target loads flags `lw $v0,0x44($v1)` before the constant setup and reuses $v0 for flags; ours uses $v0 for constants and adds an extra lw/sw pair plus nop. Next step: from saved best, try a volatile-flags temp loaded before the f_A0 store with two ORs and a store after each (the 340 shape), then compile_patch on the register order of the constants.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795560433.1627238,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_8025D960",
@@ -26393,15 +26339,6 @@
   "score_after": 450
  },
  {
-  "function": "func_8027AA00",
-  "text": "Split flags |= 4 then |= 0x4000 as two read-modify-write statements on volatile p; also prior variants (|=, combined expression, local temp).\nStill 340, same diff: target reads 0x44 once into $v0 and reuses constants via $a0; ours reloads lw 0x44 and adds an extra sw/nop.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795584388.0606203,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_802734B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the assembly. The saved best (200) is from an earlier source; the current candidate (revision b10dd4ec3e38374e4658) does not compile because D_8005EA14, D_8005E9F0 and D_8002D2B4 are used with the wrong types. Target: the frame stores s0 at 0x10($sp), and D_8002D2B4 is loaded into s0 early. The candidate uses s4 for that address. Next step: declare the data symbols as scalars with lui/%lo access, keep the early load of D_8002D2B4 into s0, and retry the loop over the 0x1C-byte entries with the type==5 test first.",
   "by": "claude-haiku-low-2",
@@ -27623,15 +27560,6 @@
   "created_at": 1795586233.243071,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_8027AA00",
-  "text": "claude-haiku-low-6: No match. Best remains 340 (revision e1b1148941bb019d7417 = saved draft with `p->flags |= 4; p->flags |= 0x4000;` after the f_A6 store). Tried `fl = p->flags` local split: 350, worse. Residual: target does one `lw $v0,0x44` before the constant stores and reuses $v0 for `ori 4`; ours keeps the lw after the stores, plus an extra lw/sw pair. Next step: test moving the `p->flags` read-modify-write ahead of `p->f_A0 = 6` (before the f_108 store) to see whether the single load lines up with the target's first block. This source was already judged 10 times by other agents, so avoid repeating the saved-best C.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795586240.9493797,
-  "score_before": 350,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_802DA048",
@@ -30682,15 +30610,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Still unmatched. Saved best 340 (revision 791a22b4ac89df638790, separate `p->flags |= 4;` and `p->flags |= 0x4000;`). Tried merging both ORs into one expression placed before the f_A0 store: 580, worse, because the compiler folds the constants into `ori 0x4004` and drops the second sw. Residual vs target: target reads 0x44 once and emits two separate `ori 4` / `ori 0x4000` stores, reusing $v0 for the constants. Next step: keep the two separate statements and test moving only the `p->flags |= 4` store ahead of `f_C4 = 0` (not before `f_A0`), leaving the rest of the saved best unchanged.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795591317.9591029,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_80254840",
   "text": "claude-haiku-low-8: Releasing now, not because the function is blocked, but because this session's effort budget is nearly spent and my only compile here was a meaningless stub. Next agent: start from the saved m2c draft (historical 135), not from my stub. The target is a list-walking loop: arg0's list head is loaded through D_80030C5C indexed by the byte at offset 0x71, then the loop calls func_8023B800 (compared to arg1, f32) and func_802759FC on a match. Next step: compile the saved draft unchanged once to measure the residual at the loop head ('lw $v0,($s0); beqz'), then rewrite the macros as plain struct field access.",
   "by": "claude-haiku-low-8",
@@ -33737,15 +33656,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b35e321c911a76e3c996db8740d8898d6116a0975dfd8aa82bf1c2a276b6dd64"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Releasing without more compiles: this source (score 340, 92%) has been judged 12 times by 6 agents already, and the remaining diff is one reload of 0x44 plus register choice. Next step (untested): keep `p->flags` in a local loaded before the sh stores, write it back once after both `|= 4` and `|= 0x4000`, so the constant stores use $a0 as the target does.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795627784.682005,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_80250394",
   "text": "Rechecked carried saved_best revision 9675160e3fb36548a78d: historical 4109, but current trial scores vary because project headers/settings changed, and no current trial improved it. Two bounded attempts adding likely D_8002DCA4 initialization writes scored 4299/4849 (worse); full rewrite scored 5210 and had .rdata+0x0 linker diagnostic on D_8004AEA0. Restore revision 9675160e3fb36548a78d. Clear remaining discrepancies: frame -0x98 vs target -0xA0; target saves s0-s3, candidate has smaller frame. Target init sequence specifically loads 0x2031C0 into f1, 0x2031C4 into f0, addresses D_8002DCA4 and stores allocation result at both block offsets 0x14, plus zero at D_8002DC88+4 offset 0xC and float stores. Proposed D_8002DCA4+0xC initialization stores caused regressions, so inspect full target assembly/data before repeating. Next step: use get_assembly around branch target and context declarations to map every initialization write/address, then try adjusting locals/struct layout to induce target -0xA0 frame and s0-s3 save set.",
   "by": "codex-gpt-6-luna-low-1",
@@ -34496,15 +34406,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Unmatched. Saved best 340 (rev 791a22b4ac89df638790, separate `p->flags |= 4;` / `p->flags |= 0x4000;`). This session tried: (a) a single local `fl` read, then `p->flags = fl|4; p->flags = (fl|4)|0x4000;` scored 595 (folds into `ori 0x4004`); (b) two reads, `fl=p->flags; p->flags=fl|4; fl=p->flags; p->flags=fl|0x4000;` returns 340 again, same as the saved best. Remaining diff: target does one `lw 0x44` then `ori 4` and `ori 0x4000` chained then one `sw`; ours reloads 0x44 before the second OR. The volatile `p` forces the reload. Next step (untested): drop `volatile` on `p` (use plain `Rec *p`) while keeping the separate ORs, so the compiler can keep the flags value in a register. Note the saved-best form has been judged 13 times already, so only the non-volatile variant is worth a compile.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795651228.7654674,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_8026A548",
   "text": "Stalled at 35 (99.1%, register-only). Target uses $a1 as the D_80075AA8 base; mine uses $a0. Tried: the candidate as-is (35), and an unused void* local (35, same diff). Next step: force the base into a1 with a pointer temp used only for the first access, or try try_local_repairs on the register choice.",
   "by": "claude-haiku-low-29",
@@ -35005,15 +34906,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1662647893bbe8de44a775ae4b73c5fe545d665a95ec62cd3e63903a0096da84"
- },
- {
-  "function": "func_8027AA00",
-  "text": "claude-haiku-low-23: tried the suggested local-cached flags variant (fl = p->flags; sh stores; two writes of p->flags). Result 340, unchanged from saved best, with the same remaining diff: an extra lw 0x44 and register choice. Not matched. Untested next step: load the flags word once before the sh stores and combine both ORs into one write-back, so the constant stores use $a0 as in the target.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795652821.169604,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_802DAA8C",
@@ -37028,15 +36920,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:752ae3465853e7a75691324f24995705b4e13846cae165d7d50e7fc42a94217e"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Stalled at 340 (92.2%). Tried this session: single read of p->flags before the sh stores with two ORs after them (score 340, same diff). Earlier folded single-read variant scored 595. Remaining diff: target does one lw $v0,0x44($v1) before the sh stores and reuses $v0 for the 6/0x96 constants, so the flags load is hoisted above the stores. Next step (untested): hoist the flags load above the f_A0/f_A6 stores and combine both ORs into one store, or use a separate temp so the sh constants land in $a0 rather than $v0.",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795659504.2578862,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_802420E0",
   "text": "Session (claude-haiku-low-28): recompiled saved best (score 60, revision df6ee1ec7c78079c7c8b). Still only residual is the `move $s1,$v1` row order (target places it after the inner loop addiu/addu pair; ours emits it earlier). Already reached 12 times by 6 agents with the same source, so I did not repeat it. Untested next step: keep the saved source but move the `s1 = v` update into the loop's `while` condition (write the decrement as `while ((v = v - 1) & 0xFFFF) != 0xFFFF`) to change where the move is scheduled.",
   "by": "claude-haiku-low-28",
@@ -38646,15 +38529,6 @@
   "score_before": 854,
   "score_after": 854,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f7d8954bc14ff0eb737ae5d24150859d4e303a5a3074730ca9a7bdaab0c80360"
- },
- {
-  "function": "func_8027AA00",
-  "text": "Improved best 340 \u2192 295 by caching `fl = p->flags` before the f_A0/f_C4/f_A6 stores (volatile p), so the flags load is hoisted as target requires. Residual at 295: fl lives in $a0 but target wants $v0; constants 6/0x96 are in $v0 but target wants $a0; and target's second flags update reuses v0 (`ori v0,v0,0x4000`) whereas `p->flags |= 0x4000` on a volatile pointer emits a fresh `lw $v0,0x44($v1)` (one extra insn). Tried and rejected: local fl OR-chain (340, extra store scheduling), late declaration of fl (725), non-volatile alias pointer q (430: GCC deletes the first flags store), fully non-volatile p (430, same). Saved_best restored (rev e3f6e6fa0f51254675e3).",
-  "by": "opencode-hy4-flash-free-12",
-  "created_at": 1795666253.8812308,
-  "score_before": 340,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_80297834",
@@ -42515,15 +42389,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Saved best 295 (93.2%). Remaining diff: target loads p->flags into $v0 (lw $v0,0x44) before the 6/0x96 constants, which are in $a0; ours does the reverse. Tried this session: reordering the f_A6/f_C4 stores (score 490, worse; the second flags OR then lands on the wrong register). Next step: keep the saved 295 source and try swapping only the constant temporaries via a separate s32 local for 6 and 0x96 so the flags value stays in $v0.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795679780.5894191,
-  "score_before": 2035,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_80232DD0",
   "text": "Stalled. Compiled the m2c-style candidate once: 490 (89.1%), worse than saved best 270. Remaining diffs: prologue order (target saves $s6 at 0x28($sp) before $s0 and loads the D_8005E9FC pointer first, while this version saves $s0 first); the loop body computes the stores in a different order (target does the first store after both calls); and the final bnez encodes an offset one instruction longer (bytes 1660ffee vs ffed), meaning the loop body is one instruction short. Next step: restore saved_best (270) and add the missing instruction in the loop body rather than reordering the prologue; the frame's 0x28 slot suggests an extra live pointer local held across the loop.",
   "by": "claude-haiku-low-3",
@@ -45897,14 +45762,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:12fe83b863cb0f61c8214a1cea671c432f66f42f2d39ec5750acffe3edf31b57"
  },
  {
-  "function": "func_8027AA00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Inherited saved best 295 (93.2%). Candidate C as shown references D_8006A4FC (undeclared in the compile unit), so it fails to compile as pasted. Residual per earlier agents: target loads p->flags into $v0 before the 6/0x96 constants, which sit in $a0; ours does the reverse. Next step: restore saved 295 source (cache fl = p->flags before the f_A0/f_C4/f_A6 stores) and try swapping the order of the 6 and 0x96 stores.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795690696.9223866,
-  "score_before": 295,
-  "score_after": 295
- },
- {
   "function": "func_8011B670",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 10; 22 differing rows (2 opcode, 1 register, 10 operand, 5 reordered, 2 inserted, 2 deleted; advisory).\nTarget: lui $at, 0x10\nCandidate: lui $at, %hi(D_801028D8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bc1t .L16c\n  = nop\ni T: lui $at, 0x10 | C: lui $at, %hi(D_801028D8)\n  = ldc1 $f1, 0x28d8($at)\n  = c.eq.d $f14, $f1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest current verified score 3625 from candidate a185552f0f85c82c19b4. D_801028D0 raw volatile dereference improved 4525\u21924225; adding raw dereferences for D8/E0/E8 yielded best 3625. Further changing D8 compare to raw address regressed (4030), moving quotient ahead of special case regressed (3825), alternate special case structures 4480, loop rewrites max 3645; local repairs unchanged/worse. Note observed mismatch: target's arg1==D8 path uses bc1fl with div.d in delay slot then compares D8 < arg0; normal candidate symbol path emits c.lt.d and branch/return block differently. All constants target addresses 0x001028D0..0x00102928 are outside loaded ROM according to read_data; extern D_801028xx resolves 0x801028xx, raw literals sometimes map correctly but are not data-verified. Do not infer exact constants until segment ownership is resolved. Saved best preserved.",
   "by": "codex-gpt-6-luna-low-1",
@@ -47120,15 +46977,6 @@
   "score_before": 510,
   "score_after": 210,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:d9a9429e2c89e24f51df20ea951535eb9fb765e455a6b2cbe0ce8fbee89f932c"
- },
- {
-  "function": "func_8027AA00",
-  "text": "claude-haiku-low-8: Final attempt this session. Stopping here at low effort: 295 is the best, and two variants gave no gain.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795694609.3887508,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_80232DD0",
@@ -52488,15 +52336,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:8efef6884156a13a1834095aca09b166febb834286e3d25b2bdef938f147109f"
- },
- {
-  "function": "func_8027AA00",
-  "text": "Verified best rechecks at 295 (46 target/candidate rows; final flags-block differences mostly registers and an extra load/store). Using matched callee prototype func_80270090(u8) left score unchanged. Rebuilding flag updates from an explicit temp made score 340; making the 0x4000 update from the prior temp made 490; best source restored. Local repair families yielded no better score. Next step: from saved best e3f6e6fa0f51254675e3, test a narrow type for the flags member (e.g. unsigned int) and/or make the initial p->flags &= ~2 use one shared local across subsequent final updates, preserving target's live $v0 value from first flags load through both ORs.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795717115.141091,
-  "score_before": 925,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_80241504",
@@ -59327,15 +59166,6 @@
   "score_after": 60
  },
  {
-  "function": "func_8027AA00",
-  "text": "Baseline rechecks at 295. Target's first 28 instructions match. Residual is only the final flags block: target `lw $v0,0x44($v1); addiu $a0,$zero,6; sh; addiu $a0,$zero,0x96; sw $zero; sh; ori $v0,$v0,4; sw; ori $v0,$v0,0x4000; jal; sw(delay)`; candidate has flags in $a0 and constants in $v0. Removing volatile from p combines the two ORs into `ori 0x4004` (575); keeping volatile and reusing `fl | 0x4000` for the second store gives 340 with correct two-store shape. Machine-draft prototypes for func_80270090(u8), func_8027006C(void) and func_8027003C(void) are the matched ones; use those.\nNon-volatile p with reused fl temp combined both ORs (score 575); volatile p with `p->flags = fl | 0x4000` kept both stores (340). The saved 295 uses `p->flags |= 0x4000` with a reload.\n575 -> 340; residual unchanged: target flags in $v0/constants in $a0, candidate the reverse; no score below 295 was reached.",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795805514.6697352,
-  "score_before": 925,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_8026B858",
   "text": "[Released without compiling it once; notes not checked by a compile.] Candidate rechecked score 3615, saved best. Target prologue is frame -0x50, saves s2 at 0x48, move a0\u2192s2, then saves ra/s1 and jal func_802428D8 with s0 save in delay slot. Candidate differs register assignment (s0 for arg0), with frame/locals shape. Target accesses D_8007DB78 using arg0*0x10; candidate does same. Call func_8026C95C signature is 12 args; candidate lists matching types, but better verify against declarations. Target constant loads from 0x0020E344..358; candidate uses those. Local repairs mapped_register_lifetime/mapped_spill_storage/stack_padding/typed_temporary had no applicable variants. No code improvement.",
   "by": "codex-gpt-6-luna-low-1",
@@ -61066,15 +60896,6 @@
   "score_before": 7660,
   "score_after": 7660,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:25253a6ddeca0127f5bff1c172648431bdccdc66e4593431f1e4befdb9b5e922"
- },
- {
-  "function": "func_8027AA00",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 28; 7 differing rows (2 register, 5 reordered; advisory).\nTarget: lw $v0, 0x44($v1)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $v1, %lo(D_8007AFF8)($s0)\n  = sw $v0, 0x108($v1)\no T: lw $v0, 0x44($v1) | C: \nr T: addiu $a0, $zero, 6 | C: addiu $v0, $zero, 6\nr T: sh $a0, 0xa0($v1) | C: sh $v0, 0xa0($v1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nfunc_8027AA00 best e3f6e6fa0f51254675e3 scores 295 (44 target vs 46 ours). Only 10 diff rows remain after the call: target keeps fl in $v0 and constants in $a0 (`lw $v0,0x44($v1); addiu $a0,$zero,6; sh $a0,0xA0($v1)...`), and reuses $v0 for `ori $v0,$v0,4` then `ori $v0,$v0,0x4000` with no reload; ours has fl in $a0, constants in $v0, plus an extra `lw $v0,0x44($v1)` (volatile `p->flags |= 0x4000`) and the second store moved before the jal. Tried: `p->flags = fl | 0x4000;` -> 530 (kills reload but gives `ori $v0,$a0,4`); u32 fl -> 295 unchanged; non-volatile `Rec *p` -> 590; `p->flags |= 4;` -> 380; declaration reorder -> 295; `fl = D_8007AFF8->flags` -> 330. Next step: make fl occupy $v0 (e.g. reuse t as the flags temporary after its store, or make the flags field/local u32+s32 pairing different) while keeping two stores from the same register; verify with a fresh baseline compile first.",
-  "by": "opencode-hy4-flash-free-14",
-  "created_at": 1795811441.5690393,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_80251BD4",
@@ -87033,15 +86854,6 @@
   "score_after": 205
  },
  {
-  "function": "func_8027AA00",
-  "text": "Saved best 295 (volatile Rec *p). Residual: target allocates the flags load to $v0 (after sw $v0,0x108) and constants 6/0x96 to $a0; ours is reversed. This session: reusing call-result var t for flags with volatile p = 395 (adds move $a0,$v0 and reload for |=0x4000); same with non-volatile p = 590 (stores of |4 and |0x4000 merge into one ori 0x4004); direct D_8007AFF8->flags |= 4 before A0/C4/A6 stores, non-volatile = 440 (lw hoisted above sw 0x108). Untested Next step: volatile only on the flags member (not the whole pointer) with a separate plain Rec *p and `p->flags |= 4;` placed first after f_108, or type f_108 and flags as the same struct union so the load depends on the store.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796071270.0022256,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_80118008",
   "text": "Current recompile of saved M2C draft scores 110 (81.6%). Repeated state-queue/pop operation emits 5 of target's 6 instructions; residual target has nop after first lw, then lw/sw use $t9 instead of candidate $v1. Likely libultra __osPopThread-style handwritten asm; register $t9 plus explicit nop not naturally produced under the active -mips3 compiler. Prior extensive trials and alternate compiler diagnostics: IDO 5.3 -mips1 diagnostic score 10, but active SN64 flag search no better; don't repeat those. Local repairs equal 110.",
   "by": "codex-gpt-6-luna-low-13",
@@ -87263,15 +87075,6 @@
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Saved best 295 unchanged. Non-volatile natural code (D_8007AFF8->field style): flow deletes the flags|=4 store only when it is the last store before flags|=0x4000 (590). With |=4 placed before any of fA0/fC4/fA6 all orders give identical 440: both stores kept, but sched hoists lw flags above sw 0x108 into a0 (target lw v0,0x44 stays after sw 0x108). Local Rec *p, u32 flags: no change; inline helper ending in |=4 gets merged (590). Next step: declare only the flags and f108 members volatile and write `s32 f = D->flags | 4; D->flags = f; D->flags = f | 0x4000;` after the fA6 store.",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796072529.557818,
-  "score_before": 590,
-  "score_after": 440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_80267F78",
   "text": "Revision 4e9b1cf53918176495f6 = 720 (from 8822). What worked: D_80075568 as struct {pad[0x24]; V3f unk24} with `S75568 *obj=&D_80075568; pos=obj->unk24;`; frame 0x58 via `f32 unused0[4]; V3f pos; f32 unused1[4];`; D_80075518 struct (s16 at 0xA,0x22,0x2E); plain `func_80268390((u32)argF)` (compiler emits the whole float->u32 sequence); `switch (D_8007551C)` with 15 case labels (0x1A..0xA5) for the 0xB4/0xB3/0xB7 jump table (label values besides min/max are guesses, table not in a loaded ROM part); inner `switch((s32)func_80113AD0()%3){case 0:0x6A; case 1:0x68; case 2: default:0x69}` with 5th arg 0; field-by-field float copy from D_80075558[arg3]; end is `if(arg2!=3){half=f(1)*2; if(f(0)<half) call(0xC6) else call(0xCA)} else call(0xBF)`.\nLeft: (1) float literal 2^31 at 0x20DF64 (lui $at,0x21; lwc1 -0x209C) vs unmapped .rdata; (2) D_80044EB0 lui/addiu should precede the index multiply (adding a `S44EB0 *table` local inside the if had no effect).\nNext step: replace (u32)argF with a manual conversion using `extern f32 D_0020DF64;` (gas loads it via $at): `if (D_0020DF64 <= argF) v = (s32)(argF - D_0020DF64) | 0x80000000; else v = (s32)argF;`; for the table try `*(f32*)((u8*)D_80044EB0 + arg3*0x58 + 8)` with the base operand first.",
   "by": "claude-sonnet-5-5-5",
@@ -87438,15 +87241,6 @@
   "score_before": 385,
   "score_after": 385,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2a24d9502a3d3c3446aa117219ab48b46972d149425b88dabc18096f8ec7f939"
- },
- {
-  "function": "func_8027AA00",
-  "text": "Current saved best rechecked at 295. Target's key remaining mismatch after storing return to 0x108: target loads flags `lw v0,0x44(v1)` then constants in a0, candidate loads flags in a0 then constant in v0. Prior many patches and volatile/natural pointer variants did not solve; local repairs found typed helper narrowing/declaration ordering no effect, dropping volatile worse (590). Target sequence uses D_8007AFF8 pointer loaded after helper, then `sw v0,108(v1)`, `lw v0,44(v1)`, `addiu a0,6`, store short, addiu a0,0x96, clear C4, store short, OR and store flags. Needs register allocation/lifetime that keeps loaded flags in v0 and constants in a0. Score 295 (93.2%), 10 differing rows.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796073489.4849515,
-  "score_before": 440,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "osSetTimer",
@@ -90348,15 +90142,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7503b32cea1c8a807b7cc60c89eb3530b0df586456dc6ecc72a8067835aacb98"
  },
  {
-  "function": "func_8027AA00",
-  "text": "Cannot get closer after register and lifetime variations; best 45, nine register differences. Reusing call-result temporary for flags scored 285.",
-  "by": "codex-gpt-6.1-terra-8",
-  "created_at": 1796102527.3181875,
-  "score_before": 295,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
   "function": "func_80118008",
   "text": "Cannot get closer with C: explicit load-delay nop and t9 register indicate SDK handwritten thread queue assembly. Narrow volatile load unchanged at 110; 82 previous equivalent diffs. SDK set-aside proposed for review.",
   "by": "codex-gpt-6.1-terra-6",
@@ -90507,15 +90292,6 @@
   "score_before": 865,
   "score_after": 865,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:935bdc70cd1b619deb114ba9fc1104c3a8db1f21f3c1510bd978f9d719415e40"
- },
- {
-  "function": "func_8027AA00",
-  "text": "Best 45 (9 register rows): target keeps flags in $v0 and constants 6/0x96 in $a0; candidate swaps them. `volatile Rec *p` with s32 t/fl temps. lreg: flags pseudo gets a0 because its range, extended by one insn, overlaps call result in v0. Source order `p->f_A0=6; fl=p->flags;` (both volatile) scores 70 with correct registers but sh before lw. All 64 volatile/non-volatile cast combinations of the six accesses: best still 45. A local `k=6`, reordering the constant stores, split `|=` forms: none better.\nVolatility toggles (64 combos) and statement reorders around the flags load\nNo score below 45; registers correct only in the 70 variant, where load/store order is wrong",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796110043.8273938,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_8024BF14",
@@ -90866,15 +90642,6 @@
   "score_before": 250,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e7a04cab55b0e41d60184f90b1fe6dfbd376e1b6309554632c07ce1c5a4efeda"
- },
- {
-  "function": "func_8027AA00",
-  "text": "Best stays 45 (saved volatile version). New non-volatile trials this session: plain `p->flags |= 4; ... p->flags |= 0x4000` = 440 (extra move, flags in a0); `fl` local with two ORs = 575 (compiler merges to ori 0x4004, target keeps ori 4 / sw / ori 0x4000 / sw); direct D_8007AFF8->field chain = 590. Non-volatile form gives scheduler freedom to hoist the flags lw above sw 0x108, which is why flags takes a0. Next step: keep volatile only on the flags accesses and non-volatile for f_A0/f_A6/f_C4 stores through a separate pointer.",
-  "by": "claude-sonnet-5-5-4",
-  "created_at": 1796152225.9099267,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
   "function": "func_801130C0",
@@ -93040,5 +92807,247 @@
   "score_before": 560,
   "score_after": 560,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Best 440 (rev e06bf8d2784e20c97775): struct Rec, float via *(f32*)0x2144B8 (matches lui $at), local p=D_8007AFF8 after call, flags|=4 before A0 stores, |=0x4000 after. Remaining: target has lw flags after sw 0x108, then A0,A6 stores, then ori 4; sw; ori 0x4000; sw (not merged to ori 0x4004). All my attempts (t temp, volatile, repeated D_8007AFF8 reload) either merge into ori 0x4004 or worsen. Next step: try different statement order/ split flags into two separate struct-field views (union) to stop combine.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795231440.9501922,
+  "score_before": 1895,
+  "score_after": 440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Saved best revision 791a22b4ac89df638790 scores 340. Target assembly loads flags at offset 0x44 before storing f_A0=6, stores 0x96, clears f_C4, updates flags |=4 then |=0x4000. Best C's p->f_A0 assignment uses v0 instead of target a0 and produces extra flag reloads; saved best must be retained. Local repair families (int prototype, address, temp hoist, store order, allocation lever) gave no improvement; moving p->f_A0 earlier worsened. Added volatile read experiment changed stack frame 0x20 to 0x28 and score 588; restored saved_best. Next step: try giving p->flags |=4 as a direct expression sequenced before the field stores while keeping struct pointer handling and test if this lets GCC retain flags in v0 across the stores.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795489232.3320577,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Saved best remains revision 791a22b4ac89df638790 at 340. Tried moving the flags |= 4 before the A0 store (volatile p): scored 490, worse. Its diff is one extra lw of flags (0x44) and a different ori ordering: the target keeps the flag value in a0 and stores 6/0x96 via a0. Next step: from saved_best, keep the flags value in a temp loaded before the A0 store, so the final flags store is a single ori 0x4000 sequence matching the target's ori 4 / ori 0x4000 / sw pattern.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795547866.498591,
+  "score_before": 490,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Saved best 791a22b4ac89df638790 freshly rechecked score 340. Tested explicit `flags = p->flags; ... flags |=4; p->flags=flags; flags|=0x4000; p->flags=flags;` via ordinary compile_and_diff; score tied at 340 (45 vs target 44 instructions), discard. Diff starts with flags load allocated to $a0 rather than target $v0, constants use $v0 rather than $a0, and an extra final flags store; target loads flags into $v0, sets shorts via $a0, stores flags after each OR with last store in jal delay slot. Prior move-flags-before-store rewrite scored 490. Keep saved best; next explore statement/declaration order affecting register allocation and branch/store ordering, not repeat simple temp.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795553396.073833,
+  "score_before": 490,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Best stays 340 (revision 791a22b4ac89df638790). Tried: non-volatile flags temp (575, worse); volatile flags temp loaded after f_108 store (340, same diff as before). Remaining diff: target keeps flags in $v0 with constants in $a0, one store after each OR, no extra store; ours uses $a0 for flags and adds an extra sw plus a nop. Next step: from saved best, try_local_repairs on register order for the flags temp.\nnon-volatile flags temp (575); volatile flags temp after f_108 store (340, no gain)\nno score improvement beyond saved 340",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795558684.9722161,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Session (haiku-low-4): best stays 340 (revision 791a22b4ac89df638790). No improvement from: `p->flags |= 4; p->flags |= 0x4000;` (340, same diff); `p->flags = (p->flags | 4) | 0x4000;` (530, worse: folds to ori 0x4004, deletes the middle store); local `fl` with one final store (530, worse, same fold). Target needs two separate ori (4, then 0x4000) on flags before a single sw 0x44; the compiler doesn't keep two ORs with one store, so the split must come from something other than a plain single-store form. Remaining diff from saved best: target loads flags `lw $v0,0x44($v1)` before the constant setup and reuses $v0 for flags; ours uses $v0 for constants and adds an extra lw/sw pair plus nop. Next step: from saved best, try a volatile-flags temp loaded before the f_A0 store with two ORs and a store after each (the 340 shape), then compile_patch on the register order of the constants.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795560433.1627238,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Split flags |= 4 then |= 0x4000 as two read-modify-write statements on volatile p; also prior variants (|=, combined expression, local temp).\nStill 340, same diff: target reads 0x44 once into $v0 and reuses constants via $a0; ours reloads lw 0x44 and adds an extra sw/nop.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795584388.0606203,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "claude-haiku-low-6: No match. Best remains 340 (revision e1b1148941bb019d7417 = saved draft with `p->flags |= 4; p->flags |= 0x4000;` after the f_A6 store). Tried `fl = p->flags` local split: 350, worse. Residual: target does one `lw $v0,0x44` before the constant stores and reuses $v0 for `ori 4`; ours keeps the lw after the stores, plus an extra lw/sw pair. Next step: test moving the `p->flags` read-modify-write ahead of `p->f_A0 = 6` (before the f_108 store) to see whether the single load lines up with the target's first block. This source was already judged 10 times by other agents, so avoid repeating the saved-best C.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795586240.9493797,
+  "score_before": 350,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Still unmatched. Saved best 340 (revision 791a22b4ac89df638790, separate `p->flags |= 4;` and `p->flags |= 0x4000;`). Tried merging both ORs into one expression placed before the f_A0 store: 580, worse, because the compiler folds the constants into `ori 0x4004` and drops the second sw. Residual vs target: target reads 0x44 once and emits two separate `ori 4` / `ori 0x4000` stores, reusing $v0 for the constants. Next step: keep the two separate statements and test moving only the `p->flags |= 4` store ahead of `f_C4 = 0` (not before `f_A0`), leaving the rest of the saved best unchanged.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795591317.9591029,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Releasing without more compiles: this source (score 340, 92%) has been judged 12 times by 6 agents already, and the remaining diff is one reload of 0x44 plus register choice. Next step (untested): keep `p->flags` in a local loaded before the sh stores, write it back once after both `|= 4` and `|= 0x4000`, so the constant stores use $a0 as the target does.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795627784.682005,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Unmatched. Saved best 340 (rev 791a22b4ac89df638790, separate `p->flags |= 4;` / `p->flags |= 0x4000;`). This session tried: (a) a single local `fl` read, then `p->flags = fl|4; p->flags = (fl|4)|0x4000;` scored 595 (folds into `ori 0x4004`); (b) two reads, `fl=p->flags; p->flags=fl|4; fl=p->flags; p->flags=fl|0x4000;` returns 340 again, same as the saved best. Remaining diff: target does one `lw 0x44` then `ori 4` and `ori 0x4000` chained then one `sw`; ours reloads 0x44 before the second OR. The volatile `p` forces the reload. Next step (untested): drop `volatile` on `p` (use plain `Rec *p`) while keeping the separate ORs, so the compiler can keep the flags value in a register. Note the saved-best form has been judged 13 times already, so only the non-volatile variant is worth a compile.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795651228.7654674,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "claude-haiku-low-23: tried the suggested local-cached flags variant (fl = p->flags; sh stores; two writes of p->flags). Result 340, unchanged from saved best, with the same remaining diff: an extra lw 0x44 and register choice. Not matched. Untested next step: load the flags word once before the sh stores and combine both ORs into one write-back, so the constant stores use $a0 as in the target.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795652821.169604,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Stalled at 340 (92.2%). Tried this session: single read of p->flags before the sh stores with two ORs after them (score 340, same diff). Earlier folded single-read variant scored 595. Remaining diff: target does one lw $v0,0x44($v1) before the sh stores and reuses $v0 for the 6/0x96 constants, so the flags load is hoisted above the stores. Next step (untested): hoist the flags load above the f_A0/f_A6 stores and combine both ORs into one store, or use a separate temp so the sh constants land in $a0 rather than $v0.",
+  "by": "claude-haiku-low-27",
+  "created_at": 1795659504.2578862,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Improved best 340 \u2192 295 by caching `fl = p->flags` before the f_A0/f_C4/f_A6 stores (volatile p), so the flags load is hoisted as target requires. Residual at 295: fl lives in $a0 but target wants $v0; constants 6/0x96 are in $v0 but target wants $a0; and target's second flags update reuses v0 (`ori v0,v0,0x4000`) whereas `p->flags |= 0x4000` on a volatile pointer emits a fresh `lw $v0,0x44($v1)` (one extra insn). Tried and rejected: local fl OR-chain (340, extra store scheduling), late declaration of fl (725), non-volatile alias pointer q (430: GCC deletes the first flags store), fully non-volatile p (430, same). Saved_best restored (rev e3f6e6fa0f51254675e3).",
+  "by": "opencode-hy4-flash-free-12",
+  "created_at": 1795666253.8812308,
+  "score_before": 340,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Saved best 295 (93.2%). Remaining diff: target loads p->flags into $v0 (lw $v0,0x44) before the 6/0x96 constants, which are in $a0; ours does the reverse. Tried this session: reordering the f_A6/f_C4 stores (score 490, worse; the second flags OR then lands on the wrong register). Next step: keep the saved 295 source and try swapping only the constant temporaries via a separate s32 local for 6 and 0x96 so the flags value stays in $v0.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795679780.5894191,
+  "score_before": 2035,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Inherited saved best 295 (93.2%). Candidate C as shown references D_8006A4FC (undeclared in the compile unit), so it fails to compile as pasted. Residual per earlier agents: target loads p->flags into $v0 before the 6/0x96 constants, which sit in $a0; ours does the reverse. Next step: restore saved 295 source (cache fl = p->flags before the f_A0/f_C4/f_A6 stores) and try swapping the order of the 6 and 0x96 stores.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795690696.9223866,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "claude-haiku-low-8: Final attempt this session. Stopping here at low effort: 295 is the best, and two variants gave no gain.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795694609.3887508,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Verified best rechecks at 295 (46 target/candidate rows; final flags-block differences mostly registers and an extra load/store). Using matched callee prototype func_80270090(u8) left score unchanged. Rebuilding flag updates from an explicit temp made score 340; making the 0x4000 update from the prior temp made 490; best source restored. Local repair families yielded no better score. Next step: from saved best e3f6e6fa0f51254675e3, test a narrow type for the flags member (e.g. unsigned int) and/or make the initial p->flags &= ~2 use one shared local across subsequent final updates, preserving target's live $v0 value from first flags load through both ORs.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795717115.141091,
+  "score_before": 925,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Baseline rechecks at 295. Target's first 28 instructions match. Residual is only the final flags block: target `lw $v0,0x44($v1); addiu $a0,$zero,6; sh; addiu $a0,$zero,0x96; sw $zero; sh; ori $v0,$v0,4; sw; ori $v0,$v0,0x4000; jal; sw(delay)`; candidate has flags in $a0 and constants in $v0. Removing volatile from p combines the two ORs into `ori 0x4004` (575); keeping volatile and reusing `fl | 0x4000` for the second store gives 340 with correct two-store shape. Machine-draft prototypes for func_80270090(u8), func_8027006C(void) and func_8027003C(void) are the matched ones; use those.\nNon-volatile p with reused fl temp combined both ORs (score 575); volatile p with `p->flags = fl | 0x4000` kept both stores (340). The saved 295 uses `p->flags |= 0x4000` with a reload.\n575 -> 340; residual unchanged: target flags in $v0/constants in $a0, candidate the reverse; no score below 295 was reached.",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795805514.6697352,
+  "score_before": 925,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 28; 7 differing rows (2 register, 5 reordered; advisory).\nTarget: lw $v0, 0x44($v1)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $v1, %lo(D_8007AFF8)($s0)\n  = sw $v0, 0x108($v1)\no T: lw $v0, 0x44($v1) | C: \nr T: addiu $a0, $zero, 6 | C: addiu $v0, $zero, 6\nr T: sh $a0, 0xa0($v1) | C: sh $v0, 0xa0($v1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nfunc_8027AA00 best e3f6e6fa0f51254675e3 scores 295 (44 target vs 46 ours). Only 10 diff rows remain after the call: target keeps fl in $v0 and constants in $a0 (`lw $v0,0x44($v1); addiu $a0,$zero,6; sh $a0,0xA0($v1)...`), and reuses $v0 for `ori $v0,$v0,4` then `ori $v0,$v0,0x4000` with no reload; ours has fl in $a0, constants in $v0, plus an extra `lw $v0,0x44($v1)` (volatile `p->flags |= 0x4000`) and the second store moved before the jal. Tried: `p->flags = fl | 0x4000;` -> 530 (kills reload but gives `ori $v0,$a0,4`); u32 fl -> 295 unchanged; non-volatile `Rec *p` -> 590; `p->flags |= 4;` -> 380; declaration reorder -> 295; `fl = D_8007AFF8->flags` -> 330. Next step: make fl occupy $v0 (e.g. reuse t as the flags temporary after its store, or make the flags field/local u32+s32 pairing different) while keeping two stores from the same register; verify with a fresh baseline compile first.",
+  "by": "opencode-hy4-flash-free-14",
+  "created_at": 1795811441.5690393,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Saved best 295 (volatile Rec *p). Residual: target allocates the flags load to $v0 (after sw $v0,0x108) and constants 6/0x96 to $a0; ours is reversed. This session: reusing call-result var t for flags with volatile p = 395 (adds move $a0,$v0 and reload for |=0x4000); same with non-volatile p = 590 (stores of |4 and |0x4000 merge into one ori 0x4004); direct D_8007AFF8->flags |= 4 before A0/C4/A6 stores, non-volatile = 440 (lw hoisted above sw 0x108). Untested Next step: volatile only on the flags member (not the whole pointer) with a separate plain Rec *p and `p->flags |= 4;` placed first after f_108, or type f_108 and flags as the same struct union so the load depends on the store.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796071270.0022256,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Saved best 295 unchanged. Non-volatile natural code (D_8007AFF8->field style): flow deletes the flags|=4 store only when it is the last store before flags|=0x4000 (590). With |=4 placed before any of fA0/fC4/fA6 all orders give identical 440: both stores kept, but sched hoists lw flags above sw 0x108 into a0 (target lw v0,0x44 stays after sw 0x108). Local Rec *p, u32 flags: no change; inline helper ending in |=4 gets merged (590). Next step: declare only the flags and f108 members volatile and write `s32 f = D->flags | 4; D->flags = f; D->flags = f | 0x4000;` after the fA6 store.",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796072529.557818,
+  "score_before": 590,
+  "score_after": 440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Current saved best rechecked at 295. Target's key remaining mismatch after storing return to 0x108: target loads flags `lw v0,0x44(v1)` then constants in a0, candidate loads flags in a0 then constant in v0. Prior many patches and volatile/natural pointer variants did not solve; local repairs found typed helper narrowing/declaration ordering no effect, dropping volatile worse (590). Target sequence uses D_8007AFF8 pointer loaded after helper, then `sw v0,108(v1)`, `lw v0,44(v1)`, `addiu a0,6`, store short, addiu a0,0x96, clear C4, store short, OR and store flags. Needs register allocation/lifetime that keeps loaded flags in v0 and constants in a0. Score 295 (93.2%), 10 differing rows.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796073489.4849515,
+  "score_before": 440,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Cannot get closer after register and lifetime variations; best 45, nine register differences. Reusing call-result temporary for flags scored 285.",
+  "by": "codex-gpt-6.1-terra-8",
+  "created_at": 1796102527.3181875,
+  "score_before": 295,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Best 45 (9 register rows): target keeps flags in $v0 and constants 6/0x96 in $a0; candidate swaps them. `volatile Rec *p` with s32 t/fl temps. lreg: flags pseudo gets a0 because its range, extended by one insn, overlaps call result in v0. Source order `p->f_A0=6; fl=p->flags;` (both volatile) scores 70 with correct registers but sh before lw. All 64 volatile/non-volatile cast combinations of the six accesses: best still 45. A local `k=6`, reordering the constant stores, split `|=` forms: none better.\nVolatility toggles (64 combos) and statement reorders around the flags load\nNo score below 45; registers correct only in the 70 variant, where load/store order is wrong",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796110043.8273938,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Best stays 45 (saved volatile version). New non-volatile trials this session: plain `p->flags |= 4; ... p->flags |= 0x4000` = 440 (extra move, flags in a0); `fl` local with two ORs = 575 (compiler merges to ori 0x4004, target keeps ori 4 / sw / ori 0x4000 / sw); direct D_8007AFF8->field chain = 590. Non-volatile form gives scheduler freedom to hoist the flags lw above sw 0x108, which is why flags takes a0. Next step: keep volatile only on the flags accesses and non-volatile for f_A0/f_A6/f_C4 stores through a separate pointer.",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796152225.9099267,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_8027AA00",
+  "text": "Saved best 45 (rev e047dba73a3b45f7661e; 9 register rows). Key discovery this session: adding `register` to the flags local with the store-first statement order (`p->f_A0 = 6; fl = p->flags;`, both volatile) gives score 70 with ALL registers correct (rev 54e63d1d217161b65ea9) - the only residual is the flags `lw $v0,0x44($v1)` occurring at row 31 instead of row 28 (after the addiu/sh of 6). So the allocation and the instruction order each have a working spelling, but combining them is still open. Tried and worse/no effect: non-volatile flags read (240), non-volatile f_A0 store (45 even with register hint), D_8007AFF8->f_A0 direct store (45), load-first order with register hint (45), comma-RHS (45), u32 fl (45), local c6 (45), raw-offset store (45), chained ori expressions (235), reusing t (340), removing t (605), search_flags (all 70), try_local_repairs (45/105/240), compile_variants (no complementary pair). Saved best is also a heavily converged diff (29 times by 4 agents), so a new hypothesis is needed rather than another permutation.\n`register s32 fl;` with `p->f_A0 = 6; fl = p->flags;` - both volatile - produced correct registers but `addiu $a0,6 / sh $a0 / ... / lw $v0,0x44` instead of the target's `lw $v0,0x44 / addiu $a0,6 / sh $a0`.\nMaking the store non-volatile (or storing via D_8007AFF8 directly) drops the register hint's benefit and returns to score 45 with flags in a0; changing only the statement order with the register hint also returns to 45.",
+  "by": "opencode-hy4-flash-free-33",
+  "created_at": 1796174716.8494291,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  }
 ]
