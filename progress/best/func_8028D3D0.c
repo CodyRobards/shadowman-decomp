@@ -18,8 +18,8 @@ void func_8028D3D0(void)
   f32 sp38[3];
   f32 temp_fs0;
   temp_fs0 = *((f32 *) 0x215420);
-  sp28[0] = 0;
   sp28[2] = 0;
+  sp28[0] = 0;
   __base_D_8006A4FC = &D_8006A4FC;
   sp28[1] = (*((f32 *) (((char *) (*__base_D_8006A4FC)) + 0x1C))) - temp_fs0;
   do

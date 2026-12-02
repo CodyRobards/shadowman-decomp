@@ -1,19 +1,5 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern unsigned char D_8007DB7E;
-extern unsigned char D_8007DB98;
+extern u8 D_8007DB98;
+extern char D_8007DB78[];
 s32 func_8021FB8C();
 s32 func_80228CE0();
 s32 func_8022DEB0();
@@ -43,21 +29,24 @@ extern u8 D_8002C1BD;
 extern s32 D_8002D2B4;
 extern char D_80036AF8[];
 extern s32 D_800458F0;
-extern void *D_8005387C;
+extern u32 *D_8005387C;
 extern s32 D_8005EA14;
 extern s32 D_80074BB0;
 extern s32 D_80074BF0;
 extern u8 D_8007C2E1;
-extern char D_8007DB78[];
 
 void func_8025D2AC(void) {
-    void *temp_v1;
+    char *__base_D_209890;
+    u32 *temp_v1;
+    u8 *__base_D_8007DB98;
+
+    __base_D_8007DB98 = &D_8007DB98;
 
     func_80241EF8();
     func_802387D0();
     func_802688E8();
     func_8024249C();
-    if (D_8007DB98 == 0) {
+    do { if ((*__base_D_8007DB98) == 0) {
         func_80232310(func_80233CD8(D_8005EA14, D_8002D2B4));
     }
     if (!(D_8002C0F0 & 0x8000)) {
@@ -66,12 +55,10 @@ void func_8025D2AC(void) {
             return;
         }
         temp_v1 = D_8005387C;
-        D_8005387C += 8;
-        M2C_FIELD(temp_v1, s32 *, 0) = 0xE200001C;
-        M2C_FIELD(temp_v1, s32 *, 4) = 0x552078;
-        goto block_7;
+        D_8005387C += 2;
+        temp_v1[0] = 0xE200001C;
+        temp_v1[1] = 0x552078;
     }
-block_7:
     func_80273634();
     func_802B7760();
     if ((D_800458F0 != 0) && (D_8007C2E1 != 0)) {
@@ -81,10 +68,10 @@ block_7:
     func_802610F4(D_8002D2B4);
     func_80296D8C();
     func_802A6334();
-    if (D_8007DB7E != 0) {
+    if (D_8007DB78[6] != 0) {
         func_80228CE0();
-    }
-    if (D_8007DB98 == 0) {
+    } } while (0);
+    if ((*__base_D_8007DB98) == 0) {
         func_8029FC10();
     }
     if (D_800458F0 != 0) {
@@ -92,8 +79,9 @@ block_7:
     }
     func_8022DEB0();
     func_80242E68();
-    if ((D_8007DB7E == 0) && (D_800458F0 == 0)) {
-        func_80268F50(M2C_FIELD(((D_80074BB0 * 0x34) + D_209890), s16 *, 8));
+    if ((D_8007DB78[6] == 0) && (D_800458F0 == 0)) {
+        __base_D_209890 = D_209890;
+        func_80268F50(*(s16 *)((D_80074BB0 * 0x34) + __base_D_209890 + 8));
     }
     func_8025D540();
 }

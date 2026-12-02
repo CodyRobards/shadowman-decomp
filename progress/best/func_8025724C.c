@@ -23,10 +23,12 @@ extern M2C_UNK jtbl_203760;
  * Saved: [0x28, 0x2c, 0x30, 0x34, 0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c, 0x58, 0x5c, 0x60, 0x64], gap at: 0x50. */
 M2C_UNK *func_8025724C(void *arg0) {
     u32 temp_v1;
+    s32 *temp;
 
     temp_v1 = *M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 8), u32 **, 0x6C);
-    if (temp_v1 < 5U) {
-        return *(s32 *)((temp_v1 * 4) + &jtbl_203760);
+    if (temp_v1 >= 5U) {
+        return &jtbl_203760;
     }
-    return &jtbl_203760;
+    temp = (s32 *)((temp_v1 * 4) + &jtbl_203760);
+    return *temp;
 }

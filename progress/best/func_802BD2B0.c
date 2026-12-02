@@ -46,7 +46,7 @@ loop_4:
                         if (M2C_FIELD(temp_a0, M2C_UNK (**)(void *, M2C_UNK, void *), 0x24) != NULL) {
                             D_8007BE5C = var_s3;
                             temp_a1_2 = M2C_FIELD(temp_a0, M2C_UNK (**)(void *, M2C_UNK, void *), 0x24);
-                            D_8007BE60 = M2C_FIELD(temp_a1, s32 *, 0x1C) + (M2C_FIELD(((__repair_record_var_s0*)var_s0)->field_24, u16 *, 8) * 0x10);
+                            D_8007BE60 = (M2C_FIELD(((__repair_record_var_s0*)var_s0)->field_24, u16 *, 8) * 0x10) + M2C_FIELD(temp_a1, s32 *, 0x1C);
                             temp_a1_2(((__repair_field_88 *)temp_a2)->value, temp_a1_2, temp_a2);
                         }
                     }

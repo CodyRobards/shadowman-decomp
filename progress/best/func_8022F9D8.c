@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,58 +12,57 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801186D0(M2C_UNK *, M2C_UNK *, s32, u32, s32); /* extern */
-M2C_UNK func_8022F7F8(s32);                         /* extern */
-M2C_UNK func_8022FA38(s32);                         /* extern */
-M2C_UNK func_8022FBA0(M2C_UNK);                     /* extern */
-u32 func_8022FF14(M2C_UNK);                         /* extern */
+s32 func_801186D0(s32 *, s32 *, s32, u32, s32); /* extern */
+s32 func_8022F7F8(void *);                      /* extern */
+s32 func_8022FBA0(s32);                     /* extern */
+u32 func_8022FF14(s32);                         /* extern */
 s32 func_8022FFB8();                                /* extern */
-M2C_UNK func_802300F8();                            /* extern */
-extern M2C_UNK D_20220C;
+s32 func_802300F8();                            /* extern */
+extern s32 D_20220C;
+extern s32 D_80052764;
 extern s32 D_80059870;
 extern s32 D_8005987C;
 extern u16 D_80059880;
 
 void func_8022F9D8(void *arg0) {
-    s32 *__base_D_8005987C;
-    char sp18[0x100];
-    M2C_UNK var_a0;
-    s32 temp_a0;
+    volatile s32 sp18[0x40];
+    s32 var_a0;
     s32 temp_s1_2;
     u32 temp_s0;
-    u32 temp_s1;
+    
     u32 var_s2;
+    void *temp_v1;
+    u16 temp;
+    s8 *temp2;
+    u32 temp3;
 
     var_s2 = 0;
+    temp2 = (s8 *)arg0;
 loop_1:
-    temp_a0 = M2C_FIELD(arg0, s32 *, 8);
-    if (temp_a0 != 0) {
-        func_8022FA38(temp_a0);
-        return;
+    temp = *(u16 *)(temp2 + 6);
+    temp_v1 = D_80059870 + (temp << 5);
+    if ((*(s32 *)((s8 *)arg0 + 8)) != 0) {
+        (*(s32 *)((s8 *)temp_v1 + 0x1C)) = (s32) D_80052764;
+    } else {
+        do { do { func_8022F7F8(temp_v1); } while (0); } while (0);
     }
-    func_8022F7F8(D_80059870 + (M2C_FIELD(arg0, u16 *, 6) << 5));
-    __base_D_8005987C = &D_8005987C;
-    if ((*__base_D_8005987C) != 0) {
+    if (D_8005987C != 0) {
+        var_a0 = 0;
         var_a0 = 1;
         if (var_s2 < 0x32U) {
-            var_a0 = 0;
-        }/*__repair_loop_weight*/do {
-        var_s2 += 1;} while (0);
-        /*__repair_pointer_balance*/if ((unsigned long)__base_D_8005987C & 0x100) {
-func_8022FBA0(var_a0);
-} else {
-func_8022FBA0(var_a0);
-}
+            
+        }
+        var_s2 += 1;
+        func_8022FBA0(var_a0);
         func_802300F8();
         if (var_s2 >= 0x65U) {
-            temp_s1 = (D_80059880 << 8) - func_8022FF14(0);
+            temp_s0 = (D_80059880 << 8) - func_8022FF14(0);
+            temp3 = temp_s0 >> 0xA;
             temp_s0 = func_8022FF14(1) >> 0xA;
-            temp_s1_2 = (temp_s1 >> 0xA) - temp_s0;
-            func_801186D0(sp18, &D_20220C, temp_s1_2, temp_s0, func_8022FFB8());
+            temp_s1_2 = temp3 - temp_s0;
+            do { do { do { func_801186D0(&sp18, &D_20220C, temp_s1_2, temp_s0, func_8022FFB8()); } while (0); } while (0); } while (0);
         }
-        if ((*__base_D_8005987C) == 0) {
-
-        } else {
+        if (D_8005987C != 0) {
             goto loop_1;
         }
     }

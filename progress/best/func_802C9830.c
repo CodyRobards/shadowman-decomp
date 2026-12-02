@@ -13,18 +13,18 @@ void func_802C9830(void)
 {
   s32 *__base_D_8002DBD0;
   s32 *__base_D_80075568;
-  f32 sp18[3];
+  union { f32 f[3]; u32 w[3]; } sp18;
   f32 temp_fv1f;
   __base_D_80075568 = &D_80075568;
-  sp18[1] = *((f32 *) (((char *) __base_D_80075568) + 0x28));
-  sp18[0] = *((f32 *) (((char *) __base_D_80075568) + 0x24));
-  sp18[2] = *((f32 *) (((char *) __base_D_80075568) + 0x2C));
+  do { sp18.w[0] = *((u32 *) (((char *) __base_D_80075568) + 0x24));
+  sp18.w[1] = *((u32 *) (((char *) __base_D_80075568) + 0x28));
+  sp18.w[2] = *((u32 *) (((char *) __base_D_80075568) + 0x2C)); } while (0);
   temp_fv1f = *((f32 *) 0x2185C4);
-  sp18[1] += (double) (*((f32 *) 0x2185C0));
+  sp18.f[1] += (double) (*((f32 *) 0x2185C0));
   D_8006A5B4 = 3;
-  sp18[0] += temp_fv1f;
-  sp18[2] += temp_fv1f;
-  func_802401D0(((s8 *) __base_D_80075568) + 0x24, sp18, 0x40A00000);
+  sp18.f[0] += temp_fv1f;
+  sp18.f[2] += temp_fv1f;
+  do { func_802401D0(((s8 *) __base_D_80075568) + 0x24, sp18.f, 0x40A00000); } while (0);
   if (D_8006A588 == 0)
   {
     func_8023DF7C(__base_D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);

@@ -21,11 +21,7 @@ void func_80235470(s32 arg0, f32 arg1, void *arg2)
       unsigned char pad[4];
       f32 value;
     } view_sp14;
-    struct 
-    {
-      unsigned char pad[8];
-      f32 value;
-    } view_sp18;
+    f32 view_sp18_value;
   } m2c_initial_frame;
   f32 temp_ft1f;
   f32 temp_fv0;
@@ -57,10 +53,10 @@ void func_80235470(s32 arg0, f32 arg1, void *arg2)
   temp_a0 = *((void **) (((char *) arg2) + 0x64));
   temp_v1 = temp_a0 + 0xC;
   temp_fv1f = (f32) (*((u16 *) (((char *) temp_v1) + 6)));
-  temp_ft1f = (arg1 * arg1) * (*((f32 *) 0x2023AC));
+  temp_ft1f = (*((f32 *) 0x2023AC)) * (arg1 * arg1);
   temp_fv0f = ((f32) (*((s16 *) (((char *) temp_a0) + 0xC)))) - m2c_initial_frame.view_sp10.value;
   temp_fv1 = ((f32) (*((s16 *) (((char *) temp_v1) + 2)))) - m2c_initial_frame.view_sp14.value;
-  temp_fv0 = ((f32) inline_fn(temp_v1)) - m2c_initial_frame.view_sp18.value;
+  temp_fv0 = ((f32) inline_fn(temp_v1)) - m2c_initial_frame.view_sp18_value;
   if (((temp_fv1f * temp_fv1f) + temp_ft1f) > (((temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1)) + (temp_fv0 * temp_fv0)))
   {
     var_a3 = D_8006196C;
@@ -68,27 +64,24 @@ void func_80235470(s32 arg0, f32 arg1, void *arg2)
     var_t0 = *((s32 *) (((char *) temp_a0) + 0x14));
     var_v1 = (var_a3 * 0xC) + D_8005EA80;
     var_a2 = (*((u16 *) (((char *) temp_a0) + 0x30))) - 1;
-    do
     {
       if (var_a2 != (-1))
       {
         var_a0 = var_t0 + 0xE;
-        do
         {
           var_a1 = (void *) var_v1; var_a1 = (void *) (((char *) var_a1) + ((s32) 4));
           loop_3:
-          if (((!((*((u8 *) (((char *) var_a0) + (-0xD)))) & 1)) && ((temp_v0 = (*((s32 *) (((char *) temp_a0) + 0x1C))) + ((*((u16 *) (((char *) var_a0) + (-6)))) * 0x10), fabsf(((((*((f32 *) (((char *) temp_v0) + 0))) * m2c_initial_frame.view_sp10.value) + ((*((f32 *) (((char *) temp_v0) + 4))) * m2c_initial_frame.view_sp14.value)) + ((*((f32 *) (((char *) temp_v0) + 8))) * m2c_initial_frame.view_sp18.value)) + (*((f32 *) (((char *) temp_v0) + 0xC)))) < arg1))) && ((temp_fv1f_2 = (f32) (*((u16 *) (((char *) var_a0) + 2))), temp_fv0f_2 = m2c_initial_frame.view_sp10.value - ((f32) (*((s16 *) (((char *) var_a0) + (-4))))), temp_fv1_2 = m2c_initial_frame.view_sp14.value - ((f32) (*((s16 *) (((char *) var_a0) + (-2))))), temp_fv0_2 = m2c_initial_frame.view_sp18.value - ((f32) (*((s16 *) (((char *) var_a0) + 0)))), ((temp_fv1f_2 * temp_fv1f_2) + temp_ft1f) > (((temp_fv0f_2 * temp_fv0f_2) + (temp_fv1_2 * temp_fv1_2)) + (temp_fv0_2 * temp_fv0_2)))))
+          if (((!((*((u8 *) (((char *) var_a0) + (-0xD)))) & 1)) && ((temp_v0 = (*((s32 *) (((char *) temp_a0) + 0x1C))) + ((*((u16 *) (((char *) var_a0) + (-6)))) * 0x10), fabsf(((((*((f32 *) (((char *) temp_v0) + 0))) * m2c_initial_frame.view_sp10.value) + ((*((f32 *) (((char *) temp_v0) + 4))) * m2c_initial_frame.view_sp14.value)) + ((*((f32 *) (((char *) temp_v0) + 8))) * m2c_initial_frame.view_sp18_value)) + (*((f32 *) (((char *) temp_v0) + 0xC)))) < arg1))) && ((temp_fv1f_2 = (f32) (*((u16 *) (((char *) var_a0) + 2))), temp_fv0f_2 = m2c_initial_frame.view_sp10.value - ((f32) (*((s16 *) (((char *) var_a0) + (-4))))), temp_fv1_2 = m2c_initial_frame.view_sp14.value - ((f32) (*((s16 *) (((char *) var_a0) + (-2))))), temp_fv0_2 = m2c_initial_frame.view_sp18_value - ((f32) (*((s16 *) (((char *) var_a0) + 0)))), ((temp_fv1f_2 * temp_fv1f_2) + temp_ft1f) > (((temp_fv0f_2 * temp_fv0f_2) + (temp_fv1_2 * temp_fv1_2)) + (temp_fv0_2 * temp_fv0_2)))))
           {
             if (var_a3 < 0x3E8)
             {
               *var_v1 = temp_a0;
-              *((s32 *) (((char *) var_a1) + 4)) = var_t0;
-              *((void **) (((char *) var_a1) + 0)) = arg2; var_a1 += 0xC; var_v1 += 0xC;
-              do
-              {
+              do { *((s32 *) (((char *) var_a1) + 4)) = var_t0;
+              *((void **) (((char *) var_a1) + 0)) = arg2; } while (0); var_a1 += 0xC; var_v1 += 0xC;
+              __repair_rows_: {
                 var_a3 += 1;
               }
-              while (0);
+if (0) goto __repair_rows_;
               goto block_8;
             }
           }
@@ -108,10 +101,8 @@ void func_80235470(s32 arg0, f32 arg1, void *arg2)
           }
 
         }
-        while (0);
       }
     }
-    while (0);
     D_8006196C = var_a3;
   }
 }

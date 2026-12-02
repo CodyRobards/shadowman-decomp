@@ -22,6 +22,8 @@ inline static f32 inline_fn23(char *arg0)
 
 void func_80287EC0(void)
 {
+  void *p8006A4FC_1;
+  void *p8006A4FC_2;
   f32 sp20[3];
   s32 sp30[3];
   s32 sp40[3];
@@ -31,12 +33,15 @@ void func_80287EC0(void)
   volatile unsigned int pad;
   sp40[0] = 0;
   temp_fs0f = *((f32 *) 0x215064);
-  sp40[1] = (*((f32 *) (0x1C + ((char *) D_8006A4FC)))) - (*((f32 *) 0x215068));
+  p8006A4FC_1 = D_8006A4FC;
+  sp40[1] = (*((f32 *) (0x1C + ((char *) p8006A4FC_1)))) - (*((f32 *) 0x215068));
   sp40[2] = 0;
-  func_8023A0DC(inline_fn(sp40, 0), inline_fn2(sp40), temp_fs0f, sp20, D_8006A4FC + 0x34);
+  p8006A4FC_2 = D_8006A4FC;
+  func_8023A0DC(inline_fn(sp40, 0), inline_fn2(sp40), temp_fs0f, sp20, p8006A4FC_2 + 0x34);
   do
   {
-    sp20[0] += *((f32 *) (((char *) D_8006A4FC) + 0x24));
+    p8006A4FC_2 = D_8006A4FC;
+    sp20[0] += *((f32 *) (((char *) p8006A4FC_2) + 0x24));
     do
     {
       temp_fv0f = *((f32 *) 0x215070);
@@ -44,7 +49,10 @@ void func_80287EC0(void)
     while (0);
     do
     {
-      sp20[1] += (*((f32 *) (((char *) D_8006A4FC) + 0x28))) + (*((f32 *) 0x21506C)); sp30[0] = inline_fn2(sp40); sp30[1] = sp40[0]; sp30[2] = inline_fn2(sp40); sp20[2] += inline_fn23((char *) D_8006A4FC);
+      do {
+          p8006A4FC_2 = D_8006A4FC;
+          sp20[1] += (*((f32 *) (((char *) p8006A4FC_2) + 0x28))) + (*((f32 *) 0x21506C)); sp30[0] = inline_fn2(sp40); sp30[1] = sp40[0]; sp30[2] = inline_fn2(sp40); sp20[2] += inline_fn23((char *) p8006A4FC_2);
+      } while (0);
       func_802A1A98(sp20, sp30, sp40, 0x14, temp_fv0f, temp_fv0f, 0);
       func_80113AD0();
     }

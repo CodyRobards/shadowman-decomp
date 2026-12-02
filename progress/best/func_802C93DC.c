@@ -60,17 +60,17 @@ void func_802C93DC(void)
   {
     func_8023DF7C(__base_D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
   }
-  sp18[0] = *((f32 *) (inline_fn(__base_D_80075568) + 0x24));
-  sp18[1] = *((f32 *) (((char *) __base_D_80075568) + 0x28));
-  sp18[2] = *((f32 *) (inline_fn(__base_D_80075568) + 0x2C));
-  D_8006A5B4 = 3;
+  *(s32 *)((char *)sp18 + 0) = *(s32 *)((char *)__base_D_80075568 + 0x24);
+  *(s32 *)((char *)sp18 + 4) = *(s32 *)((char *)__base_D_80075568 + 0x28);
+  *(s32 *)((char *)sp18 + 8) = *(s32 *)((char *)__base_D_80075568 + 0x2C);
+  do { D_8006A5B4 = 3;
   sp18[1] += *((f32 *) 0x2185B4);
   sp18[2] += temp_fs0;
   sp18[0] += temp_fs0;
   if (func_802403D4(temp_s2, sp18, 0x40A00000) == 0.0f)
   {
     func_8023DF7C(__base_D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
-  }
+  } } while (0);
   if (D_8007BE30 == (-1))
   {
     func_802C961C();

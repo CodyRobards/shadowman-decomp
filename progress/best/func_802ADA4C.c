@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80113AD0();                                /* extern */
-M2C_UNK func_8022B114(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK func_8022B114(M2C_UNK, f32, f32, f32); /* extern */
 M2C_UNK func_80239480(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_80239A3C(f32);                         /* extern */
 M2C_UNK func_802A5EC4(void *, f32 *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
@@ -75,7 +75,7 @@ void func_802ADA4C(void *arg0, s32 arg1, M2C_UNK arg2) {
         M2C_FIELD(arg0, f32 *, 0x2C) = temp_fv0;
         M2C_FIELD(arg0, s8 *, 0x51) = (s8) ((u8) M2C_FIELD(arg0, s8 *, 0x51) + 1);
         func_802A6508(arg0, 5);
-        func_8022B114(1, 0x42200000, 0x40A00000, 0x41200000);
+        func_8022B114(1, 40.0f, 5.0f, 10.0f);
         if (arg1 == 2) {
             func_802A6588(arg0, arg2);
         }

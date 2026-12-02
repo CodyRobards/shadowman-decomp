@@ -42,14 +42,14 @@ void func_80277A34(void) {
             sp28 = (*(s32 *)((char *)(D_2142F4) + 0));
             sp2C = ((__repair_field_4 *)D_2142F4)->value;
             sp30 = (*(s32 *)((char *)(D_2142F4) + 8));
-            (*(s32 *)((char *)(D_8007B0B4) + 0x24)) = (s32) (*(s32 *)((char *)(D_2142E8) + 0));
+            ((struct { u8 pad[0x24]; s32 v; } *)(D_8007B0B4))->v = (s32) (*(s32 *)((char *)(D_2142E8) + 0));
             (*(__repair_words2 *)((char *)(D_8007B0B4) + 0x28)) = *(__repair_words2 *) ((s8 *) D_2142E8 + 0x4);
             (*(s32 *)((char *)(D_8007B0B4) + 0)) = (s32) (*(s32 *)((char *)(D_2142E8) + 0));
             ((__repair_field_4 *)D_8007B0B4)->value = (s32) ((__repair_field_4 *)D_2142E8)->value;
             (*(s32 *)((char *)(D_8007B0B4) + 8)) = (s32) (*(s32 *)((char *)(D_2142E8) + 8));
             (*(s32 *)((char *)(D_8007B0B4) + 0x18)) = (s32) (*(s32 *)((char *)(D_2142F4) + 0));
             (*(s32 *)((char *)(D_8007B0B4) + 0x1C)) = (s32) ((__repair_field_4 *)D_2142F4)->value;
-            (*(s32 *)((char *)(D_8007B0B4) + 0x20)) = (s32) (*(s32 *)((char *)(D_2142F4) + 8));
+            do { (*(s32 *)((char *)(D_8007B0B4) + 0x20)) = (s32) (*(s32 *)((char *)(D_2142F4) + 8));
             (*(s16 *)((char *)((*(void **)((char *)(D_8007B0B4) + 0x64))) + 0xC)) = 0;
             func_8023B094(D_8007B0B4, D_8007B0B4);
             D_8006A4FC = D_8007B0B4;
@@ -57,7 +57,7 @@ void func_80277A34(void) {
             temp_a1 = (*(void **)((char *)(D_8007B0B4) + 0x64));
             D_8007AFF8 = D_8007B0B0;
             (((__repair_record_temp_a1*)temp_a1)->field_10) = 0;
-            func_8023B094(D_8007B0B4, temp_a1);
+            func_8023B094(D_8007B0B4, temp_a1); } while (0);
             (((__repair_record_D_8007B0B0*)D_8007B0B0)->field_A6) = 0x8C;
             (((__repair_record_D_8007B0B0*)D_8007B0B0)->field_9A) = temp_s1;
             if ((*(s8 *)((char *)(D_8007B0B4) + 0x71)) != 8) {

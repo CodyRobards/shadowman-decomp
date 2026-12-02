@@ -1,108 +1,55 @@
-s32 func_802DC8F4();
-s32 func_802DCA1C();
-inline static u16 *inline_fn(s32 arg0, int arg1)
-{
-  return (u16 *) (arg0 + arg1);
-}
+typedef struct { u8 pad[0x60]; s32 unk60; } Obj;
+s32 func_802DCA1C(Obj *, u8, u16 *, u8);
 
-inline static int inline_fn2(int arg0)
-{
-  return arg0 * 2;
-}
+s32 func_802DC87C(Obj *obj, u16 *table_in, u8 index, u16 *arg3, u8 arg4, u16 *out, s32 mark) {
+  u16 * table;
+    u16 id;
+    s32 limit;
+    s32 r;
+    s32 flag;
+    u8 i;
+  table = table_in;
 
-inline static int inline_fn23(s32 arg0, s32 arg1)
-{
-  return arg0 + (arg1 * 2);
-}
-
-s32 func_802DC87C(void *arg0, s32 arg1_in, u8 arg2, s32 arg3, u8 arg4, u16 *arg5, s32 arg6)
-{
-  s32 arg1;
-  s32 temp_a1;
-  s32 temp_s1;
-  s32 __repair_phase_temp_v1;
-  s32 var_v0;
-  u16 var_s0;
-  s32 var_v1;
-  s32 var_v0_2;
-  u32 temp_a0;
-  u32 temp_a0_2;
-  u32 temp_v1_2;
-  arg1 = arg1_in;
-  var_s0 = *inline_fn(arg1, inline_fn2(arg2 & 0xFF));
-  temp_a0_2 = var_s0 & 0xFFFF;
-  var_v1 = 1;
-  if (temp_a0_2 != 1)
-  {
-    var_v0_2 = var_s0 & 0xFF;
-    if ((temp_a0_2 >> 8) == 0)
-    {
-      return func_802DC8F4(temp_a0_2);
+    id = table[index];
+    if (id != 1) {
+        limit = 1;
+        if (!(id >> 8)) {
+            limit = obj->unk60;
+        }
+    } else {
+        limit = 1;
+        if (!arg4) {
+            limit = obj->unk60;
+        }
     }
-    goto block_7;
-  }
-  var_v1 = 1;
-  if (!arg4)
-  {
-    var_v1 = *((s32 *) (((char *) arg0) + 0x60));
-  }
-  temp_a1 = var_s0 & 0xFF;
-  var_v0_2 = temp_a1;
-  block_7:
-  if ((var_v0_2 >= var_v1) || ((var_v0 = 3, var_s0 == 1)))
-  {
-    *arg5 = var_s0;
-    if (arg6 == 1)
-    {
-      *((s16 *) inline_fn23(arg1, arg2 & 0xFF)) = 3;
+    if ((id & 0xFF) < limit && id != 1) {
+        return 3;
     }
-    do
-    {
-      var_v0 = func_802DCA1C(arg0, arg2 & 0xFF, arg3); temp_s1 = arg4 & 0xFF; __repair_phase_temp_v1 = var_s0 & 0xFFFF;
+    *out = id;
+    if (mark == 1) {
+        table[index] = 3;
     }
-    while (0);
-    if (var_v0 == 0)
-    {
-      var_v0 = 0;
-      if (__repair_phase_temp_v1 != 1)
-      {
-        if (__repair_phase_temp_v1 >= (*((s32 *) (((char *) arg0) + 0x60))))
-        {
-          loop_15:
-          temp_a1 = var_s0 & 0xFF;
-
-          var_s0 = *((u16 *) inline_fn23(arg1, temp_a1));
-          *((s16 *) inline_fn23(arg1, temp_a1)) = 3;
-          var_v0 = func_802DCA1C(arg0, temp_a1, arg3);
-          temp_v1_2 = var_s0 & 0xFFFF;
-          if (var_v0 == 0)
-          {
-            temp_a0_2 = temp_v1_2 >> 8;
-            if ((temp_a0_2 != temp_s1) || (((s32) temp_v1_2) < (*((s32 *) (((char *) arg0) + 0x60)))))
-            {
-              if (((s32) temp_v1_2) >= (*((s32 *) (((char *) arg0) + 0x60))))
-              {
-                if (temp_a0_2 == temp_s1)
-                {
-                  *((s16 *) (arg1 + inline_fn2(var_s0 & 0xFF))) = 3;
+    flag = arg4;
+    r = func_802DCA1C(obj, index, arg3, flag);
+    if (r != 0) {
+        return r;
+    }
+    if (id != 1) {
+        if (id >= obj->unk60) {
+            do {
+                i = id;
+                id = table[i];
+                table[i] = 3;
+                r = func_802DCA1C(obj, i, arg3, flag);
+                if (r != 0) {
+                    return r;
                 }
-              }
-              goto block_21;
+            } while ((id >> 8) == flag && id >= obj->unk60);
+            if (id >= obj->unk60 && (id >> 8) == flag) {
+                table[id & 0xFF] = 3;
             }
-            goto loop_15;
-          }
         }
-        else
-        {
-          block_21:
-          *arg5 = var_s0;
-
-          var_v0 = 0;
-        }
-      }
+        *out = id;
     }
-  }
-
-  return var_v0;
+    return 0;
 }
-

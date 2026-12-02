@@ -1,45 +1,66 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-s16 func_80221788();                      /* extern */
-s32 func_802217EC(u8 *, s16, s16, s32, f64, f64, s32, s32, s32, s32); /* extern */
+s32 func_80221788();
+s32 func_802217EC(u8 *, s16, s16, s32, f32, f32, f32, f32, s32, s32, s32, s32);
+inline static u8 inline_fn(u8 *arg0)
+{
+  return arg0[0];
+}
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x30, 0x34, 0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c, 0x58, 0x5c, 0x68, 0x6c], gap at: 0x50. */
-void func_80221CE8(u8 *arg0, u8 *arg1, u32 arg2, s16 arg3, s32 arg4, u8 arg5, f32 arg6, f32 arg7) {
-    f32 temp_fs0;
-    s16 var_s3;
-    u32 temp_s4;
-    u32 var_s0;
-    u8 *var_s1;
-    u8 var_a3;
+inline static int inline_fn2(s32 arg0)
+{
+  return arg0 & 1;
+}
 
-    var_s0 = arg2;
-    var_s3 = arg3;
-    temp_s4 = var_s0;
-    if (arg4 & 1) {
-        var_s0 = (u32) (0x140 - func_80221788()) >> 1;
-    } else if (arg4 & 2) {
-        var_s0 -= func_80221788(arg0, arg1);
-    }
-    var_a3 = *arg1;
-    temp_fs0 = *(f32 *)0x200144;
-    var_s1 = arg1 + 1;
-    if (var_a3 != 0) {
-        __repair_rows: {
-            if (var_a3 == 0xA) {
-                if (arg4 & 1) {
-                    var_s0 = (u32) (0x140 - func_80221788(arg0, var_s1)) >> 1;
-                } else if (arg4 & 2) {
-                    var_s0 = temp_s4 - func_80221788(arg0, var_s1);
-                } else {
-                    var_s0 = temp_s4;
-                }
-                var_s3 += *arg0 & 0x7F;
-            } else {
-                var_s0 += func_802217EC(arg0, (s16) var_s0, var_s3, (var_a3 - 0x20) & 0xFF, (f64) arg7, (f64) temp_fs0, (s32) arg5, (s32) arg5, (s32) (u8) (s16) arg5, (s32) arg5);
-            }
-            var_a3 = *var_s1;
-            var_s1 += 1;
+void func_80221CE8(u8 *arg0, u8 *arg1, u32 arg2, s16 arg3, char flags, u32 packed, f32 fa, f32 fb)
+{
+  u8 *pk = (u8 *) (&packed);
+  u8 *s1;
+  u32 s0;
+  u32 s4;
+  s16 s3;
+  u8 c;
+  f32 g0;
+  f32 g1;
+  s0 = arg2;
+  s3 = arg3;
+  s4 = arg2;
+  if (flags & 1)
+  {
+    s0 = ((u32) (0x140 - ((s16) func_80221788()))) >> 1;
+  }
+  else if (flags & 2)
+  {
+    s0 -= func_80221788(arg0, arg1);
+  }
+  c = inline_fn(arg1);
+  do
+  {
+    g0 = *((f32 *) 0x200140);
+    g1 = *((f32 *) 0x200144);
+    s1 = arg1 + 1;
+    while (c != 0)
+    {
+      if (c == 0xA)
+      {
+        if (inline_fn2(flags))
+        {
+          s0 = ((u32) (0x140 - ((s16) func_80221788(arg0, s1)))) >> 1;
         }
-if (var_a3 != 0) goto __repair_rows;
+        else if (flags & 2)
+        {
+          s0 = s4 - func_80221788(arg0, s1);
+        }
+        else
+        {
+          s0 = s4;
+        }
+        s3 += arg0[0] & 0x7F;
+      }
+      else
+      {
+        s0 += func_802217EC(arg0, (s16) s0, s3, (u8) (c - 0x20), fa, fb, g0, g1, inline_fn(pk), pk[1], pk[2], pk[3]);
+      }
+      c = *s1;
+      s1++;
     }
+  } while (0);
 }

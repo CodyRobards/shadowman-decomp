@@ -1,43 +1,48 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-void func_8011BCC4(f32 arg0) {
-    f32 unset_f0;
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv1f;
-    f32 var_fa0;
-    f32 var_ft0;
-    f32 var_fv0;
-    f32 var_fv1;
+/* draft from the matched look-alike func_8011BCC0 (99% similar), tried by autopilot */
+f32 func_8011BCC4(f32 arg0) {
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f3;
+    f32 var_f0;
+    f32 var_f0_2;
+    f32 var_f12;
+    f32 var_f2;
+    f32 var_f4;
     s32 var_v0;
 
-    var_fa0 = arg0;
-    if (!(var_fa0 < unset_f0) && (var_fa0 != unset_f0)) {
-        temp_fv0f = *(f32 *)0x102A40;
-        var_fv1 = unset_f0;
-        if (temp_fv0f <= var_fa0) {
+    var_f12 = arg0;
+    var_f0 = 0.0f;
+    if (!(var_f12 < 0.0f) && (var_f12 != 0.0f)) {
+        temp_f1 = *(f32 *)0x102A40;
+        var_f2 = 0.0f;
+        if (temp_f1 <= var_f12) {
             do {
-                var_fa0 *= *(f32 *)0x102A44;
-                var_fv1 += *(f32 *)0x102A48;
-            } while (temp_fv0f <= var_fa0);
+                var_f12 *= *(f32 *)0x102A44;
+                var_f2 += *(f32 *)0x102A48;
+            } while (temp_f1 <= var_f12);
         }
-        var_fv0 = *(f32 *)0x102A4C;
-        if (var_fa0 < var_fv0) {
+        var_f0_2 = *(f32 *)0x102A4C;
+        if (var_f12 < var_f0_2) {
             do {
-                var_fa0 *= 2.0f;
-                var_fv1 -= *(f32 *)0x102A50;
-            } while (var_fa0 < var_fv0);
-            var_fv0 = *(f32 *)0x102A54;
+                var_f12 *= 2.0f;
+                var_f2 -= *(f32 *)0x102A50;
+            } while (var_f12 < var_f0_2);
+            var_f0_2 = *(f32 *)0x102A54;
         }
-        temp_fv1f = (var_fa0 - var_fv0) / (var_fa0 + var_fv0);
-        var_ft0 = 2.0f * temp_fv1f;
+        temp_f1 = var_f12 - var_f0_2;
+        temp_f3 = temp_f1 / (var_f12 + var_f0_2);
+        var_f4 = 2.0f * temp_f3;
         var_v0 = 1;
+        temp_f3 = temp_f3 * temp_f3;
         do {
-            temp_fv0 = var_ft0 / (f32) var_v0;
-            var_ft0 *= temp_fv1f * temp_fv1f;
-            temp_fv0f_2 = var_fv1;
-            var_fv1 += temp_fv0;
+            temp_f0 = var_f4 / (f32) var_v0;
+            var_f4 *= temp_f3;
+            temp_f1_2 = var_f2;
+            var_f2 += temp_f0;
             var_v0 += 2;
-        } while (var_fv1 != temp_fv0f_2);
+        } while (var_f2 != temp_f1_2);
+        var_f0 = var_f2;
     }
+    return var_f0;
 }

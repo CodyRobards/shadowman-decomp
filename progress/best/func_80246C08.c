@@ -1,5 +1,5 @@
 s32 func_802295D4(s32 *, s32);
-volatile short func_80229F98();
+s32 func_80229F98();
 s32 func_8022F084();
 s32 func_8023C450();
 s32 func_80246CCC(s32 *, void **);
@@ -18,9 +18,11 @@ void func_80246C08(void)
 {
   s32 var_v1;
   u16 temp_v0;
+  s32 temp;
   func_8022F084();
   func_8023C450();
-  if (D_8002D424 & 4)
+  temp = D_8002D424 & 4;
+  if (temp)
   {
     do
     {
@@ -28,20 +30,12 @@ void func_80246C08(void)
       ((__repair_record_D_80072BB4 *) D_80072BB4)->field_C = temp_v0;
     }
     while (0);
-    if (temp_v0 & 0x8000)
+    if ((s16) temp_v0 < 0)
     {
       ((__repair_record_D_80072BB4 *) D_80072BB4)->field_C = (u16) ((*((u16 *) (((char *) D_80072BB0) + 2))) - 1);
     }
-    if (((__repair_record_D_80072BB4 *) D_80072BB4)->field_C || D_80072BB4)
-    {
-      func_80246CCC(&D_800596B0, &D_80072BB4);
-      return;
-    }
-    else
-    {
-      func_80246CCC(&D_800596B0, &D_80072BB4);
-      return;
-    }
+    func_80246CCC(&D_800596B0, &D_80072BB4);
+    return;
   }
   if (D_8002D424 & 8)
   {

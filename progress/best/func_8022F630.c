@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,112 +12,117 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022F7BC();
-s32 func_8022F7D0();
+M2C_UNK func_8022F7D0(void *, s32, void *, u32);    /* extern */
 extern void *D_80059870;
 
-s32 func_8022F630(void *arg0) {
-    void **__base_D_80059870;
+void *func_8022F630(void *arg0) {
     s32 temp_a1;
     s32 var_s0;
-    s32 var_a3_2;
+    u16 var_a3;
     s32 var_a3_3;
-    u32 var_a1_2;
+    u32 var_a1_3;
     u32 var_a1_4;
+    u32 var_a3_2;
     void *temp_a0;
     void *temp_a2;
     void *var_a1;
-    void *var_a1_3;
-    void *var_a3;
+    void *var_a1_2;
     void *var_v1;
     void *var_v1_2;
+    void *temp;
 
-    __base_D_80059870 = &D_80059870;
-    var_a1 = (*__base_D_80059870);
-    var_a3 = NULL;
+    var_a1 = D_80059870;
+    var_a3 = 0;
 loop_1:
     if (M2C_FIELD(arg0, s32 *, 0) != M2C_FIELD(var_a1, s32 *, 0)) {
         var_a3 += 1;
-        goto block_12;
+        goto block_11;
     }
     if (M2C_FIELD(arg0, s16 *, 4) != M2C_FIELD(var_a1, s16 *, 4)) {
         var_a3 += 1;
-        goto block_12;
+        goto block_11;
     }
-    if (M2C_FIELD(var_a1, void **, 8) != NULL) {
+    if (M2C_FIELD(var_a1, void **, 8) == NULL) {
+    M2C_FIELD(var_a1, void **, 8) = arg0;
+    M2C_FIELD(var_a1, u16 *, 0x18) = var_a3;
+    return var_a1;
+}
+    else {
         var_a3 += 1;
-block_12:
+block_11:
         var_a1 += 0x20;
-        if ((u32) var_a3 >= 0x76CU) {
+        if (var_a3 >= 0x76CU) {
             var_a3_2 = 0;
             var_s0 = 0;
-loop_14:
-            temp_a2 = var_s0 + (*__base_D_80059870);
+loop_13:
+            temp = (void *)(var_s0); temp = (void *)((char *)temp + (s32)(D_80059870));
+            temp_a2 = temp;
             if (M2C_FIELD(arg0, s32 *, 0) != M2C_FIELD(temp_a2, s32 *, 0)) {
                 var_a3_2 += 1;
-                goto block_34;
+                goto block_31;
             }
             if (M2C_FIELD(arg0, s16 *, 4) != M2C_FIELD(temp_a2, s16 *, 4)) {
                 var_a3_2 += 1;
-block_34:
+block_31:
                 var_s0 += 0x20;
                 if (var_a3_2 >= 0x76CU) {
+                    var_a1_2 = D_80059870;
                     var_a3_3 = 0;
-                    var_a1_3 = (*__base_D_80059870);
-loop_36:
-                    if (M2C_FIELD(var_a1_3, s32 *, 0) != 0) {
+loop_33:
+                    if (M2C_FIELD(var_a1_2, s32 *, 0) != 0) {
                         var_a3_3 += 1;
-                        goto block_44;
+                        goto block_40;
                     }
-                    if (M2C_FIELD(var_a1_3, s16 *, 4) != 0) {
-                        var_a3_3 += 1;
-block_44:
-                        var_a1_3 += 0x20;
-                        if (var_a3_3 >= 0x76CU) {
-                            return 0;
-                        }
-                        goto loop_36;
-                    }
-                    M2C_FIELD(var_a1_3, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0);
-                    M2C_FIELD(var_a1_3, void **, 8) = arg0;
-                    M2C_FIELD(var_a1_3, u16 *, 0x18) = var_a3_3;
-                    return func_8022F7BC(var_a1_3);
+                    if (M2C_FIELD(var_a1_2, s16 *, 4) == 0) {
+                    M2C_FIELD(var_a1_2, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0);
+                    M2C_FIELD(var_a1_2, void **, 8) = arg0;
+                    M2C_FIELD(var_a1_2, u16 *, 0x18) = var_a3_3;
+                    M2C_FIELD(var_a1_2, s16 *, 4) = (s16) (u16) M2C_FIELD(arg0, s16 *, 4);
+                    return var_a1_2;
                 }
-                goto loop_14;
+                    else {
+                        var_a3_3 += 1;
+block_40:
+                        var_a1_2 += 0x20;
+                        if (var_a3_3 >= 0x76CU) {
+                            return NULL;
+                        }
+                        goto loop_33;
+                    }}
+                goto loop_13;
             }
-            var_a1_2 = 0;
+            var_a1_3 = 0;
             var_v1 = temp_a2;
-loop_21:
+do {
+loop_20:
             if (M2C_FIELD(var_v1, s32 *, 8) != arg0) {
-                var_a1_2 += 1;
+                var_a1_3 += 1;
                 var_v1 += 4;
-                if (var_a1_2 >= 4U) {
-                    var_v1_2 = var_s0 + (*__base_D_80059870);
+                if (var_a1_3 >= 4U) {
+                    var_v1_2 = (void *)(var_s0); var_v1_2 = (void *)((char *)var_v1_2 + (s32)(D_80059870));
                     var_a1_4 = 0;
                     if (M2C_FIELD(var_v1_2, s32 *, 8) != 0) {
-loop_28:
+loop_26:
                         if (var_a1_4 < 4U) {
                             var_v1_2 += 4;
                             var_a1_4 += 1;
                             if (M2C_FIELD(var_v1_2, s32 *, 8) != 0) {
-                                goto loop_28;
+                                goto loop_26;
                             }
                         }
                     }
-                    temp_a0 = var_s0 + (*__base_D_80059870);
-                    M2C_FIELD((temp_a0 + (var_a1_4 * 4)), void **, 8) = arg0;
+                    temp_a0 = (void *)(var_s0); temp_a0 = (void *)((char *)temp_a0 + (s32)(D_80059870));
+                    M2C_FIELD((temp_a0 + ((var_a1_4 << 2))), void **, 8) = arg0;
                     temp_a1 = M2C_FIELD(M2C_FIELD(temp_a0, void **, 8), s32 *, 8);
                     if (temp_a1 != 0) {
                         func_8022F7D0(temp_a0, temp_a1, temp_a2, var_a3_2);
                     }
-                    return func_8022F7BC();
+                    return D_80059870 + var_s0;
                 }
-                goto loop_21;
+                goto loop_20;
             }
-            return func_8022F7BC((void *) var_a1_2, temp_a2, var_a3_2);
+} while (0);
+            return temp_a2;
         }
         goto loop_1;
-    }
-    M2C_FIELD(var_a1, void **, 8) = arg0;
-    return func_8022F7BC(var_a1, var_a3);
-}
+    }}

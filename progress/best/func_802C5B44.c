@@ -1,86 +1,70 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-extern int D_8006A588;
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-
-s32 func_8023DF7C();
-s32 func_802BAAF8();
-s32 func_802C4308();
-s32 func_802C5290();
-s32 func_802C5CCC();
-s32 func_802C5CF0();
-s32 func_802C651C();
-f32 func_802C880C();
+typedef struct { f32 x, y, z; } Vec3_5B44;
+typedef struct {
+    u8 pad0[0xC];
+    f32 unkC, unk10, unk14;
+    u8 pad18[4];
+    f32 unk1C;
+    u8 pad20[4];
+    Vec3_5B44 pos;
+    u8 pad30[4];
+    f32 m[3][3];
+} Rec_5B44;
+typedef struct { u8 pad0; u8 unk1; } Obj_5B44;
+typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x14]; Obj_5B44 *unk90; } Glob_5B44;
+void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+s32 func_802C4308(void);
+void func_802C651C(void);
+void func_802C5290(void);
+void func_802BAAF8(Vec3_5B44 *, Vec3_5B44 *, f32);
+f32 func_802C880C(Obj_5B44 *);
 extern s32 D_8002D420;
-extern char D_8006A510[];
+extern Glob_5B44 D_8006A510;
 extern char D_80075518[];
-extern char D_80075568[];
-extern char D_80075598[];
+extern Rec_5B44 D_80075568;
 
 void func_802C5B44(void) {
-    s32 sp18[3];
-    f32 sp28[3];
-    s32 temp_fs0;
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft1f;
-    f32 temp_fv0f;
-    f32 temp_fv1f;
-    f32 temp_fv1f_2;
-    void *temp_s0;
-    void *temp_v0;
+    Vec3_5B44 v;
+    Vec3_5B44 out;
+    Vec3_5B44 *src;
+    f32 (*m)[3];
+    Rec_5B44 *rec;
+    Obj_5B44 *obj;
+    f32 k;
+    f32 x;
 
-    if ((func_802C4308() == 0) || (D_8002D420 & 1)) {
+    if (func_802C4308() == 0 || (D_8002D420 & 1)) {
         func_802C651C();
         func_802C5290();
-        temp_v0 = D_80075598 + 4;
-        temp_ft1f = *(f32 *)0x2184C4;
-        sp18[0] = 0;
-        sp18[1] = temp_ft1f;
-        sp18[2] = *(s32 *)0x2184C8;
-        temp_fv1f = M2C_FIELD(sp18, f32 *, 4);
-        temp_ft0f = M2C_FIELD(sp18, f32 *, 8);
-        temp_ft0 = (temp_fv1f * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 8));
-        temp_fv0f = (temp_fv1f * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 0x14));
-        temp_s0 = temp_v0 - 0x34;
-        temp_fv1f_2 = (temp_fv1f * M2C_FIELD(temp_v0, f32 *, 0x1C)) + (temp_ft0f * M2C_FIELD(temp_v0, f32 *, 0x20));
-        sp28[0] = temp_ft0;
-        sp28[1] = temp_fv0f;
-        sp28[2] = temp_fv1f_2;
-        temp_fs0 = sp18[0];
-        sp28[0] = temp_ft0 + M2C_FIELD(temp_s0, f32 *, 0x24);
-        sp28[1] = temp_fv0f + M2C_FIELD(temp_s0, f32 *, 0x28);
-        sp28[2] = temp_fv1f_2 + M2C_FIELD(temp_s0, f32 *, 0x2C);
-        sp18[0] = M2C_FIELD(temp_v0, s32 *, -0x10);
-        sp18[1] = M2C_FIELD(temp_v0, s32 *, -0xC);
-        sp18[2] = M2C_FIELD(temp_v0, s32 *, -8);
-        sp18[1] += temp_ft1f;
-        func_802BAAF8(sp18, sp28, 0x40A00000);
-        if ((M2C_FIELD(D_8006A510, void **, 0x90) == NULL) || (D_8006A588 == 0)) {
-            M2C_FIELD(temp_s0, f32 *, 0xC) = temp_fs0;
-            M2C_FIELD(temp_s0, f32 *, 0x10) = temp_fs0;
-            func_802C5CCC(temp_s0, D_80075518, 0x36);
+        src = &v;
+        k = *(f32 *)0x2184C4;
+        v.x = 0.0f;
+        v.y = k;
+        v.z = *(f32 *)0x2184C8;
+        m = D_80075568.m;
+        out.x = src->y * m[0][1] + src->z * m[0][2];
+        out.y = src->y * m[1][1] + src->z * m[1][2];
+        out.z = src->y * m[2][1] + src->z * m[2][2];
+        rec = &D_80075568;
+        out.x += rec->pos.x;
+        out.y += rec->pos.y;
+        out.z += rec->pos.z;
+        x = v.x;
+        v = rec->pos;
+        v.y += k;
+        func_802BAAF8(&v, &out, 5.0f);
+        obj = D_8006A510.unk90;
+        if (obj == 0 || D_8006A510.unk78 == 0) {
+            rec->unkC = x;
+            rec->unk10 = x;
+            rec->unk14 = x;
+            func_8023DF7C(rec, D_80075518, 0x36, 0xA, 0x1E, 2);
             return;
+        } else if (obj->unk1 & 8) {
+            goto angle;
         }
-        if (!(M2C_FIELD(M2C_FIELD(D_8006A510, void **, 0x90), u8 *, 1) & 8)) {
-            /* Duplicate return node #7. Try simplifying control flow for better match */
-            func_8023DF7C(D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
-            func_802C5CF0();
-            return;
-        }
-        M2C_FIELD(temp_s0, f32 *, 0x1C) = func_802C880C(M2C_FIELD(D_8006A510, void **, 0x90));
-        return;
     }
-    func_8023DF7C(D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
-    func_802C5CF0();
+    func_8023DF7C(&D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
+    return;
+angle:
+    rec->unk1C = func_802C880C(obj);
 }

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 s32 func_80113AD0();
 M2C_UNK func_8027003C();
 M2C_UNK func_8027006C(void);
-M2C_UNK func_80270090(M2C_UNK, void *, M2C_UNK, M2C_UNK);
+M2C_UNK func_80270090(M2C_UNK);
 M2C_UNK func_802700F8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32);
 M2C_UNK func_8027206C(M2C_UNK, M2C_UNK);
 extern void *D_8006A4FC;
@@ -41,7 +41,8 @@ void func_80280700(void)
 {
   void *__repair_cached_pointer = D_8007AFF8;
   u32 var_s0;
-  void **var_a0;
+  void **var_a0_1;
+  void **var_a0_2;
   void *temp_s2;
   void *temp_s3;
   func_8027003C();
@@ -54,13 +55,14 @@ void func_80280700(void)
   ((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_44 = (s32) (((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_44 & (~2));
   ((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_48 = (s32) (((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_48 & (~0x40));
   ((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_44 = (s32) (((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_44 | 0x20004);
-  func_80270090(2, D_8007AFF8, -0x41, 0x20004);
-  var_a0 = (void **) 0xF7FFFFFF;
+  func_80270090(2);
+  var_a0_1 = (void **) 0xF7FFFFFF;
   ((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_44 = (s32) (((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_44 & 0xF7FFFFFF);
+  var_s0 = 0;
   if (((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_38 != 0)
   {
     temp_s3 = D_8007AFF8;
-    var_s0 = 0;
+    
     temp_s2 = D_8006A4FC;
     do
     {
@@ -70,7 +72,7 @@ void func_80280700(void)
       }
     }
     while (((u8) ((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_38) >= var_s0);
-    var_a0 = &D_8007AFF8;
+    var_a0_2 = &D_8007AFF8;
     ((__repair_record_D_8007AFF8 *) D_8007AFF8)->field_38 = 1U;
     D_8006A4FC = temp_s2;
     D_8007AFF8 = temp_s3;

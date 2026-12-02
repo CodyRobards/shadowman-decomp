@@ -1,84 +1,71 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
 extern void *D_8005EA2C;
 extern void *D_800619D8;
-
-s32 func_80224820(void *arg0, s32 arg1, s32 arg2) {
-    f32 temp_ft0;
-    f32 temp_ft1;
-    f32 temp_ft1f;
-    f32 temp_ft2;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv1f;
-    char *var_v1;
-    s32 temp_a2;
-    s32 var_t0;
-    s32 var_t2;
-    s32 var_t3;
-    s32 var_v0;
-    s32 var_v0_2;
-    void *temp_v0;
-    void *var_a0;
-    void *var_t1;
-
-    var_t3 = 0;
-    var_t2 = 0xFF;
-    var_t1 = D_800619D8;
-    temp_a2 = arg2 & 0xFFFF;
-    var_v1 = M2C_FIELD(arg0, s32 *, 0x18) + ((arg1 & 0xFFFF) * 6);
-    temp_v0 = D_8005EA2C + 0x3C;
-    var_t0 = 0;
-    if (temp_a2 != 0) {
-        var_a0 = var_v1 + 4;
-        do {
-            temp_ft2 = (f32) *(s16 *)var_v1;
-            temp_ft1f = (f32) M2C_FIELD(var_a0, s16 *, -2);
-            temp_ft1 = (f32) M2C_FIELD(var_a0, s16 *, 0);
-            temp_fv1f = (temp_ft2 * M2C_FIELD(temp_v0, f32 *, 0x18)) + (temp_ft1f * 0.0) + (temp_ft1 * M2C_BITWISE(f32, M2C_FIELD(temp_v0, f64 *, 0x1C))) + M2C_FIELD(temp_v0, f32 *, 0x2C);
-            temp_fv0 = (temp_ft2 * M2C_FIELD(D_8005EA2C, f32 *, 0x3C)) + (temp_ft1f * 0.0) + (temp_ft1 * M2C_BITWISE(f32, M2C_FIELD(temp_v0, f64 *, 4))) + M2C_FIELD(temp_v0, f32 *, 0x24);
-            var_v0_2 = 0;
-            if (temp_fv1f < temp_fv0) {
-                var_v0_2 = 1;
-            }
-            temp_ft0 = -temp_fv1f;
-            if (temp_fv0 < temp_ft0) {
-                var_v0_2 |= 2;
-            }
-            temp_fv0_2 = (temp_ft2 * M2C_FIELD(temp_v0, f32 *, 0xC)) + (temp_ft1f * 0.0) + (temp_ft1 * M2C_BITWISE(f32, M2C_FIELD(temp_v0, f64 *, 0x10))) + M2C_FIELD(temp_v0, f32 *, 0x28);
-            if (temp_fv1f < temp_fv0_2) {
-                var_v0_2 |= 8;
-            }
-            if (temp_fv0_2 < temp_ft0) {
-                var_v0_2 |= 4;
-            }
-            M2C_FIELD(var_t1, s32 *, 0xC) = var_v0_2;
-            var_t2 &= var_v0_2;
-            var_t3 |= var_v0_2;
-            var_t0 += 1;
-            var_a0 += 6;
-            var_v1 += 6;
-            var_t1 += 0x10;
-        } while (var_t0 < temp_a2);
-    }
-    var_v0 = 0;
-    if ((var_t2 << 0x10) == 0) {
-        var_v0 = 1;
-        if ((var_t3 << 0x10) != 0) {
-            var_v0 = 2;
+s32 func_80224820(void *arg0, s32 arg1, s32 arg2)
+{
+  s32 i;
+  s32 andf = 0xff;
+  s32 orf = 0;
+  s32 cl;
+  f32 *m = (f32 *) (((u8 *) D_8005EA2C) + 0x3c);
+  s16 *v = (s16 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0x18)))) + ((arg1 & 0xffff) * 6));
+  s32 *out = (s32 *) D_800619D8;
+  s32 n = arg2 & 0xffff;
+  f32 m0 = m[0];
+  f32 m1 = m[1];
+  f32 m2 = m[2];
+  f32 m3 = m[3];
+  f32 m6 = m[6];
+  f32 m4 = m[4];
+  f32 m5 = m[5];
+  f32 m7 = m[7];
+  f32 m8 = m[8];
+  f32 m9 = m[9];
+  f32 m10 = m[10];
+  f32 m11 = m[11];
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 o0;
+  f32 o1;
+  f32 o2;
+  for (i = 0; i < n; i++)
+  {
+    x = (f32) v[0]; y = (f32) v[1]; z = (f32) v[2];
+    o1 = (((x * m6) + (y * m7)) + (z * m8)) + m11;
+    o2 = (((x * m3) + (y * m4)) + (z * m5)) + m10;
+    do
+    {
+      {
+        o0 = (((x * m0) + (y * m1)) + (z * m2)) + m9;
+        cl = 0;
+        if (o1 < o0)
+        {
+          cl = 1;
         }
+        if (o0 < (-o1))
+        {
+          cl |= 2;
+        }
+        if (o1 < o2)
+        {
+          cl |= 8;
+        }
+        if (o2 < (-o1))
+        {
+          cl |= 4;
+        }
+        out[3] = cl; andf &= cl;
+      }
+      orf |= cl;
     }
-    return var_v0;
+    while (0);
+    v += 3; out += 4;
+  }
+
+  if ((andf << 16) == 0)
+  {
+    if ((orf << 16) == 0) return 1;
+    return 2;
+  }
+  return 0;
 }

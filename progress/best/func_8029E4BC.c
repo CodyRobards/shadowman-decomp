@@ -12,25 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80103878(s32, M2C_UNK, M2C_UNK);         /* extern */
+void *func_80103878();
 f32 func_8022EBE8(f32);                             /* extern */
-void *func_80296BC0(M2C_UNK, M2C_UNK *);            /* extern */
-s32 func_80299248(f32 *);                           /* extern */
-extern M2C_UNK D_80036CC0;
+void *func_80296BC0();
+s32 func_80299248();
+extern char D_80036CC0[];
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x20, 0x24, 0x28, 0x2c, 0x30, 0x38, 0x3c, 0x48, 0x4c], gap at: 0x40. */
-void *func_8029E4BC(f32 arg1) {
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
+void *func_8029E4BC(s32 arg0, f32 arg1_in) {
+  f32 arg1;
+    f32 __repair_fzero = 0.0f;
+
+    f32 __repair_pin_0;
+    f32 sp10[3];
     f32 temp_fs0;
-    f32 temp_fs1;
     f32 temp_fv0;
     f32 temp_fv1f;
-    f32 var_fv0;
-    f32 var_fv0_2;
-    f32 var_fv0_3;
     s32 temp_v1;
     s32 var_a0;
     s32 var_s1;
@@ -38,9 +36,13 @@ void *func_8029E4BC(f32 arg1) {
     u32 var_s0;
     void *temp_v0;
     void *temp_v0_2;
+    void *temp_v0_2_arm;
+  arg1 = arg1_in;
+  arg1_in = 0;
 
-    temp_v0 = func_80296BC0(0, &D_80036CC0);
+    temp_v0 = func_80296BC0(arg0, 0, D_80036CC0);
     if (temp_v0 != NULL) {
+        temp_v0_2 = temp_v0;
         temp_fv0 = *(f32 *)0x215D60;
         temp_fv1f = *(f32 *)0x215D68;
         M2C_FIELD(temp_v0, s8 *, 0x73) = 0;
@@ -48,63 +50,64 @@ void *func_8029E4BC(f32 arg1) {
         M2C_FIELD(temp_v0, f32 *, 0x50) = temp_fv0;
         M2C_FIELD(temp_v0, f32 *, 0x54) = temp_fv0;
         M2C_FIELD(temp_v0, f32 *, 0x4C) = *(f32 *)(f32 *)0x215D64;
-        M2C_FIELD(temp_v0, f32 *, 0x2C) = 0.0f;
-        M2C_FIELD(temp_v0, f32 *, 0x28) = 0.0f;
-        M2C_FIELD(temp_v0, f32 *, 0x24) = 0.0f;
+        M2C_FIELD(temp_v0, f32 *, 0x2C) = __repair_fzero;
+        M2C_FIELD(temp_v0, f32 *, 0x28) = __repair_fzero;
+        M2C_FIELD(temp_v0, f32 *, 0x24) = __repair_fzero;
         if (!(temp_fv1f <= arg1)) {
+do {
             var_s1 = (s32) arg1;
             var_v0 = (u32) var_s1 < 0x15U;
-        } else {
+} while (0);
+} else {
             var_s1 = (s32) (arg1 - temp_fv1f) | 0x80000000;
             var_v0 = (u32) var_s1 < 0x15U;
         }
         var_a0 = var_s1 * 4;
         if (var_v0 == 0) {
             var_s1 = 0x14;
-            M2C_FIELD(temp_v0, f32 *, 0x4C) = *(f32 *)(f32 *)0x215D6C;
+            M2C_FIELD(temp_v0_2, f32 *, 0x4C) = *(f32 *)(f32 *)0x215D6C;
             var_a0 = 0x14 * 4;
         }
         temp_v0_2 = func_80103878(var_a0 + 8, 2, 0);
-        M2C_FIELD(temp_v0, M2C_UNK **, 0x44) = temp_v0_2;
+        M2C_FIELD(temp_v0, void **, 0x44) = temp_v0_2;
         if (temp_v0_2 != NULL) {
+            temp_v0_2_arm = temp_v0_2;
             var_s0 = 0;
-            M2C_FIELD(temp_v0_2, M2C_UNK **, 4) = (void *) (temp_v0_2 + 8);
-            M2C_FIELD(temp_v0_2, s32 *, 0) = var_s1;
+            M2C_FIELD(temp_v0_2_arm, void **, 4) = (void *) (temp_v0_2_arm + 8);
+            M2C_FIELD(temp_v0_2_arm, s32 *, 0) = var_s1;
             if (var_s1 != 0) {
-                temp_fs1 = *(f32 *)0x215D70;
+                f32 temp_fv1f_a1;
+                temp_fv1f_a1 = *(f32 *)0x215D70;
                 temp_fs0 = *(f32 *)0x215D74;
-                __repair_rows: {
-                    sp10 = func_8022EBE8(temp_fs1);
-                    sp14 = func_8022EBE8(temp_fs1);
-                    sp18 = func_8022EBE8(temp_fs1);
-                    if (sp10 < 0.0f) {
-                        var_fv0 = sp10 - temp_fs0;
+do { {
+                    sp10[0] = func_8022EBE8(temp_fv1f_a1);
+                    sp10[1] = func_8022EBE8(temp_fv1f_a1);
+                    sp10[2] = func_8022EBE8(temp_fv1f_a1);
+                    if (sp10[0] < (__repair_pin_0 = 0.0f)) {
+                        sp10[0] = sp10[0] - temp_fs0;
                     } else {
-                        var_fv0 = sp10 + temp_fs0;
+                        sp10[0] = sp10[0] + temp_fs0;
                     }
-                    sp10 = var_fv0;
-                    if (!(sp14 < 0.0f)) {
-                        var_fv0_2 = sp14 + temp_fs0;
+                    if (!(sp10[1] < (__repair_pin_0 = 0.0f))) {
+                        sp10[1] = sp10[1] + temp_fs0;
                     } else {
-                        var_fv0_2 = sp14 - temp_fs0;
+                        sp10[1] = sp10[1] - temp_fs0;
                     }
-                    sp14 = var_fv0_2;
-                    if (!(sp18 < 0.0f)) {
-                        var_fv0_3 = sp18 + temp_fs0;
+                    if (!(sp10[2] < (__repair_pin_0 = 0.0f))) {
+                        sp10[2] = sp10[2] + temp_fs0;
                     } else {
-                        var_fv0_3 = sp18 - temp_fs0;
+                        sp10[2] = sp10[2] - temp_fs0;
                     }
-                    sp18 = var_fv0_3;
                     temp_v1 = var_s0 * 4;
                     var_s0 += 1;
-                    *(s32 *)(temp_v1 + M2C_FIELD(temp_v0_2, M2C_UNK **, 4)) = func_80299248(&sp10);
+                    *(s32 *)(temp_v1 + (s32)M2C_FIELD(temp_v0_2_arm, void **, 4)) = func_80299248(sp10);
                 }
-if (var_s0 < (u32) var_s1) goto __repair_rows;
+} while (var_s0 < (u32) var_s1);
                 return temp_v0;
             }
             goto block_23;
         }
-        M2C_FIELD(temp_v0, M2C_UNK **, 0x44) = NULL;
+        M2C_FIELD(temp_v0, void **, 0x44) = NULL;
 block_23:
         /* Duplicate return node #24. Try simplifying control flow for better match */
         return temp_v0;

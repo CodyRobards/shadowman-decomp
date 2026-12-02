@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,31 +14,36 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
 /* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
 extern u8 D_8004DF50[];
-extern M2C_UNK *D_8005E90C;
-extern M2C_UNK D_8006A510;
-extern M2C_UNK *jtbl_216B50;
+extern s32 *D_8005E90C;
+extern u8 D_8006A510[];
+extern s32 *jtbl_216B50;
 
-M2C_UNK *func_802B6E54(s32 arg0) {
-    M2C_UNK *var_v0;
-    u32 var_v1;
+s32 *func_802B6E54(s32 arg0) {
+    u8 *base_D_8006A510;
+    s32 *var_v0;
+    u16 var_v1;
     u8 var_a1;
     void *temp_a2;
+    int temp;
+    base_D_8006A510 = D_8006A510;
 
     var_a1 = 0;
-    if (M2C_FIELD(&D_8006A510, s32 *, 0x78) != 0) {
-        var_a1 = *(M2C_FIELD(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90), u8 *, 2) + D_8004DF50);
-        if (M2C_FIELD(&D_8006A510, M2C_UNK **, 0x98) != NULL) {
-            var_v1 = var_a1 - 1;
-            if (M2C_FIELD(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x98), s32 *, 0x18) == 2) {
-                temp_a2 = M2C_FIELD(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x98), M2C_UNK **, 0xC);
+    if ((*(s32 *)(base_D_8006A510 + 0x78)) != 0) {
+        var_a1 = *((*(u8 *)((s8 *)(*(s32 **)(base_D_8006A510 + 0x90)) + 2)) + D_8004DF50);
+        if ((*(s32 **)(base_D_8006A510 + 0x98)) != NULL) {
+            temp = var_a1 - 1;
+            var_v1 = temp;
+            if ((*(s32 *)((s8 *)(*(s32 **)(base_D_8006A510 + 0x98)) + 0x18)) == 2) {
+                do { temp_a2 = (*(s32 **)((s8 *)(*(s32 **)(base_D_8006A510 + 0x98)) + 0xC)); } while (0);
                 var_v0 = &D_8005E90C;
-                if (M2C_FIELD(temp_a2, s32 *, 0x20) == 0) {
+                if ((*(s32 *)((s8 *)temp_a2 + 0x20)) == 0) {
                     var_v1 = var_a1 - 1;
-                    if (M2C_FIELD(M2C_FIELD(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x98), M2C_UNK **, 8), s32 *, 0x80) != D_8005E90C) {
-                        var_a1 = M2C_FIELD(temp_a2, u8 *, 0x28);
+                    if ((*(s32 *)((s8 *)(*(s32 **)((s8 *)(*(s32 **)(base_D_8006A510 + 0x98)) + 8)) + 0x80)) != D_8005E90C) {
+                        var_a1 = (*(u8 *)((s8 *)temp_a2 + 0x28));
                         goto block_6;
                     }
                     goto block_7;

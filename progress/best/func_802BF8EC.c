@@ -1,69 +1,66 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK func_802393D4(void *, s32);                 /* extern */
-void *func_8025BA08(M2C_UNK *, void *, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
-extern M2C_UNK D_2041F8;
-extern M2C_UNK D_2BF5B4;
-extern M2C_UNK D_2BF78C;
+void func_802393D4(void *, s32);
+void *func_8025BA08(void *, void *, s32, s32, s32, void *);
+extern u8 D_2041F8[];
+extern u8 D_2BF5B4[];
+extern u8 D_2BF78C[];
 extern s32 D_80075510;
-extern M2C_UNK D_8007558C;
+extern u8 D_8007558C[];
 extern s32 D_8007BE14;
-extern M2C_UNK D_8007BE38;
+extern u8 D_8007BE38[];
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x18, 0x1c, 0x20, 0x24, 0x28, 0x2c, 0x38, 0x3c], gap at: 0x30. */
+typedef struct { char pad0[0x8]; void *m8; char padC[0x4]; void *m10; } V0T;
+typedef struct { char pad0[0x18]; s32 m18; f32 m1C; s32 m20; s32 m24; f32 m28; f32 m2C; char pad30[0x34]; void *m64; } T0T;
+typedef struct { char pad0[0x3C]; u16 m3C; } T1T;
+
+typedef struct { u16 v; } Field_u16;
 void func_802BF8EC(void) {
-    f32 temp_fs0;
-    f32 temp_fs0f;
-    void *temp_s2;
-    void *temp_t0;
+    s32 *__base_D_80075510;
+    u8 *__base_D_8007558C;
+    f32 f20;
+    f32 f21;
+    void *s2;
+    void *t0;
+    void *t1;
+    void *v0;
+    void *v1;
+    void *t0b;
     
-    void *temp_t1;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v1;
+    f32 temp;
+    f32 temp2;
 
-    temp_s2 = &D_8007558C - 0xC;
-    temp_v0 = func_8025BA08(&D_8007558C, temp_s2, 0x2E, 0, 0, &D_2041F8);
-    func_802393D4(temp_v0, D_80075510);
-    temp_t0 = M2C_FIELD(temp_v0, void **, 8);
-    temp_fs0 = *(f32 *)0x2181BC;
-    temp_fs0f = *(f32 *)0x2181C0;
-    M2C_FIELD(temp_v0, M2C_UNK **, 0x10) = &D_2BF5B4;
-    temp_t1 = M2C_FIELD(temp_t0, void **, 0x64);
-    M2C_FIELD(temp_t0, f32 *, 0x28) = (f32) *(f32 *)0x2181B8;
-    M2C_FIELD(temp_t0, s32 *, 0x24) = 0;
-    M2C_FIELD(temp_t0, f32 *, 0x2C) = temp_fs0;
-    M2C_FIELD(temp_t0, s32 *, 0x18) = 0;
-    M2C_FIELD(temp_t0, f32 *, 0x1C) = temp_fs0f;
-    M2C_FIELD(temp_t0, s32 *, 0x20) = 0;
+    __base_D_8007558C = D_8007558C;
+    s2 = __base_D_8007558C - 0xC;
+    v0 = func_8025BA08(__base_D_8007558C, s2, 0x2E, 0, 0, D_2041F8);
+    __base_D_80075510 = &D_80075510;
+    func_802393D4(v0, (*__base_D_80075510));
+    { t0 = ((V0T *)v0)->m8;
+    temp2 = *(f32 *)0x2181C0;
+    f20 = *(f32 *)0x2181BC;
+    temp = temp2;
+    f21 = temp;
+    ((V0T *)v0)->m10 = D_2BF5B4;
+    t1 = ((T0T *)t0)->m64;
+    ((T0T *)t0)->m28 = *(f32 *)0x2181B8;
+    ((T0T *)t0)->m24 = 0;
+    ((T0T *)t0)->m2C = f20;
+    ((T0T *)t0)->m18 = 0; }
+    ((T0T *)t0)->m1C = f21;
+    ((T0T *)t0)->m20 = 0;
     D_8007BE14 = -1;
-    M2C_FIELD(temp_t1, u16 *, 0x3C) = (u16) (M2C_FIELD(temp_t1, u16 *, 0x3C) & 0xFFFB);
-    M2C_FIELD(&D_8007BE38, s32 *, 0) = 0;
-    M2C_FIELD(&D_8007BE38, f32 *, 4) = (f32) *(f32 *)0x2181C8;
-    M2C_FIELD(&D_8007BE38, f32 *, 8) = (f32) *(f32 *)0x2181C4;
-    temp_v0_2 = func_8025BA08(&D_8007558C, temp_s2, 0x2F, 0, 0, &D_2041F8 + 0x2C);
-    func_802393D4(temp_v0_2, D_80075510);
-    temp_t0 = M2C_FIELD(temp_v0_2, void **, 8);
-    M2C_FIELD(temp_v0_2, M2C_UNK **, 0x10) = &D_2BF78C;
-    temp_v1 = M2C_FIELD(temp_t0, void **, 0x64);
-    M2C_FIELD(temp_t0, f32 *, 0x24) = (f32) *(f32 *)0x2181CC;
-    M2C_FIELD(temp_t0, f32 *, 0x28) = temp_fs0;
-    M2C_FIELD(temp_t0, f32 *, 0x2C) = (f32) *(f32 *)0x2181D0;
-    M2C_FIELD(temp_t0, s32 *, 0x18) = 0;
-    M2C_FIELD(temp_t0, f32 *, 0x1C) = temp_fs0f;
-    M2C_FIELD(temp_t0, s32 *, 0x20) = 0;
-    M2C_FIELD(temp_v1, u16 *, 0x3C) = (u16) (M2C_FIELD(temp_v1, u16 *, 0x3C) & 0xFFFB);
+    *((u16 *) (((char *) t1) + 0x3C)) = (u16)((((Field_u16 *) (((char *) t1) + 0x3C))->v) & 0xFFFB);
+    *(s32 *)(D_8007BE38 + 0) = 0;
+    *(f32 *)(D_8007BE38 + 4) = *(f32 *)0x2181C8;
+    *(f32 *)(D_8007BE38 + 8) = *(f32 *)0x2181C4;
+    v0 = func_8025BA08(__base_D_8007558C, s2, 0x2F, 0, 0, D_2041F8 + 0x2C);
+    func_802393D4(v0, (*__base_D_80075510));
+    { t0b = ((V0T *)v0)->m8;
+    ((V0T *)v0)->m10 = D_2BF78C;
+    v1 = ((T0T *)t0b)->m64;
+    ((T0T *)t0b)->m24 = *(f32 *)0x2181CC;
+    ((T0T *)t0b)->m28 = f20;
+    ((T0T *)t0b)->m2C = *(f32 *)0x2181D0;
+    ((T0T *)t0b)->m18 = 0;
+    ((T0T *)t0b)->m1C = f21;
+    ((T0T *)t0b)->m20 = 0;
+    *((u16 *) (((char *) v1) + 0x3C)) = (u16)((((Field_u16 *) (((char *) v1) + 0x3C))->v) & 0xFFFB); }
 }

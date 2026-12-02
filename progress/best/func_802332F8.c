@@ -13,7 +13,7 @@ void func_802332F8(s32 arg0, s32 arg1, s32 arg2, void *arg3)
   s16 temp_v1_4;
   s32 var_a0;
   s32 var_a2;
-  s32 var_a2_2;
+  
   s32 var_a3_2;
   long var_t1;
   s32 var_v0;
@@ -49,7 +49,7 @@ void func_802332F8(s32 arg0, s32 arg1, s32 arg2, void *arg3)
       goto __repair_rows;
     }
   }
-  if ((var_a0 != 0) && ((var_t1 = func_801043F8(var_a0, 2, 0, var_a3), var_a2_2 = 0, (*((s16 *) (((char *) D_8005E9F0) + 0x20))) > 0)))
+  if ((var_a0 != 0) && ((var_t1 = func_801043F8(var_a0, 2, 0, var_a3), var_a2 = 0, (*((s16 *) (((char *) D_8005E9F0) + 0x20))) > 0)))
   {
     var_a3_2 = 0;
     loop_10:
@@ -69,7 +69,7 @@ void func_802332F8(s32 arg0, s32 arg1, s32 arg2, void *arg3)
       }
       if (inline_fn(var_v0_2 >> 3, 0))
       {
- do { func_802333B8(D_8005E9F0, 1, var_a2_2, var_a3_2); return; } while (0);
+ do { func_802333B8(D_8005E9F0, 1, var_a2, var_a3_2); return; } while (0);
       }
       temp_v1_4 = *((s16 *) (((char *) D_8005E9F0) + 0x20));
       var_v0_3 = temp_v1_4 + 7;
@@ -81,10 +81,9 @@ void func_802332F8(s32 arg0, s32 arg1, s32 arg2, void *arg3)
       goto block_19;
     }
     block_19:
-    var_a2_2 += 1;
-
     var_a3_2 += 0x28;
-    if (var_a2_2 >= (*((s16 *) (((char *) D_8005E9F0) + 0x20))))
+    var_a2 += 1;
+    if (var_a2 >= (*((s16 *) (((char *) D_8005E9F0) + 0x20))))
     {
     }
     else

@@ -46,25 +46,24 @@ f32 func_802CA6E0(void *arg0)
   sp10 = temp_ft0f;
   *((f32 *) (((char *) (&sp10)) + 4)) = (f32) ((((*((f32 *) (((char *) (&D_8002D390)) + 0xC))) * temp_ft1f) + ((*((f32 *) (((char *) (&D_8002D390)) + 0x10))) * temp_fs0)) + ((*((f32 *) (((char *) (&D_8002D390)) + 0x14))) * temp_ft1));
   *((f32 *) (((char *) (&sp10)) + 8)) = (f32) ((((*((f32 *) (((char *) (&D_8002D390)) + 0x18))) * temp_ft1f) + ((*((f32 *) (((char *) (&D_8002D390)) + 0x1C))) * temp_fs0)) + ((*((f32 *) (((char *) (&D_8002D390)) + 0x20))) * temp_ft1));
-  temp_ft0f_2 = temp_ft0f + ((__repair_record_arg0 *) arg0)->field_0;
+  temp_ft0f_2 = ((__repair_record_arg0 *) arg0)->field_0;
+  temp_ft0f_2 += temp_ft0f;
   sp10 = temp_ft0f_2;
   temp_fs0f = *((f32 *) 0x21863C);
-  temp_fv0f = sp14 + ((__repair_record_arg0 *) arg0)->field_4;
-  sp14 = temp_fv0f;
-  D_8006A5B4 = 3;
   temp_fv0 = sp18 + ((__repair_record_arg0 *) arg0)->field_8;
-  sp20[0] = temp_ft0f_2;
+  temp_fv0f = sp14 + ((__repair_record_arg0 *) arg0)->field_4;
+  do { sp14 = temp_fv0f; } while (0);
   sp20[1] = temp_fv0f - temp_fs0f;
+  D_8006A5B4 = 3;
+  sp20[0] = temp_ft0f_2;
   sp18 = temp_fv0;
   sp20[2] = temp_fv0;
   {
-    do
     {
       if (1)
       {
       }
     }
-    while (0);
     func_802401D0(&sp10, sp20, 0x40A00000);
   }
   __base_D_8006A510 = &D_8006A510;

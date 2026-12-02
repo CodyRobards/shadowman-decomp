@@ -32,16 +32,14 @@ extern char D_80073330[];
 extern void *D_80073360;
 extern s32 D_80074BB0;
 
-s32 func_80261DB8(void *arg0, s32 arg1) {
-    f32 sp18;
-    f32 sp1C;
-    f32 sp20;
-    f32 sp28;
-    f32 sp2C;
-    s32 sp30;
+struct __rows_D_209890_34 { struct { char p0[0x8]; s16 m8; char pa[0x2a]; } e[1]; };
+s32 func_80261DB8(void *arg0_in, s32 arg1) {
+  void * arg0;
+    f32 sp18[3];
+    f32 sp28[3];
     s32 var_a0;
     s32 var_a2;
-    s16 temp_a1;
+    s32 temp_a1;
     s16 temp_v1;
     s32 temp_s0;
     s32 temp_v0;
@@ -51,14 +49,18 @@ s32 func_80261DB8(void *arg0, s32 arg1) {
     void *temp_v0_2;
     void *var_a2_2;
 
-    sp18 = M2C_FIELD(arg0, f32 *, 4);
-    sp1C = M2C_FIELD(arg0, f32 *, 8);
-    sp20 = M2C_FIELD(arg0, f32 *, 0xC);
-    sp28 = (f32) M2C_FIELD(arg0, s32 *, 0x10);
-    sp2C = (f32) M2C_FIELD(arg0, s32 *, 0x14);
-    sp30 = 0;
-    if (arg1 == 0x71) {
-        temp_v1 = M2C_FIELD(arg0, s16 *, 0x24);
+    sp18[0] = (*(f32 *)((s8 *)arg0_in + 4));
+  arg0 = arg0_in;
+    sp18[1] = (*(f32 *)((s8 *)arg0 + 8));
+    sp18[2] = (*(f32 *)((s8 *)arg0 + 0xC));
+    __repair_rows: { { sp28[0] = (f32) (*(s32 *)((s8 *)arg0 + 0x10)); }
+}
+if (0) goto __repair_rows;
+    sp28[1] = (f32) (*(s32 *)((s8 *)arg0 + 0x14));
+    sp28[2] = 0;
+    switch (arg1) {                                 /* irregular */
+    case 0x71:
+        temp_v1 = (*(s16 *)((s8 *)arg0 + 0x24));
         if (temp_v1 == 0x17) {
             var_a0 = 0x9B;
             goto block_5;
@@ -71,70 +73,72 @@ block_5:
             }
             goto block_8;
         }
-        goto block_8;
-    }
 block_8:
-    if (arg1 == 0x171) {
-        var_v0 = 0;
-        if (func_8026E2F4(0xA0) == 0) {
-            goto block_11;
+        if (arg1 == 0x171) {
+        case 0x171:
+            var_v0 = 0;
+            if (func_8026E2F4(0xA0) == 0) {
+                goto block_11;
+            }
+            /* Duplicate return node #36. Try simplifying control flow for better match */
+            return var_v0;
         }
-        /* Duplicate return node #36. Try simplifying control flow for better match */
-        return var_v0;
-    }
+    default:
 block_11:
-    temp_v0 = func_80233CD8(D_8005EA14, M2C_FIELD(arg0, s16 *, 0x24));
-    D_8005E9EC = temp_v0;
-    if (temp_v0 != 0) {
-        func_802D0B28(D_8005EA14, M2C_FIELD(arg0, s16 *, 0x24), 1);
-        temp_v0_2 = func_8025BA08(&sp18, &sp28, arg1, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C), (arg1 * 0x2C) + D_203A10);
-        if (temp_v0_2 != NULL) {
-            if (M2C_FIELD(temp_v0_2, s16 *, 0x16) != 0x10) {
-                func_802D20C0(arg1, temp_v0_2);
-                if (arg1 == 0x19B) {
-                    func_8011BA20(D_80073330, 0, 0x18);
-                    D_80072CB0 = temp_v0_2;
-                }
-                if (func_8026D7D0(D_20DC7C) == M2C_FIELD(arg0, s32 *, 0x20)) {
-                    var_a2 = 0x169;
-                    var_a0_2 = M2C_FIELD(temp_v0_2, s32 *, 8) + 0x24;
-                    goto block_22;
-                }
-                if (func_8026D7D0(D_20DC88) == M2C_FIELD(arg0, s32 *, 0x20)) {
-                    temp_s0 = M2C_FIELD(temp_v0_2, s32 *, 8);
-                    var_a0_2 = temp_s0 + 0x24;
-                    if (func_80113AD0() & 0x100) {
-                        var_a2 = 0x104;
-                    } else {
-                        var_a2 = -1;
+        temp_v0 = func_80233CD8(D_8005EA14, (*(s16 *)((s8 *)arg0 + 0x24)));
+        D_8005E9EC = temp_v0;
+        if (temp_v0 != 0) {
+            func_802D0B28(D_8005EA14, (*(s16 *)((s8 *)arg0 + 0x24)), 1);
+            temp_v0_2 = func_8025BA08(sp18, sp28, arg1, (*(s32 *)((s8 *)arg0 + 0x18)), (*(s32 *)((s8 *)arg0 + 0x1C)), (arg1 * 0x2C) + D_203A10);
+            if (temp_v0_2 != NULL) {
+                if ((*(s16 *)((s8 *)temp_v0_2 + 0x16)) != 0x10) {
+                    func_802D20C0(arg1, temp_v0_2);
+                    if (arg1 == 0x19B) {
+                        func_8011BA20(D_80073330, 0, 0x18);
+                        D_80072CB0 = temp_v0_2;
                     }
-block_22:
-                    func_80109918(var_a0_2, 0x7F, var_a2);
+                    if (func_8026D7D0(D_20DC7C) == (*(s32 *)((s8 *)arg0 + 0x20))) {
+                        var_a2 = 0x169;
+                        var_a0_2 = (*(s32 *)((s8 *)temp_v0_2 + 8)); var_a0_2 += 0x24;
+                        { func_80109918(var_a0_2, 0x7F, var_a2); }
+                    } else {
+                        if (func_8026D7D0(D_20DC88) == (*(s32 *)((s8 *)arg0 + 0x20))) {
+                            temp_s0 = (*(s32 *)((s8 *)temp_v0_2 + 8));
+                            var_a0_2 = temp_s0; var_a0_2 += 0x24;
+                            if (func_80113AD0() & 0x100) {
+                                var_a2 = 0x104;
+                              func_80109918(var_a0_2, 0x7F, var_a2);
+                            } else {
+                                var_a2 = -1;
+                              func_80109918(var_a0_2, 0x7F, var_a2);
+                            }
+                        }
+                    }
+                    if (arg1 == 0x144) {
+                        D_80073360 = temp_v0_2;
+                    }
                 }
-                if (arg1 == 0x144) {
-                    D_80073360 = temp_v0_2;
+                var_a2_2 = NULL;
+                if (arg1 == 0x25) {
+                    var_a2_3 = 0x26;
+                    var_a2_2 = func_8025BA08(sp18, sp28, var_a2_3, (*(s32 *)((s8 *)arg0 + 0x18)));
+                } else {
+                    if ((arg1 == 0x1F7) && ((((struct __rows_D_209890_34 *)D_209890)->e[D_80074BB0].m8) == 1)) {
+                        var_a2_3 = 0x1F8;
+                        var_a2_2 = func_8025BA08(sp18, sp28, var_a2_3, (*(s32 *)((s8 *)arg0 + 0x18)));
+                    }
+                }
+                if (var_a2_2 != NULL) {
+                    temp_a1 = (*(s16 *)((s8 *)temp_v0_2 + 0x16));
+                    if (temp_a1 == 0x10) {
+                        (*(s16 *)((s8 *)var_a2_2 + 0x16)) = temp_a1;
+                    }
                 }
             }
-            var_a2_2 = NULL;
-            if (arg1 == 0x25) {
-                var_a2_3 = 0x26;
-                goto block_31;
-            }
-            if ((arg1 == 0x1F7) && (M2C_FIELD(((D_80074BB0 * 0x34) + D_209890), s16 *, 8) == 1)) {
-                var_a2_3 = 0x1F8;
-block_31:
-                var_a2_2 = func_8025BA08(&sp18, &sp28, var_a2_3, M2C_FIELD(arg0, s32 *, 0x18));
-            }
-            if (var_a2_2 != NULL) {
-                temp_a1 = M2C_FIELD(temp_v0_2, s16 *, 0x16);
-                if (temp_a1 == 0x10) {
-                    M2C_FIELD(var_a2_2, s16 *, 0x16) = temp_a1;
-                }
-            }
+            var_v0 = 1;
+            return var_v0;
         }
-        var_v0 = 1;
-        return var_v0;
-    }
 block_6:
-    return 0;
+        return 0;
+    }
 }

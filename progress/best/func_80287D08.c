@@ -20,6 +20,7 @@ void func_80287D08(void)
   f32 temp_fv0f;
   f32 temp_fv1;
   s32 temp_v1;
+  f32 temp;
   sp40[0] = 0;
   sp40[2] = 0;
   func_8023A0DC(sp40[0], sp40[0], 0x42DC0000, sp20, D_8006A4FC + 0x34);
@@ -27,8 +28,10 @@ void func_80287D08(void)
   sp20[0] += *((f32 *) (((char *) D_8006A4FC) + 0x24));
   temp_fv0f = *((f32 *) 0x215058);
   sp20[1] += (*((f32 *) (((char *) D_8006A4FC) + 0x28))) + (*((f32 *) 0x215054));
- do { sp30[0] = sp40[0]; sp30[1] = sp40[0]; sp30[2] = sp40[0]; } while (0);
-  sp20[2] += *((f32 *) (((char *) D_8006A4FC) + 0x2C));
+ sp30[0] = sp40[0]; sp30[1] = sp40[0]; sp30[2] = sp40[0];
+  temp = *((f32 *) (((char *) D_8006A4FC) + 0x2C));
+ do { } while (0);
+  sp20[2] += temp;
   do
   {
     func_802A1A98(sp20, sp30, sp40, 0x14, temp_fv0f, temp_fv0f, 0);
