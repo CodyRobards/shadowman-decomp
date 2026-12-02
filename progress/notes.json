@@ -2598,15 +2598,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
-  "function": "func_80246928",
-  "text": "Best score 1096 (79.7%). Source: f32 func(f32 arg0) with uninitialised local `f32 k` used as `if (k <= arg0)` (target reads unset $fv0 as the compare operand); fallthrough arm is trunc(arg0)&1; sub arm is trunc(arg0-k); lh stride is 52 (0x34), not 0x3C; `return arg0` gives the mov.s fv0,fs0 and the fs0 save. Remaining diffs: (1) target frame is 0x20, mine 0x28 (one fewer 8-byte local); (2) sub arm needs `lui 0x8000; or` after trunc(arg0-k), which the compiler folds away when written as `(x|0x80000000)&1`; (3) lh +8 folds into the symbol address in mine, but into the lh offset in the target. Tried and worse: swapping if-arms (1786), splitting v |= 0x80000000 into a separate statement (1220). Next step: drop the idx/v locals to get the 0x20 frame, and write the lh via `*(s16 *)((u8 *)D_00209890 + ...)` so +8 stays in the load offset.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795489258.5337458,
-  "score_before": 2682,
-  "score_after": 1096,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
- },
- {
   "function": "func_802617E0",
   "text": "Best 20 (rev 99898e22d1c36ebff492, per earlier handoff) or 300 on current rev f3df748ec79feb15054a. Only remaining diff: float-constant load `lui $at,0x21 / lwc1 0x20DC58` compiles to ?.rdata, ROM refs unmapped address. Looks like unit rodata placement, not C. Next step: fix the unit's rodata address for code_80255E40 or confirm the 2147483648.0f constant location before more C edits.",
   "by": "claude-haiku-low-1",
@@ -15196,15 +15187,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_80246928",
-  "text": "Best remains 496 (saved, same source as the candidate at revision 52f6c107e4f3168f18d0). Two compiles this session: the saved source gave 496 unchanged; the variant with `arg0 < k` / `else` ordering and an inlined temp gave 1041 (worse). Unresolved: the target frame is -0x20 with sdc1 $f20 and sw $ra saved, so arg0 (or a value from the compare) lives in $f20 across the call. Mine is -0x28 with no f20 use of that kind. Uninitialised `k` makes the compare operand unreliable. Next step: model the compare as `c.le.s $f0, $f20` by keeping arg0 in a callee-saved float (for example, first copy arg0 into a local that is live across the func_802C0C1C call) and use `if (k >= arg0)` so the branch is bc1t to the shared return arm. Do not reuse the `arg0 < k` ordering.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795548066.6332517,
-  "score_before": 496,
-  "score_after": 496,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
- },
- {
   "function": "func_802D3C90",
   "text": "Saved candidate f73b1819acbb68f40dd6 rechecked at score 25. Six local repairs: explicit_loop_backedge, fence_open, and loop_goto_form worsened to 30; declaration movement variants failed compilation; byte_table_signedness tied at 25. Target's second load is lbu $v0,7($v0), while candidate uses $v1; target then loads D_80075F20 into $v1 and stores via $v1, candidate uses $v0. Remaining issue is register allocation.",
   "by": "codex-gpt-6-luna-low-1",
@@ -17269,15 +17251,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:dcba9b92e55dc84c22d84822308db27d932ab0a371d0c7da38341aa3088d61e1"
  },
  {
-  "function": "func_80246928",
-  "text": "Compiled the handoff candidate: score 226 (95.8%), revision 3b65ae2c5ce81d22b2d6. Target frame is -0x20 (sdc1 $f20 at 0x18, sw $ra at 0x10); ours is -0x28 (0x20/0x18). Also target has the extra lui $v0,0x8000 / or $v1,$v1,$v0 sign-bit sequence that ours lacks, so the uninitialised k compare and the (0x80000000 | x) & 1 form are not yet right. Next step: write the sign-bit expression as a single `(s32)` cast on a float-derived value, and keep arg0 in a callee-saved float local to shrink the frame to -0x20. Not explored further this session.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795553581.3909883,
-  "score_before": 496,
-  "score_after": 226,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
- },
- {
   "function": "func_8027CD30",
   "text": "Restored saved-best score 465 candidate. Tried correcting func_8027003C prototype to char*; compile fails because caller intentionally passes no argument. Tried removing func_8027006C argument; compile fails because declaration is required by current candidate. Assembly shows target loads constants between sra and mfhi, while C compiler schedules both loads earlier; multiplication sequence/order remains residual. Prior call reorder and explicit modulus edits were worse. Next step: test changing random return/local from s32 to u32 based on exact matched func_80113AD0 declaration, while keeping callee calls/prototypes unchanged.",
   "by": "codex-gpt-6-luna-low-1",
@@ -17850,15 +17823,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:6a36c08e3524d947161bc9b1d16c707b1ae6e571694641b9bc7296081bbebb22"
- },
- {
-  "function": "func_80246928",
-  "text": "func_80246928 saved baseline rechecks 226. Target assembly uses $fs0 for arg, but target frame -0x20, saves fs0 at 0x18 and RA in branch delay slot 0x10; candidate frame -0x28 with equivalent saves at +8. Target has explicit `lui 0x8000; or` after subtract; C expression currently optimizes away. Tested register f32 k and signbit cast rewrite; no diff change. Six local repair proposals yielded no better result (worst 926, best equal). Consider carefully restructuring conversion/signbit expression and frame/lifetime.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795554944.4227679,
-  "score_before": 226,
-  "score_after": 226,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
   "function": "func_80246834",
@@ -20570,15 +20534,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:294db53c3bff294f3bdffe565cdf26903ca849713d7323f35fbd6f53dd562da6"
  },
  {
-  "function": "func_80246928",
-  "text": "Tried renaming the base local (no change, still 226). Diff unchanged: target frame -0x20 with sdc1 $f20 at 0x18 and sw ra at 0x10; ours -0x28. Target also has lui $v0,0x8000 / or $v1,$v1,$v0 for the sign bit, which our C does not produce. Next step: express the sign-bit as an explicit bit operation on the float's bits (union or cast) so the compiler emits lui+or, then check whether the frame shrinks to -0x20.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795569852.3476827,
-  "score_before": 226,
-  "score_after": 226,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
- },
- {
   "function": "func_80243E5C",
   "text": "Saved best 75 (revision 14e306d997463d541efb) still stands. This session: case 0 as `if (b->flag != 1) { a->state=0; } else if (func_80245684(a)) {...}`: 505, worse. It emits beq + j + addiu instead of the target's `bnel $v1,$v0` with the annulled `sh $zero,0x7a($s1)` in the delay slot. The next compile should keep the `flag != 1` test but place `b->flag = 0` (or the state store) so the compiler emits a branch-likely; earlier agents found the explicit 0-store in the else arm gives the bnel shape only with the saved 75 structure. Next step: from saved 75, keep the saved C and change only the case 0 store from `a->state = 0` to a `b->flag = 0` store inside the non-taken arm, to get the annulled delay-slot store.",
   "by": "claude-haiku-low-6",
@@ -23032,15 +22987,6 @@
   "score_before": 825,
   "score_after": 825,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:26572e75340374b43453e77f5afc779ad86f75ebec5d94073541bfd74f6632c2"
- },
- {
-  "function": "func_80246928",
-  "text": "Best verified score 220 (95.9%) retained. register f32 k removes frame mismatch, but target second branch specifically emits lui 0x8000; trunc.w.s; mfc1 $v1; or $v1,$v1,$v0; andi. Current expression with 0x80000000 | (s32)(arg0-k) optimizes out high bit; possible next experiment: model target's signed integer conversion/addition as a distinct variable/expression that preserves high-bit OR, then inspect whether the exact conversion semantics justify it. Register short v, changing helper return int->s32, and parentheses were neutral; volatile k/v harmed. Current claim has 3/4 no-improvement compiles. Saved best revision 54d031a08295dfc04daf; retain it.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795577818.810103,
-  "score_before": 226,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
   "function": "func_8022BE9C",
@@ -26844,14 +26790,6 @@
   "score_before": 465,
   "score_after": 465,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:4e24762e548c7f2568861d3a2bf2bf282856441fdb29783f6d8431fe7feeb138"
- },
- {
-  "function": "func_80246928",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; saved best 220 kept. Residual per prior handoff: target's second branch uses lui $v0,0x8000 / or with the trunc.w.s/mfc1 result (explicit sign-bit OR), and the frame is -0x20 rather than -0x28. Next step: model the sign bit as a union/bit-cast of the float result instead of `| 0x80000000` on the integer, and keep k as f32 to preserve the frame.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795584466.5462496,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "func_80268FE4",
@@ -31186,14 +31124,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:8e952094f3f50ef54c82d435cef8d3201e50fabc0ab35789dc2c72583f819bb2"
  },
  {
-  "function": "func_80246928",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; saved best 220 kept. Unverified: the saved C reads uninitialized `k` and uses `0x80000000 | (s32)(arg0 - k)`, which the target does not emit. Target's second branch uses lui $v0,0x8000 + or after trunc.w.s/mfc1, and frame is -0x20 not -0x28. Next step: model the sign bit as a bit-cast of the float-to-int result, and declare k as a float constant so the frame size matches.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795591486.2399995,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_8026E0BC",
   "text": "Saved best rechecked at 555 (92.7%, 79 candidate instructions vs 77 target). Local repairs cfg lifetimes and declaration order equal, signedness worsened to 1055. Changed second query to mask 0xFFFF, and manually introduced flag test; both remain 555 with identical diff. Key residual target `andi $v0,$v0,0x8000`, draft uses `$s0` copy; their resulting behavior is same but target masks original v0 before copying into s0. Also loop back-edge target uses `addiu $v0,$s3,1` and bnez displacement; draft has a call to func_8026E1A4 and different branch displacement. Prior exact repair note says for(s0=0; s0<=s3; s0++) with continue when s0==s2, instead of for(;;) manual break; test that if continuing.",
   "by": "codex-gpt-6-luna-low-1",
@@ -34800,15 +34730,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1662647893bbe8de44a775ae4b73c5fe545d665a95ec62cd3e63903a0096da84"
  },
  {
-  "function": "func_80246928",
-  "text": "Tried this session: (a) `if (k<=arg0)` ordering -> bc1f, score 911; (b) inverted `!(k<=arg0)` -> score 641; (c) bit-cast temp for the sign-bit OR -> 911 again. The compiler folds `| 0x80000000` away under the following `& 1`, so the target's `lui $v0,0x8000 / or` in the k<=arg0 path is never emitted. Frame is -0x20 in the target (sdc1 $f20 at 0x18) vs -0x28 in ours. The function also reads an uninitialised f32 `k` (target uses $fv0 with no load). Next step: find a source form where the OR survives the &1 (e.g. store the sign-bit OR into the flag via a separate function-scope s32 used after the branch merge, or test the bit with a shift), then recheck the frame size. Saved best 220 is still the best.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795650723.4304776,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
- },
- {
   "function": "func_8026F800",
   "text": "Verified saved best (revision 9ffee91b518d582c60d1, score 5). Only residual is row 21: target `addiu $v0,$a2,2`, ours `addiu $v0,$a0,2`. This exact source was already judged 28 times by 9 agents. This session: hoisting p->start into a local before the cur!=0 test scored 65 (reordered the lw/beqz at rows 7-8), so that direction is ruled out. Next step: keep the `s = p->start` load in place and change only the `c = s + 1` path, e.g. write the `p->cur = s + 1` store and `c` assignment through a single temporary that is computed after the x18 compare.",
   "by": "claude-haiku-low-31",
@@ -35765,15 +35686,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
- },
- {
-  "function": "func_80246928",
-  "text": "Compiled once this claim. The absolute-address variant (`f32 k = *(f32 *)0x20E25C;`) scores 1111, which is worse than the saved best of 220, so the saved best stays. The first mismatch is the constant: the target's first compare is `c.le.s $fv0,$fs0` with no lwc1 before it, so $fv0 is never loaded inside this function's bytes. Our version loads it from 0x20E25C and that changes the whole prologue. Frame is -0x20 in the target (sdc1 $f20 at 0x18, sw $ra at 0x10), and the sign-bit path is trunc.w.s, mfc1, lui $v0,0x8000, or. Next step: decide whether the function starts mid-body (look at the bytes before 0x80246928 for the lwc1 into $fv0, a boundary question for review), and do not tune the C until that is settled.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795653548.0670254,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
   "function": "func_802617E0",
@@ -37600,14 +37512,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:460c497e3b637f47116de72f8e77b9bd8e41d81d4db3e3dda5724edb045ab3e3"
- },
- {
-  "function": "func_80246928",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim from sitting held. The saved C reads uninitialized `k`, so it is not valid C as written. Target's second branch needs an explicit sign-bit OR on the trunc.w.s/mfc1 result and a -0x20 frame. Next step: rebuild the float compare from arg0 with a real local, then test the sign-bit form.",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795659624.8970413,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "func_80243E5C",
@@ -40191,15 +40095,6 @@
   "score_before": 1425,
   "score_after": 1425,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:26572e75340374b43453e77f5afc779ad86f75ebec5d94073541bfd74f6632c2"
- },
- {
-  "function": "func_80246928",
-  "text": "Saved best 220 (95.9%, 54 target vs 52 ours) at revision 12d36b42e3b973f95e84. Residual: target has `lui $v0,0x8000; or $v1,$v1,$v0` in the second branch and `mfc1 $v1` in both branches; best C folds the OR away (compiler sees `(x | 0x80000000) & 1 == x & 1`) and uses `mfc1 $v0`. Key discovery: writing the second branch as a separate `s32 t = (s32)(arg0 - k); t |= 0x80000000; v = t & 1;` DOES emit the missing `lui`/`or` (score 226, 6 points over best), but enlarges the stack frame from -0x20 to -0x28 (t or k spills at 0x10). `register s32 t` and `s32 v` did not remove the spill (still 226). Reusing `idx` instead of a fresh `t` regressed to 276. Target frame -0x20: ra at 0x10, sdc1 f20 at 0x18. The `k <= arg0` compare genuinely uses uninitialized f0 \u2014 that part already matches; do not 'fix' it.\nForcing the OR with a separate s32 local (`register s32 t`) emits `lui $v0,0x8000; or $v1,$v1,$v0` but grows the frame to -0x28; `s32 v` and reusing `idx` did not help (226 and 276).\nScore went 220 -> 226 (OR emitted, frame -0x28) then stayed 226 for register s32 t and s32 v; idx reuse regressed to 276.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795671526.7263057,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
   "function": "func_80292884",
@@ -43369,14 +43264,6 @@
   "score_before": 1110,
   "score_after": 646,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
-  "function": "func_80246928",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved C is not valid (reads uninitialized k). Target's first instruction after `mov.s $fs0,$fa0` is `c.le.s $fv0,$fs0` with $fv0 never written in this function, so the compare operand comes from outside the function. Likely a start-boundary or missing-prologue issue. Checked the target: the sign-bit branch is `trunc.w.s`/`mfc1`/`or 0x80000000`/`andi 1`, frame is -0x20 with $fs0 saved at 0x18 and $ra at 0x10. Next step: check whether the function start is really 0x80246928 (report_boundary if the entry point is off) before tuning C.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795680358.3905647,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "func_8021E1B8",
@@ -46984,15 +46871,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:d80aaa5b9262d8e24789e1b917f59422c68c7c73fc843cbab46378d22811f7ed"
  },
  {
-  "function": "func_80246928",
-  "text": "Saved best 220 (revision 54d031a08295dfc04daf) has invalid C (uninitialized k). Compiled a valid rewrite this session (k = 0.0f local, sign-bit form): 1011, worse. Its mismatch is in the prologue: target uses addiu sp,-0x20 with sdc1 $f20 at 0x18 and sw $ra at 0x10, and compares `c.le.s $fv0,$fs0` with $fv0 unwritten in the function. My rewrite produces mtc1 $zero,$f0 and a 0x28 frame, so the compare operand is not a zero constant. Next step (untested): run report_boundary on the start, since the first compare reads a float register set outside this function; if the start is correct, the operand is a global float loaded via a local, and the sign-bit branch needs `lui 0x8000` / `or` on the trunc result (target lines 14 onward).",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795692128.2327075,
-  "score_before": 1011,
-  "score_after": 1011,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
- },
- {
   "function": "func_8021E1B8",
   "text": "Session claude-haiku-low-1: re-verified saved best 170 (rev 7898520a3ba8e3acfd69). Tried hoisting `s32 v = *q;` before the p10 store: 775 (worse), it moves the D_8002C1C0/D_80053860 address loads out of place. Earlier agent's move of `e->v4 = *q` before `e->p10` was also worse (765). Remaining diffs are prologue s0/s1 save order and lui order (target loads D_800527D0 into $s0 first). Next step: try a prologue-order change that makes D_800527D0 the first pointer computed, without changing the store sequence.",
   "by": "claude-haiku-low-1",
@@ -48048,15 +47926,6 @@
   "score_before": 325,
   "score_after": 325,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:9b0c7ddda5c67961306823a49a944133f0ba14237361e894c56581c3b1b19296"
- },
- {
-  "function": "func_80246928",
-  "text": "Not matched. Best saved score stays 220, but that saved C reads uninitialized `k`. A valid rewrite (k = 0.0f local, sign-bit form) compiled at 1011. The target's prologue (`addiu $sp,-0x20`, `sdc1 $f20`, `sw $ra`) and its `$fv0` read before any write point to a start-boundary problem rather than a body issue. Next step: check the start boundary with get_boundary_evidence before tuning the body.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795695749.6016397,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
   "function": "func_8010F6CC",
@@ -49422,15 +49291,6 @@
   "score_before": 3780,
   "score_after": 1095,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:890038a03aafb5bee39e4d4bb3f1ede0b64fc38bd59542f7eae78f3d74ce0043"
- },
- {
-  "function": "func_80246928",
-  "text": "Valid rewrite (k = 0.0f local, sign-bit form via s32 v) compiles at 741 (86.2%). Still differs: target frame 0x20 (sdc1 $f20 at 0x18, sw $ra at 0x10); ours 0x28. Target has explicit lui $v0,0x8000 / or sign-bit OR that ours lacks; lui order for D_00209890 vs D_80074BB0 is swapped. Target's first compare operand comes from outside the function, so start extent may be wrong: check boundary first. Next step: write the sign-bit OR to get the lui/or pair, then shrink frame to 0x20.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795700424.8876045,
-  "score_before": 741,
-  "score_after": 741,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
   "function": "func_802D2B40",
@@ -59809,15 +59669,6 @@
   "score_after": 3336
  },
  {
-  "function": "func_80246928",
-  "text": "Tried replacing the undefined k comparison with D_00209890[0]; compile scored 635, inserting lbu/mtc1/cvt and moving farther from target.\nNo useful target operation recovered. The target starts with lui/lwc1/c.eq? (target loads zero float before comparisons), and its conversion uses f1/v1 then a separate lui 0x8000 + or. Candidate currently adds an unrelated byte load and int-to-float conversion.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795804530.5635054,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
- },
- {
   "function": "func_80117040",
   "text": "Saved best score 510 after a local inferred-record layout improved 630\u2192510. Tried indexing the D_800285D8 pointer expression; instruction diff was unchanged. Remaining diff includes prologue spill order/register allocation and global address materialization at the comparison block. Next step: stage the D_800285D8 address in a local and inspect call prototypes/argument registers.\nInferred local record layout improved score 630\u2192510; address/index expression change did not alter instruction diff.\nBest candidate uses local struct fields at offsets 4,8,0x10; remaining mismatches include global address materialization and register/frame prologue.",
   "by": "codex-gpt-6-luna-low-1",
@@ -60445,14 +60296,6 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
- },
- {
-  "function": "func_80246928",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No match possible at this extent without a live-in float. Target 0x80246928-0x802469F8 begins `addiu sp,-0x20; sdc1 $f20,0x18(sp); mov.s $f20,$f12; c.le.s $f0,$f20` but nothing inside the extent writes $f0; the float constant is loaded by the three words immediately before the entry (0x8024691C `jal func_8953DAC4`, 0x80246920 `lui $at,0x20` delay slot, 0x80246924 `lwc1 $f0,0x2A50($at)`). GCC emits the prologue before such a load, so standalone C at this entry cannot create it. propose_change(join_previous) was refused: no unique adjacent preceding piece in this source unit. The body is otherwise understood: `(k <= arg0)` selects sign-bit/trunc oddness, sets bits 2 at D_80030630[0x1A3]/[0x263] or clears them with 0xFD, calls func_802C0C1C(0) when `*(s16*)(D_00209890 + D_80074BB0*0x34 + 8) == 1`, returns arg0. Prior agents: uninitialized-k best scores 220; valid `k=0.0f` rewrite scores 1011; local repair families (perm_inline/perm_ins_block/perm_cast_simple) gave no improvement. Next step needs a boundary decision by a person, not more C tuning.",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795806460.687902,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "func_8025FD6C",
@@ -61973,15 +61816,6 @@
   "score_before": 1925,
   "score_after": 1840,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:287c55257ae700ec48e99ba7df224e9d6912d2c29c180b5ad5b997db96e48a5b"
- },
- {
-  "function": "func_80246928",
-  "text": "Start-boundary problem: c.le.s at 0x8024692C reads $fv0 never defined in extent; 0x80246924 lwc1 $f0,0x2A50($at) sits just before entry (after jal at 0x8024691C), and next function func_80246A00 starts with the same lui/lwc1/c.le.s pattern inside its extent. True entry likely 0x80246924; needs start-boundary review. Baseline 220: 4 register rows + missing `lui $v0,0x8000; or $v1,$v1,$v0` (GCC folds `(x|0x80000000)&1`). Mutated temp emits OR but spills frame 0x20\u21920x28 (226); XOR/add/direct-OR/register hint stay 220; u32 temp 1181; all flags 220.\nBaseline 220 plus 12 expression variants: mutated temp OR but spilled (226); XOR/add/direct-OR 220; u32 1181; search_flags all 220\nOnly missing OR pair and dependent registers; boundary evidence shows $f0 loaded outside extent",
-  "by": "opencode-hy4-flash-free-14",
-  "created_at": 1795811661.6439946,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
   "function": "func_802798C0",
@@ -88206,14 +88040,6 @@
   "handoff_inputs": "3c2ba70b38da6acde1fbdf53d6b195b1240f2f5707fc679604186aa0d2609978:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
-  "function": "func_80246928",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: real entry is 0x80246920, 8 bytes BEFORE the current start (lui $at,0x20; lwc1 $f0,0x2A50($at) feeds the first c.le.s $f0,$f20; sibling func_80246A00 starts the same way with 0x2A54). 0x80246914-0x8024691C are stray non-code words. propose_change has no action that moves a start earlier (split_gap rejected: entry must be inside), so a person must adjust it. Do not tune at this extent. Next step: after the start is moved, write a `static inline u32` float->u32 conversion reading *(f32*)0x202A50 as the limit (matched func_8026FCC4 this way) and test `(conv(arg0) & 1)`.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796072395.2198067,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_8025D4C4",
   "text": "Verified saved_best score 5/31; sole remaining byte mismatch is lw $s0,($a0) target vs lw $s0,($s0) candidate, at the pre-call pointer advance. Target then jal func_8025BF58, followed by testing node->next from preserved $s0. Compiler allocator coalesces our loop node/base into $s0; target separately retains current base in $a0 while destination lives in $s0. Baseline source unchanged: N *node,*cur; initial cur=node->next; node=cur; while(node->next){cur=node; node=cur->next; call(cur);}. No loop rewrite: reordered staging attempt cur=node->next; call(node); node=cur regressed to score 1005 and altered loop CFG. Explicit entry_web_split local repair family was not offered; only target_call_arity was applicable and worsened to 320. Avoid repeated loop-shape or call-arity attempts. New hypothesis should change pointer lifetime/aliasing so current address remains in $a0 across load into $s0 (possibly making a distinct non-aliased pointer role), or accept best score 5.",
   "by": "codex-gpt-6-luna-low-11",
@@ -88425,15 +88251,6 @@
   "score_before": 967,
   "score_after": 967,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b7bde1eeeafe1eea8b66d6b4a66ca48fe3d65cf707ee2f81d578cd2ca8d50e65"
- },
- {
-  "function": "func_80246928",
-  "text": "Current best verified score 220 (95.9%) on current inputs. I compiled the saved source after declaring D_80074BB0; same 220 and exact prior diff, repeated 13 times by 4 agents. Assembly shows target live-in $f0 is compared against $fs0; it is never defined within function, so source has a true external/live-in float requirement at this function boundary. Existing candidate's `k` is uninitialized and may mirror live-in allocation but is not semantically clean. Remaining mismatch on changed source: target mfc1 $v1 from FPU truncation and andi $v0,$v1; candidate mfc1 $v0 and andi $v0,$v0 (both paths), plus target second path materializes 0x80000000 and ORs it before parity extract; candidate's `| 0x80000000` was optimized away because bit 0 unaffected. Need source semantics preserving these target operations only if correct, but low bit makes bit31 immaterial, compiler removed it. More serious boundary: established handoff says actual entry is eight bytes earlier: prior instructions include likely a `jal` then lui/lwc1 setting $f0; use boundary review/rebase rather than tuning C here. No boundary tool availability confirmed. Best preserved, release for move on.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796073335.1360857,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
   "function": "func_802727A0",
@@ -90757,14 +90574,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:091f93ec2af0cd008d68a443f388bfaf683240c240b1635637378e80084227a5"
  },
  {
-  "function": "func_80246928",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Start boundary problem (from earlier notes, not re-verified this session): target reads live-in $f0 that is never set inside this extent; claude-sonnet-5-5-1 reports the real entry is 0x80246920 (lui/lwc1 of the 0x202A50 constant). No valid C matches this extent; needs a user-reviewed start move before more matching work.",
-  "by": "claude-sonnet-5-5-4",
-  "created_at": 1796091518.0576532,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_802727A0",
   "text": "SOLVED apart from extent. Real function is 0x802727A0..0x80272828 (34 insns). With revision ba2aa9ed67183059105d all 17 claimed instructions match and the 17 'extra' ones are exactly the ROM words 0x802727E4..0x80272824 by inspection:\nextern s32 func_80273800(void); extern u8 *D_8007AFF8;\nvoid func_802727A0(void) { s32 v; switch (func_80273800() & 0xFFFF) { default: v = 100; break; case 3: v = 80; break; case 4: v = 60; break; case 5: v = 40; break; case 6: case 7: v = 30; break; case 8: v = 20; break; case 9: v = 10; break; } D_8007AFF8[0x14] = v; }\nNeeds boundary review: set end of func_802727A0 to 0x80272828, absorbing func_802727E4/EC/F4/FC, pad_80272800, func_80272804, func_8027280C. propose_change(adjust) was refused ('preview overlaps another entry or overlay'). Jump table order (which of 3..9 shares an arm) is unverified; check against the table after the extent is fixed.\nswitch with default arm first\nall 17 in-extent instructions match; only the out-of-extent tail shows as extra",
   "by": "claude-sonnet-5-5-1",
@@ -90939,14 +90748,6 @@
   "score_before": 995,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4f719f0cbeb96ea3c7fe7a8652d8411f16d46bda7746ca06158727da0a922770"
- },
- {
-  "function": "func_80246928",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Boundary evidence checked: the real entry is 0x80246920 (lui $at,0x20; lwc1 $f0,0x2A50($at), between the stray words at 0x80246914-0x8024691C and addiu $sp), same shape as neighbour func_80246A00 which starts with lui/lwc1 0x2A54. propose_change has no action that moves a start earlier, so none was filed: needs a user to move the start before any C can match.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796092567.9776282,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "func_80267F78",
@@ -91367,15 +91168,6 @@
   "score_before": 640,
   "score_after": 640,
   "handoff_inputs": "db64ca0e9edcdfe0f3c5516600936f2b5bdce3eed0450b2a3f3934050f9a4e39:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
- },
- {
-  "function": "func_80246928",
-  "text": "Boundary evidence confirms the extent starts after the required lui/lwc1 at 0x80246920\u20130x80246924; entry uses live-in f0. Initializing k from 0x202A50 compiled to those missing instructions and scored 420. Start needs review before valid C can match.",
-  "by": "codex-gpt-6.1-terra-9",
-  "created_at": 1796102380.7809067,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
   "function": "func_8027C03C",
@@ -93040,5 +92832,213 @@
   "score_before": 1715,
   "score_after": 1715,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0df57660fa968da95ec4990acc7d5bbc3e2655a1eefb9f7b10ef0212083830a5"
+ },
+ {
+  "function": "func_80246928",
+  "text": "Best score 1096 (79.7%). Source: f32 func(f32 arg0) with uninitialised local `f32 k` used as `if (k <= arg0)` (target reads unset $fv0 as the compare operand); fallthrough arm is trunc(arg0)&1; sub arm is trunc(arg0-k); lh stride is 52 (0x34), not 0x3C; `return arg0` gives the mov.s fv0,fs0 and the fs0 save. Remaining diffs: (1) target frame is 0x20, mine 0x28 (one fewer 8-byte local); (2) sub arm needs `lui 0x8000; or` after trunc(arg0-k), which the compiler folds away when written as `(x|0x80000000)&1`; (3) lh +8 folds into the symbol address in mine, but into the lh offset in the target. Tried and worse: swapping if-arms (1786), splitting v |= 0x80000000 into a separate statement (1220). Next step: drop the idx/v locals to get the 0x20 frame, and write the lh via `*(s16 *)((u8 *)D_00209890 + ...)` so +8 stays in the load offset.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795489258.5337458,
+  "score_before": 2682,
+  "score_after": 1096,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "Best remains 496 (saved, same source as the candidate at revision 52f6c107e4f3168f18d0). Two compiles this session: the saved source gave 496 unchanged; the variant with `arg0 < k` / `else` ordering and an inlined temp gave 1041 (worse). Unresolved: the target frame is -0x20 with sdc1 $f20 and sw $ra saved, so arg0 (or a value from the compare) lives in $f20 across the call. Mine is -0x28 with no f20 use of that kind. Uninitialised `k` makes the compare operand unreliable. Next step: model the compare as `c.le.s $f0, $f20` by keeping arg0 in a callee-saved float (for example, first copy arg0 into a local that is live across the func_802C0C1C call) and use `if (k >= arg0)` so the branch is bc1t to the shared return arm. Do not reuse the `arg0 < k` ordering.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795548066.6332517,
+  "score_before": 496,
+  "score_after": 496,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "Compiled the handoff candidate: score 226 (95.8%), revision 3b65ae2c5ce81d22b2d6. Target frame is -0x20 (sdc1 $f20 at 0x18, sw $ra at 0x10); ours is -0x28 (0x20/0x18). Also target has the extra lui $v0,0x8000 / or $v1,$v1,$v0 sign-bit sequence that ours lacks, so the uninitialised k compare and the (0x80000000 | x) & 1 form are not yet right. Next step: write the sign-bit expression as a single `(s32)` cast on a float-derived value, and keep arg0 in a callee-saved float local to shrink the frame to -0x20. Not explored further this session.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795553581.3909883,
+  "score_before": 496,
+  "score_after": 226,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "func_80246928 saved baseline rechecks 226. Target assembly uses $fs0 for arg, but target frame -0x20, saves fs0 at 0x18 and RA in branch delay slot 0x10; candidate frame -0x28 with equivalent saves at +8. Target has explicit `lui 0x8000; or` after subtract; C expression currently optimizes away. Tested register f32 k and signbit cast rewrite; no diff change. Six local repair proposals yielded no better result (worst 926, best equal). Consider carefully restructuring conversion/signbit expression and frame/lifetime.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795554944.4227679,
+  "score_before": 226,
+  "score_after": 226,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "Tried renaming the base local (no change, still 226). Diff unchanged: target frame -0x20 with sdc1 $f20 at 0x18 and sw ra at 0x10; ours -0x28. Target also has lui $v0,0x8000 / or $v1,$v1,$v0 for the sign bit, which our C does not produce. Next step: express the sign-bit as an explicit bit operation on the float's bits (union or cast) so the compiler emits lui+or, then check whether the frame shrinks to -0x20.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795569852.3476827,
+  "score_before": 226,
+  "score_after": 226,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "Best verified score 220 (95.9%) retained. register f32 k removes frame mismatch, but target second branch specifically emits lui 0x8000; trunc.w.s; mfc1 $v1; or $v1,$v1,$v0; andi. Current expression with 0x80000000 | (s32)(arg0-k) optimizes out high bit; possible next experiment: model target's signed integer conversion/addition as a distinct variable/expression that preserves high-bit OR, then inspect whether the exact conversion semantics justify it. Register short v, changing helper return int->s32, and parentheses were neutral; volatile k/v harmed. Current claim has 3/4 no-improvement compiles. Saved best revision 54d031a08295dfc04daf; retain it.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795577818.810103,
+  "score_before": 226,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; saved best 220 kept. Residual per prior handoff: target's second branch uses lui $v0,0x8000 / or with the trunc.w.s/mfc1 result (explicit sign-bit OR), and the frame is -0x20 rather than -0x28. Next step: model the sign bit as a union/bit-cast of the float result instead of `| 0x80000000` on the integer, and keep k as f32 to preserve the frame.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795584466.5462496,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80246928",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; saved best 220 kept. Unverified: the saved C reads uninitialized `k` and uses `0x80000000 | (s32)(arg0 - k)`, which the target does not emit. Target's second branch uses lui $v0,0x8000 + or after trunc.w.s/mfc1, and frame is -0x20 not -0x28. Next step: model the sign bit as a bit-cast of the float-to-int result, and declare k as a float constant so the frame size matches.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795591486.2399995,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80246928",
+  "text": "Tried this session: (a) `if (k<=arg0)` ordering -> bc1f, score 911; (b) inverted `!(k<=arg0)` -> score 641; (c) bit-cast temp for the sign-bit OR -> 911 again. The compiler folds `| 0x80000000` away under the following `& 1`, so the target's `lui $v0,0x8000 / or` in the k<=arg0 path is never emitted. Frame is -0x20 in the target (sdc1 $f20 at 0x18) vs -0x28 in ours. The function also reads an uninitialised f32 `k` (target uses $fv0 with no load). Next step: find a source form where the OR survives the &1 (e.g. store the sign-bit OR into the flag via a separate function-scope s32 used after the branch merge, or test the bit with a shift), then recheck the frame size. Saved best 220 is still the best.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795650723.4304776,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "Compiled once this claim. The absolute-address variant (`f32 k = *(f32 *)0x20E25C;`) scores 1111, which is worse than the saved best of 220, so the saved best stays. The first mismatch is the constant: the target's first compare is `c.le.s $fv0,$fs0` with no lwc1 before it, so $fv0 is never loaded inside this function's bytes. Our version loads it from 0x20E25C and that changes the whole prologue. Frame is -0x20 in the target (sdc1 $f20 at 0x18, sw $ra at 0x10), and the sign-bit path is trunc.w.s, mfc1, lui $v0,0x8000, or. Next step: decide whether the function starts mid-body (look at the bytes before 0x80246928 for the lwc1 into $fv0, a boundary question for review), and do not tune the C until that is settled.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795653548.0670254,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim from sitting held. The saved C reads uninitialized `k`, so it is not valid C as written. Target's second branch needs an explicit sign-bit OR on the trunc.w.s/mfc1 result and a -0x20 frame. Next step: rebuild the float compare from arg0 with a real local, then test the sign-bit form.",
+  "by": "claude-haiku-low-27",
+  "created_at": 1795659624.8970413,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80246928",
+  "text": "Saved best 220 (95.9%, 54 target vs 52 ours) at revision 12d36b42e3b973f95e84. Residual: target has `lui $v0,0x8000; or $v1,$v1,$v0` in the second branch and `mfc1 $v1` in both branches; best C folds the OR away (compiler sees `(x | 0x80000000) & 1 == x & 1`) and uses `mfc1 $v0`. Key discovery: writing the second branch as a separate `s32 t = (s32)(arg0 - k); t |= 0x80000000; v = t & 1;` DOES emit the missing `lui`/`or` (score 226, 6 points over best), but enlarges the stack frame from -0x20 to -0x28 (t or k spills at 0x10). `register s32 t` and `s32 v` did not remove the spill (still 226). Reusing `idx` instead of a fresh `t` regressed to 276. Target frame -0x20: ra at 0x10, sdc1 f20 at 0x18. The `k <= arg0` compare genuinely uses uninitialized f0 \u2014 that part already matches; do not 'fix' it.\nForcing the OR with a separate s32 local (`register s32 t`) emits `lui $v0,0x8000; or $v1,$v1,$v0` but grows the frame to -0x28; `s32 v` and reusing `idx` did not help (226 and 276).\nScore went 220 -> 226 (OR emitted, frame -0x28) then stayed 226 for register s32 t and s32 v; idx reuse regressed to 276.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795671526.7263057,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved C is not valid (reads uninitialized k). Target's first instruction after `mov.s $fs0,$fa0` is `c.le.s $fv0,$fs0` with $fv0 never written in this function, so the compare operand comes from outside the function. Likely a start-boundary or missing-prologue issue. Checked the target: the sign-bit branch is `trunc.w.s`/`mfc1`/`or 0x80000000`/`andi 1`, frame is -0x20 with $fs0 saved at 0x18 and $ra at 0x10. Next step: check whether the function start is really 0x80246928 (report_boundary if the entry point is off) before tuning C.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795680358.3905647,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80246928",
+  "text": "Saved best 220 (revision 54d031a08295dfc04daf) has invalid C (uninitialized k). Compiled a valid rewrite this session (k = 0.0f local, sign-bit form): 1011, worse. Its mismatch is in the prologue: target uses addiu sp,-0x20 with sdc1 $f20 at 0x18 and sw $ra at 0x10, and compares `c.le.s $fv0,$fs0` with $fv0 unwritten in the function. My rewrite produces mtc1 $zero,$f0 and a 0x28 frame, so the compare operand is not a zero constant. Next step (untested): run report_boundary on the start, since the first compare reads a float register set outside this function; if the start is correct, the operand is a global float loaded via a local, and the sign-bit branch needs `lui 0x8000` / `or` on the trunc result (target lines 14 onward).",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795692128.2327075,
+  "score_before": 1011,
+  "score_after": 1011,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "Not matched. Best saved score stays 220, but that saved C reads uninitialized `k`. A valid rewrite (k = 0.0f local, sign-bit form) compiled at 1011. The target's prologue (`addiu $sp,-0x20`, `sdc1 $f20`, `sw $ra`) and its `$fv0` read before any write point to a start-boundary problem rather than a body issue. Next step: check the start boundary with get_boundary_evidence before tuning the body.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795695749.6016397,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "Valid rewrite (k = 0.0f local, sign-bit form via s32 v) compiles at 741 (86.2%). Still differs: target frame 0x20 (sdc1 $f20 at 0x18, sw $ra at 0x10); ours 0x28. Target has explicit lui $v0,0x8000 / or sign-bit OR that ours lacks; lui order for D_00209890 vs D_80074BB0 is swapped. Target's first compare operand comes from outside the function, so start extent may be wrong: check boundary first. Next step: write the sign-bit OR to get the lui/or pair, then shrink frame to 0x20.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795700424.8876045,
+  "score_before": 741,
+  "score_after": 741,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "Tried replacing the undefined k comparison with D_00209890[0]; compile scored 635, inserting lbu/mtc1/cvt and moving farther from target.\nNo useful target operation recovered. The target starts with lui/lwc1/c.eq? (target loads zero float before comparisons), and its conversion uses f1/v1 then a separate lui 0x8000 + or. Candidate currently adds an unrelated byte load and int-to-float conversion.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795804530.5635054,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match possible at this extent without a live-in float. Target 0x80246928-0x802469F8 begins `addiu sp,-0x20; sdc1 $f20,0x18(sp); mov.s $f20,$f12; c.le.s $f0,$f20` but nothing inside the extent writes $f0; the float constant is loaded by the three words immediately before the entry (0x8024691C `jal func_8953DAC4`, 0x80246920 `lui $at,0x20` delay slot, 0x80246924 `lwc1 $f0,0x2A50($at)`). GCC emits the prologue before such a load, so standalone C at this entry cannot create it. propose_change(join_previous) was refused: no unique adjacent preceding piece in this source unit. The body is otherwise understood: `(k <= arg0)` selects sign-bit/trunc oddness, sets bits 2 at D_80030630[0x1A3]/[0x263] or clears them with 0xFD, calls func_802C0C1C(0) when `*(s16*)(D_00209890 + D_80074BB0*0x34 + 8) == 1`, returns arg0. Prior agents: uninitialized-k best scores 220; valid `k=0.0f` rewrite scores 1011; local repair families (perm_inline/perm_ins_block/perm_cast_simple) gave no improvement. Next step needs a boundary decision by a person, not more C tuning.",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795806460.687902,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80246928",
+  "text": "Start-boundary problem: c.le.s at 0x8024692C reads $fv0 never defined in extent; 0x80246924 lwc1 $f0,0x2A50($at) sits just before entry (after jal at 0x8024691C), and next function func_80246A00 starts with the same lui/lwc1/c.le.s pattern inside its extent. True entry likely 0x80246924; needs start-boundary review. Baseline 220: 4 register rows + missing `lui $v0,0x8000; or $v1,$v1,$v0` (GCC folds `(x|0x80000000)&1`). Mutated temp emits OR but spills frame 0x20\u21920x28 (226); XOR/add/direct-OR/register hint stay 220; u32 temp 1181; all flags 220.\nBaseline 220 plus 12 expression variants: mutated temp OR but spilled (226); XOR/add/direct-OR 220; u32 1181; search_flags all 220\nOnly missing OR pair and dependent registers; boundary evidence shows $f0 loaded outside extent",
+  "by": "opencode-hy4-flash-free-14",
+  "created_at": 1795811661.6439946,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: real entry is 0x80246920, 8 bytes BEFORE the current start (lui $at,0x20; lwc1 $f0,0x2A50($at) feeds the first c.le.s $f0,$f20; sibling func_80246A00 starts the same way with 0x2A54). 0x80246914-0x8024691C are stray non-code words. propose_change has no action that moves a start earlier (split_gap rejected: entry must be inside), so a person must adjust it. Do not tune at this extent. Next step: after the start is moved, write a `static inline u32` float->u32 conversion reading *(f32*)0x202A50 as the limit (matched func_8026FCC4 this way) and test `(conv(arg0) & 1)`.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796072395.2198067,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80246928",
+  "text": "Current best verified score 220 (95.9%) on current inputs. I compiled the saved source after declaring D_80074BB0; same 220 and exact prior diff, repeated 13 times by 4 agents. Assembly shows target live-in $f0 is compared against $fs0; it is never defined within function, so source has a true external/live-in float requirement at this function boundary. Existing candidate's `k` is uninitialized and may mirror live-in allocation but is not semantically clean. Remaining mismatch on changed source: target mfc1 $v1 from FPU truncation and andi $v0,$v1; candidate mfc1 $v0 and andi $v0,$v0 (both paths), plus target second path materializes 0x80000000 and ORs it before parity extract; candidate's `| 0x80000000` was optimized away because bit 0 unaffected. Need source semantics preserving these target operations only if correct, but low bit makes bit31 immaterial, compiler removed it. More serious boundary: established handoff says actual entry is eight bytes earlier: prior instructions include likely a `jal` then lui/lwc1 setting $f0; use boundary review/rebase rather than tuning C here. No boundary tool availability confirmed. Best preserved, release for move on.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796073335.1360857,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246928",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Start boundary problem (from earlier notes, not re-verified this session): target reads live-in $f0 that is never set inside this extent; claude-sonnet-5-5-1 reports the real entry is 0x80246920 (lui/lwc1 of the 0x202A50 constant). No valid C matches this extent; needs a user-reviewed start move before more matching work.",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796091518.0576532,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80246928",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Boundary evidence checked: the real entry is 0x80246920 (lui $at,0x20; lwc1 $f0,0x2A50($at), between the stray words at 0x80246914-0x8024691C and addiu $sp), same shape as neighbour func_80246A00 which starts with lui/lwc1 0x2A54. propose_change has no action that moves a start earlier, so none was filed: needs a user to move the start before any C can match.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796092567.9776282,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_80246928",
+  "text": "Boundary evidence confirms the extent starts after the required lui/lwc1 at 0x80246920\u20130x80246924; entry uses live-in f0. Initializing k from 0x202A50 compiled to those missing instructions and scored 420. Start needs review before valid C can match.",
+  "by": "codex-gpt-6.1-terra-9",
+  "created_at": 1796102380.7809067,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  }
 ]
