@@ -2847,15 +2847,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5f5423367c4d5b6078f17bd6fb90864cfcc8cceb47b4adfbe712728a9eace477"
  },
  {
-  "function": "func_80230834",
-  "text": "Best 140 (95%). Control flow, calls and constants match. Only difference: target starts with `move $a3,$a1` (saves arg1 into a3 before a1 is reused as the D_800598A0 base), and the rest of the register allocation follows from it. Tried: a local `saved = arg1`, an extra unused arg2/arg3 parameter, and a `base` local. None changed the score. Next step: find a source form that keeps arg1 live in a3 across the base computation, for example by using arg1 in an expression before the base is loaded.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795489836.7486727,
-  "score_before": 850,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
   "function": "func_8021F16C",
   "text": "Moved the D_80058E08 load inside the if-block (n = D_80058E08 after the test), with counter in a0.\nWorse: 515 (82.2%). Target still has delta computed first and counter in a0; the float chain got reordered. Saved best remains 215 at e9f5e9d67afd38350098. The combined_scheduling variant (185) used an __inline__ helper hack and was rejected as implausible.",
   "by": "claude-haiku-low-4",
@@ -19614,15 +19605,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:6cd2af6cc191b2e8f6c4bd06fb4f3fe408a602e6312ddffabd7fda764b4d07c3"
  },
  {
-  "function": "func_80230834",
-  "text": "Current best remains rechecked score 140 (95%). One experiment added saved_arg1 local and substituted call argument; no improvement and instruction diff unchanged. A second patch inserting a self-assignment after `off` failed due C89 declaration ordering and was abandoned using last_compiling. Target differs in register allocation: target copies arg1 into a3 before using a1 for global base; candidate copies it to v1 later, then base/address arithmetic uses a2. Historical trials with saved local, extra params and base local failed. Next hypothesis should change expression/call argument representation, not repeat local copies; for example call with arg1 cast through a volatile s32 temporary declared at block start, used in only the else call.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795562846.1380467,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
   "function": "func_8022B8D8",
   "text": "Saved best remains rechecked score 315, revision 5681a359be08ad6e9c3c. Three exploratory loop-condition patches scored 660, 435, then 435; final self-assignment no effect. The target outer-loop branch is `beqz $a3,0x64`; best draft has branch target 0x24 bytes too far (0x68), with branch offset differences also at inner bnez. Candidate's `do { if(temp_a3 !=0) do...while... } while(0)` is likely awkward; target appears to bypass the processing loop when a3==0 while still preserving outer advance/check. Revisit loop structure and inner counter arithmetic, not another self-assignment or simple condition tweak. Also target initial arg0 in t1, target temp multiplication result in t0; best draft uses t0 and v0, affecting later allocation.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22001,15 +21983,6 @@
   "score_before": 80,
   "score_after": 80,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:519f46f80eed90a734b6488a5438394c396136e05c2d0fd8c7d3aca608185844"
- },
- {
-  "function": "func_80230834",
-  "text": "Best remains saved 140 (95%). Dropping the `base` local (direct D_800598A0 use) scored 530, worse. Target starts with `move $a3,$a1` and reuses $a1 for the global base; the candidate does not reproduce that register order.\nDropped the base local and used D_800598A0 directly in the offset and address expressions.\nScore 530, worse than saved best 140.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795576943.652598,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
   "function": "func_80233DC4",
@@ -27283,15 +27256,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:460c497e3b637f47116de72f8e77b9bd8e41d81d4db3e3dda5724edb045ab3e3"
- },
- {
-  "function": "func_80230834",
-  "text": "Rechecked saved candidate at 140 (95%, target 28 insns, candidate 27). No improvement; known experiments heavily exhausted: dropping base local scored 530, saved_arg1 local neutral, broad permuter ladders yielded none; current fresh source identical 140. Residual entirely register allocation: target begins `move a3,a1`, then loads global base into v0/a1; candidate moves a1 to v1 then global base to a2. Target computes offset in a2 and address v1, loads flag; call args use p in a0 and computed base+8+off in a1, with extra `move a1,a3` on nonzero path. Best source remains local base/off/p and branch. Further experiment should retain original arg1 in a3 explicitly before calculations (perhaps named saved_arg1 register pressure via a live value consumed in else call), then address temp variable assignment to steer global base into a1; speculative.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795586155.1281803,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
   "function": "func_802B0488",
@@ -37631,15 +37595,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:55e57331f549dfe4435a5f8c2de6a3438094a7fd40f844f76335cd7d316e22aa"
  },
  {
-  "function": "func_80230834",
-  "text": "Session attempt (haiku-low), no match, still 140 (95%). Tried: externs fixed; `saved = arg1` local; split base/off/p into separate assignments. All scored 140 with identical instructions. Why stopping: the diff is entirely register allocation (target keeps arg1 in $a3 and reuses $v0 for the global base), and these source-level changes do not alter it. Hypothesis not yet tested: the target's `move $a3,$a1` suggests arg1 is copied before a call that clobbers $a1, so try an explicit temp declared before the if, or swap the two call argument orders. Next step: test that once, then move on.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795662952.4947886,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
   "function": "func_8023F818",
   "text": "Session (claude-haiku-5-5, 2nd pass): no match. Saved best 135 (31/32 insns) remains. Tried: reordering the first sum to start from p->y (score 280, worse); the existing source resubmitted (already seen 14x, still 135). Residual: target reloads 4($a0) (p->y) once more between the denominator and the division, and the first-term register allocation uses $f4 for the t-square. Next step: try computing the denominator from a fresh local copy of p->y loaded after the sqrt-argument term, not before it.",
   "by": "claude-haiku-low-22",
@@ -39763,15 +39718,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7f8e20c12a27fa0ee9bb78d1aa899aae1bb091fd4a254343b3e74f22f253f377"
  },
  {
-  "function": "func_80230834",
-  "text": "Stalled at 140 (95%, 28 target insns). Tried this session: no-base-local version (530, worse); `arg1 = arg1;` after the first call (back to 140, same residual). Residual is register allocation for the whole function: target's first instruction is `move $a3,$a1` (arg1 kept in $a3 across the global-base setup), and the base lui/addiu pair lands in $v0/$a1 with the second address reusing $a2. Next step: the saved C scores 140 with the base in `char *base` and the call-arg `(s32)(base + 8) + off`; try rewriting the first call's argument as `off + 8 + (s32)base` so the add order changes which register holds the base, leaving the rest of the body as is.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795672693.1528034,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
   "function": "func_80115D60",
   "text": "Session (haiku low): saved best rev 64e566879933335dff32 (score 3180) recompiled, unchanged. Tried a `s32 sel = D_80000300;` local hoisted before the base-address call (rev d29068dbaf78ee8b7572): 3398, worse. It adds a 0x20 frame (target is 0x18) and an extra $s1 spill, so the hoisted local is the wrong shape. Still differs: target keeps base in $s0 from the top with lui/addiu of D_80027720, loads D_80000300 right after the base setup, before the D_80027784 store; candidate reloads base per use. Next step: keep the saved-best source and try a single `s8 *base` with the D_80000300 load written inline in the if-chain (no extra local) so frame stays 0x18.",
   "by": "claude-haiku-low-27",
@@ -41523,15 +41469,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:fb5e07073519ca9e80f953e103c8b95dcd7edbccc2b365dbb4d57b93ec5fa003"
  },
  {
-  "function": "func_80230834",
-  "text": "Still 140 (95%). Tried this session: `saved = arg1` local, and folding the offset into p (no effect). Residual is register allocation only: target keeps arg1 in $a3 across the base setup and reuses $v0 for the global base.\nsaved = arg1 local; folding arg0*0x28 into p\nunchanged output, still 140",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795677996.698673,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
   "function": "func_8029A6B8",
   "text": "Recompiled saved C this session: 575 (88%), same diff as the 14 prior compiles. Target keeps the flag base in $a0 after the lbu/sb on 0x21, and the call's zero args use $v1; candidate uses $v1 for the base and $a2 for zero temps. Not tried by me beyond the saved C. Next step: restructure so the flag-base pointer is a single local `u8 *fl` declared before the `if`, and assign the first call's result to $v1 via `r = func(...)` then `if (r == NULL)` (test against the returned value, not v).",
   "by": "claude-haiku-low-10",
@@ -42781,15 +42718,6 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:4df939649e7832b3ed20df2347cb682312429b2287609bad26404d5e09b65683"
- },
- {
-  "function": "func_80230834",
-  "text": "Restored saved candidate 7bb1f51a5bd60e595473 (historical 140). Full target tail: lhu/andi, bnel with addu a0,v1 in delay slot, clear branch calls func_80230698 with a1=base+8+off and jumps to common return; set branch loads D_80052764, moves saved arg1 from a3 to a1, jal func_80230D28 with store in delay slot. Correcting func_80230D28 declaration to matched `void(void*,s32)` retained score 140 and target argument/call tail. No-op arg1 assignment and duplicate global-base local both produced identical assembly. Changing func_80230698 prototype from guessed s32(void*,s32) to guessed void(s16,void*) worsened to 340 and introduced sign-extension instructions, so discard. Remaining mismatch is initial allocation/register choices: target saves arg1 as `addu a3,a1,zero`, materializes base in v0/a1, computes off in a2 and p in v1; candidate assigns arg1 to v1, base to a2, and p to a0, with one fewer instruction. Next try explicit `s32 saved=arg1` together with preserving matched void func_80230D28 declaration, and verify func_80230698's actual definition/call ABI before altering its signature. Trial cap reached.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795681936.9381049,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
   "function": "func_8028C2E4",
@@ -44069,15 +43997,6 @@
   "score_before": 3436,
   "score_after": 3436,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:41e6b7e835bf95ada5703dc5cbdcb4cfc40ba20fa43857e9d8111e36e9464d16"
- },
- {
-  "function": "func_80230834",
-  "text": "Not matched. Best 140 (rev 77e9ab5b36725f1ef9d1). Residual: target saves arg1 into $a3 at entry and uses it for the else-branch call; candidate keeps arg1 in $a1. Tried: base/off/p ordering (530, worse). Earlier sessions tried saved=arg1 local (no change). Next step: write the else-branch call as func_80230D28(p, saved) where saved is declared in the else block only, to make the value live from entry.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795686107.2238777,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
   "function": "func_8021E744",
@@ -53723,15 +53642,6 @@
   "score_before": 3839,
   "score_after": 3839,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:962298f417e3f5432d5b7c211d21bb8801ea8dd08a365dfda15f07e72efaaefb"
- },
- {
-  "function": "func_80230834",
-  "text": "Corrected candidate with externs for D_800598A0/D_80052764 scores 140 (95%). Residual: target does `move $a3,$a1` at entry and reuses it for the else-branch call; a `saved = arg1` local (tested this session) gives no change. Next step (untested): try keeping arg1 live across the first call path via a separate else-only temporary, or compile the else call with the args swapped.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795723085.8612585,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
   "function": "func_802BA1A0",
@@ -64057,15 +63967,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_80230834",
-  "text": "Not matched. Tried a `s32 saved = arg1` local with the else-branch call using `saved`: score 135, versus saved best 130. The remaining diff is the target's `move $a3,$a1` at entry, which the candidate never reproduces; the candidate uses $a2 for the copy instead. Next step: restore saved_best (130) and try writing the first call's base as `p = base + off` computed after an early `arg1` copy, so GCC keeps arg1 in $a3.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795830752.9799201,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
   "function": "func_80116790",
   "text": "Cannot get closer from this draft in the remaining budget: the deduplicated version scored 2680, worse than saved best 2675, and the diff is a reordering of the whole block (target starts with sw $s0,0x10($sp) and move $s0,$a0, then the D_0011821C lui/addiu and sra sign words; my version puts them later). Next step: restore saved_best (2675), move the D_0011821C address and sign-word computations to the top of the function, and test loading the 0x0400FF03 / 0x01000800 constants into $a0/$a3 via temporaries.",
   "by": "claude-haiku-low-8",
@@ -73011,15 +72912,6 @@
   "created_at": 1795930049.1313117,
   "score_before": 3190,
   "score_after": 3190
- },
- {
-  "function": "func_80230834",
-  "text": "Not matched. Best stays 130 (saved_best). This session: inline `(s32)(base + 8) + off` call-argument variant scored 135 (no gain). Target emits `move $a3,$a1` at entry and reuses $a1 for the else-branch call; the C never keeps arg1 in a3. Next step: from saved_best, copy arg1 into a local before the first branch and pass it through the else-call only, so GCC keeps it in $a3.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795930100.047983,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
   "function": "func_8022D538",
@@ -83692,15 +83584,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e1b8f5deab244ec3e922c06fe88b15a5e69faeb7e346398ab7fa6e7a1443a2f9"
  },
  {
-  "function": "func_80230834",
-  "text": "Session (claude-haiku-5-5): rewrote with `off = arg0*0x28; p = base+off;` and `func_80230698(p, (s32)(base+8)+off)` in the if-arm, else-arm storing D_80052764 at p+4 then func_80230D28(p, arg1). Scored 135 (saved best 130). Only residual: target's entry `move $a3,$a1`, which we never produce. Adding `s32 keep = arg1;` at the top and passing `keep` to the else-call scored 135 again (no change, GCC still uses $a2 for the copy).\nTarget facts (verified): off = (a0<<2 + a0)<<3 = a0*40 computed as sll/addu/sll; a2 holds off; p in $v1; the else-branch uses `addu $a1,$a3,$zero` for arg1.\nNext step: from saved_best 130, try a variant where the else-branch call is in a separate statement with arg1 passed via a volatile-free temp declared before `base`, or try compiler_experiments with `-O2` variants of the register copy. Do not repeat the `keep` local.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795967922.7509418,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
   "function": "func_80230BF4",
   "text": "Session (claude-haiku-5-5): tried a clean shape: `if (D_8005989C==0) return; for (i<count) if (D_80059890[i].key==arg0) { id=D_80059890[i].id; p=D_80059890; for (j<count) { if (p->id==id){p->id=0xFFFF; p->x=0;} p++; } return; }` -> 1065 (saved best 625 unchanged).\nTarget facts (verified): count is read once into $v1 and kept for the outer-loop bound; the inner-loop bound reloads D_8005989C into $a0 and the outer loop uses a1 as i with entry address (i<<3)+base in $v1. The inner loop uses `bne $v0,$a2` (id copy in a2 via `andi a2,v0,0xFFFF`), `sh $t0` (0xFFFF held in t0 from `ori`), `sh $zero,2`.\nNext step: from saved_best 625, keep the saved inner loop and only change the count read: load D_8005989C once into a local `u32 n` before the outer loop (matching `lw $v1` then `beqz $v1`), and test whether the id is compared as `andi` of the u16 loaded into a2.",
   "by": "claude-haiku-low-9",
@@ -87100,15 +86983,6 @@
   "score_before": 540,
   "score_after": 540,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ae9eca63edd873dbc678059fc3090e1d5f84c46617ed4a51f9b9a063c2d5a2e"
- },
- {
-  "function": "func_80230834",
-  "text": "Current baseline and three local variants score 130. Target saves arg1 in $a3 immediately, candidate delays it and gets $a2, likely because branch/call arg lifetimes differ. Target uses likely branch-likely bnel and delay slot; source if/else diverges. Next step: express flag test as an explicit branch-shaped conditional that preserves arg1 in a local volatile/register live across base setup, then compare.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796075927.8229902,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
   "function": "func_80275C80",
@@ -93049,5 +92923,131 @@
   "score_before": 325,
   "score_after": 325,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Best 140 (95%). Control flow, calls and constants match. Only difference: target starts with `move $a3,$a1` (saves arg1 into a3 before a1 is reused as the D_800598A0 base), and the rest of the register allocation follows from it. Tried: a local `saved = arg1`, an extra unused arg2/arg3 parameter, and a `base` local. None changed the score. Next step: find a source form that keeps arg1 live in a3 across the base computation, for example by using arg1 in an expression before the base is loaded.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795489836.7486727,
+  "score_before": 850,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Current best remains rechecked score 140 (95%). One experiment added saved_arg1 local and substituted call argument; no improvement and instruction diff unchanged. A second patch inserting a self-assignment after `off` failed due C89 declaration ordering and was abandoned using last_compiling. Target differs in register allocation: target copies arg1 into a3 before using a1 for global base; candidate copies it to v1 later, then base/address arithmetic uses a2. Historical trials with saved local, extra params and base local failed. Next hypothesis should change expression/call argument representation, not repeat local copies; for example call with arg1 cast through a volatile s32 temporary declared at block start, used in only the else call.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795562846.1380467,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Best remains saved 140 (95%). Dropping the `base` local (direct D_800598A0 use) scored 530, worse. Target starts with `move $a3,$a1` and reuses $a1 for the global base; the candidate does not reproduce that register order.\nDropped the base local and used D_800598A0 directly in the offset and address expressions.\nScore 530, worse than saved best 140.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795576943.652598,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Rechecked saved candidate at 140 (95%, target 28 insns, candidate 27). No improvement; known experiments heavily exhausted: dropping base local scored 530, saved_arg1 local neutral, broad permuter ladders yielded none; current fresh source identical 140. Residual entirely register allocation: target begins `move a3,a1`, then loads global base into v0/a1; candidate moves a1 to v1 then global base to a2. Target computes offset in a2 and address v1, loads flag; call args use p in a0 and computed base+8+off in a1, with extra `move a1,a3` on nonzero path. Best source remains local base/off/p and branch. Further experiment should retain original arg1 in a3 explicitly before calculations (perhaps named saved_arg1 register pressure via a live value consumed in else call), then address temp variable assignment to steer global base into a1; speculative.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795586155.1281803,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Session attempt (haiku-low), no match, still 140 (95%). Tried: externs fixed; `saved = arg1` local; split base/off/p into separate assignments. All scored 140 with identical instructions. Why stopping: the diff is entirely register allocation (target keeps arg1 in $a3 and reuses $v0 for the global base), and these source-level changes do not alter it. Hypothesis not yet tested: the target's `move $a3,$a1` suggests arg1 is copied before a call that clobbers $a1, so try an explicit temp declared before the if, or swap the two call argument orders. Next step: test that once, then move on.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795662952.4947886,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Stalled at 140 (95%, 28 target insns). Tried this session: no-base-local version (530, worse); `arg1 = arg1;` after the first call (back to 140, same residual). Residual is register allocation for the whole function: target's first instruction is `move $a3,$a1` (arg1 kept in $a3 across the global-base setup), and the base lui/addiu pair lands in $v0/$a1 with the second address reusing $a2. Next step: the saved C scores 140 with the base in `char *base` and the call-arg `(s32)(base + 8) + off`; try rewriting the first call's argument as `off + 8 + (s32)base` so the add order changes which register holds the base, leaving the rest of the body as is.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795672693.1528034,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Still 140 (95%). Tried this session: `saved = arg1` local, and folding the offset into p (no effect). Residual is register allocation only: target keeps arg1 in $a3 across the base setup and reuses $v0 for the global base.\nsaved = arg1 local; folding arg0*0x28 into p\nunchanged output, still 140",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795677996.698673,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Restored saved candidate 7bb1f51a5bd60e595473 (historical 140). Full target tail: lhu/andi, bnel with addu a0,v1 in delay slot, clear branch calls func_80230698 with a1=base+8+off and jumps to common return; set branch loads D_80052764, moves saved arg1 from a3 to a1, jal func_80230D28 with store in delay slot. Correcting func_80230D28 declaration to matched `void(void*,s32)` retained score 140 and target argument/call tail. No-op arg1 assignment and duplicate global-base local both produced identical assembly. Changing func_80230698 prototype from guessed s32(void*,s32) to guessed void(s16,void*) worsened to 340 and introduced sign-extension instructions, so discard. Remaining mismatch is initial allocation/register choices: target saves arg1 as `addu a3,a1,zero`, materializes base in v0/a1, computes off in a2 and p in v1; candidate assigns arg1 to v1, base to a2, and p to a0, with one fewer instruction. Next try explicit `s32 saved=arg1` together with preserving matched void func_80230D28 declaration, and verify func_80230698's actual definition/call ABI before altering its signature. Trial cap reached.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795681936.9381049,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Not matched. Best 140 (rev 77e9ab5b36725f1ef9d1). Residual: target saves arg1 into $a3 at entry and uses it for the else-branch call; candidate keeps arg1 in $a1. Tried: base/off/p ordering (530, worse). Earlier sessions tried saved=arg1 local (no change). Next step: write the else-branch call as func_80230D28(p, saved) where saved is declared in the else block only, to make the value live from entry.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795686107.2238777,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Corrected candidate with externs for D_800598A0/D_80052764 scores 140 (95%). Residual: target does `move $a3,$a1` at entry and reuses it for the else-branch call; a `saved = arg1` local (tested this session) gives no change. Next step (untested): try keeping arg1 live across the first call path via a separate else-only temporary, or compile the else call with the args swapped.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795723085.8612585,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Not matched. Tried a `s32 saved = arg1` local with the else-branch call using `saved`: score 135, versus saved best 130. The remaining diff is the target's `move $a3,$a1` at entry, which the candidate never reproduces; the candidate uses $a2 for the copy instead. Next step: restore saved_best (130) and try writing the first call's base as `p = base + off` computed after an early `arg1` copy, so GCC keeps arg1 in $a3.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795830752.9799201,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Not matched. Best stays 130 (saved_best). This session: inline `(s32)(base + 8) + off` call-argument variant scored 135 (no gain). Target emits `move $a3,$a1` at entry and reuses $a1 for the else-branch call; the C never keeps arg1 in a3. Next step: from saved_best, copy arg1 into a local before the first branch and pass it through the else-call only, so GCC keeps it in $a3.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795930100.047983,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Session (claude-haiku-5-5): rewrote with `off = arg0*0x28; p = base+off;` and `func_80230698(p, (s32)(base+8)+off)` in the if-arm, else-arm storing D_80052764 at p+4 then func_80230D28(p, arg1). Scored 135 (saved best 130). Only residual: target's entry `move $a3,$a1`, which we never produce. Adding `s32 keep = arg1;` at the top and passing `keep` to the else-call scored 135 again (no change, GCC still uses $a2 for the copy).\nTarget facts (verified): off = (a0<<2 + a0)<<3 = a0*40 computed as sll/addu/sll; a2 holds off; p in $v1; the else-branch uses `addu $a1,$a3,$zero` for arg1.\nNext step: from saved_best 130, try a variant where the else-branch call is in a separate statement with arg1 passed via a volatile-free temp declared before `base`, or try compiler_experiments with `-O2` variants of the register copy. Do not repeat the `keep` local.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795967922.7509418,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
+ },
+ {
+  "function": "func_80230834",
+  "text": "Current baseline and three local variants score 130. Target saves arg1 in $a3 immediately, candidate delays it and gets $a2, likely because branch/call arg lifetimes differ. Target uses likely branch-likely bnel and delay slot; source if/else diverges. Next step: express flag test as an explicit branch-shaped conditional that preserves arg1 in a local volatile/register live across base setup, then compare.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796075927.8229902,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  }
 ]
