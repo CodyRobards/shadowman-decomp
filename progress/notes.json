@@ -2757,15 +2757,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8ae9eca63edd873dbc678059fc3090e1d5f84c46617ed4a51f9b9a063c2d5a2e"
  },
  {
-  "function": "func_80233CD8",
-  "text": "Not matched. Saved best 780 is the starting point; my rewrite (1590) was worse. Target structure: a0 = **D_8005EA14 (first node); loop: v1 = node+8 (record), if *(record+0x6C) == arg1, copy record words at 0x24/0x28/0x2C into D_8005EA30[0..2] and return record; else node = *node, continue while *node != 0; return 0. The target's first load gets the node into $a0 and keeps a2 = %hi(D_8005EA30) live from the top. Mismatch was in the register order and the extra lw/beqz around the next-node load. Next step: keep the saved 780 source and change only the loop test shape so the store block reuses $v1 and $a0 as in the target.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795489672.3138692,
-  "score_before": 780,
-  "score_after": 780,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
- },
- {
   "function": "func_8022B588",
   "text": "Stuck at score 1 (99.9%), revision 7c1e56c65a23c33c5b14 (best). Why it can't get closer by source edits: the only remaining difference is the encoding of three register copies. Target uses addu-form moves (00808821, 02002821, 02202021); sn-n64-281 emits daddu-form (0080882d, 0200282d, 0220202d) for the same copies. Tried without change: s32 vs u32 pointer and value types, `arg0 + 0` copy, array-form extern, search_flags (all 1), gcc-2.7.2-kmc (1313), sn-n64-272-0004 (220, reorders sltiu/addiu sp only). Next step: check whether this unit's compiler should be sn-n64-272-0004 or another sn build, since that build gives the addu moves and the remaining diff is just the sltiu/addiu sp ordering.",
   "by": "claude-haiku-low-2",
@@ -16455,15 +16446,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
  },
  {
-  "function": "func_80233CD8",
-  "text": "No match. Clean rewrites score worse than saved best 780: 1740 (plain version), 1490 (fixed double deref on rec+0x6C), 1480 (single base pointer for the copy). Target: a0=*D_8005EA14; loop: v1=node[2] (rec); compare **(rec+0x6C) with arg1; on match store rec+0x24/0x28/0x2C to D_8005EA30[0..2] and return rec; otherwise node=*node while *node != 0; return 0. The compiler keeps rec in $v1 and reloads node into $a0, which the clean versions don't reproduce. Next step: restore saved best (780) via get_candidate(base=\"saved_best\") and change only the copy block, keeping the node/rec register roles from the saved draft.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795552949.2059038,
-  "score_before": 1740,
-  "score_after": 1480,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
- },
- {
   "function": "func_802DAE88",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed and released to hand off cleanly). Inherited best 264 with a frame-layout problem: target 0x38 frame with sp10 at 0x10 and sp28 at 0x28. Prior agents found pad[6] gives 0x40 frame (406) and volatile p gives 326. Next step: try a smaller pad arrangement that keeps the 0x38 frame.",
   "by": "claude-haiku-low-3",
@@ -19594,15 +19576,6 @@
   "score_before": 1655,
   "score_after": 305,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e1b8f5deab244ec3e922c06fe88b15a5e69faeb7e346398ab7fa6e7a1443a2f9"
- },
- {
-  "function": "func_80233CD8",
-  "text": "Best remains historical 780. Verified (void *)0 change restores epilogue result move into delay slot; scored 780, same diff as saved best. Plain rewrite with direct symbol stores scored 1490 and hand-normalized copy scored 2475. Residual mostly allocator/control-flow: target loads first node into a0, then its first word to v0; null branch delay loads D_8005EA30 high. Matched path must preserve record pointer in v1 while copying three fields to static base formed via a2/t2.\nChanged final return NULL to explicit (void *)0; restored score 780 and correct zero return in jr delay slot. Direct field/store rewrite worsened.\nCompiler emits exact expected return delay slot; remaining core mismatch persists at initial node/null branch and copy register allocation.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795562560.9650648,
-  "score_before": 1480,
-  "score_after": 780,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
  },
  {
   "function": "func_801102D0",
@@ -27331,15 +27304,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:2dabae0aa16d4278a8940dfc7235f442de2880d18dfd7e66dc81154eb807bf50"
  },
  {
-  "function": "func_80233CD8",
-  "text": "Saved candidate freshly recompiled at 780, same as historical best; confirms no improvements. Current draft repeated same diff already encountered multiple times. Target core: v0 loads *D_8005EA14, beqz v0 to 0x60 after a delay-slot stack setup; loads D_8005EA30 base to a2, node[2] to v1, compares *(*(v1+0x6c)) with arg1. On hit move v0=v1, create t2 output pointer, load fields 0x24/28/2c into a3,t0,t1 and store; return via jr ra. Candidate's branch uses v1 and target 0x5c; it hoists output base too early, uses a2 as record, omits expected addiu t2, and tail compiles into j instead of jr. Preserve best; try constraining null-test pointer/register as `s32 *` and address of D_8005EA30 inside match arm instead of hoisting base, or use a two-iteration node traversal with `continue`.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795585993.7130933,
-  "score_before": 780,
-  "score_after": 780,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
- },
- {
   "function": "func_802DADA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session; no compile run this session. Inherited saved best 375 remains the baseline. Next step: compile the saved best once, then check whether the sw $a2,0x3c($a0) delay-slot store before the final jal func_802D9E20 is missing from the candidate.",
   "by": "claude-haiku-low-6",
@@ -33319,15 +33283,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
-  "function": "func_80233CD8",
-  "text": "Did not match. My rewrite (while loop, explicit byte-offset loads, return 0 at end) scored 1745, worse than saved best 780, so the saved draft is still the best. Its residual: target keeps the hit-path result move (addu $v0,$v1,$zero) in the jr $ra delay slot; draft puts a nop there. Target also loads the first node into $a0 before the next-pointer load, and the D_8005EA30 base is materialized after the compare. Untested next step: keep the saved 780 draft and try moving the return-value assignment into the hit block so the move lands in the delay slot.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795627039.0801692,
-  "score_before": 1745,
-  "score_after": 1745,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
- },
- {
   "function": "func_802610F4",
   "text": "Supplied candidate recompiled at 4742, 96 vs 105 target instructions. Tried declaration reorder; no byte changes. Target holds D_8005EA14 base in s3, then s4 in loop, and uses D_8005EA0C loaded into s5; C loads scalar values and array expressions create different pointers/registers. The focused target assembly shows target D_80030C58/5C globals are pointer values loaded through base registers, then indexed; current C address arithmetic around scalar externs is wrong. Next step: type D_80030C58 and D_80030C5C as pointer-valued globals and D_8005EA14 as pointer global, then compare.\nSupplied source first compile 4742; moving pointer local declaration among locals left output identical.\nTarget's D_8005EA14 and D_80030C58/5C are loaded pointer values. Candidate uses scalar value/address arithmetic and uses s4 instead of target s3 carrier.",
   "by": "codex-gpt-6-luna-low-1",
@@ -37764,15 +37719,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
-  "function": "func_80233CD8",
-  "text": "Not matched. Three rewrites this session, all worse than saved best 780: (a) while-loop walk with byte-offset stores, 1530; (b) same with D_8005EA30 as char array, 2760; (c) cur/dst pointer variant, 2125. Target: walk list from *D_8005EA14 (node+0x6C == arg1 match, return node), then copy node +0x24/+0x28/+0x2C into D_8005EA30[0..8]. Residual on saved best: hit-path result move (`addu $v0,$v1,$zero`) lives in the jr $ra delay slot; draft puts a nop there. Target also reloads the node pointer through `lw $a0,0($a0)` / `lw $v0,0($a0)` in the loop head. Next step: restore saved_best and only adjust the hit-path return value ordering, leave the loop structure alone.",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795663018.634293,
-  "score_before": 1530,
-  "score_after": 1530,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
  },
  {
   "function": "func_8023F818",
@@ -42927,15 +42873,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3940b1817bafaa381fa3d14e3618c1a0c28d7f7dfcefc0aee54730e42b960d72"
  },
  {
-  "function": "func_80233CD8",
-  "text": "Restored saved_best d3aac00aa018281ebc47 (historical 780). Current project SN64 2.8.1 compile after typing D_8005EA30 as s32[3] rechecked 780. Whole-struct copy experiment failed first due local type placement; after local typedef it compiled but scored 1070, so discard. Initial target block: lw v0,0(a0); beqz v0,+0x60 with lui a2,D_8005EA30 in delay slot. Candidate reloads D_8005EA30 before loop and tests lw v1,0(a0), causing shifted branch, $v1 allocation; target match path compares nested pointer value, then move v0,v1 in delay slot before jr ra, and loads three words through v1 into a3/t0/t1 then stores using t2. Saved best instead emits jump and move in separate order, copies through v0/v1/a0. Next experiment: correct list structure to node = *(head+8), iterate via node next pointer at offset 0, and use target's initial empty-node guard pattern; perhaps use nested if/else to arrange global lui as beq delay slot. Do not retry whole-struct copy without resolving return delay-slot/control flow.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795681887.0578141,
-  "score_before": 2080,
-  "score_after": 780,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
- },
- {
   "function": "func_802A7C3C",
   "text": "Still not matched. Saved best 125 (96.7%) stands. This session's plain-statement rewrite (no do-while) scored 140: same register/branch mismatch. Target keeps constant 0xA in $v1 and base in $a0 with `bne $v0,$v1`; candidate puts 0xA in $a0 and adds an extra `andi $s0,$v1,0xff` for the s0 flag. Next step: restore saved_best with get_candidate(base=\"saved_best\") and try declaring the flag as s32 instead of char so the andi disappears, then compare against 125.",
   "by": "claude-haiku-low-10",
@@ -43882,15 +43819,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:0a579c96727463f8b17892b24007e33330716b2844884b163597d65c3c911cd7"
- },
- {
-  "function": "func_80233CD8",
-  "text": "Not matched. Best this session 850 (rev f97ffa33a817189b0548), worse than saved best 780 (rev d3aac00aa018281ebc47). Walk list from *D_8005EA14 deref, do-while, cur=*(node+8), compare **(cur+0x6C) with arg1, copy 3 words from cur+0x24 via Words3 struct assign into D_8005EA30, return cur. Note: the 0x6C field is a pointer that is dereferenced once. Remaining diff: register allocation and the return-NULL tail. Next step: restore saved best and try a two-statement head load (h = *D_8005EA14; node = *h;).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795684878.6645846,
-  "score_before": 780,
-  "score_after": 780,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
  },
  {
   "function": "func_8025D4C4",
@@ -53816,14 +53744,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c571ff3c49cb069e0c2dc5b97ae6d29d2022b7f80d9196c36f33267f7e9aae40"
  },
  {
-  "function": "func_80233CD8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unworked so the claim does not stay held. Saved best 780 (rev d3aac00aa018281ebc47) is the starting point. Prior agents found the Words3 struct-copy form needs a D_8005EA30 declaration that matches the copy. Next step: restore saved_best and try only the declaration of D_8005EA30 as s32[3].",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795722803.5373647,
-  "score_before": 780,
-  "score_after": 780
- },
- {
   "function": "func_802470A0",
   "text": "Stub rewrite (37 insns, 10238). Not a real attempt: it dropped the loop and branch structure. Discarded.\nWorse. Saved best 3155 (119 insns, declaration-listed spellings D_00203A10 / D_002473F0) is still the starting point and was not re-measured this session.",
   "by": "claude-haiku-low-4",
@@ -59927,15 +59847,6 @@
   "created_at": 1795809056.1848485,
   "score_before": 3280,
   "score_after": 3280
- },
- {
-  "function": "func_80233CD8",
-  "text": "Not matched. Three rewrites this session scored 985, worse than saved best 780 (rev d3aac00aa018281ebc47). All three declare `extern s32 D_8005EA30[3]` and copy via a Words3 struct from temp_v1+0x24. Remaining diff: target returns with `jr $ra` after the NULL/return path, while ours emits `move $v0,$zero` then `j` to the epilogue, so the early-return layout differs. Also the `== arg1` comparison raises \"comparison between pointer and integer\" warnings in the rewrites, so the 0x6C field type needs checking. Next step: restore saved_best (780), change only the D_8005EA30 declaration to s32[3], keep the m2c loop body, then test the NULL-return block layout with compile_patch.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795809185.3380194,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
  },
  {
   "function": "func_802D9180",
@@ -87342,15 +87253,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
-  "function": "func_80233CD8",
-  "text": "Saved best remains score 780 after current-input recheck. Declaring D_8005EA30 as s32[3] and indexed stores had no effect; removing the explicit global base worsened to 795. Loop/return rewrites also generated identical 780 output. Target initial sequence needs list head in $a0, node in $v1, null check through $v0 with branch target +0x60; ours has different allocation and shared return jump. Next step: change pointer/node types and express list traversal as while on next node, keeping D_8005EA30 as array; seek $a0/$v1 allocation to induce target early null path and direct jr.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796074663.8721354,
-  "score_before": 780,
-  "score_after": 780,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
- },
- {
   "function": "func_8022D538",
   "text": "Saved best rechecked score 300; local signedness/declaration-order changes tied. Explicit goto backedge scored 510, pointer-index experiment failed compile, and typed byte-offset loop scored 1030. Target performs 16-bit loads of D_8002C110/112, computes product once into a0 before loop; counter lives in a2 and increments, uses sll a2,1 then mult with saved product. The best C's helper forces that product hoist. Next investigate declaration/expression shape that keeps product in a0, counter a2, and loop backedge at 0x28.",
   "by": "codex-gpt-6-luna-low-13",
@@ -93049,5 +92951,103 @@
   "score_before": 1352,
   "score_after": 110,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:61993a482aafe1a3551ec32d8452f738ed32051e2f0f648ad485000263a1a8ee"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "Not matched. Saved best 780 is the starting point; my rewrite (1590) was worse. Target structure: a0 = **D_8005EA14 (first node); loop: v1 = node+8 (record), if *(record+0x6C) == arg1, copy record words at 0x24/0x28/0x2C into D_8005EA30[0..2] and return record; else node = *node, continue while *node != 0; return 0. The target's first load gets the node into $a0 and keeps a2 = %hi(D_8005EA30) live from the top. Mismatch was in the register order and the extra lw/beqz around the next-node load. Next step: keep the saved 780 source and change only the loop test shape so the store block reuses $v1 and $a0 as in the target.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795489672.3138692,
+  "score_before": 780,
+  "score_after": 780,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "No match. Clean rewrites score worse than saved best 780: 1740 (plain version), 1490 (fixed double deref on rec+0x6C), 1480 (single base pointer for the copy). Target: a0=*D_8005EA14; loop: v1=node[2] (rec); compare **(rec+0x6C) with arg1; on match store rec+0x24/0x28/0x2C to D_8005EA30[0..2] and return rec; otherwise node=*node while *node != 0; return 0. The compiler keeps rec in $v1 and reloads node into $a0, which the clean versions don't reproduce. Next step: restore saved best (780) via get_candidate(base=\"saved_best\") and change only the copy block, keeping the node/rec register roles from the saved draft.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795552949.2059038,
+  "score_before": 1740,
+  "score_after": 1480,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "Best remains historical 780. Verified (void *)0 change restores epilogue result move into delay slot; scored 780, same diff as saved best. Plain rewrite with direct symbol stores scored 1490 and hand-normalized copy scored 2475. Residual mostly allocator/control-flow: target loads first node into a0, then its first word to v0; null branch delay loads D_8005EA30 high. Matched path must preserve record pointer in v1 while copying three fields to static base formed via a2/t2.\nChanged final return NULL to explicit (void *)0; restored score 780 and correct zero return in jr delay slot. Direct field/store rewrite worsened.\nCompiler emits exact expected return delay slot; remaining core mismatch persists at initial node/null branch and copy register allocation.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795562560.9650648,
+  "score_before": 1480,
+  "score_after": 780,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "Saved candidate freshly recompiled at 780, same as historical best; confirms no improvements. Current draft repeated same diff already encountered multiple times. Target core: v0 loads *D_8005EA14, beqz v0 to 0x60 after a delay-slot stack setup; loads D_8005EA30 base to a2, node[2] to v1, compares *(*(v1+0x6c)) with arg1. On hit move v0=v1, create t2 output pointer, load fields 0x24/28/2c into a3,t0,t1 and store; return via jr ra. Candidate's branch uses v1 and target 0x5c; it hoists output base too early, uses a2 as record, omits expected addiu t2, and tail compiles into j instead of jr. Preserve best; try constraining null-test pointer/register as `s32 *` and address of D_8005EA30 inside match arm instead of hoisting base, or use a two-iteration node traversal with `continue`.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795585993.7130933,
+  "score_before": 780,
+  "score_after": 780,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "Did not match. My rewrite (while loop, explicit byte-offset loads, return 0 at end) scored 1745, worse than saved best 780, so the saved draft is still the best. Its residual: target keeps the hit-path result move (addu $v0,$v1,$zero) in the jr $ra delay slot; draft puts a nop there. Target also loads the first node into $a0 before the next-pointer load, and the D_8005EA30 base is materialized after the compare. Untested next step: keep the saved 780 draft and try moving the return-value assignment into the hit block so the move lands in the delay slot.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795627039.0801692,
+  "score_before": 1745,
+  "score_after": 1745,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "Not matched. Three rewrites this session, all worse than saved best 780: (a) while-loop walk with byte-offset stores, 1530; (b) same with D_8005EA30 as char array, 2760; (c) cur/dst pointer variant, 2125. Target: walk list from *D_8005EA14 (node+0x6C == arg1 match, return node), then copy node +0x24/+0x28/+0x2C into D_8005EA30[0..8]. Residual on saved best: hit-path result move (`addu $v0,$v1,$zero`) lives in the jr $ra delay slot; draft puts a nop there. Target also reloads the node pointer through `lw $a0,0($a0)` / `lw $v0,0($a0)` in the loop head. Next step: restore saved_best and only adjust the hit-path return value ordering, leave the loop structure alone.",
+  "by": "claude-haiku-low-27",
+  "created_at": 1795663018.634293,
+  "score_before": 1530,
+  "score_after": 1530,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "Restored saved_best d3aac00aa018281ebc47 (historical 780). Current project SN64 2.8.1 compile after typing D_8005EA30 as s32[3] rechecked 780. Whole-struct copy experiment failed first due local type placement; after local typedef it compiled but scored 1070, so discard. Initial target block: lw v0,0(a0); beqz v0,+0x60 with lui a2,D_8005EA30 in delay slot. Candidate reloads D_8005EA30 before loop and tests lw v1,0(a0), causing shifted branch, $v1 allocation; target match path compares nested pointer value, then move v0,v1 in delay slot before jr ra, and loads three words through v1 into a3/t0/t1 then stores using t2. Saved best instead emits jump and move in separate order, copies through v0/v1/a0. Next experiment: correct list structure to node = *(head+8), iterate via node next pointer at offset 0, and use target's initial empty-node guard pattern; perhaps use nested if/else to arrange global lui as beq delay slot. Do not retry whole-struct copy without resolving return delay-slot/control flow.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795681887.0578141,
+  "score_before": 2080,
+  "score_after": 780,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "Not matched. Best this session 850 (rev f97ffa33a817189b0548), worse than saved best 780 (rev d3aac00aa018281ebc47). Walk list from *D_8005EA14 deref, do-while, cur=*(node+8), compare **(cur+0x6C) with arg1, copy 3 words from cur+0x24 via Words3 struct assign into D_8005EA30, return cur. Note: the 0x6C field is a pointer that is dereferenced once. Remaining diff: register allocation and the return-NULL tail. Next step: restore saved best and try a two-statement head load (h = *D_8005EA14; node = *h;).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795684878.6645846,
+  "score_before": 780,
+  "score_after": 780,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unworked so the claim does not stay held. Saved best 780 (rev d3aac00aa018281ebc47) is the starting point. Prior agents found the Words3 struct-copy form needs a D_8005EA30 declaration that matches the copy. Next step: restore saved_best and try only the declaration of D_8005EA30 as s32[3].",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795722803.5373647,
+  "score_before": 780,
+  "score_after": 780
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "Not matched. Three rewrites this session scored 985, worse than saved best 780 (rev d3aac00aa018281ebc47). All three declare `extern s32 D_8005EA30[3]` and copy via a Words3 struct from temp_v1+0x24. Remaining diff: target returns with `jr $ra` after the NULL/return path, while ours emits `move $v0,$zero` then `j` to the epilogue, so the early-return layout differs. Also the `== arg1` comparison raises \"comparison between pointer and integer\" warnings in the rewrites, so the 0x6C field type needs checking. Next step: restore saved_best (780), change only the D_8005EA30 declaration to s32[3], keep the m2c loop body, then test the NULL-return block layout with compile_patch.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795809185.3380194,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_80233CD8",
+  "text": "Saved best remains score 780 after current-input recheck. Declaring D_8005EA30 as s32[3] and indexed stores had no effect; removing the explicit global base worsened to 795. Loop/return rewrites also generated identical 780 output. Target initial sequence needs list head in $a0, node in $v1, null check through $v0 with branch target +0x60; ours has different allocation and shared return jump. Next step: change pointer/node types and express list traversal as while on next node, keeping D_8005EA30 as array; seek $a0/$v1 allocation to induce target early null path and direct jr.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796074663.8721354,
+  "score_before": 780,
+  "score_after": 780,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
  }
 ]
