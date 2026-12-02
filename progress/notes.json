@@ -1244,15 +1244,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:672d2779b2d6e2adcfa36b948429465fb3ed88601e237dbe6a194b8cb98a61e6"
  },
  {
-  "function": "func_80221120",
-  "text": "Target: sums tbl[c-0x1F]+1 over bytes of a2 until c==0||c==10 or arg1 chars; returns s16. Target keeps arg0 in a0 (no move t1), has andi 0xFF after lbu and bnel delay-slot trick. My variants (while/do-while/switch, u8* or s32 arg0) all score ~1145-1160, compiler copies a0->t1. Next step: try arg2 as char*/signed with (u8) cast, or arg1 as s16/u16 count.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795241776.355226,
-  "score_before": 1560,
-  "score_after": 1145,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
   "function": "func_8022B274",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 8; 7 differing rows (7 register; advisory).\nTarget: lwc1 $f2, 0xc($a0)\nCandidate: lwc1 $f0, 0xc($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x10($sp)\n  = lui $v0, %hi(D_80059738)\nr T: lwc1 $f2, 0xc($a0) | C: lwc1 $f0, 0xc($a0)\n  = addiu $s0, $v0, %lo(D_80059738)\nr T: swc1 $f2, 0x38($s0) | C: swc1 $f0, 0x38($s0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 35 (rev e87e512f4af80a9a6539): only FP regs differ (a/b/c in f0/f2/f1 vs target f2/f1/f0). Sibling func_8022B1C8 matched with `c = a / c; D_80059738.a = 0; d = K / c;` form (sb between divs). Here target has K loads after first div, no sb between; tried d=K/(a/c) (35), c=a/c temp (55), decl reorder, ternary min. Untested: store f44/f48 via chained assignment, or different temp for d+K2.",
   "by": "api-claude-sonnet-5-5-3",
@@ -2764,15 +2755,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:eff5b8ca6c4fad2d7979d7703f50e6f97064c2be859e4e8cf233d963068072ce"
- },
- {
-  "function": "func_80221120",
-  "text": "Saved best score 570 at revision a7fc537907f1b34eb54c. Adding explicit c &= 0xFF after loading the byte improved from 670 to 570; signedness-only change did nothing, and changing equality branches to a nested if raised score to 1405. Best C retains while(arg1-- != 0), break on c==0 or c==10, and a separately hoisted table value temp=arg0[c-0x1F]+1 before sum += temp. Remaining diff: target uses beqz and bnel with short-circuit layout and returns sum via sll/sra sign extension, plus loop branch target; next step: test separating c==0 early return from c==10 loop skip while keeping saved-best expressions.",
-  "by": "codex-gpt-6-luna-low-2",
-  "created_at": 1795489614.8055499,
-  "score_before": 1130,
-  "score_after": 570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
  },
  {
   "function": "func_80221728",
@@ -16438,15 +16420,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
-  "function": "func_80221120",
-  "text": "Not matched. Saved best (score 570, revision a7fc537907f1b34eb54c) remains best. Three fresh trials this session all scored worse: inline sum with c&=0xFF (1030); while(arg1!=0) with arg1-- and separate c==0/c==10 breaks (1155); c=*arg2++&0xFF with separate breaks (1130). Common failure: compiler copies arg0 to $t1 (move $t1,$a0) and emits beq/bnez differently from target, which keeps arg0 in $a0 and uses andi 0xFF, beqz for c==0, bnel $v0,$t0 for c==10, and a shared sll/sra return. Next step: from saved_best, try arg0 declared as s32 or u8 const-qualified, or a do-while with the 0xFF mask on the loaded byte before the c==0 test, to stop the $t1 copy.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795552827.0739405,
-  "score_before": 1030,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
   "function": "func_8022839C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and not attempted. Inherited best is 980 (60.8%). Frame-size and register residual is unexamined. Next step: compile the saved best unchanged, then check whether the target's 0x40 frame needs a larger local array or an extra temporary.",
   "by": "claude-haiku-low-3",
@@ -19596,15 +19569,6 @@
   "score_before": 300,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
- },
- {
-  "function": "func_80221120",
-  "text": "Retained best score 570; loop-condition, cast and condensed formatting changes reproduced the same diff. Splitting zero and newline into separate explicit-return/break paths scored 1715, so restore saved_best. The score-570 candidate collapses the target's beqz-zero early return and bnel-newline path, and consequently misses the target's intermediate sll/jr/sra return block. Next step: retain the counted while loop but implement a distinct zero case that returns sum before the newline test; use a structured control-flow form that still leaves the bounds check at loop entry.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795562113.2039325,
-  "score_before": 1030,
-  "score_after": 570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
  },
  {
   "function": "func_80221728",
@@ -27407,15 +27371,6 @@
   "score_after": 30
  },
  {
-  "function": "func_80221120",
-  "text": "Saved best rechecked 570. Target is 23 insns, loop semantics/control flow are tricky. Recompiled saved candidate unchanged at 570: `while(arg1-- != 0)`, load byte, break if zero or newline, add lookup value. Target starts sum=0; copies len to v0, beqz to final return with decrement in delay slot, sets newline constant; body load+mask, beqz to shared sum-return with pointer increment delay slot; bnel newline to final return with value addition in delay slot (branch likely is critical); load table[-31], increment len, increment sum in branch delay slot; loop if remaining. Tried explicit separate zero/newline return paths; scores 1055, 1560, 1775, all worse. Keep saved best. Untried: restructure to use `for (arg1--; arg1 >= 0; ...)` may reproduce initial decrement and loop count, but use newline check as `if (c != 10) sum += ...` so compiler can form likely branch-likely.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795585668.0542026,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
   "function": "func_802B1A0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end, not worked on this session. Saved best 1731 (rev 597db29fcf80a3cce193); one recorded compile showed no improvement. Next step: fix the inline_fn argument types (arg0+0x54/58/5c should be integer loads, not float) and check the branch-delay store of the helper result at sp+0x90.",
   "by": "claude-haiku-low-7",
@@ -33264,15 +33219,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:c9fe64ca127e98dd24d54f0f2b50e92366b32c72e4fb8346d407137a7bde87df"
  },
  {
-  "function": "func_80221120",
-  "text": "No match this session. Saved best 570 remains the starting point. Tried: (1) do-while with entry guard and n=arg1 copy, decrement after sum add: 1300, worse. (2) while(arg1 != 0) with arg1-- after sum add: 1095, worse. Target has the pre-decrement copy (addu v1,a1,zero; addiu a1,a1,-1; bnez v1) after the sum add, with the zero/newline break as beq/bnel into a shared tail (sll a3; jr ra). Next step: from saved 570, keep while(arg1-- != 0) and change only the break condition shape (for example, c==10 test as separate if) to target the bnel residual.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795625683.2001643,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
   "function": "func_801046A0",
   "text": "Tried saved C under sn-n64-281 (score 100, not 110) and reordered locals (count first): both still 110/100 with the same diff. Remaining real diff is structural: target bnez at 0x40 vs ours 0x3c, i.e. the retry path is one instruction longer in the target. Register assignment (arg0->$s2, arg1->$s5, arg2->$s6, counter->$s4) also differs. Next step: rewrite the retry block so the loop-back includes one extra instruction before the sltiu/bnez (e.g. count compare via a separate temporary or an extra reload of arg0), then re-check the register map.",
   "by": "claude-haiku-low-2",
@@ -37930,15 +37876,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:113f400bfb23b6862cb4f40fe1a399c70411f4083049b617ca2121ec9182a624"
  },
  {
-  "function": "func_80221120",
-  "text": "Saved best remains score 570 (revision a7fc537907f1b34eb54c). Local repairs had no change; do/while with early returns scored 2155 and was worse. Target checks count before loop, decrements in branch delay slot; zero byte returns immediately, newline uses bnel to skip only the character-table accumulation. Next experiment: structure a pretested count loop with a zero-only early return and a newline conditional that guards just accumulation.\nSaved C score 570; bounded local repairs and a direct do/while rewrite reached no better in 3/3 compiles. The rewrite scored 2155 due to early returns changing the target's delay-slot and branch-likely structure.\nTarget checks initial count before loop, decrements count in the initial branch delay slot and each pass; zero byte exits immediately, newline skips accumulation via bnel delay slot.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795662457.615505,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
   "function": "func_80116790",
   "text": "Session attempt (haiku-low), no match. Three compiles, none better than saved best 2960: (a) draft with duplicate stores removed scored 3260; (b) arg3/D_0011821C computations hoisted to the top scored 3440; (c) saved-draft store set with the duplicate pair removed scored 3440 (same diff as b). The 0x0400FF03 constant is rebuilt twice (lui/ori) where the target reuses $a0, and the target's `move $t1,$a3` x3, `sra $t0,$a3,0x1f`, and `addiu $a0,$a0,%lo(D_0011821C)` rows are missing from every variant. Why not closer now: the remaining gap is a block-level ordering/temp-lifetime problem that these store-only edits do not touch. Next step: rebuild the C from the target's first 8 instructions (move/sra/lui/addiu of D_0011821C into $a0, then move $v1,$a0) as explicit temps, then add the stores; compile once before any other change.",
   "by": "claude-haiku-low-23",
@@ -41617,15 +41554,6 @@
   "created_at": 1795676191.123852,
   "score_before": 16595,
   "score_after": 16595
- },
- {
-  "function": "func_80221120",
-  "text": "Best remains revision b58694e7387ca87b3cf6, score 560. Current candidate counts down before reading chars and breaks on newline; target has initial zero-count branch with decrement in delay slot, then per-char zero return and bnel newline skip-table path. Direct return-on-newline (1435) and do/continue variant (1630) regressed. Local repairs signedness/declaration/sum_shape all tied. Next step: preserve while(arg1-- != 0) but express newline branch as a conditional expression that skips table indexing, e.g. if (c != 10) { temp = arg0[c-0x1F]+1; sum += temp; }, then structure loop to fall through for newline without decrementing count.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795676236.6245174,
-  "score_before": 560,
-  "score_after": 560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
  },
  {
   "function": "func_80279730",
@@ -53101,15 +53029,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:87aac7f915eaa6bc638f328e5effc338266e4b4b512aebe86042da4bcb04389c"
  },
  {
-  "function": "func_80221120",
-  "text": "One compile this session: restructured to count-first loop (`if (arg1==0) return 0; arg1--;` then `while(1)` with `if (arg1-- == 0) break;` at loop end) -> 755, worse than saved 560. The target's first branch is `beqz` on the count with the decrement in the delay slot and the newline check is `bnel`, which this shape doesn't reproduce. Keep saved best 560. Next step: from saved best, try_local_repairs(compare=true) on the early-return order only; do not rewrite the loop.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795719390.600902,
-  "score_before": 1865,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
   "function": "func_802A9474",
   "text": "Current candidate rechecked 955. Tried making high-bit branch conversion one expression, split OR into temp, and local repair families; none changed best diff. Full target shows branch path `lui $v0,0x80000000; trunc.w.s $fv1f,$fv0; mfc1 $a0,$fv1f; or $a0,$a0,$v0`, while C omits lui/or and mfc1 uses v0/v1, so key issue is signed conversion/materialization and register pressure. Callee func_802A5D00 is void in its own saved C; hypothesis from prior handoff was incorrect.\nNext experiment: express the float's converted signed word as a `union { f32 f; s32 i; }` temp on the second branch, OR `i` with 0x80000000, and inspect whether target's s32 path appears without changing the first branch.",
   "by": "codex-gpt-6-luna-low-7",
@@ -59528,15 +59447,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5d385d2672f76fc264d1e72077e8fb87f02f4b209d0ab75042652cd918ad43f6"
  },
  {
-  "function": "func_80221120",
-  "text": "Two shapes tried this session, both worse than saved best 560 (rev b58694e7387ca87b3cf6). (1) Count-first loop `while (arg1 != 0) { arg1--; ... }` with break on c==0 and c==10: 1295. (2) Earlier count-first variant noted at 755. Target starts with `beqz $v0` on the count with the decrement in the delay slot, then `bnel` for the newline check, which neither shape reproduces. Next step: write the zero-count early return explicitly (`if (arg1 == 0) return 0;` before the loop) with the decrement inside the loop body, and keep the per-char zero return.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795805941.3743951,
-  "score_before": 1865,
-  "score_after": 560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
   "function": "func_80225570",
   "text": "Not solved. Saved best 415 (float-cast first arg). Tried integer-arg prototype s32 func_80118370(s32,s32,s32) with D_8002C11C passed directly: 540, worse (target uses lw into $a0, so the first arg is an int, but the prototype change shifts the scheduling). Target first loads lui $a1,%hi(D_800591E0) then the D_8002C110/D_8002C112 loads, and sets $a2=-0x41 before the mult. Next step: restore saved best and keep the s32 first arg only with the D_800591E0 and multiplier statements reordered so the lui for D_800591E0 comes first.",
   "by": "claude-haiku-low-3",
@@ -63539,15 +63449,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0a579c96727463f8b17892b24007e33330716b2844884b163597d65c3c911cd7"
- },
- {
-  "function": "func_80221120",
-  "text": "claude-haiku-low-3: No improvement over saved best 560 (rev b58694e7387ca87b3cf6). Tried this session: (a) count-first do-while with single `arg1--` before loop, both c==0 and c==10 returning -> 820; (b) same shape with c==0 and c==10 as `break` -> 1910. Both drop the `beqz` on the count and the `bnel $v0,$t0` ordering. Lesson: the target tests the original count with `move $v0,$a1; beqz` and puts `addiu $a1,-1` in that delay slot, then `bnel` on c!=10 jumps into the body, with one decrement at the loop tail. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then change only the first statement to a `beqz` on arg1 with the decrement in the delay slot, keeping the existing while loop.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795822354.2718458,
-  "score_before": 560,
-  "score_after": 560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
  },
  {
   "function": "func_80290098",
@@ -73743,15 +73644,6 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
-  "function": "func_80221120",
-  "text": "Session attempt (haiku-low-30): read target. Structure: `if (arg1==0) goto ret; arg1--; t0=10; loop: c=*arg2++&0xff; if (c==0) goto ret; if (c==10) goto ret (bnel fallthrough -> ret); body: v0=c+arg0; sum+=lbu(v0-0x1f)+1; v1=arg1; arg1--; if (v1!=0) goto loop; ret: return (s16)sum`. Both c==0 and c==10 return sum via the same epilogue. Tried do-while with `if (c==0 || c==10) return` after arg1-- guard: 750 (worse than saved 560); the `||` form makes GCC emit bne/move $t1,$a0 instead of the target's bnel-delay-slot addu. Next step: write the two returns as separate if statements sharing sum, with the decrement placed after the body (`v1 = arg1; arg1--; while (v1 != 0)`) so the test uses a temp, and keep arg0 in $a0 without the extra move.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795930104.3132427,
-  "score_before": 560,
-  "score_after": 560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
  },
  {
   "function": "func_8022D634",
@@ -84415,15 +84307,6 @@
   "handoff_inputs": "75f017e251d10a2d8b8733a9e339404d775115534b97543e5506fb74118cc18d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:39939c760e2be545a3e5ebc0c055515b1fc5badb42df1da76180362c8e56ad56"
  },
  {
-  "function": "func_80221120",
-  "text": "Session (claude-haiku-5-5): Tried two new shapes, both worse than saved best 560. (a) `if (arg1!=0){arg1--; do{c=*arg2++&0xFF; if(c==0)break; if(c==10)break; sum+=arg0[c-0x1F]+1;}while(arg1-->0);}` -> 2345. (b) `for(;;)` with explicit v1=arg1 copy and arg1-- before test -> 2405. Both hoist arg0 into a temp (`move $t1,$a0`) at the top, while target computes `addu $v0,c,arg0` inside the loop body delay slot of the `bnel $v0,$t0` branch.\nTarget structure (verified from assembly): sum=0; if(arg1==0) goto ret; arg1--; loop: c=*arg2++&0xff; if(c==0) ret; if(c==10) ret (bnel falls through to ret); v0=c+arg0; sum+=lbu(v0-0x1f)+1; v1=arg1; arg1--; if(v1!=0) loop; ret: return (s16)sum.\nNext step: keep the saved 560 draft as the base; do not hoist arg0. Try writing the index as `arg0 + c` inside the expression (e.g. `u8 *p = arg0 + c; sum += p[-0x1f] + 1;`) so the addu is emitted in the loop body, and keep the count copy so the post-decrement test is on the old value.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795967789.7668295,
-  "score_before": 560,
-  "score_after": 560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
   "function": "func_80236820",
   "text": "claude-haiku-low-10: Not matched. Saved best is 345 (not reverified). Two variants this session, both worse: (1) local s32* pointers p0/p1 with the loop, score 555; (2) the two globals stored before a do-while with a/b locals, score 975. Target hoists the %hi bases of D_80061A04 and D_80061A00 into $a3/$a2 right after `move $a1,$zero`, before the loop, and loads the constants -1 and -0x80 into $v0 in between. Next step: from saved_best (345), express the two stores through the hoisted bases, with the constant -1 declared before the loop and the -0x80 value assigned after it, and check the diff for whether the bases stay in $a3/$a2.",
   "by": "claude-haiku-low-10",
@@ -87895,15 +87778,6 @@
   "score_before": 735,
   "score_after": 195,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
-  "function": "func_80221120",
-  "text": "Saved best rechecked score 560. Local repairs of signedness, declaration order, and sum expression all exactly tied. A direct control-flow rewrite regressed to 1400. Target requires init sum in a3, copy arg1 to v0 before early zero branch, decrement a1 in delay slot, then load t0=10; zero byte returns, newline condition is likely a branch-likely to shared epilogue, with a0 addition in delay slot. Next experiment: reshape loop around bnel semantics without changing the saved best.",
-  "by": "codex-gpt-6-luna-low-13",
-  "created_at": 1796074566.5780408,
-  "score_before": 560,
-  "score_after": 560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
  },
  {
   "function": "func_80236820",
@@ -93040,5 +92914,131 @@
   "score_before": 4380,
   "score_after": 4380,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Target: sums tbl[c-0x1F]+1 over bytes of a2 until c==0||c==10 or arg1 chars; returns s16. Target keeps arg0 in a0 (no move t1), has andi 0xFF after lbu and bnel delay-slot trick. My variants (while/do-while/switch, u8* or s32 arg0) all score ~1145-1160, compiler copies a0->t1. Next step: try arg2 as char*/signed with (u8) cast, or arg1 as s16/u16 count.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795241776.355226,
+  "score_before": 1560,
+  "score_after": 1145,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Saved best score 570 at revision a7fc537907f1b34eb54c. Adding explicit c &= 0xFF after loading the byte improved from 670 to 570; signedness-only change did nothing, and changing equality branches to a nested if raised score to 1405. Best C retains while(arg1-- != 0), break on c==0 or c==10, and a separately hoisted table value temp=arg0[c-0x1F]+1 before sum += temp. Remaining diff: target uses beqz and bnel with short-circuit layout and returns sum via sll/sra sign extension, plus loop branch target; next step: test separating c==0 early return from c==10 loop skip while keeping saved-best expressions.",
+  "by": "codex-gpt-6-luna-low-2",
+  "created_at": 1795489614.8055499,
+  "score_before": 1130,
+  "score_after": 570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Not matched. Saved best (score 570, revision a7fc537907f1b34eb54c) remains best. Three fresh trials this session all scored worse: inline sum with c&=0xFF (1030); while(arg1!=0) with arg1-- and separate c==0/c==10 breaks (1155); c=*arg2++&0xFF with separate breaks (1130). Common failure: compiler copies arg0 to $t1 (move $t1,$a0) and emits beq/bnez differently from target, which keeps arg0 in $a0 and uses andi 0xFF, beqz for c==0, bnel $v0,$t0 for c==10, and a shared sll/sra return. Next step: from saved_best, try arg0 declared as s32 or u8 const-qualified, or a do-while with the 0xFF mask on the loaded byte before the c==0 test, to stop the $t1 copy.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795552827.0739405,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Retained best score 570; loop-condition, cast and condensed formatting changes reproduced the same diff. Splitting zero and newline into separate explicit-return/break paths scored 1715, so restore saved_best. The score-570 candidate collapses the target's beqz-zero early return and bnel-newline path, and consequently misses the target's intermediate sll/jr/sra return block. Next step: retain the counted while loop but implement a distinct zero case that returns sum before the newline test; use a structured control-flow form that still leaves the bounds check at loop entry.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795562113.2039325,
+  "score_before": 1030,
+  "score_after": 570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Saved best rechecked 570. Target is 23 insns, loop semantics/control flow are tricky. Recompiled saved candidate unchanged at 570: `while(arg1-- != 0)`, load byte, break if zero or newline, add lookup value. Target starts sum=0; copies len to v0, beqz to final return with decrement in delay slot, sets newline constant; body load+mask, beqz to shared sum-return with pointer increment delay slot; bnel newline to final return with value addition in delay slot (branch likely is critical); load table[-31], increment len, increment sum in branch delay slot; loop if remaining. Tried explicit separate zero/newline return paths; scores 1055, 1560, 1775, all worse. Keep saved best. Untried: restructure to use `for (arg1--; arg1 >= 0; ...)` may reproduce initial decrement and loop count, but use newline check as `if (c != 10) sum += ...` so compiler can form likely branch-likely.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795585668.0542026,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "No match this session. Saved best 570 remains the starting point. Tried: (1) do-while with entry guard and n=arg1 copy, decrement after sum add: 1300, worse. (2) while(arg1 != 0) with arg1-- after sum add: 1095, worse. Target has the pre-decrement copy (addu v1,a1,zero; addiu a1,a1,-1; bnez v1) after the sum add, with the zero/newline break as beq/bnel into a shared tail (sll a3; jr ra). Next step: from saved 570, keep while(arg1-- != 0) and change only the break condition shape (for example, c==10 test as separate if) to target the bnel residual.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795625683.2001643,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Saved best remains score 570 (revision a7fc537907f1b34eb54c). Local repairs had no change; do/while with early returns scored 2155 and was worse. Target checks count before loop, decrements in branch delay slot; zero byte returns immediately, newline uses bnel to skip only the character-table accumulation. Next experiment: structure a pretested count loop with a zero-only early return and a newline conditional that guards just accumulation.\nSaved C score 570; bounded local repairs and a direct do/while rewrite reached no better in 3/3 compiles. The rewrite scored 2155 due to early returns changing the target's delay-slot and branch-likely structure.\nTarget checks initial count before loop, decrements count in the initial branch delay slot and each pass; zero byte exits immediately, newline skips accumulation via bnel delay slot.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795662457.615505,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Best remains revision b58694e7387ca87b3cf6, score 560. Current candidate counts down before reading chars and breaks on newline; target has initial zero-count branch with decrement in delay slot, then per-char zero return and bnel newline skip-table path. Direct return-on-newline (1435) and do/continue variant (1630) regressed. Local repairs signedness/declaration/sum_shape all tied. Next step: preserve while(arg1-- != 0) but express newline branch as a conditional expression that skips table indexing, e.g. if (c != 10) { temp = arg0[c-0x1F]+1; sum += temp; }, then structure loop to fall through for newline without decrementing count.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795676236.6245174,
+  "score_before": 560,
+  "score_after": 560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "One compile this session: restructured to count-first loop (`if (arg1==0) return 0; arg1--;` then `while(1)` with `if (arg1-- == 0) break;` at loop end) -> 755, worse than saved 560. The target's first branch is `beqz` on the count with the decrement in the delay slot and the newline check is `bnel`, which this shape doesn't reproduce. Keep saved best 560. Next step: from saved best, try_local_repairs(compare=true) on the early-return order only; do not rewrite the loop.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795719390.600902,
+  "score_before": 1865,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Two shapes tried this session, both worse than saved best 560 (rev b58694e7387ca87b3cf6). (1) Count-first loop `while (arg1 != 0) { arg1--; ... }` with break on c==0 and c==10: 1295. (2) Earlier count-first variant noted at 755. Target starts with `beqz $v0` on the count with the decrement in the delay slot, then `bnel` for the newline check, which neither shape reproduces. Next step: write the zero-count early return explicitly (`if (arg1 == 0) return 0;` before the loop) with the decrement inside the loop body, and keep the per-char zero return.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795805941.3743951,
+  "score_before": 1865,
+  "score_after": 560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "claude-haiku-low-3: No improvement over saved best 560 (rev b58694e7387ca87b3cf6). Tried this session: (a) count-first do-while with single `arg1--` before loop, both c==0 and c==10 returning -> 820; (b) same shape with c==0 and c==10 as `break` -> 1910. Both drop the `beqz` on the count and the `bnel $v0,$t0` ordering. Lesson: the target tests the original count with `move $v0,$a1; beqz` and puts `addiu $a1,-1` in that delay slot, then `bnel` on c!=10 jumps into the body, with one decrement at the loop tail. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then change only the first statement to a `beqz` on arg1 with the decrement in the delay slot, keeping the existing while loop.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795822354.2718458,
+  "score_before": 560,
+  "score_after": 560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Session attempt (haiku-low-30): read target. Structure: `if (arg1==0) goto ret; arg1--; t0=10; loop: c=*arg2++&0xff; if (c==0) goto ret; if (c==10) goto ret (bnel fallthrough -> ret); body: v0=c+arg0; sum+=lbu(v0-0x1f)+1; v1=arg1; arg1--; if (v1!=0) goto loop; ret: return (s16)sum`. Both c==0 and c==10 return sum via the same epilogue. Tried do-while with `if (c==0 || c==10) return` after arg1-- guard: 750 (worse than saved 560); the `||` form makes GCC emit bne/move $t1,$a0 instead of the target's bnel-delay-slot addu. Next step: write the two returns as separate if statements sharing sum, with the decrement placed after the body (`v1 = arg1; arg1--; while (v1 != 0)`) so the test uses a temp, and keep arg0 in $a0 without the extra move.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795930104.3132427,
+  "score_before": 560,
+  "score_after": 560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Session (claude-haiku-5-5): Tried two new shapes, both worse than saved best 560. (a) `if (arg1!=0){arg1--; do{c=*arg2++&0xFF; if(c==0)break; if(c==10)break; sum+=arg0[c-0x1F]+1;}while(arg1-->0);}` -> 2345. (b) `for(;;)` with explicit v1=arg1 copy and arg1-- before test -> 2405. Both hoist arg0 into a temp (`move $t1,$a0`) at the top, while target computes `addu $v0,c,arg0` inside the loop body delay slot of the `bnel $v0,$t0` branch.\nTarget structure (verified from assembly): sum=0; if(arg1==0) goto ret; arg1--; loop: c=*arg2++&0xff; if(c==0) ret; if(c==10) ret (bnel falls through to ret); v0=c+arg0; sum+=lbu(v0-0x1f)+1; v1=arg1; arg1--; if(v1!=0) loop; ret: return (s16)sum.\nNext step: keep the saved 560 draft as the base; do not hoist arg0. Try writing the index as `arg0 + c` inside the expression (e.g. `u8 *p = arg0 + c; sum += p[-0x1f] + 1;`) so the addu is emitted in the loop body, and keep the count copy so the post-decrement test is on the old value.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795967789.7668295,
+  "score_before": 560,
+  "score_after": 560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
+ },
+ {
+  "function": "func_80221120",
+  "text": "Saved best rechecked score 560. Local repairs of signedness, declaration order, and sum expression all exactly tied. A direct control-flow rewrite regressed to 1400. Target requires init sum in a3, copy arg1 to v0 before early zero branch, decrement a1 in delay slot, then load t0=10; zero byte returns, newline condition is likely a branch-likely to shared epilogue, with a0 addition in delay slot. Next experiment: reshape loop around bnel semantics without changing the saved best.",
+  "by": "codex-gpt-6-luna-low-13",
+  "created_at": 1796074566.5780408,
+  "score_before": 560,
+  "score_after": 560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
  }
 ]
