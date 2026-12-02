@@ -4579,14 +4579,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ab18d8a31c7f06a76cb16b8361ab44c14e698f2633a2399aa2077b5d28a086a0"
  },
  {
-  "function": "func_80109234",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: the jr at line 23 uses a jump table whose bytes are missing from the imported data, so no machine draft is possible. Needs the table added to memory_regions.json (or the switch worked out by hand). Nothing else tried.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795493817.079246,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8011BCC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked: no saved C and no draft compiled; the m2c draft has unset $f0 reads (float compare). Needs a fresh brief and a hand-written C.",
   "by": "claude-haiku-low-4",
@@ -16270,14 +16262,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2eeb7cac97f3bcba04192deafebe43e408c066a0879597920316f63218c42cbf"
  },
  {
-  "function": "func_80109234",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Switch via jr $v0 on jtbl_100640 (D_00100640), 0x13 cases mapping to values 0x110-0x120; the jump-table bytes are not in imported data, so the switch cannot be drafted or checked. Next step: add the table bytes to memory_regions.json (or the overlay that owns 0x100640), then redraft with the switch written out. Preceding code calls func_80265490 and tests D_80044E90.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795552581.3731785,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80104500",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior handoff: best reproduced draft 2681 (53.7%) vs saved 1891. Target frame is 0x30 and keeps 0x0C0DFACE in $s3 across calls; draft uses 0x28 and no $s3. Target also jumps to func_80104500+0x5c (shared tail/loop), which straight-line C misses. Next step: model the +0x5c jump as a goto into a shared block before tuning registers.",
   "by": "claude-haiku-low-6",
@@ -19336,15 +19320,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:703162b8c09e0983a12077cf57c75135e5be958757015d45566a34f2a2eff2df"
  },
  {
-  "function": "func_80109234",
-  "text": "Inspected target fully. It relies on a 19-entry jump table at D_00100640, but table bytes are not imported, and draft generation fails before compile. Wrote switch from target cases; compiling as attempted C only emitted a 25-insn stub, score 3970, and linker diagnostic .rdata+0 due to compiler-generated table lacking linked ROM address. Per baseline evidence no executable draft path without the data table. Handoff: add/import table bytes or force a non-jump-table equivalent (e.g. explicit branch tree) before compiling. Target case mapping is 0..18 => 0x11e,111,11a,120,11b,119,115,110,11d,113,116,118,114,117,11d,113,116,118,114; -1 returns -1, out of range returns 0x112; true func_80265490 yields 0x138.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561318.1177754,
-  "score_before": 3970,
-  "score_after": 3970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
- },
- {
   "function": "func_80279730",
   "text": "Restored and retained saved best (historical score 1163, current baseline attempts 1301+; no improvement). Tried manually replacing `%255` with 0x80808081 multiply/shift; catastrophic 3453/3388 and did not reproduce assembly. Target uses magic signed multiply after random call, then loads four float constants in address order D0,D4,D8,DC before completing integer reduction and call. Next focus: introduce a helper or carefully modeled signed quotient arithmetic that yields target sequence and keeps float loads ordered; exact address constants are 0x002143D0-D\u0421.",
   "by": "codex-gpt-6-luna-low-4",
@@ -21911,15 +21886,6 @@
   "score_before": 2010,
   "score_after": 575,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:064e0df1440f9011d74236edb02ebadc390c4863daf886b550f1a4aee01441cb"
- },
- {
-  "function": "func_80109234",
-  "text": "Blocked: the jr at line 23 dispatches through a 19-entry jump table at D_00100640 whose bytes are not in the imported data, so the machine draft fails and no switch body can be checked. The hand-written switch scores 3970-4760 only because it compiles to a stub. Next step: add the table bytes (memory_regions.json for the overlay), regenerate the draft, then rebuild the control flow from the target (sltiu 0x13 bound, lui/addiu D_00100640 base, jr dispatch, default 0x112 path).",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795575528.9093688,
-  "score_before": 3970,
-  "score_after": 3970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
  },
  {
   "function": "func_80111EF8",
@@ -25976,15 +25942,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:e89164cbde8a8eac669b91193c8fff0d75abb6094e3bdbc8caa5ef1fa1a3a0d7"
- },
- {
-  "function": "func_80109234",
-  "text": "Compiled current handwritten switch: 3970, only 25/57 target instructions; stub due missing jump table D_00100640. Linker reports unresolved ?.rdata table. Boundary evidence shows normal extent and return at 0x80109330; no boundary edit. Next step requires table data import, then redraft switch dispatch and recompile.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795583762.707715,
-  "score_before": 3970,
-  "score_after": 3970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
  },
  {
   "function": "func_802A1BBC",
@@ -31072,14 +31029,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:236eee9901e0692b31c946e43b91c3860c84c1a61fa0cbc9f2540b8d66f5ae91"
  },
  {
-  "function": "func_80109234",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jr at line 23 is a switch jump table (D_00100640) whose bytes are not in the imported data, so the machine draft fails. Needs the table added to memory_regions.json before a draft or match is possible. Not compiled this session.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795591752.5267515,
-  "score_before": 3770,
-  "score_after": 3770
- },
- {
   "function": "func_80115590",
   "text": "claude-haiku-low-3: tried the suggested if/else-if chain on arg0 (no switch) with `p = (vs32 *)0xA4600008 + 0`. Scored 1160, worse than saved best 360. Target needs `lui $a0,%hi(D_A4600000)` plus `sw $v0,%lo(D_A4600000)($a0)`, and branch-likely `beql $s0,$zero`; the if/else form emits `bnez` and a `move $v1,$a0`. Next step: restore saved best (360, switch form) and try a volatile-pointer store to D_A4600000 via a separate `s32 *` local instead of the if/else.",
   "by": "claude-haiku-low-3",
@@ -32871,14 +32820,6 @@
   "score_before": 1895,
   "score_after": 1895,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:0703c31a269809306192cd22ba09e4dba7c9c0fe7320581382b6ace9bca12e99"
- },
- {
-  "function": "func_80109234",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: the jr at line 23 is a switch jump table at D_00100640 whose bytes are not in the imported data, so the machine draft cannot run. Needs the table added to memory_regions.json, or the switch worked out by hand. Nothing else tried this session.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795624223.3473964,
-  "score_before": 3770,
-  "score_after": 3770
  },
  {
   "function": "func_80253984",
@@ -37899,14 +37840,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:236eee9901e0692b31c946e43b91c3860c84c1a61fa0cbc9f2540b8d66f5ae91"
  },
  {
-  "function": "func_80109234",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile. The jr at line 23 is a switch jump table at D_00100640, and its bytes are not in the imported data, so the machine draft fails. Add the table to memory_regions.json for the overlay, or work out the switch by hand. Not compiled this session.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795662188.9222043,
-  "score_before": 3770,
-  "score_after": 3770
- },
- {
   "function": "func_801034E0",
   "text": "Two rewrites this claim, both much worse than saved best 75: (1) simplified mask tail with `val` local, 1435; (2) store `D_8004AD78 = (s32)p` as a separate statement before `p[2]`, 1630. Both give a 16-instruction-early mismatch: the target emits `lui $v1,%hi(D_8004AD78)` / `sw $v0,%lo(...)` / `addiu $v1` / `move $a2,$v0` as a unit, and our output reorders this block. Keep the saved 75 draft as the baseline; the mask/if-else tail is not the problem. Next step: from saved 75, change only the base[] store form (`base[0] = p; base[1] = 0` with `base` declared inside the function) and leave the if/else tail untouched.",
   "by": "claude-haiku-low-30",
@@ -40162,14 +40095,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
- },
- {
-  "function": "func_80109234",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before compiling, as the previous two handoffs say: the jr at asm line 23 is a switch jump table at D_00100640 whose bytes are not in the imported data, so the machine draft cannot run. Needs the table added to memory_regions.json (overlay), or the switch written by hand. Not compiled this session.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795672263.79045,
-  "score_before": 3770,
-  "score_after": 3770
  },
  {
   "function": "func_802BA118",
@@ -43210,15 +43135,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
  },
  {
-  "function": "func_80109234",
-  "text": "Best compiled score 3570/57 instructions. C switch, function-pointer lookup and computed goto left case blocks missing. Assembly builds jtbl_100640, indexes and loads a code address into $v0, then jr $v0; each case jumps to common return with value in delay slot. Main blocker: D_00100640 table bytes absent. Next: recover/import its code addresses and retry a source layout reproducing the dispatch.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795681315.153248,
-  "score_before": 3770,
-  "score_after": 3570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
- },
- {
   "function": "func_801034E0",
   "text": "Best 75 (revision 002f7a82e8e734c6b0da). Tried the temporary `s32 t = (s32)p; base[0] = (void*)t;`: still 75, the store is still emitted after the move (`move $a2,$v0` then `sw $a2`), so the temporary does not change the order. Cannot get closer from here: the remaining diff is the order of the pointer store vs the copy to $a2, plus the swapped `and` operands. Earlier rewrites (1630, 1435) were worse. Next step for anyone retrying: try `base[0] = p;` with `p` declared as `void *p` and cast only at the `p[2]` uses, to test whether the store is emitted before the copy.",
   "by": "claude-haiku-low-8",
@@ -45242,14 +45158,6 @@
   "score_before": 2795,
   "score_after": 2795,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "func_80109234",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the switch jump table D_00100640 has no bytes in the imported data, so the machine draft fails and the candidate cannot be compiled. Needs the table added to memory_regions.json for the overlay before this can be worked. Not attempted.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795687742.6182456,
-  "score_before": 3570,
-  "score_after": 3570
  },
  {
   "function": "func_8011C5E0",
@@ -54239,14 +54147,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
-  "function": "func_80109234",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Blocked: the switch jump table at D_00100640 has no bytes in the imported data, so the machine draft fails. The saved candidate also uses a GCC computed goto on an array, which is not valid as written. Needs the table added to memory_regions.json for this overlay before a draft is possible.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795722585.2628193,
-  "score_before": 3570,
-  "score_after": 3570
- },
- {
   "function": "func_8011C5E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate fails to compile (parse error before `half` in func.sn.i, exit 33). Blocker per earlier handoffs: f64 constants at 0x102BC0-0x102BF0 read via *((f64*)addr) emit unresolved .rdata relocations. Next step: express the constant loads so the linker accepts a lui $at + ldc1 low-half pattern, and first fix the compile error.",
   "by": "claude-haiku-low-9",
@@ -60294,14 +60194,6 @@
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:9577932b214921fa6b0e30131b4738b4fbe257cd2bb85d3b8f0b0a2fc5e81be6"
  },
  {
-  "function": "func_80109234",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked on data: switch jump table D_00100640 has no bytes in imported data, so the machine draft fails (func.sn.i undeclared D_80044E90, sn-n64-281 exit 33). Saved candidate (score 3570) uses a GCC computed goto on an array, which is not valid C as written. Needs the table added to memory_regions.json for this overlay before a real draft is possible.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795808224.8000655,
-  "score_before": 3570,
-  "score_after": 3570
- },
- {
   "function": "func_8011C5E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; reviewed the existing handoffs. Blocker is unchanged: f64 constants at 0x102BC0-0x102BF0 read via *((f64*)addr) emit unresolved .rdata relocations, so the saved draft (score 3040) cannot link. Next step: find a C form for those constant loads that the linker accepts (e.g. a file-scope f64 static initialised from the ROM value), then compile once.",
   "by": "claude-haiku-low-10",
@@ -65065,15 +64957,6 @@
   "score_before": 645,
   "score_after": 645,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:acddafcb8cd757a50f501ebb39f32610e972d0100350de2dd82adecf6df578d0"
- },
- {
-  "function": "func_80109234",
-  "text": "Measured now: saved candidate compiles (score 3570, 37% match) but is a stub: 24 of 57 target instructions. Target begins with `lui $v0,%hi(D_80044E90); sw $zero,%lo(D_80044E90)($v0)`, then `addiu $v0,$zero,0x138`, then the jump-table dispatch. The switch jump table D_00100640 (19 entries) has no bytes in imported data, so the switch cannot be written yet. The GCC computed goto on an array is not valid C. Next step: add the D_00100640 jump table to memory_regions.json for this overlay, then rebuild the control flow from the target assembly. Do not tune registers until the body is present.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795832346.29033,
-  "score_before": 3570,
-  "score_after": 3570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
  },
  {
   "function": "func_80225570",
@@ -74101,15 +73984,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b98f842f6ad1c7c817387042d9fb9ebd8663988eea4365fae33509544edb25a9"
- },
- {
-  "function": "func_80109234",
-  "text": "Blocked on data, not C. The 19-entry jump table D_00100640 has no bytes in imported data, so the switch cannot be written and the saved draft (score 3570) is a 24-of-57-instruction stub with a computed goto, which is not valid C. Measured now: 36 differing rows, mostly missing control flow (the `lui/sw D_80044E90` prologue, `addiu $v0,$zero,0x138`, and 16 jumps to func_80109234+0xd8). Next step: add the 19 jump table bytes for D_00100640 to memory_regions.json, then rebuild the control flow from the target assembly before tuning registers.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795930812.5254188,
-  "score_before": 3570,
-  "score_after": 3570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
  },
  {
   "function": "func_80237AA8",
@@ -87934,15 +87808,6 @@
   "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
  },
  {
-  "function": "func_80109234",
-  "text": "Saved candidate rechecked at 3570. Target dispatch explicitly loads a 19-entry table base `jtbl_100640` at 0x00100640 (entries index 0..18), then `lw`/`jr` through it. Data declarations report D_00100640 and D_80044E90 unknown-size, but no table bytes; report_data_region(0x00100640..0x00100678) rejected because region must contain claimed function (likely address-space mismatch), so not applied. Regular C switch compiles but collapses to stub-like 15 instructions, score 4380 versus 3570. Saved computed-goto approach is nonportable/invalid for SN64 and table missing. Next action: inspect `get_data_unit`/`read_data` for `jtbl_100640` and resolve its address mapping; if the table is truly absent, report/import the 19 words or implement direct C switch with explicit labels/gotos that shape case stubs, not array-based computed goto. Target case stubs encode values [0x11e,0x111,0x11a,0x120,0x11b,0x119,0x115,0x110,0x11d,0x113,0x116,0x118,0x114,0x117] then -1/default 0x112.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796074279.0695791,
-  "score_before": 4380,
-  "score_after": 4380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
- },
- {
   "function": "func_80118230",
   "text": "Rechecked inherited m2c score 761. Sentinel-separated constants, symbol-address local tweaks, and arm swapping scored 1928/1738/1546. A typed Node rewrite scored 2360. Restoring saved_best and using a typed pointer-field rewrite with the original D_800285DC global access returned score 761. Taking `base = &D_800285DC` scored 957 and shifted it into s2, worsening the frame. Best remains 761. Target uses s0/s1 saved at sp+0x10/0x14 and ra at sp+0x18; source representation that yields explicit D_800285DC address calculation remains unresolved.\nOnly best candidate m2c restored and rechecked at score 761; rewrites did not improve.\nTarget forms D_800285DC address in v1 (lui/addiu/lw), while direct global-pointer access folds into a different register/load schedule. Address-local attempt uses s2 and regresses.",
   "by": "codex-gpt-6-luna-low-13",
@@ -93040,5 +92905,140 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
+ },
+ {
+  "function": "func_80109234",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: the jr at line 23 uses a jump table whose bytes are missing from the imported data, so no machine draft is possible. Needs the table added to memory_regions.json (or the switch worked out by hand). Nothing else tried.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795493817.079246,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80109234",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Switch via jr $v0 on jtbl_100640 (D_00100640), 0x13 cases mapping to values 0x110-0x120; the jump-table bytes are not in imported data, so the switch cannot be drafted or checked. Next step: add the table bytes to memory_regions.json (or the overlay that owns 0x100640), then redraft with the switch written out. Preceding code calls func_80265490 and tests D_80044E90.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795552581.3731785,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80109234",
+  "text": "Inspected target fully. It relies on a 19-entry jump table at D_00100640, but table bytes are not imported, and draft generation fails before compile. Wrote switch from target cases; compiling as attempted C only emitted a 25-insn stub, score 3970, and linker diagnostic .rdata+0 due to compiler-generated table lacking linked ROM address. Per baseline evidence no executable draft path without the data table. Handoff: add/import table bytes or force a non-jump-table equivalent (e.g. explicit branch tree) before compiling. Target case mapping is 0..18 => 0x11e,111,11a,120,11b,119,115,110,11d,113,116,118,114,117,11d,113,116,118,114; -1 returns -1, out of range returns 0x112; true func_80265490 yields 0x138.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795561318.1177754,
+  "score_before": 3970,
+  "score_after": 3970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
+ },
+ {
+  "function": "func_80109234",
+  "text": "Blocked: the jr at line 23 dispatches through a 19-entry jump table at D_00100640 whose bytes are not in the imported data, so the machine draft fails and no switch body can be checked. The hand-written switch scores 3970-4760 only because it compiles to a stub. Next step: add the table bytes (memory_regions.json for the overlay), regenerate the draft, then rebuild the control flow from the target (sltiu 0x13 bound, lui/addiu D_00100640 base, jr dispatch, default 0x112 path).",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795575528.9093688,
+  "score_before": 3970,
+  "score_after": 3970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
+ },
+ {
+  "function": "func_80109234",
+  "text": "Compiled current handwritten switch: 3970, only 25/57 target instructions; stub due missing jump table D_00100640. Linker reports unresolved ?.rdata table. Boundary evidence shows normal extent and return at 0x80109330; no boundary edit. Next step requires table data import, then redraft switch dispatch and recompile.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795583762.707715,
+  "score_before": 3970,
+  "score_after": 3970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
+ },
+ {
+  "function": "func_80109234",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jr at line 23 is a switch jump table (D_00100640) whose bytes are not in the imported data, so the machine draft fails. Needs the table added to memory_regions.json before a draft or match is possible. Not compiled this session.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795591752.5267515,
+  "score_before": 3770,
+  "score_after": 3770
+ },
+ {
+  "function": "func_80109234",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: the jr at line 23 is a switch jump table at D_00100640 whose bytes are not in the imported data, so the machine draft cannot run. Needs the table added to memory_regions.json, or the switch worked out by hand. Nothing else tried this session.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795624223.3473964,
+  "score_before": 3770,
+  "score_after": 3770
+ },
+ {
+  "function": "func_80109234",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile. The jr at line 23 is a switch jump table at D_00100640, and its bytes are not in the imported data, so the machine draft fails. Add the table to memory_regions.json for the overlay, or work out the switch by hand. Not compiled this session.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795662188.9222043,
+  "score_before": 3770,
+  "score_after": 3770
+ },
+ {
+  "function": "func_80109234",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before compiling, as the previous two handoffs say: the jr at asm line 23 is a switch jump table at D_00100640 whose bytes are not in the imported data, so the machine draft cannot run. Needs the table added to memory_regions.json (overlay), or the switch written by hand. Not compiled this session.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795672263.79045,
+  "score_before": 3770,
+  "score_after": 3770
+ },
+ {
+  "function": "func_80109234",
+  "text": "Best compiled score 3570/57 instructions. C switch, function-pointer lookup and computed goto left case blocks missing. Assembly builds jtbl_100640, indexes and loads a code address into $v0, then jr $v0; each case jumps to common return with value in delay slot. Main blocker: D_00100640 table bytes absent. Next: recover/import its code addresses and retry a source layout reproducing the dispatch.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795681315.153248,
+  "score_before": 3770,
+  "score_after": 3570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
+ },
+ {
+  "function": "func_80109234",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the switch jump table D_00100640 has no bytes in the imported data, so the machine draft fails and the candidate cannot be compiled. Needs the table added to memory_regions.json for the overlay before this can be worked. Not attempted.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795687742.6182456,
+  "score_before": 3570,
+  "score_after": 3570
+ },
+ {
+  "function": "func_80109234",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Blocked: the switch jump table at D_00100640 has no bytes in the imported data, so the machine draft fails. The saved candidate also uses a GCC computed goto on an array, which is not valid as written. Needs the table added to memory_regions.json for this overlay before a draft is possible.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795722585.2628193,
+  "score_before": 3570,
+  "score_after": 3570
+ },
+ {
+  "function": "func_80109234",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked on data: switch jump table D_00100640 has no bytes in imported data, so the machine draft fails (func.sn.i undeclared D_80044E90, sn-n64-281 exit 33). Saved candidate (score 3570) uses a GCC computed goto on an array, which is not valid C as written. Needs the table added to memory_regions.json for this overlay before a real draft is possible.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795808224.8000655,
+  "score_before": 3570,
+  "score_after": 3570
+ },
+ {
+  "function": "func_80109234",
+  "text": "Measured now: saved candidate compiles (score 3570, 37% match) but is a stub: 24 of 57 target instructions. Target begins with `lui $v0,%hi(D_80044E90); sw $zero,%lo(D_80044E90)($v0)`, then `addiu $v0,$zero,0x138`, then the jump-table dispatch. The switch jump table D_00100640 (19 entries) has no bytes in imported data, so the switch cannot be written yet. The GCC computed goto on an array is not valid C. Next step: add the D_00100640 jump table to memory_regions.json for this overlay, then rebuild the control flow from the target assembly. Do not tune registers until the body is present.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795832346.29033,
+  "score_before": 3570,
+  "score_after": 3570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
+ },
+ {
+  "function": "func_80109234",
+  "text": "Blocked on data, not C. The 19-entry jump table D_00100640 has no bytes in imported data, so the switch cannot be written and the saved draft (score 3570) is a 24-of-57-instruction stub with a computed goto, which is not valid C. Measured now: 36 differing rows, mostly missing control flow (the `lui/sw D_80044E90` prologue, `addiu $v0,$zero,0x138`, and 16 jumps to func_80109234+0xd8). Next step: add the 19 jump table bytes for D_00100640 to memory_regions.json, then rebuild the control flow from the target assembly before tuning registers.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795930812.5254188,
+  "score_before": 3570,
+  "score_after": 3570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
+ },
+ {
+  "function": "func_80109234",
+  "text": "Saved candidate rechecked at 3570. Target dispatch explicitly loads a 19-entry table base `jtbl_100640` at 0x00100640 (entries index 0..18), then `lw`/`jr` through it. Data declarations report D_00100640 and D_80044E90 unknown-size, but no table bytes; report_data_region(0x00100640..0x00100678) rejected because region must contain claimed function (likely address-space mismatch), so not applied. Regular C switch compiles but collapses to stub-like 15 instructions, score 4380 versus 3570. Saved computed-goto approach is nonportable/invalid for SN64 and table missing. Next action: inspect `get_data_unit`/`read_data` for `jtbl_100640` and resolve its address mapping; if the table is truly absent, report/import the 19 words or implement direct C switch with explicit labels/gotos that shape case stubs, not array-based computed goto. Target case stubs encode values [0x11e,0x111,0x11a,0x120,0x11b,0x119,0x115,0x110,0x11d,0x113,0x116,0x118,0x114,0x117] then -1/default 0x112.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796074279.0695791,
+  "score_before": 4380,
+  "score_after": 4380,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
  }
 ]
