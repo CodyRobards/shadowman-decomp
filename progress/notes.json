@@ -2712,15 +2712,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:144047365358b16fa04ab5dcd77ec0fa48e57bdb65b2d9a03f4903a726d29c23"
  },
  {
-  "function": "func_80236820",
-  "text": "Saved best remains 385. Target: `move $a1,$zero` (i=0), stores D_80061A04=-1 and D_80061A00=-0x80 once before the loop, then the loop reloads both globals each iteration and writes them to two pointers starting at &D_800619F0 and &D_800619E0 with +4 steps. Tried: (a) globals read inside the loop without the pre-loop stores: 1150; (b) pre-loop stores through s32 alias pointers g1/g2 with reads in the loop: 765. Both worse. The compiler still hoists/folds the loads, and the target keeps the %hi of D_80061A04 in $v0 and the address in $a3. Next step: keep the pre-loop stores as plain globals and put the loop reads behind an extern function-pointer-free barrier (e.g. read through a `s32 *` obtained from an opaque extern), or try an index-based loop `for (i=0;i<4;i++) ((s32*)&D_800619F0)[i] = D_80061A04;`.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795489585.6806533,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
- },
- {
   "function": "func_80221788",
   "text": "Not solved; saved best 260 (from the earlier draft) is the starting point. Structure from the target: byte loop over arg1 with terminators 0, 0xD and 0xA; each step does n += arg0[c - 0x1F] + 1 (lbu -0x1F off arg0+c); return is (s16)n. My last attempt (25% match) got the loads wrong: the target reads the byte into $v1 first, then tests andi $a2,0xff. The 0xA test is at loop top (break before the increment), not after it. Next step: restructure as `c = *arg1; if (c && c != 0xD) for(;;){ if (c == 0xA) break; ... }` keeping the first read in a u32 temp, and compare candidates with try_local_repairs.",
   "by": "claude-haiku-low-3",
@@ -16437,15 +16428,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
-  "function": "func_80236820",
-  "text": "Pre-loop stores D_80061A04=-1 then D_80061A00=-0x80, pointers p=&D_800619F0 and q=&D_800619E0, for-loop of 4 with *p++ = D_80061A04; *q++ = D_80061A00.\nScore 405 (best of my 3 trials; saved best remains 385). Remaining diff: target computes lui/addiu for D_800619E0 (a0) before D_800619F0 (v1); my build reverses that order and the register allocation differs.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795552879.7732358,
-  "score_before": 555,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
- },
- {
   "function": "func_80246A68",
   "text": "Saved candidate rechecks at score 600. Tested explicit volatile f32/f64 extern declarations at the ROM constant addresses; source is optimized away, same .rdata conversion constants and score. Confirmed 4 mismatches are same shared u32-to-float conversion pool problem: target loads from 0x202A60/0x202A68; compiler emits .rdata+0/+8 and linker cannot assign ROM addresses. No ordinary type or source declaration has fixed it. Next step: investigate unit rdata placement/address mapping or compiler's constant conversion lowering; otherwise reuse equivalent function's decomp and release.",
   "by": "codex-gpt-6-luna-low-1",
@@ -19533,15 +19515,6 @@
   "score_before": 1245,
   "score_after": 1245,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:045c5991ce91716c956f561557dc8fe213c6342812f8d6a1f7ff307c2ccf17b6"
- },
- {
-  "function": "func_80236820",
-  "text": "Current saved best remains score 385. Reordering local declarations/initializers and converting to s32 pointer increments did not improve. Target starts counter zero, loads D_80061A04 into $a3 and D_80061A00 into $a2 before address globals; candidate computes pointer addresses and initializes globals earlier. Target reloads globals inside each iteration. Next step: try locals holding volatile-like pointers to the globals (s32 *p=-? or pointers initialized via explicit address casts) and separate assignments/stores to preserve those reloads while shifting their address setup before the counter.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795562217.1621265,
-  "score_before": 405,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
  },
  {
   "function": "func_8010B530",
@@ -27384,15 +27357,6 @@
   "score_before": 3617,
   "score_after": 3522,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
- },
- {
-  "function": "func_80236820",
-  "text": "Saved best recompiled at 385, target/candidate each 24 insns. Alternative pointer assignments + reordered loop store order scored 595; counter loop initialized at 1 with <=4 scored 895. C89 declaration-in-for form failed and was corrected; no benefit. Saved best source retained. Existing saved draft has pointer globals and constant initialization, then a do loop: increments counter, stores D_80061A04 via var_v1 then D_80061A00 via var_a0, advances pointers. Remaining diff primarily setup/reload ordering and register allocation. Target assembly's initial sequence is counter zero, load D_80061A04 address/move to a3, load D_80061A00 address/move to a2, then addresses D_800619E0 (a0) and D_800619F0 (v1); target likely uses loop recurrences with `move a1,zero` then `slti v0,a1,4` at end. Saved source emits globals/pointers in different order. Prior variants tested declaration ordering, s32 pointer increments, body reorder, for loops; none improved.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795585835.8023627,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
  },
  {
   "function": "func_802DC87C",
@@ -37785,15 +37749,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c571ff3c49cb069e0c2dc5b97ae6d29d2022b7f80d9196c36f33267f7e9aae40"
  },
  {
-  "function": "func_80236820",
-  "text": "Current saved 385 candidate rechecked. Target sequence starts counter zero, loads global address bases D_80061A04 then D_80061A00 into $a3/$a2, computes output array pointers, then initializes globals and loops by reloading values and storing. Candidate arranges pointer/global setup in different order and generally operates via pointers. Tested a neutral-read ordering nudge; score/assembly diff unchanged. Earlier attempts on declaration order, pointer types, store order, counter initialization did not improve.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795662658.8730226,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
- },
- {
   "function": "func_80115D60",
   "text": "Session 4 (haiku low): tried base = &D_80027720[0] with D_80027720 as array (revision 4e10d7131557a58c377f). Still 3180, identical to before. The target loads &D_80027720 into $s0 at the very top (lui/addiu) and keeps base in $s0 for the whole function, before the D_80027784 store. Our draft reloads the address per use. Target also loads D_80000300 right after the $s0 setup, before the D_80027784 store, and our if-chain lands later. Next step: make base the first statement, read D_80000300 into a local before the D_80027784 store, then compare. Do not repeat the plain address swap.",
   "by": "claude-haiku-low-31",
@@ -39155,15 +39110,6 @@
   "score_before": 1151,
   "score_after": 980,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
- },
- {
-  "function": "func_80236820",
-  "text": "Best score remains 385. Three additional compiles did not improve it. Tried pointer alias loop with i declared/initialized before pointer setup; explicit volatile stores made no difference. The target initializes i in $a1, then materializes scalar aliases for D_80061A04 and D_80061A00 into $a3/$a2 before array pointers; candidate schedules array pointers first and duplicates zero init in the loop.\nLoop pointer variations and volatile stores; score remained 385.\nCompiler moves zero counter setup later than target and reverses global pointer setup vs array pointers.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795670166.0512054,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
  },
  {
   "function": "func_8026E374",
@@ -53153,15 +53099,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7503b32cea1c8a807b7cc60c89eb3530b0df586456dc6ecc72a8067835aacb98"
  },
  {
-  "function": "func_80236820",
-  "text": "Still 385 best (saved, from plain-globals counted loop). Tried this session: hoisted pointer locals g4/g0 (1085), same with p0/p1 declared first (1085), inline globals with D_80061A00 stored before loop (1150). Target loads both %hi bases into $a3 (for D_80061A04) and $a2 (for D_80061A00) up front with 'move $a3,$v0' and 'move $a2,$v0', and stores -1 via addiu $v0,$zero,-1 to %lo(D_80061A04)($a3). Next step: write the two stores to the globals as explicit `D_80061A04 = -1; D_80061A00 = -0x80;` with the -1 store before the -0x80 store is not enough; try making the first store target the 1A04 global so $a3 becomes the first base, or restore saved_best (385) first.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795720406.3942795,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
- },
- {
   "function": "func_80250668",
   "text": "Rechecked inherited C at 1695. Applied and selected word_block_copy for state3 (`temp_s0+0x24 = 3 words from temp_s1+4`), improving/rechecking at 1295 (best). Independent two-word variant scored 1490. Remaining clear copies: state1 is 3 words from temp_s1+0x10 to temp_s0+0x24; state0 duplicates temp_s0+0x24..2c twice to temp_s1+4 and +0x10. Target exact assembly confirms three word loads/stores in each block. Tried available local families again; tool reports no untried applicable repairs. Current major divergence is register roles/order: target keeps temp_s0 in $s0 and temp_s1 in $s1; candidate flips them ($s1/$s0) after prologue. Compiler experiment with target-like exact flags diagnostic score tied 1295. Best revision 1005b9ac32f41c22f445.",
   "by": "codex-gpt-6-luna-low-7",
@@ -59430,15 +59367,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
  },
  {
-  "function": "func_80236820",
-  "text": "Not solved; saved best 345 (permuter) stands. Tried this session: pointer locals p04=&D_80061A04, p00=&D_80061A00, dst0/dst1 with a loop counter i and v1/a0 pointer cursors: 765, worse. The target does the counter init `move $a1,$zero` first, then materialises %hi bases into $a3 (D_80061A04) and $a2 (D_80061A00), then the dst pointers into $a0/$v1. Next step: start from the 345 permuter source and try moving the D_80061A04/D_80061A00 scalar reads and writes so that $a3/$a2 hold the lui bases before the array-pointer computations.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795806379.3696206,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
- },
- {
   "function": "func_8022D538",
   "text": "Compiles at 300 (88%) with the candidate source (rev 1e10978a55f322d909aa). Main residual: target loads D_8002C110/D_8002C112 and sets up a2 as the loop counter (`move $a2,$zero`), while ours keeps the counter in a0 and hoists the lui pair differently. Loop back-branch is `bnez $v0,0x28` in target vs `0x18` in ours. Previous agents' attempts (explicit unrolled stores scored 2165; local repairs best 310) did not help. Next step: rewrite so the loop counter is a2 (e.g. declare it as the do-loop variable and load both u16 globals before the loop), then compare the lui order.",
   "by": "claude-haiku-low-2",
@@ -64438,15 +64366,6 @@
   "score_before": 470,
   "score_after": 445,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:89429a5babbd2a96abfc00fbc0bde05c4f8076bd227c94b8038f68a2d01b33a4"
- },
- {
-  "function": "func_80236820",
-  "text": "Not matched this session. Two new variants, both worse than the saved best 345: (a) plain loop with i/p0/p1 and globals, 385 (same as before); (b) local pointers p4/p0/d0/d1 to the globals, 765. The target hoists the %hi bases for D_80061A04 and D_80061A00 into $a3/$a2 right after `move $a1,$zero`, and the candidate instead rebuilds them inside the loop. Next step: start from saved_best (345) and try a single pointer local for only D_80061A04 (`s32 *p4 = &D_80061A04`) with D_80061A00 kept as a plain global, so only one base is hoisted.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795830491.619703,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
  },
  {
   "function": "func_801193E0",
@@ -73405,15 +73324,6 @@
   "score_before": 716,
   "score_after": 716,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c0b9a3a3a99496a47dc6f9775a753551535e11f1af5b48f5e92e562e1b92e19d"
- },
- {
-  "function": "func_80236820",
-  "text": "Not matched. Best stays 345 (saved_best). This session: declaration-order variant with i/p0/p1 pointers scored 385 (3 compiles, no gain). Target hoists all four %hi bases (D_80061A04 into $a3, D_80061A00 into $a2) right after `move $a1,$zero`, before the loop; the C rebuilds them inside the loop. Next step: start from saved_best (get_candidate base=saved_best) and try declaring the two global addresses as s32 pointer locals assigned before the loop, keeping the counter as the first-declared local.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795929881.2896023,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
  },
  {
   "function": "func_80237708",
@@ -84128,15 +84038,6 @@
   "handoff_inputs": "75f017e251d10a2d8b8733a9e339404d775115534b97543e5506fb74118cc18d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:39939c760e2be545a3e5ebc0c055515b1fc5badb42df1da76180362c8e56ad56"
  },
  {
-  "function": "func_80236820",
-  "text": "claude-haiku-low-10: Not matched. Saved best is 345 (not reverified). Two variants this session, both worse: (1) local s32* pointers p0/p1 with the loop, score 555; (2) the two globals stored before a do-while with a/b locals, score 975. Target hoists the %hi bases of D_80061A04 and D_80061A00 into $a3/$a2 right after `move $a1,$zero`, before the loop, and loads the constants -1 and -0x80 into $v0 in between. Next step: from saved_best (345), express the two stores through the hoisted bases, with the constant -1 declared before the loop and the -0x80 value assigned after it, and check the diff for whether the bases stay in $a3/$a2.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795967825.6115904,
-  "score_before": 385,
-  "score_after": 385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
- },
- {
   "function": "func_80229114",
   "text": "Session (claude-haiku-5-5): one new shape tried, worse. `if (arg0<0) return; t=(f32)arg0*D_8002D17C; k=*(f32*)0x201D78; if (k<=t) D_8002D174=(s32)(t-k)|0x80000000; else D_8002D174=(s32)t;` -> 1745 (saved best 540 unchanged).\nTarget facts (verified from assembly): bltz $a0 jumps straight to the final jr $ra (no store). Float is loaded from D_8002D17C before the constant 0x201D78 (we load the constant first). The `c.le.s k,t` branch is bc1t to the sub path, which stores with `sw` via $a0 = addiu of D_8002D174 (computed in the branch delay slot), and the trunc path is the fall-through with `sw` in the jr delay slot.\nNext step: from saved_best 540, fix the float load order (put `D_8002D17C` read before the 0x201D78 read, e.g. load t first in its own statement) and check whether `D_8002D174` needs `s32 *p = &D_8002D174` to get the addiu-into-$a0 store form.",
   "by": "claude-haiku-low-9",
@@ -87572,15 +87473,6 @@
   "score_before": 735,
   "score_after": 195,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
-  "function": "func_80236820",
-  "text": "Best candidate 345 remains. Target hoists bases for both scalar globals and both destination arrays before loop; inside loop reloads scalar values each iteration and increments two separate pointers. A rewrite that initialized p0/p1 then indexed array scored 1365; restored draft with explicit correct var_a0 initialization and swapped destination pointers scored 445; swapping source pointer expressions scored 585. Therefore candidate still has wrong order/address mapping and target loop's loads need explicit volatility or pointer to volatile scalars.\nSaved 345 draft; explicit pointers and loop; tested setting var_a0 to entry pointer and swapping destination pointers. Scores 1365, 445, 585, all worse.\nTarget loads global values through precomputed base pointers every loop; current C loads globals directly. Need retain pointer address bases without compiler folding/reordering.",
-  "by": "codex-gpt-6-luna-low-11",
-  "created_at": 1796074613.6255486,
-  "score_before": 1365,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
  },
  {
   "function": "func_80233CD8",
@@ -93049,5 +92941,113 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Saved best remains 385. Target: `move $a1,$zero` (i=0), stores D_80061A04=-1 and D_80061A00=-0x80 once before the loop, then the loop reloads both globals each iteration and writes them to two pointers starting at &D_800619F0 and &D_800619E0 with +4 steps. Tried: (a) globals read inside the loop without the pre-loop stores: 1150; (b) pre-loop stores through s32 alias pointers g1/g2 with reads in the loop: 765. Both worse. The compiler still hoists/folds the loads, and the target keeps the %hi of D_80061A04 in $v0 and the address in $a3. Next step: keep the pre-loop stores as plain globals and put the loop reads behind an extern function-pointer-free barrier (e.g. read through a `s32 *` obtained from an opaque extern), or try an index-based loop `for (i=0;i<4;i++) ((s32*)&D_800619F0)[i] = D_80061A04;`.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795489585.6806533,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Pre-loop stores D_80061A04=-1 then D_80061A00=-0x80, pointers p=&D_800619F0 and q=&D_800619E0, for-loop of 4 with *p++ = D_80061A04; *q++ = D_80061A00.\nScore 405 (best of my 3 trials; saved best remains 385). Remaining diff: target computes lui/addiu for D_800619E0 (a0) before D_800619F0 (v1); my build reverses that order and the register allocation differs.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795552879.7732358,
+  "score_before": 555,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Current saved best remains score 385. Reordering local declarations/initializers and converting to s32 pointer increments did not improve. Target starts counter zero, loads D_80061A04 into $a3 and D_80061A00 into $a2 before address globals; candidate computes pointer addresses and initializes globals earlier. Target reloads globals inside each iteration. Next step: try locals holding volatile-like pointers to the globals (s32 *p=-? or pointers initialized via explicit address casts) and separate assignments/stores to preserve those reloads while shifting their address setup before the counter.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795562217.1621265,
+  "score_before": 405,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Saved best recompiled at 385, target/candidate each 24 insns. Alternative pointer assignments + reordered loop store order scored 595; counter loop initialized at 1 with <=4 scored 895. C89 declaration-in-for form failed and was corrected; no benefit. Saved best source retained. Existing saved draft has pointer globals and constant initialization, then a do loop: increments counter, stores D_80061A04 via var_v1 then D_80061A00 via var_a0, advances pointers. Remaining diff primarily setup/reload ordering and register allocation. Target assembly's initial sequence is counter zero, load D_80061A04 address/move to a3, load D_80061A00 address/move to a2, then addresses D_800619E0 (a0) and D_800619F0 (v1); target likely uses loop recurrences with `move a1,zero` then `slti v0,a1,4` at end. Saved source emits globals/pointers in different order. Prior variants tested declaration ordering, s32 pointer increments, body reorder, for loops; none improved.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795585835.8023627,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Current saved 385 candidate rechecked. Target sequence starts counter zero, loads global address bases D_80061A04 then D_80061A00 into $a3/$a2, computes output array pointers, then initializes globals and loops by reloading values and storing. Candidate arranges pointer/global setup in different order and generally operates via pointers. Tested a neutral-read ordering nudge; score/assembly diff unchanged. Earlier attempts on declaration order, pointer types, store order, counter initialization did not improve.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795662658.8730226,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Best score remains 385. Three additional compiles did not improve it. Tried pointer alias loop with i declared/initialized before pointer setup; explicit volatile stores made no difference. The target initializes i in $a1, then materializes scalar aliases for D_80061A04 and D_80061A00 into $a3/$a2 before array pointers; candidate schedules array pointers first and duplicates zero init in the loop.\nLoop pointer variations and volatile stores; score remained 385.\nCompiler moves zero counter setup later than target and reverses global pointer setup vs array pointers.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795670166.0512054,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Still 385 best (saved, from plain-globals counted loop). Tried this session: hoisted pointer locals g4/g0 (1085), same with p0/p1 declared first (1085), inline globals with D_80061A00 stored before loop (1150). Target loads both %hi bases into $a3 (for D_80061A04) and $a2 (for D_80061A00) up front with 'move $a3,$v0' and 'move $a2,$v0', and stores -1 via addiu $v0,$zero,-1 to %lo(D_80061A04)($a3). Next step: write the two stores to the globals as explicit `D_80061A04 = -1; D_80061A00 = -0x80;` with the -1 store before the -0x80 store is not enough; try making the first store target the 1A04 global so $a3 becomes the first base, or restore saved_best (385) first.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795720406.3942795,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Not solved; saved best 345 (permuter) stands. Tried this session: pointer locals p04=&D_80061A04, p00=&D_80061A00, dst0/dst1 with a loop counter i and v1/a0 pointer cursors: 765, worse. The target does the counter init `move $a1,$zero` first, then materialises %hi bases into $a3 (D_80061A04) and $a2 (D_80061A00), then the dst pointers into $a0/$v1. Next step: start from the 345 permuter source and try moving the D_80061A04/D_80061A00 scalar reads and writes so that $a3/$a2 hold the lui bases before the array-pointer computations.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795806379.3696206,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Not matched this session. Two new variants, both worse than the saved best 345: (a) plain loop with i/p0/p1 and globals, 385 (same as before); (b) local pointers p4/p0/d0/d1 to the globals, 765. The target hoists the %hi bases for D_80061A04 and D_80061A00 into $a3/$a2 right after `move $a1,$zero`, and the candidate instead rebuilds them inside the loop. Next step: start from saved_best (345) and try a single pointer local for only D_80061A04 (`s32 *p4 = &D_80061A04`) with D_80061A00 kept as a plain global, so only one base is hoisted.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795830491.619703,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Not matched. Best stays 345 (saved_best). This session: declaration-order variant with i/p0/p1 pointers scored 385 (3 compiles, no gain). Target hoists all four %hi bases (D_80061A04 into $a3, D_80061A00 into $a2) right after `move $a1,$zero`, before the loop; the C rebuilds them inside the loop. Next step: start from saved_best (get_candidate base=saved_best) and try declaring the two global addresses as s32 pointer locals assigned before the loop, keeping the counter as the first-declared local.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795929881.2896023,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "claude-haiku-low-10: Not matched. Saved best is 345 (not reverified). Two variants this session, both worse: (1) local s32* pointers p0/p1 with the loop, score 555; (2) the two globals stored before a do-while with a/b locals, score 975. Target hoists the %hi bases of D_80061A04 and D_80061A00 into $a3/$a2 right after `move $a1,$zero`, before the loop, and loads the constants -1 and -0x80 into $v0 in between. Next step: from saved_best (345), express the two stores through the hoisted bases, with the constant -1 declared before the loop and the -0x80 value assigned after it, and check the diff for whether the bases stay in $a3/$a2.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795967825.6115904,
+  "score_before": 385,
+  "score_after": 385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
+ },
+ {
+  "function": "func_80236820",
+  "text": "Best candidate 345 remains. Target hoists bases for both scalar globals and both destination arrays before loop; inside loop reloads scalar values each iteration and increments two separate pointers. A rewrite that initialized p0/p1 then indexed array scored 1365; restored draft with explicit correct var_a0 initialization and swapped destination pointers scored 445; swapping source pointer expressions scored 585. Therefore candidate still has wrong order/address mapping and target loop's loads need explicit volatility or pointer to volatile scalars.\nSaved 345 draft; explicit pointers and loop; tested setting var_a0 to entry pointer and swapping destination pointers. Scores 1365, 445, 585, all worse.\nTarget loads global values through precomputed base pointers every loop; current C loads globals directly. Need retain pointer address bases without compiler folding/reordering.",
+  "by": "codex-gpt-6-luna-low-11",
+  "created_at": 1796074613.6255486,
+  "score_before": 1365,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
  }
 ]
