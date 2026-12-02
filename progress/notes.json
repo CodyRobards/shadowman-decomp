@@ -3997,15 +3997,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5297dfb366074c0026ff1b3c78e9135611767477c3a11fa7f01c3c57506f3f14"
  },
  {
-  "function": "func_8010D988",
-  "text": "Best 1175 (53%) with the m2c draft structure using explicit byte-offset loads: temp = *(void**)(D_8007AFF8+0x10C); cond = *(s16*)(temp->+0x30 array elem*0x38 + 0x2E)==1; then return 1 if *(s8*)(arg0+0x64) else 0. Remaining diff: target returns via `addiu v0,zero,1` / `move v0,zero` in the bytes-level order, and the final return compiles as sltu (boolean) in mine. Next step: write the final returns as direct constants 0/1 in each branch (no var_v0), and make the 0x64 test `if (*(s8 *)(arg0+0x64)) return 1; return 0;` with arg0 typed as u8 *.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795492073.8916438,
-  "score_before": 1175,
-  "score_after": 1175,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_8010E86C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in a batch but not started: no compile attempted this session. Start from its brief.",
   "by": "claude-haiku-low-2",
@@ -15601,15 +15592,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_8010D988",
-  "text": "Two fresh forms, both worse than saved 770: (a) explicit if/return-1/return-0 form scored 1290; (b) return-bool form (arg0[0x64] != 0; (a1[0x1C]&2)!=0) scored 1620. Verified the elem address is a1->0x30 + (s16)a1->4 * 0x38 (sll3/subu/sll3 = *56). Target's second path is lhu 0x1C / andi 2 / bnez with v0=1 delay slot, i.e. returns 1 when the bit is set. Compiler keeps the `== 1` test and the 0x64 test as separate branches; the target has a bne to the 0x1C path with the beqz/bnez sequence. Next step: keep the saved 770 and try ordering the second path as `if (a1 bit) return 1; return 0;` with the first-test branch written as `if (elem != 1) goto` style.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795548635.8996744,
-  "score_before": 1290,
-  "score_after": 1290,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_802D1834",
   "text": "Rechecked saved best at 749 and ran a fresh local-repair batch: changing D_8005E9D4 to s32 stayed 749; loop-goto rewrites worsened (779, 3558). Prior history also tried while/for bounds and index/base-pointer rewrites at 749-779 with no material improvement. Target uses 0x38 frame and saves s0-s7; candidate emits 0x30. Target holds outer byte offset in s0, copies it to s1 for inner rechecks, and advances outer offset by 0x28 in the sltu branch delay slot. Next step: rewrite outer traversal around an explicit byte-offset cursor and separately scoped inner cursor to induce the target frame/register allocation.",
   "by": "codex-gpt-6-luna-low-1",
@@ -17602,15 +17584,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e8e220b9ae39abe97fcadff0528f39920466405656c40b5f04dfc990faa155b6"
  },
  {
-  "function": "func_8010D988",
-  "text": "My clean rewrite scored 1290, worse than the saved best 770. It mis-models control flow: the target returns 1 in two places (the flag at +0x2E, then the bit test at 0x1C with andi 2), and the 0x64 test is reached only on the first path. The `== 1` test uses bne on the loaded value. Next step: restore saved_best (770), then keep the explicit two-return structure and fix the branch order to match bne $v1,$v0 with the 0x64 byte test after it.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795554038.0602243,
-  "score_before": 1290,
-  "score_after": 1290,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_80108B30",
   "text": "Not matched. Best remains saved_best 220 (restore it). Tried this session: (1) early-return chain with D_8004DA90==0 -> 0 and halfword==0 -> 1: 565, compiler emits sltiu and jr instead of the target's beqz with addiu in the delay slot. (2) nested if with var default 0: 830, beqz $v0 instead of beql. Target semantics: return (D_8004DA90 != 0 && lh(D_8004DA90+0x14) == 0) ? 1 : 0, with the 1 set in the branch delay slot. Next step (untested): keep the 220 draft and test a variant where the halfword is read through a separate s16 pointer local, to get lh into $v1 and the branch-likely shape.",
   "by": "claude-haiku-low-2",
@@ -18110,15 +18083,6 @@
   "score_before": 180,
   "score_after": 145,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5297dfb366074c0026ff1b3c78e9135611767477c3a11fa7f01c3c57506f3f14"
- },
- {
-  "function": "func_8010D988",
-  "text": "Saved best improved 770\u2192460: invert branch structure (470), then add pointer base after scaled index (460). Extra repair probes stayed at 460 or regressed; SN64 281 trial scored 1340 vs assigned compiler. Remaining differences include address register allocation and return block (target beqz with zero/one constants; candidate sltu). Shared-result bool-like second branch regressed to 970.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795555925.5335636,
-  "score_before": 1290,
-  "score_after": 460,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
   "function": "func_8010E86C",
@@ -19324,15 +19288,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:236eee9901e0692b31c946e43b91c3860c84c1a61fa0cbc9f2540b8d66f5ae91"
- },
- {
-  "function": "func_8010D988",
-  "text": "Best remains score 70. Local repairs 1-6 all tied; advisory indicates target computes scaled index in v0 from v1 before loading field_30, while candidate computes from v0. Next step: rewrite index expression to force the compiler to retain the signed 16-bit index in a distinct temporary before adding field_30; inspect assembly focus=mismatch.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795561000.3929152,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
   "function": "func_801133B0",
@@ -21174,15 +21129,6 @@
   "score_before": 1164,
   "score_after": 1164,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c0b9a3a3a99496a47dc6f9775a753551535e11f1af5b48f5e92e562e1b92e19d"
- },
- {
-  "function": "func_8010D988",
-  "text": "Best 70 (97.2%, revision 141db6ca87b6495001b9) rechecked this session. Only residual: two `move $v0,$zero` encode as daddu (0x102d) where target has addu (0x1021). Tried: splitting the `return 0` path through var_v0 (855, worse; branch shape changed). Next step: find a source form that makes the zero-return use a 32-bit move (e.g. return type/temp type change), testing one at a time.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795572436.849217,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
   "function": "func_80115528",
@@ -25228,15 +25174,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
-  "function": "func_8010D988",
-  "text": "Recompiled saved best with its inherited GCC2.8.1-PM profile: 70/25, same known diff (64-bit daddu move encodings; loop arithmetic instruction order; arg0 load allocated to v1). Tried compiler hypothesis explicitly: sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, score 920. The project compiler is much worse for this draft; inherited profile remains the better baseline. No verified improvement.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795582669.2384648,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_8025FD6C",
   "text": "Replaced the D_20B3DC[arg0] index with direct D_20B3DC[arg0] load in the if-branch (no inline_fn helper).\nScored 225 (89.7%). Target copies arg0 to $a1 first and materializes lui %hi(D_20B3F0) before the sltiu; candidate uses $v1 and emits the D_20B3F0 lui twice.",
   "by": "claude-haiku-low-3",
@@ -29209,15 +29146,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:9b0c7ddda5c67961306823a49a944133f0ba14237361e894c56581c3b1b19296"
  },
  {
-  "function": "func_8010D988",
-  "text": "Saved best (score 70, revision 141db6ca87b6495001b9) rechecked. Only residual: two `move $v0,$zero` encode as daddu (0x102d) where target has addu (0x1021). Tried this session: changing the return type to u32 (score 70, no effect). Earlier agents tried sn-n64-281 (920) and local repairs (best 70). Next step: find a source form where the zero return is a 32-bit move, e.g. returning a value computed from a 32-bit s32 expression instead of a literal 0.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795588531.829627,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_80104060",
   "text": "Compiled a plain pointer-walk version: score 1700, worse than saved 900. Target has three move $a0,$zero and one addu $a0,$v1,$zero that the pointer-walk C drops, and the branch shape differs. Next step: check callers and what reads $a0 after each loop, then try a loop shape that keeps those values live.",
   "by": "claude-haiku-low-8",
@@ -31285,15 +31213,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0368b10e193ceb28d3836ee6d3a4c4a7f8fc6dde8c3b9d00e142daf774837040"
  },
  {
-  "function": "func_8010D988",
-  "text": "Session attempt (haiku-low-10): restructured the fallthrough return to var_v0=0 before return; scored 855, worse than saved best 70. Zero-return still daddu (0x102d) vs target addu (0x1021). Next step: keep saved best 141db6ca87b6495001b9 and try a return expression that yields a 32-bit zero move (e.g. an s32 computed from a 32-bit expression) rather than a literal 0.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795591864.970002,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_801158E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged to leave the saved baseline (495) for the next agent. Residual from prior notes: target keeps the base in $s0 and returns $s1, while the draft returns $s0, and the sw $s0,0x10($sp) plus lui/addiu of D_8004F0A0 come before the memcpy argument setup. Next step (untested): rewrite the loop without the redundant identical if/else memcpy branches and the do/while(0) wrapper, keeping one base pointer that is returned.",
   "by": "claude-haiku-low-4",
@@ -33201,15 +33120,6 @@
   "score_before": 575,
   "score_after": 575,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
- },
- {
-  "function": "func_8010D988",
-  "text": "Not matched (score 70, 97.2%). Residual: `move $v0,$zero` encodes as daddu (0x102d) in the draft, target is addu (0x1021), same as func_8010E86C. Also `lb $v0` vs `lb $v1` register and the sll/lb order. Tried: one compile of the saved draft only (claude-haiku-low-1). Next step: test a (s32)0 / explicit s32 zero for the return-0 paths to see whether the move encoding changes; then fix the lb register.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795624705.6437736,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
   "function": "func_80244F0C",
@@ -37752,15 +37662,6 @@
   "score_after": 520
  },
  {
-  "function": "func_8010D988",
-  "text": "Stalled at saved best score 70 (97.2%, revision 141db6ca87b6495001b9). Residual: the two zero returns are `move $v0,$zero` encoded as daddu (0x102d) vs target addu (0x1021); register and order rows follow from that. Tried, no gain: u32 var_v0; hoisting var_v0=0 before the branch; literal 1 on one path; return (s32)(temp_a1 != temp_a1) for the zero path (scored 855, worse). Next step: find a source spelling for the zero return that the compiler emits as a 32-bit move, e.g. return from a shared exit label with a single s32 zero variable initialised in the else-branch only.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795660934.3530247,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_80113EA0",
   "text": "Best saved: 385 (89.0%), revision 6bc32189d1188bcf86e3. Source: `*flag = 0; if (!((arg0 + arg1) & 0x1FFF)) *flag = 1;` before the func_80113F30 call. Target's flag store is `bnel $v0,$zero` with `sb $zero` in the delay slot, then `addiu 1; sb`; the compiler emits `bnez` and a plain store instead. Tried: if/else flag store (545), ternary `? 0 : 1` (750, worse). Remaining diffs are the daddu-vs-addu move pseudos (profile residual, same as func_8010E86C) and register/order rows around the 0xA4500004 store. Next step: try a form where the store of 0 is written unconditionally and only the 1 is conditional, with `arg1` reloaded after the call.",
   "by": "claude-haiku-low-28",
@@ -41381,15 +41282,6 @@
   "score_before": 90,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:bf4156debf65769968b7d0bd9f45969cda2500186d1f75ff955fd232e5e43e94"
- },
- {
-  "function": "func_8010D988",
-  "text": "Rechecked inherited saved candidate at score 70. The 970-score direct-return version is much worse. Target confirms two zero returns use addu (not compiler-generated daddu from `return 0`), with `lb $v0` then `beqz`; saved source achieves lb register $v1, preserving best score 70. Reversing condition `!=1` to `==1` gave 270. Need source spelling/return control flow to induce target `addu $v0,$zero,$zero` and correct lb register without regressing. Best retained.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795674362.2504203,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
   "function": "func_80105B78",
@@ -45049,15 +44941,6 @@
   "score_before": 1425,
   "score_after": 575,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:0498aa94c0baca24703a39355c0c2c85888a2ed751ff9d61fd57829e795d30d7"
- },
- {
-  "function": "func_8010D988",
-  "text": "Rechecked saved candidate at 70 (revision 141db6ca87b6495001b9). Residual: both zero returns encode as daddu (0x102d) where the target uses addu (0x1021). Tried without gain: u32 var_v0, hoisting var_v0=0, literal 1 on one path, `!=1` reversed to `==1` (270), direct-return form (970). Next step: find a clean C form that makes the zero return addu; otherwise treat as a codegen limitation.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795686537.513148,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
   "function": "func_802AFF10",
@@ -53685,15 +53568,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_8010D988",
-  "text": "saved candidate recompiled; zero returns rewritten as (s32)((u32)var_v0 & 0u) and earlier variants\nscore 70 unchanged; residual is the two zero-return moves encoded daddu (0x102d) vs target addu (0x1021)",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795720176.1182392,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_80229470",
   "text": "Session claude-haiku-low-4: saved best 200 (24/25) is still the best. Rewriting the null check as `== 0` and using `&D_800596B0` directly scored 1810, worse. Open difference: target `bnel $v0,$zero,0x2c` vs candidate `bnez`. Untested idea: write the early-out as `if (v != 0) goto skip;` so the call sits on a likely-branch path.",
   "by": "claude-haiku-low-4",
@@ -58982,14 +58856,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:0498aa94c0baca24703a39355c0c2c85888a2ed751ff9d61fd57829e795d30d7"
  },
  {
-  "function": "func_8010D988",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unstarted to keep the batch moving. Previous note says the zero-argument move encodes as daddu (0x282d) where the target uses addu (0x2821). Next step: check whether the 'move $a1,$zero' comes from a literal 0 argument or an s32 variable set to 0, then try (s32)0 at that position.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795798937.749025,
-  "score_before": 70,
-  "score_after": 70
- },
- {
   "function": "func_802D9180",
   "text": "Best now 1160 (82.6%) at revision 07bd7d3d2f3226e7dd24: the draft compiles once the M2C_UNK typedef is present. Swapping the two final loads (case 3 uses D_8007E06C, case 4 uses D_8007E050) improved 1200 -> 1160. Remaining diff is branch structure: target has beq $v1,$v0 to the 0xb8 block where the candidate has bne, and the target re-enters the shared tail through two `j func_802D9180+0xf0` jumps, plus an extra lui/lw of D_8007E03C sited after the func_802D8C10 path. Next step: restructure the `temp_v0_2 != 2` check as if (temp_v0_2 == 2) { var_a1 = D_8007E03C; goto block_9; } so the branch sense matches, then recompile.",
   "by": "claude-haiku-low-3",
@@ -60742,15 +60608,6 @@
   "score_before": 365,
   "score_after": 365,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
-  "function": "func_8010D988",
-  "text": "Saved best 70 (rev 141db6ca87b6) rechecked. Residual: two zero returns emit daddu $v0,$zero,$zero (0x102d) vs target addu (0x1021); plus sll/lw order and lb register ($v1 vs $v0) that follow from allocation. Tried this session: compiler_experiments/try_compiler across gcc-2.8.1-pm -O1/-O2/-mips2/-fno-strength-reduce/-fno-schedule-insns/-fno-schedule-insns2, gcc-2.8.1-pm-sn-as, sn-n64-281 -O1/-O2, sn-n64-272-0004, gcc-egcs-2.91.66 (best 70, most far worse); explicit addend swap (80), two-temp rewrite (195), record-layout repair (70, no diff change). No C spelling changes the zero-move encoding. Suggested profile/assembler issue; share_knowledge proposal #30064771164 filed.",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795808916.5534923,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
   "function": "func_80237708",
@@ -65191,15 +65048,6 @@
   "score_before": 2680,
   "score_after": 2680,
   "handoff_inputs": "93e67bd27801ed7506dae64e51911ebb5765ed65a4e8e6be6ae44eb9e545db28:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
- },
- {
-  "function": "func_8010D988",
-  "text": "Not matched; best 70 stands. This session: compiled the saved candidate (70), and a variant returning the zero from an s32 local `zero = 0` (also 70, same diff). Remaining diff: both zero returns encode as daddu (0x102d) where the target uses addu (0x1021); the sll/lb ordering and $v0/$v1 register choice follow from it. Next step (untested): the zero return may need the value to come from a non-constant expression, e.g. `return var_v0 & 0;` or a function-scope s32 that is cleared by a store-and-reload, to get addu.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795830850.2644265,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
   "function": "func_802A5C9C",
@@ -87986,15 +87834,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
-  "function": "func_8010D988",
-  "text": "Saved best rechecks at 70 and remains the best. Tried plain `(s32)0` for zero returns: score 460, worse due to reordered/missing control flow, then restored saved best. Tried a named s32 zero local: score 70, unchanged, but byte load came out in v1 while target uses v0; target also uses addu zero moves where candidate uses daddu/move. Compiler experiments on volatile zero and +0 forms showed 1695/70/70 under a different diagnostic profile (gcc-2.8.1-pm -O1), so they provide no useful improvement evidence.\nPlain integer zero casts scored 460; named local zero scored 70 (same as baseline). Diagnostic compiler variants scored 1695/70/70 under a different compiler profile.\nThe saved C remains the best. The branch around the signed byte test must load into v0 to match; candidate loads v1. Zero-result moves are still daddu/move where target uses addu encoding.",
-  "by": "codex-gpt-6-luna-low-11",
-  "created_at": 1796073093.1234047,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_80115764",
   "text": "Restored and freshly verified saved_best at score 200/27 insns, best. Residual only three ops: target jal osCreateMesgQueue delay slot `move $a2,$v0`, while C emits addiu a2,1; two zero moves encode daddu instead of addu. Current target confirms frame 0x20, ra at 0x18, flag pointer address in v1. Found notes from multiple agents confirming many attempted strategies and same diff repeated 10 times. Re-tested handoff-suggested pointer source using fresh declarations: scored 616, worse due $s0 save/frame and address retention. No better candidate; preserve saved_best. Handoff: explore a source expression that preserves the stored flag value in v0 for the queue call, without introducing pointer lifetime/register pressure; zero move encoding differences are likely compiler profile/config intrinsic. Releasing to move on.",
   "by": "codex-gpt-6-luna-low-12",
@@ -91055,15 +90894,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5297dfb366074c0026ff1b3c78e9135611767477c3a11fa7f01c3c57506f3f14"
  },
  {
-  "function": "func_8010D988",
-  "text": "Unsigned return/local retained score 70; inlining address expression scored 315. Local record layout scored 70; hoisting guard assignment scored 680. Target uses addu zero moves where candidate uses daddu, and differs in load register and scheduling.",
-  "by": "codex-gpt-6.1-terra-10",
-  "created_at": 1796102639.8627727,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
   "function": "func_8011E320",
   "text": "64-bit argument with manual signed half conversions scored 545; compiler SN64 trial on saved C scored 500. Saved best 465 retains separate words. Next investigate compiler profile and 64-bit argument ABI.",
   "by": "codex-gpt-6.1-terra-6",
@@ -91936,15 +91766,6 @@
   "score_before": 85,
   "score_after": 85,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
- },
- {
-  "function": "func_8010D988",
-  "text": "Saved best rechecks at 880. Clean rewrites (early returns, `ret=0; if(..) ret=1;`, a `flags` local) all score 1230 because the compiler emits `andi; sltu $v0,$zero,$v0` and branches the other way (beq vs bne). The target uses branches: `bne $v1,$v0`, then `lb 0x64($a0); beqz; addu $v0,$zero,$zero; jr; addiu $v0,1` in the slot, and `lhu; andi; bnez; addiu $v0,1; addu $v0,$zero,$zero`. Restore saved_best.",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796166149.0829954,
-  "score_before": 890,
-  "score_after": 890,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
   "function": "func_802228F0",
@@ -93040,5 +92861,184 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Best 1175 (53%) with the m2c draft structure using explicit byte-offset loads: temp = *(void**)(D_8007AFF8+0x10C); cond = *(s16*)(temp->+0x30 array elem*0x38 + 0x2E)==1; then return 1 if *(s8*)(arg0+0x64) else 0. Remaining diff: target returns via `addiu v0,zero,1` / `move v0,zero` in the bytes-level order, and the final return compiles as sltu (boolean) in mine. Next step: write the final returns as direct constants 0/1 in each branch (no var_v0), and make the 0x64 test `if (*(s8 *)(arg0+0x64)) return 1; return 0;` with arg0 typed as u8 *.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795492073.8916438,
+  "score_before": 1175,
+  "score_after": 1175,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Two fresh forms, both worse than saved 770: (a) explicit if/return-1/return-0 form scored 1290; (b) return-bool form (arg0[0x64] != 0; (a1[0x1C]&2)!=0) scored 1620. Verified the elem address is a1->0x30 + (s16)a1->4 * 0x38 (sll3/subu/sll3 = *56). Target's second path is lhu 0x1C / andi 2 / bnez with v0=1 delay slot, i.e. returns 1 when the bit is set. Compiler keeps the `== 1` test and the 0x64 test as separate branches; the target has a bne to the 0x1C path with the beqz/bnez sequence. Next step: keep the saved 770 and try ordering the second path as `if (a1 bit) return 1; return 0;` with the first-test branch written as `if (elem != 1) goto` style.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795548635.8996744,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "My clean rewrite scored 1290, worse than the saved best 770. It mis-models control flow: the target returns 1 in two places (the flag at +0x2E, then the bit test at 0x1C with andi 2), and the 0x64 test is reached only on the first path. The `== 1` test uses bne on the loaded value. Next step: restore saved_best (770), then keep the explicit two-return structure and fix the branch order to match bne $v1,$v0 with the 0x64 byte test after it.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795554038.0602243,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Saved best improved 770\u2192460: invert branch structure (470), then add pointer base after scaled index (460). Extra repair probes stayed at 460 or regressed; SN64 281 trial scored 1340 vs assigned compiler. Remaining differences include address register allocation and return block (target beqz with zero/one constants; candidate sltu). Shared-result bool-like second branch regressed to 970.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795555925.5335636,
+  "score_before": 1290,
+  "score_after": 460,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Best remains score 70. Local repairs 1-6 all tied; advisory indicates target computes scaled index in v0 from v1 before loading field_30, while candidate computes from v0. Next step: rewrite index expression to force the compiler to retain the signed 16-bit index in a distinct temporary before adding field_30; inspect assembly focus=mismatch.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795561000.3929152,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Best 70 (97.2%, revision 141db6ca87b6495001b9) rechecked this session. Only residual: two `move $v0,$zero` encode as daddu (0x102d) where target has addu (0x1021). Tried: splitting the `return 0` path through var_v0 (855, worse; branch shape changed). Next step: find a source form that makes the zero-return use a 32-bit move (e.g. return type/temp type change), testing one at a time.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795572436.849217,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Recompiled saved best with its inherited GCC2.8.1-PM profile: 70/25, same known diff (64-bit daddu move encodings; loop arithmetic instruction order; arg0 load allocated to v1). Tried compiler hypothesis explicitly: sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, score 920. The project compiler is much worse for this draft; inherited profile remains the better baseline. No verified improvement.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795582669.2384648,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Saved best (score 70, revision 141db6ca87b6495001b9) rechecked. Only residual: two `move $v0,$zero` encode as daddu (0x102d) where target has addu (0x1021). Tried this session: changing the return type to u32 (score 70, no effect). Earlier agents tried sn-n64-281 (920) and local repairs (best 70). Next step: find a source form where the zero return is a 32-bit move, e.g. returning a value computed from a 32-bit s32 expression instead of a literal 0.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795588531.829627,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Session attempt (haiku-low-10): restructured the fallthrough return to var_v0=0 before return; scored 855, worse than saved best 70. Zero-return still daddu (0x102d) vs target addu (0x1021). Next step: keep saved best 141db6ca87b6495001b9 and try a return expression that yields a 32-bit zero move (e.g. an s32 computed from a 32-bit expression) rather than a literal 0.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795591864.970002,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Not matched (score 70, 97.2%). Residual: `move $v0,$zero` encodes as daddu (0x102d) in the draft, target is addu (0x1021), same as func_8010E86C. Also `lb $v0` vs `lb $v1` register and the sll/lb order. Tried: one compile of the saved draft only (claude-haiku-low-1). Next step: test a (s32)0 / explicit s32 zero for the return-0 paths to see whether the move encoding changes; then fix the lb register.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795624705.6437736,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Stalled at saved best score 70 (97.2%, revision 141db6ca87b6495001b9). Residual: the two zero returns are `move $v0,$zero` encoded as daddu (0x102d) vs target addu (0x1021); register and order rows follow from that. Tried, no gain: u32 var_v0; hoisting var_v0=0 before the branch; literal 1 on one path; return (s32)(temp_a1 != temp_a1) for the zero path (scored 855, worse). Next step: find a source spelling for the zero return that the compiler emits as a 32-bit move, e.g. return from a shared exit label with a single s32 zero variable initialised in the else-branch only.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795660934.3530247,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Rechecked inherited saved candidate at score 70. The 970-score direct-return version is much worse. Target confirms two zero returns use addu (not compiler-generated daddu from `return 0`), with `lb $v0` then `beqz`; saved source achieves lb register $v1, preserving best score 70. Reversing condition `!=1` to `==1` gave 270. Need source spelling/return control flow to induce target `addu $v0,$zero,$zero` and correct lb register without regressing. Best retained.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795674362.2504203,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Rechecked saved candidate at 70 (revision 141db6ca87b6495001b9). Residual: both zero returns encode as daddu (0x102d) where the target uses addu (0x1021). Tried without gain: u32 var_v0, hoisting var_v0=0, literal 1 on one path, `!=1` reversed to `==1` (270), direct-return form (970). Next step: find a clean C form that makes the zero return addu; otherwise treat as a codegen limitation.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795686537.513148,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "saved candidate recompiled; zero returns rewritten as (s32)((u32)var_v0 & 0u) and earlier variants\nscore 70 unchanged; residual is the two zero-return moves encoded daddu (0x102d) vs target addu (0x1021)",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795720176.1182392,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unstarted to keep the batch moving. Previous note says the zero-argument move encodes as daddu (0x282d) where the target uses addu (0x2821). Next step: check whether the 'move $a1,$zero' comes from a literal 0 argument or an s32 variable set to 0, then try (s32)0 at that position.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795798937.749025,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Saved best 70 (rev 141db6ca87b6) rechecked. Residual: two zero returns emit daddu $v0,$zero,$zero (0x102d) vs target addu (0x1021); plus sll/lw order and lb register ($v1 vs $v0) that follow from allocation. Tried this session: compiler_experiments/try_compiler across gcc-2.8.1-pm -O1/-O2/-mips2/-fno-strength-reduce/-fno-schedule-insns/-fno-schedule-insns2, gcc-2.8.1-pm-sn-as, sn-n64-281 -O1/-O2, sn-n64-272-0004, gcc-egcs-2.91.66 (best 70, most far worse); explicit addend swap (80), two-temp rewrite (195), record-layout repair (70, no diff change). No C spelling changes the zero-move encoding. Suggested profile/assembler issue; share_knowledge proposal #30064771164 filed.",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795808916.5534923,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Not matched; best 70 stands. This session: compiled the saved candidate (70), and a variant returning the zero from an s32 local `zero = 0` (also 70, same diff). Remaining diff: both zero returns encode as daddu (0x102d) where the target uses addu (0x1021); the sll/lb ordering and $v0/$v1 register choice follow from it. Next step (untested): the zero return may need the value to come from a non-constant expression, e.g. `return var_v0 & 0;` or a function-scope s32 that is cleared by a store-and-reload, to get addu.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795830850.2644265,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Saved best rechecks at 70 and remains the best. Tried plain `(s32)0` for zero returns: score 460, worse due to reordered/missing control flow, then restored saved best. Tried a named s32 zero local: score 70, unchanged, but byte load came out in v1 while target uses v0; target also uses addu zero moves where candidate uses daddu/move. Compiler experiments on volatile zero and +0 forms showed 1695/70/70 under a different diagnostic profile (gcc-2.8.1-pm -O1), so they provide no useful improvement evidence.\nPlain integer zero casts scored 460; named local zero scored 70 (same as baseline). Diagnostic compiler variants scored 1695/70/70 under a different compiler profile.\nThe saved C remains the best. The branch around the signed byte test must load into v0 to match; candidate loads v1. Zero-result moves are still daddu/move where target uses addu encoding.",
+  "by": "codex-gpt-6-luna-low-11",
+  "created_at": 1796073093.1234047,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Unsigned return/local retained score 70; inlining address expression scored 315. Local record layout scored 70; hoisting guard assignment scored 680. Target uses addu zero moves where candidate uses daddu, and differs in load register and scheduling.",
+  "by": "codex-gpt-6.1-terra-10",
+  "created_at": 1796102639.8627727,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_8010D988",
+  "text": "Saved best rechecks at 880. Clean rewrites (early returns, `ret=0; if(..) ret=1;`, a `flags` local) all score 1230 because the compiler emits `andi; sltu $v0,$zero,$v0` and branches the other way (beq vs bne). The target uses branches: `bne $v1,$v0`, then `lb 0x64($a0); beqz; addu $v0,$zero,$zero; jr; addiu $v0,1` in the slot, and `lhu; andi; bnez; addiu $v0,1; addu $v0,$zero,$zero`. Restore saved_best.",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796166149.0829954,
+  "score_before": 890,
+  "score_after": 890,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  }
 ]
