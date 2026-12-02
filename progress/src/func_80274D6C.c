@@ -21,7 +21,6 @@ s32 func_80274D6C(s32 arg0, f32 arg1) {
             D_8007AFF8->unk70.y = D_80075568[3].y;
             D_8007AFF8->unk70.z = D_80075568[3].z;
             D_8007AFF8->unk44 |= 0x40;
-            D_8007AFF8->unk3C = 2;
             func_802776D8(arg0 & 0xFF);
             func_802753F0();
             return 1;

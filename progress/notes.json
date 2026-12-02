@@ -7705,15 +7705,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f1f8dc60cb25ada105b8b3ffb14747ed1f4c25010cb408fa994a46badc8d71a5"
  },
  {
-  "function": "func_80274D6C",
-  "text": "Verified best is score 4885, improved from baseline 6590 by typing the vector fields as f32; keep revision 5e62f92d6a88dda0fe94/saved best. Residual mismatch strongly suggests D_80075568 is a struct at 0x80075568 with float fields at +0x24,+0x28,+0x2C; typed loads must remain direct offsets from the base, not M2C_FIELD's global pseudo-scalar which resolves 0x8007558C. Candidate's current M2C_UNK extern type for D_80075568 likely causes that addressing bug. Next experiment: declare `extern struct { char pad[0x24]; f32 x,y,z; } D_80075568;` or use base pointer to 0x80075568 with explicit offset casts, preserving target order (store +0x70, load +0x28, store +0x74, load +0x2C, store +0x78). Do not assume this will improve without testing. Earlier loop indexing target uses u8 index*0x6C, with item float +0x30; current stride expression was incorrect.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795499220.1118226,
-  "score_before": 6590,
-  "score_after": 4885,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
- },
- {
   "function": "func_8024059C",
   "text": "Unmatched. My compile was a stub (41 of 109 target insns), score 10965, worse than saved best 10160. Linker could not resolve sqrtf: it must be renamed to the address the assembly calls (rename_symbol) before any real compile. Target is a float vector routine (add/sub.s on arg0/arg1 components, sqrt of a squared sum, constant loads from 0x202790/0x202794). Next step: rename the sqrt callee, then rebuild the full body from the assembly, starting with the 3 stores of arg0 into arg3 and the lwc1/add.s pairs.",
   "by": "claude-haiku-low-6",
@@ -33630,15 +33621,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5540f291a368b20a89ef6d157181ae191e85f993cb476b06f9c4067fc56de5ed"
  },
  {
-  "function": "func_80274D6C",
-  "text": "Saved best 4350 (102 vs target 104 insns). Correcting the output globals from scalars to arrays improved 5515\u21924350. Remaining principal mismatch is D_80075568: target materializes its base address then loads offsets 0x24/0x28/0x2c; candidate treats it as a scalar and references D_8007558C etc. Global type/address repairs were exhausted without improvement. Target call func_8026FCC4's prototype correction also retained best. Next step: represent D_80075568 as an array/pointer while preserving accesses relative to the base (target base + offsets), then inspect that call's float/int argument staging.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795627021.914284,
-  "score_before": 4350,
-  "score_after": 4350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
- },
- {
   "function": "func_80114438",
   "text": "Session claude-haiku-low (this run): no match. Tried (1) loop bound via `u8 *countp = &D_8004EDEC` with `i < *countp`: scored 550, worse; (2) `int count = D_8004EDEC;` hoisted before ptr init: scored 475, worse. Both worse than saved best 410 (rev 18116a0c49d79a14170d), which was not restored, so the saved best stands. Target loads D_8004EDEC via `lui $v1; addiu $v1,$v1,%lo; lbu $v0,($v1)` and keeps that address in $t2 for a later reload at [38], while the draft folds the load into %lo(...) and reloads from $t3. Next step: restore saved_best and try a single pointer `u8 *countp` that is loaded once and reused for the second `lbu` at the end of the loop body, not re-derived from the global.\ncountp = &D_8004EDEC with i < *countp; int count = D_8004EDEC hoisted\n550 and 475, both worse than saved 410",
   "by": "claude-haiku-low-3",
@@ -52171,15 +52153,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:15b5ce3633ceb0e7aec9f91654dd1190bf4c45a16b025963e6b0f2932a8c5faa"
  },
  {
-  "function": "func_80274D6C",
-  "text": "Focused struct layout rewrite improved saved best from 4350 to 3685: D_80075568 is a position-like object with f32 fields at +0x24/+0x28/+0x2c. Subsequent repair batch had no better candidate; treating D_8006A4FC as pointer-to-vector regressed to 4145. Best source retained (score 3685) leaves yaw field offset incorrectly at +0x8c in the source; target accesses object +0x6c. Target later loads D_8006A4FC global pointer then fields +0x24/+0x28/+0x2c. Keep best source and fix yaw offset first; then model D_8006A4FC pointer semantics carefully because the naive dereference worsened score.\nPosition record typing scored 3685 vs baseline 4350; local repairs tied or worsened; pointer dereference rewrite scored 4145.\nGlobal D_80075568 float vector fields now compile as base address plus offsets; target still expects object field at 0x6c, and D_8006A4FC requires additional investigation.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795714635.7693384,
-  "score_before": 5930,
-  "score_after": 3685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
- },
- {
   "function": "func_80252424",
   "text": "Saved candidate remains 3706 (rechecked), target 105 instructions, candidate 107. One six-variant local repair batch found no improvements; branch-orientation variant regressed to 3911. Main unresolved mismatch is prologue/frame allocation: target frame -0x28, saves ra at 0x20 and s3..s0; candidate has an extra s4 save and ra at 0x24. Try reducing live range / eliminating extra s4 by restructuring temp_s0/temp_s1 pointers while preserving control flow.",
   "by": "codex-gpt-6-luna-low-7",
@@ -53053,15 +53026,6 @@
   "created_at": 1795718534.0195003,
   "score_before": 1865,
   "score_after": 1865
- },
- {
-  "function": "func_80274D6C",
-  "text": "Yaw field is at Obj +0x6C (not +0x8C): changing the pad to 0x6C improved the saved best 3685 -> 3385 (revision ceb1d9c3fed023fdf5f1, the best so far). Tried hoisting D_8007AFF8 into a local Obj *o: worse (3490, revision 0c0579a6d04aff7c6ef4); do not repeat. Remaining diffs: target reloads D_8007AFF8 from $t1 for each use and does two subu/sll index sequences, loads 4($a2) twice, and uses addiu $t0 for D_8007AFD0. Next step: keep the 0x6C struct, and try writing the object-field stores with direct D_8007AFF8->field references (no local) to keep the lui $t1 reuse.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795718555.3834848,
-  "score_before": 3685,
-  "score_after": 3385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
  },
  {
   "function": "func_802234F4",
@@ -65622,15 +65586,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4be40a5fdbbae501efb2b6d8ec95fb3341dd2c55a3964e0f716426287b212c81"
  },
  {
-  "function": "func_80274D6C",
-  "text": "Session at low effort; not matched. Current best 3100 (rev ceb1d9c3fed023fdf5f1, 95 vs 104 insns). Remaining diffs: target loads D_8007AFF8 into $t1 once and reuses it; candidate reloads via $a2 and stores yaw then flag. Target stores 0x70/0x74 before 0x78 with lwc1 of D_80075568 fields interleaved. Next step: keep D_8007AFF8 in a local for the store block only in the arg1==0 path, and check the D_212078 offset-0x30 load order against the target.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795835867.3228304,
-  "score_before": 3100,
-  "score_after": 3100,
-  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
- },
- {
   "function": "func_8026FB38",
   "text": "Not matched. Saved best is still 6839 (703a2186...). Two rewrites tried this claim, both scoring 7874: (1) explicit s8/f32 field casts with early return, (2) the same with the temp locals removed. Dropping the locals had no effect on the score. The target frame is 0x28 with ra at 0x20; mine is 0x40 with ra at 0x38, so the target has fewer live locals or spills. Target loads D_8007AFF8 into $a1 while mine uses $a0. Next step: restore saved_best and work from it, not from the 7874 rewrites. Then find which local forces the 0x40 frame (suspect the double conversions, since mine shows cvt.d.s and sdc1 spills that the target lacks).",
   "by": "claude-haiku-low-8",
@@ -75704,15 +75659,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a44a998fedc700a3e2e638cb8089dc89ce2f1ebf2917fe4cfec7d8802527de72"
  },
  {
-  "function": "func_80274D6C",
-  "text": "Best 2205 (78.7%), revision 80db8bd0748e67bebe73; compiles with declared externs. Released early, not at 6 compiles: the remaining diff is structural, not a one-line fix. Target reloads D_8007AFF8 into $t1 for each use and computes the float compare via $f1; ours uses $a2/$f2. Target also has the D_8007AFC0/D_8006A4FC address math (lui $v1 + subu/sll indexing, lbu 0x40) that the candidate does not reproduce, and it lacks our `swc1 $f4,0x10($sp)` spill. Next step: rewrite the D_8007AFC0 block with index arithmetic (`D_8007AFC0[i]` via a loop or an explicit base pointer) to recover the subu/sll pair, then re-check the lui $t1 reuse of D_8007AFF8. Do not resubmit the same source: it gives 2205 again.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795939433.1745,
-  "score_before": 2205,
-  "score_after": 2205,
-  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
- },
- {
   "function": "func_80103BD8",
   "text": "Rechecked current rewrite and retained score 2335 (83.5%; 138/142 insns), same as saved best. Major residual remains register allocation/control-flow around list pointer/sorting pass. Target begins loading global base into $v0 then list head into $a0; candidate uses $a0 as base and loses the target's $s3 saved-head lifetime. Target's inner list loop uses sll index by 16 before addressing, candidate folds to arithmetic shift. Conditional tail differs: target beqz $a1,0xa4 and later beqz $s3,0x218; candidate uses $v1/$v0 and branches to 0xa0/0x208. Prior attempts include six local repairs and many automatic variants; do not repeat guard_copy_cse_barrier variants. Next step: rewrite the initial list traversal to keep a separate saved head pointer and use explicit 16-bit shifted index temporaries, then recompile.",
   "by": "codex-gpt-6-luna-low-1",
@@ -85219,15 +85165,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:39c127daf05494c20b5402d9bba6ab577cdf89804a483bfb62f969c436ca91c0"
  },
  {
-  "function": "func_80274D6C",
-  "text": "Stopped at low effort. Best remains 2205 (rev 5eeb77bcb8adb36337ab, unchanged). Tried: rewriting the D_8006A4FC block with a local base pointer (rev 82c0149e08c5b857e638): score unchanged at 2205, same diff. Residual is structural: target builds the D_8006A4FC/D_8007AFC0 indexing with `lui $v1,%hi(D_8006A4FC)`, `subu $v0,$v0,$v1` x2, `sll $v0,$v0,2` x2 and `lbu $v1,0x40($v0)`, and reloads D_8007AFF8 via $t1; the candidate has `lb $v0,%lo(D_212078)($v0)` and an extra `swc1 $f4,0x10($sp)`. Untested next step: express the D_8006A4FC access as an index computed from a u8 offset (e.g. ((u8*)D_8006A4FC)[idx*4]) so the subu/sll pair appears, and check where the lbu 0x40 comes from.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795969354.7641072,
-  "score_before": 2205,
-  "score_after": 2205,
-  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
- },
- {
   "function": "func_8021FDEC",
   "text": "Saved best remains 2498. Tried narrowing arg6/arg8/arg9/arg10 to u8 (score 2663, worse) and restored saved best. Main residual is frame/prologue: target frame 0x50 and saves $s4,$s7,$fp,$s5,$s6; candidate frame 0x48 with different register allocation. Stack arguments at entry include offsets 0x60/64/6a/6e/70/74/78/7c. Next inspect callers/signature types and frame-driving local lifetimes before tuning registers.",
   "by": "codex-gpt-6-luna-low-7",
@@ -91333,15 +91270,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d1e9febddaddc53fedff7b6c0fc48aa2af4d9192daff6ecef3b2f644a68d6d3f"
  },
  {
-  "function": "func_80274D6C",
-  "text": "Compiled once with extern f32 D_214230/34/38/3C instead of *(f32*)addr casts: score 1920, worse than saved best (cast version). Externs emit lui $v0/%hi reloc instead of target's `lui $at,0x21; lwc1 $f1,0x4230($at)` \u2014 absolute-address casts are right for those constants. Remaining diff is scheduling/regalloc around the D_8007AFF8 reloads. Next step: try_local_repairs on the saved-best (cast) revision d892c010bd3e20c0e4e9.",
-  "by": "claude-sonnet-5-5-4",
-  "created_at": 1796152827.3678582,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
- },
- {
   "function": "func_80260CA0",
   "text": "Improved from 805 to 745 (rev 3ccf24b3380ab134bd02). Dropped the do{}while(0) wrappers and the `n` temp, with `j` as a separate local. Tried `*dst=-1`, `src=base` header checks and `count=*src++`. All three gave the identical 745 diff, so they do nothing. The compiler still uses one extra callee-saved register (args in s5/s6, target s4/s5) and emits `ori s7,0xffff` where the target has `addiu s7,-1`. I am stopping because three different source shapes give the same instructions. Next step: change the terminator store to a hoisted s32 local `neg = -1` stored as u16, and remove one live local, for example by computing `record` only inside the n!=0 branch.",
   "by": "claude-sonnet-5-5-1",
@@ -93040,5 +92968,77 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80274D6C",
+  "text": "Verified best is score 4885, improved from baseline 6590 by typing the vector fields as f32; keep revision 5e62f92d6a88dda0fe94/saved best. Residual mismatch strongly suggests D_80075568 is a struct at 0x80075568 with float fields at +0x24,+0x28,+0x2C; typed loads must remain direct offsets from the base, not M2C_FIELD's global pseudo-scalar which resolves 0x8007558C. Candidate's current M2C_UNK extern type for D_80075568 likely causes that addressing bug. Next experiment: declare `extern struct { char pad[0x24]; f32 x,y,z; } D_80075568;` or use base pointer to 0x80075568 with explicit offset casts, preserving target order (store +0x70, load +0x28, store +0x74, load +0x2C, store +0x78). Do not assume this will improve without testing. Earlier loop indexing target uses u8 index*0x6C, with item float +0x30; current stride expression was incorrect.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795499220.1118226,
+  "score_before": 6590,
+  "score_after": 4885,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
+ },
+ {
+  "function": "func_80274D6C",
+  "text": "Saved best 4350 (102 vs target 104 insns). Correcting the output globals from scalars to arrays improved 5515\u21924350. Remaining principal mismatch is D_80075568: target materializes its base address then loads offsets 0x24/0x28/0x2c; candidate treats it as a scalar and references D_8007558C etc. Global type/address repairs were exhausted without improvement. Target call func_8026FCC4's prototype correction also retained best. Next step: represent D_80075568 as an array/pointer while preserving accesses relative to the base (target base + offsets), then inspect that call's float/int argument staging.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795627021.914284,
+  "score_before": 4350,
+  "score_after": 4350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
+ },
+ {
+  "function": "func_80274D6C",
+  "text": "Focused struct layout rewrite improved saved best from 4350 to 3685: D_80075568 is a position-like object with f32 fields at +0x24/+0x28/+0x2c. Subsequent repair batch had no better candidate; treating D_8006A4FC as pointer-to-vector regressed to 4145. Best source retained (score 3685) leaves yaw field offset incorrectly at +0x8c in the source; target accesses object +0x6c. Target later loads D_8006A4FC global pointer then fields +0x24/+0x28/+0x2c. Keep best source and fix yaw offset first; then model D_8006A4FC pointer semantics carefully because the naive dereference worsened score.\nPosition record typing scored 3685 vs baseline 4350; local repairs tied or worsened; pointer dereference rewrite scored 4145.\nGlobal D_80075568 float vector fields now compile as base address plus offsets; target still expects object field at 0x6c, and D_8006A4FC requires additional investigation.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795714635.7693384,
+  "score_before": 5930,
+  "score_after": 3685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
+ },
+ {
+  "function": "func_80274D6C",
+  "text": "Yaw field is at Obj +0x6C (not +0x8C): changing the pad to 0x6C improved the saved best 3685 -> 3385 (revision ceb1d9c3fed023fdf5f1, the best so far). Tried hoisting D_8007AFF8 into a local Obj *o: worse (3490, revision 0c0579a6d04aff7c6ef4); do not repeat. Remaining diffs: target reloads D_8007AFF8 from $t1 for each use and does two subu/sll index sequences, loads 4($a2) twice, and uses addiu $t0 for D_8007AFD0. Next step: keep the 0x6C struct, and try writing the object-field stores with direct D_8007AFF8->field references (no local) to keep the lui $t1 reuse.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795718555.3834848,
+  "score_before": 3685,
+  "score_after": 3385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
+ },
+ {
+  "function": "func_80274D6C",
+  "text": "Session at low effort; not matched. Current best 3100 (rev ceb1d9c3fed023fdf5f1, 95 vs 104 insns). Remaining diffs: target loads D_8007AFF8 into $t1 once and reuses it; candidate reloads via $a2 and stores yaw then flag. Target stores 0x70/0x74 before 0x78 with lwc1 of D_80075568 fields interleaved. Next step: keep D_8007AFF8 in a local for the store block only in the arg1==0 path, and check the D_212078 offset-0x30 load order against the target.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795835867.3228304,
+  "score_before": 3100,
+  "score_after": 3100,
+  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
+ },
+ {
+  "function": "func_80274D6C",
+  "text": "Best 2205 (78.7%), revision 80db8bd0748e67bebe73; compiles with declared externs. Released early, not at 6 compiles: the remaining diff is structural, not a one-line fix. Target reloads D_8007AFF8 into $t1 for each use and computes the float compare via $f1; ours uses $a2/$f2. Target also has the D_8007AFC0/D_8006A4FC address math (lui $v1 + subu/sll indexing, lbu 0x40) that the candidate does not reproduce, and it lacks our `swc1 $f4,0x10($sp)` spill. Next step: rewrite the D_8007AFC0 block with index arithmetic (`D_8007AFC0[i]` via a loop or an explicit base pointer) to recover the subu/sll pair, then re-check the lui $t1 reuse of D_8007AFF8. Do not resubmit the same source: it gives 2205 again.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795939433.1745,
+  "score_before": 2205,
+  "score_after": 2205,
+  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
+ },
+ {
+  "function": "func_80274D6C",
+  "text": "Stopped at low effort. Best remains 2205 (rev 5eeb77bcb8adb36337ab, unchanged). Tried: rewriting the D_8006A4FC block with a local base pointer (rev 82c0149e08c5b857e638): score unchanged at 2205, same diff. Residual is structural: target builds the D_8006A4FC/D_8007AFC0 indexing with `lui $v1,%hi(D_8006A4FC)`, `subu $v0,$v0,$v1` x2, `sll $v0,$v0,2` x2 and `lbu $v1,0x40($v0)`, and reloads D_8007AFF8 via $t1; the candidate has `lb $v0,%lo(D_212078)($v0)` and an extra `swc1 $f4,0x10($sp)`. Untested next step: express the D_8006A4FC access as an index computed from a u8 offset (e.g. ((u8*)D_8006A4FC)[idx*4]) so the subu/sll pair appears, and check where the lbu 0x40 comes from.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795969354.7641072,
+  "score_before": 2205,
+  "score_after": 2205,
+  "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
+ },
+ {
+  "function": "func_80274D6C",
+  "text": "Compiled once with extern f32 D_214230/34/38/3C instead of *(f32*)addr casts: score 1920, worse than saved best (cast version). Externs emit lui $v0/%hi reloc instead of target's `lui $at,0x21; lwc1 $f1,0x4230($at)` \u2014 absolute-address casts are right for those constants. Remaining diff is scheduling/regalloc around the D_8007AFF8 reloads. Next step: try_local_repairs on the saved-best (cast) revision d892c010bd3e20c0e4e9.",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796152827.3678582,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ba513e35ed260bc8508096236817dcbf220f0b3b30ce9e509aea3325f68042b5"
  }
 ]
