@@ -914,15 +914,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4e24762e548c7f2568861d3a2bf2bf282856441fdb29783f6d8431fe7feeb138"
  },
  {
-  "function": "func_80246834",
-  "text": "Stuck at 1005. Target is 56 insns vs mine 54: target loads idx with lh (for ents index) early, then reloads with lhu + sll16/sra16 after the flags load, compares to count in shared code after if/else merge (a3=v, sll in delay slots). Mine CSEs to one lh load. Tried u16/s16 field, casts, pointer-cast, union, reorder of D_8006A4FC store, temp k. All 1005. Next step: maybe the original has idx read through a different object/alias (e.g. a second pointer or a function-call-less macro) so the compiler can't CSE; or the compare uses a separate local s16 loaded after the if/else.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795233850.8184981,
-  "score_before": 1005,
-  "score_after": 1005,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_80274124",
   "text": "Best 340 (rev d8d6d70c366cca0f93d9): all matches except target has unchecked 'divu $zero,$v0,$s1; mfhi' (no bnez/break 7) and thus tail branch offsets differ. Same blocker as func_802721D8. Struct row size 0x6C, b4D is s8 with `if (p->b4D-- <= 0)`. Tried u8/u16/s32 divisor types, casts, other compilers, flags (-mno-check-zero-division invalid). Next step: find how any matched func emits unchecked div (maybe different compiler range/hand asm).",
   "by": "api-claude-sonnet-5-5-3",
@@ -2587,15 +2578,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:65bd85bbe38351c9e439c8becfb9f0ac40460e4b14b4fc8b297560b6bed70f25"
- },
- {
-  "function": "func_80246834",
-  "text": "Verified saved baseline score 1080. Existing handoff says repeated type/index/cast/union variants did not beat 1005; rechecked current baseline 1080. I tried built-in local repair families (weights, signedness, address temp, byte offset): no improvement; u32 worsened, do-wrapper/address local neutral. Read target: separate signed `lh idx` for pointer offset, then reload `lhu idx` and shift/sign-extend after flags. Candidate CSEs idx; first major mismatch is that and downstream register/order. Target computes e=t->ents + signed idx before writing D_8006A4FC, then reloads unsigned idx after flags for count check. Next: express pointer offset and later unsigned count test via two distinct volatile reads of `arg0->idx` or volatile-qualified idx member to defeat CSE while retaining signed first read.",
-  "by": "codex-gpt-6-luna-low-3",
-  "created_at": 1795489245.0519078,
-  "score_before": 1080,
-  "score_after": 1080,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_802617E0",
@@ -15196,15 +15178,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:413be2badefa96c1546aecafc4ea3a6c32a26ce9bb25ac39fea69961b4b0753c"
  },
  {
-  "function": "func_80246834",
-  "text": "Releasing now: the handed candidate (rev f957eb9289e4) is a regression at 930 against the saved 1080, and the shape change that would close the gap (second s16 load of idx after the flags branch) is structural, not a single-edit repair, so it is not worth burning compiles here. Restore saved_best (1080) first. Next step: try the second s16 idx read after the flags branch from the 1080 source.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795548075.8191593,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_8026F800",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nCurrent-input baseline rechecks at score 5; handoff's `next = s + 1; p->cur = next; c = next;` rewrite also scores 5, retaining only target addiu $v0,$a2,2 vs candidate $v0,$a0,2 at instruction row 21. Six local repairs (loop_weight_scope, allocation_schedule_bridge, repeated declaration-order variants) all tie at 5 and hit unchanged-output limit. Need alter the lifetime/value binding that makes compiler use `$a2` rather than `$a0`; no source change found yet.",
   "by": "codex-gpt-6-luna-low-1",
@@ -17278,15 +17251,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:aab499ee34078eb2e88480cb1e72d89ee77a0b9adeb48a0a98089d299b836a66"
  },
  {
-  "function": "func_80246834",
-  "text": "Best score stays 930 (revision c47f22b0019d260f27c7, the 1580 regression was undone). Tried: moving `e = t->ents + idx` after the flags branch (1580, worse) and re-reading `arg0->idx` after the flags branch (930, same, already judged). Remaining diff: target keeps `lh $v1,0x14($s1)` and `lhu $a0,0x14($s1)`-style load ordering with `sll $v0,$a0,0x10` twice and `sra` before the branch; draft does `beqz $v0` with the cast chain flattened. Next step: write the idx comparison as `(s16)arg0->idx < t->count` with signed s16 arithmetic (no u16 cast) so the sign-extension `sll/sra` pair is emitted before the branch, leaving the `e` load where it is.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795553644.4707005,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_802617E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by unit data, not C. The only residual is the float constant 2147483648.0f loaded via lui $at,0x21 / lwc1 -0x23a8($at) (ROM 0x20DC58); our build emits ?.rdata with no mapping, so the rodata address for code_80255E40 needs fixing in the unit. Best stays 300 (rev f3df748ec79feb15054a). Source variants tried 7+ times, all the same output. Next step: map the rodata for code_80255E40 before more C edits.",
   "by": "claude-haiku-low-4",
@@ -17823,15 +17787,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:6a36c08e3524d947161bc9b1d16c707b1ae6e571694641b9bc7296081bbebb22"
- },
- {
-  "function": "func_80246834",
-  "text": "Current saved candidate score 930. Tested pointer-computation placement after global store: 930 unchanged (duplicate diff); moving it after flags branch scored 1420. Target reads s16 idx at entry for index/scale, then lhu idx again after branch; forms ((u16)idx)<<16 and sra to signed for compare; pointer arithmetic uses first value. Next try separate `s16 index` and a later `u16 idx` reread after flags branch. Must test from saved baseline. Local repairs historically 4 trials best 1080, deep permuter not improving.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795554976.8035128,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_80274124",
@@ -19212,15 +19167,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
-  "function": "func_80246834",
-  "text": "Rechecked best remains score 930. Distinct signed/unsigned idx locals and casts compiled to same diff; moving D_8006A4FC store ahead/behind entry pointer likewise no assembly difference. Two attempted added scopes initially missed closing braces and did not compile; recovered and continued. Target after null check: lh signed idx for pointer arithmetic, then load ent base and store global; later lhu reread idx before flags branch, sll idx<<16 in branch delay and again on jump path, then sra for signed count comparison. Candidate tends to coalesce idx into one `lh`, test `beqz $v0` (vs target `beqz $v1`) and misses distinct unsigned reread/shift sequence. Residual focused around indices 9-20; repeated reshaping unchanged. Best candidate f957eb9289e4f6b0aaba.\nSeparate s16/u16 idx locals (same diff); swapped global store and pointer calc order (same diff).\nTry avoid compare simplification by storing `arg0->idx` in a genuinely unsigned 32-bit temporary and comparing count against `(s16)(idx << 16) >> 16`, while leaving the pointer index as its own signed read. Goal reproduce lhu + sll/sra schedule, not merely equivalent signed comparison.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795560515.2736185,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_80112470",
   "text": "Best score remains 300 (46/48 instructions), residual only jump-table relocations: target lui $at,0x10; lw $v0,0x2330($at), C switch emits %hi/%lo(?local) and .rodata+0x0 linker warning. Direct manual table-read+dispatch was much worse (2110); switch(arg1 - 0) unchanged at 300. Historical local match and twin have same issue. Next step: experiment with a named absolute-address table symbol at 0x102330 or type/layout so compiler switch lowering binds to fixed ROM table.",
   "by": "codex-gpt-6-luna-low-1",
@@ -20302,15 +20248,6 @@
   "score_before": 455,
   "score_after": 455,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b35e321c911a76e3c996db8740d8898d6116a0975dfd8aa82bf1c2a276b6dd64"
- },
- {
-  "function": "func_80246834",
-  "text": "(a) separate s16 index read at entry: 930 (duplicate of known diff). (b) separate s16 index for pointer plus u16 idx reread after the flags branch: 1461, worse (introduces an extra s-register and stack save).\nBest stays 930 at f957eb9289e4f6b0aaba. Remaining diff is structural: target keeps the lhu reload of idx after the flags test and the ents pointer computed from the entry load; neither variant fixes it.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795568927.314913,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_802439A0",
@@ -24546,15 +24483,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
  },
  {
-  "function": "func_80246834",
-  "text": "Rechecked best 930 (rev 11d078d73d13c0e3d3ea). Still differs: target reloads idx with lhu from 0x14($s1) after the flags branch, and the compare uses sll/sra 16 on it; our build reads idx once with lh at entry. Compile this session: no improvement. Next step: keep idx as a single read at entry but compare via a separate (s16) local, so the reload is made after the flags test.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795581026.5637298,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_80279730",
   "text": "Plain source with the four 0x2143xx float loads as direct call args, one compile: score 1301, worse than saved best 1163. Target loads each float as lui $at + lwc1 pair before the call; candidate emits move $a1,$zero x3 and sw $zero,0x18($sp) that target lacks. Next step: restore saved best 1163 via get_candidate(base=saved_best), then try moving r/t declarations inside the if block to drop the extra zero-stores.",
   "by": "claude-haiku-low-6",
@@ -25229,15 +25157,6 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5297dfb366074c0026ff1b3c78e9135611767477c3a11fa7f01c3c57506f3f14"
- },
- {
-  "function": "func_80246834",
-  "text": "Stuck at saved best 930 (83%). Tried: separate s16 idx local (930, same diff); direct (s16)idx compare (930, same diff, reached by many agents); ok-local computed after the flags branch (930, same); moving the e= line below the flags branch (1580, worse: target computes e from the entry idx read before the flags test). Remaining diff: target has a second lhu of arg0->idx after the flags load (before andi) and the e= computation uses an earlier lh read. Next step: find a way to make the compiler emit two separate idx loads (one for e, one for the compare after the flags test), e.g. the compare reads through a u16 copy taken after the flags branch, but without an extra saved s-register.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795582581.542766,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_80106240",
@@ -27008,15 +26927,6 @@
   "created_at": 1795584783.0860696,
   "score_before": 775,
   "score_after": 775
- },
- {
-  "function": "func_80246834",
-  "text": "Recompiled saved candidate (revision 6f27023bdc6f108a6429): score 930, unchanged. Remaining diff: target loads idx with lhu from 0x14($s1) after the flags branch and compares via sll/sra 16; ours reads it once with lh at entry. Already tried by about 7 agents with no gain (separate s16 local, direct (s16) compare, moving the e= line). Next step: try a version that reads idx a second time with a u16 local after the flags branch, and keep the entry read only for e.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795584795.549899,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_8010E8F0",
@@ -29709,15 +29619,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
-  "function": "func_80246834",
-  "text": "Recompiled the inherited candidate: 930, same diff. Target reads idx with lhu after the flags branch, ours reads it with lh at entry. Diff reached 13 times by 8 agents already.\nNo improvement. Remaining diff is the idx load width and the lhu placement, which the inherited notes say has been tried repeatedly.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795589083.7501945,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_8024EB78",
   "text": "Current baseline verified at 1370. Local repair batch variants: integer-lifetime rewrite worsened 1940, unsigned temp worsened 1570, declaration order and typed temporary were neutral at 1370; batch hit 60-sec cap before remaining proposals. Target evidence for case 0 stores state and timer, float load/store, then jal func_80109918 with a2=0x17B in delay slot and return value stored after call. Current C function call argument order and result assignment differ from that target scheduling. Historical best remains 1370. No classification claimed.",
   "by": "codex-gpt-6-luna-low-1",
@@ -31699,15 +31600,6 @@
   "score_after": 675
  },
  {
-  "function": "func_80246834",
-  "text": "Inherited best 930 stays the best. Remaining diff: target loads idx with lhu $a0,0x14($s1) after the flags branch and compares via sll/sra 16; ours loads it with lh at entry. This session I tried three variants, all worse than 930: (1) e computed after the flags block with (u16)idx: 2190. (2) a u16 local i read after the flags block, used in the count compare and the idx store: 1461, and it added an extra stack slot (sw $s2,0x18 vs $s1,0x14) and a register shift. (3) the inherited source with the idx load moved: 930, unchanged. Earlier agents also tried a separate s16 local and a direct (s16) compare. Next step: keep the 930 source and change only the stack-slot assignment for the saved s1/ra (target saves s1 at 0x14 and ra at 0x18), e.g. by declaring one extra s32 local so the frame is 0x20, not by reordering the idx load again.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795619286.1389067,
-  "score_before": 930,
-  "score_after": 930,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_8010EE1C",
   "text": "Tried one compile of the do/while-free rewrite (while-loop, p = base+0x40 ptr +0x2C, sp10 float triple). Scored 1347 (saved best 590 from another source). Target has sw $ra at 0x90 vs ours 0x94, and loads lwc1 -8($s0) with bnez $s1 reordering; the record pointer/cnt setup order differs. Not pursued further: no improvement in 1/4 compiles. Next step: start from saved_best (590) and fix the frame size (sp20 0x68 vs slots) before touching loop order.",
   "by": "claude-haiku-low-6",
@@ -32502,14 +32394,6 @@
   "score_before": 710,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b78bb031a709589e6ac68f0f130ad0236ceae6f40e6b6690dea23cc07a84e16f"
- },
- {
-  "function": "func_80246834",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: inherited 930 with the same lh-vs-lhu idx load placement diff that 8 earlier agents already tried. Next step: try a s16 idx read through a char* byte offset (0x14) instead of arg0->idx, to see if the compiler emits lhu after the flags branch.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795621926.9720712,
-  "score_before": 930,
-  "score_after": 930
  },
  {
   "function": "func_80267A40",
@@ -35069,14 +34953,6 @@
   "score_after": 75
  },
  {
-  "function": "func_80246834",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The claimed candidate is the raw m2c draft and does not compile (arg1 undeclared, pointer-to-int warning). The saved best 930 is the same draft, so there is no hand-fixed starting point. Next step: rewrite from the target assembly with real types for arg0 (idx at 0x14, sub-table at 0x10/0x28) and arg1 (0x6C sub-struct), then retest the lhu-after-flags placement described in the earlier handoffs.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795651515.2058847,
-  "score_before": 790,
-  "score_after": 790
- },
- {
   "function": "func_8025D4C4",
   "text": "Best 130 (31 target vs 30 candidate insns). Residual diff is register allocation + one deleted `move $a0,$s0`: target's pre-loop head copy is in $s0 then $a0 (lui $a0,hi(D_80074BA4) in delay slot), candidate uses $v0 as base and no head copy. Tried: m2c draft verbatim (score 735, beql branches, wrong), redundant head-copy variant with `if (n != 0) { n_gc = n; ... }` (score 245, compiler optimized away the `lw $a0,($s0)`). Saved best restored at revision 2214fe7543d1d078118d.",
   "by": "opencode-hy4-flash-free-12",
@@ -35731,15 +35607,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:65bd85bbe38351c9e439c8becfb9f0ac40460e4b14b4fc8b297560b6bed70f25"
- },
- {
-  "function": "func_80246834",
-  "text": "Not matched. Best compiled this session: 1055 (revision 5f5340ab71cd621d1990), worse than inherited saved best 790. Typed rewrite (Ctx/Obj/Tab/Ent/Sub/Other structs, idx as u16 with (s16) compare, e = tab->ents + idx) gets the correct overall shape. Remaining diffs: target loads idx with signed `lh $v1,0x14` and reuses it for the `sll 16`/`sra 16` compare; C with `s32 idx = arg0->idx` produced lhu+sll+sra and was worse (1500). Tried: local idx s32 (1500), u16 direct (1055). Not tried: a char* byte-offset read of idx (0x14) with s16 cast; the callback is called as jalr with a0=cb (matches ((void(*)(void*))cb)(cb)).\nstruct-typed rewrite with u16 idx and (s16) compare\nscore 1055; first diff is idx load (lhu vs lh) and the sll/sra ordering",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795653656.2104354,
-  "score_before": 790,
-  "score_after": 790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_8026B618",
@@ -36523,15 +36390,6 @@
   "score_before": 120,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
- },
- {
-  "function": "func_80246834",
-  "text": "Tried a clean typed rewrite (s8* field offsets, s16 idx/id, f32 load via tab->0x6C->0xC, indirect call through ent+4). Scored 2366, far worse than saved best 790; the 790 draft is the better start. The rewrite lost the 0x10/0x28 load ordering and the lh/lw register choices. Next step: restore saved_best and try ordering the two loads of arg0->0x10 so the first feeds the tab pointer, before changing arithmetic.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795656226.5651367,
-  "score_before": 2366,
-  "score_after": 2366,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_8025D4C4",
@@ -39273,14 +39131,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c5157fe5e397785fe3d2bf3b8576bf4c655be337f5f0df59a4409c3c94a45c1f"
- },
- {
-  "function": "func_80246834",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The claimed candidate is the raw m2c draft and does not compile (arg1 undeclared, pointer-to-int warning). Next step: rewrite from the target assembly with real types: arg0 has idx at 0x14 (s16), sub-table pointer at 0x10 -> 0x28, and 0x6C sub-struct on arg1 holds an f32 at 0xC. Compile the rewrite before tuning registers.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795667687.74017,
-  "score_before": 790,
-  "score_after": 790
  },
  {
   "function": "func_8026B618",
@@ -42413,15 +42263,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:721768d3a605ad9561a7c33cf40632ced3152ad9a0708a9d4f1d33a2159cbe21"
  },
  {
-  "function": "func_80246834",
-  "text": "Best 140 (56/56 insns; control flow and calls match). Remaining diff is register allocation only: target keeps arg0 in $s1 (saved at 0x14($sp)) and the entry pointer in $s0 (saved at 0x10($sp)); candidate has them swapped. Declaration reordering and a local alias for arg0 left it at 140. Next step: try making the entry pointer the long-lived variable (declare and assign ent before a, or stage via a local before the flags test) to swap s0/s1.\nFull body from target assembly: a = arg0; sub = a->0x10->0x28; D=arg1; idx=a->s16 0x14; ent=sub->4 + idx*12; val = flags&4 ? trunc(f32 arg1->0x6C->0xC) : a->s32; guards idx<sub->s16 and val>=ent->s16; calls func_80109318(ent->s16@2, arg1+0x24, 0, val) if !=-1; jalr ent->fp if non-null; a->s16 0x14 += 1.\nScore 790 -> 140. Same insn count (56). Only register allocation differs: arg0 should be $s1, entry pointer $s0.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795677688.7377899,
-  "score_before": 790,
-  "score_after": 140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_8029001C",
   "text": "Best retained c56f98113324289fb390 score 270; tried local record layout and address temporary (both tied), call arity reduced to two args worsened to 360; one-arg variant interrupted by project progress change. Target order: sp10 vector stores at 0x10/14/18, then load global A, target `lui a2,0x41a0`, stores/load vector B with `addiu a0,$sp,0x20` at instruction 18, `addiu a1,$sp,0x10` at 21, `addiu a3,zero,1` at 24; target call stores last sp20 word in delay slot. Candidate function computes same data but emits a0 too early. Next structurally reorder setup (especially delay slot/store scheduling); no need to alter call arity.",
   "by": "codex-gpt-6-luna-low-7",
@@ -43652,15 +43493,6 @@
   "score_before": 3040,
   "score_after": 3040,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
- },
- {
-  "function": "func_80246834",
-  "text": "Tried declaring `ent` before `a` (c200af820459912d6a1f) and `a` before `ent` (3ae1e57d00f3764e5f0f): both 140, identical diff. Target has arg0 in $s1 (saved first at 0x14) and entry pointer in $s0; candidate swaps them. Untested next step: stage the entry pointer through a struct field so it gets the later pseudo.\nDeclared ent before a, and a before ent; no change in instruction diff.\nScore stays 140; arg0 and entry pointer still swapped between $s0 and $s1.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795681445.8406937,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_80250668",
@@ -59979,15 +59811,6 @@
   "score_after": 3615
  },
  {
-  "function": "func_80246834",
-  "text": "Compiled current valid candidate after claim; score 140, 56/56 instructions. The rechecked diff remains 12 register allocation, two operand, and two scheduling differences; repeated diff seen before.\nNo functional changes. Target retains arg0 in s1, entry pointer in s0, candidate inversely allocates them; no altered literal/offset/width found.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795805516.7194145,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_802721D8",
   "text": "Not matched. Target is a bare signed `div $zero,$v0,$s0` with no zero/overflow guard (mfhi, sll/sra 16). Every compiler tried (sn-n64-281, gcc-2.7.2-kmc, gcc-2.8.1-pm) emits guards for a non-constant divisor. This session tried a signed s32 dividend with s16 divisor: score 1015 (worse than saved 510). Saved best 510 (rev 742d0b4c6cdda72ae74d) stands. Next step (untested): check whether the target needs a different divisor type (e.g. a constant-nonzero path or a cast making the compiler prove nonzero) rather than repeating the signed/unsigned respellings.",
   "by": "claude-haiku-low-30",
@@ -60509,15 +60332,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
- },
- {
-  "function": "func_80246834",
-  "text": "Saved best revision 15906c525041310cc8f0, score 60 (56/56 instructions). Key fix this session: removing the local `char *a = arg0;` alias and using `((char *)arg0 + off)` directly changed a 12-row callee-saved register swap (score 140) into a pure 2-row scheduling diff. Remaining diff: target emits `lui $v0,%hi(D_8006A4FC); lh $v1,0x14($s1); lw $a0,4($a2); sw $a1,%lo(D_8006A4FC)($v0)`, ours emits the `sw` immediately after `lui`, before the two loads. Tried and failed: moving the store after `idx`/`ent` (score 1040, arg1 moved to t1 and extra lhu/sll/sra), moving the store between idx and ent (score 1200), `register` on either local (no change), declaration reorder (no change), `*(void**)&D_8006A4FC = arg1` / cast forms (no change), direct absolute-address store (score 450), local-repair families global_pointer_local / base_sum_local / byte_pointer_record_view (all equal 60).",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795807212.1408741,
-  "score_before": 140,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_801056DC",
@@ -61884,15 +61698,6 @@
   "created_at": 1795811996.1530573,
   "score_before": 2414,
   "score_after": 2414
- },
- {
-  "function": "func_80246834",
-  "text": "Best 60 (98.9%): only two reordered instructions \u2014 target schedules `sw a1,%lo(D_8006A4FC)($v0)` after `lh v1,0x14($s1)` and `lw a0,4($a2)`, candidate places the same store immediately after `lui v0,%hi(D_8006A4FC)`. All other 54 instructions match. Diagnostics tried this session (no compile budget for the real judge): moving the global store after idx/ent (1040, also adds `move $t1,$a1` and an extra lhu), between them (1200), volatile/u32/pointer-local spellings of the store (all still 60 with same diff), -fno-schedule-insns2 (320), -fno-schedule-insns (525), other compilers sn-n64-272-0004/0006 (220), gcc-2.8.1-pm(-sn-as) (305/305). try_local_repairs found no applicable fix (do-while wrapper equal at 60, address_association 370).",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795812002.4815786,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_80274124",
@@ -72835,15 +72640,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
-  "function": "func_80246834",
-  "text": "Best 60 (98.9%): 56 insns, only two reordered rows. Target schedules `sw $a1,%lo(D_8006A4FC)($v0)` after `lh v1,0x14(s1)` and `lw a0,4(a2)`; ours emits the store right after the lui in the beqz delay slot. Tried: store after idx/ent 1040 (adds move t1,a1 and lhu), store between idx and ent 1200 (lhu/sll/sra), volatile global 60 with identical diff, local repairs global_pointer_local/byte_pointer_record_view/compound_update_local all 60. Saved_best restored.",
-  "by": "opencode-hy4-flash-free-19",
-  "created_at": 1795907735.0662591,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_8026FCC4",
@@ -88076,15 +87872,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
-  "function": "func_80246834",
-  "text": "Saved best 60 (rev 15906c525041310cc8f0) differs only in `sw $a1, D_8006A4FC` landing before `lh idx; lw base` (target: after them). Moving `D_8006A4FC = arg1;` after the idx/ent computation in source makes it much worse (1040-1320): idx gets reloaded as lhu and arg1 moves to $t1.\nMoving the D_8006A4FC store after idx/base loads in source (3 forms)\nAll worse: 1040-1320, extra lhu reload",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796072553.987776,
-  "score_before": 1215,
-  "score_after": 1040,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_80267F78",
   "text": "Revision 4e9b1cf53918176495f6 = 720 (from 8822). What worked: D_80075568 as struct {pad[0x24]; V3f unk24} with `S75568 *obj=&D_80075568; pos=obj->unk24;`; frame 0x58 via `f32 unused0[4]; V3f pos; f32 unused1[4];`; D_80075518 struct (s16 at 0xA,0x22,0x2E); plain `func_80268390((u32)argF)` (compiler emits the whole float->u32 sequence); `switch (D_8007551C)` with 15 case labels (0x1A..0xA5) for the 0xB4/0xB3/0xB7 jump table (label values besides min/max are guesses, table not in a loaded ROM part); inner `switch((s32)func_80113AD0()%3){case 0:0x6A; case 1:0x68; case 2: default:0x69}` with 5th arg 0; field-by-field float copy from D_80075558[arg3]; end is `if(arg2!=3){half=f(1)*2; if(f(0)<half) call(0xC6) else call(0xCA)} else call(0xBF)`.\nLeft: (1) float literal 2^31 at 0x20DF64 (lui $at,0x21; lwc1 -0x209C) vs unmapped .rdata; (2) D_80044EB0 lui/addiu should precede the index multiply (adding a `S44EB0 *table` local inside the if had no effect).\nNext step: replace (u32)argF with a manual conversion using `extern f32 D_0020DF64;` (gas loads it via $at): `if (D_0020DF64 <= argF) v = (s32)(argF - D_0020DF64) | 0x80000000; else v = (s32)argF;`; for the table try `*(f32*)((u8*)D_80044EB0 + arg3*0x58 + 8)` with the base operand first.",
   "by": "claude-sonnet-5-5-5",
@@ -88305,15 +88092,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
- },
- {
-  "function": "func_80246834",
-  "text": "Saved best verified 60 (97.3%); exploratory rewrite scored 585, worse and discarded by release. Target structure evidenced: arg0->0x10 pointer, that object's +0x28 subtable; arg0 signed idx +0x14; arg1 global stored after idx/entry loads (target store D_8006A4FC after these); subtable entry is 12 bytes; float branch accesses arg1+0x6C then +0xC. Moving global store later in source consistently worsened (1040-1320) and reloaded idx as lhu. Prior repair trials plentiful. Best differs only global store timing (target after lh idx/lw base). To continue, try C sequencing/aliasing effect to schedule store after index loads without moving source statement (e.g. aliasing indirect table access with global pointer), but previous straightforward moves failed.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796073564.327828,
-  "score_before": 1040,
-  "score_after": 585,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
   "function": "func_8025D4C4",
@@ -91197,15 +90975,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
  },
  {
-  "function": "func_80246834",
-  "text": "Best 60 differs only in placement of global store. Volatile store unchanged; moving it after idx and ent scored 1040. Disabling schedule-insns2 scored 320.",
-  "by": "codex-gpt-6.1-terra-9",
-  "created_at": 1796102510.2163787,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
   "function": "func_801058BC",
   "text": "Cannot match standalone: the target jumps into a loop outside this truncated extent, and that loop branches back across the boundary. Boundary review is needed; prior extension proposal was refused. Baseline scored 700.",
   "by": "codex-gpt-6.1-terra-7",
@@ -93040,5 +92809,236 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Stuck at 1005. Target is 56 insns vs mine 54: target loads idx with lh (for ents index) early, then reloads with lhu + sll16/sra16 after the flags load, compares to count in shared code after if/else merge (a3=v, sll in delay slots). Mine CSEs to one lh load. Tried u16/s16 field, casts, pointer-cast, union, reorder of D_8006A4FC store, temp k. All 1005. Next step: maybe the original has idx read through a different object/alias (e.g. a second pointer or a function-call-less macro) so the compiler can't CSE; or the compare uses a separate local s16 loaded after the if/else.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795233850.8184981,
+  "score_before": 1005,
+  "score_after": 1005,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Verified saved baseline score 1080. Existing handoff says repeated type/index/cast/union variants did not beat 1005; rechecked current baseline 1080. I tried built-in local repair families (weights, signedness, address temp, byte offset): no improvement; u32 worsened, do-wrapper/address local neutral. Read target: separate signed `lh idx` for pointer offset, then reload `lhu idx` and shift/sign-extend after flags. Candidate CSEs idx; first major mismatch is that and downstream register/order. Target computes e=t->ents + signed idx before writing D_8006A4FC, then reloads unsigned idx after flags for count check. Next: express pointer offset and later unsigned count test via two distinct volatile reads of `arg0->idx` or volatile-qualified idx member to defeat CSE while retaining signed first read.",
+  "by": "codex-gpt-6-luna-low-3",
+  "created_at": 1795489245.0519078,
+  "score_before": 1080,
+  "score_after": 1080,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Releasing now: the handed candidate (rev f957eb9289e4) is a regression at 930 against the saved 1080, and the shape change that would close the gap (second s16 load of idx after the flags branch) is structural, not a single-edit repair, so it is not worth burning compiles here. Restore saved_best (1080) first. Next step: try the second s16 idx read after the flags branch from the 1080 source.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795548075.8191593,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Best score stays 930 (revision c47f22b0019d260f27c7, the 1580 regression was undone). Tried: moving `e = t->ents + idx` after the flags branch (1580, worse) and re-reading `arg0->idx` after the flags branch (930, same, already judged). Remaining diff: target keeps `lh $v1,0x14($s1)` and `lhu $a0,0x14($s1)`-style load ordering with `sll $v0,$a0,0x10` twice and `sra` before the branch; draft does `beqz $v0` with the cast chain flattened. Next step: write the idx comparison as `(s16)arg0->idx < t->count` with signed s16 arithmetic (no u16 cast) so the sign-extension `sll/sra` pair is emitted before the branch, leaving the `e` load where it is.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795553644.4707005,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Current saved candidate score 930. Tested pointer-computation placement after global store: 930 unchanged (duplicate diff); moving it after flags branch scored 1420. Target reads s16 idx at entry for index/scale, then lhu idx again after branch; forms ((u16)idx)<<16 and sra to signed for compare; pointer arithmetic uses first value. Next try separate `s16 index` and a later `u16 idx` reread after flags branch. Must test from saved baseline. Local repairs historically 4 trials best 1080, deep permuter not improving.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795554976.8035128,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Rechecked best remains score 930. Distinct signed/unsigned idx locals and casts compiled to same diff; moving D_8006A4FC store ahead/behind entry pointer likewise no assembly difference. Two attempted added scopes initially missed closing braces and did not compile; recovered and continued. Target after null check: lh signed idx for pointer arithmetic, then load ent base and store global; later lhu reread idx before flags branch, sll idx<<16 in branch delay and again on jump path, then sra for signed count comparison. Candidate tends to coalesce idx into one `lh`, test `beqz $v0` (vs target `beqz $v1`) and misses distinct unsigned reread/shift sequence. Residual focused around indices 9-20; repeated reshaping unchanged. Best candidate f957eb9289e4f6b0aaba.\nSeparate s16/u16 idx locals (same diff); swapped global store and pointer calc order (same diff).\nTry avoid compare simplification by storing `arg0->idx` in a genuinely unsigned 32-bit temporary and comparing count against `(s16)(idx << 16) >> 16`, while leaving the pointer index as its own signed read. Goal reproduce lhu + sll/sra schedule, not merely equivalent signed comparison.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795560515.2736185,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "(a) separate s16 index read at entry: 930 (duplicate of known diff). (b) separate s16 index for pointer plus u16 idx reread after the flags branch: 1461, worse (introduces an extra s-register and stack save).\nBest stays 930 at f957eb9289e4f6b0aaba. Remaining diff is structural: target keeps the lhu reload of idx after the flags test and the ents pointer computed from the entry load; neither variant fixes it.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795568927.314913,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Rechecked best 930 (rev 11d078d73d13c0e3d3ea). Still differs: target reloads idx with lhu from 0x14($s1) after the flags branch, and the compare uses sll/sra 16 on it; our build reads idx once with lh at entry. Compile this session: no improvement. Next step: keep idx as a single read at entry but compare via a separate (s16) local, so the reload is made after the flags test.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795581026.5637298,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Stuck at saved best 930 (83%). Tried: separate s16 idx local (930, same diff); direct (s16)idx compare (930, same diff, reached by many agents); ok-local computed after the flags branch (930, same); moving the e= line below the flags branch (1580, worse: target computes e from the entry idx read before the flags test). Remaining diff: target has a second lhu of arg0->idx after the flags load (before andi) and the e= computation uses an earlier lh read. Next step: find a way to make the compiler emit two separate idx loads (one for e, one for the compare after the flags test), e.g. the compare reads through a u16 copy taken after the flags branch, but without an extra saved s-register.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795582581.542766,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Recompiled saved candidate (revision 6f27023bdc6f108a6429): score 930, unchanged. Remaining diff: target loads idx with lhu from 0x14($s1) after the flags branch and compares via sll/sra 16; ours reads it once with lh at entry. Already tried by about 7 agents with no gain (separate s16 local, direct (s16) compare, moving the e= line). Next step: try a version that reads idx a second time with a u16 local after the flags branch, and keep the entry read only for e.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795584795.549899,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Recompiled the inherited candidate: 930, same diff. Target reads idx with lhu after the flags branch, ours reads it with lh at entry. Diff reached 13 times by 8 agents already.\nNo improvement. Remaining diff is the idx load width and the lhu placement, which the inherited notes say has been tried repeatedly.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795589083.7501945,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Inherited best 930 stays the best. Remaining diff: target loads idx with lhu $a0,0x14($s1) after the flags branch and compares via sll/sra 16; ours loads it with lh at entry. This session I tried three variants, all worse than 930: (1) e computed after the flags block with (u16)idx: 2190. (2) a u16 local i read after the flags block, used in the count compare and the idx store: 1461, and it added an extra stack slot (sw $s2,0x18 vs $s1,0x14) and a register shift. (3) the inherited source with the idx load moved: 930, unchanged. Earlier agents also tried a separate s16 local and a direct (s16) compare. Next step: keep the 930 source and change only the stack-slot assignment for the saved s1/ra (target saves s1 at 0x14 and ra at 0x18), e.g. by declaring one extra s32 local so the frame is 0x20, not by reordering the idx load again.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795619286.1389067,
+  "score_before": 930,
+  "score_after": 930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: inherited 930 with the same lh-vs-lhu idx load placement diff that 8 earlier agents already tried. Next step: try a s16 idx read through a char* byte offset (0x14) instead of arg0->idx, to see if the compiler emits lhu after the flags branch.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795621926.9720712,
+  "score_before": 930,
+  "score_after": 930
+ },
+ {
+  "function": "func_80246834",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The claimed candidate is the raw m2c draft and does not compile (arg1 undeclared, pointer-to-int warning). The saved best 930 is the same draft, so there is no hand-fixed starting point. Next step: rewrite from the target assembly with real types for arg0 (idx at 0x14, sub-table at 0x10/0x28) and arg1 (0x6C sub-struct), then retest the lhu-after-flags placement described in the earlier handoffs.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795651515.2058847,
+  "score_before": 790,
+  "score_after": 790
+ },
+ {
+  "function": "func_80246834",
+  "text": "Not matched. Best compiled this session: 1055 (revision 5f5340ab71cd621d1990), worse than inherited saved best 790. Typed rewrite (Ctx/Obj/Tab/Ent/Sub/Other structs, idx as u16 with (s16) compare, e = tab->ents + idx) gets the correct overall shape. Remaining diffs: target loads idx with signed `lh $v1,0x14` and reuses it for the `sll 16`/`sra 16` compare; C with `s32 idx = arg0->idx` produced lhu+sll+sra and was worse (1500). Tried: local idx s32 (1500), u16 direct (1055). Not tried: a char* byte-offset read of idx (0x14) with s16 cast; the callback is called as jalr with a0=cb (matches ((void(*)(void*))cb)(cb)).\nstruct-typed rewrite with u16 idx and (s16) compare\nscore 1055; first diff is idx load (lhu vs lh) and the sll/sra ordering",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795653656.2104354,
+  "score_before": 790,
+  "score_after": 790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Tried a clean typed rewrite (s8* field offsets, s16 idx/id, f32 load via tab->0x6C->0xC, indirect call through ent+4). Scored 2366, far worse than saved best 790; the 790 draft is the better start. The rewrite lost the 0x10/0x28 load ordering and the lh/lw register choices. Next step: restore saved_best and try ordering the two loads of arg0->0x10 so the first feeds the tab pointer, before changing arithmetic.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795656226.5651367,
+  "score_before": 2366,
+  "score_after": 2366,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The claimed candidate is the raw m2c draft and does not compile (arg1 undeclared, pointer-to-int warning). Next step: rewrite from the target assembly with real types: arg0 has idx at 0x14 (s16), sub-table pointer at 0x10 -> 0x28, and 0x6C sub-struct on arg1 holds an f32 at 0xC. Compile the rewrite before tuning registers.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795667687.74017,
+  "score_before": 790,
+  "score_after": 790
+ },
+ {
+  "function": "func_80246834",
+  "text": "Best 140 (56/56 insns; control flow and calls match). Remaining diff is register allocation only: target keeps arg0 in $s1 (saved at 0x14($sp)) and the entry pointer in $s0 (saved at 0x10($sp)); candidate has them swapped. Declaration reordering and a local alias for arg0 left it at 140. Next step: try making the entry pointer the long-lived variable (declare and assign ent before a, or stage via a local before the flags test) to swap s0/s1.\nFull body from target assembly: a = arg0; sub = a->0x10->0x28; D=arg1; idx=a->s16 0x14; ent=sub->4 + idx*12; val = flags&4 ? trunc(f32 arg1->0x6C->0xC) : a->s32; guards idx<sub->s16 and val>=ent->s16; calls func_80109318(ent->s16@2, arg1+0x24, 0, val) if !=-1; jalr ent->fp if non-null; a->s16 0x14 += 1.\nScore 790 -> 140. Same insn count (56). Only register allocation differs: arg0 should be $s1, entry pointer $s0.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795677688.7377899,
+  "score_before": 790,
+  "score_after": 140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Tried declaring `ent` before `a` (c200af820459912d6a1f) and `a` before `ent` (3ae1e57d00f3764e5f0f): both 140, identical diff. Target has arg0 in $s1 (saved first at 0x14) and entry pointer in $s0; candidate swaps them. Untested next step: stage the entry pointer through a struct field so it gets the later pseudo.\nDeclared ent before a, and a before ent; no change in instruction diff.\nScore stays 140; arg0 and entry pointer still swapped between $s0 and $s1.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795681445.8406937,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Compiled current valid candidate after claim; score 140, 56/56 instructions. The rechecked diff remains 12 register allocation, two operand, and two scheduling differences; repeated diff seen before.\nNo functional changes. Target retains arg0 in s1, entry pointer in s0, candidate inversely allocates them; no altered literal/offset/width found.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795805516.7194145,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Saved best revision 15906c525041310cc8f0, score 60 (56/56 instructions). Key fix this session: removing the local `char *a = arg0;` alias and using `((char *)arg0 + off)` directly changed a 12-row callee-saved register swap (score 140) into a pure 2-row scheduling diff. Remaining diff: target emits `lui $v0,%hi(D_8006A4FC); lh $v1,0x14($s1); lw $a0,4($a2); sw $a1,%lo(D_8006A4FC)($v0)`, ours emits the `sw` immediately after `lui`, before the two loads. Tried and failed: moving the store after `idx`/`ent` (score 1040, arg1 moved to t1 and extra lhu/sll/sra), moving the store between idx and ent (score 1200), `register` on either local (no change), declaration reorder (no change), `*(void**)&D_8006A4FC = arg1` / cast forms (no change), direct absolute-address store (score 450), local-repair families global_pointer_local / base_sum_local / byte_pointer_record_view (all equal 60).",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795807212.1408741,
+  "score_before": 140,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Best 60 (98.9%): only two reordered instructions \u2014 target schedules `sw a1,%lo(D_8006A4FC)($v0)` after `lh v1,0x14($s1)` and `lw a0,4($a2)`, candidate places the same store immediately after `lui v0,%hi(D_8006A4FC)`. All other 54 instructions match. Diagnostics tried this session (no compile budget for the real judge): moving the global store after idx/ent (1040, also adds `move $t1,$a1` and an extra lhu), between them (1200), volatile/u32/pointer-local spellings of the store (all still 60 with same diff), -fno-schedule-insns2 (320), -fno-schedule-insns (525), other compilers sn-n64-272-0004/0006 (220), gcc-2.8.1-pm(-sn-as) (305/305). try_local_repairs found no applicable fix (do-while wrapper equal at 60, address_association 370).",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795812002.4815786,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Best 60 (98.9%): 56 insns, only two reordered rows. Target schedules `sw $a1,%lo(D_8006A4FC)($v0)` after `lh v1,0x14(s1)` and `lw a0,4(a2)`; ours emits the store right after the lui in the beqz delay slot. Tried: store after idx/ent 1040 (adds move t1,a1 and lhu), store between idx and ent 1200 (lhu/sll/sra), volatile global 60 with identical diff, local repairs global_pointer_local/byte_pointer_record_view/compound_update_local all 60. Saved_best restored.",
+  "by": "opencode-hy4-flash-free-19",
+  "created_at": 1795907735.0662591,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Saved best 60 (rev 15906c525041310cc8f0) differs only in `sw $a1, D_8006A4FC` landing before `lh idx; lw base` (target: after them). Moving `D_8006A4FC = arg1;` after the idx/ent computation in source makes it much worse (1040-1320): idx gets reloaded as lhu and arg1 moves to $t1.\nMoving the D_8006A4FC store after idx/base loads in source (3 forms)\nAll worse: 1040-1320, extra lhu reload",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796072553.987776,
+  "score_before": 1215,
+  "score_after": 1040,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Saved best verified 60 (97.3%); exploratory rewrite scored 585, worse and discarded by release. Target structure evidenced: arg0->0x10 pointer, that object's +0x28 subtable; arg0 signed idx +0x14; arg1 global stored after idx/entry loads (target store D_8006A4FC after these); subtable entry is 12 bytes; float branch accesses arg1+0x6C then +0xC. Moving global store later in source consistently worsened (1040-1320) and reloaded idx as lhu. Prior repair trials plentiful. Best differs only global store timing (target after lh idx/lw base). To continue, try C sequencing/aliasing effect to schedule store after index loads without moving source statement (e.g. aliasing indirect table access with global pointer), but previous straightforward moves failed.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796073564.327828,
+  "score_before": 1040,
+  "score_after": 585,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
+ },
+ {
+  "function": "func_80246834",
+  "text": "Best 60 differs only in placement of global store. Volatile store unchanged; moving it after idx and ent scored 1040. Disabling schedule-insns2 scored 320.",
+  "by": "codex-gpt-6.1-terra-9",
+  "created_at": 1796102510.2163787,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  }
 ]
