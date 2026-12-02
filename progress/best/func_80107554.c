@@ -70,7 +70,7 @@ void func_80107554(s32 arg0, s32 *arg1, s32 arg2, u8 *arg3)
         var_a1_2 = var_s0_2;
         *((u8 *) (inline_fn(var_a2) + 0x1582)) = (u8) (*((u8 *) (inline_fn(var_s0_2) + 0xA)));
         *((u8 *) (inline_fn(var_s0_2) + 0xB)) = var_s2;
-        func_801073A0(var_a0, var_a1_2, var_a2);
+        func_801073A0(var_a0, var_a1_2);
         do
         {
           func_801073F4(var_s1, var_s0_2);
@@ -92,7 +92,7 @@ void func_80107554(s32 arg0, s32 *arg1, s32 arg2, u8 *arg3)
         var_a1_2 = var_s0_2;
         *((u8 *) (inline_fn(__repair_phase_var_a2) + 0x1583)) = (u8) (*((u8 *) (inline_fn(var_s0_2) + 0xA)));
         *((u8 *) (inline_fn(var_s0_2) + 0xB)) = var_s2;
-        func_801073A0(var_a0, var_a1_2, __repair_phase_var_a2);
+        func_801073A0(var_a0, var_a1_2);
         do
         {
           func_801073F4(var_s1, var_s0_2);

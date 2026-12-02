@@ -118,7 +118,7 @@ block_38:
                                                 do { do { do { var_v0_2 += 0x1F; } while (0); } while (0); } while (0);
                                             }
                                             do { var_s4 = var_v0_2 >> 5; } while (0);
-                                            do { var_s3 = arg5; } while (0);
+                                            do { do { var_s3 = arg5; } while (0); } while (0);
                                             var_v1_2 = arg2;
                                             if (var_s4 > 0) {
 loop_42:
@@ -143,7 +143,7 @@ block_52:
                                                     } else {
                                                         var_v1 = func_80115120((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), temp_a2, var_s3, 0);
                                                     }
-                                                    var_s3 += 0x20;
+                                                    do { var_s3 += 0x20; } while (0);
                                                     if (var_v1 == 0) {
                                                         var_s4 -= 1;
                                                         var_s1 += 1;

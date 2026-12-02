@@ -1,74 +1,38 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-
-f32 func_802401D0();
-extern s32 D_8006A5B4;
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct { u8 pad0[0x24]; Vec3 pos; } Obj;
 extern char D_80075598[];
+extern s32 D_8006A5B4;
+extern f32 func_802401D0(Vec3 *, Vec3 *, f32);
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x40, 0x44, 0x50, 0x54], gap at: 0x48. */
 s32 func_802C7FF4(void) {
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
-    f32 sp20[3];
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    f32 temp_f0;
-    f32 temp_f21;
-    f32 temp_f2;
-    f32 temp_f3;
-    f32 temp_f3_2;
-    f32 temp_f4;
-    f32 temp_f6;
-    f32 temp_f9;
-    f32 temp_f9_2;
-    s32 var_v0;
-    void *temp_v0;
-    void *temp_v0_2;
+    Vec3 in;
+    Vec3 out;
+    Vec3 p;
+    Vec3 *pi = &in;
+    f32 (*m)[3] = (f32 (*)[3])(D_80075598 + 4);
+    Obj *o;
+    f32 c, zero;
 
-    sp10 = 0.0f;
-    sp14 = *(f32 *)0x21856C;
-    sp18 = *(f32 *)0x218570;
-    temp_f9 = M2C_FIELD(&sp10, f32 *, 4);
-    temp_f3 = M2C_FIELD(&sp10, f32 *, 8);
-    temp_f21 = *(f32 *)0x218574;
-    temp_v0 = D_80075598 + 4;
-    temp_f6 = (temp_f9 * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_f3 * M2C_FIELD(temp_v0, f32 *, 8));
-    temp_f4 = (temp_f9 * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_f3 * M2C_FIELD(temp_v0, f32 *, 0x14));
-    temp_v0_2 = temp_v0 - 0x34;
-    temp_f2 = M2C_FIELD(temp_v0_2, f32 *, 0x24);
-    temp_f9_2 = (temp_f9 * M2C_FIELD(temp_v0, f32 *, 0x1C)) + (temp_f3 * M2C_FIELD(temp_v0, f32 *, 0x20));
+    in.x = 0.0f;
+    in.y = *(f32 *)0x21856C;
+    in.z = *(f32 *)0x218570;
+    out.x = pi->y * m[0][1] + pi->z * m[0][2];
+    out.y = pi->y * m[1][1] + pi->z * m[1][2];
+    out.z = pi->y * m[2][1] + pi->z * m[2][2];
+    c = *(f32 *)0x218574;
+    zero = pi->x;
+    o = (Obj *)((char *)m - 0x34);
     D_8006A5B4 = 3;
-    sp30 = temp_f2;
-    temp_f3_2 = M2C_FIELD(temp_v0_2, f32 *, 0x2C);
-    temp_f0 = temp_f4 + M2C_FIELD(temp_v0_2, f32 *, 0x28);
-    sp38 = temp_f3_2;
-    sp20[0] = temp_f6;
-    sp20[1] = temp_f4;
-    do { sp20[2] = temp_f9_2; } while (0);
-    sp20[0] = temp_f6 + temp_f2;
-    sp20[1] = temp_f0;
-    sp34 = temp_f0;
-    { sp20[2] = temp_f9_2 + temp_f3_2; }
-    if ((func_802401D0(temp_v0 - 0x10, &sp30, temp_f21, &D_8006A5B4) != sp10) || (var_v0 = 1, (func_802401D0(&sp30, sp20, temp_f21) != sp10))) {
+    p.x = o->pos.x;
+    p.z = o->pos.z;
+    out.x += p.x;
+    p.y = (out.y += o->pos.y);
+    out.z += p.z;
+    if (func_802401D0((Vec3 *)((char *)m - 0x10), &p, c) != zero) {
         return 0;
     }
-    return var_v0;
+    if (func_802401D0(&p, &out, c) == zero) {
+        return 1;
+    }
+    return 0;
 }

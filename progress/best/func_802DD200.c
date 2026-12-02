@@ -35,7 +35,7 @@ s32 func_802DD200(void *arg0) {
   s32 sentinel_const1 = 3;
     u8 sp[1160];
     s32 temp_a0;
-    s32 temp_t0;
+    u8 temp_t0;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
@@ -227,7 +227,7 @@ loop_46:
                 }
                 var_s1_4 = 0;
                 if (M2C_FIELD(arg0, s32 *, 0x50) > 0) {
-                    temp_t0 = var_s3_2 & 0xFF;
+                    temp_t0 = var_s3_2;
                     var_a3 = &sp238;
                     var_a2 = 0;
                     do {

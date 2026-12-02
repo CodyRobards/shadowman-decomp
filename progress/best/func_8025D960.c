@@ -16,6 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+#define sqrtf(x) __builtin_sqrt(x)
 f32 func_8025D960(void *arg0_in) {
   void * arg0;
     f32 sp0[3];
@@ -26,8 +27,8 @@ f32 func_8025D960(void *arg0_in) {
     f32 var_fv0f;
     f32 var_fv1;
 
-    temp_fv0 = (*(f32 *)((s8 *)arg0_in + 0));
-  arg0 = arg0_in;
+    arg0 = arg0_in;
+    temp_fv0 = *(f32 *)arg0;
     sp0[0] = temp_fv0;
     temp_fv0_2 = (*(f32 *)((s8 *)arg0 + 4));
     sp0[1] = temp_fv0_2;

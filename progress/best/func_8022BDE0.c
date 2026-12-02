@@ -1,23 +1,22 @@
 s32 func_80103480(s32, s32, u32);
 extern s32 D_8005979C;
+
 void func_8022BDE0(u8 *a) {
-    u32 count;
-    u32 stride;
-    u32 offset;
-    s32 p;
-    u32 i;
-    u8 temp;
-    do { temp = a[4];
-    do { count = (u32)a[5] * (u32)temp;
-    p = *(s32 *)(a + 0x0c);
-    stride = (u32)a[4] << 2;
+    u32 i = 0;
+    u8 height = a[5];
+    u8 width = a[4];
+    u32 count = height * width;
+    s32 p = *(s32 *)(a + 0xc);
+    u32 stride = width << 2;
+    u32 offset = count - width;
+
     func_80103480(D_8005979C, p, count << 2);
-    offset = (count - a[4]) << 2;
-    i = 0;
+    offset <<= 2;
     if (count != 0) {
         do {
-            do { func_80103480(p + (i << 2), D_8005979C + offset, stride); } while (0);
+            u32 index = i << 2;
+            func_80103480(p + index, (D_8005979C + offset) - index, stride);
             i += a[4];
         } while (i < count);
-    } } while (0); } while (0);
+    }
 }

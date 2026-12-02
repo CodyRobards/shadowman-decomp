@@ -18,7 +18,7 @@ u32 func_8011DB54(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u8 sp[8];
     s32 temp_a2;
     s32 temp_a2_2;
-    s32 temp_t0;
+    u16 temp_t0;
     s32 temp_t4;
     s32 temp_t5;
     s32 temp_t8;

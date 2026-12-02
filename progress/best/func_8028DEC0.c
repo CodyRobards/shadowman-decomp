@@ -1,15 +1,16 @@
-s32 func_80113AD0(void); s32 func_802776D8(u8, void*); extern s32 D_80036944; extern void *D_8007AFF8;
+s32 func_80113AD0(void); s32 func_802776D8(u8, void*); typedef struct { s32 pad; f32 x,y,z; u8 rest[0x24]; } Entry;
+extern Entry *D_80036944; extern void *D_8007AFF8;
 void func_8028DEC0(void) {
- void *p; s32 n; s16 *list; s32 idx; s32 id; void *entry; f32 x,y,z;
- p=D_8007AFF8; n=*(s32*)((u8*)p+0xC); *(s16*)((u8*)p+0x96)=1;
- if(n) {
+ void *p; s16 *list; s32 idx; s32 id; Entry *entry; f32 x,y,z;
+ p=D_8007AFF8; list=*(s16**)((u8*)p+0xC); *(s16*)((u8*)p+0x96)=1;
+ if(list) {
    idx=(u32)func_80113AD0() % (u32)*(u16*)((u8*)D_8007AFF8+0x94);
-   list = (void *)((s16*)n); list = (void *)((char *)list + (s32)(((idx<<16)>>15)));
-   id=*list; do { do { do { do { entry=(u8*)D_80036944 + id*0x34; } while (0); } while (0); } while (0); } while (0);
-   x=*(f32*)((u8*)entry+4); *(f32*)((u8*)D_8007AFF8+0xB0)=x;
-   y=*(f32*)((u8*)entry+8); *(u16*)((u8*)D_8007AFF8+0x90)=*list;
+   list += (s16)idx;
+   id=*list; entry=&D_80036944[id];
+   x=entry->x; *(f32*)((u8*)D_8007AFF8+0xB0)=x;
+   y=entry->y; *(u16*)((u8*)D_8007AFF8+0x90)=*list;
    *(f32*)((u8*)D_8007AFF8+0xB4)=y;
-   z=*(f32*)((u8*)entry+0xC);
+   z=entry->z;
    *(s16*)((u8*)D_8007AFF8+0xA2)=0x1E;
    *(s16*)((u8*)D_8007AFF8+0x9E)=0; *(s16*)((u8*)D_8007AFF8+0x92)=0;
    *(f32*)((u8*)D_8007AFF8+0x70)=*(f32*)((u8*)D_8007AFF8+0xB0);

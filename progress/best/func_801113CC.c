@@ -6,10 +6,12 @@ void func_801113CC(s16 *arg0_in) {
     s16 v;
     f64 x;
     f64 f;
-    *(s32 *)((u8 *)arg0_in + 0x2C) = 1;
-  arg0 = arg0_in;
-    v = (s32)*(s16 *)arg0 >> 1;
-    arg0[1] = 0x4000 - ((s32)*(s16 *)arg0 >> 1);
+    s32 sample = arg0_in[0];
+    s32 *shift = (s32 *)((u8 *)arg0_in + 0x2C);
+    arg0 = arg0_in;
+    do {*shift = 1;}while(0);
+    v = sample >> *(volatile s32 *)shift;
+    arg0[1] = 0x4000 - v;
     for (i = 7; i >= 0; i--) arg0[i + 4] = 0;
     arg0[0xC] = v;
     x = (f64)v * *(f64 *)0x1021C8;

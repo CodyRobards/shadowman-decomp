@@ -39,7 +39,6 @@ s32 func_80110C50(void *arg0, void *arg1, s32 arg2) {
     short temp_v1_2;
     s32 var_a0;
     s32 var_a1;
-    s32 var_a1_2;
     s32 var_s1;
     s32 var_s1_2;
     s32 var_s4;
@@ -133,16 +132,16 @@ s32 func_80110C50(void *arg0, void *arg1, s32 arg2) {
                     var_a2 -= 2;
                 } while (var_a1 >= 0);
                 var_f6 = (f64) (s16) temp_v1_2 * *(f64 *)0x1021B8;
-                var_a1_2 = 9;
+                temp_v1 = 9;
                 var_v1 = temp_a0_3 + 0x12;
                 M2C_FIELD(temp_a0_3, s16 *, 0x18) = (s16) temp_v1_2;
                 temp_f2 = var_f6;
                 do {
                     var_f6 *= temp_f2;
-                    var_a1_2 += 1;
+                    temp_v1 += 1;
                     M2C_FIELD(var_v1, s16 *, 8) = (s16) (s32) (var_f6 * temp_f20);
                     var_v1 += 2;
-                } while (var_a1_2 < 0x10);
+                } while (temp_v1 < 0x10);
                 var_s4 += 1;
             } else {
                 M2C_FIELD(temp_s0, s32 **, 0x20) = NULL;

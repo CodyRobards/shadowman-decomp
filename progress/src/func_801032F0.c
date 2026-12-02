@@ -9,8 +9,9 @@ inline static char *inline_fn(char (*arg0)[20], s32 arg1)
   return arg0[arg1];
 }
 
-char *func_801032F0(f32 value, s16 digits)
+char *func_801032F0(f32 value, s16 digits_in)
 {
+  s16 digits;
   char buf[0x20];
   char *str;
   char *p;
@@ -19,6 +20,7 @@ char *func_801032F0(f32 value, s16 digits)
   s32 n;
   n = D_8001E410;
   str = D_8004A440[n];
+  digits = digits_in;
   do
   {
     n++;

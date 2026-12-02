@@ -1,3 +1,4 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -6,24 +7,28 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8023DF7C();
+M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern s32 D_8002D420;
 extern u32 D_800751A8;
-extern char D_80075518[];
-extern char D_80075568[];
+extern M2C_UNK D_80075518;
+extern M2C_UNK D_80075568;
 
 void func_802BA6BC(void) {
-    if (((u32) D_800751A8 >= 3U) && (((D_8002D420 & 0x64) == 0x24) || (D_8002D420 & 0x800000))) {
-        func_8023DF7C(D_80075568, D_80075518, 0x32, 0x28, 0x28);
+    s32 *__base_D_8002D420;
+    M2C_UNK *__base_D_80075568;
+
+    __base_D_80075568 = &D_80075568;
+    __base_D_8002D420 = &D_8002D420;
+    if (((u32) D_800751A8 >= 3U) && ((((*__base_D_8002D420) & 0x64) == 0x24) || ((*__base_D_8002D420) & 0x800000))) {
+        /*__repair_pointer_balance*/if ((unsigned long)__base_D_80075568 & 0x100) {
+func_8023DF7C(__base_D_80075568, &D_80075518, 0x32, 0x28, 0x28, 2);
+} else {
+func_8023DF7C(__base_D_80075568, &D_80075518, 0x32, 0x28, 0x28, 2);
+}
     }
 }

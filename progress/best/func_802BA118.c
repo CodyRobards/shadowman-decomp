@@ -1,37 +1,33 @@
-extern u8 D_80036E30[];
-s32 func_802BA118(s32 arg0, u32 arg1)
+typedef struct {
+    s32 key;
+    s32 unused;
+    s32 values[4];
+} LookupEntry;
+extern LookupEntry D_80036E30[];
+s32 func_802BA118(s32 key, u32 index)
 {
-s32 __repair_phase_var_v0_2_b1;
-  s32 var_v0_2_b1;
-
-  s32 *__base_D_80036E30;
-  char *var_v1;
-  s32 var_a2;
-  s32 __repair_phase_var_v0;
-  s32 var_v0_2;
-  s32 key;
-  s32 key_copy;
-  u8 *temp;
-  { if (arg1 >= 4U)
-  {
-    return -1;
-  } }
-  __base_D_80036E30 = D_80036E30;
-  var_a2 = -1;
-  if ((*D_80036E30) != (-1))
-  {
-    var_v0_2_b1 = *var_v1;
-    do { var_v1 = __base_D_80036E30;
-    var_a2 = 0; } while (0);
-    key_copy = __repair_phase_var_v0_2_b1;
-    __repair_phase_var_v0_2_b1 = var_v0_2_b1;
-    for (;;) {
-        var_v1 += 0x18;
-
-        { if (key_copy != arg0) { __repair_phase_var_v0_2_b1 = *((s32 *) var_v1); var_a2 += 0x18; if (((s32) __repair_phase_var_v0_2_b1) == (-1)) { return -1; } continue; } __repair_phase_var_v0 = ((arg1 * 4) + var_a2); temp = __repair_phase_var_v0 + D_80036E30; __repair_phase_var_v0 = *((s32 *) (((char *) temp) + 8)); }
-        break;
+    volatile LookupEntry *entry;
+    s32 offset;
+    s32 id;
+    s32 missing;
+    char *base;
+    s32 temp;
+    if (index >= 4)
+        return -1;
+    do { temp = D_80036E30[0].key; } while (0);
+    missing = -1;
+    if (temp != missing) {
+        base = (char *)D_80036E30;
+        { char *__fence_base; do { do { { char *__fence_base; do { __fence_base = base; } while (0); __fence_base = __fence_base; } } while (0); } while (0); entry = (volatile LookupEntry *)__fence_base; }
+        offset = 0;
+        id = entry->key;
+        do {
+            if (id == key)
+                return *(s32 *)((base + (index * 4 + offset)) + 8);
+            ++entry;
+            id = entry->key;
+            offset += sizeof(*entry);
+        } while (id != missing);
     }
-    return __repair_phase_var_v0;
-  }
-  return var_a2;
+    return (-1);
 }

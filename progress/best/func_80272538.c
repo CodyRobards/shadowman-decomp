@@ -5,14 +5,19 @@ extern void *D_8006A4FC;
 
 s32 func_80272538(s32 arg0) {
     s32 op;
-    void *t;
-    s32 saved;
-
-    do { arg0 &= 0xFF;
-    saved = arg0;
-    saved = saved * 0x34;
-    func_8029224C(); } while (0);
+    s8 *t, *state;
+    void **base;
+    u32 idx = (u8)arg0;
+    u32 offset;
+    func_8029224C();
     op = D_80036944;
-    t = (void *)(saved + op);
-    return (func_802701A4(*(f32 *)((s8 *)t + 4), *(f32 *)((s8 *)t + 8), *(s32 *)((s8 *)t + 0xC), *(s32 *)((s8 *)D_8006A4FC + 0x24), *(f32 *)((s8 *)D_8006A4FC + 0x28), *(f32 *)((s8 *)D_8006A4FC + 0x2C), *(f32 *)((s8 *)t + 0x10)) != 0.0f) ? 1 : 0;
+    offset = idx * 0x34;
+    t = (s8 *)(offset + op);
+    state = *(base = &D_8006A4FC);
+    {
+    f32 y = *(f32 *)(state + 0x28);
+    f32 w = *(f32 *)(t + 0x10);
+    f32 z = *(f32 *)(state + 0x2C);
+    return func_802701A4(*(f32 *)(t + 4), *(f32 *)(t + 8), *(s32 *)(t + 0xC), *(s32 *)(state + 0x24), y, z, w) != 0.0f;
+    }
 }

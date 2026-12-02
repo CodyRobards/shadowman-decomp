@@ -6,9 +6,10 @@ void func_8022FE7C(s32 arg0){
  base=D_80059874; i=0; p=base;
 for (;;)
 {
- key=*(u16*)p;
  if(*(s32*)(p+4)==arg0){
+   u32 offset=i*8;
    j=i;
+   key=*(u16*)p;
    if(j<count){q=(u16*)(base+(i*8)); __repair_rows: {j++;if(*q==key){*q=0xFFFF;*(s16*)((u8*)q+2)=0;}q=(u16*)((u8*)q+8);}
 if (j<count) { do { goto __repair_rows; } while (0); }}
    return;

@@ -6,19 +6,25 @@ void func_802D2EA4(u8 *arg0) {
     s32 count=0, *p;
     f32 *p0, *p1;
     f32 a,b,c,d,e,f;
-    if ((u32)(D_8007DB78[0x8C]-4)<2) count=D_21A15C[D_800305B8*5+4];
+    if ((u32)(D_8007DB78[0x8C]-4)<2) { s32 *row = D_21A15C + D_800305B8*5; count = ((struct { s32 pad[4]; s32 value; } *)row)->value; }
     else if (D_8007DB78[0x8D]==0) count=D_80045C08;
-    else if (D_218F8C[-7197]!=0) {
+    else {
         p=D_218F8C;
-        for (;;) {
-            if (func_802D2E34(*p)) break;
-            p+=3;
-            if (*p==0) break;
-            count++;
+        if (D_218F8C[0] != 0) {
+            do {
+                if (func_802D2E34(*p)) break;
+                p += 3;
+                count++;
+            } while (*p != 0);
         }
     }
-    p0=&D_219B90[count*2][0];
-    p1=&D_219B90[(count + (count * 1))+1][0];
+    {
+        f32 *base = &D_219B90[0][0];
+        s32 pair = count * 2;
+        p0 = base + (pair + count) * 2;
+        pair++;
+        p1 = (f32 *)((u8 *)base + (pair * 2 + pair) * 4);
+    }
     do { a=p0[0]; b=p0[1]; c=p0[2];
     d=p1[0]; } while (0); e=p1[1]; f=p1[2];
     *(f32 *)(arg0+0x24)=a; *(f32 *)(arg0+0x28)=b; *(f32 *)(arg0+0x2c)=c;

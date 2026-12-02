@@ -19,16 +19,18 @@ void func_80237AA8(void) {
     }
     p = D_8007BAF4;
     while (p != NULL) {
+        u8 *next = *(u8 **)(p + 0x3C);
         if (p[0x72] & 4) {
             *(s32 *)(p + 0x64) = 0;
         }
-        p = *(u8 **)(p + 0x3C);
+        p = next;
     }
     p = D_8007BD64;
     while (p != NULL) {
+        u8 *next = *(u8 **)p;
         if (p[0x50] & 1) {
             *(s32 *)(p + 0x18) = 0;
         }
-        p = *(u8 **)p;
+        p = next;
     }
 }

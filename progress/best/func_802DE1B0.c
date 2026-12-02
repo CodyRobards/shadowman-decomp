@@ -4,7 +4,7 @@ s32 func_802DE1B0(S_D_80058F4C *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s3
 {
   u8 sp[32];
   s32 i;
-  s32 j;
+  
   s32 result;
   u16 half;
   s32 word;
@@ -29,15 +29,15 @@ s32 func_802DE1B0(S_D_80058F4C *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s3
     bytes = temp;
     if (arg3)
     {
-      for (j = 0; 0 < 16; j++)
+      for (result = 0; 0 < 16; result++)
       {
-        if (bytes[j] != arg3[j])
+        if (bytes[result] != arg3[result])
         {
           break;
         }
       }
 
-      if (j < 16)
+      if (result < 16)
       {
         continue;
       }
@@ -45,15 +45,15 @@ s32 func_802DE1B0(S_D_80058F4C *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s3
     small = sp + 12;
     if (arg4)
     {
-      for (j = 0; j < 4; j++)
+      for (result = 0; result < 4; result++)
       {
-        if (small[j] != arg4[j])
+        if (small[result] != arg4[result])
         {
           break;
         }
       }
 
-      if (j < 4)
+      if (result < 4)
       {
         continue;
       }
