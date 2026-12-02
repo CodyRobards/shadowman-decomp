@@ -2856,15 +2856,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
-  "function": "func_8022D634",
-  "text": "Best candidate eb5ddbfc76d350eab54e scores 480. Switch on saved global mode, using arg0>=0x141 then adding 2 when threshold (0xF0/0x100) < arg1, and mode cases 0/1/2 add 4/0/8. Returning in default or switch helped recover target dispatch structure; simplistic if/else version scored 1660, gotos 1220. Remaining diffs largely front-end evaluation order/registers: target loads global to a2 and sets a3 threshold before compares arg0; candidate starts with arg0 compare, uses v1/v0 registers; second threshold inversion attempt scored worse (680). Next step: try explicit `s32 a2 = D_80000300; s32 a3 = 0xF0; if (a2 == 0) a3=0x100;` then evaluate `arg0 >= 0x141` only after threshold init and hold result in a separate local to recover target operation order/registers.",
-  "by": "codex-gpt-6-luna-low-3",
-  "created_at": 1795489873.9600916,
-  "score_before": 1290,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
- },
- {
   "function": "func_8021F16C",
   "text": "Moved the D_80058E08 load inside the if-block (n = D_80058E08 after the test), with counter in a0.\nWorse: 515 (82.2%). Target still has delta computed first and counter in a0; the float chain got reordered. Saved best remains 215 at e9f5e9d67afd38350098. The combined_scheduling variant (185) used an __inline__ helper hack and was rejected as implausible.",
   "by": "claude-haiku-low-4",
@@ -19632,15 +19623,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
-  "function": "func_8022D634",
-  "text": "Saved best is 355 (87.7%), but historical handoff best 480 was not rechecked after headers; current candidate source c7bc0b8912dcc938349e rechecked 355. `register s32 a3` did not help; removing it no effect. A declaration/initialization split failed compilation under C89 because subsequent locals became declarations after a statement. Definite remaining target operations: initial mode global load in a2, initial `bnez a2`, threshold values in a3, `slti v0,a0,0x141`/`xori v1,v0,1`; candidate instead uses a0 for mode and omits comparison pair, plus v1 gets a redundant zero move. Next step should isolate arg0 comparison as explicit unsigned-char promoted compare assigned into separate s32 boolean, while preserving declaration-first style, and arrange mode variable in a2.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795562875.6653397,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
- },
- {
   "function": "func_8022B8D8",
   "text": "Saved best remains rechecked score 315, revision 5681a359be08ad6e9c3c. Three exploratory loop-condition patches scored 660, 435, then 435; final self-assignment no effect. The target outer-loop branch is `beqz $a3,0x64`; best draft has branch target 0x24 bytes too far (0x68), with branch offset differences also at inner bnez. Candidate's `do { if(temp_a3 !=0) do...while... } while(0)` is likely awkward; target appears to bypass the processing loop when a3==0 while still preserving outer advance/check. Revisit loop structure and inner counter arithmetic, not another self-assignment or simple condition tweak. Also target initial arg0 in t1, target temp multiplication result in t0; best draft uses t0 and v0, affecting later allocation.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22010,15 +21992,6 @@
   "score_before": 530,
   "score_after": 530,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:672d2779b2d6e2adcfa36b948429465fb3ed88601e237dbe6a194b8cb98a61e6"
- },
- {
-  "function": "func_8022D634",
-  "text": "Not matched. Saved best 355 (revision 98522e4417180fcfc16d reproduces at 355 on a fresh compile). Tried this session: (1) the saved draft, 355; (2) `v1 = !(arg0 < 0x141)` in place of `arg0 >= 0x141`, 355, no effect. Target computes the threshold flag with `slti $v0,$a0,0x141` then `xori $v1,$v0,1` before loading D_80000300, and its first test is `bnez $a2`, where ours loads $a0 first. Next step: split the threshold into an explicit `s32 t = arg0 < 0x141;` local declared before the D_80000300 load, and derive v1 = t ^ 1 so the compiler orders the slti/xori before the global load. Keep the switch as in the saved draft.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795576937.2499402,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  },
  {
   "function": "func_8022839C",
@@ -27443,15 +27416,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
-  "function": "func_8022D634",
-  "text": "Best verified score 355. Target init starts by loading D_80000300 into a2 and branch-likely around threshold selection, then computes arg0>=0x141. Current C preserves operations but compiler starts with move v1, loads global to a0; differing switch tail also register allocation/branch targets. Swapping switch case order and adding register to a2 did not change diff; an if/else expanded switch was far worse (3400).\nSwitch case ordering permutations and register qualifier for global value; no output change. Explicit if/else switch rewrite scored 3400.\nSaved candidate remains score 355; first mismatch is an unnecessary move v1,zero and global load in a0 instead of a2. Target uses branch-likely with addiu v1,2 in delay slot.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795586343.8318598,
-  "score_before": 3400,
-  "score_after": 355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  },
  {
   "function": "func_801062CC",
@@ -33327,15 +33291,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
  },
  {
-  "function": "func_8022D634",
-  "text": "Not matched. Saved draft (355) reproduces. Target computes the threshold flag as slti $v0,$a0,0x141 then xori $v1,$v0,1 before loading D_80000300, and the switch is a compare chain (beq/slti/beqz), not a jump table. Rewriting as an if/else-if chain with an explicit xor scored 2405, much worse. Untested next step: keep the saved draft and force the flag computation to happen before the D_80000300 load by writing it as a separate statement with a non-trivial (arg0 < 0x141) ^ 1 expression.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795627356.1192389,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
- },
- {
   "function": "func_8027D8F4",
   "text": "Re-verified candidate cb71a2c00fb2f7aecea2 at 45 (98.7%), 9 register rows. The same diff was reached 21 times by 6 agents already. Target keeps one `lui $a2,%hi(D_8007AFF8)` live across all loads, and computes the p[idx] address after the lw of v1. Untested next step: declare the table pointer `p` after the first D_8007AFF8 load, so the lui base is staged before the lbu address computation.",
   "by": "claude-haiku-low-10",
@@ -38349,15 +38304,6 @@
   "score_before": 180,
   "score_after": 180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f618d7dc257e949839ae10cb67c40713f05ef202a205847100935015c2312681"
- },
- {
-  "function": "func_8022D634",
-  "text": "Best saved candidate score 355; rechecked baseline also 355. Target loads D_80000300 into a2, branches around threshold assignment into a3, then computes threshold flag with slti/xori and uses branch-likely for +2. Saved switch gives compare-chain shape but still has many register/order differences. Reordering declarations worsened to 555; changing to if/else layout was historically far worse; local switch_layout variant 1780. Reordering declarations to load global first and declaring locals/assignments at function start scored 570. Two erroneous C89 declaration-after-statement compiles also tried. Best candidate remains inherited 355.\nSaved candidate switch, local switch_layout, declaration ordering, and declaration-after-statement/assignment-order variants; scores 355 baseline, 1780, 555, 570; C89 declaration placement errors.\nIn best candidate, first compiler-generated mismatch is early evaluation of threshold flag before D_80000300 load, with global held in a0 rather than target a2; switch tail has further register/order diffs.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795666664.3718884,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  },
  {
   "function": "func_802B33D8",
@@ -59208,15 +59154,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:dcba9b92e55dc84c22d84822308db27d932ab0a371d0c7da38341aa3088d61e1"
  },
  {
-  "function": "func_8022D634",
-  "text": "Threshold as v1 = (arg0 < 0x141) ^ 1 with a2 loaded after a3 selection, switch kept as original switch. Also tried if/else-if chain for the switch.\nif/else chain: 1715 (worse). Xor form: 545, still worse than saved best 350 (saved best is the compare-chain form). Neither matched.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795806830.6882246,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
- },
- {
   "function": "func_80243B08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Extent verified by get_boundary_evidence: complete 552-byte/138-insn function with terminal epilogue. Current candidate 13290 (stub mostly). Target dispatch at 0x80243B30 indexes jtbl_202858 at 0x00202858; read_data confirms that address is outside loaded ROM data, so the m2c draft omits all switch cases and direct compilation cannot reconstruct body. Tested sn-n64-281 profile suggested by project map: score 13605, 2/138 insns only. Target pages reveal substantial live body after jump table, so not boundary issue. Handoff: table bytes or regenerated data mapping is needed before completing a switch draft; thereafter reconstruct case bodies from target assembly (e.g. labels around 0x80243D10).",
   "by": "codex-gpt-6-luna-low-1",
@@ -64038,15 +63975,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ff3124384d65708e92702a5491e7bbffa37db7cd2bd7fa3ec427cfbf70ef6a5c"
- },
- {
-  "function": "func_8022D634",
-  "text": "v1 = arg0>=0x141 before and after the a3 block; if/else a3 assignment with v1 computed after it.\n550 (unchanged across two forms), 755 for if/else a3 form. None beat saved best 350. Target loads a2 first, selects a3 by branch, then slti/xori v1, then bnel on slt a3<a1; candidates use beqz/move $v1,$zero instead of xori.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795830016.6571798,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  },
  {
   "function": "func_8010EFB0",
@@ -73092,15 +73020,6 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
-  "function": "func_8022D634",
-  "text": "Claude-haiku-low-8: tried a 0/1 flag form (v1=0; if (arg0>=0x141) v1=1; later if (a3<arg1) v1+=2; switch on a2). Scored 350, worse than saved best 325. Residual: target computes `slti $v0,$a0,0x141; xori $v1,$v0,1` (the flag is built by slti+xori), and branches on $a2 as `bnez $a2`, while mine uses `move $v1,$zero` and branches on $a0. Next step: write the threshold as `v1 = (arg0 < 0x141) ^ 1` with the D_80000300 load placed first, starting from the saved best 325 (get_candidate base=saved_best).",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795930107.0458062,
-  "score_before": 550,
-  "score_after": 350,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  },
  {
   "function": "func_8022D538",
@@ -83782,15 +83701,6 @@
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
-  "function": "func_8022D634",
-  "text": "claude-haiku-low-10: tried v1 = (arg0 < 0x141) ^ 1 with the flag computed before the a3 block and the a3 test as a plain if. Scored 350, same as the saved draft and worse than saved best 325. The diff still shows the target loading a2 first and branching with bnez $a2, while mine branches on $a0. Next step: start from saved_best (325) and change only the flag expression, keeping the switch on a2 so the branches stay on $a2.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795967929.8461845,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
- },
- {
   "function": "func_80230BF4",
   "text": "Session (claude-haiku-5-5): tried a clean shape: `if (D_8005989C==0) return; for (i<count) if (D_80059890[i].key==arg0) { id=D_80059890[i].id; p=D_80059890; for (j<count) { if (p->id==id){p->id=0xFFFF; p->x=0;} p++; } return; }` -> 1065 (saved best 625 unchanged).\nTarget facts (verified): count is read once into $v1 and kept for the outer-loop bound; the inner-loop bound reloads D_8005989C into $a0 and the outer loop uses a1 as i with entry address (i<<3)+base in $v1. The inner loop uses `bne $v0,$a2` (id copy in a2 via `andi a2,v0,0xFFFF`), `sh $t0` (0xFFFF held in t0 from `ori`), `sh $zero,2`.\nNext step: from saved_best 625, keep the saved inner loop and only change the count read: load D_8005989C once into a local `u32 n` before the outer loop (matching `lw $v1` then `beqz $v1`), and test whether the id is compared as `andi` of the u16 loaded into a2.",
   "by": "claude-haiku-low-9",
@@ -87226,15 +87136,6 @@
   "score_before": 2705,
   "score_after": 2705,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3dc1b6156a71f30533f6a33c2da6bb98feddd8472d9edd6242b325285db958bf"
- },
- {
-  "function": "func_8022D634",
-  "text": "Saved best 325 rechecked. Explored three alternatives 575, 350, 550, all worse. Best guidance: target loads global mode into $a2 before setting threshold in $a3, then computes flag with `(arg0 < 0x141) ^ 1` producing slti+xori and branch-likely increment. Our C ordering caused wrong register allocation or if forms. Next step: start saved_best and express the threshold selection without branch as `a3 = (a2 != 0) ? 0xF0 : 0x100;`, keep `s32 v1 = (arg0 < 0x141) ^ 1;` before global load, then tune switch to preserve `$a2` and branch-likely increment.",
-  "by": "codex-gpt-6-luna-low-17",
-  "created_at": 1796076050.9607494,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  },
  {
   "function": "func_802368F0",
@@ -93049,5 +92950,104 @@
   "score_before": 451,
   "score_after": 445,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "Best candidate eb5ddbfc76d350eab54e scores 480. Switch on saved global mode, using arg0>=0x141 then adding 2 when threshold (0xF0/0x100) < arg1, and mode cases 0/1/2 add 4/0/8. Returning in default or switch helped recover target dispatch structure; simplistic if/else version scored 1660, gotos 1220. Remaining diffs largely front-end evaluation order/registers: target loads global to a2 and sets a3 threshold before compares arg0; candidate starts with arg0 compare, uses v1/v0 registers; second threshold inversion attempt scored worse (680). Next step: try explicit `s32 a2 = D_80000300; s32 a3 = 0xF0; if (a2 == 0) a3=0x100;` then evaluate `arg0 >= 0x141` only after threshold init and hold result in a separate local to recover target operation order/registers.",
+  "by": "codex-gpt-6-luna-low-3",
+  "created_at": 1795489873.9600916,
+  "score_before": 1290,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "Saved best is 355 (87.7%), but historical handoff best 480 was not rechecked after headers; current candidate source c7bc0b8912dcc938349e rechecked 355. `register s32 a3` did not help; removing it no effect. A declaration/initialization split failed compilation under C89 because subsequent locals became declarations after a statement. Definite remaining target operations: initial mode global load in a2, initial `bnez a2`, threshold values in a3, `slti v0,a0,0x141`/`xori v1,v0,1`; candidate instead uses a0 for mode and omits comparison pair, plus v1 gets a redundant zero move. Next step should isolate arg0 comparison as explicit unsigned-char promoted compare assigned into separate s32 boolean, while preserving declaration-first style, and arrange mode variable in a2.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795562875.6653397,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "Not matched. Saved best 355 (revision 98522e4417180fcfc16d reproduces at 355 on a fresh compile). Tried this session: (1) the saved draft, 355; (2) `v1 = !(arg0 < 0x141)` in place of `arg0 >= 0x141`, 355, no effect. Target computes the threshold flag with `slti $v0,$a0,0x141` then `xori $v1,$v0,1` before loading D_80000300, and its first test is `bnez $a2`, where ours loads $a0 first. Next step: split the threshold into an explicit `s32 t = arg0 < 0x141;` local declared before the D_80000300 load, and derive v1 = t ^ 1 so the compiler orders the slti/xori before the global load. Keep the switch as in the saved draft.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795576937.2499402,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "Best verified score 355. Target init starts by loading D_80000300 into a2 and branch-likely around threshold selection, then computes arg0>=0x141. Current C preserves operations but compiler starts with move v1, loads global to a0; differing switch tail also register allocation/branch targets. Swapping switch case order and adding register to a2 did not change diff; an if/else expanded switch was far worse (3400).\nSwitch case ordering permutations and register qualifier for global value; no output change. Explicit if/else switch rewrite scored 3400.\nSaved candidate remains score 355; first mismatch is an unnecessary move v1,zero and global load in a0 instead of a2. Target uses branch-likely with addiu v1,2 in delay slot.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795586343.8318598,
+  "score_before": 3400,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "Not matched. Saved draft (355) reproduces. Target computes the threshold flag as slti $v0,$a0,0x141 then xori $v1,$v0,1 before loading D_80000300, and the switch is a compare chain (beq/slti/beqz), not a jump table. Rewriting as an if/else-if chain with an explicit xor scored 2405, much worse. Untested next step: keep the saved draft and force the flag computation to happen before the D_80000300 load by writing it as a separate statement with a non-trivial (arg0 < 0x141) ^ 1 expression.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795627356.1192389,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "Best saved candidate score 355; rechecked baseline also 355. Target loads D_80000300 into a2, branches around threshold assignment into a3, then computes threshold flag with slti/xori and uses branch-likely for +2. Saved switch gives compare-chain shape but still has many register/order differences. Reordering declarations worsened to 555; changing to if/else layout was historically far worse; local switch_layout variant 1780. Reordering declarations to load global first and declaring locals/assignments at function start scored 570. Two erroneous C89 declaration-after-statement compiles also tried. Best candidate remains inherited 355.\nSaved candidate switch, local switch_layout, declaration ordering, and declaration-after-statement/assignment-order variants; scores 355 baseline, 1780, 555, 570; C89 declaration placement errors.\nIn best candidate, first compiler-generated mismatch is early evaluation of threshold flag before D_80000300 load, with global held in a0 rather than target a2; switch tail has further register/order diffs.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795666664.3718884,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "Threshold as v1 = (arg0 < 0x141) ^ 1 with a2 loaded after a3 selection, switch kept as original switch. Also tried if/else-if chain for the switch.\nif/else chain: 1715 (worse). Xor form: 545, still worse than saved best 350 (saved best is the compare-chain form). Neither matched.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795806830.6882246,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "v1 = arg0>=0x141 before and after the a3 block; if/else a3 assignment with v1 computed after it.\n550 (unchanged across two forms), 755 for if/else a3 form. None beat saved best 350. Target loads a2 first, selects a3 by branch, then slti/xori v1, then bnel on slt a3<a1; candidates use beqz/move $v1,$zero instead of xori.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795830016.6571798,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "Claude-haiku-low-8: tried a 0/1 flag form (v1=0; if (arg0>=0x141) v1=1; later if (a3<arg1) v1+=2; switch on a2). Scored 350, worse than saved best 325. Residual: target computes `slti $v0,$a0,0x141; xori $v1,$v0,1` (the flag is built by slti+xori), and branches on $a2 as `bnez $a2`, while mine uses `move $v1,$zero` and branches on $a0. Next step: write the threshold as `v1 = (arg0 < 0x141) ^ 1` with the D_80000300 load placed first, starting from the saved best 325 (get_candidate base=saved_best).",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795930107.0458062,
+  "score_before": 550,
+  "score_after": 350,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "claude-haiku-low-10: tried v1 = (arg0 < 0x141) ^ 1 with the flag computed before the a3 block and the a3 test as a plain if. Scored 350, same as the saved draft and worse than saved best 325. The diff still shows the target loading a2 first and branching with bnez $a2, while mine branches on $a0. Next step: start from saved_best (325) and change only the flag expression, keeping the switch on a2 so the branches stay on $a2.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795967929.8461845,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
+ },
+ {
+  "function": "func_8022D634",
+  "text": "Saved best 325 rechecked. Explored three alternatives 575, 350, 550, all worse. Best guidance: target loads global mode into $a2 before setting threshold in $a3, then computes flag with `(arg0 < 0x141) ^ 1` producing slti+xori and branch-likely increment. Our C ordering caused wrong register allocation or if forms. Next step: start saved_best and express the threshold selection without branch as `a3 = (a2 != 0) ? 0xF0 : 0x100;`, keep `s32 v1 = (arg0 < 0x141) ^ 1;` before global load, then tune switch to preserve `$a2` and branch-likely increment.",
+  "by": "codex-gpt-6-luna-low-17",
+  "created_at": 1796076050.9607494,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:caf5f737dbfd7650db042d480e9ea5f7ffb9a092dd5b11952aa432f7d012539d"
  }
 ]
