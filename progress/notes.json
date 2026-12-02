@@ -2775,15 +2775,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
  },
  {
-  "function": "func_802227F0",
-  "text": "Best 738 (7be5f8ce5904). Frame is 0x48 in target; candidate built a 0x28 frame with 2-word sp20 buffer. Target stores three words at 0x10/0x14/0x18 (t0=0,t1=0,s0=&D_80059100) plus 0x1C=0 before the call to func_80117110. func_8011E150 returns a pair in v0/v1 which the target passes as a2/a3 to func_80117110. Next step: declare sp20 as a larger local (~0x20 bytes) and pass the func_8011E150 return value (as s64 or struct) as the a2/a3 pair.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795489711.1824286,
-  "score_before": 738,
-  "score_after": 738,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
- },
- {
   "function": "func_80236970",
   "text": "Saved best revision 38aee55b4958aae65173 rechecked score 65; algebraically flattening sum expression gave score 70 and exact 26 instructions but register-only mismatch (14 rows), target begins x difference/square in f0 while C assigned x difference temp_fv0 and compiler instead puts it in f2. Repair trial split_scalar_lifetime equal score; entry scheduling much worse. Volatile temp caused stack spill and 650. Restored saved best for handoff. Next step: try explicit typed vector pointers and coordinate locals declared in target's apparent register order, starting with x difference squared as first expression.",
   "by": "codex-gpt-6-luna-low-4",
@@ -19614,15 +19605,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7b904749c1040d6d969d3e4956b24eb45eff8f6d6418ebeb6261a13e9376e1dc"
  },
  {
-  "function": "func_802227F0",
-  "text": "Best verified score 731 (revision b8a23e843cac8cd1301d): 0x48 frame is achieved with sp20[10] plus an f64 local; changing buffer declaration to Tmp and passing sp20+8 improves from 732 to 731. Altering return type to s64 and making buffer volatile did not change instruction diff; declaring pointer types as s32* also had no effect. Remaining target ops after the first return pair include zeroing t0/t1 and storing four stack words at 0x10..0x1C; current C emits none. Reducing sp20 to [8] shrinks frame to 0x40 and scores 737.\nUsed Tmp* for second call buffer at sp20+8; score improved 732\u2192731. Tested volatile buffer and s64 return declaration, same diff/score; [8] array shrank frame and worsened to 737.\nTarget zero-initialization stores to 0x10..0x1C are still absent, though frame and buffer base align.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795562770.4987392,
-  "score_before": 738,
-  "score_after": 731,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
- },
- {
   "function": "func_8023CA0C",
   "text": "Boundary evidence: recorded start 0x8023CA0C, end 0x8023CA48, size 60; no incomplete-end warning, so did not alter boundary. Direct C translation scored 410 (target 15 insns, candidate 11). All differences are the initial unusual `lwc2 $4,-0x3C7D($s7)` (not expressible via normal C), branch target/layout, and explicit join jump/nop; target body semantics are lookup field at +8 unless arg1 == -1 then zero. Previous handoff claiming stray pre-function instruction is not supported by boundary evidence; do not change boundary absent stronger evidence.",
   "by": "codex-gpt-6-luna-low-4",
@@ -22108,15 +22090,6 @@
   "score_before": 590,
   "score_after": 590,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9c756d65d2b8806a2d21fad6057a2752ad7101447ce07c479dc37bbde40dccd5"
- },
- {
-  "function": "func_802227F0",
-  "text": "Best 445 (rev feb31b682b0e89d41379): sp20[8] gives the 0x48 frame, the call is func_8011E150(arg0*f32 at 0x20017C) -> v0 -> func_80117110(sp20, a1=0, a2=0, a3=v0, ...), stack words 0x10/0x14 = t0/t1 zero, 0x18=&D_80059100, 0x1C=0, then func_80116D80(&D_80059100,0,1). Remaining diff: target has `move $t0,$zero` / `move $t1,$zero` after the jal func_8011E150 and before `addiu $a0,$sp,0x20`; ours emits no such moves (locals z0/z1 also gave 445, no change). Target also has `addu $a3,$v1,$zero` so the 8011E150 return pair (v0,v1) is used, not just v0 - the second return value is unmodeled (a 64-bit return or struct pair). Next step: declare func_8011E150 returning a 64-bit s64/f64 and split into hi/lo to feed a2 and a3, with t0/t1 zeroed in the same expression.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795577054.457648,
-  "score_before": 731,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
  },
  {
   "function": "func_8023F818",
@@ -27319,15 +27292,6 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
- },
- {
-  "function": "func_802227F0",
-  "text": "Saved best rechecked at 445. Local variants: pointer temp for D_80059100 neutral at 445; global array declaration neutral; removing f32 argument from func_8011E150 worsened to 745. Target has two `move $t0,$zero` / `move $t1,$zero` before `addiu $a0,$sp,0x20`, while candidate omits these. The callee func_80117110 must accept enough stack arguments to create outgoing frame stores; current typed signature does but stack/zero regs differ. Keep saved candidate. Further experiments should force zero initialization of relevant temporary record fields before the call (possibly assign sp20[4] and [5] = 0 without changing frame), or rearrange struct fields/signature around the outgoing args.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795586079.4164147,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
  },
  {
   "function": "func_8028AC90",
@@ -38163,15 +38127,6 @@
   "score_before": 685,
   "score_after": 585,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:0ce4311124af220c22d87f26df74e0f6596f03fc9d5657e72aba0985a774636f"
- },
- {
-  "function": "func_802227F0",
-  "text": "Saved best remains score 445. Explicit volatile zero locals enlarged frame and scored 1128; outgoing-stack-record attempt scored 2249. Register zero locals recovered the 445 baseline but did not improve it. Mismatch still has target move $t0/$t1 zero before second call, plus call ABI register allocation/order differences. No repair classification because no match.\nAdded register M2C_UNK z0=0,z1=0 locals. Matched prior best score 445, no improvement; generated stores use $zero and registers were optimized away.\nCurrent saved C retains 26 target of 27 instructions; target explicit addu zero into $t0/$t1 before preparing func_80117110 arguments. Earlier volatile initialization made frame 0x50 and scored 1128.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795665218.797296,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
  },
  {
   "function": "func_802922C0",
@@ -59208,14 +59163,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:7d8b355f7db855b086a1482674deb0cc29c90cca7e5ce170e87aa936f51d0892"
  },
  {
-  "function": "func_802227F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to keep the lease free. Saved best 445 stands. Prior agents' notes: volatile zero locals (1128), outgoing-stack-record (2249), removing the f32 arg from func_8011E150 (745) all worse. Target has `move $t0,$zero` and `move $t1,$zero` before `addiu $a0,$sp,0x20`, which the candidate omits. Next step: try a 4-word zero-initialised struct for the sp20 record so GCC emits those two zeroing moves as part of the struct setup.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795806461.76572,
-  "score_before": 445,
-  "score_after": 445
- },
- {
   "function": "func_80222BA8",
   "text": "Verified saved best 1132; typed-pointer and bitcast variants score 1590.\nNo operand defect found; remaining differences are registers/order/stack layout.",
   "by": "codex-gpt-6-luna-low-7",
@@ -63165,15 +63112,6 @@
   "score_before": 1201,
   "score_after": 1201,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:beb51a2121110de39044337d42396454341c8469777f5859bd9f5459573f27f1"
- },
- {
-  "function": "func_802227F0",
-  "text": "Best this claim: score 445 (ties saved best), revision 1b352c9f1ecb7295f23a. Frame now matches (0x48) via `Tmp sp20; u8 pad[16]; if (0) pad[0]=0;`, and the sp+0x20 record address matches. Only remaining diff: target emits `move $t0,$zero` and `move $t1,$zero` before the first jal (the two zero stack args at 0x10/0x14 are materialised into t0/t1 instead of $zero). Tried: passing `s32 z=0` for the zero args (still 445, no change, same diff); volatile zero locals (1128 earlier); outgoing-stack-record (2249). Next step: try passing the zero args through the 5th/7th positions as a different typed zero (e.g. `M2C_UNK z0 = 0;` declared after sp20) or reorder the pad and z locals so the allocator puts the zeros in t0/t1.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795823328.238872,
-  "score_before": 451,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
  },
  {
   "function": "func_8022DDD0",
@@ -73145,14 +73083,6 @@
   "created_at": 1795930049.1313117,
   "score_before": 3190,
   "score_after": 3190
- },
- {
-  "function": "func_802227F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged to keep the lease free. Saved best 445 (frame matches via pad trick). Remaining residual: target sets $t0 and $t1 to zero (move $t0,$zero / move $t1,$zero) before the first jal, which the draft omits. Prior notes say volatile zero locals, outgoing-stack-record and removing the f32 arg were all worse. Next step: pass the zero stack args through a non-volatile local declared before the sp20 record and compile once.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795930056.4611926,
-  "score_before": 445,
-  "score_after": 445
  },
  {
   "function": "func_80230834",
@@ -83843,15 +83773,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e1b8f5deab244ec3e922c06fe88b15a5e69faeb7e346398ab7fa6e7a1443a2f9"
  },
  {
-  "function": "func_802227F0",
-  "text": "claude-haiku-low-10: Best 445 (ties saved best), revision 4f8debe559d6d8178712. Frame matches (0x48) with `Tmp sp20; u8 pad[16]; if (0) pad[0]=0;`, and the sp+0x20 record matches. One residual left: target emits `move $t0,$zero` before the first jal, which the draft does not. Declaring `s32 z0 = 0, z1 = 0` and passing them as the stack args did not remove it. Next step: pass `z0` as a 0x10/0x14 stack arg through a `volatile s32` or through a third zero local to see if GCC materializes $t0 from a zero-valued register copy.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795967888.575002,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
- },
- {
   "function": "func_80230834",
   "text": "Session (claude-haiku-5-5): rewrote with `off = arg0*0x28; p = base+off;` and `func_80230698(p, (s32)(base+8)+off)` in the if-arm, else-arm storing D_80052764 at p+4 then func_80230D28(p, arg1). Scored 135 (saved best 130). Only residual: target's entry `move $a3,$a1`, which we never produce. Adding `s32 keep = arg1;` at the top and passing `keep` to the else-call scored 135 again (no change, GCC still uses $a2 for the copy).\nTarget facts (verified): off = (a0<<2 + a0)<<3 = a0*40 computed as sll/addu/sll; a2 holds off; p in $v1; the else-branch uses `addu $a1,$a3,$zero` for arg1.\nNext step: from saved_best 130, try a variant where the else-branch call is in a separate statement with arg1 passed via a volatile-free temp declared before `base`, or try compiler_experiments with `-O2` variants of the register copy. Do not repeat the `keep` local.",
   "by": "claude-haiku-low-9",
@@ -87287,15 +87208,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3ca9a1b46f5ab035ac8803481c3ab64463960bc104a7e4e35a3e014b4ad67b9c"
- },
- {
-  "function": "func_802227F0",
-  "text": "Rechecked saved best and tested mfp32 flags, alternate func_80117110 prototypes, and hoisted zero temporaries; all compiled at score 445 with unchanged diff. Two edits failed because struct-array conversion was invalid. Target has explicit zero moves into t0/t1 after func_8011E150 and passes v0/v1 in a2/a3, then stores t0/t1/s0 as outgoing stack args. Candidate omits those moves and shifts argument registers/stack stores. mfp32 did not change output.\nRechecked saved best and tested mfp32 flags, alternate func_80117110 prototypes, and hoisted zero temporaries; all compiled at score 445 with unchanged diff.\nTarget's first call returns a two-word result in v0/v1; target passes these in a2/a3 and reserves t0/t1 for outgoing stack zeros, but candidate shifts arguments and stores zero directly.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796076011.7461007,
-  "score_before": 451,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
  },
  {
   "function": "func_8023F818",
@@ -93049,5 +92961,93 @@
   "score_before": 780,
   "score_after": 780,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c4cb524a3430acbbad5f516a719be0347b81bcbfec46bde3eb20bbf7ad036c89"
+ },
+ {
+  "function": "func_802227F0",
+  "text": "Best 738 (7be5f8ce5904). Frame is 0x48 in target; candidate built a 0x28 frame with 2-word sp20 buffer. Target stores three words at 0x10/0x14/0x18 (t0=0,t1=0,s0=&D_80059100) plus 0x1C=0 before the call to func_80117110. func_8011E150 returns a pair in v0/v1 which the target passes as a2/a3 to func_80117110. Next step: declare sp20 as a larger local (~0x20 bytes) and pass the func_8011E150 return value (as s64 or struct) as the a2/a3 pair.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795489711.1824286,
+  "score_before": 738,
+  "score_after": 738,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
+ },
+ {
+  "function": "func_802227F0",
+  "text": "Best verified score 731 (revision b8a23e843cac8cd1301d): 0x48 frame is achieved with sp20[10] plus an f64 local; changing buffer declaration to Tmp and passing sp20+8 improves from 732 to 731. Altering return type to s64 and making buffer volatile did not change instruction diff; declaring pointer types as s32* also had no effect. Remaining target ops after the first return pair include zeroing t0/t1 and storing four stack words at 0x10..0x1C; current C emits none. Reducing sp20 to [8] shrinks frame to 0x40 and scores 737.\nUsed Tmp* for second call buffer at sp20+8; score improved 732\u2192731. Tested volatile buffer and s64 return declaration, same diff/score; [8] array shrank frame and worsened to 737.\nTarget zero-initialization stores to 0x10..0x1C are still absent, though frame and buffer base align.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795562770.4987392,
+  "score_before": 738,
+  "score_after": 731,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
+ },
+ {
+  "function": "func_802227F0",
+  "text": "Best 445 (rev feb31b682b0e89d41379): sp20[8] gives the 0x48 frame, the call is func_8011E150(arg0*f32 at 0x20017C) -> v0 -> func_80117110(sp20, a1=0, a2=0, a3=v0, ...), stack words 0x10/0x14 = t0/t1 zero, 0x18=&D_80059100, 0x1C=0, then func_80116D80(&D_80059100,0,1). Remaining diff: target has `move $t0,$zero` / `move $t1,$zero` after the jal func_8011E150 and before `addiu $a0,$sp,0x20`; ours emits no such moves (locals z0/z1 also gave 445, no change). Target also has `addu $a3,$v1,$zero` so the 8011E150 return pair (v0,v1) is used, not just v0 - the second return value is unmodeled (a 64-bit return or struct pair). Next step: declare func_8011E150 returning a 64-bit s64/f64 and split into hi/lo to feed a2 and a3, with t0/t1 zeroed in the same expression.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795577054.457648,
+  "score_before": 731,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
+ },
+ {
+  "function": "func_802227F0",
+  "text": "Saved best rechecked at 445. Local variants: pointer temp for D_80059100 neutral at 445; global array declaration neutral; removing f32 argument from func_8011E150 worsened to 745. Target has two `move $t0,$zero` / `move $t1,$zero` before `addiu $a0,$sp,0x20`, while candidate omits these. The callee func_80117110 must accept enough stack arguments to create outgoing frame stores; current typed signature does but stack/zero regs differ. Keep saved candidate. Further experiments should force zero initialization of relevant temporary record fields before the call (possibly assign sp20[4] and [5] = 0 without changing frame), or rearrange struct fields/signature around the outgoing args.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795586079.4164147,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
+ },
+ {
+  "function": "func_802227F0",
+  "text": "Saved best remains score 445. Explicit volatile zero locals enlarged frame and scored 1128; outgoing-stack-record attempt scored 2249. Register zero locals recovered the 445 baseline but did not improve it. Mismatch still has target move $t0/$t1 zero before second call, plus call ABI register allocation/order differences. No repair classification because no match.\nAdded register M2C_UNK z0=0,z1=0 locals. Matched prior best score 445, no improvement; generated stores use $zero and registers were optimized away.\nCurrent saved C retains 26 target of 27 instructions; target explicit addu zero into $t0/$t1 before preparing func_80117110 arguments. Earlier volatile initialization made frame 0x50 and scored 1128.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795665218.797296,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
+ },
+ {
+  "function": "func_802227F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to keep the lease free. Saved best 445 stands. Prior agents' notes: volatile zero locals (1128), outgoing-stack-record (2249), removing the f32 arg from func_8011E150 (745) all worse. Target has `move $t0,$zero` and `move $t1,$zero` before `addiu $a0,$sp,0x20`, which the candidate omits. Next step: try a 4-word zero-initialised struct for the sp20 record so GCC emits those two zeroing moves as part of the struct setup.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795806461.76572,
+  "score_before": 445,
+  "score_after": 445
+ },
+ {
+  "function": "func_802227F0",
+  "text": "Best this claim: score 445 (ties saved best), revision 1b352c9f1ecb7295f23a. Frame now matches (0x48) via `Tmp sp20; u8 pad[16]; if (0) pad[0]=0;`, and the sp+0x20 record address matches. Only remaining diff: target emits `move $t0,$zero` and `move $t1,$zero` before the first jal (the two zero stack args at 0x10/0x14 are materialised into t0/t1 instead of $zero). Tried: passing `s32 z=0` for the zero args (still 445, no change, same diff); volatile zero locals (1128 earlier); outgoing-stack-record (2249). Next step: try passing the zero args through the 5th/7th positions as a different typed zero (e.g. `M2C_UNK z0 = 0;` declared after sp20) or reorder the pad and z locals so the allocator puts the zeros in t0/t1.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795823328.238872,
+  "score_before": 451,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
+ },
+ {
+  "function": "func_802227F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged to keep the lease free. Saved best 445 (frame matches via pad trick). Remaining residual: target sets $t0 and $t1 to zero (move $t0,$zero / move $t1,$zero) before the first jal, which the draft omits. Prior notes say volatile zero locals, outgoing-stack-record and removing the f32 arg were all worse. Next step: pass the zero stack args through a non-volatile local declared before the sp20 record and compile once.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795930056.4611926,
+  "score_before": 445,
+  "score_after": 445
+ },
+ {
+  "function": "func_802227F0",
+  "text": "claude-haiku-low-10: Best 445 (ties saved best), revision 4f8debe559d6d8178712. Frame matches (0x48) with `Tmp sp20; u8 pad[16]; if (0) pad[0]=0;`, and the sp+0x20 record matches. One residual left: target emits `move $t0,$zero` before the first jal, which the draft does not. Declaring `s32 z0 = 0, z1 = 0` and passing them as the stack args did not remove it. Next step: pass `z0` as a 0x10/0x14 stack arg through a `volatile s32` or through a third zero local to see if GCC materializes $t0 from a zero-valued register copy.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795967888.575002,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
+ },
+ {
+  "function": "func_802227F0",
+  "text": "Rechecked saved best and tested mfp32 flags, alternate func_80117110 prototypes, and hoisted zero temporaries; all compiled at score 445 with unchanged diff. Two edits failed because struct-array conversion was invalid. Target has explicit zero moves into t0/t1 after func_8011E150 and passes v0/v1 in a2/a3, then stores t0/t1/s0 as outgoing stack args. Candidate omits those moves and shifts argument registers/stack stores. mfp32 did not change output.\nRechecked saved best and tested mfp32 flags, alternate func_80117110 prototypes, and hoisted zero temporaries; all compiled at score 445 with unchanged diff.\nTarget's first call returns a two-word result in v0/v1; target passes these in a2/a3 and reserves t0/t1 for outgoing stack zeros, but candidate shifts arguments and stores zero directly.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796076011.7461007,
+  "score_before": 451,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
  }
 ]
