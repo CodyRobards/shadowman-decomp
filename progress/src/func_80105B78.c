@@ -7,9 +7,9 @@ void func_80105B78(void *arg0, s32 arg1, s32 arg2) {
     void *head_2;
     do { temp_v0 = func_80118570(1);
     g = D_8004AEB8;
-    head_1 = *(void **)(g + 0x10);
-    ((s32 *)arg0)[0] = arg2;
-    ((s32 *)arg0)[1] = arg1;
+    ((volatile s32 *)arg0)[0] = arg2;
+    ((volatile s32 *)arg0)[1] = arg1;
+    head_1 = *(void *volatile *)(g + 0x10);
     ((void **)arg0)[2] = head_1;
     ((s32 *)arg0)[3] = 0;
     head_2 = *(void **)(g + 0x10);

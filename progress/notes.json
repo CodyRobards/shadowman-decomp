@@ -4041,15 +4041,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:22ea68c58fa3c3b95f31055d001fbd9a40b7fc3569b3aeafe0a152c31d09ea62"
  },
  {
-  "function": "func_80105B78",
-  "text": "Pointer alias g = D_8004AEB8 (char*) with g+0x10 head; arg0 fields stored first; head store via *(g+0x10); local head variable unused by compiler.\nBest 575 (from 900). Remaining: target re-reads head (lw v1,0x10(a1)) before a bnel whose delay slot holds the arg0 store; ours loads once and uses beqz. Variants: arg0[3]=0 moved earlier -> 605 (worse); g[4] store -> 575 unchanged; unused local head -> 575 unchanged.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795492131.9404798,
-  "score_before": 900,
-  "score_after": 575,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
- },
- {
   "function": "func_801045E8",
   "text": "Scored best is 433 (84.5%, 24/28 target instructions). Extra locals to force a larger frame worsened score to 645; duplicating live locals had no effect and stayed 433. Likely missing setup comes from true caller/prototype type differences: target sign-extends arg1 via sll/sra, and has a 0x38 frame with saved s0/s1/ra and stack slots at 0x14, 0x1c, 0x24. Current candidate uses only 0x28 frame.\nAdded explicit unused locals / writes to enlarge frame (score 645); then extra locals duplicating existing argument values (score 433, same diff).\nNo improvement beyond inherited best: target requires a 0x38-byte frame and signed-16 extension of arg1; simple unused locals optimized away or distorted saved registers.",
   "by": "codex-gpt-6-luna-low-1",
@@ -15635,15 +15626,6 @@
   "score_after": 225
  },
  {
-  "function": "func_80105B78",
-  "text": "Best remains the inherited 310 source. Tried (1) same source again: already judged; (2) arg0[3]=0 moved after head-null check, using D_8004AEB8+0x10 directly: 985, worse. Next step: restore saved_best (310) and make the head-null test a bnel-style form: reload g+0x10 for the store into head[3], keeping g as char* alias.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795548719.4072847,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
- },
- {
   "function": "func_801067D4",
   "text": "Local layouts: (a) char sp10[0x18], s16 sp28, s32 sp2C, s32 *sp30, s32 sp38[2] with out-param sp38[1]; (b) same with long long sp38 + s32 sp3C; (c) reversed declaration order with sp3C first. Results: (a)/(b) 521, (c) 1056.\nBest remains saved 362 (earlier agent). Frame stays 0x40 vs target 0x48; sp10 lands at 0x30 instead of 0x10; halfword and pointer slots are off.",
   "by": "claude-haiku-low-6",
@@ -17601,14 +17583,6 @@
   "score_after": 527
  },
  {
-  "function": "func_80105B78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released unworked. Prior best remains 310 (restore saved_best). Untested next step from prior handoff: keep 310 base and reload g+0x10 for the head[3] store so the compiler emits bnel with the arg0 store in the delay slot.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795554054.9508843,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "func_801052C0",
   "text": "Stopping at session low-effort limit. Tried: early-return do-while with u32 counter (100); var_v0 assigned each iteration with break and tail return (100, same diff). Both leave one extra 'move $v0,$s0' before the epilogue that the target lacks; the same diff is already judged at this score by other agents. Next step: a different structure for the exit, e.g. a goto to a shared return block, or a loop that returns temp_v0 from inside the call-tail, to see whether the copy disappears.",
   "by": "claude-haiku-low-3",
@@ -18092,15 +18066,6 @@
   "score_before": 575,
   "score_after": 575,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0498aa94c0baca24703a39355c0c2c85888a2ed751ff9d61fd57829e795d30d7"
- },
- {
-  "function": "func_80105B78",
-  "text": "Best rechecked at 310. Tried direct global reload in final store, comma-expression reload before null check, explicit repeated load in condition/store, and local repairs; all stayed 310 or worsened. Target loads D_8004AEB8 into v1 then forms a1=v1+lo; C consistently forms both halves in a1. Target reloads head at +0x10 for null check, uses bnel with previous-link store in delay slot, then stores new head. Candidate retains beqz form; prior handoffs proposed same reload but compile produced unchanged diff. Extensive permuter families already exhausted.\nExplicit global reload / head-link scheduling edits and local repair sweep; no score improvement.\nBest remains 310.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795556019.7159154,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  },
  {
   "function": "func_802727FC",
@@ -19378,15 +19343,6 @@
   "score_before": 465,
   "score_after": 430,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:703162b8c09e0983a12077cf57c75135e5be958757015d45566a34f2a2eff2df"
- },
- {
-  "function": "func_80105B78",
-  "text": "Best current saved candidate score 295 (historical target under current toolchain first compile scored 295). Residual target reloads global head pointer into $v1, while source captures global base g and compiler uses $v0; final branch offset differs. Tried saved source unchanged: same score. Tested changing g assignment to D_8004AEB8+0x10 (address wrong, score 590), reverted. Next explore volatile global reload/pointer struct formulation for target pattern: load global address into v1, a1=global+lo, repeat head load, bnel delayed prev-link store.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795561294.7385106,
-  "score_before": 310,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  },
  {
   "function": "func_80109234",
@@ -21228,15 +21184,6 @@
   "score_before": 1290,
   "score_after": 1290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
-  "function": "func_80105B78",
-  "text": "Still 295 best (89.8%). Tried g = D_8004AEB8 with reloaded g+0x10 for null check and head store: unchanged 295. Target keeps the head reload in $v1 for bnel while candidate tests $v0; move $a0,$v0 lands late in target. Next step: write the null-check reload into a fresh local (head = g->head) so its value stays in $v1, and keep func_80118570(1) result live until the final call.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795572651.8639739,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  },
  {
   "function": "func_802978E4",
@@ -29216,15 +29163,6 @@
   "score_before": 210,
   "score_after": 90,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:bf4156debf65769968b7d0bd9f45969cda2500186d1f75ff955fd232e5e43e94"
- },
- {
-  "function": "func_80105B78",
-  "text": "Stalled at 295 (89.8%). The residual is register allocation and branch shape: target reloads g+0x10 into $v1 for the bnel and sets arg0 after it, while ours tests $v0. Local variants tried (fresh head local, reloaded g) did not change the score. Low-effort session: released with this summary. Next step: compile the inline-reload variant `if (((void **)(g+0x10))[0] != NULL)` and check whether the bnel operand moves to $v1.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795588607.9707472,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  },
  {
   "function": "func_80115764",
@@ -37565,15 +37503,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
-  "function": "func_80105B78",
-  "text": "Stalled at 295 (89.8%). Residual: target reloads g+0x10 into $v1 for bnel, ours tests $v0 (register/branch shape). Direct D_8004AEB8+0x10 form scored 880 (worse): wrong %lo constant and dropped second lw. Next step: restore 295 candidate (saved_best) and try a local char *g assigned after the func_80118570(1) call so the g+0x10 load is reused for bnel.",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795660643.7770338,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
- },
- {
   "function": "func_8027E380",
   "text": "Handoff for func_8027E380 (23 insns, best 165, ~63 prior attempts). Current C = revision 9865c689e085ce885ec6 (s32 mode/mask locals staged after func_8027003C; same 165 as the plain m2c source). Remaining diff: target lui $v1,2 BEFORE lui $v0,%hi(D_8007AFF8), pointer in $a1 (ours $a0), target addiu $a0,$zero,0x12 fills the lw $v0,0x44 delay slot and addu $a1,$zero,$zero fills the jal delay slot (ours reversed). Tried this session: (1) staging both 0x20080 mask and 0x12 mode in locals before field updates -> compile_and_diff 165, byte-identical instruction diff, no novelty; (2) compiler_experiments on that revision: gcc-2.8.1-pm-sn-as 150, -G8 150, -O3 165, and sn-n64-281 -fno-schedule-insns 145. Diagnostic detail for -fno-schedule-insns (trial 1bec1ffffdf81751f308): LUI order and mask materialization MATCH target exactly; only 7 rows remain, all pointer base $a0 vs $a1 and the two call-argument setup instructions swapped. So the LUI inversion is purely insn scheduling, and the residual register issue is arg-lifetime allocation. Historical notes: pointer-local, void** base, typed S*, |=&= forms, all prototype variants of func_8027206C, volatile, and flag variants -G8/-O3/-fno-schedule-insns have each been tried without a match. Matched twin func_8027DA98 has the same block but base in $s0 (live across later calls), so its pattern does not directly transfer. Untested direction: force arg0=0x12 to be live across the two field updates by making it an input to a typed pointer/struct expression (not just a dead-until-call local), so GCC reserves $a0 and allocates the D_8007AFF8 pointer to $a1 under the default -O2 scheduler; or recheck whether the project should use -fno-schedule-insns (it fixes half the diff). Do not repeat plain pointer-local or |=&= variants.\ns32 mask=0x20080; s32 mode=0x12; assigned after func_8027003C(), passed func_8027206C(mode,0); compiler_experiments with four flag/compiler profiles\ncompile_and_diff still 165 with the identical 9-row diff; the compiler sinks addiu $a0,$zero,0x12 to the jal delay slot and fills the earlier lw slot with move $a1,$zero, so pointer stays $a0. -fno-schedule-insns fixed only the LUI order (145, 7 rows).",
   "by": "opencode-hy4-flash-free-10",
@@ -40075,15 +40004,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_80105B78",
-  "text": "Stalled at 295 (89.8%). Candidate compiles now (the D_8004AEB8 undeclared error in the handoff did not reproduce). Residual: target loads g+0x10 into $v1 and uses $a1 as the base for the bnel test and the store; ours reuses $v0 and recomputes the address with addiu into $v1. Tried this session: (1) saved 295 source, 1 compile, no change; (2) g = D_8004AEB8 hoisted before the first store, 1 compile, still 295 with same residual. Next step: try reloading the g+0x10 test through a fresh local (e.g. void *head = g->head before the if) so the compiler allocates $v1 for the bnel, and keep the $a1 base for the address.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795671954.7524583,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
- },
- {
   "function": "func_8011B5DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled, per the boundary warning. The first word 0x8011B5DC is a bnel whose branch target .L801201E0 lies outside the reported extent, and the suggested start is +4 (0x8011B5E0). Boundary review needed before any C can be tuned against this function. Next step: review the start boundary (report_boundary / get_boundary_evidence), then retry.",
   "by": "claude-haiku-low-29",
@@ -41282,15 +41202,6 @@
   "score_before": 90,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:bf4156debf65769968b7d0bd9f45969cda2500186d1f75ff955fd232e5e43e94"
- },
- {
-  "function": "func_80105B78",
-  "text": "Saved best remains score 295. Restored saved_best and tried volatile global pointer to force repeated field loads: score 295 unchanged, preserving target bnel and repeated loads but target uses $v1 and base in $a1; candidate uses $v0 and different register layout. Reordering node stores before initial next-field load scored 605, changed branch to beqz and misplaced final store/call; saved best kept. Next: try expression that makes global base live in $a1 (e.g. use explicit unsigned-char* base plus pointer arithmetic) while loading field into a separate volatile temporary/conditional, ensuring target's second reload and bnel pattern.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795674363.9660978,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  },
  {
   "function": "func_80111FC8",
@@ -42953,15 +42864,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3455683646fb809ba8864b3e4a7e212d9faa8e6e11e7dcfd45effcba7dbcd187"
- },
- {
-  "function": "func_80105B78",
-  "text": "Fresh compile of saved_best confirms score 295 (89.8%, 29 instructions), same best. Target confirms global base setup and list insertion: save node/arguments in s2/s1/s0; call lock then D_8004AEB8 + 0x10 in a1; initialize node fields; load head into v1; store it to node+8; reload head into v1; bnel v1,zero with node+0xC store in delay slot; then pass lock result and store node to global head in second lock call's delay slot. Main residual is candidate allocates/reuses v0 for head where target uses v1, causing bnel target 0x54 instead of 0x50 and moving one load/arg move; source already performs repeated head loads. Tried local repair families but supplied family names were invalid and no variant submitted. Existing history reports six prior local repairs and repeated best diff. Move on after saved-best verification; no boundary issue.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795680228.079983,
-  "score_before": 1280,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  },
  {
   "function": "func_8023EE74",
@@ -44914,15 +44816,6 @@
   "score_before": 5295,
   "score_after": 5295,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
- },
- {
-  "function": "func_80105B78",
-  "text": "Not matched; best stays 295 (89.8%). Two variants gave the same 295 diff: the saved source, and the head-local variant (`head = *(g+0x10); if (head) head[3] = arg0;`). Measured diff is unchanged: target does `addiu $a1,$v1,%lo(D_8004AEB8)` and tests the reloaded head in $v1 (`bnel $v1,$zero`), while the candidate keeps the base in $v1 and tests $v0. Source-level staging does not move this. Next step: change the hypothesis, not the expression. Try a single shared local for the global base (`char *g` assigned once and used for the bnel test) or check whether the bnel test should be on the value stored to (g+0x10) before the store, using compile_variants on those alternatives.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795686466.1323252,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  },
  {
   "function": "func_80107018",
@@ -53779,15 +53672,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
  },
  {
-  "function": "func_80105B78",
-  "text": "Not matched; releasing now. Reason it cannot get closer this session: the saved 295 source has been judged 13 times by 9 agents with no change, and the remaining diff is a register/base-pointer reuse that the source variants I can write here reproduce exactly. Next step: keep the base pointer in its own temporary (addiu from $v1 into $a1) and load the head from $a1 at the bnel test, as the target does.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795720756.3156412,
-  "score_before": 1280,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
- },
- {
   "function": "func_8025FD6C",
   "text": "Tried `D_20B3DC[arg0]` directly instead of the inline_fn() helper: score 225, worse than saved best 75. Target copies arg0 into $a1 first (`move $a1,$a0`), then `sltiu $v0,$a1,0x14` and `addu $v0,$a1,$v0`; the candidate uses $v1 for the copy and computes the `lui D_800309F0` address before the table load. Next step: restore saved_best (75) and try compile_patch that binds arg0 to a local `u32 i = arg0;` before the range check, so the copy lands in $a1.",
   "by": "claude-haiku-low-9",
@@ -59754,15 +59638,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
-  "function": "func_80105B78",
-  "text": "Not matched; releasing. Best remains 295 (saved best, revision 7a4186ee1cade4c51cc7 is the same 295 diff). Tried this session: (1) the pointer-typed head = (void **)(D_8004AEB8 + 0x10) variant: 880, worse, because the constant folds into D_8004AEC8 and the base register changes. (2) a plain char *g version: 295, same diff as before. Remaining diff: the target keeps g in $a1 (addiu $a1,$v1,%lo) and reloads 0x10($a1) for the bnel test; the candidate keeps g in $v1 and loads into $v0. Next step: find a spelling that makes GCC keep the addiu result in $a1 for the later store (e.g. a named temporary for the base pointer that is used only for the final store), then fix the bnel operand. Not tested further here.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795805834.692432,
-  "score_before": 1280,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
- },
- {
   "function": "func_80246AD0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved 300 candidate (rev d601ba8eac8c8859a0c9) matches all non-literal rows. Remaining diff: the implicit signed-to-double 2^31 constant. Target loads it with lui $at,0x20 / lwc1 0x2a70($at); candidate resolves it to .rdata+0. Next step: map the constant at 0x202A78 as a data symbol in the unit data map, then recompile.",
   "by": "claude-haiku-low-30",
@@ -64905,15 +64780,6 @@
   "created_at": 1795829689.4379559,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_80105B78",
-  "text": "Not matched. Best stays 295 (saved, revision feb4adf783ef9ea7fa01). Remaining diff: target keeps the head pointer in $v1 and reloads it via $a1 (`addiu $a1,$v1,%lo(D_8004AEB8)`, `lw $v1,0x10($a1)` twice, `bnel $v1,$zero`, `sw $s2,0x10($a1)`), while the 295 candidate uses $v0 and emits `bnel $v0,$zero,0x54`. Tried this session: (a) the 295 candidate again, judged no improvement; (b) using D_8004AEB8+0x10 directly with no `g` temp: 880, worse, because the constant folds to D_8004AEC8 and the base register changes. Next step: untested. Try a `g` temp that is reloaded after the first store to arg0 so the second load comes from $a1, keeping the base as `%lo(D_8004AEB8)` rather than folded into the 0x10 offset.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795829731.3950815,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  },
  {
   "function": "func_80289624",
@@ -73944,14 +73810,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e8d8197cb4cb2f4edaf39cee14f7b043aa505558f6c1190b8d2ee1adcbe06b2c"
- },
- {
-  "function": "func_80105B78",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ended). Saved best 295 (revision feb4adf783ef9ea7fa01). Next step: restore saved_best, then load the head pointer into a1 from D_8004AEB8+0x10 and reuse it for the two lw and the sw so GCC emits bnel with the arg0 store in the delay slot.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795929599.0646422,
-  "score_before": 295,
-  "score_after": 295
  },
  {
   "function": "func_8024763C",
@@ -87861,15 +87719,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5297dfb366074c0026ff1b3c78e9135611767477c3a11fa7f01c3c57506f3f14"
  },
  {
-  "function": "func_80105B78",
-  "text": "Released with saved best retained (score 70; revision 8a4682252b513d462b00). Tested the candidate with SN64 GCC 2.8.1 target flags: its move encodings matched (addu), but compiler kept head in $a1 and base in $v1, adding/reordering a head load; target keeps global base in $a1, head in $v1, then bnel with store delay slot. Typed Node/Global struct variant scored 553 and added a stack slot. Local repair families (weight, signedness, declaration order, hoist, scheduling, allocation) did not improve; best remains 70. Suggested next: preserve target's global-address use via explicit pointer expression/source ordering and seek `$a1` as base with `$v1` as head, without adding locals that force extra stack saves.",
-  "by": "codex-gpt-6-luna-low-11",
-  "created_at": 1796073265.9463632,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "65ed100a828289a69c50656fe3812bea14fca85163a44b1c11aa2c0aed6ca514:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
- },
- {
   "function": "func_80106240",
   "text": "Fresh current check of saved_best reports score 500. Target assembly uses two `break 1,2` instructions; previous attempts modeled first by volatile lvalue placeholder and second by comments, achieving 500 (recent history confirms). Tried source variants changing second trap to volatile result expression and block: both compile at 967, substantially worse (frame grows 0x20, extra loads/stores, branch target shifts). A literal inline asm break is disallowed by source policy; attempted once and got compile rejection. Current best is saved_best revision 789e733003e1fae1c0cf. Target uses 0x18 frame, saves ra 0x10; key compare is signed slt queue validCount < msgCount, bnez with delay-slot v0=1, break, then v0=1. Later bne arg1,v0; calls queue funcs; beqz v0 then break; sltu v0,zero,v0. Existing same diff in 20 agents / 70 attempts; do not repeat __builtin_trap (failed/score worse) or full condition rewrites. Handoff: investigate C-level noreturn/trap idiom that emits MIPS break while preserves exact branch/control flow, or more plausibly accept 500 because trap instruction may be compiler-generated unreachable guard.",
   "by": "codex-gpt-6-luna-low-12",
@@ -90912,15 +90761,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_80105B78",
-  "text": "Best 70; signed return temporary and volatile head reads unchanged. Moving first head load after first store scored 805. Target uses 32-bit addu moves whereas configured compiler emits daddu.",
-  "by": "codex-gpt-6.1-terra-8",
-  "created_at": 1796102659.4257271,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "65ed100a828289a69c50656fe3812bea14fca85163a44b1c11aa2c0aed6ca514:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
- },
- {
   "function": "func_80111FC8",
   "text": "Best 75: parity register and squaring schedule differ. Unsigned char parity adds mask and scores 170; unsigned int and in-place arg1 shift retain same 75. Moving square inside final conditional yields 610.",
   "by": "codex-gpt-6.1-terra-9",
@@ -91246,14 +91086,6 @@
   "created_at": 1796113461.5106752,
   "score_before": 210,
   "score_after": 75
- },
- {
-  "function": "func_80105B78",
-  "text": "Compiler detection: func_80105B78's saved C scores 70 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns, 230 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771138",
-  "created_at": 1796113670.6004288,
-  "score_before": 230,
-  "score_after": 70
  },
  {
   "function": "func_80110784",
@@ -91829,15 +91661,6 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bee5c7c462ff69fb3d685917e1f2723c744d70631a1fb05e42329cce5c88f5aa"
- },
- {
-  "function": "func_80105B78",
-  "text": "Saved best 60 (rev 4ba2598f17c8b5593b06): only residual is lw $v1,0x10($a1) scheduled before sw s0/s1 in ours vs after sw s1,4 in target. Tried: moving head_1 load after the two arg stores (540, worse), statement swap (110), head_2 reuse (230), struct view (60 same), signedness (60 same). Also note: the fresh 'clean' version without do/while scores 470.\nload-after-stores reorder\n540 worse",
-  "by": "claude-sonnet-5-5-4",
-  "created_at": 1796169789.8290887,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  },
  {
   "function": "func_801193E0",
@@ -93040,5 +92863,182 @@
   "score_before": 890,
   "score_after": 890,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Pointer alias g = D_8004AEB8 (char*) with g+0x10 head; arg0 fields stored first; head store via *(g+0x10); local head variable unused by compiler.\nBest 575 (from 900). Remaining: target re-reads head (lw v1,0x10(a1)) before a bnel whose delay slot holds the arg0 store; ours loads once and uses beqz. Variants: arg0[3]=0 moved earlier -> 605 (worse); g[4] store -> 575 unchanged; unused local head -> 575 unchanged.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795492131.9404798,
+  "score_before": 900,
+  "score_after": 575,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Best remains the inherited 310 source. Tried (1) same source again: already judged; (2) arg0[3]=0 moved after head-null check, using D_8004AEB8+0x10 directly: 985, worse. Next step: restore saved_best (310) and make the head-null test a bnel-style form: reload g+0x10 for the store into head[3], keeping g as char* alias.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795548719.4072847,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released unworked. Prior best remains 310 (restore saved_best). Untested next step from prior handoff: keep 310 base and reload g+0x10 for the head[3] store so the compiler emits bnel with the arg0 store in the delay slot.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795554054.9508843,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Best rechecked at 310. Tried direct global reload in final store, comma-expression reload before null check, explicit repeated load in condition/store, and local repairs; all stayed 310 or worsened. Target loads D_8004AEB8 into v1 then forms a1=v1+lo; C consistently forms both halves in a1. Target reloads head at +0x10 for null check, uses bnel with previous-link store in delay slot, then stores new head. Candidate retains beqz form; prior handoffs proposed same reload but compile produced unchanged diff. Extensive permuter families already exhausted.\nExplicit global reload / head-link scheduling edits and local repair sweep; no score improvement.\nBest remains 310.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795556019.7159154,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Best current saved candidate score 295 (historical target under current toolchain first compile scored 295). Residual target reloads global head pointer into $v1, while source captures global base g and compiler uses $v0; final branch offset differs. Tried saved source unchanged: same score. Tested changing g assignment to D_8004AEB8+0x10 (address wrong, score 590), reverted. Next explore volatile global reload/pointer struct formulation for target pattern: load global address into v1, a1=global+lo, repeat head load, bnel delayed prev-link store.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795561294.7385106,
+  "score_before": 310,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Still 295 best (89.8%). Tried g = D_8004AEB8 with reloaded g+0x10 for null check and head store: unchanged 295. Target keeps the head reload in $v1 for bnel while candidate tests $v0; move $a0,$v0 lands late in target. Next step: write the null-check reload into a fresh local (head = g->head) so its value stays in $v1, and keep func_80118570(1) result live until the final call.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795572651.8639739,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Stalled at 295 (89.8%). The residual is register allocation and branch shape: target reloads g+0x10 into $v1 for the bnel and sets arg0 after it, while ours tests $v0. Local variants tried (fresh head local, reloaded g) did not change the score. Low-effort session: released with this summary. Next step: compile the inline-reload variant `if (((void **)(g+0x10))[0] != NULL)` and check whether the bnel operand moves to $v1.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795588607.9707472,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Stalled at 295 (89.8%). Residual: target reloads g+0x10 into $v1 for bnel, ours tests $v0 (register/branch shape). Direct D_8004AEB8+0x10 form scored 880 (worse): wrong %lo constant and dropped second lw. Next step: restore 295 candidate (saved_best) and try a local char *g assigned after the func_80118570(1) call so the g+0x10 load is reused for bnel.",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795660643.7770338,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Stalled at 295 (89.8%). Candidate compiles now (the D_8004AEB8 undeclared error in the handoff did not reproduce). Residual: target loads g+0x10 into $v1 and uses $a1 as the base for the bnel test and the store; ours reuses $v0 and recomputes the address with addiu into $v1. Tried this session: (1) saved 295 source, 1 compile, no change; (2) g = D_8004AEB8 hoisted before the first store, 1 compile, still 295 with same residual. Next step: try reloading the g+0x10 test through a fresh local (e.g. void *head = g->head before the if) so the compiler allocates $v1 for the bnel, and keep the $a1 base for the address.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795671954.7524583,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Saved best remains score 295. Restored saved_best and tried volatile global pointer to force repeated field loads: score 295 unchanged, preserving target bnel and repeated loads but target uses $v1 and base in $a1; candidate uses $v0 and different register layout. Reordering node stores before initial next-field load scored 605, changed branch to beqz and misplaced final store/call; saved best kept. Next: try expression that makes global base live in $a1 (e.g. use explicit unsigned-char* base plus pointer arithmetic) while loading field into a separate volatile temporary/conditional, ensuring target's second reload and bnel pattern.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795674363.9660978,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Fresh compile of saved_best confirms score 295 (89.8%, 29 instructions), same best. Target confirms global base setup and list insertion: save node/arguments in s2/s1/s0; call lock then D_8004AEB8 + 0x10 in a1; initialize node fields; load head into v1; store it to node+8; reload head into v1; bnel v1,zero with node+0xC store in delay slot; then pass lock result and store node to global head in second lock call's delay slot. Main residual is candidate allocates/reuses v0 for head where target uses v1, causing bnel target 0x54 instead of 0x50 and moving one load/arg move; source already performs repeated head loads. Tried local repair families but supplied family names were invalid and no variant submitted. Existing history reports six prior local repairs and repeated best diff. Move on after saved-best verification; no boundary issue.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795680228.079983,
+  "score_before": 1280,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Not matched; best stays 295 (89.8%). Two variants gave the same 295 diff: the saved source, and the head-local variant (`head = *(g+0x10); if (head) head[3] = arg0;`). Measured diff is unchanged: target does `addiu $a1,$v1,%lo(D_8004AEB8)` and tests the reloaded head in $v1 (`bnel $v1,$zero`), while the candidate keeps the base in $v1 and tests $v0. Source-level staging does not move this. Next step: change the hypothesis, not the expression. Try a single shared local for the global base (`char *g` assigned once and used for the bnel test) or check whether the bnel test should be on the value stored to (g+0x10) before the store, using compile_variants on those alternatives.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795686466.1323252,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Not matched; releasing now. Reason it cannot get closer this session: the saved 295 source has been judged 13 times by 9 agents with no change, and the remaining diff is a register/base-pointer reuse that the source variants I can write here reproduce exactly. Next step: keep the base pointer in its own temporary (addiu from $v1 into $a1) and load the head from $a1 at the bnel test, as the target does.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795720756.3156412,
+  "score_before": 1280,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Not matched; releasing. Best remains 295 (saved best, revision 7a4186ee1cade4c51cc7 is the same 295 diff). Tried this session: (1) the pointer-typed head = (void **)(D_8004AEB8 + 0x10) variant: 880, worse, because the constant folds into D_8004AEC8 and the base register changes. (2) a plain char *g version: 295, same diff as before. Remaining diff: the target keeps g in $a1 (addiu $a1,$v1,%lo) and reloads 0x10($a1) for the bnel test; the candidate keeps g in $v1 and loads into $v0. Next step: find a spelling that makes GCC keep the addiu result in $a1 for the later store (e.g. a named temporary for the base pointer that is used only for the final store), then fix the bnel operand. Not tested further here.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795805834.692432,
+  "score_before": 1280,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Not matched. Best stays 295 (saved, revision feb4adf783ef9ea7fa01). Remaining diff: target keeps the head pointer in $v1 and reloads it via $a1 (`addiu $a1,$v1,%lo(D_8004AEB8)`, `lw $v1,0x10($a1)` twice, `bnel $v1,$zero`, `sw $s2,0x10($a1)`), while the 295 candidate uses $v0 and emits `bnel $v0,$zero,0x54`. Tried this session: (a) the 295 candidate again, judged no improvement; (b) using D_8004AEB8+0x10 directly with no `g` temp: 880, worse, because the constant folds to D_8004AEC8 and the base register changes. Next step: untested. Try a `g` temp that is reloaded after the first store to arg0 so the second load comes from $a1, keeping the base as `%lo(D_8004AEB8)` rather than folded into the 0x10 offset.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795829731.3950815,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session budget ended). Saved best 295 (revision feb4adf783ef9ea7fa01). Next step: restore saved_best, then load the head pointer into a1 from D_8004AEB8+0x10 and reuse it for the two lw and the sw so GCC emits bnel with the arg0 store in the delay slot.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795929599.0646422,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Released with saved best retained (score 70; revision 8a4682252b513d462b00). Tested the candidate with SN64 GCC 2.8.1 target flags: its move encodings matched (addu), but compiler kept head in $a1 and base in $v1, adding/reordering a head load; target keeps global base in $a1, head in $v1, then bnel with store delay slot. Typed Node/Global struct variant scored 553 and added a stack slot. Local repair families (weight, signedness, declaration order, hoist, scheduling, allocation) did not improve; best remains 70. Suggested next: preserve target's global-address use via explicit pointer expression/source ordering and seek `$a1` as base with `$v1` as head, without adding locals that force extra stack saves.",
+  "by": "codex-gpt-6-luna-low-11",
+  "created_at": 1796073265.9463632,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "65ed100a828289a69c50656fe3812bea14fca85163a44b1c11aa2c0aed6ca514:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Best 70; signed return temporary and volatile head reads unchanged. Moving first head load after first store scored 805. Target uses 32-bit addu moves whereas configured compiler emits daddu.",
+  "by": "codex-gpt-6.1-terra-8",
+  "created_at": 1796102659.4257271,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "65ed100a828289a69c50656fe3812bea14fca85163a44b1c11aa2c0aed6ca514:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Compiler detection: func_80105B78's saved C scores 70 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns, 230 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "permuter-30064771138",
+  "created_at": 1796113670.6004288,
+  "score_before": 230,
+  "score_after": 70
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Saved best 60 (rev 4ba2598f17c8b5593b06): only residual is lw $v1,0x10($a1) scheduled before sw s0/s1 in ours vs after sw s1,4 in target. Tried: moving head_1 load after the two arg stores (540, worse), statement swap (110), head_2 reuse (230), struct view (60 same), signedness (60 same). Also note: the fresh 'clean' version without do/while scores 470.\nload-after-stores reorder\n540 worse",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796169789.8290887,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:548b5616f25f6fdd3b5b5319425fb0ac640db6bbaf80f32ea0e87edba1d6b669"
  }
 ]
