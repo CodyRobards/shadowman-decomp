@@ -1,53 +1,64 @@
-extern s8 D_8004EE30;
-extern s32 D_8007E680;
-extern s32 func_80115764(void);
-extern s32 func_80114F90(s32,s32);
-extern s32 __osSiRawStartDma(s32, s32 *);
-extern s32 func_80116D80(s32,s32,s32);
-extern s32 func_80115528(s32 *);
-extern u32 func_802DCE50(s32,s32);
-extern void func_801157D0(void);
-u32 func_80114D60(s32 arg0_in,s32 arg1,s32 arg2,u8 *arg3) {
-  s32 arg0;
-  s32 key;
-short __repair_constant = 2;
+typedef struct {
+    u8 dummy;
+    u8 txsize;
+    u8 rxsize;
+    u8 cmd;
+    u8 addrh;
+    u8 addrl;
+    u8 data[32];
+    u8 datacrc;
+    u8 end;
+} RamFmt114D60;
+extern u8 D_8004EE30;
+extern u32 D_8007E680[];
+void func_80115764(void);
+void func_80114F90(s32, u16);
+s32 __osSiRawStartDma(s32, void *);
+s32 func_80116D80(void *, void *, s32);
+u8 func_80115528(u8 *);
+s32 func_802DCE50(void *, s32);
+void func_801157D0(void);
 
- u8 frame[40];
- s32 retry;
- u32 result=0;
- s32 pifStatus;
- 
- s32 *src;
- s32 *dst;
-  arg0 = arg0_in;
- func_80115764();
- retry = __repair_constant;
- D_8004EE30=__repair_constant;
- { func_80114F90(arg1,arg2&0xffff); }
- __osSiRawStartDma(1,&D_8007E680);
- key = arg0;
- { func_80116D80(key,0,1); }
- do {
-  __osSiRawStartDma(0,&D_8007E680);
-  func_80116D80(key,0,1);
-  src=&D_8007E680;
-  do { for(arg2=0;arg2<arg1;arg2++) src++; } while (0);
-  dst=(s32 *)frame;
-  {
-   s32 *end=src+8;
-   do { dst += 4; do { dst[-4]=src[0]; dst[-3]=src[1]; dst[-1]=src[3]; dst[-2]=src[2]; } while (0); src+=4;  } while(src!=end);
-  }
-  result=(u32)(frame[2]&0xc0)>>4;
-  if(result) result=1;
-  else if((func_80115528((s32 *)frame)&0xff)!=frame[38]) {
-   result=func_802DCE50(key,arg1);
-   if(result==0) result=4;
-  } else {
-   s32 i_a1;
-   for(i_a1=0;i_a1<32;i_a1++) arg3[i_a1]=frame[i_a1*1+6];
-  }
-  if(result==4) retry--;
- } while(result==4 && retry>=0);
- func_801157D0();
- return (u32) dst;
+s32 func_80114D60(void *mq, s32 channel, u16 address, u8 *buffer) {
+    s32 ret;
+    s32 i;
+    u8 *ptr;
+    RamFmt114D60 fmt;
+    s32 retry = 2;
+
+    ptr = (u8 *)D_8007E680;
+    func_80115764();
+    D_8004EE30 = 2;
+    func_80114F90(channel, address);
+    __osSiRawStartDma(1, ptr);
+    func_80116D80(mq, NULL, 1);
+    do {
+        __osSiRawStartDma(0, D_8007E680);
+        func_80116D80(mq, NULL, 1);
+        ptr = (u8 *)D_8007E680;
+        if (channel != 0) {
+            for (i = 0; i < channel; i++) {
+                ptr++;
+            }
+        }
+        fmt = *(RamFmt114D60 *)ptr;
+        ret = (fmt.rxsize & 0xC0) >> 4;
+        if (ret == 0) {
+            if (func_80115528(fmt.data) != fmt.datacrc) {
+                ret = func_802DCE50(mq, channel);
+                if (ret != 0) {
+                    break;
+                }
+                ret = 4;
+            } else {
+                for (i = 0; i < 32; i++) {
+                    *buffer++ = fmt.data[i];
+                }
+            }
+        } else {
+            ret = 1;
+        }
+    } while (ret == 4 && retry-- >= 0);
+    func_801157D0();
+    return ret;
 }

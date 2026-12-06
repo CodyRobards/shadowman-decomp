@@ -84,14 +84,14 @@ void func_802A8A60(void *arg0)
     temp_ret = func_80113AD0();
     if ((temp_ret % 10) >= 8)
     {
-      temp = 0.0f;
+      do { temp = 0.0f;
       sp18[2] = temp;
       sp18[0] = 0.0f;
       sp18[1] = func_8022EC3C(*((f32 *) 0x2163B0), (f32 *) (temp_ret / 10)) + (*((f32 *) 0x2163B4));
       (*(f32 *)((char *)&__repair_frame + 0)) = *((f32 *) (((char *) arg0) + 0x54));
       __repair_frame.f2C = ((__repair_rec_88_s32 *) arg0)->f;
       __repair_frame.f30 = *((f32 *) (((char *) arg0) + 0x5C));
-      temp_fs0_2 = *((f32 *) 0x2163B8);
+      temp_fs0_2 = *((f32 *) 0x2163B8); } while (0);
       __repair_frame.f28 += func_8022EBE8(temp_fs0_2);
       __repair_frame.f30 += func_8022EBE8(temp_fs0_2);
       func_8029B14C(&__repair_frame, sp18, 0.9f, 15.0f, 2);

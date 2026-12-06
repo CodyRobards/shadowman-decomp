@@ -1,57 +1,38 @@
 s32 func_801176C0(s32);
-s32 memcpy(s32 *, s32, s32);
-extern s32 D_8004F0A0;
-s32 *func_801158E0(s32 arg0)
+u8 *memcpy(u8 *, u8 *, s32);
+typedef struct 
 {
-  s32 *__base_D_8004F0A0;
-  do
+  s32 unk00[4];
+  s32 unk10;
+  s32 unk14;
+  s32 unk18;
+  s32 unk1C;
+  s32 unk20;
+  s32 unk24;
+  s32 unk28;
+  s32 unk2C;
+  s32 unk30;
+  s32 unk34;
+  s32 unk38;
+  s32 unk3C;
+} S_801158E0;
+extern S_801158E0 D_8004F0A0;
+S_801158E0 *func_801158E0(S_801158E0 *arg0)
+{
+  S_801158E0 *base;
+  S_801158E0 *ret;
+ do { base = &D_8004F0A0; ret = base; memcpy((u8 *) base, (u8 *) arg0, 0x40); if (base->unk10 != 0) { base->unk10 = func_801176C0(base->unk10); } if (base->unk18 != 0) { base->unk18 = func_801176C0(base->unk18); } if (base->unk20 != 0) { base->unk20 = func_801176C0(base->unk20); } if (base->unk28 != 0) { base->unk28 = func_801176C0(base->unk28); } } while (0);
+  if (base->unk2C != 0)
   {
-    __base_D_8004F0A0 = &D_8004F0A0;
-    if (((unsigned long) __base_D_8004F0A0) & 0x100)
-    {
-      memcpy(__base_D_8004F0A0, arg0, 0x40);
-    }
-    else
-    {
-      memcpy(__base_D_8004F0A0, arg0, 0x40);
-    }
-    if ((*((s32 *) (((char *) __base_D_8004F0A0) + 0x10))) != 0)
-    {
-      *((s32 *) (((char *) __base_D_8004F0A0) + 0x10)) = func_801176C0(*((s32 *) (((char *) __base_D_8004F0A0) + 0x10)));
-    }
-    if ((*((s32 *) (((char *) __base_D_8004F0A0) + 0x18))) != 0)
-    {
-      *((s32 *) (((char *) __base_D_8004F0A0) + 0x18)) = func_801176C0(*((s32 *) (((char *) __base_D_8004F0A0) + 0x18)));
-    }
-    if ((*((s32 *) (((char *) __base_D_8004F0A0) + 0x20))) != 0)
-    {
-      *((s32 *) (((char *) __base_D_8004F0A0) + 0x20)) = func_801176C0(*((s32 *) (((char *) __base_D_8004F0A0) + 0x20)));
-    }
-    if ((*((s32 *) (((char *) __base_D_8004F0A0) + 0x28))) != 0)
-    {
-      if (__base_D_8004F0A0 || arg0)
-      {
-        *((s32 *) (((char *) __base_D_8004F0A0) + 0x28)) = func_801176C0(*((s32 *) (((char *) __base_D_8004F0A0) + 0x28)));
-      }
-      else
-      {
-        *((s32 *) (((char *) __base_D_8004F0A0) + 0x28)) = func_801176C0(*((s32 *) (((char *) __base_D_8004F0A0) + 0x28)));
-      }
-    }
-    if ((*((s32 *) (((char *) __base_D_8004F0A0) + 0x2C))) != 0)
-    {
-      *((s32 *) (((char *) __base_D_8004F0A0) + 0x2C)) = func_801176C0(*((s32 *) (((char *) __base_D_8004F0A0) + 0x2C)));
-    }
-    if ((*((s32 *) (((char *) __base_D_8004F0A0) + 0x30))) != 0)
-    {
-      *((s32 *) (((char *) __base_D_8004F0A0) + 0x30)) = func_801176C0(*((s32 *) (((char *) __base_D_8004F0A0) + 0x30)));
-    }
+    base->unk2C = func_801176C0(base->unk2C);
   }
-  while (0);
-  if ((*((s32 *) (((char *) __base_D_8004F0A0) + 0x38))) != 0)
+  if (base->unk30 != 0)
   {
-    *((s32 *) (((char *) __base_D_8004F0A0) + 0x38)) = func_801176C0(*((s32 *) (((char *) __base_D_8004F0A0) + 0x38)));
+    base->unk30 = func_801176C0(base->unk30);
   }
-  return __base_D_8004F0A0;
+  if (base->unk38 != 0)
+  {
+    base->unk38 = func_801176C0(base->unk38);
+  }
+  return ret;
 }
-

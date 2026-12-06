@@ -22,7 +22,7 @@ s32 func_80246834(void *, void *);                  /* extern */
 extern M2C_UNK D_80052770;
 extern M2C_UNK jtbl_2024B8;
 
-s32 func_8023B228(void *arg0, s32 arg1) {
+void func_8023B228(void *arg0, s32 arg1) {
     s32 temp_a0_2;
     s32 temp_a0_3;
     s32 temp_a0_4;
@@ -116,10 +116,10 @@ block_19:
     if (M2C_FIELD(temp_s2, s32 *, 0) & 4) {
         temp_a0 = *M2C_FIELD(arg0, u32 **, 0x6C);
         if (temp_a0 < 5U) {
-            return *(s32 *)((temp_a0 * 4) + &jtbl_2024B8);
+            goto *(void *)*(s32 *)((temp_a0 * 4) + &jtbl_2024B8);
         }
         /* Duplicate return node #35. Try simplifying control flow for better match */
-        return func_80246834(temp_s1, arg0);
+        func_80246834(temp_s1, arg0); return;
     }
     return func_80246834(temp_s1, arg0);
 }

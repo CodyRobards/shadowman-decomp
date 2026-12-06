@@ -1,141 +1,90 @@
-s32 *func_80103878();
-s32 func_80103B98();
-s32 *func_801043F8();
-s32 func_80104C50();
-s32 func_80104DE0();
-s32 func_80104EC4();
-u16 func_8023648C();
-s32 func_802364D0();
+void *func_80103878(s32, s32, s32);
+void *func_801043F8(s32, s32, s32);
+void func_80103B98(void *);
+void *func_80104C50(s32, s16);
+void func_80104DE0(void *);
+void func_80104EC4(void *, s32, s32, void *);
+u16 func_8023648C(void *);
+s32 func_802364D0(void *);
 extern u16 D_8002D440;
-inline static int inline_fn(u16 arg0)
-{
-  return arg0 * 6;
+
+typedef struct { s16 x, y, z; } Tri_8023CA64;
+typedef struct { u8 b[0xC]; } Vtx_8023CA64;
+typedef struct {
+    s32 unk0;
+    u16 unk4, unk6, unk8;
+    u8 pad_0A[2];
+    s32 unkC[12];
+} Part_8023CA64;
+typedef struct {
+    u16 numVerts;
+    u16 numParts;
+    u16 numIds;
+    u8 pad_06[2];
+    Vtx_8023CA64 *verts;
+    Part_8023CA64 *parts;
+    u16 *ids;
+    Tri_8023CA64 *tris;
+    s32 *words;
+} Model_8023CA64;
+typedef struct {
+    u8 pad_00[8];
+    Model_8023CA64 *model;
+    u8 pad_0C[4];
+    s32 unk10;
+    s16 unk14;
+} Owner_8023CA64;
+
+void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
+    Model_8023CA64 *model;
+    void *file;
+    u8 *p;
+    s32 size;
+    u32 i;
+    Part_8023CA64 *part;
+    Tri_8023CA64 *tmp;
+
+    if (flag) {
+        model = func_80103878(sizeof(Model_8023CA64), 2, 0);
+    } else {
+        model = func_801043F8(sizeof(Model_8023CA64), 2, 0);
+    }
+    file = func_80104C50(owner->unk10, owner->unk14);
+    func_802364D0(file);
+    model->numVerts = func_8023648C(file);
+    model->numParts = func_8023648C(file);
+    model->numIds = func_8023648C(file);
+    D_8002D440 = func_8023648C(file);
+    size = model->numVerts * 0x10 + model->numParts * sizeof(Part_8023CA64);
+    if (flag) {
+        p = func_80103878(size, 2, 0);
+    } else {
+        p = func_801043F8(size, 2, 0);
+    }
+    model->words = (s32 *)p;
+    p += model->numVerts * sizeof(s32);
+    model->verts = (Vtx_8023CA64 *)p;
+    p += model->numVerts * sizeof(Vtx_8023CA64);
+    model->parts = (Part_8023CA64 *)p;
+    model->ids = func_80103878(model->numIds * sizeof(u16), 2, 0);
+    model->tris = func_80103878(D_8002D440 * sizeof(Tri_8023CA64), 2, 0);
+    func_80104EC4(model->words, 4, model->numVerts, file);
+    func_80104EC4(model->verts, 0xC, model->numVerts, file);
+    part = model->parts;
+    for (i = 0; i < model->numParts; i++, part++) {
+        part->unk0 = func_802364D0(file);
+        part->unk4 = func_8023648C(file);
+        part->unk6 = func_8023648C(file);
+        part->unk8 = func_8023648C(file);
+        func_80104EC4(part->unkC, 4, 0xC, file);
+    }
+    func_80104EC4(model->ids, 2, model->numIds, file);
+    tmp = func_80103878(D_8002D440 * sizeof(Tri_8023CA64), 2, 0);
+    func_80104EC4(tmp, 6, D_8002D440, file);
+    for (i = 0; i < D_8002D440; i++) {
+        model->tris[i] = tmp[model->ids[i]];
+    }
+    func_80103B98(tmp);
+    func_80104DE0(file);
+    owner->model = model;
 }
-
-void func_8023CA64(void *arg0, s32 arg1)
-{
-  s32 *var_v0;
-  s32 *var_a3;
-  s32 temp_v0;
-  s32 temp_a0;
-  s32 *temp_v0_2;
-  s32 var_a1;
-  u32 var_s2;
-  char *var_s0;
-  char *var_s1;
-  void *temp_a0_2;
-  s32 *temp_v0_4;
-  s32 temp_v0_3;
-  if (arg1 & 0xFF)
-  {
-    var_v0 = func_80103878(0x1C, 2, 0);
-  }
-  else
-  {
-    var_v0 = func_801043F8(0x1C, 2, 0);
-  }
-  temp_v0 = func_80104C50(*((s32 *) (((u8 *) arg0) + 0x10)), *((s16 *) (((u8 *) arg0) + 0x14)));
-  func_802364D0(temp_v0);
-  *((u16 *) (((u8 *) var_v0) + 0)) = func_8023648C(temp_v0);
-  *((u16 *) (((u8 *) var_v0) + 2)) = func_8023648C(temp_v0);
-  *((u16 *) (((u8 *) var_v0) + 4)) = func_8023648C(temp_v0);
-  D_8002D440 = func_8023648C(temp_v0);
-  do
-  {
-    do
-    {
-      temp_a0 = ((*((u16 *) (((u8 *) var_v0) + 0))) * 0x10) + ((*((u16 *) (((u8 *) var_v0) + 2))) * 0x3C);
-    }
-    while (0);
-  }
-  while (0);
-  if (arg1 & 0xFF)
-  {
-    var_a3 = func_80103878(temp_a0, 2, 0);
-  }
-  else
-  {
-    var_a3 = func_801043F8(temp_a0, 2, 0);
-  }
-  *((s32 **) (((u8 *) var_v0) + 0x18)) = var_a3;
-  var_a3 += (*((u16 *) (((u8 *) var_v0) + 0))) * 4;
-  *((s32 **) (((u8 *) var_v0) + 8)) = var_a3;
-  var_a3 += (*((u16 *) (((u8 *) var_v0) + 0))) * 0xC;
-  *((s32 **) (((u8 *) var_v0) + 0xC)) = var_a3;
-  *((s32 **) (((u8 *) var_v0) + 0x10)) = func_80103878((*((u16 *) (((u8 *) var_v0) + 4))) * 2, 2, 0, var_a3);
-  *((s32 **) (((u8 *) var_v0) + 0x14)) = func_80103878(inline_fn(D_8002D440), 2, 0);
-  func_80104EC4((var_s2 = 0, *((s32 **) (((u8 *) var_v0) + 0x18))), 4, *((u16 *) (((u8 *) var_v0) + 0)), temp_v0);
-  func_80104EC4(*((s32 **) (((u8 *) var_v0) + 8)), 0xC, *((u16 *) (((u8 *) var_v0) + 0)), temp_v0);
-  var_s1 = *((char **) (((u8 *) var_v0) + 0xC));
-  if ((*((u16 *) (((u8 *) var_v0) + 2))) != 0)
-  {
-    var_s0 = var_s1 + 0xC;
-    loop_goto_1:
-    {
-      *((s32 *) var_s1) = func_802364D0(temp_v0);
-      *((u16 *) (var_s0 - 8)) = func_8023648C(temp_v0);
-      *((u16 *) (var_s0 - 6)) = func_8023648C(temp_v0);
-      *((u16 *) (var_s0 - 4)) = func_8023648C(temp_v0);
-      func_80104EC4(var_s0, 4, 0xC, temp_v0);
-      do
-      {
-        var_s2 += 1;
-      }
-      while (0);
-      do
-      {
-        var_s0 += 0x3C;
-      }
-      while (0);
-      do
-      {
-        var_s1 += 0x3C;
-      }
-      while (0);
-    }
-
-    if (var_s2 < (*((u16 *) (((u8 *) var_v0) + 2))))
-    {
-      goto loop_goto_1;
-    }
-  }
-  func_80104EC4(*((s32 **) (((u8 *) var_v0) + 0x10)), 2, *((u16 *) (((u8 *) var_v0) + 4)), temp_v0);
-  temp_v0_2 = func_80103878(inline_fn(D_8002D440), 2, 0);
-  func_80104EC4(temp_v0_2, 6, D_8002D440, temp_v0);
-  do
-  {
-    var_s2 = 0;
-  }
-  while (0);
-  if (D_8002D440 != 0)
-  {
-    do
-    {
-      var_a1 = 0;
-    }
-    while (0);
-    do
-    {
-      temp_v0_3 = var_s2 * 2;
-      do
-      {
-        var_s2 += 1;
-      }
-      while (0);
-      temp_a0_2 = ((u8 *) (*((s32 **) (((u8 *) var_v0) + 0x14)))) + var_a1;
-      do
-      {
-        var_a1 += 6;
-      }
-      while (0);
-      temp_v0_4 = (s32 *) (((u8 *) temp_v0_2) + inline_fn(*((s32 *) (temp_v0_3 + (*((s32 *) (((u8 *) var_v0) + 0x10)))))));
-      *((s32 *) temp_a0_2) = *((s32 *) temp_v0_4);
-      *((s16 *) (((u8 *) temp_a0_2) + 4)) = *((s16 *) (((u8 *) temp_v0_4) + 4));
-    }
-    while (var_s2 < D_8002D440);
-  }
-  func_80103B98(temp_v0_2);
-  func_80104DE0(temp_v0);
-  *((s32 **) (((u8 *) arg0) + 8)) = var_v0;
-}
-

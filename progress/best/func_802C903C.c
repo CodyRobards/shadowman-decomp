@@ -17,6 +17,8 @@ extern s32 D_80075568;
 extern s32 D_8007BD90;
 extern s32 D_8007BE30;
 extern void *D_8007BE7C;
+extern f32 D_80074BC0;
+typedef struct { f32 v[3]; } Vec3;
 inline static s32 *inline_fn()
 {
   return &D_80075568;
@@ -25,8 +27,8 @@ inline static s32 *inline_fn()
 void func_802C903C(void)
 {
   s32 *__base_D_8002DBD0;
-  f32 sp18[3];
-  f32 sp28[3];
+  Vec3 sp18;
+  Vec3 sp28;
   f32 temp_fs0;
   f32 temp_ft1f;
   f32 temp_ft2;
@@ -36,39 +38,38 @@ void func_802C903C(void)
   f32 var_fv0;
   void *temp_s2;
   void *temp_s3;
-  s32 *temp;
+  s32 *temp_1;
+  s32 *temp_2;
   s8 *temp2;
   temp_s3 = *((s32 **) (((s8 *) (*((s32 **) (((s8 *) D_8007BE7C) + 0x88)))) + 0xC));
-  sp18[0] = 0.0f;
-  sp18[1] = *((f32 *) 0x218590);
-  sp18[2] = *((f32 *) 0x218594);
+  sp18.v[0] = 0.0f;
+  sp18.v[1] = *((f32 *) 0x218590);
+  sp18.v[2] = *((f32 *) 0x218594);
   func_80239A3C(*((f32 *) (((s8 *) inline_fn()) + 0x1C)));
-  temp2 = (s8 *) sp18;
+  temp2 = (s8 *) sp18.v;
   temp_ft1f = *((f32 *) (temp2 + 4));
   temp_ft2 = *((f32 *) (temp2 + 8));
-  temp = (void *)((&D_80075568)); temp = (void *)((char *)temp + (s32)(0x24));
-  temp_s2 = temp;
-  temp_fv1f = ((sp18[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 4))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 8))));
+  temp_1 = (void *)((&D_80075568)); temp_2 = (void *)((char *)temp_1 + (s32)(0x24));
+  temp_s2 = temp_2;
+  temp_fv1f = ((sp18.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 4))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 8))));
   temp_fs0 = *((f32 *) 0x218598);
-  temp_fv0f = ((sp18[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0xC)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x10))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x14))));
-  temp_fv1 = ((sp18[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x18)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x1C))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x20))));
-  sp28[0] = temp_fv1f;
-  sp28[1] = temp_fv0f;
-  sp28[2] = temp_fv1;
-  sp28[0] = temp_fv1f + (*((f32 *) (((s8 *) (&D_80075568)) + 0x24)));
-  sp28[1] = temp_fv0f + (*((f32 *) (((s8 *) inline_fn()) + 0x28)));
-  sp28[2] = temp_fv1 + (*((f32 *) (((s8 *) inline_fn()) + 0x2C)));
-  if (func_802BAAF8(temp_s2, sp28, temp_fs0) != 0.0f)
+  temp_fv0f = ((sp18.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0xC)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x10))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x14))));
+  temp_fv1 = ((sp18.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x18)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x1C))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x20))));
+  sp28.v[0] = temp_fv1f;
+  sp28.v[1] = temp_fv0f;
+  sp28.v[2] = temp_fv1;
+  sp28.v[0] = temp_fv1f + (*((f32 *) (((s8 *) (&D_80075568)) + 0x24)));
+  sp28.v[1] = temp_fv0f + (*((f32 *) (((s8 *) inline_fn()) + 0x28)));
+  sp28.v[2] = temp_fv1 + (*((f32 *) (((s8 *) inline_fn()) + 0x2C)));
+  if (func_802BAAF8(temp_s2, sp28.v, temp_fs0) != 0.0f)
   {
     func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
   }
-  sp18[0] = *((f32 *) (((s8 *) (&D_80075568)) + 0x24));
-  sp18[1] = *((f32 *) (((s8 *) (&D_80075568)) + 0x28));
-  sp18[2] = *((f32 *) (((s8 *) inline_fn()) + 0x2C));
+  sp18 = *((Vec3 *) (((s8 *) (&D_80075568)) + 0x24));
   D_8006A5B4 = 3;
-  sp18[1] += *((f32 *) 0x21859C);
-  sp18[2] += temp_fs0;
-  sp18[0] += temp_fs0;
+  sp18.v[1] += *((f32 *) 0x21859C);
+  sp18.v[2] += temp_fs0;
+  sp18.v[0] += temp_fs0;
   func_802401D0(temp_s2);
   if (D_8006A588 == 0)
   {
@@ -109,4 +110,3 @@ void func_802C903C(void)
     func_8023DF7C(inline_fn(), &D_80075518, 0x57, 0xA, 0x28, 2);
   }
 }
-

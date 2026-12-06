@@ -4,7 +4,7 @@ s32 func_8029B14C(void *, f32 *, f32, f32, s32);
 s32 func_8029FB2C(void *, f32, f32, s32, s32, s32);
 s32 func_802A6808(void *);
 s32 func_802AE7D0(void *);
-extern s32 D_8007DB78;
+extern struct { char pad[0x14]; f32 m14; } D_8007DB78;
 typedef struct 
 {
   s32 w[3];
@@ -76,8 +76,7 @@ void func_802ADE84(void *arg0)
   s32 var_a0_2;
   s32 var_a3;
   s32 var_a3_2;
-  s32 var_v0;
-  s32 var_v1;
+    s32 var_v1;
   s32 temp_v1;
   void *temp_a0;
   void *temp_s1;
@@ -124,8 +123,8 @@ void func_802ADE84(void *arg0)
           func_8025D960(sp28);
           temp_f2 = *((f32 *) 0x2166D4);
           sp28[0] *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
-          sp28[1] *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
           sp28[2] *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
+          sp28[1] *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
           ((Rec_func_802ADE84_arg0 *) arg0)->m70 = sp28[1];
           ((Rec_func_802ADE84_arg0 *) arg0)->m6C = sp28[0];
           ((Rec_func_802ADE84_arg0 *) arg0)->m74 = sp28[2];
@@ -171,9 +170,9 @@ void func_802ADE84(void *arg0)
     var_a0 = arg0 + 0x54;
     var_a3 = 0xFF;
     var_a2 = 500.0f;
-    var_v0 = 0xF7;
-    __repair_rows_: { func_8029FB2C(var_a0, 2.0f, var_a2, var_a3, var_v0, 0); }
-if (0) goto __repair_rows_;
+do {
+{ func_8029FB2C(var_a0, 2.0f, var_a2, var_a3, (0xF7), 0); }
+} while (0);
   }
   if ((*((f32 *) 0x2166F4)) < func_8022EC3C(*((f32 *) 0x2166F0)))
   {
