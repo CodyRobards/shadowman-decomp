@@ -20,7 +20,6 @@ extern u16 D_80075534;
 extern WaterObject D_80075568;
 extern Vec3f D_8007558C;
 extern s32 D_800755F8;
-extern f32 D_20DF30, D_20DF34, D_20DF38, D_20DF3C, D_20DF40, D_20DF44, D_20DF48;
 
 s32 func_80109318(s16, s32, s32);
 u32 func_80113AD0(void);
@@ -40,16 +39,15 @@ void func_80267600(void) {
 
     if (D_8005E9F4 != 0) {
         if (D_80044FB8 == 0) {
-            depth = (D_8005E6E8 - D_80075590) + D_20DF30;
+            D_800754F0 = (D_8005E6E8 - D_80075590) + (*(const f32 *)0x20DF30);
         } else {
-            depth = (D_8005E6E8 - D_80075568.unk04) + D_20DF34;
+            D_800754F0 = (D_8005E6E8 - D_80075568.unk04) + (*(const f32 *)0x20DF34);
         }
-        D_800754F0 = depth;
         origin.x = origin.y = origin.z = 0.0f;
         func_8023E724(D_80075518, D_80072BD0, &origin, &hit);
         if (hit.y < D_8005E6E8) {
             if (D_80030ED8 == 0) {
-                if (D_80075568.unk10 < D_20DF38) {
+                if (D_80075568.unk10 < (*(const f32 *)0x20DF38)) {
                     pos = D_80075568.pos;
                     pos.y = D_8005E6E8;
                     func_80297EB4((s32)&pos);
@@ -63,8 +61,8 @@ void func_80267600(void) {
         func_8023E724(D_80075518, D_80072C18, &origin, &hit);
         if (hit.y == 0.0f && hit.x == 0.0f && hit.z == 0.0f) {
             D_800755F8 = 0;
-        } else if (hit.y < D_8005E6E8 - D_20DF3C) {
-            if (D_800755F8 == 0 && D_80075568.unk10 < D_20DF40) {
+        } else if (hit.y < D_8005E6E8 - (*(const f32 *)0x20DF3C)) {
+            if (D_800755F8 == 0 && D_80075568.unk10 < (*(const f32 *)0x20DF40)) {
                 func_80109318(0x142, (s32)&D_80075568.pos, 0);
             }
             D_800755F8 = 1;
@@ -82,7 +80,7 @@ void func_80267600(void) {
         }
     } else {
         D_80030ED8 = 0;
-        D_800754F0 = D_20DF44;
+        D_800754F0 = (*(const f32 *)0x20DF44);
         if (D_800755F8 != 0) {
             func_80109318(0xBE, (s32)&D_8007558C, 0);
         }
@@ -91,7 +89,7 @@ void func_80267600(void) {
     if (D_8005E9D8 != 0) {
         if (!(D_80030E54 & 4)) {
             if (!(D_80075534 & 4)) {
-                func_80267F78(D_20DF48, &D_8007558C, 9, 0);
+                func_80267F78((*(const f32 *)0x20DF48), &D_8007558C, 9, 0);
                 func_80109318(0xC2, (s32)&D_8007558C, 0);
             }
         } else if (D_80075534 & 0x100) {

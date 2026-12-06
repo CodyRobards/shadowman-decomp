@@ -13337,15 +13337,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
  },
  {
-  "function": "func_80267600",
-  "text": "Reconstructed and improved the saved draft from 7132 to 6279. A pad buffer `u8 sp[48]` yields target 0x50 frame. Typing `sp24`/`sp28` as f32 removed integer-to-float conversions and reduced score to 6379. Casting `D_80075568 + 0x24` to byte pointer improved score to 6279; second occurrence gave same score, with 8 mismatch sites removed and one introduced. Volatile D_800754F0 store had no impact. `u8 sp[64]` produced 0x60 frame; `sp[32]` produced 0x40 and was worse. Changing D_80075568 declaration to incomplete u8 array failed compile. Current candidate includes both byte-pointer casts and is at 6279.\nType-corrected float stack aliases, adjusted frame pad, and byte-pointer casts for both +0x24 call arguments.\nScore best 6279 (down from 7132); second cast kept score equal but removed 8 target mismatches and introduced one; frame experiment sp[32] was worse and was not retained.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795543898.7969472,
-  "score_before": 27060,
-  "score_after": 6279,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:c5c55d3aaf914b975c0ddc922621bc47108fb9ced3c10cda790519700f578324"
- },
- {
   "function": "func_8025A550",
   "text": "Tried the m2c draft as-is (revision 6736c7e1345fa16e0aca): score 11973 (57.8%), no improvement on the saved best. Target frame is 0xF0 and mine is 0x90; the callee-saved saves sit at 0xb0..0xe8 in the target versus 0x50..0x88 in mine, so the local struct/array layout is the first thing to fix. Also, several global reads are literal-address casts (*(f32*)0x203934 etc.) that need real data symbols. Next step: declare the 0x24/0x28/0x2C position block and the spA8..spAF colour bytes as one local struct/array so the frame grows to 0xF0, then recompile before touching arithmetic.",
   "by": "claude-haiku-low-1",
@@ -70510,15 +70501,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
  },
  {
-  "function": "func_80267600",
-  "text": "Not matched. Best measured score 5701 (79.0%), revision c0e218c91ecf5605f4b7: the m2c draft with its M2C defines removed, types changed to s32, and absolute literal reads kept (*(f32 *)0x20DF30 etc.). Stack frame in the candidate is off: the target has addiu $a2,$sp,0x10 and $a3,$sp,0x20 where the candidate has 0x20/0x30, and the target stores the zero floats via mtc1/swc1 while the candidate uses sw $zero to 0x20/0x24/0x28. Next step: shift the sp locals down by 0x10 (sp10..sp18 region) so the frame base lines up, then recompile; also the 0x80060000 pointer and the D_80075568 field accesses should become a named struct to get the $v0 base right.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795873782.575758,
-  "score_before": 5701,
-  "score_after": 5701,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c5c55d3aaf914b975c0ddc922621bc47108fb9ced3c10cda790519700f578324"
- },
- {
   "function": "func_8024CC4C",
   "text": "Released unmatched at low effort. The held draft does not build as is: it reads float constants as raw literal addresses (`*(f32 *)0x202F9C` through `0x202FD0`), uses a `goto block_23`, and has mismatched sqrtf/fabsf prototypes. Target: 281 instructions, 0x78 frame, saved $f20/$f21 and $s0-$s2. My one compile_and_diff used a placeholder source, not the draft, so it has no measured mismatch. Next step: get_assembly, map the literal float addresses to real rodata constants, then compile the full draft once. Restore saved_best (score 12389) before testing; the stub (score 27148) is worse.",
   "by": "claude-haiku-low-30",
@@ -82100,15 +82082,6 @@
   "score_before": 13518,
   "score_after": 13518,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "func_80267600",
-  "text": "Releasing now: this session cannot get closer to a match. My one compile was a stub (28 of 272 instructions), so it measured nothing about the body. The target has a 0x50 frame (sw $ra 0x48, sw $s1 0x44) and about 272 instructions, with repeated lui/lw of D_80044FB8 and many func_8023E724 calls. The real starting point is the saved best (5701, from the m2c draft): restore it with get_candidate(base=\"saved_best\"). Next step: from that best, fix the frame to 0x50 and the callee-saved set ($s0/$s1/$ra), then rebuild the if/else blocks on D_8005E9F4, D_80030ED8 and D_800755F8 from get_assembly before any register tuning.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795959346.431382,
-  "score_before": 5701,
-  "score_after": 5701,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c5c55d3aaf914b975c0ddc922621bc47108fb9ced3c10cda790519700f578324"
  },
  {
   "function": "func_8024CC4C",
@@ -120581,14 +120554,6 @@
   "score_after": 19367
  },
  {
-  "function": "func_80267600",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released unworked by claude-haiku-low-38 at its effort budget). No compile by me. Start from the saved best (revision c0e218c91ecf5605f4b7, score 5701) and check its stack-frame offsets first: the target has addiu $a2,$sp,0x10 and $a3,$sp,0x20 where the candidate has 0x20/0x30.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432831.4908123,
-  "score_before": 4365,
-  "score_after": 4365
- },
- {
   "function": "func_80270E5C",
   "text": "Rewrote the m2c draft with a single `obj = D_8007AFF8` local and plain field offsets. Compiles, score 11519 (worse than saved best 4635). Target uses 0x20-free frame of -0x18 and reloads D_8007AFF8 via lui/lw per access; mine keeps the pointer in $s0 with a -0x20 frame. Unfinished: the 0x80080000 sentinel stores and the `var_v0` block_49 pointer juggling from the draft were dropped; the target's tail re-reads the global each time. Next step: restore saved_best (4635) and keep the draft's block_48/block_49 structure, but re-read D_8007AFF8 at each access (no cached local) to match the lui/lw pattern.\nsingle cached obj local with block_49 re-reading the global\nscore 11519, frame -0x20 vs target -0x18, $s0 pointer vs target reloading via lui/lw",
   "by": "claude-haiku-low-38",
@@ -126901,5 +126866,40 @@
   "score_before": 905,
   "score_after": 905,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f0236540bd78bedb8ab03980500251c94f660a2c3d1f6413da612402a7f28538"
+ },
+ {
+  "function": "func_80267600",
+  "text": "Reconstructed and improved the saved draft from 7132 to 6279. A pad buffer `u8 sp[48]` yields target 0x50 frame. Typing `sp24`/`sp28` as f32 removed integer-to-float conversions and reduced score to 6379. Casting `D_80075568 + 0x24` to byte pointer improved score to 6279; second occurrence gave same score, with 8 mismatch sites removed and one introduced. Volatile D_800754F0 store had no impact. `u8 sp[64]` produced 0x60 frame; `sp[32]` produced 0x40 and was worse. Changing D_80075568 declaration to incomplete u8 array failed compile. Current candidate includes both byte-pointer casts and is at 6279.\nType-corrected float stack aliases, adjusted frame pad, and byte-pointer casts for both +0x24 call arguments.\nScore best 6279 (down from 7132); second cast kept score equal but removed 8 target mismatches and introduced one; frame experiment sp[32] was worse and was not retained.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795543898.7969472,
+  "score_before": 27060,
+  "score_after": 6279,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:c5c55d3aaf914b975c0ddc922621bc47108fb9ced3c10cda790519700f578324"
+ },
+ {
+  "function": "func_80267600",
+  "text": "Not matched. Best measured score 5701 (79.0%), revision c0e218c91ecf5605f4b7: the m2c draft with its M2C defines removed, types changed to s32, and absolute literal reads kept (*(f32 *)0x20DF30 etc.). Stack frame in the candidate is off: the target has addiu $a2,$sp,0x10 and $a3,$sp,0x20 where the candidate has 0x20/0x30, and the target stores the zero floats via mtc1/swc1 while the candidate uses sw $zero to 0x20/0x24/0x28. Next step: shift the sp locals down by 0x10 (sp10..sp18 region) so the frame base lines up, then recompile; also the 0x80060000 pointer and the D_80075568 field accesses should become a named struct to get the $v0 base right.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795873782.575758,
+  "score_before": 5701,
+  "score_after": 5701,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c5c55d3aaf914b975c0ddc922621bc47108fb9ced3c10cda790519700f578324"
+ },
+ {
+  "function": "func_80267600",
+  "text": "Releasing now: this session cannot get closer to a match. My one compile was a stub (28 of 272 instructions), so it measured nothing about the body. The target has a 0x50 frame (sw $ra 0x48, sw $s1 0x44) and about 272 instructions, with repeated lui/lw of D_80044FB8 and many func_8023E724 calls. The real starting point is the saved best (5701, from the m2c draft): restore it with get_candidate(base=\"saved_best\"). Next step: from that best, fix the frame to 0x50 and the callee-saved set ($s0/$s1/$ra), then rebuild the if/else blocks on D_8005E9F4, D_80030ED8 and D_800755F8 from get_assembly before any register tuning.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795959346.431382,
+  "score_before": 5701,
+  "score_after": 5701,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c5c55d3aaf914b975c0ddc922621bc47108fb9ced3c10cda790519700f578324"
+ },
+ {
+  "function": "func_80267600",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (released unworked by claude-haiku-low-38 at its effort budget). No compile by me. Start from the saved best (revision c0e218c91ecf5605f4b7, score 5701) and check its stack-frame offsets first: the target has addiu $a2,$sp,0x10 and $a3,$sp,0x20 where the candidate has 0x20/0x30.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432831.4908123,
+  "score_before": 4365,
+  "score_after": 4365
  }
 ]
