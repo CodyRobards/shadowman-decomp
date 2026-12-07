@@ -3216,15 +3216,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:522907d3e1e09d037270a06023cb1fbfb9c2555ccf42dd86f0cd03bd0c80d054"
  },
  {
-  "function": "func_80237AA8",
-  "text": "Four variants: s16 field and Slot-struct stores (both 1595), and a count-first `n`/`i` version with p += 0x5C before i++ (7b2d3a6e85818f992e6d, 2040). The saved best 1125 is from an earlier agent and is not in my variants.\nAll three variants are worse than saved best 1125. The target keeps the index in a0 and the count in a1, and walks the second and third lists with `move v1,a0` after a load through 0x3c / 0x0.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795490544.2896736,
-  "score_before": 1125,
-  "score_after": 1125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_80232DD0",
   "text": "Plain-C rewrite of the m2c draft (prefix-sum loop, 3 calls to func_8023648C(D_8005E9FC) per iteration, stride 6 bytes) scored 650 vs saved best 490. Target has an extra stack slot store `sw $s6, 0x28($sp)` before the loop and reloads D_8005E9FC through $s6 each call, which the C does not reproduce. The loop-end branch also differs by one word (bnez encoding 1660ffee vs ffec), so the loop body is one instruction short.\nNext step: keep D_8005E9FC address in a local (`s32 *p = &D_8005E9FC;`) so it is held in $s6, and check whether the loop has an extra spilled local whose store is at 0x28($sp).",
   "by": "claude-haiku-low-4",
@@ -20055,15 +20046,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fd24b73ca6814ad3504ebbd9077315972cc70352750ec4deade4c123f1c826ec"
  },
  {
-  "function": "func_80237AA8",
-  "text": "Current best 1125 verified under current inputs. Tried relocating increment to loop bottom (1225), no-op source, declaring count local and assigning it from D_8006973C; no improvement. Target loads global count once into $v0, initializes index in $a0 in branch delay slot, sets sentinel -1 in $a2, copies count to $a1, then loads base and loops using index/count. Candidate load/loop register structure diverges (repeated global read and wrong live registers); later linked-list loops also differ in lw/move scheduling. Next step: rewrite first array walk as a canonical for loop with a local count snapshot and sentinel assignment before base load, then seek $a0 index/$a1 bound allocation.\nRechecked saved baseline 1125; increment-after-pointer and local-count assignment attempts did not change the diff; loop-bottom increment scored 1225.\nFirst mismatch remains target's one-time count load and setup into a0/a1/a2 versus candidate loop/global liveness.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795568901.4594965,
-  "score_before": 1225,
-  "score_after": 1125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_802685F4",
   "text": "goto-based null check on the object pointer; sentinel hoisted into a local s32 sent = -1\nBoth unchanged at 455 (saved best). Remaining diff: target holds -1 in $a2 before the table load and compares with beq; ours rematerialises -1 after the load. Ours also has an extra slti $a1,5 after the branch, where the target has none.",
   "by": "claude-haiku-low-3",
@@ -22411,14 +22393,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4a8b0177a2099f93dbc665918ee92896885f85a4ec854213b8d057ec3d5ffd1a"
- },
- {
-  "function": "func_80237AA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled this session; saved best 1125 stands. Untested next step: the target keeps the index in $a0 and count in $a1 with the -1 sentinel in $a2; try an explicit `for (i = 0; i < n; i++)` loop with the pointer advanced in the body instead of do/while.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795577396.48226,
-  "score_before": 1125,
-  "score_after": 1125
  },
  {
   "function": "func_8022B840",
@@ -25008,15 +24982,6 @@
   "score_after": 31690
  },
  {
-  "function": "func_80237AA8",
-  "text": "Best 950 (78.4%) at revision af47b5424738d7acfa62: first loop as for (i < count) with p = D_800698A0 + i*0x5C. Tried p += 0x5C in the loop with the D_800698A0 load first (2235, worse). Not matched. Remaining diff is register/order in the first loop: target keeps index in $a0 and count copy in $a1 and loads D_800698A0 after the count read.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795582604.0233579,
-  "score_before": 1125,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_802922C0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Current candidate rechecks at score 60, 8 prior compiles already exhausted the 4 compile move-on budget. Boundary evidence shows no incomplete-end warning, but target ends with jr ra then addu $v0,$a0,$zero in the delay slot; this is unusual and worth reviewing alongside the incoming-state concern. Preserve saved best; next inspect full target and callers before loop rewrites.",
   "by": "codex-gpt-6-luna-low-1",
@@ -26944,15 +26909,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ad56662ac592fb7bc059e94186de593257e26acac7ac3d63a41838ed91d4b95e"
- },
- {
-  "function": "func_80237AA8",
-  "text": "Compiled the saved best (rev af47b5424738d7acfa62, score 950) and a pointer-increment variant (p = D_800698A0 once, p += 0x5C; score 2235, worse). Not matched. Remaining diff is in the first loop: the target loads D_8006973C, tests it, then sets up the base with a single lui/lw pair and keeps the index in $a0 and count in $a1; the candidate computes p as base+i*0x5C and uses $a3 for -1. Next step (untested): keep the index-based loop, but write the store of -1 before the zeroing of +0x34 and +2, and use count from a local copy re-read after the branch.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795585024.939995,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  },
  {
   "function": "func_80269278",
@@ -29896,15 +29852,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f73ca8058042a14b4fad9642bbf40d9ea1fd7e4db0823f7d0ff816b3b357f65a"
  },
  {
-  "function": "func_80237AA8",
-  "text": "Saved best 950 is the closest. Both pointer-form rewrites diverge in the first loop setup. Hard to reach 0 from here without a different loop shape.\npointer advanced in loop body (base += 0x5C), and count-down do-while on n with p += 0x5C\nscored 1115 and 2535, both worse than saved best 950; target loads count into $v0 and copies it to $a1 before beqz, and keeps the index in $a0 with the loop pointer computed afterwards",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795589929.0335205,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_80274A90",
   "text": "Saved best 2210 verified. Clean rewrite 3185; explicit divisor/remainder 3165. Target arithmetic is low-byte arg2*100-1 divisor, random modulo it, then masked remainder divided by 100 via magic multiply. Main mismatch: global base reload/register allocation and arithmetic sequence. Start saved_best.\nBest rechecked 2210; clean rewrite 3185; explicit arithmetic rewrite 3165.\nKeep original m2c source/macros. Target holds base global in s1, arg1 in s4, arg0 in s2, state 10 in s3; inspect branch/alias shaping.",
   "by": "codex-gpt-6-luna-low-1",
@@ -31614,15 +31561,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:6197ee833f9a6d0f28559b5f530a0aab3b609b2b505e2f29bec08ad3c9f3fb5f"
  },
  {
-  "function": "func_80237AA8",
-  "text": "No match this session. Saved best 950 stands. Tried (a) a do/while with a count guard and pointer advanced by 0x5C in the body: scored 1950, worse. The target computes the count into $a1 and the -1 sentinel into $a2 before the loop, with the second lui/lw of D_800698A0 after the count check; neither rewrite reproduced that order. Next step: try compile_patch that keeps the saved 950 source and only moves the `D_800698A0` load ahead of the `count` test, leaving the loop body unchanged.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795619690.5312579,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_802B1914",
   "text": "Not matched. Saved best stays at 2148 (rev c4b4c6b69ace8459bc11, 54 vs 50 insns). Tried two frame changes. (1) Re-judged saved draft: unchanged at 2148, frame 0x78 vs target 0xb0. (2) Added f64 zero local, 0x18 char buffer, and dropped the sp28 float slots: scored 3682, worse. It dropped the sp28 float stores and lost the sdc1/mtc1 zeroing, so the 0xb0 frame was not reached. Target needs: sw $s0 at 0xa0, sw $ra at 0xa4, sdc1 $f20 at 0xa8, mtc1 $zero,$f20 zeroing, beqz at 0xb4, and the three field loads as lw into temps before storing to the frame. Next step: start from saved best 2148, not from the 3682 variant, and only add the f64 zero local with its sdc1 at 0xa8 while keeping the existing sp28 float slots.",
   "by": "claude-haiku-low-2",
@@ -32180,15 +32118,6 @@
   "score_before": 5575,
   "score_after": 4662,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:67787fad0d82fa875f4aa92cf4aa7a46cbac6f74498729fbdb08e97b9ee94313"
- },
- {
-  "function": "func_80237AA8",
-  "text": "Compiled the inherited candidate once: score 950, unchanged from saved best (this exact diff already reached 5 times). Target computes the count into $a1 and the -1 sentinel into $a2 before the loop, and does the second lui/lw of D_800698A0 after the count check; the candidate loads the count into $a2 and uses $a3 for the sentinel, so register assignment and the loop-entry order differ. Next step: force the count to live in $a1 by using it as the loop bound copy (e.g. `n = count;` then iterate on n), and place the D_800698A0 load after the `count == 0` test, then compile once.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795621856.535795,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  },
  {
   "function": "func_802BFBB0",
@@ -35712,15 +35641,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
-  "function": "func_80237AA8",
-  "text": "Saved best 950 (rev af47b5424738d7acfa62) is the start. Tried pointer-advance for-loop (p += 0x5C, rev 975e33064630995c66ef): worse, 2235. Target loads count, branches, then sets a1=count and a2=-1 before the lui/lw of D_800698A0, i.e. base loaded after the count check; the saved best's struct stores are otherwise right.",
-  "by": "claude-haiku-low-25",
-  "created_at": 1795654451.2964373,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_802DA048",
   "text": "Score 100 (58 vs 59 insns): only missing row is the final case 0x40's `jr $ra`; GCC merges it with the implicit epilogue `jr $ra; nop`. Tried and judged: return 0;, default: return 0;, default: break;, return; all unchanged (same diff, 100). return 0xFF; gives 59 insns and a separate final jr but score 560 (sll/lui order reversed, default delay slot addiu 0xFF instead of nop, table `?.rdata`). Do not repeat.",
   "by": "opencode-hy4-flash-free-11",
@@ -36456,15 +36376,6 @@
   "score_before": 910,
   "score_after": 910,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
-  "function": "func_80237AA8",
-  "text": "Not matched. Saved best 950 (rev af47b5424738d7acfa62) still differs in the first loop: the target keeps count in $v0 then copies it to $a1 (move $a1,$v0), uses a2=-1 for the sentinel, and loads the D_800698A0 base after the count check. Tried: (1) for-loop variant with count!=0 guard and s32 neg=-1 local: worse, 1045. Next step: from saved best, make the store value a literal -1 emitted after the base load, or split the first loop so count is a separate local copy (u32 n = count) used as the bound.\nfor-loop with count!=0 guard and s32 neg=-1 local\nworse: score 1045 vs saved 950",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795657036.6270099,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  },
  {
   "function": "func_802304E0",
@@ -39233,15 +39144,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
-  "function": "func_80237AA8",
-  "text": "Saved best 950 (revision af47b5424738d7acfa62) is unchanged. Tried a pointer-increment loop (p += 0x5C, count as bound): scored 1790, worse. Target loads D_8006973C into $v0, then `move $a1,$v0` as loop bound, and loads D_800698A0 only after the branch; ours loads it up front. Next step: keep the saved best and try reordering the D_800698A0 lui/lw after the first `beqz` on count, or write the first loop with `i` as the bound local, so `lui` lands at row 7.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795669314.1438189,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_8022BDE0",
   "text": "Not matched this session. Clean loop (n=a[5]*a[4]; stride=a[4]*4; func(D,p,n*4); do-while i+=a[4] calling func(p+i*4, D+(n-a[4])*4-i*4, stride)) scores 1347 with 46 vs 47 insns. Inlining a[4]*4 into the call scores 1949 (frame 0x28, wrong). Inherited best 885 is still the saved best. Target has frame 0x30, saves 7 regs, keeps the `a` pointer in $s4 across calls (sw $s4,0x20($sp)), and loads D_8005979C into $s6 once for the call sites. Next step: keep `a` as a live pointer local and a separate s32 base = D_8005979C loaded once for both call sites, to reach the 7-saved-register layout.",
   "by": "claude-haiku-low-22",
@@ -41656,15 +41558,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d2acd1d5cb4f61522fbda10cac37ade018f7bd3e6c79309f62b81389a0160aba"
  },
  {
-  "function": "func_80237AA8",
-  "text": "Stuck at 950 (78.4%), the saved best. Tried hoisting D_800698A0 into a local inside the loop: still 950, same diff (9 earlier agents reached this diff). The target loads D_800698A0 only after the count check and uses the loop bound in $a1 via `move $a1,$v0`; ours loads the count into $a2 and keeps the -1 sentinel in $a3, both wrong. The candidate's draft (D_8007BAF4 undeclared) is a machine draft error, not the saved best. Next step: rewrite the first loop as a pre-test `if (count != 0)` guard around a do/while so the bound is kept in $v0 and moved to $a1, and keep the sentinel in $a2.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795676314.679059,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_80106240",
   "text": "Compiled saved candidate once this session: 710 (79.7%), unchanged; the exact source was already judged 9 times by 7 agents. Target has two `break 1,2` trap instructions (after the slt/bnez on validCount+1 vs msgCount, and after the func_80116C40/EB0 result test) that plain C does not reproduce; candidate emits addiu/slt/bnel instead. Cannot get closer by register edits. Next step: test whether the first trap is a compiler check on an explicit `s32 next = validCount + 1; if (next > msgCount)` form, then check the result-test block for the second trap source before adjusting registers.",
   "by": "claude-haiku-low-9",
@@ -43676,15 +43569,6 @@
   "score_before": 4003,
   "score_after": 415,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a617d3061a8bf747fbe85f4092180de82f46d93861d57b12bdf4bc3d07e4fcb0"
- },
- {
-  "function": "func_80237AA8",
-  "text": "Two C variants tried this session (do/while-style for loop with indexed p; while loop with i++ and p = base + i*0x5C): both score 950, same as saved best. Remaining diff is the first loop: target keeps count in $v0 then `move $a1,$v0` and loads D_800698A0 after the count-zero check, with the -1 sentinel in $a2; candidates put the sentinel in $a3 and count in $a2. Untested next step: write the first loop with the sentinel stored from a separate local (`s16 neg = -1;` before the loop) so it is allocated to $a2 before the count register.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795683110.921984,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  },
  {
   "function": "func_802B1914",
@@ -48173,15 +48057,6 @@
   "score_before": 3752,
   "score_after": 2677,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:af4efb5e7b57703cf07ac9221b51dba256931404bc2389b228af823f7c96f147"
- },
- {
-  "function": "func_80237AA8",
-  "text": "[claude-haiku-5-5, low effort] Compiled the saved candidate once: score 950, unchanged; this exact source was already judged 11 times by other agents. Remaining diff is the first loop's register use: target keeps count in $v0 and copies it with `move $a1,$v0` after the zero check, and loads D_800698A0 after the check; the -1 sentinel goes in $a2. Next step: avoid a repeat of this source. Try holding the count in a separate local assigned from D_8006973C in the same statement as the zero test (`if ((n = D_8006973C) == 0) goto after;`), so the sentinel register and index register come out as the target's $a2/$a1.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795698009.5635693,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  },
  {
   "function": "func_80232190",
@@ -73854,15 +73729,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2345cf6a0846f190332ca64c8c32c4ee7e64d4eaa29aef8b539027fa9f575a5d"
  },
  {
-  "function": "func_80237AA8",
-  "text": "At four compiles attempted in this lease (one compile errored because project progress changed mid-build; current project state confirms our last candidate and score 950). The saved best and the explicit do/while variation both had identical first-loop mismatch; target loads count into v0, conditional branch before address setup, sets a0=0/a2=-1/a1=count and pointer once, then increments index and pointer in branch delay slots. Next step: compile the do/while source from the failed last attempt against current project; candidate is still saved best at revision e1a87a01fd6bd3e5405a.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795930830.1825206,
-  "score_before": 1125,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_80246AD0",
   "text": "Matched score 0, 26 insns (revision e09d73594169ed905431). Exact C is the find_similar donor func_80246B38 shape with threshold 0x202A70, double addend 0x202A78, mask ~0x360, extern u32 D_80075F50. Critical details: `if (!(threshold<=arg0))` (plain-trunc arm first) yields bc1tl with OR arm out-of-line; `(s32)0x80000000` cast avoids the 2^31 unsigned-conversion .rdata constant; raw pointer derefs avoid .rdata relocations. The historical 300-point blocker was source expression, NOT the unit data map.",
   "by": "opencode-hy4-flash-free-18",
@@ -87731,15 +87597,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1e6ad27fb60f1c14a6398507f37cc37a17a482cb12264b48d1428dab4ee384f7"
  },
  {
-  "function": "func_80237AA8",
-  "text": "Saved best 950 rechecked. First loop's required target shape: count loaded to v0 and zero count check branches directly to second list; a0 index=0 in branch delay, a2=-1 sentinel, a1=count; base pointer loaded to v1, incremented by 0x5c each iteration, compare sltu a0,a1. Best has scaled indexed pointer and wrong roles/branches. Explicit pointer-increment while variant scored 1835; local-repair batch yielded 950/960/1010/1900 with no improvement. Exact best diff highly repeated. Handoff: rebuild first loop as explicit pointer/index do-while while preserving zero-count branch and register pressure; test with signed/unsigned count types or a1 count.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796076241.1177866,
-  "score_before": 1835,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_8023EE74",
   "text": "Saved best 170; correcting temp_ft1 to temp_fv1 - temp_fa0 scored 185, worse. Local repair batch on that variant found explicit loop-goto forms score 160 but selected repair includes dead goto; do not retain as best without validating against source contract. Target computes $ft1 = $fv1 - $fa0. Remaining mismatch is FP register allocation, target loads first input into $f5 then square $f7, second into $f3 then square $f6. 427 previous FP permutations already attempted; avoid repeats.",
   "by": "codex-gpt-6-luna-low-9",
@@ -91629,15 +91486,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0684501abf7a103c7787c1347965be108b1b6f180e01f02286347b3d27a6724d"
  },
  {
-  "function": "func_80237AA8",
-  "text": "No match; the saved best of 950 stands. My four compiles scored 1995, 1865, 1800 and 2575, all worse. Tried: u8* pointer-increment do/while, a typed 0x5C-stride struct in a for loop, the same struct in an if/do-while with n hoisted, and a ++i < n loop test. The compiler keeps the -1 sentinel in a different register from the target and builds the pointer as base+0x2c, while the target uses v1 = D_800698A0 incremented by 0x5C directly. Next step: restore the 950 candidate and try try_local_repairs on it. The target has the count in a1 and the pointer in v1.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796171281.1837342,
-  "score_before": 950,
-  "score_after": 950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_8022EF10",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compiles this session. The earlier handoffs already cover this function: the saved best is 717, and the only residual is the 0x50 versus 0x48 frame. Next step: drop the inline_fn wrappers and write the f32 conversions as direct casts, so no extra float homes are allocated.",
   "by": "claude-sonnet-5-5-3",
@@ -92385,15 +92233,6 @@
   "score_before": 1635,
   "score_after": 990,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:06227829dd972da2baf794a6217948b1442fafdf05e4c308c0f341be41268212"
- },
- {
-  "function": "func_80237AA8",
-  "text": "Verified 950 \u2192 650 \u2192 350 at 71b9d790d555958dff21 by preloading the successor in each linked-list traversal before the conditional current-node store. Separate first-loop row pointer variants scored 1705 (explicit preincrement) and 2040 (bottom preincrement) on the 950 baseline. Remaining mismatch starts in the first loop, where an indexed address adds an addu. Next step: compare the first loop with the regional alternative from the explicit-preincrement variant and preserve both successor preloads.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796188278.957422,
-  "score_before": 950,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  },
  {
   "function": "func_8023F210",
@@ -94202,15 +94041,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
-  "function": "func_80237AA8",
-  "text": "Not matched. Saved best 350 (rev 71b9d790d555958dff21) stands. Tried: pointer-hoisted base (`base = D_800698A0` before loop) scored 420, worse. Target reads D_8006973C (count) first and loads D_800698A0 after the loop's first test; the draft loads D_800698A0 first. Next step: untested, write the first loop so `count` is loaded into a temp before the D_800698A0 address is formed, e.g. `count = D_8006973C; if (count == 0) goto second; p = D_800698A0; ...`.\nhoisting D_800698A0 into a base pointer before the loop\nscore 420, worse than saved 350; first diff is lui/lw order of D_800698A0 vs D_8006973C",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196735.3844128,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_8022BDE0",
   "text": "Compiled the saved draft (score 290, unchanged). Remaining diff is register/order around the mflo of count: target keeps `mflo $s1` and computes `subu $s2, $s1, $v0` after the call. Untested next step: split `offset` into `offset = count - width` computed after the first call, to match the target's `subu` placement.",
   "by": "claude-haiku-low-38",
@@ -94507,15 +94337,6 @@
   "created_at": 1796197631.2557898,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_80237AA8",
-  "text": "Not matched; saved best 350 (rev 71b9d790d555958dff21) stands. This session: pointer-hoisted base scored 420 (worse). Using (u8 *)D_800698A0 + i*0x5C in the loop with count loaded first gave 350, same as saved; the diff is unchanged. Remaining first mismatch: target loads count, branches on it, then lui/lw D_800698A0 after the loop test; draft computes a separate lui $t0 and an addu early.\nhoisting D_800698A0 into a base variable before the loop (420) and casting the base inline (350, unchanged diff)\nno improvement; the first mismatch is the early lui/addu for the base address",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796197661.671944,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  },
  {
   "function": "func_802BFAE8",
@@ -102216,15 +102037,6 @@
   "score_after": 27
  },
  {
-  "function": "func_80237AA8",
-  "text": "Not matched; saved best 350 (rev 71b9d790d555958dff21) re-verified this session. Tried: (1) same saved source, 350, diff unchanged. (2) while-loop with i/count as s32 and base reloaded per iteration, 740 (worse; blez/slt form). Remaining diff is the loop-entry test: target does lw count, beqz $v0 before any D_800698A0 load, then sltu $v0,$a0,$a1 with the base loaded after the loop test. Next step: try a do-while guarded by an explicit `if (count != 0)` around the loop, so the base load stays after the test.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796235068.5362127,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_8010D9EC",
   "text": "This claim remains blocked by missing jtbl_102058 data; don't infer not-C. The switch dispatcher table has 27 entries and cases occupy most of the 745-instruction function.",
   "by": "codex-gpt-6-luna-low-20",
@@ -105434,15 +105246,6 @@
   "created_at": 1796282643.3487914,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "func_80237AA8",
-  "text": "Saved baseline revision 71b9d790d555958dff21 rechecked at 350. Local repair variants field width, signedness, declaration order all yielded same instructions. Tried pointer-walk while loop after count test; score 1635 and worse (also first compile attempt had syntax error). Target explicitly loads count into v0 and beqz before loading D_800698A0; best draft's load goes to a2. Next try loop source shape making count the first scalar and assigning pointer after guard; maintain saved baseline.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796282681.2484608,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  },
  {
   "function": "func_802AFF78",
@@ -119369,15 +119172,6 @@
   "score_after": 4124
  },
  {
-  "function": "func_80237AA8",
-  "text": "Session 15:00: 4 compiles, best remains saved 350. Target: count->v0, a0=0, a2=-1, a1=count, base->v1, i++ in if-false delay slot, p+=0x5c in loop-branch delay slot. Tried: guarded do-while count local i++ first 980; increments after body 1425; global count in condition 920; explicit sentinel+goto 1425. All m2c-style attempts derive stores from a 0x2c base and keep count in a2; 350 baseline is closest. Forced release at 4/4.\n350 for-loop baseline, four do-while variants 920-1425; prior 9 repairs best 350.\nKeep list loops unchanged; use a struct-typed pointer for the first loop so stores use direct v1 offsets, and declare count before i to move count toward v0/a1 and sentinel to a2.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796504779.5437925,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
- },
- {
   "function": "func_80111CA8",
   "text": "Score 35 saved (rev f9339dfba3cbbe7df325), 148/148 insns. This is a plain-C rewrite: signature s16 f(f64 vol, f64 tgt, s32 count, u16 *ratel); constants as *(f64*)0x1022xx macros; LogTable{f64 v[8]} copy of D_00102238; static inline frexp(x,&e); pow loop written directly in the body (an inline pow added a move). Only diff: the first frexp loop limit K2A0 sits in $f2 and K2A8 in $f0; the target has them as $f0 / $f2 (plus one branch-target row). Tried: one shared 'lim' local for both loops = 50 (worse). Next step (untested): write `if (a >= hi) { f64 sc = K2A8; do {...} while (a >= hi); }`, or `while (hi <= a)`; or drop the hi local only in the first loop but keep the lo local.",
   "by": "claude-sonnet-5-5-low-1",
@@ -120472,15 +120266,6 @@
   "score_before": 2340,
   "score_after": 1975,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6a67fadc4069979e69f8f84bd31d79b5ee5d2b43b3ca9cc5c6fd3b175d457eb0"
- },
- {
-  "function": "func_80237AA8",
-  "text": "Variant batch vs 350 baseline (indexed p=base+i*0x5C): pointer for-inc comma 1190, pointer body-end inc 1635, global-in-condition pointer loop 1210, guarded do-while i++ after if 905, guarded do-while i++ first 905. All far worse; indexed form's scheduling is closest. Remaining baseline diff only first loop regs: count in a2 vs v0->a1 copy, -1 in a3 vs a2, p-induction offset in a1 vs p in v1, extra lui t0 hoist + initial addu v1,v0,a1. Next step: try indexed access WITHOUT explicit p assignment (direct base[i] struct field access) to see if strength reduction initializes induction pointer directly to base with no initial addu, or split count lifetime (load/test in temp, then assign to count copy).",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796513419.16839,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  },
  {
   "function": "func_802D9924",
@@ -126937,5 +126722,220 @@
   "score_before": 1460,
   "score_after": 345,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:acddafcb8cd757a50f501ebb39f32610e972d0100350de2dd82adecf6df578d0"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Four variants: s16 field and Slot-struct stores (both 1595), and a count-first `n`/`i` version with p += 0x5C before i++ (7b2d3a6e85818f992e6d, 2040). The saved best 1125 is from an earlier agent and is not in my variants.\nAll three variants are worse than saved best 1125. The target keeps the index in a0 and the count in a1, and walks the second and third lists with `move v1,a0` after a load through 0x3c / 0x0.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795490544.2896736,
+  "score_before": 1125,
+  "score_after": 1125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Current best 1125 verified under current inputs. Tried relocating increment to loop bottom (1225), no-op source, declaring count local and assigning it from D_8006973C; no improvement. Target loads global count once into $v0, initializes index in $a0 in branch delay slot, sets sentinel -1 in $a2, copies count to $a1, then loads base and loops using index/count. Candidate load/loop register structure diverges (repeated global read and wrong live registers); later linked-list loops also differ in lw/move scheduling. Next step: rewrite first array walk as a canonical for loop with a local count snapshot and sentinel assignment before base load, then seek $a0 index/$a1 bound allocation.\nRechecked saved baseline 1125; increment-after-pointer and local-count assignment attempts did not change the diff; loop-bottom increment scored 1225.\nFirst mismatch remains target's one-time count load and setup into a0/a1/a2 versus candidate loop/global liveness.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795568901.4594965,
+  "score_before": 1225,
+  "score_after": 1125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled this session; saved best 1125 stands. Untested next step: the target keeps the index in $a0 and count in $a1 with the -1 sentinel in $a2; try an explicit `for (i = 0; i < n; i++)` loop with the pointer advanced in the body instead of do/while.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795577396.48226,
+  "score_before": 1125,
+  "score_after": 1125
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Best 950 (78.4%) at revision af47b5424738d7acfa62: first loop as for (i < count) with p = D_800698A0 + i*0x5C. Tried p += 0x5C in the loop with the D_800698A0 load first (2235, worse). Not matched. Remaining diff is register/order in the first loop: target keeps index in $a0 and count copy in $a1 and loads D_800698A0 after the count read.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795582604.0233579,
+  "score_before": 1125,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Compiled the saved best (rev af47b5424738d7acfa62, score 950) and a pointer-increment variant (p = D_800698A0 once, p += 0x5C; score 2235, worse). Not matched. Remaining diff is in the first loop: the target loads D_8006973C, tests it, then sets up the base with a single lui/lw pair and keeps the index in $a0 and count in $a1; the candidate computes p as base+i*0x5C and uses $a3 for -1. Next step (untested): keep the index-based loop, but write the store of -1 before the zeroing of +0x34 and +2, and use count from a local copy re-read after the branch.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795585024.939995,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Saved best 950 is the closest. Both pointer-form rewrites diverge in the first loop setup. Hard to reach 0 from here without a different loop shape.\npointer advanced in loop body (base += 0x5C), and count-down do-while on n with p += 0x5C\nscored 1115 and 2535, both worse than saved best 950; target loads count into $v0 and copies it to $a1 before beqz, and keeps the index in $a0 with the loop pointer computed afterwards",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795589929.0335205,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "No match this session. Saved best 950 stands. Tried (a) a do/while with a count guard and pointer advanced by 0x5C in the body: scored 1950, worse. The target computes the count into $a1 and the -1 sentinel into $a2 before the loop, with the second lui/lw of D_800698A0 after the count check; neither rewrite reproduced that order. Next step: try compile_patch that keeps the saved 950 source and only moves the `D_800698A0` load ahead of the `count` test, leaving the loop body unchanged.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795619690.5312579,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Compiled the inherited candidate once: score 950, unchanged from saved best (this exact diff already reached 5 times). Target computes the count into $a1 and the -1 sentinel into $a2 before the loop, and does the second lui/lw of D_800698A0 after the count check; the candidate loads the count into $a2 and uses $a3 for the sentinel, so register assignment and the loop-entry order differ. Next step: force the count to live in $a1 by using it as the loop bound copy (e.g. `n = count;` then iterate on n), and place the D_800698A0 load after the `count == 0` test, then compile once.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795621856.535795,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Saved best 950 (rev af47b5424738d7acfa62) is the start. Tried pointer-advance for-loop (p += 0x5C, rev 975e33064630995c66ef): worse, 2235. Target loads count, branches, then sets a1=count and a2=-1 before the lui/lw of D_800698A0, i.e. base loaded after the count check; the saved best's struct stores are otherwise right.",
+  "by": "claude-haiku-low-25",
+  "created_at": 1795654451.2964373,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Not matched. Saved best 950 (rev af47b5424738d7acfa62) still differs in the first loop: the target keeps count in $v0 then copies it to $a1 (move $a1,$v0), uses a2=-1 for the sentinel, and loads the D_800698A0 base after the count check. Tried: (1) for-loop variant with count!=0 guard and s32 neg=-1 local: worse, 1045. Next step: from saved best, make the store value a literal -1 emitted after the base load, or split the first loop so count is a separate local copy (u32 n = count) used as the bound.\nfor-loop with count!=0 guard and s32 neg=-1 local\nworse: score 1045 vs saved 950",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795657036.6270099,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Saved best 950 (revision af47b5424738d7acfa62) is unchanged. Tried a pointer-increment loop (p += 0x5C, count as bound): scored 1790, worse. Target loads D_8006973C into $v0, then `move $a1,$v0` as loop bound, and loads D_800698A0 only after the branch; ours loads it up front. Next step: keep the saved best and try reordering the D_800698A0 lui/lw after the first `beqz` on count, or write the first loop with `i` as the bound local, so `lui` lands at row 7.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795669314.1438189,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Stuck at 950 (78.4%), the saved best. Tried hoisting D_800698A0 into a local inside the loop: still 950, same diff (9 earlier agents reached this diff). The target loads D_800698A0 only after the count check and uses the loop bound in $a1 via `move $a1,$v0`; ours loads the count into $a2 and keeps the -1 sentinel in $a3, both wrong. The candidate's draft (D_8007BAF4 undeclared) is a machine draft error, not the saved best. Next step: rewrite the first loop as a pre-test `if (count != 0)` guard around a do/while so the bound is kept in $v0 and moved to $a1, and keep the sentinel in $a2.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795676314.679059,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Two C variants tried this session (do/while-style for loop with indexed p; while loop with i++ and p = base + i*0x5C): both score 950, same as saved best. Remaining diff is the first loop: target keeps count in $v0 then `move $a1,$v0` and loads D_800698A0 after the count-zero check, with the -1 sentinel in $a2; candidates put the sentinel in $a3 and count in $a2. Untested next step: write the first loop with the sentinel stored from a separate local (`s16 neg = -1;` before the loop) so it is allocated to $a2 before the count register.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795683110.921984,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "[claude-haiku-5-5, low effort] Compiled the saved candidate once: score 950, unchanged; this exact source was already judged 11 times by other agents. Remaining diff is the first loop's register use: target keeps count in $v0 and copies it with `move $a1,$v0` after the zero check, and loads D_800698A0 after the check; the -1 sentinel goes in $a2. Next step: avoid a repeat of this source. Try holding the count in a separate local assigned from D_8006973C in the same statement as the zero test (`if ((n = D_8006973C) == 0) goto after;`), so the sentinel register and index register come out as the target's $a2/$a1.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795698009.5635693,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "At four compiles attempted in this lease (one compile errored because project progress changed mid-build; current project state confirms our last candidate and score 950). The saved best and the explicit do/while variation both had identical first-loop mismatch; target loads count into v0, conditional branch before address setup, sets a0=0/a2=-1/a1=count and pointer once, then increments index and pointer in branch delay slots. Next step: compile the do/while source from the failed last attempt against current project; candidate is still saved best at revision e1a87a01fd6bd3e5405a.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795930830.1825206,
+  "score_before": 1125,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Saved best 950 rechecked. First loop's required target shape: count loaded to v0 and zero count check branches directly to second list; a0 index=0 in branch delay, a2=-1 sentinel, a1=count; base pointer loaded to v1, incremented by 0x5c each iteration, compare sltu a0,a1. Best has scaled indexed pointer and wrong roles/branches. Explicit pointer-increment while variant scored 1835; local-repair batch yielded 950/960/1010/1900 with no improvement. Exact best diff highly repeated. Handoff: rebuild first loop as explicit pointer/index do-while while preserving zero-count branch and register pressure; test with signed/unsigned count types or a1 count.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796076241.1177866,
+  "score_before": 1835,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "No match; the saved best of 950 stands. My four compiles scored 1995, 1865, 1800 and 2575, all worse. Tried: u8* pointer-increment do/while, a typed 0x5C-stride struct in a for loop, the same struct in an if/do-while with n hoisted, and a ++i < n loop test. The compiler keeps the -1 sentinel in a different register from the target and builds the pointer as base+0x2c, while the target uses v1 = D_800698A0 incremented by 0x5C directly. Next step: restore the 950 candidate and try try_local_repairs on it. The target has the count in a1 and the pointer in v1.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796171281.1837342,
+  "score_before": 950,
+  "score_after": 950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Verified 950 \u2192 650 \u2192 350 at 71b9d790d555958dff21 by preloading the successor in each linked-list traversal before the conditional current-node store. Separate first-loop row pointer variants scored 1705 (explicit preincrement) and 2040 (bottom preincrement) on the 950 baseline. Remaining mismatch starts in the first loop, where an indexed address adds an addu. Next step: compare the first loop with the regional alternative from the explicit-preincrement variant and preserve both successor preloads.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796188278.957422,
+  "score_before": 950,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Not matched. Saved best 350 (rev 71b9d790d555958dff21) stands. Tried: pointer-hoisted base (`base = D_800698A0` before loop) scored 420, worse. Target reads D_8006973C (count) first and loads D_800698A0 after the loop's first test; the draft loads D_800698A0 first. Next step: untested, write the first loop so `count` is loaded into a temp before the D_800698A0 address is formed, e.g. `count = D_8006973C; if (count == 0) goto second; p = D_800698A0; ...`.\nhoisting D_800698A0 into a base pointer before the loop\nscore 420, worse than saved 350; first diff is lui/lw order of D_800698A0 vs D_8006973C",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196735.3844128,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Not matched; saved best 350 (rev 71b9d790d555958dff21) stands. This session: pointer-hoisted base scored 420 (worse). Using (u8 *)D_800698A0 + i*0x5C in the loop with count loaded first gave 350, same as saved; the diff is unchanged. Remaining first mismatch: target loads count, branches on it, then lui/lw D_800698A0 after the loop test; draft computes a separate lui $t0 and an addu early.\nhoisting D_800698A0 into a base variable before the loop (420) and casting the base inline (350, unchanged diff)\nno improvement; the first mismatch is the early lui/addu for the base address",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796197661.671944,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Not matched; saved best 350 (rev 71b9d790d555958dff21) re-verified this session. Tried: (1) same saved source, 350, diff unchanged. (2) while-loop with i/count as s32 and base reloaded per iteration, 740 (worse; blez/slt form). Remaining diff is the loop-entry test: target does lw count, beqz $v0 before any D_800698A0 load, then sltu $v0,$a0,$a1 with the base loaded after the loop test. Next step: try a do-while guarded by an explicit `if (count != 0)` around the loop, so the base load stays after the test.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796235068.5362127,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Saved baseline revision 71b9d790d555958dff21 rechecked at 350. Local repair variants field width, signedness, declaration order all yielded same instructions. Tried pointer-walk while loop after count test; score 1635 and worse (also first compile attempt had syntax error). Target explicitly loads count into v0 and beqz before loading D_800698A0; best draft's load goes to a2. Next try loop source shape making count the first scalar and assigning pointer after guard; maintain saved baseline.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796282681.2484608,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Session 15:00: 4 compiles, best remains saved 350. Target: count->v0, a0=0, a2=-1, a1=count, base->v1, i++ in if-false delay slot, p+=0x5c in loop-branch delay slot. Tried: guarded do-while count local i++ first 980; increments after body 1425; global count in condition 920; explicit sentinel+goto 1425. All m2c-style attempts derive stores from a 0x2c base and keep count in a2; 350 baseline is closest. Forced release at 4/4.\n350 for-loop baseline, four do-while variants 920-1425; prior 9 repairs best 350.\nKeep list loops unchanged; use a struct-typed pointer for the first loop so stores use direct v1 offsets, and declare count before i to move count toward v0/a1 and sentinel to a2.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796504779.5437925,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
+ },
+ {
+  "function": "func_80237AA8",
+  "text": "Variant batch vs 350 baseline (indexed p=base+i*0x5C): pointer for-inc comma 1190, pointer body-end inc 1635, global-in-condition pointer loop 1210, guarded do-while i++ after if 905, guarded do-while i++ first 905. All far worse; indexed form's scheduling is closest. Remaining baseline diff only first loop regs: count in a2 vs v0->a1 copy, -1 in a3 vs a2, p-induction offset in a1 vs p in v1, extra lui t0 hoist + initial addu v1,v0,a1. Next step: try indexed access WITHOUT explicit p assignment (direct base[i] struct field access) to see if strength reduction initializes induction pointer directly to base with no initial addu, or split count lifetime (load/test in temp, then assign to count copy).",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796513419.16839,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:42bb57c178d67e7fddc188f156bc35d3b00fa64e1cd805e35de97d683890d51e"
  }
 ]

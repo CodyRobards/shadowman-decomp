@@ -1,20 +1,19 @@
+typedef struct { s16 a; s16 b; u8 pad4[0x28]; s32 c; u8 pad30[4]; s32 d; u8 pad38[0x24]; } Ent5C;
 extern u32 D_8006973C;
-extern void *D_800698A0;
+extern Ent5C *D_800698A0;
 extern void *D_8007BAF4;
 extern void *D_8007BD64;
 
 void func_80237AA8(void) {
     u32 i;
-    u32 count;
     u8 *p;
-    count = D_8006973C;
-    for (i = 0; i < count; i++) {
-        p = D_800698A0 + i * 0x5C;
-        if (*(s16 *)p >= 6) {
-            *(s16 *)p = -1;
-            *(s32 *)(p + 0x34) = 0;
-            *(s16 *)(p + 2) = 0;
-            *(s32 *)(p + 0x2C) = 0;
+    for (i = 0; i < D_8006973C; i++) {
+        Ent5C *e = &D_800698A0[i];
+        if (e->a >= 6) {
+            e->a = -1;
+            e->d = 0;
+            e->b = 0;
+            e->c = 0;
         }
     }
     p = D_8007BAF4;
