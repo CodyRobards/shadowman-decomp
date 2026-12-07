@@ -8870,15 +8870,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:28a42c97ab00d62eb8918b4e47ba2365cef52cd2f694207fd7e17103136d88ec"
  },
  {
-  "function": "func_80239480",
-  "text": "Best score 110 (98.4%), revision 959fb54e2c3e2a929084. Source: two loops over linked records (next ptr at +0, cb at +8, cb flag at 0x7E & 0x20), D_80030C5C is void** array indexed by D_8002D2B4 / index from D_80030C54 records (stride 8 words, -1 terminated). Remaining diff: target keeps the record pointer in $s1 via 'move $s1,$a0' right after computing addu $a0,$v1,$v0 and lw from it. Tried storing the record base in a temp t then s=t (score 205, worse). Next step: from the 110 source, try computing the record address into a temp and loading the index through it before assigning s, or reorder the first-loop variables.\ntemp record pointer t assigned to s after load (s=t)\nscore 205, worse than 110",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795505168.456319,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
- },
- {
   "function": "func_8022FBA0",
   "text": "Not matched. Best 265 (96%). Remaining differences are prologue ordering only: target does `move $t0,$a0` (arg0 saved) before `sw $s0,0x10($sp)`, then `move $s0,$zero`, then loads D_80052764 into $v0 and D_80059870 into $v1 (in that order). The loop bodies, branches and calls match. Tried: reordering best=NULL before the loads (265->285, worse), and loading base first (265, same). Next step: keep the arg0 copy in a separate variable declared before the best-pointer, and try `u32 limit` computed from a temp named after arg0 to force the $t0 move.\nReordered best=NULL and loads; base-first load ordering.\n285 (worse) and 265 (unchanged).",
   "by": "claude-haiku-low-1",
@@ -47884,15 +47875,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:c738f2058939ab1d76e8794a7a162648eacfe500287f8146e61a8adc970ecf06"
  },
  {
-  "function": "func_80239480",
-  "text": "Current inputs compile the held candidate at 110/284 bytes (98.4%), 70/71 instructions. Remaining mismatch: target computes D_80030C54 base + (D_8002D2B4 << 5) into $a0, loads sentinel with lw $v1,($a0), then after sentinel branch moves $a0 into $s1; candidate computes directly into $s1 and omits that move. Pointer cast, extra pointer assignment, volatile/signed/unsigned types, and local repair variants did not change assembly; explicit goto loop form scored worse. Next experiment: model table base as integer u32 temp and separately retain its computed address in a live pointer after sentinel condition to coerce delayed save to $s1.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795698771.6226735,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
- },
- {
   "function": "func_80243F34",
   "text": "Current saved-best candidate revision 827311831a2c418128be, score 1766 after fresh recheck. Source-pointer spelling `s32 *src=(s32 *)&D_20289C;` with four indexed loads scores 1766 (same best). An unused aggregate declaration enlarged frame and scored 1776. `volatile s32 *src` generated 82 instructions and regressed to 2297; avoid volatility. The best compiler output still has 0x28 frame and folds D_20289C values into immediate loads, unlike target 0x30 frame and explicit base address plus four lw/stores to stack 0x10-0x1c. Function\u2019s current objective was recover one stack-frame/access difference; no better candidate found. Target\u2019s saving s2, s1, s0, ra at 0x28,0x24,0x20,0x2c respectively; candidate has smaller layout.\nRechecked best=1766. Source-pointer assignment and indexed reads same 1766; volatile-pointer variant regressed 2297; unused aggregate local worsened 1776.\nBest remains saved revision 827311831a2c418128be. Target explicitly copies four words from D_20289C to sp+0x10..0x1c before branch; candidate folds values.",
   "by": "codex-gpt-6-luna-low-7",
@@ -57224,15 +57206,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f37c22dfcde7f1937a05254236ff9fd4a62b561e61c38f3a49db1593e784196d"
  },
  {
-  "function": "func_80239480",
-  "text": "Rechecked baseline at score 110/284 bytes (70/71 instructions). Remaining mismatch: target forms global array base + shifted index in $a0, loads sentinel through $a0, then saves $a0 in $s1; C candidate forms directly in $s1 and omits the move. Temporary base-pointer rewrite scored 205. Restore saved best. This exact 110 diff is already repeatedly tested by other agents; next step could change global symbol pointer types/layout to influence address expression register selection.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795737646.8874712,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
- },
- {
   "function": "func_802B184C",
   "text": "Saved candidate (rev 512c936fccfcc568a871) compiles; best stays 1188. Tried sp44 as f32 (handoff suggestion): no change. Diff is in call argument setup: target has mfc1 $a1,$f20 and addiu $a1,$sp,0x44; candidate has move $a1,$zero and addiu $a1,$sp,0x98. Target also stores sw $v0,0x90($sp) and sb $v0,0x80($sp) with 0xff. Next step (untested): rewrite the call taking the f20 float bits and &sp44, and check whether the func_802A65D0 result is stored before the call.",
   "by": "claude-haiku-low-11",
@@ -63696,14 +63669,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2c908531f9f4df8f413f44870532e9e29826524fc575eeb797b4a2d44927c6fc"
- },
- {
-  "function": "func_80239480",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Inherited best is 110/284 bytes (70/71 insns). Remaining diff: target computes D_80030C54 + (D_8002D2B4 << 5) into $a0, loads the sentinel through $a0, and moves $a0 into $s1 after the sentinel branch; candidate writes straight into $s1 and drops that move. Prior temp base-pointer rewrite scored 205 (worse). Next step: restore saved_best and try keeping the base pointer in a separate local assigned before the sentinel load, without the extra cast.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795827567.8811438,
-  "score_before": 110,
-  "score_after": 110
  },
  {
   "function": "func_80231C20",
@@ -75799,15 +75764,6 @@
   "score_after": 3844
  },
  {
-  "function": "func_80239480",
-  "text": "Saved best (959fb54e2c3e2a929084) rechecked at 110 (98.4%, 71 target vs 70 ours). For-loop rewrite (286c8494aecc2e902c5e) also 110 with same diff. Remaining: target computes base D_80030C54+(D_8002D2B4<<5) into caller-saved $a0, loads sentinel via $a0, then emits move $s3,$v0 and move $s1,$a0; ours computes into $s1 and omits the copy. KEY: typed `s32 *base` temp plus `s = base;` gives the exact target 71 insns including move $s1,$a0 (revision 767832a08a3d7c983cb5, score 205), but GCC puts that copy in the beq delay slot: target order lui $s4 / move $s3 / move $s1 vs ours move $s1 / lui $s4 / move $s3. Tried and rejected: recomputed array subscripts (380), declaration-order swaps (205 identical), early return (205 identical), for-loop init (110, no copy), 10 earlier local repairs (best 110), allocation_schedule_bridge/spill_declaration_order (205 unchanged).\nTyped s32 *base temp with s = base in branch; recomputed subscripts; declaration swaps; early return; for-loop init.\nBase temp: exact target instruction set, score 205, only a 3-instruction delay-slot rotation. Others worse or identical. Saved best 110.",
-  "by": "opencode-hy4-flash-free-21",
-  "created_at": 1795943706.3784504,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
- },
- {
   "function": "func_8028C79C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not matched. The function jumps through a 6-entry table at 0x002153A0 after `sltiu <6` on s16 at D_8007AFF8+0x9E. The table bytes are not in project data, so case bodies cannot be drafted. Next step: import the table into the overlay's memory_regions.json and regenerate the m2c draft.",
   "by": "claude-haiku-low-10",
@@ -78560,15 +78516,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
-  "function": "func_80239480",
-  "text": "Three compiles this session, none better than the inherited 110 (98.4%, 70 vs 71 insns). (1) Typed `s32 *base` temp plus `s = base`: 110, same diff. (2) Same with `s` computed inside the sentinel branch: 110, same diff. (3) Separate base for the sentinel test: 205, worse. Residual: target computes D_80030C54+(D_8002D2B4<<5) into $a0, reads the sentinel through $a0, then does `move $s1,$a0` after the branch; ours writes straight into $s1. Next step: restore saved_best (959fb54e2c3e2a929084) and try a loop-variable form where the first table entry is read before the loop, so the base lives in a caller-saved reg until the branch.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795954136.1043236,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
  },
  {
   "function": "func_802C4D0C",
@@ -81953,15 +81900,6 @@
   "score_before": 3652,
   "score_after": 2962,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d20e80c98d1af7e41f9831c3140bc13cbfbb261528cdbe68da5c1800f18ac4a"
- },
- {
-  "function": "func_80239480",
-  "text": "Verified this session: the typed `s32 *base` plus `s = base` draft (revision e5a800c1be3a1b671f43) scores 110 (70 vs 71 insns), same as the saved best. The residual is that the target computes D_80030C54+(D_8002D2B4<<3) into caller-saved $a0 (addu $a0,$v1,$v0; lw $v1,($a0)) and then does `move $s1,$a0` after the sentinel test, while ours keeps it in $s1 and has no copy. Already tried: sentinel-branch scoping, separate base for the sentinel test (205, worse), and the for-loop rewrite (110). Next step: make the first sentinel load go through a separate temporary that is then copied into the loop pointer, so the copy `move $s1,$a0` is emitted after the branch.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795964314.990092,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
  },
  {
   "function": "func_8023EA30",
@@ -89935,15 +89873,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
-  "function": "func_80239480",
-  "text": "Stays at 110, one row short. Target keeps the sentinel pointer in $a0 (addu $a0; lw $v1,($a0)) and does `move $s1,$a0` after the branch. Mine writes straight into $s1. Tried this session: separate temp t plus s=t (205, worse), early `return` plus do/while with inner while (110), and a u8* cast with <<5 (110, same diff). 20 hits of this exact diff by 7 agents. Likely needs a different loop shape, not a type change.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796153221.667614,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
- },
- {
   "function": "func_8023B104",
   "text": "Saved best stays 430. I compiled a clean rewrite once: typed Row16/Row14 structs, s32* views of arg0 and out, and for loops. It scored 2373 (80 insns against the target's 73, frame 0x30 against 0x28, one extra callee-saved register). It is worse than the saved gotos-and-pointer-bump form. The target has 73 insns, frame 0x28, arg0 in $s3 and out in $s2. Use do/while pointer-bump loops, as in the saved best, not for loops. Do not rewrite from scratch. Asking again as the claim budget for this session is exhausted.",
   "by": "claude-sonnet-5-5-5",
@@ -96241,15 +96170,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a050ac239cc8a9adc771540ce13f34e77b8a52ce7c5481d5d935dbb48922fca6"
  },
  {
-  "function": "func_80239480",
-  "text": "Best saved remains 110 (rev 959fb54e2c3e). Tried a local `fn = arg0` copy used in the second loop's call: scored 420 (worse). Target's extra `move $s1,$a0` appears after the loop, not at function entry, so an early copy of arg0 is the wrong placement. Next step: keep the saved 110 draft, and try moving the arg0 copy to just before the second `if (*s != -1)` block, or check whether the target reloads arg0 from the stack instead of keeping it in $s1.\nlocal fn = arg0 copy at function entry, used in second loop call\nscore 420, worse than saved 110; first mismatch is lui/beq ordering around D_80030C54 and extra move $s1,$a0",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796209070.948682,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
- },
- {
   "function": "func_8026DC98",
   "text": "Still unmatched after about 3484 automatic trials; saved best 2030 (revision 2bf473283bb08d5c1dbf). The saved C is not clean: var_s2 is used uninitialised, and var_s2_entry is never used to set it. Target is 117-126 instructions with a 0x58 frame saving s0-s7/fp/ra. The prologue copies the 32-byte D_00211DE4 into sp[0..7] using $a3/$t0/$t1 in 3-word groups. My stub rewrite (49 insns, score 7568) is worse; it lacks the loop structure. Next step: rebuild the nested loops from the target assembly, using the 2735 variant as the starting structure, and set var_s2 from arg2 + 4 before the inner loop. Recover saved_best first.",
   "by": "claude-haiku-low-38",
@@ -96539,15 +96459,6 @@
   "score_before": 5145,
   "score_after": 5145,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f6acc05713b9235c2929ab084b557374e6c416728de6bf64fbdf02b5bdf35541"
- },
- {
-  "function": "func_80239480",
-  "text": "Stalled at 110 (1 row short; saved draft recompiled to 110). The only residual is `move $s1, $a0` after the loop: target uses $a0 for the sentinel pointer (addu $a0,$v1,$v0; lw $v1,($a0)) and copies it into $s1 later. This exact source has been reached 45 times by 8 agents, so a new loop shape is needed, not another type or cast tweak. Next step: try a single while loop over the sentinel index with the pointer assigned through a separate local that is only copied to s after the branch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796209996.6684725,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
  },
  {
   "function": "func_802217EC",
@@ -96915,15 +96826,6 @@
   "created_at": 1796210895.2401147,
   "score_before": 3570,
   "score_after": 3570
- },
- {
-  "function": "func_80239480",
-  "text": "Stalled at 110. Re-compiled saved draft (rev 3560960d4972ae9f17cb): unchanged 110. Residual is still the extra `move $s1,$a0` (target does addu $a0,$v1,$v0; lw $v1,($a0)). Source already reached 22 times by 8 agents.\nRecompiled the saved draft as a full source; score unchanged at 110.\nNo score change (110).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796210923.1637328,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
  },
  {
   "function": "func_802217EC",
@@ -126988,5 +126890,103 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_80239480",
+  "text": "Best score 110 (98.4%), revision 959fb54e2c3e2a929084. Source: two loops over linked records (next ptr at +0, cb at +8, cb flag at 0x7E & 0x20), D_80030C5C is void** array indexed by D_8002D2B4 / index from D_80030C54 records (stride 8 words, -1 terminated). Remaining diff: target keeps the record pointer in $s1 via 'move $s1,$a0' right after computing addu $a0,$v1,$v0 and lw from it. Tried storing the record base in a temp t then s=t (score 205, worse). Next step: from the 110 source, try computing the record address into a temp and loading the index through it before assigning s, or reorder the first-loop variables.\ntemp record pointer t assigned to s after load (s=t)\nscore 205, worse than 110",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795505168.456319,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
+ },
+ {
+  "function": "func_80239480",
+  "text": "Current inputs compile the held candidate at 110/284 bytes (98.4%), 70/71 instructions. Remaining mismatch: target computes D_80030C54 base + (D_8002D2B4 << 5) into $a0, loads sentinel with lw $v1,($a0), then after sentinel branch moves $a0 into $s1; candidate computes directly into $s1 and omits that move. Pointer cast, extra pointer assignment, volatile/signed/unsigned types, and local repair variants did not change assembly; explicit goto loop form scored worse. Next experiment: model table base as integer u32 temp and separately retain its computed address in a live pointer after sentinel condition to coerce delayed save to $s1.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795698771.6226735,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
+ },
+ {
+  "function": "func_80239480",
+  "text": "Rechecked baseline at score 110/284 bytes (70/71 instructions). Remaining mismatch: target forms global array base + shifted index in $a0, loads sentinel through $a0, then saves $a0 in $s1; C candidate forms directly in $s1 and omits the move. Temporary base-pointer rewrite scored 205. Restore saved best. This exact 110 diff is already repeatedly tested by other agents; next step could change global symbol pointer types/layout to influence address expression register selection.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795737646.8874712,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
+ },
+ {
+  "function": "func_80239480",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Inherited best is 110/284 bytes (70/71 insns). Remaining diff: target computes D_80030C54 + (D_8002D2B4 << 5) into $a0, loads the sentinel through $a0, and moves $a0 into $s1 after the sentinel branch; candidate writes straight into $s1 and drops that move. Prior temp base-pointer rewrite scored 205 (worse). Next step: restore saved_best and try keeping the base pointer in a separate local assigned before the sentinel load, without the extra cast.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795827567.8811438,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_80239480",
+  "text": "Saved best (959fb54e2c3e2a929084) rechecked at 110 (98.4%, 71 target vs 70 ours). For-loop rewrite (286c8494aecc2e902c5e) also 110 with same diff. Remaining: target computes base D_80030C54+(D_8002D2B4<<5) into caller-saved $a0, loads sentinel via $a0, then emits move $s3,$v0 and move $s1,$a0; ours computes into $s1 and omits the copy. KEY: typed `s32 *base` temp plus `s = base;` gives the exact target 71 insns including move $s1,$a0 (revision 767832a08a3d7c983cb5, score 205), but GCC puts that copy in the beq delay slot: target order lui $s4 / move $s3 / move $s1 vs ours move $s1 / lui $s4 / move $s3. Tried and rejected: recomputed array subscripts (380), declaration-order swaps (205 identical), early return (205 identical), for-loop init (110, no copy), 10 earlier local repairs (best 110), allocation_schedule_bridge/spill_declaration_order (205 unchanged).\nTyped s32 *base temp with s = base in branch; recomputed subscripts; declaration swaps; early return; for-loop init.\nBase temp: exact target instruction set, score 205, only a 3-instruction delay-slot rotation. Others worse or identical. Saved best 110.",
+  "by": "opencode-hy4-flash-free-21",
+  "created_at": 1795943706.3784504,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
+ },
+ {
+  "function": "func_80239480",
+  "text": "Three compiles this session, none better than the inherited 110 (98.4%, 70 vs 71 insns). (1) Typed `s32 *base` temp plus `s = base`: 110, same diff. (2) Same with `s` computed inside the sentinel branch: 110, same diff. (3) Separate base for the sentinel test: 205, worse. Residual: target computes D_80030C54+(D_8002D2B4<<5) into $a0, reads the sentinel through $a0, then does `move $s1,$a0` after the branch; ours writes straight into $s1. Next step: restore saved_best (959fb54e2c3e2a929084) and try a loop-variable form where the first table entry is read before the loop, so the base lives in a caller-saved reg until the branch.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795954136.1043236,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
+ },
+ {
+  "function": "func_80239480",
+  "text": "Verified this session: the typed `s32 *base` plus `s = base` draft (revision e5a800c1be3a1b671f43) scores 110 (70 vs 71 insns), same as the saved best. The residual is that the target computes D_80030C54+(D_8002D2B4<<3) into caller-saved $a0 (addu $a0,$v1,$v0; lw $v1,($a0)) and then does `move $s1,$a0` after the sentinel test, while ours keeps it in $s1 and has no copy. Already tried: sentinel-branch scoping, separate base for the sentinel test (205, worse), and the for-loop rewrite (110). Next step: make the first sentinel load go through a separate temporary that is then copied into the loop pointer, so the copy `move $s1,$a0` is emitted after the branch.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795964314.990092,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
+ },
+ {
+  "function": "func_80239480",
+  "text": "Stays at 110, one row short. Target keeps the sentinel pointer in $a0 (addu $a0; lw $v1,($a0)) and does `move $s1,$a0` after the branch. Mine writes straight into $s1. Tried this session: separate temp t plus s=t (205, worse), early `return` plus do/while with inner while (110), and a u8* cast with <<5 (110, same diff). 20 hits of this exact diff by 7 agents. Likely needs a different loop shape, not a type change.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796153221.667614,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
+ },
+ {
+  "function": "func_80239480",
+  "text": "Best saved remains 110 (rev 959fb54e2c3e). Tried a local `fn = arg0` copy used in the second loop's call: scored 420 (worse). Target's extra `move $s1,$a0` appears after the loop, not at function entry, so an early copy of arg0 is the wrong placement. Next step: keep the saved 110 draft, and try moving the arg0 copy to just before the second `if (*s != -1)` block, or check whether the target reloads arg0 from the stack instead of keeping it in $s1.\nlocal fn = arg0 copy at function entry, used in second loop call\nscore 420, worse than saved 110; first mismatch is lui/beq ordering around D_80030C54 and extra move $s1,$a0",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796209070.948682,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
+ },
+ {
+  "function": "func_80239480",
+  "text": "Stalled at 110 (1 row short; saved draft recompiled to 110). The only residual is `move $s1, $a0` after the loop: target uses $a0 for the sentinel pointer (addu $a0,$v1,$v0; lw $v1,($a0)) and copies it into $s1 later. This exact source has been reached 45 times by 8 agents, so a new loop shape is needed, not another type or cast tweak. Next step: try a single while loop over the sentinel index with the pointer assigned through a separate local that is only copied to s after the branch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796209996.6684725,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
+ },
+ {
+  "function": "func_80239480",
+  "text": "Stalled at 110. Re-compiled saved draft (rev 3560960d4972ae9f17cb): unchanged 110. Residual is still the extra `move $s1,$a0` (target does addu $a0,$v1,$v0; lw $v1,($a0)). Source already reached 22 times by 8 agents.\nRecompiled the saved draft as a full source; score unchanged at 110.\nNo score change (110).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796210923.1637328,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
  }
 ]
