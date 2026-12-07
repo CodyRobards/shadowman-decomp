@@ -24,9 +24,10 @@ s32 func_80114D60(void *mq, s32 channel, u16 address, u8 *buffer) {
     s32 i;
     u8 *ptr;
     RamFmt114D60 fmt;
-    s32 retry = 2;
+    s32 retry;
 
     ptr = (u8 *)D_8007E680;
+    retry = 2;
     func_80115764();
     D_8004EE30 = 2;
     func_80114F90(channel, address);
