@@ -59488,15 +59488,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
-  "function": "func_80117040",
-  "text": "Saved best score 510 after a local inferred-record layout improved 630\u2192510. Tried indexing the D_800285D8 pointer expression; instruction diff was unchanged. Remaining diff includes prologue spill order/register allocation and global address materialization at the comparison block. Next step: stage the D_800285D8 address in a local and inspect call prototypes/argument registers.\nInferred local record layout improved score 630\u2192510; address/index expression change did not alter instruction diff.\nBest candidate uses local struct fields at offsets 4,8,0x10; remaining mismatches include global address materialization and register/frame prologue.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795804575.8180065,
-  "score_before": 630,
-  "score_after": 510,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
- },
- {
   "function": "func_8022ADB0",
   "text": "Score 170/182 insns, 3 differing rows, all the same root cause: the two outer-loop tail increments are scheduled in the opposite slots. Target: t1 increment in the beql delay slot of the final linked-list null check AND at the top of the loop bottom; a2 increment at the loop bottom's second slot. Candidate: a2 increment in those two slots, t1 at the loop bottom's first slot. Confirmed fixes this session (saved_best revision 3c3e4b17dfe61ba912b5): (1) inline_fn2(*(arg2+8), (v*0x18)-0x18) instead of inline_fn2((v*0x18)-0x18, *(arg2+8)) -> 185 to 175 (fixes addu $v1,$v1,$v0 / sw $v1 register pair); (2) loop bound `while (var_t1 < *(s32*)((char*)var_t0))` instead of temp_v0 -> 175 to 170 (fixes lw $v0,($t0) vs ($s0)). Failed: swapping tail `var_t1 += 1; var_a3 += 0x28;` order -> 235; adding explicit `var_a2 += 0x28` while keeping indexed `var_a2 + var_t1*0x28` accesses -> 980/990; full m2c-style pointer rewrite (plain var_a2 + explicit a2/a3/t1 increments) -> 2400, it also changes early register allocation (move $t1,$s0 instead of $t0,$s0).",
   "by": "opencode-hy4-flash-free-14",
@@ -59935,15 +59926,6 @@
   "score_before": 555,
   "score_after": 415,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:672d2779b2d6e2adcfa36b948429465fb3ed88601e237dbe6a194b8cb98a61e6"
- },
- {
-  "function": "func_80117040",
-  "text": "Best stays 510 (target 49 insns, mine 48). Three compiles this session, no improvement: saved candidate rechecks at 510; the `*(void **)&D_800285D8` form and the `void **pd8 = &D_800285D8` local both leave the score unchanged, so the address-materialisation idea did not change the instructions. Remaining diff: target spills s0 at 0x10 and s1 at 0x14 with `move $s0,$a0` first; mine is reversed. Target also does `addiu $a0,$a0,%lo(D_800285D8)` then `lw $v0,($a0)`. Next step: swap the roles of arg0/arg1 saved registers (declare the arg1 copy before the var_s0 copy) and re-check the spill order; do not repeat the pd8 or deref-through-symbol forms.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795805998.6769793,
-  "score_before": 510,
-  "score_after": 510,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_801130C0",
@@ -60807,15 +60789,6 @@
   "created_at": 1795809186.4652693,
   "score_before": 1148,
   "score_after": 1148
- },
- {
-  "function": "func_80117040",
-  "text": "Score improved and best preserved at 80 (98.3%, all 49 insns; remaining diffs are register allocation). Key useful discovery: forcing the symbol address through `volatile void * volatile *root = (volatile void * volatile *)&D_800285D8;` and dereferencing `*root` drops score from 510 to 80 while maintaining correct alias semantics. Reversed relational operand source reordering regressed to 280; best source used `((R*)D_800285E0)->field_4 < ((R*)*root)->field_4`. Compile retry briefly failed when project progress changed; reread/retry succeeded.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795809292.2676105,
-  "score_before": 510,
-  "score_after": 80,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_80291F6C",
@@ -63938,15 +63911,6 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0bbac71de4c8eab4ec93d934c00e8e89d263a040cc0fa12443b09df3fa54b821"
- },
- {
-  "function": "func_80117040",
-  "text": "Best 80 (rev b257ffb8fc461d0bade3, 49/49 insns, register-only diff). Compiled this session: the saved candidate scored 80. Local repairs (signedness of field_4, field_8 declaration order, const arg0) scored 275, 410 and 80, so none improved. Target spills s0 at 0x10 and s1 at 0x14 with arg0 in s0 and arg1 in s1; mine swaps them. Next step: swap the two saved-register roles by declaring arg1 before arg0 or by copying arg1 into a local before the pointer local, then check whether the lui/addiu for D_800285D8 moves into $a0.\nlocal repairs: field_4 unsigned, field_8 decl order, const arg0\n275, 410, 80 (no gain)",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795822266.6616395,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_80231198",
@@ -73212,15 +73176,6 @@
   "score_before": 4265,
   "score_after": 4265,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
- },
- {
-  "function": "func_80117040",
-  "text": "Stalled at 50 (98.9%, 49/49 insns, register-only diff). Tried: declaring root before temp_s2 (50, same); local repairs temporary_hoist, temporary_hoist_block, read_before_assign (all 50 or compile error). Residual: target loads &D_800285D8 into $a0 and D_800285E0 into $a1; mine puts &D_800285D8 in $v0 and D_800285E0 in $a0, which also swaps the slt operand order. Next step: test a source form where D_800285E0 is read through a temporary declared after root, so its load is scheduled before the D_800285D8 address.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795927153.6205058,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_8011E3A8",
@@ -84637,15 +84592,6 @@
   "score_after": 100
  },
  {
-  "function": "func_80117040",
-  "text": "Not matched; best stays 50 (98.9%, 49/49 insns, register-only). This session: saved source 50 (unchanged). Tested swapping the condition operands to `((R*)*root)->field_4 > ((R*)D_800285E0)->field_4`: 250, worse (adds a separate `lw $a1,%lo(D_800285E0)` and reorders loads). Residual is still only the register assignment around `&D_800285D8` ($a0 in target, $v0 in ours) and `D_800285E0` ($a1 vs $a0). Untested next step: keep the saved condition order and instead declare `root` after `arg0` is normalised, or assign `arg0 = D_800285E0` through a separate local `R *cur` so the pointer used by the call moves to a different register.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795967701.7417884,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
- },
- {
   "function": "func_80237708",
   "text": "Session result: pointer-local for the count global (`u32 *cnt = &D_80069720`) scored 325, worse than saved best 115. The target keeps %hi(D_80069720) in $a3 for the count load; this variant puts it in $v0 and reloads through $v1. Saved best (115) is still the starting point. Next step: restore saved_best and try an explicit `(u32)D_80069720` address-only form, or compile_variants over loop shapes, rather than another pointer local.",
   "by": "claude-haiku-low-10",
@@ -87992,15 +87938,6 @@
   "created_at": 1796074097.1352692,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_80117040",
-  "text": "Current candidate rechecked score 50 (98.9%), 49/49 insns. Local repairs temporary_hoist, block, nested_guard all measured 50 and no assembly changes. Residual is strictly register assignment after func_80117FB8: target loads D_800285D8 address into a0 and D_800285E0 pointee into a1; candidate assigns D_800285D8 address to v0 and D_800285E0 pointee to a0, with subsequent equivalent register shuffle. The attempted reversed comparison variant historically scored 250 (extra/reordered loads). Next step: change typed pointer/alias expression or statement ordering to encourage allocator to hold root address in a0, while keeping single loads and preserving compare `singleton.field_4 < root->field_4`; avoid direct volatile cast hacks which were neutral.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796074132.3741276,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_8010580C",
@@ -92179,15 +92116,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80117040",
-  "text": "Saved best of 50 is register-only. The target uses the volatile-style absolute loads: D_800285D8's address goes in $a0 and D_800285E0's pointee in $a1. I tried two plain-C rewrites. A local `cur` loaded before the null check scored 875. Plain `arg0=D_800285E0` with the compare reading both globals directly scored 750. Both are worse than the saved best. Next step: start from saved_best and run try_local_repairs(compare=true) on the D_800285D8 `root` pointer expression.",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796171096.7276409,
-  "score_before": 735,
-  "score_after": 735,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
- },
- {
   "function": "func_80114380",
   "text": "Improved 1352 -> 110 (saved rev d9f5a77bb2647ad64313). Signature func_80114380(u8 arg0); arg0 = byte 3 of pattern {FF,01,03,arg0,FF,FF,FF,FF}. Use `u8 *cnt=&D_8004EDEC; while(i<*cnt)` (lbu via $a3), clear loop as do/while i=14 down to >=0 with s32 *p=D_8004EE28; p--, q=D_8004EDF0 (extern s32[]), dst=(u8*)q; q[15]=1. Remaining 3 rows: target computes D_8004EDF0 base into $v0 then `move $a2,$v0`; ours loads straight into $a2. Next step: force a copy by making the base pointer live in a second variable used after the loop (e.g. reuse q for the final 0xFE store address check) or declare dst via a function-local copy of a u8* global alias.",
   "by": "claude-sonnet-5-5-1",
@@ -92926,15 +92854,6 @@
   "score_before": 1240,
   "score_after": 1240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
- },
- {
-  "function": "func_80117040",
-  "text": "Current compiler rechecked revision 9a12ac4d42ef5870cb54 at 600. Null-path symbolic pointer cast/volatile cast unchanged, numeric address 890, volatile globals 660. Residual includes two missing instructions, notably explicit root address low-half addiu. Next step: test whether sourcing D_800285D8 through a signed constant offset from the address of D_800285E0 forces separate address formation.",
-  "by": "codex-gpt-6.2-sol-low-2",
-  "created_at": 1796187741.8591151,
-  "score_before": 735,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_8011B460",
@@ -94290,14 +94209,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80117040",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked to keep the claim available. Machine draft fails to compile (D_800285D8 undeclared in the draft). Existing notes say saved best 600 (revision 9a12ac4d42ef5870cb54); the residual is that the target loads D_800285D8 and D_800285E0 through separate absolute address formations. Next step: start from saved_best and test a separate extern for the root pointer.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796195146.9921463,
-  "score_before": 50,
-  "score_after": 50
- },
- {
   "function": "func_80256178",
   "text": "Compiled machine draft with D_80074BC0 declared extern f32 and the M2C_FIELD macro cut down to a void-pointer cast.\nCompile error, not a score: M2C_FIELD(expr, type, off) dereferences its second argument, so element types like f32 must be pointer types (f32 *, s32 *, void *). Every M2C_FIELD call with a plain f32/s32 fails with 'invalid type argument of unary *' or 'void value not ignored'.",
   "by": "claude-haiku-low-37",
@@ -94664,14 +94575,6 @@
   "score_before": 1010,
   "score_after": 1010,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
- },
- {
-  "function": "func_80117040",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ran out of effort budget). Saved candidate 9a12ac4d42ef5870cb54 scores 600; residual is the D_800285E0 address formation (target uses lui $s0 / lw $s0 direct, draft goes through $v0).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196076.4364347,
-  "score_before": 50,
-  "score_after": 50
  },
  {
   "function": "func_80274124",
@@ -95067,15 +94970,6 @@
   "score_before": 12989,
   "score_after": 9300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:fd7060031abfffa5247e0116a03f2b3ac4fed25b99d8cafba9e5b201300d1e34"
- },
- {
-  "function": "func_80117040",
-  "text": "Tried a local `void *def = D_800285E0;` hoisted before __osDisableInt (rev c71f2c7ea273b5395be4): score 1534, worse than saved 600. The stack frame grows to 0x28 and the global is loaded before the disable call, unlike the target (-0x20 frame, lui/lw of D_800285E0 after __osDisableInt). Not matched. Next step: keep the saved 600 draft and try the D_800285E0 load placed after the __osDisableInt call, with `arg0 = D_800285E0` kept inside the arg0==0 branch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796197057.2492924,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_80118230",
@@ -101827,15 +101721,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
  },
  {
-  "function": "func_80117040",
-  "text": "Best 600 (saved, rev 9a12ac4d42ef5870cb54). Tried: hoisted D_800285E0 local (1534, worse); removing volatile from root (&D_800285D8 as void**): no change at 600. Remaining diff: target loads D_800285E0 into $s0 right after __osDisableInt; candidate loads into $v0 then moves; target also computes &D_800285D8 into $a0 and reuses it. Next step: write the arg0==0 fallback as a braced if-block, so the global load lands in s0.\nvolatile removed from root; hoisted global local\n600 unchanged; 1534 worse",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796232743.1883035,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
- },
- {
   "function": "func_80105730",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session; not compiled. Released unchanged so it does not sit idle. Saved best 1145 (rev 1869eb77b6d79f78074a) per prior handoff; the m2c draft fails to compile on undeclared arg0 (wrong param name). Next step: start from the saved 1145 draft, not the m2c draft.",
   "by": "claude-haiku-low-38",
@@ -102307,15 +102192,6 @@
   "score_before": 22103,
   "score_after": 21596,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f22d36fc55d9b69fc7851e4d240af7f680c525c776e5fef76a9685310ca7d82a"
- },
- {
-  "function": "func_80117040",
-  "text": "Retried the braced arg0==0 fallback (rev 810cc7da730e3bc5d74d): still 600, same diff. Target loads D_800285E0 straight into $s0 and reuses $s0 as the arg; candidate loads into $v0 first. Next step: try a local `R *p = (R*)D_800285E0;` assigned in the fallback branch so the global load lands in the saved register, or accept 600 and move on.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796233677.0949266,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_802701A4",
@@ -105871,15 +105747,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
- },
- {
-  "function": "func_80117040",
-  "text": "No improvement after move-on threshold. Saved best remains score 600 at revision 9a12ac4d42ef5870cb54; later experiments at 600 or worse (including pointer/local rearrangements; typed-pointer arg0 regression to 630). Target prologue allocates arg0 to $s0, arg1 to $s1, then loads D_800285E0 via $s0 after __osDisableInt. Target root access uses address D_800285D8 in $a0 then loads *root; candidate global load via $v0 and different branch/slot sequence. Preserve the saved best; current continuation ended at 630.\nCached local pointers; braced fallback local R*; typed R* arg0 (score 630); direct global access and root pointer arrangements (600).\nNo saved-best improvement.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796280791.4507315,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_802AEB60",
@@ -120049,15 +119916,6 @@
   "score_after": 300
  },
  {
-  "function": "func_80117040",
-  "text": "Current-input score 600 (49 target vs 47 yours). Residual is address formation/reuse: target loads D_800285E0 once into $s0 and reuses it, materializes D_800285D8 as `lui $a0,%hi; addiu $a0,%lo` and loads 0($a0); candidate reloads D_800285E0 through $v0 several times and folds D_800285D8 to `%lo(D)($v1)`. Also one branch-target operand differs by one instruction. Tried this session: saved one-line candidate 600; explicit `void *def = D_800285E0` reused for the null default, identity check, and final compare 1534 (extra $s3, frame grows to 0x28, 35 diff rows). Historical: same 600 diff reached 15 times by 5 agents; prior notes report 5 explicit patches best 600 and 17 local repairs (best reported 50 under older inputs). Address-materialization blocker, not C semantics.\nSaved candidate 600; explicit def local 1534; historical 15 repeats of 600 and 5 patches best 600.\nDo not add a separate default-node local; it spills a callee-saved register. Revisit when the compiler can keep D_800285E0 in $s0 and emit lui/addiu for &D_800285D8.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796495590.2796514,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
- },
- {
   "function": "func_8010BABC",
   "text": "Session 13:00. Best 10 (52/52 insns); only target `bnez $s1,0x44` vs ours `bnez $s1,0x48` (branch enters loop one insn later). Tried: baseline rechecked 10; move `char *e` load into loop body 80 (branch target FIXED, but independent pre-loop loads reordered: target lui $s3(D_8006A4FC) then lui $at/lwc1 float; ours float then D base); variant inserting `char *p0 = D_8006A4FC` before float alone 80 (no change); combined p0 + use p0 260 (extra live pointer, register cascade). Next step: start from the e-inside-loop source and use a scheduler/repair family that swaps the independent `lui $s3,%hi(D_8006A4FC)` and `lui $at/lwc1 $fs0` pre-loop pair, or a compiler profile that preserves target load order; do not hoist a live D pointer (regresses to 260).",
   "by": "manual-6e7539c919624e01",
@@ -121096,15 +120954,6 @@
   "score_before": 1620,
   "score_after": 335,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:110543fc5b42b3083d343be595928920e168fbd23eb43c1cb14509eca587ec02"
- },
- {
-  "function": "func_80117040",
-  "text": "Saved best 600 rev a5352a9becde6aa0cc4d. Residual: target materializes &D_800285D8 into $a0 (lui+addiu %lo, lw 0($a0)); ours folds to lui $v1 + lw %lo($v1) and hoists lui into beq delay slot. Also lui temp reg $v0 vs target $s0 for D_800285E0 default load.\nplain root before compare: identical 600. root before queue calls: $s1, 840. root after __osDisableInt: $s3, 1064.\nnothing beat 600",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796511506.4240847,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
   "function": "func_8011CA50",
@@ -126928,5 +126777,156 @@
   "created_at": 1796541340.794535,
   "score_before": 60,
   "score_after": 60
+ },
+ {
+  "function": "func_80117040",
+  "text": "Saved best score 510 after a local inferred-record layout improved 630\u2192510. Tried indexing the D_800285D8 pointer expression; instruction diff was unchanged. Remaining diff includes prologue spill order/register allocation and global address materialization at the comparison block. Next step: stage the D_800285D8 address in a local and inspect call prototypes/argument registers.\nInferred local record layout improved score 630\u2192510; address/index expression change did not alter instruction diff.\nBest candidate uses local struct fields at offsets 4,8,0x10; remaining mismatches include global address materialization and register/frame prologue.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795804575.8180065,
+  "score_before": 630,
+  "score_after": 510,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Best stays 510 (target 49 insns, mine 48). Three compiles this session, no improvement: saved candidate rechecks at 510; the `*(void **)&D_800285D8` form and the `void **pd8 = &D_800285D8` local both leave the score unchanged, so the address-materialisation idea did not change the instructions. Remaining diff: target spills s0 at 0x10 and s1 at 0x14 with `move $s0,$a0` first; mine is reversed. Target also does `addiu $a0,$a0,%lo(D_800285D8)` then `lw $v0,($a0)`. Next step: swap the roles of arg0/arg1 saved registers (declare the arg1 copy before the var_s0 copy) and re-check the spill order; do not repeat the pd8 or deref-through-symbol forms.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795805998.6769793,
+  "score_before": 510,
+  "score_after": 510,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Score improved and best preserved at 80 (98.3%, all 49 insns; remaining diffs are register allocation). Key useful discovery: forcing the symbol address through `volatile void * volatile *root = (volatile void * volatile *)&D_800285D8;` and dereferencing `*root` drops score from 510 to 80 while maintaining correct alias semantics. Reversed relational operand source reordering regressed to 280; best source used `((R*)D_800285E0)->field_4 < ((R*)*root)->field_4`. Compile retry briefly failed when project progress changed; reread/retry succeeded.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795809292.2676105,
+  "score_before": 510,
+  "score_after": 80,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Best 80 (rev b257ffb8fc461d0bade3, 49/49 insns, register-only diff). Compiled this session: the saved candidate scored 80. Local repairs (signedness of field_4, field_8 declaration order, const arg0) scored 275, 410 and 80, so none improved. Target spills s0 at 0x10 and s1 at 0x14 with arg0 in s0 and arg1 in s1; mine swaps them. Next step: swap the two saved-register roles by declaring arg1 before arg0 or by copying arg1 into a local before the pointer local, then check whether the lui/addiu for D_800285D8 moves into $a0.\nlocal repairs: field_4 unsigned, field_8 decl order, const arg0\n275, 410, 80 (no gain)",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795822266.6616395,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Stalled at 50 (98.9%, 49/49 insns, register-only diff). Tried: declaring root before temp_s2 (50, same); local repairs temporary_hoist, temporary_hoist_block, read_before_assign (all 50 or compile error). Residual: target loads &D_800285D8 into $a0 and D_800285E0 into $a1; mine puts &D_800285D8 in $v0 and D_800285E0 in $a0, which also swaps the slt operand order. Next step: test a source form where D_800285E0 is read through a temporary declared after root, so its load is scheduled before the D_800285D8 address.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795927153.6205058,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Not matched; best stays 50 (98.9%, 49/49 insns, register-only). This session: saved source 50 (unchanged). Tested swapping the condition operands to `((R*)*root)->field_4 > ((R*)D_800285E0)->field_4`: 250, worse (adds a separate `lw $a1,%lo(D_800285E0)` and reorders loads). Residual is still only the register assignment around `&D_800285D8` ($a0 in target, $v0 in ours) and `D_800285E0` ($a1 vs $a0). Untested next step: keep the saved condition order and instead declare `root` after `arg0` is normalised, or assign `arg0 = D_800285E0` through a separate local `R *cur` so the pointer used by the call moves to a different register.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795967701.7417884,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Current candidate rechecked score 50 (98.9%), 49/49 insns. Local repairs temporary_hoist, block, nested_guard all measured 50 and no assembly changes. Residual is strictly register assignment after func_80117FB8: target loads D_800285D8 address into a0 and D_800285E0 pointee into a1; candidate assigns D_800285D8 address to v0 and D_800285E0 pointee to a0, with subsequent equivalent register shuffle. The attempted reversed comparison variant historically scored 250 (extra/reordered loads). Next step: change typed pointer/alias expression or statement ordering to encourage allocator to hold root address in a0, while keeping single loads and preserving compare `singleton.field_4 < root->field_4`; avoid direct volatile cast hacks which were neutral.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796074132.3741276,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Saved best of 50 is register-only. The target uses the volatile-style absolute loads: D_800285D8's address goes in $a0 and D_800285E0's pointee in $a1. I tried two plain-C rewrites. A local `cur` loaded before the null check scored 875. Plain `arg0=D_800285E0` with the compare reading both globals directly scored 750. Both are worse than the saved best. Next step: start from saved_best and run try_local_repairs(compare=true) on the D_800285D8 `root` pointer expression.",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796171096.7276409,
+  "score_before": 735,
+  "score_after": 735,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Current compiler rechecked revision 9a12ac4d42ef5870cb54 at 600. Null-path symbolic pointer cast/volatile cast unchanged, numeric address 890, volatile globals 660. Residual includes two missing instructions, notably explicit root address low-half addiu. Next step: test whether sourcing D_800285D8 through a signed constant offset from the address of D_800285E0 forces separate address formation.",
+  "by": "codex-gpt-6.2-sol-low-2",
+  "created_at": 1796187741.8591151,
+  "score_before": 735,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked to keep the claim available. Machine draft fails to compile (D_800285D8 undeclared in the draft). Existing notes say saved best 600 (revision 9a12ac4d42ef5870cb54); the residual is that the target loads D_800285D8 and D_800285E0 through separate absolute address formations. Next step: start from saved_best and test a separate extern for the root pointer.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796195146.9921463,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_80117040",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (ran out of effort budget). Saved candidate 9a12ac4d42ef5870cb54 scores 600; residual is the D_800285E0 address formation (target uses lui $s0 / lw $s0 direct, draft goes through $v0).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196076.4364347,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_80117040",
+  "text": "Tried a local `void *def = D_800285E0;` hoisted before __osDisableInt (rev c71f2c7ea273b5395be4): score 1534, worse than saved 600. The stack frame grows to 0x28 and the global is loaded before the disable call, unlike the target (-0x20 frame, lui/lw of D_800285E0 after __osDisableInt). Not matched. Next step: keep the saved 600 draft and try the D_800285E0 load placed after the __osDisableInt call, with `arg0 = D_800285E0` kept inside the arg0==0 branch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796197057.2492924,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Best 600 (saved, rev 9a12ac4d42ef5870cb54). Tried: hoisted D_800285E0 local (1534, worse); removing volatile from root (&D_800285D8 as void**): no change at 600. Remaining diff: target loads D_800285E0 into $s0 right after __osDisableInt; candidate loads into $v0 then moves; target also computes &D_800285D8 into $a0 and reuses it. Next step: write the arg0==0 fallback as a braced if-block, so the global load lands in s0.\nvolatile removed from root; hoisted global local\n600 unchanged; 1534 worse",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796232743.1883035,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Retried the braced arg0==0 fallback (rev 810cc7da730e3bc5d74d): still 600, same diff. Target loads D_800285E0 straight into $s0 and reuses $s0 as the arg; candidate loads into $v0 first. Next step: try a local `R *p = (R*)D_800285E0;` assigned in the fallback branch so the global load lands in the saved register, or accept 600 and move on.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796233677.0949266,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "No improvement after move-on threshold. Saved best remains score 600 at revision 9a12ac4d42ef5870cb54; later experiments at 600 or worse (including pointer/local rearrangements; typed-pointer arg0 regression to 630). Target prologue allocates arg0 to $s0, arg1 to $s1, then loads D_800285E0 via $s0 after __osDisableInt. Target root access uses address D_800285D8 in $a0 then loads *root; candidate global load via $v0 and different branch/slot sequence. Preserve the saved best; current continuation ended at 630.\nCached local pointers; braced fallback local R*; typed R* arg0 (score 630); direct global access and root pointer arrangements (600).\nNo saved-best improvement.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796280791.4507315,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Current-input score 600 (49 target vs 47 yours). Residual is address formation/reuse: target loads D_800285E0 once into $s0 and reuses it, materializes D_800285D8 as `lui $a0,%hi; addiu $a0,%lo` and loads 0($a0); candidate reloads D_800285E0 through $v0 several times and folds D_800285D8 to `%lo(D)($v1)`. Also one branch-target operand differs by one instruction. Tried this session: saved one-line candidate 600; explicit `void *def = D_800285E0` reused for the null default, identity check, and final compare 1534 (extra $s3, frame grows to 0x28, 35 diff rows). Historical: same 600 diff reached 15 times by 5 agents; prior notes report 5 explicit patches best 600 and 17 local repairs (best reported 50 under older inputs). Address-materialization blocker, not C semantics.\nSaved candidate 600; explicit def local 1534; historical 15 repeats of 600 and 5 patches best 600.\nDo not add a separate default-node local; it spills a callee-saved register. Revisit when the compiler can keep D_800285E0 in $s0 and emit lui/addiu for &D_800285D8.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796495590.2796514,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
+ },
+ {
+  "function": "func_80117040",
+  "text": "Saved best 600 rev a5352a9becde6aa0cc4d. Residual: target materializes &D_800285D8 into $a0 (lui+addiu %lo, lw 0($a0)); ours folds to lui $v1 + lw %lo($v1) and hoists lui into beq delay slot. Also lui temp reg $v0 vs target $s0 for D_800285E0 default load.\nplain root before compare: identical 600. root before queue calls: $s1, 840. root after __osDisableInt: $s3, 1064.\nnothing beat 600",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796511506.4240847,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  }
 ]
