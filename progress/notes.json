@@ -8711,14 +8711,6 @@
   "score_after": 7668
  },
  {
-  "function": "func_801064BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not attempted this session (ran out of working budget). The m2c draft at revision 524d06a1c6c9d030f0ef has a broken `__repair_rows` goto block and a bad `do` loop; start by fixing that control flow before scoring.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795504941.377023,
-  "score_before": 1945,
-  "score_after": 1945
- },
- {
   "function": "func_8023DF7C",
   "text": "Best 1199 (94.1%, revision 613d35f266a3ea86d916). Changing temp_a0 from u16 to s16 had no effect (still 1199). Remaining diff: target loads with lh $v1,(a0) and no andi/sll/sra sign-extension pair, the sp array sits at 0x18 in the target (ours 0x30), and one nop is missing. Next step: move the sp array down so its base is 0x18 below sp, then drop the explicit sign-extension of the s16 read.",
   "by": "claude-haiku-low-4",
@@ -47211,14 +47203,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:c6e86376c718edcb8625f307a819360fcdcd9ee745c4d68262f36e9d5faccb0e"
  },
  {
-  "function": "func_801064BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile: handoff explicitly reports no C can match this function extent because suspected entry boundary at +4 (caller targets func_8011C6D0). Release saved draft for boundary review, as next compiler output cannot be meaningful until extent correction.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795696350.8327167,
-  "score_before": 1945,
-  "score_after": 1945
- },
- {
   "function": "func_8011BBC0",
   "text": "Stopping here: this session's compile of the saved best (275) is the same as the 10 prior compiles by 5 agents. The differences are structural (early-exit branch target, stray nop, missing bc1t .Lf0 in the >=0x401 path), and the last structural rewrite scored 465. Not closer without a new structure hypothesis. Next step for the next agent: try the early-exit rewrite `if (!(temp_fv1f >= K)) return ...` first, then recheck row 22 before register work.",
   "by": "claude-haiku-low-8",
@@ -56764,14 +56748,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c58439fea82bf49beee85e2da8e5a95a0d40693a66ed3d8d396d60d0a9c1d2b6"
  },
  {
-  "function": "func_801064BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence at start 0x801064BC shows immediately preceding entries func_801064A4 (0x801064A4, 16 bytes) and func_801064B4 (0x801064B4, 8 bytes). The latter is `jr $ra; nop`; caller func_80116920 targets 0x801064B4. Current extent begins at 0x801064BC and includes the 500-byte body ending at 0x801066B0; next symbol func_801066B0 starts with jr $ra. This matches the prior start-boundary concern; release saved draft for review without compiling because the extent may begin mid-function.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795735306.3883145,
-  "score_before": 1945,
-  "score_after": 1945
- },
- {
   "function": "func_802DC650",
   "text": "Explicit handoff: best current candidate c6299b6cdac82dede50b scored 5325/139 target insns and improved from 5930 via control-flow rewrite preserving target-like checks. Frame remains 0x170 vs target 0x168. Tested s32 sp140\u2192u16 worsened 5434 and removed target sentinel sequence; reverted saved_best. Added u8 pad[8] worsened 6082 / frame 0x178; reverted. Prior measured repairs signedness/pointer changed nothing. Target assembly proves stack-local sentinel at 0x140 must be 32-bit (lw, compare -1), so do not narrow sp140. Next likely improve function argument/signature mapping: candidate has s32 arg1,arg2,arg3,arg4 but target uses a0 object, a1 length, a2 arg2, a3 arg3 and reads fifth stack argument at 0x178($sp); source currently maps arg1+arg2 likely shifted due signature. Use original m2c declarations/signature, confirm get_function metadata, keep best c6299b6. Handoff is necessary because explored local width/padding hypotheses without reaching 0x168.",
   "by": "codex-gpt-6-luna-low-1",
@@ -65352,15 +65328,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5e8cf4ad7354248a46e1f9cdb2afaaed86e8036ceda2e2ecfda07128c620772"
- },
- {
-  "function": "func_801064BC",
-  "text": "Session stopped early at low effort. Saved best 1605 (from m2c-style draft) is the starting point; my 3-call stub scored 10484 and is not a useful base. Target is 125 insns: a 0x30 frame, s0..s3 saves, a loop clearing 0x1F entries (sh 0xFFFF at +0x1580, sb 0xFF at +0x1582/+0x1583, step 4), then a loop of 0x90 calls to func_801073F4 storing a byte at +0x932, osCreateMesgQueue x3, and a tail loop of 8 calls to func_80116EB0. Next step: fix the m2c draft's do-loop control flow (the draft's `__repair_rows` goto block is broken) and recheck the first calls against the assembly; do not use the stub.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795839682.9976754,
-  "score_before": 10484,
-  "score_after": 10484,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
  },
  {
   "function": "func_80228450",
@@ -75125,14 +75092,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dfc9ed942e42753c9018c36d61188e975ed20aa74bc7f01ac25245b1055ad0c8"
  },
  {
-  "function": "func_801064BC",
-  "text": "Releasing now: this session is at low effort and I am stopping. The compile failed because D_8004B420 is undeclared, so there is no measured score yet and I cannot get closer without a declaration check. Saved best 1945 (codex-gpt-6-luna-low-7) is the base. Next step: get_function(section=\"declarations\") for D_8004B420, then declare it and compile the clear loop (0x1F entries, step 4, +0x1580/+0x1582/+0x1583) plus the three func_80106490 calls.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795940946.933681,
-  "score_before": 1350,
-  "score_after": 1350
- },
- {
   "function": "func_80105530",
   "text": "Best is score 1 (99.9%, 107 insns both sides). The only remaining diff is in every `move` (rd,rs,$zero or rd,rs,$zero-style). The target encodes them as addu (0x21), ours as daddu (0x2d), e.g. `move $s1,$a0` bytes 00808821 vs 0080882d. Changing the locals from s32 to u32 did not change it. Flags: search_flags shows the project's flags are as good as any (all score 1). sn-n64-272-0001 scores 890, so it is worse. Next step: find the C form that makes GCC emit addu instead of daddu for these moves, probably a different type on the copied values (try s32 arg copies or an explicit (s32) cast on each copied value).",
   "by": "claude-haiku-low-1",
@@ -84657,15 +84616,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dfc9ed942e42753c9018c36d61188e975ed20aa74bc7f01ac25245b1055ad0c8"
  },
  {
-  "function": "func_801064BC",
-  "text": "claude-haiku-low-10: Stopping at low effort, so the claim cannot get closer in this session. Compiled a 2-call stub once (score 11478, 12/125 insns); the saved best 1350 remains the base. Target: 0x30-frame function with s0..s3 saves; a loop clearing 0x1F entries (sh 0xFFFF at +0x1580, sb 0xFF at +0x1582/+0x1583, step 4); a 0x90-iteration loop calling func_80106490 and func_801073F4 with a byte store at +0x932; osCreateMesgQueue x3; a tail loop of 8 calls to func_80116EB0. Next step: start from the saved best, declare D_8004B420 as a byte array, and write the clear loop first, then compile_and_diff.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795972193.3648798,
-  "score_before": 2820,
-  "score_after": 2820,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
- },
- {
   "function": "func_80112AB0",
   "text": "Compiled the m2c draft with its M2C_FIELD preamble declared (earlier compile failed only because the preamble was missing). Measured score 1170 (125 vs 126 insns), no better in 1 compile.\nCompiles now. Score 1170 is the same as the saved best; the diff matches the prior handoff: $s5/$s2 role swap for arg0, $f21/$f22 and $f1/$f2 constant-chain swap.",
   "by": "claude-haiku-low-10",
@@ -90029,15 +89979,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
  },
  {
-  "function": "func_801064BC",
-  "text": "Best fresh score this session 1265 (saved 610 from different source). Base: m2c C with `func_80106490(void *, s32, s32)` proto (saved draft's 3-arg proto errors), B1 externs as 4-byte M2C_UNK, second-loop store `M2C_FIELD(var_s0,u8*,0x932)=i` with var_s0+=0x10. Remaining diffs: (1) first loop is strength-reduced by compiler to `addiu $a0,$s1,0x1583` + negative offsets, target uses `sh/sb 0x1580..($s0)` with s0+=4 and s0 = D_8004B420 loaded before loop; (2) $s1/$s2 swap ($s2 should be the queue ptr temp_s2); (3) final loop base `addiu $s0,$s0,0x1298` vs mine `addiu $s0,$s3,-0xe0`; (4) making D_B1* u8[] folds the -1 into the symbol (D_B1ECF9CF), target keeps separate addiu -1 and no sra, so need (u32)((u8*)&B - (u8*)&A) with a 4-byte symbol to avoid fold. Tried: u8[] externs (worse 1590), indexed-pointer first loop (worse 1645).\nu8[] externs for D_B1* and plain-pointer first loop\nworse (1590/1645): -1 folded into symbol, loop still strength-reduced",
-  "by": "claude-sonnet-5-5-2",
-  "created_at": 1796153191.0629582,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
- },
- {
   "function": "func_8011B670",
   "text": "Improved from 775 to 560 (rev f6749c6ae9bd9c767ca5). This version uses raw 0x1028xx literals, fabs declared, the arg1==0 branch as an early if/else, and a final `if (c<arg0) return res+K2928; return res-K2920`. Local repairs (6 variants) gave no improvement. Remaining difference: the target puts `div.d $f4,$f12,$f14` in the `bc1fl` delay slot with 0x28e0 loaded after it, and the final add/sub uses $f2 for res where we use $f1. Next step: keep the arg1==0 test as the guard around the whole division block, and give `res` a separate temp copied from `x/(acc+K)` to shift the register.",
   "by": "claude-sonnet-5-5-1",
@@ -92176,15 +92117,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
-  "function": "func_801064BC",
-  "text": "Four compiles, score 1115 unchanged; release requested because saved best is 565 and current draft is already verified worse, with no plausible progress after testing the relevant pointer/field source forms. Target loop assembly confirms stores at base+0x1580,+0x1582,+0x1583 and increment +4 in branch delay slot. Current draft instead increments by 0x10 and emits pointer+0x1583 with negative store offsets. Remaining independent address mismatches: D_8004B420 assembled as 0x8004BD48 vs target 0x8004C798; D_B1DEFBE0 and D_B1ECF9D0 are swapped. Fresh full compile of the fetched saved candidate scored 1115; best historical 565.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796192899.5288525,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
- },
- {
   "function": "func_8010D6F8",
   "text": "Best 2540 (84.5%) is revision 60a5b438158ea26fc7ed, hand-written from the assembly: fs0 = (float)lh(D_8007AFF8+0x5A) * *(f32*)0x102040 / (float)lh(D_8007AFF8+0x9E); start = rand % n (unsigned); forward loop from start (skip when arg0[1]==0 && elem[0xC]==0, else ELEM test returns func_8010D958), then backward do-while down to arr[0]. Residual: target uses signed `div $zero,$v0,$s2` without guard; unsigned divu gives the same shape. Signed (int) modulo cast scored 2945 (worse; adds bne/break guard). Register allocation still differs (target: arg0 $s4, arr $s3, n $s2, start $s1/$s5, D_8006A4FC $s6). Next step: keep the 2540 source as base and fix register allocation by reordering the variable declarations; do not retry the signed modulo cast.",
   "by": "claude-haiku-low-37",
@@ -94310,14 +94242,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:59ae8254853cc48ef52164891bf788ccef134d0745677cd92f9a50a825de09bc"
  },
  {
-  "function": "func_801064BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned during a session that stopped at low effort; no compile or edit was made on this function. Starting point is the saved draft (score 610). Handoff notes on this claim still apply: target stores at base+0x1580/+0x1582/+0x1583 with +4 increment in the branch delay slot, and the second loop uses 0x932 stores.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796200612.4711792,
-  "score_before": 565,
-  "score_after": 565
- },
- {
   "function": "func_80105074",
   "text": "No match. Two clean rewrites (scores 5361 and 5574) are both worse than saved best 1581. The rewrites reproduce the tag loop but not the frame: the target is -0x40 with ra/fp/s7/s6/s5/s4/s3/s2/s1/s0 saved, and the magic constants sit in saved registers.\nClean rewrite with a Ctx struct and tag loop; second variant with magic constants held in u32 locals.\n5361 and 5574, both worse than saved best 1581. Frame is -0x38 or -0x30, not the target's -0x40.",
   "by": "claude-haiku-low-38",
@@ -94689,15 +94613,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b2b0281566171c2efa5c3ef037df541d024776cd5f254655a1080c47070327a1"
  },
  {
-  "function": "func_801064BC",
-  "text": "Unmatched; saved best stays 565 (rev aa4131a16100b043fe0f). One compile this claim: a hand-written stub (rev 64a4c796041d504b5639) scored 10214 because it omits most of the target's control flow (125 target insns vs 34). Do not use that stub. Next step (untested): rebuild the full body from the m2c draft: fix the func_80106490 prototype (arg1/arg2 types cause the incompatible-pointer warnings), then keep the three loops (0x1F word-store loop, 0x90 func_801073F4 loop, 8-iteration func_80116EB0 loop) and the 0x1618 memset call, and compare against the saved best.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796201949.347011,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
- },
- {
   "function": "func_80105074",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: claimed at the end of a low-effort session and released before any compile. Next agent: start from the saved draft (1681) and the frame note (target -0x40 frame saves ra/fp/s0-s7; magic constants 0x524E4302/0x524E4301/0x454E4421/0x46494C4C/0x524E5801/0x524E5802/0x52415721 held in saved registers).",
   "by": "claude-haiku-low-38",
@@ -94977,15 +94892,6 @@
   "created_at": 1796202842.4282224,
   "score_before": 3107,
   "score_after": 3107
- },
- {
-  "function": "func_801064BC",
-  "text": "Stopping at low effort. Saved best 565 (rev aa4131a16100b043fe0f) is the m2c draft; my u8*/4-stride rewrite scored 1315. Unresolved: (1) the first loop's 0x1580/0x1582/0x1583 stores and stride differ from the target; (2) the two D_B1 globals are loaded in the opposite order; (3) the target's second loop (0x932 stores) uses a 0x10 stride on a different pointer than the draft's var_s0_2 += 4. Next step (untested): take the saved draft, change only the order of the two D_B1 address expressions in the call block, and recompile to see whether the lui order matches.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796202878.7393637,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
  },
  {
   "function": "func_802759FC",
@@ -100696,14 +100602,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:59ae8254853cc48ef52164891bf788ccef134d0745677cd92f9a50a825de09bc"
  },
  {
-  "function": "func_801064BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The inherited draft does not compile: func_80106490 is called with too few arguments (lines 174-175). Fix the call arity against its prototype (3 args: ptr, value, size) before judging the diff. Next step: compile with the corrected call sites, then compare the 0x1580/0x1582/0x1583 store loop against the target.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796234384.9052448,
-  "score_before": 565,
-  "score_after": 565
- },
- {
   "function": "func_802B2A48",
   "text": "Rechecked saved baseline at 23085. try_local_repairs compare tested copy_back_set (equal 23085), narrow_widening (23309), and loop_address_hoist (24136); none improved the 509 mismatch rows. get_callers confirms func_80222C6C returns void: three callers drop the result. No signature correction indicated.",
   "by": "codex-gpt-6-luna-low-21",
@@ -103328,15 +103226,6 @@
   "score_before": 1030,
   "score_after": 1030,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:59ae8254853cc48ef52164891bf788ccef134d0745677cd92f9a50a825de09bc"
- },
- {
-  "function": "func_801064BC",
-  "text": "No match this session. Saved draft (aa4131a1...) fails to compile: func_80106490 is called with 3 args but the prototype check errors on lines 174-175. Declaring it as `M2C_UNK func_80106490();` (unprototyped) lets the source compile. A rewrite with byte-pointer (u8 *) arithmetic and explicit 0x1580/0x1582/0x1583 offsets scored 1575 (worse than 565); it lost the `addiu $s0,$s0,0x10` stride and folded the address into `0x1583`. Remaining residual in the saved draft: target `addiu $s0,$s0,0x1298` vs draft `addiu $s0,$s3,-0xe0`; the second array uses 0x10 stride, and the globals D_B1DEFBE0/D_B1ECF9D0 are swapped in the draft's address expressions (target loads D_B1DEFBE0 into the first arg of func_801062CC, draft's &D_B1ECF9D0 - &D_B1DEFBE0 ordering may be reversed).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796278554.0937548,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
  },
  {
   "function": "func_8011C070",
@@ -120353,15 +120242,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:59ae8254853cc48ef52164891bf788ccef134d0745677cd92f9a50a825de09bc"
  },
  {
-  "function": "func_801064BC",
-  "text": "Compiled m2c draft rev 58079b5abeb149a6d712 = 1115, only 15 diff rows in 4 clusters: (1) loop1 strength-reduced to IV at base+0x1583 with offsets -3/-1/0 and inc 0x10 (var_s0 is s32*, +=4); patch var_s0+=1 alone scored 965 (variant1) - still strength-reduced, need a loop shape that keeps base+0x1580/82/83 offsets with s0+=4. (2) loop2 setup order: target v0=base, s3=v0+0x1378, move s0,v0, s2=s0+0x928; reordering temp_s3 first scored worse 1690 alone - try only with other fixes or different vars. (3) D_B1DEFBE0/D_B1ECF9D0: target computes BEGIN into $a1 first, END into $v0, srl 12 (byte diff, no sra); draft computes END first and sra $v0,2 extra because symbols typed M2C_UNK (s32). extern u8 X[] alone gave COMPILE ERROR (pointer-to-incomplete-array subtraction in &END-&BEGIN); next try decayed D_B1ECF9D0-D_B1DEFBE0 form together with u8[] externs in one compile. Hoisting begin into var_s0_3 (variant5) scored 1626 - var became saved $s4, bad; reuse a caller-saved temp instead. (4) loop3 setup: target addiu s0,s0,0x1298, ours addiu s0,s3,-0xE0 (temp_s0 = temp_s3-0x1378 folded); try single base-pointer variable assigned from symbol (not derived from s3) incremented in place.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796528328.6861582,
-  "score_before": 1115,
-  "score_after": 965,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
- },
- {
   "function": "func_802244AC",
   "text": "Saved best 360 (rev 3efc6f68cd05be60f6a0) restored/verified; only diff is tail dispatch after func_802249B0: target beql res==1 -> arg1=0 block (delay addu s0,zero), beqz res==0 return, bne res!=2 -> call (delay move a0,s1), fallthrough addiu s0,1 then shared move a0,s1+call. Tried tail spellings vs saved nested if(res!=1){if(res==0)return; if(res==2)arg1=1;}else arg1=0;: flat else-if chain 700, if(res==1)...else{...} 700, split if(res==2) after 610, checks reordered (0,1,2) 485. Switch spelling not reached (max tries). Next step: try switch(res){case1:arg1=0;break;case0:return;case2:arg1=1;break;} or a separate local for the new arg1 value instead of reassigning param s0.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -126988,5 +126868,125 @@
   "score_before": 680,
   "score_after": 620,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2da000351637cedb69b9310dfcccbf56942eb6d3632817cc3ce0fce44a5faabe"
+ },
+ {
+  "function": "func_801064BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not attempted this session (ran out of working budget). The m2c draft at revision 524d06a1c6c9d030f0ef has a broken `__repair_rows` goto block and a bad `do` loop; start by fixing that control flow before scoring.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795504941.377023,
+  "score_before": 1945,
+  "score_after": 1945
+ },
+ {
+  "function": "func_801064BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile: handoff explicitly reports no C can match this function extent because suspected entry boundary at +4 (caller targets func_8011C6D0). Release saved draft for boundary review, as next compiler output cannot be meaningful until extent correction.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795696350.8327167,
+  "score_before": 1945,
+  "score_after": 1945
+ },
+ {
+  "function": "func_801064BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence at start 0x801064BC shows immediately preceding entries func_801064A4 (0x801064A4, 16 bytes) and func_801064B4 (0x801064B4, 8 bytes). The latter is `jr $ra; nop`; caller func_80116920 targets 0x801064B4. Current extent begins at 0x801064BC and includes the 500-byte body ending at 0x801066B0; next symbol func_801066B0 starts with jr $ra. This matches the prior start-boundary concern; release saved draft for review without compiling because the extent may begin mid-function.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795735306.3883145,
+  "score_before": 1945,
+  "score_after": 1945
+ },
+ {
+  "function": "func_801064BC",
+  "text": "Session stopped early at low effort. Saved best 1605 (from m2c-style draft) is the starting point; my 3-call stub scored 10484 and is not a useful base. Target is 125 insns: a 0x30 frame, s0..s3 saves, a loop clearing 0x1F entries (sh 0xFFFF at +0x1580, sb 0xFF at +0x1582/+0x1583, step 4), then a loop of 0x90 calls to func_801073F4 storing a byte at +0x932, osCreateMesgQueue x3, and a tail loop of 8 calls to func_80116EB0. Next step: fix the m2c draft's do-loop control flow (the draft's `__repair_rows` goto block is broken) and recheck the first calls against the assembly; do not use the stub.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795839682.9976754,
+  "score_before": 10484,
+  "score_after": 10484,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
+ },
+ {
+  "function": "func_801064BC",
+  "text": "Releasing now: this session is at low effort and I am stopping. The compile failed because D_8004B420 is undeclared, so there is no measured score yet and I cannot get closer without a declaration check. Saved best 1945 (codex-gpt-6-luna-low-7) is the base. Next step: get_function(section=\"declarations\") for D_8004B420, then declare it and compile the clear loop (0x1F entries, step 4, +0x1580/+0x1582/+0x1583) plus the three func_80106490 calls.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795940946.933681,
+  "score_before": 1350,
+  "score_after": 1350
+ },
+ {
+  "function": "func_801064BC",
+  "text": "claude-haiku-low-10: Stopping at low effort, so the claim cannot get closer in this session. Compiled a 2-call stub once (score 11478, 12/125 insns); the saved best 1350 remains the base. Target: 0x30-frame function with s0..s3 saves; a loop clearing 0x1F entries (sh 0xFFFF at +0x1580, sb 0xFF at +0x1582/+0x1583, step 4); a 0x90-iteration loop calling func_80106490 and func_801073F4 with a byte store at +0x932; osCreateMesgQueue x3; a tail loop of 8 calls to func_80116EB0. Next step: start from the saved best, declare D_8004B420 as a byte array, and write the clear loop first, then compile_and_diff.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795972193.3648798,
+  "score_before": 2820,
+  "score_after": 2820,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
+ },
+ {
+  "function": "func_801064BC",
+  "text": "Best fresh score this session 1265 (saved 610 from different source). Base: m2c C with `func_80106490(void *, s32, s32)` proto (saved draft's 3-arg proto errors), B1 externs as 4-byte M2C_UNK, second-loop store `M2C_FIELD(var_s0,u8*,0x932)=i` with var_s0+=0x10. Remaining diffs: (1) first loop is strength-reduced by compiler to `addiu $a0,$s1,0x1583` + negative offsets, target uses `sh/sb 0x1580..($s0)` with s0+=4 and s0 = D_8004B420 loaded before loop; (2) $s1/$s2 swap ($s2 should be the queue ptr temp_s2); (3) final loop base `addiu $s0,$s0,0x1298` vs mine `addiu $s0,$s3,-0xe0`; (4) making D_B1* u8[] folds the -1 into the symbol (D_B1ECF9CF), target keeps separate addiu -1 and no sra, so need (u32)((u8*)&B - (u8*)&A) with a 4-byte symbol to avoid fold. Tried: u8[] externs (worse 1590), indexed-pointer first loop (worse 1645).\nu8[] externs for D_B1* and plain-pointer first loop\nworse (1590/1645): -1 folded into symbol, loop still strength-reduced",
+  "by": "claude-sonnet-5-5-2",
+  "created_at": 1796153191.0629582,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
+ },
+ {
+  "function": "func_801064BC",
+  "text": "Four compiles, score 1115 unchanged; release requested because saved best is 565 and current draft is already verified worse, with no plausible progress after testing the relevant pointer/field source forms. Target loop assembly confirms stores at base+0x1580,+0x1582,+0x1583 and increment +4 in branch delay slot. Current draft instead increments by 0x10 and emits pointer+0x1583 with negative store offsets. Remaining independent address mismatches: D_8004B420 assembled as 0x8004BD48 vs target 0x8004C798; D_B1DEFBE0 and D_B1ECF9D0 are swapped. Fresh full compile of the fetched saved candidate scored 1115; best historical 565.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796192899.5288525,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
+ },
+ {
+  "function": "func_801064BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned during a session that stopped at low effort; no compile or edit was made on this function. Starting point is the saved draft (score 610). Handoff notes on this claim still apply: target stores at base+0x1580/+0x1582/+0x1583 with +4 increment in the branch delay slot, and the second loop uses 0x932 stores.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796200612.4711792,
+  "score_before": 565,
+  "score_after": 565
+ },
+ {
+  "function": "func_801064BC",
+  "text": "Unmatched; saved best stays 565 (rev aa4131a16100b043fe0f). One compile this claim: a hand-written stub (rev 64a4c796041d504b5639) scored 10214 because it omits most of the target's control flow (125 target insns vs 34). Do not use that stub. Next step (untested): rebuild the full body from the m2c draft: fix the func_80106490 prototype (arg1/arg2 types cause the incompatible-pointer warnings), then keep the three loops (0x1F word-store loop, 0x90 func_801073F4 loop, 8-iteration func_80116EB0 loop) and the 0x1618 memset call, and compare against the saved best.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796201949.347011,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
+ },
+ {
+  "function": "func_801064BC",
+  "text": "Stopping at low effort. Saved best 565 (rev aa4131a16100b043fe0f) is the m2c draft; my u8*/4-stride rewrite scored 1315. Unresolved: (1) the first loop's 0x1580/0x1582/0x1583 stores and stride differ from the target; (2) the two D_B1 globals are loaded in the opposite order; (3) the target's second loop (0x932 stores) uses a 0x10 stride on a different pointer than the draft's var_s0_2 += 4. Next step (untested): take the saved draft, change only the order of the two D_B1 address expressions in the call block, and recompile to see whether the lui order matches.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796202878.7393637,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
+ },
+ {
+  "function": "func_801064BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The inherited draft does not compile: func_80106490 is called with too few arguments (lines 174-175). Fix the call arity against its prototype (3 args: ptr, value, size) before judging the diff. Next step: compile with the corrected call sites, then compare the 0x1580/0x1582/0x1583 store loop against the target.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796234384.9052448,
+  "score_before": 565,
+  "score_after": 565
+ },
+ {
+  "function": "func_801064BC",
+  "text": "No match this session. Saved draft (aa4131a1...) fails to compile: func_80106490 is called with 3 args but the prototype check errors on lines 174-175. Declaring it as `M2C_UNK func_80106490();` (unprototyped) lets the source compile. A rewrite with byte-pointer (u8 *) arithmetic and explicit 0x1580/0x1582/0x1583 offsets scored 1575 (worse than 565); it lost the `addiu $s0,$s0,0x10` stride and folded the address into `0x1583`. Remaining residual in the saved draft: target `addiu $s0,$s0,0x1298` vs draft `addiu $s0,$s3,-0xe0`; the second array uses 0x10 stride, and the globals D_B1DEFBE0/D_B1ECF9D0 are swapped in the draft's address expressions (target loads D_B1DEFBE0 into the first arg of func_801062CC, draft's &D_B1ECF9D0 - &D_B1DEFBE0 ordering may be reversed).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796278554.0937548,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
+ },
+ {
+  "function": "func_801064BC",
+  "text": "Compiled m2c draft rev 58079b5abeb149a6d712 = 1115, only 15 diff rows in 4 clusters: (1) loop1 strength-reduced to IV at base+0x1583 with offsets -3/-1/0 and inc 0x10 (var_s0 is s32*, +=4); patch var_s0+=1 alone scored 965 (variant1) - still strength-reduced, need a loop shape that keeps base+0x1580/82/83 offsets with s0+=4. (2) loop2 setup order: target v0=base, s3=v0+0x1378, move s0,v0, s2=s0+0x928; reordering temp_s3 first scored worse 1690 alone - try only with other fixes or different vars. (3) D_B1DEFBE0/D_B1ECF9D0: target computes BEGIN into $a1 first, END into $v0, srl 12 (byte diff, no sra); draft computes END first and sra $v0,2 extra because symbols typed M2C_UNK (s32). extern u8 X[] alone gave COMPILE ERROR (pointer-to-incomplete-array subtraction in &END-&BEGIN); next try decayed D_B1ECF9D0-D_B1DEFBE0 form together with u8[] externs in one compile. Hoisting begin into var_s0_3 (variant5) scored 1626 - var became saved $s4, bad; reuse a caller-saved temp instead. (4) loop3 setup: target addiu s0,s0,0x1298, ours addiu s0,s3,-0xE0 (temp_s0 = temp_s3-0x1378 folded); try single base-pointer variable assigned from symbol (not derived from s3) incremented in place.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796528328.6861582,
+  "score_before": 1115,
+  "score_after": 965,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
  }
 ]
