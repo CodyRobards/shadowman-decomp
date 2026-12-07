@@ -9,13 +9,9 @@ void func_802D2EA4(u8 *arg0) {
     if ((u32)(D_8007DB78[0x8C]-4)<2) { struct Row_ { s32 pad[4]; s32 value; } *t = (struct Row_ *)D_21A15C; count = t[D_800305B8].value; }
     else if (D_8007DB78[0x8D]==0) count=D_80045C08;
     else {
-        p=D_218F8C;
-        if (D_218F8C[0] != 0) {
-            do {
-                if (func_802D2E34(*p)) break;
-                p += 3;
-                count++;
-            } while (*p != 0);
+        while (D_218F8C[count*3] != 0) {
+            if (func_802D2E34(D_218F8C[count*3])) break;
+            count++;
         }
     }
     {
