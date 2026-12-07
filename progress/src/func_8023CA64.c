@@ -55,7 +55,8 @@ void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
     model->numParts = func_8023648C(file);
     model->numIds = func_8023648C(file);
     D_8002D440 = func_8023648C(file);
-    size = model->numVerts * 0x10 + model->numParts * sizeof(Part_8023CA64);
+    size = model->numVerts * 0x10;
+    size += model->numParts * sizeof(Part_8023CA64);
     if (flag) {
         p = func_80103878(size, 2, 0);
     } else {

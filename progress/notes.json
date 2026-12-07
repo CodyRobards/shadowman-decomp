@@ -11996,15 +11996,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
  },
  {
-  "function": "func_8023CA64",
-  "text": "Best candidate is revision 8d6826e6560a0bba233f, score 7461 (59.0%). Still open: the target has an early return after func_80103878 + func_8023CABC when arg1&0xFF, and then a single arg1 check. Keep that single check, with no second check mid-function. Do not use the else-form or the early-return variant I tried (both scored 7946). Remaining diffs are register allocation for s3/s4 (target uses s5 for arg0) and the callee-saved set. Next step: keep arg0 in s5 and the temp_s3 result in s3, then compile the early-return form with the single check.\nRemoved the second arg1 check mid-function and used an else-branch for the first allocation.\nScore 7946 -> 7461 (better). Early-return-plus-fallthrough variant scored 7946 (worse).",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795539378.7090049,
-  "score_before": 7946,
-  "score_after": 7461,
-  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
- },
- {
   "function": "func_802A3AD0",
   "text": "Tried the m2c draft rewritten as plain struct-offset stores with the NULL check first: scored 7385, worse than saved best 6460. Diff: target calls func_80296BC0(0, &D_80036C08) with the global D_80036C08 loaded via lui/addiu into $a2 and the NULL check as beqz $s0 early; the draft emits a bnel/sb sequence and a stray move $v0,$zero, so the branch layout and early-return shape are wrong. Also the target loads the 0x60F8/0x6100 floats through $at in a different order. Next step: restore saved_best and rebuild the control flow as: obj=call; if(!obj) return obj; then store block; the duplicate return node in the draft suggests a single exit with obj.",
   "by": "claude-haiku-low-1",
@@ -69155,15 +69146,6 @@
   "score_after": 14492
  },
  {
-  "function": "func_8023CA64",
-  "text": "Stopping here at low effort for this session, not because the function is proven unreachable. Best candidate revision 255e4afe2b78c97687cb scores 4115 (77.3%), not matched; target 182 insns, mine 181. Main diff is register allocation: the target keeps the buffer pointer in $s3/$s4 and reloads $a0 from $s4 for each sh/sw block; mine uses $s2/$s3. D_8002D440 is addressed via $v1 in the target and $at in mine. Next step: give the saved buffer pointer its own local so it stays in a callee-saved register across the store blocks, then recompile before trying other reorderings.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795861606.6293042,
-  "score_before": 4115,
-  "score_after": 4115,
-  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
- },
- {
   "function": "func_8023FC14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C this session. Blocker: the jump table at D_002026D8 (switch on a2 with slti/sltiu 0xC bound, 12 cases) is not imported, so m2c cannot draft the cases. Target is 194 asm lines, float-heavy (fs0/fs1 saves, lwc1 on 0x0/0x4/0x8/0xC($a0), a 3-component length-style computation with sqrtf calls). Next step: import the jump table bytes for 0x002026D8 (12 words), regenerate the draft, then write the 12 switch cases from the asm before tuning registers.",
   "by": "claude-haiku-low-11",
@@ -79025,15 +79007,6 @@
   "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b1beb432a5ca65296e88b827c5f79a962b6368464f2fbd577f8b655885d7763"
  },
  {
-  "function": "func_8023CA64",
-  "text": "Not matched. Saved best (3110, revision 75e12177cb879f2014f1) still stands. I tried a cleaned rewrite of the same body (loops without do-while wrappers, var_s2/var_s0/var_s1 as in the target): it compiled and scored 4215 (revision ff5725d36273c377bcd6), worse. Its first divergence is register allocation of the buffer pointer: the target keeps it in $s3/$s4 (`move $s3,$v0`, `move $s4,$v0`, `move $a0,$s4` before each sh block), mine keeps it in $s2/$s3. Also the target uses `lui $v1` for D_8002D440 where mine uses `lui $at` three times. Next step: starting from the saved best, make the first buffer-pointer temp a separate local used for the sh stores and the later `move $a0` argument, so GCC allocates $s4 for it and $s3 for the second; then test the D_8002D440 store with a local u16 pointer to force the $v1 address.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795949099.6497266,
-  "score_before": 3110,
-  "score_after": 3110,
-  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
- },
- {
   "function": "func_8022DAF0",
   "text": "Not matched. One compile of a cleaned rewrite (undeclared D_8002C114 made an array, float globals read directly, no literal addresses) scored 6580, worse than saved best 4075. Restore the saved best with get_candidate(base=\"saved_best\"). Mismatch: the target loads the D_201FD0 table with lui $v0 and addiu at the top, while the rewrite uses lui $v1/D_201FD4 (an off-by-4 table address), and the do/while copy at D_800597C8 is scheduled differently. Next step: change the table access to ((u16 *)(D_201FD0 + arg0*8))[2] / [3] so the base is D_201FD0 exactly, then recompile before touching registers.",
   "by": "claude-haiku-low-4",
@@ -80122,15 +80095,6 @@
   "score_before": 2364,
   "score_after": 2364,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2934af61cb3d7d9d2d26c4a147f1ced23b9dbac524258d0a4c13bbbf62e86e3"
- },
- {
-  "function": "func_8023CA64",
-  "text": "Best remains 3110, rechecked on claim. Six bounded repair variants gave no improvement. Two block rewrites did not improve: explicit global pointer assignment and declaration simplification; one changed register assignments but worsened/equal. Remaining major divergence is early temporary register ownership: target keeps pointers in s3/s4 whereas draft uses s2/s3, affecting later call args and global store. Later indexed-copy loop also has register/control-flow differences. Candidate preserved at revision 75e12177cb879f2014f1.\nRestored saved best after two block rewrites (score 4410 then 4270, worse than 3110); local repair families loop backedge, inferred layout, integer lifetimes gave no improvement.\nNo better score; target register pattern at first mismatch expects moves into s3 and s4, draft uses s2/s3.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795953360.2121897,
-  "score_before": 3110,
-  "score_after": 3110,
-  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
  },
  {
   "function": "func_802A2A78",
@@ -86014,15 +85978,6 @@
   "score_before": 715,
   "score_after": 465,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a7573b35e56ebe2c56b1ae17314504e455e698b50e9a845949c62d334fa0771"
- },
- {
-  "function": "func_8023CA64",
-  "text": "Saved best 3110 (revision b6b1d2d39ce68e842aa1), rechecked. Full rewrite with explicit persistent source/output pointers worsened to 5907. Local repair families explicit_loop_backedge, inferred_record_layout, branch_call yielded 3645 or equal 3110; inferred layout/call edits did not change assembly. Target starts by preserving arg0 in $s5, arg1 in $s0; outer allocation stays $s3 and seed $s4, while loops use $s1/$s2/$s3/$s4. Current best's principal mismatch is register allocation/order around early fields and pointers; target D_8002D440 assignment uses $v1 rather than $at at row ~40, but tiny local variants only tied. Avoid equivalent tested edits and rewrite; next try carefully model pointer ownership and/or callee signatures based on assembly.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795970618.3328226,
-  "score_before": 3110,
-  "score_after": 3110,
-  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
  },
  {
   "function": "func_802213DC",
@@ -111435,15 +111390,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0de00e0a8b460c96a8f19f7fbbe4b08d62d9eb7fbb0bde45db6115d176105d49"
  },
  {
-  "function": "func_8023CA64",
-  "text": "Not matched. Best score 2320 (87.2%), rechecked at revision 46c9cba3e97c1ed2a60c, which is the same score as the saved 6406cb91ded0ebc7a03a. The first remaining mismatch is at target rows 66 and 70: the target uses `sllv $v0, $v0, $a1` (variable shift) where the candidate has `sll $v0, $v0, 4`. That suggests the size/stride products in the first allocation (x*0x10 and the 0x3C multiply) should be a variable shift or a different expression. Next step: rewrite the temp_a0 size computation so the 0x10 scale becomes a variable-amount shift, then compile once before changing registers. Also the candidate still has do{}while(0) wrappers and a __repair_loop_weight placeholder; clean those up in the same rewrite.\nCompiled the saved candidate as-is\nScore 2320 unchanged; 39 differing rows, first at row 66 (sllv vs sll)",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796301506.9999595,
-  "score_before": 2320,
-  "score_after": 2320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
- },
- {
   "function": "func_802866B0",
   "text": "Signed-cast experiment `(s32)(s32)func_80113AD0()` returns to 1020 baseline and clarifies remaining rows: target signed DIV x2 without guards; candidate DIVU x2 plus generated zero guards; four floating register allocation differences. Candidate 6ba4369e36785cf73a57 remains saved best at 1020. Signed-argument rewrite previously scored 1820, explicit quotient rewrite 3736; local repair was exhausted and compiler profile experiment tool is unavailable.",
   "by": "codex-gpt-6-luna-low-20",
@@ -115349,14 +115295,6 @@
   "score_after": 4280
  },
  {
-  "function": "func_8023CA64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not started (session stopped at low effort). Saved best 3110 remains; no trials from this agent.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796354558.8265088,
-  "score_before": 2320,
-  "score_after": 2320
- },
- {
   "function": "func_8022DAF0",
   "text": "Best so far score 2060 (rev 83896ff428ef582a3345), down from saved 4075. Two changes helped: (1) first table read as byte load `*(u8 *)(temp_v0 + __base_D_2020CC)` instead of s32 (4075 -> 2475); (2) the 16-byte copy loop loads all four words into s32 w0..w3 before storing them (2475 -> 2060). Still open: target uses t0-t3 for the copy and keeps D_8002D210/D_800597C8 pointer order differently; float stores to D_8002D200..20C order differs (row 144: target 0x8002D208 vs ours 0x8002D204). Next step: try reordering the four D_8002D20x float stores (compute and store D_8002D208 before D_8002D204) and the D_8002C100/C102/C108/C10A short stores order.",
   "by": "claude-haiku-low-38",
@@ -115600,14 +115538,6 @@
   "score_after": 4280
  },
  {
-  "function": "func_8023CA64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best (revision 46c9cba3e97c1ed2a60c, score 2320) is unchanged. Residual per prior handoff: target uses sllv $v0,$v0,$a1 where the draft uses sll by 4 (rows 66 and 70). Next step: test a variable shift amount in place of the constant 4 in the stride products, with the declarations fixed so the draft compiles cleanly (current draft has pointer-type warnings at lines 189 and 204).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796355491.2873595,
-  "score_before": 2320,
-  "score_after": 2320
- },
- {
   "function": "func_8022DAF0",
   "text": "Not matched. Best revision 83896ff428ef582a3345 scores 2060 (88.7%), down from saved 4075. Compiled this session, unchanged at 2060. Remaining diff: the target uses $a1 for the copy destination (`addiu $a1, $v1, %lo(D_800597C8)`), and the candidate uses $a3. The target also has three `move $v1, $v0`, two `lhu $v0, %lo(D_8002C112)($s1)`, and `sh $v0, 2($v1)` / `sh $v0, 0xa($v1)` stores. The candidate has three `lui $s0, %hi(D_8002C240)` and three `sh $v1, %lo(D_8002C100)($v0)`. The candidate's do{}while(0) and the repair typedef are artifacts to clean up. Source-only rewrites that change only the 2060 row were already judged in this session.",
   "by": "claude-haiku-low-38",
@@ -115796,15 +115726,6 @@
   "created_at": 1796356405.3208435,
   "score_before": 4280,
   "score_after": 4280
- },
- {
-  "function": "func_8023CA64",
-  "text": "Compiled the saved candidate once: score 2320 (unchanged). Target uses sllv $v0,$v0,$a1 at rows 66 and 70 where the draft uses sll by 4. Remaining differences follow from that (register order, lw/lwl/lwr pattern, D_8002D440 load order). Tried: no new edits this session. Next step: find a source form where the x*0x10 stride shift amount is a variable already in $a1 at both sites; do not shift by arg1, which changes the C's meaning.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796356438.617363,
-  "score_before": 2320,
-  "score_after": 2320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
  },
  {
   "function": "func_8022DAF0",
@@ -121509,15 +121430,6 @@
   "score_after": 4280
  },
  {
-  "function": "func_8023CA64",
-  "text": "Near-match: revision 210269e6dbf101e1c4f1 scores 30 (182/182, from 2275), a clean typed rewrite (Model{u16 numVerts,numParts,numIds; +8 verts(0xC), +0xC parts(0x3C), +0x10 u16 ids, +0x14 s16[3] tris, +0x18 s32 words}; u8 flag arg; u32 loop index gave sltu). Only 6 register rows at insns 42-47: target loads numVerts in $v0, numParts in $v1 for `size = model->numVerts * 0x10 + model->numParts * sizeof(Part)`; ours uses $v1/$a0. The automatic local pass (4 compiles) didn't improve it. Untested Next step: split as `size = model->numVerts * 0x10; size += model->numParts * 0x3C;`, or swap operand order, or write the first term as numVerts * (sizeof(s32) + sizeof(Vtx)).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796507074.2942016,
-  "score_before": 430,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
- },
- {
   "function": "func_8022DAF0",
   "text": "Clean typed rewrite (revision 88637ece8f607a0c162e, score 3095; first form e8ee460e77aca62c047e scored 2900; no raw-pointer artifacts, unlike the saved 2060). It matches the ROM up to the store of D_8002C1BC, and the 0x50-byte struct copy loop shape (S{s32 w[20]}, D_201FD0 as {s32;u16 w,h}[], u8 D_2020CC[], s16 func_8022D634) is right. Remaining: (1) after the call the target forms dst &D_800597C8 in a1 before the D_2020CC base; local dst/tbl pointers did not change that. (2) D_8002D204 and D_8002D20C need separate scalar symbols, not [1] of an array (target has its own lui for each); untested. (3) Target reloads D_8002C110/112 after the D_8002C100[0],[1],[5],[4] stores for the float conversions; mine reuses the values. Fixing that probably also fixes the s1/s3 allocation. Putting the nested assignment D_800597B8=call() inside the index made it worse (3885: dst saved across the call).\ntyped array D_8002D200[]/D_8002D208[] and array D_8002C100[]\nscore 3095; +4/+0xC stores use a shared base, and C110/C112 are not reloaded after the D_8002C100 stores",
   "by": "claude-sonnet-5-5-low-1",
@@ -126928,5 +126840,93 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "Best candidate is revision 8d6826e6560a0bba233f, score 7461 (59.0%). Still open: the target has an early return after func_80103878 + func_8023CABC when arg1&0xFF, and then a single arg1 check. Keep that single check, with no second check mid-function. Do not use the else-form or the early-return variant I tried (both scored 7946). Remaining diffs are register allocation for s3/s4 (target uses s5 for arg0) and the callee-saved set. Next step: keep arg0 in s5 and the temp_s3 result in s3, then compile the early-return form with the single check.\nRemoved the second arg1 check mid-function and used an else-branch for the first allocation.\nScore 7946 -> 7461 (better). Early-return-plus-fallthrough variant scored 7946 (worse).",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795539378.7090049,
+  "score_before": 7946,
+  "score_after": 7461,
+  "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "Stopping here at low effort for this session, not because the function is proven unreachable. Best candidate revision 255e4afe2b78c97687cb scores 4115 (77.3%), not matched; target 182 insns, mine 181. Main diff is register allocation: the target keeps the buffer pointer in $s3/$s4 and reloads $a0 from $s4 for each sh/sw block; mine uses $s2/$s3. D_8002D440 is addressed via $v1 in the target and $at in mine. Next step: give the saved buffer pointer its own local so it stays in a callee-saved register across the store blocks, then recompile before trying other reorderings.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795861606.6293042,
+  "score_before": 4115,
+  "score_after": 4115,
+  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "Not matched. Saved best (3110, revision 75e12177cb879f2014f1) still stands. I tried a cleaned rewrite of the same body (loops without do-while wrappers, var_s2/var_s0/var_s1 as in the target): it compiled and scored 4215 (revision ff5725d36273c377bcd6), worse. Its first divergence is register allocation of the buffer pointer: the target keeps it in $s3/$s4 (`move $s3,$v0`, `move $s4,$v0`, `move $a0,$s4` before each sh block), mine keeps it in $s2/$s3. Also the target uses `lui $v1` for D_8002D440 where mine uses `lui $at` three times. Next step: starting from the saved best, make the first buffer-pointer temp a separate local used for the sh stores and the later `move $a0` argument, so GCC allocates $s4 for it and $s3 for the second; then test the D_8002D440 store with a local u16 pointer to force the $v1 address.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795949099.6497266,
+  "score_before": 3110,
+  "score_after": 3110,
+  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "Best remains 3110, rechecked on claim. Six bounded repair variants gave no improvement. Two block rewrites did not improve: explicit global pointer assignment and declaration simplification; one changed register assignments but worsened/equal. Remaining major divergence is early temporary register ownership: target keeps pointers in s3/s4 whereas draft uses s2/s3, affecting later call args and global store. Later indexed-copy loop also has register/control-flow differences. Candidate preserved at revision 75e12177cb879f2014f1.\nRestored saved best after two block rewrites (score 4410 then 4270, worse than 3110); local repair families loop backedge, inferred layout, integer lifetimes gave no improvement.\nNo better score; target register pattern at first mismatch expects moves into s3 and s4, draft uses s2/s3.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795953360.2121897,
+  "score_before": 3110,
+  "score_after": 3110,
+  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "Saved best 3110 (revision b6b1d2d39ce68e842aa1), rechecked. Full rewrite with explicit persistent source/output pointers worsened to 5907. Local repair families explicit_loop_backedge, inferred_record_layout, branch_call yielded 3645 or equal 3110; inferred layout/call edits did not change assembly. Target starts by preserving arg0 in $s5, arg1 in $s0; outer allocation stays $s3 and seed $s4, while loops use $s1/$s2/$s3/$s4. Current best's principal mismatch is register allocation/order around early fields and pointers; target D_8002D440 assignment uses $v1 rather than $at at row ~40, but tiny local variants only tied. Avoid equivalent tested edits and rewrite; next try carefully model pointer ownership and/or callee signatures based on assembly.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795970618.3328226,
+  "score_before": 3110,
+  "score_after": 3110,
+  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "Not matched. Best score 2320 (87.2%), rechecked at revision 46c9cba3e97c1ed2a60c, which is the same score as the saved 6406cb91ded0ebc7a03a. The first remaining mismatch is at target rows 66 and 70: the target uses `sllv $v0, $v0, $a1` (variable shift) where the candidate has `sll $v0, $v0, 4`. That suggests the size/stride products in the first allocation (x*0x10 and the 0x3C multiply) should be a variable shift or a different expression. Next step: rewrite the temp_a0 size computation so the 0x10 scale becomes a variable-amount shift, then compile once before changing registers. Also the candidate still has do{}while(0) wrappers and a __repair_loop_weight placeholder; clean those up in the same rewrite.\nCompiled the saved candidate as-is\nScore 2320 unchanged; 39 differing rows, first at row 66 (sllv vs sll)",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796301506.9999595,
+  "score_before": 2320,
+  "score_after": 2320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not started (session stopped at low effort). Saved best 3110 remains; no trials from this agent.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796354558.8265088,
+  "score_before": 2320,
+  "score_after": 2320
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best (revision 46c9cba3e97c1ed2a60c, score 2320) is unchanged. Residual per prior handoff: target uses sllv $v0,$v0,$a1 where the draft uses sll by 4 (rows 66 and 70). Next step: test a variable shift amount in place of the constant 4 in the stride products, with the declarations fixed so the draft compiles cleanly (current draft has pointer-type warnings at lines 189 and 204).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796355491.2873595,
+  "score_before": 2320,
+  "score_after": 2320
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "Compiled the saved candidate once: score 2320 (unchanged). Target uses sllv $v0,$v0,$a1 at rows 66 and 70 where the draft uses sll by 4. Remaining differences follow from that (register order, lw/lwl/lwr pattern, D_8002D440 load order). Tried: no new edits this session. Next step: find a source form where the x*0x10 stride shift amount is a variable already in $a1 at both sites; do not shift by arg1, which changes the C's meaning.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796356438.617363,
+  "score_before": 2320,
+  "score_after": 2320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
+ },
+ {
+  "function": "func_8023CA64",
+  "text": "Near-match: revision 210269e6dbf101e1c4f1 scores 30 (182/182, from 2275), a clean typed rewrite (Model{u16 numVerts,numParts,numIds; +8 verts(0xC), +0xC parts(0x3C), +0x10 u16 ids, +0x14 s16[3] tris, +0x18 s32 words}; u8 flag arg; u32 loop index gave sltu). Only 6 register rows at insns 42-47: target loads numVerts in $v0, numParts in $v1 for `size = model->numVerts * 0x10 + model->numParts * sizeof(Part)`; ours uses $v1/$a0. The automatic local pass (4 compiles) didn't improve it. Untested Next step: split as `size = model->numVerts * 0x10; size += model->numParts * 0x3C;`, or swap operand order, or write the first term as numVerts * (sizeof(s32) + sizeof(Vtx)).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796507074.2942016,
+  "score_before": 430,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
  }
 ]
