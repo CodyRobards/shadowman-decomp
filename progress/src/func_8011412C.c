@@ -19,8 +19,6 @@ void func_8011412C(void) {
     count = D_8004EDEC;
     e.c[0] = 0xFF;
     e.c[1] = 0xFF;
-    if (*count != 0) {
-        do { *(Ent *)dst = e; dst += 8; i++; } while (i < *count);
-    }
+    for (i = 0; i < *count; i++) { *(Ent *)dst = e; dst += 8; }
     *dst = 0xFE;
 }
