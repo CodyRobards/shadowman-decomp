@@ -19,6 +19,7 @@ typedef struct {
 void func_802244AC(Obj *arg0, s32 arg1) {
     Rec *r = arg0->m64;
     s16 i;
+
     s32 res;
     f32 *p;
 
@@ -36,15 +37,15 @@ void func_802244AC(Obj *arg0, s32 arg1) {
             p[0xF] = p[0xF] * *(f32 *)0x200190;
         }
         res = func_802249B0(r, 0, arg0->m64->m32, arg1 & 0xFF);
-        if (res != 1) {
-            if (res == 0) {
-                return;
-            }
-            if (res == 2) {
-                arg1 = 1;
-            }
-        } else {
+        switch ((u32)res) {
+        case 0:
+            return;
+        case 1:
             arg1 = 0;
+            break;
+        case 2:
+            arg1 = 1;
+            break;
         }
         func_80224240(arg0, arg1 & 0xFF);
     }

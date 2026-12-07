@@ -8809,15 +8809,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:71b1b5641bef6dba9fc7c82680b2ca0b47aae2bd9506af619ca61def320b7c86"
  },
  {
-  "function": "func_802244AC",
-  "text": "Best so far 1945 (70.9%): if/else-if chain, do-while over s16 i indexing D_8005EA2C + i*4 + 0x3C with extern f32 D_00200190 copied to a local k before loop, tbl re-read from arg0+0x64 for the func_802249B0 call. Tried flag = arg1 & 0xFF hoisted early: worse (2035). Tried D_00200190 used inline: worse.\n1945 is the best; remaining diffs: target keeps arg0 in s1 and arg1 in s0 (mine swaps), stores s1 before s0 in the frame, and loads the 0x200190 constant via lui $at + lwc1 0x190 rather than %lo of a symbol.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795505079.1683033,
-  "score_before": 3215,
-  "score_after": 1945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
- },
- {
   "function": "func_8023EB4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft is unusable as-is: it has a stray label and goto and an unclear loop over rows (16-bit counts at arg1+0x3E, rows of 0xC bytes from temp_fp+8, inner loop at temp_fp+0xC with 0x3C stride). Next step: rewrite as a plain for-loop over the row count, using pointer casts instead of M2C_FIELD, then compile against the target to check the call count to func_8023EA30 first.",
   "by": "claude-haiku-low-4",
@@ -47538,15 +47529,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:39b5bad22bd11864de71fa85bdeb2f2717727a8b6ffa5f963e4ad5c26ccf5f34"
  },
  {
-  "function": "func_802244AC",
-  "text": "Saved best rechecked at 1682. Adding s32 temp_frame[2] accounts for target's 0x20 frame; retaining it is necessary. Local probes (loop backedge, field struct, u8 parameter, declaration order, unsigned loop index, address temporary) gave no improvement; unsigned index worsened to 2867. Current diff reports 33 advisory mismatches focused on early control-flow/stack scheduling; target starts loading D_8002C1B0 before allocating its frame, while candidate allocates frame first.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795697525.260169,
-  "score_before": 1682,
-  "score_after": 1682,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
- },
- {
   "function": "func_802B5C98",
   "text": "Connection fine. D_8007DB88 declaration (extern char D_8007DB88[];) compiles now. Staged-f0/f2 variant (temp_fv2 = *(0x98) before add) scores 445, worse than saved best 430 (revision edd9ce5cf3cf). Remaining diff: target uses lwc1 $f1,0x88($s0) where candidate has $f2; first diff at row 11. Next step: restore saved_best (edd9ce5cf3cf1e6ed4c4) and try reordering the two '+=' statements or staging the 0x90/0x94 loads to change the f0/f2 assignment.",
   "by": "claude-haiku-low-2",
@@ -56897,15 +56879,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4a8c39d07147da542e2affa868cca6a862f3db1a0a52e58900fff858a0492c58"
  },
  {
-  "function": "func_802244AC",
-  "text": "Current rechecked saved best is 1060; no improvement in local trials. Source's target loop schedule appears to need persistent global base in $a2 and preloaded absolute scale in $fv0f; target then multiplies/stores inside loop, with increment and branch test order matching lines 40 onward. Draft compiles loop but allocates base/scale differently and prologue loads arg1 into wrong register; local loop-backedge, signedness, declaration-order, address/operand temporaries and sum-shape trials did not help (max 1375/worse). Target prologue specifically loads D_8002C1B0 before stack allocation, then saves s1/s0/ra, keeps arg0 in s1 and arg1 in s0; access field pointer in a1. Next step: revise source arg types/flow to preserve arg1 in s0 and field pointer as a1 across branch, then declare D_8005EA2C as f32 array/base pointer to match target $a2 preload.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795736157.255615,
-  "score_before": 1375,
-  "score_after": 1060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
- },
- {
   "function": "func_802CBD70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; handing back unclaimed. The saved m2c-derived candidate (score 2849) fails to compile: extern D_80061A10 is undeclared and the draft's goto control flow is wrong. The stub rewrite (8752) emits only 15 of 95 target instructions. Next step: write a clean loop from the assembly (12-byte records at D_80044EB0, fields +0x1C/+0x20/+0x24, a 5-iteration cap and a single call to func_802CBBA8), declaring D_80061A10 as extern void *, and target a 0x28 frame.",
   "by": "claude-haiku-low-10",
@@ -65366,15 +65339,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:71b1b5641bef6dba9fc7c82680b2ca0b47aae2bd9506af619ca61def320b7c86"
  },
  {
-  "function": "func_802244AC",
-  "text": "Best score 810 (revision c2800c1a1f316117daf9). Fixed: first if-block field test must be *(u16 *)((s8 *)temp_a1 + 0x3C) & 4 (lhu 0x3c), not a cast of the s32 field. Still differs: (1) lui/lw for D_8005EA2C should use $v0 not $a2 (register); (2) target has beql $v1,$v0 at the loop-end branch and bne ... move $a0,$s1 tail, while mine has bne + j + beql; the final if/else around func_80224240 needs restructuring. Next step: rewrite the tail (after func_802249B0) so the ==1 / ==2 arms produce a bne/beql with the func_80224240 arg in $a0 via move from $s1 (arg0) rather than a reload.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795839843.476117,
-  "score_before": 960,
-  "score_after": 810,
-  "handoff_inputs": "cd19ebafa8834a368dff6b6f34d8acc7cd2143b2d6923e943ea7083792f43bfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
- },
- {
   "function": "func_8023EA30",
   "text": "Tried a fresh hand rewrite (3750, worse than saved best 785); the stripped-down C loses the matrix-load order and the sp0 spills. Start from saved best 785 (get_candidate base=saved_best). Remaining diffs: target does `move $t0,$a0` and `move $t1,$a3` before the `addiu` pointer bumps, and loads the three matrix floats in a different order; sp0 stores to 4($sp)/($sp) are missing. Next step: restore saved best and fix the pointer-copy ordering with the sp0 array kept as a three-element local.",
   "by": "claude-haiku-low-2",
@@ -71767,14 +71731,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
-  "function": "func_802244AC",
-  "text": "Profile probe: this saved C scores 700 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771617",
-  "created_at": 1795912404.0439646,
-  "score_before": 810,
-  "score_after": 700
- },
- {
   "function": "func_8027AAB0",
   "text": "Score-50 draft: only 10 register rows differ in the loop. Target pre-loop products: p0(sp18*k1)->f6, p1(sp1C*k1)->f5, k2->f7, p2(sp20*k1)->f0; ours: f7,f6,f5,f1, with extra temporaries in the add/mul chain. Tried: swapping loop statement order (score 62), hoisting products into explicit locals p0/p1/p2 (145, also moves k1 load before sp18 load), swapping var_fs2/var_fs2f declaration order (80), full local declaration reorder (same output, 50). Saved best is revision 811d0eff3fe50c07e783. Next idea: use compiler_passes(jump/greg/dbr) on the saved revision to see which values get spilled, then try a named k2 temp declared before p2 or reassociating `(x + p)*arg3` as `x*arg3 + p*arg3`.\n\nScore 50, 10 register rows only. greg pass shows transients p0/p1/k2/p2 allocated f7/f6/f5/f1 while target wants f6/f5/f7/f0; candidate also needs f0 temps in the loop where target updates f24/f25 directly. Tried statement reorder (62), explicit p0/p1/p2 locals (145), declaration swaps (80), call_arity/temporary_hoist repairs (no gain).",
   "by": "opencode-hy4-flash-free-20",
@@ -75144,15 +75100,6 @@
   "score_before": 1665,
   "score_after": 1050,
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0decf1b7aea20a654174e3cc9ffa82b23d0887a1e5b8fc809c2cb30ddba98fcf"
- },
- {
-  "function": "func_802244AC",
-  "text": "Best saved score 810 (87.9%) is the version with `extern s8 *D_8005EA2C;` and `temp_v0 = D_8005EA2C + ((s32)(var_a0 << 0x10) >> 0xE);` (target loads the pointer value with lui $v0 + lw, so the global is a pointer, not an array). Declaring it as `s32` array and using `&D_8005EA2C` scores 1160. Restructuring the tail as an if/else-if chain of func_80224240 calls scores 2135, so the goto/block_13 form is better. Remaining diff is the tail: target has beql $v1,$v0 at the loop-end test, `bne $v1,$v0` then `move $a0,$s1`, and a j-to-func_802244AC+0xf4 pattern that my draft does not reproduce. Next step: try the tail as `if (temp_v0_2 == 1) {...} else if (temp_v0_2 != 0) {...}` with the 0-case reached through a single shared call, keeping the pointer declaration above.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795941244.678283,
-  "score_before": 810,
-  "score_after": 810,
-  "handoff_inputs": "cd19ebafa8834a368dff6b6f34d8acc7cd2143b2d6923e943ea7083792f43bfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
  },
  {
   "function": "func_80228450",
@@ -84052,15 +83999,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  },
  {
-  "function": "func_802244AC",
-  "text": "Session (haiku-low-14): the saved C as stored does not compile (D_8005EA2C declared as s32). Using the handoff's `extern s8 *D_8005EA2C;` version reproduces 810 (the saved best). Remaining diff is the tail control flow: target has `beql $v1,$v0` to the func_80224240 call and a `move $a0,$s1` in the last block; mine emits bne/beql with an extra `j`. Also the global load uses $a2 instead of $v0 for the lui. Next step: move the pointer load so GCC uses $v0 for the lui, and restructure the last if-chain so the `func_80224240(arg0, ...)` call is its own tail block.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795969676.1226897,
-  "score_before": 810,
-  "score_after": 810,
-  "handoff_inputs": "cd19ebafa8834a368dff6b6f34d8acc7cd2143b2d6923e943ea7083792f43bfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
- },
- {
   "function": "func_80232414",
   "text": "Held candidate 6f3026d01d2d743ece2a, best score 4520. Target starts addu $a2,$a0 before saves; candidate starts with saves, and repeated local parameter alias/read-scope tests preserved identical instructions. Changed if(a<0) to if(a2<0) also produced no diff. Stronger remaining structural clue: target repeated lh $a0,2($s0), uses D_8005E9B0 as address after lh at offset 2; current source has split/incorrect scalar loads and mismatched call args. No exact match; four no-improvement trials exhausted.\nentry parameter alias/read scope; changed branch condition to a2<0; no score or instruction diff improvement\nCandidate retained best 4520; target mismatch remains concentrated in record fields, float access address computation, and recursive/callee arguments.",
   "by": "codex-gpt-6-luna-low-7",
@@ -90004,15 +89942,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8ddc4dc3c1b4421ff650540f5585c1d15cdbaf9c088b09f183c2d3a66b449617"
- },
- {
-  "function": "func_802244AC",
-  "text": "Best 360 (revision 3efc6f68cd05be60f6a0, restore via get_candidate saved_best). Tail now: `if (res != 1) { if (res==0) return; if (res==2) arg1=1; } else arg1=0; func_80224240(arg0, arg1&0xFF);`. Only residual: target `bne $v1,$v0` (res!=2 jumps to call with move a0,s1 in delay slot) then `addiu s0,1` falling into `move a0,s1`; mine emits `beql` + `j`. Tried: switch (1875), goto-into-==2-block (700), res==2 first (725), separate ifs with res!=0 guard (510).\ngoto into ==2 block, switch, reordering of tests\ngoto and switch forms scored 700 and 1875, worse than 360",
-  "by": "claude-sonnet-5-5-4",
-  "created_at": 1796153228.5074658,
-  "score_before": 1060,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
  },
  {
   "function": "func_8023B104",
@@ -96081,15 +96010,6 @@
   "score_after": 2310
  },
  {
-  "function": "func_802244AC",
-  "text": "Still 360 at revision 3efc6f68cd05be60f6a0. Tried this session: local repairs compare (call_into_each_arm 725, counter_cast_test 1350, target_call_arity 855; all worse). Residual unchanged: target bne $v1,$v0 vs ours beql + j. Not yet tried: try_compiler on the saved C (profile probe from handoff). Next step: run try_compiler(sn-n64-272-0004 or gcc-2.8.1-pm) on the saved C before more source spellings.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796207682.9139647,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
- },
- {
   "function": "func_8022F9D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). Saved best 1155 from prior agents; the candidate is a raw m2c draft with undeclared D_80059880 / D_20220C. Next step: try declaring D_80059880 as u16 and D_20220C as an array, then compare the target's D_80059870 load into $s5 hoisted before the loop.",
   "by": "claude-haiku-low-38",
@@ -96283,14 +96203,6 @@
   "score_before": 2750,
   "score_after": 2600,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7032bc2b4d1bf71d7b42a1804b2c90226e975d9168978aaf495bb86231d187d1"
- },
- {
-  "function": "func_802244AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping this session at my effort budget. Saved best 360 (rev 3efc6f68cd05be60f6a0) left untouched. Next step for the next agent: run try_compiler(sn-n64-272-0004) on the saved C, as the prior handoff suggests, before more source spellings.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796208772.6211672,
-  "score_before": 360,
-  "score_after": 360
  },
  {
   "function": "func_80277A34",
@@ -96533,14 +96445,6 @@
   "score_before": 8745,
   "score_after": 1135,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:44d4c65953cd8859918dd96c1890de210be9296b0981d27b379909b353ba97f2"
- },
- {
-  "function": "func_802244AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile made on this claim. Saved best 360 (rev 3efc6f68cd05be60f6a0) untouched. Next step: run try_compiler(sn-n64-272-0004) on the saved C, per the prior handoff, before more source spellings.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796209685.5898936,
-  "score_before": 360,
-  "score_after": 360
  },
  {
   "function": "func_80234DC8",
@@ -106512,15 +106416,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6e15990c0a8e43a0521292bdf59e3de96a735490539563989d5258eae787c238"
  },
  {
-  "function": "func_802244AC",
-  "text": "Saved best score 360 (rev 3efc6f68cd05be60f6a0) was recompiled under current inputs and confirmed at 360/67. Residual near final res dispatch: candidate has beql $v1,$v0 then addiu s0=1 + jump; target beql then beqz and bne. Changing D_8005EA2C from u8* to f32* improves loop stride but scores 510 due shift discrepancy (target sra by 14 versus draft 12). Pointer arithmetic simplification no effect; switch dispatch was poor 1715/75. Volatile constant access poor 1020/69. Best unchanged and claim exhausted.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796292851.5446563,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
- },
- {
   "function": "func_80234DC8",
   "text": "Saved best 520 rechecked under current inputs. Changing D_8005EA70 declaration to f32[] keeps 520 and identifies main residual: argument must stay in $a1 for bgez, but draft uses $a0. Rewriting func_80234C50(arg0,arg0) as arg0_in variant made score 535, no improvement. Attempt to remove local arg0 copy introduced undeclared-identifier compile errors due patching only signature; function released by exhausted max tries. Best remains untouched. Target starts move $a1,$a0 then bgez $a1; likely best avenue is parameter live range preserving incoming arg0 in a1.",
   "by": "codex-gpt-6-luna-low-20",
@@ -111870,15 +111765,6 @@
   "score_before": 16084,
   "score_after": 16084,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:c38e66ec67309c93ee45b552aacc01b165ca1d4eb68984c30cc40fbe8f87e7ff"
- },
- {
-  "function": "func_802244AC",
-  "text": "Rechecked 360. Duplicating the call for the default case scored 1620, switch 1715, explicit gotos to the call 700. The saved revision 3efc6f68cd05be60f6a0 still differs in the res==2 branch and an extra jump. Next step: test whether a separately scoped output argument for the default case retains the two argument-move sites while sharing the call.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796352445.6639998,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
  },
  {
   "function": "func_8022F9D8",
@@ -120242,15 +120128,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:59ae8254853cc48ef52164891bf788ccef134d0745677cd92f9a50a825de09bc"
  },
  {
-  "function": "func_802244AC",
-  "text": "Saved best 360 (rev 3efc6f68cd05be60f6a0) restored/verified; only diff is tail dispatch after func_802249B0: target beql res==1 -> arg1=0 block (delay addu s0,zero), beqz res==0 return, bne res!=2 -> call (delay move a0,s1), fallthrough addiu s0,1 then shared move a0,s1+call. Tried tail spellings vs saved nested if(res!=1){if(res==0)return; if(res==2)arg1=1;}else arg1=0;: flat else-if chain 700, if(res==1)...else{...} 700, split if(res==2) after 610, checks reordered (0,1,2) 485. Switch spelling not reached (max tries). Next step: try switch(res){case1:arg1=0;break;case0:return;case2:arg1=1;break;} or a separate local for the new arg1 value instead of reassigning param s0.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796528417.9508572,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
- },
- {
   "function": "func_8022F9D8",
   "text": "Best 482 (rev 581faeae19a13dbb3ae0). Only diff: loop.c hoists lui D_80052764 into $s5 (extra saved reg, frame +8). Loop-pass dump: movables in insn order 59870 lui(life3,sav1,moved), 52764 lui(life1,sav1,moved), 5987C lui(life2,sav2,moved->$s3 correct), 59880 lui(life1,not desirable), 20220C lui(not desirable). 52764 moves only because processed 2nd while threshold high; if flag lui processed before it, life1/sav1 should fall below threshold like 59880. Tried: volatile read of 52764 (identical 482), inverted if(temp==0) (1237), raw *(s32*)0x80052764 (812, loses %hi reloc and hoists 59880 instead), for(;;)+break restructure malformed (1213), extra flag read speculation untested (max tries). Next step: restructure so a legitimately-moving lui (5987C) is scanned before the 52764 lui in RTL (e.g. read flag into a local at loop top and use it for the middle if-test while keeping a fresh global read in the while condition), then check loop dump order/lifetimes.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -126988,5 +126865,128 @@
   "score_before": 1115,
   "score_after": 965,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Best so far 1945 (70.9%): if/else-if chain, do-while over s16 i indexing D_8005EA2C + i*4 + 0x3C with extern f32 D_00200190 copied to a local k before loop, tbl re-read from arg0+0x64 for the func_802249B0 call. Tried flag = arg1 & 0xFF hoisted early: worse (2035). Tried D_00200190 used inline: worse.\n1945 is the best; remaining diffs: target keeps arg0 in s1 and arg1 in s0 (mine swaps), stores s1 before s0 in the frame, and loads the 0x200190 constant via lui $at + lwc1 0x190 rather than %lo of a symbol.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795505079.1683033,
+  "score_before": 3215,
+  "score_after": 1945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Saved best rechecked at 1682. Adding s32 temp_frame[2] accounts for target's 0x20 frame; retaining it is necessary. Local probes (loop backedge, field struct, u8 parameter, declaration order, unsigned loop index, address temporary) gave no improvement; unsigned index worsened to 2867. Current diff reports 33 advisory mismatches focused on early control-flow/stack scheduling; target starts loading D_8002C1B0 before allocating its frame, while candidate allocates frame first.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795697525.260169,
+  "score_before": 1682,
+  "score_after": 1682,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Current rechecked saved best is 1060; no improvement in local trials. Source's target loop schedule appears to need persistent global base in $a2 and preloaded absolute scale in $fv0f; target then multiplies/stores inside loop, with increment and branch test order matching lines 40 onward. Draft compiles loop but allocates base/scale differently and prologue loads arg1 into wrong register; local loop-backedge, signedness, declaration-order, address/operand temporaries and sum-shape trials did not help (max 1375/worse). Target prologue specifically loads D_8002C1B0 before stack allocation, then saves s1/s0/ra, keeps arg0 in s1 and arg1 in s0; access field pointer in a1. Next step: revise source arg types/flow to preserve arg1 in s0 and field pointer as a1 across branch, then declare D_8005EA2C as f32 array/base pointer to match target $a2 preload.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795736157.255615,
+  "score_before": 1375,
+  "score_after": 1060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Best score 810 (revision c2800c1a1f316117daf9). Fixed: first if-block field test must be *(u16 *)((s8 *)temp_a1 + 0x3C) & 4 (lhu 0x3c), not a cast of the s32 field. Still differs: (1) lui/lw for D_8005EA2C should use $v0 not $a2 (register); (2) target has beql $v1,$v0 at the loop-end branch and bne ... move $a0,$s1 tail, while mine has bne + j + beql; the final if/else around func_80224240 needs restructuring. Next step: rewrite the tail (after func_802249B0) so the ==1 / ==2 arms produce a bne/beql with the func_80224240 arg in $a0 via move from $s1 (arg0) rather than a reload.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795839843.476117,
+  "score_before": 960,
+  "score_after": 810,
+  "handoff_inputs": "cd19ebafa8834a368dff6b6f34d8acc7cd2143b2d6923e943ea7083792f43bfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Profile probe: this saved C scores 700 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771617",
+  "created_at": 1795912404.0439646,
+  "score_before": 810,
+  "score_after": 700
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Best saved score 810 (87.9%) is the version with `extern s8 *D_8005EA2C;` and `temp_v0 = D_8005EA2C + ((s32)(var_a0 << 0x10) >> 0xE);` (target loads the pointer value with lui $v0 + lw, so the global is a pointer, not an array). Declaring it as `s32` array and using `&D_8005EA2C` scores 1160. Restructuring the tail as an if/else-if chain of func_80224240 calls scores 2135, so the goto/block_13 form is better. Remaining diff is the tail: target has beql $v1,$v0 at the loop-end test, `bne $v1,$v0` then `move $a0,$s1`, and a j-to-func_802244AC+0xf4 pattern that my draft does not reproduce. Next step: try the tail as `if (temp_v0_2 == 1) {...} else if (temp_v0_2 != 0) {...}` with the 0-case reached through a single shared call, keeping the pointer declaration above.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795941244.678283,
+  "score_before": 810,
+  "score_after": 810,
+  "handoff_inputs": "cd19ebafa8834a368dff6b6f34d8acc7cd2143b2d6923e943ea7083792f43bfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Session (haiku-low-14): the saved C as stored does not compile (D_8005EA2C declared as s32). Using the handoff's `extern s8 *D_8005EA2C;` version reproduces 810 (the saved best). Remaining diff is the tail control flow: target has `beql $v1,$v0` to the func_80224240 call and a `move $a0,$s1` in the last block; mine emits bne/beql with an extra `j`. Also the global load uses $a2 instead of $v0 for the lui. Next step: move the pointer load so GCC uses $v0 for the lui, and restructure the last if-chain so the `func_80224240(arg0, ...)` call is its own tail block.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795969676.1226897,
+  "score_before": 810,
+  "score_after": 810,
+  "handoff_inputs": "cd19ebafa8834a368dff6b6f34d8acc7cd2143b2d6923e943ea7083792f43bfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Best 360 (revision 3efc6f68cd05be60f6a0, restore via get_candidate saved_best). Tail now: `if (res != 1) { if (res==0) return; if (res==2) arg1=1; } else arg1=0; func_80224240(arg0, arg1&0xFF);`. Only residual: target `bne $v1,$v0` (res!=2 jumps to call with move a0,s1 in delay slot) then `addiu s0,1` falling into `move a0,s1`; mine emits `beql` + `j`. Tried: switch (1875), goto-into-==2-block (700), res==2 first (725), separate ifs with res!=0 guard (510).\ngoto into ==2 block, switch, reordering of tests\ngoto and switch forms scored 700 and 1875, worse than 360",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796153228.5074658,
+  "score_before": 1060,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Still 360 at revision 3efc6f68cd05be60f6a0. Tried this session: local repairs compare (call_into_each_arm 725, counter_cast_test 1350, target_call_arity 855; all worse). Residual unchanged: target bne $v1,$v0 vs ours beql + j. Not yet tried: try_compiler on the saved C (profile probe from handoff). Next step: run try_compiler(sn-n64-272-0004 or gcc-2.8.1-pm) on the saved C before more source spellings.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796207682.9139647,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: stopping this session at my effort budget. Saved best 360 (rev 3efc6f68cd05be60f6a0) left untouched. Next step for the next agent: run try_compiler(sn-n64-272-0004) on the saved C, as the prior handoff suggests, before more source spellings.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796208772.6211672,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "func_802244AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: no compile made on this claim. Saved best 360 (rev 3efc6f68cd05be60f6a0) untouched. Next step: run try_compiler(sn-n64-272-0004) on the saved C, per the prior handoff, before more source spellings.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796209685.5898936,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Saved best score 360 (rev 3efc6f68cd05be60f6a0) was recompiled under current inputs and confirmed at 360/67. Residual near final res dispatch: candidate has beql $v1,$v0 then addiu s0=1 + jump; target beql then beqz and bne. Changing D_8005EA2C from u8* to f32* improves loop stride but scores 510 due shift discrepancy (target sra by 14 versus draft 12). Pointer arithmetic simplification no effect; switch dispatch was poor 1715/75. Volatile constant access poor 1020/69. Best unchanged and claim exhausted.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796292851.5446563,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Rechecked 360. Duplicating the call for the default case scored 1620, switch 1715, explicit gotos to the call 700. The saved revision 3efc6f68cd05be60f6a0 still differs in the res==2 branch and an extra jump. Next step: test whether a separately scoped output argument for the default case retains the two argument-move sites while sharing the call.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796352445.6639998,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Saved best 360 (rev 3efc6f68cd05be60f6a0) restored/verified; only diff is tail dispatch after func_802249B0: target beql res==1 -> arg1=0 block (delay addu s0,zero), beqz res==0 return, bne res!=2 -> call (delay move a0,s1), fallthrough addiu s0,1 then shared move a0,s1+call. Tried tail spellings vs saved nested if(res!=1){if(res==0)return; if(res==2)arg1=1;}else arg1=0;: flat else-if chain 700, if(res==1)...else{...} 700, split if(res==2) after 610, checks reordered (0,1,2) 485. Switch spelling not reached (max tries). Next step: try switch(res){case1:arg1=0;break;case0:return;case2:arg1=1;break;} or a separate local for the new arg1 value instead of reassigning param s0.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796528417.9508572,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
  }
 ]
