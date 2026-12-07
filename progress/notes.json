@@ -13486,15 +13486,6 @@
   "score_after": null
  },
  {
-  "function": "func_8023B228",
-  "text": "No real C yet. The m2c draft fails because the jr jump table is not in the imported data (.s line 162). The stub I compiled scores 25605 (0.7%) and is only a placeholder. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or write the switch by hand from the table entries.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795544342.9267776,
-  "score_before": 25605,
-  "score_after": 25605,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
- },
- {
   "function": "func_80220B14",
   "text": "Got first compiling measurement: initial candidate with void *temp_a0 scored 16235 (42.4%). Changing temp_a0 to u8* kept score and produced same broad mismatch. Target frame -0x50, candidate -0x38. Target has repeated move $t3,$v0/addiu $v0,$v0,8 and float conversions/calls absent from candidate, suggesting draft's pointer and float expression structure needs work. A clear address-scale fix was tested: D_80056998 is declared s32* while target advances pointer by 8 bytes; changing to u8* improved score 16235\u219216090 (42.9%), but target next instruction is addiu $v0,$v0,8 while candidate uses $v1. No further edits.",
   "by": "codex-gpt-6-luna-low-4",
@@ -70653,15 +70644,6 @@
   "score_after": 28720
  },
  {
-  "function": "func_8023B228",
-  "text": "Blocked: the m2c draft cannot run because the `jr $v0` jump table (func_8023B228.s line 162) is not in the imported data. The stub scores 25465 (1.2%); there is no real C yet. Next step: add the jump table bytes to memory_regions.json for this overlay, then redraft or write the switch by hand from the table entries.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795875082.79019,
-  "score_before": 25465,
-  "score_after": 25465,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
- },
- {
   "function": "func_80237F4C",
   "text": "No measured mismatch yet. My one compile failed on my own error: I dropped the M2C_UNK typedef/macro header, so the parse errors are not from the function. Saved best (22424, 282 vs 306 insns, frame -0x48 vs candidate -0xb0) is from a prior agent. The draft uses goto and raw literal float addresses (0x202460, 0x202464). Next step: start from saved best, add the M2C header, and resolve sqrtf: the target uses the hardware sqrt.s instruction (around insn 261), so try a form the SN64 compiler emits as sqrt.s rather than a call.",
   "by": "claude-haiku-low-30",
@@ -82290,15 +82272,6 @@
   "score_before": 12375,
   "score_after": 12375,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bac58a43a3113fd586f7dd69243ac5e32961961630f693dba7d7f6137f71d012"
- },
- {
-  "function": "func_8023B228",
-  "text": "Compiled the stub once: score 25465 (1.2%), 4 of 258 target instructions. No real C exists yet. The target is a 272-line body with a `jr $v0` jump table (func_8023B228.s around line 162) and float updates through $s2/$s3 (mul.s/add.s on 0x14-0x20 offsets) plus a $s1 state block. The m2c draft fails because the jump table bytes are not in the imported data. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or hand-write the switch from the table entries and compile the first 40-line page of target assembly before tuning registers.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795960101.7986557,
-  "score_before": 25465,
-  "score_after": 25465,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
  },
  {
   "function": "func_8011DB50",
@@ -102178,15 +102151,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
  },
  {
-  "function": "func_8023B228",
-  "text": "Held claim exhausted/max-tries auto-released. Starting best rev 75c8909c6577eda34ae3 was a mostly complete but compile-failing M2C draft. Changing return type s32 -> void compiled and scored 11618 (149/258); fixing jump table dispatch from `return *(s32 *)...` to GNU computed goto `goto *(void *)*(s32 *)...` improved to 10978 (155/258). Further state load double-deref experiment was worse at 11168; restore one dereference as in best. Target's jump-table dispatch is internal (`lw v0, entry; jr v0`) and cases include substantial code; still missing/incorrect case destinations and control flow. Best candidate revision 61367ef8cb18634fda2f, score 10978. Remaining major mismatch includes prologue (-0x20 vs target -0x28; expected s3 holding arg0), dispatch at target index 145 with branch to 0x3e0, plus many deleted instructions (target 258 vs candidate 155). Do not keep the `return` of func_80246834: matched declaration is void. Next step: inspect assembly lines 145 onward and hand-reconstruct switch destinations/blocks; use get_assembly and try switch/case with table data if available. Four-compile move-on was not reached, but claim hit max tries 6/6 and auto-released.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796231161.010736,
-  "score_before": 11618,
-  "score_after": 10978,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
- },
- {
   "function": "func_8029D5E0",
   "text": "Compiled current candidate after changing temp_v0_2/temp_v1 declarations from s32* to void*: it now builds and matches 263/264 target instructions (score 5446). Reordering literal loads to 0x215CD8, 0x215CDC, 0x215CE0, 0x215CE4 improved score to 5441; keep revision e3fe57f0fdeb83d2d015. Candidate source still has wrong stack layout (-0x60 vs target -0x88), starting register mismatch (target lw $a0 from D_8007BB24, candidate lw $v1), and conditional/register mismatches (target bc1fl vs candidate bc1tl; target uses f24/f23 for constant and threshold while candidate maps f23/f22). Next useful step: inspect target and candidate assembly around first mismatch, then correct local liveness/types to recover prologue/frame and FPR allocation; avoid reordering the literal loads back, which worsened the score. Three literal addresses and order are verified from raw diff.",
   "by": "codex-gpt-6-luna-low-20",
@@ -120769,14 +120733,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:02acdfee2ea7326e2a5a2285cd68e6ec10bb07d1ac1e3356f5825780fb46e586"
  },
  {
-  "function": "func_8023B228",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still unmatched (best 10978, revision 61367ef8cb18634fda2f). Blocker: the 5-case switch via jtbl_2024B8 is not drafted because its jump-table bytes are not in the project; the saved best omits the case bodies, so its score cannot approach 0. The m2c draft also fails to compile (void value dereferenced; `return` with value in void function). func_80246834 has conflicting prototypes (s32 caller vs. void definition). Next step: import the jump-table bytes for jtbl_2024B8, then regenerate the draft and redo the case arms.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796433634.2856796,
-  "score_before": 10978,
-  "score_after": 10978
- },
- {
   "function": "func_802A9950",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I read the inherited candidate (rev c6022f354d29d960be5c, saved best 3319) and the target assembly (255 lines, frame setup at the top). I did not compile or edit it this session. The candidate is a raw m2c draft with many M2C_FIELD casts and raw D_80036DCC - 0xC accesses; it needs cleanup into real struct types before it can match. Next step: compile the candidate first to confirm the 3319 baseline, then replace the raw `temp_s4`/`arg0` field offsets with a typed struct and rewrite the 2-iteration loop (0x30 stride copy, then vector add to offsets 0x54/0x58/0x5C) as a plain loop.",
   "by": "claude-haiku-low-38",
@@ -126910,5 +126866,58 @@
   "score_before": 80,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b6efee9cae2b9e8437cae6984fdf971c2309e8bdbafd6871cfd1e306722443ed"
+ },
+ {
+  "function": "func_8023B228",
+  "text": "No real C yet. The m2c draft fails because the jr jump table is not in the imported data (.s line 162). The stub I compiled scores 25605 (0.7%) and is only a placeholder. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or write the switch by hand from the table entries.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795544342.9267776,
+  "score_before": 25605,
+  "score_after": 25605,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
+  "function": "func_8023B228",
+  "text": "Blocked: the m2c draft cannot run because the `jr $v0` jump table (func_8023B228.s line 162) is not in the imported data. The stub scores 25465 (1.2%); there is no real C yet. Next step: add the jump table bytes to memory_regions.json for this overlay, then redraft or write the switch by hand from the table entries.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795875082.79019,
+  "score_before": 25465,
+  "score_after": 25465,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
+  "function": "func_8023B228",
+  "text": "Compiled the stub once: score 25465 (1.2%), 4 of 258 target instructions. No real C exists yet. The target is a 272-line body with a `jr $v0` jump table (func_8023B228.s around line 162) and float updates through $s2/$s3 (mul.s/add.s on 0x14-0x20 offsets) plus a $s1 state block. The m2c draft fails because the jump table bytes are not in the imported data. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or hand-write the switch from the table entries and compile the first 40-line page of target assembly before tuning registers.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795960101.7986557,
+  "score_before": 25465,
+  "score_after": 25465,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
+  "function": "func_8023B228",
+  "text": "Held claim exhausted/max-tries auto-released. Starting best rev 75c8909c6577eda34ae3 was a mostly complete but compile-failing M2C draft. Changing return type s32 -> void compiled and scored 11618 (149/258); fixing jump table dispatch from `return *(s32 *)...` to GNU computed goto `goto *(void *)*(s32 *)...` improved to 10978 (155/258). Further state load double-deref experiment was worse at 11168; restore one dereference as in best. Target's jump-table dispatch is internal (`lw v0, entry; jr v0`) and cases include substantial code; still missing/incorrect case destinations and control flow. Best candidate revision 61367ef8cb18634fda2f, score 10978. Remaining major mismatch includes prologue (-0x20 vs target -0x28; expected s3 holding arg0), dispatch at target index 145 with branch to 0x3e0, plus many deleted instructions (target 258 vs candidate 155). Do not keep the `return` of func_80246834: matched declaration is void. Next step: inspect assembly lines 145 onward and hand-reconstruct switch destinations/blocks; use get_assembly and try switch/case with table data if available. Four-compile move-on was not reached, but claim hit max tries 6/6 and auto-released.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796231161.010736,
+  "score_before": 11618,
+  "score_after": 10978,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
+  "function": "func_8023B228",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still unmatched (best 10978, revision 61367ef8cb18634fda2f). Blocker: the 5-case switch via jtbl_2024B8 is not drafted because its jump-table bytes are not in the project; the saved best omits the case bodies, so its score cannot approach 0. The m2c draft also fails to compile (void value dereferenced; `return` with value in void function). func_80246834 has conflicting prototypes (s32 caller vs. void definition). Next step: import the jump-table bytes for jtbl_2024B8, then regenerate the draft and redo the case arms.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796433634.2856796,
+  "score_before": 10978,
+  "score_after": 10978
+ },
+ {
+  "function": "func_8023B228",
+  "text": "Score 0, 258 linked instructions. Reconstructed the five switch bodies from assembly. The assignment of mode numbers is inferred from the body transitions; the original jump-table bytes were not separately available through the decomp tools. The judge emitted a 20-byte table and reported linked function byte equality.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796610124.2031612,
+  "score_before": 11103,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
  }
 ]
