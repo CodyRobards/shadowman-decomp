@@ -12518,14 +12518,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
  },
  {
-  "function": "func_8026D8E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the machine draft fails because the jr at func_8026D8E0.s line 11 needs a jump table that is not in the imported game data (no bytes at the table address). No C written. Next step: add the jump table to the project data (memory_regions.json for the overlay), then redraft with m2c and hand-fix the switch.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795541201.1351938,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80263DFC",
   "text": "Baseline 8451. Hoisting global base address D_80075568 reduced to 7422; reducing pad array from 80 to 48 yielded best 7412 and target stack frame -0x50. Further local repairs on call weight, float copy, field width, record layout, branch orientation were worse or neutral. Tried pointer expression &sp[0x10] for initial memset; same diff and score. Main surviving mismatch is initial memset argument target $sp+0x10 vs candidate $sp+0x20, despite sp10 macro mapping; inspect local sp array placement and other stack accesses; preserve hoisted base and 48-byte frame.\nhoisted D_80075568 and 48-byte local buffer; tried changing memset pointer to &sp[0x10] (neutral)\nbest score 7412, target stack frame now exact; first mismatch remains addiu a0,sp,0x10 vs candidate 0x20",
   "by": "codex-gpt-6-luna-low-1",
@@ -68481,14 +68473,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:90306980ae217526d1c03ad0f4249937c19a6c4986bf0a1b04ef7266ccecce88"
  },
  {
-  "function": "func_8026D8E0",
-  "text": "Blocked, not attempted. The jr at func_8026D8E0.s line 11 is a jump table whose bytes are not in the imported game data, so the machine draft cannot build and no switch body can be written or compiled. Next step: import the jump table into the overlay's memory_regions.json, then redraft with m2c and hand-write the switch.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795868105.1713912,
-  "score_before": 19705,
-  "score_after": 19705
- },
- {
   "function": "func_8024C440",
   "text": "Compiled the saved candidate this session (now revision d7d71a217eed99f84582): score 2160 (89.6%), 209 target vs 207 insns. The earlier 5107 note is stale. Remaining differences: (1) target uses bnel $v0,$v1 at the state==2 check where the candidate uses beq, so the `if (temp_v1 == 2)` branch layout differs; (2) the target loads the constant 0x202EDC/0x202ED8 pair in a different order and reloads lwc1 $f0,4($s0) before the mul; (3) the candidate spills fv1 to 0x10($sp) and reuses it via lwc1 $f1, while the target keeps it in $f2 with addiu $v1,$sp,0x10. Next step: move the `sp10[2]` expression's constant load (0x202EDC) before the func_80239A3C call and try the `if (temp_v1 == 2) {...}` block as an else-less if so GCC emits bnel.",
   "by": "claude-haiku-low-8",
@@ -79732,14 +79716,6 @@
   "handoff_inputs": "2edf7cfffb357d64c2e469e0625ec1a10f484b65144f75a5f723b8decf07e35d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8bf818f4528265d9aa463396a24028850f4c84f95c27ed0a185ac38ddf3b0ff3"
  },
  {
-  "function": "func_8026D8E0",
-  "text": "Compiled once: COMPILE ERROR (exit 33), D_80074BB0, jtbl_211D90, D_80075F10, D_80075F14 and D_80030FC0 undeclared in the shared header. The real blocker is unchanged: the jr at func_8026D8E0.s line 11 is a jump table (switch over D_80074BB0, cases 0..0x14) whose bytes are not in the imported game data. Next step: import the table into the overlay's memory_regions.json, regenerate the m2c draft, then declare the globals with edit_context and hand-write the switch arms.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795957216.088932,
-  "score_before": 19705,
-  "score_after": 19705
- },
- {
   "function": "func_802925D8",
   "text": "Saved best rechecks at score 2065; three bounded probes (adding entry zero assignment, extra neutral local, assigning count into existing variable) all left assembly unchanged. Deep handoff identifies first mismatch: target emits `move $v0,$zero` in delay slot of `beqz $s1`; current candidate does not, although var_v0=0 is initialized in C after call. Remaining 53 rows include second loop using target $t7 as base for D_80036920 count, then $v0 counter and slti $v0,$a3,3; candidate uses D_80036944 pointer and comparison <4. Try restructure loop locals/order/typed record instead of repeating no-op entry assignments.",
   "by": "codex-gpt-6-luna-low-1",
@@ -82078,15 +82054,6 @@
   "score_before": 1810,
   "score_after": 1120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dccfaa58686281dd6c07c312452b275a237e8ae134b69bdb682a2cbca4a5c17b"
- },
- {
-  "function": "func_8026D8E0",
-  "text": "Baseline candidate and my first stub rewrite both freshly compiled; score degraded 19705 to 19560. Target is 206 instructions with 21-way jump table at jtbl_211D90; the table bytes are absent. Assembly shows initial bound check then indirect dispatch; default at 0x31c stores pointers D_210B50/D_210AD0 and value 0x20. Later jump-table arms store many different asset pointers/sizes. Current C cut draft omits all arms and is not improvable by register/spelling repairs; local repair trials did not recover body.\nVerified saved cut draft and compiled one explicit stub rewrite, both far from target; local repair families only alter literals/index spelling/statement order.\nNo improvement, score 19560. Actual target has 206 instructions; 21-case indirect dispatch is missing because jtbl_211D90 data is absent.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795964022.8036802,
-  "score_before": 19705,
-  "score_after": 19560,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e823c266b504ee8cbb651085619fa04e0ae0f95dc77592d514a1715115a3a9a3"
  },
  {
   "function": "func_8011C8B0",
@@ -116022,15 +115989,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:15fc4760980d5792368cb2cf1bcecf58ee69227564336bdc311f724203c84ecd"
  },
  {
-  "function": "func_8026D8E0",
-  "text": "Blocked, not matched. Compiled a stub only (score 20500; it emits 3 of 206 target instructions). The jr at func_8026D8E0.s line 11 is a switch jump table (D_80074BB0, cases 0..0x14, sltiu bound 0x15) whose bytes are not in the imported game data, so the machine draft cannot compile (undeclared jtbl_211D90, D_80075F10, D_80075F14, D_80030FC0). Next step: add the jump table to the overlay's memory_regions.json, redraft with m2c, then write the switch bodies in source order.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425317.0038347,
-  "score_before": 20500,
-  "score_after": 20500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e823c266b504ee8cbb651085619fa04e0ae0f95dc77592d514a1715115a3a9a3"
- },
- {
   "function": "func_80263DFC",
   "text": "Not matched. The saved best is 3945 from an earlier agent; the inherited m2c draft does not compile because it uses literal ROM float addresses (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and 0x80060000. My compile this session was a stub (score 20067; 9 of 208 target insns; frame 0x50 vs my 0x48) and gave no usable diff. Next step: restore saved_best, replace the literal float loads with named f32 locals or file-scope constants, and make the frame 0x50 with s0/s1/s2 and ra saves. Then compile the full body and read the first mismatch.",
   "by": "claude-haiku-low-38",
@@ -116245,14 +116203,6 @@
   "score_before": 7731,
   "score_after": 7731,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:15fc4760980d5792368cb2cf1bcecf58ee69227564336bdc311f724203c84ecd"
- },
- {
-  "function": "func_8026D8E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not matched. The switch (cases 0..0x14, sltiu bound 0x15) dispatches through jump table D_80074BB0. Its bytes are not in the imported game data, so the machine draft cannot compile (undeclared jtbl_211D90, D_80075F10, D_80075F14, D_80030FC0). Best stub score 19520. Next step: import the jump table into the overlay's memory_regions.json and regenerate the draft.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796426504.2205813,
-  "score_before": 19520,
-  "score_after": 19520
  },
  {
   "function": "func_80263DFC",
@@ -116556,14 +116506,6 @@
   "score_before": 7731,
   "score_after": 7731,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:15fc4760980d5792368cb2cf1bcecf58ee69227564336bdc311f724203c84ecd"
- },
- {
-  "function": "func_8026D8E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not worked. The jr is a switch jump table (D_80074BB0, cases 0..0x14, sltiu bound 0x15) whose bytes are not in the imported data, so the draft cannot compile. Needs the jump table added to the overlay's memory_regions before any C can be checked.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427415.7083845,
-  "score_before": 19520,
-  "score_after": 19520
  },
  {
   "function": "func_80263DFC",
@@ -126937,5 +126879,97 @@
   "score_before": 988,
   "score_after": 988,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the machine draft fails because the jr at func_8026D8E0.s line 11 needs a jump table that is not in the imported game data (no bytes at the table address). No C written. Next step: add the jump table to the project data (memory_regions.json for the overlay), then redraft with m2c and hand-fix the switch.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795541201.1351938,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "Blocked, not attempted. The jr at func_8026D8E0.s line 11 is a jump table whose bytes are not in the imported game data, so the machine draft cannot build and no switch body can be written or compiled. Next step: import the jump table into the overlay's memory_regions.json, then redraft with m2c and hand-write the switch.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795868105.1713912,
+  "score_before": 19705,
+  "score_after": 19705
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "Compiled once: COMPILE ERROR (exit 33), D_80074BB0, jtbl_211D90, D_80075F10, D_80075F14 and D_80030FC0 undeclared in the shared header. The real blocker is unchanged: the jr at func_8026D8E0.s line 11 is a jump table (switch over D_80074BB0, cases 0..0x14) whose bytes are not in the imported game data. Next step: import the table into the overlay's memory_regions.json, regenerate the m2c draft, then declare the globals with edit_context and hand-write the switch arms.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795957216.088932,
+  "score_before": 19705,
+  "score_after": 19705
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "Baseline candidate and my first stub rewrite both freshly compiled; score degraded 19705 to 19560. Target is 206 instructions with 21-way jump table at jtbl_211D90; the table bytes are absent. Assembly shows initial bound check then indirect dispatch; default at 0x31c stores pointers D_210B50/D_210AD0 and value 0x20. Later jump-table arms store many different asset pointers/sizes. Current C cut draft omits all arms and is not improvable by register/spelling repairs; local repair trials did not recover body.\nVerified saved cut draft and compiled one explicit stub rewrite, both far from target; local repair families only alter literals/index spelling/statement order.\nNo improvement, score 19560. Actual target has 206 instructions; 21-case indirect dispatch is missing because jtbl_211D90 data is absent.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795964022.8036802,
+  "score_before": 19705,
+  "score_after": 19560,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e823c266b504ee8cbb651085619fa04e0ae0f95dc77592d514a1715115a3a9a3"
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "Blocked, not matched. Compiled a stub only (score 20500; it emits 3 of 206 target instructions). The jr at func_8026D8E0.s line 11 is a switch jump table (D_80074BB0, cases 0..0x14, sltiu bound 0x15) whose bytes are not in the imported game data, so the machine draft cannot compile (undeclared jtbl_211D90, D_80075F10, D_80075F14, D_80030FC0). Next step: add the jump table to the overlay's memory_regions.json, redraft with m2c, then write the switch bodies in source order.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425317.0038347,
+  "score_before": 20500,
+  "score_after": 20500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e823c266b504ee8cbb651085619fa04e0ae0f95dc77592d514a1715115a3a9a3"
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not matched. The switch (cases 0..0x14, sltiu bound 0x15) dispatches through jump table D_80074BB0. Its bytes are not in the imported game data, so the machine draft cannot compile (undeclared jtbl_211D90, D_80075F10, D_80075F14, D_80030FC0). Best stub score 19520. Next step: import the jump table into the overlay's memory_regions.json and regenerate the draft.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796426504.2205813,
+  "score_before": 19520,
+  "score_after": 19520
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not worked. The jr is a switch jump table (D_80074BB0, cases 0..0x14, sltiu bound 0x15) whose bytes are not in the imported data, so the draft cannot compile. Needs the jump table added to the overlay's memory_regions before any C can be checked.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427415.7083845,
+  "score_before": 19520,
+  "score_after": 19520
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "Blocked: the jr at func_8026D8E0 is a switch jump table (cases 0..0x14 over D_80074BB0, table jtbl_211D90) whose bytes are not in the imported game data. The candidate is a 19-insn stub (score 19645), not a real body. No C matched. Next step: import the jump-table bytes into the overlay's memory_regions.json, redraft with m2c, then hand-fix the switch with case bodies in the source order given by the ROM.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796611815.1734407,
+  "score_before": 20405,
+  "score_after": 19645,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e823c266b504ee8cbb651085619fa04e0ae0f95dc77592d514a1715115a3a9a3"
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed, not worked. The prior handoffs say it's blocked: the jr is a switch jump table (jtbl_211D90, cases 0..0x14 over D_80074BB0) whose bytes aren't in imported game data. I have no tool to import memory_regions data, so I didn't compile. Next step: import the jtbl_211D90 bytes into the overlay's memory_regions.json, then regenerate the m2c draft and declare D_80074BB0, D_80075F10, D_80075F14, D_80030FC0 in the header.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796613562.766509,
+  "score_before": 19520,
+  "score_after": 19520
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not C-verified. The jr at func_8026D8E0 (+0x..., lw from jtbl_211D90 indexed by D_80074BB0, bounds sltiu 0x15) is a switch jump table whose bytes are not in the imported game data, so the case bodies cannot be written or compared. Current best 19645 is a 19-insn stub. Not tried this session: no table bytes available to compile against. Next step: import the jtbl_211D90 bytes into the overlay's memory_regions.json, regenerate the m2c draft, then write case bodies in the ROM's source order.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796614566.000387,
+  "score_before": 19520,
+  "score_after": 19520
+ },
+ {
+  "function": "func_8026D8E0",
+  "text": "Matched with a full source-order switch on D_80074BB0. The target case bodies appear in 0..16 order; cases 17..20 share the default zeroing arm. D_80075F10/D_80075F14 are pointer globals, D_80030FC0 the s32 count.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796638774.9874845,
+  "score_before": 19520,
+  "score_after": 0,
+  "handoff_inputs": "85421052198d73c68dd5e47b13cfac7a48f21556db9cc9dc2eb5ddc9c7e59022:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e823c266b504ee8cbb651085619fa04e0ae0f95dc77592d514a1715115a3a9a3"
  }
 ]
