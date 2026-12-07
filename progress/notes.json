@@ -11579,14 +11579,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
-  "function": "func_80107554",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled; the m2c draft is unverified. It uses gcc-2.7.2-kmc flags, and the draft's M2C_FIELD offsets (0x933, 0x1580-0x1583) suggest the table struct layout still needs working out.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795538226.1272137,
-  "score_before": 9635,
-  "score_after": 9635
- },
- {
   "function": "func_80119190",
   "text": "Rechecked inherited saved best at 10592. Multiple rewrites based on an incorrect conversion model failed (scores 12669/10502; full rewrite still 75 instructions). Target shows early digit generation with func_8011DB50 returning a u64 where V1 indexes digit table; then func_8011D5C0 result as v0/v1 stored to state. Main loop at 0x192A8 uses func_8011CA50 and func_8011D040, persists returned pair, digit by low returned v1. My latest further rewrite failed compilation due declarations after statements unsupported by SN64 C dialect. Next step: retain saved_best and rebuild whole routine using old-style declarations at function top; model DB50 result by V1 remainder lookup, D5C0 and D040 return 64-bit pairs, then implement remainder loop and tail buffer/padding from assembly.",
   "by": "codex-gpt-6-luna-low-1",
@@ -68762,15 +68754,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b7100620c13cb5f52d0ae574eeb5c47438f334750c35ea7c168ffd855086520c"
  },
  {
-  "function": "func_80107554",
-  "text": "Stub compile (score 16160, 2 of 163 insns) confirms the body is missing; the saved m2c draft does not compile on sn-n64-281 (undeclared D_80080000, exit 33). Target is 652 bytes / ~163 insns with frame 0x38, saving $s2-$s5 and calling func_801073A0, func_801073F4, func_801079E0 and func_801074D8. The draft's table offsets (0x928, 0x933, 0x1378, 0x1580-0x1583) need the table struct worked out from the assembly first. Next step: read get_assembly from the start, fix the D_80080000 declaration so the draft compiles, then compile once and fix the call/argument mismatch before touching registers.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795857641.515534,
-  "score_before": 16160,
-  "score_after": 16160,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
- },
- {
   "function": "func_80111CA8",
   "text": "Not matched; releasing early. Two drafts tried this session, both worse than saved best 8980: (a) f64 divide with explicit table copy, score 12368; (b) f32 divide (cvt.s.d, div.s, c.eq.s) with f32 locals, score 15068. Both lose the 0x48 frame (ours is 0x40) and the target's `lw` table copy from D_00102238. Target facts: 148 insns; clamp arg1 vs D_00102280 (c.lt.d, bc1tl), arg0 vs D_00102288 (c.le.d); a 64-byte copy from D_00102238 into the stack buffer; a div.s/cvt.s.w path for the quotient; a normalise loop multiplying by D_001022A8 while value >= D_001022A0, then doubling while < D_001022B0; final sign test against D_001022B8. Next step: start from the saved best (get_candidate base=saved_best), fix only the frame size to 0x48 first (add a dead local pad as in the frame-control note), then compare the stack-slot rows before touching the arithmetic.\nf32 divide variant with f32 locals and cvt.s.d before div.s\nscore 15068, worse than saved best 8980 and than the f64 attempt 12368; frame still 0x40",
   "by": "claude-haiku-low-6",
@@ -76973,15 +76956,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2bd7b8da7c6ca8d03e004d468ce62ad3336b306a48bee12ac7c811e0a8f81cb7"
  },
  {
-  "function": "func_80107554",
-  "text": "Held claim now at 6 compiles since claim; release tool's 8-compile automatic threshold has not been met. Candidate c42a78e51c19d9c8ebdd compiled score 5910 with 63.7% match (142 candidate vs 163 target instructions); baseline historical only. We cannot responsibly continue without correcting source: one call still has 3 args to func_801073A0 although matched callee takes 2; other call fixed. ASM full end block (122-176) requires two independent texture addresses: each pointer masked with 0x03ffffff plus slot<<12, then passed as stack args to func_801079E0. Candidate has empty second texture branch and wrong D_80080000 expression yielding 0x8004C9A0 instead of expected D_80080000 (0x80080000 masked). Do not claim function finished; held lease is stalled while sorting source issues. Compiler is active sn-n64-272-0004.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795942001.4543703,
-  "score_before": 7490,
-  "score_after": 5910,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
- },
- {
   "function": "func_802217EC",
   "text": "No match this session. Candidate without the __repair_literal hack (index D_8002C260 by (arg0->word0<0)) scored 2660, worse than saved best 1555. Target uses slti $v0,$v0,0 for the sign test; the candidate emits move $s1,$a0, andi $a1,$a1,0xffff and srl $v1,$v1,0x1f instead. Next step: restore saved best 1555 and make the sign test match slti before changing register allocation.\nRewrote the candidate without the __repair_literal hack, indexing D_8002C260 by (M2C_FIELD(arg0,s32 *,0)<0)\nScore 2660 (74.6%), worse than saved best 1555",
   "by": "claude-haiku-low-8",
@@ -78655,15 +78629,6 @@
   "score_before": 6580,
   "score_after": 6580,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
-  "function": "func_80107554",
-  "text": "Session (claude-haiku-low-1): one compile of a rewritten draft scored 10170 (37.6%), worse than the saved best 5910 from codex-gpt-6-luna-low-1. Start from get_candidate(base=\"saved_best\"), not my rewrite. My draft used flat byte offsets on D_8004B420 (0x1580 table, entries at +0x1582/+0x1583, rows at +0x928/+0x933, +0x1378) and the target's pattern is `addiu $a1,$v0,%lo(D_8004B420)` x4 + `lui` x3 + `sb` to 0x1582/0x1583, which implies a real struct for the table rather than byte arithmetic. The first-row diff is the argument-save order (target saves $s3/$s5/$s0/$s4 in a different order than the candidate). Next step: keep the saved_best C, change only the one call to func_801073A0 to 2 args (per codex's note), then express the 0x1580 table as a struct array and rerun compile_and_diff before reordering saved registers.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795947883.2420552,
-  "score_before": 5910,
-  "score_after": 5910,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
  },
  {
   "function": "func_802368F0",
@@ -85115,15 +85080,6 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:acddafcb8cd757a50f501ebb39f32610e972d0100350de2dd82adecf6df578d0"
- },
- {
-  "function": "func_80107554",
-  "text": "Saved candidate still scores 5910; one recheck and one source variation gave identical output. Attempted applicable local repairs (branch scalar lifetime, embedded call assignment, inline call/count); none were available. The unresolved early block target loads lbu before computing the table address; m2c expression currently makes GCC load it only once, so preserve the second lbu and reuse the global-base expression to recreate target's duplicate load/address formation. The cited prior D_8004B420 table indexing mismatch should be analyzed by target instruction order before further register tuning.\nSaved draft recompiled at 5910; tried available local repair families, none applicable.\nCompile reproduced same diff; this version lacks target's second lbu of var_s0[0] before forming table address.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795967995.577582,
-  "score_before": 5910,
-  "score_after": 5910,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
  },
  {
   "function": "func_8023F818",
@@ -108828,15 +108784,6 @@
   "score_after": 1020
  },
  {
-  "function": "func_80107554",
-  "text": "Saved best (rev 791d78d0e02f6634f44c, score 3405) is a repair-generated draft with noisy temp_/var_/__repair_ names. My hand rewrite (rev 66ff576e937314814b2b) scored 6640, worse. Residual: target saves arg1 in $s3 and arg0 in $s4 (sw $s3 @0x24, move $s3,$a1 first); the draft has them swapped. The block structure (two table-slot checks on var_s0[0]/[1] with 0x933 and 0xFF tests, then func_801074D8 fallback) matches the draft. Next step: clean the saved draft's names (drop repair vars), then fix the saved-register assignment for arg0/arg1 before changing the table-offset arithmetic.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796289403.1307492,
-  "score_before": 6640,
-  "score_after": 6640,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
- },
- {
   "function": "func_8024FDB0",
   "text": "Rechecked best 80. Tried reorder ay load before ax*=dt per historical handoff; score remained 80 and target case_b still has register allocation order mismatch: target vy->f3, vz->f5, then D_8002DC7C..84 -> f6..8; candidate emits vz into f8 and globals f5..7. Other prior changes exhausted without improvement. Next step: preserve explicit source load/multiply order using separate scalar temporaries, assigning vy then multiplying ax, then vz, then global b values, and judge one variant.",
   "by": "codex-gpt-6-luna-low-20",
@@ -110074,14 +110021,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:39939c760e2be545a3e5ebc0c055515b1fc5badb42df1da76180362c8e56ad56"
  },
  {
-  "function": "func_80107554",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me yet. Inherited draft has noisy temp_/var_/__repair_ names and a stray `inline_fn` wrapper; the handoff says the saved best (rev 791d78d0e02f6634f44c, score 3405) is the starting point. Residual on the prologue: target saves arg1 in $s3 and arg0 in $s4, the draft swaps them. Next step: restore 791d78d0e02f6634f44c and swap the initial assignments so arg1 lives in $s3 and arg0 in $s4 (the `move $s3,$a1` / `move $s4,$a0` order), then compile once.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796296795.560367,
-  "score_before": 3405,
-  "score_after": 3405
- },
- {
   "function": "func_8010C35C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Inherited draft fails to link: the sqrt call is an unnamed jal, while the target has an inline sqrt.d. Prior agents report frame size 0x28 vs target 0x48 and sdc1/ldc1 vs swc1/lwc1 spill layout. Next step: resolve the sqrt by replacing it with an inline f64 sqrt form the compiler emits as sqrt.d (no jal), then compile once to check the frame size.",
   "by": "claude-haiku-low-38",
@@ -110396,15 +110335,6 @@
   "score_before": 1210,
   "score_after": 1210,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:39939c760e2be545a3e5ebc0c055515b1fc5badb42df1da76180362c8e56ad56"
- },
- {
-  "function": "func_80107554",
-  "text": "Stopping at low effort. Clean rewrite (rev ac64c01428884faaf77c, score 8335) is worse than saved best 3405 (rev 791d78d0e02f6634f44c). Remaining diff is mostly prologue register mapping: target does move $s3,$a1; move $s4,$a0; move $s5,$a3, and the candidate swaps these, so most later rows differ. Next step: restore saved_best and fix only the prologue register assignment (arg1 in $s3, arg0 in $s4, arg3 in $s5).\nClean rewrite from target asm (rev ac64c01428884faaf77c): shared s0 pointer, three store branches, shared tail calling func_801079E0. Scored 8335.\nWorse than saved best 3405. Prologue register mapping is off; later differences follow from it.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796297947.6532688,
-  "score_before": 6640,
-  "score_after": 6640,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
  },
  {
   "function": "func_8010C35C",
@@ -112593,15 +112523,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:39939c760e2be545a3e5ebc0c055515b1fc5badb42df1da76180362c8e56ad56"
  },
  {
-  "function": "func_80107554",
-  "text": "Verified saved best remains score 3405 on revision 791d78d0e02f6634f44c. Four no-improvement attempts: recompiled exact source; reordered `var_a1`/`temp_s3` assignments; changed arg1 from s32* to char*; split address+shift expression, then restored s32*. Best residual is prologue argument mapping: target move $s3,$a1 and $s4,$a0; some trial source variants reversed s3/s4 or did not change diff. Split large-value expression worsened to 3445. Stale undeclared D_80080000 error was false; current source declares it and compiles. Continue from saved_best and experiment with expression-level narrowing/aliases that force arg1 through $s3 before arg0 through $s4; prior deep repairs exhausted declaration order and allocation levers.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796310790.6499496,
-  "score_before": 6640,
-  "score_after": 3405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
- },
- {
   "function": "func_8010C35C",
   "text": "Best verified saved candidate 4296 (revision 8c6f7baac6ee2cc21b59), no improvement. Baseline recompile confirms the sqrt obstacle: `sqrt` is not a known link symbol; target assembly has inline `cvt.d.s`, `sqrt.d`, `div.d`, `cvt.s.d`. `__builtin_sqrt` still emits jal to unknown symbol; `__builtin_sqrtf` emits sqrt.s but substantially worsens score/frame. Inline asm was rejected by the decomp validator ('matches must come from C'). Changing the initializer constant 3192.0f to 2000.0f matches target `lui $a1,0x44fa` (2000.0f) and improves the sqrtf candidate from 5515 to 5265, but remains below saved best. Next useful path: determine how this SN64 GCC lowers double sqrt from ordinary C without a library call, perhaps compiler/library idiom known to this project; don't retry inline asm or `__builtin_sqrt`. Main residual target frame 0x48 with single float spills swc1/lwc1; saved draft uses 0x60 and sdc1/ldc1.",
   "by": "codex-gpt-6-luna-low-20",
@@ -113051,14 +112972,6 @@
   "score_before": 1290,
   "score_after": 1290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:666391c4516f2fa0e8116563b9a1c3ef6ef9669e5b7d20b01b10ea3570310058"
- },
- {
-  "function": "func_80107554",
-  "text": "Saved best 791d78d0e02f6634f44c rechecked 3405. The target prologue clearly maps $s3=a1 and $s4=a0; candidate maps $s3=a0. try_local_repairs produced 6 options but only judged one (compile error from reused_param_alias using incompatible pointer); max tries reached, so other variants remain unjudged. A direct parameter reorder patch was denied by claim limit (6/6), no output/source change. Next step: on new claim, correct actual prototype from callers (arg0 is s16 and arg1 record pointer; arg2 byte/status vs arg3 output byte pointer are likely reversed in current draft) then rerun focused compile. Existing matched caller func_80106E34 shows arguments: s16 field, pointer at +0x10, byte at nested +0x17, byte pointer at +0x18.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796313955.192361,
-  "score_before": 3405,
-  "score_after": 3405
  },
  {
   "function": "func_8010D6F8",
@@ -114774,15 +114687,6 @@
   "created_at": 1796352449.3182578,
   "score_before": 1995,
   "score_after": 1995
- },
- {
-  "function": "func_80107554",
-  "text": "Stopped at low effort. Restored saved_best 791d78d0e02f6634f44c (historical 3405, not reverified). A cleaned-up stub (rev fb8223fabb35ae0130e9) scored 15179 and was discarded. Open residual: prologue saves arg1 in $s3 and arg0 in $s4 in the target; the draft swaps them. Next step: restore saved_best, reverify it once, then change the arg-to-local mapping (temp_s3 from arg0 vs arg1) and judge with compile_and_diff.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796352486.3783288,
-  "score_before": 15179,
-  "score_after": 15179,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
  },
  {
   "function": "func_8010C35C",
@@ -121060,15 +120964,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0684501abf7a103c7787c1347965be108b1b6f180e01f02286347b3d27a6724d"
  },
  {
-  "function": "func_80107554",
-  "text": "Saved best 70 (rev c7125256b4b1253fdf5f), 163/163 insns, clean typed C: global bank struct D_8004B420 {ent[0xA5] (0x10 each) at 0x928; u8 at 0x1378; slot[] {u16,u8,u8} at 0x1580}, s16 idx, direct D.slot[idx].field in the final call args (a cached slot pointer was wrong), block-local `Ent *e0` in the arg0&1 branch (took 210->70). Only diff: arg0 and arg1 callee-saved registers swapped (target arg1=$s3, arg0=$s4; 10 prologue/use rows). One variant gave an identical diff at 70 (block-local e1 in the else branch, the first in the batch). Next step (untested here): swap the order of `arg1->unk8 = arg0; arg1->unkB = idx;`, or try `s16 arg0` parameter, or copy arg1 to a local `Obj *obj = arg1;` before the arg0 test.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796504913.6214395,
-  "score_before": 1665,
-  "score_after": 70,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
- },
- {
   "function": "func_8010C35C",
   "text": "Clean rewrite compiled (attempt with `f64 sqrt(f64)`, score 4424; its __builtin_sqrtf-aliased-as-f64 diagnostic variant, revision ef3481457d10ad9214e4, saved 3557 before the 2000.0f fix). Facts: constant is 2000.0f (0x44FA0000), not 3192.0f; stack = three {x,y,z} f32 structs at 0x10 (d, y=0), 0x20 (n), 0x30 (zeroed, unused); `d2 != 0.0f`; v is only raised to *0x101F94 when !(v < *0x101F90) && v < *0x101F94. Blocker: target has bare cvt.d.s/sqrt.d with no errno check; declared sqrt gives check+call (extra $f20 save, frame 0x58). Other notes say func_80234B70's address range uses -ffast-math. Next step: recompile the `f64 sqrt(f64)` source under -ffast-math / -fno-math-errno once the user enables that profile for this address; no more sqrt spellings.",
   "by": "claude-sonnet-5-5-low-1",
@@ -125649,15 +125544,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:39939c760e2be545a3e5ebc0c055515b1fc5badb42df1da76180362c8e56ad56"
  },
  {
-  "function": "func_80107554",
-  "text": "Score 70 baseline (rev 3afb7c93abc324ce7358): registers/stack identical; only prologue copy ORDER and first arg0 test differ. Target: copies a1->s3, a3->s5, s5->s0(list), a0->s4, then `andi $a0,$a0,1; beqz $a0`. Candidate: copies a0->s4, a1->s3, a3->s5, s5->s0, then `andi $v0,$s4,1; beqz $v0`. Same s-reg mapping (arg0=s4,arg1=s3,arg3=s5,list=s0). Tried: local repairs (worse), if/else list assignment (identical output, score 70). Untested next steps: fresh local `t=arg0`/`(t=arg0)&1` for the first test only; no-brace if; list assigned by separate statement before test; declaration-order permutations. Next step: try those entry-structure variants (one batch stopped at max tries after variant 1).",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796554506.021419,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
- },
- {
   "function": "func_8027ED5C",
   "text": "Verified baseline 1000 (revision 5e67768d15b86d6cb15b). Sole structural diff: target twice emits bare guardless `div $zero,$v0,$s0; mfhi $v1` for `% 60`; candidate with u32 divisor emits divu+bnez/break7 (score 1000), and changing divisor to s32 emits div plus break6/bne -1 overflow guards (score 1800, worse). Per accepted matching tip, no pure-C % form yields the bare guardless div on sn-n64-281, so this is a compiler-codegen blocker rather than a source fix. Next agent: restore saved_best and either find a shape that proves divisor 60 nonzero/quotient not INT_MIN, or leave as near-match.\nu32 divisor (baseline 1000) vs s32 divisor (1800) for the two `% 60` operations.\ns32 produces guarded signed div with extra break6/bne -1; target has neither guard set.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -126928,5 +126814,119 @@
   "score_before": 430,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b8658858d85307be42feab51e418210b649617bc5ceda6da86bf674a124c7251"
+ },
+ {
+  "function": "func_80107554",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled; the m2c draft is unverified. It uses gcc-2.7.2-kmc flags, and the draft's M2C_FIELD offsets (0x933, 0x1580-0x1583) suggest the table struct layout still needs working out.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795538226.1272137,
+  "score_before": 9635,
+  "score_after": 9635
+ },
+ {
+  "function": "func_80107554",
+  "text": "Stub compile (score 16160, 2 of 163 insns) confirms the body is missing; the saved m2c draft does not compile on sn-n64-281 (undeclared D_80080000, exit 33). Target is 652 bytes / ~163 insns with frame 0x38, saving $s2-$s5 and calling func_801073A0, func_801073F4, func_801079E0 and func_801074D8. The draft's table offsets (0x928, 0x933, 0x1378, 0x1580-0x1583) need the table struct worked out from the assembly first. Next step: read get_assembly from the start, fix the D_80080000 declaration so the draft compiles, then compile once and fix the call/argument mismatch before touching registers.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795857641.515534,
+  "score_before": 16160,
+  "score_after": 16160,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
+ },
+ {
+  "function": "func_80107554",
+  "text": "Held claim now at 6 compiles since claim; release tool's 8-compile automatic threshold has not been met. Candidate c42a78e51c19d9c8ebdd compiled score 5910 with 63.7% match (142 candidate vs 163 target instructions); baseline historical only. We cannot responsibly continue without correcting source: one call still has 3 args to func_801073A0 although matched callee takes 2; other call fixed. ASM full end block (122-176) requires two independent texture addresses: each pointer masked with 0x03ffffff plus slot<<12, then passed as stack args to func_801079E0. Candidate has empty second texture branch and wrong D_80080000 expression yielding 0x8004C9A0 instead of expected D_80080000 (0x80080000 masked). Do not claim function finished; held lease is stalled while sorting source issues. Compiler is active sn-n64-272-0004.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795942001.4543703,
+  "score_before": 7490,
+  "score_after": 5910,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
+ },
+ {
+  "function": "func_80107554",
+  "text": "Session (claude-haiku-low-1): one compile of a rewritten draft scored 10170 (37.6%), worse than the saved best 5910 from codex-gpt-6-luna-low-1. Start from get_candidate(base=\"saved_best\"), not my rewrite. My draft used flat byte offsets on D_8004B420 (0x1580 table, entries at +0x1582/+0x1583, rows at +0x928/+0x933, +0x1378) and the target's pattern is `addiu $a1,$v0,%lo(D_8004B420)` x4 + `lui` x3 + `sb` to 0x1582/0x1583, which implies a real struct for the table rather than byte arithmetic. The first-row diff is the argument-save order (target saves $s3/$s5/$s0/$s4 in a different order than the candidate). Next step: keep the saved_best C, change only the one call to func_801073A0 to 2 args (per codex's note), then express the 0x1580 table as a struct array and rerun compile_and_diff before reordering saved registers.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795947883.2420552,
+  "score_before": 5910,
+  "score_after": 5910,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
+ },
+ {
+  "function": "func_80107554",
+  "text": "Saved candidate still scores 5910; one recheck and one source variation gave identical output. Attempted applicable local repairs (branch scalar lifetime, embedded call assignment, inline call/count); none were available. The unresolved early block target loads lbu before computing the table address; m2c expression currently makes GCC load it only once, so preserve the second lbu and reuse the global-base expression to recreate target's duplicate load/address formation. The cited prior D_8004B420 table indexing mismatch should be analyzed by target instruction order before further register tuning.\nSaved draft recompiled at 5910; tried available local repair families, none applicable.\nCompile reproduced same diff; this version lacks target's second lbu of var_s0[0] before forming table address.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795967995.577582,
+  "score_before": 5910,
+  "score_after": 5910,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
+ },
+ {
+  "function": "func_80107554",
+  "text": "Saved best (rev 791d78d0e02f6634f44c, score 3405) is a repair-generated draft with noisy temp_/var_/__repair_ names. My hand rewrite (rev 66ff576e937314814b2b) scored 6640, worse. Residual: target saves arg1 in $s3 and arg0 in $s4 (sw $s3 @0x24, move $s3,$a1 first); the draft has them swapped. The block structure (two table-slot checks on var_s0[0]/[1] with 0x933 and 0xFF tests, then func_801074D8 fallback) matches the draft. Next step: clean the saved draft's names (drop repair vars), then fix the saved-register assignment for arg0/arg1 before changing the table-offset arithmetic.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796289403.1307492,
+  "score_before": 6640,
+  "score_after": 6640,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
+ },
+ {
+  "function": "func_80107554",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me yet. Inherited draft has noisy temp_/var_/__repair_ names and a stray `inline_fn` wrapper; the handoff says the saved best (rev 791d78d0e02f6634f44c, score 3405) is the starting point. Residual on the prologue: target saves arg1 in $s3 and arg0 in $s4, the draft swaps them. Next step: restore 791d78d0e02f6634f44c and swap the initial assignments so arg1 lives in $s3 and arg0 in $s4 (the `move $s3,$a1` / `move $s4,$a0` order), then compile once.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796296795.560367,
+  "score_before": 3405,
+  "score_after": 3405
+ },
+ {
+  "function": "func_80107554",
+  "text": "Stopping at low effort. Clean rewrite (rev ac64c01428884faaf77c, score 8335) is worse than saved best 3405 (rev 791d78d0e02f6634f44c). Remaining diff is mostly prologue register mapping: target does move $s3,$a1; move $s4,$a0; move $s5,$a3, and the candidate swaps these, so most later rows differ. Next step: restore saved_best and fix only the prologue register assignment (arg1 in $s3, arg0 in $s4, arg3 in $s5).\nClean rewrite from target asm (rev ac64c01428884faaf77c): shared s0 pointer, three store branches, shared tail calling func_801079E0. Scored 8335.\nWorse than saved best 3405. Prologue register mapping is off; later differences follow from it.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796297947.6532688,
+  "score_before": 6640,
+  "score_after": 6640,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
+ },
+ {
+  "function": "func_80107554",
+  "text": "Verified saved best remains score 3405 on revision 791d78d0e02f6634f44c. Four no-improvement attempts: recompiled exact source; reordered `var_a1`/`temp_s3` assignments; changed arg1 from s32* to char*; split address+shift expression, then restored s32*. Best residual is prologue argument mapping: target move $s3,$a1 and $s4,$a0; some trial source variants reversed s3/s4 or did not change diff. Split large-value expression worsened to 3445. Stale undeclared D_80080000 error was false; current source declares it and compiles. Continue from saved_best and experiment with expression-level narrowing/aliases that force arg1 through $s3 before arg0 through $s4; prior deep repairs exhausted declaration order and allocation levers.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796310790.6499496,
+  "score_before": 6640,
+  "score_after": 3405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
+ },
+ {
+  "function": "func_80107554",
+  "text": "Saved best 791d78d0e02f6634f44c rechecked 3405. The target prologue clearly maps $s3=a1 and $s4=a0; candidate maps $s3=a0. try_local_repairs produced 6 options but only judged one (compile error from reused_param_alias using incompatible pointer); max tries reached, so other variants remain unjudged. A direct parameter reorder patch was denied by claim limit (6/6), no output/source change. Next step: on new claim, correct actual prototype from callers (arg0 is s16 and arg1 record pointer; arg2 byte/status vs arg3 output byte pointer are likely reversed in current draft) then rerun focused compile. Existing matched caller func_80106E34 shows arguments: s16 field, pointer at +0x10, byte at nested +0x17, byte pointer at +0x18.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796313955.192361,
+  "score_before": 3405,
+  "score_after": 3405
+ },
+ {
+  "function": "func_80107554",
+  "text": "Stopped at low effort. Restored saved_best 791d78d0e02f6634f44c (historical 3405, not reverified). A cleaned-up stub (rev fb8223fabb35ae0130e9) scored 15179 and was discarded. Open residual: prologue saves arg1 in $s3 and arg0 in $s4 in the target; the draft swaps them. Next step: restore saved_best, reverify it once, then change the arg-to-local mapping (temp_s3 from arg0 vs arg1) and judge with compile_and_diff.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796352486.3783288,
+  "score_before": 15179,
+  "score_after": 15179,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
+ },
+ {
+  "function": "func_80107554",
+  "text": "Saved best 70 (rev c7125256b4b1253fdf5f), 163/163 insns, clean typed C: global bank struct D_8004B420 {ent[0xA5] (0x10 each) at 0x928; u8 at 0x1378; slot[] {u16,u8,u8} at 0x1580}, s16 idx, direct D.slot[idx].field in the final call args (a cached slot pointer was wrong), block-local `Ent *e0` in the arg0&1 branch (took 210->70). Only diff: arg0 and arg1 callee-saved registers swapped (target arg1=$s3, arg0=$s4; 10 prologue/use rows). One variant gave an identical diff at 70 (block-local e1 in the else branch, the first in the batch). Next step (untested here): swap the order of `arg1->unk8 = arg0; arg1->unkB = idx;`, or try `s16 arg0` parameter, or copy arg1 to a local `Obj *obj = arg1;` before the arg0 test.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796504913.6214395,
+  "score_before": 1665,
+  "score_after": 70,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
+ },
+ {
+  "function": "func_80107554",
+  "text": "Score 70 baseline (rev 3afb7c93abc324ce7358): registers/stack identical; only prologue copy ORDER and first arg0 test differ. Target: copies a1->s3, a3->s5, s5->s0(list), a0->s4, then `andi $a0,$a0,1; beqz $a0`. Candidate: copies a0->s4, a1->s3, a3->s5, s5->s0, then `andi $v0,$s4,1; beqz $v0`. Same s-reg mapping (arg0=s4,arg1=s3,arg3=s5,list=s0). Tried: local repairs (worse), if/else list assignment (identical output, score 70). Untested next steps: fresh local `t=arg0`/`(t=arg0)&1` for the first test only; no-brace if; list assigned by separate statement before test; declaration-order permutations. Next step: try those entry-structure variants (one batch stopped at max tries after variant 1).",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796554506.021419,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:af4bde95766258f94de46fc3a615cdb12dfcf1950f31a86cb00053694ae17cb2"
  }
 ]
