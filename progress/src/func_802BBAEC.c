@@ -41,8 +41,8 @@ void func_802BBAEC(void) {
         rec = &D_80075568;
         v = rec->pos;
         v.y += *(f32 *)0x217FE4;
+        v.z += *(f32 *)0x217FE8;
         k = *(f32 *)0x217FE8;
-        v.z += k;
         v.x += k;
         func_802403D4(&rec->pos, &v, k);
         if (D_8006A510.unk78 == 0) {
