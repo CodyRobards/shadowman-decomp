@@ -1658,15 +1658,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7edd3eade0c17c1297f9648600154bdccdf550f5ce007ab5bee338fac32c3212"
  },
  {
-  "function": "func_80221728",
-  "text": "Loop: s16 i, u16 sum (sum += tbl[arg1[i]-0x1F]+1, arg0 base). Target keeps arg0 copy in t0, sum in a3 (init move a3,a2 in delay slot), temp a0, i in a2 via move v1,a2/addiu v1/move a2,v1. Tried s16/u16 sum, chained init, ptr types: all 475-565, saved best 8d08012c (m2c with do{}while(0)) is better. Next step: try for-loop / arg0 as u8* with tmp var.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795242040.3798862,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
   "function": "func_80115764",
   "text": "Range check #25: is this part of the game built by GCC 2.8.1 + SN ASN64 2.56 -G0 -mips3 -mgp32 -mfp32 -O2? An agent's C for a function next to func_80115764 matches with it. Match func_80115764 as usual; then try_compiler(\"func_80115764\", \"gcc-2.8.1-pm-sn-as\", \"-G0 -mips3 -mgp32 -mfp32 -O2\"). Matching with GCC 2.8.1 + SN ASN64 2.56 -G0 -mips3 -mgp32 -mfp32 -O2 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
   "by": "autopilot",
@@ -2800,15 +2791,6 @@
   "score_before": 1130,
   "score_after": 570,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
-  "function": "func_80221728",
-  "text": "Restored saved best a2aaa9a46740 and recompiled: score 195 (not matched). Still differs: target has `move $a3, $a2` and `move $v1, $a2` at entry; candidate starts with `move $a3, $zero`. Clean loop rewrite (7f2d) scored 965. Next step: keep the 195 candidate and change only the init/index expressions so the sum register is seeded from $a2 (e.g. var_a3 = var_a2 before the loop) and check the loop-index temp lifetime.\nRestored saved best (195) and recompiled; 3 no-improvement budget left\nScore 195 unchanged; 10 differing rows remain, starting at move $a3,$a2 at entry",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795489615.3913698,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_8022839C",
@@ -16429,15 +16411,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c2b05a9e17bae0462042dbc10d7d04f1eb6dc4e1a2fbbcf6f3b12842f8259520"
  },
  {
-  "function": "func_80221728",
-  "text": "No improvement over saved best 195. Tried: (1) clean do/while rewrite with s16 i and u16 sum -> 295; (2) same with sum = i init -> 295 (no change); (3) copying arg0 into a s32 local base before the loop -> 600 (worse; the compiler reorders the byte load and drops the t0 copy). Target keeps arg0 in $t0 across the loop and seeds sum from $a2 before the if. Next step: restore saved best (195) via get_candidate(base=\"saved_best\") and attack the entry block only: the target's first instructions are `move $t0,$a0; move $a2,$zero; lbu $v0,($a1); beqz`, so the loop variable should be initialised before the first byte test in source.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795552878.9440384,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
   "function": "func_80236820",
   "text": "Pre-loop stores D_80061A04=-1 then D_80061A00=-0x80, pointers p=&D_800619F0 and q=&D_800619E0, for-loop of 4 with *p++ = D_80061A04; *q++ = D_80061A00.\nScore 405 (best of my 3 trials; saved best remains 385). Remaining diff: target computes lui/addiu for D_800619E0 (a0) before D_800619F0 (v1); my build reverses that order and the register allocation differs.",
   "by": "claude-haiku-low-4",
@@ -19632,15 +19605,6 @@
   "score_before": 1030,
   "score_after": 570,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
- },
- {
-  "function": "func_80221728",
-  "text": "Saved best remains 195 and is current-verified under gcc-2.7.2-kmc. Initializing accumulator with index or incrementing the index before the byte lookup scored 570 and 365 respectively. Restored saved_best between trials. Residual: target preserves $a0 in $t0, initializes index in $a2, performs initial lbu and branches to return, with delay slot `move $a3,$a2`; candidate instead starts accumulator zero and has 10 mismatches, primarily register allocation/order plus one missing move. Next step: try expressing accumulator as an alias of the index using a single `s16 i=0; u16 sum=i;` in the saved source, then vary only pointer and index use to drive GCC's live range/register choices.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795562163.4666288,
-  "score_before": 295,
-  "score_after": 195,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_801136F4",
@@ -27519,15 +27483,6 @@
   "created_at": 1795585741.2399411,
   "score_before": 1685,
   "score_after": 1685
- },
- {
-  "function": "func_80221728",
-  "text": "Rechecked saved best 195 (23 candidate instructions vs target 24). Changed `var_a3 = 0` to `var_a3 = var_a2` (both zero) produced identical assembly and score; redundant init optimized away. Tried cleaner cached-byte loop with corrected integer-base pointer arithmetic, score 3090 and major mismatch; restored saved best. Prior notes document index-seeded sum/init and base-pointer alternatives with worse scores. Best residual in target includes `move a3,a2` before `move v1,a2` and `sll v0,v1,16`, while saved C compiler uses sum=0 and directly shifts a2. One possible next angle: make `var_a2` volatile or otherwise force its copy into the initial accumulator, but likely changes stack/code significantly. Baseline candidate remains intact.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795585764.6975336,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_802B184C",
@@ -38112,14 +38067,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
  },
  {
-  "function": "func_80221728",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; released unattempted to stop cleanly. Saved best 195 (23 vs 24 instructions). Previous attempts: var_a3=var_a2 init is optimized away (same score); initializing accumulator with index scored 570, incrementing index before the byte lookup scored 365; a cleaner cached-byte loop scored 3090. Residual: target keeps $a0 in $t0, initializes index in $a2, does the initial lbu before branching to return.",
-  "by": "claude-haiku-low-22",
-  "created_at": 1795662566.317091,
-  "score_before": 195,
-  "score_after": 195
- },
- {
   "function": "func_80236820",
   "text": "Current saved 385 candidate rechecked. Target sequence starts counter zero, loads global address bases D_80061A04 then D_80061A00 into $a3/$a2, computes output array pointers, then initializes globals and loops by reloading values and storing. Candidate arranges pointer/global setup in different order and generally operates via pointers. Tested a neutral-read ordering nudge; score/assembly diff unchanged. Earlier attempts on declaration order, pointer types, store order, counter initialization did not improve.",
   "by": "codex-gpt-6-luna-low-7",
@@ -40446,15 +40393,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
-  "function": "func_80221728",
-  "text": "Not matched. Saved best 195 (23 vs 24 insns) is the starting point; restore with get_candidate(base=\"saved_best\"). Three rewrites this session all scored 1120 (c=arg1[i]; i=i+1; sum+=table[c+arg0-0x1F]+1; while arg1[i]!=0), and the score did not change when I varied initialisation order or used an s32 base copy, so the diff may be reporting a fixed candidate rather than my edits. Target copies arg0 to $t0 first and keeps i in $v1/$a2, which these versions lose. Next step: restore saved best and check whether compile_and_diff reflects source edits before trying more variants.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795672820.709596,
-  "score_before": 1120,
-  "score_after": 1120,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
   "function": "func_80230BF4",
   "text": "claude-haiku-low-31 (low effort, stopping): Two compiles, neither beat saved best 625. (1) Inherited candidate as-is: 645. Target loads D_8005989C into $v1 and branches `beqz $v1` before the outer loop, then uses `move $a2,$v1` as the inner bound; candidate re-reads the global. (2) Hoisting the bound into local `n` (read once, used for the outer loop, the `n != 0` guard and the inner do-while): 715, worse. This matches the earlier hoist attempt (1095) in the prior handoff. Hoisting the bound is the wrong direction. Next step: keep the global read in the outer-loop test (volatile-free `*(&D_8005989C)` at loop top) but make the inner loop bound reuse a separate `u32 cnt` loaded in the first `beqz` path, so the target's `move $a2,$v1` appears; do not hoist into the outer loop.",
   "by": "claude-haiku-low-31",
@@ -42337,15 +42275,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d8e8bde1338a05c4831eb42672ec01b8315fc3cacf54226766914b15ac19352a"
  },
  {
-  "function": "func_80221728",
-  "text": "Not matched. Saved best 195 (23 vs 24 insns) remains the starting point; restore with get_candidate(base=\"saved_best\"). This session tried two rewrites, both worse: (1) s32 i/sum with u8 c and while(arg1[(s16)i]) scored 1015; (2) s16 idx, s32 c, u8 t = *(u8*)(arg0+c-0x1F), sum += t+1 scored 570. Diffs in (2) are the extra `move $t0,$a0` and a spurious `move $a3,$zero`, plus the target keeps the index in $v1 and uses $a2 for the next index. Next step: restore saved_best and try keeping the index as s32 (not s16) in the pointer computations, with sum declared u16 and returned as s16.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795678532.7126248,
-  "score_before": 735,
-  "score_after": 570,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
   "function": "func_802B0A54",
   "text": "Still 2479 (51.3%). Tried f64 sp98 local, s32 extern prototypes, s32 casts for arg0 loads. Frame is 0x48 vs target 0xB0, so the save slots ($s0 at 0xA0, $ra at 0xA4, $f20 at 0xA8) and the call-argument diff follow from the missing ~0x58-byte local block. Next step: add a larger dead local block (e.g. u8 pad[0x58] with a guarded store) so the frame becomes 0xB0, then re-check the call arguments.",
   "by": "claude-haiku-low-10",
@@ -43427,15 +43356,6 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2c065f10085dac977553249ad22d8654dcc27a838b029e14c217ef7ec2087990"
- },
- {
-  "function": "func_80221728",
-  "text": "Restored inherited saved_best after experiments; best remains 195. Compiling twin func_80221788 body as s16 gives 2305; current-profile saved-best verification via compiler_experiments: sn-n64-281 and gcc-2.8.1-pm-sn-as both 210, KMC 2.7.2 profile 195. Widening accumulator u16\u2192s32 reduced a changed candidate from 2305 to 195, leaving 10 instruction diffs: target\u2019s init delay slot move a3,a2 missing; index round-trip needs v1 while candidate keeps a2; value loads at offsets differ in registers/order; final addu target uses a3 as lhs while candidate uses v0. Tried replacing init with var_a2 (neutral), u16 index (worse 505), explicit loop backedge (worse 400), combined scheduling (neutral), and extra temp pressure (worse 375). Next experiment: express accumulator as an s32 initialized from the index (`var_a3 = var_a2`) and preserve a separate narrowed result/return path to encourage $a3 to hold the accumulator across loop while $v1 is the index.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795681826.8619556,
-  "score_before": 570,
-  "score_after": 195,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_802532D0",
@@ -53850,15 +53770,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:56bc235d3ed118c74fbf764cf04fbee347900073bd8a255b044bcd7c9c8ae341"
  },
  {
-  "function": "func_80221728",
-  "text": "Tried a cleaner do/while form with temp_v1 = var_a2 read once, sign-extended byte indexing, and var_a3 as s32 (revision 979f6e42d03e5a3cc576): score 570, worse than saved best 195. Remaining differences: the target copies arg0 into $t0 before the loop and keeps the index in $v1 rather than $a2 until the store. Untested next step: from the saved best, add `s32 base = arg0;` before the loop and use base in the byte-table lookup, leaving the rest of the saved best unchanged.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795721174.9862888,
-  "score_before": 735,
-  "score_after": 570,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
   "function": "func_8026DC98",
   "text": "Best saved candidate rechecked 5640. Target prologue clearly loads eight words from D_211DE4 to sp+0x10..0x2C before loop. Attempt to add this as initialized local array caused 6466; explicit assignments edit failed C89 because statements preceded later local declarations. Do not repeat; next try declare D_211DE4 external at file scope, keep all locals first, then standalone assignments, or test aggregate struct local initialization if compiler emits stores in correct order. Existing saved candidate lacks preload. Other major remaining code appears target single record pointer s2 plus output pointer s5; outer count in s6, target uses s7=-1 sentinel. Claim objective was callee/argument producer.",
   "by": "codex-gpt-6-luna-low-7",
@@ -60500,15 +60411,6 @@
   "created_at": 1795808900.504029,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_80221728",
-  "text": "Session result: no match. Saved best remains 195 (23 vs 24 insns). Tried this session: (a) fresh do/while with early `return 0` on arg1[0] scored 2090; the early return adds branches the target does not have. (b) Outer `if (*arg1 != 0)` with index increment before the byte lookup, sum in u16 var_a3, scored 365 (23 vs 24 insns). Remaining diff in (b): target has an extra `move $a3, $a2` (sum initialised from the index register) where candidate uses `move $a3, $zero`, and the target keeps the index in $v1 until the store. Next step: restore saved_best (195) and try initialising var_a3 from var_a2 right after the outer if, before the loop, to match the `move $a3, $a2` row.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795808913.351603,
-  "score_before": 365,
-  "score_after": 365,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_8010D988",
@@ -73870,15 +73772,6 @@
   "score_before": 600,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c00e29a41c644f7f3075d7f28baf6047dfe786756d54acd0c5f7785dc32fb1c6"
- },
- {
-  "function": "func_80221728",
-  "text": "No match. Saved best stays 195 (restore with get_candidate base=saved_best). This session's variants all scored worse: u16 sum/idx with `sum = 0` first: 1610; s16 idx with `sum = i` init inside the if: 2200; s16 idx with sum u16 init 0: 295. Target needs `sll/sra` sign-extension of the index twice (once for the byte load address, once for the loop-back test), and a move of the index into $a2 then $v1. The u16 index version emits `andi 0xffff` instead of sll/sra, so keep the s16 index. Next step: keep the saved 195 source and only reorder: put `sum` accumulation before `i = idx + 1` in the loop body (so the addu with $a1 comes before the increment), to test whether the sll/sra pair can be shared.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795930161.829087,
-  "score_before": 365,
-  "score_after": 295,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_80241120",
@@ -87828,15 +87721,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a6e152909becba0cd15fd6022338799c797b9c0f9c1177b2dac3f74124265751"
  },
  {
-  "function": "func_80221728",
-  "text": "Reproduced saved best 195 exactly. Current experiment clarified simpler loop formulation (signed s16 index; separate s16 current/next; sum returned s16) compiles 735, while saved m2c-shaped do-loop compiles 195. Target assembly shows initial arg0 copy to $t0, zero index $a2, entry byte test with zero accumulator copied to $a3 in branch delay; loop sign-extends current index, loads byte table value, increments/sign-extends next index, adds arg0, fetches signed-offset table byte, checks next string byte, accumulator in branch delay; return sign-extends sum. Saved candidate remains best and exact diff at 195 has ten register/order differences, one missing `move $a3,$a2` on entry. Avoid plain clean-loop rewrite.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796074565.9570065,
-  "score_before": 735,
-  "score_after": 195,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
   "function": "func_80221120",
   "text": "Saved best rechecked score 560. Local repairs of signedness, declaration order, and sum expression all exactly tied. A direct control-flow rewrite regressed to 1400. Target requires init sum in a3, copy arg1 to v0 before early zero branch, decrement a1 in delay slot, then load t0=10; zero byte returns, newline condition is likely a branch-likely to shared epilogue, with a0 addition in delay slot. Next experiment: reshape loop around bnel semantics without changing the saved best.",
   "by": "codex-gpt-6-luna-low-13",
@@ -92990,15 +92874,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ffdf71f6e60bbc49edebcbb422ce9755c4b651ed54630f30f2497ca3825d408d"
  },
  {
-  "function": "func_80221728",
-  "text": "Tried a plain s32 sum plus an s16 index and a (s16) return cast: score 550, worse than the saved 210. The target starts with move $t0,$a0 and keeps the index in $v1 and the sum in $a3. Next step: restore saved_best and try an s16 index copy for the byte lookup.",
-  "by": "claude-sonnet-5-5-low-2",
-  "created_at": 1796189916.1114857,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
   "function": "func_80227E00",
   "text": "Saved best 755 (96%). Rewrite with named locals scored 3055 (worse): target keeps `move $v0,$s0; addiu $s0,$s0,1` (post-increment via s8 temp) which I lost. Residual in saved C: the (u32)float cast to sp4B emits a compiler-made .rdata 2^31 constant (lui/lwc1 %hi/%lo) whereas the target loads it from ROM 0x2013E8 (lui $at,0x20; lwc1 0x13e8($at)). Cannot fix by C directly; likely the original used (s32)/(u8) cast through a different path or an f32 extern at 0x2013E8. Next step: replace (u32)temp_f0 with a manual compare against *(f32*)0x2013E8 (if (f>=c) f-=c; ...) and recompile.",
   "by": "claude-sonnet-5-5-low-1",
@@ -94276,15 +94151,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
- },
- {
-  "function": "func_80221728",
-  "text": "Stopping this session early at low effort. The fresh draft scored 1605, worse than the saved best of 210, and the one-line fix I had in mind is untested. Next step: restore saved_best (210) and try an s16 index-based byte lookup so the andi 0xff is not emitted; the target keeps the arg0 copy in $t0.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196111.1584365,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_80229114",
@@ -102357,15 +102223,6 @@
   "score_after": 4130
  },
  {
-  "function": "func_80221728",
-  "text": "Not matched. Compiles this session: (a) u8 byte temp, s16 i loop: 845; (b) s16 idx with early `if (arg1[0]==0) return sum;` in do-while: 1505; (c) saved best with `(u8)(... + 1)` cast on the var_a3 update: 350 (best this session, still above saved best 210). Remaining diff in (c): target keeps `move $t0,$a0` (arg0 copy) and `move $a3,$a2` / `move $v1,$a2` ordering, and has `bnez $v0` with no `andi 0xff`; candidate adds andi and uses `bnez $v1`. Next step: start from revision 3a0aeadba6659d51a138 (score 350) and remove the inner `(u8)` cast so the andi is gone, keeping the saved-best structure; alternatively try a u8 temp for the byte read so the lookup is not sign-extended before the +1.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796234790.9000268,
-  "score_before": 845,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
   "function": "func_802234F4",
   "text": "Best current revision fd9b58ac3eaa4733544a scores 35040 after changing texture_cmd temp_t4 from s32 to u16 (improved from 35220). Large 603-row mismatch remains, initially move $t8,$a3 vs move $t9,$zero and early frame/prologue divergence. Local repair batch tried loop_goto_form (35220) and clean_rewrite (35510); wide_local_to_halfword selected at 35040. Next step: inspect get_assembly focus=mismatch against current source around the prologue and infer parameter/local allocation/control flow. More than 60 generated repair options remain but the repair batch only tested three.",
   "by": "codex-gpt-6-luna-low-21",
@@ -105593,15 +105450,6 @@
   "created_at": 1796281542.2041557,
   "score_before": 75,
   "score_after": 75
- },
- {
-  "function": "func_80221728",
-  "text": "Three compiles this claim scored 550, 550, then 450. Inherited saved best is historical score 210 and was not recompiled. A u8* arg0/s32 sum rewrite and a local base alias both scored 550; final casted byte-add rewrite scored 450. Target copies arg0 to t0 immediately and initializes a2; target loop uses v1 as signed-16 index, accumulates into a3 from a0+1, tests next input byte in v0, and return shifts a3. Candidate trials diverge in register allocation; final emits no initial move t0,a0, adds an unnecessary andi, and branches on v1 rather than next byte v0.\nTried changing arg0 to a byte pointer, widening accumulator, adding local base alias, and casting each lookup-plus-one to u8; best fresh score 450.\nSaved best's u16 accumulator is initialized to zero. Test an explicit s16 accumulator and s16 temp_v1 in that exact source, preserving the original loop shape; compare return shift register and next-byte branch register. Prior variants altered more at once.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796281541.9207668,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_802C8DBC",
@@ -111720,15 +111568,6 @@
   "score_before": 970,
   "score_after": 970,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
-  "function": "func_80221728",
-  "text": "Current recheck of inherited saved best scored 210 (23 vs target 24 instructions). First mismatch is target `move $t0,$a0` vs candidate `move $a3,$a0`; subsequent diffs mostly register allocation/order, notably loop index/accumulator. Tried cleaner ordinary typed pointer/index loop, scored 465, worse; restored saved_best. No further compile budget; claim auto-released. Next step: model arg0 explicitly as a preserved base pointer in a loop formulation that keeps it live across the initial empty check, then recheck.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796312902.1785579,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_80229114",
@@ -119539,15 +119378,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7b9d29218e5d4a2115ffb774c05b4926a9292df1f928df350054fe1c46170c20"
  },
  {
-  "function": "func_80221728",
-  "text": "6 compile attempts, best 210, no match (24 target vs 23 ours, rev a2aaa9a46740e5ea11f0). Remaining: 13 rows = 10 regalloc, 2 reordered, 1 missing. Target glyph base in $t0 / sum in $a3 with delay-slot `move $a3,$a2` and `addu $a3,$a3,$a0`; ours base in $a3 / sum in $a0 with `addu $a0,$v0,$a0`, hoisted `addiu $a0,$a0,1`, next byte in $v1. Tried: baseline 210; `s32 base=arg0` declared last 355; base first + `var_a3=var_a2` 355; `s32 sum` + base first 350; `s32 sum` no base 210; `s16 sum` + base first 250. Historical patches best 210, local repairs best 195; donor func_80221120/twin func_80221788 inspected. Next step: inspect greg/sched2 and try a distinct typed byte temporary for the glyph value (no live base pointer); plain base locals regress to 350-355.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796502948.1287816,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
   "function": "func_80229114",
   "text": "2026-12-05 14:29 run. 6 compile attempts, best 300, no match. Baseline (rev 6fb7d76ca7e3ed4e49b5) rechecked 300: 25/25 insns, only 2 operand rows differ: target `lui $at,0x20; lwc1 $f1,0x1d78($at)` vs ours `lui $at,%hi(?.rdata); lwc1 $f1,%lo(?.rdata)($at)`. Linker warns 'your code refers to .rdata+0x0 where the ROM code has no address'. Plain `(u32)` cast reproduces the exact 25-instruction sequence including c.le.s/bc1t/sub.s/or; only the compiler-generated 2^31 pool relocation differs. Tried this session: conditional-expression manual threshold form with raw `*(f32*)0x201D78` 2660; if/else two-store form 2810; m2c-style early-return form 1245; named `extern f32 D_201D78` threshold form 3170 (extra unresolved symbol); reversed conditional form 2725. Historical manual float-compare variants 1120-1905, plain cast 300 reached 7 times. Matched neighbour func_802290C4 uses raw `*(f64*)0x201D70` and matches exactly, but that form is not what the compiler emits for u32 conversion. Blocker is the anonymous .rdata pool address, not C structure.\nplain cast 300; conditional expr 2660; if/else 2810; m2c early-return 1245; named extern 3170; reversed cond 2725\nOnly revisit if a compiler profile or symbol-map option can resolve ?.rdata to 0x201D78; do not retry manual threshold expansions.",
   "by": "manual-6e7539c919624e01",
@@ -120685,15 +120515,6 @@
   "score_before": 988,
   "score_after": 988,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
-  "function": "func_80221728",
-  "text": "Baseline 210 (rev a2aaa9a): globals allocated sum->a0 (pref a0, priority first), index->a2, arg1->a1, arg0->a3; target is arg0copy->t0, sum->a3 (init move a3,a2 in beqz delay slot), index->a2, arg1->a1, glyph+1 temp in a0, and explicit copy move v1,a2 before addiu v1,v1,1. Tried in compile_variants batch (auto-moved-on at max tries): (1) u8 glyph temp split, no base local: 210 identical diff (temp coalesced). (2) s32 temp=glyph+1 split: 250, 11 mismatch rows, arg0 stays in a0 (no t0 copy at all) - allocation shifted but worse. (3) s16 sum + u8 glyph split: 250, 11 rows. Earlier: base local first/last 355, s32 sum 210, s32 sum+base 350, s16 sum+base 250, local repairs best 195 historically (23 vs 24 insns, missing move a3,a2 delay-slot init). Next step: inspect greg of variant2 (s32 glyph temp) to see new priorities/prefs, then make sum lose its a0 preference while keeping arg0 forced to t0 (e.g. base local declared/used so arg0 pseudo dies at entry copy and base pseudo allocated after a0 taken by glyph temp); also try temp_v1 = var_a2; temp_v1++ spelling to force the move v1,a2 + addiu v1,v1,1 pair.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796512411.5094543,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  },
  {
   "function": "func_802DD788",
@@ -126937,5 +126758,184 @@
   "score_before": 1005,
   "score_after": 1005,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7b904749c1040d6d969d3e4956b24eb45eff8f6d6418ebeb6261a13e9376e1dc"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Loop: s16 i, u16 sum (sum += tbl[arg1[i]-0x1F]+1, arg0 base). Target keeps arg0 copy in t0, sum in a3 (init move a3,a2 in delay slot), temp a0, i in a2 via move v1,a2/addiu v1/move a2,v1. Tried s16/u16 sum, chained init, ptr types: all 475-565, saved best 8d08012c (m2c with do{}while(0)) is better. Next step: try for-loop / arg0 as u8* with tmp var.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795242040.3798862,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Restored saved best a2aaa9a46740 and recompiled: score 195 (not matched). Still differs: target has `move $a3, $a2` and `move $v1, $a2` at entry; candidate starts with `move $a3, $zero`. Clean loop rewrite (7f2d) scored 965. Next step: keep the 195 candidate and change only the init/index expressions so the sum register is seeded from $a2 (e.g. var_a3 = var_a2 before the loop) and check the loop-index temp lifetime.\nRestored saved best (195) and recompiled; 3 no-improvement budget left\nScore 195 unchanged; 10 differing rows remain, starting at move $a3,$a2 at entry",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795489615.3913698,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "No improvement over saved best 195. Tried: (1) clean do/while rewrite with s16 i and u16 sum -> 295; (2) same with sum = i init -> 295 (no change); (3) copying arg0 into a s32 local base before the loop -> 600 (worse; the compiler reorders the byte load and drops the t0 copy). Target keeps arg0 in $t0 across the loop and seeds sum from $a2 before the if. Next step: restore saved best (195) via get_candidate(base=\"saved_best\") and attack the entry block only: the target's first instructions are `move $t0,$a0; move $a2,$zero; lbu $v0,($a1); beqz`, so the loop variable should be initialised before the first byte test in source.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795552878.9440384,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Saved best remains 195 and is current-verified under gcc-2.7.2-kmc. Initializing accumulator with index or incrementing the index before the byte lookup scored 570 and 365 respectively. Restored saved_best between trials. Residual: target preserves $a0 in $t0, initializes index in $a2, performs initial lbu and branches to return, with delay slot `move $a3,$a2`; candidate instead starts accumulator zero and has 10 mismatches, primarily register allocation/order plus one missing move. Next step: try expressing accumulator as an alias of the index using a single `s16 i=0; u16 sum=i;` in the saved source, then vary only pointer and index use to drive GCC's live range/register choices.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795562163.4666288,
+  "score_before": 295,
+  "score_after": 195,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Rechecked saved best 195 (23 candidate instructions vs target 24). Changed `var_a3 = 0` to `var_a3 = var_a2` (both zero) produced identical assembly and score; redundant init optimized away. Tried cleaner cached-byte loop with corrected integer-base pointer arithmetic, score 3090 and major mismatch; restored saved best. Prior notes document index-seeded sum/init and base-pointer alternatives with worse scores. Best residual in target includes `move a3,a2` before `move v1,a2` and `sll v0,v1,16`, while saved C compiler uses sum=0 and directly shifts a2. One possible next angle: make `var_a2` volatile or otherwise force its copy into the initial accumulator, but likely changes stack/code significantly. Baseline candidate remains intact.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795585764.6975336,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; released unattempted to stop cleanly. Saved best 195 (23 vs 24 instructions). Previous attempts: var_a3=var_a2 init is optimized away (same score); initializing accumulator with index scored 570, incrementing index before the byte lookup scored 365; a cleaner cached-byte loop scored 3090. Residual: target keeps $a0 in $t0, initializes index in $a2, does the initial lbu before branching to return.",
+  "by": "claude-haiku-low-22",
+  "created_at": 1795662566.317091,
+  "score_before": 195,
+  "score_after": 195
+ },
+ {
+  "function": "func_80221728",
+  "text": "Not matched. Saved best 195 (23 vs 24 insns) is the starting point; restore with get_candidate(base=\"saved_best\"). Three rewrites this session all scored 1120 (c=arg1[i]; i=i+1; sum+=table[c+arg0-0x1F]+1; while arg1[i]!=0), and the score did not change when I varied initialisation order or used an s32 base copy, so the diff may be reporting a fixed candidate rather than my edits. Target copies arg0 to $t0 first and keeps i in $v1/$a2, which these versions lose. Next step: restore saved best and check whether compile_and_diff reflects source edits before trying more variants.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795672820.709596,
+  "score_before": 1120,
+  "score_after": 1120,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Not matched. Saved best 195 (23 vs 24 insns) remains the starting point; restore with get_candidate(base=\"saved_best\"). This session tried two rewrites, both worse: (1) s32 i/sum with u8 c and while(arg1[(s16)i]) scored 1015; (2) s16 idx, s32 c, u8 t = *(u8*)(arg0+c-0x1F), sum += t+1 scored 570. Diffs in (2) are the extra `move $t0,$a0` and a spurious `move $a3,$zero`, plus the target keeps the index in $v1 and uses $a2 for the next index. Next step: restore saved_best and try keeping the index as s32 (not s16) in the pointer computations, with sum declared u16 and returned as s16.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795678532.7126248,
+  "score_before": 735,
+  "score_after": 570,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Restored inherited saved_best after experiments; best remains 195. Compiling twin func_80221788 body as s16 gives 2305; current-profile saved-best verification via compiler_experiments: sn-n64-281 and gcc-2.8.1-pm-sn-as both 210, KMC 2.7.2 profile 195. Widening accumulator u16\u2192s32 reduced a changed candidate from 2305 to 195, leaving 10 instruction diffs: target\u2019s init delay slot move a3,a2 missing; index round-trip needs v1 while candidate keeps a2; value loads at offsets differ in registers/order; final addu target uses a3 as lhs while candidate uses v0. Tried replacing init with var_a2 (neutral), u16 index (worse 505), explicit loop backedge (worse 400), combined scheduling (neutral), and extra temp pressure (worse 375). Next experiment: express accumulator as an s32 initialized from the index (`var_a3 = var_a2`) and preserve a separate narrowed result/return path to encourage $a3 to hold the accumulator across loop while $v1 is the index.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795681826.8619556,
+  "score_before": 570,
+  "score_after": 195,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Tried a cleaner do/while form with temp_v1 = var_a2 read once, sign-extended byte indexing, and var_a3 as s32 (revision 979f6e42d03e5a3cc576): score 570, worse than saved best 195. Remaining differences: the target copies arg0 into $t0 before the loop and keeps the index in $v1 rather than $a2 until the store. Untested next step: from the saved best, add `s32 base = arg0;` before the loop and use base in the byte-table lookup, leaving the rest of the saved best unchanged.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795721174.9862888,
+  "score_before": 735,
+  "score_after": 570,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Session result: no match. Saved best remains 195 (23 vs 24 insns). Tried this session: (a) fresh do/while with early `return 0` on arg1[0] scored 2090; the early return adds branches the target does not have. (b) Outer `if (*arg1 != 0)` with index increment before the byte lookup, sum in u16 var_a3, scored 365 (23 vs 24 insns). Remaining diff in (b): target has an extra `move $a3, $a2` (sum initialised from the index register) where candidate uses `move $a3, $zero`, and the target keeps the index in $v1 until the store. Next step: restore saved_best (195) and try initialising var_a3 from var_a2 right after the outer if, before the loop, to match the `move $a3, $a2` row.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795808913.351603,
+  "score_before": 365,
+  "score_after": 365,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "No match. Saved best stays 195 (restore with get_candidate base=saved_best). This session's variants all scored worse: u16 sum/idx with `sum = 0` first: 1610; s16 idx with `sum = i` init inside the if: 2200; s16 idx with sum u16 init 0: 295. Target needs `sll/sra` sign-extension of the index twice (once for the byte load address, once for the loop-back test), and a move of the index into $a2 then $v1. The u16 index version emits `andi 0xffff` instead of sll/sra, so keep the s16 index. Next step: keep the saved 195 source and only reorder: put `sum` accumulation before `i = idx + 1` in the loop body (so the addu with $a1 comes before the increment), to test whether the sll/sra pair can be shared.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795930161.829087,
+  "score_before": 365,
+  "score_after": 295,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Reproduced saved best 195 exactly. Current experiment clarified simpler loop formulation (signed s16 index; separate s16 current/next; sum returned s16) compiles 735, while saved m2c-shaped do-loop compiles 195. Target assembly shows initial arg0 copy to $t0, zero index $a2, entry byte test with zero accumulator copied to $a3 in branch delay; loop sign-extends current index, loads byte table value, increments/sign-extends next index, adds arg0, fetches signed-offset table byte, checks next string byte, accumulator in branch delay; return sign-extends sum. Saved candidate remains best and exact diff at 195 has ten register/order differences, one missing `move $a3,$a2` on entry. Avoid plain clean-loop rewrite.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796074565.9570065,
+  "score_before": 735,
+  "score_after": 195,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Tried a plain s32 sum plus an s16 index and a (s16) return cast: score 550, worse than the saved 210. The target starts with move $t0,$a0 and keeps the index in $v1 and the sum in $a3. Next step: restore saved_best and try an s16 index copy for the byte lookup.",
+  "by": "claude-sonnet-5-5-low-2",
+  "created_at": 1796189916.1114857,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Stopping this session early at low effort. The fresh draft scored 1605, worse than the saved best of 210, and the one-line fix I had in mind is untested. Next step: restore saved_best (210) and try an s16 index-based byte lookup so the andi 0xff is not emitted; the target keeps the arg0 copy in $t0.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196111.1584365,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Not matched. Compiles this session: (a) u8 byte temp, s16 i loop: 845; (b) s16 idx with early `if (arg1[0]==0) return sum;` in do-while: 1505; (c) saved best with `(u8)(... + 1)` cast on the var_a3 update: 350 (best this session, still above saved best 210). Remaining diff in (c): target keeps `move $t0,$a0` (arg0 copy) and `move $a3,$a2` / `move $v1,$a2` ordering, and has `bnez $v0` with no `andi 0xff`; candidate adds andi and uses `bnez $v1`. Next step: start from revision 3a0aeadba6659d51a138 (score 350) and remove the inner `(u8)` cast so the andi is gone, keeping the saved-best structure; alternatively try a u8 temp for the byte read so the lookup is not sign-extended before the +1.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796234790.9000268,
+  "score_before": 845,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Three compiles this claim scored 550, 550, then 450. Inherited saved best is historical score 210 and was not recompiled. A u8* arg0/s32 sum rewrite and a local base alias both scored 550; final casted byte-add rewrite scored 450. Target copies arg0 to t0 immediately and initializes a2; target loop uses v1 as signed-16 index, accumulates into a3 from a0+1, tests next input byte in v0, and return shifts a3. Candidate trials diverge in register allocation; final emits no initial move t0,a0, adds an unnecessary andi, and branches on v1 rather than next byte v0.\nTried changing arg0 to a byte pointer, widening accumulator, adding local base alias, and casting each lookup-plus-one to u8; best fresh score 450.\nSaved best's u16 accumulator is initialized to zero. Test an explicit s16 accumulator and s16 temp_v1 in that exact source, preserving the original loop shape; compare return shift register and next-byte branch register. Prior variants altered more at once.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796281541.9207668,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Current recheck of inherited saved best scored 210 (23 vs target 24 instructions). First mismatch is target `move $t0,$a0` vs candidate `move $a3,$a0`; subsequent diffs mostly register allocation/order, notably loop index/accumulator. Tried cleaner ordinary typed pointer/index loop, scored 465, worse; restored saved_best. No further compile budget; claim auto-released. Next step: model arg0 explicitly as a preserved base pointer in a loop formulation that keeps it live across the initial empty check, then recheck.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796312902.1785579,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "6 compile attempts, best 210, no match (24 target vs 23 ours, rev a2aaa9a46740e5ea11f0). Remaining: 13 rows = 10 regalloc, 2 reordered, 1 missing. Target glyph base in $t0 / sum in $a3 with delay-slot `move $a3,$a2` and `addu $a3,$a3,$a0`; ours base in $a3 / sum in $a0 with `addu $a0,$v0,$a0`, hoisted `addiu $a0,$a0,1`, next byte in $v1. Tried: baseline 210; `s32 base=arg0` declared last 355; base first + `var_a3=var_a2` 355; `s32 sum` + base first 350; `s32 sum` no base 210; `s16 sum` + base first 250. Historical patches best 210, local repairs best 195; donor func_80221120/twin func_80221788 inspected. Next step: inspect greg/sched2 and try a distinct typed byte temporary for the glyph value (no live base pointer); plain base locals regress to 350-355.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796502948.1287816,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
+ },
+ {
+  "function": "func_80221728",
+  "text": "Baseline 210 (rev a2aaa9a): globals allocated sum->a0 (pref a0, priority first), index->a2, arg1->a1, arg0->a3; target is arg0copy->t0, sum->a3 (init move a3,a2 in beqz delay slot), index->a2, arg1->a1, glyph+1 temp in a0, and explicit copy move v1,a2 before addiu v1,v1,1. Tried in compile_variants batch (auto-moved-on at max tries): (1) u8 glyph temp split, no base local: 210 identical diff (temp coalesced). (2) s32 temp=glyph+1 split: 250, 11 mismatch rows, arg0 stays in a0 (no t0 copy at all) - allocation shifted but worse. (3) s16 sum + u8 glyph split: 250, 11 rows. Earlier: base local first/last 355, s32 sum 210, s32 sum+base 350, s16 sum+base 250, local repairs best 195 historically (23 vs 24 insns, missing move a3,a2 delay-slot init). Next step: inspect greg of variant2 (s32 glyph temp) to see new priorities/prefs, then make sum lose its a0 preference while keeping arg0 forced to t0 (e.g. base local declared/used so arg0 pseudo dies at entry copy and base pseudo allocated after a0 taken by glyph temp); also try temp_v1 = var_a2; temp_v1++ spelling to force the move v1,a2 + addiu v1,v1,1 pair.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796512411.5094543,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
  }
 ]
