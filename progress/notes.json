@@ -3252,15 +3252,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e3eae2761034d0edf0747772601a239ddb8b4e576efaceca7784ee0c666ddc75"
  },
  {
-  "function": "func_8022C110",
-  "text": "Not matched. Plain-C rewrite (row loop with a3 wrap, copy from arg0+0xC data into D_80059794) scored 1395, worse than saved best 435. Target keeps arg1 as andi $a1,0xff then srl $a1,1 (the >>1 is on arg1, and a3 is seeded from it), and the destination base lui/lw is hoisted outside the loops. Next step: seed a3 from (arg1 & 0xff) >> 1 before the loops, and hoist D_80059794 into a local base pointer.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795490622.998235,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
   "function": "func_80236FA0",
   "text": "Best score remains 115 (97.4%, 46 vs 45 instructions), full supplied candidate rechecked. Differences are return register allocation: candidate uses $v1 plus final move $v0,$v1; target holds result in $v0 throughout. Attempts: direct-return branch edit accidentally stubbed function; reverted. Rewriting initial condition as `if (field == 0 || ...)` scored 210 and changed entry branch target/delay slot, so revert. An incomplete nested-if edit failed parse and was discarded. Saved best is unchanged original candidate; the called function signature is known as `s32 func_80103B98(s32)`.\nRechecked draft; tested changing first assignment to early return and tested inverted outer condition; both failed to improve (stub score 4107, inversion score 210).\nBest 115 has 4 differences: $v0 target vs $v1 candidate for return initialization, success value, clear value, plus redundant final move.",
   "by": "codex-gpt-6-luna-low-3",
@@ -20143,15 +20134,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f80a293fcda5202cac8430bc5cf2d197f33963a1aa26f4bd20784580f78641d1"
  },
  {
-  "function": "func_8022C110",
-  "text": "Rechecked saved-best candidate scores 370 (92.1%), target and candidate both 47 instructions. Tried exact saved candidate unchanged; same score and output. Target assembly excerpt confirms outer loops: width half = arg0[4]>>1 in t1; seed a1=(arg1&0xff)>>1; t3 byte offset, a3=a2+a1; normalize a3 modulo t1 via slt/beql delay-slot subu; load source arg0+0xC and global base D_80059794 in loop; row increment. Candidate allocates seed and byte offsets differently (andi a3, redundant moves, global address hoisted differently), causing 16 row mismatches. No verified improvement; preserve saved best.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795569444.5010374,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
   "function": "func_802304E0",
   "text": "Saved-best candidate freshly recompiled: 880 score, 48 instructions, matching historical. Simpler structured loop rewrite collapsed frame/call layout and scored 1942, so avoid. Saved candidate residual 20 differing rows, target has arg0 in s3, loop counter s1, flagged ID in s2, found result moved to s0 and beqz; current C allocation differs: target stack frame -0x28, saves s3@1c, ra@20, s2@18, s1@14, s0@10. C contains repair artifacts (__repair_entry_var_s1 and call-balance branch) that appear to induce extra jal func_802304E0+0xa4 and weird result moves. Current verified best remains 880; no improvement.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22489,15 +22471,6 @@
   "score_before": 1025,
   "score_after": 1025,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
- },
- {
-  "function": "func_8022C110",
-  "text": "Not matched. One clean-rewrite attempt (a1=arg1&0xff, seed a3=a1>>1, per-row wrap loop, copy from arg0+0xC into D_80059794, final call with half*rows) scored 2340, worse than saved best 370. Target keeps srl on arg1 before andi 0xff, loads lbu 5($a0) twice, and hoists lui D_80059794 above the loops. Next step: start from saved_best (370) and change only the lui hoist, not a full rewrite.\nClean rewrite of the whole body with recomputed seed and loop control.\nScored 2340, worse than saved 370.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795577537.2308671,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
   "function": "func_802304E0",
@@ -28021,15 +27994,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0ddadfe50ecdac009b9d8f79445875faf5d473a2d466d09cdc4a492e2ec264ad"
  },
  {
-  "function": "func_8022C110",
-  "text": "Recompiled saved best (4ba5c82dcde1b01de33e): score 370, unchanged from history. Nothing new learned. Remaining diffs: target does srl $a1 before andi, and computes a3=a2+a1 right after the beqz; candidate has extra move $t1,$t3 and wrong reg allocation for the loop seed. Next step: rewrite the outer loop so the seed a1 is (arg1&0xff)>>1 used directly as the row base, and drop the temp_a1 wrapper.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795587028.2952962,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
   "function": "func_8023AFD0",
   "text": "Recompiled the saved candidate unchanged. It scores 330 (93.2%), 49 insns on each side.\nNo change from the saved score. Target loads 0x88(s1) and D_8007BDF4 before the 0x60 store. Ours stores 0x60 first. The branch differs by one word at [39].",
   "by": "claude-haiku-low-6",
@@ -29208,15 +29172,6 @@
   "score_before": 1190,
   "score_after": 1190,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:52857e654d4ac641cf3eeae500268ac42034d0e173555b144ae3829e420f611a"
- },
- {
-  "function": "func_8022C110",
-  "text": "Baseline saved revision 4ba5c82dcde1b01de33e freshly rechecked at 370. Tested collapsing the artificial `arg1 &= 0xff; arg1=arg1_in;` into `arg1=arg1_in & 0xff;`; scored 410 (worse), changing allocation/ordering and shifting mask onto a3. Discard. Remaining target target entry sequence includes andi a1, srl a1, andi a1; target computes row seed `a3=a2+a1` immediately after zero-row branch delay slot. Saved draft extra temp assignments and misallocates row seed (move t1,t3). Further source-shaping needed; extensive previous rewrites/permutations largely worse/neutral. Keep saved best.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795588909.1699162,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
   "function": "func_802304E0",
@@ -38208,14 +38163,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:a8d1ed0f3a11f49e2edd5f6dac4d7b2a49a59b914347be5f4f16de4c213e7cbd"
  },
  {
-  "function": "func_8022C110",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Inherited candidate is messy repair output and fails to compile as written (SN64 exit status 33, D_80059794 declaration issue). Saved best 370 (revision 4ba5c82dcde1b01de33e) is the baseline to restore. Next step: restore saved best, then rewrite the outer loop with a clean declaration of D_80059794 and seed a1 as (arg1 & 0xff) >> 1 before the andi, per the target's srl-before-andi order.",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795664040.0217369,
-  "score_before": 370,
-  "score_after": 370
- },
- {
   "function": "func_80228ED0",
   "text": "Not matched; saved best stays 390. This session tried a struct-pointer local for &D_80059670 (fe81a07b473f1a3babc8): 410, worse. Residual is register allocation: the target keeps arg0 in $s1 and arg1 in $s0 with the D_80059670 base in $s2; the candidates put arg0 in $s2. Also the candidate gets an extra `move $s2,$a0` the target does not have. Next step: restore saved_best (552338aa79c2f29991d9) and try declaring arg0 as the later-used value so it is spilled to 0x14($sp), not 0x18($sp).",
   "by": "claude-haiku-low-22",
@@ -41067,15 +41014,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
  },
  {
-  "function": "func_8022C110",
-  "text": "Saved best 4ba5c82dcde1b01de33e (370) remains best. Tried this session: (1) clean m2c-style rewrite using `temp_a1 = ((u32)(arg1 & 0xFF) >> 1) & 0xFF;` and 3 params -> 810 (loses target's entry `andi $a1,0xff; srl $a1,1`, shifts into t0/v0); (2) `arg1 = arg1_in & 0xFF; arg1 = ((u32)arg1) >> 1;` + `s32 arg3` + `var_t3 = arg1;` -> 385 (best of my rewrites; `srl $a1` and s32 arg3 remove the extra `sra`/`andi $a3`, but loses target's second `andi $a1,0xff` after the guard and misallocates temp_t1 into $t3); (3) removing `__repair_temp_t1_arm` and using temp_t1 directly -> 420. Residual in all: target's post-guard `andi $a1,$a1,0xff` (temp_a1) and `addu $a3,$a2,$a1` at loop bottom are not reproduced; compiler folds the second mask away because `(arg1&0xff)>>1` is already 8-bit.\nclean m2c rewrite (810); unsigned-shifted arg1 with s32 arg3 (385); deleting __repair_temp_t1_arm (420)\nTarget's post-guard `andi $a1,$a1,0xff` is optimized away; temp_t1 lands in $t3 with extra `move $t1,$t3` copies.",
-  "by": "opencode-hy4-flash-free-13",
-  "created_at": 1795674835.1814125,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
   "function": "func_801046A0",
   "text": "Saved best revision 3b5a7723484ebc5249e8 rechecks at score 110. No improvement in 4 attempts. Target argument saves are s2=arg0,s5=arg1,s6=arg2,s7=arg3; retry counter s4. Conventional if/return exploratory score 825 remains worse.\nEquivalent control-flow rewrites including if/return; none beat saved best.\nNo saved-best edits.",
   "by": "codex-gpt-6-luna-low-7",
@@ -42345,14 +42283,6 @@
   "score_before": 3087,
   "score_after": 685,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:e2eb2bf9d91204ad1a0a2c2969a7ee9dc12aa925f98380197872a9cea8256b73"
- },
- {
-  "function": "func_8022C110",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 370 (rev 4ba5c82dcde1b01de33e) is a messy repair output; its notes say it fails to compile (SN64 exit 33, D_80059794 declaration problem). Clean m2c-style rewrite with `temp_a1 = ((u32)(arg1 & 0xFF) >> 1) & 0xFF;` scored 810 and loses the target's `andi $a1,0xff; srl $a1,1` entry shape. Next step, untested: rewrite the outer loop from scratch with one clean declaration of D_80059794 and seed a1 with the same andi/srl pair, keeping the saved 370 as fallback.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795679693.2660306,
-  "score_before": 370,
-  "score_after": 370
  },
  {
   "function": "func_802CC388",
@@ -46049,15 +45979,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:f4c6842f03f25558196146635faa31c5ca2a3f8040940a3741b1d3a434451377"
  },
  {
-  "function": "func_8022C110",
-  "text": "Inherited candidate (rev 4ba5c82dcde1b01de33e, saved 370) does not compile (undeclared D_80059794, SN64 exit 33). Clean rewrite with `extern s32 D_80059794`, u8 *arg0, and outer loop off/i and inner j/a3 scored 780; with u32 start/t1 it scored 580. Both are worse than 370. Structure from asm: a1 = (a1&0xFF)>>1 kept in a1 (andi then srl); t1 = arg0[4]>>1; outer loop over arg0[5] with off (t3) += t1; inner j over t1 with a3 = a1 + j wrapped by -t1 when >= t1; store D+off+a3 = arg0[0xC]+off+j; tail call func_80103480(arg0[0xC], D, t1*arg0[5], a3). Remaining diffs: the andi/srl prologue and beqz on t1 (target branches on t1 at entry, our version on a shifted temp). Next step: write the prologue as `u32 a1h = arg1; a1h &= 0xFF; a1h >>= 1;` and keep t1 as the beqz target.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795691853.1026707,
-  "score_before": 780,
-  "score_after": 580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
   "function": "func_80246720",
   "text": "Current-input recheck confirms saved best 1774. Target uses a -1 sentinel in $s3, loop count in $s2, and a 0x30 frame; candidate uses 0x28 and different branch forms. Adding unused sentinel declaration/assignment did not change output. Strongest avenue is reconstruct target's explicit early-exit loop with sentinel and likely typed struct/member accesses to induce target callee-saved register allocation; current candidate omitted call/declaration evidence. Saved best retained.",
   "by": "codex-gpt-6-luna-low-7",
@@ -47114,15 +47035,6 @@
   "score_before": 4805,
   "score_after": 4805,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:45563269cc5d46371229e799438f29d91ec9f2ad1791d8b9ee6081e7a6ed3b54"
- },
- {
-  "function": "func_8022C110",
-  "text": "Clean rewrite compiled this session scored 795, worse than the saved best of 370 (which fails to compile as written). Rewrite: off = (arg1 & 0xFF) >> 1; width = arg0[4] >> 1; outer do-while over arg0[5] with t3 += width; inner do-while over j < width storing D[t3 + a3] = src[t3 + j], where a3 = off+j wrapped once by subtracting width when >= width. Differences: target uses srl (unsigned) for the a1 shift, so declare off as u32 and the mask as u8 before shifting; target's beqz on width skips to the outer-loop tail, and it reloads D_80059794 into a different register. Next step: restore saved best 370 via get_candidate(base=\"saved_best\"), then change only the offset to an unsigned shift (u32 off = (u8)arg1 >> 1) and fix the D_80059794 declaration so it compiles.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795695384.3333197,
-  "score_before": 795,
-  "score_after": 795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
   "function": "func_80253BA0",
@@ -48729,14 +48641,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:92191a475e0e9df970936d4584ee2ca30a7e6afc54322e52f4662d012c989a19"
  },
  {
-  "function": "func_8022C110",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling. The inherited candidate (saved best 370, rev 4ba5c82dcde1b01de33e) fails to compile: SN64 exit 33, and D_80059794 is used before a usable declaration. Next step: restore saved best, then rewrite the outer loop with one clean `extern volatile int D_80059794;` declaration and no duplicate temporaries, then compile once.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795701171.078557,
-  "score_before": 370,
-  "score_after": 370
- },
- {
   "function": "func_802C15D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Inherited candidate is a repair-generated mess (undeclared D_2C1034 and D_80075518 in machine draft, __repair_record_var_s0 casts) at saved best 3332 (61.7%). Prologue differs: target saves $fp at 0x38 and moves arg0 to $fp; candidate saves $s7 at 0x34. Next step: rewrite cleanly from get_assembly with a plain struct loop (record stride 9 words, condition on field_8==1 and field_0 == *(s32*)D_8002DBD0), then fix the prologue register choice by making arg0 a loop-invariant used only after the loop-body call.",
   "by": "claude-haiku-low-4",
@@ -49972,15 +49876,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:2bff3d0ae4560e2de0500bf5031578c89bde79f8753006fefc7fdcb9148637d8"
  },
  {
-  "function": "func_8022C110",
-  "text": "Not matched. Inherited saved best (370, rev 4ba5c82d) does not compile: D_80059794 declared badly and temporaries are duplicated. My one clean attempt was an unfinished placeholder (3275, inner loop body empty), so it is not evidence. Target: entry does andi $a1,0xff; srl $a1,1, then loops over arg0[5] with lbu/sb copy and subu wraparound on $a3 (step $t1). Next step: restore saved_best, declare `extern volatile int D_80059794;` once, and write the real inner loop body with the wraparound `if (a3 >= half) a3 -= half;`.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795705911.6247385,
-  "score_before": 3275,
-  "score_after": 3275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
   "function": "func_802416BC",
   "text": "I ran bounded experiments on the recovered candidate. Guard inversion did not change score (2961); an initialized f32 local alone preserved score; referencing it in the comparison or the output zero store regressed to 3286 and 3261. Current candidate is 91873d5c330ed123c371 (3261); saved best remains 2961 at cc0617663423862facc8. Target assembly has a 0x40 frame, saves s0-s5/ra/fs0, uses likely branches with pointer increments in delay slots, spills two intermediate floats at 0x10(sp), and stores fs0 at +0x7C. Candidate has a 0x38 frame and 96 vs target 95 instructions. Next promising step: model the target's dot-product/negation temporary lifetimes and try to induce the two 0x10(sp) spills and fs0 zero register allocation. A stale-revision repair attempt was rejected with no compile.",
   "by": "codex-gpt-6-luna-low-7",
@@ -50963,15 +50858,6 @@
   "score_before": 3084,
   "score_after": 3084,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d479b27dffad72efe284f281d677e49094a0d840b759d64f663649e161cf9612"
- },
- {
-  "function": "func_8022C110",
-  "text": "Clean rewrite (rev eba2f0885bbceafce7c9) scored 1795, worse than saved best 370 (rev 4ba5c82dcde1b01de33e, which doesn't compile: D_80059794 declaration problem, SN64 exit 33). Decoded control flow from asm: n=(u8)a1>>1; t1=s[4]>>1; outer loop over i<s[5] with base+=t1 per iteration (skipped inner when t1==0); inner loop j<t1 with w=n, wrap if w>=t1 (w-=t1), dst[base+w]=src[base+j], w=j+n; then tail call func_80103480(src, D_80059794, t1*s[5], w). Next step: restore saved best, fix only the declaration so it compiles, then target the `andi $a1,$a1,0xff` entry shape and the `lw $v1,0xc($a0)` ordering; or inline the loop with the global read at each store.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795710330.5817828,
-  "score_before": 1795,
-  "score_after": 1795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
   "function": "func_802A7C3C",
@@ -56198,15 +56084,6 @@
   "score_before": 1035,
   "score_after": 1035,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c6e86376c718edcb8625f307a819360fcdcd9ee745c4d68262f36e9d5faccb0e"
- },
- {
-  "function": "func_8022C110",
-  "text": "Not matched. Saved best 370 (rev 4ba5c82d) does not compile (undeclared D_80059794). My clean rewrite (rev fb4e6245, global u8 *D_80059794, outer/inner loops over t1=arg0[4]>>1 and n=arg0[5]) scored 1760, worse. Target shape: a3 is reset to a1 each outer pass, the inner loop recomputes a3=a2+a1 at its end, and the final call passes t1*n and a3. The target also has an arg0[5] pre-check and `andi a1,0xff` at entry; the rewrite lacks both. Next step: fix the prologue (andi a1 before the srl, entry branch on arg0[5]) before touching the loops.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795731569.309927,
-  "score_before": 1760,
-  "score_after": 1760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
   "function": "func_80116010",
@@ -61508,15 +61385,6 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1e6ad27fb60f1c14a6398507f37cc37a17a482cb12264b48d1428dab4ee384f7"
- },
- {
-  "function": "func_8022C110",
-  "text": "Saved best 370 rechecked/restored. Remaining diff 10-16 rows: target entry `andi $a1,0xff; srl $a1,1; move $t2,zero` and loop registers width/2 in $t1, row base in $t3, $t0 copy; best has entry `andi $a3,0xff` (char arg3 conversion) and width/2 in $t3. Tried: clean rewrite -> 875; signature s32 arg3 + arg1 mask -> 505; removing repair temporaries -> 850; moving step computation to top -> 445 (10 rows, 46 insns vs target 47); local repairs 1105/370/465. All worse than 370.",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795813849.7185318,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
   "function": "func_8023343C",
@@ -82822,15 +82690,6 @@
   "score_after": 5843
  },
  {
-  "function": "func_8022C110",
-  "text": "Restored saved best and fixed its compile issue by making the D_80059794 base pointer declaration an initialized local. Best remains 370, target/current assembly 47 instructions. Local repair families entry_web_split 465, sum_shape 370/no diff, mask_local_retype 1105; changing buffer base pointer to s8* retained same diff/score. Residual starts with target andi/srl using $a1, candidate using $a3; branch delay beqz displacement differs by one word, and target adds $a3,$a2,$a1 while candidate has move $t1,$t3. Next step: test whether a signature with arg1 as u8 (and arg3 as s32) yields target incoming-argument mask/shift placement without disturbing the loop register allocation.\nInitialized the base pointer and tested local repair families; no improvement over score 370.\nBuffer base pointer cast change preserved the exact diff; saved candidate compiled and score verified 370.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795965147.5007293,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
   "function": "func_8023512C",
   "text": "Baseline rechecked 5349; prior history suggests 6184 m2c and 13438 handwritten but current best is 5349. Tried local repairs: symbol address and inferred layout equal; m2c record view worse 7659; float local merge 5358; do-while weight wrapper 6039. Main visible mismatch begins stack/FPR allocation: target explicitly uses $a0=$sp+0x18 then $fv0 for integer-to-float, candidate uses $f14 because compiler allocates locals differently. Frame target 0x70.",
   "by": "codex-gpt-6-luna-low-1",
@@ -89375,15 +89234,6 @@
   "score_after": 1120
  },
  {
-  "function": "func_8022C110",
-  "text": "Clean rewrite (plain nested loop, u8 arg1 >>= 1, data[i*half+j] -> D_80059794[i*half+idx]) = 680: shape right except GCC puts idx in $a0 and copies img to $t3 (one extra move); target keeps img in $a0, idx in $a3. Same output with s32/u32 half, void 3-arg vs unprototyped s32 callee (declarations of matched twin func_8022C1CC). Saved best 370 gets idx into $a3 only by passing it as a 4th call arg (artificial).\nclean nested loop with several types/prototypes\noutput unchanged at 680",
-  "by": "claude-sonnet-5-5-4",
-  "created_at": 1796092320.4484296,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
   "function": "func_8022C02C",
   "text": "Volatile source load moved lw before height branch; improved 995 to 900. Casts/extra locals no effect; pointer var_lo failed compile.\nResidual: source value in a0 not target t3; width branch uses a0 not v1; backedge branch off by one instruction.",
   "by": "codex-gpt-6-luna-low-19",
@@ -93870,14 +93720,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
-  "function": "func_8022C110",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: inherited candidate fails to compile (SN64 exit 33, D_80059794 undeclared/duplicated). No new compile was run by this agent. Next step: restore saved best 370, replace the candidate with one `extern volatile int D_80059794;` declaration, and recompile before any other change.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196777.3823197,
-  "score_before": 370,
-  "score_after": 370
- },
- {
   "function": "func_802B10D8",
   "text": "Rechecked best improved to 2040 from 2255 by correcting D_8007BD50 as a symbol address: *(F32x3 *)((char *)&D_8007BD50 + 0x0). Signature declaration tweaks matched existing callee prototypes but gave no score improvement; declared func_80299D50/func_8029CFA0 as matched void* signatures yet call-site pointers warn due to legacy s32 args. Tried D_8006A510 address-of correction at offset 0x80; score worsened to 2335. Tried temp_fs2 constant 0x216938\u21920x216930; score 2180 (worse). Exact best is revision e6e7eddababeb43cbdee, score 2040. Remaining diff primarily global position vector access at D_8006A510: compiler emits lw via symbol($s0) instead of target symbol address addiu followed by offset loads; four float constants have addresses +8/+4 misaligned in generated code. Next step: try a typed pointer local initialized from &D_8006A510 then offset loads, and correct float constant producer/order from assembly before register tuning.",
   "by": "codex-gpt-6-luna-low-20",
@@ -94192,15 +94034,6 @@
   "score_before": 6920,
   "score_after": 6920,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "func_8022C110",
-  "text": "Not matched. Inherited candidate failed to compile (D_80059794 extern issue). Rewrote from the assembly as a plain nested loop: arg1 = (arg1 & 0xFF) >> 1; t1 = arg0[4] >> 1; outer loop reads arg0[5] directly (not a held n) inside `if (arg0[5] != 0)`; inner do-while only when t1 != 0; wrap `if (arg3 >= t1) arg3 -= t1`; store to D + base + arg3 from arg0[0xC] + base + j; final call passes t1 * arg0[5] and arg3. Scores: 1155 (n in local), 815 (guarded do-while), 585 (arg0[5] reloaded), 580 (arg3 = j + arg1). Remaining diff is register allocation only: target keeps t1 in $t1 and uses $t4 for the D_80059794 hi half; mine use $t0/$t3. Also target has an extra andi a1,a1,0xff after the srl and addu a3,a2,a1 operand order. Saved best 370 is still better (historical).\nplain nested loop reading arg0[5] directly, arg3 = j + arg1 in the inner loop\nscore 580, remaining diff is registers only (t1 vs t0, t4 vs t3) plus one missing andi and operand order in addu a3",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796197797.5708654,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
   "function": "func_802A9130",
@@ -101865,14 +101698,6 @@
   "score_after": 54199
  },
  {
-  "function": "func_8022C110",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; claim released at the session's claim limit. The inherited candidate does not compile (SN64 exit 33: D_80059794 undeclared, duplicated temporaries). Saved best 370 stands. Next step: restore the saved best, use one `extern volatile int D_80059794;` declaration, and recompile before any other change.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796235113.108047,
-  "score_before": 370,
-  "score_after": 370
- },
- {
   "function": "func_80271C9C",
   "text": "Stopping at low effort. Compiles: saved-best 3107 (not re-run this session), local-base variant 3347, and a second local-base variant also 3347 (no change). The target keeps D_8007AFF8 in saved $s4 across the calls with a sw $s4 spill at 0x30($sp) and frame -0x40, which none of these variants produced.\nLocal void *base for D_8007AFF8 (two orderings) with char* offset updates.\nNo change, score 3347 both times.",
   "by": "claude-haiku-low-38",
@@ -105082,15 +104907,6 @@
   "created_at": 1796282756.9558334,
   "score_before": 730,
   "score_after": 730
- },
- {
-  "function": "func_8022C110",
-  "text": "Saved best revision 4ba5c82dcde1b01de33e rechecked at score 370. Tried six local repair families; variants 1-5 tied score 370, variant 6 worsened to 495. Key mismatch starts with target andi $a1,$a1,0xff then srl $a1,$a1,1; candidate masks arg3 into $a3 and omits that shift. Next step: correct prototype/parameter mapping so arg1_in is the target $a1 argument and preserve mask then shift there; inspect get_assembly(focus=\"mismatch\") before rewriting.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796282798.8808143,
-  "score_before": 1120,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
   "function": "func_802C880C",
@@ -119001,15 +118817,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3681c340c043567d75b7b2376ea7f5bc1292f1ed9252b931f2a1086330a98cc5"
  },
  {
-  "function": "func_8022C110",
-  "text": "Session 15:00: 4 compiles; best remains saved 370 (47 insns, 16 diff rows). Target: mask second parameter a1 once, half in t1, D base t4, offset t0, row t3. Saved best has duplicated mask on a3, half copied t1<-t3 and extra early lui. Tried: clean m2c source with one extern and byte store 1540; saved_best recheck 370; remove uninitialized arg1 read (arg1 = arg1_in & 0xFF) 410; drop extra arm temporary, use temp_t1 directly 405 (46 insns). No improvement.\nsaved 370; clean m2c 1540; mask fix 410; arm-temp removal 405. Prior 12 repairs best 370.\nFrom saved best, keep __repair_temp_t1_arm duplicate register but rename/reorder so temp_t1 lands in t1 and the arm copy is eliminated by coalescing, and move the mask of arg1_in before the temp_t1 computation without introducing a new pseudo.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796505022.0232637,
-  "score_before": 1540,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
- },
- {
   "function": "func_8010D6F8",
   "text": "Rewritten clean C, revision 1dad9a70904940bbfe4d, score 900 (was 2135): the ONLY difference is 9 inserted divide zero/overflow trap instructions; ROM has a bare `div $zero,$v0,$s2; mfhi` (accepted game knowledge: toolchain/assembler-profile blocker). All other instructions and registers match. Key shapes: returns arr[i] (the `j func_8010D958` is just a jump to the epilogue, not a call); n is s32, start/i u32; func_8010B530 is u8(f32,f32,f32); second loop `for (i = start; i != 0;) { i--; ... }`. Next step: recompile this revision only once an assembler profile without divide checks exists; no C edits needed.",
   "by": "claude-sonnet-5-5-low-1",
@@ -120095,15 +119902,6 @@
   "score_before": 3145,
   "score_after": 2490,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
- },
- {
-  "function": "func_8022C110",
-  "text": "Clean rewrite 1175 (alloc totally different). Garbled+fixes (arg3 s32, entry arg1=((u32)arg1_in&FF)>>1, direct temp_t1, row=var_t2) =420/46 insns: entry+col_base a1+j a2+col a3+i t2 correct; half t0 (tgt t1), row t1 (tgt t3), base t3 (tgt t4), row_copy+pre-loop col addu missing. Adding declared var_t0 row_copy =525: base t4 fixed but i/row swapped to t3/t2 and addu still folded to move a3,a1.\n420 form + declared var_t0 row_copy + col=j+temp_a1: 525, i/row swapped, addu folded\ninsn count 47 restored and base t4 fixed, but i=t3,row=t2,row_copy=t1,half=t0",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796513965.4119263,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
   "function": "func_8021E744",
@@ -126937,5 +126735,207 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0684501abf7a103c7787c1347965be108b1b6f180e01f02286347b3d27a6724d"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Not matched. Plain-C rewrite (row loop with a3 wrap, copy from arg0+0xC data into D_80059794) scored 1395, worse than saved best 435. Target keeps arg1 as andi $a1,0xff then srl $a1,1 (the >>1 is on arg1, and a3 is seeded from it), and the destination base lui/lw is hoisted outside the loops. Next step: seed a3 from (arg1 & 0xff) >> 1 before the loops, and hoist D_80059794 into a local base pointer.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795490622.998235,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Rechecked saved-best candidate scores 370 (92.1%), target and candidate both 47 instructions. Tried exact saved candidate unchanged; same score and output. Target assembly excerpt confirms outer loops: width half = arg0[4]>>1 in t1; seed a1=(arg1&0xff)>>1; t3 byte offset, a3=a2+a1; normalize a3 modulo t1 via slt/beql delay-slot subu; load source arg0+0xC and global base D_80059794 in loop; row increment. Candidate allocates seed and byte offsets differently (andi a3, redundant moves, global address hoisted differently), causing 16 row mismatches. No verified improvement; preserve saved best.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795569444.5010374,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Not matched. One clean-rewrite attempt (a1=arg1&0xff, seed a3=a1>>1, per-row wrap loop, copy from arg0+0xC into D_80059794, final call with half*rows) scored 2340, worse than saved best 370. Target keeps srl on arg1 before andi 0xff, loads lbu 5($a0) twice, and hoists lui D_80059794 above the loops. Next step: start from saved_best (370) and change only the lui hoist, not a full rewrite.\nClean rewrite of the whole body with recomputed seed and loop control.\nScored 2340, worse than saved 370.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795577537.2308671,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Recompiled saved best (4ba5c82dcde1b01de33e): score 370, unchanged from history. Nothing new learned. Remaining diffs: target does srl $a1 before andi, and computes a3=a2+a1 right after the beqz; candidate has extra move $t1,$t3 and wrong reg allocation for the loop seed. Next step: rewrite the outer loop so the seed a1 is (arg1&0xff)>>1 used directly as the row base, and drop the temp_a1 wrapper.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795587028.2952962,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Baseline saved revision 4ba5c82dcde1b01de33e freshly rechecked at 370. Tested collapsing the artificial `arg1 &= 0xff; arg1=arg1_in;` into `arg1=arg1_in & 0xff;`; scored 410 (worse), changing allocation/ordering and shifting mask onto a3. Discard. Remaining target target entry sequence includes andi a1, srl a1, andi a1; target computes row seed `a3=a2+a1` immediately after zero-row branch delay slot. Saved draft extra temp assignments and misallocates row seed (move t1,t3). Further source-shaping needed; extensive previous rewrites/permutations largely worse/neutral. Keep saved best.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795588909.1699162,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Inherited candidate is messy repair output and fails to compile as written (SN64 exit status 33, D_80059794 declaration issue). Saved best 370 (revision 4ba5c82dcde1b01de33e) is the baseline to restore. Next step: restore saved best, then rewrite the outer loop with a clean declaration of D_80059794 and seed a1 as (arg1 & 0xff) >> 1 before the andi, per the target's srl-before-andi order.",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795664040.0217369,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Saved best 4ba5c82dcde1b01de33e (370) remains best. Tried this session: (1) clean m2c-style rewrite using `temp_a1 = ((u32)(arg1 & 0xFF) >> 1) & 0xFF;` and 3 params -> 810 (loses target's entry `andi $a1,0xff; srl $a1,1`, shifts into t0/v0); (2) `arg1 = arg1_in & 0xFF; arg1 = ((u32)arg1) >> 1;` + `s32 arg3` + `var_t3 = arg1;` -> 385 (best of my rewrites; `srl $a1` and s32 arg3 remove the extra `sra`/`andi $a3`, but loses target's second `andi $a1,0xff` after the guard and misallocates temp_t1 into $t3); (3) removing `__repair_temp_t1_arm` and using temp_t1 directly -> 420. Residual in all: target's post-guard `andi $a1,$a1,0xff` (temp_a1) and `addu $a3,$a2,$a1` at loop bottom are not reproduced; compiler folds the second mask away because `(arg1&0xff)>>1` is already 8-bit.\nclean m2c rewrite (810); unsigned-shifted arg1 with s32 arg3 (385); deleting __repair_temp_t1_arm (420)\nTarget's post-guard `andi $a1,$a1,0xff` is optimized away; temp_t1 lands in $t3 with extra `move $t1,$t3` copies.",
+  "by": "opencode-hy4-flash-free-13",
+  "created_at": 1795674835.1814125,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 370 (rev 4ba5c82dcde1b01de33e) is a messy repair output; its notes say it fails to compile (SN64 exit 33, D_80059794 declaration problem). Clean m2c-style rewrite with `temp_a1 = ((u32)(arg1 & 0xFF) >> 1) & 0xFF;` scored 810 and loses the target's `andi $a1,0xff; srl $a1,1` entry shape. Next step, untested: rewrite the outer loop from scratch with one clean declaration of D_80059794 and seed a1 with the same andi/srl pair, keeping the saved 370 as fallback.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795679693.2660306,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Inherited candidate (rev 4ba5c82dcde1b01de33e, saved 370) does not compile (undeclared D_80059794, SN64 exit 33). Clean rewrite with `extern s32 D_80059794`, u8 *arg0, and outer loop off/i and inner j/a3 scored 780; with u32 start/t1 it scored 580. Both are worse than 370. Structure from asm: a1 = (a1&0xFF)>>1 kept in a1 (andi then srl); t1 = arg0[4]>>1; outer loop over arg0[5] with off (t3) += t1; inner j over t1 with a3 = a1 + j wrapped by -t1 when >= t1; store D+off+a3 = arg0[0xC]+off+j; tail call func_80103480(arg0[0xC], D, t1*arg0[5], a3). Remaining diffs: the andi/srl prologue and beqz on t1 (target branches on t1 at entry, our version on a shifted temp). Next step: write the prologue as `u32 a1h = arg1; a1h &= 0xFF; a1h >>= 1;` and keep t1 as the beqz target.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795691853.1026707,
+  "score_before": 780,
+  "score_after": 580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Clean rewrite compiled this session scored 795, worse than the saved best of 370 (which fails to compile as written). Rewrite: off = (arg1 & 0xFF) >> 1; width = arg0[4] >> 1; outer do-while over arg0[5] with t3 += width; inner do-while over j < width storing D[t3 + a3] = src[t3 + j], where a3 = off+j wrapped once by subtracting width when >= width. Differences: target uses srl (unsigned) for the a1 shift, so declare off as u32 and the mask as u8 before shifting; target's beqz on width skips to the outer-loop tail, and it reloads D_80059794 into a different register. Next step: restore saved best 370 via get_candidate(base=\"saved_best\"), then change only the offset to an unsigned shift (u32 off = (u8)arg1 >> 1) and fix the D_80059794 declaration so it compiles.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795695384.3333197,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling. The inherited candidate (saved best 370, rev 4ba5c82dcde1b01de33e) fails to compile: SN64 exit 33, and D_80059794 is used before a usable declaration. Next step: restore saved best, then rewrite the outer loop with one clean `extern volatile int D_80059794;` declaration and no duplicate temporaries, then compile once.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795701171.078557,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Not matched. Inherited saved best (370, rev 4ba5c82d) does not compile: D_80059794 declared badly and temporaries are duplicated. My one clean attempt was an unfinished placeholder (3275, inner loop body empty), so it is not evidence. Target: entry does andi $a1,0xff; srl $a1,1, then loops over arg0[5] with lbu/sb copy and subu wraparound on $a3 (step $t1). Next step: restore saved_best, declare `extern volatile int D_80059794;` once, and write the real inner loop body with the wraparound `if (a3 >= half) a3 -= half;`.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795705911.6247385,
+  "score_before": 3275,
+  "score_after": 3275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Clean rewrite (rev eba2f0885bbceafce7c9) scored 1795, worse than saved best 370 (rev 4ba5c82dcde1b01de33e, which doesn't compile: D_80059794 declaration problem, SN64 exit 33). Decoded control flow from asm: n=(u8)a1>>1; t1=s[4]>>1; outer loop over i<s[5] with base+=t1 per iteration (skipped inner when t1==0); inner loop j<t1 with w=n, wrap if w>=t1 (w-=t1), dst[base+w]=src[base+j], w=j+n; then tail call func_80103480(src, D_80059794, t1*s[5], w). Next step: restore saved best, fix only the declaration so it compiles, then target the `andi $a1,$a1,0xff` entry shape and the `lw $v1,0xc($a0)` ordering; or inline the loop with the global read at each store.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795710330.5817828,
+  "score_before": 1795,
+  "score_after": 1795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Not matched. Saved best 370 (rev 4ba5c82d) does not compile (undeclared D_80059794). My clean rewrite (rev fb4e6245, global u8 *D_80059794, outer/inner loops over t1=arg0[4]>>1 and n=arg0[5]) scored 1760, worse. Target shape: a3 is reset to a1 each outer pass, the inner loop recomputes a3=a2+a1 at its end, and the final call passes t1*n and a3. The target also has an arg0[5] pre-check and `andi a1,0xff` at entry; the rewrite lacks both. Next step: fix the prologue (andi a1 before the srl, entry branch on arg0[5]) before touching the loops.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795731569.309927,
+  "score_before": 1760,
+  "score_after": 1760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Saved best 370 rechecked/restored. Remaining diff 10-16 rows: target entry `andi $a1,0xff; srl $a1,1; move $t2,zero` and loop registers width/2 in $t1, row base in $t3, $t0 copy; best has entry `andi $a3,0xff` (char arg3 conversion) and width/2 in $t3. Tried: clean rewrite -> 875; signature s32 arg3 + arg1 mask -> 505; removing repair temporaries -> 850; moving step computation to top -> 445 (10 rows, 46 insns vs target 47); local repairs 1105/370/465. All worse than 370.",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795813849.7185318,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Restored saved best and fixed its compile issue by making the D_80059794 base pointer declaration an initialized local. Best remains 370, target/current assembly 47 instructions. Local repair families entry_web_split 465, sum_shape 370/no diff, mask_local_retype 1105; changing buffer base pointer to s8* retained same diff/score. Residual starts with target andi/srl using $a1, candidate using $a3; branch delay beqz displacement differs by one word, and target adds $a3,$a2,$a1 while candidate has move $t1,$t3. Next step: test whether a signature with arg1 as u8 (and arg3 as s32) yields target incoming-argument mask/shift placement without disturbing the loop register allocation.\nInitialized the base pointer and tested local repair families; no improvement over score 370.\nBuffer base pointer cast change preserved the exact diff; saved candidate compiled and score verified 370.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795965147.5007293,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Clean rewrite (plain nested loop, u8 arg1 >>= 1, data[i*half+j] -> D_80059794[i*half+idx]) = 680: shape right except GCC puts idx in $a0 and copies img to $t3 (one extra move); target keeps img in $a0, idx in $a3. Same output with s32/u32 half, void 3-arg vs unprototyped s32 callee (declarations of matched twin func_8022C1CC). Saved best 370 gets idx into $a3 only by passing it as a 4th call arg (artificial).\nclean nested loop with several types/prototypes\noutput unchanged at 680",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796092320.4484296,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: inherited candidate fails to compile (SN64 exit 33, D_80059794 undeclared/duplicated). No new compile was run by this agent. Next step: restore saved best 370, replace the candidate with one `extern volatile int D_80059794;` declaration, and recompile before any other change.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196777.3823197,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Not matched. Inherited candidate failed to compile (D_80059794 extern issue). Rewrote from the assembly as a plain nested loop: arg1 = (arg1 & 0xFF) >> 1; t1 = arg0[4] >> 1; outer loop reads arg0[5] directly (not a held n) inside `if (arg0[5] != 0)`; inner do-while only when t1 != 0; wrap `if (arg3 >= t1) arg3 -= t1`; store to D + base + arg3 from arg0[0xC] + base + j; final call passes t1 * arg0[5] and arg3. Scores: 1155 (n in local), 815 (guarded do-while), 585 (arg0[5] reloaded), 580 (arg3 = j + arg1). Remaining diff is register allocation only: target keeps t1 in $t1 and uses $t4 for the D_80059794 hi half; mine use $t0/$t3. Also target has an extra andi a1,a1,0xff after the srl and addu a3,a2,a1 operand order. Saved best 370 is still better (historical).\nplain nested loop reading arg0[5] directly, arg3 = j + arg1 in the inner loop\nscore 580, remaining diff is registers only (t1 vs t0, t4 vs t3) plus one missing andi and operand order in addu a3",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796197797.5708654,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; claim released at the session's claim limit. The inherited candidate does not compile (SN64 exit 33: D_80059794 undeclared, duplicated temporaries). Saved best 370 stands. Next step: restore the saved best, use one `extern volatile int D_80059794;` declaration, and recompile before any other change.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796235113.108047,
+  "score_before": 370,
+  "score_after": 370
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Saved best revision 4ba5c82dcde1b01de33e rechecked at score 370. Tried six local repair families; variants 1-5 tied score 370, variant 6 worsened to 495. Key mismatch starts with target andi $a1,$a1,0xff then srl $a1,$a1,1; candidate masks arg3 into $a3 and omits that shift. Next step: correct prototype/parameter mapping so arg1_in is the target $a1 argument and preserve mask then shift there; inspect get_assembly(focus=\"mismatch\") before rewriting.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796282798.8808143,
+  "score_before": 1120,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Session 15:00: 4 compiles; best remains saved 370 (47 insns, 16 diff rows). Target: mask second parameter a1 once, half in t1, D base t4, offset t0, row t3. Saved best has duplicated mask on a3, half copied t1<-t3 and extra early lui. Tried: clean m2c source with one extern and byte store 1540; saved_best recheck 370; remove uninitialized arg1 read (arg1 = arg1_in & 0xFF) 410; drop extra arm temporary, use temp_t1 directly 405 (46 insns). No improvement.\nsaved 370; clean m2c 1540; mask fix 410; arm-temp removal 405. Prior 12 repairs best 370.\nFrom saved best, keep __repair_temp_t1_arm duplicate register but rename/reorder so temp_t1 lands in t1 and the arm copy is eliminated by coalescing, and move the mask of arg1_in before the temp_t1 computation without introducing a new pseudo.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796505022.0232637,
+  "score_before": 1540,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
+ },
+ {
+  "function": "func_8022C110",
+  "text": "Clean rewrite 1175 (alloc totally different). Garbled+fixes (arg3 s32, entry arg1=((u32)arg1_in&FF)>>1, direct temp_t1, row=var_t2) =420/46 insns: entry+col_base a1+j a2+col a3+i t2 correct; half t0 (tgt t1), row t1 (tgt t3), base t3 (tgt t4), row_copy+pre-loop col addu missing. Adding declared var_t0 row_copy =525: base t4 fixed but i/row swapped to t3/t2 and addu still folded to move a3,a1.\n420 form + declared var_t0 row_copy + col=j+temp_a1: 525, i/row swapped, addu folded\ninsn count 47 restored and base t4 fixed, but i=t3,row=t2,row_copy=t1,half=t0",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796513965.4119263,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  }
 ]
