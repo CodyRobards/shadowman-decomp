@@ -13839,30 +13839,12 @@
   "score_after": null
  },
  {
-  "function": "func_802ADE84",
-  "text": "Rewrote the m2c draft with plain f32 division (the `(second half of f64)` artifacts were a divide of arg0+0x30 by arg0+0x2C) and used literal f32 constants at 0x2166xx. It compiles and scores 10081 (61% match, 235 of 259 insns). Remaining diffs: stack frame is -0x40 vs target -0x48, the target keeps D_8007DB78 in a register (s2 = D_8007DB78 base, then lwc1 0x14), and the callee-saved register set differs. Next step: fix the frame/register layout first (the target saves s0,s1,s2,ra,f20,f21 with an extra 8-byte slot), then check the float literal loads, before touching the arithmetic.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795545751.0536177,
-  "score_before": 10231,
-  "score_after": 10081,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
- },
- {
   "function": "func_8029A778",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved m2c draft (rev 0538f88d19da95d2a52e) fails to parse in the SN64 compiler: placeholder text 'second half of f64' in the sp38/sp40 f64 stores and the unksp4B macro cause errors at func.sn.i:113/117. Next step: replace those placeholders with explicit f32 stores (or split the f64 into two f32 words), use a plain stack access instead of unksp4B, then compile once to get the first measured mismatch.",
   "by": "claude-haiku-low-1",
   "created_at": 1795545768.1637692,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_802ADE84",
-  "text": "Not matched. Measured: candidate rev f0600723fe39eba34f17 scores 20122 (22.3%), 100 of 259 target insns, a stub. Saved best 10081 is from an earlier attempt, so restore it with get_candidate(base=\"saved_best\") before continuing. Changes made: replaced the m2c literal ROM constants with 1.0f placeholders (not real values), and dropped the second mode branch and the `1 == mode` path. Still missing: the mode==1 branch (temp_a0/P(temp_a0,8) path, func_8025D960 call, mul/sub float chain), the func_8022EC3C / func_8029B14C branch on the 0x2166F0/0x2166F4 constants, and the 0x2166DC..0x2166EC constants. Target begins with addiu $sp,-0x48 and uses lui %hi(D_8007DB78) with lwc1 at 0x14 and 0x30 offsets, so the frame and the extra saved regs ($s1, $s2, $ra, $f20) are wrong. Next step: rebuild the frame size to 0x48 and the mode==1 block from the assembly, then compile once before touching registers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795545798.4045298,
-  "score_before": 20122,
-  "score_after": 20122,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:3fbcb9a6fe79ad5c274bb2645a6c77846225fe37cdb41f8e0b8bf934ff63baf9:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  },
  {
   "function": "func_8011DB54",
@@ -70704,15 +70686,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
  },
  {
-  "function": "func_802ADE84",
-  "text": "Not matched. Best candidate rev 636e6be4ad9f2c0bc3c2 scores 8931 (65%, 241 vs 259 insns). Frame is -0x40 vs target -0x48, and the target keeps s2 = D_8007DB78+0x? via `lui/addiu` base (lwc1 0x14($s2)), while the candidate reads D_8007DB8C directly. Recompiling the same source is pointless; the judge already flagged it. Next step: rewrite the `D_8007DB78` base as a local pointer `void *base = D_8007DB78;` used for all F(base,0x14) reads so GCC keeps it in $s2 and adds the extra saved-register spills to reach 0x48.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795875608.3696663,
-  "score_before": 8931,
-  "score_after": 8931,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
- },
- {
   "function": "func_802A12A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked at low effort. The inherited draft does not compile as shipped: it uses the pseudo-expression `(second half of f64)` and wrong pointer types. Also `unksp13` is used uninitialised. Next step: fix the f64 expression with an explicit integer conversion, declare the locals properly, then compile once to get the first measured mismatch.",
   "by": "claude-haiku-low-2",
@@ -82335,15 +82308,6 @@
   "score_before": 10464,
   "score_after": 10464,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bc043768247a0912e7fcc06c686918985a96b00580449c9ea8504c730b8ecf0b"
- },
- {
-  "function": "func_802ADE84",
-  "text": "Not matched. Saved best 3831 (rev e2860b3c563748408c9c) is still the baseline; my stripped-down rewrite (rev b6c59ff937474c29c62c, score 24503) is a 36-insn stub and is worse, so do not use it. Findings: D_8007DB78 is used as a base with float at +0x14 (lwc1 0x14($s2)); the target keeps it in $s2 via lui/addiu, so write it as a char base from &D_8007DB78, not a bare global. The saved draft's `__repair_rows` label and undeclared `__base_D_8007DB78` break compilation (sn cc1 exit 33); remove them and use a normal for-loop for the 12-word row shift (copy words 2..4 at +8 from row n-1 to row n, n=11..1). Next step: restore saved_best, replace the bare `__base_D_8007DB78` with a local `char *base = (char*)&D_8007DB78;`, and replace the 0x2166xx float literal pointers with real constants before judging register diffs.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795960311.3667474,
-  "score_before": 7131,
-  "score_after": 7131,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  },
  {
   "function": "func_802A5EC4",
@@ -102167,15 +102131,6 @@
   "score_before": 100160,
   "score_after": 100160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
-  "function": "func_802ADE84",
-  "text": "Candidate revision 7f2499ac2a7246891246 remains 2685/3000. Typed D_8007DB78+0x14 as f32; score/diff unchanged and warning reports incompatible pointer type. Tried try_local_repairs variants goto_loop_invariants, direct_compound_store, shared_assignment_inline; all three remain 2685 with zero displayed mismatch rows changed. Next experiment: inspect the first divergent block near row 30 using get_assembly(focus=mismatch), focusing on target c.le.s $f1,$f0 and integer stack load/store at 0x28 versus candidate float stack operations. Change one structural or call signature detail and compile.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796231644.669694,
-  "score_before": 2685,
-  "score_after": 2685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  },
  {
   "function": "func_802A241C",
@@ -126919,5 +126874,59 @@
   "score_before": 11103,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
+  "function": "func_802ADE84",
+  "text": "Rewrote the m2c draft with plain f32 division (the `(second half of f64)` artifacts were a divide of arg0+0x30 by arg0+0x2C) and used literal f32 constants at 0x2166xx. It compiles and scores 10081 (61% match, 235 of 259 insns). Remaining diffs: stack frame is -0x40 vs target -0x48, the target keeps D_8007DB78 in a register (s2 = D_8007DB78 base, then lwc1 0x14), and the callee-saved register set differs. Next step: fix the frame/register layout first (the target saves s0,s1,s2,ra,f20,f21 with an extra 8-byte slot), then check the float literal loads, before touching the arithmetic.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795545751.0536177,
+  "score_before": 10231,
+  "score_after": 10081,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+ },
+ {
+  "function": "func_802ADE84",
+  "text": "Not matched. Measured: candidate rev f0600723fe39eba34f17 scores 20122 (22.3%), 100 of 259 target insns, a stub. Saved best 10081 is from an earlier attempt, so restore it with get_candidate(base=\"saved_best\") before continuing. Changes made: replaced the m2c literal ROM constants with 1.0f placeholders (not real values), and dropped the second mode branch and the `1 == mode` path. Still missing: the mode==1 branch (temp_a0/P(temp_a0,8) path, func_8025D960 call, mul/sub float chain), the func_8022EC3C / func_8029B14C branch on the 0x2166F0/0x2166F4 constants, and the 0x2166DC..0x2166EC constants. Target begins with addiu $sp,-0x48 and uses lui %hi(D_8007DB78) with lwc1 at 0x14 and 0x30 offsets, so the frame and the extra saved regs ($s1, $s2, $ra, $f20) are wrong. Next step: rebuild the frame size to 0x48 and the mode==1 block from the assembly, then compile once before touching registers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795545798.4045298,
+  "score_before": 20122,
+  "score_after": 20122,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:3fbcb9a6fe79ad5c274bb2645a6c77846225fe37cdb41f8e0b8bf934ff63baf9:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+ },
+ {
+  "function": "func_802ADE84",
+  "text": "Not matched. Best candidate rev 636e6be4ad9f2c0bc3c2 scores 8931 (65%, 241 vs 259 insns). Frame is -0x40 vs target -0x48, and the target keeps s2 = D_8007DB78+0x? via `lui/addiu` base (lwc1 0x14($s2)), while the candidate reads D_8007DB8C directly. Recompiling the same source is pointless; the judge already flagged it. Next step: rewrite the `D_8007DB78` base as a local pointer `void *base = D_8007DB78;` used for all F(base,0x14) reads so GCC keeps it in $s2 and adds the extra saved-register spills to reach 0x48.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795875608.3696663,
+  "score_before": 8931,
+  "score_after": 8931,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+ },
+ {
+  "function": "func_802ADE84",
+  "text": "Not matched. Saved best 3831 (rev e2860b3c563748408c9c) is still the baseline; my stripped-down rewrite (rev b6c59ff937474c29c62c, score 24503) is a 36-insn stub and is worse, so do not use it. Findings: D_8007DB78 is used as a base with float at +0x14 (lwc1 0x14($s2)); the target keeps it in $s2 via lui/addiu, so write it as a char base from &D_8007DB78, not a bare global. The saved draft's `__repair_rows` label and undeclared `__base_D_8007DB78` break compilation (sn cc1 exit 33); remove them and use a normal for-loop for the 12-word row shift (copy words 2..4 at +8 from row n-1 to row n, n=11..1). Next step: restore saved_best, replace the bare `__base_D_8007DB78` with a local `char *base = (char*)&D_8007DB78;`, and replace the 0x2166xx float literal pointers with real constants before judging register diffs.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795960311.3667474,
+  "score_before": 7131,
+  "score_after": 7131,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+ },
+ {
+  "function": "func_802ADE84",
+  "text": "Candidate revision 7f2499ac2a7246891246 remains 2685/3000. Typed D_8007DB78+0x14 as f32; score/diff unchanged and warning reports incompatible pointer type. Tried try_local_repairs variants goto_loop_invariants, direct_compound_store, shared_assignment_inline; all three remain 2685 with zero displayed mismatch rows changed. Next experiment: inspect the first divergent block near row 30 using get_assembly(focus=mismatch), focusing on target c.le.s $f1,$f0 and integer stack load/store at 0x28 versus candidate float stack operations. Change one structural or call signature detail and compile.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796231644.669694,
+  "score_before": 2685,
+  "score_after": 2685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+ },
+ {
+  "function": "func_802ADE84",
+  "text": "Verified saved candidate 9de6e5c13a9121c9c069 scores 60. The sole delta is addiu $a0,$a0,-1 moving two instructions too early, before the destination index's sll by 2 and base add. The typed vector assignment, corrected NaN comparison and history cap, and named rate loads recovered all other bytes. Tried a typed row-array for-loop with rows[i] = rows[i-1]; score 2025 as strength reduction changed the induction variable into a pointer. Batch stopped at Max tries and automatically cleared the claim, so the remaining variants were not compiled. Next step: retain the destination address and backedge as-is, and put predecrement inside the source address expression `temp_v0_2 = temp_s1 + (--var_a0_2 * 0xC);`, removing the separate preceding decrement.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796609882.265795,
+  "score_before": 8667,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  }
 ]
