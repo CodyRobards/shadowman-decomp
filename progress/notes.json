@@ -6075,15 +6075,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:eb57a1c61a24f3a150c7e68f77d804d518dda8d7f939d64da15cc6f0f1b563bc"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "Tried 2 rewrites, neither better than saved best 4771. Rewrite with inline float temps scored 6309 (worse; stack layout and FP register allocation differ: target keeps sp10 at 0x10, sp20 at 0x20, sp30 at 0x30, sp34 at 0x34, sp38 at 0x38, saves $f20/$f21 via sdc1 at 0x48/0x50). Also the first rewrite used an undefined M2C_FIELD and did not compile. Next step: start from saved best (get_candidate base=saved_best), keep the m2c draft's sp10/sp20/sp30 arrays exactly, and fix only the $f20/$f21 callee-saved double usage (fs0/fs0f hold sp10[0] and the 0x218574 constant) before touching the calls.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795496310.7451549,
-  "score_before": 4771,
-  "score_after": 4771,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
   "function": "func_802CD170",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The m2c draft has duplicate-return control flow that needs cleanup before compiling. Next step: write the two if-blocks from the asm directly (check the f32 constants at 0x2187C0/C4/C8/D4 and the D_8002DBD0 field offsets 0x8 and 0x18).",
   "by": "claude-haiku-low-1",
@@ -23547,15 +23538,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:6aa4e893dd9fa1412aef8704340f2f410e58a5e6c7b59c4ed113a05809e2cc78"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "Recompiled saved candidate under active SN64 toolchain: exact historical best score 4771 (38%, 77 target/75 generated). A cleaner rewrite regressed to 7009 due frame expansion, wrong address at 0x21856C vs target 0x218570, and FP ABI/register changes; discarded. Best source has target-like frame shape but compiler still emits 0x50 frame instead of 0x58, misses stack initialization at sp+0x10, and maps D_80075598+4 while target relocates D_8007559C. Target then loads raw floats from 0x21856C, 0x218570, 0x218574. Main challenge remains reproducing m2c-style local layout / FP callee-saves $f20/$f21 and exact global address. Preserve saved best; next probe likely explicit D_8007559C alias and local stack home layout, but avoid prior float-temp rewrites.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795579515.5095456,
-  "score_before": 7009,
-  "score_after": 4771,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
   "function": "func_802B1AD4",
   "text": "Tried: plain locals for temp and fzero, and f32-typed loads of the 0x54/0x58/0x5C fields. Result 2373, worse than saved best 1111. Target uses integer lw/sw for those fields and keeps frame 0xB0. Next step: start from the saved best 1111 candidate and change only those three field loads to integer lw/sw via an s32 temp, keeping the frame at 0xB0 and the mtc1/mfc1 zeroed-double argument intact.",
   "by": "claude-haiku-low-3",
@@ -40722,14 +40704,6 @@
   "score_after": null
  },
  {
-  "function": "func_802C7FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; the session's compile budget was spent on the two sibling functions above. Saved best 4771 is the starting point. Prior notes say the cleaner rewrite regresses (frame layout and FP register allocation differ). Next step: keep the saved best's frame shape and fix only the 0x21856C/0x218570 float loads ordering.",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795674028.0232408,
-  "score_before": 4771,
-  "score_after": 4771
- },
- {
   "function": "func_80110C1C",
   "text": "Rechecked saved best score 5. Two unchanged trials (unsigned-zero cast; 0+0) retained residuals: target addu $v0,$v0,$a3 vs candidate reversed operands, and target move $v0,$zero encodes addu while ordinary return 0 encodes daddu. Volatile dereference forced target addu encoding but caused branch-likely control flow/extra load and score 565. Best remains saved source. Next experiment: preserve baseline layout while forcing a 32-bit zero return via an expression/integer type that emits addu without introducing a load; then steer operand order by altering index expression structure.",
   "by": "codex-gpt-6-luna-low-8",
@@ -44488,15 +44462,6 @@
   "score_after": 1855
  },
  {
-  "function": "func_802C7FF4",
-  "text": "Saved best candidate rechecked at 4771; local repair families inferred_record_layout, signedness, operand_temporary each scored exactly 4771 with zero displayed diff changes. One source rewrite using D_8007559C and a different stack vector order scored 5792. Earlier structurally similar rewrite with char pointer and address 0x21856C instead of 0x218570 scored 6352. All variants retain major frame/register mismatches.\nRechecked saved best; local repair families inferred_record_layout, signedness, operand_temporary were no-ops at 4771. Rewriting globals/stack locals worsened to 5792 and 6352.\nNo improvement; baseline remains 4771. Target frame 0x58, candidate 0x50; target references D_8007559C and stack vector at sp+0x10. Target saves s0/ra at sp+0x40/0x44 and f20/f21 double pairs at sp+0x48/+0x50.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795686914.2057085,
-  "score_before": 4771,
-  "score_after": 4771,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
   "function": "func_80282A24",
   "text": "Not matched; saved best 535 (d6a2ce25dec5) remains the baseline, I did not beat it. Tried this session: (a) D_80045930 as s32 value: 1540, emits lw where target has addiu (the symbol is an address). (b) &D_80045930 as base: 2095, store offsets fold into %lo(D_80045960), wrong. (c) D_80045930/D_8007AFF8 as extern u8[] arrays: 2095, no change. Target order: lui $v1,%hi(D_80045930) first, then lui $v0,%hi(D_8007AFF8); lw $a0,%lo(...)($v0); the D_80045930 address is formed by addiu $v1,$v1,%lo after the float loads. Next step: keep the global base in a register before the D_8007AFF8 load (e.g. `u8 *base = (u8 *)D_80045930;` declared first), so the compiler computes the %hi/%lo pair before the $v0 load.",
   "by": "claude-haiku-low-3",
@@ -45133,15 +45098,6 @@
   "score_before": 265,
   "score_after": 265,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c3ba0ee9b8f6b99a246c71b7a04d32c62f83ba339e6e6bf6573c02386d22d9e9"
- },
- {
-  "function": "func_802C7FF4",
-  "text": "Clean rewrite (local float temps, early returns instead of var_v0 flag) scored 5712, worse than saved best 4771. Target has a 0x58 frame with sdc1 $f20/$f21 saves and five swc1 $f0 zero stores at 0x14($sp); the rewrite produced a 0x50 frame with lw $a2 reloads. Frame layout differs first. Not worked further this session.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795688855.4072273,
-  "score_before": 4771,
-  "score_after": 4771,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  },
  {
   "function": "func_802CD8A8",
@@ -54057,15 +54013,6 @@
   "score_before": 8674,
   "score_after": 8043,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:43a077bb888097cfb686c65349a450b9e9b0a0172a8ed7bae87040950cf6e809"
- },
- {
-  "function": "func_802C7FF4",
-  "text": "Tried a clean rewrite with local float temps (sp10[3] zeroed via z, separate a/b/c/d/e/g). Scored 6144 at revision c058ab16df4f05917a37, worse than saved best 4727. Target frame is 0x58 with sdc1 $f20/$f21 saves and lui $at,0x22 float loads; the rewrite produced 0x68 frame with sdc1 $f20 and extra spills, so frame layout differs first. Next step: restore saved best (get_candidate base=saved_best) and only change the 0x21856C/0x218570 float load ordering, keeping its frame shape.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795723623.5458767,
-  "score_before": 4727,
-  "score_after": 4727,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  },
  {
   "function": "func_802DE000",
@@ -64490,14 +64437,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:672d2779b2d6e2adcfa36b948429465fb3ed88601e237dbe6a194b8cb98a61e6"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 4771 is the start. Prior clean rewrite (local float temps, sp10 zeroed) scored 6144 with a 0x68 frame vs the target's 0x58 with sdc1 $f20/$f21 saves, so keep the saved best's frame shape. The machine draft references D_8006A5B4 and D_80075598 that are not declared in the project; declare them before compiling. Next step: keep the saved best and fix only the 0x21856C/0x218570 float load ordering.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795832350.316278,
-  "score_before": 4064,
-  "score_after": 4064
- },
- {
   "function": "func_802A8D84",
   "text": "Block6 local struct scored 3495 (worse than saved 3129). Target frame 0x38 with s0/s1/ra saves; the 0x10..0x24 stack block is six sequential stores. Next step: write them as separate stack-local stores in that order, then check the frame before touching the c.le.s/bc1t branch.",
   "by": "claude-haiku-low-4",
@@ -74241,15 +74180,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4f719f0cbeb96ea3c7fe7a8652d8411f16d46bda7746ca06158727da0a922770"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "Stopping for session budget. Saved best 3485 remains the base; my rewrite (3785) is worse and its frame is 0x40 vs the target's 0x58, so this rewrite cannot get closer. Next step: get_candidate(base=\"saved_best\"), then add a local s32 pad[k] to reach frame 0x58 before touching register allocation.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795937582.527806,
-  "score_before": 4064,
-  "score_after": 3785,
-  "handoff_inputs": "bdadbe49ec828414fad4ab64ce7d6693d2cef9b31c43ae7bb893c87a1de830da:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
   "function": "func_802D60E4",
   "text": "Releasing now: this session's effort budget is used up and I cannot get closer within it. Not matched. Saved best 5538 untouched; my rewrite scored 7078. Blockers: target frame 0x68 vs mine 0x50, and the 6-byte copies at D_21B1B8/C4/CC need unaligned lwl/lwr + lb. Next step: restore saved_best, rewrite only those three 6-byte copies as unaligned 4+2 byte copies, then recheck the frame size before tuning registers.",
   "by": "claude-haiku-low-2",
@@ -83882,15 +83812,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:43a077bb888097cfb686c65349a450b9e9b0a0172a8ed7bae87040950cf6e809"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "Stuck at 3485 (saved-best M2C-macro draft). Plain typed-pointer rewrite scored 5458 (worse). Frame is 0x40 with sw $ra/$s0 at 0x34/0x30 vs target 0x58 with sdc1 $f20/$f21 saves; target also has extra swc1 $f0/$f1 to 0x14/0x18($sp) and two lui $at,0x22 loads. Residual move $v0,$zero encoding 0000102d vs target 00001021. Next step: add a local s32 pad[k] to the saved-best draft to reach frame 0x58 before touching register allocation.\nSaved-best M2C-macro draft re-compiled (3485); plain typed-pointer rewrite (5458, worse).\nFrame still 0x40 vs target 0x58; no score gain.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795968642.5155666,
-  "score_before": 3785,
-  "score_after": 3485,
-  "handoff_inputs": "bdadbe49ec828414fad4ab64ce7d6693d2cef9b31c43ae7bb893c87a1de830da:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
   "function": "func_802DE618",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Saved best 3091 (m2c-based, rev 36cc450f0fb942bb8f49) remains the base. Frame is 0x38 vs target 0x48 with saves s0-s5 and sw $ra at 0x40 vs 0x34 in draft. Prior rewrites scored 3415 and 3644 (worse). Next step: add a local s32 pad to reach frame 0x48, then split the first-arm lbu/sb $zero,0x65 into its own statement before the || so sw $s3 lands at 0x34.",
   "by": "claude-haiku-low-9",
@@ -87834,15 +87755,6 @@
   "score_before": 1413,
   "score_after": 1407,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:efbd6fcb25a037610100634ac7c0044482dd3669bd92f36e910c423c64377ada"
- },
- {
-  "function": "func_802C7FF4",
-  "text": "Candidate compiles when submitted cleanly, but current score 3785; saved best is historical 3485. Target starts with 0x58 frame, sp10 pointer, D_8007559C address, then loads constants 0x21856C/570; candidate emits 0x40 frame and folded D_8007559C address. Simplified rewrite did not improve. Better keep saved best.\nCurrent candidate tested twice, score 3785, and equivalent formatting produced no change. Do not use the exploratory 3785 source.\nNo measured improvement. Saved 3485 is unverified under current inputs; target has 0x58 frame and adjacent global base plus constant loads.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796078575.9744778,
-  "score_before": 3485,
-  "score_after": 3485,
-  "handoff_inputs": "bdadbe49ec828414fad4ab64ce7d6693d2cef9b31c43ae7bb893c87a1de830da:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  },
  {
   "function": "func_802C54E4",
@@ -91992,15 +91904,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "Saved revision 3a5433badf3b2a060300 scored 1835 (was 3570). Matched donor Vec3 shape plus explicit three-argument f32 prototype recovers exact 0x58 frame, 77 instructions, and $f20/$f21 across calls. Reversing pointer initializers worsens to 2045; explicit call pointers and x-translation ordering each unchanged. Next step: split each dot product into two multiplication temporaries and stage the three sums interleaved with call-setup source to change FP allocation and scheduling.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796189368.8731256,
-  "score_before": 4727,
-  "score_after": 1835,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
   "function": "func_802C54E4",
   "text": "Revision 936f8d4414d45fb2649f, score 1095, 81/81 instructions. Removed phantom call to internal branch, restored three stack stores, and duplicated comparison with shared success label. Boolean temporary scored 2225 and raw byte-pointer field accesses gave the same 1510 output as typed accesses before branch fix. Next step: try an indexed table with separate counted loop to prevent GCC rebasing the loop iterator from base+0 to base+0x20; then move second lookup's index preload ahead of the model reload to adjust v0/v1.",
   "by": "codex-gpt-6.2-sol-low-2",
@@ -92206,15 +92109,6 @@
   "score_before": 1350,
   "score_after": 1350,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
- },
- {
-  "function": "func_802C7FF4",
-  "text": "Variant adding `pi->x * 0 +` to out.x scored 1201 vs 1835 (revision d3553197be6b8b827464): semantically odd, but suggests an extra use of pi / x term changes allocation to target (pi in $v1, matrix base in $v0). Static inline rotate(m,in,out) was worse (2045). Split pi/m initialisation, y/z temporaries, and moving zero=pi->x after o= were all unchanged (1835). Next step: write the rotation as a full 3x3 inline/macro including the in->x * m[i][0] terms in some form that folds, or keep pi live longer (e.g. read zero via pi later), and compare with the target's rows 1-8.",
-  "by": "claude-sonnet-5-5-low-2",
-  "created_at": 1796191031.1533806,
-  "score_before": 1835,
-  "score_after": 1201,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  },
  {
   "function": "func_802C54E4",
@@ -93974,14 +93868,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:930e23a7ddb1a1cab8f217e5618e42eeecc2bbecb4064a92bbf49fa44c00f24c"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without new compiles. Best recorded draft is revision d3553197be6b8b827464 (1201, using `pi->x * 0 +` in out.x). Untested next step: split each dot product into two multiplication temporaries and stage the loads to match the target's lwc1 order (f1/f2/f3 vs f4/f5/f6).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796198155.613237,
-  "score_before": 993,
-  "score_after": 993
- },
- {
   "function": "func_802C147C",
   "text": "Best 150 (rev 83a340db8842), from flag == 0 instead of flag == 1 (target uses bnel on field_8). Remaining diff: target `lw $v1, 4($s7)` where draft has `0x14($s7)`. Tried `s32 *p = &D_8002DBD0[4]; p[1]` -> 715 (worse; hoisted base moves the lui to D_8002DBE0). Next step (untested): keep D_8002DBD0[5] direct and try reordering the field_0 compare, or hoisting only the loaded value.",
   "by": "claude-haiku-low-38",
@@ -94223,14 +94109,6 @@
   "created_at": 1796199096.4738452,
   "score_before": 850,
   "score_after": 850
- },
- {
-  "function": "func_802C7FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session. Rechecked saved best 993 (revision 74696d636581f2ea38b8). Target loads $fs0f from -0x7A8C($at) with lui $at,0x220000 and stores D_8006A5B4 via lui $a3/%lo, so the rounding constant and global store are not yet matched. No new compiles this session. Next step: try splitting the three dot products into separate temporaries that follow the target's lwc1 order (f0/f1 first, then ft0/ft1), keeping the constant load from 0x220000 base.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796199148.4283524,
-  "score_before": 993,
-  "score_after": 993
  },
  {
   "function": "func_802C296C",
@@ -94521,15 +94399,6 @@
   "created_at": 1796200059.9031951,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "func_802C7FF4",
-  "text": "claude-haiku-low-38, low-effort session, no match. Tried: (1) split dot products into temporaries, 2445; (2) reordered out.x first, 1201. Both worse than saved best 993 (revision 74696d636581f2ea38b8), which remains the baseline. Residual in the best variants is register allocation of the m-row lwc1 loads and an extra add.s/mul.s ordering around $f2/$f4/$f6; no operand or constant mismatch was confirmed. Next step: restore saved_best and try swapping the order of the m[2] and m[1] rows in the saved draft.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796200086.7965794,
-  "score_before": 993,
-  "score_after": 993,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  },
  {
   "function": "func_8010C5E8",
@@ -100790,15 +100659,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:bc096c44d5c4f6fe5caf80f1e3c3546758fb8bb171933a2667cf73cce07ca823"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "One clean rewrite tried (score 2682, worse than saved best 993). Matrix-by-vector shape is right, but the target keeps in.x/in.y/in.z as stack locals at sp+0x10..0x18 (sw zero, swc1 x2, then reloads via addiu $v1,$sp,0x10). Constants come from lui $at,0x22 with -0x7A94/-0x7A90/-0x7A8C. Next step: start from saved_best (993) and make Vec3 in[] a stack local initialized field-by-field before the multiplies.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796233755.0805128,
-  "score_before": 2682,
-  "score_after": 2682,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
   "function": "func_80262ADC",
   "text": "Compiled once (score 85, saved best 80 from earlier attempts). Remaining diff: target branches with `beq $a1,$v0,0x2c` and `lw $v1,0x18($a0)` ahead of the table address load; my version loads the table address first and uses `sll $v0,$a1,2`. Switch-to-if/else rewrite scored 1370 (worse). Next step: start from saved best (80) and try the `switch` with case 4 body first, or an explicit `idx = arg0[6]` placed before the switch.",
   "by": "claude-haiku-low-37",
@@ -101226,15 +101086,6 @@
   "score_before": 425,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
- },
- {
-  "function": "func_802C7FF4",
-  "text": "Rechecked saved best 993 (revision 74696d636581f2ea38b8), no improvement this session. Target reads matrix elements at offsets 4,8,0x10,0x14,0x1c,0x20 from $v0; candidate's m[][] indexing gives different load order and the extra add.s $f6,$f6,$f4 is the only non-register diff. Next step: use a flat f32 base pointer (f32 *mf = (f32 *)(D_80075598 + 4)) with explicit offsets matching the target lwc1 sequence instead of m[][] indexing.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796234682.391851,
-  "score_before": 2682,
-  "score_after": 993,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  },
  {
   "function": "func_80274124",
@@ -103379,14 +103230,6 @@
   "score_after": 850
  },
  {
-  "function": "func_802C7FF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 993 (revision 74696d636581f2ea38b8) still differs in float load order and the rounding constant/global store. Released unworked so the claim does not sit held. Next step: split the three dot products into separate temporaries with the target's lwc1 offsets 4/8/0x10/0x14/0x1c/0x20 from $v0.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796275993.6366963,
-  "score_before": 988,
-  "score_after": 988
- },
- {
   "function": "func_802727A0",
   "text": "Retained best score 205. Exact remaining tail mismatch is target `j func_80272810` with delay slot `addiu v1,zero,100`; C emits `jal` and loads a0=100. Recompile confirmed; `goto tail` plus noreturn did not alter output, and the void prototype experiment failed because the call still passes an argument. Extent appears correct per target listing; next explore a C switch/dispatch shape or compiler tail-call lowering that can put the constant in v1.\nRecompiled saved best and tested goto-tail form, both score 205 with same diff.\nNo improvement; target direct-jump tail transfer uses nonstandard v1 argument.",
   "by": "codex-gpt-6-luna-low-20",
@@ -105062,15 +104905,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "Supplied candidate rechecked at 988. A fresh equivalent compile also scores 988. An explicit flat-pointer matrix rewrite regressed to 3650 due to wrong global base/stack layout; restoring saved best and recompiling returned to 988. Main residual remains target matrix load/multiply ordering (offsets 4,8,0x10,0x14,0x1c,0x20 from $v0) versus candidate ordering, with one extra add.s. Prior agent handoff already tested statement interleave and const pointer variants without gain. No verified improvement.\nRewrote matrix multiplies as separate flat-pointer expressions; score regressed 988\u21923650. Restored saved best, verified again at 988.\nFlat pointer base was interpreted incorrectly relative to global; caused wrong 0x800755A0/0x800755B8 address and frame differences. Existing best remains 988.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796284322.9622817,
-  "score_before": 988,
-  "score_after": 988,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
   "function": "func_8024E434",
   "text": "Released: two clean rewrites (Vec local copy of D_20308C, typed Obj/Holder, 7-arg callee func_8024E364) scored 6332 and 8491, both worse than the saved 2265 (revision 199796d664dfe94dd434). The copy of D_20308C lands at the wrong stack offset (sp+0x20 instead of sp+0x10) and the register order diverges. Next experiment: start from saved 2265, fix the func_8024E364 prototype and arity, then the stack copy.\nClean rewrites with Vec local copy and 7-arg callee: 6332 and 8491, both worse.\nCopy lands at sp+0x20, not sp+0x10; register order diverges.",
   "by": "claude-haiku-low-38",
@@ -105381,15 +105215,6 @@
   "created_at": 1796285268.014406,
   "score_before": 3552,
   "score_after": 3552
- },
- {
-  "function": "func_802C7FF4",
-  "text": "Supplied candidate freshly rechecked at 988 (78 candidate vs 77 target instructions). No-op extern patch confirmed undeclared-global concern is already resolved in current input. Reordered out.x computation ahead of out.y/out.z: score 1201, and target first matrix load offset 4 now aligned though registers differ. Removing `pi->x * 0` from out.x regressed to 2471 with major frame/register changes. Saved best 988 remains. Target matrix order uses loads offsets 4,8,0x10,0x14,0x1c,0x20 from $v0 interleaved with reads via $v1. More work should test per-dot-product temporaries in target offset order, mindful prior agents suggest this but no verified improvement yet.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796285271.4912283,
-  "score_before": 988,
-  "score_after": 988,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  },
  {
   "function": "func_802C147C",
@@ -119450,15 +119275,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
  },
  {
-  "function": "func_802C7FF4",
-  "text": "Rechecked saved best 988 (target 77, ours 78 insns). Residual 37 rows: target computes dot products in x/y/z load order (matrix offsets 4/8, 0x10/0x14, 0x1c/0x20 from $v0) with distinct FP scratch registers; candidate computes z/y/x and reuses FP registers. Six compile attempts: baseline 988; source order x/y/z 1201 (right offsets but FP/allocation cascade); separate dx/dy/dz temporaries with x/y/z 1835; local guard_forward_jump 1388; guard_inversion 988; shared_return_tail 988. Historical 7 patches best 1201, 3 local repairs best 4771. Next step: revisit only with an FP-allocation profile or a source form that keeps x/y/z order without changing pseudo priority; do not retry plain temporaries or guard reshapes.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796512337.5608928,
-  "score_before": 988,
-  "score_after": 988,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
- },
- {
   "function": "func_802DD788",
   "text": "Current-input baseline 70 (88/88 insns, 12 diff rows: s1/s2 saved-register roles swapped). Target uses $s1 for the bank loop counter and $s2 for firstPage/page index; candidate uses $s2 for bank and $s1 for firstPage. Six compile attempts: no-op comment baseline 70; three signedness local repairs all 70 (header-only, no effect); hoisted `bank = 0` 70 (identical); removing the for-init bank initialization 990. Historical declaration/initializer reorders and explicit bank init were all identical at 70; 25 local repairs best 70. Next step: revisit only with an allocation profile that gives the bank counter $s1; plain declaration/source reordering is exhausted.",
   "by": "manual-6e7539c919624e01",
@@ -119826,15 +119642,6 @@
   "score_before": 850,
   "score_after": 850,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
- },
- {
-  "function": "func_802C7FF4",
-  "text": "Best remains 988 (z/y/x order, pi->x*0 term). RELIABLE: x/y/z order without *0 term gives exactly 77 insns with target operations (score 1835) but v0/v1 for &in/m swap and FP allocation cascades (in.y f2 not f1, m11 f1 not f4). Donor func_802CB0EC skeleton (Obj{pos,pad,m[3][3]}, p=*(Vec3*)((char*)m-0x10)) scored 2830/83insns (integer copies for p). Scalar iy/iz temps neutral (1835). Declaration swap m/pi worse (2045). Next step: keep x/y/z no-*0 form and find a late-code form (c/zero/D/p/call handling) that flips allocator priority so m->v0, &in->v1, in.y->f1; compare donor's later code carefully. Obj layout change alone neutral.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796516279.863324,
-  "score_before": 988,
-  "score_after": 988,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  },
  {
   "function": "func_802DC87C",
@@ -126937,5 +126744,198 @@
   "score_before": 465,
   "score_after": 465,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e9e213a1b1413178b7f96e8ba4d002a2a07cb9aa6e7140764828256de506c7a1"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Tried 2 rewrites, neither better than saved best 4771. Rewrite with inline float temps scored 6309 (worse; stack layout and FP register allocation differ: target keeps sp10 at 0x10, sp20 at 0x20, sp30 at 0x30, sp34 at 0x34, sp38 at 0x38, saves $f20/$f21 via sdc1 at 0x48/0x50). Also the first rewrite used an undefined M2C_FIELD and did not compile. Next step: start from saved best (get_candidate base=saved_best), keep the m2c draft's sp10/sp20/sp30 arrays exactly, and fix only the $f20/$f21 callee-saved double usage (fs0/fs0f hold sp10[0] and the 0x218574 constant) before touching the calls.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795496310.7451549,
+  "score_before": 4771,
+  "score_after": 4771,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Recompiled saved candidate under active SN64 toolchain: exact historical best score 4771 (38%, 77 target/75 generated). A cleaner rewrite regressed to 7009 due frame expansion, wrong address at 0x21856C vs target 0x218570, and FP ABI/register changes; discarded. Best source has target-like frame shape but compiler still emits 0x50 frame instead of 0x58, misses stack initialization at sp+0x10, and maps D_80075598+4 while target relocates D_8007559C. Target then loads raw floats from 0x21856C, 0x218570, 0x218574. Main challenge remains reproducing m2c-style local layout / FP callee-saves $f20/$f21 and exact global address. Preserve saved best; next probe likely explicit D_8007559C alias and local stack home layout, but avoid prior float-temp rewrites.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795579515.5095456,
+  "score_before": 7009,
+  "score_after": 4771,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; the session's compile budget was spent on the two sibling functions above. Saved best 4771 is the starting point. Prior notes say the cleaner rewrite regresses (frame layout and FP register allocation differ). Next step: keep the saved best's frame shape and fix only the 0x21856C/0x218570 float loads ordering.",
+  "by": "claude-haiku-low-27",
+  "created_at": 1795674028.0232408,
+  "score_before": 4771,
+  "score_after": 4771
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Saved best candidate rechecked at 4771; local repair families inferred_record_layout, signedness, operand_temporary each scored exactly 4771 with zero displayed diff changes. One source rewrite using D_8007559C and a different stack vector order scored 5792. Earlier structurally similar rewrite with char pointer and address 0x21856C instead of 0x218570 scored 6352. All variants retain major frame/register mismatches.\nRechecked saved best; local repair families inferred_record_layout, signedness, operand_temporary were no-ops at 4771. Rewriting globals/stack locals worsened to 5792 and 6352.\nNo improvement; baseline remains 4771. Target frame 0x58, candidate 0x50; target references D_8007559C and stack vector at sp+0x10. Target saves s0/ra at sp+0x40/0x44 and f20/f21 double pairs at sp+0x48/+0x50.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795686914.2057085,
+  "score_before": 4771,
+  "score_after": 4771,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Clean rewrite (local float temps, early returns instead of var_v0 flag) scored 5712, worse than saved best 4771. Target has a 0x58 frame with sdc1 $f20/$f21 saves and five swc1 $f0 zero stores at 0x14($sp); the rewrite produced a 0x50 frame with lw $a2 reloads. Frame layout differs first. Not worked further this session.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795688855.4072273,
+  "score_before": 4771,
+  "score_after": 4771,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Tried a clean rewrite with local float temps (sp10[3] zeroed via z, separate a/b/c/d/e/g). Scored 6144 at revision c058ab16df4f05917a37, worse than saved best 4727. Target frame is 0x58 with sdc1 $f20/$f21 saves and lui $at,0x22 float loads; the rewrite produced 0x68 frame with sdc1 $f20 and extra spills, so frame layout differs first. Next step: restore saved best (get_candidate base=saved_best) and only change the 0x21856C/0x218570 float load ordering, keeping its frame shape.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795723623.5458767,
+  "score_before": 4727,
+  "score_after": 4727,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 4771 is the start. Prior clean rewrite (local float temps, sp10 zeroed) scored 6144 with a 0x68 frame vs the target's 0x58 with sdc1 $f20/$f21 saves, so keep the saved best's frame shape. The machine draft references D_8006A5B4 and D_80075598 that are not declared in the project; declare them before compiling. Next step: keep the saved best and fix only the 0x21856C/0x218570 float load ordering.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795832350.316278,
+  "score_before": 4064,
+  "score_after": 4064
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Stopping for session budget. Saved best 3485 remains the base; my rewrite (3785) is worse and its frame is 0x40 vs the target's 0x58, so this rewrite cannot get closer. Next step: get_candidate(base=\"saved_best\"), then add a local s32 pad[k] to reach frame 0x58 before touching register allocation.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795937582.527806,
+  "score_before": 4064,
+  "score_after": 3785,
+  "handoff_inputs": "bdadbe49ec828414fad4ab64ce7d6693d2cef9b31c43ae7bb893c87a1de830da:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Stuck at 3485 (saved-best M2C-macro draft). Plain typed-pointer rewrite scored 5458 (worse). Frame is 0x40 with sw $ra/$s0 at 0x34/0x30 vs target 0x58 with sdc1 $f20/$f21 saves; target also has extra swc1 $f0/$f1 to 0x14/0x18($sp) and two lui $at,0x22 loads. Residual move $v0,$zero encoding 0000102d vs target 00001021. Next step: add a local s32 pad[k] to the saved-best draft to reach frame 0x58 before touching register allocation.\nSaved-best M2C-macro draft re-compiled (3485); plain typed-pointer rewrite (5458, worse).\nFrame still 0x40 vs target 0x58; no score gain.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795968642.5155666,
+  "score_before": 3785,
+  "score_after": 3485,
+  "handoff_inputs": "bdadbe49ec828414fad4ab64ce7d6693d2cef9b31c43ae7bb893c87a1de830da:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Candidate compiles when submitted cleanly, but current score 3785; saved best is historical 3485. Target starts with 0x58 frame, sp10 pointer, D_8007559C address, then loads constants 0x21856C/570; candidate emits 0x40 frame and folded D_8007559C address. Simplified rewrite did not improve. Better keep saved best.\nCurrent candidate tested twice, score 3785, and equivalent formatting produced no change. Do not use the exploratory 3785 source.\nNo measured improvement. Saved 3485 is unverified under current inputs; target has 0x58 frame and adjacent global base plus constant loads.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796078575.9744778,
+  "score_before": 3485,
+  "score_after": 3485,
+  "handoff_inputs": "bdadbe49ec828414fad4ab64ce7d6693d2cef9b31c43ae7bb893c87a1de830da:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Saved revision 3a5433badf3b2a060300 scored 1835 (was 3570). Matched donor Vec3 shape plus explicit three-argument f32 prototype recovers exact 0x58 frame, 77 instructions, and $f20/$f21 across calls. Reversing pointer initializers worsens to 2045; explicit call pointers and x-translation ordering each unchanged. Next step: split each dot product into two multiplication temporaries and stage the three sums interleaved with call-setup source to change FP allocation and scheduling.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796189368.8731256,
+  "score_before": 4727,
+  "score_after": 1835,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Variant adding `pi->x * 0 +` to out.x scored 1201 vs 1835 (revision d3553197be6b8b827464): semantically odd, but suggests an extra use of pi / x term changes allocation to target (pi in $v1, matrix base in $v0). Static inline rotate(m,in,out) was worse (2045). Split pi/m initialisation, y/z temporaries, and moving zero=pi->x after o= were all unchanged (1835). Next step: write the rotation as a full 3x3 inline/macro including the in->x * m[i][0] terms in some form that folds, or keep pi live longer (e.g. read zero via pi later), and compare with the target's rows 1-8.",
+  "by": "claude-sonnet-5-5-low-2",
+  "created_at": 1796191031.1533806,
+  "score_before": 1835,
+  "score_after": 1201,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without new compiles. Best recorded draft is revision d3553197be6b8b827464 (1201, using `pi->x * 0 +` in out.x). Untested next step: split each dot product into two multiplication temporaries and stage the loads to match the target's lwc1 order (f1/f2/f3 vs f4/f5/f6).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796198155.613237,
+  "score_before": 993,
+  "score_after": 993
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session. Rechecked saved best 993 (revision 74696d636581f2ea38b8). Target loads $fs0f from -0x7A8C($at) with lui $at,0x220000 and stores D_8006A5B4 via lui $a3/%lo, so the rounding constant and global store are not yet matched. No new compiles this session. Next step: try splitting the three dot products into separate temporaries that follow the target's lwc1 order (f0/f1 first, then ft0/ft1), keeping the constant load from 0x220000 base.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796199148.4283524,
+  "score_before": 993,
+  "score_after": 993
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "claude-haiku-low-38, low-effort session, no match. Tried: (1) split dot products into temporaries, 2445; (2) reordered out.x first, 1201. Both worse than saved best 993 (revision 74696d636581f2ea38b8), which remains the baseline. Residual in the best variants is register allocation of the m-row lwc1 loads and an extra add.s/mul.s ordering around $f2/$f4/$f6; no operand or constant mismatch was confirmed. Next step: restore saved_best and try swapping the order of the m[2] and m[1] rows in the saved draft.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796200086.7965794,
+  "score_before": 993,
+  "score_after": 993,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "One clean rewrite tried (score 2682, worse than saved best 993). Matrix-by-vector shape is right, but the target keeps in.x/in.y/in.z as stack locals at sp+0x10..0x18 (sw zero, swc1 x2, then reloads via addiu $v1,$sp,0x10). Constants come from lui $at,0x22 with -0x7A94/-0x7A90/-0x7A8C. Next step: start from saved_best (993) and make Vec3 in[] a stack local initialized field-by-field before the multiplies.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796233755.0805128,
+  "score_before": 2682,
+  "score_after": 2682,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Rechecked saved best 993 (revision 74696d636581f2ea38b8), no improvement this session. Target reads matrix elements at offsets 4,8,0x10,0x14,0x1c,0x20 from $v0; candidate's m[][] indexing gives different load order and the extra add.s $f6,$f6,$f4 is the only non-register diff. Next step: use a flat f32 base pointer (f32 *mf = (f32 *)(D_80075598 + 4)) with explicit offsets matching the target lwc1 sequence instead of m[][] indexing.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796234682.391851,
+  "score_before": 2682,
+  "score_after": 993,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 993 (revision 74696d636581f2ea38b8) still differs in float load order and the rounding constant/global store. Released unworked so the claim does not sit held. Next step: split the three dot products into separate temporaries with the target's lwc1 offsets 4/8/0x10/0x14/0x1c/0x20 from $v0.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796275993.6366963,
+  "score_before": 988,
+  "score_after": 988
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Supplied candidate rechecked at 988. A fresh equivalent compile also scores 988. An explicit flat-pointer matrix rewrite regressed to 3650 due to wrong global base/stack layout; restoring saved best and recompiling returned to 988. Main residual remains target matrix load/multiply ordering (offsets 4,8,0x10,0x14,0x1c,0x20 from $v0) versus candidate ordering, with one extra add.s. Prior agent handoff already tested statement interleave and const pointer variants without gain. No verified improvement.\nRewrote matrix multiplies as separate flat-pointer expressions; score regressed 988\u21923650. Restored saved best, verified again at 988.\nFlat pointer base was interpreted incorrectly relative to global; caused wrong 0x800755A0/0x800755B8 address and frame differences. Existing best remains 988.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796284322.9622817,
+  "score_before": 988,
+  "score_after": 988,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Supplied candidate freshly rechecked at 988 (78 candidate vs 77 target instructions). No-op extern patch confirmed undeclared-global concern is already resolved in current input. Reordered out.x computation ahead of out.y/out.z: score 1201, and target first matrix load offset 4 now aligned though registers differ. Removing `pi->x * 0` from out.x regressed to 2471 with major frame/register changes. Saved best 988 remains. Target matrix order uses loads offsets 4,8,0x10,0x14,0x1c,0x20 from $v0 interleaved with reads via $v1. More work should test per-dot-product temporaries in target offset order, mindful prior agents suggest this but no verified improvement yet.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796285271.4912283,
+  "score_before": 988,
+  "score_after": 988,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Rechecked saved best 988 (target 77, ours 78 insns). Residual 37 rows: target computes dot products in x/y/z load order (matrix offsets 4/8, 0x10/0x14, 0x1c/0x20 from $v0) with distinct FP scratch registers; candidate computes z/y/x and reuses FP registers. Six compile attempts: baseline 988; source order x/y/z 1201 (right offsets but FP/allocation cascade); separate dx/dy/dz temporaries with x/y/z 1835; local guard_forward_jump 1388; guard_inversion 988; shared_return_tail 988. Historical 7 patches best 1201, 3 local repairs best 4771. Next step: revisit only with an FP-allocation profile or a source form that keeps x/y/z order without changing pseudo priority; do not retry plain temporaries or guard reshapes.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796512337.5608928,
+  "score_before": 988,
+  "score_after": 988,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
+ },
+ {
+  "function": "func_802C7FF4",
+  "text": "Best remains 988 (z/y/x order, pi->x*0 term). RELIABLE: x/y/z order without *0 term gives exactly 77 insns with target operations (score 1835) but v0/v1 for &in/m swap and FP allocation cascades (in.y f2 not f1, m11 f1 not f4). Donor func_802CB0EC skeleton (Obj{pos,pad,m[3][3]}, p=*(Vec3*)((char*)m-0x10)) scored 2830/83insns (integer copies for p). Scalar iy/iz temps neutral (1835). Declaration swap m/pi worse (2045). Next step: keep x/y/z no-*0 form and find a late-code form (c/zero/D/p/call handling) that flips allocator priority so m->v0, &in->v1, in.y->f1; compare donor's later code carefully. Obj layout change alone neutral.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796516279.863324,
+  "score_before": 988,
+  "score_after": 988,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:55281c5bc2b5f94ad26d3ae5e767fca68b15f87d7c6a86a391c395c2a0ad6ee6"
  }
 ]

@@ -16,18 +16,19 @@ s32 func_802C7FF4(void) {
     in.x = 0.0f;
     in.y = *(f32 *)0x21856C;
     in.z = *(f32 *)0x218570;
-    out.z = pi->y * m[2][1] + pi->z * m[2][2];
+    out.x = pi->y * m[0][1] + pi->z * m[0][2];
     out.y = pi->y * m[1][1] + pi->z * m[1][2];
-    out.x = pi->x * 0 + pi->y * m[0][1] + pi->z * m[0][2];
+    out.z = pi->y * m[2][1] + pi->z * m[2][2];
     c = *(f32 *)0x218574;
-    zero = pi->x;
+    zero = in.x;
     o = (Obj *)((char *)m - 0x34);
     D_8006A5B4 = 3;
     p.x = o->pos.x;
     p.z = o->pos.z;
-    out.x += p.x;
-    p.y = (out.y += o->pos.y);
-    out.z += p.z;
+    out.x += o->pos.x;
+    out.y += o->pos.y;
+    out.z += o->pos.z;
+    p.y = out.y;
     if (func_802401D0((Vec3 *)((char *)m - 0x10), &p, c) != zero) {
         return 0;
     }
