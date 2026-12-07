@@ -12518,15 +12518,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:a0e9b298f9fd1812c8f815d50579916791a231e854f96b09e1e1f7d1411e61cb"
  },
  {
-  "function": "func_802C903C",
-  "text": "Not matched. Target is 232 insns with frame 0x58. My rewrite with extern arrays scored 8021, worse than saved best 6110, so I kept the saved best. Mismatches: the target uses base %lo(D_80075568) for the 0x24/0x28/0x2C field reads and the 0x1C offset, but my expression `D_80075568 + 0x24` was emitted against D_80075584. Treat D_80075568 as a struct base and index its fields instead of doing pointer arithmetic on an array. Also the frame needs 0x58 (one extra 8-byte slot), so add a local f32 sp[...] pair. Next step: write the D_80075568 accesses as a struct pointer with fields at 0x1C/0x24/0x28/0x2C, then recompile to check the frame size.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795540948.928192,
-  "score_before": 8021,
-  "score_after": 8021,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
- },
- {
   "function": "func_802CAC7C",
   "text": "Compiled revision 03a942dde5944a0c4b72 (same C as saved ef6112109ede23f9e097 plus the M2C_DEFINES preamble): score 4748, 201 target vs 202 mine instructions. Not matched. First differing row: stack frame. Target uses addiu $sp,-0x70 with sw $zero,0x18($sp) x3 and swc1 $f7/$f0 to 0x1c/0x20($sp); mine uses -0x78 with sdc1 $f24 at 0x70 and swc1 $f0 at 0x20($sp) x3. Literal addresses 0x218664/0x218668 and 0x21866C-0x218678 may be wrong: the diff reports target 0x218668 at row 7 vs mine 0x218664. Callees func_802C880C, func_802C9C58, func_802CA6E0 are still unresolved. Next step: shrink the sp18/sp28 locals and the f24 use (one fewer saved double), and verify the float-constant addresses via get_assembly before editing registers.\ncompiled saved draft with M2C_DEFINES preamble\nscore 4748 unchanged; 201 vs 202 insns; frame 0x78 vs target 0x70",
   "by": "claude-haiku-low-6",
@@ -69636,14 +69627,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cb3ce7603bf4545e311dbb11b83525dba0a4d85d7dad9a5ba5bfda745290e8a4"
  },
  {
-  "function": "func_802C903C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; no new candidate compiled. The inherited draft is unusable: it uses literal addresses (0x218590 etc.) as float loads and has undeclared D_80074BC0. Assembly is 232 insns, frame 0x58. Observed: several func_8023DF7C calls with the same arg pattern (0x12/0x37/0x56/0x57, 0xA, 0x28, 2) gated on flags in D_8002D420/D_8002D424/D_8002DBD0 and D_8006A588. The float block uses D_8002D390 as a 3x3 matrix against a 3-float local. Next step: rebuild the float block from the assembly (lwc1 order and the 0x24/0x28/0x2C reads from D_80075568) before the control flow.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795866937.8061287,
-  "score_before": 6090,
-  "score_after": 6090
- },
- {
   "function": "func_802C1034",
   "text": "Not matched. Best saved score 7369; my latest candidate (rev b59a54de9f1cc324e8b5) scored 7904 and is worse. Target frame is 0x60 (saves s0-s5 and ra), candidate frame is 0x58 with fewer saved regs: add a local/array to reach 0x60 and keep s4=arg0 copy (`move $s4,$a0`). Draft's `*(f32 *)0x218288/0x21828C/0x218290/0x218294` and `*(f64 *)0x218298` are literal-address constants I guessed; not verified. Next step: restore saved_best, enlarge the frame to 0x60 (e.g. a 0x8-byte pad) before tuning any float ordering.",
   "by": "claude-haiku-low-3",
@@ -81057,15 +81040,6 @@
   "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f0d2d1f9ab1b0c4945ae84d82878d4f8e2e2ec7f30634d8387be370c24130e82"
  },
  {
-  "function": "func_802C903C",
-  "text": "Releasing without further compiles: the session's effort budget is low and the inherited draft is not usable. My only compile was an accidental stub (score 22355, worse than saved best 2455). The saved best remains the starting point (get_candidate base=\"saved_best\"). Next step: rebuild the full 232-insn body from get_assembly, starting with the func_8023DF7C call sequence and the D_80075568 field reads, then match the 0x58 frame.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795956916.4837294,
-  "score_before": 5795,
-  "score_after": 5795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
- },
- {
   "function": "func_802D7DD0",
   "text": "Restored saved candidate revision 712f967e8c4d5bb862c2 (historical 5475; current confirmed score remained baseline during explorations). Rewrites of display-list block worsened to 9042 then 8165/7830; best retained. Target frame is -0x40, draft effectively -0x48. Target DL stores are emitted as stores through a1/a0 with pointer incrementing in 8-byte chunks; target initial order loads constants a3=0xD9FFFFFF, a2=0x00200004, then t0=0xE2001D00, t1=0xE3000C00, t5=0xFC119623, t4=0xFF2FFFFF, etc. Raw constants/swapping order were major failures. Distinct notion: saved C has D_80056998 manipulated redundantly; likely rework all DL block rather than constant array or direct pointer array. No match/repair knowledge claimed.",
   "by": "codex-gpt-6-luna-low-7",
@@ -82889,15 +82863,6 @@
   "score_before": 6205,
   "score_after": 5182,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:556db1e988aa347ee30af742a56cfc3c68450b9314d31712ff47bfd46d65c556"
- },
- {
-  "function": "func_802C903C",
-  "text": "Fresh candidate compile score 2455 (89.4%), target 232 vs candidate 229 instructions. It already had saved best score 2455; adding missing extern f32 D_80074BC0 confirmed same score. First mismatch row 17: target loads s3 from 0xc(v0), candidate s2. Candidate register/local allocation diverges: target s1=sp+0x18, s2=s0+0x24 and moves s2 to a0; candidate uses v1 for stack vector and s1=s0+0x90. Target also has lw t0/t1, 0x24/0x28(s0) around row 88 missing in candidate, likely source ordering/field reads. Revision 8d39035f2fc07cb4c196.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795962543.979006,
-  "score_before": 5795,
-  "score_after": 2455,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
  },
  {
   "function": "func_802DC050",
@@ -118096,15 +118061,6 @@
   "score_after": 10491
  },
  {
-  "function": "func_802C903C",
-  "text": "Compiled candidate 8c7aa7505682520c7983 scores 2295 (90.1%), 229 vs 232 insns. Remaining diffs are register allocation: target keeps sp+0x18 in $s1 and s0+0x24 in $s2 (ours uses $v1 and $s1), and the second call's first arg is $s2 in target. Target also has a separate lw/sw copy of the three words s0+0x24/0x28/0x2c into sp18 before the do-block, which ours does with lwc1/swc1 pairs. Untested: write the sp18 copy as an explicit s32 word copy and hold &D_80075568+0x24 in a local used by all three uses.\nexplicit f32 loads/stores of sp18 from D_80075568+0x24 with D_80074BC0 scalar extern\nscore 2295, first mismatch in register allocation of sp+0x18 and s0+0x24 base",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796424040.1131217,
-  "score_before": 2295,
-  "score_after": 2295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
- },
- {
   "function": "func_8023FF04",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the switch uses jump tables at ROM 0x202728 and 0x202760 (12 entries each), which are not in project data, so the candidate references undefined jtbl_202728/jtbl_202760 and does not compile. The saved candidate is a stub (59 of 179 target instructions). Next step: import the two jump-table words into project data, then rebuild the control flow from the target assembly before tuning registers.",
   "by": "claude-haiku-low-38",
@@ -118275,15 +118231,6 @@
   "score_before": 10491,
   "score_after": 10491,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4d9346fa60e7cc4e5d8486ead960ced6974ce93bffbcf65721ba2255a6c10541"
- },
- {
-  "function": "func_802C903C",
-  "text": "Compiled the saved best (rev 8c7aa7505682520c7983): score 2295, 229 vs 232 insns. Remaining diffs are register allocation and store order. Target keeps sp+0x18 in $s1 (ours $v1), and the target copies s0+0x24/0x28/0x2c into sp18 with integer lw/sw before the do-block, while ours uses lwc1/swc1. The current revision 4fb923094b5b08c93ec0 was not compiled because it fails (D_80074BC0 undeclared). Next step: rewrite the sp18 copy from s0+0x24 as an aggregate or word-wise integer copy, then compile once.\ncompiled saved best source with D_80074BC0 declared as extern f32\nscore 2295 unchanged; 34 differing rows, mainly sp18 register and copy form",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796424985.4361167,
-  "score_before": 2295,
-  "score_after": 2295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
  },
  {
   "function": "func_802D810C",
@@ -126928,5 +126875,58 @@
   "score_before": 5940,
   "score_after": 80,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1d8bfeb80015938c1d82d9b96a60fb38ba061379846ceb2ac5ab3ce7d32717c1"
+ },
+ {
+  "function": "func_802C903C",
+  "text": "Not matched. Target is 232 insns with frame 0x58. My rewrite with extern arrays scored 8021, worse than saved best 6110, so I kept the saved best. Mismatches: the target uses base %lo(D_80075568) for the 0x24/0x28/0x2C field reads and the 0x1C offset, but my expression `D_80075568 + 0x24` was emitted against D_80075584. Treat D_80075568 as a struct base and index its fields instead of doing pointer arithmetic on an array. Also the frame needs 0x58 (one extra 8-byte slot), so add a local f32 sp[...] pair. Next step: write the D_80075568 accesses as a struct pointer with fields at 0x1C/0x24/0x28/0x2C, then recompile to check the frame size.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795540948.928192,
+  "score_before": 8021,
+  "score_after": 8021,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
+ },
+ {
+  "function": "func_802C903C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; no new candidate compiled. The inherited draft is unusable: it uses literal addresses (0x218590 etc.) as float loads and has undeclared D_80074BC0. Assembly is 232 insns, frame 0x58. Observed: several func_8023DF7C calls with the same arg pattern (0x12/0x37/0x56/0x57, 0xA, 0x28, 2) gated on flags in D_8002D420/D_8002D424/D_8002DBD0 and D_8006A588. The float block uses D_8002D390 as a 3x3 matrix against a 3-float local. Next step: rebuild the float block from the assembly (lwc1 order and the 0x24/0x28/0x2C reads from D_80075568) before the control flow.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795866937.8061287,
+  "score_before": 6090,
+  "score_after": 6090
+ },
+ {
+  "function": "func_802C903C",
+  "text": "Releasing without further compiles: the session's effort budget is low and the inherited draft is not usable. My only compile was an accidental stub (score 22355, worse than saved best 2455). The saved best remains the starting point (get_candidate base=\"saved_best\"). Next step: rebuild the full 232-insn body from get_assembly, starting with the func_8023DF7C call sequence and the D_80075568 field reads, then match the 0x58 frame.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795956916.4837294,
+  "score_before": 5795,
+  "score_after": 5795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
+ },
+ {
+  "function": "func_802C903C",
+  "text": "Fresh candidate compile score 2455 (89.4%), target 232 vs candidate 229 instructions. It already had saved best score 2455; adding missing extern f32 D_80074BC0 confirmed same score. First mismatch row 17: target loads s3 from 0xc(v0), candidate s2. Candidate register/local allocation diverges: target s1=sp+0x18, s2=s0+0x24 and moves s2 to a0; candidate uses v1 for stack vector and s1=s0+0x90. Target also has lw t0/t1, 0x24/0x28(s0) around row 88 missing in candidate, likely source ordering/field reads. Revision 8d39035f2fc07cb4c196.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795962543.979006,
+  "score_before": 5795,
+  "score_after": 2455,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
+ },
+ {
+  "function": "func_802C903C",
+  "text": "Compiled candidate 8c7aa7505682520c7983 scores 2295 (90.1%), 229 vs 232 insns. Remaining diffs are register allocation: target keeps sp+0x18 in $s1 and s0+0x24 in $s2 (ours uses $v1 and $s1), and the second call's first arg is $s2 in target. Target also has a separate lw/sw copy of the three words s0+0x24/0x28/0x2c into sp18 before the do-block, which ours does with lwc1/swc1 pairs. Untested: write the sp18 copy as an explicit s32 word copy and hold &D_80075568+0x24 in a local used by all three uses.\nexplicit f32 loads/stores of sp18 from D_80075568+0x24 with D_80074BC0 scalar extern\nscore 2295, first mismatch in register allocation of sp+0x18 and s0+0x24 base",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796424040.1131217,
+  "score_before": 2295,
+  "score_after": 2295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
+ },
+ {
+  "function": "func_802C903C",
+  "text": "Compiled the saved best (rev 8c7aa7505682520c7983): score 2295, 229 vs 232 insns. Remaining diffs are register allocation and store order. Target keeps sp+0x18 in $s1 (ours $v1), and the target copies s0+0x24/0x28/0x2c into sp18 with integer lw/sw before the do-block, while ours uses lwc1/swc1. The current revision 4fb923094b5b08c93ec0 was not compiled because it fails (D_80074BC0 undeclared). Next step: rewrite the sp18 copy from s0+0x24 as an aggregate or word-wise integer copy, then compile once.\ncompiled saved best source with D_80074BC0 declared as extern f32\nscore 2295 unchanged; 34 differing rows, mainly sp18 register and copy form",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796424985.4361167,
+  "score_before": 2295,
+  "score_after": 2295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
  }
 ]
