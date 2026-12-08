@@ -22,18 +22,25 @@ void func_80109AD4(Obj *a) {
             s->state = 2;
             return;
         }
-        switch (D_80074BB0) {
-        case 0: case 2: case 4:
-            D_8004DF40 = s->id;
-            break;
-        case 6: case 8: case 0x12:
-            if (func_80108B80() && (D_8004DF18 == 1 || D_8004DF18 == 0x33 || D_8004DF18 == 0x45)) {
-                break;
+        {
+            static void *const keepjt[3] = { &&La, &&Lb, &&Ldef };
+            s32 swv = D_80074BB0;
+            if ((u32)swv < 0x13) {
+                goto *(void *)jtbl_1006A0[swv];
             }
-        default:
             func_80107D8C((s32)((f32)s->h8 * *(f32 *)0x1006EC), s->id, s->b4, s->h6);
-            break;
+            goto Lend;
         }
+La:
+        D_8004DF40 = s->id;
+        goto Lend;
+Lb:
+        if (func_80108B80() && (D_8004DF18 == 1 || D_8004DF18 == 0x33 || D_8004DF18 == 0x45)) {
+            goto Lend;
+        }
+Ldef:
+        func_80107D8C((s32)((f32)s->h8 * *(f32 *)0x1006EC), s->id, s->b4, s->h6);
+Lend:
         if (s->b5) {
             func_802391FC(a);
         }
