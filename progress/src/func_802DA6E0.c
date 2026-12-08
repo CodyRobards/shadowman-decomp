@@ -53,7 +53,10 @@ s32 func_802DA6E0(void)
 {
   s32 msg;
   s32 result;
-  PEntry *e;
+  PEntry *e_1;
+  PEntry *e_2;
+  PEntry *e_3;
+  PEntry *e_4;
 
   func_80116D80(&D_8007DC30, &msg, 1);
   result = func_802D9EC4(msg);
@@ -71,27 +74,28 @@ s32 func_802DA6E0(void)
     case 1:
       if (result == 6)
       {
-        e = (PEntry *) (D_8007DC30.index * sizeof(PEntry));
-        e = (PEntry *) ((u32) e + (u32) D_8007DC30.entries);
-        func_8011BA20(e, 0, sizeof(PEntry));
-        __builtin_memcpy(e->name, D_2D70A8, 6);
-        e->unk3B = 0;
-        e->pages = 0;
-        e->unk3A = 1;
+        e_1 = (PEntry *) (D_8007DC30.index << 4);
+        e_2 = (PEntry *) ((u32) e_1 - D_8007DC30.index);
+        e_3 = (PEntry *) ((u32) D_8007DC30.entries + ((u32) e_2 << 2));
+        func_8011BA20(e_3, 0, sizeof(PEntry));
+        __builtin_memcpy(e_3->name, D_2D70A8, 6);
+        e_3->unk3B = 0;
+        e_3->pages = 0;
+        e_3->unk3A = 1;
         D_8007DC30.unk3F6++;
       }
       else if (result == 0)
       {
-        e = &D_8007DC30.entries[D_8007DC30.index];
-        func_802DA198(&e->state, e);
-        e->unk3A = 0;
-        e->unk3B = 0;
-        e->pages = (u32) (e->state.file_size + 0xFF) >> 8;
-        D_8007DC30.unk3FA += *(volatile u16 *)&e->pages;
+        e_4 = &D_8007DC30.entries[D_8007DC30.index];
+        func_802DA198(&e_4->state, e_4);
+        e_4->unk3A = 0;
+        e_4->unk3B = 0;
+        e_4->pages = (u32) (e_4->state.file_size + 0xFF) >> 8;
+        D_8007DC30.unk3FA += *(volatile u16 *)&e_4->pages;
         D_8007DC30.unk3F8++;
-        if (e->state.company_code == 0x3531 && e->state.game_code == 0x4E534445)
+        if (e_4->state.company_code == 0x3531 && e_4->state.game_code == 0x4E534445)
         {
-          e->unk3B = 1;
+          e_4->unk3B = 1;
           D_8007DC30.unk3E8++;
         }
       }

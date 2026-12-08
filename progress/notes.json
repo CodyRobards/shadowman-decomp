@@ -10695,15 +10695,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:d8e0a35fcdd6ff45da6dddc8b877f45204c90747aede537b3e0c60a21b840ca3"
  },
  {
-  "function": "func_802DA6E0",
-  "text": "Compiled m2c draft, first score 8150 (166 vs target 161 insns). Target state dispatch is explicit: state 1 + result 6 goes to record init, state 1 + result 0 goes to callback; state 0 + result 0 stores 0 in both D_8007DC30[0x3e0] and D_8007DC10[0], then invokes callback. Changing case 0's two assignments from 1 to 0 improved score to 7795. A no-op compile confirmed unchanged diff; target's initial dispatch uses beql for state 1, beqz for state 0, then explicit states 2/3. Target table address calculation is 60 bytes using shifts/subtractions; m2c may have bad address due to void pointer arithmetic. Next step: model D_8007DC30 and D_8007DC10 as byte arrays/records to fix computed addresses, then restructure the state dispatch for branch-likely.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795507440.7328603,
-  "score_before": 8150,
-  "score_after": 7795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
- },
- {
   "function": "func_802D0868",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by the claiming agent (released at session end). The m2c draft is unreliable: it has goto/label structure, an invented `__repair_rows` block, and raw D_80075568 field offsets (0x71). Next step: rewrite from the target assembly as a plain loop over 0x28-byte entries from D_8007BEF0, with the state reset block (fields at 0x14/0x18/0x1C/0x20/0x24/0x28 of sub-struct at +0x20, and +0x10/+0x1C of sub-struct at +0x24) factored into one helper, then compile before adding any early-return paths.",
   "by": "claude-haiku-low-2",
@@ -65682,15 +65673,6 @@
   "score_after": 3070
  },
  {
-  "function": "func_802DA6E0",
-  "text": "Best score 6850 (57.4%), 161 target insns vs 166 ours. Remaining mismatch is structural, not register-level: the target keeps one base address computed once (lui $v0 / addiu $s1 reused for the D_8007DC30 stores), uses `beql $s2,$v0` where we emit `beq`, and orders the case-2/case-0 stores differently. Our draft also emits `slti`/`beqz` decision trees for the switch instead of a jump table on state. Next step: rewrite the switch as an unsigned `switch ((u32)state)` with each case's common store first (see the shared switch note), and take the D_8007DC30 base into one local pointer.\ncompile of m2c candidate with full header\nscore 6850, structural diff in switch and base-address reuse",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795851845.6056428,
-  "score_before": 6850,
-  "score_after": 6850,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
- },
- {
   "function": "func_802C3934",
   "text": "Not matched. Best this claim 9160 (43.8%); saved best 6600 remains better. Tried: typing D_80075518 as struct {s16 count@4; void *obj@0x44} and D_80075568 with f32@0x1C; lerp with literal-pool constants. Remaining diffs: extra lui for D_8007555C, lwc1 register choice ($f1 vs $f5), float load/store order. Next step: restore saved_best (6600), change only the D_80075518 access to the struct form, keep the original multi-temp lerp order, then re-diff.\nStruct-typed D_80075518 (count@4, obj@0x44) and D_80075568 (f32@0x1C); lerp of obj fields via literal-pool constants.\nScore 9160, worse than saved best 6600.",
   "by": "claude-haiku-low-3",
@@ -74906,15 +74888,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cdfe80be73ff5fc0a48718378795c8002abb1a9e6278134a10b275be743cc1d4"
  },
  {
-  "function": "func_802DA6E0",
-  "text": "Claude-haiku-low-4: rewrote the body cleanly (single switch, no repair artifacts) and scored 11935, worse than saved best 4090, so I did not keep it. Saved best is still the baseline. Remaining diff: target keeps one `lui $v0,%hi(D_8007DC30)` and `addiu $s1,$v0,%lo(...)` reused for stores, and uses `beql $s2,$v0` where I emit `beq`. Next step: restart from saved best and restructure the case-1/case-0 stores as the target layout shows, not from the flattened rewrite.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795945141.8769279,
-  "score_before": 6850,
-  "score_after": 6850,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
- },
- {
   "function": "func_802CA45C",
   "text": "Session attempt (claude-haiku-low-1): one compile of a stub rewrite failed (D_80075568 undeclared; the extern was missing). Not a real match attempt. Unchanged from the inherited draft. Next step: add `extern` declarations for D_80075568 and D_8006A510 with the same types as the candidate, then compile the saved draft once before further edits.",
   "by": "claude-haiku-low-1",
@@ -78924,15 +78897,6 @@
   "score_before": 26599,
   "score_after": 26599,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0bf56631b053961a9725c455c30940924ef20156a1b648ced43cd13b859374a4"
- },
- {
-  "function": "func_802DA6E0",
-  "text": "Supplied candidate recompiled at 4090, equal to saved best. Bounded local-repair comparison: symbol_address_local equal 4090, call_arity worsened to 4879, loop_address_hoist worsened to 6000. No verified improvement.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795959862.9551377,
-  "score_before": 6850,
-  "score_after": 4090,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
  },
  {
   "function": "func_802622BC",
@@ -106166,15 +106130,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:171dde84b4b8dde58ead0fa20f30ecb6286149f0053dc77be8e8637915aeff3d"
  },
  {
-  "function": "func_802DA6E0",
-  "text": "Saved best 1660 verified. Target starts dispatch with `switch`-like sequence: after loading state to s2 and status to v1, target uses `beql s2,1` with delay `v0=6`, then tests state 0, 2, 3; candidate switch dispatch starts with status masking and branch layout differs. Case 1 target branches on status==6 to clear record; otherwise status!=0 returns status; candidate currently dispatches case 1 then C logic. Tried an artificial outer conditional/switch patch, score worsened to 2270. Local repair probes (loop address hoist, narrow cast shadow, return type) no improvement. Next step: reconstruct source as ordered if/else dispatch preserving initial status in v1 and delayed `v0=6`, rather than switch, then compile.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796302654.6820505,
-  "score_before": 1660,
-  "score_after": 1660,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
- },
- {
   "function": "func_802C3934",
   "text": "Best verified score 750 (95.3%), revision eed8bc9882297acc8ddf; my cast-only edit to flag-8 pointer had same score and effectively identical output. Exact target/candidate difference includes target `addiu $v0,$v0,%lo(D_80075568); lwc1/swc1 0x1C($v0)` vs candidate folded `D_80075584` relocation; remaining broad mismatch is chiefly FPR allocation/order in interpolation blocks. No score improvement; current claimed revision is 0e31f92357cc2e437bea. Next step: try a typed enclosing struct for D_80075568 with float field +0x1C to force base-relative access, then inspect FPR local allocation in repeated interpolation expressions.",
   "by": "codex-gpt-6-luna-low-20",
@@ -107791,15 +107746,6 @@
   "score_before": 2335,
   "score_after": 1400,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f37c22dfcde7f1937a05254236ff9fd4a62b561e61c38f3a49db1593e784196d"
- },
- {
-  "function": "func_802DA6E0",
-  "text": "Rewrite with typed structs (PMgr D_8007DC30 with entries[16] of 0x3C at +0x20; request struct D_8007DC10) went from 1660 to 300; reading e->pages through *(volatile u16 *) for the unk3FA add gave 30; in the status==6 branch, `e = (PEntry *)(D_8007DC30.index * sizeof(PEntry)); e = (PEntry *)((u32)e + (u32)D_8007DC30.entries);` gave 20 (saved best, revision 2f4be8513c01523e1b4c; 4 register-only rows left around row 53: target loads index into $v0 and puts the base in $v0, building the product in $s0). Tried at 30, no gain: entries pointer then &e[idx] (225), idx + entries (30). Next step: in the 20 version, swap the operands of the second add (base + (u32)e), or hold the base in a separate local before adding.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796318862.1757753,
-  "score_before": 300,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
  },
  {
   "function": "func_802C9830",
@@ -127191,5 +127137,76 @@
   "score_before": 3910,
   "score_after": 3910,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
+ },
+ {
+  "function": "func_802DA6E0",
+  "text": "Compiled m2c draft, first score 8150 (166 vs target 161 insns). Target state dispatch is explicit: state 1 + result 6 goes to record init, state 1 + result 0 goes to callback; state 0 + result 0 stores 0 in both D_8007DC30[0x3e0] and D_8007DC10[0], then invokes callback. Changing case 0's two assignments from 1 to 0 improved score to 7795. A no-op compile confirmed unchanged diff; target's initial dispatch uses beql for state 1, beqz for state 0, then explicit states 2/3. Target table address calculation is 60 bytes using shifts/subtractions; m2c may have bad address due to void pointer arithmetic. Next step: model D_8007DC30 and D_8007DC10 as byte arrays/records to fix computed addresses, then restructure the state dispatch for branch-likely.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795507440.7328603,
+  "score_before": 8150,
+  "score_after": 7795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
+ },
+ {
+  "function": "func_802DA6E0",
+  "text": "Best score 6850 (57.4%), 161 target insns vs 166 ours. Remaining mismatch is structural, not register-level: the target keeps one base address computed once (lui $v0 / addiu $s1 reused for the D_8007DC30 stores), uses `beql $s2,$v0` where we emit `beq`, and orders the case-2/case-0 stores differently. Our draft also emits `slti`/`beqz` decision trees for the switch instead of a jump table on state. Next step: rewrite the switch as an unsigned `switch ((u32)state)` with each case's common store first (see the shared switch note), and take the D_8007DC30 base into one local pointer.\ncompile of m2c candidate with full header\nscore 6850, structural diff in switch and base-address reuse",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795851845.6056428,
+  "score_before": 6850,
+  "score_after": 6850,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
+ },
+ {
+  "function": "func_802DA6E0",
+  "text": "Claude-haiku-low-4: rewrote the body cleanly (single switch, no repair artifacts) and scored 11935, worse than saved best 4090, so I did not keep it. Saved best is still the baseline. Remaining diff: target keeps one `lui $v0,%hi(D_8007DC30)` and `addiu $s1,$v0,%lo(...)` reused for stores, and uses `beql $s2,$v0` where I emit `beq`. Next step: restart from saved best and restructure the case-1/case-0 stores as the target layout shows, not from the flattened rewrite.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795945141.8769279,
+  "score_before": 6850,
+  "score_after": 6850,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
+ },
+ {
+  "function": "func_802DA6E0",
+  "text": "Supplied candidate recompiled at 4090, equal to saved best. Bounded local-repair comparison: symbol_address_local equal 4090, call_arity worsened to 4879, loop_address_hoist worsened to 6000. No verified improvement.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795959862.9551377,
+  "score_before": 6850,
+  "score_after": 4090,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
+ },
+ {
+  "function": "func_802DA6E0",
+  "text": "Saved best 1660 verified. Target starts dispatch with `switch`-like sequence: after loading state to s2 and status to v1, target uses `beql s2,1` with delay `v0=6`, then tests state 0, 2, 3; candidate switch dispatch starts with status masking and branch layout differs. Case 1 target branches on status==6 to clear record; otherwise status!=0 returns status; candidate currently dispatches case 1 then C logic. Tried an artificial outer conditional/switch patch, score worsened to 2270. Local repair probes (loop address hoist, narrow cast shadow, return type) no improvement. Next step: reconstruct source as ordered if/else dispatch preserving initial status in v1 and delayed `v0=6`, rather than switch, then compile.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796302654.6820505,
+  "score_before": 1660,
+  "score_after": 1660,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
+ },
+ {
+  "function": "func_802DA6E0",
+  "text": "Rewrite with typed structs (PMgr D_8007DC30 with entries[16] of 0x3C at +0x20; request struct D_8007DC10) went from 1660 to 300; reading e->pages through *(volatile u16 *) for the unk3FA add gave 30; in the status==6 branch, `e = (PEntry *)(D_8007DC30.index * sizeof(PEntry)); e = (PEntry *)((u32)e + (u32)D_8007DC30.entries);` gave 20 (saved best, revision 2f4be8513c01523e1b4c; 4 register-only rows left around row 53: target loads index into $v0 and puts the base in $v0, building the product in $s0). Tried at 30, no gain: entries pointer then &e[idx] (225), idx + entries (30). Next step: in the 20 version, swap the operands of the second add (base + (u32)e), or hold the base in a separate local before adding.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796318862.1757753,
+  "score_before": 300,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
+ },
+ {
+  "function": "func_802DA6E0",
+  "text": "Score 10, only 2 rows differ: target `sll $s0,$s0,2` / `addu $s0,$s0,$v0`, candidate `sll $v1,$s0,2` / `addu $s0,$v1,$v0` in result==6 branch. Current combined form assigns e=(entries + (e<<2)) in one statement, allocating new $v1. Untested next step: split into separate assignments to e: `e=(PEntry*)((u32)e<<2); e=(PEntry*)((u32)D_8007DC30.entries+(u32)e);` to force in-place reuse of $s0. try_local_repairs variants (volatile drop, shared return, switch_range, signed shift, volatile cast unpin, member store order) none improved.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796767777.1811843,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:67590410b8ac269b84b04b3c48a3755e5ea0e7ad3f6e6f1ca6f2bba890afa1e9"
+ },
+ {
+  "function": "func_802DA6E0",
+  "text": "Deep permuter: score 10 \u2192 0; 1 improvements; 75 candidates tested; 0 cached skips; 0 rejected; 26s elapsed. Matched.",
+  "by": "RR.permuter-42949675638",
+  "created_at": 1796771450.6536834,
+  "score_before": 10,
+  "score_after": 0
  }
 ]
