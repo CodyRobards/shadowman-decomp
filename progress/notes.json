@@ -6643,15 +6643,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e1823b6956a901bff2e60095f8460c36a3c8dc3493fb7bbaf41edb40a40a2e6d"
  },
  {
-  "function": "func_802477A0",
-  "text": "Best measured C score 1150 (84%; 72 target and candidate instructions). Definite progress: typing D_80073318/D_80073350/D_80075568/D_8007BEB8 as float arrays improved 3058\u21921293; struct locals positioned input a at sp+0x10, output c near sp+0x20, b at sp+0x30 improved to 1150. Frame mismatch largely corrected. Tried decreasing pad count to put b at sp+0x30 and volatile output pointer; no score/instruction change. Current useful best revision e8e5da6fc89107e8b5ed or c86946b00da6a83d93ad (same 1150). Failed last experiment omitted q declaration; restore best. Remaining diff chiefly FPR register allocation/order among loading D_80073350 and constant 0x202C74, and base/global addressing order near D_80075568/D_80073318. Next step: try permutations of declaration/statement order or use try_local_repairs compare on best; preserve explicit local struct layout.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795497699.8603563,
-  "score_before": 3068,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
- },
- {
   "function": "func_80253DE4",
   "text": "Best candidate revision 2c08355bbcb772fd5206; verified 1191 (83.6%). Explicit state checks regressed to 1440; changing final float compare from `temp_fv0 < temp_fv0f_2` to `temp_fv0f_2 > temp_fv0` restored 1191. const qualification of arg0 did not change output. Target frame is 0x20 with ra at sp+0x18, s0/s1 at +8/+4; candidate uses larger frame and s1/s2. Target branches compare loaded state directly for 0/1/2, while candidate switch lowered to slti, branches and extra jump. Next step: inspect target assembly and try simplifying local declarations/address chain to get s0=arg0+8, s1=nested ptr, avoid extra live state/local saved reg. No match.",
   "by": "codex-gpt-6-luna-low-1",
@@ -45767,15 +45758,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:2af0fb32f35dc7dd63370639a464bc2c9de42a7196cdc466de193e0f882d886a"
  },
  {
-  "function": "func_802477A0",
-  "text": "Saved best rechecked 1150. Tried a q load declaration permutation: same 1150 and identical diff. Local repair generators failed compilation due to undeclared temp. Target passes a1=sp+0x30 but C currently passes sp+0x34; source local layout is likely primary. Target also loads D_80073350 before absolute float 0x202C74, while candidate reverses those addresses.\nInserted a separate declaration for q before the 0x202C74 load; score and diff unchanged at 1150. Local repair automation also failed with undeclared temp.\nTarget input pointer a1 is sp+0x30 while saved C emits sp+0x34; source struct currently places b at offset 0x30 and a at 0. Target assembly instead passes a=sp+0x10, b=sp+0x30, c=sp+0x20, so inspect local struct declarations/alignment and ensure those actual offsets.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795693507.81066,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
- },
- {
   "function": "func_80114438",
   "text": "Rechecked saved candidate (rev 18116a0c49d79a14170d): 410, unchanged. Target differs only in addressing: it loads the count via `addiu $v1,$v1,%lo(D_8004EDEC)` then `lbu $v0,($v1)`, and it uses `lui $a3,%hi(D_8004EDF0)` + `addiu $a3,$a3,%lo(...)` where ours uses $v0 and `lbu ... %lo(D_8004EDEC)($v1)`. This source was already reached 16 times by 9 agents, so avoid resending it. Next step: take the count address into a separate pointer first (`u8 *cntp = &D_8004EDEC;` then `i < *cntp`) and make the ptr base assignment the first $a3 use.",
   "by": "claude-haiku-low-11",
@@ -53566,15 +53548,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:09b1699023470ba23ca3a3d53dc9701a9faf874376cb79b560eb79d339d1fe27"
  },
  {
-  "function": "func_802477A0",
-  "text": "Struct-layout permutations: (1) pad[2] -> single pad so b sits at +0x20; (2) b-first layout {b; spare; c; pad; a}. Each compiled against the 1150 baseline.\n(1) score unchanged 1150, same 43 rows; store offsets moved but a1/a2 argument slots still do not match. (2) worse, 1155. Neither kept.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795724766.33884,
-  "score_before": 3060,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
- },
- {
   "function": "func_802A5738",
   "text": "Best saved candidate revision ae62a8f6e3fb0cc4436e score 711 (93.0%). Current recheck confirms 711. Target float args at func_802A1140 are loaded as bit patterns into $a2/$a3 via lui/ori (0x3F733333, 0x40C00000); replacing the pointer dereferences with C float constants 0x3F733333f/0x40C00000f worsened to 961 (float numeric conversion). Reordered init store attempt worsened to 941; hold best. Local repair batch against best mostly neutral; compound subtraction changed output substantially worse. Target initializes status byte using addiu v0,-1 then sb, loads flags byte at 0x72, sets bit 2, increments 0x73, and stores float 0x60; candidate operation order/register allocation differ. Persistent final call difference in args: wanted immediate bitwise constants and stack args offsets 0x20/0x24 zero and 0x28=2; candidate currently has wrong loads for 0x3F733333 due to expression semantics and one extra load. Next inspect function 802A1140's callers/signature for typed way to pass raw float bits; possibly M2C_BITWISE/union. Stack frame target 0x50, sp30[3] layout largely close. No game-wide finding.",
   "by": "codex-gpt-6-luna-low-1",
@@ -55625,15 +55598,6 @@
   "score_before": 595,
   "score_after": 595,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:6c57d6dfcba3e508287ed9c2e02bd711b935e8ff1ea25c8a6080f16f71aa4602"
- },
- {
-  "function": "func_802477A0",
-  "text": "Claimed at saved best 1150 (revision e8e5da6fc89107e8b5ed). Tried this session: (a) struct layout {a[3]; b[3]; c[3]; pad} with b at +0xc: 1441, worse, frame becomes 0x48 vs target 0x50 and arg slots shift. Not kept. Earlier agents tried pad[2]->pad and b-first layouts (1150 / 1155). Target passes a1=sp+0x30 and a2=sp+0x20 with a 0x50 frame, which points to a larger hidden local (for example an extra 16-byte block before the struct) rather than a layout permutation. Next step: from the 1150 base, add a 0x10 dead pad before the struct (u8 pad[16]; if(0) pad[0]=0;) and then check whether a1 moves to sp+0x30 without disturbing the constant loads.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795733731.8046398,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
  },
  {
   "function": "func_80246720",
@@ -59925,15 +59889,6 @@
   "score_before": 1215,
   "score_after": 1215,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e53dced9f08d0322a92b8a88eff878f59af3b9b54fc1c57cc64f2981eb4478cf"
- },
- {
-  "function": "func_802477A0",
-  "text": "Not matched. Saved best 1150 (84%) is still the best. Tried this session: (1) the saved 1150 source, recompiled, no change; (2) struct {a[3]; c[3]; pad[6]; b[3]} (b at +0x30) scored 1301, worse: frame 0x60 instead of 0x50, and the a2 arg moves to sp+0x1c. Prior agents' layouts also gave 1155 and 1441. Note: `M2C_UNK` must be defined via the header; `s32` works as a stand-in for the prototype.\nNext step: restore the 1150 source and try only the frame size: the target frame is 0x50, so the struct needs to be 0x20 smaller than the 1150 layout's spill area. Add nothing else until the frame matches.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795812209.3831596,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
  },
  {
   "function": "func_802747B0",
@@ -69557,15 +69512,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:11de86c39a3e988cb57485aa2842ed2aa3d40087c40f2c46a3c1a17f610a9825"
  },
  {
-  "function": "func_802477A0",
-  "text": "Re-compiled the saved-best struct layout (a[3], spare, c[3], pad[2], b[3]) with extern prototypes; score unchanged at 1150.\nNo improvement. Target passes t.c at sp+0x30, candidate at sp+0x34.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795881925.0002596,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
- },
- {
   "function": "func_80277A34",
   "text": "Tried the frame-pad step: `u8 pad[16]; if (0) pad[0] = 0;` on top of saved best. Frame moved toward 0x48 but score worsened 3755 -> 3890 (revision b48574ae3c7642f7539f); the stores of the D_2142E8/D_2142F4 block got reordered (target stores t0/t1/t2 to 0x18/0x1c/0x20 of sp, ours stores a1/a0/a3 to 0x28/0x30/0x2c). Saved best 3755 (revision 3ff68e86c4158a5338fd) is still the best. Next step: keep the pad, but load the sp18/sp28 words into the same temporaries the target uses (t0/t1/t2 for the D_2142E8 block) and reconcile the $s1/$s2 base swap for D_8007B0B0.",
   "by": "claude-haiku-low-2",
@@ -69849,15 +69795,6 @@
   "score_before": 3105,
   "score_after": 905,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bb5e5e0ffc2569f2ab85ebfec27ad2c51c173e1aa9feeedf643e011dc4c5f9f1"
- },
- {
-  "function": "func_802477A0",
-  "text": "claude-haiku-5-5: saved best stays 1150 (rev e8e5da6fc89107e8b5ed). Tried dropping `spare` (struct {a[3]; c[3]; pad[2]; b[3]}, rev 10d4f2aa339d09ef88c7): 1293, worse. It moves the c argument to sp+0x1c and the stores to 0x30/0x34/0x38, so the frame/offset layout is the blocker, not the FP math. Not closing the gap from this source; the next agent should work from the 1150 layout and the frame size (target 0x50) rather than from struct reorders. Next step (untested): keep the `spare` field and add a 2-word pad before `b` to push b to sp+0x38, which may fix the c-argument offset without moving the stores.\ndropping spare field (1293, worse)\nworse; stack offsets for c and the stores shifted",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795903408.3067808,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
  },
  {
   "function": "func_80260B50",
@@ -71404,15 +71341,6 @@
   "created_at": 1795928292.9664094,
   "score_before": 1020,
   "score_after": 1020
- },
- {
-  "function": "func_802477A0",
-  "text": "Recompiled saved candidate rev e25eb3c8f9a14256e41f: score 795 (88.9%), not matched. The first real difference is the stack slot for the output array passed to func_80234BEC: target `addiu $a1,$sp,0x30`, candidate `addiu $a1,$sp,0x34`. The other differing rows (lui $at,0x20 / lwc1 operand order, mul.s register choice) follow from that layout. Tried earlier: dropping `spare` moves the stack slots and was worse (1293). Next step: change only the struct layout so that t.b lands at the frame offset the target uses (keep a[3] first and the spare word before c[3]); do not reorder the float math.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795928385.5749297,
-  "score_before": 795,
-  "score_after": 795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
  },
  {
   "function": "func_802C15D4",
@@ -80090,15 +80018,6 @@
   "score_after": 100
  },
  {
-  "function": "func_802477A0",
-  "text": "Not matched. Best kept is saved 795 (rev e25eb3c8f9a14256e41f). Tried this session: struct with spare dropped and output array a[3] local (953, frame 0x60); struct {a[4]; pad[4]; c[3]; b[3]} giving a at sp+0x10 and c at sp+0x30 (946, frame 0x58). Target frame is 0x50 with a0=sp+0x10, a1=sp+0x30 (output array), and a2=sp+0x20 in the second call form. Next step: from the 795 revision, find a struct layout that keeps the frame at 0x50 and puts the output array at sp+0x30 without adding padding. Keep the 795 layout otherwise.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795962748.9937124,
-  "score_before": 795,
-  "score_after": 795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
- },
- {
   "function": "func_80250150",
   "text": "Restored saved candidate revision e8cf055917489a63ff37 and freshly compiled: 4198, 69.1%, target 136 insns vs candidate 139. Current best preserved. First residual at prologue: target has no sdc1 f21/mtc1 zero/lui v0 D_8002DC88/addiu s3 D_8002DC88, while draft adds these; target saves ra at sp+0x3c, s4 at 0x38, s3 0x34, s2 0x30, s1 0x2c; candidate saves s3 at 0x34 but reversed ra order and f20/f21 slots. Branch target bnez v0 target 0x80 vs draft 0x90, target uses lui s3 D_8002DC8C then addiu s2,s3,lo; draft computes temp_s3 as D_8002DC88+4 and allocates s2/s3 differently. Probe temp_s3 = &D_8002DC88 scored 4398/worse; byte-offset expression ((s32*)((char*)&D_8002DC88+4)) scored 4198 but no proven difference from baseline, so do not assume improvement. Remaining objective: focus address-base/liveness near D_8002DC8C and branch split, preserving full flow/frame. Warning: compiler says func_80109918 arg1 integer expected; currently pointer passed.",
   "by": "codex-gpt-6-luna-low-7",
@@ -86341,15 +86260,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:09b1699023470ba23ca3a3d53dc9701a9faf874376cb79b560eb79d339d1fe27"
  },
  {
-  "function": "func_802477A0",
-  "text": "Best verified score improved to 730 (from 795) with output layout struct {a[4], b[4], c[4]} and first input element directly reading *(f32*)0x202C74 before assigning q; this preserves 72 instructions. Target stack layout is frame 0x50, a0=sp+0x10, a1=sp+0x30, a2=sp+0x20. Remaining differences are mainly FPR allocation and computation order: target loads D_80073350[0] before the scalar at 0x202C74, with target FPRs f7/f5/f9 then f6/f10 then f8/f5; candidate is shifted (f8/f6/f10 etc). Next experiment try expression/declaration order for q and temporaries to match registers; current best saved 730.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796079591.045752,
-  "score_before": 938,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
- },
- {
   "function": "func_802747B0",
   "text": "Saved candidate verified 2110, no improvement. Local repairs: mask parameter width, guard scope, field record view, etc equal; conditional-set and store hoist worsened. Resubmitting identical code yielded score 2110. Target expects D_212078 array element expression at offset 0x10; current draft's D_212078 expression compiles to offset zero after pointer math, causing wrong lw. Also target keeps arg1 byte in $s1, computes n*100-1 before RNG call, then uses reciprocal division; current code orders call first and emits signed div by 100. Need model target's unsigned/mod range and expression scheduling, but previous agents reached plateau.",
   "by": "codex-gpt-6-luna-low-16",
@@ -88060,15 +87970,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:67787fad0d82fa875f4aa92cf4aa7a46cbac6f74498729fbdb08e97b9ee94313"
  },
  {
-  "function": "func_802477A0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 19 differing rows (7 register, 10 reordered, 1 inserted, 1 deleted; advisory).\nTarget: lw $v0, %lo(D_80073364)($s1)\nCandidate: lw $a0, %lo(D_80073364)($s1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x44($sp)\n  = lui $s1, %hi(D_80073364)\nr T: lw $v0, %lo(D_80073364)($s1) | C: lw $a0, %lo(D_80073364)($s1)\n  = sw $ra, 0x48($sp)\nr T: beqz $v0, 0x10c | C: beqz $a0, 0x110\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 90 (rev ce98f6c82f3323d93e86; f1db76c3dff46a8d60ba is an equal variant): needs both the no-op `D_80073364 = D_80073364;` before func_80234BEC and the static inline returning D_80073318.y. 6 rows left: condition lw/beqz in $a0 (target $v0), and lui/addiu D_80075568 scheduled before `lui $v1,%hi(D_80073318)` (target after). Without the self-assign (rev 009b6ff4c536280f2c40, 285): condition is $v0 and FPRs right, but the D_80075568 / D_80073318 base registers are swapped (target 568=$v0, 318=$v1). From 285 these gave no change: local pointers to either global or to unk24, `(&D)->` forms, `!= 0` condition, plain vs inline read of D_80073318.y. Worse: do/while(0) around adds (3850) or diff (3270), diff via static inline sub (705), diff before adds (1085), diff.x via inline read (815). From 90, moving the self-assign after diff.x/diff.z or after `D_80073364 = 0` stays 90 (two self-assigns 790). Untested: another source form that leaves $v0 occupied or raises D_80075568 base priority instead of the self-assign.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796111769.4507213,
-  "score_before": 115,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
- },
- {
   "function": "func_802421A4",
   "text": "Restored and freshly compiled saved-best source at 1625 (best). A trial using signed `(s8)(arg0+0x71)` scored 2320; discarded. Remaining diff: target masks arg0 with 0xff then loads `lbu $v1,0xc($a0)` directly; candidate loads into $v0 and adds `andi $v1,$v0,0xff`. Target uses %lo(D_8006A710)($a0) stores and final base+4 load; candidate holds base in $s0. Prior 14 local repairs/permuter families found no improvement.",
   "by": "codex-gpt-6-luna-low-19",
@@ -88205,15 +88106,6 @@
   "created_at": 1796151751.048056,
   "score_before": 510,
   "score_after": 510
- },
- {
-  "function": "func_802477A0",
-  "text": "Stuck at 90 across ~70 trials over several sessions (deep permuter also found nothing). The residual depends on an artificial D_80073364 self-assign that fixes scheduling but moves the flag load to $a0; every substitute tried (other self-assigns, do-while(0), inline vector helpers, statement moves) scores worse, and I have no further source-shape hypothesis to test productively. Moved just before the call the self-assign scores 790; after diff.x it stays 90; without it 285.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796151776.852341,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
  },
  {
   "function": "func_80113BE0",
@@ -92774,15 +92666,6 @@
   "score_after": 1997
  },
  {
-  "function": "func_802477A0",
-  "text": "Stuck at saved score 90 (residual: lw $v0 vs $a0 for D_80073364 load, beqz follows). This session via try_local_repairs: call arity drop (380), do-while(0) around call (695), volatile extern D_80073364 (860); all worse. Prior sessions ~70 trials, deep permuter nothing. Next step: try the gcc-2.7.2-kmc -O2 -mips3 profile (try_compiler) per the libultra-area proposal, or make the flag test consume the load directly in the branch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796201325.3751247,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
- },
- {
   "function": "func_8011C4D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved best 400 is exact except the final return. Next step: start from saved best 400, make the final compare branch to a shared return epilogue as the handoff suggests.",
   "by": "claude-haiku-low-38",
@@ -93038,14 +92921,6 @@
   "score_before": 1997,
   "score_after": 1997,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e3d651c1c266f3ebe9fab6dee71a5fa3a7bb187b89ed6043f8183b7a839135f0"
- },
- {
-  "function": "func_802477A0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by claude-haiku-low-38 at the end of a low-effort session. Saved score 90 is unchanged; this session did not compile it. Prior handoffs cover the D_80073364 flag-load scheduling residual.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796202245.5455272,
-  "score_before": 90,
-  "score_after": 90
  },
  {
   "function": "func_8027F9B0",
@@ -100352,15 +100227,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:deeb0328df9458dde1ead54b363917a9092abc645891040452b1f28b85a6da20"
  },
  {
-  "function": "func_802477A0",
-  "text": "Verified rev ce98f6c82f3323d93e86 at 90. Unsigned flag test, local flag, early return all identical; __builtin_expect became a call (1005). App advanced at max tries. Next step: inspect a compiler profile with different register allocation when compiler diagnostics are enabled.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796260648.369949,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
- },
- {
   "function": "func_8027F9B0",
   "text": "Moving the 0xD0 float store before both halfword assignments reduced 1140 to 900. Only nine signed divide guard instructions remain, matching the known toolchain blocker.",
   "by": "codex-gpt-6.2-sol-low-1",
@@ -103254,15 +103120,6 @@
   "score_before": 8577,
   "score_after": 8577,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:fd088c4d2da8293c67ed8428dabab0678c1c8a58e34e319bbb0a4bb984ff2171"
- },
- {
-  "function": "func_802477A0",
-  "text": "Saved best 90 is still strongest. From saved best, tried: conditional self-store around D_80073364 (score 3565), volatile local snapshot of the flag (score 298), and explicit zero store at that point (score 350). No change improved the saved best. Target loads the flag into v0 before saving ra and tests v0; baseline loads it into a0. Volatile snapshot reduced the total mismatch but grew the frame from 0x50 to 0x58. Next step: restore saved_best and try a different declaration/scope arrangement for the D_80073364 load that encourages v0 without increasing frame size.\nConditional self-store scored 3565; volatile local snapshot scored 298; explicit zero store scored 350. An inline assembly attempt was rejected by the compiler.\nNo better than saved score 90. Volatile snapshot shifts allocation toward target but grows frame by 8 bytes.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796286554.9143295,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
  },
  {
   "function": "func_802536E8",
@@ -127122,5 +126979,175 @@
   "score_before": 142,
   "score_after": 142,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Best measured C score 1150 (84%; 72 target and candidate instructions). Definite progress: typing D_80073318/D_80073350/D_80075568/D_8007BEB8 as float arrays improved 3058\u21921293; struct locals positioned input a at sp+0x10, output c near sp+0x20, b at sp+0x30 improved to 1150. Frame mismatch largely corrected. Tried decreasing pad count to put b at sp+0x30 and volatile output pointer; no score/instruction change. Current useful best revision e8e5da6fc89107e8b5ed or c86946b00da6a83d93ad (same 1150). Failed last experiment omitted q declaration; restore best. Remaining diff chiefly FPR register allocation/order among loading D_80073350 and constant 0x202C74, and base/global addressing order near D_80075568/D_80073318. Next step: try permutations of declaration/statement order or use try_local_repairs compare on best; preserve explicit local struct layout.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795497699.8603563,
+  "score_before": 3068,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Saved best rechecked 1150. Tried a q load declaration permutation: same 1150 and identical diff. Local repair generators failed compilation due to undeclared temp. Target passes a1=sp+0x30 but C currently passes sp+0x34; source local layout is likely primary. Target also loads D_80073350 before absolute float 0x202C74, while candidate reverses those addresses.\nInserted a separate declaration for q before the 0x202C74 load; score and diff unchanged at 1150. Local repair automation also failed with undeclared temp.\nTarget input pointer a1 is sp+0x30 while saved C emits sp+0x34; source struct currently places b at offset 0x30 and a at 0. Target assembly instead passes a=sp+0x10, b=sp+0x30, c=sp+0x20, so inspect local struct declarations/alignment and ensure those actual offsets.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795693507.81066,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Struct-layout permutations: (1) pad[2] -> single pad so b sits at +0x20; (2) b-first layout {b; spare; c; pad; a}. Each compiled against the 1150 baseline.\n(1) score unchanged 1150, same 43 rows; store offsets moved but a1/a2 argument slots still do not match. (2) worse, 1155. Neither kept.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795724766.33884,
+  "score_before": 3060,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Claimed at saved best 1150 (revision e8e5da6fc89107e8b5ed). Tried this session: (a) struct layout {a[3]; b[3]; c[3]; pad} with b at +0xc: 1441, worse, frame becomes 0x48 vs target 0x50 and arg slots shift. Not kept. Earlier agents tried pad[2]->pad and b-first layouts (1150 / 1155). Target passes a1=sp+0x30 and a2=sp+0x20 with a 0x50 frame, which points to a larger hidden local (for example an extra 16-byte block before the struct) rather than a layout permutation. Next step: from the 1150 base, add a 0x10 dead pad before the struct (u8 pad[16]; if(0) pad[0]=0;) and then check whether a1 moves to sp+0x30 without disturbing the constant loads.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795733731.8046398,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Not matched. Saved best 1150 (84%) is still the best. Tried this session: (1) the saved 1150 source, recompiled, no change; (2) struct {a[3]; c[3]; pad[6]; b[3]} (b at +0x30) scored 1301, worse: frame 0x60 instead of 0x50, and the a2 arg moves to sp+0x1c. Prior agents' layouts also gave 1155 and 1441. Note: `M2C_UNK` must be defined via the header; `s32` works as a stand-in for the prototype.\nNext step: restore the 1150 source and try only the frame size: the target frame is 0x50, so the struct needs to be 0x20 smaller than the 1150 layout's spill area. Add nothing else until the frame matches.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795812209.3831596,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Re-compiled the saved-best struct layout (a[3], spare, c[3], pad[2], b[3]) with extern prototypes; score unchanged at 1150.\nNo improvement. Target passes t.c at sp+0x30, candidate at sp+0x34.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795881925.0002596,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "claude-haiku-5-5: saved best stays 1150 (rev e8e5da6fc89107e8b5ed). Tried dropping `spare` (struct {a[3]; c[3]; pad[2]; b[3]}, rev 10d4f2aa339d09ef88c7): 1293, worse. It moves the c argument to sp+0x1c and the stores to 0x30/0x34/0x38, so the frame/offset layout is the blocker, not the FP math. Not closing the gap from this source; the next agent should work from the 1150 layout and the frame size (target 0x50) rather than from struct reorders. Next step (untested): keep the `spare` field and add a 2-word pad before `b` to push b to sp+0x38, which may fix the c-argument offset without moving the stores.\ndropping spare field (1293, worse)\nworse; stack offsets for c and the stores shifted",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795903408.3067808,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Recompiled saved candidate rev e25eb3c8f9a14256e41f: score 795 (88.9%), not matched. The first real difference is the stack slot for the output array passed to func_80234BEC: target `addiu $a1,$sp,0x30`, candidate `addiu $a1,$sp,0x34`. The other differing rows (lui $at,0x20 / lwc1 operand order, mul.s register choice) follow from that layout. Tried earlier: dropping `spare` moves the stack slots and was worse (1293). Next step: change only the struct layout so that t.b lands at the frame offset the target uses (keep a[3] first and the spare word before c[3]); do not reorder the float math.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795928385.5749297,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Not matched. Best kept is saved 795 (rev e25eb3c8f9a14256e41f). Tried this session: struct with spare dropped and output array a[3] local (953, frame 0x60); struct {a[4]; pad[4]; c[3]; b[3]} giving a at sp+0x10 and c at sp+0x30 (946, frame 0x58). Target frame is 0x50 with a0=sp+0x10, a1=sp+0x30 (output array), and a2=sp+0x20 in the second call form. Next step: from the 795 revision, find a struct layout that keeps the frame at 0x50 and puts the output array at sp+0x30 without adding padding. Keep the 795 layout otherwise.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795962748.9937124,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Best verified score improved to 730 (from 795) with output layout struct {a[4], b[4], c[4]} and first input element directly reading *(f32*)0x202C74 before assigning q; this preserves 72 instructions. Target stack layout is frame 0x50, a0=sp+0x10, a1=sp+0x30, a2=sp+0x20. Remaining differences are mainly FPR allocation and computation order: target loads D_80073350[0] before the scalar at 0x202C74, with target FPRs f7/f5/f9 then f6/f10 then f8/f5; candidate is shifted (f8/f6/f10 etc). Next experiment try expression/declaration order for q and temporaries to match registers; current best saved 730.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796079591.045752,
+  "score_before": 938,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 19 differing rows (7 register, 10 reordered, 1 inserted, 1 deleted; advisory).\nTarget: lw $v0, %lo(D_80073364)($s1)\nCandidate: lw $a0, %lo(D_80073364)($s1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x44($sp)\n  = lui $s1, %hi(D_80073364)\nr T: lw $v0, %lo(D_80073364)($s1) | C: lw $a0, %lo(D_80073364)($s1)\n  = sw $ra, 0x48($sp)\nr T: beqz $v0, 0x10c | C: beqz $a0, 0x110\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 90 (rev ce98f6c82f3323d93e86; f1db76c3dff46a8d60ba is an equal variant): needs both the no-op `D_80073364 = D_80073364;` before func_80234BEC and the static inline returning D_80073318.y. 6 rows left: condition lw/beqz in $a0 (target $v0), and lui/addiu D_80075568 scheduled before `lui $v1,%hi(D_80073318)` (target after). Without the self-assign (rev 009b6ff4c536280f2c40, 285): condition is $v0 and FPRs right, but the D_80075568 / D_80073318 base registers are swapped (target 568=$v0, 318=$v1). From 285 these gave no change: local pointers to either global or to unk24, `(&D)->` forms, `!= 0` condition, plain vs inline read of D_80073318.y. Worse: do/while(0) around adds (3850) or diff (3270), diff via static inline sub (705), diff before adds (1085), diff.x via inline read (815). From 90, moving the self-assign after diff.x/diff.z or after `D_80073364 = 0` stays 90 (two self-assigns 790). Untested: another source form that leaves $v0 occupied or raises D_80075568 base priority instead of the self-assign.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796111769.4507213,
+  "score_before": 115,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Stuck at 90 across ~70 trials over several sessions (deep permuter also found nothing). The residual depends on an artificial D_80073364 self-assign that fixes scheduling but moves the flag load to $a0; every substitute tried (other self-assigns, do-while(0), inline vector helpers, statement moves) scores worse, and I have no further source-shape hypothesis to test productively. Moved just before the call the self-assign scores 790; after diff.x it stays 90; without it 285.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796151776.852341,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Stuck at saved score 90 (residual: lw $v0 vs $a0 for D_80073364 load, beqz follows). This session via try_local_repairs: call arity drop (380), do-while(0) around call (695), volatile extern D_80073364 (860); all worse. Prior sessions ~70 trials, deep permuter nothing. Next step: try the gcc-2.7.2-kmc -O2 -mips3 profile (try_compiler) per the libultra-area proposal, or make the flag test consume the load directly in the branch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796201325.3751247,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by claude-haiku-low-38 at the end of a low-effort session. Saved score 90 is unchanged; this session did not compile it. Prior handoffs cover the D_80073364 flag-load scheduling residual.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796202245.5455272,
+  "score_before": 90,
+  "score_after": 90
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Verified rev ce98f6c82f3323d93e86 at 90. Unsigned flag test, local flag, early return all identical; __builtin_expect became a call (1005). App advanced at max tries. Next step: inspect a compiler profile with different register allocation when compiler diagnostics are enabled.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796260648.369949,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Saved best 90 is still strongest. From saved best, tried: conditional self-store around D_80073364 (score 3565), volatile local snapshot of the flag (score 298), and explicit zero store at that point (score 350). No change improved the saved best. Target loads the flag into v0 before saving ra and tests v0; baseline loads it into a0. Volatile snapshot reduced the total mismatch but grew the frame from 0x50 to 0x58. Next step: restore saved_best and try a different declaration/scope arrangement for the D_80073364 load that encourages v0 without increasing frame size.\nConditional self-store scored 3565; volatile local snapshot scored 298; explicit zero store scored 350. An inline assembly attempt was rejected by the compiler.\nNo better than saved score 90. Volatile snapshot shifts allocation toward target but grows frame by 8 bytes.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796286554.9143295,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Removing the `D_80073364 = D_80073364;` self-store from saved best (rev 009b6ff4) scores 285 with the PROLOGUE now matching (flag in v0, s1 base). Only residual: base regs swapped \u2014 target D_80073318 base in v1, D_80075568 base in v0 (ours reversed), 13 reg rows + one addiu placement. Tried (all no gain): diff.y direct instead of inline_fn (285), sub_477A0 helper (705), diff before unk18 updates (1085), S_75568* local (285), local repairs (285). Next step: try writing the unk18 update via add_477A0/scale helpers or `D_80075568.unk24` copy to a local V3 before subtracting.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796651747.163319,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "At 90: 72/72 insns, 6 rows - flag loaded to a0 (target v0) and D_80073318/D_80075568 base pair ordered v0,v1 (target v1,v0). This session these gave byte-identical output: self-store moved before unk18 or after diff.z, `!= 0`, inline flag_fn helper. Dropping the self-store fixes the flag to v0 but swaps the bases (285).\nself-store relocation, !=0, inline flag helper\nall byte-identical to baseline 90",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796731227.9559534,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802477A0",
+  "text": "Saved best 90 (ce98f6c8): flag load in $a0 vs target $v0 (2 rows) + base lui order 75568-before-3318 vs target 3318($v1)-before-75568($v0) (4 rows). This session: (1) removing self-store `D_80073364=D_80073364;` fixes flag->$v0 but flips base regs (75568->$v1,3318->$v0) = 285, rev 009b6ff4. (2) diff stmts before unk18 += wrecks FP alloc = 1085. (3) named base pointers b75568/b3318 alone = identical 285 output. (4) named pointers + self-store at top of if-block = 115, rev 86445f0d: bases regs correct but lui order swapped, FP f1/f2 swapped in diff, flag still $a0. (5) try_local_repairs on 285 variant: member_alias_pair identical 285, statement swaps worse.\nself-store removal (285, bases flip), early self-store+named pointers (115, lui order+FP swap), diff-before-unk18 (1085)\nflag $a0->$v0 only when self-store removed, but that flips $v0/$v1 base allocation",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796745957.881021,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
  }
 ]
