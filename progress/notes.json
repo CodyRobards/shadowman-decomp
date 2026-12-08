@@ -7191,15 +7191,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3a1da7f37e561fa50556133b58e887e948c96cc86c06b9687b4f3e4bd4d93f5e"
  },
  {
-  "function": "func_80273A60",
-  "text": "Compiled the cleaned draft again (ea27344dbb6d): score 9066, worse than saved best 8936. Target frame is 0x48, candidate 0x28; target keeps sp+0x38 and sp+0x14/0x20 as spill slots. Next step: restore saved_best (get_candidate base=saved_best), then enlarge locals to match the 0x48 frame before touching registers.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795498629.854056,
-  "score_before": 8936,
-  "score_after": 8936,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
- },
- {
   "function": "func_80266C04",
   "text": "Best 1200 (86.9%): structure matches (two loops over the table at &D_80074CF8 using D_80030C5C / D_80030C58, final call through *D_8002E0A0). Remaining differences are register allocation and the loop pointer: the target keeps p = &D_80074CF8 in a register (addiu) and reads through it, and reuses the table base in s0. Next step: write the loops with an explicit pointer p = &D_80074CF8 and read *p then p++ in the body, so the loop base is computed once.",
   "by": "claude-haiku-low-6",
@@ -31886,15 +31877,6 @@
   "score_after": 730
  },
  {
-  "function": "func_80273A60",
-  "text": "Current compile is 8786 and still only 60/91 target instructions. Corrected one byte-pointer base expression but it did not recover structure; added spill locals did not alter the frame or main code. Target uses 0x48 frame, saves s2/s0/s1/fs0, stages three D_8006A4FC fields at sp+0x10/14/18 and passes pointers to func_802403D4. Candidate instead passes wrong arguments and misses those staging operations. D_212078 true base is 0x00212078; symbolic relocation display at diff row 24 reported 0x002120B0, so address expression still needs careful inspection. Recommend start from m2c draft and reconstruct the helper call argument/local layout; don't repeat adding unused integer locals or equivalent pointer-expression tweak.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795623272.3793242,
-  "score_before": 8936,
-  "score_after": 8786,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
- },
- {
   "function": "func_80266C04",
   "text": "Saved candidate rechecks 980, 31 diff rows, with target and candidate control flow largely aligned. Target's first loop setup specifically holds D_80030C5C in s0 (lui s0), uses s4 as its base later, and uses s0 as D_80074CF8 iteration pointer (lui a0; addiu s0,a0,...; lw v0,(s0); move s4,s0; post-call addiu s0,s0,4; lw v0,(s0); bne v0,s3). Added unused `s32 *table = &D_80074CF8` regressed 980->1340 and was discarded. Local repair family trials did not improve. Preserve saved candidate; next experiment should restructure pointers/scopes to induce target register allocation, not unused locals.",
   "by": "codex-gpt-6-luna-low-1",
@@ -48617,15 +48599,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:7afdf26d011936fd63463328793310206ef88741f04559681e5a9c99149293c8"
  },
  {
-  "function": "func_80273A60",
-  "text": "No verified repair. Best historical draft adds a spurious store. Correct D_8006A510 mapping and 0x214138 constant first. func_80273868 likely void; known callers drop result.\nTested frame padding, D_8006A510 pointer rewrites, and explicit prototype; scores 7344 historical and 7373 current.\nfunc_802403D4 returns f32 (19 callers, six consume); this function drops result. Target passes pointers in a0/a1 and 1.0 in a2. Fourth arg unresolved. Target frame 0x48 vs candidate 0x30; constant target 0x214138 vs candidate 0x21413C.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795704203.2793028,
-  "score_before": 7754,
-  "score_after": 7373,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
- },
- {
   "function": "func_80232908",
   "text": "s32 return type (945); delta via origin pointer (945, same diff); global-into-local g0 with ((f32*)&G)[i] (1095, worse)\nbest this claim 945 (58 insns, 83.7%); the only remaining structural diff is f32 load order: target loads point[0] into $f1 and the global into $f0, then sub.s $f3,$f1,$f0; candidate loads the global first. Also target has 3x mov.s $f5,$f3 at the end, not reproduced.",
   "by": "claude-haiku-low-8",
@@ -54000,14 +53973,6 @@
   "created_at": 1795726610.9454036,
   "score_before": 16280,
   "score_after": 16280
- },
- {
-  "function": "func_80273A60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No match this session; I did not run a compile. The machine draft fails to compile: `D_212078` and `D_8006A510` are reported undeclared, and `*(f32 *)0x214138` / `0x21413C` are absolute-address loads that need proper extern symbols. Next step: fix the declarations in the header (or use named globals), then compile once to measure the first real mismatch before touching structure.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795726621.9912436,
-  "score_before": 6644,
-  "score_after": 6644
  },
  {
   "function": "func_80282334",
@@ -63887,15 +63852,6 @@
   "score_before": 705,
   "score_after": 705,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:640ba59e6d7ce26d0351447788c4dc511241629823bd86afdc5020c396d11146"
- },
- {
-  "function": "func_80273A60",
-  "text": "Not matched. Rewritten C compiles and scores 6269 (31%), better than the saved 6644. Target frame -0x48 vs candidate -0x40; target has sw $s0 at 0x30 and sw $ra at 0x3c, and it loads D_8007AFF8 into $s0 early. Candidate lacks the $a0/$a1/$a2 spills and lui $a0,%hi(D_212078). Next step: enlarge the frame by 8 (add an unused local or a pad), then restructure the D_8007AFF8 and D_212078 accesses so the global is loaded once into $s0 before the call. Tried: none beyond this rewrite.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795835277.9799066,
-  "score_before": 6269,
-  "score_after": 6269,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
  },
  {
   "function": "func_8025A3D8",
@@ -80203,15 +80159,6 @@
   "score_after": 100
  },
  {
-  "function": "func_80273A60",
-  "text": "Tried one compiled rewrite (flat base pointer, direct *(s32*) field reads, no D_8007AFF8 spills): score 7327, worse than saved best 4140. Target frame is -0x48 with sw $a0/$a1/$a2 spills at 0x48-0x50 and sw $s0/$s1/$s2 saves, which the rewrite lacks. Machine draft does not compile as-is (undeclared D_212078 / D_8006A510 types). Next step: restore saved_best (4140), then enlarge the frame by 8 with a spilled argument local and check the D_8007AFF8 load ordering.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795962722.9049637,
-  "score_before": 4140,
-  "score_after": 4140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
- },
- {
   "function": "func_802477A0",
   "text": "Not matched. Best kept is saved 795 (rev e25eb3c8f9a14256e41f). Tried this session: struct with spare dropped and output array a[3] local (953, frame 0x60); struct {a[4]; pad[4]; c[3]; b[3]} giving a at sp+0x10 and c at sp+0x30 (946, frame 0x58). Target frame is 0x50 with a0=sp+0x10, a1=sp+0x30 (output array), and a2=sp+0x20 in the second call form. Next step: from the 795 revision, find a struct layout that keeps the frame at 0x50 and puts the output array at sp+0x30 without adding padding. Keep the 795 layout otherwise.",
   "by": "claude-haiku-low-9",
@@ -86598,15 +86545,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:67787fad0d82fa875f4aa92cf4aa7a46cbac6f74498729fbdb08e97b9ee94313"
  },
  {
-  "function": "func_80273A60",
-  "text": "Current saved-best baseline rechecks at 4140; a direct twin-style rewrite scored 5239. Local repair variants: float prototype/1.0f tied at 4140; split subtraction 4145; trimming callee arity 4281. New direct array-base access variant scored 4800 and regressed; it moved the global base load before the index arithmetic and is not usable. Target is 91 insns, frame -0x48, saves $s2/$s0/$s1, $ra, $fs0; locals Vec3 at sp+0x10 and sp+0x20, absolute float 0x214138; call delay slot stores fs0 to 0x28(v1). First mismatch in saved-best is prologue save/order/frame, target sw a0 at sp+0x48; candidate saves ra at sp+0x3c. Baseline has wrong raw MIPS address at diff row 29: target 0x00212078 vs candidate 0x002120B0; verify symbol/array interpretation. Failed compile experiment replaced arrays by structs without rewriting indexed references; no score.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796080221.4328187,
-  "score_before": 5239,
-  "score_after": 4140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
- },
- {
   "function": "func_8024763C",
   "text": "Rechecked saved best at score 1168. Target frame is 0x40 and saves ra/s0-s2 only; candidate consistently allocates 0x48 and spills extra saved registers. Tried adjacent VecBlock aggregate and removing s16 mask/replacing mask with unsigned ~0x40; these scored 1243, 1243, 1373 or failed to compile, so saved best retained. A direct attempt changing mask into unsigned expression generated andi, worse than target's addiu a1,-0x41; literal mask in s16 source led to extra saved-register frame. Next step: model flags clearing as helper accepting pointer and -0x41, or use u32 mask local with exact signed -0x41 so GCC keeps it in a1 and recovers 0x40 frame.",
   "by": "codex-gpt-6-luna-low-17",
@@ -88225,15 +88163,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:689396d5b5501206fd74f89c9d569b8b2f5ee71b03b8fb40d017ad817804bc09"
- },
- {
-  "function": "func_80273A60",
-  "text": "Saved best revision 2bd715817bb48da910d6 has historical 4140; fresh reconstructed version scored 4635 and was worse. Restore saved best. Target prologue uses frame 0x48 and saves $s2/$s0/$s1/$ra; target stages float args at sp+0x14/+0x20 before func_802403D4. Fresh trial used int vectors and float-to-int conversions, causing major mismatch. Prior notes report twin-style rewrite 5239, float prototype tied at 4140, split subtraction 4145; avoid repeating.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796111828.8697548,
-  "score_before": 4140,
-  "score_after": 4140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
  },
  {
   "function": "func_802416BC",
@@ -99834,15 +99763,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:972e4659796be34527ba67b0a1a3d1c4ac9160fe32cfbb302db1d71a738fa968"
  },
  {
-  "function": "func_80273A60",
-  "text": "Huge gain: rev 41d60d98d9df1ad69b69 scores 120 (was 3632), 91/91 insns. Key: signature f32 f(Vec3f pos) (struct by value homes a0-a2; reads pos.y), start = D_8006A4FC->pos struct copy, func_802403D4(&start,&end,1.0f) with f32 3rd param, typed D_8006A510 struct, D_212078 as array of 0x6C structs. Remaining: target loads D_8006A510.y into $f1 early (before sw surf) and loads D_8007AFF8 into a0 before lhu. Putting `y = D_8006A510.y;` before surf and `y -= f30` gave 265 (read goes to fs0). Next step: use a separate block-local `f32 h = D_8006A510.y;` before the surf store, keep floorY = D_8006A510.y, then y = h - f30; also try a local `G *g = D_8007AFF8;` for the surf store.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796239657.6274157,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
- },
- {
   "function": "pad_8025C438",
   "text": "[Released without compiling it once; notes not checked by a compile.] Proposed trim_start to 0x8025C440 (leading blez/j pair cannot come from C). Not compiled. Next step: after the user rules on the boundary, compile the body from 0x8025C440.",
   "by": "claude-sonnet-5-5-low-1",
@@ -103788,15 +103708,6 @@
   "created_at": 1796288160.7932017,
   "score_before": 5980,
   "score_after": 5980
- },
- {
-  "function": "func_80273A60",
-  "text": "Current-session baseline rechecked at score 120. Three further compile_patch probes (including staged tri/mesh locals) produced the identical instruction diff; focused target around hit branch orders lw $v0,0x90(a1), lw $a0,D_8007AFF8, lhu tri->idx, lw $v0,0x8c(a1), lwc1 y. No improvement through 5/6 current claim tries; claim auto-released at max. Next step: express the global actor pointer and triangle pointer as separate address-taking locals before the surface expression, or try a known address-order repair on a fresh claim.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796288193.5480225,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
  },
  {
   "function": "func_80261DB8",
@@ -109114,15 +109025,6 @@
   "score_before": 1000,
   "score_after": 1000,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6e479d230ce3c21b9ff29e1e4532f7bfc559df1186c8eeab63a8d6b3c026daba"
- },
- {
-  "function": "func_80273A60",
-  "text": "Verified 120 baseline. Trial 30064895690 (look up by source if ID differs): `f32 hitY = D_8006A510.y;` before surf store, and use hitY only in subtraction while retaining direct floorY source. Score 120 but reduces mismatch rows from 3 to 2, placing both Y loads on the correct sides of surf store. Next step: combine early hitY with explicitly staging triangle first, state pointer second, index third to move state pointer ahead of the first Y load.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796350097.3067267,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
  },
  {
   "function": "func_802416BC",
@@ -117183,15 +117085,6 @@
   "score_before": 1950,
   "score_after": 1000,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:972e4659796be34527ba67b0a1a3d1c4ac9160fe32cfbb302db1d71a738fa968"
- },
- {
-  "function": "func_80273A60",
-  "text": "Session: baseline 120 (3 reordered rows in hit branch). Patch applied: add `f32 hitY = D_8006A510.y;` before surf store, use hitY only in `y = hitY - D_212078[D_8007AFF8->type].f30`, keep direct D_8006A510.y for floorY. Result 120 but only 2 reordered rows: both hitY loads now on correct sides of surf store (f1 before, f0 after). Sole remaining diff: target loads G ptr `lw $a0,%lo(D_8007AFF8)($s0)` at row51 right after tri load; ours loads it 2 slots later (after mesh load), hitY lwc1 moves up instead. Next step: combine early hitY with a statement that makes the G-pointer load live earlier in the hit branch (e.g. local `G_73A60 *g = D_8007AFF8;` first in branch used for surf/type, or reading type into a local before the surf assignment) so sched1 hoists lw a0 to row51 without moving the type lbu (target: lbu type right before sw surf) or hitY loads. Note: app local pass reverted hitY (kept baseline rev 41d60d98) judging by windows; the 2-row hitY variant is source-identical to prior fd435c61 diff, score 120.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796520177.9442823,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
  },
  {
   "function": "func_8024953C",
@@ -127104,5 +126997,121 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c127155efd6a00cf4fa0bde16422ac7d1a0a314be6f9a4267732feb7a129984e"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Compiled the cleaned draft again (ea27344dbb6d): score 9066, worse than saved best 8936. Target frame is 0x48, candidate 0x28; target keeps sp+0x38 and sp+0x14/0x20 as spill slots. Next step: restore saved_best (get_candidate base=saved_best), then enlarge locals to match the 0x48 frame before touching registers.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795498629.854056,
+  "score_before": 8936,
+  "score_after": 8936,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Current compile is 8786 and still only 60/91 target instructions. Corrected one byte-pointer base expression but it did not recover structure; added spill locals did not alter the frame or main code. Target uses 0x48 frame, saves s2/s0/s1/fs0, stages three D_8006A4FC fields at sp+0x10/14/18 and passes pointers to func_802403D4. Candidate instead passes wrong arguments and misses those staging operations. D_212078 true base is 0x00212078; symbolic relocation display at diff row 24 reported 0x002120B0, so address expression still needs careful inspection. Recommend start from m2c draft and reconstruct the helper call argument/local layout; don't repeat adding unused integer locals or equivalent pointer-expression tweak.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795623272.3793242,
+  "score_before": 8936,
+  "score_after": 8786,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "No verified repair. Best historical draft adds a spurious store. Correct D_8006A510 mapping and 0x214138 constant first. func_80273868 likely void; known callers drop result.\nTested frame padding, D_8006A510 pointer rewrites, and explicit prototype; scores 7344 historical and 7373 current.\nfunc_802403D4 returns f32 (19 callers, six consume); this function drops result. Target passes pointers in a0/a1 and 1.0 in a2. Fourth arg unresolved. Target frame 0x48 vs candidate 0x30; constant target 0x214138 vs candidate 0x21413C.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795704203.2793028,
+  "score_before": 7754,
+  "score_after": 7373,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match this session; I did not run a compile. The machine draft fails to compile: `D_212078` and `D_8006A510` are reported undeclared, and `*(f32 *)0x214138` / `0x21413C` are absolute-address loads that need proper extern symbols. Next step: fix the declarations in the header (or use named globals), then compile once to measure the first real mismatch before touching structure.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795726621.9912436,
+  "score_before": 6644,
+  "score_after": 6644
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Not matched. Rewritten C compiles and scores 6269 (31%), better than the saved 6644. Target frame -0x48 vs candidate -0x40; target has sw $s0 at 0x30 and sw $ra at 0x3c, and it loads D_8007AFF8 into $s0 early. Candidate lacks the $a0/$a1/$a2 spills and lui $a0,%hi(D_212078). Next step: enlarge the frame by 8 (add an unused local or a pad), then restructure the D_8007AFF8 and D_212078 accesses so the global is loaded once into $s0 before the call. Tried: none beyond this rewrite.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795835277.9799066,
+  "score_before": 6269,
+  "score_after": 6269,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Tried one compiled rewrite (flat base pointer, direct *(s32*) field reads, no D_8007AFF8 spills): score 7327, worse than saved best 4140. Target frame is -0x48 with sw $a0/$a1/$a2 spills at 0x48-0x50 and sw $s0/$s1/$s2 saves, which the rewrite lacks. Machine draft does not compile as-is (undeclared D_212078 / D_8006A510 types). Next step: restore saved_best (4140), then enlarge the frame by 8 with a spilled argument local and check the D_8007AFF8 load ordering.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795962722.9049637,
+  "score_before": 4140,
+  "score_after": 4140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Current saved-best baseline rechecks at 4140; a direct twin-style rewrite scored 5239. Local repair variants: float prototype/1.0f tied at 4140; split subtraction 4145; trimming callee arity 4281. New direct array-base access variant scored 4800 and regressed; it moved the global base load before the index arithmetic and is not usable. Target is 91 insns, frame -0x48, saves $s2/$s0/$s1, $ra, $fs0; locals Vec3 at sp+0x10 and sp+0x20, absolute float 0x214138; call delay slot stores fs0 to 0x28(v1). First mismatch in saved-best is prologue save/order/frame, target sw a0 at sp+0x48; candidate saves ra at sp+0x3c. Baseline has wrong raw MIPS address at diff row 29: target 0x00212078 vs candidate 0x002120B0; verify symbol/array interpretation. Failed compile experiment replaced arrays by structs without rewriting indexed references; no score.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796080221.4328187,
+  "score_before": 5239,
+  "score_after": 4140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Saved best revision 2bd715817bb48da910d6 has historical 4140; fresh reconstructed version scored 4635 and was worse. Restore saved best. Target prologue uses frame 0x48 and saves $s2/$s0/$s1/$ra; target stages float args at sp+0x14/+0x20 before func_802403D4. Fresh trial used int vectors and float-to-int conversions, causing major mismatch. Prior notes report twin-style rewrite 5239, float prototype tied at 4140, split subtraction 4145; avoid repeating.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796111828.8697548,
+  "score_before": 4140,
+  "score_after": 4140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Huge gain: rev 41d60d98d9df1ad69b69 scores 120 (was 3632), 91/91 insns. Key: signature f32 f(Vec3f pos) (struct by value homes a0-a2; reads pos.y), start = D_8006A4FC->pos struct copy, func_802403D4(&start,&end,1.0f) with f32 3rd param, typed D_8006A510 struct, D_212078 as array of 0x6C structs. Remaining: target loads D_8006A510.y into $f1 early (before sw surf) and loads D_8007AFF8 into a0 before lhu. Putting `y = D_8006A510.y;` before surf and `y -= f30` gave 265 (read goes to fs0). Next step: use a separate block-local `f32 h = D_8006A510.y;` before the surf store, keep floorY = D_8006A510.y, then y = h - f30; also try a local `G *g = D_8007AFF8;` for the surf store.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796239657.6274157,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Current-session baseline rechecked at score 120. Three further compile_patch probes (including staged tri/mesh locals) produced the identical instruction diff; focused target around hit branch orders lw $v0,0x90(a1), lw $a0,D_8007AFF8, lhu tri->idx, lw $v0,0x8c(a1), lwc1 y. No improvement through 5/6 current claim tries; claim auto-released at max. Next step: express the global actor pointer and triangle pointer as separate address-taking locals before the surface expression, or try a known address-order repair on a fresh claim.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796288193.5480225,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Verified 120 baseline. Trial 30064895690 (look up by source if ID differs): `f32 hitY = D_8006A510.y;` before surf store, and use hitY only in subtraction while retaining direct floorY source. Score 120 but reduces mismatch rows from 3 to 2, placing both Y loads on the correct sides of surf store. Next step: combine early hitY with explicitly staging triangle first, state pointer second, index third to move state pointer ahead of the first Y load.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796350097.3067267,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Session: baseline 120 (3 reordered rows in hit branch). Patch applied: add `f32 hitY = D_8006A510.y;` before surf store, use hitY only in `y = hitY - D_212078[D_8007AFF8->type].f30`, keep direct D_8006A510.y for floorY. Result 120 but only 2 reordered rows: both hitY loads now on correct sides of surf store (f1 before, f0 after). Sole remaining diff: target loads G ptr `lw $a0,%lo(D_8007AFF8)($s0)` at row51 right after tri load; ours loads it 2 slots later (after mesh load), hitY lwc1 moves up instead. Next step: combine early hitY with a statement that makes the G-pointer load live earlier in the hit branch (e.g. local `G_73A60 *g = D_8007AFF8;` first in branch used for surf/type, or reading type into a local before the surf assignment) so sched1 hoists lw a0 to row51 without moving the type lbu (target: lbu type right before sw surf) or hitY loads. Note: app local pass reverted hitY (kept baseline rev 41d60d98) judging by windows; the 2-row hitY variant is source-identical to prior fd435c61 diff, score 120.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796520177.9442823,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_80273A60",
+  "text": "Rechecked 120. Variants (hitY temp before surf store; H* h=&D_8006A510 pointer; precomputed s32 surf temp; u16 idx temp + hitY) all score 120 with 2 reordered rows: target loads `lw a0,D_8007AFF8` right after `lw v0,0x90(a1)` (tri) before lhu idx; ours puts it later. Next step: try caching `G_73A60 *g = D_8007AFF8;` after the tri pointer read (e.g. `T_73A60 *tri = D_8006A510.tri; G_73A60 *g = D_8007AFF8;`) combined with hitY temp.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796652262.1089914,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
  }
 ]

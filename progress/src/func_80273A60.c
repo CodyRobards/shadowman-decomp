@@ -22,9 +22,11 @@ f32 func_80273A60(V3_73A60 pos) {
     end.z = start.z;
     func_802403D4(&start, &end, 1.0f);
     if (D_8006A510.hit != 0) {
+        s32 t = D_8007AFF8->type;
+        f32 hy = D_8006A510.y;
         D_8007AFF8->surf = D_8006A510.mesh->base + D_8006A510.tri->idx * 16;
         D_8007AFF8->floorY = D_8006A510.y;
-        y = D_8006A510.y - D_212078[D_8007AFF8->type].f30;
+        y = hy - D_212078[t].f30;
         D_8007AFF8->kind = D_8006A510.tri->kind;
         D_8006A4FC->pos.y = y;
         func_80273868();
