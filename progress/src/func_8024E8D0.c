@@ -17,6 +17,7 @@ void func_8024E8D0(Actor *arg0) {
     V3 v;
     V3 w;
     s32 t;
+    s32 t_b1;
     s16 kind;
 
     obj->f78 = 1;
@@ -40,12 +41,12 @@ void func_8024E8D0(Actor *arg0) {
                 break;
             case 0:
                 func_8026E4CC(obj, 1);
-                t = obj->info->h12 * 2;
-                data->step = t / 16;
+                t_b1 = obj->info->h12 * 2;
+                data->step = t_b1 / 16;
                 data->count = 0;
                 data->state = kind;
                 w = obj->pos;
-                func_8023A0DC(0.0f, 0.0f, t * *(f32 *)0x2030B8, &v, obj->rot);
+                func_8023A0DC(0.0f, 0.0f, t_b1 * *(f32 *)0x2030B8, &v, obj->rot);
                 w.x += v.x;
                 w.y += v.y;
                 w.z += v.z;
