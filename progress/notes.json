@@ -11462,15 +11462,6 @@
   "score_after": 2775
  },
  {
-  "function": "func_80226BCC",
-  "text": "No match. Best measured trials were ~4204-4207 (68.6%), worse than saved best 3334. Target frame is 0x68 with s0-s3 and ra saved at 0x50-0x60; my sp10 local sizes 0x40/0x48 did not reproduce that layout (frame stayed 0x60 or shifted saves). The m2c draft's goto-based block structure was replaced with plain sequential ifs. The three D_800591F0/F2/F4 blocks each allocate 8 bytes from D_8005387C/D_80056998/D_800569A4 and fill a 2-word header, so that part is sound. Next step: the target keeps s3 live across calls, so the function likely has an extra local or a second struct-sized stack buffer; try sp10 at 0x10 plus an additional 0x30-byte local, then recheck saved_best.\nsingle sp10 buffer sized 0x40 and 0x48\nframe 0x60 or saves shifted; no match",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795538683.6848388,
-  "score_before": 4207,
-  "score_after": 4204,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
- },
- {
   "function": "func_80237884",
   "text": "Clean rewrite (no goto/block labels) reaches 2632 (80.7%). Target 137 insns vs 143. First diff is stack layout: target saves s0..s5 + ra (sw $s0 at 0x10, ra at 0x28); ours saves s1..s6 + ra (ra at 0x2c), so we keep one extra value live across the loops. Next step: make the next pointer a per-iteration temp reloaded from s0+0 (or fold the f32 temp into its uses) so only s0..s5 are live.",
   "by": "claude-haiku-low-2",
@@ -66969,15 +66960,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cddcee5ece5fa3594328447e118d067c1a4f7ad12dfd44d5b75afe17fca8f196"
  },
  {
-  "function": "func_80226BCC",
-  "text": "Recompiled the inherited candidate (rev 4544582eacf91c750e9b): score 2642, worse than saved best 1562. Frame mismatch: target is addiu $sp,-0x68 with sw $s3 at 0x5c and D_8005EA2C kept in $s3; candidate frame is 0x28. Earlier sp10 size tweaks (0x40/0x48) did not reproduce the layout. Next step: add a 0x40-byte local struct holding sp10 plus the two records, and keep the D_8005EA2C pointer in a local so it lives in $s3. Start from saved_best, not the current candidate.\nSingle compile of inherited candidate with control flow as plain if blocks\nscore 2642 (worse than saved best 1562); frame 0x28 vs target 0x68",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795859371.366006,
-  "score_before": 2642,
-  "score_after": 2642,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
- },
- {
   "function": "func_8023E2AC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted at low effort. The saved m2c draft has repair artifacts (goto, M2C_FIELD macros, sp10/sp40 naming) and needs a clean rewrite from the assembly before the first compile. Structure: a 12-iteration loop scaling the 0x3C-strided f32 field at D_8005EA2C+0x3C by the constant at 0x202628, then a nested loop over 0x3C-byte records calling func_8023E4F8 and ANDing the results into a flag. Next step: rewrite cleanly from get_assembly, then compile before comparing against the saved draft.",
   "by": "claude-haiku-low-6",
@@ -76463,15 +76445,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
-  "function": "func_80226BCC",
-  "text": "claude-haiku-low, no match this session. (1) A flattened rewrite (nested if/else, no goto blocks, a single 0x40 sp10 local) compiled to 62 of 134 target insns, score 9163. It drops the control flow the target needs, so don't use that structure. (2) The saved best (rev 0af00490f8a1e4f9aaaf, historical 995) is the m2c goto-block draft. I did not re-verify it this session. Target frame is 0x68 (sw $s3 at 0x5c, ra at 0x60); the draft's frame is 0x60, so the frame and s-register layout is the main gap. Next step: start from saved_best, add one more 8-byte temp so the frame reaches 0x68, and keep D_8005EA2C in a register that matches the target's $s3 use.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795948156.5950687,
-  "score_before": 1562,
-  "score_after": 1562,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
- },
- {
   "function": "func_8022B5F0",
   "text": "Draft compile errors fixed (typed table calls via D_8002D1E0[idx] / D_8002D1D0[idx]; globals as arrays). Best compile this session: score 6010 (revision 9088b48c79c1fac853e4), worse than saved best 4015 (fae86486a2c6523b5bd3 lineage). Diff: target uses lui/addiu of D_80059738 base plus fixed offsets 0x2c/0x2d/0x2e as separate symbols; my version folds them into D_80059765 and -6($fp) stack slot, so the struct/global base is wrong. Next step: declare D_80059738 as a struct with u8 fields at 0x2C,0x2D,0x2E and s32 at 0x34 (and the 0x18-byte mesg queue at its start), restore saved_best, then match the loop order.",
   "by": "claude-haiku-low-6",
@@ -77030,15 +77003,6 @@
   "created_at": 1795950249.253965,
   "score_before": 3850,
   "score_after": 3850
- },
- {
-  "function": "func_80226BCC",
-  "text": "Saved best 995. Verified typed declaration of p8005EA2C (pointer to record with pad[0x60] and three f32 fields) improves prior 1007 to 995 and removes 12 mismatch sites; score matches inherited best, source differs. Expanding sp10 to 0x48 yielded 1007 and 0x70 frame (target is 0x68), so discard. Target's per-branch allocation/copy sequence uses t2=t1 and delay-slot sw of s1; mismatch remains around these repeated branches and final float loads. Keep existing 0x40 buffer.\nChanged pointer local from void* to typed record pointer.\nScore 995 (129 candidate vs 134 target); same score as inherited best.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795950284.3009374,
-  "score_before": 1562,
-  "score_after": 995,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
  },
  {
   "function": "func_802810D0",
@@ -82867,15 +82831,6 @@
   "score_before": 3125,
   "score_after": 3125,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad4862c40c001cfe98c502c19e468a53ff5dc1e394d3fd53406924118cca96d4"
- },
- {
-  "function": "func_80226BCC",
-  "text": "Restored saved best candidate and compiled successfully at 995 (matching verified best). An attempted local source rewrite failed due extra brace, then saved best compiled. The residual is largely pointer/register lifetime: target has repeated move $t2,$t1 and loads command cursor then advances it; candidate writes cursor using t1 and misses moves. Data loads target uses v1 as base for D_80059400 halfword and v0 as current cursor; candidate swaps v0/v1. Save best; no further tuning attempted.\nCandidate restored and verified at 995; initial edit failed to compile.\nNone.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795968732.314029,
-  "score_before": 995,
-  "score_after": 995,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
  },
  {
   "function": "func_802C413C",
@@ -108465,15 +108420,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:eda79f55910eac5778e15f0f0b4fdf4edf61fef50d16c8c31b1e5db4860731a1"
  },
  {
-  "function": "func_80226BCC",
-  "text": "Current best verified 750. Splitting initial short-circuit condition into two ifs gives same 750 and same diff. Target\u2019s repeated `addu $t2,$t1,$zero` is the delay-slot copy on null guard and preserves returned buffer pointer while later cursor writes use another pointer; candidate combines these lifetimes, omitting six copies. Local repair batch had only neutral variants or worse 950.\nShort-circuit split and pointer self-copy both judged 750 with unchanged output; local repair variants neutral/worse.\nSix target move copies from $t1 to $t2 absent; downstream display-list stores then differ in pointer register allocation.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796311932.4072187,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
- },
- {
   "function": "func_8022B5F0",
   "text": "Saved best rechecked at 2991. volatile queue pointer, explicit large frame record (score 3006), volatile stack array, and register storage all yielded 2991 or worse; no repair family suitable for saved-register/frame-layout hypothesis. Target prologue saves queue base in $s1 at 0x3c(sp), builds $s0=$s1+lo(D_80059738), then saves remaining callee registers; candidate uses $v0 as base and 4-byte smaller frame. Existing historical local repairs exhausted.\nQueue base pointer volatile/register, volatile sp20, and explicit 0x60+ frame object; scores 2991 / 3006 with no beneficial exact diff.\nResidual begins at frame/register allocation: target preserves global base in $s1 and saves it at sp+0x3c; draft uses $v0 then 4 fewer instructions and different frame size. Target also uses $v1/$fp and direct global offsets for bytes/halfwords.",
   "by": "codex-gpt-6-luna-low-20",
@@ -116543,15 +116489,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_80226BCC",
-  "text": "Revision 0f89169b4d7a319058bc, score 330 (from 750), clean C: sequential ifs with early returns, f32 mf[4][4], display-list macro CMD(pkt,a,b){Gfx *_g=(Gfx*)(pkt);...}, CMD(D_8005387C++,0xDE000000,dl); CMD(dl,0xDA380000,mtx); func_802262A4(dl+1,...); end is `O *o = D_8005EA2C; o->vel(0x60).x -= D_80059410.x;` etc. Only diff: 3x missing `move $t2,$t1` (delay slot of null check) with matrix words written via t2. Block-local `p = dl; CMD(p++,0xDA380000,mtx); f(p,...)` and a static inline emitm(g,m) returning g+1 both stay 330. Next step: declare `Gfx *p;` once at function top and reuse it in all three blocks (p = dl; CMD(master++,DE,dl); CMD(p++,...); f(p,...)) - not yet judged (compile failed on missing declaration); or a static inline wrapping the whole block with dl as parameter.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796505782.379803,
-  "score_before": 750,
-  "score_after": 330,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
- },
- {
   "function": "func_80231380",
   "text": "Under current profile, sqrtf(radius) and __builtin_sqrtf both leave a sqrtf symbol (fallback call), forcing $s0/$s1 saves and 0x20-0x38 frame; ROM has bare sqrt.s with 0x18 frame saving only $ra. My clean rewrites scored 4087 (counts in locals) and 4507 (u16 count reread); old scaffold minus if(0)/goto 3773. Historical 260 was likely under different build settings (not reverified). Next step: check for a fast-math / no-check sqrt profile for this address range (search_flags) before more source work; then recompile saved_best unchanged. Target calls func_802316D4(arg0,arg1) with a0/a1 untouched.",
   "by": "claude-sonnet-5-5-low-1",
@@ -120801,15 +120738,6 @@
   "score_before": 2620,
   "score_after": 2620,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6c9c36318f22dc6fe813851ebfd2a105f3b519ebd895869d35f3487ac868e90d"
- },
- {
-  "function": "func_80226BCC",
-  "text": "Best 330 rev 0f89169b restored. Only diff: 3x missing move $t2,$t1 (beqz delay slot); DA stores use $t1 not $t2. Tried cur=dl after null check + DA via cur in do{}while(0): 3695, copy still CSE-eliminated and loop weight flipped s0/s1, dl t1->a1. Avoid loop wrappers around DA. Same-block copies are CSE-eliminated (see cse dump temp insn91); need a real branch boundary between copy and DA uses.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796558326.057919,
-  "score_before": 330,
-  "score_after": 330,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
  },
  {
   "function": "func_80231380",
@@ -127024,5 +126952,86 @@
   "score_before": 6990,
   "score_after": 35,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80226BCC",
+  "text": "No match. Best measured trials were ~4204-4207 (68.6%), worse than saved best 3334. Target frame is 0x68 with s0-s3 and ra saved at 0x50-0x60; my sp10 local sizes 0x40/0x48 did not reproduce that layout (frame stayed 0x60 or shifted saves). The m2c draft's goto-based block structure was replaced with plain sequential ifs. The three D_800591F0/F2/F4 blocks each allocate 8 bytes from D_8005387C/D_80056998/D_800569A4 and fill a 2-word header, so that part is sound. Next step: the target keeps s3 live across calls, so the function likely has an extra local or a second struct-sized stack buffer; try sp10 at 0x10 plus an additional 0x30-byte local, then recheck saved_best.\nsingle sp10 buffer sized 0x40 and 0x48\nframe 0x60 or saves shifted; no match",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795538683.6848388,
+  "score_before": 4207,
+  "score_after": 4204,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
+ },
+ {
+  "function": "func_80226BCC",
+  "text": "Recompiled the inherited candidate (rev 4544582eacf91c750e9b): score 2642, worse than saved best 1562. Frame mismatch: target is addiu $sp,-0x68 with sw $s3 at 0x5c and D_8005EA2C kept in $s3; candidate frame is 0x28. Earlier sp10 size tweaks (0x40/0x48) did not reproduce the layout. Next step: add a 0x40-byte local struct holding sp10 plus the two records, and keep the D_8005EA2C pointer in a local so it lives in $s3. Start from saved_best, not the current candidate.\nSingle compile of inherited candidate with control flow as plain if blocks\nscore 2642 (worse than saved best 1562); frame 0x28 vs target 0x68",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795859371.366006,
+  "score_before": 2642,
+  "score_after": 2642,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
+ },
+ {
+  "function": "func_80226BCC",
+  "text": "claude-haiku-low, no match this session. (1) A flattened rewrite (nested if/else, no goto blocks, a single 0x40 sp10 local) compiled to 62 of 134 target insns, score 9163. It drops the control flow the target needs, so don't use that structure. (2) The saved best (rev 0af00490f8a1e4f9aaaf, historical 995) is the m2c goto-block draft. I did not re-verify it this session. Target frame is 0x68 (sw $s3 at 0x5c, ra at 0x60); the draft's frame is 0x60, so the frame and s-register layout is the main gap. Next step: start from saved_best, add one more 8-byte temp so the frame reaches 0x68, and keep D_8005EA2C in a register that matches the target's $s3 use.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795948156.5950687,
+  "score_before": 1562,
+  "score_after": 1562,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
+ },
+ {
+  "function": "func_80226BCC",
+  "text": "Saved best 995. Verified typed declaration of p8005EA2C (pointer to record with pad[0x60] and three f32 fields) improves prior 1007 to 995 and removes 12 mismatch sites; score matches inherited best, source differs. Expanding sp10 to 0x48 yielded 1007 and 0x70 frame (target is 0x68), so discard. Target's per-branch allocation/copy sequence uses t2=t1 and delay-slot sw of s1; mismatch remains around these repeated branches and final float loads. Keep existing 0x40 buffer.\nChanged pointer local from void* to typed record pointer.\nScore 995 (129 candidate vs 134 target); same score as inherited best.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795950284.3009374,
+  "score_before": 1562,
+  "score_after": 995,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
+ },
+ {
+  "function": "func_80226BCC",
+  "text": "Restored saved best candidate and compiled successfully at 995 (matching verified best). An attempted local source rewrite failed due extra brace, then saved best compiled. The residual is largely pointer/register lifetime: target has repeated move $t2,$t1 and loads command cursor then advances it; candidate writes cursor using t1 and misses moves. Data loads target uses v1 as base for D_80059400 halfword and v0 as current cursor; candidate swaps v0/v1. Save best; no further tuning attempted.\nCandidate restored and verified at 995; initial edit failed to compile.\nNone.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795968732.314029,
+  "score_before": 995,
+  "score_after": 995,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
+ },
+ {
+  "function": "func_80226BCC",
+  "text": "Current best verified 750. Splitting initial short-circuit condition into two ifs gives same 750 and same diff. Target\u2019s repeated `addu $t2,$t1,$zero` is the delay-slot copy on null guard and preserves returned buffer pointer while later cursor writes use another pointer; candidate combines these lifetimes, omitting six copies. Local repair batch had only neutral variants or worse 950.\nShort-circuit split and pointer self-copy both judged 750 with unchanged output; local repair variants neutral/worse.\nSix target move copies from $t1 to $t2 absent; downstream display-list stores then differ in pointer register allocation.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796311932.4072187,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
+ },
+ {
+  "function": "func_80226BCC",
+  "text": "Revision 0f89169b4d7a319058bc, score 330 (from 750), clean C: sequential ifs with early returns, f32 mf[4][4], display-list macro CMD(pkt,a,b){Gfx *_g=(Gfx*)(pkt);...}, CMD(D_8005387C++,0xDE000000,dl); CMD(dl,0xDA380000,mtx); func_802262A4(dl+1,...); end is `O *o = D_8005EA2C; o->vel(0x60).x -= D_80059410.x;` etc. Only diff: 3x missing `move $t2,$t1` (delay slot of null check) with matrix words written via t2. Block-local `p = dl; CMD(p++,0xDA380000,mtx); f(p,...)` and a static inline emitm(g,m) returning g+1 both stay 330. Next step: declare `Gfx *p;` once at function top and reuse it in all three blocks (p = dl; CMD(master++,DE,dl); CMD(p++,...); f(p,...)) - not yet judged (compile failed on missing declaration); or a static inline wrapping the whole block with dl as parameter.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796505782.379803,
+  "score_before": 750,
+  "score_after": 330,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
+ },
+ {
+  "function": "func_80226BCC",
+  "text": "Best 330 rev 0f89169b restored. Only diff: 3x missing move $t2,$t1 (beqz delay slot); DA stores use $t1 not $t2. Tried cur=dl after null check + DA via cur in do{}while(0): 3695, copy still CSE-eliminated and loop weight flipped s0/s1, dl t1->a1. Avoid loop wrappers around DA. Same-block copies are CSE-eliminated (see cse dump temp insn91); need a real branch boundary between copy and DA uses.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796558326.057919,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
+ },
+ {
+  "function": "func_80226BCC",
+  "text": "Best 330 unchanged. Only diff: target has `addu $t2,$t1` in each beqz delay slot (x3), stores DA matrix ptr via $t2; candidate uses $t1 directly, copy CSE-eliminated. Tried separate dl2 pointer temp, assigning copy before/after null test: all identical 330. Next step: force two distinct pseudo quantities for dl so reorg fills delay slot with copy \u2014 e.g. type-pun dl through a union/struct with different alias or pass dl to a macro taking address; consider making dl2 a volatile-qualified read only if CSE can't merge (volatile discouraged).\nseparate dl2 pointer temp; copy before/after NULL test; all CSE'd to same 330\nno change; still missing 3 delay-slot copies",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796617781.436713,
+  "score_before": 330,
+  "score_after": 330,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
  }
 ]

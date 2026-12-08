@@ -24,12 +24,6 @@ extern s32 D_80061A10;
 
 #define CMD(pkt, a, b) { Gfx80226BCC *_g = (Gfx80226BCC *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
-static inline void vsub(V80226BCC *v, V80226BCC *d) {
-    v->x -= d->x;
-    v->y -= d->y;
-    v->z -= d->z;
-}
-
 void func_80226BCC(void)
 {
     f32 mf[4][4];
@@ -37,6 +31,7 @@ void func_80226BCC(void)
     void *mtx;
     s32 s;
     Gfx80226BCC *dl;
+    Gfx80226BCC *start;
 
     if (!func_802228F0(D_8005EA2C->unk3C, mf) || !(mtx = func_8021D4C0())) {
         func_80226B74();
@@ -48,31 +43,31 @@ void func_80226BCC(void)
         return;
     }
     if (D_800591F0 != 0) {
-        dl = func_8021E344(D_800591F0 + 3);
-        if (dl == NULL) {
+        dl = start = func_8021E344(D_800591F0 + 3);
+        if (start == NULL) {
             return;
         }
-        CMD(D_8005387C++, 0xDE000000, dl);
-        CMD(dl, 0xDA380000, mtx);
-        s = func_802262A4(dl + 1, s, arg, D_80059400);
+        CMD(D_8005387C++, 0xDE000000, start);
+        CMD(dl++, 0xDA380000, mtx);
+        s = func_802262A4(dl, s, arg, D_80059400);
     }
     if (D_800591F2 != 0) {
-        dl = func_8021E344(D_800591F2 + 3);
-        if (dl == NULL) {
+        dl = start = func_8021E344(D_800591F2 + 3);
+        if (start == NULL) {
             return;
         }
-        CMD(D_80056998++, 0xDE000000, dl);
-        CMD(dl, 0xDA380000, mtx);
-        s = func_802262A4(dl + 1, s, arg, D_80059402);
+        CMD(D_80056998++, 0xDE000000, start);
+        CMD(dl++, 0xDA380000, mtx);
+        s = func_802262A4(dl, s, arg, D_80059402);
     }
     if (D_800591F4 != 0) {
-        dl = func_8021E344(D_800591F4 + 3);
-        if (dl == NULL) {
+        dl = start = func_8021E344(D_800591F4 + 3);
+        if (start == NULL) {
             return;
         }
-        CMD(D_800569A4++, 0xDE000000, dl);
-        CMD(dl, 0xDA380000, mtx);
-        func_802262A4(dl + 1, s, arg, D_80059404);
+        CMD(D_800569A4++, 0xDE000000, start);
+        CMD(dl++, 0xDA380000, mtx);
+        func_802262A4(dl, s, arg, D_80059404);
     }
     {
         O80226BCC *o = D_8005EA2C;
