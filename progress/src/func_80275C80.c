@@ -22,7 +22,7 @@ unsigned short func_80275C80(unsigned short arg0)
     {
       f32 k = *((f32 *) 0x21428C);
       char *e = (char *) n->e;
-      for (; n != 0; n = n->next)
+      while (1)
       {
         if ((e != 0) && ((*((short *) (e + 0x10))) == arg0))
         {
@@ -36,6 +36,12 @@ unsigned short func_80275C80(unsigned short arg0)
             }
           }
         }
+        n = n->next;
+        if (n == 0)
+        {
+          break;
+        }
+        e = (char *) n->e;
       }
 
     }
