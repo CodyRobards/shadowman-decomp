@@ -12193,23 +12193,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:15fc4760980d5792368cb2cf1bcecf58ee69227564336bdc311f724203c84ecd"
  },
  {
-  "function": "func_802528CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The saved m2c draft fails to compile: D_80072C34 and D_8002DD94 are used without declarations (the extern block lists D_8002DD94 as char[] but the draft also uses it in an offset expression), and sn-n64-281 exits with status 33. Next step: add declarations for D_80072C34 and D_8002DD94 before compiling, then check the switch layout on the 0x7A field.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795541193.342645,
-  "score_before": 3700,
-  "score_after": 3700
- },
- {
-  "function": "func_802528CC",
-  "text": "Draft compiled after restoring missing declarations as extern s32 D_80072C34; extern char D_8002DD94[]. Score improved 3700\u21923310. Local repair target_call_arity removed extra second argument from func_80109A78 and improved to 3170; batch subsequently lost claim to another agent, so revision 99e6604a00fa3321f67f was not retained as held candidate. Other attempts: record layout, narrow widening neutral; switch layout much worse. Remaining issues include target table loads at D_8002DD94+2/+6 vs candidate +0/+? address rendering, extra saved s2 store in prologue, float load/store where target uses integer registers, and branch/select registers. Next step: reclaim and recover best 3170 candidate if available, inspect get_assembly mismatch around table accesses.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795541201.1116352,
-  "score_before": 3700,
-  "score_after": 3170,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
- },
- {
   "function": "func_80263DFC",
   "text": "Baseline 8451. Hoisting global base address D_80075568 reduced to 7422; reducing pad array from 80 to 48 yielded best 7412 and target stack frame -0x50. Further local repairs on call weight, float copy, field width, record layout, branch orientation were worse or neutral. Tried pointer expression &sp[0x10] for initial memset; same diff and score. Main surviving mismatch is initial memset argument target $sp+0x10 vs candidate $sp+0x20, despite sp10 macro mapping; inspect local sp array placement and other stack accesses; preserve hoisted base and 48-byte frame.\nhoisted D_80075568 and 48-byte local buffer; tried changing memset pointer to &sp[0x10] (neutral)\nbest score 7412, target stack frame now exact; first mismatch remains addiu a0,sp,0x10 vs candidate 0x20",
   "by": "codex-gpt-6-luna-low-1",
@@ -67092,15 +67075,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
  },
  {
-  "function": "func_802528CC",
-  "text": "Stopping this session on this function: I cannot get closer in this session. My only compile was a prologue-only probe, and the draft in the candidate notes does not build yet (undeclared D_80072C34 and D_8002DD94, and unreachable code at the switch starts). Next step: restore saved_best with get_candidate(base=\"saved_best\"), add the two declarations, and re-check the nested switch on field 0x7A and *(temp_s0) against the assembly.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795869064.3557065,
-  "score_before": 20160,
-  "score_after": 20160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
- },
- {
   "function": "func_8024D0B0",
   "text": "Not closer this session. Two attempts failed to build, so no new score: (1) the saved C with explicit byte-offset casts dropped the shared-header externs (D_80075568, D_80044EB0, D_8005EA80, D_80061A10, D_80075518, D_8007BE08) and the __repair_words3 typedef; (2) pasting the full m2c draft, including its extern and typedef block, broke parsing because the draft's M2C_* defines and prototypes clash with the header that compile_and_diff already includes. Saved best is still 9227 (216/231 insns). Next step: call get_context(function=\"func_8024D0B0\") and compile only the function body, with no prototypes or defines, relying on the header. Then fix the frame size (-0x30 vs -0x70) by adding local arrays, and only then look at the global-pointer relocations.",
   "by": "claude-haiku-low-2",
@@ -77886,14 +77860,6 @@
   "score_after": 15356
  },
  {
-  "function": "func_802528CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to avoid blocking. Saved draft (6137c7b4da11) does not build: D_80074BB0 and D_8002DD94 declared but draft has unreachable-code warnings at switch starts and a malformed nested switch with a missing break in case 0. Next step: restore saved_best, check the two switch blocks against the target branch layout, then compile once before editing.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795957160.6935222,
-  "score_before": 770,
-  "score_after": 770
- },
- {
   "function": "func_80245E4C",
   "text": "Stopped at low effort. Both my compiles were stubs and scored worse than the saved best. The first compile failed on undeclared D_8002D484 and D_8006A9D8, and the second compiled to 17764 against a saved best of 2465 (28 of 199 target insns). The loop body (0x50-byte records from D_8006A9D8, calls to func_80246168/func_80245898/func_802457D0/func_80245DE0, switch on field 0x00) is not written yet. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the 0x80 frame and the s0-s6 save sequence, and keep the loop body in clean C with the externs D_8002D484, D_8006A9D8, D_8002D4CC, D_80074BB0 declared.",
   "by": "claude-haiku-low-10",
@@ -80098,15 +80064,6 @@
   "created_at": 1795963872.915946,
   "score_before": 3876,
   "score_after": 3876
- },
- {
-  "function": "func_802528CC",
-  "text": "Restored saved_best and verified the claim via a bounded alternate rewrite: compile score 3160 (84.4%, 203 target vs 209 candidate). The alternate made state field an s16 but still caused unsigned-load/sign-extension differences and extra branches; score was worse than current tried source, while historical saved best score 770 is unverified under current run. Target uses lh state at 0x7a and lw/s32 movement coordinates (not float field at 0x28); strongest residual after rewrite includes lhu+sign extension, lwc1/trunc instead of lw coordinate copies, and back-jumps to function+0x314. Saved baseline itself has malformed m2c switch and compile warnings; continue by repairing switch CFG from assembly and keeping data/arguments explicit.\nTried structured nested switch rewrite with explicit signed 16-bit state, record pointer, and row array; compile scored 3160, worse than 770 historical best (not freshly verified).\nStill 62 differing rows, chiefly unsigned state load/sign extension and float-vs-integer loads. Candidate did compile; no exact match.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795963917.0704415,
-  "score_before": 785,
-  "score_after": 785,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
  },
  {
   "function": "func_8011393C",
@@ -112246,14 +112203,6 @@
   "score_after": 7596
  },
  {
-  "function": "func_802528CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session claim maximum reached. Saved draft rev 6137c7b4da11 does not build (cc1 exit 33): unreachable-code warnings at both switch starts, a malformed nested switch with a missing break in case 0, and undeclared D_80072C34 (used but not declared in the extern block; D_8002DD94 is declared as char[]). Next step, untested: add the D_80072C34 declaration, restore saved_best, and check each switch block's branch layout against the target.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425266.047461,
-  "score_before": 770,
-  "score_after": 770
- },
- {
   "function": "func_8025CF80",
   "text": "Not matched. Best measured: 6748 (saved, from the m2c-based draft). My completed rewrite (revision fb0fff0a2344784cce90) compiles at 7731, which is worse. Differences: the target loads D_8003120E/D_8007B000/D_8007AF94 in a different order around the D_8007AFB4 store, and the sp10/sp20 setup and loop use a different stack layout (target has sw $t1,0x20($sp) x3; mine stores f32 locals). The 0x20-byte local block and the loop body are the main structural gaps. Tried: plain for-loop with f32 temporaries (worse); two-stage parse fix. Next step: restore saved_best (6748) and reorder the D_8007AF94/D_8007B000 block in the first statements to match the target's lui order before touching the float loop.",
   "by": "claude-haiku-low-38",
@@ -112450,15 +112399,6 @@
   "score_before": 9086,
   "score_after": 9086,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
- },
- {
-  "function": "func_802528CC",
-  "text": "Not matched; saved best 6137c7b4da11 (score 770) still the baseline. Tried: clean rewrite with float copy fields (1700); s32 copy fields with case 0 only (stub, 17477, unfair). Target copies record fields with integer lw/sw. Next step: restore saved_best, retype copied fields as s32, keep all switch cases, fix case 0 missing break.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796426445.8572087,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
  },
  {
   "function": "func_8025CF80",
@@ -112744,15 +112684,6 @@
   "score_before": 9470,
   "score_after": 9470,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5e799cdbd965192ff9a14580baecf28c33e4674420c38d874a96fdd054773f72"
- },
- {
-  "function": "func_802528CC",
-  "text": "Not matched. Saved best (rev 6137c7b4da11) rechecks at 770 and is the kept baseline. My stub compile (rev f7240a96826547d631c0, 20160) was a mistake and is discarded: it emits 2 of 203 target instructions. Next step: restore saved_best, then fix the switch structure against the target jump table (case bodies in source order) before touching types.\nStub body (no control flow) scored 20160, discarded\nSaved best rechecks at 770; stub is far worse",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427368.8398607,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
  },
  {
   "function": "func_80224CFC",
@@ -116657,15 +116588,6 @@
   "score_before": 19865,
   "score_after": 19865,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b4696ce5420dfeaef8640c891a74d7873e305b36fdef70b4bae640db1805eb18"
- },
- {
-  "function": "func_802528CC",
-  "text": "Saved best (rev 6137c7b4da11) scores 770. The ternary-inline variant of var_s2 scored 1235, worse, because the target does keep a saved $s2 for the row index (`sll $v0,$s2,3`). The remaining diffs: the case-0 copy of field 0x28 uses integer lw/sw ($t1) in the target but lwc1/swc1 in the candidate; several mul.s/sub.s operand orders; and one extra `sw $s2,0x18($sp)`. Next step: retype __repair_store_1 and field_28 copies as s32 in case 0, and swap the mul operands (`const * (f32)x`).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796527968.9858038,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
  },
  {
   "function": "func_8011C6D0",
@@ -127252,5 +127174,91 @@
   "score_before": 14844,
   "score_after": 11714,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
+ },
+ {
+  "function": "func_802528CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The saved m2c draft fails to compile: D_80072C34 and D_8002DD94 are used without declarations (the extern block lists D_8002DD94 as char[] but the draft also uses it in an offset expression), and sn-n64-281 exits with status 33. Next step: add declarations for D_80072C34 and D_8002DD94 before compiling, then check the switch layout on the 0x7A field.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795541193.342645,
+  "score_before": 3700,
+  "score_after": 3700
+ },
+ {
+  "function": "func_802528CC",
+  "text": "Draft compiled after restoring missing declarations as extern s32 D_80072C34; extern char D_8002DD94[]. Score improved 3700\u21923310. Local repair target_call_arity removed extra second argument from func_80109A78 and improved to 3170; batch subsequently lost claim to another agent, so revision 99e6604a00fa3321f67f was not retained as held candidate. Other attempts: record layout, narrow widening neutral; switch layout much worse. Remaining issues include target table loads at D_8002DD94+2/+6 vs candidate +0/+? address rendering, extra saved s2 store in prologue, float load/store where target uses integer registers, and branch/select registers. Next step: reclaim and recover best 3170 candidate if available, inspect get_assembly mismatch around table accesses.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795541201.1116352,
+  "score_before": 3700,
+  "score_after": 3170,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
+ },
+ {
+  "function": "func_802528CC",
+  "text": "Stopping this session on this function: I cannot get closer in this session. My only compile was a prologue-only probe, and the draft in the candidate notes does not build yet (undeclared D_80072C34 and D_8002DD94, and unreachable code at the switch starts). Next step: restore saved_best with get_candidate(base=\"saved_best\"), add the two declarations, and re-check the nested switch on field 0x7A and *(temp_s0) against the assembly.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795869064.3557065,
+  "score_before": 20160,
+  "score_after": 20160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
+ },
+ {
+  "function": "func_802528CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to avoid blocking. Saved draft (6137c7b4da11) does not build: D_80074BB0 and D_8002DD94 declared but draft has unreachable-code warnings at switch starts and a malformed nested switch with a missing break in case 0. Next step: restore saved_best, check the two switch blocks against the target branch layout, then compile once before editing.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795957160.6935222,
+  "score_before": 770,
+  "score_after": 770
+ },
+ {
+  "function": "func_802528CC",
+  "text": "Restored saved_best and verified the claim via a bounded alternate rewrite: compile score 3160 (84.4%, 203 target vs 209 candidate). The alternate made state field an s16 but still caused unsigned-load/sign-extension differences and extra branches; score was worse than current tried source, while historical saved best score 770 is unverified under current run. Target uses lh state at 0x7a and lw/s32 movement coordinates (not float field at 0x28); strongest residual after rewrite includes lhu+sign extension, lwc1/trunc instead of lw coordinate copies, and back-jumps to function+0x314. Saved baseline itself has malformed m2c switch and compile warnings; continue by repairing switch CFG from assembly and keeping data/arguments explicit.\nTried structured nested switch rewrite with explicit signed 16-bit state, record pointer, and row array; compile scored 3160, worse than 770 historical best (not freshly verified).\nStill 62 differing rows, chiefly unsigned state load/sign extension and float-vs-integer loads. Candidate did compile; no exact match.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795963917.0704415,
+  "score_before": 785,
+  "score_after": 785,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
+ },
+ {
+  "function": "func_802528CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session claim maximum reached. Saved draft rev 6137c7b4da11 does not build (cc1 exit 33): unreachable-code warnings at both switch starts, a malformed nested switch with a missing break in case 0, and undeclared D_80072C34 (used but not declared in the extern block; D_8002DD94 is declared as char[]). Next step, untested: add the D_80072C34 declaration, restore saved_best, and check each switch block's branch layout against the target.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425266.047461,
+  "score_before": 770,
+  "score_after": 770
+ },
+ {
+  "function": "func_802528CC",
+  "text": "Not matched; saved best 6137c7b4da11 (score 770) still the baseline. Tried: clean rewrite with float copy fields (1700); s32 copy fields with case 0 only (stub, 17477, unfair). Target copies record fields with integer lw/sw. Next step: restore saved_best, retype copied fields as s32, keep all switch cases, fix case 0 missing break.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796426445.8572087,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
+ },
+ {
+  "function": "func_802528CC",
+  "text": "Not matched. Saved best (rev 6137c7b4da11) rechecks at 770 and is the kept baseline. My stub compile (rev f7240a96826547d631c0, 20160) was a mistake and is discarded: it emits 2 of 203 target instructions. Next step: restore saved_best, then fix the switch structure against the target jump table (case bodies in source order) before touching types.\nStub body (no control flow) scored 20160, discarded\nSaved best rechecks at 770; stub is far worse",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427368.8398607,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
+ },
+ {
+  "function": "func_802528CC",
+  "text": "Saved best (rev 6137c7b4da11) scores 770. The ternary-inline variant of var_s2 scored 1235, worse, because the target does keep a saved $s2 for the row index (`sll $v0,$s2,3`). The remaining diffs: the case-0 copy of field 0x28 uses integer lw/sw ($t1) in the target but lwc1/swc1 in the candidate; several mul.s/sub.s operand orders; and one extra `sw $s2,0x18($sp)`. Next step: retype __repair_store_1 and field_28 copies as s32 in case 0, and swap the mul operands (`const * (f32)x`).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796527968.9858038,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9044ff5586a986be4f6a835a0147e2c05528fa25ac9661e46d2d569a08b0a5a5"
+ },
+ {
+  "function": "func_802528CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session claim maximum reached. Saved draft (rev 6137c7b4da11) does not build (cc1 exit 33): unreachable-code warnings at both switch starts, a malformed nested switch with a missing break in case 0, and D_80072C34 used but not declared. Next step: rebuild the switch from the m2c draft with the case-0 and case-1 sub-switches written cleanly, declare D_80072C34, then compile once.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796611698.5652623,
+  "score_before": 770,
+  "score_after": 770
  }
 ]
