@@ -11775,15 +11775,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:bedeebd742d39b6a4c3d79a3b303759d2c9ddf543943a3467c57dbd23b5f7732"
  },
  {
-  "function": "func_802A45B4",
-  "text": "Not matched. Saved best is 1421 (not the inherited draft). Current draft revision 5737231d14d07c8ac909 scores 1521 (88.8%), 137 target insns vs 138. Adding `volatile long long pad;` fixed the frame size (0x48 to 0x50 region), but the diff still shows the float constant loads: target uses `lwc1 $f20, 0x6158($at)` with `lui $at,0x21`, while mine materializes the address with lui $s0 / ori. Also the `sp18` slot offset is off by 8 (target addiu $a3,$sp,0x18). Next step: restore saved_best (get_candidate base=saved_best), then rewrite the float-constant loads as `*(f32 *)(0x216158 + off)` from one base so the compiler emits lui $at + lwc1 offsets, and fix the sp18 local position.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795539585.8829286,
-  "score_before": 1538,
-  "score_after": 1521,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
- },
- {
   "function": "func_802A088C",
   "text": "Best candidate revision 4e2bbadcbbb107038d1f, score 260 (98.0%), 135 insns both sides. Switch on temp_v1 must be if/else chain (if ==0 / else if ==1), not switch. Still differs: the target computes the 0x5c($s0) field load before the 0x5ed8 constant load in the case-1 branch (lwc1 $f2,0x5c then lui/lwc1 $f1,0x5ed8). Tried a temporary for the 0x5c load: score 612, caused extra stack frame and spills, rejected. Next step: keep the if/else version and try reordering only the subtraction operands (sub.s with the field first) or a float temp declared before the func_8022EC3C call.\nTemporary for the 0x5c field load in case 1, forcing field load first.\nScore 260 -> 612, added stack frame and spills; rejected.",
   "by": "claude-haiku-low-4",
@@ -66868,15 +66859,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c66a0be3095dff0c2913eabb5ec60cb0ee6221bebb9d539921cee108e3e688c7"
  },
  {
-  "function": "func_802A45B4",
-  "text": "Fixed the draft's `(char) 0x210008` to `(char *) 0x210008` and recompiled: 1521 (138 vs 137 insns), still worse than saved best 1421. The remaining diff is the float constant addressing: the target uses `lui $at,0x21` + `lwc1 $f20,0x6158($at)` directly, while this C makes a `lui $s0`/`ori` pair for the 0x216158 base. The first 0x6158 float load is placed before the stores. Stack: candidate puts sp18 at 0x20, target at 0x18. Next step: write the 0x216158/0x216160/0x216164 float reads as direct absolute-address reads in source order (no shared base pointer) and reduce the sp18 local to match the 0x18 slot.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795862791.7545779,
-  "score_before": 1521,
-  "score_after": 1521,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
- },
- {
   "function": "func_8029D2F8",
   "text": "Releasing early at low effort: 1 compile, score 6440 vs saved best 4250. The rewrite is far from the 0xB8 frame; the target needs a much larger set of live locals and call-argument setup that I did not work out this session. Next step: get_candidate(base=\"saved_best\"), then grow the frame to 0xB8 by declaring the missing spill slots (sp10 object passed to func_8025DD7C, sp74[3], sp80, sp90) before adjusting registers.",
   "by": "claude-haiku-low-8",
@@ -76442,14 +76424,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:25cbe479dc8982855620f96697101247e278a5ae3317eb1816f408cb55ff10de"
  },
  {
-  "function": "func_802A45B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged to keep the claim free. The inherited candidate (e4f0f28689dc) does not compile: it has a broken `(char) 0x210008` cast in an earlier revision and an `if (1)` wrapper with nested do/while(0) noise. Saved best is 1421 (per history). Next step: start from the saved best rather than this candidate, then check the float-constant loads (lui $at + lwc1 from 0x216158..0x216168) and the beqz at 0x1fc.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795949763.130765,
-  "score_before": 1186,
-  "score_after": 1186
- },
- {
   "function": "func_802D3CC4",
   "text": "Best score 670 preserved. Invert-condition trials stayed at 670; explicit scaled signed-byte index scored 1995; shared table pointer scored 1425. Target reloads incremented global index after both outputs, loads a signed halfword from table[index*4], then bgez with output[1] store in delay slot. Candidate remains 34 vs target 35 instructions.\nCondition inversions, signed scaled-index local, shared table pointer.\nNo improvement; saved best 670.",
   "by": "codex-gpt-6-luna-low-1",
@@ -77957,15 +77931,6 @@
   "score_before": 7025,
   "score_after": 6995,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
- },
- {
-  "function": "func_802A45B4",
-  "text": "Four current compiles reached move-on. Typed-layout rewrite scored 2353, 2336, 2335, 2336; historical saved best 1186 is unverified and should be first checked. Rewrites clarified target starts with 0x50 frame and has arg a3=&sp+0x18 for second call. Persistent discrepancy: target float global loads use direct 0x21xxxx relocations and call inputs are moved from f20, while rewrite formed $s0 address base and loaded f12 from memory. Raw effective globals at diffs 50 and 63 were swapped relative to attempted call expression ordering. Next step: restore saved best, fix bad `(char)0x210008` cast to `(f32 *)0x210008`, compile, then use exact diff to tune temps/addressing.\nTyped struct rewrite and direct immediate pointer call arg; attempted score 2353\u20132336, none approached saved best.\nExplicitly used sp18 for out pointer; previous compile showed target +0x18, rewrite +0x20. Other residuals include global loads 0x216158/0x216160 swapped and direct addressing/FP arg setup.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795955801.8330576,
-  "score_before": 1241,
-  "score_after": 1241,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
  },
  {
   "function": "func_802A5A30",
@@ -110504,15 +110469,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:25cbe479dc8982855620f96697101247e278a5ae3317eb1816f408cb55ff10de"
  },
  {
-  "function": "func_802A45B4",
-  "text": "Inherited candidate (ae1b39282f2f) does not compile: invalid (char) 0x210008 cast plus if(1) and do/while(0) wrappers. Clean rewrite (revision 79f76e6688054424dad8) compiles but scores 3532, worse than saved best 1175. Main mismatch: target frame is 0x50 with $s2 holding arg0; my version used a 0x48 frame and lui $s0/ori addressing for float-pool loads where the target uses lui $at + lwc1 offset; $f20/$f21 register swap. Next step: restore saved best (1175) as base, drop only the (char) cast, then test a 0x50 frame with arg0 in $s2 before touching float expressions.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796355845.8837066,
-  "score_before": 2570,
-  "score_after": 2570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
- },
- {
   "function": "func_802A5A30",
   "text": "Unmatched. Saved best 1531 (revision e8ad74775215c962cdcf) is the inherited candidate and it compiles. Clean rewrite using D_80075518 + 0x3E directly (revision ca0b3865bbfdb1cc40a9) scored 2876, worse: the compiler emits a separate lui/lh against D_80075556 instead of base-relative lh 0x3e($v1). Keep the base pointer local. Target frame is 0x60 with s0-s4 and ra saved; s4 holds arg0.\nDirect D_80075518 + 0x3E global member access instead of a base pointer local\nScored 2876 (worse than 1531); emits lui/lh against D_80075556 rather than base-relative lh 0x3e($v1)",
   "by": "claude-haiku-low-38",
@@ -110683,15 +110639,6 @@
   "score_before": 9672,
   "score_after": 720,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:25cbe479dc8982855620f96697101247e278a5ae3317eb1816f408cb55ff10de"
- },
- {
-  "function": "func_802A45B4",
-  "text": "Tried: fixed the non-compiling inherited candidate by replacing (char) 0x210008 with (*(f32 *) 0x210008) and removing the if(1)/do-while wrappers. Revision 2cee539e01705e51d667 compiles at score 1350 (saved best 1175 is from a different, non-compiling source). Result: 3 compiles without improvement. Mismatches: arg0 kept in $s1 instead of $s2 (stack slot order differs), float-pool addressing uses lui $s/ori where target uses lui $at + lwc1 offset, mult constant uses $s2 where target uses $s3. Next step: make arg0 live in $s2 so register allocation and stack slots match, then fix float-pool addressing before the branch at insn 33. Releasing because the session allowance is low.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796356829.6643438,
-  "score_before": 2570,
-  "score_after": 1350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
  },
  {
   "function": "func_802AE290",
@@ -110979,15 +110926,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:beb1021baedfd18aa979a1710299ad1c3de05aef0ef6fdd7786f0e87c5444f68"
- },
- {
-  "function": "func_802A45B4",
-  "text": "Clean rewrites from the m2c draft score 2320-2550, worse than saved best 1175. The target hoists `lui $at,0x21; lwc1 $f20,0x6158($at)` into a register used as mov.s $f12 for the first func_8022EBE8 call, and keeps arg0 in $s2 with the sw $s2,0x30($sp) save. Next step: start from saved best (get_candidate base=saved_best) and test a single early local load of *(f32*)0x216158 that feeds the first func_8022EBE8 call, via compile_patch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357802.5664394,
-  "score_before": 1350,
-  "score_after": 1350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
  },
  {
   "function": "func_802BB408",
@@ -117329,15 +117267,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2d673bfeaa2e28651018ce6b7a856422f83f7a8bea1da6d55e7c81326c53934e"
  },
  {
-  "function": "func_802A45B4",
-  "text": "Typed-struct rewrite (revision c22aca9dede478685a2e = saved best, 1060, 137/137 insns). Key fix: func_80113AD0 must be declared s32 here (signed %10); D_2158D0 is a Vec {x,y,z}. Left: (a) sb 0x51 sits before the 0x216158/0x21615C loads, target after; (b) target loads 0x216160 into $f20 BEFORE the second func_8022EBE8 jal (and that call still gets 0x216158); (c) a few f0/f1 swaps at the D_2158D0 sums. Tried: separate 'first' local + range=c160 between the x and z updates -> 1297, extra saved FPR. const f32* casts on the loads and moving range=c158 after the stores: score unchanged 1060. Next step: try real float literals / a file-scope 'extern const f32' symbol for 0x216158/0x216160 (unchanging loads may be scheduled across calls).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796523271.1807237,
-  "score_before": 3075,
-  "score_after": 1060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
- },
- {
   "function": "func_8011BDB0",
   "text": "Baseline 190 (rev 21cd585/6c04704) diff is only head rows 4-16: target c.le before mul with mul arg*half and base in $f0 (reusing dead c), trunc dest $f3; candidate mul half*arg late compare, base $f3, trunc $f4. This session variants: scaled=arg0*half (wrapper kept) 335 worse; arg0*half + drop do-while wrapper 280 worse; drop wrapper only 590 worse; swap base=A70 load before mul 400 worse (load order changes). Untested (budget ran out): condition spelling if(arg0>=c) and wrapping the whole if-else in do{}while(0); also combining mul-order with a statement swap. Next step: try arg0>=c spelling alone on saved best, then do-while around if-else.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -120265,15 +120194,6 @@
   "score_before": 1860,
   "score_after": 1800,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d16a43b21b2e91b886b2fed16192b7ee60b394b9e50bfe3814727abbb79fb427"
- },
- {
-  "function": "func_802A45B4",
-  "text": "Saved best 740 (rev b317f805): distinct locals range(216158)/yval(21615C loaded right after range, before unk51=0 store)/range2(216160 assigned between unk54.x and unk54.z += lines) fixed sb order, unk54.x add scheduling and 216160 load before 2nd rand call; chain part->unk30=part->unk2C fixes 2C/30 store order. Remaining at 740: (1) unk60 block rows ~74-82: target does mov fa0,jal call4 (delay=x store) BEFORE D.y load into f1; ours loads D.y into f0, stores it in jal delay. Swapping unk60.z statement before .y made it worse (980, but that trial also had vy). Next step: keep x,y,z order, try loading D.y into a distinct local before the x assignment, or a local for D.z, to shift scheduler. (2) obj block: a vy local (vy=*(f32*)0x21616C after pos.z line, vel.y=vy) improved that block to 2 diffs in the 980 trial; retest vy alone on saved best. Inline-constant version (no range var) scored 4504 - original definitely used a float local.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796566636.9654133,
-  "score_before": 1060,
-  "score_after": 740,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
  },
  {
   "function": "func_802A5A30",
@@ -127113,5 +127033,85 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
+ },
+ {
+  "function": "func_802A45B4",
+  "text": "Not matched. Saved best is 1421 (not the inherited draft). Current draft revision 5737231d14d07c8ac909 scores 1521 (88.8%), 137 target insns vs 138. Adding `volatile long long pad;` fixed the frame size (0x48 to 0x50 region), but the diff still shows the float constant loads: target uses `lwc1 $f20, 0x6158($at)` with `lui $at,0x21`, while mine materializes the address with lui $s0 / ori. Also the `sp18` slot offset is off by 8 (target addiu $a3,$sp,0x18). Next step: restore saved_best (get_candidate base=saved_best), then rewrite the float-constant loads as `*(f32 *)(0x216158 + off)` from one base so the compiler emits lui $at + lwc1 offsets, and fix the sp18 local position.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795539585.8829286,
+  "score_before": 1538,
+  "score_after": 1521,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
+ },
+ {
+  "function": "func_802A45B4",
+  "text": "Fixed the draft's `(char) 0x210008` to `(char *) 0x210008` and recompiled: 1521 (138 vs 137 insns), still worse than saved best 1421. The remaining diff is the float constant addressing: the target uses `lui $at,0x21` + `lwc1 $f20,0x6158($at)` directly, while this C makes a `lui $s0`/`ori` pair for the 0x216158 base. The first 0x6158 float load is placed before the stores. Stack: candidate puts sp18 at 0x20, target at 0x18. Next step: write the 0x216158/0x216160/0x216164 float reads as direct absolute-address reads in source order (no shared base pointer) and reduce the sp18 local to match the 0x18 slot.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795862791.7545779,
+  "score_before": 1521,
+  "score_after": 1521,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
+ },
+ {
+  "function": "func_802A45B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged to keep the claim free. The inherited candidate (e4f0f28689dc) does not compile: it has a broken `(char) 0x210008` cast in an earlier revision and an `if (1)` wrapper with nested do/while(0) noise. Saved best is 1421 (per history). Next step: start from the saved best rather than this candidate, then check the float-constant loads (lui $at + lwc1 from 0x216158..0x216168) and the beqz at 0x1fc.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795949763.130765,
+  "score_before": 1186,
+  "score_after": 1186
+ },
+ {
+  "function": "func_802A45B4",
+  "text": "Four current compiles reached move-on. Typed-layout rewrite scored 2353, 2336, 2335, 2336; historical saved best 1186 is unverified and should be first checked. Rewrites clarified target starts with 0x50 frame and has arg a3=&sp+0x18 for second call. Persistent discrepancy: target float global loads use direct 0x21xxxx relocations and call inputs are moved from f20, while rewrite formed $s0 address base and loaded f12 from memory. Raw effective globals at diffs 50 and 63 were swapped relative to attempted call expression ordering. Next step: restore saved best, fix bad `(char)0x210008` cast to `(f32 *)0x210008`, compile, then use exact diff to tune temps/addressing.\nTyped struct rewrite and direct immediate pointer call arg; attempted score 2353\u20132336, none approached saved best.\nExplicitly used sp18 for out pointer; previous compile showed target +0x18, rewrite +0x20. Other residuals include global loads 0x216158/0x216160 swapped and direct addressing/FP arg setup.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795955801.8330576,
+  "score_before": 1241,
+  "score_after": 1241,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
+ },
+ {
+  "function": "func_802A45B4",
+  "text": "Inherited candidate (ae1b39282f2f) does not compile: invalid (char) 0x210008 cast plus if(1) and do/while(0) wrappers. Clean rewrite (revision 79f76e6688054424dad8) compiles but scores 3532, worse than saved best 1175. Main mismatch: target frame is 0x50 with $s2 holding arg0; my version used a 0x48 frame and lui $s0/ori addressing for float-pool loads where the target uses lui $at + lwc1 offset; $f20/$f21 register swap. Next step: restore saved best (1175) as base, drop only the (char) cast, then test a 0x50 frame with arg0 in $s2 before touching float expressions.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796355845.8837066,
+  "score_before": 2570,
+  "score_after": 2570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
+ },
+ {
+  "function": "func_802A45B4",
+  "text": "Tried: fixed the non-compiling inherited candidate by replacing (char) 0x210008 with (*(f32 *) 0x210008) and removing the if(1)/do-while wrappers. Revision 2cee539e01705e51d667 compiles at score 1350 (saved best 1175 is from a different, non-compiling source). Result: 3 compiles without improvement. Mismatches: arg0 kept in $s1 instead of $s2 (stack slot order differs), float-pool addressing uses lui $s/ori where target uses lui $at + lwc1 offset, mult constant uses $s2 where target uses $s3. Next step: make arg0 live in $s2 so register allocation and stack slots match, then fix float-pool addressing before the branch at insn 33. Releasing because the session allowance is low.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796356829.6643438,
+  "score_before": 2570,
+  "score_after": 1350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
+ },
+ {
+  "function": "func_802A45B4",
+  "text": "Clean rewrites from the m2c draft score 2320-2550, worse than saved best 1175. The target hoists `lui $at,0x21; lwc1 $f20,0x6158($at)` into a register used as mov.s $f12 for the first func_8022EBE8 call, and keeps arg0 in $s2 with the sw $s2,0x30($sp) save. Next step: start from saved best (get_candidate base=saved_best) and test a single early local load of *(f32*)0x216158 that feeds the first func_8022EBE8 call, via compile_patch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357802.5664394,
+  "score_before": 1350,
+  "score_after": 1350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
+ },
+ {
+  "function": "func_802A45B4",
+  "text": "Typed-struct rewrite (revision c22aca9dede478685a2e = saved best, 1060, 137/137 insns). Key fix: func_80113AD0 must be declared s32 here (signed %10); D_2158D0 is a Vec {x,y,z}. Left: (a) sb 0x51 sits before the 0x216158/0x21615C loads, target after; (b) target loads 0x216160 into $f20 BEFORE the second func_8022EBE8 jal (and that call still gets 0x216158); (c) a few f0/f1 swaps at the D_2158D0 sums. Tried: separate 'first' local + range=c160 between the x and z updates -> 1297, extra saved FPR. const f32* casts on the loads and moving range=c158 after the stores: score unchanged 1060. Next step: try real float literals / a file-scope 'extern const f32' symbol for 0x216158/0x216160 (unchanging loads may be scheduled across calls).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796523271.1807237,
+  "score_before": 3075,
+  "score_after": 1060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
+ },
+ {
+  "function": "func_802A45B4",
+  "text": "Saved best 740 (rev b317f805): distinct locals range(216158)/yval(21615C loaded right after range, before unk51=0 store)/range2(216160 assigned between unk54.x and unk54.z += lines) fixed sb order, unk54.x add scheduling and 216160 load before 2nd rand call; chain part->unk30=part->unk2C fixes 2C/30 store order. Remaining at 740: (1) unk60 block rows ~74-82: target does mov fa0,jal call4 (delay=x store) BEFORE D.y load into f1; ours loads D.y into f0, stores it in jal delay. Swapping unk60.z statement before .y made it worse (980, but that trial also had vy). Next step: keep x,y,z order, try loading D.y into a distinct local before the x assignment, or a local for D.z, to shift scheduler. (2) obj block: a vy local (vy=*(f32*)0x21616C after pos.z line, vel.y=vy) improved that block to 2 diffs in the 980 trial; retest vy alone on saved best. Inline-constant version (no range var) scored 4504 - original definitely used a float local.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796566636.9654133,
+  "score_before": 1060,
+  "score_after": 740,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
  }
 ]
