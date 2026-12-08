@@ -11094,15 +11094,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ac7ef61b203c68f7afac44ed3b98ebe5f8f08d3e75e0892fb4da924c1c12499f"
  },
  {
-  "function": "func_80242BDC",
-  "text": "Best is 6821 (58.1%), revision 8b63e051887a15267a97. Fix that worked: the loop cursors var_s3 and var_a0_2 must be byte pointers (s8 *). With M2C_UNK * they step by 4 per element, so `+= 0x50` became 0x140 in the asm. Remaining diff: the stack layout. The target spills the sp10/sp14/sp18 vector to 0x10($sp)/0x34($sp) and keeps the loop counter in $s5. My draft puts the counter in $s6/0x38($sp). The second loop's stride is 0x5C and the target keeps a separate counter. Next step: reorder the locals (declare var_s5 before the spill-position temps) so the stack slot for the loop count lands at 0x34, or try try_local_repairs(compare=true) on the current revision.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795537390.5392125,
-  "score_before": 8456,
-  "score_after": 6821,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
- },
- {
   "function": "func_8024A1C0",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile yet. The m2c draft does not compile: line ~97 has the placeholder `(second half of f64)`, which is a parse error. Work needed first: express the f64 constant read at 0x202E08 (and the other 0x202E00/0x202E04 literals) as a real load, or replace that expression with a *(f64 *)0x202E08 read. Also the draft has `var_v0 = (s32 *)0x80070000;`, which is a placeholder and must be removed. Next step: fix the draft to compile (compile_and_diff with the full source), then check the call-site order around func_80113BE0 and func_8023B630/714 against the asm.",
   "by": "claude-haiku-low-1",
@@ -60607,15 +60598,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
  },
  {
-  "function": "func_80242BDC",
-  "text": "Saved best 4015; local loop_address_hoist variant improved to 3145. Hoist M2C_UNK *hoist_D_80075568 = &D_80075568 once before loop; this removed repeated global setup and moved score. Recovered function itself after accidental stub; stub was worse and discarded.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795813058.540822,
-  "score_before": 4015,
-  "score_after": 3145,
-  "handoff_inputs": "928a7497a7d3e53a37463496c2ad9376be60552bf980c1f5513da873bdaf7db0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
- },
- {
   "function": "func_801133B0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 1; 17 differing rows (17 register; advisory).\nTarget: move $t3, $zero\nCandidate: move $t1, $zero\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x40\nr T: move $t3, $zero | C: move $t1, $zero\nr T: move $t1, $zero | C: move $t3, $zero\n  = move $t7, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 85 (rev 263b7581c80a189b6f57): m2c draft structure is byte-exact except pure register allocation (17 reg rows). Target: outer i=$t3, inner j=$t1, row off=$t5, col off=$t4, k=$t0, colcopy=$t6, dst=$t2, rowptr=$t7. Best C: outer=$t1, inner=$t3 (swapped); all other pseudos match. Key finding: wrapping ONLY the inner counter init `var_t1 = 0;` in three nested `do{}while(0)` layers raised its GCC priority from 1.286 to 1.607 and moved it from $t5 to $t3 (score 100\u219285); four layers over-raises priority and shifts k/dst registers (110). Outer pseudo has 23 refs/live 49 (priority 1.878) so it still wins $t1 first. To finish, lower outer priority below 1.607 but above coloff 1.440 (e.g. fewer refs / longer live) while keeping the 3-layer inner wrapper. Tried and worse: idiomatic 4x4 for loops (1110), reusing one counter in both loops (415), reformatting with plain for loops (1110), 4/5 wrapper layers (110), wrapper on var_t1++ (140), wrapper on outer init (85 unchanged), compiler variants (gcc-2.8.1-pm-sn-as 185, sn-n64-272-0006 260; current best). No flag/compiler fix.",
   "by": "opencode-hy4-flash-free-14",
@@ -66592,15 +66574,6 @@
   "score_before": 3792,
   "score_after": 3792,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0e6279975d25294811367c156f9757c1287738cd92749ac4c4dff0ae145b379b"
- },
- {
-  "function": "func_80242BDC",
-  "text": "Not matched. Saved best is 2490 (restore with get_candidate base=saved_best). My compile of a fresh typed rewrite scored 6702, worse; the target uses s5 as the outer counter and keeps the global D_80075568 address in $s7 (lui $v0 ... addiu $s7), while mine loads D_8006A9D8 into $s3 first. Also the target's first two stores are sw $s5 then move $s5,$zero, so the loop counter is initialised after the saves. Next step: start from saved_best 2490, and test the hoisted D_80075568 pointer as its own variable declared before the loop body so GCC assigns it $s7. Use byte-pointer (s8 *) cursors for var_s3 and var_a0_2 as the earlier handoff found.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795854600.367654,
-  "score_before": 3145,
-  "score_after": 3145,
-  "handoff_inputs": "928a7497a7d3e53a37463496c2ad9376be60552bf980c1f5513da873bdaf7db0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
  },
  {
   "function": "func_80278900",
@@ -76185,15 +76158,6 @@
   "handoff_inputs": "40c7bb28df67c6e2feb253a1efda15d73c2b6c2311b227b86b84534e09dda0f7:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:081809843a0bd2f6cf725d167ddd19fc78ad5b401bd8ac4e78689b83fc38377c"
  },
  {
-  "function": "func_80242BDC",
-  "text": "Compiled held candidate once (revision 70493975facb67b54fc8): score 1155, not matched, no improvement. Residual starts at control flow: target has `beql $v0,$zero,0x198` plus `lw $v0,($s1)` and `j func_80242BDC+0x1ec`; ours emits `beqz`. Target also loads D_80075568 via $v0 then copies to $s7, while ours uses $s7 directly and loads D_8006A9D8 into $s3 first. Next step: restructure the first guard so the flags&0x20 path becomes a goto to block_35, and load D_80075568 into a temporary before D_8006A9D8.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795947079.547275,
-  "score_before": 3145,
-  "score_after": 1155,
-  "handoff_inputs": "928a7497a7d3e53a37463496c2ad9376be60552bf980c1f5513da873bdaf7db0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
- },
- {
   "function": "func_8010F020",
   "text": "Saved candidate score 125 is best. Staging the constant read inside the loop was worse (score 665) and used a different address form; s32 loop index was worse (1590); explicit early guard patch did not compile due undefined label. A volatile staging read was much worse (1185). The remaining six rows are load/constant order around blez, its delay-slot byte 0x29 vs 0x27, and addu operand order.",
   "by": "codex-gpt-6-luna-low-7",
@@ -81538,15 +81502,6 @@
   "score_before": 7955,
   "score_after": 6365,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
- },
- {
-  "function": "func_80242BDC",
-  "text": "Rechecked saved candidate 70493975facb67b54fc8 at 1155. Compiler fails C89 because temp_s0_arm declared after statement inside if. Moved declaration to function scope in revision 1216449f0090460a4f76; compile succeeds unchanged at 1155. Target remaining differences include initial guard branch likely beql with delay-slot lw, target global D_80075568 address via lui $v0/addiu $s7,$v0,lo; candidate direct $s7 lui/addiu. Target loads global D_8006A9D8 later through $v0 while candidate sets $s3 early. No verified improvement.\nCompile with function-scope temp_s0_arm fixed C89, unchanged score 1155.\nCurrent if D_8002D484 guard and var_s5 initialization order; target branch is likely likely/branch-likely with delay slot lw; address temporaries allocation diverges.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795964825.6626174,
-  "score_before": 1155,
-  "score_after": 1155,
-  "handoff_inputs": "928a7497a7d3e53a37463496c2ad9376be60552bf980c1f5513da873bdaf7db0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
  },
  {
   "function": "func_8024C060",
@@ -104063,14 +104018,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:bee148f4eada60dc4a3ac92a9b34d3999b7813775baef7a383a0702391770664"
  },
  {
-  "function": "func_80242BDC",
-  "text": "Not attempted in this session. My one compile used a placeholder source by mistake (it produced no func_80242BDC symbol, so no score). Saved draft (revision 70493975facb67b54fc8, score 1155) is still the baseline; its residual starts at the initial guard (target beql + lw, ours beqz) and the saved-register assignment (target s5/s6 swapped). Next step: compile the saved draft unchanged, then fix the initial guard branch form.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796286398.1633167,
-  "score_before": 1155,
-  "score_after": 1155
- },
- {
   "function": "func_80252BF8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in this session; released unchanged. Saved best (score 2890) is the baseline. Residual: prologue slot order (target sw $s1 at 0x14 and sw $ra at 0x18; draft has $ra at 0x18 but no $s1 save until later) and the D_8002DD94 table offset (+2/+6). Next step: restore saved_best and fix the s1 save order before touching the table offset.",
   "by": "claude-haiku-low-38",
@@ -104686,14 +104633,6 @@
   "created_at": 1796288730.031041,
   "score_before": 5237,
   "score_after": 5237
- },
- {
-  "function": "func_80242BDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of a low-effort session; not worked on. Not compiled in this session. Saved draft (score 1155) is the baseline.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796288734.027922,
-  "score_before": 1155,
-  "score_after": 1155
  },
  {
   "function": "func_80103660",
@@ -108074,15 +108013,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:dbe062c02a82893b03fb8ccd426a4a8c979cefb405f4fd7ecd9b5ade900923ec"
  },
  {
-  "function": "func_80242BDC",
-  "text": "Full-source compile required; function-only source omitted declarations and failed. Exploratory source was 525 points worse. Saved-best score rechecked at 2076.\nFull-source compile scored 2601 vs saved_best 2076; target base 0x8006A9D8, candidate offset +8.\nNo improvement; saved_best retained.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796306559.4402301,
-  "score_before": 2076,
-  "score_after": 2076,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
- },
- {
   "function": "func_8024FB70",
   "text": "Candidate is a dispatcher stub with 30/144 instructions. Recompile confirms score 11714, no change. Target assembly reveals the full switch body and unresolved external jump-table symbol jtbl_203140; prior agents reported table bytes absent, preventing a fresh complete redraft. No case bodies or jump table were imported. Next step: obtain/import the 40-byte table at 0x00203140, then redraft and model all state-specific cases from assembly pages 0\u2013152.",
   "by": "codex-gpt-6-luna-low-20",
@@ -109584,15 +109514,6 @@
   "created_at": 1796320868.7934253,
   "score_before": 501,
   "score_after": 501
- },
- {
-  "function": "func_80242BDC",
-  "text": "Revision df9abb99243a86ef80fc, score 725 (was 2076 on the last baseline, 1155 historical): typed rewrite with continue-loops, u32 state switch, case 1 written as `if (!inside) { state = 2; if (flags & 0x20) state = 0; } break;` (explicit copy, not fallthrough; that took 1285 -> 725). Remaining 10 rows are in the inlined flag helper: target has `beql v0,0; move v0,a0` on both failing paths (m->unk88 == NULL, unk14 != 0xD9) plus `a0=1; v0=a0`, i.e. the result is copied from a0 to v0 before the test; ours tests a0 directly. Adding `s32 show = helper(e, m);` in the caller had no effect. Next step: inside the helper, keep `s32 r = 0; ... r = 1;` but make the return go through a second inline layer (helper returning another inline's result) or a `s32` local assigned from r after a goto-style join.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796320890.1126196,
-  "score_before": 3235,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
  },
  {
   "function": "func_80252BF8",
@@ -120685,15 +120606,6 @@
   "score_after": 900
  },
  {
-  "function": "func_80242BDC",
-  "text": "Score 705, only rows ~94-102 differ: target inline flag check keeps r in $a0, copies move $v0,$a0 in beql/bne likely delay slots, tests $v0 at merge, and first beqz after e->check has delay addu $a0,$zero,$zero (r=0 init). Ours tests $a0 directly and beqz/nop. Tried variants vs rev 624415512b: ternary return =705 same asm; else-if body =705; assign-to-local t =705; manual condition without r =1210 worse; removing __inline__ (static) =1210 worse + unresolved symbol. Variant6 (manual inline with s32 t=0 block, t=1) was not submitted due max tries. Next step: try that manual t block, and/or make helper return via a0-typed param / volatile? Also try writing check condition as nested ifs with r assigned in explicit else branch (r=0) to force copy.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796551594.6103094,
-  "score_before": 705,
-  "score_after": 705,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
- },
- {
   "function": "func_8024A1C0",
   "text": "Cannot get closer in C under sn-n64-281+asn64: sole diff is cc1n64's unconditional divsi3 guard (9 insns x 3 % sites) after the matching bare signed div; target has no guard. This is the extensively documented project-wide blocker (func_8024A454, func_802721D8, func_80105730, func_8029202C, func_802CC388 notes): casts, divisor copies, zero-tests, ternaries and all available profiles retain the guard, and -mno-check-zero-division/-mno-divide-checks/-mno-divide-traps are rejected by cc1n64. Signed-% rev e73e2e01 is the true source shape scoring 3000 with guards only. Recompiling any C variant here cannot improve; fix requires a user-approved no-divide-check compiler/assembler profile, then recompile unchanged (expected 0).\ncompile_and_diff of signed-% candidate; prior project evidence on this and sibling functions for casts/guards/flags\n3000, only 27 guard insns differ; no C/profile variant removes guards",
   "by": "opencode-tinsel-alpha-free-1",
@@ -121579,15 +121491,6 @@
   "created_at": 1796578459.7987578,
   "score_before": 1050,
   "score_after": 1050
- },
- {
-  "function": "func_80242BDC",
-  "text": "Reverified saved best 705. The only remaining block is the inlined func_80242BDC_check result handling: target keeps r in $a0, copies it to $v0 on both failing paths and tests $v0; candidate tests $a0 directly. Explicit early returns scored 910 and changed the outer check branch; explicit if/else assignment scored 1510. A goto-to-single-return helper scored the same 705 and identical diff, so control-flow spelling inside this helper does not affect the result. Next step: force the helper result through a caller-side temporary/return boundary that GCC 2.7 must materialize (for example a non-inlined result temporary plus a separate inline wrapper), while preserving full inline expansion; prior plain `s32 show = helper(e,m)` was reported neutral, so use a two-layer inline wrapper rather than repeating that.\nThree helper-control-flow rewrites: explicit early returns (910), explicit if/else assignments (1510), and zero-initialized r with gotos to one return (705, identical assembly to baseline).\nNo improvement below 705; target still has three move v0,a0 operations and a final beql v0,zero where the candidate tests a0 directly.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796578593.9228046,
-  "score_before": 705,
-  "score_after": 705,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
  },
  {
   "function": "func_8024A1C0",
@@ -127024,5 +126927,102 @@
   "score_before": 365,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:860a84633e53bf6919330fde3d434d4ccbfa41e29f306f9164bf745c3934a622"
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Best is 6821 (58.1%), revision 8b63e051887a15267a97. Fix that worked: the loop cursors var_s3 and var_a0_2 must be byte pointers (s8 *). With M2C_UNK * they step by 4 per element, so `+= 0x50` became 0x140 in the asm. Remaining diff: the stack layout. The target spills the sp10/sp14/sp18 vector to 0x10($sp)/0x34($sp) and keeps the loop counter in $s5. My draft puts the counter in $s6/0x38($sp). The second loop's stride is 0x5C and the target keeps a separate counter. Next step: reorder the locals (declare var_s5 before the spill-position temps) so the stack slot for the loop count lands at 0x34, or try try_local_repairs(compare=true) on the current revision.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795537390.5392125,
+  "score_before": 8456,
+  "score_after": 6821,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Saved best 4015; local loop_address_hoist variant improved to 3145. Hoist M2C_UNK *hoist_D_80075568 = &D_80075568 once before loop; this removed repeated global setup and moved score. Recovered function itself after accidental stub; stub was worse and discarded.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795813058.540822,
+  "score_before": 4015,
+  "score_after": 3145,
+  "handoff_inputs": "928a7497a7d3e53a37463496c2ad9376be60552bf980c1f5513da873bdaf7db0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Not matched. Saved best is 2490 (restore with get_candidate base=saved_best). My compile of a fresh typed rewrite scored 6702, worse; the target uses s5 as the outer counter and keeps the global D_80075568 address in $s7 (lui $v0 ... addiu $s7), while mine loads D_8006A9D8 into $s3 first. Also the target's first two stores are sw $s5 then move $s5,$zero, so the loop counter is initialised after the saves. Next step: start from saved_best 2490, and test the hoisted D_80075568 pointer as its own variable declared before the loop body so GCC assigns it $s7. Use byte-pointer (s8 *) cursors for var_s3 and var_a0_2 as the earlier handoff found.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795854600.367654,
+  "score_before": 3145,
+  "score_after": 3145,
+  "handoff_inputs": "928a7497a7d3e53a37463496c2ad9376be60552bf980c1f5513da873bdaf7db0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Compiled held candidate once (revision 70493975facb67b54fc8): score 1155, not matched, no improvement. Residual starts at control flow: target has `beql $v0,$zero,0x198` plus `lw $v0,($s1)` and `j func_80242BDC+0x1ec`; ours emits `beqz`. Target also loads D_80075568 via $v0 then copies to $s7, while ours uses $s7 directly and loads D_8006A9D8 into $s3 first. Next step: restructure the first guard so the flags&0x20 path becomes a goto to block_35, and load D_80075568 into a temporary before D_8006A9D8.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795947079.547275,
+  "score_before": 3145,
+  "score_after": 1155,
+  "handoff_inputs": "928a7497a7d3e53a37463496c2ad9376be60552bf980c1f5513da873bdaf7db0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Rechecked saved candidate 70493975facb67b54fc8 at 1155. Compiler fails C89 because temp_s0_arm declared after statement inside if. Moved declaration to function scope in revision 1216449f0090460a4f76; compile succeeds unchanged at 1155. Target remaining differences include initial guard branch likely beql with delay-slot lw, target global D_80075568 address via lui $v0/addiu $s7,$v0,lo; candidate direct $s7 lui/addiu. Target loads global D_8006A9D8 later through $v0 while candidate sets $s3 early. No verified improvement.\nCompile with function-scope temp_s0_arm fixed C89, unchanged score 1155.\nCurrent if D_8002D484 guard and var_s5 initialization order; target branch is likely likely/branch-likely with delay slot lw; address temporaries allocation diverges.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795964825.6626174,
+  "score_before": 1155,
+  "score_after": 1155,
+  "handoff_inputs": "928a7497a7d3e53a37463496c2ad9376be60552bf980c1f5513da873bdaf7db0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Not attempted in this session. My one compile used a placeholder source by mistake (it produced no func_80242BDC symbol, so no score). Saved draft (revision 70493975facb67b54fc8, score 1155) is still the baseline; its residual starts at the initial guard (target beql + lw, ours beqz) and the saved-register assignment (target s5/s6 swapped). Next step: compile the saved draft unchanged, then fix the initial guard branch form.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796286398.1633167,
+  "score_before": 1155,
+  "score_after": 1155
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of a low-effort session; not worked on. Not compiled in this session. Saved draft (score 1155) is the baseline.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796288734.027922,
+  "score_before": 1155,
+  "score_after": 1155
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Full-source compile required; function-only source omitted declarations and failed. Exploratory source was 525 points worse. Saved-best score rechecked at 2076.\nFull-source compile scored 2601 vs saved_best 2076; target base 0x8006A9D8, candidate offset +8.\nNo improvement; saved_best retained.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796306559.4402301,
+  "score_before": 2076,
+  "score_after": 2076,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Revision df9abb99243a86ef80fc, score 725 (was 2076 on the last baseline, 1155 historical): typed rewrite with continue-loops, u32 state switch, case 1 written as `if (!inside) { state = 2; if (flags & 0x20) state = 0; } break;` (explicit copy, not fallthrough; that took 1285 -> 725). Remaining 10 rows are in the inlined flag helper: target has `beql v0,0; move v0,a0` on both failing paths (m->unk88 == NULL, unk14 != 0xD9) plus `a0=1; v0=a0`, i.e. the result is copied from a0 to v0 before the test; ours tests a0 directly. Adding `s32 show = helper(e, m);` in the caller had no effect. Next step: inside the helper, keep `s32 r = 0; ... r = 1;` but make the return go through a second inline layer (helper returning another inline's result) or a `s32` local assigned from r after a goto-style join.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796320890.1126196,
+  "score_before": 3235,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Score 705, only rows ~94-102 differ: target inline flag check keeps r in $a0, copies move $v0,$a0 in beql/bne likely delay slots, tests $v0 at merge, and first beqz after e->check has delay addu $a0,$zero,$zero (r=0 init). Ours tests $a0 directly and beqz/nop. Tried variants vs rev 624415512b: ternary return =705 same asm; else-if body =705; assign-to-local t =705; manual condition without r =1210 worse; removing __inline__ (static) =1210 worse + unresolved symbol. Variant6 (manual inline with s32 t=0 block, t=1) was not submitted due max tries. Next step: try that manual t block, and/or make helper return via a0-typed param / volatile? Also try writing check condition as nested ifs with r assigned in explicit else branch (r=0) to force copy.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796551594.6103094,
+  "score_before": 705,
+  "score_after": 705,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
+ },
+ {
+  "function": "func_80242BDC",
+  "text": "Reverified saved best 705. The only remaining block is the inlined func_80242BDC_check result handling: target keeps r in $a0, copies it to $v0 on both failing paths and tests $v0; candidate tests $a0 directly. Explicit early returns scored 910 and changed the outer check branch; explicit if/else assignment scored 1510. A goto-to-single-return helper scored the same 705 and identical diff, so control-flow spelling inside this helper does not affect the result. Next step: force the helper result through a caller-side temporary/return boundary that GCC 2.7 must materialize (for example a non-inlined result temporary plus a separate inline wrapper), while preserving full inline expansion; prior plain `s32 show = helper(e,m)` was reported neutral, so use a two-layer inline wrapper rather than repeating that.\nThree helper-control-flow rewrites: explicit early returns (910), explicit if/else assignments (1510), and zero-initialized r with gotos to one return (705, identical assembly to baseline).\nNo improvement below 705; target still has three move v0,a0 operations and a final beql v0,zero where the candidate tests a0 directly.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796578593.9228046,
+  "score_before": 705,
+  "score_after": 705,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
  }
 ]

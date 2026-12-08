@@ -27,9 +27,11 @@ s32 func_80231D44(f32, f32, f32, void *);
 f32 func_80236970(void *, V3_80242BDC *, s32);
 void func_802457C8(O80242BDC *);
 
-static __inline__ s32 func_80242BDC_check(E80242BDC *e, M80242BDC *m) {
+static __inline__ s16 func_80242BDC_check(E80242BDC *e, M80242BDC *m) {
     s32 r = 0;
-    if ((e->flags & 0x80) || (m->unk88 != NULL && m->unk88->unk14 == 0xD9)) {
+    if (e->flags & 0x80) {
+        r = 1;
+    } else if (m->unk88 != NULL && m->unk88->unk14 == 0xD9) {
         r = 1;
     }
     return r;
