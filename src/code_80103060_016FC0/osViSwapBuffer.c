@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 /* identical to osViSwapBuffer in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to viSetSwapBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -28,3 +28,4 @@ extern void *D_80027784;
     M2C_FIELD(D_80027784, u16 *, 0) = (u16) (M2C_FIELD(D_80027784, u16 *, 0) | 0x10);
     func_80118350(int_state);
 }
+

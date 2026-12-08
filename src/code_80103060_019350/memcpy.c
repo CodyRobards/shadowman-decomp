@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 /* identical to memcpy in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to memcpy in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Copies n bytes from src to dst, one byte at a time. Returns dst. */
@@ -23,3 +23,4 @@ u8 *memcpy(u8 *dst, u8 *src, s32 n) {
     }
     return dst;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 /* identical to _collectPVoices in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _collectPVoices in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _collectPVoices in V-RALLY (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ void _collectPVoices(void *arg0) {
         } while (var_s0 != 0);
     }
 }
+
