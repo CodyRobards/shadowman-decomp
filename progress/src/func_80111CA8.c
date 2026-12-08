@@ -22,9 +22,12 @@ static inline f64 frexp_inl(f64 x, s32 *e) {
     a = __builtin_fabs(x);
     {
         f64 hi = K2A0;
-        while (a >= hi) {
-            a *= K2A8;
-            (*e)++;
+        if (a >= hi) {
+            f64 h = K2A8;
+            do {
+                a *= h;
+                (*e)++;
+            } while (a >= hi);
         }
     }
     {
@@ -35,16 +38,6 @@ static inline f64 frexp_inl(f64 x, s32 *e) {
         }
     }
     return (x > K2B8) ? a : -a;
-}
-
-static inline f64 pow_inl(f64 x, s32 n) {
-    f64 r = K2D8;
-    while (n != 0) {
-        if (n & 1) r *= x;
-        x *= x;
-        n >>= 1;
-    }
-    return r;
 }
 
 s16 func_80111CA8(f64 vol, f64 tgt, s32 count, u16 *ratel) {

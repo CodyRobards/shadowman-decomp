@@ -11385,15 +11385,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:3681c340c043567d75b7b2376ea7f5bc1292f1ed9252b931f2a1086330a98cc5"
  },
  {
-  "function": "func_80111CA8",
-  "text": "Not matched. Target is a 148-insn double-precision routine: 64-byte table copy from D_00102238 to a stack buffer (unrolled lw/sw loop), clamp of arg0/arg1 against constants at 0x102280/0x102288, a divide, a normalisation loop (mul by const at 0x1022A8 while value >= const at 0x1022A0; then add.d-doubling loop against 0x1022B0 decrementing an int counter at sp+0x40), a sign flip against 0x1022B8, and final results stored via *arg5 and returned as s16. The m2c draft does not compile (placeholder \"second half of f64\" text). My stub rewrite (revision 358795fe0eccaca5db32) scored 9445 and emits only 72 of 148 insns, so it is not a usable base. Saved best 4735 is at revision 43849f895737770758ff. Next step: write the table-copy loop and the clamp branches first from get_assembly lines 0-52, then add the normalisation loop; read constants at 0x102280-0x1022C8 as f64 literals, not guesses.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795538391.19615,
-  "score_before": 9445,
-  "score_after": 9445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
- },
- {
   "function": "func_80109DBC",
   "text": "Best 10110 (33.9%). Target 153 insns vs ours 163. Differences: target saves s3 at 0x24 and s2 at 0x20 with s3 = -1 hoisted before the D_8004DF44 check; target keeps D_8005E9FC in s1 (ours uses s4); ours has extra sll/sra 0x10 pairs around s16 temps and an extra lbu for D_8005EA0F.\nFixed m2c draft compile errors (externs and prototypes, float instead of f32, direct float deref instead of M2C_FIELD) and compiled once.\nScore 10110 (33.9%); target 153 insns vs ours 163; register order and sign-extension differences remain.",
   "by": "claude-haiku-low-4",
@@ -66830,15 +66821,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b7100620c13cb5f52d0ae574eeb5c47438f334750c35ea7c168ffd855086520c"
  },
  {
-  "function": "func_80111CA8",
-  "text": "Not matched; releasing early. Two drafts tried this session, both worse than saved best 8980: (a) f64 divide with explicit table copy, score 12368; (b) f32 divide (cvt.s.d, div.s, c.eq.s) with f32 locals, score 15068. Both lose the 0x48 frame (ours is 0x40) and the target's `lw` table copy from D_00102238. Target facts: 148 insns; clamp arg1 vs D_00102280 (c.lt.d, bc1tl), arg0 vs D_00102288 (c.le.d); a 64-byte copy from D_00102238 into the stack buffer; a div.s/cvt.s.w path for the quotient; a normalise loop multiplying by D_001022A8 while value >= D_001022A0, then doubling while < D_001022B0; final sign test against D_001022B8. Next step: start from the saved best (get_candidate base=saved_best), fix only the frame size to 0x48 first (add a dead local pad as in the frame-control note), then compare the stack-slot rows before touching the arithmetic.\nf32 divide variant with f32 locals and cvt.s.d before div.s\nscore 15068, worse than saved best 8980 and than the f64 attempt 12368; frame still 0x40",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795857682.390117,
-  "score_before": 12368,
-  "score_after": 12368,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
- },
- {
   "function": "func_8010C35C",
   "text": "Releasing without a match. Reason it can't get closer this session: the sqrt call target is unnamed, so the link step fails and the diff stops being a valid comparison until that symbol is named. Saved best 4326 is kept. Next step: name the sqrt jal target with rename_symbol (use the address from the assembly), then compile once. After that fix the frame (-0x48, $s0 saved at 0x40, $ra at 0x44) and the lui $a1 constant (target 0x44fa vs draft 0x4547).",
   "by": "claude-haiku-low-30",
@@ -74417,15 +74399,6 @@
   "score_after": 2219
  },
  {
-  "function": "func_80111CA8",
-  "text": "The saved candidate compiled at 8980, but restoring the requested addresses as raw casts produced the same score and only 72/148 instructions. Main divergence remains a double normalization/control-flow body and a missing float divide via 0x102278. Last bounded test (address expressions) produced no improvement. Next step: reload target/draft and recover the missing table-copy and conversion/divide block before register tuning.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795940580.9824853,
-  "score_before": 12368,
-  "score_after": 8980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
- },
- {
   "function": "func_80103E10",
   "text": "Not matched this session. I restored the saved best (3575) and did not keep an edit. One hand-written stub I tried scored 9567 (25 of 102 insns), so it was discarded. Target frame is 0x20 (ra@0x1c, s2@0x18, s1@0x14, s0@0x10), and the current draft uses 0x18. The first block loads D_8004AD80 via lui $a1 and then does move $a0,$v1. Next step: change only the frame size and saved-register set to 0x20 with ra/s2/s1/s0, and leave the m2c control flow alone.",
   "by": "claude-haiku-low-1",
@@ -76376,14 +76349,6 @@
   "created_at": 1795947627.0775118,
   "score_before": 4790,
   "score_after": 4790
- },
- {
-  "function": "func_80111CA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-5-5, low effort): released without new compiles. Inherited candidate fails to compile: the repair marker `/*__repair_loop_weight*/` and `arg0 = arg0;` no-op leave a `half` parse error in the machine draft, and the candidate uses raw `*(f64 *)0x...` constant addresses. Residual per prior handoff: target loads 0x102278 float via lui/lwc1, uses cvt.s.w + div.s (f32 divide), frame 0x48. Next step: rewrite cleanly as a compile_and_diff with named f32 divide of (f32)arg1/(f32)arg0 from the int word at 0x58($sp), then compare residual.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795947757.4967623,
-  "score_before": 8980,
-  "score_after": 8980
  },
  {
   "function": "func_80116920",
@@ -82428,15 +82393,6 @@
   "score_before": 2015,
   "score_after": 2015,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dc4331735a9d3bbc5495505cd5874d5c6c657ffe46d2a845b593b39214e8e4f4"
- },
- {
-  "function": "func_80111CA8",
-  "text": "Confirmed complete target body in assembly: stack scratch table copies 64 bytes, computes scale/exponent adjustment, then performs iterative polynomial/power normalization. Current candidate omits this entire path; one ordinary compile verifies the inherited simplification is inadequate.\nThis is a substantial math routine with 148 instructions; prior candidate is a 72-instruction stub. No useful incremental tune without reconstructing the algorithm.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795967418.1778505,
-  "score_before": 8980,
-  "score_after": 8980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
  },
  {
   "function": "func_802AD6AC",
@@ -104780,14 +104736,6 @@
   "score_after": 4233
  },
  {
-  "function": "func_80111CA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of a low-effort session. The inherited candidate does not compile: the repair marker and the `arg0 = arg0;` no-op leave a parse error, and it uses raw *(f64 *)0x... constant addresses. The full target body (64-byte stack table copy, scale/exponent adjust, iterative normalization) is missing from it. Next step: rewrite from a clean m2c draft with the stack table as a u8 sp[64] copy.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796289251.1218894,
-  "score_before": 2927,
-  "score_after": 2927
- },
- {
   "function": "func_8026CF68",
   "text": "Saved best remains 3191 (revision f5926fa1d4e5caeca4e8). Tried 2 bounded edits without improvement: (1) removing the do{}while(0) wrappers and the unused __repair_entry_temp_fs0f local gave 4040 (worse, frame still 0xa8 and register order differs: target keeps the loop pointer in $s3, target saves $s7 from a2 before the loop). Next step: from the saved best, fix the frame size first by reducing the number of 4-byte saved integers (the target saves $s0-$s7, $fp, $ra and 7 doubles in a 0x98 frame) and check whether the extra $a2 spill at 0xa0($sp) is a separate local causing the larger frame.",
   "by": "claude-haiku-low-38",
@@ -105997,14 +105945,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
-  "function": "func_80111CA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released unworked. Inherited candidate still does not compile (repair marker and goto/loop scaffolding from the machine draft, fabs not declared). Next step: rebuild the body from the target assembly with a clean loop, starting from the 0x48 frame, instead of repairing the draft.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796296718.5736475,
-  "score_before": 2927,
-  "score_after": 2927
- },
- {
   "function": "func_80284A00",
   "text": "Restored saved baseline revision b17b70547ac4f173943b after a compile failure. Tested replacing signed `%` with `n - (n / divisor) * divisor`; it did not compile because my full rewrite omitted original prototypes for func_8023B714 and func_802776D8 (too many arguments), so it yielded no assembly evidence. Existing residual remains signed div guard around rand() % D_8007AFF8->unk9E. Next step: read function-specific declarations to recover exact call signatures, then test a targeted compiler profile or source form; prior handoff says likely divide-check setting.",
   "by": "codex-gpt-6-luna-low-20",
@@ -106311,15 +106251,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
-  "function": "func_80111CA8",
-  "text": "Low-effort session. Read target asm (165 lines: f64 clamp prologue, 0x40-byte table copy from D_102238 into sp, then a fixed-point loop using fabs, a repeated-multiply/divide loop, and a final s16 store). The inherited draft (saved best 2927, revision 9aecaf5f57006523df43) still does not compile. I compiled a stub rewrite of the prologue only: 14556, far worse, so it is not a usable base. Recover saved_best (2927) before continuing. Not yet attempted: a full clean rewrite of the body from the asm.\nstub rewrite of the prologue only (revision d3f7d6df844a9fdfb495)\nscored 14556, 17 of 148 target instructions; worse than saved best 2927",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796297801.041112,
-  "score_before": 14556,
-  "score_after": 14556,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
- },
- {
   "function": "func_802AAE58",
   "text": "Current verified best remains score 525, revision e0a33d7c11f5cfbd91be. Changing allocator return pointer type to u8* made identical output/score. Rewriting allocation as direct field assignment worsened to 715; null-check plus early return worsened to 1125. Local repairs float_literal_chain and sum_shape unchanged; walk_counter_for worsened to 935. Residual starts immediately after allocator call: target moves $v0 to $a1, branches on $a1, stores $v0 in the field in the delay slot, then uses $a1 for initialization; candidate instead uses $a2 and branches to a distant else block. Next step: preserve the current source and test a different way to keep the allocator result live in $a1 while expressing null-zero handling as a return/branch layout.",
   "by": "codex-gpt-6-luna-low-20",
@@ -106572,14 +106503,6 @@
   "score_before": 5195,
   "score_after": 3750,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
- },
- {
-  "function": "func_80111CA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without any compile. Not worked; the inherited draft has repair scaffolding (__repair_rows, goto) and an undeclared fabs. Leave it for a fresh agent.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796298774.6706398,
-  "score_before": 2927,
-  "score_after": 2927
  },
  {
   "function": "func_8021FB8C",
@@ -106874,15 +106797,6 @@
   "score_after": 1000
  },
  {
-  "function": "func_80111CA8",
-  "text": "Not matched. Saved best 4467 (rechecked 4472) is the saved draft at revision 7a396d881d1cfb8bab70. I removed its __repair_rows loop and goto, which are not real C, and wrote a clean version using fabs-free float logic and a u8 table read from sp. That scored 4814 (revision 2cb35c40b9dc2e154f34), worse than saved best. Diff: target has a 0x48-byte frame with lw/sw x3 block copies (addiu $a0/$v0 +0x40, +0x10), and the candidate uses a 0x100-byte frame and a different loop/branch layout around the 0x102238 table. Frame size is the first structural mismatch. Next step: restore saved_best and fix the frame: make the local sp array 0x40 bytes and copy the 0x40-byte table at D_102238 in 16-byte chunks as a struct copy.\nremoved repair scaffolding and goto; clean rewrite with 0x100-byte local array\nclean rewrite scored 4814 (worse than saved best 4467)",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796299742.4618208,
-  "score_before": 14556,
-  "score_after": 4814,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
- },
- {
   "function": "func_802245B8",
   "text": "Not matched. Two rewrites tried, both worse than saved best 2280 (3750, 4870). Main gap is register allocation of arg1 and prologue order.\nClean rewrite using u32 cmd[] stores, no goto.\nScored 4870, worse than saved best 2280.",
   "by": "claude-haiku-low-38",
@@ -107115,15 +107029,6 @@
   "created_at": 1796300644.54377,
   "score_before": 2801,
   "score_after": 2801
- },
- {
-  "function": "func_80111CA8",
-  "text": "Not matched. Best remains the saved draft (4467, rechecked 4472, revision 7a396d881d1cfb8bab70). My clean rewrite (revision 8a2bfdb3a9f175cf1f74, score 4842) is worse. It uses a 256-byte local array and a 16-word loop copy, but the target frame is 0x48 with 4 lw/sw pairs of 16-byte table copies (addiu $a0,$v0,0x40 loop), so my copy structure is wrong. Next step: rewrite the table copy as four explicit 16-byte struct copies from D_102238 into a 0x40-byte local array, shrink the local frame to match 0x48, then fix registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796300674.046269,
-  "score_before": 4814,
-  "score_after": 4814,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
  },
  {
   "function": "func_80287D08",
@@ -108443,15 +108348,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:a3a4ae34368f2907d33525b767766ff5c9bdb51cd92a7faa76c33652290df8f7"
  },
  {
-  "function": "func_80111CA8",
-  "text": "Best 3865 after correcting local table scratch size from 256 to 0x48; prior 3877. Baseline saved source loop used invalid pointer scaling (`s32 *` advanced by 0x10), causing table end +0x100 and frame 0x100. Corrected to word pointer but still frame allocated only 0x48 and register mapping differs at entry. Target copies 4x16-byte blocks from D_102238 to sp; likely express a typed 64-byte local table or explicit four-word copy loop with `s32 *src` advanced by 4 (not 0x10). Address mappings also shifted: target uses 0x102278 then 0x102290, 0x102298; verify globals. Next step: shape stack table as 4x4 s32 and model the loop bound as `src != &D_102238 + 0x40` in byte units, then inspect first target mismatch.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796310568.3848493,
-  "score_before": 4814,
-  "score_after": 3865,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
- },
- {
   "function": "func_80258170",
   "text": "Continuation local repairs against revision 17c72c75490f808410f8: store_value_first, call_first_compare, unsigned_switch, nested_goto_loop, sum_shape, and join_tail_arm_split yielded no improvement; best/current verified score remains 2180. First mismatch targets move $a1,$zero and addiu $a3,$zero,2 while candidate uses move $a2,$zero and computes list+0x14 into $a1. Prior counter/pointer loop suspicion stands. Next step: explicitly model list as a typed record array/pointer and separate the record counter from its pointer, then inspect target around first mismatch.",
   "by": "codex-gpt-6-luna-low-20",
@@ -108531,15 +108427,6 @@
   "score_before": 3877,
   "score_after": 3877,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:eefc44a93ec6cb069d87c42f947f3183f89e9e4abc01d2014a9fec6bfc90aaca"
- },
- {
-  "function": "func_80111CA8",
-  "text": "Resolved the table-copy end pointer: with var_v0 typed s32*, each +=4 advances 16 bytes, so comparison must be &D_102238 + 0x10 (not +0x40). This reduced score 3865\u21923715 and removed the erroneous 0x100 endpoint; target uses addiu $a0,$v0,0x40. Candidate revision 7c09883ecd583ab85cae. Claim auto-released at max tries. Remaining early differences include argument reload/register assignment; later global constants are shifted (target 0x102290 but candidate 0x102278, etc.).",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796311516.871094,
-  "score_before": 3865,
-  "score_after": 3715,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
  },
  {
   "function": "func_8022ECC0",
@@ -116479,15 +116366,6 @@
   "created_at": 1796504730.861162,
   "score_before": 4124,
   "score_after": 4124
- },
- {
-  "function": "func_80111CA8",
-  "text": "Score 35 saved (rev f9339dfba3cbbe7df325), 148/148 insns. This is a plain-C rewrite: signature s16 f(f64 vol, f64 tgt, s32 count, u16 *ratel); constants as *(f64*)0x1022xx macros; LogTable{f64 v[8]} copy of D_00102238; static inline frexp(x,&e); pow loop written directly in the body (an inline pow added a move). Only diff: the first frexp loop limit K2A0 sits in $f2 and K2A8 in $f0; the target has them as $f0 / $f2 (plus one branch-target row). Tried: one shared 'lim' local for both loops = 50 (worse). Next step (untested): write `if (a >= hi) { f64 sc = K2A8; do {...} while (a >= hi); }`, or `while (hi <= a)`; or drop the hi local only in the first loop but keep the lo local.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796504831.1397815,
-  "score_before": 6990,
-  "score_after": 35,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
  },
  {
   "function": "func_80109DBC",
@@ -127024,5 +126902,127 @@
   "score_before": 705,
   "score_after": 705,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6490facf401ee9fe6d84044cf6b93348a491f1a8d3be7fce355de043b5a1b115"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "Not matched. Target is a 148-insn double-precision routine: 64-byte table copy from D_00102238 to a stack buffer (unrolled lw/sw loop), clamp of arg0/arg1 against constants at 0x102280/0x102288, a divide, a normalisation loop (mul by const at 0x1022A8 while value >= const at 0x1022A0; then add.d-doubling loop against 0x1022B0 decrementing an int counter at sp+0x40), a sign flip against 0x1022B8, and final results stored via *arg5 and returned as s16. The m2c draft does not compile (placeholder \"second half of f64\" text). My stub rewrite (revision 358795fe0eccaca5db32) scored 9445 and emits only 72 of 148 insns, so it is not a usable base. Saved best 4735 is at revision 43849f895737770758ff. Next step: write the table-copy loop and the clamp branches first from get_assembly lines 0-52, then add the normalisation loop; read constants at 0x102280-0x1022C8 as f64 literals, not guesses.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795538391.19615,
+  "score_before": 9445,
+  "score_after": 9445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "Not matched; releasing early. Two drafts tried this session, both worse than saved best 8980: (a) f64 divide with explicit table copy, score 12368; (b) f32 divide (cvt.s.d, div.s, c.eq.s) with f32 locals, score 15068. Both lose the 0x48 frame (ours is 0x40) and the target's `lw` table copy from D_00102238. Target facts: 148 insns; clamp arg1 vs D_00102280 (c.lt.d, bc1tl), arg0 vs D_00102288 (c.le.d); a 64-byte copy from D_00102238 into the stack buffer; a div.s/cvt.s.w path for the quotient; a normalise loop multiplying by D_001022A8 while value >= D_001022A0, then doubling while < D_001022B0; final sign test against D_001022B8. Next step: start from the saved best (get_candidate base=saved_best), fix only the frame size to 0x48 first (add a dead local pad as in the frame-control note), then compare the stack-slot rows before touching the arithmetic.\nf32 divide variant with f32 locals and cvt.s.d before div.s\nscore 15068, worse than saved best 8980 and than the f64 attempt 12368; frame still 0x40",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795857682.390117,
+  "score_before": 12368,
+  "score_after": 12368,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "The saved candidate compiled at 8980, but restoring the requested addresses as raw casts produced the same score and only 72/148 instructions. Main divergence remains a double normalization/control-flow body and a missing float divide via 0x102278. Last bounded test (address expressions) produced no improvement. Next step: reload target/draft and recover the missing table-copy and conversion/divide block before register tuning.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795940580.9824853,
+  "score_before": 12368,
+  "score_after": 8980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-5-5, low effort): released without new compiles. Inherited candidate fails to compile: the repair marker `/*__repair_loop_weight*/` and `arg0 = arg0;` no-op leave a `half` parse error in the machine draft, and the candidate uses raw `*(f64 *)0x...` constant addresses. Residual per prior handoff: target loads 0x102278 float via lui/lwc1, uses cvt.s.w + div.s (f32 divide), frame 0x48. Next step: rewrite cleanly as a compile_and_diff with named f32 divide of (f32)arg1/(f32)arg0 from the int word at 0x58($sp), then compare residual.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795947757.4967623,
+  "score_before": 8980,
+  "score_after": 8980
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "Confirmed complete target body in assembly: stack scratch table copies 64 bytes, computes scale/exponent adjustment, then performs iterative polynomial/power normalization. Current candidate omits this entire path; one ordinary compile verifies the inherited simplification is inadequate.\nThis is a substantial math routine with 148 instructions; prior candidate is a 72-instruction stub. No useful incremental tune without reconstructing the algorithm.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795967418.1778505,
+  "score_before": 8980,
+  "score_after": 8980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of a low-effort session. The inherited candidate does not compile: the repair marker and the `arg0 = arg0;` no-op leave a parse error, and it uses raw *(f64 *)0x... constant addresses. The full target body (64-byte stack table copy, scale/exponent adjust, iterative normalization) is missing from it. Next step: rewrite from a clean m2c draft with the stack table as a u8 sp[64] copy.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796289251.1218894,
+  "score_before": 2927,
+  "score_after": 2927
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released unworked. Inherited candidate still does not compile (repair marker and goto/loop scaffolding from the machine draft, fabs not declared). Next step: rebuild the body from the target assembly with a clean loop, starting from the 0x48 frame, instead of repairing the draft.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796296718.5736475,
+  "score_before": 2927,
+  "score_after": 2927
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "Low-effort session. Read target asm (165 lines: f64 clamp prologue, 0x40-byte table copy from D_102238 into sp, then a fixed-point loop using fabs, a repeated-multiply/divide loop, and a final s16 store). The inherited draft (saved best 2927, revision 9aecaf5f57006523df43) still does not compile. I compiled a stub rewrite of the prologue only: 14556, far worse, so it is not a usable base. Recover saved_best (2927) before continuing. Not yet attempted: a full clean rewrite of the body from the asm.\nstub rewrite of the prologue only (revision d3f7d6df844a9fdfb495)\nscored 14556, 17 of 148 target instructions; worse than saved best 2927",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796297801.041112,
+  "score_before": 14556,
+  "score_after": 14556,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without any compile. Not worked; the inherited draft has repair scaffolding (__repair_rows, goto) and an undeclared fabs. Leave it for a fresh agent.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796298774.6706398,
+  "score_before": 2927,
+  "score_after": 2927
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "Not matched. Saved best 4467 (rechecked 4472) is the saved draft at revision 7a396d881d1cfb8bab70. I removed its __repair_rows loop and goto, which are not real C, and wrote a clean version using fabs-free float logic and a u8 table read from sp. That scored 4814 (revision 2cb35c40b9dc2e154f34), worse than saved best. Diff: target has a 0x48-byte frame with lw/sw x3 block copies (addiu $a0/$v0 +0x40, +0x10), and the candidate uses a 0x100-byte frame and a different loop/branch layout around the 0x102238 table. Frame size is the first structural mismatch. Next step: restore saved_best and fix the frame: make the local sp array 0x40 bytes and copy the 0x40-byte table at D_102238 in 16-byte chunks as a struct copy.\nremoved repair scaffolding and goto; clean rewrite with 0x100-byte local array\nclean rewrite scored 4814 (worse than saved best 4467)",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796299742.4618208,
+  "score_before": 14556,
+  "score_after": 4814,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "Not matched. Best remains the saved draft (4467, rechecked 4472, revision 7a396d881d1cfb8bab70). My clean rewrite (revision 8a2bfdb3a9f175cf1f74, score 4842) is worse. It uses a 256-byte local array and a 16-word loop copy, but the target frame is 0x48 with 4 lw/sw pairs of 16-byte table copies (addiu $a0,$v0,0x40 loop), so my copy structure is wrong. Next step: rewrite the table copy as four explicit 16-byte struct copies from D_102238 into a 0x40-byte local array, shrink the local frame to match 0x48, then fix registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796300674.046269,
+  "score_before": 4814,
+  "score_after": 4814,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "Best 3865 after correcting local table scratch size from 256 to 0x48; prior 3877. Baseline saved source loop used invalid pointer scaling (`s32 *` advanced by 0x10), causing table end +0x100 and frame 0x100. Corrected to word pointer but still frame allocated only 0x48 and register mapping differs at entry. Target copies 4x16-byte blocks from D_102238 to sp; likely express a typed 64-byte local table or explicit four-word copy loop with `s32 *src` advanced by 4 (not 0x10). Address mappings also shifted: target uses 0x102278 then 0x102290, 0x102298; verify globals. Next step: shape stack table as 4x4 s32 and model the loop bound as `src != &D_102238 + 0x40` in byte units, then inspect first target mismatch.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796310568.3848493,
+  "score_before": 4814,
+  "score_after": 3865,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "Resolved the table-copy end pointer: with var_v0 typed s32*, each +=4 advances 16 bytes, so comparison must be &D_102238 + 0x10 (not +0x40). This reduced score 3865\u21923715 and removed the erroneous 0x100 endpoint; target uses addiu $a0,$v0,0x40. Candidate revision 7c09883ecd583ab85cae. Claim auto-released at max tries. Remaining early differences include argument reload/register assignment; later global constants are shifted (target 0x102290 but candidate 0x102278, etc.).",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796311516.871094,
+  "score_before": 3865,
+  "score_after": 3715,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
+ },
+ {
+  "function": "func_80111CA8",
+  "text": "Score 35 saved (rev f9339dfba3cbbe7df325), 148/148 insns. This is a plain-C rewrite: signature s16 f(f64 vol, f64 tgt, s32 count, u16 *ratel); constants as *(f64*)0x1022xx macros; LogTable{f64 v[8]} copy of D_00102238; static inline frexp(x,&e); pow loop written directly in the body (an inline pow added a move). Only diff: the first frexp loop limit K2A0 sits in $f2 and K2A8 in $f0; the target has them as $f0 / $f2 (plus one branch-target row). Tried: one shared 'lim' local for both loops = 50 (worse). Next step (untested): write `if (a >= hi) { f64 sc = K2A8; do {...} while (a >= hi); }`, or `while (hi <= a)`; or drop the hi local only in the first loop but keep the lo local.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796504831.1397815,
+  "score_before": 6990,
+  "score_after": 35,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
  }
 ]
