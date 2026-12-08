@@ -91,7 +91,7 @@ s32 func_802DE330(Pfs_DE330 *pfs, Id_DE330 *badid, Id_DE330 *newid) {
     }
     pfs->activebank = 0;
     ERRCK(func_802DED94(pfs));
-    newid->deviceid = (badid->deviceid & 0xFFFE) | (j > 0);
+    { u16 f = j > 0; newid->deviceid = f | (badid->deviceid & 0xFFFE); }
     newid->banks = j;
     newid->version = badid->version;
     sum_DE330((u16 *)newid, &newid->checksum, &newid->inverted_checksum);
