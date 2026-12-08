@@ -11873,14 +11873,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:f3cb5660fff0264b37166cddc2ad9baff6c65c2f52f21ee20195164496788b29"
  },
  {
-  "function": "func_8029CD30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the draft. The m2c draft does not compile: it contains a placeholder \"(second half of f64)\" and an invalid \"M2C_BITWISE(f64, ...)\" division, plus a stray \"(s32) (...) | 0x80000000\" float-to-int expression. Those need rewriting by hand from the assembly (float constants are loaded via lui/lwc1 from 0x215C70..0x215C84). No compile results exist yet. Next step: rewrite the float-to-u8 conversion in the sp80 branch as plain C and compile the first version.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795540092.9087005,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8029D040",
   "text": "Historical best source 10027 is far from exact; inherited candidate has parse failure involving `half`, so current empty stub scored worse. Need recover saved_best before further work. Previous source variants for unsigned conversions yielded same output; current mismatch focus indicates frame size: target -0x40, candidate saved best likely -0x70. Next experiment: get saved_best source and fix its compiler diagnostic before altering stack locals.",
   "by": "codex-gpt-6-luna-low-4",
@@ -66982,15 +66974,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:58f58d388ff3b80e1a0dc6b60ad203399fc6904c75cd8f344a7eeea54627a666"
  },
  {
-  "function": "func_8029CD30",
-  "text": "Not matched. 156-insn target, 0xe0-byte frame. Draft (m2c) does not compile as-is (placeholder/invalid M2C_* expressions). My hand C for the first half (D_8007DB78 +0x14 timer decrement, state 0/1 branch, func_80296738 gate, six-word copy into sp28) compiles but is a stub: 75/156 insns, score 10733. Diff shows target uses lui $v0,%hi(D_8007DB78) with a separate addiu for the base (not the 0x14($s1) form), and sp28 spans ~0x30..0x44 with a large frame. Missing: the state-2 float-array block (spA0[12] zeroing loop, f32 divisions by 0x215C78/0x215C7C) and the func_8025DCDC/func_8025DD7C tail. Declarations needed: extern u8 D_8007DB78[]; extern u8 D_8002C63C[] (table stride 0x10, gate at +8).\nhand C for first half plus stub tail; declared D_8007DB78/D_8002C63C as u8[]\nscore 10733, 75/156 insns; frame 0x50 vs target 0xe0",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795864555.6464586,
-  "score_before": 10733,
-  "score_after": 10733,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
- },
- {
   "function": "func_802A95CC",
   "text": "Not matched. Saved best 3255 (prior agent). My best rewrite scores 3485 (77.0%): flat if/else over arg1 with 'goto state_on', explicit externs, for(i<6) loop, locals f/g/h for the three 0x216418..0x216430 float constants. Remaining diffs: target stores $t0 to 0x18($sp) x3 and reloads with lwc1 (sp18 copied via int regs), target does 'move $s1,$a0' early and 'mtc1 $zero,$f0; swc1 0x2c' before the 0x80080000 byte load; target frame is 0x68 with $f20-$f23 saved, mine 0x60. Loop-body float constant order is swapped (target loads 0x216420 into f21 and 0x216424 into f20). Next step: restore saved_best and try the frame fix (one more live f32 across the second func_80299D50) with the zero stores moved before the 0x80080000 check.",
   "by": "claude-haiku-low-2",
@@ -76555,14 +76538,6 @@
   "score_after": 1110
  },
  {
-  "function": "func_8029CD30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The saved draft does not compile (placeholder \"(second half of f64)\", invalid M2C_BITWISE division, stray float-to-int expression). The frame is 0xe0 in the target but the draft uses 0x60, so the struct/locals layout needs rebuilding from get_assembly before any scoring. Next step: write the frame layout from the sp offsets in the target, then compile only the first half (timer at D_8007DB78+0x14) as a stub.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795950315.6757734,
-  "score_before": 5513,
-  "score_after": 5513
- },
- {
   "function": "func_802ADA4C",
   "text": "Cannot get closer in this session at low effort. Nothing compiles yet: the m2c draft (ef67ed94) needs MULT_HI and M2C_FIELD expanded and its undeclared globals declared. My rev 18f6f62e failed to compile (typedef redefinitions with the shared header, a C89 declaration after a statement) and its loop dropped the dot products, so it is only a placeholder. Next step: rebuild from the draft with ((s64)x*0xB60B60B7)>>32 for MULT_HI, no typedef redefinitions, all locals declared at block start, and the sp18[3] dot-product block restored before judging the diff.",
   "by": "claude-haiku-low-2",
@@ -78788,15 +78763,6 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1e6ad27fb60f1c14a6398507f37cc37a17a482cb12264b48d1428dab4ee384f7"
- },
- {
-  "function": "func_8029CD30",
-  "text": "Keep pad_stack[32], score 5366. Remaining target has 156 insns vs draft 133. Diff shows target lw a0,8(v1) vs draft lw a0,(v1); target index address 0x8002C63C, draft 0x8002C644. Do not change table symbol declaration by itself; it had no effect/broke compile. D_8007DB78 seems pointer to record with field at +0x14.\nAdding s32 pad_stack[32] matched target frame 0xe0 and improved score 5513\u21925366. Attempts to rename table D_8002C63C to D_8002C634 failed compile (missing old symbol) or preserved identical output when both declared.\nCurrent best has frame fix only. Target raw address at diff row 47 is 0x8002C63C but candidate emits 0x8002C644, suggesting base+8 mismatch from current array indexing. Target also loads D_8007DB78 via pointer+0x14 while draft uses scalar D_8007DB8C.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795958370.901027,
-  "score_before": 5521,
-  "score_after": 5366,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
  },
  {
   "function": "func_802973F4",
@@ -83821,15 +83787,6 @@
   "score_before": 3856,
   "score_after": 3856,
   "handoff_inputs": "53b8b799b8ec759c2b6c87c3f33fca31ed19f7a127f0dc24761ad0a3a16b3192:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0ceec6bdd0885fccde1b534a633fe6c5e82e1f222207db86257a7cfbcf4d1046"
- },
- {
-  "function": "func_8029CD30",
-  "text": "Saved best verified at 5366. Candidate repeats same score/assembly. Target uses D_8007DB78 as record base then lwc1 +0x14; draft instead uses D_8007DB8C float symbol directly and misses pointer-base load. Target table address D_8002C63C vs candidate D_8002C644; prior symbol-only edits did not fix, so reconstruct expression/index. Current candidate restored saved_best. Next experiment: model D_8007DB78 as record pointer and access its +0x14 float field; separately adjust table indexing so address base is exactly D_8002C63C and generated load is lw a0,8(v1). Also recover missing stack/copy work (target 156 insns, candidate 133).",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795973820.8670518,
-  "score_before": 5366,
-  "score_after": 5366,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
  },
  {
   "function": "func_802D7DD0",
@@ -110737,14 +110694,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:1098fd5d953f34416e7d502cdcb5840a5757b453a38ad3e04a80ca1e3300d1b6"
  },
  {
-  "function": "func_8029CD30",
-  "text": "Not matched (best score 4864, revision dd10e4310991c24e453d / cffa3a8117c71406473b). Frame and stack offsets differ: target puts the sp10/sp28 block at 0xa0, ours at 0xc8. Target starts with lui $v0,%hi(D_8007DB78) but ours starts with lui $s1,%hi(D_8007DB8C). Adding `char *sb = D_8007DB78;` did not change the score.\nRestored s32 pad_stack[32] and added char *sb = D_8007DB78; to move the frame toward 0xe0.\nScore 4864 unchanged; stack offsets still shifted and the D_8007DB8C/D_8007DB78 load order still differs.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357251.0402186,
-  "score_before": 4864,
-  "score_after": 4864
- },
- {
   "function": "func_802B6E54",
   "text": "Verified repair category: memory_access_order. Variant 1 uses a volatile lvalue for the pointer field load before the early return.",
   "by": "codex-gpt-6.2-sol-low-1",
@@ -111111,15 +111060,6 @@
   "created_at": 1796358130.3109875,
   "score_before": 2705,
   "score_after": 2705
- },
- {
-  "function": "func_8029CD30",
-  "text": "Re-compiled the saved draft (revision fb3abaa373db4e3fa1d5): still score 4864, no improvement. The draft compiles; the earlier \"D_8002C63C undeclared\" error is stale. Residual: target frame puts the sp10/sp28 block at 0xa0 and ours at 0xc8; target starts with lui $v0,%hi(D_8007DB78) and computes addiu $s1,$v0,%lo(D_8007DB78), ours uses lui $s1,%hi(D_8007DB8C). Earlier char *sb = D_8007DB78 and pad_stack[32] had no effect. Next step: rebuild the locals layout from get_assembly so the sp10 buffer and sp28 array land at the target offsets before changing expression order.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796358203.618684,
-  "score_before": 4864,
-  "score_after": 4864,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
  },
  {
   "function": "func_8028DFC0",
@@ -117382,15 +117322,6 @@
   "score_before": 2781,
   "score_after": 260,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d6c541d7512ed13cec631b2ba0a1a29731d6a45c07e1ed487f27e2e930b0f8bb"
- },
- {
-  "function": "func_8029CD30",
-  "text": "Near match: score 151 (rev efe70be74cf6ae875e7c), only the zeroing loop differs: target `addiu $v1,$sp,0xA0; sw $zero,0($v1)`, ours `addiu $v1,$sp,0x10; sw $zero,0x90($v1)`. Layout confirmed: 0x90-byte draw struct at sp+0x10, f32 m[4][3] at sp+0xA0. Tried f32* and s32* `*p++` loops: both 546. Next step: put the loop in a static inline helper `clear(f32 (*m)[3])` taking the matrix, or declare m before d / wrap both in an inner block so m's address is its own base.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796524902.0090377,
-  "score_before": 1191,
-  "score_after": 151,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
  },
  {
   "function": "func_802A6DF4",
@@ -127113,5 +127044,83 @@
   "score_before": 1060,
   "score_after": 740,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
+ },
+ {
+  "function": "func_8029CD30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the draft. The m2c draft does not compile: it contains a placeholder \"(second half of f64)\" and an invalid \"M2C_BITWISE(f64, ...)\" division, plus a stray \"(s32) (...) | 0x80000000\" float-to-int expression. Those need rewriting by hand from the assembly (float constants are loaded via lui/lwc1 from 0x215C70..0x215C84). No compile results exist yet. Next step: rewrite the float-to-u8 conversion in the sp80 branch as plain C and compile the first version.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795540092.9087005,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8029CD30",
+  "text": "Not matched. 156-insn target, 0xe0-byte frame. Draft (m2c) does not compile as-is (placeholder/invalid M2C_* expressions). My hand C for the first half (D_8007DB78 +0x14 timer decrement, state 0/1 branch, func_80296738 gate, six-word copy into sp28) compiles but is a stub: 75/156 insns, score 10733. Diff shows target uses lui $v0,%hi(D_8007DB78) with a separate addiu for the base (not the 0x14($s1) form), and sp28 spans ~0x30..0x44 with a large frame. Missing: the state-2 float-array block (spA0[12] zeroing loop, f32 divisions by 0x215C78/0x215C7C) and the func_8025DCDC/func_8025DD7C tail. Declarations needed: extern u8 D_8007DB78[]; extern u8 D_8002C63C[] (table stride 0x10, gate at +8).\nhand C for first half plus stub tail; declared D_8007DB78/D_8002C63C as u8[]\nscore 10733, 75/156 insns; frame 0x50 vs target 0xe0",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795864555.6464586,
+  "score_before": 10733,
+  "score_after": 10733,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
+ },
+ {
+  "function": "func_8029CD30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The saved draft does not compile (placeholder \"(second half of f64)\", invalid M2C_BITWISE division, stray float-to-int expression). The frame is 0xe0 in the target but the draft uses 0x60, so the struct/locals layout needs rebuilding from get_assembly before any scoring. Next step: write the frame layout from the sp offsets in the target, then compile only the first half (timer at D_8007DB78+0x14) as a stub.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795950315.6757734,
+  "score_before": 5513,
+  "score_after": 5513
+ },
+ {
+  "function": "func_8029CD30",
+  "text": "Keep pad_stack[32], score 5366. Remaining target has 156 insns vs draft 133. Diff shows target lw a0,8(v1) vs draft lw a0,(v1); target index address 0x8002C63C, draft 0x8002C644. Do not change table symbol declaration by itself; it had no effect/broke compile. D_8007DB78 seems pointer to record with field at +0x14.\nAdding s32 pad_stack[32] matched target frame 0xe0 and improved score 5513\u21925366. Attempts to rename table D_8002C63C to D_8002C634 failed compile (missing old symbol) or preserved identical output when both declared.\nCurrent best has frame fix only. Target raw address at diff row 47 is 0x8002C63C but candidate emits 0x8002C644, suggesting base+8 mismatch from current array indexing. Target also loads D_8007DB78 via pointer+0x14 while draft uses scalar D_8007DB8C.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795958370.901027,
+  "score_before": 5521,
+  "score_after": 5366,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
+ },
+ {
+  "function": "func_8029CD30",
+  "text": "Saved best verified at 5366. Candidate repeats same score/assembly. Target uses D_8007DB78 as record base then lwc1 +0x14; draft instead uses D_8007DB8C float symbol directly and misses pointer-base load. Target table address D_8002C63C vs candidate D_8002C644; prior symbol-only edits did not fix, so reconstruct expression/index. Current candidate restored saved_best. Next experiment: model D_8007DB78 as record pointer and access its +0x14 float field; separately adjust table indexing so address base is exactly D_8002C63C and generated load is lw a0,8(v1). Also recover missing stack/copy work (target 156 insns, candidate 133).",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795973820.8670518,
+  "score_before": 5366,
+  "score_after": 5366,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
+ },
+ {
+  "function": "func_8029CD30",
+  "text": "Not matched (best score 4864, revision dd10e4310991c24e453d / cffa3a8117c71406473b). Frame and stack offsets differ: target puts the sp10/sp28 block at 0xa0, ours at 0xc8. Target starts with lui $v0,%hi(D_8007DB78) but ours starts with lui $s1,%hi(D_8007DB8C). Adding `char *sb = D_8007DB78;` did not change the score.\nRestored s32 pad_stack[32] and added char *sb = D_8007DB78; to move the frame toward 0xe0.\nScore 4864 unchanged; stack offsets still shifted and the D_8007DB8C/D_8007DB78 load order still differs.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357251.0402186,
+  "score_before": 4864,
+  "score_after": 4864
+ },
+ {
+  "function": "func_8029CD30",
+  "text": "Re-compiled the saved draft (revision fb3abaa373db4e3fa1d5): still score 4864, no improvement. The draft compiles; the earlier \"D_8002C63C undeclared\" error is stale. Residual: target frame puts the sp10/sp28 block at 0xa0 and ours at 0xc8; target starts with lui $v0,%hi(D_8007DB78) and computes addiu $s1,$v0,%lo(D_8007DB78), ours uses lui $s1,%hi(D_8007DB8C). Earlier char *sb = D_8007DB78 and pad_stack[32] had no effect. Next step: rebuild the locals layout from get_assembly so the sp10 buffer and sp28 array land at the target offsets before changing expression order.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796358203.618684,
+  "score_before": 4864,
+  "score_after": 4864,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
+ },
+ {
+  "function": "func_8029CD30",
+  "text": "Near match: score 151 (rev efe70be74cf6ae875e7c), only the zeroing loop differs: target `addiu $v1,$sp,0xA0; sw $zero,0($v1)`, ours `addiu $v1,$sp,0x10; sw $zero,0x90($v1)`. Layout confirmed: 0x90-byte draw struct at sp+0x10, f32 m[4][3] at sp+0xA0. Tried f32* and s32* `*p++` loops: both 546. Next step: put the loop in a static inline helper `clear(f32 (*m)[3])` taking the matrix, or declare m before d / wrap both in an inner block so m's address is its own base.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796524902.0090377,
+  "score_before": 1191,
+  "score_after": 151,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
+ },
+ {
+  "function": "func_8029CD30",
+  "text": "Best is still original revision dd4687d1939a835d3d95 (rechecked 142). Reordered locals to `Draw_9CD30 d; f32 m[4][3];` (rev cda7794c4e8228153a1a) gives 151 and leaves only two rows: target loop uses `addiu $v1,sp,0xa0; sw $zero,($v1)` while candidate uses `addiu $v1,sp,0x10; sw $zero,0x90($v1)`. Removing Draw_9CD30 tail pad drops frame 0xe0 to 0xd8 and regresses to 163; reverted. Next step: restore saved_best; test source that forces zero-loop base `d.mtx` equivalent at sp+0xa0 (likely local declaration/order or an explicit pointer) rather than trimming struct pad.\nLocal declaration order and Draw_9CD30 tail padding, chasing the 0x90-byte stack-frame/object-offset mismatch.\nReordered d/m yielded 151 with only two differing rows: target addiu v1,sp,0xa0 / sw zero,(v1), candidate addiu v1,sp,0x10 / sw zero,0x90(v1). Tail pad removal yielded 163 and frame 0xd8.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796625997.2739,
+  "score_before": 142,
+  "score_after": 142,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
  }
 ]

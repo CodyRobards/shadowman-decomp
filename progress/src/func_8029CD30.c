@@ -58,9 +58,9 @@ void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(Draw_9CD30 *, s32, s32, s32);
 void func_8029CD30(Obj_9CD30 *obj)
 {
-  f32 m[4][3];
   Draw_9CD30 d;
-  u32 i;
+  f32 m[4][3];
+  u32 i; 
   obj->timer -= D_8007DB78.dt;
   if (obj->timer <= 0.0f)
   {
@@ -83,7 +83,7 @@ void func_8029CD30(Obj_9CD30 *obj)
   d.tex = func_80296738(D_8002C63C[obj->type].tex);
   if (d.tex != 0)
   {
-    d.pos = obj->pos;
+    do { d.pos = obj->pos;
     d.rot = obj->rot;
     d.model = func_802968C0(obj->type, 0);
     d.unk68 = 0;
@@ -108,7 +108,7 @@ void func_8029CD30(Obj_9CD30 *obj)
       d.alpha = t;
     }
     d.scale = obj->scale;
-    func_8025DAB8(&d.rot, d.mtx);
+    func_8025DAB8(&d.rot, d.mtx); } while (0);
     if (obj->state != 2)
     {
       func_8025DD7C(&d, 2, 4, -1);
@@ -117,7 +117,7 @@ void func_8029CD30(Obj_9CD30 *obj)
     {
       for (i = 0; i < 12; i++)
       {
-        ((f32 *) m)[i] = 0.0f;
+        m[0][i] = 0.0f;
       }
 
       m[0][0] = ((obj->life - obj->timer) * (*((f32 *) 0x215C80))) + (*((f32 *) 0x215C84));
