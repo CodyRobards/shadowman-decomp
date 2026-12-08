@@ -9437,15 +9437,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
  },
  {
-  "function": "func_802841B4",
-  "text": "Not matched. Best saved 836 (87.8%), still a 0x38 frame vs our 0x30. Target saves $s0 at 0x30 and $ra at 0x34, and uses $s0 as the address of the &sp20 local (move $a3,$s0 / move $a1,$s0), so the local area is larger than our single s32. Tried: making sp20 an array s32[2] (worse, 1534). Next step: restore saved_best (768bd55e), then try declaring a second local (or a 0x10-byte local block) so the frame becomes 0x38 before touching arithmetic.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795505884.949413,
-  "score_before": 836,
-  "score_after": 836,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
- },
- {
   "function": "func_8023DF7C",
   "text": "This claim's saved candidate was absent, so initial placeholder compile failed. A minimal void body compiled but scored 20260; returning s32 0 scored 20265. Neither candidate approaches inherited saved score 1199. Historical candidate notes are the useful lead: target stack array base is sp+0x18 (draft modeled sp+0x30), and target uses lh for signed reads without explicit extension. Next step: restore saved_best and implement the full body from the machine draft before addressing stack layout/sign-extension.",
   "by": "codex-gpt-6-luna-low-1",
@@ -49740,15 +49731,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
  },
  {
-  "function": "func_802841B4",
-  "text": "Rechecked candidate score 361 (94.7%), 20 mismatch rows. Target assembly: frame 0x38; s0 at sp+0x20 (addiu s0,sp,0x20), saved s0 at 0x30, ra at 0x34; local pointer used for both helper calls. Current C uses scalar sp20 and gets 0x30 frame. An array-of-two scalar raised score to 1059 and was discarded. Next untested step: express local as a two-word struct and pass its address explicitly, with helper signatures taking pointer to that struct, then compile to test frame reservation/register reuse.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795709247.2168036,
-  "score_before": 361,
-  "score_after": 361,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
- },
- {
   "function": "func_8029202C",
   "text": "Stopping now: the remaining diff is the signed-div guard form. The unsigned version (best 1035) emits divu with break guards, and the target uses plain div with no guards. The signed-return variant is worse (1835). Repairs tried: local repairs best 4911. Nothing closer is reachable from these edits, so I'm releasing. Next step: find a signed-division source form that drops the guards, then apply it to func_80291F6C as well.",
   "by": "claude-haiku-low-10",
@@ -62056,15 +62038,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_802841B4",
-  "text": "Current verified best 356/69 (94.8%). The one useful change is `s32 pad[2]` adjacent after `sp20`, which causes the target 0x38 stack frame; keep it. Tried widening/reshaping the temporary and introducing an alias pointer, which did not improve. Target saves s0 at sp+0x30 and uses s0=sp+0x20 as address for both helper calls; best C still allocates sp20 at +0x28 and differs by 14 rows mostly registers/order. Reconsider local declaration/layout and helper signatures; current explicit func_8023E724 prototype disagrees with matched definition evidence (void*,s32,void*,void*).",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795822659.33222,
-  "score_before": 361,
-  "score_after": 356,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
- },
- {
   "function": "func_802B9794",
   "text": "Reverified baseline is 155/69 under SN compiler (97.7%); no improvement. Candidate compiles with GCC 2.8.1 PM -G8 -mips3 -mgp32 -mfp64 -O2 to 135 (98.0%), still not exact, suggesting target/compiler profile likely differs. Primary remaining issue under SN: moves emit `or` (`bytes ...2d`) versus target `addu` (`...21`) plus FPR allocation and one extra trunc.w.s; adjust compiler/prototype/profile or expression dataflow. No-op signature adjustment for func_80299D50 did not change output. No verified repair category.",
   "by": "codex-gpt-6-luna-low-7",
@@ -63142,15 +63115,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e8e220b9ae39abe97fcadff0528f39920466405656c40b5f04dfc990faa155b6"
- },
- {
-  "function": "func_802841B4",
-  "text": "Best candidate 05ce354bafaeb28bf6a5 scores 31 (99.5%). Func_80267F78 prototype (s32,s32,s32,s32) fixed the arg mismatch. Tried moving pad[2] before sp20: no effect (rev 3deb283d186d941b5e79). Remaining: target sp20 at sp+0x20 (addiu s0,sp,0x20), ours at 0x28; float chain registers differ (target computes mtc1 into $f12 and mul with $f1 and lwc1 0x4d90 into $f0).\nfunc_80267F78 4-arg prototype with shift arg first; pad[2] placed before sp20\nscore 31; stack offset still 0x28 vs 0x20; pad-first no effect",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795830304.5147789,
-  "score_before": 356,
-  "score_after": 31,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
  },
  {
   "function": "func_802B6E08",
@@ -77520,15 +77484,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
  },
  {
-  "function": "func_802841B4",
-  "text": "Best 16 (saved draft, 69 insns). Residual: target frame 0x38 with s0 = sp+0x20 and saves at 0x30/0x34; ours frame 0x30 or s0 at sp+0x28. Tried: pad[2] after sp20 (16, unchanged); pad[2] before sp20 (16, same diff); no pad (21, frame 0x30). Next step: keep pad[2], try making the sp20 local a 0x20-offset by reordering so a 0x18-byte block sits below it, or use a local struct/array for sp20 to pin its offset.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795954661.278795,
-  "score_before": 16,
-  "score_after": 16,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
- },
- {
   "function": "func_8023CD3C",
   "text": "Not matched; best 265 (97.4%, 105 vs 105 insns), revision bed5e529bb8e145a06a6 (same as a6f0a3c2 source with the unused var_a0/var_v1 cleanup). Rechecked this session: still 265. First mismatch row 53: target `lhu $a2,4($s0)` / `move $v1,$zero`, ours `lhu $a3,4($s0)` / `move $a2,$zero`. The remaining 23 rows are register and order differences in the second match loop. Tried: dropping the unused var_a0 in the remap loop (no change). Next step: rewrite the inner match loops so the outer counter lives in $a1 and the inner count is in $a2, as the previous handoff suggested; try a single goto-free loop with `temp_a2` declared inside the outer block.",
   "by": "claude-haiku-low-4",
@@ -81187,15 +81142,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
- },
- {
-  "function": "func_802841B4",
-  "text": "Released at low effort after 2 compiles: best stays 16 (rev 1b286d8864c978e570f8). Residual is the sp20 stack slot (s0 at 0x20 vs 0x28) plus float temp register choice ($f12 vs $f0) in the cvt/mul chain. Pad-size and pad-order variants did not change it. Next step: split the int->float temp into its own local so GCC allocates $f12 for the mul, and try a 0x18-byte block under sp20.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795966060.9746983,
-  "score_before": 16,
-  "score_after": 16,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
  },
  {
   "function": "func_802A06B8",
@@ -88633,15 +88579,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a12aa69c432e0daa80b39775bb10b3b5fe4a387d9acd5dc38aa289ea7d38aa8c"
  },
  {
-  "function": "func_802841B4",
-  "text": "Best stays 16. Residual: sp20 slot (s0 at 0x20 vs 0x28), $f12 vs $f0 temp, target uses %lo(D_212078) reloc vs literal ori. Tried this session: pad[2] before sp20 (366, same). Next step: declare extern u8 D_212078[] AND keep saved-16 stack layout (previous symbol attempt moved sp setup), e.g. struct-local {s32 sp20; s32 pad[2];}.",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796169983.3733075,
-  "score_before": 16,
-  "score_after": 16,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
- },
- {
   "function": "func_802AD1D4",
   "text": "Saved best 65 (rev 99588058959f3d879072) kept; only scheduling of addiu $a0,$sp,0x20 / lui $a2,0x4180 / lui $v0,%hi(D_8006A5B4) / addiu $s0,$zero,1 differs, with the same insn count and frame. Worse this session: call before D_8006A5B4=1 (1454), f32 local for the 0x41800000 arg (953). Many permuter families already exhausted (see Deep Permuter list); remaining gap looks like a scheduling quirk, not structure. Next step: try_compiler / search_flags on the saved C for a -fno-schedule-insns-style profile.",
   "by": "claude-sonnet-5-5-4",
@@ -95515,15 +95452,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
  },
  {
-  "function": "func_802841B4",
-  "text": "Saved best stays 16. Tried: declaring D_212078 as u8[] and splitting the int->float temp into a local. Result 421 (rev e8183689fd93992e379f), worse. The extern array form made the base address a separate lui/addiu pair in the wrong place, and the sp20 slot still reads 0x28 instead of 0x20. Next step: keep the saved-16 declarations and only test where the sp20 local sits in the frame, not the float temps.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796212257.6616998,
-  "score_before": 16,
-  "score_after": 16,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
- },
- {
   "function": "func_8028C0E8",
   "text": "Saved best 1709 unchanged. Rewrite that collapses the stores into f32 locals scored 4254 (rev f982ceaf607e801d9012), worse. Target frame is 0x50 with the block at 0x38; the draft's frame is 0x48 with the block at 0x28. Next step: restore the saved best, then add one 0x8-byte local above the 0x28 block to fix the frame size before touching the float stores.\ncollapsed f32 locals with a single p = D_8007AFF8 store\nscore 4254, worse than saved 1709; frame 0x48 vs 0x50",
   "by": "claude-haiku-low-38",
@@ -95669,15 +95597,6 @@
   "created_at": 1796213751.4730015,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_802841B4",
-  "text": "Compiled saved C once: score 16 (rev cb7839e3e72b35de785a), unchanged. Remaining diffs: sp20 local sits at 0x28 but target's $s0 = sp+0x20 (stack-slot layout), and the float block at target [41]-[43] uses $f12 (mtc1/cvt.s.w/mul.s into $f1) where the draft uses $f0. Previous attempt with extern u8[] D_212078 scored 421. Session low on budget; releasing unmatched.\nCompiled saved best C once as-is.\nScore 16, no change; diff is sp20 at 0x28 instead of 0x20 plus float temp in $f0 instead of $f12.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796213791.6401017,
-  "score_before": 16,
-  "score_after": 16,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
  },
  {
   "function": "func_8029FC10",
@@ -95981,15 +95900,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
- },
- {
-  "function": "func_802841B4",
-  "text": "Saved C compiles at score 16 (99.7%). Only residual: target `addiu $s0,$sp,0x20`, mine `0x28` (sp20 local placement). Tried moving `s32 pad[2]` before `sp20`: same output (rev e48e2544ac232ed7261a). Next step (untested): make sp20 an extern-free local of a different type or pass a struct containing sp20 so the frame slot shifts by 8.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796214746.3948855,
-  "score_before": 16,
-  "score_after": 16,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
  },
  {
   "function": "func_8029FC10",
@@ -104545,15 +104455,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
  },
  {
-  "function": "func_802841B4",
-  "text": "Recompiled saved best: verified score 16/69 (99.7%), same residual. Remaining differences: target local sp20 at sp+0x20 vs candidate sp+0x28, plus derived integer-to-float conversion in f12 vs f0. Earlier pad reorder had no effect; no new improvement.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796294253.5766866,
-  "score_before": 16,
-  "score_after": 16,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
- },
- {
   "function": "func_8029FC10",
   "text": "Fresh compile confirms saved best score 200/70 (97.1%). Sole differing instruction is target bne $v0,$a2,0xb0 versus candidate bnel at row 40; all other rows match. Repeating candidate did not improve.",
   "by": "codex-gpt-6-luna-low-20",
@@ -104743,14 +104644,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
  },
  {
-  "function": "func_802841B4",
-  "text": "Rechecked saved best is 16 (only mismatch `addiu $s0,$sp,0x20` target vs `$sp,0x28` candidate). Attempted to change `sp20` + pad locals into a struct to force field offset; compile failed due name collision with existing `temp` pointer and remaining `sp20` references. Restored last compiling revision c48295629cb1f2ea22d8, which retains score 16. Prior pad reorder already had no effect; next approach must use a uniquely named struct and update both `&sp20` uses to `&layout.value`, then measure whether local field is at +0x20.\n\nSee handoff; best 16 retained. Struct field layout attempt failed to compile and last_compiling restored.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796295341.2945132,
-  "score_before": 16,
-  "score_after": 16
- },
- {
   "function": "func_8029FC10",
   "text": "Rechecked saved candidate scores 200/70 with only target `bne $v0,$a2,0xb0` versus candidate `bnel`; this best was already independently reached multiple times. Local repair compare tried table_slot_self_stage and byte_pointer_record_view (same 200), inline_param_width (worse 335). No remaining claim capacity. Likely branch-likely difference comes from loop condition/body shape in isListed; next step: restructure sentinel scan to a do/while or explicit while with a separately staged comparison so compiler emits non-likely bne.",
   "by": "codex-gpt-6-luna-low-20",
@@ -104926,15 +104819,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
- },
- {
-  "function": "func_802841B4",
-  "text": "Verified saved best remains score 16, one stack slot mismatch: target uses addiu s0,sp,0x20, candidate 0x28. Tried splitting pad array around sp20 with one leading and one trailing s32; score worsened to 21 because total frame shrank -0x38\u2192-0x30 and saved regs moved. Restored best automatically upon release. The target frame layout is odd: -0x38, s0 at +0x20, s0 saved +0x30, ra +0x34; current C `s32 sp20; s32 pad[2]` results frame -0x38 but s0 +0x28. Need maintain frame size while making sp20 immediately occupy offset +0x20; add/remove padding after it rather than before, but compiler seems to allocate locals in reverse.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796296351.2958922,
-  "score_before": 16,
-  "score_after": 16,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
  },
  {
   "function": "func_8024B914",
@@ -117898,15 +117782,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:063b98317579d8e915f760e87666949dad7cc5a37dbd0fe709c50f773245341b"
  },
  {
-  "function": "func_802841B4",
-  "text": "Score 1 reached (saved best is older score 16 source; my score-1 source differs only in final call + mul order). Key fixes vs old best: (1) declare func_80267F78 as (f32, s32, s32, s32) matching its matched definition and call func_80267F78(temp_fa0, D_8006A4FC+0x24, 4, -1) \u2014 this puts temp_fa0 in $fa0; the sign in $a0 is NOT an argument, it is the leftover of the /100 magic-division correction (sra $a0,31 feeds subu). A 5-arg (f32,s32,s32,s32,s32) call shifts ints to a1..stack (score 1127). (2) Swap first product to temp_fa0 * structFloat (target mul.s $fv0f,$fa0,$fv0f). Remaining only diff: addiu $s0,$sp,0x20 target vs 0x28 candidate (locals s32 sp20 + pad[2] put pad at 0x20, sp20 at 0x28). Tried and failed: single f32[3]/s32[3]/struct{x,y,z} local lands at 0x20 but compiler rematerializes addiu $a3/$a1 each call (no $s0 factored), saved $ra moves to 0x30, frame shrinks (score 702). pad[3] declared before scalar sp20: frame grows to 0x40, s0 at sp+0x30 (score 7). Next step: keep a 12-byte struct local at 0x20 but force address factoring into $s0, e.g. an explicit pointer local `Vec3 *p = &vec;` passed to both calls, or pass &vec.x (first field) instead of &vec/cast \u2014 untested.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796533438.9586232,
-  "score_before": 16,
-  "score_after": 1,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
- },
- {
   "function": "func_80220B14",
   "text": "Saved 7b3d8a60828bb8ff8a95 (3555, from 4941). Repeated sprite field reads in the scaled draw call now match the target's loads and argument stores. The early captured loads still need width, texWidth, height, texHeight source order. A LUT trial failed at C89 declaration placement, before assembly. Next step: test independent command-pointer handling for the initial packet: capture cmd = D_80056998, delay D_80056998 = cmd + 1 until after advancing dl three times, then write the first command word. This targets the ROM's delayed global store and was not submitted before Max tries reached.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -127149,5 +127024,130 @@
   "score_before": 90,
   "score_after": 90,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:417cb5c0cb9899eec77ba29a4195e853f6f870a12c8ce73bba3b4cca4d21bd71"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Not matched. Best saved 836 (87.8%), still a 0x38 frame vs our 0x30. Target saves $s0 at 0x30 and $ra at 0x34, and uses $s0 as the address of the &sp20 local (move $a3,$s0 / move $a1,$s0), so the local area is larger than our single s32. Tried: making sp20 an array s32[2] (worse, 1534). Next step: restore saved_best (768bd55e), then try declaring a second local (or a 0x10-byte local block) so the frame becomes 0x38 before touching arithmetic.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795505884.949413,
+  "score_before": 836,
+  "score_after": 836,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Rechecked candidate score 361 (94.7%), 20 mismatch rows. Target assembly: frame 0x38; s0 at sp+0x20 (addiu s0,sp,0x20), saved s0 at 0x30, ra at 0x34; local pointer used for both helper calls. Current C uses scalar sp20 and gets 0x30 frame. An array-of-two scalar raised score to 1059 and was discarded. Next untested step: express local as a two-word struct and pass its address explicitly, with helper signatures taking pointer to that struct, then compile to test frame reservation/register reuse.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795709247.2168036,
+  "score_before": 361,
+  "score_after": 361,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Current verified best 356/69 (94.8%). The one useful change is `s32 pad[2]` adjacent after `sp20`, which causes the target 0x38 stack frame; keep it. Tried widening/reshaping the temporary and introducing an alias pointer, which did not improve. Target saves s0 at sp+0x30 and uses s0=sp+0x20 as address for both helper calls; best C still allocates sp20 at +0x28 and differs by 14 rows mostly registers/order. Reconsider local declaration/layout and helper signatures; current explicit func_8023E724 prototype disagrees with matched definition evidence (void*,s32,void*,void*).",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795822659.33222,
+  "score_before": 361,
+  "score_after": 356,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Best candidate 05ce354bafaeb28bf6a5 scores 31 (99.5%). Func_80267F78 prototype (s32,s32,s32,s32) fixed the arg mismatch. Tried moving pad[2] before sp20: no effect (rev 3deb283d186d941b5e79). Remaining: target sp20 at sp+0x20 (addiu s0,sp,0x20), ours at 0x28; float chain registers differ (target computes mtc1 into $f12 and mul with $f1 and lwc1 0x4d90 into $f0).\nfunc_80267F78 4-arg prototype with shift arg first; pad[2] placed before sp20\nscore 31; stack offset still 0x28 vs 0x20; pad-first no effect",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795830304.5147789,
+  "score_before": 356,
+  "score_after": 31,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Best 16 (saved draft, 69 insns). Residual: target frame 0x38 with s0 = sp+0x20 and saves at 0x30/0x34; ours frame 0x30 or s0 at sp+0x28. Tried: pad[2] after sp20 (16, unchanged); pad[2] before sp20 (16, same diff); no pad (21, frame 0x30). Next step: keep pad[2], try making the sp20 local a 0x20-offset by reordering so a 0x18-byte block sits below it, or use a local struct/array for sp20 to pin its offset.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795954661.278795,
+  "score_before": 16,
+  "score_after": 16,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Released at low effort after 2 compiles: best stays 16 (rev 1b286d8864c978e570f8). Residual is the sp20 stack slot (s0 at 0x20 vs 0x28) plus float temp register choice ($f12 vs $f0) in the cvt/mul chain. Pad-size and pad-order variants did not change it. Next step: split the int->float temp into its own local so GCC allocates $f12 for the mul, and try a 0x18-byte block under sp20.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795966060.9746983,
+  "score_before": 16,
+  "score_after": 16,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Best stays 16. Residual: sp20 slot (s0 at 0x20 vs 0x28), $f12 vs $f0 temp, target uses %lo(D_212078) reloc vs literal ori. Tried this session: pad[2] before sp20 (366, same). Next step: declare extern u8 D_212078[] AND keep saved-16 stack layout (previous symbol attempt moved sp setup), e.g. struct-local {s32 sp20; s32 pad[2];}.",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796169983.3733075,
+  "score_before": 16,
+  "score_after": 16,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Saved best stays 16. Tried: declaring D_212078 as u8[] and splitting the int->float temp into a local. Result 421 (rev e8183689fd93992e379f), worse. The extern array form made the base address a separate lui/addiu pair in the wrong place, and the sp20 slot still reads 0x28 instead of 0x20. Next step: keep the saved-16 declarations and only test where the sp20 local sits in the frame, not the float temps.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796212257.6616998,
+  "score_before": 16,
+  "score_after": 16,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Compiled saved C once: score 16 (rev cb7839e3e72b35de785a), unchanged. Remaining diffs: sp20 local sits at 0x28 but target's $s0 = sp+0x20 (stack-slot layout), and the float block at target [41]-[43] uses $f12 (mtc1/cvt.s.w/mul.s into $f1) where the draft uses $f0. Previous attempt with extern u8[] D_212078 scored 421. Session low on budget; releasing unmatched.\nCompiled saved best C once as-is.\nScore 16, no change; diff is sp20 at 0x28 instead of 0x20 plus float temp in $f0 instead of $f12.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796213791.6401017,
+  "score_before": 16,
+  "score_after": 16,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Saved C compiles at score 16 (99.7%). Only residual: target `addiu $s0,$sp,0x20`, mine `0x28` (sp20 local placement). Tried moving `s32 pad[2]` before `sp20`: same output (rev e48e2544ac232ed7261a). Next step (untested): make sp20 an extern-free local of a different type or pass a struct containing sp20 so the frame slot shifts by 8.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796214746.3948855,
+  "score_before": 16,
+  "score_after": 16,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Recompiled saved best: verified score 16/69 (99.7%), same residual. Remaining differences: target local sp20 at sp+0x20 vs candidate sp+0x28, plus derived integer-to-float conversion in f12 vs f0. Earlier pad reorder had no effect; no new improvement.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796294253.5766866,
+  "score_before": 16,
+  "score_after": 16,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Rechecked saved best is 16 (only mismatch `addiu $s0,$sp,0x20` target vs `$sp,0x28` candidate). Attempted to change `sp20` + pad locals into a struct to force field offset; compile failed due name collision with existing `temp` pointer and remaining `sp20` references. Restored last compiling revision c48295629cb1f2ea22d8, which retains score 16. Prior pad reorder already had no effect; next approach must use a uniquely named struct and update both `&sp20` uses to `&layout.value`, then measure whether local field is at +0x20.\n\nSee handoff; best 16 retained. Struct field layout attempt failed to compile and last_compiling restored.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796295341.2945132,
+  "score_before": 16,
+  "score_after": 16
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Verified saved best remains score 16, one stack slot mismatch: target uses addiu s0,sp,0x20, candidate 0x28. Tried splitting pad array around sp20 with one leading and one trailing s32; score worsened to 21 because total frame shrank -0x38\u2192-0x30 and saved regs moved. Restored best automatically upon release. The target frame layout is odd: -0x38, s0 at +0x20, s0 saved +0x30, ra +0x34; current C `s32 sp20; s32 pad[2]` results frame -0x38 but s0 +0x28. Need maintain frame size while making sp20 immediately occupy offset +0x20; add/remove padding after it rather than before, but compiler seems to allocate locals in reverse.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796296351.2958922,
+  "score_before": 16,
+  "score_after": 16,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
+ },
+ {
+  "function": "func_802841B4",
+  "text": "Score 1 reached (saved best is older score 16 source; my score-1 source differs only in final call + mul order). Key fixes vs old best: (1) declare func_80267F78 as (f32, s32, s32, s32) matching its matched definition and call func_80267F78(temp_fa0, D_8006A4FC+0x24, 4, -1) \u2014 this puts temp_fa0 in $fa0; the sign in $a0 is NOT an argument, it is the leftover of the /100 magic-division correction (sra $a0,31 feeds subu). A 5-arg (f32,s32,s32,s32,s32) call shifts ints to a1..stack (score 1127). (2) Swap first product to temp_fa0 * structFloat (target mul.s $fv0f,$fa0,$fv0f). Remaining only diff: addiu $s0,$sp,0x20 target vs 0x28 candidate (locals s32 sp20 + pad[2] put pad at 0x20, sp20 at 0x28). Tried and failed: single f32[3]/s32[3]/struct{x,y,z} local lands at 0x20 but compiler rematerializes addiu $a3/$a1 each call (no $s0 factored), saved $ra moves to 0x30, frame shrinks (score 702). pad[3] declared before scalar sp20: frame grows to 0x40, s0 at sp+0x30 (score 7). Next step: keep a 12-byte struct local at 0x20 but force address factoring into $s0, e.g. an explicit pointer local `Vec3 *p = &vec;` passed to both calls, or pass &vec.x (first field) instead of &vec/cast \u2014 untested.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796533438.9586232,
+  "score_before": 16,
+  "score_after": 1,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
  }
 ]
