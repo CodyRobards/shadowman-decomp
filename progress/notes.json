@@ -12121,15 +12121,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:f0d2d1f9ab1b0c4945ae84d82878d4f8e2e2ec7f30634d8387be370c24130e82"
  },
  {
-  "function": "func_802D33E4",
-  "text": "No match; best measured score 12949. Frame remains -0x38 vs target -0x30. Current source/destination register setup reverses target; copies emit ordinary loads/stores rather than unaligned lwl/lwr/swl/swr. Similar func_802D2FC0 is unverified and not a matched twin.\nSeparate source/destination locals with loops; ordinary s32/u32 pointer casts; changing loop stride did not improve beyond 12949.\nFor next test, use a representation that makes SN compiler generate paired unaligned transfers and preserve src=$v1,dst=$a0; also investigate frame shrink to -0x30.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795541031.4690106,
-  "score_before": 14074,
-  "score_after": 12949,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
- },
- {
   "function": "func_802CB828",
   "text": "Hand rewrite of the m2c draft (do-while over 5 entries, stride 12, f32 float locals, inline modulo loops): 11443. Same with f64 locals for the 0x2186xx constants and x: 18666, worse, so keep f32.\nStill 0x68 vs 0x60/0x70 frame, FP constants loaded via lui/lwc1 from 0x2186xx in a different order, extra sdc1 f25/f26 saves in target. Saved best 5182 is from a different source and should be the starting point.",
   "by": "claude-haiku-low-4",
@@ -66988,15 +66979,6 @@
   "score_after": 15356
  },
  {
-  "function": "func_802D33E4",
-  "text": "Still 10730 (161 vs 201 insns). Target copies 16-byte rows with lwl/lwr/swl/swr-style unaligned loads (lw $a2,($v1) x3, addu $v1 x3, lwl/lwr pairs); candidate's unaligned branch uses aligned lw/sw plus lbu tails and loads %hi(D_21A060) each time. Stack: target saves $s1 at 0x14($sp), frame 0x30; candidate saves $ra at 0x2c. Next step: rewrite the copy loop only (keep the tail/else structure) and try to match the lwl/lwr source-address pattern before touching the rest.\ncandidate as inherited; compile_and_diff once, no improvement\nscore 10730 unchanged",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795867506.274947,
-  "score_before": 10730,
-  "score_after": 10730,
-  "handoff_inputs": "a1703e1eaaa1a4e7855b06a9d26d50412939613b00e40fd797fa04363f15359c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
- },
- {
   "function": "func_802CCD90",
   "text": "Compiled a partial stub (first block only): 23362 (5.7%), 27 of 248 target insns. Best saved remains 8887. The target has a 0x60 frame with saved s0-s3, ra, and f20/f21 spills, which the stub doesn't reproduce yet. Not matched; no verified repair. The draft's literal float addresses (*(f32*)0x2187xx) are constant-pool loads that need named f32 locals; D_80044E90, D_8002D424 are declared in my stub but not in the header. Next step: rebuild the full body from the assembly starting at the 0x60 prologue (frame and saved registers first), then the D_8002DBD0 flag branches.",
   "by": "claude-haiku-low-11",
@@ -77756,14 +77738,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8479fe89c9f6cceb42a2b77969ce952e0cff7a9fac0a57b23ee57b9d1e9b6566"
  },
  {
-  "function": "func_802D33E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session claim (haiku-low): not attempted beyond reading the handoff. The candidate C does not compile (D_218D74, D_80045C38 used before declared per the saved draft error). Long history at 10730 to 12949 with no match. Next step: first check that the candidate compiles with the declarations in place, then rewrite the 0x20-byte copy loop with the target's lwl/lwr/swl/swr unaligned pattern and fix the frame to 0x30 (s1 at 0x14($sp)).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795956698.9402342,
-  "score_before": 10730,
-  "score_after": 10730
- },
- {
   "function": "func_802DDA6C",
   "text": "Compiled saved candidate: 551 (revision d0d5282dee1fa644fd00), no improvement; not explored further this session. Residual: target builds &D_8007E680 in $a3 directly (lui $a3 / addiu $a3) while ours uses $v0 then copies; target loads D_8004EDEC via addiu $t0 + lbu ($t0) instead of folding %lo into lbu. Also sb/sb stack offsets differ (target sb $v0,1($sp) and sb $a0,3($sp)). Next step: try the struct-pointer form for the count load, and swap the two sb stack slots by swapping the e.b[] assignment order.",
   "by": "claude-haiku-low-9",
@@ -79516,15 +79490,6 @@
   "score_before": 5213,
   "score_after": 5213,
   "handoff_inputs": "75f017e251d10a2d8b8733a9e339404d775115534b97543e5506fb74118cc18d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4196081f09daed045c33531e59c974dd92a3143568ab658a0d80a268a1863fa0"
- },
- {
-  "function": "func_802D33E4",
-  "text": "Tried automatic local repairs for explicit_loop_backedge, signedness and typed_temporary. Scores were 11130, 10730 and 11095 respectively, so none improved the 10730 candidate. The first remaining mismatch is the prologue: target saves s1 at sp+0x14 and initializes s1=0, while candidate saves ra at sp+0x2c and saves s6/s5. Large register/stack mismatch remains.\nlocal repairs explicit_loop_backedge, signedness, typed_temporary via compare batch\nNo improvement over 10730; prologue still differs substantially.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795962369.5135653,
-  "score_before": 10730,
-  "score_after": 10730,
-  "handoff_inputs": "a1703e1eaaa1a4e7855b06a9d26d50412939613b00e40fd797fa04363f15359c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
  },
  {
   "function": "func_8026B858",
@@ -110952,15 +110917,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:43b85891508a563d5c0c77e73b21b1a2a5f39c95f62b1ca1d721964504baf30d"
  },
  {
-  "function": "func_802D33E4",
-  "text": "Stalled. Saved best 10264 (revision e8b0ff6a6e09c7ed6391) is the best; its __repair_* scaffolding is not needed but cleaning it yields worse scores. Tried: (1) stub without repair loop, revision ac48a376df8c163ce31d, score 18622 (93/201 insns); (2) cleaned full version with D_218D74 search loop tail, revision f622e6e4b07f97fb5263, score 14844 (165/201 insns). Remaining diffs: frame size (target -0x30, ours -0x38), register save order (s1 at 0x14 first in target), and the copy-loop address base (lui %hi(D_0021A060) instead of a global base). Next step: restart from saved best; fix frame to 0x30 by dropping the s7 save, and check whether the copy loop's src should be a typed pointer local rather than D_21A060 arithmetic.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796361362.9430034,
-  "score_before": 18622,
-  "score_after": 14844,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
- },
- {
   "function": "func_8023DD00",
   "text": "Fresh compile of the inherited machine draft scored 6245 (164 insns), versus the historical saved_best 3165; this candidate is worse. One additional syntax-only rewrite remained 6245. Current mismatch centers on control flow and reg allocation: target saves arg1 in s4, counter in s5 and arg0 in s6; the draft allocates arg1 to s5 and shifts loop state, with extra lh/lhu and displaced branches. Tried 6245 and 6610 variants historically; inline asm is disallowed. Historical scores not freshly comparable.\nRechecked inherited machine draft and performed one compact equivalent rewrite; score stayed 6245 and budget reached 4/4.\nStill diverges substantially; saved_best historical score 3165 has not been freshly compiled.",
   "by": "codex-gpt-6-luna-low-20",
@@ -111045,15 +111001,6 @@
   "score_before": 9867,
   "score_after": 8651,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
- },
- {
-  "function": "func_802D33E4",
-  "text": "Best saved is 9455 (revision e8b0ff6a6e09c7ed6391). Tried: (a) aligned/unaligned branch copy loop, revision a23ac086a4b05de2cb23, score 11714; (b) unrolled 8-word u32 copy with no alignment branch, revision 72284b700df2b8c7d31c, score 12909 (worse). Target has an alignment test (or + andi 3 + beqz) before the copy, so the branchy version is structurally closer. Frame size is -0x30 in target vs -0x38 here; remaining diffs are mostly register/order in the copy and the tail. Next step: restore saved_best (e8b0ff6a6e09c7ed6391), keep the alignment branch, and fix only the frame size by removing one spilled local.\nUnrolled copy without alignment branch (72284b700df2b8c7d31c) and branchy copy loop (a23ac086a4b05de2cb23).\nScores 12909 and 11714, both worse than saved best 9455.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796362367.1147044,
-  "score_before": 14844,
-  "score_after": 11714,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
  },
  {
   "function": "func_80234780",
@@ -127252,5 +127199,58 @@
   "created_at": 1796611256.036365,
   "score_before": 2841,
   "score_after": 2841
+ },
+ {
+  "function": "func_802D33E4",
+  "text": "No match; best measured score 12949. Frame remains -0x38 vs target -0x30. Current source/destination register setup reverses target; copies emit ordinary loads/stores rather than unaligned lwl/lwr/swl/swr. Similar func_802D2FC0 is unverified and not a matched twin.\nSeparate source/destination locals with loops; ordinary s32/u32 pointer casts; changing loop stride did not improve beyond 12949.\nFor next test, use a representation that makes SN compiler generate paired unaligned transfers and preserve src=$v1,dst=$a0; also investigate frame shrink to -0x30.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795541031.4690106,
+  "score_before": 14074,
+  "score_after": 12949,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
+ },
+ {
+  "function": "func_802D33E4",
+  "text": "Still 10730 (161 vs 201 insns). Target copies 16-byte rows with lwl/lwr/swl/swr-style unaligned loads (lw $a2,($v1) x3, addu $v1 x3, lwl/lwr pairs); candidate's unaligned branch uses aligned lw/sw plus lbu tails and loads %hi(D_21A060) each time. Stack: target saves $s1 at 0x14($sp), frame 0x30; candidate saves $ra at 0x2c. Next step: rewrite the copy loop only (keep the tail/else structure) and try to match the lwl/lwr source-address pattern before touching the rest.\ncandidate as inherited; compile_and_diff once, no improvement\nscore 10730 unchanged",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795867506.274947,
+  "score_before": 10730,
+  "score_after": 10730,
+  "handoff_inputs": "a1703e1eaaa1a4e7855b06a9d26d50412939613b00e40fd797fa04363f15359c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
+ },
+ {
+  "function": "func_802D33E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session claim (haiku-low): not attempted beyond reading the handoff. The candidate C does not compile (D_218D74, D_80045C38 used before declared per the saved draft error). Long history at 10730 to 12949 with no match. Next step: first check that the candidate compiles with the declarations in place, then rewrite the 0x20-byte copy loop with the target's lwl/lwr/swl/swr unaligned pattern and fix the frame to 0x30 (s1 at 0x14($sp)).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795956698.9402342,
+  "score_before": 10730,
+  "score_after": 10730
+ },
+ {
+  "function": "func_802D33E4",
+  "text": "Tried automatic local repairs for explicit_loop_backedge, signedness and typed_temporary. Scores were 11130, 10730 and 11095 respectively, so none improved the 10730 candidate. The first remaining mismatch is the prologue: target saves s1 at sp+0x14 and initializes s1=0, while candidate saves ra at sp+0x2c and saves s6/s5. Large register/stack mismatch remains.\nlocal repairs explicit_loop_backedge, signedness, typed_temporary via compare batch\nNo improvement over 10730; prologue still differs substantially.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795962369.5135653,
+  "score_before": 10730,
+  "score_after": 10730,
+  "handoff_inputs": "a1703e1eaaa1a4e7855b06a9d26d50412939613b00e40fd797fa04363f15359c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
+ },
+ {
+  "function": "func_802D33E4",
+  "text": "Stalled. Saved best 10264 (revision e8b0ff6a6e09c7ed6391) is the best; its __repair_* scaffolding is not needed but cleaning it yields worse scores. Tried: (1) stub without repair loop, revision ac48a376df8c163ce31d, score 18622 (93/201 insns); (2) cleaned full version with D_218D74 search loop tail, revision f622e6e4b07f97fb5263, score 14844 (165/201 insns). Remaining diffs: frame size (target -0x30, ours -0x38), register save order (s1 at 0x14 first in target), and the copy-loop address base (lui %hi(D_0021A060) instead of a global base). Next step: restart from saved best; fix frame to 0x30 by dropping the s7 save, and check whether the copy loop's src should be a typed pointer local rather than D_21A060 arithmetic.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796361362.9430034,
+  "score_before": 18622,
+  "score_after": 14844,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
+ },
+ {
+  "function": "func_802D33E4",
+  "text": "Best saved is 9455 (revision e8b0ff6a6e09c7ed6391). Tried: (a) aligned/unaligned branch copy loop, revision a23ac086a4b05de2cb23, score 11714; (b) unrolled 8-word u32 copy with no alignment branch, revision 72284b700df2b8c7d31c, score 12909 (worse). Target has an alignment test (or + andi 3 + beqz) before the copy, so the branchy version is structurally closer. Frame size is -0x30 in target vs -0x38 here; remaining diffs are mostly register/order in the copy and the tail. Next step: restore saved_best (e8b0ff6a6e09c7ed6391), keep the alignment branch, and fix only the frame size by removing one spilled local.\nUnrolled copy without alignment branch (72284b700df2b8c7d31c) and branchy copy loop (a23ac086a4b05de2cb23).\nScores 12909 and 11714, both worse than saved best 9455.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796362367.1147044,
+  "score_before": 14844,
+  "score_after": 11714,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
  }
 ]
