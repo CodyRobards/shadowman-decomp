@@ -48,23 +48,26 @@ void func_802C3E58(void) {
     V3_C3E58 dir, end, v;
     f32 (*m)[3];
     Obj_C3E58 *obj;
-    f32 h, d;
+    f32 h;
+    f32 d;
 
     if ((D_80030E54 & 8) && (D_8002D420 & 1) &&
         ((*(s16 *)(D_80045404 + 0x176) != 0 && *(s32 *)(D_80045404 + 0x160) != 0) ||
          (*(s16 *)(D_80045404 + 0x1CE) != 0 && *(s32 *)(D_80045404 + 0x1B8) != 0))) {
+        __repair_rows: { V3_C3E58 *pdir = &dir;
+        m = (f32 (*)[3])(D_80075598 + 1);
+        obj = (Obj_C3E58 *)((u8 *)m - 0x34);
         dir.x = 0.0f;
         dir.y = 0.0f;
         dir.z = *(f32 *)0x218420;
-        do { m = (f32 (*)[3])(D_80075598 + 1);
-        obj = (Obj_C3E58 *)((u8 *)m - 0x34);
-        rotYZ_C3E58(&end, &dir, m);
+        rotYZ_C3E58(&end, pdir, m);
         end.x += obj->pos.x;
         end.y += obj->pos.y;
         end.z += obj->pos.z;
         {
         f32 old = dir.x;
-        if (func_802BAAF8(&obj->pos, &end, 1.0f) != old && D_8006A510.unk_90 != NULL &&
+        f32 hit = func_802BAAF8(&obj->pos, &end, 1.0f);
+        if (D_8006A510.unk_90 != NULL && hit != old &&
             (D_8006A510.unk_90[1] & 8) && func_802C3E08() != 0) {
             h = func_802C880C(D_8006A510.unk_90);
             d = __builtin_fabsf(obj->unk_1C - h);
@@ -84,6 +87,7 @@ void func_802C3E58(void) {
                 func_802A52E4(8, 0x14);
             }
         }
-        } } while (0);
+        } }
+if (0) goto __repair_rows;
     }
 }
