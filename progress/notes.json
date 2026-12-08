@@ -12051,15 +12051,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
  },
  {
-  "function": "func_8029A05C",
-  "text": "Best candidate revision a79ad6b625d0de6e5983 scores 6693 (verified), target frame 0x98 but C frame 0xa0. Explicit loop backedge is better; inferred layout and operand temporary equal/worse; branch orientation worse. Continue investigation on frame and call arguments; objective says changed call/argument producer. No better candidate in this batch.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795540623.011152,
-  "score_before": 7518,
-  "score_after": 6693,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
- },
- {
   "function": "func_8029EBBC",
   "text": "Machine draft is a stub (71 of 192 target insns); it misses the loop/branch structure and calls. Saved best 9446 is better than the current candidate (14491). Frame mismatch: target uses -0xd0 with $ra at 0xc8($sp); candidate uses -0x28. Next step: restore saved_best, then rebuild the control flow from the target assembly (the func_80296698 call and the loop of 17 sw $s0 stores) before tuning registers.",
   "by": "claude-haiku-low-1",
@@ -67009,15 +67000,6 @@
   "score_after": 4748
  },
  {
-  "function": "func_8029A05C",
-  "text": "Not matched. Current candidate is revision 7bbab8807f290462db1a, the restored m2c-style draft, measured at 5718 (69.9%). The earlier stub compiles were my error and are superseded. Open differences: frame is 0xa0 vs the target's 0x98 (the saved-slot offsets are all shifted by 8); the float constant loads use %lo(D_8007DB8C) where the target uses 0x14($v0); the 0x58/0x5c/0x20 field reads are reordered; and there is one extra mul.s. Next step: shrink the frame to 0x98 by removing one 8-byte local from the union/temps, then re-diff before touching registers.\nRestored saved draft from saved_best and compiled it (5718); earlier stub candidates were discarded.\nBaseline 5718 (69.9%) recovered; frame 0xa0 vs target 0x98 is the first structural diff.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795866498.668971,
-  "score_before": 18960,
-  "score_after": 5718,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
- },
- {
   "function": "func_802CA958",
   "text": "Compiled the m2c draft with the undeclared globals removed: score 6746 (66.4%), same as the saved best, so nothing improved. Target frame is -0x70 and ours is -0x60, with the first row differing at the frame setup. Saved registers also sit 0x18 higher in the target (sw $ra at 0x48 vs ours 0x30). Also the target loads the float constants from %lo(D_80075518) and D_8007559C via lui/lwc1 pairs that the draft does not reproduce. Next step: add a 0x10 pad to the locals (u8 pad[16]; if (0) pad[0]=0;) to fix the frame, then recompile and fix the lwc1 constant loads from the lui/%lo pairs. Do not retry the local repairs; they already tried.",
   "by": "claude-haiku-low-6",
@@ -79544,15 +79526,6 @@
   "created_at": 1795961633.7014186,
   "score_before": 8390,
   "score_after": 8390
- },
- {
-  "function": "func_8029A05C",
-  "text": "Restored/rechecked candidate and retained saved best. Best 6173 via earlier local repair loop_address_hoist; repeated local repair variants after it did not help. No verified new correction from this session (an accidental no-op compile repeated 6173); focus directives now require move-on. Current target frame 0x98 vs C 0xa0, stack slots shifted +8; target loads D_8007DB78->0x14 via address register, candidate uses repeated field macro. A different temporary/call argument order may be needed.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795961747.9206626,
-  "score_before": 4775,
-  "score_after": 4775,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
  },
  {
   "function": "func_802C6C1C",
@@ -110520,15 +110493,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
  },
  {
-  "function": "func_8029A05C",
-  "text": "Tried: a partial rewrite that dropped most of the body. It scored 16369 (13.8%) and is worse than the saved best 3910, so I did not use it. The m2c-style candidate with repair macros did not compile cleanly in the handoff. Next step: rebuild the full control flow from the target assembly (frame 0x98, saved s1/s0/ra, two loops over 4 rows, float 3x3 matrix times vector using D_8007DB78+0x14 as the scale), starting from get_candidate(base=\"saved_best\").",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796358125.2670257,
-  "score_before": 16369,
-  "score_after": 16369,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
- },
- {
   "function": "func_8029C8AC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The saved candidate (score 4429, verified) is the baseline. Its header notes say it does not parse as handed over, and the Deep Permuter residual shows a frame size of 0xf0 in the target against 0xa0 in the draft. Next step: compile the saved_best candidate once to confirm, then fix the frame layout first (target saves $s2 at 0xd8 and $ra at 0x94).",
   "by": "claude-haiku-low-38",
@@ -110866,14 +110830,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2d2e5590794af6cb75edd8ad33fc8c52fa5a7f1881dd666df15d474622f5c3f4"
  },
  {
-  "function": "func_8029A05C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of a low-effort session; released without compiling. Candidate 6533815af26b05ece91f (saved best 3910) is unverified in this session. Its machine draft fails to compile, so start from the target assembly rather than the draft.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796359351.0252843,
-  "score_before": 3910,
-  "score_after": 3910
- },
- {
   "function": "func_8029C8AC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of a low-effort session; released without compiling. Not attempted. Baseline is saved candidate 6474cef46e4446359a14 (score 4429 historical). Its frame size differs from target (target 0xf0, draft 0xa0), so fix the frame layout first.",
   "by": "claude-haiku-low-38",
@@ -111158,14 +111114,6 @@
   "score_before": 660,
   "score_after": 660,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e71b668362618b83a64027939cae6b603fe0eb755b6d67bdf2646873405b9550"
- },
- {
-  "function": "func_8029A05C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Inherited candidate 6533815af26b05ece91f (rechecked score 3910) is a permuter/repair output with many stack float-union views and a row loop; far from target (197 asm lines). No new trials run this session. Next step: rewrite from the target assembly instead of the permuter output: start with the 3x3 matrix-vector block scaled by D_8007DB78+0x14, then the 4-iteration row loop storing s16 results at a0 stride 0x10, then fix the stack-union layout.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796360934.9338963,
-  "score_before": 3910,
-  "score_after": 3910
  },
  {
   "function": "func_8029C8AC",
@@ -112212,14 +112160,6 @@
   "created_at": 1796423336.2176468,
   "score_before": 7085,
   "score_after": 7085
- },
- {
-  "function": "func_8029A05C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released unworked at the low effort budget. The inherited candidate (saved 3910) does not compile as-is: the machine draft references undeclared D_8005EA2C (func.sn.i:219), and the permuter output is far from the 197-line target. Next step: rewrite from the target assembly (3x3 matrix-vector block, then 4-row loop writing s16 results to the out struct), using a static inline helper per the shared Shadowman matrix knowledge.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796423340.5077276,
-  "score_before": 3910,
-  "score_after": 3910
  },
  {
   "function": "func_8029C8AC",
@@ -116848,15 +116788,6 @@
   "score_before": 18665,
   "score_after": 7085,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9121042077019125502da68395c3be0dcb171326e37deff8c42e122c98de221f"
- },
- {
-  "function": "func_8029A05C",
-  "text": "try_local_repairs (6 trials) gave no gain: the best stayed at 3910, and 2 variants were worse (3935 and 3930). One variant hit a compile error from a misplaced declaration. The remaining diff is large (83 rows), including FP register allocation. Next step: rewrite from the asm as clean C, using a 3x3 matrix helper on f32 locals and a 4-iteration loop that writes s16 vertices, instead of the permuter's stack float-union views.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796526392.063633,
-  "score_before": 3910,
-  "score_after": 3910,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
  },
  {
   "function": "func_8029C8AC",
@@ -127191,5 +127122,74 @@
   "created_at": 1796613294.5958993,
   "score_before": 6304,
   "score_after": 6304
+ },
+ {
+  "function": "func_8029A05C",
+  "text": "Best candidate revision a79ad6b625d0de6e5983 scores 6693 (verified), target frame 0x98 but C frame 0xa0. Explicit loop backedge is better; inferred layout and operand temporary equal/worse; branch orientation worse. Continue investigation on frame and call arguments; objective says changed call/argument producer. No better candidate in this batch.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795540623.011152,
+  "score_before": 7518,
+  "score_after": 6693,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
+ },
+ {
+  "function": "func_8029A05C",
+  "text": "Not matched. Current candidate is revision 7bbab8807f290462db1a, the restored m2c-style draft, measured at 5718 (69.9%). The earlier stub compiles were my error and are superseded. Open differences: frame is 0xa0 vs the target's 0x98 (the saved-slot offsets are all shifted by 8); the float constant loads use %lo(D_8007DB8C) where the target uses 0x14($v0); the 0x58/0x5c/0x20 field reads are reordered; and there is one extra mul.s. Next step: shrink the frame to 0x98 by removing one 8-byte local from the union/temps, then re-diff before touching registers.\nRestored saved draft from saved_best and compiled it (5718); earlier stub candidates were discarded.\nBaseline 5718 (69.9%) recovered; frame 0xa0 vs target 0x98 is the first structural diff.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795866498.668971,
+  "score_before": 18960,
+  "score_after": 5718,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
+ },
+ {
+  "function": "func_8029A05C",
+  "text": "Restored/rechecked candidate and retained saved best. Best 6173 via earlier local repair loop_address_hoist; repeated local repair variants after it did not help. No verified new correction from this session (an accidental no-op compile repeated 6173); focus directives now require move-on. Current target frame 0x98 vs C 0xa0, stack slots shifted +8; target loads D_8007DB78->0x14 via address register, candidate uses repeated field macro. A different temporary/call argument order may be needed.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795961747.9206626,
+  "score_before": 4775,
+  "score_after": 4775,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
+ },
+ {
+  "function": "func_8029A05C",
+  "text": "Tried: a partial rewrite that dropped most of the body. It scored 16369 (13.8%) and is worse than the saved best 3910, so I did not use it. The m2c-style candidate with repair macros did not compile cleanly in the handoff. Next step: rebuild the full control flow from the target assembly (frame 0x98, saved s1/s0/ra, two loops over 4 rows, float 3x3 matrix times vector using D_8007DB78+0x14 as the scale), starting from get_candidate(base=\"saved_best\").",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796358125.2670257,
+  "score_before": 16369,
+  "score_after": 16369,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
+ },
+ {
+  "function": "func_8029A05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of a low-effort session; released without compiling. Candidate 6533815af26b05ece91f (saved best 3910) is unverified in this session. Its machine draft fails to compile, so start from the target assembly rather than the draft.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796359351.0252843,
+  "score_before": 3910,
+  "score_after": 3910
+ },
+ {
+  "function": "func_8029A05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Inherited candidate 6533815af26b05ece91f (rechecked score 3910) is a permuter/repair output with many stack float-union views and a row loop; far from target (197 asm lines). No new trials run this session. Next step: rewrite from the target assembly instead of the permuter output: start with the 3x3 matrix-vector block scaled by D_8007DB78+0x14, then the 4-iteration row loop storing s16 results at a0 stride 0x10, then fix the stack-union layout.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796360934.9338963,
+  "score_before": 3910,
+  "score_after": 3910
+ },
+ {
+  "function": "func_8029A05C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started this session; released unworked at the low effort budget. The inherited candidate (saved 3910) does not compile as-is: the machine draft references undeclared D_8005EA2C (func.sn.i:219), and the permuter output is far from the 197-line target. Next step: rewrite from the target assembly (3x3 matrix-vector block, then 4-row loop writing s16 results to the out struct), using a static inline helper per the shared Shadowman matrix knowledge.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796423340.5077276,
+  "score_before": 3910,
+  "score_after": 3910
+ },
+ {
+  "function": "func_8029A05C",
+  "text": "try_local_repairs (6 trials) gave no gain: the best stayed at 3910, and 2 variants were worse (3935 and 3930). One variant hit a compile error from a misplaced declaration. The remaining diff is large (83 rows), including FP register allocation. Next step: rewrite from the asm as clean C, using a 3x3 matrix helper on f32 locals and a 4-iteration loop that writes s16 vertices, instead of the permuter's stack float-union views.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796526392.063633,
+  "score_before": 3910,
+  "score_after": 3910,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9c1d21e28c9a103eb917b97b24ffe48da4bdeb86fdb631a4d7491bd06f24110f"
  }
 ]
