@@ -12,12 +12,12 @@ inline static int inline_fn(u16 arg0)
 void func_8022D538(void)
 {
   s32 i = 0;
-  s32 product = inline_fn(D_8002C112);
+  s32 *out = (s32 *)D_8002C114;
+  s32 product = (int)(D_8002C110 * D_8002C112);
   do
   {
-    *((s32 *) (D_8002C114 + (i * 4))) = D_800597B0 + (product * (i << 1));
+    *((s32 *)((char *)out + (i * 4))) = D_800597B0 + (product * (i << 1));
   }
   while ((++i) < 2);
   D_8002C11C = D_800597B4;
 }
-
