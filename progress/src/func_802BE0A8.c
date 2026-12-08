@@ -31,8 +31,8 @@ void func_802BE0A8(void) {
             case 2:
                 if (func_802BDF08(D_80075568.x, D_80075568.y - off, D_80075568.z, &rec->box, radius)) {
                     if (D_8005E9F4 == 0) {
-                        D_8005E9F4 = 1;
                         D_8005E6E8 = rec->box.maxY;
+                        D_8005E9F4 = 1;
                     } else if (rec->box.maxY > D_8005E6E8) {
                         D_8005E6E8 = rec->box.maxY;
                     }
@@ -61,9 +61,9 @@ void func_802BE0A8(void) {
         do {
             Box802BE0A8 *box = node->box;
             if (box != NULL && func_80231D44(pos->x, pos->y - off2, pos->z, box)) {
+                D_8005E6E8 = box->maxY;
                 D_8005E9F4 = 1;
                 D_8005E9D8 = 1;
-                D_8005E6E8 = box->maxY;
             }
             node = node->next;
         } while (node != NULL);

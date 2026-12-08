@@ -11909,15 +11909,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:f4cac19bd932bae2a29a5af450610f2d6ccff15114df98e99e69a4753b0a453b"
  },
  {
-  "function": "func_802BE0A8",
-  "text": "Pointer b+0x20 worsened score; typed pointer at b+4 improved to 7008. Caller mismatch persists; frame 0x58 vs target 0x50.\ncallee reads bounds floats at +0,+4,+8,+0xc and fifth float from stack. Shared prototype edit conflicts; keep candidate-local.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795539812.9674265,
-  "score_before": 6628,
-  "score_after": 6628,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
- },
- {
   "function": "func_802A3898",
   "text": "Recovered one verified improvement: first vector's sp18[2] call must pass temp_fs0 to func_8022EBE8; changed score 4837 -> 4832 (lower is better; 130 candidate insns vs target 142). Saved candidate rev 2c9c4b8f42eb1e1da454. Attempts adding locals/padding had no assembly effect. Remaining: target frame -0x60 vs candidate -0x50, target saves $f20 at 0x50, repeated mov.s $f12,$f20 vs candidate cvt.d.s/mov.d; candidate uses stack float loads where target uses lw $t1. Raw diff target 0x2160EC candidate 0x66666667 suspicious. Explore correctly typed float globals/helper ABI and force callee-saved double local based on target saved registers.",
   "by": "codex-gpt-6-luna-low-4",
@@ -67415,15 +67406,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ae75ba1b359fcd36739c5b333837d7829eea13a26b4a8bf8a10f00bfd0ad2cd1"
  },
  {
-  "function": "func_802BE0A8",
-  "text": "Released at low effort after one compile. My rewrite scored 10832, worse than the saved best (6628), so keep the saved best as baseline. The rewrite is missing the target's structure: the target saves $f20/$f21 (sdc1 at 0x40/0x48) and has a 0x50 frame, so the draft's 0x40 frame and missing double-float locals are the first mismatch. The target's loop also copies the bounds args from the struct (lwc1 0x24/0x28 and lw 0x2c from $s5), which the rewrite does not do. Float constants 0x218168/0x21816C/0x218170 must be read as absolute loads, not as D_8007558C-style symbols; the rewrite confused them. Next step: restore saved_best, add the f20/f21 locals and the 0x50 frame, then compare the loop body against the target's $s5-based loads.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795863105.263616,
-  "score_before": 10832,
-  "score_after": 10832,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
- },
- {
   "function": "func_802847D0",
   "text": "Best 3761 (73.1%), revision 2f2daa185e27ba401000. Changing pad[10] to pad[14] fixed the frame to -0x70 (3914 -> 3761). Still differs: the target keeps its locals at 0x18/0x48 while mine lands at 0x50/0x54, and register allocation is off (lui $s1 vs $s2, lw ordering). Tried: nothing else. Next step: try reordering the sp18/sp48 declarations, or moving pad so sp18 and sp48 sit at target offsets, then re-check the register rows.",
   "by": "claude-haiku-low-1",
@@ -77094,14 +77076,6 @@
   "handoff_inputs": "3f6b0f2b2f0d29e82ebebed258ad6230862f8ff82782ba21bf60528aa2957fb5:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c9b30e98e97cf4bac75b05601b43c6d81aee925ac23508d35b01f01cc0f5b345"
  },
  {
-  "function": "func_802BE0A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session did not reach a match. Saved candidate rev 888b8bf85575f90620b4 scores 3985, well short of target. Target is 152 asm lines: frame saves s0-s7/fp and sdc1 $f20/$f21 region, loop over s16 records at 0x1C stride (type 2 and 6 branches), float constants at 0x218168/0x21816C/0x218170 (loaded via lui/lwc1 into $fs0f/$fs0), call to func_802BDF08 with $a3=s1 and f32 args, and a second linked-list loop over D_8002E0A4. Next step: rewrite the loop body in assembly order from get_assembly page 2, starting from the first branch block (.L802BE130), before tuning registers.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795950012.3495502,
-  "score_before": 3985,
-  "score_after": 3985
- },
- {
   "function": "func_802A5A30",
   "text": "Best saved 1631 (rev 4ae589d6f904). Tried dropping base local / using D_80075518 directly: 2322, 2836 (worse). Remaining diffs: target does lh from D_80075518+0x3E via $v1 base; draft keeps long-lived $s4 pointer the target does not use; FP spill $f21 vs $f22 shifts frame. Next step: restore saved best, make base a per-use temporary so no $s4 is saved across calls.",
   "by": "claude-haiku-low-4",
@@ -84115,15 +84089,6 @@
   "score_before": 110,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:25463cfa93bf03de01a364391927bc583017265dcfda9d340333c8c7d339ce66"
- },
- {
-  "function": "func_802BE0A8",
-  "text": "Baseline saved best 3985 rechecked. Six local repair trials: loop-backedge, record layout, signedness, declaration order neutral (3985); branch orientation worse (6115); one explicit-backedge probe worse (4290). No improvement. Target evidence: frame is -0x50 with s0-s7/fp plus fs0f/fs0 saved; candidate was reported frame/FP save gap and loop body/control structure differences. Key call target passes fa0/fa1/a2/a3 and stack float at 0x10; draft's function declaration has mismatched float/int args and call source likely needs corrected prototype/argument producer. Remaining large mismatch is loop state/register assignment and secondary linked-list loop. Preserve saved candidate.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795972495.9022303,
-  "score_before": 4536,
-  "score_after": 3985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
  },
  {
   "function": "func_8028DD98",
@@ -111609,14 +111574,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ec8708c74081a6777b8a6273be9618235c0f1a14898ee234036dc6f6b96fbc66"
  },
  {
-  "function": "func_802BE0A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Released at low effort after reviewing the brief; no compile attempted this session. Saved best (2655) has a malformed switch (label inside switch, __base_D_80075590 declared mid-switch) and the m2c draft has a different callee-saved layout (gap at 0x40). Next step: rewrite the switch on temp_v1 (case 2 and case 6; default skips) as a clean if/else chain with no labels inside the switch, then recheck saved-register offsets against the 0x50 frame.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796355986.3011088,
-  "score_before": 2655,
-  "score_after": 2655
- },
- {
   "function": "func_80229BF8",
   "text": "Not matched. Saved best is 585 (rev 3fc2ed469a3cdcddac49). Tried one clean rewrite (rev d7999c51879b947f949e, score 9185): it only covers the 0x100 / 0x10 / 0x40 / 0x20 flag tests and drops the 0x8, 0x4, 0x2, 0x1 tail and the 0x20 branch's s1 copies, so it is a stub. Do not build on it; restore saved_best first. Next step: rebuild the missing tail (0x8 / 0x400 / 0x4 / 0x2 / 0x1 blocks, which store 0x30 and call func_80229B5C) on top of the saved draft, then fix the s1-vs-v0 copies in the 0x20 path.",
   "by": "claude-haiku-low-38",
@@ -111778,15 +111735,6 @@
   "score_before": 2570,
   "score_after": 1350,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cbd5cd0191bc1f0485874744b63747a7a282a8d837874871ef66dd08f6e518de"
- },
- {
-  "function": "func_802BE0A8",
-  "text": "Not matched. Compiled the saved candidate (rev 48a600366823b8ee7b16) once; it was not clean, so I rewrote the switch as if/else on temp_v1 (==2, ==6) with a single loop tail. That rewrite (rev 0e1f43d141b21c3e8d60) scores 3485, worse than saved best 2655. Remaining differences: target loads $s3/$s4/$s5 bases in a different order (sw $s3 at 0x24 first, move $s3,$zero), target has lui $v0,%hi(D_80075568)+addiu $s5 (ours uses D_80075594 via $fp), and target has addiu $fp,$zero,1 which we lack. Next step (untested): start from saved_best 2655 and fix the $fp/$s5 base assignment (the D_80075568 table pointer should be a local set before the loop) rather than rewriting control flow.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796356944.5336666,
-  "score_before": 3485,
-  "score_after": 3485,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
  },
  {
   "function": "func_802AE290",
@@ -112091,15 +112039,6 @@
   "created_at": 1796357822.9767668,
   "score_before": 5332,
   "score_after": 5332
- },
- {
-  "function": "func_802BE0A8",
-  "text": "Not matched. Four compiles this session. Results: flat if(t==2||t==6) rewrite 25421e7b52ddffe9b7f0 scored 6644; switch-shaped if/else-if on temp_v1 (rev 3a7ce410391767350849) scored 3485. Saved best 2655 (rev 48a600366823b8ee7b16) is still the best. Target frame is 0x50 with s3 saved at 0x24; both rewrites use 0x58 and save s4 at 0x28-0x30, so the callee-saved set is wrong. Target has an extra addiu $fp,$zero,1 (a flag set to 1 that my rewrites lack) and loads D_80075568 into $s5 before the loop. Next step: restore saved best, add the D_80075568 base pointer as a local (var_s5 = D_80075568) and a flag int set to 1 on the case-6 path, and check the frame size before touching registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357870.2674608,
-  "score_before": 3485,
-  "score_after": 3485,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
  },
  {
   "function": "func_802AE290",
@@ -113784,14 +113723,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2d673bfeaa2e28651018ce6b7a856422f83f7a8bea1da6d55e7c81326c53934e"
  },
  {
-  "function": "func_802BE0A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 2655 (rev 48a600366823b8ee7b16) is malformed C: a `case` label sits after `__base_D_80075590 = ...` inside the switch, and the `block_18` label is inside the switch body. Target's default arm is not a plain `var_s0 += 0x1C`; it is `addu $a3,$s1,$zero` then `j func_802BE210` with `addiu $s0,$s0,0x1C` in the delay slot, i.e. a tail jump into another function. The C should model that tail (possibly the extent of this function or of func_802BE210 is wrong). Frame in target is 0x50 with s3 saved at 0x24; prior rewrites used 0x58. Not compiled this session: effort low, and the extent question needs resolving first.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796422387.4866152,
-  "score_before": 2655,
-  "score_after": 2655
- },
- {
   "function": "func_802A3898",
   "text": "Compiled saved candidate (rev 7b0e82f559d0): 3532 (75.1%), builds fine. Diff: target frame -0x60 with sw $s0 at 0x38, $ra 0x48, $s3 0x44, $s2 0x40, $s1 0x3c, plus sdc1 $f21 at 0x58 and $f20 at 0x50. Candidate frame -0x58, saves 8 bytes higher. Target uses mov.s $f12,$f20 x7 where candidate uses cvt.d.s. Next step (untested): add a third volatile f32 from the 0x2160F4 constant so the frame grows to 0x60 and float saves land at 0x50/0x58, then recheck the cvt.d.s vs mov.s arguments.",
   "by": "claude-haiku-low-38",
@@ -114011,15 +113942,6 @@
   "created_at": 1796423286.9696093,
   "score_before": 2622,
   "score_after": 2622
- },
- {
-  "function": "func_802BE0A8",
-  "text": "Not matched. Rewrote as a well-formed switch (case 2, case 6, default: break; loop tail var_s0/s1/s2 += 0x1C, var_s3 += 1). Scored 2965, worse than saved best 2655. Remaining diffs: target keeps the 0x218168/0x21816C float pool loads and D_80075568 base (addiu $s5 from lui/%lo) and reads 0x24/0x28/0x2C($s5) fields; my version loads D_80075594 via lui $fp each time. Target's default arm is not a plain break: it does `addu $a3,$s1,$zero` then `j func_802BE210` with `addiu $s0,$s0,0x1C` in the delay slot, so the loop tail is shared with func_802BE210. Next step: model the default arm as an explicit call/tail into func_802BE210 (check its prototype first), and index the case-2/6 fields through a D_80075568 struct pointer.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796423330.3668756,
-  "score_before": 2965,
-  "score_after": 2965,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
  },
  {
   "function": "func_802B7470",
@@ -118547,15 +118469,6 @@
   "score_before": 845,
   "score_after": 185,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ec8708c74081a6777b8a6273be9618235c0f1a14898ee234036dc6f6b96fbc66"
- },
- {
-  "function": "func_802BE0A8",
-  "text": "Rewritten cleanly; saved best 165 (rev 8bd369dc03ec5de08535), 2655 before. Shape: Box{minX,maxX,minY,maxY,minZ,maxZ}, records {s16 type; s16 pad; Box box} stride 0x1C, switch case 2/case 6, `if(count>0){f32 off,radius; do{...; rec++; i++}while}`, `box.maxY > D_8005E6E8`; second loop `if(node){Pos *pos=&D_80075568; f32 off2=*(f32*)0x218170; do{}while}` plus `do { i++; } while (0);` in first loop (the two edits combine: 575->165; each alone 315/425). Remaining 7 rows: register/order, e.g. `addiu $fp,$zero,1` emitted before `lui $s4,%hi(D_8005E6E8)` while target has it after. Next step: check the 7 rows with get_candidate/last_diff, then vary which use of D_8005E9F4=1 / D_8005E6E8 store comes first in case 2, or the wrapper around i++.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796523553.4715548,
-  "score_before": 2965,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
  },
  {
   "function": "func_8028702C",
@@ -127006,5 +126919,101 @@
   "score_before": 565,
   "score_after": 370,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:fd8c0eac604a659d8accd6c4cf3e9c615ccf70174a80b5fa077ca939015b4df3"
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "Pointer b+0x20 worsened score; typed pointer at b+4 improved to 7008. Caller mismatch persists; frame 0x58 vs target 0x50.\ncallee reads bounds floats at +0,+4,+8,+0xc and fifth float from stack. Shared prototype edit conflicts; keep candidate-local.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795539812.9674265,
+  "score_before": 6628,
+  "score_after": 6628,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "Released at low effort after one compile. My rewrite scored 10832, worse than the saved best (6628), so keep the saved best as baseline. The rewrite is missing the target's structure: the target saves $f20/$f21 (sdc1 at 0x40/0x48) and has a 0x50 frame, so the draft's 0x40 frame and missing double-float locals are the first mismatch. The target's loop also copies the bounds args from the struct (lwc1 0x24/0x28 and lw 0x2c from $s5), which the rewrite does not do. Float constants 0x218168/0x21816C/0x218170 must be read as absolute loads, not as D_8007558C-style symbols; the rewrite confused them. Next step: restore saved_best, add the f20/f21 locals and the 0x50 frame, then compare the loop body against the target's $s5-based loads.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795863105.263616,
+  "score_before": 10832,
+  "score_after": 10832,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session did not reach a match. Saved candidate rev 888b8bf85575f90620b4 scores 3985, well short of target. Target is 152 asm lines: frame saves s0-s7/fp and sdc1 $f20/$f21 region, loop over s16 records at 0x1C stride (type 2 and 6 branches), float constants at 0x218168/0x21816C/0x218170 (loaded via lui/lwc1 into $fs0f/$fs0), call to func_802BDF08 with $a3=s1 and f32 args, and a second linked-list loop over D_8002E0A4. Next step: rewrite the loop body in assembly order from get_assembly page 2, starting from the first branch block (.L802BE130), before tuning registers.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795950012.3495502,
+  "score_before": 3985,
+  "score_after": 3985
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "Baseline saved best 3985 rechecked. Six local repair trials: loop-backedge, record layout, signedness, declaration order neutral (3985); branch orientation worse (6115); one explicit-backedge probe worse (4290). No improvement. Target evidence: frame is -0x50 with s0-s7/fp plus fs0f/fs0 saved; candidate was reported frame/FP save gap and loop body/control structure differences. Key call target passes fa0/fa1/a2/a3 and stack float at 0x10; draft's function declaration has mismatched float/int args and call source likely needs corrected prototype/argument producer. Remaining large mismatch is loop state/register assignment and secondary linked-list loop. Preserve saved candidate.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795972495.9022303,
+  "score_before": 4536,
+  "score_after": 3985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Released at low effort after reviewing the brief; no compile attempted this session. Saved best (2655) has a malformed switch (label inside switch, __base_D_80075590 declared mid-switch) and the m2c draft has a different callee-saved layout (gap at 0x40). Next step: rewrite the switch on temp_v1 (case 2 and case 6; default skips) as a clean if/else chain with no labels inside the switch, then recheck saved-register offsets against the 0x50 frame.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796355986.3011088,
+  "score_before": 2655,
+  "score_after": 2655
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "Not matched. Compiled the saved candidate (rev 48a600366823b8ee7b16) once; it was not clean, so I rewrote the switch as if/else on temp_v1 (==2, ==6) with a single loop tail. That rewrite (rev 0e1f43d141b21c3e8d60) scores 3485, worse than saved best 2655. Remaining differences: target loads $s3/$s4/$s5 bases in a different order (sw $s3 at 0x24 first, move $s3,$zero), target has lui $v0,%hi(D_80075568)+addiu $s5 (ours uses D_80075594 via $fp), and target has addiu $fp,$zero,1 which we lack. Next step (untested): start from saved_best 2655 and fix the $fp/$s5 base assignment (the D_80075568 table pointer should be a local set before the loop) rather than rewriting control flow.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796356944.5336666,
+  "score_before": 3485,
+  "score_after": 3485,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "Not matched. Four compiles this session. Results: flat if(t==2||t==6) rewrite 25421e7b52ddffe9b7f0 scored 6644; switch-shaped if/else-if on temp_v1 (rev 3a7ce410391767350849) scored 3485. Saved best 2655 (rev 48a600366823b8ee7b16) is still the best. Target frame is 0x50 with s3 saved at 0x24; both rewrites use 0x58 and save s4 at 0x28-0x30, so the callee-saved set is wrong. Target has an extra addiu $fp,$zero,1 (a flag set to 1 that my rewrites lack) and loads D_80075568 into $s5 before the loop. Next step: restore saved best, add the D_80075568 base pointer as a local (var_s5 = D_80075568) and a flag int set to 1 on the case-6 path, and check the frame size before touching registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357870.2674608,
+  "score_before": 3485,
+  "score_after": 3485,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 2655 (rev 48a600366823b8ee7b16) is malformed C: a `case` label sits after `__base_D_80075590 = ...` inside the switch, and the `block_18` label is inside the switch body. Target's default arm is not a plain `var_s0 += 0x1C`; it is `addu $a3,$s1,$zero` then `j func_802BE210` with `addiu $s0,$s0,0x1C` in the delay slot, i.e. a tail jump into another function. The C should model that tail (possibly the extent of this function or of func_802BE210 is wrong). Frame in target is 0x50 with s3 saved at 0x24; prior rewrites used 0x58. Not compiled this session: effort low, and the extent question needs resolving first.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796422387.4866152,
+  "score_before": 2655,
+  "score_after": 2655
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "Not matched. Rewrote as a well-formed switch (case 2, case 6, default: break; loop tail var_s0/s1/s2 += 0x1C, var_s3 += 1). Scored 2965, worse than saved best 2655. Remaining diffs: target keeps the 0x218168/0x21816C float pool loads and D_80075568 base (addiu $s5 from lui/%lo) and reads 0x24/0x28/0x2C($s5) fields; my version loads D_80075594 via lui $fp each time. Target's default arm is not a plain break: it does `addu $a3,$s1,$zero` then `j func_802BE210` with `addiu $s0,$s0,0x1C` in the delay slot, so the loop tail is shared with func_802BE210. Next step: model the default arm as an explicit call/tail into func_802BE210 (check its prototype first), and index the case-2/6 fields through a D_80075568 struct pointer.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796423330.3668756,
+  "score_before": 2965,
+  "score_after": 2965,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "Rewritten cleanly; saved best 165 (rev 8bd369dc03ec5de08535), 2655 before. Shape: Box{minX,maxX,minY,maxY,minZ,maxZ}, records {s16 type; s16 pad; Box box} stride 0x1C, switch case 2/case 6, `if(count>0){f32 off,radius; do{...; rec++; i++}while}`, `box.maxY > D_8005E6E8`; second loop `if(node){Pos *pos=&D_80075568; f32 off2=*(f32*)0x218170; do{}while}` plus `do { i++; } while (0);` in first loop (the two edits combine: 575->165; each alone 315/425). Remaining 7 rows: register/order, e.g. `addiu $fp,$zero,1` emitted before `lui $s4,%hi(D_8005E6E8)` while target has it after. Next step: check the 7 rows with get_candidate/last_diff, then vary which use of D_8005E9F4=1 / D_8005E6E8 store comes first in case 2, or the wrapper around i++.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796523553.4715548,
+  "score_before": 2965,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
+ },
+ {
+  "function": "func_802BE0A8",
+  "text": "Best 165: exact opcode shape, 10 displayed mismatch rows. In the first loop target has addiu $fp,$zero,1 after lui %hi(D_8005E6E8), while source constant 1 in both case arms is scheduled before that lui; first-loop node box base uses $s1 and maxY base $s0. In the node loop target assigns high regs in order D_8005E6E8 ($s6), D_8005E9F4 ($s5), D_8005E9D8 ($s4), then s3=1; candidate rotates these bases to s6=D_8005E9F4, s5=D_8005E9D8, s4=D_8005E6E8 and schedules s3=1 early. Local families tried: global pointer copies, late zero, unsigned switch, goto loop, repeated block order, statement comove; none improved. Untested next step: make a named s32 one = 1 after the node-loop high-register setup/first-use context, and separately force D_8005E6E8's address temp to be created before D_8005E9F4/D_8005E9D8 in the node loop while preserving comparison semantics.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796625377.3495495,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:664c0d1261c9172116d24c7f3fc6a592993606828c3759a4eead12c6814d7492"
  }
 ]
