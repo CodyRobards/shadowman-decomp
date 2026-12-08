@@ -5693,15 +5693,6 @@
   "score_after": 1375
  },
  {
-  "function": "func_8028C208",
-  "text": "Draft as written scores 3140 (saved best 2575, so the saved one is better). The 16-bit stores (-1 at 0x22/0x16/0x1A/0x18, 0 at 0x90/0x92/0x94) and the 0x44 flag update don't match the target's register and constant pattern yet. The target loads the flag constants into $a3/$a2/$t0 (0x22088, 0xFFFEFFFF, 0x200), and the D_8007B220 copy goes through $a0 with D_8007AFF8 loaded once. Next step: get_candidate(base=\"saved_best\") and start from that instead of this draft; keep the 0x44 update as one expression with the masks in the same order as the target.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795495716.4201205,
-  "score_before": 2575,
-  "score_after": 2575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_8029FD28",
   "text": "Best 550, candidate current 53 vs target 54 instructions. Changed global declaration, cast, and pointer arithmetic variants; none affected diff. Remaining address mismatch: target forms `addiu $s0,$s0,%lo(D_8002C2A0)` then uses literal 0x1A2($s0); candidate instead uses `%lo(D_8002C442)($s0)` and lacks addiu. This likely relates assembler relocation expression/array address base, not field offset arithmetic; prior declaration/address expression edits are exhausted. Next step: inspect get_candidate C + project header declarations for D_8002C2A0 aliasing, then express as volatile/local base pointer initialized to D_8002C2A0 before offset accesses to force explicit base addiu.",
   "by": "codex-gpt-6-luna-low-4",
@@ -21827,15 +21818,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a6e152909becba0cd15fd6022338799c797b9c0f9c1177b2dac3f74124265751"
  },
  {
-  "function": "func_8028C208",
-  "text": "No verified repair. Saved best revision 13ec745b9f0c478a2a84 (historical 2575) is retained. Current headers changed; fresh source experiment with removing trailing flag masks/OR terms regressed to 2855, so restore saved best. Initial target establishes prologue -0x18, preloads constants into a3=0x22088, a2=0xFFFEFFFF, t0=0x02000002 and uses v1=-1 for four halfword stores. Candidate's frame/register allocation puts constants in wrong regs and one OR expression compiles incorrectly; target's flag update includes `| 0x22088`, `& 0xFFFEFFFF`, `& -0x11`, `| 0x02000002`, `| 0x08000000`, `& 0xFEFFFFFF`, `|4`. Next experiment: inspect current declarations/context for global pointer types and use a typed pointer temporary to D_8007AFF8 (rather than address-of-global base temporary) to improve load/store register setup; compile saved best before adjusting since header inputs changed.\nRechecked target and tested simplified flag expression omitting upper masks/ORs; also had a malformed attempt removing base temp without replacing uses.\nSimplified flag expression regressed to 2855 vs historical saved 2575; no verified change. Best source stays original.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795576717.693824,
-  "score_before": 2855,
-  "score_after": 2855,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_801130C0",
   "text": "Stopping here: two more rewrites (typed casts 3108, extra saved local 3328) are both worse than saved_best 3003, and the target's structure does not fit the current draft. The target is a display-list builder: it writes 8-byte GBI words through a cursor that advances by 8 (addiu $s0,$s0,8 several times), keeps arg0 in $s5 across the call, and sets up a 0x38-byte frame saving s0-s5 and ra. The C draft computes the write addresses from temp_v0 + offsets, so the cursor chain and register use are wrong. Next step: restore saved_best (3003) and rewrite the body as one explicit cursor `d = temp_v0; *d++ = ...` chain with the object pointer kept in a local that is live until the last store, so the compiler must save s5 and grow the frame.",
   "by": "claude-haiku-low-8",
@@ -23623,15 +23605,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e89164cbde8a8eac669b91193c8fff0d75abb6094e3bdbc8caa5ef1fa1a3a0d7"
- },
- {
-  "function": "func_8028C208",
-  "text": "No match. Best saved remains 2575 (revision 13ec745b9f0c478a2a84). My two trials: 3015 (literal flag constants) and 2815 (flag constants in unsigned locals, one combined flag expression, final |4). Target loads a3=0x22088, a2=0xFFFEFFFF, t0=0x02000002 before the halfword stores; my code schedules those constants later. Next step: restore saved_best, then reorder so the constant setup precedes the 0x22/0x16/0x1A/0x18 stores, and make the D_8007B220 copy use a single base pointer loaded from D_8006A4FC.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795580010.6872108,
-  "score_before": 2855,
-  "score_after": 2815,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
   "function": "func_80299248",
@@ -25616,15 +25589,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:26572e75340374b43453e77f5afc779ad86f75ebec5d94073541bfd74f6632c2"
  },
  {
-  "function": "func_8028C208",
-  "text": "Explicit-store rewrite (separate u16/u8/s32 stores, D_8007B220 as s32 array) scored 3080, worse than saved 2575. Diff: target keeps a3/a2/t0 as preloaded constants (0x22088, 0xFFFEFFFF, 0x02000002) before the first halfword store, and reloads D_8007AFF8 twice (lw a0 and lw v1), and uses addiu -0x11 as the mask. Next step: restore saved 2575 (get_candidate base=saved_best), then keep the flag expression as one combined expression but rebuild the D_8007B220 copy as three lw/sw pairs after the mask store.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795583747.6349108,
-  "score_before": 3080,
-  "score_after": 3080,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_8029834C",
   "text": "Compiled the saved 795 candidate once; no new patch.\nScore 795 (85.8%), 56 target vs 58 candidate insns. Differences: the magic-divide constant is loaded into a different register, and the 0x58/0x6C stores and the lwc1 of 0x5994/0x599C are reordered; the second float load is addressed off 0x5994 where the target uses 0x599C.",
   "by": "claude-haiku-low-9",
@@ -27287,15 +27251,6 @@
   "score_before": 904,
   "score_after": 904,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:021721a54eded77436e5228246aeb415ddc807a8465a2aefbe1075c997cf92a9"
- },
- {
-  "function": "func_8028C208",
-  "text": "Not matched. Best is still 2095 (revision dbc59450b3580e8904eb). This session tried constants-first ordering (k1/k2/k3 as u32 locals before the flag read): 3485, worse. Target puts lui/ori for 0x22088 into a3 and loads a0 from lui 2 separately; my build uses a0 for the first lui, so the register assignment is off from the first instruction. Target also uses addiu v1,zero,-1 for the -1 halfword value and sw t1,(t4) for the D_8007B220 stores, where mine uses ori 0xffff and sw a2 through %lo(D_8007B220)(a1). Next step: start from dbc59450b3580e8904eb, keep the 2095 flag expression, and change only the store of D_8007B220 to write through a separate pointer local so the sw base register becomes t4.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795586167.22885,
-  "score_before": 2095,
-  "score_after": 2095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
   "function": "func_802D62B0",
@@ -29808,15 +29763,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
  },
  {
-  "function": "func_8028C208",
-  "text": "Re-verified saved candidate (rev dbc59450b3580e8904eb): score 2095, unchanged, not matched. Target loads the 0x22088/0xFFFEFFFF/0x02000002 constants in a3/a2/t0 before the first halfword store and reloads D_8007AFF8 into v1 after the lui; mine uses a0/a3 for the constants and a1 for the base. The first differing row is `addiu $v1,$zero,-1` (target) vs `ori $a3,$a3,0xffff` (mine). Next step: make the -1 halfword value a separate local (u16 neg1 = 0xFFFF / s16 -1) so the compiler materializes it via addiu into v1, then retry the constant ordering. Stopped at low effort; no further compiles spent after verification.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795590317.4196398,
-  "score_before": 2095,
-  "score_after": 2095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_8026A548",
   "text": "Compiled saved draft (rev f2838ad45a035e5e9dd6 / f7df655604d28d738afa, score 35). Residual is register allocation: target keeps the struct base in $a1 (addiu $a1,$v0,%lo) and reloads from $a1; ours uses $a0. Tried a local struct pointer `p = &D_80075AA8` (rev 15072dd3fcca28b63220): worse (790), it changes the branch layout and adds an incompatible-pointer warning. Next step: try an explicit local `s32 *base` only if it keeps the same branch layout, or try_local_repairs on the register-only rows.",
   "by": "claude-haiku-low-7",
@@ -31543,15 +31489,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
  },
  {
-  "function": "func_8028C208",
-  "text": "Not matched. My rewrite this session (rev 8c23a2e03621ec8220fb) scored 2635, worse than saved best 2095 (rev dbc59450b3580e8904eb). The fold of constants into one expression reorders the flag ops. Target builds 0x22088 in $a3 first, then 0xFFFEFFFF in $a2, then 0x02000002 in $t0, and keeps lw of D_8007AFF8 after the flag constants. Restore saved_best before continuing. Next step: write the flags line as three separate statements (flags |= 0x22088; flags &= 0xFFFEFFFF; flags |= 0x02000002) and see if the lui order matches.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795620834.2317328,
-  "score_before": 2635,
-  "score_after": 2635,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_80243F34",
   "text": "Current saved best revision 827311831a2c418128be recompiled at 1766 (78.9%, 78 candidate vs 84 target instructions). Direct loads from D_20289C using raw pointer expressions retained same score/diff; volatile reads regressed to 2297 and were discarded. Adding unused words[4] enlarged frame to -0x38 and scored 1776, discarded. Switch arm reordering did no better or regressed to 2336. An incomplete switch wrapper failed compile, discarded. Repair probes found no applicable frame/switch variants. Main residual: target frame -0x30 vs candidate -0x28; target materializes D_20289C base then copies 4 words to sp+0x10..1c, candidate loads directly; also branch and register allocation differences.",
   "by": "codex-gpt-6-luna-low-1",
@@ -32858,15 +32795,6 @@
   "created_at": 1795625417.147546,
   "score_before": 825,
   "score_after": 825
- },
- {
-  "function": "func_8028C208",
-  "text": "Not matched. Saved best rev dbc59450b3580e8904eb (score 2095) is the starting point. My inline-constant rewrite (rev 7a4589a69760dbc894ae, score 2635) puts the flag constants in the wrong registers (a1/a3/a2) and inserts an extra lui/ori. Target loads 0x22088 into a3, 0xFFFEFFFF into a2, 0x02000002 into t0 before the first store, and reloads D_8007AFF8 into v1 after the lui. Next step: from the saved best, keep the constants as named locals declared in the target's order, and split the flag expression into separate statements to match the or/and chain order (a3 or, a2 and, -0x11 and, t0 or, 0x08000000 or, 0xFEFFFFFF and, ori 4).",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795625439.9432054,
-  "score_before": 2635,
-  "score_after": 2635,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
   "function": "func_802A1BBC",
@@ -36430,15 +36358,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:0df57660fa968da95ec4990acc7d5bbc3e2655a1eefb9f7b10ef0212083830a5"
  },
  {
-  "function": "func_8028C208",
-  "text": "Not matched. Saved best rev dbc59450b3580e8904eb scores 2095 (recompiled this session, same). Inline-constant rewrites (revs 7a4589a6..., 8c23a2e0...) score 2635 and put the flag constants in the wrong registers. Target order: lui/ori $a3=0x22088 first, then $a2=0xFFFEFFFF, then $t0=0x02000002, then lw D_8007AFF8 into $a0 and addiu $v1,$zero,-1 before the sh stores. Next step: write the three flag constants as separate statements in exactly that load order, and keep the sh $v1 (value -1) stores grouped after the lw of D_8007AFF8.",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795658206.773786,
-  "score_before": 2095,
-  "score_after": 2095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_802B7270",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the held candidate is the m2c draft and does not compile as written (it uses M2C_FIELD on pointer arithmetic with mixed types). Next step: start from the saved 825 draft rather than this one, and declare the loop base as a local initialised from D_8007BD84 before the loop, then check whether the lui/move order matches.",
   "by": "claude-haiku-low-30",
@@ -39170,15 +39089,6 @@
   "score_before": 2479,
   "score_after": 2479,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:472e7d9e0bb2a0fd9a6fdf0eabef824272b32715a4affa07d4fcfd65e5f385bf"
- },
- {
-  "function": "func_8028C208",
-  "text": "Not matched. Best candidate rev 023384f4a0c466793ebb scores 2095 (same as saved). Remaining diff is register allocation and order of the flag constants: target preloads $a3=0x22088, $a2=0xFFFEFFFF, $t0=0x02000002 before loading D_8007AFF8 into $a0, while the candidate builds them late (into $a0/$a3/$t0 in a different order) and loads the D_8007AFF8 base into $a1. Inline-constant rewrite (2635) was worse. Next step: try forcing the constants live before the first store (e.g., make k1/k2/k3 globally-visible-looking temporaries used first in a dummy-free order) and compare the first 3 lui/ori pairs.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795671086.4289925,
-  "score_before": 2095,
-  "score_after": 2095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
   "function": "func_802A05C8",
@@ -43128,14 +43038,6 @@
   "score_before": 610,
   "score_after": 430,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:e3eae2761034d0edf0747772601a239ddb8b4e576efaceca7784ee0c666ddc75"
- },
- {
-  "function": "func_8028C208",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unchanged. Inherited best (rev dbc59450b3580e8904eb, score 2095) has been judged by several agents. Open issue: target preloads the flag constants (0x22088, 0xFFFEFFFF, 0x02000002) into $a3/$a2/$t0 before loading D_8007AFF8. Inline-constant rewrites scored 2635 with the constants in the wrong registers. Next step: stage the constants as separate statements (k1 = ...; then the flag ops) so the scheduler keeps the target order.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795683017.0983958,
-  "score_before": 2095,
-  "score_after": 2095
  },
  {
   "function": "func_8026C95C",
@@ -48112,15 +48014,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:c9fe64ca127e98dd24d54f0f2b50e92366b32c72e4fb8346d407137a7bde87df"
  },
  {
-  "function": "func_8028C208",
-  "text": "Not matched. Inherited best rev dbc59450b3580e8904eb scores 2095 (61.9%). This session: splitting the flags expression into separate statements scored 2130, worse. Remaining diff: target preloads $a3=0x22088, $a2=0xFFFEFFFF, $t0=0x02000002 before the first D_8007AFF8 load, and the sh values come from `addiu $v1,$zero,-1`; the candidate builds constants late and reloads D_8007AFF8 repeatedly. Next step: restore the saved best and try one expression-order change that hoists the constant loads, not a full rewrite. Releasing now because the session is ending early at low effort and the saved best has already been judged by many agents.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795700199.5623071,
-  "score_before": 2095,
-  "score_after": 2095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_8029706C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim (low-effort session stop). Saved best 325-330 differs by register allocation (var_a2/var_v1 swapped between $v1/$a2), a missing trailing mov.s, and bne vs bnel. The m2c draft does not compile (undeclared temp_ft0/temp_fv1f_2). Next step: declare the temps, compile the saved best, then fix the mov.s tail.",
   "by": "claude-haiku-low-2",
@@ -51998,15 +51891,6 @@
   "score_before": 4072,
   "score_after": 3477,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6dfa46e10e5226656df8a5b25be633a4d26a188dad3cd6b31953abe42887a90f"
- },
- {
-  "function": "func_8028C208",
-  "text": "Compiled inherited best (2095, 61.9%) plus a no-op `u32 k4 = k3;` patch: still 2095, same diff already judged by 5 agents. Target loads the constants into $a3/$a2/$t0 first and uses $a0/$v1 for the D_8007AFF8 pointer, while ours loads them after the pointer. Constant rewrites were worse earlier (2635 inline, 2130 split). Next step: rewrite the flag block so the D_8007AFF8 pointer is loaded into a register before the constant materialisation (e.g. a local `u8 *p = D_8007AFF8;` at function top), then recheck the sh operand order.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795717485.4507542,
-  "score_before": 2765,
-  "score_after": 2095,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
   "function": "func_80270430",
@@ -57593,15 +57477,6 @@
   "score_before": 3646,
   "score_after": 3646,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:34bd25d1c0149990e041f61ed9c420aa1e12988c7a6f1525d026e1f0d65a5647"
- },
- {
-  "function": "func_8028C208",
-  "text": "Saved best improved from 2095 to 1450 via two independent split_read_modify_write transformations. Current mismatch begins in constant staging and D_8007AFF8 pointer load order; target first instruction is lui a3,2 while candidate loads constants/pointer in different registers/order. Target is 55 instructions; candidate has 54 at earlier source. No exact match.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795740104.8546083,
-  "score_before": 2095,
-  "score_after": 1450,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
   "function": "func_802601F4",
@@ -86916,15 +86791,6 @@
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5598cea428a0fe4211a73a5c2a3cd1c19e40385ec2b2d2825b1355ef93aadfe7"
  },
  {
-  "function": "func_8028C208",
-  "text": "Saved best retained at score 1070, revision 0266c0343f14a0f1e842. Rechecked baseline at 1070. Loop/signedness/temp-hoist local variants did not improve; pointer alias base also no effect. Explicit pointer arithmetic for the 3-word D_8007B220 writes regressed to 1255; restoring the first store to *(s32 *)&D_8007B220 returned to 1070. Remaining actionable mismatch is the final copy: target forms destination pointer in $t4, loads three source words into $t1-$t3, then performs three stores; current C serializes each source read/store and emits different registers/order. Also target stages flag constants early. next_experiment: {\"revision\":\"0266c0343f14a0f1e842\",\"tried\":\"several local repairs and alias-pointer edits; no improvement over 1070\",\"changed\":\"none in saved best\",\"title\":\"Model the final three-word global copy as a typed 3-word aggregate assignment, then compile and diff\"}",
-  "by": "codex-gpt-6-luna-low-17",
-  "created_at": 1796078025.2806454,
-  "score_before": 1360,
-  "score_after": 1070,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_802A0D54",
   "text": "Corrected the missing D_80036C98 declaration to an array and compiled: score 20 (99.6%), 55 instructions; best remains 20. Only four register differences at rows 39\u201342: target computes q*3 in $a0 (sll/add), then scales/subtracts through $v1; candidate uses $a1 instead. Prior volatile dead-load experiment from handoff scored 516, so avoid it. Next experiment: change the lifetime/type of q or express q*3 inline directly in the func_8022EBE8 argument to encourage $a0 allocation, while preserving the current 55-insn shape.",
   "by": "codex-gpt-6-luna-low-9",
@@ -91060,15 +90926,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:03bf1f30c9a80ea044e229a10308915fa57b4a6b8f8fe28b620156fc88551df3"
  },
  {
-  "function": "func_8028C208",
-  "text": "Auto-released with saved revision 6099dbfc40dc21e1ade7, score 135. Correcting callee return types to void left score 135. Explicit byte_base reload and k4 materialization after byte 0x4F store scored 195, moving both mask halves earlier and leaving reload registers swapped. Next step: introduce only a temporary byte value with assignment before the explicit byte_base reload, keeping the mask in the final expression.",
-  "by": "codex-gpt-6.2-sol-low-2",
-  "created_at": 1796188939.4979517,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_80296F90",
   "text": "The app moved on at max tries. On current inputs the saved baseline measures 1195. __builtin_sqrtf retained its NaN guard (1195); __builtin_fsqrt scored 1295; __builtin_sqrt improved to 815 (revision a6321ef6e03d6e749570). Copying the three global words into a local struct increased the frame and scored 1673; volatile element loads were unchanged at 1195. Next step: test the saved 815 source with -fno-math-errno when compiler-profile trials are available, and inspect the remaining FP and address-load rows.",
   "by": "codex-gpt-6.2-sol-low-1",
@@ -93011,15 +92868,6 @@
   "score_after": 70
  },
  {
-  "function": "func_8028C208",
-  "text": "Tried on saved revision 6099dbfc40dc21e1ade7 (best 135). Results: flattened single-expression mask 1320; k1 temp then flat expression 1685; step-by-step flags |=k1; &=k2; &=~0x10; |=k3|0x08000000; &=0xFEFFFFFF; |=4 scored 760 (best of this session, still worse than 135; the saved 135 draft remains the best). Remaining diffs: target loads the k1 mask into $a3 first (lui $a3,2) and k2 into $a2; the step version loads them into $a2/$a1, so the register assignment is swapped. Next step: start from the step-by-step version and make k2 the first mask applied (flags &= 0xFFFEFFFF before |= k1) to see if the register order matches.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796197946.1665275,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_80296F90",
   "text": "Session (claude-haiku-5-5, low effort) did not reach a match. Saved best 815 (__builtin_sqrt source) is still the best. Two trials this session were worse: (a) base = D_8006A510 with the 0x8C/0x90 pointer chain and sqrtf declared (2115/2810). The assembly uses the global D_8006A510 as a struct base: lui %hi(D_8006A510), lw 0x90(base) then lhu +8, lw 0x8c(base) then lw 0x1c, i.e. the first load is from 0x90 and the second from 0x8c, and the target calls sqrtf (jal sqrtf with sqrt.s in its delay slot) before func_8011B7E0. Next step: write the two pointer loads in the target's order (0x90 first, then 0x8c) with a single base pointer, keep the 815 source's sqrt handling, and check the D_80036B1C loads go through one base pointer.",
   "by": "claude-haiku-low-38",
@@ -93270,15 +93118,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2dabae0aa16d4278a8940dfc7235f442de2880d18dfd7e66dc81154eb807bf50"
- },
- {
-  "function": "func_8028C208",
-  "text": "Saved best is still 135 (revision 6099dbfc40dc21e1ade7). Tried declaring k1/k2/k3 first and keeping the store order as in the target: scored 615 (revision c862f742122230e9162b), worse. Remaining target order: the k-constant loads come first (lui/ori $a3, $a2, $t0), then the store block, then the flags chain using $a3/$a2/$t0 directly. Next step (untested): keep the saved 135 draft and only change how the flags chain is grouped so that k1 is ORed in last instead of first.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796198883.6342812,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
   "function": "func_80247A20",
@@ -103744,15 +103583,6 @@
   "score_after": 60
  },
  {
-  "function": "func_8028C208",
-  "text": "Rechecked saved score 135 (97.5%, 55/55 instructions). Residual is only register allocation/statement ordering for k3's ori and D_8007AFF8 load/store block. No untried applicable local repairs; prior ordering rewrites scored worse. Preserve best.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796283827.7093596,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_8021E744",
   "text": "Saved draft now compiles at score 210 (96.1%, 54/54); stale historical 3250 score was noncompile. Residual only final index arithmetic register/order (target addu v1,v1,a2 vs candidate addu v1,t0,v1), plus one lhu placement. No bounded source hypothesis yet; preserve current best and note clean declarations fixed compilation.",
   "by": "codex-gpt-6-luna-low-20",
@@ -104060,15 +103890,6 @@
   "score_before": 6073,
   "score_after": 6073,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4ee0b93fa7e5f1e14f506fa93736d5c512ed0a79ffa47cae4305bcdace42aea1"
- },
- {
-  "function": "func_8028C208",
-  "text": "Rechecked saved candidate at 135. Tried spelling the flag expression with explicit nested parentheses; no change in score or diff. Automatic local pass selected the same candidate, score 135. Residual remains ordering/register allocation around construction of k3 (target schedules lui t0, then D_8007AFF8 lui, then ori t0), plus later flag block; prior handoff reports many order rewrites. Next step: consider declaring k3 as a volatile or aggregate constant to constrain split-load scheduling, while preserving best.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796285033.313626,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
   "function": "func_80296F90",
@@ -117594,15 +117415,6 @@
   "score_after": 205
  },
  {
-  "function": "func_8028C208",
-  "text": "Saved best 135 rechecked (rev 6099dbfc40dc21e1ade7; 55/55 insns; 7 diff rows = 4 reordered + 3 regalloc). Residual: target schedules lui t0,0x200 / lui a0,D_8007AFF8 / ori t0,t0,2 / lw v0; ours emits ori immediately after lui t0. Later target reloads base into v1 and constant 2 into v0 (addiu v0,zero,2; sb v0,0x3c(v1)), ours swaps v0/v1 and puts lui a1,0xfeff after the sb. Tried this session: (1) delay k3 assignment until after first store - 135, unchanged; (2) pointer-cast form *(u8*)((u32)D_8007AFF8+0x3C)=2 - 135, unchanged; (3) adding unused inline set3c helper - 135, unchanged; (4) full source with `s32 two = 2` used in the 0x3C store (rev 626c0017602aeab91403) - 340, constant moved to a1 and ori ordering worsened. Historical 21 compiles/20 local repairs best 135. Input header differs from older trials; recheck before applying them.\nk3 late init 135; pointer-cast store 135; unused inline helper 135; `two` temp store 340.\nKeep saved best and try an explicit `u8 *base = D_8007AFF8;` declared immediately before the 0xB8/0x3C store pair, using base[0x3C]=2, so the base reload is born before the constant-2 pseudo and takes v1.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796508214.75253,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
- },
- {
   "function": "func_80296F90",
   "text": "Toolchain/profile blocker, rechecked this session: score 610 unchanged (rev 44e905775816f1bdef2f; target 55 insns vs yours 56). Target computes the inner root inline as `sqrt.s $f12,$f12` in the outer jal sqrtf delay slot and uses only even FP registers; current sn-n64-281 -mfp64 profile emits an extra `jal ?__builtin_sqrt` plus `mov.s $f12,$f0`, and the linker flags __builtin_sqrt as an unknown symbol. Brief recommends -mfp32 and the address-range fast-math profile, but compiler_experiments is not exposed in this tool set. 16 diff rows are all consequences of that missing inline sqrt plus FP parity. Historical 2 compiles at best 610, 3 local repairs best 760, 3 patches best 815. Next step: only revisit with a profile that inlines sqrtf/sqrt.s and allocates single-precision pseudos to even FP registers; then recheck the D_80036B1C base register and store order.",
   "by": "manual-6e7539c919624e01",
@@ -121132,14 +120944,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f37c22dfcde7f1937a05254236ff9fd4a62b561e61c38f3a49db1593e784196d"
- },
- {
-  "function": "func_8028C208",
-  "text": "Saved best 135 (rev 6099dbfc40dc21e1ade7), all 55 insns present. Residual: (1) k3=0x02000002 constant pool construction: target does lui t0; [lui a0,D_8007AFF8; lw v0; addiu v1,-1] independent setup scheduled between lui and ori; ours emits ori immediately after lui (rows 6/8 reorder only). (2) target reloads D_8007AFF8 into v1 for the byte-2 store (lui a1 FEFF hoisted into same region), ours uses v0 for reload and puts lui a1 after sb (rows 18/25/26). Tried this session: split the final flags expression into statements -> 910 (k1 regalloc+scheduling collapse; reverted); changing k3 to 0x02000000 -> 350 (drops ori t0,t0,2 entirely; reverted). Prior agents: 25 local repairs + 5 explicit patches, best 135; k3 splitting variants proposed but not all tested. Next step: make k3's low half a separate constant materialized independently, e.g. `u32 k3h=0x02000000, k3l=2;` use `(k3h|k3l)` only at the OR site to keep the lui/ori pair but widen the scheduler window; or split the byte-2 store into its own statement with a fresh pointer local to change v0/v1 allocation.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796547984.1903403,
-  "score_before": 135,
-  "score_after": 135
  },
  {
   "function": "func_802C9830",
@@ -126997,5 +126801,210 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d2051553e73281ac18e5179a95258ac938e819d51971e039ac209e0e5ddfec6a"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Draft as written scores 3140 (saved best 2575, so the saved one is better). The 16-bit stores (-1 at 0x22/0x16/0x1A/0x18, 0 at 0x90/0x92/0x94) and the 0x44 flag update don't match the target's register and constant pattern yet. The target loads the flag constants into $a3/$a2/$t0 (0x22088, 0xFFFEFFFF, 0x200), and the D_8007B220 copy goes through $a0 with D_8007AFF8 loaded once. Next step: get_candidate(base=\"saved_best\") and start from that instead of this draft; keep the 0x44 update as one expression with the masks in the same order as the target.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795495716.4201205,
+  "score_before": 2575,
+  "score_after": 2575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "No verified repair. Saved best revision 13ec745b9f0c478a2a84 (historical 2575) is retained. Current headers changed; fresh source experiment with removing trailing flag masks/OR terms regressed to 2855, so restore saved best. Initial target establishes prologue -0x18, preloads constants into a3=0x22088, a2=0xFFFEFFFF, t0=0x02000002 and uses v1=-1 for four halfword stores. Candidate's frame/register allocation puts constants in wrong regs and one OR expression compiles incorrectly; target's flag update includes `| 0x22088`, `& 0xFFFEFFFF`, `& -0x11`, `| 0x02000002`, `| 0x08000000`, `& 0xFEFFFFFF`, `|4`. Next experiment: inspect current declarations/context for global pointer types and use a typed pointer temporary to D_8007AFF8 (rather than address-of-global base temporary) to improve load/store register setup; compile saved best before adjusting since header inputs changed.\nRechecked target and tested simplified flag expression omitting upper masks/ORs; also had a malformed attempt removing base temp without replacing uses.\nSimplified flag expression regressed to 2855 vs historical saved 2575; no verified change. Best source stays original.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795576717.693824,
+  "score_before": 2855,
+  "score_after": 2855,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "No match. Best saved remains 2575 (revision 13ec745b9f0c478a2a84). My two trials: 3015 (literal flag constants) and 2815 (flag constants in unsigned locals, one combined flag expression, final |4). Target loads a3=0x22088, a2=0xFFFEFFFF, t0=0x02000002 before the halfword stores; my code schedules those constants later. Next step: restore saved_best, then reorder so the constant setup precedes the 0x22/0x16/0x1A/0x18 stores, and make the D_8007B220 copy use a single base pointer loaded from D_8006A4FC.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795580010.6872108,
+  "score_before": 2855,
+  "score_after": 2815,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Explicit-store rewrite (separate u16/u8/s32 stores, D_8007B220 as s32 array) scored 3080, worse than saved 2575. Diff: target keeps a3/a2/t0 as preloaded constants (0x22088, 0xFFFEFFFF, 0x02000002) before the first halfword store, and reloads D_8007AFF8 twice (lw a0 and lw v1), and uses addiu -0x11 as the mask. Next step: restore saved 2575 (get_candidate base=saved_best), then keep the flag expression as one combined expression but rebuild the D_8007B220 copy as three lw/sw pairs after the mask store.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795583747.6349108,
+  "score_before": 3080,
+  "score_after": 3080,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Not matched. Best is still 2095 (revision dbc59450b3580e8904eb). This session tried constants-first ordering (k1/k2/k3 as u32 locals before the flag read): 3485, worse. Target puts lui/ori for 0x22088 into a3 and loads a0 from lui 2 separately; my build uses a0 for the first lui, so the register assignment is off from the first instruction. Target also uses addiu v1,zero,-1 for the -1 halfword value and sw t1,(t4) for the D_8007B220 stores, where mine uses ori 0xffff and sw a2 through %lo(D_8007B220)(a1). Next step: start from dbc59450b3580e8904eb, keep the 2095 flag expression, and change only the store of D_8007B220 to write through a separate pointer local so the sw base register becomes t4.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795586167.22885,
+  "score_before": 2095,
+  "score_after": 2095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Re-verified saved candidate (rev dbc59450b3580e8904eb): score 2095, unchanged, not matched. Target loads the 0x22088/0xFFFEFFFF/0x02000002 constants in a3/a2/t0 before the first halfword store and reloads D_8007AFF8 into v1 after the lui; mine uses a0/a3 for the constants and a1 for the base. The first differing row is `addiu $v1,$zero,-1` (target) vs `ori $a3,$a3,0xffff` (mine). Next step: make the -1 halfword value a separate local (u16 neg1 = 0xFFFF / s16 -1) so the compiler materializes it via addiu into v1, then retry the constant ordering. Stopped at low effort; no further compiles spent after verification.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795590317.4196398,
+  "score_before": 2095,
+  "score_after": 2095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Not matched. My rewrite this session (rev 8c23a2e03621ec8220fb) scored 2635, worse than saved best 2095 (rev dbc59450b3580e8904eb). The fold of constants into one expression reorders the flag ops. Target builds 0x22088 in $a3 first, then 0xFFFEFFFF in $a2, then 0x02000002 in $t0, and keeps lw of D_8007AFF8 after the flag constants. Restore saved_best before continuing. Next step: write the flags line as three separate statements (flags |= 0x22088; flags &= 0xFFFEFFFF; flags |= 0x02000002) and see if the lui order matches.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795620834.2317328,
+  "score_before": 2635,
+  "score_after": 2635,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Not matched. Saved best rev dbc59450b3580e8904eb (score 2095) is the starting point. My inline-constant rewrite (rev 7a4589a69760dbc894ae, score 2635) puts the flag constants in the wrong registers (a1/a3/a2) and inserts an extra lui/ori. Target loads 0x22088 into a3, 0xFFFEFFFF into a2, 0x02000002 into t0 before the first store, and reloads D_8007AFF8 into v1 after the lui. Next step: from the saved best, keep the constants as named locals declared in the target's order, and split the flag expression into separate statements to match the or/and chain order (a3 or, a2 and, -0x11 and, t0 or, 0x08000000 or, 0xFEFFFFFF and, ori 4).",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795625439.9432054,
+  "score_before": 2635,
+  "score_after": 2635,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Not matched. Saved best rev dbc59450b3580e8904eb scores 2095 (recompiled this session, same). Inline-constant rewrites (revs 7a4589a6..., 8c23a2e0...) score 2635 and put the flag constants in the wrong registers. Target order: lui/ori $a3=0x22088 first, then $a2=0xFFFEFFFF, then $t0=0x02000002, then lw D_8007AFF8 into $a0 and addiu $v1,$zero,-1 before the sh stores. Next step: write the three flag constants as separate statements in exactly that load order, and keep the sh $v1 (value -1) stores grouped after the lw of D_8007AFF8.",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795658206.773786,
+  "score_before": 2095,
+  "score_after": 2095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Not matched. Best candidate rev 023384f4a0c466793ebb scores 2095 (same as saved). Remaining diff is register allocation and order of the flag constants: target preloads $a3=0x22088, $a2=0xFFFEFFFF, $t0=0x02000002 before loading D_8007AFF8 into $a0, while the candidate builds them late (into $a0/$a3/$t0 in a different order) and loads the D_8007AFF8 base into $a1. Inline-constant rewrite (2635) was worse. Next step: try forcing the constants live before the first store (e.g., make k1/k2/k3 globally-visible-looking temporaries used first in a dummy-free order) and compare the first 3 lui/ori pairs.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795671086.4289925,
+  "score_before": 2095,
+  "score_after": 2095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unchanged. Inherited best (rev dbc59450b3580e8904eb, score 2095) has been judged by several agents. Open issue: target preloads the flag constants (0x22088, 0xFFFEFFFF, 0x02000002) into $a3/$a2/$t0 before loading D_8007AFF8. Inline-constant rewrites scored 2635 with the constants in the wrong registers. Next step: stage the constants as separate statements (k1 = ...; then the flag ops) so the scheduler keeps the target order.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795683017.0983958,
+  "score_before": 2095,
+  "score_after": 2095
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Not matched. Inherited best rev dbc59450b3580e8904eb scores 2095 (61.9%). This session: splitting the flags expression into separate statements scored 2130, worse. Remaining diff: target preloads $a3=0x22088, $a2=0xFFFEFFFF, $t0=0x02000002 before the first D_8007AFF8 load, and the sh values come from `addiu $v1,$zero,-1`; the candidate builds constants late and reloads D_8007AFF8 repeatedly. Next step: restore the saved best and try one expression-order change that hoists the constant loads, not a full rewrite. Releasing now because the session is ending early at low effort and the saved best has already been judged by many agents.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795700199.5623071,
+  "score_before": 2095,
+  "score_after": 2095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Compiled inherited best (2095, 61.9%) plus a no-op `u32 k4 = k3;` patch: still 2095, same diff already judged by 5 agents. Target loads the constants into $a3/$a2/$t0 first and uses $a0/$v1 for the D_8007AFF8 pointer, while ours loads them after the pointer. Constant rewrites were worse earlier (2635 inline, 2130 split). Next step: rewrite the flag block so the D_8007AFF8 pointer is loaded into a register before the constant materialisation (e.g. a local `u8 *p = D_8007AFF8;` at function top), then recheck the sh operand order.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795717485.4507542,
+  "score_before": 2765,
+  "score_after": 2095,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Saved best improved from 2095 to 1450 via two independent split_read_modify_write transformations. Current mismatch begins in constant staging and D_8007AFF8 pointer load order; target first instruction is lui a3,2 while candidate loads constants/pointer in different registers/order. Target is 55 instructions; candidate has 54 at earlier source. No exact match.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795740104.8546083,
+  "score_before": 2095,
+  "score_after": 1450,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Saved best retained at score 1070, revision 0266c0343f14a0f1e842. Rechecked baseline at 1070. Loop/signedness/temp-hoist local variants did not improve; pointer alias base also no effect. Explicit pointer arithmetic for the 3-word D_8007B220 writes regressed to 1255; restoring the first store to *(s32 *)&D_8007B220 returned to 1070. Remaining actionable mismatch is the final copy: target forms destination pointer in $t4, loads three source words into $t1-$t3, then performs three stores; current C serializes each source read/store and emits different registers/order. Also target stages flag constants early. next_experiment: {\"revision\":\"0266c0343f14a0f1e842\",\"tried\":\"several local repairs and alias-pointer edits; no improvement over 1070\",\"changed\":\"none in saved best\",\"title\":\"Model the final three-word global copy as a typed 3-word aggregate assignment, then compile and diff\"}",
+  "by": "codex-gpt-6-luna-low-17",
+  "created_at": 1796078025.2806454,
+  "score_before": 1360,
+  "score_after": 1070,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Auto-released with saved revision 6099dbfc40dc21e1ade7, score 135. Correcting callee return types to void left score 135. Explicit byte_base reload and k4 materialization after byte 0x4F store scored 195, moving both mask halves earlier and leaving reload registers swapped. Next step: introduce only a temporary byte value with assignment before the explicit byte_base reload, keeping the mask in the final expression.",
+  "by": "codex-gpt-6.2-sol-low-2",
+  "created_at": 1796188939.4979517,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Tried on saved revision 6099dbfc40dc21e1ade7 (best 135). Results: flattened single-expression mask 1320; k1 temp then flat expression 1685; step-by-step flags |=k1; &=k2; &=~0x10; |=k3|0x08000000; &=0xFEFFFFFF; |=4 scored 760 (best of this session, still worse than 135; the saved 135 draft remains the best). Remaining diffs: target loads the k1 mask into $a3 first (lui $a3,2) and k2 into $a2; the step version loads them into $a2/$a1, so the register assignment is swapped. Next step: start from the step-by-step version and make k2 the first mask applied (flags &= 0xFFFEFFFF before |= k1) to see if the register order matches.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796197946.1665275,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Saved best is still 135 (revision 6099dbfc40dc21e1ade7). Tried declaring k1/k2/k3 first and keeping the store order as in the target: scored 615 (revision c862f742122230e9162b), worse. Remaining target order: the k-constant loads come first (lui/ori $a3, $a2, $t0), then the store block, then the flags chain using $a3/$a2/$t0 directly. Next step (untested): keep the saved 135 draft and only change how the flags chain is grouped so that k1 is ORed in last instead of first.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796198883.6342812,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Rechecked saved score 135 (97.5%, 55/55 instructions). Residual is only register allocation/statement ordering for k3's ori and D_8007AFF8 load/store block. No untried applicable local repairs; prior ordering rewrites scored worse. Preserve best.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796283827.7093596,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Rechecked saved candidate at 135. Tried spelling the flag expression with explicit nested parentheses; no change in score or diff. Automatic local pass selected the same candidate, score 135. Residual remains ordering/register allocation around construction of k3 (target schedules lui t0, then D_8007AFF8 lui, then ori t0), plus later flag block; prior handoff reports many order rewrites. Next step: consider declaring k3 as a volatile or aggregate constant to constrain split-load scheduling, while preserving best.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796285033.313626,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Saved best 135 rechecked (rev 6099dbfc40dc21e1ade7; 55/55 insns; 7 diff rows = 4 reordered + 3 regalloc). Residual: target schedules lui t0,0x200 / lui a0,D_8007AFF8 / ori t0,t0,2 / lw v0; ours emits ori immediately after lui t0. Later target reloads base into v1 and constant 2 into v0 (addiu v0,zero,2; sb v0,0x3c(v1)), ours swaps v0/v1 and puts lui a1,0xfeff after the sb. Tried this session: (1) delay k3 assignment until after first store - 135, unchanged; (2) pointer-cast form *(u8*)((u32)D_8007AFF8+0x3C)=2 - 135, unchanged; (3) adding unused inline set3c helper - 135, unchanged; (4) full source with `s32 two = 2` used in the 0x3C store (rev 626c0017602aeab91403) - 340, constant moved to a1 and ori ordering worsened. Historical 21 compiles/20 local repairs best 135. Input header differs from older trials; recheck before applying them.\nk3 late init 135; pointer-cast store 135; unused inline helper 135; `two` temp store 340.\nKeep saved best and try an explicit `u8 *base = D_8007AFF8;` declared immediately before the 0xB8/0x3C store pair, using base[0x3C]=2, so the base reload is born before the constant-2 pseudo and takes v1.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796508214.75253,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Saved best 135 (rev 6099dbfc40dc21e1ade7), all 55 insns present. Residual: (1) k3=0x02000002 constant pool construction: target does lui t0; [lui a0,D_8007AFF8; lw v0; addiu v1,-1] independent setup scheduled between lui and ori; ours emits ori immediately after lui (rows 6/8 reorder only). (2) target reloads D_8007AFF8 into v1 for the byte-2 store (lui a1 FEFF hoisted into same region), ours uses v0 for reload and puts lui a1 after sb (rows 18/25/26). Tried this session: split the final flags expression into statements -> 910 (k1 regalloc+scheduling collapse; reverted); changing k3 to 0x02000000 -> 350 (drops ori t0,t0,2 entirely; reverted). Prior agents: 25 local repairs + 5 explicit patches, best 135; k3 splitting variants proposed but not all tested. Next step: make k3's low half a separate constant materialized independently, e.g. `u32 k3h=0x02000000, k3l=2;` use `(k3h|k3l)` only at the OR site to keep the lui/ori pair but widen the scheduler window; or split the byte-2 store into its own statement with a fresh pointer local to change v0/v1 allocation.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796547984.1903403,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_8028C208",
+  "text": "Score 60 (rev 36812b14b70fb1ad5396): Obj struct + local `Obj *p = D_8007AFF8` for stores x22..xB8, then global D_8007AFF8->x3C=2 and D_8007AFF8->flags=... (u8 stores alias the global pointer, which explains the reloads). Locals k1/k2/k3 keep constants unfolded. Only residual: `ori $t0,2` (k3) is emitted right after `lui $t0`; target puts `lui a0,%hi(D_8007AFF8)` between them. No change from: declaring k3 after p, separating the p decl, reordering the k decls, s16 m=-1, or grouping (k3|0x08000000). Next step: try_local_repairs scheduling, or k3 as a separate statement placed just before the flags expression.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796637720.9747999,
+  "score_before": 135,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  }
 ]
