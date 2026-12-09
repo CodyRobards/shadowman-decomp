@@ -10390,15 +10390,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:91d70562d6eff76bba1023744ce615fd2eaeadd178b3b13dbb17e417271806f8"
  },
  {
-  "function": "func_8029B14C",
-  "text": "Flat f32 sp[16] rewrite from m2c draft; frame 0x78 instead of 0x88\nScored 2314, worse than saved best 2263. Stack frame and spill slots mismatch and argument register mapping is off; I am stopping here at low effort rather than guessing further.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795507097.4658697,
-  "score_before": 2314,
-  "score_after": 2314,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
- },
- {
   "function": "func_80292E80",
   "text": "Saved best is 220 (historical); my clean recursive rewrite scored 3960 and is worse. Do not start from the machine draft. Target is 122 insns. The rewrite gets the pointer math wrong: the target computes `arg2 + arg0*4`, then `(arg0+arg1)*4`, and calls func_80292E80 with arg0+1 / arg1-1 in a different order. Next step: restore saved_best (220) and fix the call-argument order and the nop/mov.s pattern around the float returns.",
   "by": "claude-haiku-low-3",
@@ -54972,15 +54963,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b2b0281566171c2efa5c3ef037df541d024776cd5f254655a1080c47070327a1"
  },
  {
-  "function": "func_8029B14C",
-  "text": "Current-header baseline (m2c draft with M2C_DEFINES) compiles/rechecks at 2263. ABI correction hypothesis was not validated: changing prototype to pointer + integer regs yielded 4073 after casting the later f32 write, with compile errors for other signature edits. Evidence: target prologue copies $a1 to $s1 and zeros $a1; mtc1 $a2 and $a3 into callee-saved FP regs; allocator call uses (0, &D_80036D98). Target later loads stack arg from 0x98($sp) for byte 0x72, confirming more args. M2C's wrong prototype creates $a0/$a1 parameter shifts and 0x80 frame instead of 0x88. Baseline also has globals reordered: target loads 0x215B50, 54, 58, 5C; source loads 50,58,5C, then 54. No match reached.\nRechecked baseline score 2263; tried changed signatures: (void*,void*,s32,s32) and (void*,void*,f32,f32,s32,s32); initial signature candidate failed compile due f32 assignment, casted version scored 4073; later signature proposal failed compile.\nNo verified improvement. ABI evidence suggests caller prototype carries pointer in a1 and float-bit int args a2/a3 with additional stack arguments; na\u00efve signature rewrite disrupts frame and register allocation.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795732206.7548974,
-  "score_before": 2263,
-  "score_after": 2263,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
- },
- {
   "function": "func_8025B2F0",
   "text": "Recompiled saved best unchanged: 500 (92.9%), 74 vs 71 insns. Already judged at this score 8 times by other agents.\nRemaining diff is dispatch control flow: target has beql $v1,$s1 to a later block and beql $v1,$zero; candidate adds an extra beq $v1,$s1 and beqz, and an extra nop.",
   "by": "claude-haiku-low-4",
@@ -65123,14 +65105,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
  },
  {
-  "function": "func_8029B14C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Prior agents' best is 2263 (m2c draft with M2C_DEFINES); the flat f32 sp[16] rewrite scored 2314. Both fail on stack frame size and argument register mapping, and the ABI-correction prototype (pointer + integer regs) scored 4073. Next step: check the target prologue's $a1 copy and fix the arg types before touching the frame. Frame is 0x88 in the target.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795849331.0298696,
-  "score_before": 2249,
-  "score_after": 2249
- },
- {
   "function": "func_80299DE0",
   "text": "Saved best 2b22ed14f35ddbf3fd55 (4265, 63.2%) is the starting point. Tried this session: making g a non-volatile `f32 *g = D_8007DB78` (revision d2a748ece320ee5859a5) scored 4756 (worse): it changed the frame to 0x40 but scheduled the D_8007DB8C load and lost the $v1 base reuse. Target frame 0x40 with sw $s0 at 0x38 and sw $ra at 0x3c; ours 0x38/0x30/0x34, so the frame needs +8 of padding plus a live base-pointer local. Ending early: 2 compiles without improvement, both worse. Unresolved: why GCC keeps the D_8007DB78 base in $v1 for the four lwc1 0x14($v1) reloads, and the 0x30($sp) argument staging before the 11-arg call. Next step: restore saved_best and try a volatile-free local with pad[8] to reach the 0x40 frame before touching the dt expressions.",
   "by": "claude-haiku-low-9",
@@ -74255,15 +74229,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dc4331735a9d3bbc5495505cd5874d5c6c657ffe46d2a845b593b39214e8e4f4"
  },
  {
-  "function": "func_8029B14C",
-  "text": "Not matched. Compiled the saved candidate (revision ccbaa78744e89eaf1e3c, with the union frame and the __repair_rows goto removed): score 1413, target 119 insns, mine 118. The saved best is 1317, so this source is worse than the recorded best. The first mismatch is a missing `lwc1 $f3, 0x30($sp)` in the target. The rest is register and operand order that follows from it, including the 0x5B54/0x5B5C constant pool loads swapped. Next step: restore saved_best and find the local that reads sp+0x30 (the view_sp30 slot) before touching register order.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795944102.0571659,
-  "score_before": 2265,
-  "score_after": 1413,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
- },
- {
   "function": "func_802B6C20",
   "text": "Stopping for budget; the function is not ruled out. The handed-over draft does not compile: func_802A6508 is called with too many arguments and the literal float addresses (0x216B44/0x216B48/0x216B4C, short 0x216C40) have no symbols. My stub rewrite (revision a2a7fc63..., score 9307) only covers the arg1==3 branch and is worse than the saved best 6273, so restore get_candidate(base=\"saved_best\") before any further work. Target frame is 0x20 with $s1 saved at 0x14 and $ra at 0x18; the saved draft uses 0x28. Next step: restore the saved best, fix the func_802A6508 arity, then add the missing arg1==0 and arg1==2 branches from the assembly.",
   "by": "claude-haiku-low-4",
@@ -76952,15 +76917,6 @@
   "score_before": 65,
   "score_after": 65,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:afe55c26b04ee8fe63727be2a393e50227458ba7980fdf6694431c7cb2671c08"
- },
- {
-  "function": "func_8029B14C",
-  "text": "Rechecked saved candidate scored 1317. Attempted a clear rewrite to correct the global ordering, but it failed to compile because an inner declaration followed statements (C89); no useful score evidence. Local-repair options were unhelpful (backedge worse; signedness unchanged). Next step: retry saved_best and correct global 0x215B54 load/address mismatch, inspecting declared data symbols first; keep all declarations at block start.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795954867.1506965,
-  "score_before": 1413,
-  "score_after": 1317,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
  },
  {
   "function": "func_802DE788",
@@ -87966,15 +87922,6 @@
   "score_before": 510,
   "score_after": 510,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:02f664a2b3bbb3e04be5b973634ceb8de8e09f40404d7dc2297d191bded29afb"
- },
- {
-  "function": "func_8029B14C",
-  "text": "Saved best (1167, permuter-derived, uses *(f32*)0x215B.. absolute derefs and a union frame) is already heavily permuted; my clean rewrite with extern f32 globals + separate arrays scored 3652 (extern globals emit lui/%hi into $v0 instead of target's lui $at, and the frame shrinks to 0x80 vs target 0x88). Target frame 0x88: a[3] at sp+0x10, b[3] at 0x20, m[9] at 0x30, arg4 at 0x98(sp). Next step: start from saved_best and run try_local_repairs on the remaining stack-frame/fs-register-assignment diff (target saves fs1=arg2, fs0f=arg3, fs0=const; sdc1 at 0x80/0x78/0x70).",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796170705.1159143,
-  "score_before": 2279,
-  "score_after": 2279,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
  },
  {
   "function": "func_802AFF78",
@@ -105028,15 +104975,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:81b672f3c4fb05e3ce4c1353967adc631ef981335e70d8da0c16253ecf3f6cb4"
  },
  {
-  "function": "func_8029B14C",
-  "text": "Rechecked candidate da1f18184088687a0782 scores 1167. Tried local staged_narrow_store and signedness variants: both unchanged. split_scalar_lifetime variants failed (one compile error; one worsened to 1308). Target frame is 0x88; incoming arg4 at sp+0x98. Target saves f20/f20f/f21 with sdc1 at 0x70/0x78/0x80. Target matrix setup and computation use frame offsets 0x10-0x50; candidate already models these via union views. First mismatch focuses on candidate extra lwc1 global 0x215B60; target actually loads this after reading object offset 8, into fs0. Next step: inspect full candidate-vs-target diff and restructure locals/statement order around the 0x215B60 load so its lifetime/register assignment matches target.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796300895.1531823,
-  "score_before": 1167,
-  "score_after": 1167,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
- },
- {
   "function": "func_802316D4",
   "text": "Not matched. Two of my attempts this session failed: a placeholder that did not compile (redeclared u8/u16/s16/u32, which the shared header already defines), and a stub loop that emits 19 of 154 target instructions (score 14270, worse than saved 3915). Neither should be reused. Target facts: arg0+0x14 is a u8* record base (first byte is a count), arg0+0x18 is the vertex base (s16 xyz, stride 6), arg0+0x20 is a u16 index table, arg0+0x30 is the u16 record count; records are 0x12 bytes with output at -6/-4/-2/0 from base+0x10. Next step: restore the saved draft (90320ab9e25a771bc764), remove the __repair_inline/goto scaffold, and write the per-record loop with its real inner loops (min/max over count vertices, lerp to centre, max squared distance, sqrtf, 0x80000000 flag store) before tuning registers.\nclean stub loop without the inner min/max or distance loops\nscore 14270, worse than saved 3915; stub emits 19 of 154 instructions",
   "by": "claude-haiku-low-38",
@@ -117160,15 +117098,6 @@
   "score_after": 12291
  },
  {
-  "function": "func_8029B14C",
-  "text": "Saved best 571 (rev 6a34269c9b1a695e1f49). Clean rewrite modeled on matched twin func_8029B6C4: Rec struct as in that C plus f70/f72, in[3]/out[3]/m[11] locals (m[11] needed for 0x88 frame), prototype s32 func(f32*,f32*,f32 arg2,f32 arg3,s32 arg4) \u2014 arg2 as f32 (not union/s32) fixed the f21/f22 swap (arg2=f22, arg3=f21, fs=f20). Matrix section (x/y/z locals, out[0..2]=dot products left-assoc x*m[i]+...) matches exactly. Remaining diffs only: (1) top constant loads order \u2014 target lwc1 50,54,58,5C then stores; ours loads 58 (into fs/f20) first, then 50,54. Tried: v50/v54/fs/v5C locals in that assign+decl order (still fs first), and direct field loads r->f54=*(f32*)0x215B50 etc with fs local after (still fs first). Next step: try loading the 58 constant via direct deref in each of the first three func_8022EBE8 calls (no fs local for first group; keep fs local for 60 group like twin) so CSE hoists it after the 50/54 loads, or try declaring fs with initializer at block top. (2) final fC scheduling: target sequence swc1 18; lwc1 24(sp); mul; lwc1 4C(s0); swc1 1C; lwc1 28(sp); swc1 f5C/f54/f50; mul; lw arg4; swc1 C; sb 72; swc1 20. Ours stores C (f2) before 1C. Current final source order: f18,f1C,f5C=arg2,f54=arg3,f50=arg3,fC=f4C,f72,f20=out[2]*scale. Next step: try moving r->f20=out[2]*scale before the arg2/arg3 stores (slots 18,1C,20 grouped), or move fC=r->f4C to just after f1C assignment (v2 order with f32 arg2) and compare scheduling.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796544988.281684,
-  "score_before": 1318,
-  "score_after": 571,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
- },
- {
   "function": "func_80283660",
   "text": "Recompiled saved candidate once: score 395 (new best, rev ced4ef4595ed9b1d0ff7). Remaining diffs are scheduling only: (1) target lw $s0,%lo(D_8007B1A0)($s0) at row52 (after the func_80270090(2) call area), ours loads $s0 earlier \u2014 the { __fence_o; do{}while(0); __fence_o->unk0=3; } block for o->unk0 may let the compiler hoist the o=D_8007B1A0 load; Next step: try plain o->unk0 = 3 without the fence block. (2) Around rows 81-90: target does lui $v0,0x21 / lh $v1,0x20e0($v0) for *(s16*)0x2120E0 BEFORE lui %hi(D_800337F4), then addiu/sw 0x70($s0) late; ours materializes both addresses up front (extra lui $v1). Source order has o->unk70=D_800337F4 before o->unk6C=D_8007B018[*(s16*)0x2120E0]. Next step: swap those two statements (unk6C assignment first) and recompile. Everything else (frame, calls, field offsets) already matches.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -127364,5 +127293,93 @@
   "score_before": 1830,
   "score_after": 490,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "Flat f32 sp[16] rewrite from m2c draft; frame 0x78 instead of 0x88\nScored 2314, worse than saved best 2263. Stack frame and spill slots mismatch and argument register mapping is off; I am stopping here at low effort rather than guessing further.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795507097.4658697,
+  "score_before": 2314,
+  "score_after": 2314,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "Current-header baseline (m2c draft with M2C_DEFINES) compiles/rechecks at 2263. ABI correction hypothesis was not validated: changing prototype to pointer + integer regs yielded 4073 after casting the later f32 write, with compile errors for other signature edits. Evidence: target prologue copies $a1 to $s1 and zeros $a1; mtc1 $a2 and $a3 into callee-saved FP regs; allocator call uses (0, &D_80036D98). Target later loads stack arg from 0x98($sp) for byte 0x72, confirming more args. M2C's wrong prototype creates $a0/$a1 parameter shifts and 0x80 frame instead of 0x88. Baseline also has globals reordered: target loads 0x215B50, 54, 58, 5C; source loads 50,58,5C, then 54. No match reached.\nRechecked baseline score 2263; tried changed signatures: (void*,void*,s32,s32) and (void*,void*,f32,f32,s32,s32); initial signature candidate failed compile due f32 assignment, casted version scored 4073; later signature proposal failed compile.\nNo verified improvement. ABI evidence suggests caller prototype carries pointer in a1 and float-bit int args a2/a3 with additional stack arguments; na\u00efve signature rewrite disrupts frame and register allocation.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795732206.7548974,
+  "score_before": 2263,
+  "score_after": 2263,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Prior agents' best is 2263 (m2c draft with M2C_DEFINES); the flat f32 sp[16] rewrite scored 2314. Both fail on stack frame size and argument register mapping, and the ABI-correction prototype (pointer + integer regs) scored 4073. Next step: check the target prologue's $a1 copy and fix the arg types before touching the frame. Frame is 0x88 in the target.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795849331.0298696,
+  "score_before": 2249,
+  "score_after": 2249
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "Not matched. Compiled the saved candidate (revision ccbaa78744e89eaf1e3c, with the union frame and the __repair_rows goto removed): score 1413, target 119 insns, mine 118. The saved best is 1317, so this source is worse than the recorded best. The first mismatch is a missing `lwc1 $f3, 0x30($sp)` in the target. The rest is register and operand order that follows from it, including the 0x5B54/0x5B5C constant pool loads swapped. Next step: restore saved_best and find the local that reads sp+0x30 (the view_sp30 slot) before touching register order.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795944102.0571659,
+  "score_before": 2265,
+  "score_after": 1413,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "Rechecked saved candidate scored 1317. Attempted a clear rewrite to correct the global ordering, but it failed to compile because an inner declaration followed statements (C89); no useful score evidence. Local-repair options were unhelpful (backedge worse; signedness unchanged). Next step: retry saved_best and correct global 0x215B54 load/address mismatch, inspecting declared data symbols first; keep all declarations at block start.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795954867.1506965,
+  "score_before": 1413,
+  "score_after": 1317,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "Saved best (1167, permuter-derived, uses *(f32*)0x215B.. absolute derefs and a union frame) is already heavily permuted; my clean rewrite with extern f32 globals + separate arrays scored 3652 (extern globals emit lui/%hi into $v0 instead of target's lui $at, and the frame shrinks to 0x80 vs target 0x88). Target frame 0x88: a[3] at sp+0x10, b[3] at 0x20, m[9] at 0x30, arg4 at 0x98(sp). Next step: start from saved_best and run try_local_repairs on the remaining stack-frame/fs-register-assignment diff (target saves fs1=arg2, fs0f=arg3, fs0=const; sdc1 at 0x80/0x78/0x70).",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796170705.1159143,
+  "score_before": 2279,
+  "score_after": 2279,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "Rechecked candidate da1f18184088687a0782 scores 1167. Tried local staged_narrow_store and signedness variants: both unchanged. split_scalar_lifetime variants failed (one compile error; one worsened to 1308). Target frame is 0x88; incoming arg4 at sp+0x98. Target saves f20/f20f/f21 with sdc1 at 0x70/0x78/0x80. Target matrix setup and computation use frame offsets 0x10-0x50; candidate already models these via union views. First mismatch focuses on candidate extra lwc1 global 0x215B60; target actually loads this after reading object offset 8, into fs0. Next step: inspect full candidate-vs-target diff and restructure locals/statement order around the 0x215B60 load so its lifetime/register assignment matches target.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796300895.1531823,
+  "score_before": 1167,
+  "score_after": 1167,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "Saved best 571 (rev 6a34269c9b1a695e1f49). Clean rewrite modeled on matched twin func_8029B6C4: Rec struct as in that C plus f70/f72, in[3]/out[3]/m[11] locals (m[11] needed for 0x88 frame), prototype s32 func(f32*,f32*,f32 arg2,f32 arg3,s32 arg4) \u2014 arg2 as f32 (not union/s32) fixed the f21/f22 swap (arg2=f22, arg3=f21, fs=f20). Matrix section (x/y/z locals, out[0..2]=dot products left-assoc x*m[i]+...) matches exactly. Remaining diffs only: (1) top constant loads order \u2014 target lwc1 50,54,58,5C then stores; ours loads 58 (into fs/f20) first, then 50,54. Tried: v50/v54/fs/v5C locals in that assign+decl order (still fs first), and direct field loads r->f54=*(f32*)0x215B50 etc with fs local after (still fs first). Next step: try loading the 58 constant via direct deref in each of the first three func_8022EBE8 calls (no fs local for first group; keep fs local for 60 group like twin) so CSE hoists it after the 50/54 loads, or try declaring fs with initializer at block top. (2) final fC scheduling: target sequence swc1 18; lwc1 24(sp); mul; lwc1 4C(s0); swc1 1C; lwc1 28(sp); swc1 f5C/f54/f50; mul; lw arg4; swc1 C; sb 72; swc1 20. Ours stores C (f2) before 1C. Current final source order: f18,f1C,f5C=arg2,f54=arg3,f50=arg3,fC=f4C,f72,f20=out[2]*scale. Next step: try moving r->f20=out[2]*scale before the arg2/arg3 stores (slots 18,1C,20 grouped), or move fC=r->f4C to just after f1C assignment (v2 order with f32 arg2) and compare scheduling.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796544988.281684,
+  "score_before": 1318,
+  "score_after": 571,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "Rechecked rev aeb17570d107982252fd = score 20 (119=119 insns), only 2 rows differ: target loads 215B50->f0 (row18) before 215B54->f2 (row20) and 215B58->f20 (row22); ours swaps 50/58 (58 first). Statement reorder (fs stmt after c5C) had zero effect - scheduler priority dominates. Inline-load-at-call variant scored 1247 (GCC hoists address into $s0 callee-saved, wrong). Next step: change consumer chain lengths to flip sched priorities - e.g. move the r->f54/f50=c50 stores AFTER the three func_8022EBE8(fs) calls in source, or load constants in address order (c50 stmt before temp stmt) with stores interleaved; judge one at a time.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796767112.0994756,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ac1bd04b88fd8e7e23a22c0d665c537107535f7c09d25e66943afe7f70de6bfc"
+ },
+ {
+  "function": "func_8029B14C",
+  "text": "Deep permuter: score 20 \u2192 20; 0 improvements; 7 candidates tested; 0 cached skips; 0 rejected; 15s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949674909",
+  "created_at": 1796791104.755248,
+  "score_before": 20,
+  "score_after": 20
  }
 ]

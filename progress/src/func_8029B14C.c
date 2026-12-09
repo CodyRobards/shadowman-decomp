@@ -33,6 +33,7 @@ s32 func_8029B14C(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
     f32 m[11];
     Rec *r;
     f32 fs;
+f32 __repair_phase_fs;
     f32 scale;
     f32 x;
     f32 y;
@@ -42,11 +43,13 @@ s32 func_8029B14C(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
     f32 c5C;
     f32 c4c;
     f32 t20;
+    f32 temp;
 
     r = func_80296BC0(arg0, 0, &D_80036D98);
     if (r != 0) {
         c50 = *(f32 *)0x215B50;
-        c54 = *(f32 *)0x215B54;
+        temp = *(f32 *)0x215B54;
+        c54 = temp;
         fs = *(f32 *)0x215B58;
         c5C = *(f32 *)0x215B5C;
         r->f6C = 7;
@@ -58,9 +61,9 @@ s32 func_8029B14C(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
         r->f0 += func_8022EBE8(fs);
         r->f4 += func_8022EBE8(fs);
         r->f8 += func_8022EBE8(fs);
-        fs = *(f32 *)0x215B60;
-        in[0] = func_8022EBE8(fs);
-        in[1] = func_8022EBE8(fs);
+        __repair_phase_fs = *(f32 *)0x215B60;
+        in[0] = func_8022EBE8(__repair_phase_fs);
+        in[1] = func_8022EBE8(__repair_phase_fs);
         in[2] = 0;
         func_80239AEC(in, m);
         x = arg1[0];
@@ -77,8 +80,8 @@ s32 func_8029B14C(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
         r->f5C = arg2;
         r->f54 = arg3;
         r->f50 = arg3;
-        r->fC = c4c;
         r->f72 = (s8)arg4;
+        r->fC = c4c;
         r->f20 = t20;
     }
     return (s32)r;
