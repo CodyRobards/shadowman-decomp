@@ -1,11 +1,11 @@
 #define CF(addr) (*(f32 *)(addr))
-typedef struct 
+typedef struct
 {
   s8 x;
   s8 y;
   u8 pad2[4];
 } InputAxes;
-typedef struct 
+typedef struct
 {
   u8 pad0[0x190];
   InputAxes axes[4];
@@ -15,7 +15,7 @@ extern InputState D_80058F08;
 extern u8 D_25D6EC[];
 extern u8 *D_80052778[];
 extern s32 D_800753E4[];
-extern volatile u16 D_8006A4D0[];
+extern u16 D_8006A4D0[];
 extern volatile f32 D_8002D410;
 extern volatile f32 D_8002D414;
 extern volatile f32 D_8002D418;
@@ -141,4 +141,3 @@ void func_8023C450(void)
   D_8002D420 = flags;
   D_8002D424 = flags ^ (previous & flags);
 }
-
