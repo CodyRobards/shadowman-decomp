@@ -24,11 +24,15 @@ static __inline__ void rot4058(V4058 *in, M4058 *m, V4058 *out)
 
 s32 *func_802D4058(s32 *cmd)
 {
+    E4058 *tab1;
     V4058 v;
     V4058 out;
     E4058 *e;
-    f32 fx, fy;
-    s32 p, q;
+    f32 fx;
+    f32 fy;
+    s32 p;
+s32 __repair_phase_p;
+    s32 q;
 
     do { D_8007C2D0 = cmd[1]; } while (0);
     D_800753E4 = 4;
@@ -37,9 +41,9 @@ s32 *func_802D4058(s32 *cmd)
         D_8007C2D4 = cmd[2];
         break;
     case 1:
-        fx = (f32)cmd[4] * *(f32 *)0x21ABD4;
-        fy = (f32)cmd[5] * *(f32 *)0x21ABD4;
         p = D_8007C440[D_800458F4].unkC[cmd[2]].unk8;
+        fy = (f32)cmd[5] * *(f32 *)0x21ABD4;
+        fx = (f32)cmd[4] * *(f32 *)0x21ABD4;
         q = D_8007C440[D_800458F4].unkC[cmd[3]].unk8;
         func_80263DC8(p, q, fx, fy, (f32)cmd[6], (f32)cmd[7]);
         break;
@@ -48,9 +52,10 @@ s32 *func_802D4058(s32 *cmd)
     case 3:
         break;
     case 4:
-        p = cmd[2];
-        e = &D_80045930[p];
-        D_8007BF58.unk37C = p;
+        __repair_phase_p = cmd[2];
+        tab1 = D_80045930;
+        e = tab1 + __repair_phase_p;
+        D_8007BF58.unk37C = __repair_phase_p;
         v.x = cmd[3];
         v.y = cmd[4];
         v.z = cmd[5];

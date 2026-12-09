@@ -10486,14 +10486,6 @@
   "score_after": 3410
  },
  {
-  "function": "func_802D4058",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: a 5-case switch (sltiu $a0,5; jr through jtbl_21ABC0 at 0x0021ABC0). The imported game data has no bytes at that address, so the m2c draft fails and the case targets can't be checked. Next step: add the jump table bytes (memory_regions.json for the overlay, or the table in the input .s), then redraft. Other notes: frame 0x40 with $s0 saved; it uses D_8007C2D0/D_8007C2D4, D_800753E4, D_800458F4 and D_8007C440, with float math on 0x10/0x14 of arg0. Brief hint: if GCC 2.8.1 settings don't match, try gcc-2.8.1-pm-sn-as with \"-G0 -mips3 -mgp32 -mfp32 -O2\".",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795507251.6806083,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802DC650",
   "text": "Tried a hand-rewrite (score 7360, worse than saved best 6468). Target frame is addiu $sp,-0x168 with locals at 0x120..0x160; my rewrite used a 0x1b8 frame, so the stack layout is the first mismatch. Loop body is a while over var_s0 < arg0->[0x64] with three calls per iteration; the draft's sp146 byte-unpacking (s3 = low byte, s1 = next byte) is probably right. Next step: fix the local struct layout to a 0x168 frame (sp120 as a 0x30-ish struct, sp140 and sp144/sp146 above it) before touching register choices.",
   "by": "claude-haiku-low-3",
@@ -55566,15 +55558,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:cd6f49d357e5f0581e38dd26e8fd80c055ab8ea5d56297af4a4830be11f71ef5"
  },
  {
-  "function": "func_802D4058",
-  "text": "Compiled a minimal switch/jump-table stub: score 12505, 18/138 target instructions. The target is 142 instructions (552 bytes); the m2c candidate had only data dispatch and default return, omitting ~120 instructions of float/math/control flow. Target assembly confirms jump-table dispatch at 0x0021ABC0 with five cases, then substantial shared setup/math at .L802D426C. No exact reconstruction attempted. The current candidate revision is incomplete; do not tune registers until the missing body is drafted. Prior handoff says jump-table bytes missing from project; target assembly available via get_assembly paging.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795735201.7315106,
-  "score_before": 12505,
-  "score_after": 12505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
- },
- {
   "function": "func_8010C170",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: calls / arguments; first differing row 3; 58 differing rows (4 opcode, 23 register, 1 operand, 2 reordered, 9 inserted, 19 deleted; advisory).\nTarget: \nCandidate: sll $v0, $a1, 0x10\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = move $s1, $a0\n> T:  | C: sll $v0, $a1, 0x10\n> T:  | C: sra $v0, $v0, 0x10\n  = sw $s0, 0x10($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved candidate revision cb62aef762d14bd3db00 scores 3545 (improved from 3740 by parameter_read_scope local repair; kept). Further repair batch: guard_forward_jump worsened to 4710; equality_operand_swap and float_argument_prototype tied at 3545. member_array_rows failed due generated duplicate struct definitions; product_split_sum scored 3925. No signatures validated. Target prologue directly preserves incoming arg1 in $a1 for the -1 comparison (candidate s16 arg1 emits unnecessary sll/sra at instruction 3). The -3 arm calls func_8010C8C8 with D_8006A4FC+0x24 in $a0 and 0x44FA0000 via $a1. Next step: try declaring arg1 as s32 and compare against -1 while testing focused restructuring around the first guard; prior recorded signature choices are inconclusive. Current claim released automatically during last local-repair batch; best candidate retained.",
   "by": "codex-gpt-6-luna-low-7",
@@ -65175,15 +65158,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b3a880b6d7b45015a224d111f88bc24f076d790c0a4c5773fd20a820941e6aba"
  },
  {
-  "function": "func_802D4058",
-  "text": "Blocked on missing body. Compiled the saved stub: score 12505 (9.3%), 18 of 138 target instructions. The 5-case jump table at 0x0021ABC0 has no bytes in the imported data, so the case targets can't be checked. Next step: add the jump-table bytes (memory_regions.json for the overlay, or the table in the input .s), then redraft from the target assembly for the full body, including the frame setup (addiu $sp,-0x40) and the float/math sections.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795850454.0632367,
-  "score_before": 12505,
-  "score_after": 12505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
- },
- {
   "function": "func_802DCAF0",
   "text": "A stub that keeps only the first branch of the m2c draft and drops the loops and gotos. It compiles but emits 67 of the target's 143 instructions.\nScore 9860, worse than the saved best 4501. Frame is 0x138 vs target 0x158, and saved-register set differs. The stub is not a useful base.",
   "by": "claude-haiku-low-6",
@@ -74229,15 +74203,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f943331575e1633d17987ed5377cd39d35757b53c1f2e9fcde5e561869a9d599"
  },
  {
-  "function": "func_802D4058",
-  "text": "Compiled the saved 2-arm stub again: score 12205, 18 of 138 target instructions. The target has a 0x40 frame, a 5-case jump table (jtbl_21ABC0, no bytes in the imported data), and a large float body (mul.s/add.s/swc1 blocks, 11 repeated mul.s) after the switch.\nNo change; the stub is still missing the whole body, so register tuning cannot be judged.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795944514.2562168,
-  "score_before": 12205,
-  "score_after": 12205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
- },
- {
   "function": "func_80221614",
   "text": "Matched: s32 func_8021F8CC prototype is (f32,f32,f32,f32,f32,f32,s32 x10) \u2014 float args 3/4 are passed as raw bits in $a2/$a3 (mtc1 zero + mfc1), float args 5/6 on stack. The `D_8002C260[word0 < 0]` index needs a zero variable (`s32 zero_cmp = 0`) instead of literal 0 to get `slti` rather than `srl`.",
   "by": "opencode-hy4-flash-free-22",
@@ -77109,14 +77074,6 @@
   "score_before": 3890,
   "score_after": 3405,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cd6f49d357e5f0581e38dd26e8fd80c055ab8ea5d56297af4a4830be11f71ef5"
- },
- {
-  "function": "func_802D4058",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inspected target: 0x40 frame; 5-way jump table at 0x21ABC0 has no imported bytes; each case branches into shared body or return, and main body performs substantial bilinear float transform/store. Saved source is only a two-arm stub and historically compiles 18/138 instructions. Prior agents tried no successful full body reconstruction. Need recover/import the missing jump-table bytes (overlay memory region or .s input) so m2c can recover case targets, then draft the full body using target assembly pages. Avoid register/scheduling tuning on the stub until body is present.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795955984.630397,
-  "score_before": 12205,
-  "score_after": 12205
  },
  {
   "function": "func_8028702C",
@@ -82648,14 +82605,6 @@
   "score_before": 3405,
   "score_after": 3405,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cd6f49d357e5f0581e38dd26e8fd80c055ab8ea5d56297af4a4830be11f71ef5"
- },
- {
-  "function": "func_802D4058",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-low: no compile attempt. The saved 2-arm stub (score 12205) still covers only 18 of 138 target instructions; the body after the 5-case jump table (bilinear float transform, 11x mul.s, swc1 stores) is missing entirely, so a register-level residual can't be judged. Next step: write the body from the target assembly (get_assembly) first, starting from the 0x40 frame (sw $s0/$ra at 0x38/0x3c, move $s0,$a0), then compare.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795973713.3769844,
-  "score_before": 12205,
-  "score_after": 12205
  },
  {
   "function": "func_802DC650",
@@ -99503,15 +99452,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:cd6f49d357e5f0581e38dd26e8fd80c055ab8ea5d56297af4a4830be11f71ef5"
  },
  {
-  "function": "func_802D4058",
-  "text": "Full body now reconstructed: score 3665 (rev c95d021959b476aa0f6e), 140 vs 138 insns, up from 12205. s32* cmd, switch cases 0 (D_8007C2D4=cmd[2]), 1 (func_80263DC8 with f32 args, K=*(f32*)0x21ABD4), 4 (static inline 3x3 rotate; object: V pos at +0x24, matrix at +0x34; E stride 20, ptr at +8), return cmd+8. Cases 2,3 empty (table bytes unverified). Main residual: target reloads lw a0,4(s0) after the D_8007C2D0 store; ours reuses it (move). volatile store to D_8007C2D0 didn't change it; volatile switch read was worse. Next step: struct cmd (cmd->unk4) with D_8007C2D0/D_800753E4 declared as arrays or struct members so the stores alias the load; also interleave v.x=pos.x; D.x=v.x+out.x; per component as the target does.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796275136.5684338,
-  "score_before": 4745,
-  "score_after": 3665,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
- },
- {
   "function": "func_802C5628",
   "text": "Near match: revision 69e0a55aba46149d2eae, score 925 (get_candidate). Structure is correct: static inline rotate(Vec *v, f32 *m, Vec *out) writing out directly; v={K,0,0} then v.y=0,v.z=K2; `obj = &D_80075568` assigned AFTER the first rotate (gives s0 = &matrix - 0x34) with component-wise += obj->pos (0x24); matrix passed as D_80075568.matrix. What differs: FP register allocation only (K in $f0 in target, $f3 in candidate; m3*K/m6*K products swapped $f4/$f5) plus a harmless relocation rendering. Tried, not better: moving v.x store last (925), m[n]*v->x operand order (980). Not judged (tries ran out): temp local for K, add helper after obj assignment, rotate with x/y/z temps. Next step: try those, or a Vec initializer / K passed through a local f32 declared at function scope. If func_802C587C gets matched, copy its form.",
   "by": "claude-sonnet-5-5-low-1",
@@ -100462,15 +100402,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
  },
  {
-  "function": "func_802D4058",
-  "text": "Stopping at low effort. Saved best stays revision 2760732d2893f6fc737d, score 2665. Tried: try_local_repairs compare (switch_layout 3045, member_alias_pair 2665 equal, irregular_case 4390); compile of the same source with the 0x21ABD4 scale and rot4058 helper gave revision d6f2c85813d14f77cbbb at 3205 (worse). Remaining diff: target has `lw $a0, 4($s0)` where candidate has `move $a0, $v1`, and the target's lui/addiu for D_800753E4 and D_8007C2D0 are ordered differently; the case-4 float load from 0x10($s0) uses $f0 in target, $f1 in candidate.\nlocal repairs switch_layout, member_alias_pair, irregular_case; rewrite with explicit D_8007C2D0 assignment order (revision d6f2c85813d14f77cbbb, 3205)\nno better than saved 2665",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796281056.763486,
-  "score_before": 3665,
-  "score_after": 2665,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
- },
- {
   "function": "func_8029DA00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at end of session; released unstarted. No compiles run. Handoff notes on this claim still apply (saved best 1148; see notes).",
   "by": "claude-haiku-low-38",
@@ -100819,14 +100750,6 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b3a880b6d7b45015a224d111f88bc24f076d790c0a4c5773fd20a820941e6aba"
- },
- {
-  "function": "func_802D4058",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile run this session; released at low effort. Unchanged: saved best 2665 (revision 2760732d2893f6fc737d). Next step: compile the saved draft with the lw $a0, 4($s0) pattern (the target loads the pointer from the struct instead of moving $v1) before trying further layout changes.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796282986.5241723,
-  "score_before": 2665,
-  "score_after": 2665
  },
  {
   "function": "func_802C5628",
@@ -105034,15 +104957,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:980c8fe5404515dbe0bdb798e9ac7b4ab31c0cb02b951cf71ee3e4e65cc7542d"
  },
  {
-  "function": "func_802D4058",
-  "text": "Restored historical saved best 2665 and recompiled a source rewrite; that candidate scored 3205. A volatile pointer reread for switch(cmd[1]) worsened to 3260 and introduced unresolved .rdata for the jump table. Target opening sequence definitely loads mode into $v1, stores it to D_8007C2D0, then reloads mode into $a0 for range dispatch, while setting D_800753E4=4 between. Next step: restructure switch to use a second ordinary local initialized from cmd[1], while first value is separately assigned to D_8007C2D0; verify jump table symbol relocation. The restored saved candidate remains 2665.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796301871.4014707,
-  "score_before": 2665,
-  "score_after": 2665,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
- },
- {
   "function": "func_80292ACC",
   "text": "Saved best 1015 (revision e2a34e2d228291fdf587). Operand-order swap on the temp_v1 address is worse (1270). Remaining diff is in the early block (target sll $v1,$a0,1 + addiu of D_80036920 base; ours uses sllv with $v0 and reloads D_8003692C twice). Not matched; released unfinished.\nSwapped operand order of temp_v1 = D_80036944 + arg0*0x34 to (arg0*0x34) + D_80036944 (revision 3d72694f4e3c7ed8f6e7).\nWorse: score 1270 vs saved best 1015. Target's first divergence is at row 25 (lui $v0 vs sllv); the change reordered the early block and added a row shift.",
   "by": "claude-haiku-low-38",
@@ -106414,15 +106328,6 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:cd6f49d357e5f0581e38dd26e8fd80c055ab8ea5d56297af4a4830be11f71ef5"
- },
- {
-  "function": "func_802D4058",
-  "text": "Saved best rechecked at 2665 (80.6%), 139 vs 138 target insns. Main source is incomplete switch/case control and affine transform; target-only jump table bytes are unavailable. Full drafted case 0/1/4 body exists; cases 2/3 empty. First mismatch at instruction 26 in case 1: target loads cmd[4] then constant 0x21ABD4, loads D_800458F4, and scales cmd[4]/cmd[5], while candidate currently begins different FPR/register scheduling and struct indexing differs. Raw address mismatch later at row 84: target D_80045930, candidate D_8007BF58; check case 4 table pointer/struct types. One no-op declaration compile retains score. Tried local_weight_ladder/run_weight_scope/temporary_hoist variants; no improvements (variant 1 scored 4160), auto-released; best remains 2665. Supporting data says jump table not imported; target target-only operation and shared case labels remain key.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796313604.5742314,
-  "score_before": 2665,
-  "score_after": 2665,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
  },
  {
   "function": "func_802CA6E0",
@@ -115045,15 +114950,6 @@
   "score_before": 290,
   "score_after": 290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c66a0be3095dff0c2913eabb5ec60cb0ee6221bebb9d539921cee108e3e688c7"
- },
- {
-  "function": "func_802D4058",
-  "text": "Session 2026-12-05 20:00, 6 compile attempts. Improved inherited 2665 to 2650 by swapping the two case-1 pointer arguments (cmd[3] before cmd[2]) in the func_80263DC8 call; saved best rev b58920bb34c07053f1e1. Remaining: 138 target vs 139 candidate insns, 54 diff rows (14 reg, 6 operand, 14 reordered, 10 missing, 10 extra). First differing row 26: target loads cmd[4] into $f0 and the 0x21ABD4 scale into $f1 early then does mul.s; candidate uses $f1/$f2 and materializes D_800458F4 before D_8007C440. Operand row 84: target base D_80045930, candidate D_8007BF58 (case-4 address/order). Tried: baseline 2665; matched-callee prototype (s32,s32,s32,s32,f32,f32) plus explicit (s32) casts on the two scaled floats 3535 (emits two extra trunc.w.s, target has none); swapped pointer args 2650 (best); G4058.unkC moved from offset 0xC to 8 3150 (wrong stride); local G4058 *g / s32 idx hoist in case 1 2650 (same assembly); named f32 scale local 2650 (same assembly). find_similar found no look-alikes; jump table 0x21ABC0 bytes are not imported. Next step: keep the swapped-argument best and resolve the case-4 address/order pair (target materializes &D_80045930[idx] and D_8007BF58 before loading cmd[2], then stores unk37C), since it is the only operand-class difference; do not retry prototype casts or G4058 offset changes.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796522980.309164,
-  "score_before": 2665,
-  "score_after": 2650,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
  },
  {
   "function": "func_802823C4",
@@ -127451,5 +127347,118 @@
   "score_before": 135,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802D4058",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: a 5-case switch (sltiu $a0,5; jr through jtbl_21ABC0 at 0x0021ABC0). The imported game data has no bytes at that address, so the m2c draft fails and the case targets can't be checked. Next step: add the jump table bytes (memory_regions.json for the overlay, or the table in the input .s), then redraft. Other notes: frame 0x40 with $s0 saved; it uses D_8007C2D0/D_8007C2D4, D_800753E4, D_800458F4 and D_8007C440, with float math on 0x10/0x14 of arg0. Brief hint: if GCC 2.8.1 settings don't match, try gcc-2.8.1-pm-sn-as with \"-G0 -mips3 -mgp32 -mfp32 -O2\".",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795507251.6806083,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802D4058",
+  "text": "Compiled a minimal switch/jump-table stub: score 12505, 18/138 target instructions. The target is 142 instructions (552 bytes); the m2c candidate had only data dispatch and default return, omitting ~120 instructions of float/math/control flow. Target assembly confirms jump-table dispatch at 0x0021ABC0 with five cases, then substantial shared setup/math at .L802D426C. No exact reconstruction attempted. The current candidate revision is incomplete; do not tune registers until the missing body is drafted. Prior handoff says jump-table bytes missing from project; target assembly available via get_assembly paging.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795735201.7315106,
+  "score_before": 12505,
+  "score_after": 12505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
+ },
+ {
+  "function": "func_802D4058",
+  "text": "Blocked on missing body. Compiled the saved stub: score 12505 (9.3%), 18 of 138 target instructions. The 5-case jump table at 0x0021ABC0 has no bytes in the imported data, so the case targets can't be checked. Next step: add the jump-table bytes (memory_regions.json for the overlay, or the table in the input .s), then redraft from the target assembly for the full body, including the frame setup (addiu $sp,-0x40) and the float/math sections.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795850454.0632367,
+  "score_before": 12505,
+  "score_after": 12505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
+ },
+ {
+  "function": "func_802D4058",
+  "text": "Compiled the saved 2-arm stub again: score 12205, 18 of 138 target instructions. The target has a 0x40 frame, a 5-case jump table (jtbl_21ABC0, no bytes in the imported data), and a large float body (mul.s/add.s/swc1 blocks, 11 repeated mul.s) after the switch.\nNo change; the stub is still missing the whole body, so register tuning cannot be judged.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795944514.2562168,
+  "score_before": 12205,
+  "score_after": 12205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
+ },
+ {
+  "function": "func_802D4058",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inspected target: 0x40 frame; 5-way jump table at 0x21ABC0 has no imported bytes; each case branches into shared body or return, and main body performs substantial bilinear float transform/store. Saved source is only a two-arm stub and historically compiles 18/138 instructions. Prior agents tried no successful full body reconstruction. Need recover/import the missing jump-table bytes (overlay memory region or .s input) so m2c can recover case targets, then draft the full body using target assembly pages. Avoid register/scheduling tuning on the stub until body is present.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795955984.630397,
+  "score_before": 12205,
+  "score_after": 12205
+ },
+ {
+  "function": "func_802D4058",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-low: no compile attempt. The saved 2-arm stub (score 12205) still covers only 18 of 138 target instructions; the body after the 5-case jump table (bilinear float transform, 11x mul.s, swc1 stores) is missing entirely, so a register-level residual can't be judged. Next step: write the body from the target assembly (get_assembly) first, starting from the 0x40 frame (sw $s0/$ra at 0x38/0x3c, move $s0,$a0), then compare.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795973713.3769844,
+  "score_before": 12205,
+  "score_after": 12205
+ },
+ {
+  "function": "func_802D4058",
+  "text": "Full body now reconstructed: score 3665 (rev c95d021959b476aa0f6e), 140 vs 138 insns, up from 12205. s32* cmd, switch cases 0 (D_8007C2D4=cmd[2]), 1 (func_80263DC8 with f32 args, K=*(f32*)0x21ABD4), 4 (static inline 3x3 rotate; object: V pos at +0x24, matrix at +0x34; E stride 20, ptr at +8), return cmd+8. Cases 2,3 empty (table bytes unverified). Main residual: target reloads lw a0,4(s0) after the D_8007C2D0 store; ours reuses it (move). volatile store to D_8007C2D0 didn't change it; volatile switch read was worse. Next step: struct cmd (cmd->unk4) with D_8007C2D0/D_800753E4 declared as arrays or struct members so the stores alias the load; also interleave v.x=pos.x; D.x=v.x+out.x; per component as the target does.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796275136.5684338,
+  "score_before": 4745,
+  "score_after": 3665,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
+ },
+ {
+  "function": "func_802D4058",
+  "text": "Stopping at low effort. Saved best stays revision 2760732d2893f6fc737d, score 2665. Tried: try_local_repairs compare (switch_layout 3045, member_alias_pair 2665 equal, irregular_case 4390); compile of the same source with the 0x21ABD4 scale and rot4058 helper gave revision d6f2c85813d14f77cbbb at 3205 (worse). Remaining diff: target has `lw $a0, 4($s0)` where candidate has `move $a0, $v1`, and the target's lui/addiu for D_800753E4 and D_8007C2D0 are ordered differently; the case-4 float load from 0x10($s0) uses $f0 in target, $f1 in candidate.\nlocal repairs switch_layout, member_alias_pair, irregular_case; rewrite with explicit D_8007C2D0 assignment order (revision d6f2c85813d14f77cbbb, 3205)\nno better than saved 2665",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796281056.763486,
+  "score_before": 3665,
+  "score_after": 2665,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
+ },
+ {
+  "function": "func_802D4058",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile run this session; released at low effort. Unchanged: saved best 2665 (revision 2760732d2893f6fc737d). Next step: compile the saved draft with the lw $a0, 4($s0) pattern (the target loads the pointer from the struct instead of moving $v1) before trying further layout changes.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796282986.5241723,
+  "score_before": 2665,
+  "score_after": 2665
+ },
+ {
+  "function": "func_802D4058",
+  "text": "Restored historical saved best 2665 and recompiled a source rewrite; that candidate scored 3205. A volatile pointer reread for switch(cmd[1]) worsened to 3260 and introduced unresolved .rdata for the jump table. Target opening sequence definitely loads mode into $v1, stores it to D_8007C2D0, then reloads mode into $a0 for range dispatch, while setting D_800753E4=4 between. Next step: restructure switch to use a second ordinary local initialized from cmd[1], while first value is separately assigned to D_8007C2D0; verify jump table symbol relocation. The restored saved candidate remains 2665.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796301871.4014707,
+  "score_before": 2665,
+  "score_after": 2665,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
+ },
+ {
+  "function": "func_802D4058",
+  "text": "Saved best rechecked at 2665 (80.6%), 139 vs 138 target insns. Main source is incomplete switch/case control and affine transform; target-only jump table bytes are unavailable. Full drafted case 0/1/4 body exists; cases 2/3 empty. First mismatch at instruction 26 in case 1: target loads cmd[4] then constant 0x21ABD4, loads D_800458F4, and scales cmd[4]/cmd[5], while candidate currently begins different FPR/register scheduling and struct indexing differs. Raw address mismatch later at row 84: target D_80045930, candidate D_8007BF58; check case 4 table pointer/struct types. One no-op declaration compile retains score. Tried local_weight_ladder/run_weight_scope/temporary_hoist variants; no improvements (variant 1 scored 4160), auto-released; best remains 2665. Supporting data says jump table not imported; target target-only operation and shared case labels remain key.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796313604.5742314,
+  "score_before": 2665,
+  "score_after": 2665,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
+ },
+ {
+  "function": "func_802D4058",
+  "text": "Session 2026-12-05 20:00, 6 compile attempts. Improved inherited 2665 to 2650 by swapping the two case-1 pointer arguments (cmd[3] before cmd[2]) in the func_80263DC8 call; saved best rev b58920bb34c07053f1e1. Remaining: 138 target vs 139 candidate insns, 54 diff rows (14 reg, 6 operand, 14 reordered, 10 missing, 10 extra). First differing row 26: target loads cmd[4] into $f0 and the 0x21ABD4 scale into $f1 early then does mul.s; candidate uses $f1/$f2 and materializes D_800458F4 before D_8007C440. Operand row 84: target base D_80045930, candidate D_8007BF58 (case-4 address/order). Tried: baseline 2665; matched-callee prototype (s32,s32,s32,s32,f32,f32) plus explicit (s32) casts on the two scaled floats 3535 (emits two extra trunc.w.s, target has none); swapped pointer args 2650 (best); G4058.unkC moved from offset 0xC to 8 3150 (wrong stride); local G4058 *g / s32 idx hoist in case 1 2650 (same assembly); named f32 scale local 2650 (same assembly). find_similar found no look-alikes; jump table 0x21ABC0 bytes are not imported. Next step: keep the swapped-argument best and resolve the case-4 address/order pair (target materializes &D_80045930[idx] and D_8007BF58 before loading cmd[2], then stores unk37C), since it is the only operand-class difference; do not retry prototype casts or G4058 offset changes.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796522980.309164,
+  "score_before": 2665,
+  "score_after": 2650,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
+ },
+ {
+  "function": "func_802D4058",
+  "text": "Baseline rev 66c45c6 score 400 (22 rows): case1 idx/base $v0/$v1 swapped vs target, p in $t0 + extra move $a0,$t0; case4 p also $t0. greg: only 3 global pseudos - cmd->s0, pseudo85 (shared p across cases, 6 refs/29 live, allocated $t0 because conflicts with v0/v1/a0-a3), pseudo206->$a0. Tested: (1) named arr=P4058* for unkC ->400 identical diff. (2) arr + separate case4 var r (p,q only case1) ->530: mismatch sites 17 removed/9 introduced, reg rows 20->4 but order rows appeared (lui idx/base moved later in case1; case4 r allocated $v0 not target $a0, addiu lo order swap rows68-72). Next step untested: separate case4 var WITHOUT arr (direct D_8007C440[D_800458F4].unkC[cmd[2]].unk8 expressions + r in case4), and/or direct call-arg expressions for p/q (no p/q locals in case1) to get $a0/$a1 copy prefs. Combine neutral decl-order edits via compile_variants combine=true.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796767548.4890816,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
  }
 ]
