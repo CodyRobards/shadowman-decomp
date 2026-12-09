@@ -21,12 +21,14 @@ void func_802B9B60(s32 arg0, unsigned short arg1, void *arg2)
   f32 temp_fs1f;
   f32 temp_fs0_2;
   f32 temp_fs0f_2;
-  short temp_ret;
+  s32 temp_ret;
   s32 temp_ret_2;
   u32 var_s0;
   u32 var_s0_2;
-  var_s0 = 0;
+  (void)&temp_fs0f;
   temp_fs0f = *((f32 *) 0x217EC4);
+  var_s0 = 0;
+  (void)&temp_fs1;
   temp_fs1 = *((f32 *) 0x217EC8);
   sp40 = D_217EB8;
   do
@@ -36,7 +38,9 @@ void func_802B9B60(s32 arg0, unsigned short arg1, void *arg2)
   }
   while (var_s0 < 6U);
   var_s0_2 = 0;
+  (void)&temp_fs1_2;
   temp_fs1_2 = *((f32 *) 0x217ED4);
+  (void)&temp_fs1f;
   temp_fs1f = *((f32 *) 0x217ED8);
   do
   {
