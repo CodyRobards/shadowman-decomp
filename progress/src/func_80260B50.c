@@ -17,6 +17,7 @@ char *out;
     s32 found;
     void *rec;
     void *tbl;
+    s32 off;
 
     if (D_80030C54 == NULL) {
         n = D_8005E9D4 + 1;
@@ -39,9 +40,10 @@ char *out;
 __repair_literal = 0;
 
                         if (*(s16 *)((char *)tbl + 0x22) > __repair_literal) {
+                            off = 0;
                             out = base;
                             do {
-                                s16 *e = (s16 *)(j * 0x1C + *(s32 *)((char *)tbl + 0xC));
+                                s16 *e = (s16 *)(off + *(s32 *)((char *)tbl + 0xC));
                                 if (e[0] == 0) {
                                     s32 f;
                                     s32 q;
@@ -58,7 +60,7 @@ __repair_literal = 0;
                                         } while (q < cnt);
                                     }
                                     if (f == 0) {
-                                        s16 v = *(s16 *)(j * 0x1C + *(s32 *)((char *)tbl + 0xC) + 2);
+                                        s16 v = *(s16 *)(off + *(s32 *)((char *)tbl + 0xC) + 2);
                                         if (v < n) {
                                             *(s32 *)out = v;
                                             out += 4;
@@ -66,6 +68,7 @@ __repair_literal = 0;
                                         }
                                     }
                                 }
+                                off += 0x1C;
                                 j += 1;
                             } while (j < *(s16 *)((char *)tbl + 0x22));
                         }

@@ -6979,15 +6979,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d5cddbb84c95ee7d054139916776b8cc86b66a1ee89981a99fb8278b5ed4611a"
  },
  {
-  "function": "func_80260B50",
-  "text": "Unmatched. Two rewrites tried: the m2c draft (saved best 530) and my cleaned-up version (2140, worse, so the saved best stays). Target keeps the D_80030C54 base in s0 and the loop pointer in s1, with a stack spill at 0x10; my version swapped them, so the first diff is the prologue register assignment. Untested next step: restore saved_best and fix only the register assignment (base in s0, loop pointer in s1) before changing the control flow.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795498256.0487764,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
- },
- {
   "function": "func_80246F50",
   "text": "Best is the inherited 1110 (86.7%). Two edits from it were worse. (1) Replacing `*inline_fn(arg1,2,D_80075B40)` with `temp_v1_2` gave 1520. (2) Declaring D_8002DBD0 as `extern char[]` and D_80075B40 as `extern u16[]`, with byte-offset arithmetic, gave 2500. Open differences: the target uses `sll $v1,$s2,4` (stride 16 on a byte-addressed base) and `lhu` for the D_80075B40 load, while the candidate uses `sll 6` from the long-typed D_8002DBD0 scaling. The second attempt also mis-scheduled the D_8007DB78 address.\nKeep the inherited long-typed D_8002DBD0 and fix only the 0x10 stride and the u16 load for D_80075B40 with explicit casts\nNot tested yet. Both single-edit attempts were worse: the lbu change and the byte-array rewrite.",
   "by": "claude-haiku-low-2",
@@ -31060,15 +31051,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1662647893bbe8de44a775ae4b73c5fe545d665a95ec62cd3e63903a0096da84"
  },
  {
-  "function": "func_80260B50",
-  "text": "Best 2140. Clean rewrite ties; its base pointer allocates into $s0 instead of target $s1. Target uses $s0 for D_80030C54 base initially and table pointer later; $s1 advances output by 0x20. Added break to duplicate scan scored 2245; removing it restored 2140. Target sets found flag via beql delay slot and continues scanning. Inner count checks use signed slt/blez.\nClean rewrite tied original at 2140; explicit break in duplicate scan worsened to 2245 and removal recovered 2140.\nTarget keeps global base in $s0 then table pointer; allocated base is $s1 and advances by 0x20. Duplicate scan continues after match and sets flag via branch delay slot.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795621439.397317,
-  "score_before": 2140,
-  "score_after": 2140,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
- },
- {
   "function": "func_80262ADC",
   "text": "Tried 2 rewrites this session, neither matched. (a) if/else-if chain with a shared `return 1` tail: score 1190 (best this session). Target uses `beq $a1,3 ->0x20`, `beq $a1,4 ->0x2c`, default `move $v0,$zero; j` to a shared tail. Candidate emits `bne` forms and reorders the table loads. (b) goto-based single return (`ret` var, `goto done` on default): 2365, worse. Saved best remains 185 (switch version, rev 7c02e709ce0b). Next step: keep the saved switch version and only fix the default path so it jumps to the shared return tail; do not use goto (it adds the j/nop shape wrongly).",
   "by": "claude-haiku-low-2",
@@ -47012,15 +46994,6 @@
   "score_before": 1185,
   "score_after": 1185,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:6197ee833f9a6d0f28559b5f530a0aab3b609b2b505e2f29bec08ad3c9f3fb5f"
- },
- {
-  "function": "func_80260B50",
-  "text": "Current compiler/header recheck of my attempted pointer-cleanup rewrite scored 1097, much worse than inherited historical best 530; restore/review saved_best before using any newer trial. Attempts on pointer arithmetic and declaration order did not improve. Target frame is 0x28 (sw ra @20, s3 @1c, s2 @18, s1 @14, s0 @10), but my C allocates frame 0x2c (ra @24, s4 @20, s3 @1c, s2 @18). Next step: inspect the saved-best's actual current build output and its recorded repair history; focus on producing target's frame/live register allocation by removing/retyping the m2c union temp and aligning the output/table pointer variables with target s1/s0 usage.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795699393.0333786,
-  "score_before": 1097,
-  "score_after": 1097,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
  },
  {
   "function": "func_80233E50",
@@ -63221,15 +63194,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:03bb8626b977a33adef0d034c2523da52f10721436c28a664fe4597c99bc2cca"
  },
  {
-  "function": "func_80260B50",
-  "text": "Not matched. Best 835 (90%) at revision ab81e00f91d71542544e, which is the saved C with a compile in the current build. Remaining diff is in the inner scan: target has `beqz $v0` before the `beql $s0,$zero` block, and the `addiu $s2,$s2,1` count increment is placed differently; $s2 is move-initialised from $zero in my version and $a2 in the target. Next step: move the cnt/j initialisation so the target's `move $a2,$zero` precedes `addiu $a1,$zero,2`, and retry the `if (found == 0)` block as a `beqz` guard instead of nested ifs.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795834932.479602,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
- },
- {
   "function": "func_80243F34",
   "text": "Best this session 1350 (83.9%, 81 vs 84 insns); not matched. Differences: target starts with `beqz $v1` (case 0 as first branch) while ours emits slti/bnez; target computes the sp+0x10 address with addiu and loads `lhu $a1,2(...)`, ours uses `lh 0x12($v0)`. Next step: reorder the switch so case 0 is tested first, and index the sp10 struct via a computed pointer (s16 *) to get the lhu form. Not tried yet. Machine draft references undeclared D_8002D4A8/D8002D4AC, so declare them as extern s32 before drafting again.",
   "by": "claude-haiku-low-2",
@@ -69081,15 +69045,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bb5e5e0ffc2569f2ab85ebfec27ad2c51c173e1aa9feeedf643e011dc4c5f9f1"
  },
  {
-  "function": "func_80260B50",
-  "text": "Not matched. Best verified score is 1485 (revision 1d15bd88be0fa5a73645). The historical 835 revision ab81e00f91d71542544e no longer resolves: get_candidate returns the same 1485 source, so that next step is unavailable. Target inner scan: `beqz $v0` before the `beql $s0,$zero` block; candidate has `beql $v0,$zero` and four `move $s2,$zero`. The sn compile emits pointer-from-integer warnings on the `s32 *` return vs `void *` helpers; fix pointer types before tuning registers.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795903408.3636785,
-  "score_before": 1485,
-  "score_after": 1485,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
- },
- {
   "function": "func_80262844",
   "text": "Recompiled the saved candidate: 710 (91.5%), no change from best. Remaining mismatch is the func_8029EB04 call block: the target places `jal func_8029EB04` with `addiu $a0,$sp,0x18` in its delay slot after a `nop`, and the `lui $v1,%hi(D_8002D490)` / `lw $a0,%lo(...)` pair comes after the call, while ours sets up $a0 before the jal. Also the sp28 zero stores use `move $a2,$zero` in the target. Next step: move the sp18 struct-copy (`*(W3*)temp_v0=*(W3*)sp18`) to after the func_8029EB04 call in C source order, so the $a0 setup falls into the delay slot; leave the D_8002D490 load for last.",
   "by": "claude-haiku-low-4",
@@ -69451,14 +69406,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f14b6b767498afcaaa009a1d8957719bf89514d667c4ca8cde6e5837725ce042"
- },
- {
-  "function": "func_80260B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without a new compile. Current revision 1d15bd88be0fa5a73645 measures 1485 (the handoff's 835 revision no longer resolves). Inner scan differs: target has `beqz $v0` before the `beql $s0,$zero` block; candidate uses `beql $v0,$zero` with four `move $s2,$zero`. The sn-n64-272-0004 compile fails with exit 33, and the machine draft warns about pointer-from-integer on `s32 *`. Next step: rewrite the dedup loop from the target assembly instead of tuning this candidate, and compile the outer `D_80030C54 == NULL` block alone first.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795904431.9933507,
-  "score_before": 530,
-  "score_after": 530
  },
  {
   "function": "func_802C30D8",
@@ -72658,15 +72605,6 @@
   "created_at": 1795939016.0555778,
   "score_before": 611,
   "score_after": 611
- },
- {
-  "function": "func_80260B50",
-  "text": "Saved best 520 (rev 730017d8cb8a) is still the best. A clean rewrite with the inner count test as `cnt > 0` scored 830 (rev 52251b530c3a); it is worse. Differences: the target has `beqz $v0` before `beql $s0,$zero`, so the first compare is a separate test. In the target, `addiu $s2` follows the second beql, and `lh $v0,0x22($s0)` is loaded before the blez. Remaining diffs are mostly register choice for the counters (t1/t2 vs s2/a2).\n\nNext step: from saved_best 520, change only the loop-counter register flow (move `cnt` to t1 and `k` to s2), then compile once. Do not restructure the control flow again.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795939018.9456394,
-  "score_before": 835,
-  "score_after": 830,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
  },
  {
   "function": "func_8026ED38",
@@ -81254,15 +81192,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c738f2058939ab1d76e8794a7a162648eacfe500287f8146e61a8adc970ecf06"
  },
  {
-  "function": "func_80260B50",
-  "text": "Not matched (claude-haiku-5-5). try_local_repairs on rev 730017d8cb8a194b5b47 (6 trials: target_call_arity, call_one_shot_scope, explicit_loop_backedge, signedness, declaration_order, operand_temporary) gave no improvement: best equal 520, others 595-1280. Target starts the first inner loop with `move $a2,$zero` / `lui $v0,%hi(D_8005E9D4)` ordering that the draft does not reproduce. Next step: from the saved 520 draft, fix only the initial register setup of the outer `temp_s3 = D_8005E9D4 + 1` block (order of the lui/lw of D_8005E9D4 versus the move of the a2 zero argument), then compile once. Draft also has a `func_801043F8` call with 2 args vs 3 in the source; check its prototype first.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795969038.4411154,
-  "score_before": 830,
-  "score_after": 520,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
- },
- {
   "function": "func_80262844",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (claude-haiku-5-5). Did not compile in this session; released to stop within the effort budget. Saved candidate 040a487ad92bd4df69f0 still scores 705. Open residual from prior notes: the target's `lw $v1,0x20($s1)` / `bne $v0,$v1` compare uses the other branch encoding (0x14430010 vs ours 0x1443000f), i.e. the compare sense is inverted, and the D_8005EA14 lui should go into $v0. Next step: invert the `arg0->0x20 == func_8026D7D0(...)` test sense (write as `!=` with the branch body reordered) and compile once.",
   "by": "claude-haiku-low-10",
@@ -87055,15 +86984,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:689396d5b5501206fd74f89c9d569b8b2f5ee71b03b8fb40d017ad817804bc09"
  },
  {
-  "function": "func_80260B50",
-  "text": "Rewrote with s32* base/out/p, while(q<cnt) inner scan and base += 8. That scored 1652, worse than saved best 830, and the frame is bigger than the target's (the compiler uses an extra $s4 for the hoisted D_8005EA14 hi). Earlier agents ran 8 local-repair trials without beating 520. This is why I'm stopping at this point. Next step: restore saved_best and try the inner scan as a do-while guarded by cnt>0, with e[1] read once into a local s16.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796152573.2516305,
-  "score_before": 1475,
-  "score_after": 1475,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
- },
- {
   "function": "func_8024EB78",
   "text": "Best remains saved 520. Tried: if/else chain 1715; switch case2-first 1040; switch case0-first with break (no return), temp_a2 shared 845. In all, temp_a2 lands in $a3 (target $a2) with extra `move $a2,$a3` before func_8026E4CC, and case-0 arm sits before the beq s1,2 target block. Next step: from saved best, make temp_a2 a different type (e.g. f32 *base + 0x1C index, or struct pointer with field at 0x1C) so its live range/regalloc picks $a2; also test case 2 handled via `if (temp_s1 == 2)` after a `if (!temp_s1)` arm.",
   "by": "claude-sonnet-5-5-3",
@@ -91951,14 +91871,6 @@
   "score_after": 1045
  },
  {
-  "function": "func_80260B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked to end this session. Saved best 530 (candidate revision 1d15bd88be0fa5a73645 measures 1485 on recheck; the 835 revision no longer resolves). Residual: target has `beqz $v0` before the `beql $s0,$zero` block where the draft uses `beql $v0,$zero`. Next step: rewrite the inner scan so the first guard is `if (v0 != 0)` before the `s0` block, then compile.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796203857.2735322,
-  "score_before": 520,
-  "score_after": 520
- },
- {
   "function": "func_80277800",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Candidate 0df4715c29653b7458ef is permuter output at saved score 1220 (rechecked 1220). It contains inline_fn/inline_fn2/inline_fn23 wrappers, a goto-based __repair_rows block, and an `if (0) goto` artifact, so it is not a readable starting point. The D_800698A0/D_8006973C externs it needs are present in this revision, so the earlier compile error no longer applies. I did not compile it in this session. Next step: rewrite from the assembly rather than repair this candidate. Keep the store sequence to D_8002D2B4, D_800752D8, D_80074F70 and the 0x24/0x28/0x2C float copies from D_8005E9EC, and the loop-free row clear at D_80075568+0x18..0x68.",
   "by": "claude-haiku-low-38",
@@ -92251,14 +92163,6 @@
   "score_after": 1045
  },
  {
-  "function": "func_80260B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop at the low effort budget. Saved draft does not compile (warnings: pointer-from-integer assignments at lines 168 and 179, then SN64 compile failure). Next step: fix the two pointer casts, compile, then compare the inner scan against the target's beqz/beql guard.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796204804.0786967,
-  "score_before": 520,
-  "score_after": 520
- },
- {
   "function": "func_80252E84",
   "text": "Session haiku-low-38: compiled the saved m2c draft once (score 1795, 99 vs 104 insns). Residual: the draft's float field loads/stores go through integer lw/sw (target copies 0x24/0x28/0x2C with lw $t0/$t1/$t2 and lwc1 only at 0x28 for the float update). The draft's lwc1 for the 0x28 field and the 0x7A switch structure are the main mismatch. saved_best (1245, different source) was not restored or compared at this effort level. Next step: restore saved_best via get_candidate(base=\"saved_best\") and try the three-word block copy as a union with integer Words3 plus typed f32 middle field (see share_knowledge note 30064771366) before editing the switch.",
   "by": "claude-haiku-low-38",
@@ -92493,14 +92397,6 @@
   "created_at": 1796205708.9010756,
   "score_before": 1045,
   "score_after": 1045
- },
- {
-  "function": "func_80260B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (auto-assigned after the previous release; released unworked to stay within the session budget). The saved draft still fails to compile: two pointer-from-integer assignments (lines 168 and 179), then the SN64 compile fails. Next step: fix those two casts, compile once for a baseline, then compare the inner scan against the target's beqz/beql guard.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796205712.4606545,
-  "score_before": 520,
-  "score_after": 520
  },
  {
   "function": "func_80250394",
@@ -99436,15 +99332,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ffdf71f6e60bbc49edebcbb422ce9755c4b651ed54630f30f2497ca3825d408d"
  },
  {
-  "function": "func_80260B50",
-  "text": "Saved draft (rev 52251b53) fails to compile as stored (pointer-from-integer warnings). Hoisting block-scope locals (f, q, p, e, v) to function top compiles (rev 6d95216a) at score 1480, worse than the recorded 830. Residual: extra move $s2,$zero copies and beql $v0,$zero where target has beqz; cnt/out/j register shuffle.\nhoisted block-scope locals to function top, compiled once\nscore 1480, first mismatch row 9 (extra zeroing of $s2)",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796276468.991192,
-  "score_before": 1480,
-  "score_after": 1480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
- },
- {
   "function": "func_8026F6BC",
   "text": "Saved score-120 candidate recompiled successfully: score 120, 41 instructions. Residual is four reorder rows: target begins call setup before saving ra/s1, whereas C prologue stores ra/s1 early. Focused next experiment: force delayed callee-saved register use/call grouping, especially stage D_8007AFF8 access differently relative to func_8023CA10. try_local_repairs six variants produced identical score/output. A custom compile hit C89 declaration placement error; baseline restored and verified.",
   "by": "codex-gpt-6-luna-low-20",
@@ -99609,14 +99496,6 @@
   "score_before": 2575,
   "score_after": 1790,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
-  "function": "func_80260B50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending the session early. The saved draft does not compile as stored (pointer-from-integer at two assignments, then SN64 compile fails with exit 33). Next step: fix those two casts, compile once for a baseline, then compare the inner loop.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277669.7000108,
-  "score_before": 520,
-  "score_after": 520
  },
  {
   "function": "func_8027ED5C",
@@ -99787,15 +99666,6 @@
   "score_before": 1790,
   "score_after": 1790,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
-  "function": "func_80260B50",
-  "text": "Compiled the saved draft as stored this session: it builds now (the earlier pointer-from-integer warnings no longer reproduce) and scores 1480; the saved best is 830, so restore saved_best before continuing. Residual: target tests `beqz $v0` where the draft has `beql $v0,$zero` (inner `if (f == 0)`), and the draft has two extra `addiu $s2,$s2,1` / `move $s2,$zero` copies that the target does not have. Next step: restore the saved_best candidate (830) and rewrite only the inner `if (f == 0)` test as a plain early-out to match the beqz.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796278774.149035,
-  "score_before": 1480,
-  "score_after": 1480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
  },
  {
   "function": "func_8027ED5C",
@@ -101748,15 +101618,6 @@
   "created_at": 1796287254.273496,
   "score_before": 12877,
   "score_after": 12877
- },
- {
-  "function": "func_80260B50",
-  "text": "Saved best remains 830 and should be used; a compile of that variant rechecked at 1480 under this claim, so score inputs may differ from historical. Early-exit break in duplicate scan produced 2590 and regressed register/branch layout. Recompiling exact saved source produced 1480. Residual includes target beqz versus C's branch-likely, and target zero-value temporaries/register staging through loop. No superior candidate retained. Next step: inspect exact saved-best diff and compiler inputs; restructure duplicate search into result initialization plus loop whose exit branch yields target beqz $v0, then preserve s16 argument loads and loop registers.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796287285.7991774,
-  "score_before": 1480,
-  "score_after": 1480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
  },
  {
   "function": "func_80278B74",
@@ -107047,24 +106908,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:091f93ec2af0cd008d68a443f388bfaf683240c240b1635637378e80084227a5"
  },
  {
-  "function": "func_80260B50",
-  "text": "Verified best 730, revision f6dd1999cb7b01b78c77. The local zero passed to allocator and then assigned to k fixed the initial argument/register sequence. Hoisting e[1] and using a null-record goto improved the loops. Inner goto guards had identical output at score 930, and replacing the guarded do/while with a for scored 1145. Remaining: j and out swap t1/t2 and GCC duplicates j++ into branch delay slots. Next step: approximate the loop latch with an explicit conditional backedge and preincrement in the test to alter delay-slot scheduling.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796349767.7315094,
-  "score_before": 1480,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
- },
- {
-  "function": "func_80260B50",
-  "text": "Best revision 4500c468c934293637a4, score 730 (91.3%), compiles. 12 differing rows, mostly inner-loop register and branch layout. Next step (untested): make the cnt/q counter the loop index for the store pointer so the target's extra addiu $t1,$t1,1 appears, then recompile.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796349778.361814,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
- },
- {
   "function": "func_8027ED5C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent this session. Residual is the same divide-guard issue as the other divide functions (target bare signed div, candidate adds bnez/break 7). Needs a compiler/flag decision before further source work.",
   "by": "claude-haiku-low-38",
@@ -107353,15 +107196,6 @@
   "score_before": 490,
   "score_after": 490,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4da83d97b78d92a83a50a1b3456ae5ed8eb3672b93e94054ac182281bb43822b"
- },
- {
-  "function": "func_80260B50",
-  "text": "Re-verified best 730 (revision bb1225e1b05b085f120d, same as f6dd1999cb7b01b78c77 source). Remaining diff starts at the inner-loop back edge: target has `bnez $v0` without the `bnel` likely-branch and no extra `addiu $t2,$t2,1` in the loop, and target moves $t1 from $t0 where candidate uses $t2. Full resubmission of the same C produced an identical diff (no new info). Not yet tried: restructuring the cnt/j counters so the store pointer increments through the loop index.\nre-compiled the best candidate unchanged; also the earlier guard/for-loop variants recorded in history\nno change: score 730, 12 differing rows, first at the inner-loop bnel/bnez layout",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796350741.3017735,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
  },
  {
   "function": "func_8027ED5C",
@@ -117168,14 +117002,6 @@
   "created_at": 1796554875.9041424,
   "score_before": 1000,
   "score_after": 1000
- },
- {
-  "function": "func_80260B50",
-  "text": "Claim expired before a judged improvement (score-10 baseline 5553c795d3aeb21c818a). Only 2 register-cycle rows + one branch-likely opcode remain. gcc allocation ranks: pseudo153(j*0x1C byte offset)->a3, pseudo86(cnt)->t0, pseudo80(out)->t2, pseudo81(base)->s1; target wants out->a3, offset->t2, cnt->s1, base->t0. Tried a named offset variable (off=cnt init, off+=0x1C, j++) to split the offset from out's pseudo and change rank order, but compile_and_diff was rejected at Max tries 6/6 before judging. Next step: compile that offset-variable form first; if still swapped, move off's init before out=base or reorder declarations.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796554874.8788302,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_8010D6F8",
@@ -127477,5 +127303,214 @@
   "score_before": 7950,
   "score_after": 335,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:63d1ab03ad9bc2b570b336f2685a597b46e414f30c3a538fd7d2080bb3d52753"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Unmatched. Two rewrites tried: the m2c draft (saved best 530) and my cleaned-up version (2140, worse, so the saved best stays). Target keeps the D_80030C54 base in s0 and the loop pointer in s1, with a stack spill at 0x10; my version swapped them, so the first diff is the prologue register assignment. Untested next step: restore saved_best and fix only the register assignment (base in s0, loop pointer in s1) before changing the control flow.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795498256.0487764,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Best 2140. Clean rewrite ties; its base pointer allocates into $s0 instead of target $s1. Target uses $s0 for D_80030C54 base initially and table pointer later; $s1 advances output by 0x20. Added break to duplicate scan scored 2245; removing it restored 2140. Target sets found flag via beql delay slot and continues scanning. Inner count checks use signed slt/blez.\nClean rewrite tied original at 2140; explicit break in duplicate scan worsened to 2245 and removal recovered 2140.\nTarget keeps global base in $s0 then table pointer; allocated base is $s1 and advances by 0x20. Duplicate scan continues after match and sets flag via branch delay slot.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795621439.397317,
+  "score_before": 2140,
+  "score_after": 2140,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Current compiler/header recheck of my attempted pointer-cleanup rewrite scored 1097, much worse than inherited historical best 530; restore/review saved_best before using any newer trial. Attempts on pointer arithmetic and declaration order did not improve. Target frame is 0x28 (sw ra @20, s3 @1c, s2 @18, s1 @14, s0 @10), but my C allocates frame 0x2c (ra @24, s4 @20, s3 @1c, s2 @18). Next step: inspect the saved-best's actual current build output and its recorded repair history; focus on producing target's frame/live register allocation by removing/retyping the m2c union temp and aligning the output/table pointer variables with target s1/s0 usage.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795699393.0333786,
+  "score_before": 1097,
+  "score_after": 1097,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Not matched. Best 835 (90%) at revision ab81e00f91d71542544e, which is the saved C with a compile in the current build. Remaining diff is in the inner scan: target has `beqz $v0` before the `beql $s0,$zero` block, and the `addiu $s2,$s2,1` count increment is placed differently; $s2 is move-initialised from $zero in my version and $a2 in the target. Next step: move the cnt/j initialisation so the target's `move $a2,$zero` precedes `addiu $a1,$zero,2`, and retry the `if (found == 0)` block as a `beqz` guard instead of nested ifs.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795834932.479602,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Not matched. Best verified score is 1485 (revision 1d15bd88be0fa5a73645). The historical 835 revision ab81e00f91d71542544e no longer resolves: get_candidate returns the same 1485 source, so that next step is unavailable. Target inner scan: `beqz $v0` before the `beql $s0,$zero` block; candidate has `beql $v0,$zero` and four `move $s2,$zero`. The sn compile emits pointer-from-integer warnings on the `s32 *` return vs `void *` helpers; fix pointer types before tuning registers.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795903408.3636785,
+  "score_before": 1485,
+  "score_after": 1485,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without a new compile. Current revision 1d15bd88be0fa5a73645 measures 1485 (the handoff's 835 revision no longer resolves). Inner scan differs: target has `beqz $v0` before the `beql $s0,$zero` block; candidate uses `beql $v0,$zero` with four `move $s2,$zero`. The sn-n64-272-0004 compile fails with exit 33, and the machine draft warns about pointer-from-integer on `s32 *`. Next step: rewrite the dedup loop from the target assembly instead of tuning this candidate, and compile the outer `D_80030C54 == NULL` block alone first.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795904431.9933507,
+  "score_before": 530,
+  "score_after": 530
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Saved best 520 (rev 730017d8cb8a) is still the best. A clean rewrite with the inner count test as `cnt > 0` scored 830 (rev 52251b530c3a); it is worse. Differences: the target has `beqz $v0` before `beql $s0,$zero`, so the first compare is a separate test. In the target, `addiu $s2` follows the second beql, and `lh $v0,0x22($s0)` is loaded before the blez. Remaining diffs are mostly register choice for the counters (t1/t2 vs s2/a2).\n\nNext step: from saved_best 520, change only the loop-counter register flow (move `cnt` to t1 and `k` to s2), then compile once. Do not restructure the control flow again.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795939018.9456394,
+  "score_before": 835,
+  "score_after": 830,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Not matched (claude-haiku-5-5). try_local_repairs on rev 730017d8cb8a194b5b47 (6 trials: target_call_arity, call_one_shot_scope, explicit_loop_backedge, signedness, declaration_order, operand_temporary) gave no improvement: best equal 520, others 595-1280. Target starts the first inner loop with `move $a2,$zero` / `lui $v0,%hi(D_8005E9D4)` ordering that the draft does not reproduce. Next step: from the saved 520 draft, fix only the initial register setup of the outer `temp_s3 = D_8005E9D4 + 1` block (order of the lui/lw of D_8005E9D4 versus the move of the a2 zero argument), then compile once. Draft also has a `func_801043F8` call with 2 args vs 3 in the source; check its prototype first.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795969038.4411154,
+  "score_before": 830,
+  "score_after": 520,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Rewrote with s32* base/out/p, while(q<cnt) inner scan and base += 8. That scored 1652, worse than saved best 830, and the frame is bigger than the target's (the compiler uses an extra $s4 for the hoisted D_8005EA14 hi). Earlier agents ran 8 local-repair trials without beating 520. This is why I'm stopping at this point. Next step: restore saved_best and try the inner scan as a do-while guarded by cnt>0, with e[1] read once into a local s16.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796152573.2516305,
+  "score_before": 1475,
+  "score_after": 1475,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked to end this session. Saved best 530 (candidate revision 1d15bd88be0fa5a73645 measures 1485 on recheck; the 835 revision no longer resolves). Residual: target has `beqz $v0` before the `beql $s0,$zero` block where the draft uses `beql $v0,$zero`. Next step: rewrite the inner scan so the first guard is `if (v0 != 0)` before the `s0` block, then compile.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796203857.2735322,
+  "score_before": 520,
+  "score_after": 520
+ },
+ {
+  "function": "func_80260B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop at the low effort budget. Saved draft does not compile (warnings: pointer-from-integer assignments at lines 168 and 179, then SN64 compile failure). Next step: fix the two pointer casts, compile, then compare the inner scan against the target's beqz/beql guard.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796204804.0786967,
+  "score_before": 520,
+  "score_after": 520
+ },
+ {
+  "function": "func_80260B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (auto-assigned after the previous release; released unworked to stay within the session budget). The saved draft still fails to compile: two pointer-from-integer assignments (lines 168 and 179), then the SN64 compile fails. Next step: fix those two casts, compile once for a baseline, then compare the inner scan against the target's beqz/beql guard.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796205712.4606545,
+  "score_before": 520,
+  "score_after": 520
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Saved draft (rev 52251b53) fails to compile as stored (pointer-from-integer warnings). Hoisting block-scope locals (f, q, p, e, v) to function top compiles (rev 6d95216a) at score 1480, worse than the recorded 830. Residual: extra move $s2,$zero copies and beql $v0,$zero where target has beqz; cnt/out/j register shuffle.\nhoisted block-scope locals to function top, compiled once\nscore 1480, first mismatch row 9 (extra zeroing of $s2)",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796276468.991192,
+  "score_before": 1480,
+  "score_after": 1480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending the session early. The saved draft does not compile as stored (pointer-from-integer at two assignments, then SN64 compile fails with exit 33). Next step: fix those two casts, compile once for a baseline, then compare the inner loop.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796277669.7000108,
+  "score_before": 520,
+  "score_after": 520
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Compiled the saved draft as stored this session: it builds now (the earlier pointer-from-integer warnings no longer reproduce) and scores 1480; the saved best is 830, so restore saved_best before continuing. Residual: target tests `beqz $v0` where the draft has `beql $v0,$zero` (inner `if (f == 0)`), and the draft has two extra `addiu $s2,$s2,1` / `move $s2,$zero` copies that the target does not have. Next step: restore the saved_best candidate (830) and rewrite only the inner `if (f == 0)` test as a plain early-out to match the beqz.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796278774.149035,
+  "score_before": 1480,
+  "score_after": 1480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Saved best remains 830 and should be used; a compile of that variant rechecked at 1480 under this claim, so score inputs may differ from historical. Early-exit break in duplicate scan produced 2590 and regressed register/branch layout. Recompiling exact saved source produced 1480. Residual includes target beqz versus C's branch-likely, and target zero-value temporaries/register staging through loop. No superior candidate retained. Next step: inspect exact saved-best diff and compiler inputs; restructure duplicate search into result initialization plus loop whose exit branch yields target beqz $v0, then preserve s16 argument loads and loop registers.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796287285.7991774,
+  "score_before": 1480,
+  "score_after": 1480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Verified best 730, revision f6dd1999cb7b01b78c77. The local zero passed to allocator and then assigned to k fixed the initial argument/register sequence. Hoisting e[1] and using a null-record goto improved the loops. Inner goto guards had identical output at score 930, and replacing the guarded do/while with a for scored 1145. Remaining: j and out swap t1/t2 and GCC duplicates j++ into branch delay slots. Next step: approximate the loop latch with an explicit conditional backedge and preincrement in the test to alter delay-slot scheduling.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796349767.7315094,
+  "score_before": 1480,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Best revision 4500c468c934293637a4, score 730 (91.3%), compiles. 12 differing rows, mostly inner-loop register and branch layout. Next step (untested): make the cnt/q counter the loop index for the store pointer so the target's extra addiu $t1,$t1,1 appears, then recompile.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796349778.361814,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Re-verified best 730 (revision bb1225e1b05b085f120d, same as f6dd1999cb7b01b78c77 source). Remaining diff starts at the inner-loop back edge: target has `bnez $v0` without the `bnel` likely-branch and no extra `addiu $t2,$t2,1` in the loop, and target moves $t1 from $t0 where candidate uses $t2. Full resubmission of the same C produced an identical diff (no new info). Not yet tried: restructuring the cnt/j counters so the store pointer increments through the loop index.\nre-compiled the best candidate unchanged; also the earlier guard/for-loop variants recorded in history\nno change: score 730, 12 differing rows, first at the inner-loop bnel/bnez layout",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796350741.3017735,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Claim expired before a judged improvement (score-10 baseline 5553c795d3aeb21c818a). Only 2 register-cycle rows + one branch-likely opcode remain. gcc allocation ranks: pseudo153(j*0x1C byte offset)->a3, pseudo86(cnt)->t0, pseudo80(out)->t2, pseudo81(base)->s1; target wants out->a3, offset->t2, cnt->s1, base->t0. Tried a named offset variable (off=cnt init, off+=0x1C, j++) to split the offset from out's pseudo and change rank order, but compile_and_diff was rejected at Max tries 6/6 before judging. Next step: compile that offset-variable form first; if still swapped, move off's init before out=base or reorder declarations.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796554874.8788302,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Baseline 10 rechecked (rev 7f7c198195fcb03e3a41, 84/84 insns). Sole residual: two independent copies emitted in the opposite order - target `move a3,t0; move t2,s1` vs candidate `move t2,s1; move a3,t0` (after the common `move t1,t0`). Tried this session: j=0 after out=base (255), out=base before cnt=0 (215), for-loop inner loop (60), j/out/cnt reorder (215); all worse, the two move rows stayed swapped. This exact 10 source was reached 11 times by 5 agents, so a different dimension is needed.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796734932.4079313,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore30: register-only t1/t2 swap (target j=t1, store=t2). greg: out pri 1.031 -> t1 beats j pri ~1.0 -> t2. Explicit *out store with out=base;j=0 inside count>0 if flips alloc (regs all correct) but scores 75: cnt=0 sinks into blez delay slot, copy order out,j,off not target j,off,out. base[cnt] variant scored 90.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796746552.8847058,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Deep permuter: score 10 \u2192 10; 0 improvements; 4533 candidates tested; 0 cached skips; 0 rejected; 2400s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949674348",
+  "created_at": 1796785346.0795467,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80260B50",
+  "text": "Matched score 0: replaced j*0x1C strength-reduction with explicit s32 off (off=0 before out=base, e/v computed from off, off+=0x1C BEFORE j+=1 at loop end). Off-first init emits move a3,t0 before move t2,s1; off-before-j keeps j+=1 in loop branch delay slot (j-first scored 560/bnel scheduling). Repair category: temporaries.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796860506.8590136,
+  "score_before": 10,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
  }
 ]
