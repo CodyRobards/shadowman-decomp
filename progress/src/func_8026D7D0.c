@@ -26,20 +26,23 @@ u32 __repair_phase_t;
         h ^= c << (i & 7);
         h ^= k;
         n = (c + i) & 7;
-        for (c = 0; c < n; c++) {
-            t = h & 0x80000000;
-            h <<= 1;
-            if (t) {
-                h |= 1;
-            } else {
-                h &= ~1;
-            }
-            __repair_phase_t = k & 1;
-            k >>= 1;
-            if (__repair_phase_t) {
-                k |= 0x80000000;
-            } else {
-                k &= 0x7FFFFFFF;
+        {
+            u32 c_1;
+            for (c_1 = 0; c_1 < n; c_1++) {
+                t = h & 0x80000000;
+                h <<= 1;
+                do { if (t) {
+                    h |= 1;
+                } else {
+                    h &= ~1;
+                }
+                __repair_phase_t = k & 1;
+                k >>= 1; } while (0);
+                if (__repair_phase_t) {
+                    k |= 0x80000000;
+                } else {
+                    k &= 0x7FFFFFFF;
+                }
             }
         }
     }
