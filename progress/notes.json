@@ -12051,15 +12051,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:b58bf08bf5511d3562b7cef95b297f47bca4f8f9179a3d2fd9a425dbeeba1faf"
  },
  {
-  "function": "func_802CA958",
-  "text": "Best candidate score 6746. Local repairs: explicit_loop_backedge worsened to 7403; inferred_record_layout and cfg_integer_lifetimes unchanged. Target starts frame -0x70 and addiu a0,sp,0x18; candidate starts -0x60. Need explain 0x10 frame growth via local lifetime/argument temp. Current mismatch count 104. Continue with another objective after this function.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795540689.2967246,
-  "score_before": 7403,
-  "score_after": 6746,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
- },
- {
   "function": "func_802D1990",
   "text": "Best is 8093 (revision e8c2e1bea7cfc85b417e): explicit *(type*)(base+off) stores plus externs. Target frame is 0x30 (saves ra/s1/s0 at 0x28/0x24/0x20); mine is 0x40. A p[0..2]=0 chunk rewrite for D_8007BE68/BEB8/BE08 scored 8918, worse, so it was reverted. Next step: drop the extra temp so the frame shrinks to 0x30, then match the D_8007BE68 store-block order against target instructions 29-36.\nExplicit (char*)+offset struct stores with externs, compiled as-is.\nScore 8093, frame 0x40 vs target 0x30.",
   "by": "claude-haiku-low-4",
@@ -66824,15 +66815,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:07ad221f50a4c8ac0bb8e938922598654272319badc8690033c438718aa02aa3"
  },
  {
-  "function": "func_802CA958",
-  "text": "Compiled the m2c draft with the undeclared globals removed: score 6746 (66.4%), same as the saved best, so nothing improved. Target frame is -0x70 and ours is -0x60, with the first row differing at the frame setup. Saved registers also sit 0x18 higher in the target (sw $ra at 0x48 vs ours 0x30). Also the target loads the float constants from %lo(D_80075518) and D_8007559C via lui/lwc1 pairs that the draft does not reproduce. Next step: add a 0x10 pad to the locals (u8 pad[16]; if (0) pad[0]=0;) to fix the frame, then recompile and fix the lwc1 constant loads from the lui/%lo pairs. Do not retry the local repairs; they already tried.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795866684.1682825,
-  "score_before": 6746,
-  "score_after": 6746,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
- },
- {
   "function": "func_802DB324",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile of a new candidate made. The inherited m2c draft fails to compile (void-pointer deref on line 171, plus M2C_UNALIGNED32 use). Assembly: 212 insns, frame ~0x58; the first block copies a 4-byte value from a pointer at 0x20 of *(arg0+0x28) using lwl/lwr + swl/swr into a stack local at 0x20($sp), passed as the 6th arg. Two func_80221CE8 call loops over D_8006A4D0 (16 u16 entries, stride 2, 0x18 stride for D_80046398 table) with a branch on temp_fv0 vs temp_fv0f (c.le.s / bc1tl). Next step: rewrite the control flow from the assembly with a typed struct for arg0 instead of void*, and fix the unaligned local copy with a 4-byte memcpy-like struct copy.",
   "by": "claude-haiku-low-11",
@@ -77601,14 +77583,6 @@
   "handoff_inputs": "7a0275194d5aebc3258be950dbea94a317d883a8db186f9cc04678f0efcc8a1a:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
  },
  {
-  "function": "func_802CA958",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved score 6746 (66.4%), unchanged from the m2c draft after removing undeclared globals. Frame differs: target -0x70, ours -0x60; saved regs sit 0x18 higher in target (sw $ra at 0x48 vs 0x30). Target loads float constants via lui/lwc1 from D_80075518 and D_8007559C. Next step: fix the frame size first by finding the extra 0x10 of locals (likely a 4-float or struct temp passed to func_802BAAF8), then recheck register lifetimes.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795956644.1845045,
-  "score_before": 6746,
-  "score_after": 6746
- },
- {
   "function": "func_8029EBBC",
   "text": "Session claim (haiku-low): my rewrite was a stub (67 of 192 insns, score 15195), worse than saved best 8267. Not matched. Cannot get closer in this session: the draft needs a full rebuild of the loop/branch structure and calls, and it uses literal-address globals (0x215DBC etc.) that need real symbols first. Next step: start from saved_best (8267), rebuild control flow from the assembly, then fix the -0xd0 frame (ra at 0xc8, s0 at 0xc0, s1 at 0xc4, f20 spill) before tuning registers.",
   "by": "claude-haiku-low-2",
@@ -79317,15 +79291,6 @@
   "score_before": 4425,
   "score_after": 2815,
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:88ad126014b8382e0e018b5b48e3598c3cf77348d432ec90dc972cb535f203bd"
- },
- {
-  "function": "func_802CA958",
-  "text": "Saved best remains score 6696 with `volatile char frame_pad[16]`; removing pad regressed to 6746, while adding it onto the already padded saved C caused redeclaration. Local repair probes for float_argument_prototype, split_integer_lifetime, split_read_modify_write scored 6756/6696/6696. Target prologue is 0x70 frame and stores ra at 0x48; unpadded candidate used 0x60 and ra at 0x30. First mismatch in saved candidate is prologue emission/context ordering. Tried compile_and_diff with only function body failed due missing declarations/types; no useful compile.\nSaved best already includes frame_pad[16], matching the target 0x70 frame. Removing that local regresses; local repair families did not change score.\nBest remains 6696; no improved candidate.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795962146.8154469,
-  "score_before": 6696,
-  "score_after": 6696,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
  },
  {
   "function": "func_8029B9F8",
@@ -110657,14 +110622,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:1e12a8e71538bd1f3b4fb333364da155d780b296ae4b0b74023e5ce4bca38fdc"
  },
  {
-  "function": "func_802CA958",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in error by the handoff, not worked on this session. Saved best is 6696; the saved candidate has an undeclared-global compile failure (D_8002DBE8 / D_80075568 declared twice with conflicting types). Next step: fix the duplicate and conflicting extern declarations first, then compile again.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796361087.5600748,
-  "score_before": 4022,
-  "score_after": 4022
- },
- {
   "function": "func_802387D8",
   "text": "Claim d4f76bb44cf366afcfd99dde exhausted and automatically released after move-on threshold (4/4 compiles without improvement). Best remains score 3047/80.8%, 156 vs target 159 instructions, revision 102b0f3d3e89789ec4b7 / continuation ef02fa3e2c709ab3f704; recovered unused `f32 sp10;` declaration should be preserved (removing it regressed to 3542). Most recent rebuild after changing unused `outp` pointer to `&sp10` had identical assembly; best target differences unchanged. Diff indicates target `$a2 = $sp+0x14`, candidate `$a2=$sp+0x10`; target uses `swc1 $f1,($t3)` and stack reload 0x10($sp), candidate writes 0x10($sp) differently, plus register/order differences from float global loading. Repair batch `stack_object_extent,stack_padding,statement_group_order` gave no improvement. Need target stack access/layout transformation and outer-loop control/register scheduling.\n\nClaim exhausted and auto-released after 4 compiles without improvement. Best score 3047/80.8%, 156/159 instructions, revision 102b0f3d3e89789ec4b7. Preserve unused `f32 sp10;` (removing it regressed to 3542). Stack mismatch remains: target computes `$a2=$sp+0x14`, candidate `$a2=$sp+0x10`; float/global-load scheduling also differs. Batch stack_object_extent/stack_padding/statement_group_order yielded no improvement. Last `outp=&sp10` edit compiled identically.",
   "by": "codex-gpt-6-luna-low-20",
@@ -110758,15 +110715,6 @@
   "created_at": 1796362130.36187,
   "score_before": 1930,
   "score_after": 1930
- },
- {
-  "function": "func_802CA958",
-  "text": "Release reason: the saved best (4022) came from a different source and the candidate revision 1c514033e37ce44fd86f scores 8651. The fix needs a faithful rebuild of the do/goto mode-branch and the 0x70 frame layout, which is beyond a low-effort pass. Next step: restore saved_best and rebuild the frame and the D_8002DBE8 branch from the target assembly.\ncleaned externs and flattened the mode branch (compiles)\nscore 8651, worse than saved best 4022",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796362222.4712498,
-  "score_before": 9867,
-  "score_after": 8651,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
  },
  {
   "function": "func_80234780",
@@ -111675,15 +111623,6 @@
   "created_at": 1796423501.092833,
   "score_before": 1715,
   "score_after": 1715
- },
- {
-  "function": "func_802CA958",
-  "text": "Dedupe fix: the compile failure is gone. Removed the duplicate D_8002DBE8 extern and the duplicate D_80075568/D_8006 declarations, and flattened the do{}while(0) wrappers. Candidate revision 9b543c4aea95cf2d576a scores 5621 (72% match, 188 vs 201 insns). Saved best (4022) is from a different source, so I did not restore it. Remaining mismatch is the frame: target uses addiu $sp,-0x70 with the 0x18/0x48 layout, candidate uses -0x78 with 0x38/0x50. Also missing are two lui $at,0x22 lwc1 float loads (D_8006 consts at 0x218654..0x218660) that the target does before the loop, and the target hoists them outside the zero-trip guard. Next step: move the four temp_fs* float-constant loads into the `if (D_80052774 > 0)` block and shrink the frame by dropping sp20 so the stack total becomes 0x70.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796423527.0853,
-  "score_before": 5621,
-  "score_after": 5621,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
  },
  {
   "function": "func_802D2254",
@@ -127293,5 +127232,66 @@
   "score_before": 3936,
   "score_after": 3936,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:307fd024e3c6d5c32b47376b9114567e1f90009b0f1ada24d6dfa70fb2505f65"
+ },
+ {
+  "function": "func_802CA958",
+  "text": "Best candidate score 6746. Local repairs: explicit_loop_backedge worsened to 7403; inferred_record_layout and cfg_integer_lifetimes unchanged. Target starts frame -0x70 and addiu a0,sp,0x18; candidate starts -0x60. Need explain 0x10 frame growth via local lifetime/argument temp. Current mismatch count 104. Continue with another objective after this function.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795540689.2967246,
+  "score_before": 7403,
+  "score_after": 6746,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
+ },
+ {
+  "function": "func_802CA958",
+  "text": "Compiled the m2c draft with the undeclared globals removed: score 6746 (66.4%), same as the saved best, so nothing improved. Target frame is -0x70 and ours is -0x60, with the first row differing at the frame setup. Saved registers also sit 0x18 higher in the target (sw $ra at 0x48 vs ours 0x30). Also the target loads the float constants from %lo(D_80075518) and D_8007559C via lui/lwc1 pairs that the draft does not reproduce. Next step: add a 0x10 pad to the locals (u8 pad[16]; if (0) pad[0]=0;) to fix the frame, then recompile and fix the lwc1 constant loads from the lui/%lo pairs. Do not retry the local repairs; they already tried.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795866684.1682825,
+  "score_before": 6746,
+  "score_after": 6746,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
+ },
+ {
+  "function": "func_802CA958",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved score 6746 (66.4%), unchanged from the m2c draft after removing undeclared globals. Frame differs: target -0x70, ours -0x60; saved regs sit 0x18 higher in target (sw $ra at 0x48 vs 0x30). Target loads float constants via lui/lwc1 from D_80075518 and D_8007559C. Next step: fix the frame size first by finding the extra 0x10 of locals (likely a 4-float or struct temp passed to func_802BAAF8), then recheck register lifetimes.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795956644.1845045,
+  "score_before": 6746,
+  "score_after": 6746
+ },
+ {
+  "function": "func_802CA958",
+  "text": "Saved best remains score 6696 with `volatile char frame_pad[16]`; removing pad regressed to 6746, while adding it onto the already padded saved C caused redeclaration. Local repair probes for float_argument_prototype, split_integer_lifetime, split_read_modify_write scored 6756/6696/6696. Target prologue is 0x70 frame and stores ra at 0x48; unpadded candidate used 0x60 and ra at 0x30. First mismatch in saved candidate is prologue emission/context ordering. Tried compile_and_diff with only function body failed due missing declarations/types; no useful compile.\nSaved best already includes frame_pad[16], matching the target 0x70 frame. Removing that local regresses; local repair families did not change score.\nBest remains 6696; no improved candidate.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795962146.8154469,
+  "score_before": 6696,
+  "score_after": 6696,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
+ },
+ {
+  "function": "func_802CA958",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in error by the handoff, not worked on this session. Saved best is 6696; the saved candidate has an undeclared-global compile failure (D_8002DBE8 / D_80075568 declared twice with conflicting types). Next step: fix the duplicate and conflicting extern declarations first, then compile again.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796361087.5600748,
+  "score_before": 4022,
+  "score_after": 4022
+ },
+ {
+  "function": "func_802CA958",
+  "text": "Release reason: the saved best (4022) came from a different source and the candidate revision 1c514033e37ce44fd86f scores 8651. The fix needs a faithful rebuild of the do/goto mode-branch and the 0x70 frame layout, which is beyond a low-effort pass. Next step: restore saved_best and rebuild the frame and the D_8002DBE8 branch from the target assembly.\ncleaned externs and flattened the mode branch (compiles)\nscore 8651, worse than saved best 4022",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796362222.4712498,
+  "score_before": 9867,
+  "score_after": 8651,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
+ },
+ {
+  "function": "func_802CA958",
+  "text": "Dedupe fix: the compile failure is gone. Removed the duplicate D_8002DBE8 extern and the duplicate D_80075568/D_8006 declarations, and flattened the do{}while(0) wrappers. Candidate revision 9b543c4aea95cf2d576a scores 5621 (72% match, 188 vs 201 insns). Saved best (4022) is from a different source, so I did not restore it. Remaining mismatch is the frame: target uses addiu $sp,-0x70 with the 0x18/0x48 layout, candidate uses -0x78 with 0x38/0x50. Also missing are two lui $at,0x22 lwc1 float loads (D_8006 consts at 0x218654..0x218660) that the target does before the loop, and the target hoists them outside the zero-trip guard. Next step: move the four temp_fs* float-constant loads into the `if (D_80052774 > 0)` block and shrink the frame by dropping sp20 so the stack total becomes 0x70.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796423527.0853,
+  "score_before": 5621,
+  "score_after": 5621,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9cc4ceac07aa9ba9f1864c49d51d842331429e0d3e1767aaf28cdc4d16f770ba"
  }
 ]
