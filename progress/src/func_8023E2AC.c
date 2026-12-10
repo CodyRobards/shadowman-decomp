@@ -66,7 +66,6 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
     Part8023E2AC *part;
     Child8023E2AC *child;
     u8 *mtx;
-    u16 flags;
 
     D_80061A10 = arg0->model;
     info = arg1->info;
@@ -80,7 +79,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
         mtx = arg1->matrices;
         flag = 0;
         for (i = 0; i < info->count; i++, part++, mtx += 0x40) {
-            func_802398C8(D_8005EA2C->mtx, mtx, buf);
+            do { func_802398C8(D_8005EA2C->mtx, mtx, buf);
             mask &= func_8023E4F8(part->verts, buf, part->num, &flag);
             if (part->childCount != 0) {
                 child = &info->children[part->childStart];
@@ -88,16 +87,16 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
                     func_802398C8(D_8005EA2C->mtx, child->mtx, buf);
                     mask &= func_8023E4F8(child->verts, buf, child->num, &flag);
                 }
-            }
+            } } while (0);
         }
         if (arg0 == (Obj8023E2AC *) D_80075568) {
             func_802BD278();
         }
         func_8023981C(D_8005EA2C->mtx);
         if (mask == 0) {
-            flags = arg0->flags;
-            if (flag == 0 && (flags & 2)) {
-                flags &= 0xFFFD;
+            mask = arg0->flags;
+            if (flag == 0 && (mask & 2)) {
+                mask &= 0xFFFD;
             }
             if (arg1->extra != 0) {
                 func_8023EB4C(D_80061A10, arg1);
@@ -105,7 +104,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
             if (D_80061A10->flags & 8) {
                 func_802383C0((u8 *) arg0);
             }
-            func_80224240(arg0, (flags >> 1) & 1);
+            func_80224240(arg0, (mask >> 1) & 1);
         }
     }
 }

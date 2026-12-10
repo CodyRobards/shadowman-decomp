@@ -11330,14 +11330,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:c35ba9672ef7da764938446603521d472abbcbcf28299f0e60dc43ff237fe684"
  },
  {
-  "function": "func_8023E2AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Saved m2c draft has repair artifacts (__repair_rows label, goto, M2C_FIELD macros, sp10/sp40 naming) and needs a clean rewrite from the assembly before compiling. Its structure is: a 12-iteration loop scaling 0x3C fields by a constant, then a nested loop over records of 0x3C bytes calling func_8023E4F8 and ANDing results into a mask initialised to 0xFF.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795538729.7511199,
-  "score_before": 4486,
-  "score_after": 4486
- },
- {
   "function": "func_80228A8C",
   "text": "Best 2910 (78.1%) at revision 609a21e21d8f485d7ef5. Frame 0x40 comes from copying D_201424 (5 words) into local struct `Blk5 sp10` passed as &sp10 to func_8022ADB0; this took 4092 -> 2910. Still differing: the target's loop indexes the u16 array differently (target has addiu $a0,$a0,2 x2 and sll $v1,$v1,2 where mine uses addiu 4 and move $v1,$a3), and the D_8007DB68+0xC store appears as lui/lw/sw %lo(D_8007DB74) in mine but not at that point in the target. Tried: `D_8007DB74 &= ~0x7F00` with extern s32 D_8007DB74 (no effect on score). Next step: rewrite the loop with an explicit u16 index (e.g. `for (i = 0; i < n; i++) dst[i] = src[i] | 1;` with index-based indexing) and check whether the target's sll/addiu pattern matches, then reorder the struct copy.",
   "by": "claude-haiku-low-1",
@@ -65552,14 +65544,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cddcee5ece5fa3594328447e118d067c1a4f7ad12dfd44d5b75afe17fca8f196"
  },
  {
-  "function": "func_8023E2AC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted at low effort. The saved m2c draft has repair artifacts (goto, M2C_FIELD macros, sp10/sp40 naming) and needs a clean rewrite from the assembly before the first compile. Structure: a 12-iteration loop scaling the 0x3C-strided f32 field at D_8005EA2C+0x3C by the constant at 0x202628, then a nested loop over 0x3C-byte records calling func_8023E4F8 and ANDing the results into a flag. Next step: rewrite cleanly from get_assembly, then compile before comparing against the saved draft.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795859389.6061702,
-  "score_before": 950,
-  "score_after": 950
- },
- {
   "function": "func_8021FDEC",
   "text": "Cannot get closer in this session: the 12-parameter prototype is likely wrong (target reads caller-stack args at 0x64-0x7c($sp) and has a -0x50 frame), so register tuning is premature. Candidate scores 4727 vs saved best 4420; use saved_best. Next step: get_callers(func_8021FDEC) to recover the real prototype, then model the extra stack args/locals so the frame reaches -0x50 before touching registers.",
   "by": "claude-haiku-low-2",
@@ -74529,15 +74513,6 @@
   "score_after": 1680
  },
  {
-  "function": "func_8023E2AC",
-  "text": "Low-effort attempt by claude-haiku-low-10. Compiled the saved-draft C rewritten without goto/fence macros: score 815 (94.4%), worse than saved best 585. Remaining diffs: loop variable register allocation (target uses s5/s3 for the 12-iter loop and record pointer, candidate uses s1/s2), and the lhu/beqz order at the inner record test (target loads $v1 from ($s3) before the bnez, candidate reorders). Next step: start from saved best 585, not from this 815 rewrite.\nclean rewrite of saved draft: removed goto/__fence_temp macros, declared locals at function scope\nscore 815 vs saved best 585; first diff is register allocation of loop counter (s5 vs s1) and record pointer (s3 vs s2), plus lhu order in inner test",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795948480.0654938,
-  "score_before": 675,
-  "score_after": 675,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
- },
- {
   "function": "func_8022FFB8",
   "text": "Rechecked saved C at score 260; one direct-bound comparison rewrite also scored 260 and reproduced the existing common register/order diff. Next step: try a materially different source representation that preserves the initial global u16 load in a dedicated u16 local and uses it for all outer-loop comparisons; keep the live global address only for the inner loop reload.",
   "by": "codex-gpt-6-luna-low-7",
@@ -75354,15 +75329,6 @@
   "score_before": 1699,
   "score_after": 611,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ee9fb3e7b1f0bb69be955890757dbb935d9f04a026914ec58f86217c35942e6"
- },
- {
-  "function": "func_8023E2AC",
-  "text": "Saved baseline verified at 585; explicit byte-pointer cast for var_s3 address-of offset did not improve score (same 585; 146 vs target 147 instructions). No-op trial likewise unchanged. Residual loop still uses $s1 instead of target $s5; target inner test has lhu $v1,($s3) then branch based on value, candidate register/order differs. An attempted focused rewrite using cast was an ordinary compile; no semantic degradation to best. Suggested next: use fixed-width unsigned short pointer/temporary for record count and restructure condition so count is loaded before branch; separately align first scaling loop counter by avoid var_s5 temp name? Register names compiler assigned not identifiers but accumulator/liveness should be adjusted. Use revision 52e2f329cf01c02118ba or current equivalent.\nbyte pointer cast for var_s3; no-op var_s5 assignment\nattempt altered address expression but output score remained 585",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795951830.1012733,
-  "score_before": 675,
-  "score_after": 585,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
  },
  {
   "function": "func_80232414",
@@ -80594,15 +80560,6 @@
   "score_before": 1865,
   "score_after": 1665,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:611d6fe5f1e9df3f206dc181bd28c1c8e7c99f2048416180096547c31061ba0d"
- },
- {
-  "function": "func_8023E2AC",
-  "text": "Verified baseline retained at score 585. Two pointer-type/cast changes left score and assembly diff unchanged; changing loop counter initialization order worsened to 780. Residual target uses loop count $s5, pointer source $v1 for `addiu $s3,$v1,6`, and `lhu $v1,($s3)` while best uses $s1/$v0/$a0; branch displacement differs by one instruction at nested loop. Next experiment: make the pointer arithmetic use explicit `s8 *` on the loaded m8 field and type the record payload `m8` as pointer rather than s32, then compile.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795969605.5002627,
-  "score_before": 585,
-  "score_after": 585,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
  },
  {
   "function": "func_802308A4",
@@ -102705,15 +102662,6 @@
   "score_after": 1575
  },
  {
-  "function": "func_8023E2AC",
-  "text": "Session (claude-haiku-low): clean rewrite scored 3335 (invented nested loop, wrong). Saved best 980 (rev 17213de2d8031bf3b41b) is the best base; try_local_repairs (split_read_modify_write, sum_shape, statement_swap) gave no improvement (one variant 1415). Remaining diff is register allocation: target keeps the record pointer in $s7 (lw $v1,8($s7)), uses $fp for the D_8005EA2C high half, and walks s5/s3; candidate puts them in $fp/$s2/$s1. Next step: try declaring the record pointer as a separate local (temp_s7 with s7 pressure) before the first loop, or swap the order of the two D_8005EA2C reads.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796298616.15841,
-  "score_before": 3335,
-  "score_after": 980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
- },
- {
   "function": "func_80232414",
   "text": "Unmatched. Saved best (revision a2d6b8f64a428289267e) rechecks at 3825. I compiled a stub of the a<0 branch alone (revision 6bbd4c429a627ec4c6ae, score 10790, 45 of 148 instructions): it is not a usable base. The target's a<0 path starts with `move $a2,$a0`, then `bgez`, then `lw` of D_8002D2B0 into $v1, then `nor $a2,$zero,$a2` (idx = ~a). Next step: keep the saved best as base and rewrite only the a>=0 branch with the do/while wrappers removed, so the recursive calls and the mul.s/add.s block are in place before tuning registers.\npartial a<0 branch rewrite as a standalone stub\n10790 (stub, 45/148 insns); saved best 3825 unchanged",
   "by": "claude-haiku-low-38",
@@ -105112,15 +105060,6 @@
   "score_before": 2120,
   "score_after": 2120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:c35ba9672ef7da764938446603521d472abbcbcf28299f0e60dc43ff237fe684"
- },
- {
-  "function": "func_8023E2AC",
-  "text": "Restored saved_best (historical score 980) and recompiled; current score 4460. Clean rewrite first scored 4515, raw absolute float constant improved it to 4460. Adding a volatile local as a register pressure experiment worsened score to 4603 and shifted stack slots from target 0x40 to 0x44. Best available candidate is saved_best/current 4460; first mismatch is target lw $s7,0x48($t0) vs candidate lw $s5,0x48($t0). Float loop target directly uses lui $at,0x20; lwc1 $f1,0x2628($at), then loads base and advances pointer 4; symbolic constant and indexed array form introduce extra instructions. Item loop target uses addiu $s3,$v1,6 and halfword accesses at 2($s3).\nRestored and recompiled saved candidate; rewrote with typed group/item records, raw float address, and a volatile spill test. Current saved C scores 4460; best score is historical/unverified 980.\nRaw address float constant removes symbolic address formation but failed to materially improve the recompiled saved candidate. Volatile local worsened score and stack layout.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796315611.1027627,
-  "score_before": 4515,
-  "score_after": 4460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
  },
  {
   "function": "func_8021FB8C",
@@ -108196,14 +108135,6 @@
   "created_at": 1796360023.0279043,
   "score_before": 1480,
   "score_after": 1480
- },
- {
-  "function": "func_8023E2AC",
-  "text": "Fresh baseline was 945. The target initializes the first 12-iteration counter in $s5 before func_802397D0, then resets $s5 to zero for the outer loop. Attempt to merge the counters used a textual patch on the declaration instead of the initialization and caused duplicate declarations / missing var_s5_1; no valid compile. Next step: from saved_best, change the first `var_s5_1 = 0` and loop condition/update references to `var_s5` while keeping a single declaration and preserving the later `var_s5 = 0` reset, then compare.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796360025.1882102,
-  "score_before": 570,
-  "score_after": 570
  },
  {
   "function": "func_802316D4",
@@ -111538,15 +111469,6 @@
   "score_before": 3283,
   "score_after": 3283,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a8626fbea3eb0d382c0ddf6f926dfcb2aeff9f221e924f71160af60d234d51ea"
- },
- {
-  "function": "func_8023E2AC",
-  "text": "Clean typed rewrite now saved_best, score 70 (rev 030e6c844ee3cd6cb2f5), 147/147 insns, register-only. Fixes that mattered: typed part(0xC)/child(0x3C) arrays, s16 mask, `if ((D_8002C1B0 = arg0->visible) != 0)`. Remaining: target has i in $s5 and mask in $s4 (swapped in ours), and final `flags` lives in $s4 (ours $s0). Untested next step: drop the `flags` local and reuse `mask` for it (mask = arg0->flags; ... mask &= 0xFFFD; (mask >> 1) & 1), which should raise mask's priority; if it changes lhu/srl, try u16 casts.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796506180.606237,
-  "score_before": 2600,
-  "score_after": 70,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
  },
  {
   "function": "func_802245B8",
@@ -128047,5 +127969,92 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Saved m2c draft has repair artifacts (__repair_rows label, goto, M2C_FIELD macros, sp10/sp40 naming) and needs a clean rewrite from the assembly before compiling. Its structure is: a 12-iteration loop scaling 0x3C fields by a constant, then a nested loop over records of 0x3C bytes calling func_8023E4F8 and ANDing results into a mask initialised to 0xFF.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795538729.7511199,
+  "score_before": 4486,
+  "score_after": 4486
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted at low effort. The saved m2c draft has repair artifacts (goto, M2C_FIELD macros, sp10/sp40 naming) and needs a clean rewrite from the assembly before the first compile. Structure: a 12-iteration loop scaling the 0x3C-strided f32 field at D_8005EA2C+0x3C by the constant at 0x202628, then a nested loop over 0x3C-byte records calling func_8023E4F8 and ANDing the results into a flag. Next step: rewrite cleanly from get_assembly, then compile before comparing against the saved draft.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795859389.6061702,
+  "score_before": 950,
+  "score_after": 950
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "Low-effort attempt by claude-haiku-low-10. Compiled the saved-draft C rewritten without goto/fence macros: score 815 (94.4%), worse than saved best 585. Remaining diffs: loop variable register allocation (target uses s5/s3 for the 12-iter loop and record pointer, candidate uses s1/s2), and the lhu/beqz order at the inner record test (target loads $v1 from ($s3) before the bnez, candidate reorders). Next step: start from saved best 585, not from this 815 rewrite.\nclean rewrite of saved draft: removed goto/__fence_temp macros, declared locals at function scope\nscore 815 vs saved best 585; first diff is register allocation of loop counter (s5 vs s1) and record pointer (s3 vs s2), plus lhu order in inner test",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795948480.0654938,
+  "score_before": 675,
+  "score_after": 675,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "Saved baseline verified at 585; explicit byte-pointer cast for var_s3 address-of offset did not improve score (same 585; 146 vs target 147 instructions). No-op trial likewise unchanged. Residual loop still uses $s1 instead of target $s5; target inner test has lhu $v1,($s3) then branch based on value, candidate register/order differs. An attempted focused rewrite using cast was an ordinary compile; no semantic degradation to best. Suggested next: use fixed-width unsigned short pointer/temporary for record count and restructure condition so count is loaded before branch; separately align first scaling loop counter by avoid var_s5 temp name? Register names compiler assigned not identifiers but accumulator/liveness should be adjusted. Use revision 52e2f329cf01c02118ba or current equivalent.\nbyte pointer cast for var_s3; no-op var_s5 assignment\nattempt altered address expression but output score remained 585",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795951830.1012733,
+  "score_before": 675,
+  "score_after": 585,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "Verified baseline retained at score 585. Two pointer-type/cast changes left score and assembly diff unchanged; changing loop counter initialization order worsened to 780. Residual target uses loop count $s5, pointer source $v1 for `addiu $s3,$v1,6`, and `lhu $v1,($s3)` while best uses $s1/$v0/$a0; branch displacement differs by one instruction at nested loop. Next experiment: make the pointer arithmetic use explicit `s8 *` on the loaded m8 field and type the record payload `m8` as pointer rather than s32, then compile.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795969605.5002627,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "Session (claude-haiku-low): clean rewrite scored 3335 (invented nested loop, wrong). Saved best 980 (rev 17213de2d8031bf3b41b) is the best base; try_local_repairs (split_read_modify_write, sum_shape, statement_swap) gave no improvement (one variant 1415). Remaining diff is register allocation: target keeps the record pointer in $s7 (lw $v1,8($s7)), uses $fp for the D_8005EA2C high half, and walks s5/s3; candidate puts them in $fp/$s2/$s1. Next step: try declaring the record pointer as a separate local (temp_s7 with s7 pressure) before the first loop, or swap the order of the two D_8005EA2C reads.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796298616.15841,
+  "score_before": 3335,
+  "score_after": 980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "Restored saved_best (historical score 980) and recompiled; current score 4460. Clean rewrite first scored 4515, raw absolute float constant improved it to 4460. Adding a volatile local as a register pressure experiment worsened score to 4603 and shifted stack slots from target 0x40 to 0x44. Best available candidate is saved_best/current 4460; first mismatch is target lw $s7,0x48($t0) vs candidate lw $s5,0x48($t0). Float loop target directly uses lui $at,0x20; lwc1 $f1,0x2628($at), then loads base and advances pointer 4; symbolic constant and indexed array form introduce extra instructions. Item loop target uses addiu $s3,$v1,6 and halfword accesses at 2($s3).\nRestored and recompiled saved candidate; rewrote with typed group/item records, raw float address, and a volatile spill test. Current saved C scores 4460; best score is historical/unverified 980.\nRaw address float constant removes symbolic address formation but failed to materially improve the recompiled saved candidate. Volatile local worsened score and stack layout.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796315611.1027627,
+  "score_before": 4515,
+  "score_after": 4460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "Fresh baseline was 945. The target initializes the first 12-iteration counter in $s5 before func_802397D0, then resets $s5 to zero for the outer loop. Attempt to merge the counters used a textual patch on the declaration instead of the initialization and caused duplicate declarations / missing var_s5_1; no valid compile. Next step: from saved_best, change the first `var_s5_1 = 0` and loop condition/update references to `var_s5` while keeping a single declaration and preserving the later `var_s5 = 0` reset, then compare.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796360025.1882102,
+  "score_before": 570,
+  "score_after": 570
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "Clean typed rewrite now saved_best, score 70 (rev 030e6c844ee3cd6cb2f5), 147/147 insns, register-only. Fixes that mattered: typed part(0xC)/child(0x3C) arrays, s16 mask, `if ((D_8002C1B0 = arg0->visible) != 0)`. Remaining: target has i in $s5 and mask in $s4 (swapped in ours), and final `flags` lives in $s4 (ours $s0). Untested next step: drop the `flags` local and reuse `mask` for it (mask = arg0->flags; ... mask &= 0xFFFD; (mask >> 1) & 1), which should raise mask's priority; if it changes lhu/srl, try u16 casts.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796506180.606237,
+  "score_before": 2600,
+  "score_after": 70,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
+ },
+ {
+  "function": "func_8023E2AC",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796868951.769739,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
  }
 ]
