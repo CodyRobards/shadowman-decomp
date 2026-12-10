@@ -92,6 +92,7 @@ typedef struct S_D_80058F4C { s32 unk_00; s32 unk_04; s32 unk_08; s8 unk_0C; u8 
 extern s32 D_8006A5B0;
 void func_802341E4(void *);
 
+extern f32 D_80077CD0[];
 extern f32 D_001020E0;
 extern f32 D_00102458;
 
@@ -148,3 +149,27 @@ typedef struct {
     u8 pad14[0x10];
     S_D_80075568_Position pos;
 } S_D_80075568_Layout;
+
+extern void *jtbl_202100[];
+
+extern f32 D_216354;
+extern f32 D_216358;
+extern f32 D_21635C;
+extern f32 D_216360;
+extern f32 D_216364;
+extern f32 D_216368;
+extern f32 D_21636C;
+extern f32 D_216370;
+extern f32 D_216374;
+extern f32 D_216378;
+extern f32 D_21637C;
+extern f32 D_216380;
+extern f32 D_216384;
+extern f32 D_216388;
+extern f32 D_21638C;
+extern f32 D_216390;
+
+
+extern f32 D_202410;
+extern f32 D_202414;
+

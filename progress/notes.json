@@ -13160,15 +13160,6 @@
   "score_after": 22945
  },
  {
-  "function": "func_802C8128",
-  "text": "Not matched. Best saved score is 25163. My two trials this session were worse: the first failed to compile (missing declarations), and the second, a condensed rewrite, scored 41572 and emits 57 of 441 target instructions, so it is a stub. The 1764-byte body needs the full control flow rebuilt from the saved m2c draft. Next step: fix the draft's M2C_FIELD accesses to plain typed loads. Declare D_8002DBD0, D_80075518, D_80075568 and D_8007558C as symbols, not pointers, so &SYM produces %hi/%lo address arithmetic (the target uses lui %hi(D_8002DBD0) 62 times). Then compile the whole draft once and diff. Keep the block_* labels as gotos.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795546167.4273055,
-  "score_before": 41572,
-  "score_after": 41572,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
- },
- {
   "function": "func_8028D6A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Draft generation blocked by missing jump table at indirect jr; no C candidate available.\nObserved missing jump table error in draft generation.\nNo source candidate.",
   "by": "codex-gpt-6-luna-low-4",
@@ -67209,15 +67200,6 @@
   "score_after": 20726
  },
  {
-  "function": "func_802C8128",
-  "text": "Compiled the m2c draft with gotos removed: score 27215, worse than the saved best 25163, so the saved best stays the starting point. Target 441 insns, mine 445. Differences: (1) the first block reads D_8002DBD0 at +8 and +0x18 as a struct field, but my C compiles to D_8002DBD8 with lw at 0x10. Declare D_8002DBD0 as a struct with the real fields, or write the reads as `*(s32*)((u8*)&D_8002DBD0 + 8)`. (2) Several loads of D_80075518 land on 0x8007551C, so the 0x16/0x22 field offsets are off. (3) The target uses lui $v1 for D_800458AC, mine $a0, which is a register issue. Next step: restore saved_best, then fix only the D_8002DBD0 field access and recheck the 0x8007551C address offsets.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795877978.6391208,
-  "score_before": 27215,
-  "score_after": 27215,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
- },
- {
   "function": "func_802C1EB4",
   "text": "Not measured this session. Two compiles failed: a placeholder source (no func_802C1EB4 symbol), and a hand-shortened rewrite missing the M2C_UNK typedefs (parse error). Inherited candidate revision b71e19f6034b3a022ac3 scores 4596 (400 vs 399 insns, historical). Next step: compile the complete candidate C with M2C typedefs, then read the diff, starting with the D_212078 base-plus-offset expression (idx*0x6C, byte +0xA).",
   "by": "claude-haiku-low-1",
@@ -95337,15 +95319,6 @@
   "score_after": 2630
  },
  {
-  "function": "func_802C8128",
-  "text": "Current session rechecked saved candidate cf2c979dbd9c9e5c6828 at score 13418 (441 target insns vs candidate 444). One attempted declaration change `f32 func_802C9F60/CA1E4` to `s32` worsened to 14244; current saved_best remains 13418. Focused `func_802C7FF4(void)` produced same 13418, repeated diff; lease ended at move-on count. First target mismatch is stack frame -0x28 vs candidate -0x30. Key target has trunc.w.s / mfc1 into $s2 and $s1 after calls; current source's conversion seems not matching. Target repeatedly has `j func_802C8128+0xbc`, candidate uses calls/j to +0xb8 and odd indirect/call shapes. Next step: inspect declarations/callers and represent func_802C9F60/CA1E4 returns as f32 assigned to s32 while correcting function prototype/calling convention only if caller evidence supports it.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796232538.0345633,
-  "score_before": 13418,
-  "score_after": 13418,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
- },
- {
   "function": "func_8010F020",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (claim cap reached). Saved best 125 unchanged. Next step: compile the saved best source once and check whether staging the float constant load at 0x1020F0 before the loop matches the target's hoisting.",
   "by": "claude-haiku-low-38",
@@ -109017,15 +108990,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
- },
- {
-  "function": "func_802C8128",
-  "text": "Saved revision e1d0376abeecab66dccf scored 1600 vs 13418 inherited, 440 vs 441 insns. The direct typed globals restore the original 0x28 frame; a hoisted AnimState pointer rewrite scored 19974. Typed D_8002DBD0 alone was output-equivalent at 13418. The machine draft treated internal jump targets as calls: 81E4, 831C, 8724 and 87E0 are shared argument/call suffixes. Next step: at the four func_8023DF7C calls under animation 0x1B, 0x4B, and 0x4C (including both 0x1B subbranches), return immediately after each call. Their remaining ROM jumps target 0x802C87EC, the final jal before the epilogue, so they should not fall through. The tool auto-released this claim.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796416643.084479,
-  "score_before": 19974,
-  "score_after": 1600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
  },
  {
   "function": "func_8010EFB0",
@@ -127995,5 +127959,67 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
+ },
+ {
+  "function": "func_802C8128",
+  "text": "Not matched. Best saved score is 25163. My two trials this session were worse: the first failed to compile (missing declarations), and the second, a condensed rewrite, scored 41572 and emits 57 of 441 target instructions, so it is a stub. The 1764-byte body needs the full control flow rebuilt from the saved m2c draft. Next step: fix the draft's M2C_FIELD accesses to plain typed loads. Declare D_8002DBD0, D_80075518, D_80075568 and D_8007558C as symbols, not pointers, so &SYM produces %hi/%lo address arithmetic (the target uses lui %hi(D_8002DBD0) 62 times). Then compile the whole draft once and diff. Keep the block_* labels as gotos.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795546167.4273055,
+  "score_before": 41572,
+  "score_after": 41572,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
+ },
+ {
+  "function": "func_802C8128",
+  "text": "Compiled the m2c draft with gotos removed: score 27215, worse than the saved best 25163, so the saved best stays the starting point. Target 441 insns, mine 445. Differences: (1) the first block reads D_8002DBD0 at +8 and +0x18 as a struct field, but my C compiles to D_8002DBD8 with lw at 0x10. Declare D_8002DBD0 as a struct with the real fields, or write the reads as `*(s32*)((u8*)&D_8002DBD0 + 8)`. (2) Several loads of D_80075518 land on 0x8007551C, so the 0x16/0x22 field offsets are off. (3) The target uses lui $v1 for D_800458AC, mine $a0, which is a register issue. Next step: restore saved_best, then fix only the D_8002DBD0 field access and recheck the 0x8007551C address offsets.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795877978.6391208,
+  "score_before": 27215,
+  "score_after": 27215,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
+ },
+ {
+  "function": "func_802C8128",
+  "text": "Current session rechecked saved candidate cf2c979dbd9c9e5c6828 at score 13418 (441 target insns vs candidate 444). One attempted declaration change `f32 func_802C9F60/CA1E4` to `s32` worsened to 14244; current saved_best remains 13418. Focused `func_802C7FF4(void)` produced same 13418, repeated diff; lease ended at move-on count. First target mismatch is stack frame -0x28 vs candidate -0x30. Key target has trunc.w.s / mfc1 into $s2 and $s1 after calls; current source's conversion seems not matching. Target repeatedly has `j func_802C8128+0xbc`, candidate uses calls/j to +0xb8 and odd indirect/call shapes. Next step: inspect declarations/callers and represent func_802C9F60/CA1E4 returns as f32 assigned to s32 while correcting function prototype/calling convention only if caller evidence supports it.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796232538.0345633,
+  "score_before": 13418,
+  "score_after": 13418,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
+ },
+ {
+  "function": "func_802C8128",
+  "text": "Saved revision e1d0376abeecab66dccf scored 1600 vs 13418 inherited, 440 vs 441 insns. The direct typed globals restore the original 0x28 frame; a hoisted AnimState pointer rewrite scored 19974. Typed D_8002DBD0 alone was output-equivalent at 13418. The machine draft treated internal jump targets as calls: 81E4, 831C, 8724 and 87E0 are shared argument/call suffixes. Next step: at the four func_8023DF7C calls under animation 0x1B, 0x4B, and 0x4C (including both 0x1B subbranches), return immediately after each call. Their remaining ROM jumps target 0x802C87EC, the final jal before the epilogue, so they should not fall through. The tool auto-released this claim.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796416643.084479,
+  "score_before": 19974,
+  "score_after": 1600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
+ },
+ {
+  "function": "func_802C8128",
+  "text": "Saved best revision e1d0376abeecab66dccf score 1600. Remaining diff is tail call optimization: target has three `j func_802C8128+0x6c4` to a common func_8023DF7C(&D_80075568,&D_80075518,arg2,arg3,0x28,2) epilogue at +0x6c4, while C emits direct `jal func_8023DF7C` plus separate stores at each of the three branch sites. Best next untested step: rewrite those three branches to load args and jump via a shared tail-call block/switch structure so SN64 -O2 emits the j tail call; inspect target +0x6c4 epilogue first. Local declaration-order/nested-if variants were neutral, branch inversion worse.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796666842.8833492,
+  "score_before": 1600,
+  "score_after": 1600
+ },
+ {
+  "function": "func_802C8128",
+  "text": "Rechecked baseline and reproduced score 1600; no improvement. Target has three branches that jump into shared call blocks: notably anim 0x1B selects 0x20/0x1F then joins a shared call at .L802C87EC, while candidate emits separate jal+stack stores; another group around .L802C86C8-.L802C8724 shares the call for anim 0x43/0x42 and row field08 cases. No source change compiled. Next step: restructure candidate's anim==0x1B branch and later common transition selection to assign the animation ID in branches, then issue one shared func_8023DF7C call per group; compile and inspect tail merge.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796849264.3420658,
+  "score_before": 1600,
+  "score_after": 1600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
+ },
+ {
+  "function": "func_802C8128",
+  "text": "Handoff (from baseline 1600, rev e1d0376abeecab66dccf): remaining diff is only the 0x1B group tail. Target: after func_802C7FF4() passes, load a0=lo(D_80075568), check D_209890[D_80074BB0].field08 with `bnez v0,(else)`, arm1 sets a2=0x20 then `j +0x6c4` (shared jal block at end, in the D_8002D424&2 region) with delay `addiu v0,2`; arm2 a2=0x1F, a3=0x6E, v0=0x28, sw 0x10($sp), same `j +0x6c4`. Same j for the 0x4B and 0x4C sites. Tried: ternary `s32 id = field08==0 ? 0x20 : 0x1F; call(...,id,0x6E,40,2)` -> regressed to 2041 (emits jal inline + different arm order; target sets a2 per-arm then jumps). Best baseline keeps two literal calls. Next step: make the D_8002D424&2 group's call the LAST identical `jal func_8023DF7C; sw $v0,0x14($sp)` tail in the source order so jump-pass cross-jumping pulls the 0x1B/0x4B/0x4C sites into it; consider reordering those groups or making the 0x41/0x43/0x42 (a3=0xA, arg5=0) chain a single call with computed arg3 so the tail matches.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796862583.2708337,
+  "score_before": 1600,
+  "score_after": 1600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
  }
 ]
