@@ -12503,14 +12503,6 @@
   "score_after": 13422
  },
  {
-  "function": "func_8029AD6C",
-  "text": "Blocked on a build error, not on instruction tuning: the last submitted source omitted the M2C_DEFINES prelude and sp* stack defines, so no valid score exists yet. Handoff: restore the full prelude and sp* defines from the draft (rev 7078d999419026d2cb15), remove the M2C_BITWISE(f64,...) and \"second half of f64\" expressions, then compile. The 0x50 frame and the saved $f20 are the open structural issues.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795543329.0214958,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802B471C",
   "text": "Status: compiles now (rev 6c2b0098284c9ca8de93), score 17186 (27.7%). Not close. Target frame is 0xD8 (saves s0-s3, ra at 0xC0-0xD0), draft frame is 0x38; the locals are far off. Draft also needs the sp-slot layout: target stores the f32 locals at 0x34/0x38/0x3C and 0x28/0x2C/0x30, and the arg0 field loads (0x54,0x58,0x5C,0x84,0x88,0x8C) are done before the func_802968C0 call. Second arm uses f64 at 0x2C, and the constants 0x216A84/88/8C/90 are float literals loaded from ROM addresses. Next step: make the frame 0xD8 by declaring the 0x10-0x9C locals as one struct (or a larger array) so the stack layout matches before touching any arithmetic.",
   "by": "claude-haiku-low-1",
@@ -66794,15 +66786,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52a9816ddf4868534f7096a65415cb02a35452f2a7e4c61f8b6d80617b48bb1d"
  },
  {
-  "function": "func_8029AD6C",
-  "text": "Releasing now, not matched. Best candidate rev 94dd72e0dc99f5b5860f scores 9322 (58.9%). Reason it cannot get closer at low effort: the target frame is 0xd0 against the candidate's 0x48, so the target has many more live locals and spills. Until the frame matches, register and order fixes will not move the score much. Next step: add locals or a padding array to reach a 0xd0 frame, then recompile and check the sw $s0/$s1/$ra offsets at 0xb8-0xc0.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795871958.4541352,
-  "score_before": 9322,
-  "score_after": 9322,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5544e83c9d0162e99f2d552a96f0308632d2f5c8bc04654f7ee43257f847a086"
- },
- {
   "function": "func_802B471C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The saved draft (rev 6c2b0098284c9ca8de93) compiles at score 17186 and is far off: target frame 0xD8 with s0-s3 and ra saved at 0xC0-0xD0, draft frame 0x38. The local f32 slots are at different offsets (target 0x34/0x38/0x3C and 0x28/0x2C/0x30). Next step: rebuild the frame and locals from the target prologue before tuning the arithmetic.",
   "by": "claude-haiku-low-30",
@@ -77420,14 +77403,6 @@
   "score_before": 10677,
   "score_after": 9983,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
- },
- {
-  "function": "func_8029AD6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim is not held idle. The m2c draft has undeclared locals (unkspB3, temp_v0 used as a pointer) and raw-address float constants that need a clean rewrite before compiling. Target frame is 0xd0 per the earlier handoff, and the best saved candidate (9322) has a 0x48 frame, so start by matching frame size. Next step: rewrite from the draft with the full M2C_DEFINES prelude and declarations at the top of the block, then compile_and_diff.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795958475.8842137,
-  "score_before": 9322,
-  "score_after": 9322
  },
  {
   "function": "func_802A75E4",
@@ -89530,15 +89505,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7b9d29218e5d4a2115ffb774c05b4926a9292df1f928df350054fe1c46170c20"
- },
- {
-  "function": "func_8029AD6C",
-  "text": "Current saved candidate 4990 rechecks. local repair families inferred_record_layout, m2c_field_record_view, call_initialization all tied at 4990. Target assembly confirms 0xD0 frame, saves $fs0 at 0xC8; stack objects include 0x10[0x18], locals from 0x28 through 0x40, output 0x44[0x30], scalar 0x74/0x78/0x7C/0x80, 0x90 and vector 0xA0..0xA8, conversion at 0xB0. Draft only allocates 0x88 and misses fs0 save because `temp_f20` lifetime likely isn't extending/typed as saved float; explicit full stack buffers plus `f32 temp_f20` should produce correct frame. Draft's `unkspB3` is actually byte load from sp+0xB3 after storing word at sp+0xB0 (derive with union/byte view or `(u8 *)&spB0)[3]`). Target transforms argument state and call sequences otherwise close in beginning. Compile attempt source construction failed in tool JS syntax before submission; no source change.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796196295.236502,
-  "score_before": 9975,
-  "score_after": 4990,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5544e83c9d0162e99f2d552a96f0308632d2f5c8bc04654f7ee43257f847a086"
  },
  {
   "function": "func_801130C0",
@@ -111237,14 +111203,6 @@
   "score_after": 3877
  },
  {
-  "function": "func_8029AD6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session end so the claim is not held idle. The draft (rev 94b21acebe6cf5eb4f6a) still has undeclared locals and a stray __repair_rows label that need a clean rewrite before any compile.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430301.9600933,
-  "score_before": 4865,
-  "score_after": 4865
- },
- {
   "function": "func_802A4D64",
   "text": "Rewrote the m2c draft into a compiling C version (rev d1b567c8c94239bfbb92). Score 6132, much worse than saved best 912, so the rewrite is discarded. Mismatches: stack frame is -0x70 (target -0x68), saved regs s1/s2 swapped, no sdc1 of $f25 in target, and the float-min branch is c.le.s $f1,$f0 / bc1tl in the target but c.le.s $f0,$f1 / bc1f in the rewrite. Next step: start from saved best (912), fix the frame to -0x68 with s2 as the object pointer, and use the c.le.s/bc1tl form for the min via the `!(thr <= t)` pattern from the shared knowledge.",
   "by": "claude-haiku-low-38",
@@ -111457,14 +111415,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:52a9816ddf4868534f7096a65415cb02a35452f2a7e4c61f8b6d80617b48bb1d"
  },
  {
-  "function": "func_8029AD6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort was low, so I released it without compiling. The draft still has undeclared locals (unkspB3, temp_v0 used as a pointer) and a stray __repair_rows label; it needs a clean rewrite before any compile. Next step: rewrite the draft from the assembly with a declared frame, then compile.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431211.8894033,
-  "score_before": 4865,
-  "score_after": 4865
- },
- {
   "function": "func_802C7ABC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Recovered the saved best (rev 2314a99d65c7b02d74be, score 9440) and the target assembly. Target has a 0x60 frame, and the candidate's locals (sp18/sp1C/sp20/sp28) and the block_53 tail are the likely source of the gap. Next step: compile the candidate once and check the frame size in the diff before changing any registers.",
   "by": "claude-haiku-low-38",
@@ -111672,14 +111622,6 @@
   "score_before": 8093,
   "score_after": 8093,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:52a9816ddf4868534f7096a65415cb02a35452f2a7e4c61f8b6d80617b48bb1d"
- },
- {
-  "function": "func_8029AD6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached right after auto-claim. Draft (rev 94b21acebe6cf5eb4f6a) still has undeclared locals (unkspB3, temp_v0 used as pointer), a stray __repair_rows label, and a misplaced do/while. Next step: rewrite from get_assembly with a declared frame (sp10/sp44 arrays sized from the target), then compile once for a real baseline.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432196.8802137,
-  "score_before": 4865,
-  "score_after": 4865
  },
  {
   "function": "func_802A4D64",
@@ -127617,5 +127559,89 @@
   "score_before": 640,
   "score_after": 435,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5041a852167f3efdf20e4c875eca2ced4c434f34cd6db124b9cf0afa4cc2a175"
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "Blocked on a build error, not on instruction tuning: the last submitted source omitted the M2C_DEFINES prelude and sp* stack defines, so no valid score exists yet. Handoff: restore the full prelude and sp* defines from the draft (rev 7078d999419026d2cb15), remove the M2C_BITWISE(f64,...) and \"second half of f64\" expressions, then compile. The 0x50 frame and the saved $f20 are the open structural issues.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795543329.0214958,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "Releasing now, not matched. Best candidate rev 94dd72e0dc99f5b5860f scores 9322 (58.9%). Reason it cannot get closer at low effort: the target frame is 0xd0 against the candidate's 0x48, so the target has many more live locals and spills. Until the frame matches, register and order fixes will not move the score much. Next step: add locals or a padding array to reach a 0xd0 frame, then recompile and check the sw $s0/$s1/$ra offsets at 0xb8-0xc0.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795871958.4541352,
+  "score_before": 9322,
+  "score_after": 9322,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5544e83c9d0162e99f2d552a96f0308632d2f5c8bc04654f7ee43257f847a086"
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim is not held idle. The m2c draft has undeclared locals (unkspB3, temp_v0 used as a pointer) and raw-address float constants that need a clean rewrite before compiling. Target frame is 0xd0 per the earlier handoff, and the best saved candidate (9322) has a 0x48 frame, so start by matching frame size. Next step: rewrite from the draft with the full M2C_DEFINES prelude and declarations at the top of the block, then compile_and_diff.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795958475.8842137,
+  "score_before": 9322,
+  "score_after": 9322
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "Current saved candidate 4990 rechecks. local repair families inferred_record_layout, m2c_field_record_view, call_initialization all tied at 4990. Target assembly confirms 0xD0 frame, saves $fs0 at 0xC8; stack objects include 0x10[0x18], locals from 0x28 through 0x40, output 0x44[0x30], scalar 0x74/0x78/0x7C/0x80, 0x90 and vector 0xA0..0xA8, conversion at 0xB0. Draft only allocates 0x88 and misses fs0 save because `temp_f20` lifetime likely isn't extending/typed as saved float; explicit full stack buffers plus `f32 temp_f20` should produce correct frame. Draft's `unkspB3` is actually byte load from sp+0xB3 after storing word at sp+0xB0 (derive with union/byte view or `(u8 *)&spB0)[3]`). Target transforms argument state and call sequences otherwise close in beginning. Compile attempt source construction failed in tool JS syntax before submission; no source change.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796196295.236502,
+  "score_before": 9975,
+  "score_after": 4990,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5544e83c9d0162e99f2d552a96f0308632d2f5c8bc04654f7ee43257f847a086"
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at session end so the claim is not held idle. The draft (rev 94b21acebe6cf5eb4f6a) still has undeclared locals and a stray __repair_rows label that need a clean rewrite before any compile.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430301.9600933,
+  "score_before": 4865,
+  "score_after": 4865
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort was low, so I released it without compiling. The draft still has undeclared locals (unkspB3, temp_v0 used as a pointer) and a stray __repair_rows label; it needs a clean rewrite before any compile. Next step: rewrite the draft from the assembly with a declared frame, then compile.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431211.8894033,
+  "score_before": 4865,
+  "score_after": 4865
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached right after auto-claim. Draft (rev 94b21acebe6cf5eb4f6a) still has undeclared locals (unkspB3, temp_v0 used as pointer), a stray __repair_rows label, and a misplaced do/while. Next step: rewrite from get_assembly with a declared frame (sp10/sp44 arrays sized from the target), then compile once for a real baseline.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432196.8802137,
+  "score_before": 4865,
+  "score_after": 4865
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing so the claim isn't left held. The inherited draft (rev 94b21acebe6cf5eb4f6a) still contains m2c scaffolding (M2C_FIELD macros, __base_* locals, `__repair_rows` label, `if (0) goto`, an undeclared `unkspB3` used as a value, and an unassigned `temp_v0` treated as a pointer). It will not compile as written. Next step: discard the scaffolding, rewrite from get_assembly with a declared frame (sp10 as a 0x18-byte array, sp44 as 0x30 bytes, sp28-sp40 as f32 scalars), and compile once to find the first mismatch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620179.7925556,
+  "score_before": 4865,
+  "score_after": 4865
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "Released after a clean rewrite. The inherited m2c draft did not compile. My cleaned version (raw-offset field macros, no scaffolding) compiles but scores 9415, worse than saved best 4865 (rev 94b21acebe6cf5eb4f6a). The main mismatch is the stack frame: the ROM uses addiu $sp,-0xd0 with s0 saved at 0xb8, ra at 0xc0, s1 at 0xbc, sdc1 $f20 at 0xc8. My version uses -0x88.\nClean rewrite with raw-offset field macros and no m2c scaffolding (rev e111e27e86995a7a33bc)\nScore 9415 vs saved 4865. Frame is 0x88, target is 0xd0; the $s0/$ra/$s1/$f20 save slots sit at 0x70-0x80 instead of 0xb8-0xc8.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796621151.3327937,
+  "score_before": 9975,
+  "score_after": 9415,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5544e83c9d0162e99f2d552a96f0308632d2f5c8bc04654f7ee43257f847a086"
+ },
+ {
+  "function": "func_8029AD6C",
+  "text": "Matched rev 8a13756889dc18638aae. Key: func_802973F4 declared (void*, f32) but SN64 emits float bits in $a1 (lui/ori) at both call sites \u2014 do not declare s32 bits param (that mis-schedules move/jal). 12-byte Vec3 struct assignment via *(Vec3*)&dst = *(Vec3*)&src emits lw/sw $t0-$t2 copies. f32 constants via *(f32*)0x215Bxx literals. Tail float->byte conversion: u32 tmp stored to loc.fB0, then loc.f80 = ((u8*)&loc.fB0)[3]. Final blocker was statement order loc.f40 = arg0->unk4C BEFORE loc.f80 = 0xFF.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796871128.155245,
+  "score_before": 8463,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5544e83c9d0162e99f2d552a96f0308632d2f5c8bc04654f7ee43257f847a086"
  }
 ]
