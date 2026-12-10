@@ -55,11 +55,13 @@ void func_8021DFEC(void)
   }
   {
     Task_21DFEC *base = D_8002C1C0;
-    u32 start = D_80053880;
-    t = &base[D_8002C240];
-    t->data_ptr = (u32)D_80053910[D_8002C240];
-    t->data_size = (u32)D_8005387C - start;
-    t->yield_data_ptr = ((u32)D_8005281F >> 4) << 4;
-    t->yield_data_size = 0xC00;
+    Task_21DFEC *t2;
+    u32 *start;
+    t2 = &base[D_8002C240];
+    start = &D_80053880;
+    t2->data_ptr = (u32)D_80053910[D_8002C240];
+    t2->data_size = (u32)D_8005387C - *start;
+    t2->yield_data_ptr = ((u32)D_8005281F >> 4) << 4;
+    t2->yield_data_size = 0xC00;
   }
 }
