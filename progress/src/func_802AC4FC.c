@@ -30,6 +30,7 @@ typedef struct {
 extern H4FC D_8006A510;
 extern V4FC D_8005EA30;
 extern s32 D_8006A5B4;
+extern s16 D_216C2C;
 void func_802A7CD4(void *);
 void func_802401D0(V4FC *, V4FC *, f32);
 s32 func_80109918(void *, s32, s16);
@@ -65,5 +66,5 @@ void func_802AC4FC(O4FC *arg0) {
     } else {
         arg0->plane = NULL;
     }
-    arg0->unk1C = func_80109918(&arg0->pos, 0x7F, *(s16 *)0x216C2C);
+    arg0->unk1C = func_80109918(&arg0->pos, 0x7F, D_216C2C);
 }
