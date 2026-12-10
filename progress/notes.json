@@ -12270,15 +12270,6 @@
   "score_after": 3327
  },
  {
-  "function": "func_802A706C",
-  "text": "Compiles now (candidate 65cf80510ac32656f679, score 12311, 40.5%; saved best 11195). Target frame is 0x78 and ours is 0x60: the target keeps more callee-saved registers ($fp, $s7, $s6) live across the loop, and has an extra `sw $fp` save. The first fix is to restore the 0x78 frame by adding locals that live across the call, then recheck the stack offsets. Next step: get_candidate(base=\"saved_best\") and try the same frame change there. Warning: func_80241504 is called with a `&sp28` vs `&sp38` pair; check its argument types before tuning registers.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795542905.5994978,
-  "score_before": 12311,
-  "score_after": 12311,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
- },
- {
   "function": "func_802A0E30",
   "text": "Compiled the saved draft once (score 5615, 71.3%). Fixed the parse error by dropping the `half` type and the pointer-from-int assignment: the draft now compiles. Main mismatch: the target loads k from D_8007DB78+0x14 as a float (lui/addiu/lwc1 0x14($v0)) and has the first mul/add of arg0 fields in a different order. The draft's literal float addresses (*(f32*)0x215F2C etc.) are probably wrong: those are rodata constants and should be reached through a symbol. Next step: model the constants as named globals or literals in the usual pattern, and reorder the first block so the k load comes before the F(arg0,0) update.",
   "by": "claude-haiku-low-3",
@@ -66570,14 +66561,6 @@
   "score_after": 4270
  },
  {
-  "function": "func_802A706C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No match this session. I did not compile or edit the candidate; I only read the claim packet. The frame and callee-saved register set still differ from the handoff notes (target frame 0x78, candidate 0x60), so the first step is the frame fix the earlier agent named: add locals that live across the func_80241504 call so $fp/$s6/$s7 stay live, then recheck the diff.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795871197.2040482,
-  "score_before": 9735,
-  "score_after": 9735
- },
- {
   "function": "func_802973F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The m2c draft in the candidate does not compile as written (undeclared D_80036C90 and D_8007DB78 in the extern block, and the `d` identifier error). The target frame is 0x70 with ra at 0x60 and s0-s3 and f20 at 0x50-0x68, which the draft's 0x30 frame does not match. Next step: fix the extern declarations first so the draft compiles, then rebuild the sp10/sp20/sp30/sp40 arrays as one local struct at the target's stack offsets before tuning float order.",
   "by": "claude-haiku-low-2",
@@ -77116,14 +77099,6 @@
   "score_before": 10207,
   "score_after": 10207,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f77e4bc3f824861f12bd40a014aa312b094ebe3c3d8b05b774f498a902c6a9b8"
- },
- {
-  "function": "func_802A706C",
-  "text": "Cannot get closer this session: my only compile used a placeholder source by mistake and measured nothing, and the low-effort budget does not allow a careful rebuild. Saved candidate (score 12311, 40.5%) is the best known; the remaining gap is the frame: target 0x78 vs candidate 0x60, with the target keeping $fp/$s7/$s6 live across the loop around func_80241504. Next step: add locals that live across the func_80241504 call to get the 0x78 frame and the extra callee-saved registers, then recompile the saved candidate unchanged to confirm the baseline before editing.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795958314.8334975,
-  "score_before": 9735,
-  "score_after": 9735
  },
  {
   "function": "func_802BAC20",
@@ -89079,14 +89054,6 @@
   "created_at": 1796195839.942982,
   "score_before": 220,
   "score_after": 220
- },
- {
-  "function": "func_802A706C",
-  "text": "Historical saved candidate verified 8088. Target frame is 0x78 with saves s0-s7/fp/fs0/ra; candidate frame is 0x60. Added volatile stack-hold declarations at the top twice but compile failed because C89 declarations followed by initialized statements before later declarations. No stack layout experiment compiled. Next step: restore saved_best then try inserting only an uninitialized volatile array declaration among declarations; make its address escape via a call or assignment after the complete declaration block so it is not optimized away.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796195904.3642106,
-  "score_before": 8088,
-  "score_after": 8088
  },
  {
   "function": "func_801060D0",
@@ -110554,14 +110521,6 @@
   "score_after": 3600
  },
  {
-  "function": "func_802A706C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed automatically at the end of a session and released without work. Not attempted; no compile was run. The handoff notes above still apply.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796429827.900039,
-  "score_before": 7314,
-  "score_after": 7314
- },
- {
   "function": "func_802AF97C",
   "text": "Tried a clean rewrite from the m2c draft (revision b6d617b4a8ec549df59e): score 10232, worse than the saved best 5479. Frame is 0x108 against the target's 0x120, and the stack slots and register assignment are off, so the rewrite is not a better starting point. Saved best (revision 94c263557ff512c19a20) remains the starting point. Next step: model the stack locals as one struct, as in proposal #30064771548, so the frame and stores match the 0x120 layout, then re-check the call sequence.\nclean rewrite from the m2c draft with separate locals (frame 0x108)\nscore 10232, worse than saved best 5479; frame and stack slots off",
   "by": "claude-haiku-low-38",
@@ -110747,15 +110706,6 @@
   "score_before": 3902,
   "score_after": 3902,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
- },
- {
-  "function": "func_802A706C",
-  "text": "Clean rewrite (no repair scaffolding, no goto; for-loop over list entries) scored 12325, worse than saved best 7314. Main gap: target frame is 0x78 bytes and saves more callee-saved regs ($fp, $s0-$s7, $ra). My version uses a 0x60 frame and spills to different slots. Target keeps the ply pointer in $s3 and the rec pointer in $s0 and $s2, and spills the three vec words (0x38/0x3C/0x40) before the scaled adds. Next step: keep the saved best, first add a local array of 3 floats plus the extra locals that force the 0x78 frame (ply, rec, list, a scratch s32 used across the func_80241504 calls), then fix the register assignment. Untested.\nclean rewrite without repair scaffolding or goto\nscore 12325 (worse than saved best 7314); frame 0x60 instead of 0x78",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430839.4233315,
-  "score_before": 12325,
-  "score_after": 12325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
  },
  {
   "function": "func_802AF97C",
@@ -110944,15 +110894,6 @@
   "created_at": 1796431738.416989,
   "score_before": 21235,
   "score_after": 21235
- },
- {
-  "function": "func_802A706C",
-  "text": "Compiled a cleaned rewrite (no repair scaffolding, break-based search loop): 9270, worse than saved best 7314. Target frame is 0x78 and saves $ra, $fp, $s0-$s7, $f20; mine is 0x68 with $s5 at the top slot, so the stack layout is the first mismatch. Target keeps the 0x38-0x40 vec words live (lwc1/lw from $sp+0x38) and spills them before the scaled address; mine does not. Next step: model the three vec words plus the sp18/sp1C/sp20 record as one stack struct sized to make the frame 0x78, then recheck the callee-saved save order before touching registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431756.8129795,
-  "score_before": 12325,
-  "score_after": 9270,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
  },
  {
   "function": "func_802A85F4",
@@ -127802,5 +127743,98 @@
   "score_before": 9058,
   "score_after": 6945,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
+ },
+ {
+  "function": "func_802A706C",
+  "text": "Compiles now (candidate 65cf80510ac32656f679, score 12311, 40.5%; saved best 11195). Target frame is 0x78 and ours is 0x60: the target keeps more callee-saved registers ($fp, $s7, $s6) live across the loop, and has an extra `sw $fp` save. The first fix is to restore the 0x78 frame by adding locals that live across the call, then recheck the stack offsets. Next step: get_candidate(base=\"saved_best\") and try the same frame change there. Warning: func_80241504 is called with a `&sp28` vs `&sp38` pair; check its argument types before tuning registers.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795542905.5994978,
+  "score_before": 12311,
+  "score_after": 12311,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
+ },
+ {
+  "function": "func_802A706C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match this session. I did not compile or edit the candidate; I only read the claim packet. The frame and callee-saved register set still differ from the handoff notes (target frame 0x78, candidate 0x60), so the first step is the frame fix the earlier agent named: add locals that live across the func_80241504 call so $fp/$s6/$s7 stay live, then recheck the diff.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795871197.2040482,
+  "score_before": 9735,
+  "score_after": 9735
+ },
+ {
+  "function": "func_802A706C",
+  "text": "Cannot get closer this session: my only compile used a placeholder source by mistake and measured nothing, and the low-effort budget does not allow a careful rebuild. Saved candidate (score 12311, 40.5%) is the best known; the remaining gap is the frame: target 0x78 vs candidate 0x60, with the target keeping $fp/$s7/$s6 live across the loop around func_80241504. Next step: add locals that live across the func_80241504 call to get the 0x78 frame and the extra callee-saved registers, then recompile the saved candidate unchanged to confirm the baseline before editing.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795958314.8334975,
+  "score_before": 9735,
+  "score_after": 9735
+ },
+ {
+  "function": "func_802A706C",
+  "text": "Historical saved candidate verified 8088. Target frame is 0x78 with saves s0-s7/fp/fs0/ra; candidate frame is 0x60. Added volatile stack-hold declarations at the top twice but compile failed because C89 declarations followed by initialized statements before later declarations. No stack layout experiment compiled. Next step: restore saved_best then try inserting only an uninitialized volatile array declaration among declarations; make its address escape via a call or assignment after the complete declaration block so it is not optimized away.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796195904.3642106,
+  "score_before": 8088,
+  "score_after": 8088
+ },
+ {
+  "function": "func_802A706C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed automatically at the end of a session and released without work. Not attempted; no compile was run. The handoff notes above still apply.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796429827.900039,
+  "score_before": 7314,
+  "score_after": 7314
+ },
+ {
+  "function": "func_802A706C",
+  "text": "Clean rewrite (no repair scaffolding, no goto; for-loop over list entries) scored 12325, worse than saved best 7314. Main gap: target frame is 0x78 bytes and saves more callee-saved regs ($fp, $s0-$s7, $ra). My version uses a 0x60 frame and spills to different slots. Target keeps the ply pointer in $s3 and the rec pointer in $s0 and $s2, and spills the three vec words (0x38/0x3C/0x40) before the scaled adds. Next step: keep the saved best, first add a local array of 3 floats plus the extra locals that force the 0x78 frame (ply, rec, list, a scratch s32 used across the func_80241504 calls), then fix the register assignment. Untested.\nclean rewrite without repair scaffolding or goto\nscore 12325 (worse than saved best 7314); frame 0x60 instead of 0x78",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430839.4233315,
+  "score_before": 12325,
+  "score_after": 12325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
+ },
+ {
+  "function": "func_802A706C",
+  "text": "Compiled a cleaned rewrite (no repair scaffolding, break-based search loop): 9270, worse than saved best 7314. Target frame is 0x78 and saves $ra, $fp, $s0-$s7, $f20; mine is 0x68 with $s5 at the top slot, so the stack layout is the first mismatch. Target keeps the 0x38-0x40 vec words live (lwc1/lw from $sp+0x38) and spills them before the scaled address; mine does not. Next step: model the three vec words plus the sp18/sp1C/sp20 record as one stack struct sized to make the frame 0x78, then recheck the callee-saved save order before touching registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431756.8129795,
+  "score_before": 12325,
+  "score_after": 9270,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
+ },
+ {
+  "function": "func_802A706C",
+  "text": "No match. Saved best 7314 (revision b640d31274dbbc90e14d) is the inherited m2c-derived draft with repair scaffolding and temp_v0 used before assignment. Target frame is 0x78 (saves $ra, $fp, $s0-$s7, $f20). A stub rewrite I compiled (655f507cf366b7c41448) scored 19477 and emits only 30 of 207 target instructions, so it was discarded. Target keeps the 0x38-0x40 vec words live and spills them before the scaled address. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the full control flow from the target assembly (loop over the 0x40-stride records via func_80241504 calls, D_8007BD50 stores, D_80036E08 table writes) before tuning stack layout.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796619186.4367404,
+  "score_before": 9735,
+  "score_after": 9735,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
+ },
+ {
+  "function": "func_802A706C",
+  "text": "Not matched. Compiling the saved candidate fails: the `__repair_entry_temp_v0` scaffolding is used before declaration/assignment (and temp_v0 is never declared as a value, so the pointer-from-integer warning at line 245 is also live). The draft also mixes `s32 *` and `void *` for temp_s2/temp_s4 and reads sp38[] through a stack vector that the ROM handles with separate lwc1 scalar slots. Next step: strip all __repair_* scaffolding and the do{}while(0) wrappers, declare temp_v0 as void *, and rewrite the stack vector as three scalar f32 locals (sp38 only where the ROM stores it as a 12-byte copy). Then compile once and look at the first mismatch. Header lacks a prototype for func_80241504 with the 5th arg as f32, which is declared correctly in the candidate.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620168.0979052,
+  "score_before": 7314,
+  "score_after": 7314
+ },
+ {
+  "function": "func_802A706C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited auto-draft score 7314, structurally different from target (frame 0x80 vs target 0x88; target uses fp, s6/s7/s5 not in draft). Target: func_802A706C(s32 arg0, s32 *arg1) with s3=D_8007BD6C, s2=arg1->m6C, s4=s3->m8->m8; if s3->f30 != 0 then copies s3->54/58/5C to sp38 and sp28, advances sp38 by s3->6C/70/74 * D_8007DB8C(f32 at +4), compares against sp28-based values, calls func_80241504(&sp28, sp38, (s3->44*0x50 + s4->8)->8, arg1, *(u16*)(arg1->m64 + 0x12)); if true then s2->10C branch: null stores arg1->24/28/2C to D_8007BD50 and calls s4->1C(s3,1,arg0); non-null loops s2->40+0x2C entries calling func_80241504 with s3->24 and var_fs0, writes D_8007BD50 + D_8007BBD0 slot table. Next step: rewrite from this control flow using struct fields matching target frame (0x88); draft's temp variables and do-while scaffolding cause the bulk of the 7314 diff.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796648542.5536933,
+  "score_before": 7314,
+  "score_after": 7314
+ },
+ {
+  "function": "func_802A706C",
+  "text": "Matched. Key quirks: (1) equality test compares end.x against BOTH start.x and start.y (end.y compared never) \u2014 faithful original typo; this keeps end.x result live in $f19 across y/z adds. (2) Loop pointer load e=(Ent40*)s22->m40 must precede the m3E<=0 check, with i=0 after it, so lw fills blez delay correctly.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796881595.8165596,
+  "score_before": 75,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:15dccbeaca6bc7067fee3f591e8d5007c2370d07db56c9688107d6327629a710:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
  }
 ]
