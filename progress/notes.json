@@ -11832,15 +11832,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:af358f274fb84d6fb685f9ee8da1cd761f2c0eb5d5df1ce14aac2878b996a829"
  },
  {
-  "function": "func_80297BDC",
-  "text": "Supplied draft failed due placeholder `second half of f64`; my clean rewrite compiled but scored 12781 (145 instructions vs 182), so saved best remains unmodified machine draft, which itself needs fixing before compiling. Target frame is 0x78, target saves s1/ra/s0 and f20; my rewrite generated 0x98 and wrong regs. Target transform uses matrix D_8002D390 and output vertex data based at object from func_8021E37C; I mis-modeled vertex vectors and put D_8005EA2C as a float array when assembly uses it as pointer table (`lw a2, D_8005EA2C(v0)`). Next step: inspect assembly from line 0 carefully; fix split double as `*(f64*)((s8*)arg0+0x50)` and explicitly model matrix multiplication with correct strided stack locals, then create output coordinate loop over four vertices using D_8005EA2C indexed pointers, preserving target's -1 counter.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795540343.7972906,
-  "score_before": 12781,
-  "score_after": 12781,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
- },
- {
   "function": "func_802BCB58",
   "text": "Current source compiled score 14083 (22.1%), though object ultimately errors on unresolved `sqrtf`; target actual call addresses/constants should use game symbols. Target frame -0x48, draft -0x78. First asm: init helper(&sp+0x10,0,12); then compares globals; if inactive jumps into common code computing index 5*0x30 via sll/addu/sll, loads D_80075518+0x44. Draft's `i=5*0x30` constant folds and offsets differ. Resolve sqrt/fabs symbol linker diagnostics before further work; target's sqrt likely game helper not libc.",
   "by": "codex-gpt-6-luna-low-4",
@@ -66267,15 +66258,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4d9346fa60e7cc4e5d8486ead960ced6974ce93bffbcf65721ba2255a6c10541"
  },
  {
-  "function": "func_80297BDC",
-  "text": "Not matched. Best saved score is 6462 (earlier attempt). My stub compile scored 14794 with 55 of 182 target instructions: the control flow is missing. Target frame is 0x78 and saves s1, ra, s0 and f20 (sdc1 $f20 at 0x70). Target starts with `move $s1,$a0`, then loads arg0+0xC into $f2 and multiplies by a float constant from `lui $at,0x21` / `lwc1 ...,0x5940($at)`. Do not reuse the m2c draft as is: it needs placeholder address fixes and undeclared data symbols (D_8002D390 is a 3x3 float matrix, D_8005EA2C is a s16 offset table). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the missing 3x3 transform loop over sp18/sp28 from the assembly before tuning registers.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795865768.5288994,
-  "score_before": 14794,
-  "score_after": 14794,
-  "handoff_inputs": "848b41df0412a5ce4a49c396eda1b592acceaf50f7a19b1aa8d0da9063301e16:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
- },
- {
   "function": "func_802AE4E0",
   "text": "Stopped at low effort. My one compile was a stub (score 17697); the saved best (3591) is kept, so recover it with get_candidate(base=\"saved_best\") rather than the stub. Target: 188 insns, frame 0x60 with sw $s1 at 0x2c and $s0 at 0x28, f20-f23 saved. Next step: rebuild the body from the saved best's full control flow (two loops of 6 iterations calling func_802BA1E4/func_80299D50), then fix the frame.",
   "by": "claude-haiku-low-6",
@@ -75479,15 +75461,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4d9346fa60e7cc4e5d8486ead960ced6974ce93bffbcf65721ba2255a6c10541"
  },
  {
-  "function": "func_80297BDC",
-  "text": "Not matched. Restored saved best (4520, historical). My stub rewrite of the control flow scored 14506 with 73 of 182 target instructions, so I dropped it. Target: frame 0x78, saves s1/ra/s0/f20 (sdc1 $f20 at 0x70). Starts with `move $s1,$a0`, then lwc1 of arg0+0xC, mul.s by const from lui $at,0x21 / 0x5940($at). Many mul.s/add.s/swc1 blocks on arg0+0x4C/0x54 and a 12-store sp28 block. Next step: rebuild the full control flow from the target assembly (the stub is missing the loop and sp28 stores) before tuning registers or the frame.\ncompile_and_diff of a simplified stub (loop over sp18, single call tail)\nscore 14506, 73 of 182 target instructions; worse than saved best 4520",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795950929.6596544,
-  "score_before": 4877,
-  "score_after": 4877,
-  "handoff_inputs": "848b41df0412a5ce4a49c396eda1b592acceaf50f7a19b1aa8d0da9063301e16:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
- },
- {
   "function": "func_802A2098",
   "text": "My rewrite (sp18/sp28 locals, shared zero constant, merged var_a0_2 call arms) scored 2712, worse than saved best 2662. Target has frame -0x50 vs candidate -0x58; my version added 9 cvt.d.s and an sdc1 spill, and the float-constant loads are in a different order.\nRewrote the saved draft with sp18/sp28 as local arrays, a shared zero constant, and a single var_a0_2 for both func_80299D50 call arms.\nScored 2712 (worse than saved best 2662). Extra cvt.d.s x9 and an sdc1 spill; frame still -0x58 vs target -0x50; float-constant loads (0x215FD8/0x215FDC, 0x215FE4/0x215FE8) in the wrong order.",
   "by": "claude-haiku-low-9",
@@ -82288,15 +82261,6 @@
   "score_before": 2662,
   "score_after": 2662,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec5804402e32a17ee7bd593a8a2c91b8a71a7337c8b030b6b99ef210fbc95cb2"
- },
- {
-  "function": "func_80297BDC",
-  "text": "Current verified best 4520. Local repair struct variants scored 5120/8708/5099. Reversing first multiply operands improved one variant 5099\u21924520 and matched target operand order (target mul.s f2,f2,f0), but not overall best. Direct store worsened to 4625. Main residual initial scaling uses f4 rather than target f0; subsequent register mismatch cascades. Keep saved best.\nStruct repair families and reverse multiply operand; direct store worse.\nNo improvement over 4520 best; retain saved candidate.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795975062.9236062,
-  "score_before": 4877,
-  "score_after": 4520,
-  "handoff_inputs": "848b41df0412a5ce4a49c396eda1b592acceaf50f7a19b1aa8d0da9063301e16:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
  },
  {
   "function": "func_8029842C",
@@ -108315,14 +108279,6 @@
   "score_after": 5019
  },
  {
-  "function": "func_80297BDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5 low: reviewed the work section only, no new compile. The m2c draft has a broken SN64 compile (undeclared D_8005EA2C at func.sn.i:230 in the draft's own prelude) and a long, messy repair-store layout. Prior best 4520 is historical and not re-verified. Not attempted further at this effort level.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357970.807101,
-  "score_before": 3272,
-  "score_after": 3272
- },
- {
   "function": "func_80280E18",
   "text": "Saved 67457f533197b3c6176b at 110 from rechecked 265. Removed phantom third call arguments (matched func_8027206C has two) and adopted sibling's do/while(0) scoped first-store pointer pattern. Manual remainder via quotient/multiply scored 130. Next step: on the 110 revision, try hoisting just the static source struct base ahead of the angle call to delay the result move until after target's two base setups.",
   "by": "codex-gpt-6.2-sol-low-1",
@@ -108669,14 +108625,6 @@
   "score_after": 10491
  },
  {
-  "function": "func_80297BDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session claim cap reached. The inherited draft does not compile as shipped (undeclared D_8005EA2C in its prelude at func.sn.i:230); declare it as extern before the next compile. Current best 4520 is historical. Next step: fix the D_8005EA2C declaration, then compile and check the initial scaling multiply operand order.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796359104.803494,
-  "score_before": 3272,
-  "score_after": 3272
- },
- {
   "function": "func_8029842C",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5 low: released before any compile, so this is not a new measurement. The candidate (revision dd1d8e01c9578fe2928a) still has the m2c frame and base-pointer shape. Next step: compile the candidate once to get the first mismatch, then fix the frame size (target 0x28, draft 0x30) and make D_8007DB78 a typed base struct.",
   "by": "claude-haiku-low-38",
@@ -108900,14 +108848,6 @@
   "score_before": 10491,
   "score_after": 10491,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4d9346fa60e7cc4e5d8486ead960ced6974ce93bffbcf65721ba2255a6c10541"
- },
- {
-  "function": "func_80297BDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed as the third of three in this session and released without compiling; no work done. Draft fails to compile as shipped: D_8005EA2C is used as a pointer (void *) in the prelude but its extern type conflicts with the undeclared use at func.sn.i:230. Next step: declare D_8005EA2C once as extern and recompile to get a real baseline before editing.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796360560.9806674,
-  "score_before": 3272,
-  "score_after": 3272
  },
  {
   "function": "func_8029842C",
@@ -109881,15 +109821,6 @@
   "score_after": 13121
  },
  {
-  "function": "func_80297BDC",
-  "text": "Releasing: 2 fresh compiles this session (stub 15479, then 14664) are far worse than saved best 3272, and both are stubs covering only 39-53 of 182 target instructions. The saved draft's control flow is the best starting point. Missing pieces: the 3-iteration vector loop (sp18 temps, D_8002D390 matrix multiply, store at stride 0x10 into the output buffer), the 13-word sp28 fill, and the 0x24-stride store loop. Frame size target is -0x78 (ours -0x60). Next step: start from saved_best, rebuild the 3-iteration loop body with 4 stores per iteration, then fix the frame size.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796423173.8874116,
-  "score_before": 15479,
-  "score_after": 14664,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
- },
- {
   "function": "func_8023FC14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Reviewed full target assembly (188 insns). Structure: 4-component sum of squares from a[0..3] (negated on one branch, a2 reduced by 12 when >=12), then sltiu a2,12 -> jr through jtbl_2026D8 (12 cases + default). Case bodies are sqrt of different 4x4-style dot/quad expressions using constant floats at 0x202708, 0x20270C, 0x202710; default path (fallthrough at FEB8) stores sqrtf(0). Blocker: the jump table lives in .bss (no ROM bytes), so the case-to-target mapping cannot be confirmed from the ROM. Saved best (16722) does not compile (sqrtf called with one argument in the draft). Not compiled this session. Next step: confirm whether the table is populated at runtime from ROM data (search for the 0x002026D8 address in other functions' init code) before writing any case bodies.",
   "by": "claude-haiku-low-38",
@@ -110084,15 +110015,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f52a017b78ec9e340026fb133a8a523495788fcb77c9aadfd71b112bdc5b7419"
  },
  {
-  "function": "func_80297BDC",
-  "text": "Release request, with the reason it cannot get closer from here: every candidate I can write this session is a stub that omits the 3-iteration matrix loop around D_8002D390 and the 13-word sp28 fill. Those are the parts that make up most of the 182 target instructions, so further tuning of the stub cannot approach the saved best (3272). The saved draft is not compilable as shipped (D_8005EA2C type conflict at func.sn.i:230), so restoring it needs the extern fixed first. Next step: declare D_8005EA2C once as extern, compile the saved draft for a real baseline, then rebuild the loop and the 0x78 frame.\nstub rewrite without the matrix loop or sp28 fill\nscore 13914 vs rechecked saved best 3272; frame 0x70 vs target 0x78",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796424115.3235233,
-  "score_before": 14664,
-  "score_after": 13914,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
- },
- {
   "function": "func_8023FC14",
   "text": "Compiled once: a minimal sum-of-squares plus one sqrtf arm scores 18217, which is worse than the saved best 16722. It covers 38 of 188 target instructions. The target's 12 switch arms (jtbl_2026D8, .bss) and the 0x38 frame with double-precision saves (sdc1 f20-f23) are missing. Next step: restore the saved best and derive each arm's expression from get_assembly, then add the saves and compile once.\nminimal sum-of-squares prelude with one sqrtf arm and no switch\nscore 18217 vs saved best 16722; frame 0x18 vs target 0x38",
   "by": "claude-haiku-low-38",
@@ -110204,14 +110126,6 @@
   "score_before": 7362,
   "score_after": 7159,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0f4e9d500faf53cb27a46629a11797c8d1789fd992e01d7dfbb9608576076598"
- },
- {
-  "function": "func_80297BDC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile this session. Saved best (3272) is a repair-laden stub missing the 3-iteration matrix loop and the 13-word sp28 fill. Next step: rebuild cleanly from get_assembly, with the loop and the sp28 fill, stripping the __repair_store temporaries first.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425072.0815516,
-  "score_before": 3272,
-  "score_after": 3272
  },
  {
   "function": "func_8029842C",
@@ -114116,15 +114030,6 @@
   "created_at": 1796525878.228146,
   "score_before": 1245,
   "score_after": 1245
- },
- {
-  "function": "func_80297BDC",
-  "text": "Not matched. My clean typed rewrites scored 4810 (index-based loop) and 5841 (pointer-stepping loop). The saved best of 3272 is still better. What helped: constants loaded as *(f32*)0x215940 and *(f32*)0x215944, and the n store as *(s32*)&sp28[12]=n. Those fixed the first diff rows. Still differs in the 4-iteration loop (counter 3..-1): the target keeps the D_8002D390 matrix address in $a0 and D_8005EA2C in $a2 as hoisted pointer locals before the loop. The target also uses a3=sp+0x18 as the source base with a1 stepping 0x24, -0xC each iteration, and v1=p+0x30 stepping -0x10. Explicit pointer locals for D_8002D390 and D_8005EA2C, assigned before the loop, are untried. Next step: add locals `f32 (*m)[3] = D_8002D390; f32 *o = D_8005EA2C;` before the loop and use them in the body.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796526022.044229,
-  "score_before": 13914,
-  "score_after": 4810,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
  },
  {
   "function": "func_8011A738",
@@ -127643,5 +127548,109 @@
   "score_before": 8463,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5544e83c9d0162e99f2d552a96f0308632d2f5c8bc04654f7ee43257f847a086"
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "Supplied draft failed due placeholder `second half of f64`; my clean rewrite compiled but scored 12781 (145 instructions vs 182), so saved best remains unmodified machine draft, which itself needs fixing before compiling. Target frame is 0x78, target saves s1/ra/s0 and f20; my rewrite generated 0x98 and wrong regs. Target transform uses matrix D_8002D390 and output vertex data based at object from func_8021E37C; I mis-modeled vertex vectors and put D_8005EA2C as a float array when assembly uses it as pointer table (`lw a2, D_8005EA2C(v0)`). Next step: inspect assembly from line 0 carefully; fix split double as `*(f64*)((s8*)arg0+0x50)` and explicitly model matrix multiplication with correct strided stack locals, then create output coordinate loop over four vertices using D_8005EA2C indexed pointers, preserving target's -1 counter.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795540343.7972906,
+  "score_before": 12781,
+  "score_after": 12781,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "Not matched. Best saved score is 6462 (earlier attempt). My stub compile scored 14794 with 55 of 182 target instructions: the control flow is missing. Target frame is 0x78 and saves s1, ra, s0 and f20 (sdc1 $f20 at 0x70). Target starts with `move $s1,$a0`, then loads arg0+0xC into $f2 and multiplies by a float constant from `lui $at,0x21` / `lwc1 ...,0x5940($at)`. Do not reuse the m2c draft as is: it needs placeholder address fixes and undeclared data symbols (D_8002D390 is a 3x3 float matrix, D_8005EA2C is a s16 offset table). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the missing 3x3 transform loop over sp18/sp28 from the assembly before tuning registers.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795865768.5288994,
+  "score_before": 14794,
+  "score_after": 14794,
+  "handoff_inputs": "848b41df0412a5ce4a49c396eda1b592acceaf50f7a19b1aa8d0da9063301e16:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "Not matched. Restored saved best (4520, historical). My stub rewrite of the control flow scored 14506 with 73 of 182 target instructions, so I dropped it. Target: frame 0x78, saves s1/ra/s0/f20 (sdc1 $f20 at 0x70). Starts with `move $s1,$a0`, then lwc1 of arg0+0xC, mul.s by const from lui $at,0x21 / 0x5940($at). Many mul.s/add.s/swc1 blocks on arg0+0x4C/0x54 and a 12-store sp28 block. Next step: rebuild the full control flow from the target assembly (the stub is missing the loop and sp28 stores) before tuning registers or the frame.\ncompile_and_diff of a simplified stub (loop over sp18, single call tail)\nscore 14506, 73 of 182 target instructions; worse than saved best 4520",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795950929.6596544,
+  "score_before": 4877,
+  "score_after": 4877,
+  "handoff_inputs": "848b41df0412a5ce4a49c396eda1b592acceaf50f7a19b1aa8d0da9063301e16:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "Current verified best 4520. Local repair struct variants scored 5120/8708/5099. Reversing first multiply operands improved one variant 5099\u21924520 and matched target operand order (target mul.s f2,f2,f0), but not overall best. Direct store worsened to 4625. Main residual initial scaling uses f4 rather than target f0; subsequent register mismatch cascades. Keep saved best.\nStruct repair families and reverse multiply operand; direct store worse.\nNo improvement over 4520 best; retain saved candidate.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795975062.9236062,
+  "score_before": 4877,
+  "score_after": 4520,
+  "handoff_inputs": "848b41df0412a5ce4a49c396eda1b592acceaf50f7a19b1aa8d0da9063301e16:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-5-5 low: reviewed the work section only, no new compile. The m2c draft has a broken SN64 compile (undeclared D_8005EA2C at func.sn.i:230 in the draft's own prelude) and a long, messy repair-store layout. Prior best 4520 is historical and not re-verified. Not attempted further at this effort level.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357970.807101,
+  "score_before": 3272,
+  "score_after": 3272
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: session claim cap reached. The inherited draft does not compile as shipped (undeclared D_8005EA2C in its prelude at func.sn.i:230); declare it as extern before the next compile. Current best 4520 is historical. Next step: fix the D_8005EA2C declaration, then compile and check the initial scaling multiply operand order.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796359104.803494,
+  "score_before": 3272,
+  "score_after": 3272
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed as the third of three in this session and released without compiling; no work done. Draft fails to compile as shipped: D_8005EA2C is used as a pointer (void *) in the prelude but its extern type conflicts with the undeclared use at func.sn.i:230. Next step: declare D_8005EA2C once as extern and recompile to get a real baseline before editing.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796360560.9806674,
+  "score_before": 3272,
+  "score_after": 3272
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "Releasing: 2 fresh compiles this session (stub 15479, then 14664) are far worse than saved best 3272, and both are stubs covering only 39-53 of 182 target instructions. The saved draft's control flow is the best starting point. Missing pieces: the 3-iteration vector loop (sp18 temps, D_8002D390 matrix multiply, store at stride 0x10 into the output buffer), the 13-word sp28 fill, and the 0x24-stride store loop. Frame size target is -0x78 (ours -0x60). Next step: start from saved_best, rebuild the 3-iteration loop body with 4 stores per iteration, then fix the frame size.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796423173.8874116,
+  "score_before": 15479,
+  "score_after": 14664,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "Release request, with the reason it cannot get closer from here: every candidate I can write this session is a stub that omits the 3-iteration matrix loop around D_8002D390 and the 13-word sp28 fill. Those are the parts that make up most of the 182 target instructions, so further tuning of the stub cannot approach the saved best (3272). The saved draft is not compilable as shipped (D_8005EA2C type conflict at func.sn.i:230), so restoring it needs the extern fixed first. Next step: declare D_8005EA2C once as extern, compile the saved draft for a real baseline, then rebuild the loop and the 0x78 frame.\nstub rewrite without the matrix loop or sp28 fill\nscore 13914 vs rechecked saved best 3272; frame 0x70 vs target 0x78",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796424115.3235233,
+  "score_before": 14664,
+  "score_after": 13914,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile this session. Saved best (3272) is a repair-laden stub missing the 3-iteration matrix loop and the 13-word sp28 fill. Next step: rebuild cleanly from get_assembly, with the loop and the sp28 fill, stripping the __repair_store temporaries first.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425072.0815516,
+  "score_before": 3272,
+  "score_after": 3272
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "Not matched. My clean typed rewrites scored 4810 (index-based loop) and 5841 (pointer-stepping loop). The saved best of 3272 is still better. What helped: constants loaded as *(f32*)0x215940 and *(f32*)0x215944, and the n store as *(s32*)&sp28[12]=n. Those fixed the first diff rows. Still differs in the 4-iteration loop (counter 3..-1): the target keeps the D_8002D390 matrix address in $a0 and D_8005EA2C in $a2 as hoisted pointer locals before the loop. The target also uses a3=sp+0x18 as the source base with a1 stepping 0x24, -0xC each iteration, and v1=p+0x30 stepping -0x10. Explicit pointer locals for D_8002D390 and D_8005EA2C, assigned before the loop, are untried. Next step: add locals `f32 (*m)[3] = D_8002D390; f32 *o = D_8005EA2C;` before the loop and use them in the body.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796526022.044229,
+  "score_before": 13914,
+  "score_after": 4810,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
+ },
+ {
+  "function": "func_80297BDC",
+  "text": "Best remains 3272 (rev 0e5212474d92d565a7fb), the repair-laden m2c candidate. Clean typed rebuilds reached 3490 but never beat it in 4 compiles. Measured fixes for a future clean rewrite: extern f32 *D_8005EA2C (not void*), s32 D_8007DB88 with *((f32*)&D_8007DB88+1), direct D_8002C1B0 = func_80296738(0x15), n spill as ((s32*)sp28)[12] before the branch, t1 = *(u8*)((s8*)&sp28[12]+3) - 0x100, and loop source addressing from sp28+0x10+k with k=0x24 stepping -0xC. Target matrix loop still needs hoisted D_8002D390/D_8005EA2C pointers and exact a1/a3 index-base register allocation.\nClean rebuilds of the full matrix loop with indexed and byte-offset forms; best clean score 3490 versus saved 3272.\nRemoving repair stores and correcting global types fixed n truncation/spill and many loop rows, but introduced matrix/address register and ordering differences.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796629069.2173347,
+  "score_before": 3272,
+  "score_after": 3272,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b9a50ca511d9cfc39094b44cc87a10663e0fd5fea5b203680fabd31ac8d5f62c"
  }
 ]
