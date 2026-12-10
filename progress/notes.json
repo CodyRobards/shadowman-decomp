@@ -12407,14 +12407,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:532a99785718fa1893805409ad5211100a29fea59e4184afb04cb78509b3602f"
  },
  {
-  "function": "func_802B10D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The m2c draft (revision 15c329e2163ac034ec3d) is a switch on arg1 with cases 0, 1 and 2, and it uses float constants read as literal addresses (*(f32*)0x216910 etc.) where rodata would be expected. Known draft errors: func_8022EBE8 is declared with no parameters but called with one argument in case 0, and the case 0 body has a different argument count from case 2. Next step: fix those two calls, then compile once to measure the first mismatch before changing structure.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795543373.3682044,
-  "score_before": 13422,
-  "score_after": 13422
- },
- {
   "function": "func_802B83F4",
   "text": "Tried: one hand-written stub compile (9 insns), scored 24554, worse than saved best 10982. Stub was not a real attempt. Moving on because effort is low and the 253-insn body needs a full rewrite. Target: 253 insns, 20x jal func_8023E724, float constants at 0x217D88-0x217DCC. Draft's goto loop (__repair_rows) should be a plain loop over count = M2C_FIELD(temp_s2,s16*,0x3E).\nStub compile only; no full-body attempt.\nWorse than saved best (24554 vs 10982).",
   "by": "claude-haiku-low-4",
@@ -66697,15 +66689,6 @@
   "score_after": 11276
  },
  {
-  "function": "func_802B10D8",
-  "text": "Stalled at 15440 (38.7%), worse than saved best 8095. Compiled the handoff candidate (rev 00b9a9b69cd81b3ca415) once; no improvement. Target has 0x70 frame with s0-s6 and sdc1 $f20-$f24 spills; candidate has 0x60 frame and only s0-s5, so frame/spill layout is wrong. Target does 21x `mov.s $f12,$f20`, which suggests the float args are held in callee-saved FP regs across calls; the candidate reloads from absolute addresses each time. Float literals (*(f32*)0x2169xx) are probably rodata and may need proper globals. Next step: restore saved_best (get_candidate base=saved_best), then add f32 locals to force a 0x70 frame and hold the shared float values in locals across the func_8022EC3C calls before changing the math.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795873228.4427247,
-  "score_before": 15440,
-  "score_after": 15440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:42009f647e14454c2e364e00ff36aba2739e427dce033ee1801a9041e9550e18"
- },
- {
   "function": "func_802DDBC0",
   "text": "Released unworked (claude-haiku-low-8). Machine draft does not parse as C (goto into nested blocks, do{}while(0) wrappers, sp-offset macros on local u8 sp[360]). Saved best 10777 at revision d4fb774dbdf39ceb3ad8; current candidate 19d75194b5209989edec is a 2-instruction stub (26850). Target has a 0x168-byte frame and 269 insns. Next step: restore saved_best with get_candidate, then rewrite the control flow as structured C from the assembly.",
   "by": "claude-haiku-low-8",
@@ -77196,14 +77179,6 @@
   "score_before": 4769,
   "score_after": 4477,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
- },
- {
-  "function": "func_802B10D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile at low effort. The saved machine draft (m2c) is a switch on arg1 with cases 0, 1 and 2. It reads float constants as literal addresses (*(f32*)0x216910 etc.) where rodata is expected, and it calls func_8022EBE8 with an argument although the extern is declared with none. The target has a 0x70 frame with s0-s6 and sdc1 $f20-$f24 spills, and it holds float args in callee-saved FP regs across calls (mov.s $f12,$f20). Next step: fix the func_8022EBE8 prototype to f32(f32), then compile case 0 alone and check whether the callee-saved FP spills appear.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795958902.9927304,
-  "score_before": 8095,
-  "score_after": 8095
  },
  {
   "function": "func_802CA6E0",
@@ -89283,15 +89258,6 @@
   "score_before": 21420,
   "score_after": 21420,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
-  "function": "func_802B10D8",
-  "text": "Rechecked best improved to 2040 from 2255 by correcting D_8007BD50 as a symbol address: *(F32x3 *)((char *)&D_8007BD50 + 0x0). Signature declaration tweaks matched existing callee prototypes but gave no score improvement; declared func_80299D50/func_8029CFA0 as matched void* signatures yet call-site pointers warn due to legacy s32 args. Tried D_8006A510 address-of correction at offset 0x80; score worsened to 2335. Tried temp_fs2 constant 0x216938\u21920x216930; score 2180 (worse). Exact best is revision e6e7eddababeb43cbdee, score 2040. Remaining diff primarily global position vector access at D_8006A510: compiler emits lw via symbol($s0) instead of target symbol address addiu followed by offset loads; four float constants have addresses +8/+4 misaligned in generated code. Next step: try a typed pointer local initialized from &D_8006A510 then offset loads, and correct float constant producer/order from assembly before register tuning.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796196797.9605694,
-  "score_before": 8095,
-  "score_after": 2040,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42009f647e14454c2e364e00ff36aba2739e427dce033ee1801a9041e9550e18"
  },
  {
   "function": "func_8021E744",
@@ -110646,14 +110612,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0f88a6469894f3a5018ba83bfc30f5b27d89c7812cf3bf70375fc08f8391492f"
  },
  {
-  "function": "func_802B10D8",
-  "text": "Not matched. Compiled one hand-simplified rewrite of the supplied candidate: it failed with an incompatible-type assignment at the sp28 struct copy (func.sn.i:164) and a pointer-to-integer warning on func_8029CFA0's second argument (:169). The rewrite also dropped the float-argument expressions, so it was not a fair test. Next step: fix the sp28 copy to a typed f32[3] assignment, pass &D_80036B1C with a proper pointer type, and restore the float constant expressions from the supplied candidate before judging the score. Target layout is a three-way switch on arg1 (0, 1, 2) with a shared sp18/sp28 vector pattern.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431046.7905068,
-  "score_before": 1810,
-  "score_after": 1810
- },
- {
   "function": "func_802A75E4",
   "text": "Claim on func_802B83F4 had already expired before this session's release attempt; its best stayed 2575 after six local repairs with no gain. This session I took func_802A75E4 automatically. Stopping here due to low effort budget.\nFixed the extern D_8007BD5C from s8 to u8 so the candidate compiles; compiled once.\nScore 10236 (unchanged from saved best). Frame is -0x80 vs target -0x60; candidate saves s1/s2 and four f24-f26 doubles that the target does not. Warnings: incompatible pointer assignments at lines 197-198 and arg 2 of func_80235F38 (&D_8007BD70).",
   "by": "claude-haiku-low-38",
@@ -110849,15 +110807,6 @@
   "score_before": 21440,
   "score_after": 21440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
- },
- {
-  "function": "func_802B10D8",
-  "text": "Not matched. Saved best stays 1810 (permuter lane). Cleaned the repair artifacts into a plain rewrite, then tried pointer-typed prototypes and float locals for call args. Scores: 9016 (plain rewrite), 9016 (pointer prototypes, no change), 7722 (float locals a/b/c), 7737 (swapped b/c). Remaining diff is structural: target frame is 0x70 with sdc1 spills of $f20-$f24 at 0x48-0x68 and mov.s $f12,$f20 x8-9; candidate frame is 0x68 with lwc1 from ($s4) x16 and only $f20/$f21 spills. Next step: model the FP values that live across the calls as double-width locals so the callee-saved spill set grows to five doubles, then recheck the frame size before touching arithmetic.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432048.5611434,
-  "score_before": 9016,
-  "score_after": 7722,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:42009f647e14454c2e364e00ff36aba2739e427dce033ee1801a9041e9550e18"
  },
  {
   "function": "func_802A75E4",
@@ -127863,5 +127812,65 @@
   "score_before": 635,
   "score_after": 235,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:f77e4bc3f824861f12bd40a014aa312b094ebe3c3d8b05b774f498a902c6a9b8"
+ },
+ {
+  "function": "func_802B10D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The m2c draft (revision 15c329e2163ac034ec3d) is a switch on arg1 with cases 0, 1 and 2, and it uses float constants read as literal addresses (*(f32*)0x216910 etc.) where rodata would be expected. Known draft errors: func_8022EBE8 is declared with no parameters but called with one argument in case 0, and the case 0 body has a different argument count from case 2. Next step: fix those two calls, then compile once to measure the first mismatch before changing structure.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795543373.3682044,
+  "score_before": 13422,
+  "score_after": 13422
+ },
+ {
+  "function": "func_802B10D8",
+  "text": "Stalled at 15440 (38.7%), worse than saved best 8095. Compiled the handoff candidate (rev 00b9a9b69cd81b3ca415) once; no improvement. Target has 0x70 frame with s0-s6 and sdc1 $f20-$f24 spills; candidate has 0x60 frame and only s0-s5, so frame/spill layout is wrong. Target does 21x `mov.s $f12,$f20`, which suggests the float args are held in callee-saved FP regs across calls; the candidate reloads from absolute addresses each time. Float literals (*(f32*)0x2169xx) are probably rodata and may need proper globals. Next step: restore saved_best (get_candidate base=saved_best), then add f32 locals to force a 0x70 frame and hold the shared float values in locals across the func_8022EC3C calls before changing the math.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795873228.4427247,
+  "score_before": 15440,
+  "score_after": 15440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:42009f647e14454c2e364e00ff36aba2739e427dce033ee1801a9041e9550e18"
+ },
+ {
+  "function": "func_802B10D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile at low effort. The saved machine draft (m2c) is a switch on arg1 with cases 0, 1 and 2. It reads float constants as literal addresses (*(f32*)0x216910 etc.) where rodata is expected, and it calls func_8022EBE8 with an argument although the extern is declared with none. The target has a 0x70 frame with s0-s6 and sdc1 $f20-$f24 spills, and it holds float args in callee-saved FP regs across calls (mov.s $f12,$f20). Next step: fix the func_8022EBE8 prototype to f32(f32), then compile case 0 alone and check whether the callee-saved FP spills appear.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795958902.9927304,
+  "score_before": 8095,
+  "score_after": 8095
+ },
+ {
+  "function": "func_802B10D8",
+  "text": "Rechecked best improved to 2040 from 2255 by correcting D_8007BD50 as a symbol address: *(F32x3 *)((char *)&D_8007BD50 + 0x0). Signature declaration tweaks matched existing callee prototypes but gave no score improvement; declared func_80299D50/func_8029CFA0 as matched void* signatures yet call-site pointers warn due to legacy s32 args. Tried D_8006A510 address-of correction at offset 0x80; score worsened to 2335. Tried temp_fs2 constant 0x216938\u21920x216930; score 2180 (worse). Exact best is revision e6e7eddababeb43cbdee, score 2040. Remaining diff primarily global position vector access at D_8006A510: compiler emits lw via symbol($s0) instead of target symbol address addiu followed by offset loads; four float constants have addresses +8/+4 misaligned in generated code. Next step: try a typed pointer local initialized from &D_8006A510 then offset loads, and correct float constant producer/order from assembly before register tuning.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796196797.9605694,
+  "score_before": 8095,
+  "score_after": 2040,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:42009f647e14454c2e364e00ff36aba2739e427dce033ee1801a9041e9550e18"
+ },
+ {
+  "function": "func_802B10D8",
+  "text": "Not matched. Compiled one hand-simplified rewrite of the supplied candidate: it failed with an incompatible-type assignment at the sp28 struct copy (func.sn.i:164) and a pointer-to-integer warning on func_8029CFA0's second argument (:169). The rewrite also dropped the float-argument expressions, so it was not a fair test. Next step: fix the sp28 copy to a typed f32[3] assignment, pass &D_80036B1C with a proper pointer type, and restore the float constant expressions from the supplied candidate before judging the score. Target layout is a three-way switch on arg1 (0, 1, 2) with a shared sp18/sp28 vector pattern.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431046.7905068,
+  "score_before": 1810,
+  "score_after": 1810
+ },
+ {
+  "function": "func_802B10D8",
+  "text": "Not matched. Saved best stays 1810 (permuter lane). Cleaned the repair artifacts into a plain rewrite, then tried pointer-typed prototypes and float locals for call args. Scores: 9016 (plain rewrite), 9016 (pointer prototypes, no change), 7722 (float locals a/b/c), 7737 (swapped b/c). Remaining diff is structural: target frame is 0x70 with sdc1 spills of $f20-$f24 at 0x48-0x68 and mov.s $f12,$f20 x8-9; candidate frame is 0x68 with lwc1 from ($s4) x16 and only $f20/$f21 spills. Next step: model the FP values that live across the calls as double-width locals so the callee-saved spill set grows to five doubles, then recheck the frame size before touching arithmetic.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432048.5611434,
+  "score_before": 9016,
+  "score_after": 7722,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:42009f647e14454c2e364e00ff36aba2739e427dce033ee1801a9041e9550e18"
+ },
+ {
+  "function": "func_802B10D8",
+  "text": "Target computes D_8006A510's address directly into $s0 (lui/addiu then lwc1 0x80($s0)); candidate loading it as a scalar extern s32 emits lw first. Tried declaring it as struct { u8 pad[0x80]; f32 x,y,z; } object and field access \u2014 compile error \"cannot convert to a pointer type\" at the remaining (s8*)D_8006A510 cast sites (the field-replacement patches weren't applied before the type change). Next: apply struct declaration AND replace all six 0x80/0x84/0x88 accesses (both case 2 and case 0) in the same edit. Best revision 6070a0cf3310ff5c4d6b, score 1810.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796867048.0492728,
+  "score_before": 2160,
+  "score_after": 1930,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:42009f647e14454c2e364e00ff36aba2739e427dce033ee1801a9041e9550e18"
  }
 ]
