@@ -93,7 +93,7 @@ extern u8 D_8007BD5C;
 extern CollisionOwner *D_8007BD6C;
 extern CollisionClass *D_8007BD70;
 extern CollisionClock D_8007DB78;
-unsigned long long func_802A6808(CollisionOwner *owner)
+void func_802A6808(CollisionOwner *owner)
 {
   CollisionClass *type;
   CollisionEntry *best;
@@ -192,8 +192,9 @@ unsigned long long func_802A6808(CollisionOwner *owner)
     func_802A73A8(owner);
     if (D_80036E08 != 0)
     {
-      for (index = 0, entry = D_8007BBD0; index < D_80036E08; index++, entry++)
+      for (index = 0; index < D_80036E08; index++)
       {
+        entry = &D_8007BBD0[index];
         distance = func_8025DA38(owner->pos.x - entry->pos.x, owner->pos.y - entry->pos.y, owner->pos.z - entry->pos.z);
         if (distance < range)
         {
@@ -287,4 +288,3 @@ unsigned long long func_802A6808(CollisionOwner *owner)
     owner->pos.z += owner->velocity.z * D_8007DB78.step;
   }
 }
-

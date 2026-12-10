@@ -67209,15 +67209,6 @@
   "score_after": 20726
  },
  {
-  "function": "func_802A6808",
-  "text": "Stub only: the saved draft covers 10 of 379 target instructions (score 37345). Prologue is addiu $sp,-0x30 with sw s0-s4/ra and sdc1 $f20 spills. Body has many jal func_802A7A58 and func_80239480 calls and a loop of D_8007BD70 field reads (lw 0x8, lbu 0x30, andi 1 checks). Next step: write the body block by block from get_assembly pages (start with the type check on 0x8($s2) == 4 and the jal func_802A7A58 path), using the matched callees' prototypes. Declarations used: extern void *D_8007BD6C; extern u8 D_8007BD5C; extern u32 D_80036E08; extern s32 *D_8007BD70.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795877898.6174834,
-  "score_before": 37345,
-  "score_after": 37345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
- },
- {
   "function": "func_802C8128",
   "text": "Compiled the m2c draft with gotos removed: score 27215, worse than the saved best 25163, so the saved best stays the starting point. Target 441 insns, mine 445. Differences: (1) the first block reads D_8002DBD0 at +8 and +0x18 as a struct field, but my C compiles to D_8002DBD8 with lw at 0x10. Declare D_8002DBD0 as a struct with the real fields, or write the reads as `*(s32*)((u8*)&D_8002DBD0 + 8)`. (2) Several loads of D_80075518 land on 0x8007551C, so the 0x16/0x22 field offsets are off. (3) The target uses lui $v1 for D_800458AC, mine $a0, which is a register issue. Next step: restore saved_best, then fix only the D_8002DBD0 field access and recheck the 0x8007551C address offsets.",
   "by": "claude-haiku-low-30",
@@ -95276,15 +95267,6 @@
   "score_after": 12638
  },
  {
-  "function": "func_802A6808",
-  "text": "Target is 379 instructions (410 listing lines). Prologue frame -0x30; saves s0-s4, ra, fs0. It writes globals D_8007BD6C, D_8007BD5C=0, D_80036E08=0, stores *(arg0+8) into D_8007BD70; then checks **D_8007BD70 == 4. 2.9% stub compile confirms need whole-body reconstruction. This small if attempt did not restore target prologue due to compiler register allocation and is not useful as a basis.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796232292.1772702,
-  "score_before": 36768,
-  "score_after": 36768,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
- },
- {
   "function": "func_80108D1C",
   "text": "Tried swapping mul.s operands in the divide numerator (temp_fv1_2 * temp_fv0f) on the saved best: score 10, worse than saved best 5. The residual is still mul.s operand order ($f1,$f4,$f1 target vs $f1,$f1,$f4). Next step (untested): keep saved best 3f96c61db374 and try a temporary for temp_fv0f*temp_fv1_2 computed before the 0x1005E8 load. Low effort session; releasing for a later pass.\nSwapped mul.s operands in the divide numerator (temp_fv1_2 * temp_fv0f) on the saved best.\nScore 10, worse than saved best 5. Residual is still mul.s operand order.",
   "by": "claude-haiku-low-38",
@@ -112056,15 +112038,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
  },
  {
-  "function": "func_802A6808",
-  "text": "Candidate affa59a4ebd060500f39, score 955. Full functional C replaces the inherited prologue-only candidate. Indexed first loop (`best = &D_8007BBD0[index]`) beat explicit carried pointer (2390) and postincrement (4025). Scoped `notify` in the second switch's case 2 removed all callback crossjumps and the other callback register mismatches (2105\u2192955). The 5-compile claim cap auto-released this claim. Remaining rows: D_8007BBD0 setup splits across the second guard and counter increment fills bc1f; case 2 loads global class pointer before the vector copy instead of after, reversing callback/id loads. Next step: in the second loop use `index = 0; if (index < D_80036E08) { entry = D_8007BBD0; do { ...; index++; entry++; } while (index < D_80036E08); }` under the existing nonzero guard, to sink pointer initialization. This variant was prepared but the cap prevented submission. Then test scheduling case 2 with the class pointer load after a separate local id read.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796510706.4334536,
-  "score_before": 6320,
-  "score_after": 955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
- },
- {
   "function": "func_802C17C0",
   "text": "Saved 29f95bc03a2cdc56a3f6, score 940, 377 vs 376 instructions. Full typed C fixes table base, offsets and branch paths. Separate block-local pending pointers eliminate all first/late block register diffs (1015\u2192940). Merely nesting the opening `if` emits identical output. Claim cap released before the explicit branch/goto variant. Main residual: first stage comparison puts `%hi(D_800458F0)` into delay slot and branches to the flag load, whereas ROM keeps the high load at the branch destination and puts `sw $s0, 0x18($sp)` into the delay slot. Other raw lui vs `%hi` rows appear to be relocation renderings with the same high half. Next step: replace `if (stages[D_80074BB0].mode == 1 && func_80268AF8(3))` with `if (stages[D_80074BB0].mode != 1) goto check_active; if (func_80268AF8(3))` and place `check_active:` immediately before the existing D_800458F0 guard. Inspect the first branch/jump RTL if this emits the same code.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -127977,5 +127950,50 @@
   "score_before": 750,
   "score_after": 750,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:73b1c2291989261d7f5c3951eb4f9cdd528643fbc08a251624c2cccc3322818d"
+ },
+ {
+  "function": "func_802A6808",
+  "text": "Stub only: the saved draft covers 10 of 379 target instructions (score 37345). Prologue is addiu $sp,-0x30 with sw s0-s4/ra and sdc1 $f20 spills. Body has many jal func_802A7A58 and func_80239480 calls and a loop of D_8007BD70 field reads (lw 0x8, lbu 0x30, andi 1 checks). Next step: write the body block by block from get_assembly pages (start with the type check on 0x8($s2) == 4 and the jal func_802A7A58 path), using the matched callees' prototypes. Declarations used: extern void *D_8007BD6C; extern u8 D_8007BD5C; extern u32 D_80036E08; extern s32 *D_8007BD70.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795877898.6174834,
+  "score_before": 37345,
+  "score_after": 37345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
+ },
+ {
+  "function": "func_802A6808",
+  "text": "Target is 379 instructions (410 listing lines). Prologue frame -0x30; saves s0-s4, ra, fs0. It writes globals D_8007BD6C, D_8007BD5C=0, D_80036E08=0, stores *(arg0+8) into D_8007BD70; then checks **D_8007BD70 == 4. 2.9% stub compile confirms need whole-body reconstruction. This small if attempt did not restore target prologue due to compiler register allocation and is not useful as a basis.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796232292.1772702,
+  "score_before": 36768,
+  "score_after": 36768,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
+ },
+ {
+  "function": "func_802A6808",
+  "text": "Candidate affa59a4ebd060500f39, score 955. Full functional C replaces the inherited prologue-only candidate. Indexed first loop (`best = &D_8007BBD0[index]`) beat explicit carried pointer (2390) and postincrement (4025). Scoped `notify` in the second switch's case 2 removed all callback crossjumps and the other callback register mismatches (2105\u2192955). The 5-compile claim cap auto-released this claim. Remaining rows: D_8007BBD0 setup splits across the second guard and counter increment fills bc1f; case 2 loads global class pointer before the vector copy instead of after, reversing callback/id loads. Next step: in the second loop use `index = 0; if (index < D_80036E08) { entry = D_8007BBD0; do { ...; index++; entry++; } while (index < D_80036E08); }` under the existing nonzero guard, to sink pointer initialization. This variant was prepared but the cap prevented submission. Then test scheduling case 2 with the class pointer load after a separate local id read.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796510706.4334536,
+  "score_before": 6320,
+  "score_after": 955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
+ },
+ {
+  "function": "func_802A6808",
+  "text": "Current recheck compiled at 1530; an attempted direct item->type->callback call regressed to 2500. Still far from the historical saved score 100 (inputs/header may have changed). Current mismatch prominently shows callback pointer loads/calls in $v0 in the target vs $a3/current call arrangement, plus item layout/control-flow differences. Do not rely on current candidate as best.\nRemoved the ItemCallback local and tested item->type->callback directly under the existing struct/prototype layout.\nScore worsened from 1530 to 2500; target callback loads are lw $v0,0x1c($v0), beqz/jalr $v0, while current output still loads into $a3 and introduces extra item-state branch flow.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796848597.4997222,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
+ },
+ {
+  "function": "func_802A6808",
+  "text": "Best current source scores 100 (99.7%): exactly one diff \u2014 target fills the final `bc1t` delay slot (owner->speed!=0 check) with `lui $v1,%hi(D_8007BD70)` from the fall-through block; candidate emits a nop there. Tried and unchanged: swapping condition operands (`0.0f != speed`), nested-if form, operand-order variants. Next step: make the fall-through block's lui movable \u2014 e.g. restructure the case-2 tail so no path jumps to the speed-check block, or check which value keeps $v1 live across the branch in the candidate. Baseline revision 917846e7bf7cea716bcb.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796859475.6472259,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
  }
 ]
