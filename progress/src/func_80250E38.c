@@ -60,8 +60,17 @@ void func_80250E38(Actor50 *arg0) {
     State50 *state = entity->state;
     s32 *selection = entity->selection;
     s32 index = -1;
-    s32 i, ticks, mode;
-    f32 x, z, before, after, min, max, scale, radius;
+    s32 i;
+    s32 ticks;
+    s32 mode;
+    f32 x;
+    f32 z;
+    f32 after;
+    f32 min;
+f32 __repair_phase_min;
+    f32 max;
+    f32 scale;
+    f32 radius;
     f64 epsilon;
 
     switch (D_80074BB0) {
@@ -171,26 +180,27 @@ void func_80250E38(Actor50 *arg0) {
         }
         x = state->saved.x - entity->position.x;
         z = state->saved.z - entity->position.z;
-        before = x * x + z * z;
+        min = x * x;
+        min += z * z;
         i = 0;
         if (D_80052774 > 0) {
             scale = *(f32 *)0x203260;
             max = *(f32 *)0x203264;
-            min = *(f32 *)0x203268;
+            __repair_phase_min = *(f32 *)0x203268;
             do {
                 x = (state->saved.x - entity->position.x) * scale;
                 entity->velocity.x = x;
                 if (max < x)
                     entity->velocity.x = max;
-                else if (x < min)
-                    entity->velocity.x = min;
+                else if (x < __repair_phase_min)
+                    entity->velocity.x = __repair_phase_min;
                 entity->position.x += entity->velocity.x;
                 z = (state->saved.z - entity->position.z) * scale;
                 entity->velocity.z = z;
                 if (max < z)
                     entity->velocity.z = max;
-                else if (z < min)
-                    entity->velocity.z = min;
+                else if (z < __repair_phase_min)
+                    entity->velocity.z = __repair_phase_min;
                 entity->position.z += entity->velocity.z;
                 i++;
             } while (i < D_80052774);
@@ -199,7 +209,7 @@ void func_80250E38(Actor50 *arg0) {
         z = state->saved.z - entity->position.z;
         after = x * x + z * z;
         radius = *(f32 *)0x20326C;
-        if (radius < before && after <= radius)
+        if (radius < min && after <= radius)
             func_80109318(0x187, &entity->position, 0);
         epsilon = *(f64 *)0x203270;
         if (__builtin_fabs((f64)entity->velocity.z) < epsilon &&
