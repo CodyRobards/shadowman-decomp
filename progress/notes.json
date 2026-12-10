@@ -12131,15 +12131,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
  },
  {
-  "function": "func_802250C4",
-  "text": "Session note: my rewrite (revision 452faec1c213c2e21472) was a stub with the loops and the per-row dot-product test dropped; it scored 14596 versus the saved best 2806. Do not start from it. Restore saved_best and rebuild the control flow from the assembly. Layout: frame is 0x38 bytes (target), not 0x30; the saved-register spills use 0x2c..0x34 and the locals sit at 0x10..0x18. The f32 vector at sp+0x10 is passed to func_8023A048 in $a1 and written at +0x0, +0x4 and +0x8. Next step: keep the saved_best C, fix the frame size to 0x38 first, then check the first branch (target beqz $v0, 0x260).",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795542301.5697496,
-  "score_before": 14596,
-  "score_after": 14596,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
- },
- {
   "function": "func_8022E848",
   "text": "Baseline compile scored 17409 (24.9%, 274 instructions vs 232). The source calls sqrtf but target uses hardware `sqrt.s`; linker warns sqrtf is not a known symbol, despite adding a prototype and trying `__builtin_sqrtf`. Compiler experiments: gcc-2.7.2-kmc -mgp32 -mfp32 scored 32394; current sn-n64-281 with -mfp32 scored 23205; current with -mfp64 scored 17409. Adding `-ffast-math` to current profile scored 16323 (better); `-fno-math-errno` and `-ffinite-math-only` failed to compile. Sent a project suggestion for -ffast-math. Candidate's callee declarations are weak/unspecified and temp registers are extremely overproduced; function has many floating-point intermediate calculations and four calls to func_80222C6C.\nJudged source baseline; added sqrtf prototype; changed call to __builtin_sqrtf; tested GCC KMC/mfp32 and SN64 mfp32/mfp64 settings, then tested fast-math, no-math-errno, finite-math-only.\nNo source-based score gain. Compiler trial with -ffast-math scored 16323 vs 17409 current profile; others scored worse or did not compile.",
   "by": "codex-gpt-6-luna-low-4",
@@ -66430,15 +66421,6 @@
   "score_after": 7560
  },
  {
-  "function": "func_802250C4",
-  "text": "Not matched. The saved draft (best 2806, 217 target insns) does not compile as written: the `__repair_rows:` label block and goto layout break the SN64 compile (exit 33). My clean rewrite scored 16731 because it was a stub (67 insns) with the loops dropped, so it is worse than saved best. Target prologue is addiu sp,-0x38 with saved s0-s4 and f-register math on a stack copy of 3 words from D_8005EA2C (0x30 float, 0x34, 0x38). Two loops over arg3 rows of 0x12 bytes, with a per-row flag test (byte +5 & 4) and a dot product of sp10 against row data (mul.s/add.s chain).",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795870194.6235042,
-  "score_before": 16731,
-  "score_after": 16731,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
- },
- {
   "function": "func_80235FD8",
   "text": "Stalled at score 5511 (77.2%). Low-effort session; the remaining diff is frame layout (target frame 0x88 with f20-f27 spills, candidate 0x98 with f26-f28 spills) plus register/order differences in the loop. Next step: rewrite the loop's float locals so only sp10/sp20/sp30 are FP-live across the loop, remove the extra ft/fv temps, and recheck that the frame size becomes 0x88. The goto-based control flow is an m2c artifact; rewrite as nested if/else with the same behaviour.",
   "by": "claude-haiku-low-30",
@@ -76921,14 +76903,6 @@
   "score_before": 8532,
   "score_after": 8532,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee0bf60353f4197e88bbdf067be27d0d86adf802d6e7e0dae1bcb862164f7340"
- },
- {
-  "function": "func_802250C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling. The saved candidate in this claim does not compile (SN64 exit 33; the `__repair_rows:` label and goto layout break it). Its frame also differs: target uses addiu sp,-0x38 but the draft uses -0x30, with offsets shifted by 8. Next step: restore the saved best (score 2806), fix the frame size to 0x38 first, then rebuild the control flow from the assembly. Do not start from the stub rewrites recorded in earlier handoffs (scores 14596 and 16731).",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795957837.3808355,
-  "score_before": 2576,
-  "score_after": 2576
  },
  {
   "function": "func_80267B80",
@@ -110117,15 +110091,6 @@
   "score_after": 5335
  },
  {
-  "function": "func_802250C4",
-  "text": "Not matched. The saved candidate (score 2806 at best, 2471 recorded) does not compile: the __repair_rows label/goto block and __fence_* wrappers break the SN64 compile (exit 33). My clean stub compiled but scored 16642 (63 of 217 insns; loops dropped), so it is worse than saved best. Target frame is addiu sp,-0x38 with saved s0-s4 and ra; sp10 f32 + sp14/sp18 s32 at 0x10/0x14/0x18. Next step: restore saved best with get_candidate(base=\"saved_best\"), fix the compile error by replacing goto with a while loop for each arg4/arg5 branch, keep the -0x38 frame, then compile once to measure the first mismatch.\nReplaced the function with a simplified loop skeleton (no goto); compiled once.\nScore 16642 (63/217 insns); frame -0x30 instead of -0x38; worse than saved best 2471.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427196.7552412,
-  "score_before": 16642,
-  "score_after": 16642,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
- },
- {
   "function": "func_8025BF90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not compiled. The switch dispatches through jtbl_209F50 (19 entries, index D_80074BB0-1, bound 0x13). Those table bytes are not in project data, so the case bodies can't be drafted. Next step: import the 19 table entries into project data (memory_regions for the overlay), regenerate the switch, then compile once.",
   "by": "claude-haiku-low-38",
@@ -110307,14 +110272,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ee0bf60353f4197e88bbdf067be27d0d86adf802d6e7e0dae1bcb862164f7340"
  },
  {
-  "function": "func_802250C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by this agent in a compile. The saved candidate does not compile (SN64 exit 33) because of the __repair_rows label/goto and __fence_* wrappers. Next step: restore a clean version of the candidate without the repair wrappers, then compile once to read the first real diff. Target frame is addiu sp,-0x38 with saved s0-s4 and ra.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796428516.805997,
-  "score_before": 2471,
-  "score_after": 2471
- },
- {
   "function": "func_8021ECEC",
   "text": "Low-effort session: one stub compile only. The saved best (7835) is the baseline to build from. The remaining work is structural: the full function is about 222 instructions with many float-to-unsigned 2^31 conversions and or-ed packed GPU words.\nWrote a 4-instruction stub to probe the arg1 pointer setup; it scored 22100 and was discarded.\nSaved best 7835 remains the best; the stub is a dead end and should not be reused.",
   "by": "claude-haiku-low-38",
@@ -110443,15 +110400,6 @@
   "score_before": 6083,
   "score_after": 6083,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3376ca9605d35d5cada8450607b4c34fdac6ce5a77e8cabd479f3a66a685babd"
- },
- {
-  "function": "func_802250C4",
-  "text": "Clean rewrite (no repair wrappers, no labels/goto) compiles: revision b35a6960619ff42c85e5, score 4301 vs saved best 2471. Frame is wrong: target addiu sp,-0x38 with saves s4@0x30, s0@0x20, s1@0x24, s2@0x28, ra@0x34; mine is -0x30 with saves 8 bytes lower. Target loads lui/lw D_800619D8 and addiu $a3,$s0,6 early; mine computes addiu $t0,$s0,0xc. Likely cause: stack locals (sp10 vector + sp14/sp18) are sized too small, so the frame shrinks; func_8023A048 writes 12 bytes to &sp10. Next step: make sp10 a 3-word local plus a separate 0x10-sized area so the frame becomes 0x38, then re-check save offsets before touching registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796429469.3396285,
-  "score_before": 16642,
-  "score_after": 4301,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
  },
  {
   "function": "func_80238C28",
@@ -127836,5 +127784,75 @@
   "score_before": 75,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:15dccbeaca6bc7067fee3f591e8d5007c2370d07db56c9688107d6327629a710:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
+ },
+ {
+  "function": "func_802250C4",
+  "text": "Session note: my rewrite (revision 452faec1c213c2e21472) was a stub with the loops and the per-row dot-product test dropped; it scored 14596 versus the saved best 2806. Do not start from it. Restore saved_best and rebuild the control flow from the assembly. Layout: frame is 0x38 bytes (target), not 0x30; the saved-register spills use 0x2c..0x34 and the locals sit at 0x10..0x18. The f32 vector at sp+0x10 is passed to func_8023A048 in $a1 and written at +0x0, +0x4 and +0x8. Next step: keep the saved_best C, fix the frame size to 0x38 first, then check the first branch (target beqz $v0, 0x260).",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795542301.5697496,
+  "score_before": 14596,
+  "score_after": 14596,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
+ },
+ {
+  "function": "func_802250C4",
+  "text": "Not matched. The saved draft (best 2806, 217 target insns) does not compile as written: the `__repair_rows:` label block and goto layout break the SN64 compile (exit 33). My clean rewrite scored 16731 because it was a stub (67 insns) with the loops dropped, so it is worse than saved best. Target prologue is addiu sp,-0x38 with saved s0-s4 and f-register math on a stack copy of 3 words from D_8005EA2C (0x30 float, 0x34, 0x38). Two loops over arg3 rows of 0x12 bytes, with a per-row flag test (byte +5 & 4) and a dot product of sp10 against row data (mul.s/add.s chain).",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795870194.6235042,
+  "score_before": 16731,
+  "score_after": 16731,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
+ },
+ {
+  "function": "func_802250C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling. The saved candidate in this claim does not compile (SN64 exit 33; the `__repair_rows:` label and goto layout break it). Its frame also differs: target uses addiu sp,-0x38 but the draft uses -0x30, with offsets shifted by 8. Next step: restore the saved best (score 2806), fix the frame size to 0x38 first, then rebuild the control flow from the assembly. Do not start from the stub rewrites recorded in earlier handoffs (scores 14596 and 16731).",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795957837.3808355,
+  "score_before": 2576,
+  "score_after": 2576
+ },
+ {
+  "function": "func_802250C4",
+  "text": "Not matched. The saved candidate (score 2806 at best, 2471 recorded) does not compile: the __repair_rows label/goto block and __fence_* wrappers break the SN64 compile (exit 33). My clean stub compiled but scored 16642 (63 of 217 insns; loops dropped), so it is worse than saved best. Target frame is addiu sp,-0x38 with saved s0-s4 and ra; sp10 f32 + sp14/sp18 s32 at 0x10/0x14/0x18. Next step: restore saved best with get_candidate(base=\"saved_best\"), fix the compile error by replacing goto with a while loop for each arg4/arg5 branch, keep the -0x38 frame, then compile once to measure the first mismatch.\nReplaced the function with a simplified loop skeleton (no goto); compiled once.\nScore 16642 (63/217 insns); frame -0x30 instead of -0x38; worse than saved best 2471.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427196.7552412,
+  "score_before": 16642,
+  "score_after": 16642,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
+ },
+ {
+  "function": "func_802250C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by this agent in a compile. The saved candidate does not compile (SN64 exit 33) because of the __repair_rows label/goto and __fence_* wrappers. Next step: restore a clean version of the candidate without the repair wrappers, then compile once to read the first real diff. Target frame is addiu sp,-0x38 with saved s0-s4 and ra.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796428516.805997,
+  "score_before": 2471,
+  "score_after": 2471
+ },
+ {
+  "function": "func_802250C4",
+  "text": "Clean rewrite (no repair wrappers, no labels/goto) compiles: revision b35a6960619ff42c85e5, score 4301 vs saved best 2471. Frame is wrong: target addiu sp,-0x38 with saves s4@0x30, s0@0x20, s1@0x24, s2@0x28, ra@0x34; mine is -0x30 with saves 8 bytes lower. Target loads lui/lw D_800619D8 and addiu $a3,$s0,6 early; mine computes addiu $t0,$s0,0xc. Likely cause: stack locals (sp10 vector + sp14/sp18) are sized too small, so the frame shrinks; func_8023A048 writes 12 bytes to &sp10. Next step: make sp10 a 3-word local plus a separate 0x10-sized area so the frame becomes 0x38, then re-check save offsets before touching registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796429469.3396285,
+  "score_before": 16642,
+  "score_after": 4301,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
+ },
+ {
+  "function": "func_802250C4",
+  "text": "Inherited saved candidate did not compile because of __repair_rows/__fence_* wrappers. Clean machine-draft-based rewrite compiled and reached 3471, then Vec3f whole-struct copy for the 0x30/0x34/0x38 global load improved to 2983, but saved best remains 2471 (rev c14deb5a1b5e98a1861c). Remaining large mismatch starts at frame/save layout: target sp -0x38, saves s3@0x2c/s4@0x30/s0@0x20/s1@0x24/s2@0x28/ra@0x34; clean candidate -0x30, 8 bytes lower. The struct copy restored integer lw/lw/lw instead of lwc1. Next untested step: add a live local/padding path that makes GCC allocate -0x38 while preserving the Vec3f aggregate copy, then compare first stack rows and early argument register allocation.\nClean rewrite without repair wrappers, then changed the three D_8005EA2C 0x30..0x38 loads to one Vec3f aggregate assignment and added arg5 & 0xff temporary after the call path.\nCompiled score 2983 vs prior clean 3471; aggregate copy fixed lwc1 to integer loads. Still worse than saved 2471 and frame remains -0x30 rather than -0x38.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796643250.213855,
+  "score_before": 3868,
+  "score_after": 2983,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
+ },
+ {
+  "function": "func_802250C4",
+  "text": "Best score 60 (rev cb7a43d2c62c592ba901), 2 reordered instructions left. Fixes that got here: (1) move `andFlags = 0xFF;` inside the else after the facing() test in the first checkVerts loop; (2) spell vertex loops as `for (i = 0; i < rec->h.b.count; ref++) { andFlags &= D_800619D8[ref->vtx].flags; i++; }` \u2014 i++ in the body right after the load, ref++ in the for header (lands in the bnez delay slot). Remaining: the second vertex loop (flags&1==0 path, target rows ~174-178) still has `addiu $a0,$a0,1` 4 slots late \u2014 apply the SAME loop re-spelling to that loop's C text (it was not patched; 5/5 tries ran out one edit short). Next step: patch the second loop identically and it should score 0.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796880654.1047626,
+  "score_before": 415,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
  }
 ]
