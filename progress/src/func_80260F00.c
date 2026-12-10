@@ -11,14 +11,15 @@ extern f32 D_8005EA30[3];
 extern s32 D_80074CF8[];
 
 void func_80260F00(void) {
-    s32 n = 0;
-    s32 i, j, found;
+    s32 n;
+    s32 i = n = 0, j, found;
     E80260F00 *e;
     f32 box[6];
 
-    func_802D0B28(D_8005EA14, D_8002D2B4, 0);
-    do { e = D_8005E9F0->entries;
-    for (i = 0; i < D_8005E9F0->count; e++, i++) {
+    func_802D0B28(D_8005EA14, D_8002D2B4, n);
+    i = n;
+    e = D_8005E9F0->entries;
+    while (i < D_8005E9F0->count) {
         if (e->type == 5) {
             if (func_80231D44(D_8005EA2C[0], D_8005EA2C[1], D_8005EA2C[2], e->box) != 0) {
                 found = 0;
@@ -50,6 +51,8 @@ void func_80260F00(void) {
                 }
             }
         }
+        e++;
+        i++;
     }
-    D_80074CF8[n] = -1; } while (0);
+    D_80074CF8[n] = -1;
 }

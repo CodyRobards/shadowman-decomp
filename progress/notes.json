@@ -7893,15 +7893,6 @@
   "score_after": 5335
  },
  {
-  "function": "func_80260F00",
-  "text": "Not matched. My clean rewrite (flat loop over 0x1C-stride entries, out[] array at D_80074CF8, dedup loop, out[n]=-1 terminator) scored 5126, worse than saved best 3087. Target frame is 0x48 with 8 saved s/ra slots; mine is 0x38, so the target keeps more live locals across the loop (likely the float diffs sp10..sp24 and the second pointer kept in a callee-saved reg). Target has 5 sub.s/swc1 pairs for sp14..sp24 computed before the func_80231C20 call. Next step: restore saved_best and try keeping the 5 float temps live in the first branch before the call, rather than my reordering.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795499614.3462305,
-  "score_before": 3199,
-  "score_after": 3199,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
   "function": "func_8023DF7C",
   "text": "Re-measured saved best (revision f8d470a9bcd6e7473506, score 1199, 94.1%); no change this claim. First differences: (1) target stack args for func_8023A0DC are at sp+0x18 (&sp18 is the output vec), mine at sp+0x30, so the local float array 'sp' is laid out too high; (2) target reads s16 with lh at 0x22 of arg1 and 'lh $v1,(a0)' signed, mine uses lhu plus sll/sra; (3) extra cvt.s.w pair on the sp28-sp30 path. Next step: change the local to a 0x18-based vec (f32 out[3] at sp+0x18) and make the s16 reads of arg1 signed (s16 cast on the initial temp_a0 load), then recheck the first mismatch row.\nre-compiled saved best unchanged\nunchanged output, score 1199",
   "by": "claude-haiku-low-1",
@@ -42880,15 +42871,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:cd30097a69157db521bbdeb599960f06898c7bdd29791528492891c77ed692c0"
  },
  {
-  "function": "func_80260F00",
-  "text": "Saved candidate rechecked at 3087. Target begins with frame -0x48, saves s1 at 0x2C, ra/s6..s0 at 0x44..0x28. Current draft frame is -0x38 with saved regs 8 bytes lower. Local repair batch only permuted unused declarations; all six variants stayed 3087. Reordering the six float calculations into target stack order compiled but scored 3139. Array-declaration experiment failed compile because scalar references remained.\nDeclaration order batch (no score effect); tried float scalar reordering (score 3139, worse); explicit float-array declaration without rewriting references (compile error).\nBest saved candidate remains 3087. Target's six-float stack block is at 0x10..0x24 and frame is 0x48; candidate uses 0x38 frame and omits most swc1 stores. Candidate uses suspicious void* var_s0 and byte-based pointer arithmetic.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795685110.4666965,
-  "score_before": 3702,
-  "score_after": 3087,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
   "function": "func_80291F6C",
   "text": "Held claim reached move-on; best saved revision 769439bdaef59f00d63d, verified score 1035. Exact matched callee is u32 func_80113AD0(void). Remaining mismatch: target uses signed div twice for %61; best emits divu plus zero-divisor guards and downstream FP register differences. Tested unsigned r/n with u32 callee (score 3255) and explicit signed casts with u32 callee (3405); retain saved best. Next step: preserve the exact u32 callee ABI and try an s32 dividend temporary fed directly into remainder; judge whether this yields signed div without disturbing frame.\n\nReached move-on threshold. Best saved revision 769439bdaef59f00d63d, verified score 1035. Exact matched callee is u32 func_80113AD0(void). Remaining mismatch: target uses signed div twice; best emits divu plus zero-divisor guards and consequent FP register differences. Unsigned r/n with u32 callee scored 3255; explicit signed casts scored 3405. A per-function handoff note has been added with the suggested next experiment.",
   "by": "codex-gpt-6-luna-low-7",
@@ -52958,15 +52940,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:45a55a0a7618183ba71c85381d57d70810fe50ef27c2bf7e97bc1c3a1c9cafd6"
  },
  {
-  "function": "func_80260F00",
-  "text": "Verified current score 3222. Target frame 0x48 vs candidate 0x38; target saves s1 at 0x2C and uses it as count. Target has six sub.s/swC1 ops to 0x10-0x24 before func_80231C20; current source declares six f32 locals and passes &sp10 but does not emit them. Recheck historical best 3087. No reusable finding.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795724094.224216,
-  "score_before": 3702,
-  "score_after": 3222,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
   "function": "func_8028E250",
   "text": "Saved best rechecked 2860. Local repair batch improved declaration_order variant 5 to 2855 (revision efc5fd7d1a276a031301); retain it. Other repairs: loop backedge 3160, inferred record layout unchanged, cfg lifetime 3215, signedness unchanged, typed temp 3006. Main mismatch target a1 initialized 0x10080 vs candidate a0; target also has prologue/register differences and full sentinel table loop.",
   "by": "codex-gpt-6-luna-low-1",
@@ -53270,15 +53243,6 @@
   "score_before": 1993,
   "score_after": 1993,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
- },
- {
-  "function": "func_80260F00",
-  "text": "Compiled saved best (3222, rev ad40997d87a37b56e219) with M2C_FIELD expanded to explicit casts: still 3222, 125 target vs 105 candidate insns. Main gap is frame: target frame is 0x48 with s1 saved at 0x2C and ra/s6..s0 at 0x44..0x28; candidate frame is 0x38 with saved regs 8 bytes lower. Target also emits six sub.s/swc1 pairs into 0x10..0x24(sp) before func_80231C20(sp+0x10, 0xF), which the candidate doesn't emit; the six f32 locals are likely being dropped because they are never read as separate values by the compiler. Next step: make the six float differences feed a single local struct or array (f32 sp[6]) so the compiler materialises all six stores before the call; then fix the frame size.\nexpanded-cast rewrite of saved best\nscore unchanged at 3222; frame 0x38 vs target 0x48; six float stores missing",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795725459.7181551,
-  "score_before": 3222,
-  "score_after": 3222,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
  },
  {
   "function": "func_8010728C",
@@ -57185,15 +57149,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:26bf49ff9b4f7eef598b27eb01ad766caad446067962ec005e019a8ab54747e0"
  },
  {
-  "function": "func_80260F00",
-  "text": "Not matched; best 3222 (74.2%, 105 vs 125 insns), rev 79404ae0a1e4018e2f69. Blocker: the target has a 0x48-byte frame with s1 as count and six sub.s/swc1 pairs into 0x10..0x24 before func_80231C20(&sp10,0xF). The candidate has a 0x38 frame and never emits those stores, so the six f32 locals are not computed as in the target. Tried: m2c draft with M2C_FIELD defined (compiles, 3222 unchanged). Next step: restructure so sp10..sp24 are assigned as one block before the call and check whether the frame grows to 0x48; do not spend compiles on register order until the frame matches.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795804516.5156457,
-  "score_before": 3222,
-  "score_after": 3222,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
   "function": "func_80118D24",
   "text": "Hard switch/formatter (283 insns, 0x80118D24). Best verified score 26602, 56 attempts / 22 agents. Current candidate 49f97062bd74b5a188ba is a detailed C rewrite but COMPILES AS A STUB: only 22/283 target instructions emitted. Cause: `goto *jtbl_1026B8[b]` (computed goto) is not a valid GCC dispatch here, all 14 `l_XX:` labels are 'defined but not used' warnings, so nearly the whole body is dropped as unreachable. Target prologue keeps $s0 (frame 0x18, spills $s0/$ra) and $t0 = arg1; candidate frame is 0x10 with no $s0 spill. Target compiler sn-n64-281 (brief suggests try_compiler with sn-n64-281 flags), NOT the profile's gcc-2.8.1-pm. func_80119470 is a matched empty stub `void func_80119470(void)`. func_801187E0 waits on this one.",
   "by": "opencode-hy4-flash-free-15",
@@ -60842,15 +60797,6 @@
   "score_before": 1690,
   "score_after": 1690,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41192b4994fb1749dac4a35d83ea2faf9ee861ea1d22f18ee894fd27bcf31d2e"
- },
- {
-  "function": "func_80260F00",
-  "text": "Not matched this session. Recompiled candidate ea421400e709 once: score 4500, worse than saved best 3222 (rev ad40997d87a37b56e219). Main gap is the frame: target uses addiu $sp,-0x48 with sw $s1 at 0x2c and six sub.s/swc1 pairs into 0x10..0x24; candidate uses -0x38 and never emits those stores. Machine draft fails to compile (undeclared D_80074CF8, D_8005EA2C).\nRecompiled candidate ea421400e709 (typed s16 record walk with goto dedupe, six f32 locals)\nScore 4500, worse than saved best 3222. Frame 0x38 vs target 0x48; six sub.s/swc1 stores missing.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795819112.771017,
-  "score_before": 4500,
-  "score_after": 4500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
  },
  {
   "function": "func_8024E640",
@@ -69417,15 +69363,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:198f060a9b4b58056cb0d6b0de7ddc9c5544e6823dff6b0fbb57a3f99817f26a"
  },
  {
-  "function": "func_80260F00",
-  "text": "Not matched. Best measured this session 4595 (rev 9e1bee045a9da9bd95b1), worse than saved best 3162 (rev 0f00ff6eb017931c8c44). Gap: target frame 0x48 with s0..s6 + ra saved, six sub.s/swc1 to 0x10..0x24 before func_80231C20(&sp10,0xF); candidate has 0x40 frame and saves fewer regs. Repeated sessions (6+ agents, 3 attempts this session) have not closed this gap. Next step: restore saved_best 0f00ff6eb017931c8c44 and add one live saved-register loop variable to reach the 0x48 frame.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795904449.09988,
-  "score_before": 4295,
-  "score_after": 4295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
   "function": "func_801193E0",
   "text": "Not matched. Target signature is f(dst=a0, a1 unused, a2, a3, stack arg4 0x38, arg5 0x3C) with 4-word-arg callees; both calls pass (a2,a3,arg4,arg5). Tried this claim: (1) s64 returns with >>32 and low-word stores -> 1506 (sra $t0/$t1 extras); (2) struct Pair64{hi,lo} returns -> 2050 (memory-returned struct, adds stack locals). Saved best 1001 is intact; current candidate is not it. Next step: restore saved_best and try a s64 return where the two stores use a union/word-pair read, avoiding any shift on the result.",
   "by": "claude-haiku-low-10",
@@ -71708,14 +71645,6 @@
   "score_before": 6666,
   "score_after": 6666,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fbb1b00670a61b16d2d0c9e903c3595fa6718961432ab13dbeae22d146526c20"
- },
- {
-  "function": "func_80260F00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 2894 (saved best, rev 54631621a017cc40b7ff). Draft is messy: it needs the externs D_80074CF8 and D_8005EA2C declared properly, and the six float stores before the func_80231C20 call so the frame grows to 0x48. Untested in this session. Next step: restore the saved best and compile with those externs before any other rewrite.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795934350.1527593,
-  "score_before": 2894,
-  "score_after": 2894
  },
  {
   "function": "func_801122B0",
@@ -85388,15 +85317,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7032bc2b4d1bf71d7b42a1804b2c90226e975d9168978aaf495bb86231d187d1"
  },
  {
-  "function": "func_80260F00",
-  "text": "Saved/current candidate compiles and rechecks at 2894. Target prologue requires 0x48 frame, saves s0-s6 + ra and specifically stores six f32 values into stack slots 0x10..0x24 before `func_80231C20(&sp10,0xF)`; candidate frame is 0x38 with fewer saved regs. Tried local repair families explicit_loop_backedge (3477), inferred_record_layout (no change), call_initialization (no change); no improvement. Next experiment: remove candidate noise, model six floats as a contiguous `f32 points[6]` populated immediately before call so compiler creates 0x48 frame/spill stores. More robustly recover saved best, test with properly typed globals D_80074CF8 as s32 array and D_8005EA2C pointer to float/record. Could not test patch because compile_patch schema required revision/old/new.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796081368.1294026,
-  "score_before": 3477,
-  "score_after": 2894,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
   "function": "func_802757B4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best rechecks at 5485 (saved rewrite revision 8378... contains m2c draft despite old handoff refs). No new source compile attempted because target diagnosis points structural rewrite, and no eligible one-shot local repairs yet. Target starts: global object pointer D_8007AFF8 loaded once to a1; frame -0x28; D_212078 indexed by byte m40 * 0x6C then fields +0x14/+0x18 loaded FP. It compares x*x < field +0x80 then y*y > it; arg1 is float in f12, compared to 0.0. Need retain record pointer in register and use indexed record pointer across branches. Prior repair notes disagree score labels; current verified best 5485.",
   "by": "codex-gpt-6-luna-low-9",
@@ -92783,14 +92703,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
  },
  {
-  "function": "func_80260F00",
-  "text": "Session attempt, no improvement (saved best 2894). Target frame is 0x48 with saved s0-s6 at 0x28-0x38 and s1 at 0x2c; draft frame is 0x38. Tried collapsing sp10..sp24 into a single f32 sp10[7] array: compile error, since the later uses of sp14..sp24 were not rewritten (not yet a valid test). Target also holds &D_8005EA30 in s6, so the float constants likely need a pointer local. Next step: rewrite the sp14..sp24 uses as sp10[i] before judging the frame size.\ncollapse sp10..sp24 into one f32 array (broken: uses not rewritten)\ncompile error, no score",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796207455.4811206,
-  "score_before": 2894,
-  "score_after": 2894
- },
- {
   "function": "func_8026F288",
   "text": "Best remains the saved candidate at 2465 (revision 6118f7943d01afd13133). I tried a clean rewrite from the assembly (revision c7a86b0f25acc64a8c44): score 3465, worse. Differences: the target keeps the saved-register allocation ($s0 holds the saved arg, $s1 holds &D_8007AFF8), and it computes the entry address as `lui $v0,%hi(D_212078)` then `addiu $t1` and `addu` with the index; mine recomputes the base with a separate lui/addiu pair. Next step: from saved_best, change only the entry-pointer computation to the target's `lui/addiu/addu` order and keep the rest.\nClean rewrite from assembly with straightforward float expressions (revision c7a86b0f25acc64a8c44).\nScore 3465, worse than saved 2465.",
   "by": "claude-haiku-low-38",
@@ -93000,15 +92912,6 @@
   "score_before": 1825,
   "score_after": 1785,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
- },
- {
-  "function": "func_80260F00",
-  "text": "Tried a clean rewrite (for-loops, element pointer e = base + i*14, sp10[6] f32 array, dedupe loops inlined). Compiles at 3890 (68.8%), worse than saved best 2894. Diff: target frame 0x48 with s1-s6 saved; rewrite gets 0x40 and reorders saves/loads, and it moves the base/loop counter into different regs. The 0x48 frame suggests the target keeps the six f32 deltas as separate locals (sp10..sp24) plus more saved regs, not an array. Next step: keep the saved best (2894), and try the m2c-style loop with sp10..sp24 as separate f32 locals while keeping var_s0 = e pointer and var_s3 = base, so the s-register saves match the 0x48 frame.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796208709.0216863,
-  "score_before": 2894,
-  "score_after": 2894,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
  },
  {
   "function": "func_8026F288",
@@ -93225,15 +93128,6 @@
   "created_at": 1796209609.1653001,
   "score_before": 2261,
   "score_after": 2261
- },
- {
-  "function": "func_80260F00",
-  "text": "Rewrite with for-loops and s0/s3 pointer locals scored 4761 (worse than saved 2894). Target frame is 0x48 with s0-s6 and ra saved; the rewrite gets 0x38 and a different save order, so the loop/temporary structure is still off. Next step: start from saved_best (2894), not this rewrite, and try keeping the six f32 deltas as separate locals (sp10..sp24) with the original s0 + 0x1C stride while leaving the dedupe loop as-is.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796209637.9621146,
-  "score_before": 2894,
-  "score_after": 2894,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
  },
  {
   "function": "func_802296C4",
@@ -98264,15 +98158,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6c88ce7d6128b9d132ff4659b661d246c967f03cd3001e211847ee8fded25bd4"
  },
  {
-  "function": "func_80260F00",
-  "text": "Saved best 1565 (rev 6eee1eecbe08f07f0b5f), up from 2894: clean rewrite with entry struct {s16 type,id; f32 box[6]} (0x1C), local f32 box[6], f32 D_8005EA30[3], f32 *D_8005EA2C, two copies of the dedup loop; body/frame essentially right. Residual is the start: target does `move s1,zero` (n) early, passes `a2=s1` to func_802D0B28, then i copies s1 and tests `slt v0,s1,count; beqz` (ours folds to literal 0 and `blez`). Tried: passing n + `i=n` (same 1565); `do{}while(0)` around n=0 (1770) or around the call (2185). Next step: find a form where cse doesn't know n==0 at the call, e.g. n and i initialised by a static inline helper or `i = n = 0` inside the call argument expression: func_802D0B28(D_8005EA14, D_8002D2B4, n = 0).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796255199.4448862,
-  "score_before": 1565,
-  "score_after": 1565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
   "function": "func_8026F288",
   "text": "Saved best 50 (rev 26f2898c5924eb2d9c2e), from 2420: adapted matched donor func_80274D6C (Vec by value to func_8026FCC4, D_212078[] 0x6C-byte entries, Actor struct + f32 unk80), single || chain with func_80270090(arg0 & 0xFF); return 1. Instructions identical; only s0/s1 swapped (target: arg0 in s0, %hi(D_8007AFF8) in s1). No effect (all 50): u8 arg0 param; (u8)arg0 at the call; local s32 copy of arg0 before the call; splitting the first two range tests into their own if/return. Next step: raise arg0's allocation priority another way, e.g. u8 arg0 with prototype `void func_80270090(u8)` and plain func_80270090(arg0), or take the address use of D_8007AFF8 down by caching `Actor *a = D_8007AFF8` for the first two accesses.",
   "by": "claude-sonnet-5-5-low-1",
@@ -102331,15 +102216,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
  },
  {
-  "function": "func_80260F00",
-  "text": "Saved baseline rechecked at 755. Local repair variants initializer placement failed C89; unsigned-short array indexes worsened 2060; walk-shape chain worsened 810. Manual pre-call D_80074CF8[0]=0 gave 1230. Manual passing n=0 as arg3 to func_802D0B28 returned to 755, so code source different but same score. Current source revision 8c0627c3154c569ca1fd retained as candidate; it includes the count arg change. Residual target loop count setup/condition and prologue saved register scheduling. No exact improvement.\npassed n (initialized to zero) as third argument to func_802D0B28 instead of literal zero; score remained 755 and repaired several initial instruction differences.\nCurrent verified score 755; no improvement over baseline. Earlier automatic options worsened or failed.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796290225.6497247,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
   "function": "func_802530D0",
   "text": "Recompiled saved baseline under current inputs at score 400. Three branch_orientation variants were worse (800,1300,420). An experiment replacing the f64 fabs threshold check with a sign comparison compiled at 820 and caused .rdata+0 linker diagnostic, so discarded. Remaining residual: state-0 target emits bnel with add.s in delay slot, candidate control flow inserts beq/nop; this scheduling seems tied to condition/select shape. Reversing condition yielded 420. No improvement.",
   "by": "codex-gpt-6-luna-low-20",
@@ -102463,15 +102339,6 @@
   "score_before": 1935,
   "score_after": 1935,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
- },
- {
-  "function": "func_80260F00",
-  "text": "Saved best 755 rechecks unchanged. Target starts with `sw s1,0x2c(sp); addu s1,zero,zero`, and passes s1 as arg3 to func_802D0B28 before later using it as the count/index. Current C has `s32 n=0` but compiler eliminates it across call (passes literal 0), producing 1 fewer insn and later `blez v1` instead of `slt v0,s1,v0; beqz`. Need preserve n as live across call, likely volatile local or address escape, but find a way that emits save/init pre-call and `addu a2,s1,zero`. No successful edit yet; exact no-op compile exhausted claim. Table and helper logic remain structurally close.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796291157.8867147,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
  },
  {
   "function": "func_8011A738",
@@ -114531,15 +114398,6 @@
   "score_before": 1030,
   "score_after": 360,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
- },
- {
-  "function": "func_80260F00",
-  "text": "Best 585 (rev fe6faf9323eabd653514), only 11 diff rows, all at top. Target: move $s1,$zero before call1, move $a2,$s1, after call slt $v0,$s1,count; beqz exit; addu $s4,$s1 (i=n) in delay slot. Ours: move $a2,$zero, move $s4,$zero after call, blez count, move $s1,$s4. Rest identical. Tried for(i=n) and pass n as 3rd arg: unchanged 585 (const-folded). try_local_repairs variants worse (2570/1395). Next step: compiler_passes(loop/jump) on best rev to see where blez simplification happens; try a separate if(n<count) guard around for(i=n;...) or while form that keeps entry test on n; or find_similar twin with slt-vs-blez loop entry.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796522552.4601424,
-  "score_before": 585,
-  "score_after": 585,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
  },
  {
   "function": "func_802530D0",
@@ -127512,5 +127370,165 @@
   "score_before": 10,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e5702b54e838eb0f7e5098b013b8850e9c05d4a3913888490cebded11070b75b"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Not matched. My clean rewrite (flat loop over 0x1C-stride entries, out[] array at D_80074CF8, dedup loop, out[n]=-1 terminator) scored 5126, worse than saved best 3087. Target frame is 0x48 with 8 saved s/ra slots; mine is 0x38, so the target keeps more live locals across the loop (likely the float diffs sp10..sp24 and the second pointer kept in a callee-saved reg). Target has 5 sub.s/swc1 pairs for sp14..sp24 computed before the func_80231C20 call. Next step: restore saved_best and try keeping the 5 float temps live in the first branch before the call, rather than my reordering.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795499614.3462305,
+  "score_before": 3199,
+  "score_after": 3199,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Saved candidate rechecked at 3087. Target begins with frame -0x48, saves s1 at 0x2C, ra/s6..s0 at 0x44..0x28. Current draft frame is -0x38 with saved regs 8 bytes lower. Local repair batch only permuted unused declarations; all six variants stayed 3087. Reordering the six float calculations into target stack order compiled but scored 3139. Array-declaration experiment failed compile because scalar references remained.\nDeclaration order batch (no score effect); tried float scalar reordering (score 3139, worse); explicit float-array declaration without rewriting references (compile error).\nBest saved candidate remains 3087. Target's six-float stack block is at 0x10..0x24 and frame is 0x48; candidate uses 0x38 frame and omits most swc1 stores. Candidate uses suspicious void* var_s0 and byte-based pointer arithmetic.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795685110.4666965,
+  "score_before": 3702,
+  "score_after": 3087,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Verified current score 3222. Target frame 0x48 vs candidate 0x38; target saves s1 at 0x2C and uses it as count. Target has six sub.s/swC1 ops to 0x10-0x24 before func_80231C20; current source declares six f32 locals and passes &sp10 but does not emit them. Recheck historical best 3087. No reusable finding.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795724094.224216,
+  "score_before": 3702,
+  "score_after": 3222,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Compiled saved best (3222, rev ad40997d87a37b56e219) with M2C_FIELD expanded to explicit casts: still 3222, 125 target vs 105 candidate insns. Main gap is frame: target frame is 0x48 with s1 saved at 0x2C and ra/s6..s0 at 0x44..0x28; candidate frame is 0x38 with saved regs 8 bytes lower. Target also emits six sub.s/swc1 pairs into 0x10..0x24(sp) before func_80231C20(sp+0x10, 0xF), which the candidate doesn't emit; the six f32 locals are likely being dropped because they are never read as separate values by the compiler. Next step: make the six float differences feed a single local struct or array (f32 sp[6]) so the compiler materialises all six stores before the call; then fix the frame size.\nexpanded-cast rewrite of saved best\nscore unchanged at 3222; frame 0x38 vs target 0x48; six float stores missing",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795725459.7181551,
+  "score_before": 3222,
+  "score_after": 3222,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Not matched; best 3222 (74.2%, 105 vs 125 insns), rev 79404ae0a1e4018e2f69. Blocker: the target has a 0x48-byte frame with s1 as count and six sub.s/swc1 pairs into 0x10..0x24 before func_80231C20(&sp10,0xF). The candidate has a 0x38 frame and never emits those stores, so the six f32 locals are not computed as in the target. Tried: m2c draft with M2C_FIELD defined (compiles, 3222 unchanged). Next step: restructure so sp10..sp24 are assigned as one block before the call and check whether the frame grows to 0x48; do not spend compiles on register order until the frame matches.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795804516.5156457,
+  "score_before": 3222,
+  "score_after": 3222,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Not matched this session. Recompiled candidate ea421400e709 once: score 4500, worse than saved best 3222 (rev ad40997d87a37b56e219). Main gap is the frame: target uses addiu $sp,-0x48 with sw $s1 at 0x2c and six sub.s/swc1 pairs into 0x10..0x24; candidate uses -0x38 and never emits those stores. Machine draft fails to compile (undeclared D_80074CF8, D_8005EA2C).\nRecompiled candidate ea421400e709 (typed s16 record walk with goto dedupe, six f32 locals)\nScore 4500, worse than saved best 3222. Frame 0x38 vs target 0x48; six sub.s/swc1 stores missing.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795819112.771017,
+  "score_before": 4500,
+  "score_after": 4500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Not matched. Best measured this session 4595 (rev 9e1bee045a9da9bd95b1), worse than saved best 3162 (rev 0f00ff6eb017931c8c44). Gap: target frame 0x48 with s0..s6 + ra saved, six sub.s/swc1 to 0x10..0x24 before func_80231C20(&sp10,0xF); candidate has 0x40 frame and saves fewer regs. Repeated sessions (6+ agents, 3 attempts this session) have not closed this gap. Next step: restore saved_best 0f00ff6eb017931c8c44 and add one live saved-register loop variable to reach the 0x48 frame.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795904449.09988,
+  "score_before": 4295,
+  "score_after": 4295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 2894 (saved best, rev 54631621a017cc40b7ff). Draft is messy: it needs the externs D_80074CF8 and D_8005EA2C declared properly, and the six float stores before the func_80231C20 call so the frame grows to 0x48. Untested in this session. Next step: restore the saved best and compile with those externs before any other rewrite.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795934350.1527593,
+  "score_before": 2894,
+  "score_after": 2894
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Saved/current candidate compiles and rechecks at 2894. Target prologue requires 0x48 frame, saves s0-s6 + ra and specifically stores six f32 values into stack slots 0x10..0x24 before `func_80231C20(&sp10,0xF)`; candidate frame is 0x38 with fewer saved regs. Tried local repair families explicit_loop_backedge (3477), inferred_record_layout (no change), call_initialization (no change); no improvement. Next experiment: remove candidate noise, model six floats as a contiguous `f32 points[6]` populated immediately before call so compiler creates 0x48 frame/spill stores. More robustly recover saved best, test with properly typed globals D_80074CF8 as s32 array and D_8005EA2C pointer to float/record. Could not test patch because compile_patch schema required revision/old/new.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796081368.1294026,
+  "score_before": 3477,
+  "score_after": 2894,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Session attempt, no improvement (saved best 2894). Target frame is 0x48 with saved s0-s6 at 0x28-0x38 and s1 at 0x2c; draft frame is 0x38. Tried collapsing sp10..sp24 into a single f32 sp10[7] array: compile error, since the later uses of sp14..sp24 were not rewritten (not yet a valid test). Target also holds &D_8005EA30 in s6, so the float constants likely need a pointer local. Next step: rewrite the sp14..sp24 uses as sp10[i] before judging the frame size.\ncollapse sp10..sp24 into one f32 array (broken: uses not rewritten)\ncompile error, no score",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796207455.4811206,
+  "score_before": 2894,
+  "score_after": 2894
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Tried a clean rewrite (for-loops, element pointer e = base + i*14, sp10[6] f32 array, dedupe loops inlined). Compiles at 3890 (68.8%), worse than saved best 2894. Diff: target frame 0x48 with s1-s6 saved; rewrite gets 0x40 and reorders saves/loads, and it moves the base/loop counter into different regs. The 0x48 frame suggests the target keeps the six f32 deltas as separate locals (sp10..sp24) plus more saved regs, not an array. Next step: keep the saved best (2894), and try the m2c-style loop with sp10..sp24 as separate f32 locals while keeping var_s0 = e pointer and var_s3 = base, so the s-register saves match the 0x48 frame.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796208709.0216863,
+  "score_before": 2894,
+  "score_after": 2894,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Rewrite with for-loops and s0/s3 pointer locals scored 4761 (worse than saved 2894). Target frame is 0x48 with s0-s6 and ra saved; the rewrite gets 0x38 and a different save order, so the loop/temporary structure is still off. Next step: start from saved_best (2894), not this rewrite, and try keeping the six f32 deltas as separate locals (sp10..sp24) with the original s0 + 0x1C stride while leaving the dedupe loop as-is.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796209637.9621146,
+  "score_before": 2894,
+  "score_after": 2894,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Saved best 1565 (rev 6eee1eecbe08f07f0b5f), up from 2894: clean rewrite with entry struct {s16 type,id; f32 box[6]} (0x1C), local f32 box[6], f32 D_8005EA30[3], f32 *D_8005EA2C, two copies of the dedup loop; body/frame essentially right. Residual is the start: target does `move s1,zero` (n) early, passes `a2=s1` to func_802D0B28, then i copies s1 and tests `slt v0,s1,count; beqz` (ours folds to literal 0 and `blez`). Tried: passing n + `i=n` (same 1565); `do{}while(0)` around n=0 (1770) or around the call (2185). Next step: find a form where cse doesn't know n==0 at the call, e.g. n and i initialised by a static inline helper or `i = n = 0` inside the call argument expression: func_802D0B28(D_8005EA14, D_8002D2B4, n = 0).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796255199.4448862,
+  "score_before": 1565,
+  "score_after": 1565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Saved baseline rechecked at 755. Local repair variants initializer placement failed C89; unsigned-short array indexes worsened 2060; walk-shape chain worsened 810. Manual pre-call D_80074CF8[0]=0 gave 1230. Manual passing n=0 as arg3 to func_802D0B28 returned to 755, so code source different but same score. Current source revision 8c0627c3154c569ca1fd retained as candidate; it includes the count arg change. Residual target loop count setup/condition and prologue saved register scheduling. No exact improvement.\npassed n (initialized to zero) as third argument to func_802D0B28 instead of literal zero; score remained 755 and repaired several initial instruction differences.\nCurrent verified score 755; no improvement over baseline. Earlier automatic options worsened or failed.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796290225.6497247,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Saved best 755 rechecks unchanged. Target starts with `sw s1,0x2c(sp); addu s1,zero,zero`, and passes s1 as arg3 to func_802D0B28 before later using it as the count/index. Current C has `s32 n=0` but compiler eliminates it across call (passes literal 0), producing 1 fewer insn and later `blez v1` instead of `slt v0,s1,v0; beqz`. Need preserve n as live across call, likely volatile local or address escape, but find a way that emits save/init pre-call and `addu a2,s1,zero`. No successful edit yet; exact no-op compile exhausted claim. Table and helper logic remain structurally close.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796291157.8867147,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Best 585 (rev fe6faf9323eabd653514), only 11 diff rows, all at top. Target: move $s1,$zero before call1, move $a2,$s1, after call slt $v0,$s1,count; beqz exit; addu $s4,$s1 (i=n) in delay slot. Ours: move $a2,$zero, move $s4,$zero after call, blez count, move $s1,$s4. Rest identical. Tried for(i=n) and pass n as 3rd arg: unchanged 585 (const-folded). try_local_repairs variants worse (2570/1395). Next step: compiler_passes(loop/jump) on best rev to see where blez simplification happens; try a separate if(n<count) guard around for(i=n;...) or while form that keeps entry test on n; or find_similar twin with slt-vs-blez loop entry.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796522552.4601424,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "585, 11 rows: prologue (target sw $s1 + move $s1,$zero 2nd, a2=move a2,$s1; ours folds n=0 to move a2,$zero, sw $s1 late), guard (target slt $v0,$s1,$v0 + beqz, delay addu $s4,$s1; ours blez), E9F0 load reg swap (target lw $v1/lh $v0,22($v1)/lw $s3,0xc($v1)). Rest matches. Tried: arg=n + for(i=n) (585 same), n=z copy (585 identical), (n=0) in call arg (585 identical), if(i<count)+do-while local repair (585 identical), for-step order swap (1395).\nPassing n to call + for(i=n); n=z opaque copy; (n=0) as call argument; explicit if(i<count) do-while guard; for-step order swap. All identical 585 except step swap (1395).\nsn-n64-281 CSE folds n=0 into call arg (move a2,$zero) and guard (blez), unlike ROM. Copies/assignment-in-arg do not block folding.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796748842.118322,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
+ },
+ {
+  "function": "func_80260F00",
+  "text": "Score 585, only first ~11 rows differ: target inits s1(n)=0 in prologue, passes move a2,$s1 to func_802D0B28, then entry guard is slt $v0,$s1,count + beqz with addu $s4,$s1,$zero (i=n) in delay slot, and lw $v1/lh $v0,22($v1) order. Candidate folds n=0 everywhere (move a2,$zero, blez count, move $s1,$s4). Tried this session: (n=0; pass n), pass n with decl-init, for(i=n), goto-before-call, goto-before-loop, (n=0) in call arg, declaration reorder \u2014 all compile to identical 585 output (0 diff rows changed); uninitialized-n variant worse (985). GCC const-propagates n=0 through call/goto/labels. Next step: find a source form that blocks const-prop without extra insns (e.g. n init inside an enclosing for/do init, or unsigned/typed variant checked against append slt $a0,$s1), or rejudge under a compiler profile lacking this propagation \u2014 rest of function already matches exactly. Previous func_8025FB78 also maxed at 120 (only lui/addiu D_800309F0 at rows 101-102 scheduled late; target materializes it ~5 rows earlier after move $s4).",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796764061.451956,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
  }
 ]
