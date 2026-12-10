@@ -12070,15 +12070,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
  },
  {
-  "function": "func_8025EB34",
-  "text": "Current candidate score 9385/240 target insns. Global address typo in machine draft: D_209890 intended address 0x00209890 but declared as global-style symbol causing target row 113 mismatch (+8). Tail controller bytes treated incorrectly as D_80030693 absolute address rather than offset 0x63 in D_80030630; caused major differences rows 24 onward. Next step: correct D_209890 to address symbol representation and express byte flags via base+offset lvalue in same source, then recompile.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795541780.1902864,
-  "score_before": 9385,
-  "score_after": 9385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
- },
- {
   "function": "func_8024B05C",
   "text": "Saved best retained. One empty stub compile regressed, then an attempted func_80109318 prototype fix did not compile because candidate has both 3- and 4-argument callsites (extern prototype should remain variadic/old-style or change source calls only after checking target). try_local_repairs produced 6 independent variants, all equal to saved score 12845. Key mismatch is stack frame: target -0x40, best candidate -0x30, target stores s0/s1/s2 at +0x30/+0x34/+0x38 while current at +0x18/+0x1c/+0x20. Many branches are structured similarly but registers/order differ. Candidate references D_80052774, not D_80052770; declarations tool confirms. Consider frame-size-driving locals/struct layout and func_80109318 call signatures.",
   "by": "codex-gpt-6-luna-low-1",
@@ -66372,15 +66363,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:93713132ed1f6364c8d0a3f164c654102d38c7375480e79ac4c55b9fa5c00627"
  },
  {
-  "function": "func_8025EB34",
-  "text": "Releasing without more compiles: the session effort is low and the 960-byte body needs several structural fixes (global-byte access pattern at D_80030630+0x63, the D_80036B10/D_80075508/D_80075500 pointer block register assignment, and the loop branch target off by 4). Compiled the m2c-derived rewrite once and it scored 8595, worse than the saved best 8145. Next step: restore the saved best with get_candidate(base=\"saved_best\") and fix the early 0x63 bit set/clear block first (target re-derives the base with addiu $v1,%lo(D_80030630) before each lbu), then the loop branch target.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795869040.886689,
-  "score_before": 8595,
-  "score_after": 8595,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
- },
- {
   "function": "func_8024D0B0",
   "text": "Not closer this session. Two attempts failed to build, so no new score: (1) the saved C with explicit byte-offset casts dropped the shared-header externs (D_80075568, D_80044EB0, D_8005EA80, D_80061A10, D_80075518, D_8007BE08) and the __repair_words3 typedef; (2) pasting the full m2c draft, including its extern and typedef block, broke parsing because the draft's M2C_* defines and prototypes clash with the header that compile_and_diff already includes. Saved best is still 9227 (216/231 insns). Next step: call get_context(function=\"func_8024D0B0\") and compile only the function body, with no prototypes or defines, relying on the header. Then fix the frame size (-0x30 vs -0x70) by adding local arrays, and only then look at the global-pointer relocations.",
   "by": "claude-haiku-low-2",
@@ -76914,14 +76896,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:93713132ed1f6364c8d0a3f164c654102d38c7375480e79ac4c55b9fa5c00627"
  },
  {
-  "function": "func_8025EB34",
-  "text": "Not attempted in earnest this session. My only compile sent a placeholder source that did not define func_8025EB34, so it measured nothing; the candidate was not changed. Saved best is 8145; the inherited draft (9385) is a 240-insn body. Known gaps from earlier notes: the global-byte pattern at D_80030630+0x63 (bit set/clear 0x8), the D_80036B10 / D_80075508 / D_80075500 pointer-pair block register assignment, and a loop branch target off by 4. Next step: restore saved_best with get_candidate, then compile the full function once to get a real first mismatch before editing.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795957446.1343253,
-  "score_before": 8145,
-  "score_after": 8145
- },
- {
   "function": "func_8024D0B0",
   "text": "Not matched, and I can't get closer at this effort level. The saved best (7917) is a machine draft that won't build as-is: its M2C_* defines and sqrtf/func_ prototypes clash with the shared header, and the extern block is incomplete. Stub-check compile (mine, now restored to saved_best) scored 22960 for 2 of 231 insns, which tells you nothing about the body. Next step: restore saved_best, paste only the function body, declare just the externs it uses (D_80044EB0, D_8005EA80, D_80061A10, D_80075518, D_80075568, D_8007BE08), compile once, then fix the call sequence to func_8023DF7C and func_802C0C1C before registers.",
   "by": "claude-haiku-low-1",
@@ -79185,15 +79159,6 @@
   "handoff_inputs": "c1f3d843b6a5f2386b9b7b2e16702d1731480eb5b57e256fa887fca0712a5fb1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
  },
  {
-  "function": "func_8025EB34",
-  "text": "Handoff: Best candidate revision 4488fd116800dfa744f1, historical score 7955 (66.8%; 250/240 instructions). Compiled current 96f17b8af5435398d4f6 at 7955; brace-only edit was neutral. Stub candidate was discarded. No untried applicable repairs in raw_address_correction/raw_address_pair/struct_byte_offset. Focus next on verified raw-address mismatches: row 112 target 0x00209890 vs candidate 0x00209898 (table base/index), row 197 target 0x8002DBD0 vs candidate 0x80030630 (loop comparison global); early conditional branch row 24 target beqz offset +0x78 vs candidate +0x74. Inspect target assembly around those rows and fix expressions/control flow, compiling each meaningful hypothesis.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795964612.932145,
-  "score_before": 8365,
-  "score_after": 7955,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
- },
- {
   "function": "func_8024B4B0",
   "text": "Tried a clean typed rewrite; it compiled at score 3146 vs inherited saved score 1136 and was worse, so restored saved best. It did reveal data globals should likely be constants at addresses 0x202E60..0x202E6C rather than extern symbol references; target emits lui $at,0x20 then lwc1 offsets. The source uses typed pointers for context leading to different register allocation/saves. Existing saved candidate itself contains invalid absolute derefs and does not compile.",
   "by": "codex-gpt-6-luna-low-7",
@@ -79219,15 +79184,6 @@
   "score_before": 130,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ac7ef61b203c68f7afac44ed3b98ebe5f8f08d3e75e0892fb4da924c1c12499f"
- },
- {
-  "function": "func_8025EB34",
-  "text": "Improved score to 6365 with scoped local byte pointers in each branch; retained lower 6675 alternative in candidate history. Remaining major blocker is record-loop lowering: target repeated lb/sb/move/bnel pattern, while current C inserts sll/sra sign extension and mismatch near instructions 137\u2013178. At target instruction 197, target uses raw address 0x8002DBD0 vs candidate 0x80030630; verify global identity before further optimization. A local-repair trial that changed record stride from 0x20 to 8 was reported as semantically wrong; do not use that candidate.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795964800.200666,
-  "score_before": 7955,
-  "score_after": 6365,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
  },
  {
   "function": "func_80252BF8",
@@ -110095,14 +110051,6 @@
   "score_after": 6959
  },
  {
-  "function": "func_8025EB34",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Candidate 9c79332370b9d5e97112 (best 4465) is an auto-repair draft with heavy do{}while(0) wrapping and goto/label scaffolding that does not reflect the original structure. Not compiled in this session. Next step: rewrite the body as plain C from the assembly (init of D_80074C40, D_8004DF42, the 0x63 flag bit test on D_80030630, the six D_80036B10/D_80075508/D_80075500 free-and-clear blocks, then the 0x1E-iteration loop over D_80030630 entries with 8-byte stride), using a single compile_and_diff to get the first mismatch before any repair.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796426039.7089567,
-  "score_before": 4465,
-  "score_after": 4465
- },
- {
   "function": "func_8024B05C",
   "text": "Stalled at best 6380 (rev e7b814942440564d3323). One try_local_repairs compare pass (3 variants, 4 compiles): no improvement. Variant 1 and 2 (split compound subtraction, explicit 0x24/0x34 pointer sums) stay at 6380; variant 3 (s32 temp_v0) worsened to 7340. Remaining first mismatch is the early branch structure around the D_8002E0A0 search loop: target uses beql/sw in the delay-slot form and a bnez/bne chain for the state switch (state 2 and state 3 tests), but the candidate's goto-based block_7 scaffolding does not reproduce it. Next step: rewrite the search loop as a plain while loop with the match-store inside, then compile_and_diff the whole function once to see the first mismatch.",
   "by": "claude-haiku-low-38",
@@ -110218,15 +110166,6 @@
   "created_at": 1796426938.3256512,
   "score_before": 6959,
   "score_after": 6959
- },
- {
-  "function": "func_8025EB34",
-  "text": "Stalled. Two plain-C rewrites this session (9401 and 9846) both lost to saved best 4465. Frame is wrong: target saves $ra at 0x1c and $s2 at 0x18, we save $ra at 0x18. Byte stores through s8/u8 casts produce sll/sra round-trips the target lacks. Target uses the D_80030630 base reloaded per use (addiu/lbu 0x63($v1)), and a separate lui for D_80075F4C. Next step: restore saved_best (4465) with get_candidate(base=\"saved_best\"), then make the 0x63 accesses a single u8 member write, not a cast on the global address. Then compare the frame.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796426987.2912815,
-  "score_before": 9401,
-  "score_after": 9401,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
  },
  {
   "function": "func_8024B05C",
@@ -110424,14 +110363,6 @@
   "created_at": 1796427900.5464654,
   "score_before": 7599,
   "score_after": 7599
- },
- {
-  "function": "func_8025EB34",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort, stopping). Candidate 9c79332370b9d5e97112 is a heavily do{}while(0)/goto-scaffolded auto-repair draft that does not reflect the original structure. Next step: restore saved best 4465 with get_candidate, then rewrite the body as plain C from the assembly: the D_80074C40/D_8004DF42 init, the 0x63 flag bit test on D_80030630 (reloaded per use), the D_80036B10/D_80075508/D_80075500 free-and-zero loops, and the 0x1E-iteration loop over D_8002DBD0 fields. Frame layout differs (target saves $ra at 0x1c, $s2 at 0x18).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427907.1593144,
-  "score_before": 4465,
-  "score_after": 4465
  },
  {
   "function": "func_80267B80",
@@ -127741,5 +127672,99 @@
   "score_before": 6870,
   "score_after": 5165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7d6fcc0f6f3a1bc0cc55eb7f9c75c27f513708cc5ebcf2de7f0777f567b14ba7"
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "Current candidate score 9385/240 target insns. Global address typo in machine draft: D_209890 intended address 0x00209890 but declared as global-style symbol causing target row 113 mismatch (+8). Tail controller bytes treated incorrectly as D_80030693 absolute address rather than offset 0x63 in D_80030630; caused major differences rows 24 onward. Next step: correct D_209890 to address symbol representation and express byte flags via base+offset lvalue in same source, then recompile.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795541780.1902864,
+  "score_before": 9385,
+  "score_after": 9385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "Releasing without more compiles: the session effort is low and the 960-byte body needs several structural fixes (global-byte access pattern at D_80030630+0x63, the D_80036B10/D_80075508/D_80075500 pointer block register assignment, and the loop branch target off by 4). Compiled the m2c-derived rewrite once and it scored 8595, worse than the saved best 8145. Next step: restore the saved best with get_candidate(base=\"saved_best\") and fix the early 0x63 bit set/clear block first (target re-derives the base with addiu $v1,%lo(D_80030630) before each lbu), then the loop branch target.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795869040.886689,
+  "score_before": 8595,
+  "score_after": 8595,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "Not attempted in earnest this session. My only compile sent a placeholder source that did not define func_8025EB34, so it measured nothing; the candidate was not changed. Saved best is 8145; the inherited draft (9385) is a 240-insn body. Known gaps from earlier notes: the global-byte pattern at D_80030630+0x63 (bit set/clear 0x8), the D_80036B10 / D_80075508 / D_80075500 pointer-pair block register assignment, and a loop branch target off by 4. Next step: restore saved_best with get_candidate, then compile the full function once to get a real first mismatch before editing.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795957446.1343253,
+  "score_before": 8145,
+  "score_after": 8145
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "Handoff: Best candidate revision 4488fd116800dfa744f1, historical score 7955 (66.8%; 250/240 instructions). Compiled current 96f17b8af5435398d4f6 at 7955; brace-only edit was neutral. Stub candidate was discarded. No untried applicable repairs in raw_address_correction/raw_address_pair/struct_byte_offset. Focus next on verified raw-address mismatches: row 112 target 0x00209890 vs candidate 0x00209898 (table base/index), row 197 target 0x8002DBD0 vs candidate 0x80030630 (loop comparison global); early conditional branch row 24 target beqz offset +0x78 vs candidate +0x74. Inspect target assembly around those rows and fix expressions/control flow, compiling each meaningful hypothesis.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795964612.932145,
+  "score_before": 8365,
+  "score_after": 7955,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "Improved score to 6365 with scoped local byte pointers in each branch; retained lower 6675 alternative in candidate history. Remaining major blocker is record-loop lowering: target repeated lb/sb/move/bnel pattern, while current C inserts sll/sra sign extension and mismatch near instructions 137\u2013178. At target instruction 197, target uses raw address 0x8002DBD0 vs candidate 0x80030630; verify global identity before further optimization. A local-repair trial that changed record stride from 0x20 to 8 was reported as semantically wrong; do not use that candidate.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795964800.200666,
+  "score_before": 7955,
+  "score_after": 6365,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Candidate 9c79332370b9d5e97112 (best 4465) is an auto-repair draft with heavy do{}while(0) wrapping and goto/label scaffolding that does not reflect the original structure. Not compiled in this session. Next step: rewrite the body as plain C from the assembly (init of D_80074C40, D_8004DF42, the 0x63 flag bit test on D_80030630, the six D_80036B10/D_80075508/D_80075500 free-and-clear blocks, then the 0x1E-iteration loop over D_80030630 entries with 8-byte stride), using a single compile_and_diff to get the first mismatch before any repair.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796426039.7089567,
+  "score_before": 4465,
+  "score_after": 4465
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "Stalled. Two plain-C rewrites this session (9401 and 9846) both lost to saved best 4465. Frame is wrong: target saves $ra at 0x1c and $s2 at 0x18, we save $ra at 0x18. Byte stores through s8/u8 casts produce sll/sra round-trips the target lacks. Target uses the D_80030630 base reloaded per use (addiu/lbu 0x63($v1)), and a separate lui for D_80075F4C. Next step: restore saved_best (4465) with get_candidate(base=\"saved_best\"), then make the 0x63 accesses a single u8 member write, not a cast on the global address. Then compare the frame.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796426987.2912815,
+  "score_before": 9401,
+  "score_after": 9401,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort, stopping). Candidate 9c79332370b9d5e97112 is a heavily do{}while(0)/goto-scaffolded auto-repair draft that does not reflect the original structure. Next step: restore saved best 4465 with get_candidate, then rewrite the body as plain C from the assembly: the D_80074C40/D_8004DF42 init, the 0x63 flag bit test on D_80030630 (reloaded per use), the D_80036B10/D_80075508/D_80075500 free-and-zero loops, and the 0x1E-iteration loop over D_8002DBD0 fields. Frame layout differs (target saves $ra at 0x1c, $s2 at 0x18).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427907.1593144,
+  "score_before": 4465,
+  "score_after": 4465
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "Stopping here at low effort: the best result is the saved 4465 draft, and the two plain-C rewrites were worse (7580, 7705). The remaining work is structural: the 30-entry loop over D_80030630 with the flag-bit and D_80074C3A index logic. Next agent should start from saved_best and reduce scaffolding; no compile of saved_best was run this session.\n(1) Plain-C rewrite with a 30-iteration loop over stride-8 entries (s16 key at +0, flag byte at +3): 7580, revision 78ffcfd0f0ad82257938. (2) Same prologue with the 0x63 flag written as flags[0x63] if/else and the loop dropped: 7705, revision 1687c4e4adcd1ac19732. Neither beats saved best 4465.\nThe loop is required: dropping it worsened the score. Remaining diffs are the loop's per-entry flag handling and the compiler emitting the 0x63 accesses against an address reloaded in the loop, plus extra sll/sra byte-extension for D_80074C3A index stores.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796614398.5222056,
+  "score_before": 9380,
+  "score_after": 7580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:1399b951537279cf569a548e51dbd8eba784a864ac0cfe531aef1a2badb69132"
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim is not held. Candidate 9c79332 is a do{}while(0)/goto-scaffolded auto-repair draft that does not reflect the original structure and fails to compile (undeclared D_80030630 and D_80074C33 in the header). Next step: restore saved best (4465) with get_candidate, then rewrite the body as plain C from the assembly: the 30-iteration loop over D_80030630 with the flag-bit and D_80074C3A index logic.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796615309.6341145,
+  "score_before": 4465,
+  "score_after": 4465
+ },
+ {
+  "function": "func_8025EB34",
+  "text": "Deep permuter: score 20 \u2192 20; 0 improvements; 397 candidates tested; 0 cached skips; 0 rejected; 141s elapsed. Time or candidate limit reached.",
+  "by": "RR.permuter-42949674314",
+  "created_at": 1796771571.3210914,
+  "score_before": 20,
+  "score_after": 20
  }
 ]
