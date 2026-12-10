@@ -151,3 +151,25 @@ typedef struct {
 } S_D_80075568_Layout;
 
 extern void *jtbl_202100[];
+
+extern f32 D_216354;
+extern f32 D_216358;
+extern f32 D_21635C;
+extern f32 D_216360;
+extern f32 D_216364;
+extern f32 D_216368;
+extern f32 D_21636C;
+extern f32 D_216370;
+extern f32 D_216374;
+extern f32 D_216378;
+extern f32 D_21637C;
+extern f32 D_216380;
+extern f32 D_216384;
+extern f32 D_216388;
+extern f32 D_21638C;
+extern f32 D_216390;
+
+
+extern f32 D_202410;
+extern f32 D_202414;
+
