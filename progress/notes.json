@@ -12263,15 +12263,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:f1240ea4a1583a65d21bff61f47e02912d712d892151bf981d136d78266f2fb8"
  },
  {
-  "function": "func_80229F98",
-  "text": "Best useful candidate was loop_address_hoist (score 2965 vs baseline 10766), reducing mismatches to 39. It hoists &D_800596B0 into a pointer local, but later submitted attempt lacked full function source and did not compile; candidate d736e42ea6eff27d9bfb is retained. Other tested struct repairs did not improve. Next step: use the current hoisted candidate and continue from the remaining 39-instruction diff, first checking call/order mismatch around early flag clear and func_80229BF8.\nHoisting &D_800596B0 into a local pointer reduced score 10766 to 2965; struct field/layout variants were unchanged or worse. Last partial compile omitted function and did not compile.\nUnmatched instruction count fell from 136 to 39; current best candidate preserved.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795542480.5872502,
-  "score_before": 10766,
-  "score_after": 2965,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:5041a852167f3efdf20e4c875eca2ced4c434f34cd6db124b9cf0afa4cc2a175"
- },
- {
   "function": "func_8021ECEC",
   "text": "Status: open. Compiles now; best 19785 (about 10.8% match), revision e99d2f3e7914fe4210e3. The earlier failures were my source: the M2C_FIELD macro was missing, so the casts didn't parse. Remaining diff is structural: the target has no frame (no sp -0x20 or sw $ra), its first instructions are move $t1,$a0 / move $t0,$a1, and it makes no calls before the tail-call branches. My C makes eight jal calls to func_8021EE30..func_8021F044 and keeps a stack frame, so the draft's call/return shape is wrong. Next step: rewrite the body so the tail calls are returns of pointer values from the same block, with no extra locals spilled across them. Only then tune register choice.",
   "by": "claude-haiku-low-1",
@@ -66612,15 +66603,6 @@
   "score_after": 7560
  },
  {
-  "function": "func_80229F98",
-  "text": "Best candidate now revision 367915cf7ad9801f6c89, score 1815 (was 2150). Change: `u8 *g58 = (u8 *) &D_80058F08;` declared in the temp_a0 != NULL block, with M2C_FIELD(g58, ...) used for the 0x1A8/0x1B8 reads. Still differs: target computes `lui $v0,%hi(D_80058F08); addiu $s3,$v0,%lo(...)` once and reuses $s3 for both 0x1A8 and 0x1B8 loads; candidate schedules the lui/addiu differently and uses `lui $v0,2`/`lui $v1,1` in the wrong order. Also 0x10200 vs 0x10200-style mask address mismatch noted in diff row 110 (target 0x00020200, yours 0x00010200): check the 0x20100/0x10200 mask constants. Next step: try moving the `if (var_v0_2 & 0x20100)` test so the 0x1B8 load happens before the second func_802299E8 call, or hoist g58 to the top of the function.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795870171.0158625,
-  "score_before": 2150,
-  "score_after": 1815,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5041a852167f3efdf20e4c875eca2ced4c434f34cd6db124b9cf0afa4cc2a175"
- },
- {
   "function": "func_802250C4",
   "text": "Not matched. The saved draft (best 2806, 217 target insns) does not compile as written: the `__repair_rows:` label block and goto layout break the SN64 compile (exit 33). My clean rewrite scored 16731 because it was a stub (67 insns) with the loops dropped, so it is worse than saved best. Target prologue is addiu sp,-0x38 with saved s0-s4 and f-register math on a stack copy of 3 words from D_8005EA2C (0x30 float, 0x34, 0x38). Two loops over arg3 rows of 0x12 bytes, with a per-row flag test (byte +5 & 4) and a dot product of sp10 against row data (mul.s/add.s chain).",
   "by": "claude-haiku-low-1",
@@ -110683,15 +110665,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
  },
  {
-  "function": "func_80229F98",
-  "text": "Stopping at low effort. Best is 840 (revision 18aab3e761fe1bccff28), 13 mismatch sites left. Tried hoisting g58 = &D_80058F08 to before the 0x10 branch (revision 2ba709941d9a97c79f2c): worse, 840 -> 1250. Reverting to the inside-block form restored 840. The lui/addiu pair for D_80058F08 still lands after the 0x1A8 read path, and the first structural diff is the target's `move $v0,$s1` at row 17. Untested next step: move the g58 declaration to the top of the function and keep the 0x10 if/else unchanged.\nHoisting g58 before the 0x10 branch\nWorse: 840 -> 1250, then back to 840 on revert",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427262.0693908,
-  "score_before": 840,
-  "score_after": 840,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5041a852167f3efdf20e4c875eca2ced4c434f34cd6db124b9cf0afa4cc2a175"
- },
- {
   "function": "func_8025BF90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not compiled. The switch dispatches through jtbl_209F50 (19 entries, index D_80074BB0-1, bound 0x13). Those table bytes are not in project data, so the case bodies can't be drafted. Next step: import the 19 table entries into project data (memory_regions for the overlay), regenerate the switch, then compile once.",
   "by": "claude-haiku-low-38",
@@ -127599,5 +127572,50 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:cd6f49d357e5f0581e38dd26e8fd80c055ab8ea5d56297af4a4830be11f71ef5"
+ },
+ {
+  "function": "func_80229F98",
+  "text": "Best useful candidate was loop_address_hoist (score 2965 vs baseline 10766), reducing mismatches to 39. It hoists &D_800596B0 into a pointer local, but later submitted attempt lacked full function source and did not compile; candidate d736e42ea6eff27d9bfb is retained. Other tested struct repairs did not improve. Next step: use the current hoisted candidate and continue from the remaining 39-instruction diff, first checking call/order mismatch around early flag clear and func_80229BF8.\nHoisting &D_800596B0 into a local pointer reduced score 10766 to 2965; struct field/layout variants were unchanged or worse. Last partial compile omitted function and did not compile.\nUnmatched instruction count fell from 136 to 39; current best candidate preserved.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795542480.5872502,
+  "score_before": 10766,
+  "score_after": 2965,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:5041a852167f3efdf20e4c875eca2ced4c434f34cd6db124b9cf0afa4cc2a175"
+ },
+ {
+  "function": "func_80229F98",
+  "text": "Best candidate now revision 367915cf7ad9801f6c89, score 1815 (was 2150). Change: `u8 *g58 = (u8 *) &D_80058F08;` declared in the temp_a0 != NULL block, with M2C_FIELD(g58, ...) used for the 0x1A8/0x1B8 reads. Still differs: target computes `lui $v0,%hi(D_80058F08); addiu $s3,$v0,%lo(...)` once and reuses $s3 for both 0x1A8 and 0x1B8 loads; candidate schedules the lui/addiu differently and uses `lui $v0,2`/`lui $v1,1` in the wrong order. Also 0x10200 vs 0x10200-style mask address mismatch noted in diff row 110 (target 0x00020200, yours 0x00010200): check the 0x20100/0x10200 mask constants. Next step: try moving the `if (var_v0_2 & 0x20100)` test so the 0x1B8 load happens before the second func_802299E8 call, or hoist g58 to the top of the function.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795870171.0158625,
+  "score_before": 2150,
+  "score_after": 1815,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5041a852167f3efdf20e4c875eca2ced4c434f34cd6db124b9cf0afa4cc2a175"
+ },
+ {
+  "function": "func_80229F98",
+  "text": "Stopping at low effort. Best is 840 (revision 18aab3e761fe1bccff28), 13 mismatch sites left. Tried hoisting g58 = &D_80058F08 to before the 0x10 branch (revision 2ba709941d9a97c79f2c): worse, 840 -> 1250. Reverting to the inside-block form restored 840. The lui/addiu pair for D_80058F08 still lands after the 0x1A8 read path, and the first structural diff is the target's `move $v0,$s1` at row 17. Untested next step: move the g58 declaration to the top of the function and keep the 0x10 if/else unchanged.\nHoisting g58 before the 0x10 branch\nWorse: 840 -> 1250, then back to 840 on revert",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427262.0693908,
+  "score_before": 840,
+  "score_after": 840,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5041a852167f3efdf20e4c875eca2ced4c434f34cd6db124b9cf0afa4cc2a175"
+ },
+ {
+  "function": "func_80229F98",
+  "text": "Current best 640 (revision 268e938c426fdea11d28): else branch got its own `u8 *g58_else = &D_80058F08`, fixing the missing lui/addiu pair (840 -> 640). Remaining 12 rows all in that block: target first 0x1B8 test gets `lui $v1,2` in the beqz delay slot (ours hoists it as `lui $v0,2` before lui D_80058F08), and target reloads 0x1B8 after the conditional call into $v0 (ours does an extra early `lw $v1,0x1b8` before the call, then tests with ori $v0/and $v0,$v1,$v0). Next step: in else, assign var_v0_2 from a fresh 0x1B8 read only after the conditional call (keep pre-call test on a separate direct read) and/or split the second 0x20100 test onto a distinct local/temp so GCC reuses $v1 for the 0x20000 constant in the delay slot. Avoid shared g58 before the if (840), direct &D_80058F08 in both arms (1585: GCC relocated base to D_800590B0), and pointer_argument_alias (1031).",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796643396.7757623,
+  "score_before": 840,
+  "score_after": 640,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5041a852167f3efdf20e4c875eca2ced4c434f34cd6db124b9cf0afa4cc2a175"
+ },
+ {
+  "function": "func_80229F98",
+  "text": "Best 435 (rev 90641854655e8cf2f246): rewrote top as `if (flags&0x800){flags&=0xF7FF; if(func_80229BF8(p)==NULL) return var_s1;}` which fixed early-return and the end moves (640->435). Remaining 9 rows only in the D_80058F08 0x1A8/0x1B8 block: target loads value into $v0 and 0x20100 const into $v1 (lui v1 before lw 0x1B8 in else arm). Tried: `var_v0_2 = x & 0x20100` in arm (1555, worse); re-reading var_s1->0x28 inline in the 0x20100 call (neutral 435). Next step: try making var_v0_2 an unsigned/u32 or declaring it in the inner block, or test `if (g58[..] & 0x20100)` duplicated in each arm.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796794372.68376,
+  "score_before": 640,
+  "score_after": 435,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5041a852167f3efdf20e4c875eca2ced4c434f34cd6db124b9cf0afa4cc2a175"
  }
 ]

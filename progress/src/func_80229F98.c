@@ -42,7 +42,11 @@ void *func_80229F98(void) {
 
     var_s1 = NULL;
     hoist_D_800596B0 = &D_800596B0;
-    if (!((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x800) || ((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) = (u16) ((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0xF7FF), var_v0_entry = NULL, (func_80229BF8(hoist_D_800596B0) != NULL))) {
+    if ((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x800) {
+        (*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) &= 0xF7FF;
+        if (func_80229BF8(hoist_D_800596B0) == NULL) return var_s1;
+    }
+    {
         temp_s0 = (*(void **)((s8 *)hoist_D_800596B0 + 0x28));
         if (temp_s0 != NULL) {
             temp_v0 = (*(s32 (**)(s32 *))((s8 *)temp_s0 + 0x18));
@@ -62,12 +66,14 @@ void *func_80229F98(void) {
                             if ((*(u16 *)((s8 *)temp_a0 + 8)) & 0x10) {
                                 g58 = (u8 *) &D_80058F08;
                                 if ((*(s32 *)((s8 *)g58 + 0x1A8)) & 0x10200) func_802299E8(temp_a0, -(*(f32 *)((s8 *)temp_a0 + 0xC)));
-                                var_v0_2 = (*(s32 *)((s8 *)g58 + 0x1A8));
+                                var_v0_2 = 0x20100 & (*(s32 *)((s8 *)g58 + 0x1A8));
                             } else {
-                                if ((*(s32 *)((s8 *)g58 + 0x1B8)) & 0x10200) func_802299E8(temp_a0, -(*(f32 *)((s8 *)temp_a0 + 0xC)));
-                                var_v0_2 = (*(s32 *)((s8 *)g58 + 0x1B8));
+                                u8 *g58_else;
+                                g58_else = (u8 *) &D_80058F08;
+                                if ((*(s32 *)((s8 *)g58_else + 0x1B8)) & 0x10200) func_802299E8(temp_a0, -(*(f32 *)((s8 *)temp_a0 + 0xC)));
+                                var_v0_2 = 0x20100 & (*(s32 *)((s8 *)g58_else + 0x1B8));
                             }
-                            if (var_v0_2 & 0x20100) {
+                            if (var_v0_2) {
                                 temp_a0_2 = (*(void **)((s8 *)var_s1 + 0x28));
                                 func_802299E8(temp_a0_2, (*(f32 *)((s8 *)temp_a0_2 + 0xC)));
                             }
