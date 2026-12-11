@@ -12036,14 +12036,6 @@
   "score_after": null
  },
  {
-  "function": "func_8024D8FC",
-  "text": "Recovered draft from brief, but candidate submission compiled unsuccessfully twice. Root cause is helper type aliases M2C_UNK missing in context.h; first compile also cascaded from invalid declarations. Historical attempts at score 5655 remain; no usable source candidate is stored. Next step: redraft(func_8024D8FC) to generate plain s32/f32 C without M2C aliases, then compile.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795541657.8077939,
-  "score_before": 5655,
-  "score_after": 5655
- },
- {
   "function": "func_8024D0B0",
   "text": "Recovered saved draft; current SN compile reaches historical best score 9227 (216/231 insns) from a stub. Major remaining issue is globals/struct field typing: compiler materializes D_8007558C/D_80045010 relocations instead of offsets from stable state pointer, frame is -0x30 vs -0x70. Tried one types-focused whole function rewrite; no score improvement, but restored body.",
   "by": "codex-gpt-6-luna-low-4",
@@ -66229,15 +66221,6 @@
   "score_after": 9155
  },
  {
-  "function": "func_8024D8FC",
-  "text": "Stalled at score 4155 (80.5%, 214 insns both sides). Candidate revision 8d39dcba5d54f2ae8ede: the M2C aliases are replaced with s32/s16/void* plus a local M2C_FIELD macro, and the extern prototypes are func_80109318(s32,void*,s32), func_80109918(void*,s32,s32), func_8026E26C(s32), func_8026E2F4(s32) returning s32. Remaining diff is in the prologue and register allocation: the target saves $s2 first, then $s1/$s0, and loads arg0->8 into $s1 before arg0->0xC; the candidate stores in a different order and spills $s2 three times. Next step: try a version where arg0 is cast to a struct pointer and the locals are declared in the order the target loads them (temp_s1 first, then temp_s0, then temp_a0), so the callee-saved assignment follows. redraft needs a real struct or prototype in context; add the prototypes via edit_context first.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795869212.89218,
-  "score_before": 4155,
-  "score_after": 4155,
-  "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
- },
- {
   "function": "func_8011AE5C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). The saved m2c draft fails to compile: sn-n64-281 errors at the final loop (pointer addition on symbol addresses modeled as integers, then invalid unary '*'). Next step: declare D_800506D0, D_800508D0, D_80050AD0, D_80050CD0, D_80050ED0 as f32 arrays (or f32 pointers) and index them directly (e.g. D_80050ED0[i]), and replace the &sp18 arithmetic with a f32/s32 local array indexed by i*2, then compile_and_diff. The stray m2c_bits/m2c_fbits helpers are unneeded.",
   "by": "claude-haiku-low-1",
@@ -76562,15 +76545,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
  },
  {
-  "function": "func_8024D8FC",
-  "text": "Stalled this session. My one-shot stub compile (35 insns, a switch on case 0 only) scored 18670, far worse than the saved best 4155, so it is not a usable base. Target is a 214-insn state machine over *(s0) with cases 0-3 plus a float clamp tail. Prologue saves $s2 first (move $s2,$a0), then loads s1=arg0->8, s0=s1->0x6C, state=s0->0, a0=arg0->0xC. Next step: restore saved_best (get_candidate base=saved_best), then rebuild the full switch from the 4155 candidate rather than the stub; the m2c draft's goto-into-else labels (block_17, block_33/38/43) may need to become plain if/else to fix block order. Check the case 0 'func_8026E2F4(0x8F)' branch and the j to +0x280 (case table) first.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795957368.6505475,
-  "score_before": 4155,
-  "score_after": 4155,
-  "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
- },
- {
   "function": "func_80249B2C",
   "text": "Blocked: the jr at func_80249B2C.s line 28 dispatches through jtbl_202DA0 (5 cases, selector *(*(arg0+8)+0x6C)), and the table bytes are not in the imported game data, so m2c cannot draft it. A stub compile (2 insns, score 22165) only satisfied the release rule; saved best 19699 was not restored. Next step: add the table to memory_regions.json (overlay) or the import, regenerate the draft, then work the switch by hand. Frame is 0x38; it saves s0-s5, f20, ra and calls func_802369D8 with &D_8007558C.",
   "by": "claude-haiku-low-4",
@@ -81709,14 +81683,6 @@
   "created_at": 1795976032.3941324,
   "score_before": 3930,
   "score_after": 2305
- },
- {
-  "function": "func_8024D8FC",
-  "text": "Profile probe: this saved C scores 3130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772168",
-  "created_at": 1795977253.316402,
-  "score_before": 3530,
-  "score_after": 3130
  },
  {
   "function": "func_80104060",
@@ -109432,14 +109398,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:07ad221f50a4c8ac0bb8e938922598654272319badc8690033c438718aa02aa3"
  },
  {
-  "function": "func_8024D8FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session with low effort budget; no new compiles made. Candidate 4b342b529755c8fc0e33 (score 835) rechecked unchanged. try_compiler is not exposed in this session, so the previous handoff's compiler-profile check (saved C scored 3130 under the profile) is still untested. Next step: run try_compiler on the saved C under sn-n64-281 and gcc-egcs-2.91.66 to see whether the profile changes the 835 score; if no compiler improves it, fix the switch case order (cases 0..3 in source order) before further operand work.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425601.430752,
-  "score_before": 835,
-  "score_after": 835
- },
- {
   "function": "func_80249B2C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the switch's jump table jtbl_202DA0 (ROM 0x202DA0, overlay data) is not in the project's imported data, so the compile fails (undeclared identifier; 35 of 223 instructions dropped). Not fixable with the decomp tools; needs the table bytes imported (e.g. memory_regions.json) and the draft regenerated. Best saved score 19554 is not a usable match. Next step: import jtbl_202DA0 bytes, redraft with the 5 cases in source order, then compile_and_diff.",
   "by": "claude-haiku-low-38",
@@ -113897,15 +113855,6 @@
   "score_before": 700,
   "score_after": 700,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
- },
- {
-  "function": "func_8024D8FC",
-  "text": "Score 835 (96%), 213 vs 214 insns. Remaining diffs: the raw (f32*)0x2030xx constant loads (lui $at + lwc1 vs. the target's ori + lwc1), plus load order and register choices in the vec3 copy at rows 62-67. The 360-vs-0x168 spelling changed nothing. Next step: replace the raw addresses with extern f32 data symbols (e.g. D_80203034) and drop the __repair_vec3 struct copy in favour of three f32 assignments.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796541166.7455194,
-  "score_before": 835,
-  "score_after": 835,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
  },
  {
   "function": "func_8011B670",
@@ -128144,5 +128093,92 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:a0e9b298f9fd1812c8f815d50579916791a231e854f96b09e1e1f7d1411e61cb"
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Recovered draft from brief, but candidate submission compiled unsuccessfully twice. Root cause is helper type aliases M2C_UNK missing in context.h; first compile also cascaded from invalid declarations. Historical attempts at score 5655 remain; no usable source candidate is stored. Next step: redraft(func_8024D8FC) to generate plain s32/f32 C without M2C aliases, then compile.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795541657.8077939,
+  "score_before": 5655,
+  "score_after": 5655
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Stalled at score 4155 (80.5%, 214 insns both sides). Candidate revision 8d39dcba5d54f2ae8ede: the M2C aliases are replaced with s32/s16/void* plus a local M2C_FIELD macro, and the extern prototypes are func_80109318(s32,void*,s32), func_80109918(void*,s32,s32), func_8026E26C(s32), func_8026E2F4(s32) returning s32. Remaining diff is in the prologue and register allocation: the target saves $s2 first, then $s1/$s0, and loads arg0->8 into $s1 before arg0->0xC; the candidate stores in a different order and spills $s2 three times. Next step: try a version where arg0 is cast to a struct pointer and the locals are declared in the order the target loads them (temp_s1 first, then temp_s0, then temp_a0), so the callee-saved assignment follows. redraft needs a real struct or prototype in context; add the prototypes via edit_context first.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795869212.89218,
+  "score_before": 4155,
+  "score_after": 4155,
+  "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Stalled this session. My one-shot stub compile (35 insns, a switch on case 0 only) scored 18670, far worse than the saved best 4155, so it is not a usable base. Target is a 214-insn state machine over *(s0) with cases 0-3 plus a float clamp tail. Prologue saves $s2 first (move $s2,$a0), then loads s1=arg0->8, s0=s1->0x6C, state=s0->0, a0=arg0->0xC. Next step: restore saved_best (get_candidate base=saved_best), then rebuild the full switch from the 4155 candidate rather than the stub; the m2c draft's goto-into-else labels (block_17, block_33/38/43) may need to become plain if/else to fix block order. Check the case 0 'func_8026E2F4(0x8F)' branch and the j to +0x280 (case table) first.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795957368.6505475,
+  "score_before": 4155,
+  "score_after": 4155,
+  "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Profile probe: this saved C scores 3130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772168",
+  "created_at": 1795977253.316402,
+  "score_before": 3530,
+  "score_after": 3130
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session with low effort budget; no new compiles made. Candidate 4b342b529755c8fc0e33 (score 835) rechecked unchanged. try_compiler is not exposed in this session, so the previous handoff's compiler-profile check (saved C scored 3130 under the profile) is still untested. Next step: run try_compiler on the saved C under sn-n64-281 and gcc-egcs-2.91.66 to see whether the profile changes the 835 score; if no compiler improves it, fix the switch case order (cases 0..3 in source order) before further operand work.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425601.430752,
+  "score_before": 835,
+  "score_after": 835
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Score 835 (96%), 213 vs 214 insns. Remaining diffs: the raw (f32*)0x2030xx constant loads (lui $at + lwc1 vs. the target's ori + lwc1), plus load order and register choices in the vec3 copy at rows 62-67. The 360-vs-0x168 spelling changed nothing. Next step: replace the raw addresses with extern f32 data symbols (e.g. D_80203034) and drop the __repair_vec3 struct copy in favour of three f32 assignments.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796541166.7455194,
+  "score_before": 835,
+  "score_after": 835,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Best 555 (revision 0fd85d96181b098942f6), improved from 835 by hoisting float constant 0x203038 into f32 local var_fv0f before the do/while; target then retains lui/lwc1 addressing instead of materializing/dereferencing a pointer. Remaining case-2 loop FPR allocation/scheduling differs: target multiplies m10*m14*m18 with f3/f2/f0, copies f3 into f1 for the m4 store, then loads f2=m14*m1 and f0=m18*m1. An explicit split into temps, moving the m8 store ahead of m4 assignment, regressed to 1130 and shifted the 0x280 tail to 0x27c, so discard that experiment. Next step: from saved best, preserve the original m4/m8/mC statement order but shape expressions/temps to match target load order m10,m14,m18 and f3/f2/f0 allocation.\nHoisted constant 0x203038 into a pre-loop f32 local, then tried explicit f32 temps for the m10, m14, and m18 products with m8 stored before the m4 assignment.\nThe hoisted constant improved saved best 835 -> 555. The explicit product/temp reorder regressed to 1130; tail relocated 0x280 -> 0x27c and load/multiply order diverged.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796639746.7348928,
+  "score_before": 835,
+  "score_after": 555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Score 400 (rev d07671837d70ed2cea4f): clean struct rewrite (State{state; V3 vel; V3 dir; s32 timer}, obj->pos at 0x18, wrap-around if/else-if). Remaining: (1) case 0 constant k in $f4 vs target $f1, and in else-branch target loads src->v.x BEFORE lui/lwc1 k -> try block-local k per branch, or z computed via local `v = -src->v.z;` then shared tail `st->dir.z = v*k` (m2c form). (2) case 2: target loads count into $v0, blez, then lwc1 k and `move $a1,$v0` inside -> try `if (D_80052770[1] > 0) { k=...; i=0; do{...}while(i < D_80052770[1]) }` or hoist k after guard. (3) wrap-around constants in $f2 vs $f4 likely follow.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796791535.8568707,
+  "score_before": 555,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Best 170 rev b9ad4821. Remaining: case2 entry target lw $v0,D_80052774; blez $v0; ...; move $a1,$v0 after k_3 load. Candidate lw $a1 directly, no move. Guarded if(n>0) tried: 430 worse.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796880659.2554657,
+  "score_before": 310,
+  "score_after": 170,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Verified floor 170 (99.2%), revision 8ccf3b5b0987acf44d96 saved. Only diff (4 rows): case-2 loop entry. Target: `lw $v0,%lo(D_80052774)($v0)` (base==dest dead-base load), `blez $v0`, delay `move $a0,$zero`, `addiu $a2,3`, const 0x203038 load, `move $a1,$v0`. Candidate loads bound directly into $a1 and blez $a1. Tried (all 170, no shape change): `n > i` condition, `++i`, reload-in-condition `i < D_80052770[1]`; earlier agents: guarded if(n>0) 430 worse, 32 local repair trials. The v0-then-move shape looks like a register-allocation/dead-base-load choice, not a control-flow spelling issue. Next step: try_local_repairs compare on 8ccf3b5b0987acf44d96 with register/lifetime families, or test spelling the bound through a separate temporary that dies at the guard (e.g. load into `t` then `n = t`), untested.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796885653.435129,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
  }
 ]
