@@ -12382,14 +12382,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
-  "function": "func_802B0B20",
-  "text": "First reduced compile failed because the private M2C_FIELD macro was omitted; it replaced the full supplied candidate and left no valid recovery base. No meaningful target comparison was produced. Next agent should reclaim and use get_function(section=\"brief\") to restore the supplied m2c candidate before attempting edits.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795543287.6048558,
-  "score_before": 13422,
-  "score_after": 13422
- },
- {
   "function": "func_802B471C",
   "text": "Status: compiles now (rev 6c2b0098284c9ca8de93), score 17186 (27.7%). Not close. Target frame is 0xD8 (saves s0-s3, ra at 0xC0-0xD0), draft frame is 0x38; the locals are far off. Draft also needs the sp-slot layout: target stores the f32 locals at 0x34/0x38/0x3C and 0x28/0x2C/0x30, and the arg0 field loads (0x54,0x58,0x5C,0x84,0x88,0x8C) are done before the func_802968C0 call. Second arm uses f64 at 0x2C, and the constants 0x216A84/88/8C/90 are float literals loaded from ROM addresses. Next step: make the frame 0xD8 by declaring the 0x10-0x9C locals as one struct (or a larger array) so the stack layout matches before touching any arithmetic.",
   "by": "claude-haiku-low-1",
@@ -66576,15 +66568,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  },
  {
-  "function": "func_802B0B20",
-  "text": "Saved best 2430 (90.3%), revision 283dcfa864d5a54c74c9. Key wins: `*(Words3 *)sp28 = *(Words3 *)&D_8007BD50` struct copy; f32 prototypes `f32 func_8022EBE8(f32)` and `f32 func_8022EC3C(f32)` (removes cvt.d.s); a single `u8 *base = (u8 *)&D_8006A510;` at function top, read as `*(f32 *)(base + 0x80/0x84/0x88)`. Remaining diffs: (1) target computes `lui $s0,%hi(D_8006A510)` / `addiu $s0,$s0,%lo(...)` late (after the arg==2 bne), my base is hoisted to `lui $v0`; (2) float constant load order in arg==2 and arg==0 branches (0x2168E4/E8/EC/F0 and 0x2168F8..0x216904); (3) mov.s $f12 placement. Tried: moving base into each arg branch (2630, worse); base via `&D_8006A510` offset form without local (3430). Next step: keep the top-level base but try `base` declared inside arg==2 branch only, with arg==0 using `(u8*)&D_8006A510 + 0x80` directly, to test whether the late lui matches.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795873008.243658,
-  "score_before": 8095,
-  "score_after": 2430,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a1ebadc20236a7de2dd113daf7513ba93adda3b06a362dc7f455f1a1dd6a7a42"
- },
- {
   "function": "func_8029DB24",
   "text": "Session compiled a stub by mistake (score 24260, revision 44d5c88ee88c4f0aca4e); the saved best 5470 (eed0f77692d893783cc2) is unchanged. Next step: restore saved_best via get_candidate(base=\"saved_best\") and rewrite the outer 10-iteration loop as a plain for-loop, fixing the 0x50 frame first.",
   "by": "claude-haiku-low-2",
@@ -77027,15 +77010,6 @@
   "created_at": 1795958976.1645424,
   "score_before": 12686,
   "score_after": 12686
- },
- {
-  "function": "func_802B0B20",
-  "text": "Not matched. Saved best is 2070 (91.7%), revision 9e7cf97144b1880ada77; it reproduces this session. Tried this session: moving `base = (u8 *)&D_8006A510;` into the arg1==2 and arg1==0 branches gives 2270 (worse, revision d47fdd4698d1614a81bd); residual was a missing `lui $s0,%hi(D_8006A510)` before the call setup. Do not repeat that edit as-is. Next step: keep the 2070 draft and test a single `D_8006A510` address expression at the top of the arg1==2 branch with the float constant loads reordered to match 0x2168E4/0x2168E8/0x2168F0 (the raw MIPS addresses in the diff), one change only.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795958979.7307436,
-  "score_before": 2370,
-  "score_after": 2070,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a1ebadc20236a7de2dd113daf7513ba93adda3b06a362dc7f455f1a1dd6a7a42"
  },
  {
   "function": "func_802B83F4",
@@ -128090,5 +128064,49 @@
   "score_before": 3000,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
+ },
+ {
+  "function": "func_802B0B20",
+  "text": "First reduced compile failed because the private M2C_FIELD macro was omitted; it replaced the full supplied candidate and left no valid recovery base. No meaningful target comparison was produced. Next agent should reclaim and use get_function(section=\"brief\") to restore the supplied m2c candidate before attempting edits.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795543287.6048558,
+  "score_before": 13422,
+  "score_after": 13422
+ },
+ {
+  "function": "func_802B0B20",
+  "text": "Saved best 2430 (90.3%), revision 283dcfa864d5a54c74c9. Key wins: `*(Words3 *)sp28 = *(Words3 *)&D_8007BD50` struct copy; f32 prototypes `f32 func_8022EBE8(f32)` and `f32 func_8022EC3C(f32)` (removes cvt.d.s); a single `u8 *base = (u8 *)&D_8006A510;` at function top, read as `*(f32 *)(base + 0x80/0x84/0x88)`. Remaining diffs: (1) target computes `lui $s0,%hi(D_8006A510)` / `addiu $s0,$s0,%lo(...)` late (after the arg==2 bne), my base is hoisted to `lui $v0`; (2) float constant load order in arg==2 and arg==0 branches (0x2168E4/E8/EC/F0 and 0x2168F8..0x216904); (3) mov.s $f12 placement. Tried: moving base into each arg branch (2630, worse); base via `&D_8006A510` offset form without local (3430). Next step: keep the top-level base but try `base` declared inside arg==2 branch only, with arg==0 using `(u8*)&D_8006A510 + 0x80` directly, to test whether the late lui matches.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795873008.243658,
+  "score_before": 8095,
+  "score_after": 2430,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a1ebadc20236a7de2dd113daf7513ba93adda3b06a362dc7f455f1a1dd6a7a42"
+ },
+ {
+  "function": "func_802B0B20",
+  "text": "Not matched. Saved best is 2070 (91.7%), revision 9e7cf97144b1880ada77; it reproduces this session. Tried this session: moving `base = (u8 *)&D_8006A510;` into the arg1==2 and arg1==0 branches gives 2270 (worse, revision d47fdd4698d1614a81bd); residual was a missing `lui $s0,%hi(D_8006A510)` before the call setup. Do not repeat that edit as-is. Next step: keep the 2070 draft and test a single `D_8006A510` address expression at the top of the arg1==2 branch with the float constant loads reordered to match 0x2168E4/0x2168E8/0x2168F0 (the raw MIPS addresses in the diff), one change only.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795958979.7307436,
+  "score_before": 2370,
+  "score_after": 2070,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a1ebadc20236a7de2dd113daf7513ba93adda3b06a362dc7f455f1a1dd6a7a42"
+ },
+ {
+  "function": "func_802B0B20",
+  "text": "Best verified 850 (96.6%), rev ec43766b997928da40c6 (the supplied m2c candidate, rechecked this session). Only 21 differing rows, all scheduling/order in the arg1==2 and arg1==0 blocks: target loads 0x2168E8/0x2168EC AFTER the first func_8022EC3C(temp_fs2) call and 0x2168F0/0x216900/0x216904 after call-arg setup, while candidate hoists them before the calls (diff rows ~135-153 and ~192-210; also target loads 0x2168F8 where candidate loads 0x216900). Fix direction: reorder the temp_fs1f/temp_fs1/temp_fs0f assignment statements (or split the adds: temp_fs0 = func_8022EC3C(temp_fs2); ... temp_fs0 += temp_fs1f;) so the loads fall between the calls. score_permutations on these 5 statements was attempted but the session had hit its 5-try limit.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796856511.4628696,
+  "score_before": 850,
+  "score_after": 850,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:a1ebadc20236a7de2dd113daf7513ba93adda3b06a362dc7f455f1a1dd6a7a42"
+ },
+ {
+  "function": "func_802B0B20",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 96; 12 differing rows (1 operand, 11 reordered; advisory).\nTarget: lui $at, 0x21\nCandidate: lui $a2, %hi(D_80036B1C)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a0, $zero, 0x2d\n  = move $a1, $s0\ni T: lui $at, 0x21 | C: lui $a2, %hi(D_80036B1C)\no T:  | C: lui $at, 0x21\n  = lwc1 $f1, 0x68dc($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 240 (rev 766ca8f27480cbecdf03), 252 insns both. Split first EC3C in arg1==2 and arg1==0 blocks: temp_fs0=EC3C(temp_fs2); temp_fs1=load; temp_fs1f=load; temp_fs0+=temp_fs1f \u2014 improved 850->510->240. Only remaining diff: temp_fs0f loads (0x2168F0 arg1==2, 0x216904 arg1==0) scheduled by candidate just before second EC3C jal; target loads them after call-arg setup (lui $s0 etc), just before final add.s. Next step: defer fs0f load \u2014 compute EC3C(temp_fs1) into a scratch temp first, then temp_fs0f=load, call with scratch+temp_fs0f; keep temp_fs0f as raw load for second call reuse. Inline-constant variant scored 7777 (address CSE) \u2014 do not inline.\n\nMATCHED twin func_802B10D8 with this recipe (rev 24326063068d4445a272 there): in arg1==2 and arg1==0 blocks, after split first EC3C (temp_fs0=EC3C(temp_fs2); temp_fs1=load; temp_fs1f=load; temp_fs0+=temp_fs1f), defer fs0f load: add local temp_fs0g; temp_fs0g=func_8022EC3C(temp_fs1); temp_fs0f=*(f32*)const; call(..., temp_fs0, temp_fs0g+temp_fs0f, ...). Second call unchanged (recomputes EC3C(temp_fs1)+temp_fs0f). Apply same with constants 0x2168F0 / 0x216904 here \u2014 expected match.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796882503.3074114,
+  "score_before": 850,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:a1ebadc20236a7de2dd113daf7513ba93adda3b06a362dc7f455f1a1dd6a7a42"
  }
 ]
