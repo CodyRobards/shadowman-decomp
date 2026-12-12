@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 /* adapted from similar verified C in osRecvMesg in TWINE (matched), with its names changed by decompdecomp */
 /* identical to func_80116D80 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef void *OSMesg;
@@ -59,3 +59,4 @@ s32 func_80116D80(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
     func_80118350(saveMask);
     return 0;
 }
+

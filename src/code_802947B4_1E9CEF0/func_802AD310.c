@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_80113AD0();                                /* extern */
@@ -47,3 +47,4 @@ void func_802AD310(void *arg0) {
         func_802A6448(arg0);
     }
 }
+

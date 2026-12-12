@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 /* adapted from similar verified C in _removeEvents in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -42,3 +42,4 @@ if (var_s0 != NULL) goto __repair_rows;
     }
     func_80118570(temp_s4);
 }
+

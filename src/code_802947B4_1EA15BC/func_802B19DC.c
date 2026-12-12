@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8005C4B8 in TWINE (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,3 +22,4 @@ void func_802B19DC(s32 arg0) {
     func_802A7CD4();
     func_802A6508(arg0, 51);
 }
+
