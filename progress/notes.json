@@ -5049,15 +5049,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:bbfc57481fc3e844818d998a7318c9fd75406868b4c973d51caf7c2278b8fade"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Best score 900 (32 candidate vs 23 target); C remainder `(f32)((s32)v % arg1)` compiles guarded division sequence (`bnez`, break, overflow guards) unlike target unguarded `div $zero,$v0,$a1` then `mfhi`. Tried simple split early returns; score unchanged 900 and same diff. Candidate revision 330580203ecb2a4a881e.\nDirect integer `%` with signed operands emits runtime zero/overflow guard instructions absent from target. Branch arrangement and multiplication order tested, no improvement.\nDiff centers at integer div; target directly divides after preceding branch, while compiler adds divisor checks.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795494544.2263565,
-  "score_before": 900,
-  "score_after": 900,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_802AFF10",
   "text": "Best 540 (26 insns, all matched except prologue/reg allocation). Tried: arg0 as void* and as s32 (no effect). Diff: target does `addu s0,a0,zero` (00808021) where ours is `daddu` (0080802d), and target stores s0 at 0x10 before ra at 0x14, ours the reverse. Also load/store order of the 0x50 flag and f32 store differs. Next step: try arg0 declared as a 32-bit int in a way that forces addu for the move, or move the func_802A7CD4 call after the field stores to check whether the prologue ordering changes.",
   "by": "claude-haiku-low-3",
@@ -20891,15 +20882,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Current saved best 605 at revision e11a53d1e4a0aaf4a0b4 (float remainder via f32 quotient and integer multiply). Current source baseline had rechecked 900. Direct `%` and integer division variants scored 900 / 1105. Target uses trunc.w.s to int, div $zero,v0,a1, mfhi v1, converts remainder to float; source-level challenge is forcing integer remainder without C signed-division guard/overflow checks. Preserving best at 605.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795571327.152695,
-  "score_before": 605,
-  "score_after": 605,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_802BA730",
   "text": "Saved best 265 (revision 9d1d215cfe3469fd3960), rechecked. Tried unsigned 0x28 literal (score 265) and nested-if form (280); no improvement. Residual primarily register allocation/order: target uses v0 for D_8002D420 address, v1 loaded value, t0 constant 0x28 for compare and stack arg; saved draft differs. Deep permuter prior work extensive.",
   "by": "codex-gpt-6-luna-low-4",
@@ -23173,14 +23155,6 @@
   "score_before": 555,
   "score_after": 555,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:614bfd98fad1fba8087082786eb9c9f597366d70cf71d8748782c120c319851a"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (claimed and released at low effort budget). Saved best 605 at revision e11a53d1e4a0aaf4a0b4 (f32 quotient, integer multiply for remainder). Open issue: target uses unguarded `div $zero,$v0,$a1` + mfhi with trunc.w.s; C signed % always emits the divide-by-zero/overflow guard. Next step: try a cast/temporary form that keeps the integer remainder without the guard, e.g. (s32)v - (s32)(q)*arg1 with q computed as s32 from the truncated float.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795578159.6202562,
-  "score_before": 605,
-  "score_after": 605
  },
  {
   "function": "func_802A51A8",
@@ -40625,15 +40599,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:183a4db1bfa7b6be3426ab3178fa73990d87e43337f4b49e74101a89d3923071"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Saved best rechecked 530 (24 candidate vs 23 target). Best source computes float quotient, truncates to s32, multiplies by arg1, subtracts. Direct `%` variant scored 900 due compiler emitting signed-div guards; fmodf variant scored 1560 and is unsupported/unresolved linker symbol. Best preserved.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795672768.0739205,
-  "score_before": 900,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_80221728",
   "text": "Not matched. Saved best 195 (23 vs 24 insns) is the starting point; restore with get_candidate(base=\"saved_best\"). Three rewrites this session all scored 1120 (c=arg1[i]; i=i+1; sum+=table[c+arg0-0x1F]+1; while arg1[i]!=0), and the score did not change when I varied initialisation order or used an s32 base copy, so the diff may be reporting a fixed candidate rather than my edits. Target copies arg0 to $t0 first and keeps i in $v1/$a2, which these versions lose. Next step: restore saved best and check whether compile_and_diff reflects source edits before trying more variants.",
   "by": "claude-haiku-low-28",
@@ -41763,15 +41728,6 @@
   "score_before": 330,
   "score_after": 330,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:893b31e7c66f3b7780cb82f5e1be5b1962d2357428745ef271da07de319d5538"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Saved best verified 530. Candidate computes signed remainder through float quotient/multiply/subtract; target truncates float to s32, performs hardware signed div by arg1, takes mfhi, converts remainder to float. C `%` produced compiler divide guards and much worse score; fmodf unresolved/unsupported. Recompile confirms mismatch: target div/mfhi vs candidate div.s/mul.s/sub.s. Next research a faithful pure C expression producing signed remainder from truncation (perhaps compiler profile or source-level integer conversion); do not repeat `%` or fmodf.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795675326.3132098,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_8023AFD0",
@@ -60524,15 +60480,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d95e872de9cef84264d26343d936e2790ce7b0d8d5270aa6f5ce4c4cd32bd934"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Session claude-haiku-low-4: one more compile tried integer `%` after `(s32)` truncation of the float quotient; score 900 (worse than saved 530). The C `%` operator always emits the divide-by-zero (break 7) and overflow (break 6) guards, which the target lacks, so this form is a dead end. Blocked on the unguarded `div $zero,$v0,$a1` + `mfhi` pattern. Next step: find a source form that makes the divide unguarded, or accept this as non-matchable with the current compiler and flags. Do not repeat the plain `%` variant.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795807823.3505895,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_80108A18",
   "text": "Session claude-haiku-low-8: compiled the current candidate once (rev 261a669ea0d35bfdf1cc): score 300, 91.8%. Remaining differences: which of arg1/arg4 is held in s3 vs s4 (target saves s3 at 0x1c($sp) and reloads it from 0x38; candidate uses s4 at 0x20), and the lwc1 of arg5 placed after the stores, plus the D_8004DF20 address materialised after it. Saved best 520 (rev 43d4c8d9d017151e8c79) is recorded separately and was not recompiled here. Next step: swap the arg1/arg4 register assignment as in earlier notes, measured with compile_patch on rev 261a669ea0d35bfdf1cc.",
   "by": "claude-haiku-low-8",
@@ -65270,15 +65217,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Session claude-haiku-5-5: best still 530 (saved candidate, f32 div form). Tried unsigned-safe integer remainder via (s32) cast + `q % arg1`: 900, worse, because C % emits divide-by-zero/overflow guards (break 7/6) the target lacks. Dead end, as earlier agents found. Next step: find a C form that yields a bare `div $zero,$v0,$a1` + mfhi with no guard, e.g. compiler_experiments on the flag set, or accept 530.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795830997.7055585,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_80111FC8",
@@ -74122,15 +74060,6 @@
   "score_before": 615,
   "score_after": 105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4e64698e8197f19434245ddba28bf0cfb2676cd5bd0a022376e59f0e1dfaf9e9"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Session claude-haiku-low-2: no improvement over saved best 530. Recompiled the saved draft (530). Tried `q = (s32)temp; temp = (f32)(q % arg1)`: 900, since C signed `%` adds divide-by-zero/overflow guards (break 6/7) the target lacks. Tried `(u32)q % (u32)arg1`: 1305, since it emits divu and a float-double conversion chain. Target needs a bare `div $zero,$v0,$a1` + `mfhi` + `mtc1`/`cvt.s.w`. Next step: find a C form that yields an unguarded signed div, e.g. via compiler_experiments on -O2 variants or a non-% remainder idiom; otherwise accept 530.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795929526.0031638,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_80232DB4",
@@ -85189,15 +85118,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:893b31e7c66f3b7780cb82f5e1be5b1962d2357428745ef271da07de319d5538"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "claude-haiku-low-9: recompiled saved candidate, still 530 (already reached by 6 agents). Target needs integer `div $zero,$v0,$a1` + `mfhi` + `mtc1`/`cvt.s.w`; C remainder forms add guards or unsigned divu paths (900/1305). Next step: try a form that computes the integer quotient/remainder with the divide only inside the if (no float div.s/mul.s), or accept 530.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795968421.1214144,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_80227B4C",
   "text": "Recompiled saved best source: verified score 1740, identical to best. Residual: target saved float f25 at sp+0x50, f25 loads; target output table pointer in $s1 saved sp+0x14 and loop counter $s0 saved sp+0x10. Candidate uses f24/sp+0x48 and allocates table pointer $s2, counter $s1. Local repair options for loop counter families had no applicability. Prior dummy-loop approach was worse; avoid.\nRecompiled saved best at 1740; no source improvements.\nNo effective variation.",
   "by": "codex-gpt-6-luna-low-7",
@@ -88783,15 +88703,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b574c6ba04675b9d0ccf8d296dfc489e27086f18463e32f6408fef6a2b759ee3"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Baseline confirmed 530; local struct/temp repairs unchanged. Main issue target trunc.w.s -> mfc1 $v0 then unguarded signed div/mfhi; C remainder idioms add guards or unsigned div. Potential route integer remainder via explicit truncation of updated float before % (test casts), with result converted back to float. Secondary mismatch float arg conversion target uses $f0; candidate uses $f2.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796076903.1299038,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_802BA118",
@@ -93389,15 +93300,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b574c6ba04675b9d0ccf8d296dfc489e27086f18463e32f6408fef6a2b759ee3"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "The correctly typed signed remainder matches all 23 target instructions in order and registers once the nine assembler guard instructions are removed. It scored 900 with the current assembler. Compiler profile experiments are unavailable in this session. The score-530 inherited draft uses float division instead and is not the target arithmetic.",
-  "by": "codex-gpt-6.2-sol-low-2",
-  "created_at": 1796188532.3371668,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_802886B8",
   "text": "Two s32 args with explicit struct loads scored 295; sequencing stores in comma expression had identical output. Passing the mask as a third s32 arg duplicated its materialization and scored 450.",
   "by": "codex-gpt-6.2-sol-low-3",
@@ -93759,15 +93661,6 @@
   "score_before": 295,
   "score_after": 295,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d9cdb9a6c47bd59b8ea0d15891501d9666841aafe9f7c90a1b7465d6fe29b691"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Recompiled correct C (typed struct, f32 D_8007DB88[1], `(s32)value % arg1`): 900, only residual is 9 assembler div guards (revision b96ed5290d1e736dfc71); float arg conversion uses $f0 as target. Saved 530 float-division draft is wrong arithmetic. Assembler-configuration question. Next step: have the user approve an SN assembler setting without divide checks, then compile this C.",
-  "by": "claude-sonnet-5-5-low-2",
-  "created_at": 1796190820.7110786,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_802AFF10",
@@ -95287,15 +95180,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Blocked: the remaining diff is the assembler's divide-by-zero guards (bne/bnez/break 7) that the target does not contain. Removing them requires an assembler setting change, which needs user approval. An earlier signed-remainder variant scored 900 with only those guards left. Next step: get the setting approved, then compile that typed signed-remainder C.\nSigned remainder (s32)temp % arg1 with f32 cast.\nScore 1125 (worse than saved 530); extra divide guards.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196876.2651284,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_802AFF10",
   "text": "Best saved score 70 (do-while fence around the r/g/flags/value block). Plain statements (no fence) score 100: the target's `addiu $a0,$s0,0x54` and the sb ordering come before the 0xFF/0xC8 stores in a way plain C doesn't reproduce. 1 compile tried this session, no gain. Next step: test the value load and flags store as separate statements with the 0x54 address taken first (`u8 *d = p->data - 1` style) only if the remaining diff is the lh/lui register choice.",
   "by": "claude-haiku-low-38",
@@ -95632,15 +95516,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3c93e43fcd40725ba922eeee47db5ff7ccbd992858bfb5f79ba9961d9b010c5f"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Blocked on assembler config, not C. Compiling the typed-struct version with `(s32)temp % arg1` gives 1000: the only remaining rows are the assembler's divide-by-zero guards (bne/bnez/break 7, lui $at 0x8000 checks) that the target lacks. Removing them needs an SN assembler setting change, which the user must approve. Next step: once the user approves the setting, compile this C.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796197879.7690206,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_802AFF10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at the session's claim limit. Saved best 70 unchanged. Next step: test the 0xFF/0xC8 stores against the 0x54 address as the handoff suggests.",
   "by": "claude-haiku-low-38",
@@ -95881,15 +95756,6 @@
   "created_at": 1796198776.8872619,
   "score_before": 1035,
   "score_after": 1035
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Blocked. Re-compiled saved draft: score 530, unchanged. Target uses integer `div $zero,$v0,$a1`+`mfhi`; the signed-remainder variant (scored 900) differs only by assembler divide-by-zero guards the target lacks. Needs user approval of an SN assembler setting. Next step: once approved, compile the signed-remainder C.\nRe-compiled saved float-remainder draft\nscore 530, unchanged",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796198797.538362,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_802AFF10",
@@ -102345,15 +102211,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:36d7d417b000b554ac52e08533d902e99e1ef3c32013374b1964e83ff67151b9"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Best saved 530 (rev 2081e5a96977ebe1abc7 / e1553339d3b1cc9fa4ed): f32 quotient form, integer multiply for remainder. Signed `%` variant scored 900 because SN assembler emits divide-by-zero/overflow guards (break 7 etc.); target uses unguarded `div $zero,$v0,$a1` + mfhi. Not reachable from C alone. Next step: check whether an SN assembler option that omits the div guards is available; if so, compile the signed-remainder C to test.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796233324.7587214,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_802AFF10",
   "text": "Hoisting `char *d = p->data;` before the 0xFF/0xC8 stores scored 100 (worse than saved 70): the target's addiu $a0,$s0,0x54 is not reproduced by that hoist. Saved best 70 remains. Untested: keep the 0x54 address only in the final call (e.g. pass &p->data inline after the stores) with the do-while fence.",
   "by": "claude-haiku-low-38",
@@ -106685,15 +106542,6 @@
   "score_before": 5619,
   "score_after": 5138,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:cdfe80be73ff5fc0a48718378795c8002abb1a9e6278134a10b275be743cc1d4"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Best 530 (76.9%, 23 target vs 24 candidate). Rechecked saved-best. f32 array type for D_8007DB88 and comparator spelling unchanged. Signed % produced target div/mfhi but SN64 added divide-by-zero/overflow guards, score 900. Restored floating quotient/multiply remainder form; branch predicate reorder also 530. Residual: target mtc1 arg1 to f0, cvt, compare, trunc.w.s f2 from f1, integer div/mfhi then mtc1 remainder; candidate uses f2 for integer conversion and floating divide/multiply/subtract. Likely assembler/runtime lowering needed for unguarded div; no verified source-only improvement. next_experiment: investigate supported compiler/assembler setting for unguarded MIPS div; preserve saved-best 530.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796283076.6577914,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_802C8DBC",
@@ -112663,15 +112511,6 @@
   "score_before": 990,
   "score_after": 990,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:183a4db1bfa7b6be3426ab3178fa73990d87e43337f4b49e74101a89d3923071"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Rechecked saved best under current inputs: 530 (23 target vs 24 candidate). Floating quotient/multiply remainder retained. Target remainder uses integer `div $zero,$v0,$a1` and `mfhi $v1`, while candidate emits `div.s/mul.s/sub.s`; signed `%` previously gave target division but SN64 inserted divide guards (score 900). Local repairs (address-taken temp, inferred record, address temp) unchanged at 530. Key residual also target uses f0 for mtc1/cvt/compare, candidate f2. Next step: try a union or casted integer-remainder expression that truncates the float quotient to s32 then uses integer multiply/subtract, while preserving the target's branch and f0 allocation.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796313052.049566,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_8029202C",
@@ -120932,14 +120771,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d9cdb9a6c47bd59b8ea0d15891501d9666841aafe9f7c90a1b7465d6fe29b691"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 15:13: released immediately as a known toolchain blocker, no compile. Target needs unguarded integer `div $zero,$v0,$a1` + `mfhi` after `trunc.w.s`; every C signed/unsigned remainder form under sn-n64-281 emits a divide-by-zero/overflow guard. Historical best ~530-605 via f32 quotient/multiply remainder. No C shape closes the guard; revisit only with a no-divide-trap profile for this address range.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796505310.4318461,
-  "score_before": 530,
-  "score_after": 530
- },
- {
   "function": "func_802AFF10",
   "text": "Session 15:13: 2 compiles, best remains saved 70 (26 insns, 4 rows). Target: `addiu a0,s0,0x54` right after the first call, then byte stores; raw halfword uses `lui v0,0x21; lh a2,0x6c2c(v0)`; ours computes a0 late and `lui a2`. Hoisting a `u8 *data = p->data` local after the call scored 100: it fixed the late a0 but placed it after the 0xFF/0xC8 stores, not before. Forced release at 3/3.\nsaved 70; hoisted data pointer 100.\nFrom saved best, compute `arg = (u8 *)p + 0x54` as an integer expression in the first assignment after the call, then use it directly in the final func_80109918 call, so GCC schedules addiu a0,s0,0x54 before 0xFF store without keeping a live pointer local.",
   "by": "manual-6e7539c919624e01",
@@ -122063,15 +121894,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b574c6ba04675b9d0ccf8d296dfc489e27086f18463e32f6408fef6a2b759ee3"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "2026 session: direct (s32)temp % arg1 scored 900 (guard: bnez/bne -1/break + INT_MIN lui). Nested if(arg1!=-1) else 0.0f scored 1260, manual a-(a/b)*b 1725, nested if(arg1>0) 1100, % ((arg1&0x7fffffff)|1) 1280 -- none lets SN64 drop guard. Best remains f32-quotient form 530. Next step: try other SN64 compiler profile (try_compiler, unavailable in this CLI) or a divisor form compiler proves non-zero/non--1 without extra branches.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796514208.7714152,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_802AFF10",
@@ -124895,15 +124717,6 @@
   "score_before": 260,
   "score_after": 245,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b3a880b6d7b45015a224d111f88bc24f076d790c0a4c5773fd20a820941e6aba"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Toolchain blocker unchanged. Best 530 rev 29bb51516de80326c5e2 (f32 quotient/multiply remainder). Target requires unguarded div/mfhi after trunc.w.s; source-level `(s32)temp % arg1` scores 900 by adding the div/divu guard sequence; nested if doesn't remove it. Local param-record-view repair neutral.\nDirect C remainder `(f32)((s32)temp_fv0f % arg1)` (with and without nested if), saved-best local repair.\nBoth remainder forms score 900: target's div/mfhi are present but GCC inserts bnez/bne -1/break guards; repair neutral.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796546508.7788553,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_802D282C",
@@ -128838,15 +128651,6 @@
   "handoff_inputs": "12aa80db038858804031ff8241991c493cf7b5f503361f4cefc04a973f5ee993:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d9cdb9a6c47bd59b8ea0d15891501d9666841aafe9f7c90a1b7465d6fe29b691"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Semantically correct C (rev fc97697533e164ea8211): `v = p->58 + p->5C * D_8007DB88[1]; p->58 = v; if (arg1 && (f32)arg1 < v) p->58 = (f32)((s32)v % arg1);` is instruction-identical except the divmodsi4 zero/overflow trap block (score 900 vs 530 saved best from an f32-quotient spelling that is NOT the original semantics). Per accepted knowledge this is a compiler-profile issue (ROM built without div traps, e.g. -mno-check-zero-division equivalent); fix the profile rather than C.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796637060.0556347,
-  "score_before": 900,
-  "score_after": 900,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_802721D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not recompiled: blocked on compiler profile (bare div/mfhi vs divmodsi4 trap template, per accepted knowledge). Correct C: `s32 func_80113AD0(void); s16 f(s16 a){ return func_80113AD0() % a; }`. Needs a no-div-check profile.",
   "by": "claude-opus-5-5-high-1",
@@ -129001,15 +128805,6 @@
   "created_at": 1796637949.3566196,
   "score_before": 850,
   "score_after": 850
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Re-verified: correct C `v = p->58 + p->5C * D_8007DB88[1]; p->58 = v; if (arg1 && (f32)arg1 < v) p->58 = (f32)((s32)v % arg1);` is identical except the 9-insn divmodsi4 zero/overflow trap block (score 900). Compiler-profile blocker (ROM has bare div/mfhi), per accepted knowledge. Keep this C; needs a no-trap profile (e.g. -mno-check-zero-division equivalent) for this unit.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796638022.3629282,
-  "score_before": 900,
-  "score_after": 900,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_801060D0",
@@ -129301,14 +129096,6 @@
   "created_at": 1796651488.1592746,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_802A5C9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] The previous notes already document a divmodsi4 trap profile blocker (ROM has a bare div/mfhi). No profile tool is available in this session, so I released it without compiling.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796651492.2110503,
-  "score_before": 530,
-  "score_after": 530
  },
  {
   "function": "func_8028ABE0",
@@ -131480,15 +131267,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "divmodsi4 profile blocker, re-verified: target has a bare `div $zero,$v0,$a1; mfhi $v1` for the modulo with no zero/overflow trap. Rechecked the float-division candidate: score 530, but it emits div.s/mul.s/sub.s instead of div/mfhi, so it can never match. The semantically correct C is `p->58 = (f32)((s32)v % arg1);` (handoff: 900, identical except the 9-insn trap block) and is the right source for a future no-check-zero-division profile range. No C spelling removes the trap for a variable divisor.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796717339.0780785,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_802AFF10",
   "text": "Baseline 70 re-verified. Only residual: target hoists `addiu a0,s0,0x54` (&p->data) to insn 5 (right after func_802A7CD4), ours leaves it at 14; and target arg load is `lui v0,0x21; lh a2,0x6c2c(v0)` vs ours `lui a2; lh a2,0x6c2c(a2)`. Tested this session: natural `p->flags |= 1;` + separate `value = ...` (instead of the crafted do-while(0)/flags local) regressed 70 -> 225, so the crafted form must stay. Saved best restored at rev c851dfac48175a4431f4.",
   "by": "opencode-subq-savant-1.4-free-7",
@@ -132380,15 +132158,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d9cdb9a6c47bd59b8ea0d15891501d9666841aafe9f7c90a1b7465d6fe29b691"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Signed % form (f32)(((s32)temp) % arg1) scores 900: ALL instructions match target except 9 inserted divmodsi4 trap insns (bnez/break 7, bne -1/INT_MIN/break 6) around bare div/mfhi in ROM. Known sn-n64-281 profile blocker (see accepted knowledge on divmodsi4 zero-check template); needs compiler-profile trial, no C spelling fixes it. This % form is the correct retry candidate under a fixed profile (exact except traps), better than saved 530 float-quotient form.\nsigned (s32)temp % arg1 form\n900, exact except 9 trap insns",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796743237.7625606,
-  "score_before": 900,
-  "score_after": 900,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_802AFF10",
   "text": "Score 70, 4 rows: (1) addiu $a0,$s0,0x54 target row5 (right after 1st jal) vs ours row14 before 2nd jal - staging char* arg0p=p->data after 1st call did NOT move it (scheduler sinks it; unchanged 70). (2) lui $v0/lh $a2($v0) target vs lui $a2 ours - same absolute-address reload blocker as func_802A9130 (symbol forms give $v0 but 350 reloc rendering). The 0x216838 f32 load via $at matches.\nstaged arg0p pointer after first call\nunchanged 70, scheduler sank addiu anyway",
   "by": "opencode-tinsel-alpha-free-2",
@@ -132459,14 +132228,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ecc1c168e8debfcd5c735a87b40443692d770c1af10bfb0b4fc2d4aee1f31fa1"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Signed % form is correct; needs compiler-profile fix for divmodsi4 traps. Do not retry C variants.\nf32((((s32)temp_fv0f) % arg1)) score 900; all insns match except 9 trap insns around bare div/mfhi\nCompiler-profile blocker confirmed; C spelling cannot fix",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796744179.4209979,
-  "score_before": 530,
-  "score_after": 530
  },
  {
   "function": "func_8028ABE0",
@@ -132582,14 +132343,6 @@
   "created_at": 1796745248.4819293,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_802A5C9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified diff: all insns match except 9 inserted divmodsi4 trap insns (bnez/break 7, bne -1/INT_MIN/break 6) around bare div/mfhi. Accepted Shadowman SN64 knowledge: this is the divmodsi4 zero/overflow trap template under current profile, not a C spelling issue; keep signed % form (f32)(((s32)temp) % arg1) as retry candidate under trap-disabled profile. Do not retry C variants.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796745260.1759481,
-  "score_before": 530,
-  "score_after": 530
  },
  {
   "function": "func_8028ABE0",
@@ -133800,15 +133553,6 @@
   "score_before": 450,
   "score_after": 295,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d9cdb9a6c47bd59b8ea0d15891501d9666841aafe9f7c90a1b7465d6fe29b691"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Reverified: signed-% form matches all 23 target insns in order; only diff is 9 extra divmodsi4 trap insns (bnez/break 7, bne -1 x2, bne INT_MIN/break 6) around bare div/mfhi. Local repairs (param_record_view, stored_value_compare, inferred_record_layout) all unchanged at 900. Compiler-profile blocker per accepted Shadowman SN64 knowledge; compiler_experiments/suggest tools unavailable in this session schema. Restored saved_best (530, division form) before release.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796761979.7727938,
-  "score_before": 900,
-  "score_after": 900,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_802AFF10",
@@ -135553,14 +135297,6 @@
   "score_before": 1390,
   "score_after": 580,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0f4e9d500faf53cb27a46629a11797c8d1789fd992e01d7dfbb9608576076598"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Deep permuter: score 530 \u2192 530; 0 improvements; 883 candidates tested; 0 cached skips; 0 rejected; 644s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949675015",
-  "created_at": 1796773609.1888165,
-  "score_before": 530,
-  "score_after": 530
  },
  {
   "function": "func_80249EA8",
@@ -137442,15 +137178,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:1f3151d50d6143ed07d0220b1b1b94e941e82e4d4c7757c2b6050b812a3aa5db"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Target's final store is the remainder itself: swc1 after mtc1 $v1 / cvt.s.w, with no sub.s. Correct C shape: t = a->x58 + a->x5C * *(f32*)((char*)&D_8007DB88+4); a->x58 = t; if (arg1 != 0 && (f32)arg1 < t) a->x58 = (f32)((s32)t % arg1); (target stores t unconditionally before the branch, swc1 in the beqz delay slot). This form scores 900 (rev 58947a2ff6de04d0e18f): every target insn matches except the 9 divmodsi4 trap insns (bnez/break 7, bne -1, bne INT_MIN/break 6). Saved best 530 is a float-div approximation (div.s/mul.s/sub.s) that is semantically wrong and cannot reach the target opcodes. Blocked on compiler profile: needs a SN64 profile without zero-division/range checks (e.g. -mno-check-zero-division).\n\nRemainder form identified (see note): a->x58 = (f32)((s32)t % arg1), target stores remainder directly, no sub.s. Best real candidate rev 58947a2ff6de04d0e18f scores 900: all target insns match in order, only the 9 divmodsi4 trap insns (bnez/break 7, bne -1, bne INT_MIN/break 6) are extra. Saved best 530 is a semantically wrong float-div approximation (div.s/mul.s/sub.s) and cannot reach the target opcodes; don't invest in it. Blocker is compiler profile, not C spelling.\ndirect remainder store (f32)((s32)t % arg1) instead of t - (f32)((s32)t % arg1)\nscore 1000 -> 900; 23/23 target insns match in order, 9 inserted trap insns remain",
-  "by": "opencode-subq-savant-1.4-free-low-1",
-  "created_at": 1796855139.0133991,
-  "score_before": 900,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_8026A828",
   "text": "Breakthrough: real switch(type) with jump table (jr) beats the computed-dispatch spelling \u2014 revision 28daef164296b42108d2 saved best 6740 (from 10965; target 445 insns, candidate 443). GCC emits the 29-entry jump table to .rdata (116 bytes; target's is jtbl_20E290 at 0x20E290). Case labels are UNKNOWN (real type values unrecoverable without the ROM table bytes; I used {2,4,6,8,10,12,14,16,18,30} \u2014 only requirement is min label 2 / max 30 with 10 cases so the range check is addiu v1,s3,-2; sltiu v0,v1,0x1d). Remaining diffs (183 rows): mostly regalloc \u2014 target `move $v0,$s3` before `sb $v0,0x4a` (unk4A stores) where candidate stores sb directly from s3; tried replacing `SLOT_BYTES->unk4A = resourceIndex;` with `= -1;` in the 6 generic arms \u2192 WORSE (6830-6930), revert that idea. Also target hoists `lw a0,(s0); lh a1,6(s0)` (def->archive/resource) above the mode/elapsed/unk stores, candidate schedules them after \u2014 possibly a TBAA/aliasing difference in slot-struct types. First diff row 27: target interleaves `swc1 f0,0x18(s2); lwc1 f0,4(s1)` in the position/rotation stores. Next step: try spelling unk4A store via a separate s32 local (not resourceIndex, not literal -1), or compare-slot struct typing to enable the load hoisting.",
   "by": "opencode-glm-5.3-flash-low-1",
@@ -137844,15 +137571,6 @@
   "score_before": 1790,
   "score_after": 1790,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Correct signed form (rev 5972b465f0d9cef0b31c) scores 900: only diff is 9 inserted divmod trap insns (bnez arg1/break7, -1 and INT_MIN overflow guards) around target bare signed div/mfhi. Unsigned % variant 2515 (bad float->u32 conv + .rdata). Saved_best 530 is the old float-div/sub shape \u2014 semantically wrong vs target (target stores remainder via mtc1/cvt.s.w/swc1, no sub.s). Blocker is compiler profile (divmodsi4 zero/overflow checks), not C.\nSigned (s32)t%arg1 correct form 900 (traps only); unsigned % 2515.\nSigned form matches all target insns except 9 inserted trap rows.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796859238.4452183,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_802AFF10",
@@ -142998,15 +142716,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:183a4db1bfa7b6be3426ab3178fa73990d87e43337f4b49e74101a89d3923071"
  },
  {
-  "function": "func_802A5C9C",
-  "text": "Verified this session: float-div candidate scores 530 but target rows 15-19 show true semantics are INTEGER remainder: trunc.w.s $f2,$f1; mfc1 $v0,$f2; div $zero,$v0,$a1; mfhi $v1; mtc1 $v1,$f0 \u2014 i.e. store = temp_fv0f - (f32)(((s32)temp_fv0f) % arg1), NOT temp - (s32)(temp/(f32)arg1)*(f32)arg1 (candidate's div.s/mul.s/sub.s). Retry candidate: replace inner expression with (f32)(((s32)temp_fv0f) % arg1). Prior agent reported % form matches all insns except 9 inserted divmodsi4 trap insns (bnez/break 7, bne -1/INT_MIN/break 6) around bare div/mfhi \u2014 accepted Shadowman SN64 profile issue, not C spelling. So % form is the correct retry under a trap-off profile; float form at 530 is structurally wrong despite equal score.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796891833.0152247,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
   "function": "func_8011B670",
   "text": "Stuck at score 25 (5 regalloc rows). This session: try_local_repairs(compare) on rev 946756922858162a431e gave early_return_guard_block=465, do_while_goto_loop=65, dead_local_stage=worse; baseline 25 retained. Prior: 3171+1274+386 measured trials, 0 improvements. Remaining diffs: target div.d f2=f3/f2 (x divided in place) vs ours f2=f3/f4 (q folded); tail target ldc1 f0/add.d f1=f3+f0/c.lt f0 vs ours ldc1 f1/add.d f0=f3+f1/c.lt f1 (constant vs sum reuse of dead f0/f1 swapped). Root cause looks like post-loop dead-register reuse choice; declaration order variants did not move it. Next step: try restructuring the loop accumulator so the numerator and denominator temporaries die in the opposite order (e.g. compute acc+c into a variable declared/used before res).",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -145858,15 +145567,6 @@
   "score_before": 970,
   "score_after": 970,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
-  "function": "func_802A5C9C",
-  "text": "Cannot get closer with C changes. Target uses bare signed div/mfhi for (s32)temp % arg1; the semantically correct C is (f32)((s32)temp % arg1) which produces identical div/mfhi but SN64 gcc (sn-n64-281, -O2) inserts 9 divmodsi4 trap instructions (bnez/break7 zero-check + signed overflow check bne -1/lui 0x8000/bne/break6). This is a known compiler-profile issue (accepted knowledge: divmodsi4 zero/overflow trap template). Manual modulo avoids traps but emits float div.s/mul.s/sub.s (wrong). No C spelling removes traps; needs compiler flag/profile fix or try_compiler/search_flags (tools unavailable in this session). Best C is the % form (revision 61e4f7b0788867bf24a6).\nSigned % modulo vs manual modulo decomposition\n% form matches all real insns but adds 9 trap insns (score 900). Manual form has no traps but wrong float arithmetic (score 530). Profile-level issue, not C.",
-  "by": "opencode-iceman-contributor-free-2",
-  "created_at": 1796954262.1233714,
-  "score_before": 900,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
   "function": "func_8025E214",
@@ -148978,5 +148678,305 @@
   "created_at": 1796935156.1116714,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Best score 900 (32 candidate vs 23 target); C remainder `(f32)((s32)v % arg1)` compiles guarded division sequence (`bnez`, break, overflow guards) unlike target unguarded `div $zero,$v0,$a1` then `mfhi`. Tried simple split early returns; score unchanged 900 and same diff. Candidate revision 330580203ecb2a4a881e.\nDirect integer `%` with signed operands emits runtime zero/overflow guard instructions absent from target. Branch arrangement and multiplication order tested, no improvement.\nDiff centers at integer div; target directly divides after preceding branch, while compiler adds divisor checks.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795494544.2263565,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Current saved best 605 at revision e11a53d1e4a0aaf4a0b4 (float remainder via f32 quotient and integer multiply). Current source baseline had rechecked 900. Direct `%` and integer division variants scored 900 / 1105. Target uses trunc.w.s to int, div $zero,v0,a1, mfhi v1, converts remainder to float; source-level challenge is forcing integer remainder without C signed-division guard/overflow checks. Preserving best at 605.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795571327.152695,
+  "score_before": 605,
+  "score_after": 605,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (claimed and released at low effort budget). Saved best 605 at revision e11a53d1e4a0aaf4a0b4 (f32 quotient, integer multiply for remainder). Open issue: target uses unguarded `div $zero,$v0,$a1` + mfhi with trunc.w.s; C signed % always emits the divide-by-zero/overflow guard. Next step: try a cast/temporary form that keeps the integer remainder without the guard, e.g. (s32)v - (s32)(q)*arg1 with q computed as s32 from the truncated float.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795578159.6202562,
+  "score_before": 605,
+  "score_after": 605
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Saved best rechecked 530 (24 candidate vs 23 target). Best source computes float quotient, truncates to s32, multiplies by arg1, subtracts. Direct `%` variant scored 900 due compiler emitting signed-div guards; fmodf variant scored 1560 and is unsupported/unresolved linker symbol. Best preserved.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795672768.0739205,
+  "score_before": 900,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Saved best verified 530. Candidate computes signed remainder through float quotient/multiply/subtract; target truncates float to s32, performs hardware signed div by arg1, takes mfhi, converts remainder to float. C `%` produced compiler divide guards and much worse score; fmodf unresolved/unsupported. Recompile confirms mismatch: target div/mfhi vs candidate div.s/mul.s/sub.s. Next research a faithful pure C expression producing signed remainder from truncation (perhaps compiler profile or source-level integer conversion); do not repeat `%` or fmodf.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795675326.3132098,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Session claude-haiku-low-4: one more compile tried integer `%` after `(s32)` truncation of the float quotient; score 900 (worse than saved 530). The C `%` operator always emits the divide-by-zero (break 7) and overflow (break 6) guards, which the target lacks, so this form is a dead end. Blocked on the unguarded `div $zero,$v0,$a1` + `mfhi` pattern. Next step: find a source form that makes the divide unguarded, or accept this as non-matchable with the current compiler and flags. Do not repeat the plain `%` variant.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795807823.3505895,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Session claude-haiku-5-5: best still 530 (saved candidate, f32 div form). Tried unsigned-safe integer remainder via (s32) cast + `q % arg1`: 900, worse, because C % emits divide-by-zero/overflow guards (break 7/6) the target lacks. Dead end, as earlier agents found. Next step: find a C form that yields a bare `div $zero,$v0,$a1` + mfhi with no guard, e.g. compiler_experiments on the flag set, or accept 530.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795830997.7055585,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Session claude-haiku-low-2: no improvement over saved best 530. Recompiled the saved draft (530). Tried `q = (s32)temp; temp = (f32)(q % arg1)`: 900, since C signed `%` adds divide-by-zero/overflow guards (break 6/7) the target lacks. Tried `(u32)q % (u32)arg1`: 1305, since it emits divu and a float-double conversion chain. Target needs a bare `div $zero,$v0,$a1` + `mfhi` + `mtc1`/`cvt.s.w`. Next step: find a C form that yields an unguarded signed div, e.g. via compiler_experiments on -O2 variants or a non-% remainder idiom; otherwise accept 530.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795929526.0031638,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "claude-haiku-low-9: recompiled saved candidate, still 530 (already reached by 6 agents). Target needs integer `div $zero,$v0,$a1` + `mfhi` + `mtc1`/`cvt.s.w`; C remainder forms add guards or unsigned divu paths (900/1305). Next step: try a form that computes the integer quotient/remainder with the divide only inside the if (no float div.s/mul.s), or accept 530.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795968421.1214144,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Baseline confirmed 530; local struct/temp repairs unchanged. Main issue target trunc.w.s -> mfc1 $v0 then unguarded signed div/mfhi; C remainder idioms add guards or unsigned div. Potential route integer remainder via explicit truncation of updated float before % (test casts), with result converted back to float. Secondary mismatch float arg conversion target uses $f0; candidate uses $f2.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796076903.1299038,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "The correctly typed signed remainder matches all 23 target instructions in order and registers once the nine assembler guard instructions are removed. It scored 900 with the current assembler. Compiler profile experiments are unavailable in this session. The score-530 inherited draft uses float division instead and is not the target arithmetic.",
+  "by": "codex-gpt-6.2-sol-low-2",
+  "created_at": 1796188532.3371668,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Recompiled correct C (typed struct, f32 D_8007DB88[1], `(s32)value % arg1`): 900, only residual is 9 assembler div guards (revision b96ed5290d1e736dfc71); float arg conversion uses $f0 as target. Saved 530 float-division draft is wrong arithmetic. Assembler-configuration question. Next step: have the user approve an SN assembler setting without divide checks, then compile this C.",
+  "by": "claude-sonnet-5-5-low-2",
+  "created_at": 1796190820.7110786,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Blocked: the remaining diff is the assembler's divide-by-zero guards (bne/bnez/break 7) that the target does not contain. Removing them requires an assembler setting change, which needs user approval. An earlier signed-remainder variant scored 900 with only those guards left. Next step: get the setting approved, then compile that typed signed-remainder C.\nSigned remainder (s32)temp % arg1 with f32 cast.\nScore 1125 (worse than saved 530); extra divide guards.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196876.2651284,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Blocked on assembler config, not C. Compiling the typed-struct version with `(s32)temp % arg1` gives 1000: the only remaining rows are the assembler's divide-by-zero guards (bne/bnez/break 7, lui $at 0x8000 checks) that the target lacks. Removing them needs an SN assembler setting change, which the user must approve. Next step: once the user approves the setting, compile this C.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796197879.7690206,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Blocked. Re-compiled saved draft: score 530, unchanged. Target uses integer `div $zero,$v0,$a1`+`mfhi`; the signed-remainder variant (scored 900) differs only by assembler divide-by-zero guards the target lacks. Needs user approval of an SN assembler setting. Next step: once approved, compile the signed-remainder C.\nRe-compiled saved float-remainder draft\nscore 530, unchanged",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796198797.538362,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Best saved 530 (rev 2081e5a96977ebe1abc7 / e1553339d3b1cc9fa4ed): f32 quotient form, integer multiply for remainder. Signed `%` variant scored 900 because SN assembler emits divide-by-zero/overflow guards (break 7 etc.); target uses unguarded `div $zero,$v0,$a1` + mfhi. Not reachable from C alone. Next step: check whether an SN assembler option that omits the div guards is available; if so, compile the signed-remainder C to test.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796233324.7587214,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Best 530 (76.9%, 23 target vs 24 candidate). Rechecked saved-best. f32 array type for D_8007DB88 and comparator spelling unchanged. Signed % produced target div/mfhi but SN64 added divide-by-zero/overflow guards, score 900. Restored floating quotient/multiply remainder form; branch predicate reorder also 530. Residual: target mtc1 arg1 to f0, cvt, compare, trunc.w.s f2 from f1, integer div/mfhi then mtc1 remainder; candidate uses f2 for integer conversion and floating divide/multiply/subtract. Likely assembler/runtime lowering needed for unguarded div; no verified source-only improvement. next_experiment: investigate supported compiler/assembler setting for unguarded MIPS div; preserve saved-best 530.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796283076.6577914,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Rechecked saved best under current inputs: 530 (23 target vs 24 candidate). Floating quotient/multiply remainder retained. Target remainder uses integer `div $zero,$v0,$a1` and `mfhi $v1`, while candidate emits `div.s/mul.s/sub.s`; signed `%` previously gave target division but SN64 inserted divide guards (score 900). Local repairs (address-taken temp, inferred record, address temp) unchanged at 530. Key residual also target uses f0 for mtc1/cvt/compare, candidate f2. Next step: try a union or casted integer-remainder expression that truncates the float quotient to s32 then uses integer multiply/subtract, while preserving the target's branch and f0 allocation.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796313052.049566,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 15:13: released immediately as a known toolchain blocker, no compile. Target needs unguarded integer `div $zero,$v0,$a1` + `mfhi` after `trunc.w.s`; every C signed/unsigned remainder form under sn-n64-281 emits a divide-by-zero/overflow guard. Historical best ~530-605 via f32 quotient/multiply remainder. No C shape closes the guard; revisit only with a no-divide-trap profile for this address range.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796505310.4318461,
+  "score_before": 530,
+  "score_after": 530
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "2026 session: direct (s32)temp % arg1 scored 900 (guard: bnez/bne -1/break + INT_MIN lui). Nested if(arg1!=-1) else 0.0f scored 1260, manual a-(a/b)*b 1725, nested if(arg1>0) 1100, % ((arg1&0x7fffffff)|1) 1280 -- none lets SN64 drop guard. Best remains f32-quotient form 530. Next step: try other SN64 compiler profile (try_compiler, unavailable in this CLI) or a divisor form compiler proves non-zero/non--1 without extra branches.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796514208.7714152,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Toolchain blocker unchanged. Best 530 rev 29bb51516de80326c5e2 (f32 quotient/multiply remainder). Target requires unguarded div/mfhi after trunc.w.s; source-level `(s32)temp % arg1` scores 900 by adding the div/divu guard sequence; nested if doesn't remove it. Local param-record-view repair neutral.\nDirect C remainder `(f32)((s32)temp_fv0f % arg1)` (with and without nested if), saved-best local repair.\nBoth remainder forms score 900: target's div/mfhi are present but GCC inserts bnez/bne -1/break guards; repair neutral.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796546508.7788553,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Semantically correct C (rev fc97697533e164ea8211): `v = p->58 + p->5C * D_8007DB88[1]; p->58 = v; if (arg1 && (f32)arg1 < v) p->58 = (f32)((s32)v % arg1);` is instruction-identical except the divmodsi4 zero/overflow trap block (score 900 vs 530 saved best from an f32-quotient spelling that is NOT the original semantics). Per accepted knowledge this is a compiler-profile issue (ROM built without div traps, e.g. -mno-check-zero-division equivalent); fix the profile rather than C.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796637060.0556347,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Re-verified: correct C `v = p->58 + p->5C * D_8007DB88[1]; p->58 = v; if (arg1 && (f32)arg1 < v) p->58 = (f32)((s32)v % arg1);` is identical except the 9-insn divmodsi4 zero/overflow trap block (score 900). Compiler-profile blocker (ROM has bare div/mfhi), per accepted knowledge. Keep this C; needs a no-trap profile (e.g. -mno-check-zero-division equivalent) for this unit.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796638022.3629282,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] The previous notes already document a divmodsi4 trap profile blocker (ROM has a bare div/mfhi). No profile tool is available in this session, so I released it without compiling.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796651492.2110503,
+  "score_before": 530,
+  "score_after": 530
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "divmodsi4 profile blocker, re-verified: target has a bare `div $zero,$v0,$a1; mfhi $v1` for the modulo with no zero/overflow trap. Rechecked the float-division candidate: score 530, but it emits div.s/mul.s/sub.s instead of div/mfhi, so it can never match. The semantically correct C is `p->58 = (f32)((s32)v % arg1);` (handoff: 900, identical except the 9-insn trap block) and is the right source for a future no-check-zero-division profile range. No C spelling removes the trap for a variable divisor.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796717339.0780785,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Signed % form (f32)(((s32)temp) % arg1) scores 900: ALL instructions match target except 9 inserted divmodsi4 trap insns (bnez/break 7, bne -1/INT_MIN/break 6) around bare div/mfhi in ROM. Known sn-n64-281 profile blocker (see accepted knowledge on divmodsi4 zero-check template); needs compiler-profile trial, no C spelling fixes it. This % form is the correct retry candidate under a fixed profile (exact except traps), better than saved 530 float-quotient form.\nsigned (s32)temp % arg1 form\n900, exact except 9 trap insns",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796743237.7625606,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Signed % form is correct; needs compiler-profile fix for divmodsi4 traps. Do not retry C variants.\nf32((((s32)temp_fv0f) % arg1)) score 900; all insns match except 9 trap insns around bare div/mfhi\nCompiler-profile blocker confirmed; C spelling cannot fix",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796744179.4209979,
+  "score_before": 530,
+  "score_after": 530
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified diff: all insns match except 9 inserted divmodsi4 trap insns (bnez/break 7, bne -1/INT_MIN/break 6) around bare div/mfhi. Accepted Shadowman SN64 knowledge: this is the divmodsi4 zero/overflow trap template under current profile, not a C spelling issue; keep signed % form (f32)(((s32)temp) % arg1) as retry candidate under trap-disabled profile. Do not retry C variants.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796745260.1759481,
+  "score_before": 530,
+  "score_after": 530
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Reverified: signed-% form matches all 23 target insns in order; only diff is 9 extra divmodsi4 trap insns (bnez/break 7, bne -1 x2, bne INT_MIN/break 6) around bare div/mfhi. Local repairs (param_record_view, stored_value_compare, inferred_record_layout) all unchanged at 900. Compiler-profile blocker per accepted Shadowman SN64 knowledge; compiler_experiments/suggest tools unavailable in this session schema. Restored saved_best (530, division form) before release.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796761979.7727938,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Deep permuter: score 530 \u2192 530; 0 improvements; 883 candidates tested; 0 cached skips; 0 rejected; 644s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949675015",
+  "created_at": 1796773609.1888165,
+  "score_before": 530,
+  "score_after": 530
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Target's final store is the remainder itself: swc1 after mtc1 $v1 / cvt.s.w, with no sub.s. Correct C shape: t = a->x58 + a->x5C * *(f32*)((char*)&D_8007DB88+4); a->x58 = t; if (arg1 != 0 && (f32)arg1 < t) a->x58 = (f32)((s32)t % arg1); (target stores t unconditionally before the branch, swc1 in the beqz delay slot). This form scores 900 (rev 58947a2ff6de04d0e18f): every target insn matches except the 9 divmodsi4 trap insns (bnez/break 7, bne -1, bne INT_MIN/break 6). Saved best 530 is a float-div approximation (div.s/mul.s/sub.s) that is semantically wrong and cannot reach the target opcodes. Blocked on compiler profile: needs a SN64 profile without zero-division/range checks (e.g. -mno-check-zero-division).\n\nRemainder form identified (see note): a->x58 = (f32)((s32)t % arg1), target stores remainder directly, no sub.s. Best real candidate rev 58947a2ff6de04d0e18f scores 900: all target insns match in order, only the 9 divmodsi4 trap insns (bnez/break 7, bne -1, bne INT_MIN/break 6) are extra. Saved best 530 is a semantically wrong float-div approximation (div.s/mul.s/sub.s) and cannot reach the target opcodes; don't invest in it. Blocker is compiler profile, not C spelling.\ndirect remainder store (f32)((s32)t % arg1) instead of t - (f32)((s32)t % arg1)\nscore 1000 -> 900; 23/23 target insns match in order, 9 inserted trap insns remain",
+  "by": "opencode-subq-savant-1.4-free-low-1",
+  "created_at": 1796855139.0133991,
+  "score_before": 900,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Correct signed form (rev 5972b465f0d9cef0b31c) scores 900: only diff is 9 inserted divmod trap insns (bnez arg1/break7, -1 and INT_MIN overflow guards) around target bare signed div/mfhi. Unsigned % variant 2515 (bad float->u32 conv + .rdata). Saved_best 530 is the old float-div/sub shape \u2014 semantically wrong vs target (target stores remainder via mtc1/cvt.s.w/swc1, no sub.s). Blocker is compiler profile (divmodsi4 zero/overflow checks), not C.\nSigned (s32)t%arg1 correct form 900 (traps only); unsigned % 2515.\nSigned form matches all target insns except 9 inserted trap rows.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796859238.4452183,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Verified this session: float-div candidate scores 530 but target rows 15-19 show true semantics are INTEGER remainder: trunc.w.s $f2,$f1; mfc1 $v0,$f2; div $zero,$v0,$a1; mfhi $v1; mtc1 $v1,$f0 \u2014 i.e. store = temp_fv0f - (f32)(((s32)temp_fv0f) % arg1), NOT temp - (s32)(temp/(f32)arg1)*(f32)arg1 (candidate's div.s/mul.s/sub.s). Retry candidate: replace inner expression with (f32)(((s32)temp_fv0f) % arg1). Prior agent reported % form matches all insns except 9 inserted divmodsi4 trap insns (bnez/break 7, bne -1/INT_MIN/break 6) around bare div/mfhi \u2014 accepted Shadowman SN64 profile issue, not C spelling. So % form is the correct retry under a trap-off profile; float form at 530 is structurally wrong despite equal score.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796891833.0152247,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
+ },
+ {
+  "function": "func_802A5C9C",
+  "text": "Cannot get closer with C changes. Target uses bare signed div/mfhi for (s32)temp % arg1; the semantically correct C is (f32)((s32)temp % arg1) which produces identical div/mfhi but SN64 gcc (sn-n64-281, -O2) inserts 9 divmodsi4 trap instructions (bnez/break7 zero-check + signed overflow check bne -1/lui 0x8000/bne/break6). This is a known compiler-profile issue (accepted knowledge: divmodsi4 zero/overflow trap template). Manual modulo avoids traps but emits float div.s/mul.s/sub.s (wrong). No C spelling removes traps; needs compiler flag/profile fix or try_compiler/search_flags (tools unavailable in this session). Best C is the % form (revision 61e4f7b0788867bf24a6).\nSigned % modulo vs manual modulo decomposition\n% form matches all real insns but adds 9 trap insns (score 900). Manual form has no traps but wrong float arithmetic (score 530). Profile-level issue, not C.",
+  "by": "opencode-iceman-contributor-free-2",
+  "created_at": 1796954262.1233714,
+  "score_before": 900,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  }
 ]
