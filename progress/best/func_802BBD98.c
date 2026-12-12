@@ -78,7 +78,7 @@ void func_802BBD98(void)
     turn = F32(0x217FF4);
     anim = D_80075518;
     player = &D_80075568;
-    slot = D_80044EB0.slots;
+    slot = (ActorSlot *)((u8 *)&D_80044EB0 + 0x370);
     do {
         if (!slot->active) {
             return;
@@ -90,7 +90,11 @@ void func_802BBD98(void)
             player->savedMotion.y = 0;
             player->savedMotion.z = 0;
             if (mode[2] == 0) {
-                func_8023DF7C(player, anim, mode[6] == 0 ? 0x53 : 0x55, 0xA, duration, flags);
+                if (mode[6] == 0) {
+                    func_8023DF7C(player, anim, 0x53, 0xA, duration, flags);
+                } else {
+                    func_8023DF7C(player, anim, 0x55, 0xA, duration, flags);
+                }
             } else if (mode[6] == 0) {
                 func_8023DF7C(player, anim, 0x54, 0xA, duration, flags);
             }
@@ -107,10 +111,12 @@ void func_802BBD98(void)
                 angle -= turn;
             }
             if (F32(0x217FF8) < angle && angle < F32(0x217FFC)) {
+do {
                 angle = actor->yaw + F32(0x218000);
                 D_8007BE30 = -1;
             
 player->yaw = angle;
+} while (0);
 } else {
                 angle = actor->yaw;
                 D_8007BE30 = 1;

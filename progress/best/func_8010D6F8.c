@@ -16,7 +16,7 @@ E_D6F8 *func_8010D6F8(u8 *arg0, E_D6F8 **arr, s32 n) {
     E_D6F8 *e;
 
     t = (f32)D_8007AFF8->m5A * *(f32 *)0x102040 / (f32)D_8007AFF8->m9E;
-    start = (u32)func_80113AD0() % (u32)n;
+    start = func_80113AD0() % n;
     for (i = start; i < n; i++) {
         if (arg0[1] != 0 || arr[i]->mC != 0) {
             e = arr[i];

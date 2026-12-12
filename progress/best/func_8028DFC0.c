@@ -6,7 +6,7 @@ extern V *D_80036944;
 extern S *D_8007AFF8;
 void func_8028DFC0(void)
 {
-  int __repair_literal;
+  
   P *__base_D_80075568;
   f32 temp_fv1;
   f32 var_fv1f;
@@ -33,8 +33,8 @@ void func_8028DFC0(void)
     var_fv1f = *((f32 *) 0x2154F8);
     temp_t2 = var_a2;
     temp2 = (s32) (D_8007AFF8->count);
-    __repair_literal = 0;
-    if (temp2 >= __repair_literal)
+    
+    if ((0) <= temp2)
     {
       do { __base_D_80075568 = &D_80075568; } while (0);
       __base_D_80036944 = D_80036944;
@@ -61,11 +61,14 @@ void func_8028DFC0(void)
       }
       while (((s32) temp_v0) <= ((s32) (D_8007AFF8->count)));
     }
-    if (((s16) var_a2) != (D_8007AFF8->cur))
     {
-      D_8007AFF8->unkA2 = 0;
-      D_8007AFF8->unk9E = 0;
-      D_8007AFF8->cur = var_a2;
+      S *__tail_base = *(S *volatile *)&D_8007AFF8;
+      if (((s16) var_a2) != (__tail_base->cur))
+      {
+        __tail_base->unkA2 = 0;
+        __tail_base->unk9E = 0;
+        __tail_base->cur = var_a2;
+      }
     }
   }
 }

@@ -1,121 +1,135 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad00[0xC];
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 radius;
+    s32 records;
+    s32 pad18;
+    void *planes;
+} CollisionData;
 
-M2C_UNK func_80239FCC(f32 *, f32 *, void *);        /* extern */
-M2C_UNK func_8023A0DC(f32, f32, f32 *, s32, f32 *, void *); /* extern */
-extern M2C_UNK D_8005EA80;
+typedef struct {
+    u8 pad0;
+    u8 flags;
+    u8 pad2[6];
+    u16 planeIndex;
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 radius;
+} CollRecord;
+
+typedef struct {
+    f32 nx, ny, nz, d;
+} CollPlane;
+
+typedef struct {
+    void *obj;
+    void *owner;
+    void *record;
+} CollEntry;
+
+typedef struct {
+    u8 pad00[0xC];
+    f32 velX;
+    f32 velY;
+    f32 velZ;
+    u8 pad18[0x1C];
+    f32 mtx[9];
+    f32 posX;
+    f32 posY;
+    f32 posZ;
+    CollisionData *coll;
+} Actor;
+
+extern CollEntry D_8005EA80[1000];
 extern s32 D_8006196C;
 extern void *D_80061A10;
 
-void func_8023512C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    M2C_UNK *__base_D_8005EA80;
-    union {
-        unsigned char bytes[64];
-        struct { f32 value; } view_sp18;
-        struct { unsigned char pad[4]; f32 value; } view_sp1C;
-        struct { unsigned char pad[8]; s32 value; } view_sp20;
-        struct { unsigned char pad[12]; f32 value; } view_sp24;
-        struct { unsigned char pad[16]; f32 value; } view_sp28;
-        struct { unsigned char pad[20]; f32 value; } view_sp2C;
-        struct { unsigned char pad[24]; f32 value; } view_sp30;
-        struct { unsigned char pad[28]; f32 value; } view_sp34;
-        f32 view_sp38_value;
-        struct { unsigned char pad[36]; f32 value; } view_sp3C;
-        struct { unsigned char pad[40]; f32 value; } view_sp40;
-        struct { unsigned char pad[48]; f32 value; } view_sp48;
-        struct { unsigned char pad[52]; f32 value; } view_sp4C;
-        struct { unsigned char pad[56]; f32 value; } view_sp50;
-    } m2c_initial_frame;
-             
-             
-             
-             
-             
-             
-    f32 temp_ft3f;
-    f32 temp_fv0;
-    f32 temp_fv0_3;
-    f32 temp_fv0_4;
-    f32 temp_fv0_5;
-    f32 temp_fv0_6;
-    f32 temp_fv0_7;
-    f32 temp_fv0_8;
-    f32 temp_fv0f;
-    f32 temp_fv1;
-    s32 var_v1;
-    void *temp_a0;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *var_a1;
+void func_8023A0DC(f32, f32, f32, void *, void *);
+void func_80239FCC(void *, void *, void *);
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x64);
-    temp_v1_2 = (void *) ((0xC) + (s32) temp_v1);
-    m2c_initial_frame.view_sp18.value = (f32) M2C_FIELD(temp_v1, s16 *, 0xC);
-    M2C_FIELD(&m2c_initial_frame.view_sp18.value, f32 *, 4) = (f32) M2C_FIELD(temp_v1_2, s16 *, 2);
-    M2C_FIELD(&m2c_initial_frame.view_sp18.value, f32 *, 8) = (f32) M2C_FIELD(temp_v1_2, s16 *, 4);
-    M2C_FIELD(&m2c_initial_frame.view_sp18.value, f32 *, 0xC) = (f32) M2C_FIELD(temp_v1_2, u16 *, 6);
-    temp_v1_3 = M2C_FIELD(arg1, void **, 0x64);
-    temp_v1_4 = (void *) ((0xC) + (s32) temp_v1_3);
-    m2c_initial_frame.view_sp28.value = (f32) M2C_FIELD(temp_v1_3, s16 *, 0xC);
-    m2c_initial_frame.view_sp2C.value = (f32) M2C_FIELD(temp_v1_4, s16 *, 2);
-    m2c_initial_frame.view_sp30.value = (f32) M2C_FIELD(temp_v1_4, s16 *, 4);
-    m2c_initial_frame.view_sp34.value = (f32) M2C_FIELD(temp_v1_4, u16 *, 6);
-    temp_fv0f = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0x10);
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x14);
-    m2c_initial_frame.view_sp24.value += sqrtf((temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0));
-    func_8023A0DC(m2c_initial_frame.view_sp18.value, m2c_initial_frame.view_sp1C.value, &m2c_initial_frame.view_sp18.value, m2c_initial_frame.view_sp20.value, &m2c_initial_frame.view_sp38_value, arg0 + 0x34);
-    m2c_initial_frame.view_sp38_value = (m2c_initial_frame.view_sp38_value + M2C_FIELD(arg0, f32 *, 0x58)) - M2C_FIELD(arg1, f32 *, 0x58);
-    m2c_initial_frame.view_sp3C.value = (m2c_initial_frame.view_sp3C.value + M2C_FIELD(arg0, f32 *, 0x5C)) - M2C_FIELD(arg1, f32 *, 0x5C);
-    m2c_initial_frame.view_sp40.value = (m2c_initial_frame.view_sp40.value + M2C_FIELD(arg0, f32 *, 0x60)) - M2C_FIELD(arg1, f32 *, 0x60);
-    func_80239FCC(&m2c_initial_frame.view_sp38_value, &m2c_initial_frame.view_sp48.value, arg1 + 0x34);
-    temp_fv0 = m2c_initial_frame.view_sp28.value - m2c_initial_frame.view_sp48.value;
-    temp_fv0_3 = m2c_initial_frame.view_sp2C.value - m2c_initial_frame.view_sp4C.value;
-    temp_fv0_4 = m2c_initial_frame.view_sp30.value - m2c_initial_frame.view_sp50.value;
-    temp_ft3f = m2c_initial_frame.view_sp24.value * m2c_initial_frame.view_sp24.value;
-    temp_ft3f *= (*(f32 *)0x2023A8);
-    arg3 -= 1;
-    if (((temp_fv0 * temp_fv0) + (temp_fv0_3 * temp_fv0_3) + (temp_fv0_4 * temp_fv0_4)) < ((m2c_initial_frame.view_sp34.value * m2c_initial_frame.view_sp34.value) + temp_ft3f)) {
-        temp_a0 = M2C_FIELD(arg1, void **, 0x64);
-        D_80061A10 = temp_a0;
-        do { var_v1 = M2C_FIELD(temp_a0, s32 *, 0x14) + (arg2 * 0x12);
-        if (arg3 != -1) {
-            var_a1 = var_v1 + 0x10;
-loop_3:
-            if (!(M2C_FIELD(var_a1, u8 *, -0xF) & 1) && (temp_v0 = M2C_FIELD(temp_a0, s32 *, 0x1C) + (M2C_FIELD(var_a1, u16 *, -8) * 0x10), (fabsf((M2C_FIELD(temp_v0, f32 *, 0) * m2c_initial_frame.view_sp48.value) + (M2C_FIELD(temp_v0, f32 *, 4) * m2c_initial_frame.view_sp4C.value) + (M2C_FIELD(temp_v0, f32 *, 8) * m2c_initial_frame.view_sp50.value) + M2C_FIELD(temp_v0, f32 *, 0xC)) < m2c_initial_frame.view_sp24.value)) && (temp_fv0_5 = (f32) M2C_FIELD(var_a1, u16 *, 0), temp_fv0_6 = m2c_initial_frame.view_sp48.value - (f32) M2C_FIELD(var_a1, s16 *, -6), temp_fv0_7 = m2c_initial_frame.view_sp4C.value - (f32) M2C_FIELD(var_a1, s16 *, -4), temp_fv0_8 = m2c_initial_frame.view_sp50.value - (f32) M2C_FIELD(var_a1, s16 *, -2), (((temp_fv0_6 * temp_fv0_6) + (temp_fv0_7 * temp_fv0_7) + (temp_fv0_8 * temp_fv0_8)) < ((temp_fv0_5 * temp_fv0_5) + temp_ft3f)))) {
-                if (D_8006196C < 0x3E8) {
-                    __base_D_8005EA80 = &D_8005EA80;
-                    temp_v0_2 = (void *) (((D_8006196C * 0xC)) + (s32) __base_D_8005EA80);
-                    M2C_FIELD(temp_v0_2, void **, 0) = temp_a0;
-                    M2C_FIELD(temp_v0_2, s32 *, 8) = var_v1;
-                    M2C_FIELD(temp_v0_2, void **, 4) = arg1;
-                    D_8006196C += 1;
-                    goto block_8;
-                }
-            } else {
-block_8:
-                var_a1 += 0x12;
-                arg3 -= 1;
-                var_v1 += 0x12;
-                if (arg3 != -1) {
-                    goto loop_3;
+void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
+{
+    f32 sa[4];
+    f32 sb[4];
+    f32 rel[3];
+    f32 loc[3];
+    f32 dx;
+f32 __repair_phase_dx;
+    f32 dy;
+f32 __repair_phase_dy;
+    f32 dz;
+f32 __repair_phase_dz;
+    f32 rr;
+    f32 scale;
+    CollisionData *cd;
+    s16 *src;
+s16 *__repair_phase_src;
+
+    cd = a->coll;
+    sa[0] = cd->x;
+    src = &cd->x;
+    {
+        f32 *dst = sa;
+        dst[1] = src[1];
+        dst[2] = src[2];
+        dst[3] = (u16)src[3];
+    }
+    cd = b->coll;
+    sb[0] = cd->x;
+    __repair_phase_src = &cd->x;
+    sb[1] = __repair_phase_src[1];
+    sb[2] = __repair_phase_src[2];
+    sb[3] = (u16)__repair_phase_src[3];
+
+    sa[3] += __builtin_fabsf(a->velX * a->velX + a->velY * a->velY + a->velZ * a->velZ);
+    func_8023A0DC(sa[0], sa[1], sa[2], rel, a->mtx);
+    rel[0] = (rel[0] + a->posX) - b->posX;
+    rel[1] = (rel[1] + a->posY) - b->posY;
+    rel[2] = (rel[2] + a->posZ) - b->posZ;
+    func_80239FCC(rel, loc, b->mtx);
+
+    rr = sb[3] * sb[3];
+    dx = sb[0] - loc[0];
+    dy = sb[1] - loc[1];
+    dz = sb[2] - loc[2];
+    scale = sa[3] * sa[3] * *(f32 *)0x2023A8;
+    count--;
+    if (dx * dx + dy * dy + dz * dz < rr + scale) {
+        CollRecord *rec;
+        CollPlane *planes;
+        f32 rad = sa[3];
+        f32 lx = loc[0];
+        f32 ly = loc[1];
+        f32 lz = loc[2];
+        cd = b->coll;
+        D_80061A10 = cd;
+        rec = (CollRecord *)cd->records;
+        rec += start;
+        planes = cd->planes;
+        for (; count != -1; count--) {
+            if (!(rec->flags & 1)) {
+                CollPlane *p = &planes[rec->planeIndex];
+                if (__builtin_fabsf(p->nx * lx + p->ny * ly + p->nz * lz + p->d) < rad) {
+                    rr = rec->radius;
+                    rr = rr * rr;
+                    __repair_phase_dx = lx - rec->x;
+                    __repair_phase_dy = ly - rec->y;
+                    __repair_phase_dz = lz - rec->z;
+                    if (__repair_phase_dx * __repair_phase_dx + __repair_phase_dy * __repair_phase_dy + __repair_phase_dz * __repair_phase_dz < rr + scale) {
+                        if (D_8006196C >= 1000) {
+                            return;
+                        }
+                        D_8005EA80[D_8006196C].obj = cd;
+                        D_8005EA80[D_8006196C].record = rec;
+                        D_8005EA80[D_8006196C].owner = b;
+                        D_8006196C++;
+                    }
                 }
             }
-        } } while (0);
+            rec++;
+        }
     }
 }

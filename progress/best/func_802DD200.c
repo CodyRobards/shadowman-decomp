@@ -1,265 +1,175 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+typedef struct {
+    s32 status;
+    void *queue;
+    s32 channel;
+    u8 id[32], label[32];
+    s32 version, dir_size, inode_table, minode_table, dir_table, inode_start_page;
+    u8 banks, activebank;
+} Pak;
 
-s32 func_80114D60();
-s32 func_80115120();
-s32 func_802DD63C();
-s32 func_802DD788();
-s32 func_802DE788();
-s32 func_802DE974(void *, u16 (*)[], s32, u32); /* extern */
-s32 func_802DECCC();
-s32 func_802DED94();
+typedef struct {
+    s32 gameCode;
+    u16 companyCode, startPage;
+    s8 status;
+    u8 reserved09;
+    s16 dataSum;
+    u8 names[20];
+} PakDirectory;
 
-#define sp18 ((s32 *)(sp + 0x18))
-#define sp118 ((s32 *)(sp + 0x118))
-#define sp218 (*(s32 *)(sp + 0x200))
-#define sp21C (*(u16 *)(sp + 0x204))
-#define sp21E (*(u16 *)(sp + 0x206))
-#define sp220 (*(s8 *)(sp + 0x208))
-#define sp222 (*(s16 *)(sp + 0x20A))
-#define sp238 (*(u16 *)(sp + 0x220))
-#define sp258 (*(s32 *)(sp + 0x240))
-s32 func_802DD200(void *arg0) {
-  s32 sentinel_const0 = 3;
-  s32 sentinel_const1 = 3;
-    u8 sp[1160];
-    u32 temp_a0;
-    u8 temp_t0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s1_3;
-    s32 var_s1_4;
-    s32 var_s3_2;
-    s32 var_s4;
-    s32 var_s7;
-    s32 var_v0;
-s32 __repair_phase_var_v0;
-    
-    s32 var_v1;
-    char *var_a0;
-    char *var_a3;
-    char *var_s0_2;
-    char *var_v1_2;
-    char *var_v1_3;
-    u16 temp_v0_6;
-    u16 temp_v0_7;
-    u16 var_s0;
-    u32 temp_s0;
-    u32 temp_v1;
-    u32 var_s3;
-    u8 temp_v1_2;
-    void *temp_a0_2;
+typedef struct {
+    u8 data[0x208];
+} PakCheckScratch;
 
-    var_s7 = 0;
-    do { var_v1 = func_802DECCC(); } while (0);
-    if (var_v1 == 2) {
-        do { var_v1 = func_802DE788(arg0); } while (0);
+s32 func_80114D60(void *, s32, u16, u8 *);
+s32 func_80115120(void *, s32, u16, u8 *, s32);
+s32 func_802DD63C(Pak *, PakCheckScratch *);
+typedef union {
+    u16 value;
+    struct { u8 bank, page; } parts;
+} PakInodeUnit;
+s32 func_802DD788(Pak *, PakInodeUnit, PakCheckScratch *);
+s32 func_802DE788(Pak *);
+s32 func_802DE974(Pak *, u8 *, u8, u8);
+s32 func_802DECCC(Pak *);
+s32 func_802DED94(Pak *);
+
+s32 func_802DD200(Pak *pak) {
+    u16 newInode[128];
+    u16 oldInode[128];
+    PakDirectory entry;
+    u16 starts[16];
+    PakCheckScratch scratch;
+    s32 ret;
+    s32 repaired = 0;
+    s32 i;
+    s32 j;
+    s32 start;
+    u8 bank;
+    u8 lastBank;
+    PakInodeUnit page;
+    s32 checked;
+    s32 bad;
+    u16 *slot;
+    u16 *dst;
+    u16 *src;
+    u8 index;
+
+    ret = func_802DECCC(pak);
+    if (ret == 2) {
+        ret = func_802DE788(pak);
     }
-    if (var_v1 != 0) {
-        goto block_3;
+    if (ret != 0) {
+        return ret;
     }
-    var_v0 = func_802DD63C(arg0, &sp258);
-    do {
-        var_s1 = 0;
-    } while (0);
-    if (var_v0 == 0) {
-        if (var_v0 < (*(s32 *)((char *)(arg0) + 0x50))) {
-            for (;;) {
-                temp_v0 = func_80114D60((*(s32 *)((char *)(arg0) + 4)), (*(s32 *)((char *)(arg0) + 8)), ((*(u16 *)((char *)(arg0) + 0x5E)) + var_s1) & 0xFFFF, &sp218);
-                var_v0 = temp_v0;
-                if (temp_v0 != 0) {
-                    break;
-                }
-                if (sp21C != 0) {
-                    var_a1 = 0;
-                    if (sp218 != 0) {
-                        var_s4 = 0;
-                        var_s0 = sp21E;
-                        var_s3 = 0xFF;
-                        for (;;) {
-                            temp_a0 = var_s0 & 0xFFFF;
-                            if ((temp_a0 < (*(s32 *)((char *)(arg0) + 0x60))) || ((u32) ((u32) temp_a0 >> 8) >= (u8) (*(u8 *)((char *)(arg0) + 0x64))) || !(var_s0 & 0xFF)) {
-                                goto block_21;
-                            }
-                            temp_v1 = (u32) temp_a0 >> 8;
-                            if (!(var_s0 & 0x80)) {
-                                if ((var_s3 & 0xFF) != temp_v1) {
-                                    var_s3 = temp_v1;
-                                    temp_v0_2 = func_802DE974(arg0, (u16 (*)[]) &sp118[0], 0, temp_v1);
-                                    if (temp_v0_2 != 0) {
-                                        var_v0 = temp_v0_2;
-                                        if (temp_v0_2 == sentinel_const1) {
-                                            goto block_15;
-                                        }
-                                        /* Duplicate return node #68. Try simplifying control flow for better match */
-                                        return var_v0;
-                                    }
-                                    goto block_16;
-                                }
-block_15:
-block_16:
-                                var_a1 = func_802DD788(arg0, var_s0 << 0x10, &sp258) - var_s4;
-                                var_s4 = 1;
-                                if (!var_a1) {
-                                    var_s0 = (&sp118[0])[var_s0 & 0xFF];
-                                    continue;
-                                }
-                                goto block_25;
-                            }
-                            break;
+    ret = func_802DD63C(pak, &scratch);
+    if (ret != 0) {
+        return ret;
+    }
+    for (i = 0; i < pak->dir_size; i++) {
+        ret = func_80114D60(pak->queue, pak->channel, pak->dir_table + i, (u8 *)&entry);
+        if (ret != 0) {
+            return ret;
+        }
+        if (entry.companyCode != 0) {
+            bad = 0;
+            if (entry.gameCode != 0) {
+                checked = 0;
+                page.value = entry.startPage;
+                lastBank = 0xFF;
+                while (page.value >= pak->inode_start_page && (page.value >> 8) < pak->banks &&
+                       (u8)page.value != 0 && (s8)page.value >= 0) {
+                    bank = page.value >> 8;
+                    if (lastBank != bank) {
+                        lastBank = bank;
+                        ret = func_802DE974(pak, (u8 *)oldInode, 0, bank);
+                        if (ret != 0 && ret != 3) {
+                            return ret;
                         }
-block_21:
-                        if (var_a1 == 0) {
-                            if (var_s0 != 1) {
-                                sp21C = 0;
-                                goto block_26;
-                            }
-                            goto block_29;
-                        }
-                        goto block_25;
                     }
-                    goto block_25;
-                }
-                if (sp218 != 0) {
-block_25:
-                    sp21C = 0;
-block_26:
-                    sp218 = 0;
-                    sp21E = 0;
-                    sp220 = 0;
-                    sp222 = 0;
-                    if (((*(u8 *)((char *)(arg0) + 0x65)) == 0) || ((*(u8 *)((char *)(arg0) + 0x65)) = 0U, temp_v0_3 = func_802DED94(arg0), var_v0 = temp_v0_3, (temp_v0_3 == 0))) {
-                        do { var_v1 = func_80115120((*(s32 *)((char *)(arg0) + 4)), (*(s32 *)((char *)(arg0) + 8)), ((*(u16 *)((char *)(arg0) + 0x5E)) + var_s1) & 0xFFFF, &sp218, 0); } while (0);
-                        var_s7 += 1;
-                        if (var_v1 == 0) {
-                            goto block_29;
-                        }
-                        goto block_3;
+                    bad = func_802DD788(pak, page, &scratch) - checked;
+                    checked = 1;
+                    if (bad != 0) {
+                        break;
                     }
-                    /* Duplicate return node #68. Try simplifying control flow for better match */
-                    return var_v0;
+                    page.value = oldInode[(u8)page.value];
                 }
-block_29:
-                var_s1 += 1;
-                if (var_s1 >= (*(s32 *)((char *)(arg0) + 0x50))) {
-                    goto block_30;
+                if (bad == 0 && page.value == 1) {
+                    continue;
                 }
             }
-            /* Duplicate return node #68. Try simplifying control flow for better match */
-            return var_v0;
+        } else if (entry.gameCode == 0) {
+            continue;
         }
-block_30:
-        var_s1_2 = 0;
-        if ((*(s32 *)((char *)(arg0) + 0x50)) > 0) {
-            var_s0_2 = &sp238;
-loop_32:
-            temp_v0_4 = func_80114D60((*(s32 *)((char *)(arg0) + 4)), (*(s32 *)((char *)(arg0) + 8)), ((*(u16 *)((char *)(arg0) + 0x5E)) + var_s1_2) & 0xFFFF, &sp218);
-            var_v0 = temp_v0_4;
-            if (temp_v0_4 == 0) {
-                if (sp21C == 0) {
-                    *(u16 *)var_s0_2 = 0;
-                } else if (sp218 == 0) {
-                    *(u16 *)var_s0_2 = 0;
-                } else if (sp21E >= (u16) (*(u16 *)((char *)(arg0) + 0x62))) {
-                    *(u16 *)var_s0_2 = sp21E;
-                } else {
-                    *(u16 *)var_s0_2 = 0;
-                }
-                var_s1_2 += 1;
-                var_s0_2 += 2;
-                if (var_s1_2 >= (*(s32 *)((char *)(arg0) + 0x50))) {
-                    goto block_44;
-                }
-                goto loop_32;
+        entry.companyCode = 0;
+        entry.gameCode = 0;
+        entry.startPage = 0;
+        entry.status = 0;
+        entry.dataSum = 0;
+        if (pak->activebank != 0) {
+            pak->activebank = 0;
+            ret = func_802DED94(pak);
+            if (ret != 0) {
+                return ret;
             }
-            /* Duplicate return node #68. Try simplifying control flow for better match */
-            return var_v0;
         }
-block_44:
-        var_s3_2 = 0;
-        if ((*(u8 *)((char *)(arg0) + 0x64)) != 0) {
-loop_46:
-            temp_s0 = var_s3_2 & 0xFF;
-            temp_v0_5 = func_802DE974(arg0, (u16 (*)[]) &sp118[0], 0, temp_s0);
-            if ((temp_v0_5 == 0) || (var_v0 = temp_v0_5, (temp_v0_5 == sentinel_const0))) {
-                var_a1_2 = 1;
-                if (temp_s0 == 0) {
-                    var_a1_2 = (*(s32 *)((char *)(arg0) + 0x60));
-                }
-                var_s1_3 = 0;
-                if (var_a1_2 > 0) {
-                    var_v1_2 = &sp118[0];
-                    var_a0 = &sp18[0];
-                    do {
-                        temp_v0_6 = *(u16 *)var_v1_2;
-                        var_v1_2 += 2;
-                        var_s1_3 += 1;
-                        *(u16 *)var_a0 = temp_v0_6;
-                        var_a0 += 2;
-                    } while (var_s1_3 < var_a1_2);
-                }
-                if (var_s1_3 < 0x80) {
-                    var_v1_3 = &(&sp18[0])[var_s1_3];
-                    do {
-                        *(u16 *)var_v1_3 = 3;
-                        var_v1_3 += 2;
-                        var_s1_3 += 1;
-                    } while (var_s1_3 < 0x80);
-                }
-                var_s1_4 = 0;
-                if ((*(s32 *)((char *)(arg0) + 0x50)) > 0) {
-                    temp_t0 = var_s3_2;
-                    var_a3 = &sp238;
-                    
-                    do {
-                        if (*(u16 *)var_a3 == temp_t0) {
-loop_59:
-                            temp_a0_2 = &sp238 + var_s1_4 * 2;
-                            if ((u16) (*(u16 *)((char *)(temp_a0_2) + 0)) >= (u16) (*(u16 *)((char *)(arg0) + 0x62))) {
-                                temp_v1_2 = (*(u8 *)((char *)(temp_a0_2) + 1));
-                                temp_v0_7 = (&sp118[0])[temp_v1_2];
-                                (&sp18[0])[temp_v1_2] = temp_v0_7;
-                                (*(u16 *)((char *)(temp_a0_2) + 0)) = temp_v0_7;
-                                if ((u8) (*(u16 *)((char *)(temp_a0_2) + 0)) == temp_t0) {
-                                    goto loop_59;
-                                }
-                            }
-                        }
-                        
-                        var_a3 += 2;
-                        var_s1_4 += 1;
-                    } while (var_s1_4 < (*(s32 *)((char *)(arg0) + 0x50)));
-                }
-                var_v1 = func_802DE974(arg0, (u16 (*)[]) &sp18[0], 1, var_s3_2 & 0xFF);
-                var_s3_2 += 1;
-                if (var_v1 == 0) {
-                    if ((u32) (var_s3_2 & 0xFF) >= (u8) (*(u8 *)((char *)(arg0) + 0x64))) {
-                        goto block_64;
-                    }
-                    goto loop_46;
-                }
-block_3:
-                return var_v1;
-            }
-            /* Duplicate return node #68. Try simplifying control flow for better match */
-            return var_v0;
+        ret = func_80115120(pak->queue, pak->channel, pak->dir_table + i, (u8 *)&entry, 0);
+        repaired++;
+        if (ret != 0) {
+            return ret;
         }
-block_64:
-        if (var_s7 != 0) {
-            var_v0 = (*(s32 *)((char *)(arg0) + 0)) | 2;
+    }
+    slot = starts;
+    for (i = 0; i < pak->dir_size; i++, slot++) {
+        ret = func_80114D60(pak->queue, pak->channel, pak->dir_table + i, (u8 *)&entry);
+        if (ret != 0) {
+            return ret;
+        }
+        if (entry.companyCode == 0) {
+            *slot = 0;
+        } else if (entry.gameCode == 0) {
+            *slot = 0;
+        } else if (entry.startPage < (u16)pak->inode_start_page) {
+            *slot = 0;
         } else {
-            var_v0 = (*(s32 *)((char *)(arg0) + 0)) & ~2;
+            *slot = entry.startPage;
         }
-        (*(s32 *)((char *)(arg0) + 0)) = var_v0;
-        __repair_phase_var_v0 = 0;
-        /* Duplicate return node #68. Try simplifying control flow for better match */
-        return __repair_phase_var_v0;
     }
-    return var_v0;
+    for (bank = 0; bank < pak->banks; bank++) {
+        ret = func_802DE974(pak, (u8 *)oldInode, 0, bank);
+        if (ret != 0 && ret != 3) {
+            return ret;
+        }
+        start = 1;
+        if (bank == 0) {
+            start = pak->inode_start_page;
+        }
+        for (i = 0; i < start; i++) {
+            newInode[i] = oldInode[i];
+        }
+        for (; i < 128; i++) {
+            newInode[i] = 3;
+        }
+        for (i = 0; i < pak->dir_size; i++) {
+            if (((u8 *)&starts[i])[0] == bank) {
+                do {
+                    PakInodeUnit *current = (PakInodeUnit *)&starts[i];
+                    if (current->value < (u16)pak->inode_start_page) {
+                        break;
+                    }
+                    index = current->parts.page;
+                    current->value = (newInode[index] = oldInode[index]);
+                } while (((PakInodeUnit *)&starts[i])->parts.bank == bank);
+            }
+        }
+        ret = func_802DE974(pak, (u8 *)newInode, 1, bank);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    if (repaired != 0) {
+        pak->status |= 2;
+    } else {
+        pak->status &= ~2;
+    }
+    return 0;
 }

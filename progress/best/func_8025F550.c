@@ -49,7 +49,7 @@ void func_8025F550(void)
 {
   u8 buf[256];
   MenuColor color = D_20B328;
-  u8 item;
+  s32 item;
   s32 row;
   s32 y;
   func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, inline_fn(), inline_fn(), inline_fn(), inline_fn());
@@ -67,7 +67,6 @@ void func_8025F550(void)
   }
   else
   {
-    do
     {
       if (D_80074C39 == 19)
       {
@@ -75,12 +74,11 @@ void func_8025F550(void)
         func_80221CE8(D_100F80, D_80030C34[D_8007DC06], 160, 194, 2, color, scale, scale);
       }
     }
-    while (0);
   }
-  item = 0;
   row = 0;
-  y = 19;
   func_801186D0(buf, D_20B3BC, D_80075F48);
+  item = 0;
+  y = 19;
   {
     f32 scale = *((f32 *) 0x20b3d0);
     func_80221CE8(D_100F80, buf, 233, 188, 0, color, scale, scale);
@@ -93,13 +91,13 @@ void func_8025F550(void)
       scale = 0.0f;
       do
       {
-        if (item >= 17)
+        if (((u32) item) >= 17)
         {
           goto draw_cursor;
         }
-        if (entry->enabled)
+        if (D_800309F0[item].enabled)
         {
-          short icon = item;
+          s32 icon = item;
           if ((item == 0) && D_80030BD0)
           {
             icon = 17;
@@ -122,7 +120,11 @@ void func_8025F550(void)
             }
             func_8021F8CC(*((f32 *) 0x20b3d4), *((f32 *) 0x20b3d8), scale, scale, D_8002D200, D_8002D204, 104, 70, D_80074C28 + 0x200, D_80074C28, 0, 1, inline_fn(), inline_fn(), inline_fn(), inline_fn());
           }
+          do
+          {
  do { func_8021F8CC(x, y, scale, scale, D_8002D200, D_8002D204, 24, 18, D_80074C24[icon] + 0x200, D_80074C24[icon], 0, 1, inline_fn(), inline_fn(), inline_fn(), inline_fn()); } while (0);
+          }
+          while (0);
         }
         x += 28;
         col++;

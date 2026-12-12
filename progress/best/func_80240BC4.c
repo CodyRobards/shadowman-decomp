@@ -35,7 +35,7 @@ void func_80240BC4(s32 arg0, s32 arg1)
 {
   f32 sp10[3];
   f32 sp20[3];
-  f32 sp30[4];
+  f32 sp30[6];
   s32 sp40;
   f32 temp_f0;
   f32 temp_f0_2;

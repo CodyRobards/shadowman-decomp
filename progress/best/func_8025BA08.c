@@ -1,20 +1,3 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
 extern union { s32 word; struct { u8 pad[3]; u8 byte; } b; } D_8005EA0C;
 extern int D_8004598C;
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
@@ -325,13 +308,9 @@ block_19:
                     (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m4) = (f32) ((temp_f7 * (((Rec_func_8025BA08_temp_s0_2 *) temp_s0_2)->mC)) + (temp_f5 * (((Rec_func_8025BA08_temp_s0_2 *) temp_s0_2)->m10)) + (temp_f4 * (((Rec_func_8025BA08_temp_s0_2 *) temp_s0_2)->m14)) + (((Rec_func_8025BA08_temp_s0_2 *) temp_s0_2)->m28));
                     (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m8) = (f32) ((temp_f7 * (((Rec_func_8025BA08_temp_s0_2 *) temp_s0_2)->m18)) + (temp_f5 * (((Rec_func_8025BA08_temp_s0_2 *) temp_s0_2)->m1C)) + (temp_f4 * (((Rec_func_8025BA08_temp_s0_2 *) temp_s0_2)->m20)) + (((Rec_func_8025BA08_temp_s0_2 *) temp_s0_2)->m2C));
                     if ((((Rec_func_8025BA08_arg5 *) arg5)->m18) & 0x40) {
-                      s32 var_a0_2_1;
-                        var_a0_2_1 = D_8002E0A0;
-                      (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88) = func_80239398(var_a0_2_1, temp_v0, temp_s7, D_25B6C0, 2);
+                        (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88) = func_80239398(D_8002E0A0, temp_v0, temp_s7, D_25B6C0, 2);
                     } else {
-                      s32 var_a0_2_2;
-                        var_a0_2_2 = *(s32 *)((D_8005EA0C.word * 4) + func_80261408());
-                      (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88) = func_80239398(var_a0_2_2, temp_v0, temp_s7, D_25B6C0, 2);
+                        (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88) = func_80239398(*(s32 *)((D_8005EA0C.word * 4) + func_80261408()), temp_v0, temp_s7, D_25B6C0, 2);
                     }
                     
                     temp_a2 = (((Rec_func_8025BA08_arg5 *) arg5)->m2A);
@@ -342,20 +321,19 @@ block_19:
                         D_80045930.object = temp_v0;
                         D_80045930.flag = 0;
                     }
-                    M2C_FIELD((((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88), s32 **, 0xC) = arg5;
+                    *(s32 **)((s8 *)((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88 + 0xC) = arg5;
                     if ((((Rec_func_8025BA08_arg5 *) arg5)->m18) & 2) {
                         func_8026199C(temp_v0);
                     }
                     if ((((Rec_func_8025BA08_arg5 *) arg5)->m18) & 0x80) {
-                        temp_v0_8 = M2C_FIELD(arg5, s32 (**)(void *), 0x1C);
+                        temp_v0_8 = *(s32 (**)(void *))((s8 *)arg5 + 0x1C);
                         if (temp_v0_8 != NULL) {
-                            temp_v0_8((((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88));
+                            temp_v0_8(((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88);
                         }
                     }
                     var_v0_2 = var_s3 & 0xFF;
                     if (var_v0_2 != 0) {
-                        M2C_FIELD((((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88), s16 *, 0x16) = 0x10;
-                        M2C_FIELD((((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88), s16 *, 0x16) = 0x10;
+                        *(s16 *)((s8 *)((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88 + 0x16) = 0x10;
                     }
                     var_v0 = (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88);
                     /* Duplicate return node #46. Try simplifying control flow for better match */
@@ -370,8 +348,3 @@ block_17:
     }
     return var_v0;
 }
-
-
-
-
-

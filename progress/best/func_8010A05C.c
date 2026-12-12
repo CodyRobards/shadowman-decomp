@@ -14,6 +14,7 @@ typedef struct {
 
 extern MusicHandleA05C D_8004DF42;
 extern MusicTransitionA05C D_8004E058;
+extern f32 D_8004E05C;
 extern LevelMusicA05C D_209890[];
 extern volatile u16 D_8004DF18;
 extern s16 D_8004DF40, D_8004E050, D_8007336A;
@@ -33,11 +34,11 @@ void func_8010A05C(void)
 {
     if (!D_8004DF42.active) {
         if (D_800755F8) {
-            s16 sound = 0x141;
             if (!D_8005E9D8) {
-                sound = 0x149;
+                D_8004DF42.handle = func_80109318(0x149, (s32)D_8007558C, 1);
+            } else {
+                D_8004DF42.handle = func_80109318(0x141, (s32)D_8007558C, 1);
             }
-            D_8004DF42.handle = func_80109318(sound, (s32)D_8007558C, 1);
             if (D_8004DF42.handle != -1) {
                 D_8004DF42.active = 1;
             }
@@ -53,7 +54,7 @@ void func_8010A05C(void)
         func_80107D8C(0x14, D_8007336A, 0, 0x7F);
         D_8001FDF2 = 0;
     }
-    /* Case numbers are provisional until jtbl_100730 is recovered. */
+    /* Case numbers are provisional until jtbl_100730 is recovered (measured baseline). */
     switch (D_80074BB0) {
     case 0:
         if (func_8026E2F4(0x7F)) {
@@ -125,7 +126,7 @@ if (D_8007B008) func_80107D8C(0x78, 0x12, 0, 0x7F);
         if (!func_80108B80()) {
             f32 position;
             if (++D_8004E058.frames < 11) return;
-            position = D_8004E058.position;
+            position = D_8004E05C;
             D_8004E058.frames = 0;
             if (0.0f <= position && position < *(f32 *)0x100780) {
                 func_80107D8C(0x14, 0xC, 0, 0x7F);
@@ -136,12 +137,12 @@ if (D_8007B008) func_80107D8C(0x78, 0x12, 0, 0x7F);
             s16 music = D_8004DF18;
             D_8004E058.frames = 0;
             if (music == 0xC) {
-                f32 position = D_8004E058.position;
+                f32 position = D_8004E05C;
                 if (position < 0.0f || *(f32 *)0x100784 < position) {
                     func_80107D8C(0x78, 0x8, 0, 0x7F);
                 }
             } else if (music == 0x8) {
-                f32 position = D_8004E058.position;
+                f32 position = D_8004E05C;
                 if (0.0f <= position && position < *(f32 *)0x100788) {
                     func_80107D8C(0x14, 0xC, 0, 0x7F);
                 }

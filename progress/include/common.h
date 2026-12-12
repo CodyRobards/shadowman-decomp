@@ -38,6 +38,7 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
+f64 sqrt(f64);
 extern f32 D_80074BC0;
 
 typedef struct S_func_8029706C_arg1 {
@@ -80,8 +81,9 @@ void func_80119190(S_func_80118D24_arg0 *, u8);
 void func_80119470();
 
 extern void (*jtbl_218A50[])(void *);
+extern void *jtbl_102378[];
 extern void *jtbl_1026B8[];
-extern f32 D_0021428C;
+extern const f32 D_0021428C;
 extern f32 D_202E88;
 extern f32 D_202E8C;
 extern f32 D_202E90;
@@ -92,6 +94,7 @@ typedef struct S_D_80058F4C { s32 unk_00; s32 unk_04; s32 unk_08; s8 unk_0C; u8 
 extern s32 D_8006A5B0;
 void func_802341E4(void *);
 
+extern f32 D_80077CD0[];
 extern f32 D_001020E0;
 extern f32 D_00102458;
 
@@ -135,3 +138,40 @@ typedef struct {
     s16 remaining, duration;
     u8 *image;
 } ScreenFadeState;
+
+typedef struct {
+    f32 x, y, z;
+} S_D_80075568_Position;
+
+typedef struct {
+    u8 pad00[4];
+    f32 unk04;
+    u8 pad08[8];
+    f32 unk10;
+    u8 pad14[0x10];
+    S_D_80075568_Position pos;
+} S_D_80075568_Layout;
+
+extern void *jtbl_202100[];
+
+extern f32 D_216354;
+extern f32 D_216358;
+extern f32 D_21635C;
+extern f32 D_216360;
+extern f32 D_216364;
+extern f32 D_216368;
+extern f32 D_21636C;
+extern f32 D_216370;
+extern f32 D_216374;
+extern f32 D_216378;
+extern f32 D_21637C;
+extern f32 D_216380;
+extern f32 D_216384;
+extern f32 D_216388;
+extern f32 D_21638C;
+extern f32 D_216390;
+
+
+extern f32 D_202410;
+extern f32 D_202414;
+

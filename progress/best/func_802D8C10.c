@@ -17,7 +17,7 @@ extern s32 D_80072D10;
 extern s32 D_80072CAC;
 extern s8 D_8004DF48;
 extern s32 D_8007E068;
-extern s32 D_8007E06C;
+extern int D_8007E06C;
 extern s32 D_8007E070;
 extern f32 D_8004DF10[2];
 extern u32 func_801049E4(u8 *, u32);
@@ -32,8 +32,9 @@ void func_802D8C10(void *arg0, u8 *buffer)
   u8 *itemRecord;
   u8 *settings;
   u8 *hardware;
-  u32 j;
+  u16 *memcpyDest;
   s32 i;
+  u32 j;
   s32 result;
   f32 scale;
   f32 volumeA;
@@ -59,30 +60,30 @@ void func_802D8C10(void *arg0, u8 *buffer)
   flagsRecord = D_80030630;
   hardware = D_8000031C;
   settings = D_8007DB78;
+  memcpyDest = D_8006A4D0;
   *((s16 *) (hardware + 8)) = header[0];
   D_80075B10 = header[1];
   scale = *((f32 *) 0x2D6DB0);
   settings[0xC] = header[2] >> 7;
-  settings[0xD] = (header[2] >> 6) & 1;
+  settings[0xD] = (((short) header[2]) >> 6) & 1;
   hardware[0xA] = header[6];
   volumeA = header[3] * scale;
   volumeB = header[4] * scale;
-  memcpy(D_8006A4D0, D_202520[hardware[0xA]], 30);
+  memcpy(memcpyDest, D_202520[hardware[0xA]], 30);
   D_8004DF10[0] = volumeA;
   D_8004DF10[1] = volumeB;
   do
   {
-    flagsRecord[i * 32 + 3] &= 7;
+    flagsRecord[(i * 32) + 3] &= 7;
     if ((buffer[i / 8] >> (i % 8)) & 1)
     {
-      flagsRecord[i * 32 + 3] |= 8;
+      flagsRecord[(i * 32) + 3] |= 8;
     }
     else
     {
-      flagsRecord[i * 32 + 3] |= 0;
+      flagsRecord[(i * 32) + 3] |= 0;
     }
     i++;
-    
   }
   while (i < 0x1E);
   buffer += 4;
@@ -90,16 +91,20 @@ void func_802D8C10(void *arg0, u8 *buffer)
   buffer += 12;
   memcpy(D_80074C48, buffer, 3);
   buffer += 3;
+  i = 0;
   slotRecord = D_80030610;
-  j = 0;
   do
   {
     slotRecord[1] = *buffer;
     buffer++;
-    j++;
- do { slotRecord += 2; } while (0);
+    i++;
+    do
+    {
+      slotRecord += 2;
+    }
+    while (0);
   }
-  while (j < 0x10);
+  while (((u32) i) < 0x10);
   memcpy(D_80075F20, buffer, 0x34);
   buffer += 0x34;
   memcpy(D_80075B14, buffer, 0x28);
@@ -133,3 +138,4 @@ void func_802D8C10(void *arg0, u8 *buffer)
 
   }
 }
+

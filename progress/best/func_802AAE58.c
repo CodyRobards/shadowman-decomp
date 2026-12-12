@@ -15,8 +15,8 @@ void func_802AAE58(void *arg0) {
     void *temp_v0;
     void *var_v1;
 
-    temp_v0 = func_80103878(0x278, 2, 0);
-    *(void **)((u8 *)arg0 + 0xC) = temp_v0;
+    *(void **)((u8 *)arg0 + 0xC) = func_80103878(0x278, 2, 0);
+    temp_v0 = *(void **)((u8 *)arg0 + 0xC);
     if (temp_v0 != NULL) {
         var_a0 = 0;
         var_v1 = temp_v0;

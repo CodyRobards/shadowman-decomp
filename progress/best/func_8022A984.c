@@ -19,12 +19,14 @@ void func_8022A358(void *, s16, f32 *, f32 *);
 
 void func_8022A984(void *arg0, TextLine *line, s16 arg2) {
     TextColor color;
+    u32 hiBit;
     f32 px, py;
     f32 fade;
     f32 limit;
     f32 alpha;
     s16 x, y;
     u8 *font;
+    u8 **fontTable;
 
     if (line != NULL) {
         func_8022A358(arg0, arg2, &px, &py);
@@ -32,12 +34,20 @@ void func_8022A984(void *arg0, TextLine *line, s16 arg2) {
         x = line->x;
         y = line->y;
         limit = *(f32 *)0x201E44;
+        fontTable = D_8002D180;
+        hiBit = 0x80000000;
         do {
-            font = D_8002D180[line->font];
+            font = fontTable[line->font];
             color = line->color;
             if (arg2 != 0) {
+                u32 t;
                 alpha = color.a * fade;
-                color.a = (u32)alpha;
+                if (!(limit <= alpha)) {
+                    t = (s32)alpha;
+                } else {
+                    t = (s32)(alpha - limit) | hiBit;
+                }
+                color.a = t;
             }
             if (*(s32 *)&line->x != 0) {
                 x = line->x;

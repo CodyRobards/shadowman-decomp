@@ -1,183 +1,170 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
+typedef struct { s16 x; s16 y; s16 z; } Vert6;
+typedef struct { u16 idx; u16 unk2; u16 unk4; } Tri6;
+typedef struct { u16 flags; u8 pad2[4]; u16 tri; u8 pad8[10]; } Item18;
+typedef struct { u8 pad[0x20]; Tri6 *tris; } Obj20;
 extern s32 D_800619D4;
 extern s32 D_800619D8;
-
-s32 func_80224CFC(void *arg0, u16 *arg1, s32 arg2, s32 arg3, u8 arg4) {
-    f32 temp_ft0;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    s16 var_v0_6;
-    s32 temp_t3;
-    s32 temp_t4;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_t1;
-    s32 var_t2;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_4;
-    char *var_t0;
-    char *var_v1;
-    char *var_v1_2;
-    u16 var_v0_3;
-    u16 var_v0_5;
-    u8 temp_a2_2;
-    u8 temp_a2_4;
-    void *temp_a2;
-    void *temp_a2_3;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *var_a3;
-    void *var_a3_2;
-    void *var_a3_3;
-
-    var_t0 = arg1;
-    var_t1 = arg2;
-    var_t2 = 0;
+s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
+{
+    s32 sum;
+    u8 *fp6;
+    sum = 0;
     if (arg3 & 1) {
         if (arg4 != 0) {
-            var_a3 = (void *)(arg1); var_a3 = (void *)((char *)var_a3 + (s32)(6));
-            if (var_t1 != 0) {
+            if (arg2 != 0) {
+                fp6 = (u8 *)arg1 + 6;
                 do {
-                    if (!(M2C_FIELD(var_a3, u8 *, -5) & 4)) {
-                        temp_t4 = M2C_FIELD(arg0, s32 *, 0x20);
-                        temp_t3 = M2C_FIELD(var_a3, u16 *, 0) * 6;
-                        temp_v1 = temp_t4 + temp_t3;
-                        temp_a2 = (M2C_FIELD(temp_v1, u16 *, 0) * 6) + D_800619D4;
-                        temp_v1_2 = (M2C_FIELD((temp_v1 + 6), u16 *, 6) * 6) + D_800619D4;
-                        temp_v0 = (M2C_FIELD(temp_v1, u16 *, 6) * 6) + D_800619D4;
-                        temp_ft0 = (f32) M2C_FIELD(temp_v0, s16 *, 0);
-                        temp_fv1 = (f32) M2C_FIELD(temp_v0, s16 *, 2);
-                        var_v0_2 = 1;
-                        if (!((((temp_ft0 - (f32) M2C_FIELD(temp_a2, s16 *, 0)) * ((f32) M2C_FIELD(temp_v1_2, s16 *, 2) - temp_fv1)) - (((f32) M2C_FIELD(temp_v1_2, s16 *, 0) - temp_ft0) * (temp_fv1 - (f32) M2C_FIELD(temp_a2, s16 *, 2)))) >= 0.0f)) {
-                            var_v0_2 = 0;
+                    if (!(fp6[-5] & 4)) {
+                        Tri6 *tri;
+                        Vert6 *points;
+                        Vert6 *p0;
+                        Vert6 *p1;
+                        Vert6 *p2;
+                        f32 cross;
+                        f32 d1;
+                        f32 d2;
+                        f32 d3;
+                        f32 d4;
+                        s32 visible;
+                        s32 i0;
+                        s32 i1;
+                        s32 i2;
+                        tri = arg0->tris + *(u16 *)fp6;
+                        points = (Vert6 *)D_800619D4;
+                        i0 = tri[0].idx;
+                        tri++;
+                        i1 = tri[0].idx;
+                        i2 = tri[1].idx;
+                        p0 = points + i0;
+                        {
+                            f32 x0 = (f32)p0->x;
+                            p1 = points + i1;
+                            p2 = points + i2;
+                            d1 = (f32)p1->x - x0;
                         }
-                        var_v1 = temp_t4 + temp_t3;
-                        if (var_v0_2 != 0) {
-                          u16 var_v0_3_1;
-                            var_v0_3_1 = *(u16 *)var_t0 & 0xFF7F;
-                          *(u16 *)var_t0 = var_v0_3_1;
+                        d2 = (f32)p2->y - (f32)p1->y;
+                        d3 = (f32)p2->x - (f32)p1->x;
+                        d4 = (f32)p1->y - (f32)p0->y;
+                        cross = d1 * d2 - d3 * d4;
+                        visible = (cross >= 0.0f);
+                        if (visible != 0) {
+                            arg1->flags &= 0xFF7F;
                         } else {
-                            var_a1 = 0xFF;
-                            temp_a2_2 = (u8) *(u16 *)var_t0;
-                            var_a0 = 0;
-                            if (temp_a2_2 != 0) {
+                            s32 mask;
+                            s32 i;
+                            s32 n;
+                            tri = arg0->tris + *(u16 *)fp6;
+                            mask = 0xFF;
+                            i = 0;
+                            n = ((u8 *)arg1)[0];
+                            if (n != 0) {
                                 do {
-                                    var_a0 += 1;
-                                    var_a1 &= M2C_FIELD(((*(u16 *)var_v1 * 0x10) + D_800619D8), s32 *, 0xC);
-                                    var_v1 += 6;
-                                } while (var_a0 < (s32) temp_a2_2);
+                                    mask &= *(s32 *)((char *)D_800619D8 + ((*(u16 *)tri << 4) + 0xC));
+                                    i++;
+                                    tri++;
+                                } while (i < n);
                             }
-                            if (var_a1 != 0) {
-                              u16 var_v0_3_2;
-                                var_v0_3_2 = *(u16 *)var_t0 & 0xFF7F;
-                              *(u16 *)var_t0 = var_v0_3_2;
+                            if (mask != 0) {
+                                arg1->flags &= 0xFF7F;
                             } else {
-                              u16 var_v0_3_3;
-                                var_t2 += (u8) *(u16 *)var_t0;
-                                var_v0_3_3 = *(u16 *)var_t0 | 0x80;
-                              *(u16 *)var_t0 = var_v0_3_3;
+                                sum += ((u8 *)arg1)[0];
+                                arg1->flags |= 0x80;
                             }
                         }
                     }
-                    var_t1 -= 1;
-                    var_a3 += 0x12;
-                    var_t0 += 0x12;
-                } while (var_t1 != 0);
-                return var_t2;
+                    arg2--;
+                    fp6 += 0x12;
+                    arg1++;
+                } while (arg2 != 0);
             }
-            goto block_42;
-        }
-        var_a3_2 = var_t0 + 6;
-        if (var_t1 != 0) {
-            do {
-                if (!(M2C_FIELD(var_a3_2, u8 *, -5) & 4)) {
-                    temp_v1_3 = M2C_FIELD(arg0, s32 *, 0x20) + (M2C_FIELD(var_a3_2, u16 *, 0) * 6);
-                    temp_a2_3 = (M2C_FIELD(temp_v1_3, u16 *, 0) * 6) + D_800619D4;
-                    temp_v1_4 = (M2C_FIELD((temp_v1_3 + 6), u16 *, 6) * 6) + D_800619D4;
-                    temp_v0_2 = (M2C_FIELD(temp_v1_3, u16 *, 6) * 6) + D_800619D4;
-                    temp_ft0 = (f32) M2C_FIELD(temp_v0_2, s16 *, 0);
-                    temp_fv1_2 = (f32) M2C_FIELD(temp_v0_2, s16 *, 2);
-                    var_v0_4 = 1;
-                    if (!((((temp_ft0 - (f32) M2C_FIELD(temp_a2_3, s16 *, 0)) * ((f32) M2C_FIELD(temp_v1_4, s16 *, 2) - temp_fv1_2)) - (((f32) M2C_FIELD(temp_v1_4, s16 *, 0) - temp_ft0) * (temp_fv1_2 - (f32) M2C_FIELD(temp_a2_3, s16 *, 2)))) >= 0.0f)) {
-                        var_v0_4 = 0;
+        } else {
+            if (arg2 != 0) {
+                fp6 = (u8 *)arg1 + 6;
+                do {
+                    if (!(fp6[-5] & 4)) {
+                        Tri6 *tri;
+                        Vert6 *points;
+                        Vert6 *p0;
+                        Vert6 *p1;
+                        Vert6 *p2;
+                        f32 cross;
+                        f32 d1;
+                        f32 d2;
+                        f32 d3;
+                        f32 d4;
+                        s32 visible;
+                        s32 i0;
+                        s32 i1;
+                        s32 i2;
+                        tri = arg0->tris + *(u16 *)fp6;
+                        points = (Vert6 *)D_800619D4;
+                        i0 = tri[0].idx;
+                        tri++;
+                        i1 = tri[0].idx;
+                        i2 = tri[1].idx;
+                        p0 = points + i0;
+                        p1 = points + i1;
+                        p2 = points + i2;
+                        d1 = (f32)p1->x - (f32)p0->x;
+                        d2 = (f32)p2->y - (f32)p1->y;
+                        d3 = (f32)p2->x - (f32)p1->x;
+                        d4 = (f32)p1->y - (f32)p0->y;
+                        cross = d1 * d2 - d3 * d4;
+                        visible = (cross >= 0.0f);
+                        if (visible != 0) {
+                            arg1->flags &= 0xFF7F;
+                        } else {
+                            sum += ((u8 *)arg1)[0];
+                            arg1->flags |= 0x80;
+                        }
                     }
-                    if (var_v0_4 != 0) {
-                        var_v0_5 = *(u16 *)var_t0 & 0xFF7F;
-                    } else {
-                        var_t2 += (u8) *(u16 *)var_t0;
-                        var_v0_5 = *(u16 *)var_t0 | 0x80;
-                    }
-                    *(u16 *)var_t0 = var_v0_5;
-                }
-                var_t1 -= 1;
-                var_a3_2 += 0x12;
-                var_t0 += 0x12;
-            } while (var_t1 != 0);
-            return var_t2;
+                    arg2--;
+                    arg1++;
+                    fp6 += 0x12;
+                } while (arg2 != 0);
+            }
         }
-        goto block_42;
-    }
-    if (arg4 & 0xFF) {
-        if (var_t1 != 0) {
-            var_a3_3 = var_t0 + 6;
+    } else if ((arg4 & 0xFF) != 0) {
+        if (arg2 != 0) {
+            fp6 = (u8 *)arg1 + 6;
             do {
-                if (!(M2C_FIELD(var_a3_3, u8 *, -5) & 4)) {
-                    var_a1_2 = 0xFF;
-                    var_a0 = 0;
-                    temp_a2_4 = *(u16 *)var_t0;
-                    var_v1_2 = M2C_FIELD(arg0, s32 *, 0x20) + (M2C_FIELD(var_a3_3, u16 *, 0) * 6);
-                    if (temp_a2_4 != 0) {
+                if (!(fp6[-5] & 4)) {
+                    Tri6 *tri;
+                    s32 mask;
+                    s32 i;
+                    s32 n;
+                    tri = arg0->tris + *(u16 *)fp6;
+                    mask = 0xFF;
+                    i = 0;
+                    n = ((u8 *)arg1)[0];
+                    if (n != 0) {
                         do {
-                            var_a0 += 1;
-                            var_a1_2 &= M2C_FIELD(((*(u16 *)var_v1_2 * 0x10) + D_800619D8), s32 *, 0xC);
-                            var_v1_2 += 6;
-                        } while (var_a0 < (s32) temp_a2_4);
+                            mask &= *(s32 *)((char *)D_800619D8 + ((*(u16 *)tri << 4) + 0xC));
+                            i++;
+                            tri++;
+                        } while (i < n);
                     }
-                    if (var_a1_2 != 0) {
-                        var_v0_6 = (u16) *(u16 *)var_t0 & 0xFF7F;
+                    if (mask != 0) {
+                        arg1->flags &= 0xFF7F;
                     } else {
-                        var_t2 += *(u16 *)var_t0;
-                        var_v0_6 = (u16) *(u16 *)var_t0 | 0x80;
+                        sum += ((u8 *)arg1)[0];
+                        arg1->flags |= 0x80;
                     }
-                    *(u16 *)var_t0 = var_v0_6;
                 }
-                var_t1 -= 1;
-                var_a3_3 += 0x12;
-                var_t0 += 0x12;
-            } while (var_t1 != 0);
-            return var_t2;
+                arg2--;
+                arg1++;
+                fp6 += 0x12;
+            } while (arg2 != 0);
         }
-        goto block_42;
+    } else {
+        if (arg2 != 0) {
+            do {
+                arg2--;
+                sum += ((u8 *)arg1)[0];
+                arg1->flags |= 0x80;
+                arg1++;
+            } while (arg2 != 0);
+        }
     }
-    var_v0 = 0;
-    if (var_t1 != 0) {
-        do {
-            var_t1 -= 1;
-            var_t2 += *(u16 *)var_t0;
-            *(u16 *)var_t0 = (u16) *(u16 *)var_t0 | 0x80;
-            var_t0 += 0x12;
-        } while (var_t1 != 0);
-block_42:
-        var_v0 = var_t2;
-    }
-    return var_v0;
+    return sum;
 }

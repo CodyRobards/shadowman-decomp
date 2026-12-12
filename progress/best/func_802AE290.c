@@ -49,33 +49,43 @@ void func_802AE290(Obj_AE290 *arg0)
   f32 f;
   u32 c;
 
-  path = arg0->path;
+  do { path = arg0->path; } while (0);
   D_8002C1B0 = func_80296738(0x26);
   if (D_8002C1B0 == 0) {
     return;
   }
   if (arg0->unk51 != 2) {
+    f32 lim;
     if (path == NULL || path->count == 0) {
       return;
     }
-    for (i = 0; i < path->count - 1; i++) {
+    i = 0;
+    if (i < path->count - 1) {
+    lim = *(f32 *)0x2166F8;
+    do {
       type = 0;
       if (i != 0) {
-        type = 3;
+        do { type = 3; } while (0);
         if (i != path->count - 2) {
           type = 1;
         }
       }
-      v = 0x20 - ((i << 5) / path->count);
+      do { do { do { v = 0x20 - ((i << 5) / path->count); } while (0); } while (0); } while (0);
       d = (f64)v;
       if (v < 0) {
         d += *(f64 *)0x216700;
       }
-      if ((f32)d < *(f32 *)0x2166F8) {
-        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, 0xFF, 0x46, 0, D_800619F0);
+      {
+        s32 tFF;
+        tFF = 0xFF;
+      if ((f32)d < lim) {
+        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, tFF, 0x46, 0, D_800619F0);
       } else {
-        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, 0xFF, 0x46, 0, D_800619F0);
+        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, tFF, 0x46, 0, D_800619F0);
       }
+      }
+    i++;
+    } while (i < path->count - 1);
     }
   } else {
     draw.unk80 = func_80296738(D_8002C754);
@@ -94,7 +104,7 @@ void func_802AE290(Obj_AE290 *arg0)
     if (!(*(f32 *)0x216710 <= f)) {
       c = (s32)f;
     } else {
-      c = (s32)(f - *(f32 *)0x216710) | 0x80000000;
+      c = (s32)(f - *(f32 *)0x216710); c = c | 0x80000000;
     }
     c &= 0xFF;
     func_8025DCDC(draw.unk70, c, c, c);

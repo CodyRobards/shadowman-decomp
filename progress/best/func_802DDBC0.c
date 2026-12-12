@@ -1,199 +1,147 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    s32 status;
+    void *queue;
+    s32 channel;
+    u8 id[32], label[32];
+    s32 version, dirSize, inodeTable, mirrorTable, directory, inodeStart;
+    u8 banks, activeBank;
+} PakFileSystem;
 
-s32 func_80114D60();
-s32 func_80115120();
-s32 func_802DE974(void *, u16 (*)[], s32, s32); /* extern */
-s32 func_802DECCC();
-s32 func_802DED94();
+typedef union {
+    u16 value;
+    struct { u8 bank, page; } parts;
+} PakFilePage;
 
-#define sp18 (*(s32 *)(sp + 0x18))
-#define sp1C (*(s32 *)(sp + 0x1C))
-#define sp1E (*(s32 *)(sp + 0x1E))
-#define unksp1F (*(s32 *)(sp + 0x1F))
-#define sp20 (*(u8 *)(sp + 0x20))
-#define sp38 ((s32 *)(sp + 0x38))
-#define sp138 (*(u8 *)(sp + 0x138))
-#define sp13A (*(u16 *)(sp + 0x13A))
-#define unksp13B (*(s32 *)(sp + 0x13B))
-s32 func_802DDBC0(void *arg0, s32 arg1, u8 arg2, s32 arg3, s32 arg4, s32 *arg5) {
-    u8 sp[360];
-    char *var_s3;
-    u16 temp_a2;
-    s32 temp_v0;
-    s32 temp_v0_4;
-    s32 temp_v0_7;
-    s32 var_a3;
-    s32 var_s1;
-    s32 var_s4;
-    s32 var_v0;
-    s32 var_v0_w1;
-    s32 var_v0_w2;
-    s32 var_v0_w3;
-    s32 var_v0_w4;
-    s32 var_v0_2;
-    s32 var_v1;
-    s32 var_v1_2;
-    u16 temp_v0_2;
-    u16 temp_v0_5;
-    u8 temp_v0_3;
-    u8 temp_v0_6;
+typedef struct {
+    s32 gameCode;
+    u16 companyCode;
+    PakFilePage start;
+    u8 status;
+    u8 name[23];
+} PakFileDirectory;
 
-    if (arg1 < (*(s32 *)((s8 *)arg0 + 0x50))) {
-        var_v0 = 5;
-        if (arg1 >= 0) {
-            if (arg4 > 0) {
-                var_v0_w1 = 5;
-                if (!(arg4 & 0x1F)) {
-                    if (arg3 >= 0) {
-                        var_v0_w2 = 5;
-                        if (!(arg3 & 0x1F)) {
-                            var_v0_w2 = 5;
-                            var_v1 = 2; if ((*(s32 *)((s8 *)arg0 + 0)) & 1) {
-                                if (func_802DECCC(arg0) == 2) {
-                                    goto block_8;
-                                }
-                                if (((*(u8 *)((s8 *)arg0 + 0x65)) == 0) || ((*(u8 *)((s8 *)arg0 + 0x65)) = 0U, var_v0_w2 = func_802DED94(arg0), (var_v0_w2 == 0))) {
-                                    var_v0_w2 = func_80114D60((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), ((*(u16 *)((s8 *)arg0 + 0x5E)) + arg1) & 0xFFFF, &sp18);
-                                    if (var_v0_w2 == 0) {
-                                        var_v0_w2 = 5;
-                                        if (sp1C != 0) {
-                                            if (sp18 == 0) {
-                                                return 5;
-                                            }
-                                            if (((s32) sp1E < (*(s32 *)((s8 *)arg0 + 0x60))) || ((u8) sp1E >= (u8) (*(u8 *)((s8 *)arg0 + 0x64))) || (unksp1F == 0) || (unksp1F & 0x80)) {
-                                                var_v0_w3 = 5;
-                                                if (sp1E != 1) {
-                                                    return 3;
-                                                }
-                                                /* Duplicate return node #65. Try simplifying control flow for better match */
-                                                return var_v0_w3;
-                                            }
-                                            if (!(arg2) && !(sp20 & 2)) {
-                                                return 6;
-                                            }
-                                            sp138 = 0xFF;
-                                            var_a3 = arg3;
-                                            if (var_a3 < 0) {
-                                                var_a3 += 0x1F;
-                                            }
-                                            sp13A = sp1E;
-                                            var_v0_2 = arg4;
-                                            var_s1 = var_a3 >> 5;
-                                            if (var_s1 >= 8) {
-for (;;)
-{
-                                                if (((((*(u8 *)((s8 *)&sp13A + 0))) == sp138) || (sp138 = ((*(u8 *)((s8 *)&sp13A + 0))), temp_v0 = func_802DE974(arg0, (u16 (*)[]) &sp38[0], 0, ((*(u8 *)((s8 *)&sp13A + 0))) & 0xFF), var_v1 = temp_v0, (temp_v0 == 0))) && ((temp_v0_2 = (&sp38[0])[(*(u8 *)((s8 *)&sp13A + 1))], (*(u16 *)((s8 *)&sp13A + 0)) = temp_v0_2, (((temp_v0_2 & 0xFFFF) < (*(s32 *)((s8 *)arg0 + 0x60))) != 0)) || ((u8) (*(u8 *)((s8 *)&sp13A + 0)) >= (u8) (*(u8 *)((s8 *)arg0 + 0x64))) || (temp_v0_3 = (*(u8 *)((s8 *)&sp13A + 1)), (temp_v0_3 == 0)) || (var_v1 = 0, (temp_v0_3 & 0x80)))) {
-                                                    var_v1 = 3;
-                                                    if ((*(u16 *)((s8 *)&sp13A + 0)) == 1) {
-                                                        var_v1 = 5;
-                                                    }
-                                                }
-                                                var_s1 -= 8;
-                                                if (var_v1 == 0) {
-                                                    var_v0_2 = arg4;
-                                                    if (var_s1 < 8) {
-                                                        goto block_38;
-                                                    }
-                                                    continue;
-                                                }
-break;
-}
-                                                goto block_8;
-                                            }
-block_38:
-                                            if (var_v0_2 < 0) {
-                                                do { do { do { var_v0_2 += 0x1F; } while (0); } while (0); } while (0);
-                                            }
-                                            do { var_s4 = var_v0_2 >> 5; } while (0);
-                                            do { do { var_s3 = arg5; } while (0); } while (0);
-                                            var_v1_2 = arg2;
-                                            if (var_s4 > 0) {
-loop_42:
-                                                if (var_s1 == 8) {
-                                                    if ((((u8) sp13A == sp138) || (sp138 = (u8) sp13A, temp_v0_4 = func_802DE974(arg0, (u16 (*)[]) &sp38[0], 0, (u8) sp13A & 0xFF), var_v1 = temp_v0_4, (temp_v0_4 == 0))) && ((temp_v0_5 = (&sp38[0])[(*(u8 *)((s8 *)&sp13A + 1))], (*(u16 *)((s8 *)&sp13A + 0)) = temp_v0_5, (((temp_v0_5 & 0xFFFF) < (*(s32 *)((s8 *)arg0 + 0x60))) != 0)) || ((u8) (*(u8 *)((s8 *)&sp13A + 0)) >= (u8) (*(u8 *)((s8 *)arg0 + 0x64))) || (temp_v0_6 = (*(u8 *)((s8 *)&sp13A + 1)), (temp_v0_6 == 0)) || (var_v1 = 0, (temp_v0_6 & 0x80)))) {
-                                                        var_v1 = 3;
-                                                        if ((*(u16 *)((s8 *)&sp13A + 0)) == 1) {
-                                                            var_v1 = 5;
-                                                        }
-                                                    }
-                                                    var_s1 = 0;
-                                                    if (var_v1 == 0) {
-                                                        goto block_52;
-                                                    }
-                                                    goto block_8;
-                                                }
-block_52:
-                                                if (((*(u8 *)((s8 *)arg0 + 0x65)) == (u8) sp13A) || ((*(u8 *)((s8 *)arg0 + 0x65)) = (u8) sp13A, temp_v0_7 = func_802DED94(arg0), var_v0_w2 = temp_v0_7, (temp_v0_7 == 0))) {
-                                                    temp_a2 = ((unksp13B * 8) + var_s1);
-                                                    if (!(arg2)) {
-                                                        var_v1 = func_80114D60((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), temp_a2, var_s3);
-                                                    } else {
-                                                        var_v1 = func_80115120((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), temp_a2, var_s3, 0);
-                                                    }
-                                                    do { var_s3 += 0x20; } while (0);
-                                                    if (var_v1 == 0) {
-                                                        var_s4 -= 1;
-                                                        var_s1 += 1;
-                                                        if (var_s4 <= 0) {
-                                                            var_v1_2 = arg2;
-                                                            goto block_60;
-                                                        }
-                                                        goto loop_42;
-                                                    }
-block_8:
-                                                    return var_v1;
-                                                }
-                                                /* Duplicate return node #65. Try simplifying control flow for better match */
-                                                return var_v0_w2;
-                                            }
-block_60:
-                                            var_v0_w4 = 0;
-                                            if (var_v1_2 == 1) {
-                                                var_v0_w4 = 0;
-                                                if (!(sp20 & 2)) {
-                                                    sp20 |= 2;
-                                                    (*(u8 *)((s8 *)arg0 + 0x65)) = 0U;
-                                                    var_v0_w4 = func_802DED94(arg0);
-                                                    if (var_v0_w4 == 0) {
-                                                        var_v0_w4 = func_80115120((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), ((*(u16 *)((s8 *)arg0 + 0x5E)) + arg1) & 0xFFFF, &sp18, 0);
-                                                        if (var_v0_w4 == 0) {
-                                                            var_v0_w4 = 0;
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                            /* Duplicate return node #65. Try simplifying control flow for better match */
-                                            return var_v0_w4;
-                                        }
-                                    }
-                                }
-                                /* Duplicate return node #65. Try simplifying control flow for better match */
-                                return var_v0_w2;
-                            }
-                        }
-                        /* Duplicate return node #65. Try simplifying control flow for better match */
-                        return var_v0_w2;
-                    }
-                    return 5;
-                }
-                /* Duplicate return node #65. Try simplifying control flow for better match */
-                return var_v0_w1;
-            }
+s32 func_80114D60(void *, s32, u16, u8 *);
+s32 func_80115120(void *, s32, u16, u8 *, s32);
+s32 func_802DE974(PakFileSystem *, u8 *, u8, u8);
+s32 func_802DECCC(PakFileSystem *);
+s32 func_802DED94(PakFileSystem *);
+
+static inline s32 pakNextPage(PakFileSystem *pak, u16 *inode, u8 *lastBank, PakFilePage *page) {
+    s32 ret;
+    if (page->parts.bank != *lastBank) {
+        *lastBank = page->parts.bank;
+        ret = func_802DE974(pak, (u8 *)inode, 0, *lastBank);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    page->value = *(u16 *)((u32)inode + ((u32)page->parts.page << 1));
+    if (page->value < pak->inodeStart || page->parts.bank >= pak->banks ||
+        page->parts.page == 0 || (s8)page->parts.page < 0) {
+        if (page->value == 1) {
             return 5;
         }
-        return var_v0;
+        return 3;
     }
-    return 5;
+    return 0;
+}
+
+s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length, u8 *buffer) {
+    PakFileDirectory dir;
+    u16 inode[128];
+    u8 lastBank;
+    PakFilePage page;
+    s32 block;
+    s32 count;
+    s32 ret;
+    u16 address;
+
+    if (file >= pak->dirSize || file < 0 || length <= 0 || (length & 31) ||
+        offset < 0 || (offset & 31) || !(pak->status & 1)) {
+        return 5;
+    }
+    if (func_802DECCC(pak) == 2) {
+        return 2;
+    }
+    if (pak->activeBank != 0) {
+        pak->activeBank = 0;
+        ret = func_802DED94(pak);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    ret = func_80114D60(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir);
+    if (ret != 0) {
+        return ret;
+    }
+    if (dir.companyCode == 0 || dir.gameCode == 0) {
+        return 5;
+    }
+    if (dir.start.value < pak->inodeStart || dir.start.parts.bank >= pak->banks ||
+        dir.start.parts.page == 0 || (s8)dir.start.parts.page < 0) {
+        if (dir.start.value == 1) {
+            return 5;
+        }
+        return 3;
+    }
+    if (!write && !(dir.status & 2)) {
+        return 6;
+    }
+    lastBank = 0xFF;
+    block = offset / 32;
+    page = dir.start;
+    while (block >= 8) {
+        ret = pakNextPage(pak, inode, &lastBank, &page);
+        block -= 8;
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    {
+        u8 *data;
+
+        count = length / 32;
+        data = buffer;
+        while (count > 0) {
+            if (block == 8) {
+                ret = pakNextPage(pak, inode, &lastBank, &page);
+                block = 0;
+                if (ret != 0) {
+                    return ret;
+                }
+            }
+            if (pak->activeBank != page.parts.bank) {
+                pak->activeBank = page.parts.bank;
+                ret = func_802DED94(pak);
+                if (ret != 0) {
+                    return ret;
+                }
+            }
+            address = page.parts.page * 8 + block;
+            if (!write) {
+                ret = func_80114D60(pak->queue, pak->channel, address, data);
+            } else {
+                ret = func_80115120(pak->queue, pak->channel, address, data, 0);
+            }
+            data += 32;
+            if (ret != 0) {
+                return ret;
+            }
+            count--;
+            block++;
+        }
+    }
+    if (write == 1 && !(dir.status & 2)) {
+        dir.status |= 2;
+        pak->activeBank = 0;
+        ret = func_802DED94(pak);
+        if (ret != 0) {
+            return ret;
+        }
+        ret = func_80115120(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir, 0);
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    return 0;
 }

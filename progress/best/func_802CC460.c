@@ -64,7 +64,7 @@ void func_802CC460(u32 arg0) {
         sp30[0] = __repair_fzero;
         func_8023E724(&D_80075518, ((s32 *)&sp50)[var_s1], sp30, sp40);
         __base_D_80075568 = &D_80075568;
-        if (((D_800754F0 + (*(f32 *)((u8 *)(*__base_D_80075568) + 0x28) - sp40[1])) - *(f32 *)0x218710) > (__repair_pin_0 = 0.0f)) {
+        do { if (((D_800754F0 + (*(f32 *)((u8 *)(*__base_D_80075568) + 0x28) - sp40[1])) - *(f32 *)0x218710) > (__repair_pin_0 = 0.0f)) {
             var_s0 = 0;
             if (temp_lo != 0) {
                 do {
@@ -72,13 +72,13 @@ void func_802CC460(u32 arg0) {
                     sp10[1] = sp40[1] + func_8022EBE8(temp_fs0f);
                     sp10[2] = sp40[2] + func_8022EBE8(temp_fs0f);
                     sp20[0] = *(f32 *)((u8 *)(*__base_D_80075568) + 0xC) * func_8022EC3C(temp_fs0);
-                    sp20[1] = *(f32 *)((u8 *)(*__base_D_80075568) + 0x10) * func_8022EC3C(temp_fs0);
+                    sp20[1] = *(f32 *)((u8 *)(*(&D_80075568)) + 0x10) * func_8022EC3C(temp_fs0);
                     var_s0 += 1;
                     sp20[2] = *(f32 *)((u8 *)(*__base_D_80075568) + 0x14) * func_8022EC3C(temp_fs0);
                     func_802978E4(sp10, sp20, D_8005E6E8);
                 } while (var_s0 < temp_lo);
             }
-        }
+        } } while (0);
         do { var_s1 += 1; } while (0);
     } while (var_s1 < 3U); }
 }

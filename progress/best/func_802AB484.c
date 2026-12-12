@@ -56,9 +56,8 @@ void func_802AB484(EffectAB484 *effect)
     VecAB484 high, low;
     f32 value, edge, factor;
     u32 frame, alpha;
-    u32 *count;
-    VecAB484 (*points)[10];
-    s32 offset;
+    u32 temp;
+    u32 ci;
     s32 red, green, blue;
 
     if (!func_802B6E08()) {
@@ -67,7 +66,6 @@ void func_802AB484(EffectAB484 *effect)
             value = effect->frame;
             edge = F_AB484(0x21650C);
             U_AB484(value, edge, frame);
-            /* The four dispatch bodies are visible. The table entries are unavailable. */
             switch (frame) {
                 case 0: render.image = func_802968C0(2, 0.0f); break;
                 case 1: render.image = func_802968C0(2, 1.0f); break;
@@ -95,14 +93,14 @@ void func_802AB484(EffectAB484 *effect)
                         goto narrow_flags;
                     }
                     edge = F_AB484(0x216550);
-                    if (edge <= value) {
+                    if (edge > value) {
+narrow_flags:
+                        alpha = (s32)value;
+                    } else {
                         value -= edge;
 wide_flags:
                         alpha = (s32)value;
                         alpha |= 0x80000000;
-                    } else {
-narrow_flags:
-                        alpha = (s32)value;
                     }
                     goto save_alpha;
                 } else {
@@ -113,7 +111,7 @@ narrow_flags:
                         if (limit != 0.0f) {
                             edge = F_AB484(0x216558);
                             value /= limit;
-                            if (edge <= value) {
+                            if (value >= edge) {
                                 value -= edge;
                                 goto wide;
                             }
@@ -153,9 +151,7 @@ save_alpha:
         green = 0xFF;
         blue = 0xD2;
     }
-    count = lines->count;
-    points = lines->points;
-    offset = 0;
+    ci = 0;
     factor = F_AB484(0x216560);
     edge = F_AB484(0x216564);
     do {
@@ -163,11 +159,11 @@ save_alpha:
         f32 intensity, step;
         f64 countAsDouble;
         VertexAB484 *verts, *out;
-        if (*count < 2U) goto advance;
-        verts = func_8021E37C((*count - 1) * 4);
+        if (lines->count[ci] < 2U) goto advance;
+        verts = func_8021E37C((lines->count[ci] - 1) * 4);
         if (!verts) return;
         i = 0;
-        low = (*points)[0];
+        low = lines->points[ci][0];
         high = low;
         high.x += factor;
         high.y += factor;
@@ -176,9 +172,8 @@ save_alpha:
         low.z -= factor;
         low.y -= factor;
         n = 0;
-        if (*count - 1) {
-            u32 *endCount = count;
-            s32 base = offset;
+        temp = lines->count[ci] - 1;
+        if (temp) {
             out = verts;
             loop_1: {
                 out[0].x = (s32)(high.x - D_8005EA2C->x);
@@ -188,7 +183,7 @@ save_alpha:
                 out[1].y = (s32)(low.y - D_8005EA2C->y);
                 i++;
                 out[1].z = (s32)(low.z - D_8005EA2C->z);
-                low = *(VecAB484 *)((u8 *)lines->points + base + i * sizeof(VecAB484));
+                low = lines->points[ci][i];
                 high = low;
                 high.x += factor;
                 high.y += factor;
@@ -204,9 +199,9 @@ save_alpha:
                 n += 4;
                 out[3].z = (s32)(high.z - D_8005EA2C->z);
                 out += 4;
-            } if (i < *endCount - 1) { goto loop_1; }
+            } if (i < lines->count[ci] - 1) { goto loop_1; }
         }
-        i = *count;
+        i = lines->count[ci];
         intensity = (effect->elapsed / effect->length) * F_AB484(0x216568);
         countAsDouble = (s32)i;
         if ((s32)i < 0) countAsDouble += *(f64 *)0x216570;
@@ -216,7 +211,7 @@ save_alpha:
         if (n != 0) {
             i = 0;
             out = verts;
-            do {
+            loop_2: {
                 out[0].r = red;
                 out[0].g = green;
                 out[0].b = blue;
@@ -225,24 +220,24 @@ save_alpha:
                 out[0].t = 0;
                 out[0].s = 0;
                 out[1].flag = 0;
+                out[1].s = D_8002C1B0[4] << 6;
+                out[1].t = 0;
                 out[1].r = red;
                 out[1].g = green;
                 out[1].b = blue;
                 out[1].a = a0;
-                out[1].t = 0;
-                out[1].s = D_8002C1B0[4] << 6;
                 out[2].flag = 0;
                 out[2].s = D_8002C1B0[4] << 6;
+                out[2].t = D_8002C1B0[5] << 6;
                 out[2].r = red;
                 out[2].g = green;
                 out[2].b = blue;
                 out[2].a = a1;
-                out[2].t = D_8002C1B0[5] << 6;
                 out[3].flag = 0;
                 out[3].s = 0;
+                out[3].t = D_8002C1B0[5] << 6;
                 out[3].r = red;
                 out[3].g = green;
-                out[3].t = D_8002C1B0[5] << 6;
                 out[3].b = blue;
                 out[3].a = a1;
                 U_AB484(intensity, edge, a0);
@@ -250,12 +245,10 @@ save_alpha:
                 U_AB484(intensity, edge, a1);
                 out += 4;
                 i += 4;
-            } while (i < n);
+            } if (i < n) { goto loop_2; }
         }
         func_80222D10(verts, n, 4, D_8002C1B0, 0);
 advance:
-        count++;
-        offset += 0x78;
-        points++;
-    } while (count < lines->count + 5);
+        ci++;
+    } while (ci < 5);
 }

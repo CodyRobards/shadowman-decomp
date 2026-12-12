@@ -14,7 +14,7 @@ typedef struct
   u8 pad3D[3];
   u8 unk40;
   u8 pad41[3];
-  volatile s32 flags;
+  s32 flags;
   u8 pad48[7];
   s8 unk4F;
   u8 pad50[0x1C];
@@ -88,7 +88,7 @@ void func_80277528(s32 arg0)
     D_8007AFF8->unk6C = *((f32 *) 0x2142C4);
     temp = D_8007AFF8->flags & (~0x800);
     temp &= ~0x400;
-    D_8007AFF8->flags = temp;
+    *(volatile s32 *) &D_8007AFF8->flags = temp;
     D_8007AFF8->flags = temp | 0x40;
     func_802776D8(arg0 & 0xFF);
   }

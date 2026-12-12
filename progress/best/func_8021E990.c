@@ -1,98 +1,125 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-
-s32 func_8021E744();
-extern s16 D_800569F0;
-extern s16 D_800569F2;
-extern u8 D_80056A00[];
+typedef struct 
+{
+  u8 type;
+  u8 pad1[3];
+  s16 x;
+  s16 y;
+  s16 depth;
+  s16 w;
+  s16 h;
+  u8 unkE;
+  u8 unkF;
+  u8 unk10;
+  u8 unk11;
+  u8 pad12[6];
+} SpriteEntry;
+typedef struct 
+{
+  u8 pad00[0xCC];
+  f32 scaleX;
+  f32 scaleXAlt;
+  f32 scaleY;
+  u8 padD8[8];
+  f32 offX;
+  f32 offY;
+} SpriteCam;
+extern SpriteCam *D_8005EA2C;
+extern f32 D_80058E20[4][4];
 extern s32 D_80058E08;
 extern s32 D_80058E0C;
-extern s32 D_80058E20;
-extern void *D_8005EA2C;
-
-void func_8021E990(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, u32 *arg10) {
-    void *p8005EA2C;
-    s32 sp10;
-    s32 sp14;
-    f32 temp_ft0f;
-    f32 temp_ft1;
-    f32 temp_ft1f;
-    f32 temp_ft1f_2;
-    f32 temp_ft2;
-    f32 temp_fv1f;
-    s16 temp_s1;
-    s16 temp_s2;
-    s32 temp_a1;
-    s32 temp_ft3f;
-    s32 temp_ft3f_2;
-    s32 temp_ft3f_3;
-    s32 temp_s0;
-    u32 temp_v0;
-    void *temp_v0_2;
-
-    sp10 = arg7;
-    sp14 = arg8;
-    if ((arg9 & 0xFF) && (D_80058E08 < 0x180)) {
-        temp_ft1f = ((*(f32 *)((s8 *)D_80058E20 + 8)) * arg0) + ((*(f32 *)((s8 *)D_80058E20 + 0x18)) * arg1) + ((*(f32 *)((s8 *)D_80058E20 + 0x28)) * arg2) + (*(f32 *)((s8 *)D_80058E20 + 0x38));
-        if (!(temp_ft1f <= *(f32 *)0x200070)) {
-            temp_ft2 = ((*(f32 *)((s8 *)D_80058E20 + 0xC)) * arg0) + ((*(f32 *)((s8 *)D_80058E20 + 0x1C)) * arg1) + ((*(f32 *)((s8 *)D_80058E20 + 0x2C)) * arg2) + (*(f32 *)((s8 *)D_80058E20 + 0x3C));
-            if (temp_ft2 != 0.0f) {
-                do {
-                    p8005EA2C = D_8005EA2C;
-                    temp_fv1f = (*(f32 *)((s8 *)p8005EA2C + 0xCC));
-                } while (0);
-                temp_ft1 = *(f32 *)0x200074;
-                temp_ft0f = *(f32 *)0x200078;
-                temp_ft1f_2 = temp_ft0f / temp_ft1f;
-                p8005EA2C = D_8005EA2C;
-                temp_ft3f = (s32) (((((((*(f32 *)((s8 *)D_80058E20 + 4)) * arg0) + ((*(f32 *)((s8 *)D_80058E20 + 0x14)) * arg1) + ((*(f32 *)((s8 *)D_80058E20 + 0x24)) * arg2) + (*(f32 *)((s8 *)D_80058E20 + 0x34))) / temp_ft2) * (*(f32 *)((s8 *)p8005EA2C + 0xD4))) + (*(f32 *)((s8 *)p8005EA2C + 0xE4))) * temp_ft1);
-                temp_ft3f_2 = (s32) (arg3 * temp_fv1f * temp_ft1f_2 * arg5 * temp_ft1);
-                p8005EA2C = D_8005EA2C;
-                temp_ft3f_3 = (s32) (arg4 * (*(f32 *)((s8 *)p8005EA2C + 0xD0)) * temp_ft1f_2 * arg5 * temp_ft1);
-                temp_a1 = temp_ft3f_2 << 0x10;
-                if (((s16) temp_ft3f_2 >= 4) && ((s16) temp_ft3f_3 >= 4)) {
-                    f32 temp_ft0;
-                    temp_ft0 = temp_ft1f / temp_ft2;
-                    p8005EA2C = D_8005EA2C;
-                    temp_s2 = (s32) (((((((*(f32 *)((s8 *)D_80058E20 + 0)) * arg0) + ((*(f32 *)((s8 *)D_80058E20 + 0x10)) * arg1) + ((*(f32 *)((s8 *)D_80058E20 + 0x20)) * arg2) + (*(f32 *)((s8 *)D_80058E20 + 0x30))) / temp_ft2) * temp_fv1f) + (*(f32 *)((s8 *)p8005EA2C + 0xE0))) * temp_ft1) - (temp_a1 >> 0x11);
-                    temp_s1 = temp_ft3f - ((s32) (temp_ft3f_3 << 0x10) >> 0x11);
-                    if ((temp_s2 < D_800569F2) && (temp_s1 < D_800569F0) && ((temp_s2 + (s16) temp_ft3f_2) >= 4) && ((temp_s1 + (s16) temp_ft3f_3) >= 4) && !(temp_ft0f < fabsf(temp_ft0))) {
-      s32 unksp13;
-                        temp_s0 = (s32) (temp_ft0 * *(f32 *)0x20007C);
-                        func_8021E744(arg10, temp_a1, temp_ft3f, (s16) temp_ft3f_3);
-                        temp_v0 = *arg10;
-                        *arg10 = (temp_v0 & 0xFF80FFFF) | ((((temp_v0 >> 0x10) & 0x7F) | 2) << 0x10);
-                        { u8 *bp = D_80056A00; temp_v0_2 = bp + D_80058E08 * 0x18; }
-                        (*(s8 *)((s8 *)temp_v0_2 + 0)) = 0;
-                        (*(s16 *)((s8 *)temp_v0_2 + 4)) = temp_s2;
-                        (*(s16 *)((s8 *)temp_v0_2 + 6)) = temp_s1;
-                        (*(s16 *)((s8 *)temp_v0_2 + 8)) = (s16) temp_s0;
-                        (*(s16 *)((s8 *)temp_v0_2 + 0xA)) = (s16) temp_ft3f_2;
-                        (*(s16 *)((s8 *)temp_v0_2 + 0xC)) = (s16) temp_ft3f_3;
-                        (*(s8 *)((s8 *)temp_v0_2 + 0xE)) = (s8) arg6;
-                        (*(u8 *)((s8 *)temp_v0_2 + 0xF)) = unksp13;
-                        (*(s8 *)((s8 *)temp_v0_2 + 0x11)) = (s8) arg9;
-                        (*(u8 *)((s8 *)temp_v0_2 + 0x10)) = arg6;
-                        D_80058E0C += 6;
-                        D_80058E08 += 1;
-                    }
-                }
-            }
-        }
-    }
+extern s16 D_800569F0;
+extern s16 D_800569F2;
+extern SpriteEntry D_80056A00[];
+void func_8021E744(u32 *);
+void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u32 *arg10)
+{
+  SpriteCam *cam = D_8005EA2C;
+  f32 zc;
+  f32 wc;
+  f32 inv;
+  f32 dz;
+  f32 sxNum;
+  f32 syNum;
+  s32 sx;
+  s32 sy;
+  s16 w;
+  s16 h;
+  s16 left;
+  s16 top;
+  s16 depth;
+  SpriteEntry *e;
+  if (!arg9)
+  {
+    return;
+  }
+  if (D_80058E08 >= 0x180)
+  {
+    return;
+  }
+  zc = (((D_80058E20[0][2] * x) + (D_80058E20[1][2] * y)) + (D_80058E20[2][2] * z)) + D_80058E20[3][2];
+  if (zc <= (*((f32 *) 0x200070)))
+  {
+    return;
+  }
+  wc = (((D_80058E20[0][3] * x) + (D_80058E20[1][3] * y)) + (D_80058E20[2][3] * z)) + D_80058E20[3][3];
+  if (wc == 0.0f)
+  {
+    return;
+  }
+  dz = zc / wc;
+  sxNum = (((D_80058E20[0][0] * x) + (D_80058E20[1][0] * y)) + (D_80058E20[2][0] * z)) + D_80058E20[3][0];
+  syNum = (((D_80058E20[0][1] * x) + (D_80058E20[1][1] * y)) + (D_80058E20[2][1] * z)) + D_80058E20[3][1];
+  sx = (((sxNum / wc) * cam->scaleX) + cam->offX) * (*((f32 *) 0x200074));
+  sy = (cam->offY + ((syNum / wc) * cam->scaleY)) * (*((f32 *) 0x200074));
+  inv = (*((f32 *) 0x200078)) / zc;
+  w = (((sizeX * cam->scaleX) * inv) * scale) * (*((f32 *) 0x200074));
+  h = ((inv * (sizeY * cam->scaleXAlt)) * scale) * (*((f32 *) 0x200074));
+  if (w < 4)
+  {
+    return;
+  }
+  if (h < 4)
+  {
+    return;
+  }
+  left = sx - (w >> 1);
+  top = sy - (h >> 1);
+  if (left >= D_800569F2)
+  {
+    return;
+  }
+  if (top >= D_800569F0)
+  {
+    return;
+  }
+  if ((left + w) < 4)
+  {
+    return;
+  }
+  if ((top + h) < 4)
+  {
+    return;
+  }
+  if ((*((f32 *) 0x200078)) < __builtin_fabsf(dz))
+  {
+    return;
+  }
+  depth = dz * (*((f32 *) 0x20007C));
+  func_8021E744(arg10);
+  e = &D_80056A00[D_80058E08];
+  *arg10 = ((*arg10) & 0xFF80FFFF) | (((((*arg10) >> 16) & 0x7F) | 2) << 16);
+  e->type = 0;
+  e->x = left;
+  e->y = top;
+  e->depth = depth;
+  e->w = w;
+  e->h = h;
+  e->unkE = arg6;
+  e->unkF = arg7;
+  e->unk10 = arg8;
+  e->unk11 = arg9;
+  D_80058E0C += 6;
+  D_80058E08++;
 }
+
+

@@ -1,0 +1,62 @@
+typedef struct {
+    s16 x, y, w, h, w2, h2;
+    s32 mC;
+    s32 m10;
+    u8 m14, m15;
+    s16 m16;
+    u8 m18, m19, m1A, m1B;
+} Rec8021FDEC;
+extern Rec8021FDEC *func_8021F804(void);
+extern u16 D_8002C110;
+extern u16 D_8002C112;
+extern s32 D_800569CC;
+extern f32 D_800569E0[];
+
+void func_8021FDEC(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8, u8 a9, u8 a10, u8 a11)
+{
+    Rec8021FDEC *r;
+    s32 lim;
+    f32 scale;
+    s16 n;
+    int temp;
+    int temp2;
+
+    if (a11 == 0) return;
+    if (x >= D_8002C110) return;
+    temp = x + w;
+    if (temp < 0) return;
+    if (y >= D_8002C112) return;
+    if (y + h < 0) return;
+    r = func_8021F804();
+    if (r == NULL) return;
+    r->x = x;
+    r->y = y;
+    r->w = w;
+    r->h = h;
+    r->w2 = w;
+    r->h2 = h;
+    r->mC = a4;
+    r->m10 = a5;
+    r->m14 = a6;
+    r->m15 = a7;
+    r->m18 = a8;
+    r->m19 = a9;
+    r->m1A = a10;
+    r->m1B = a11;
+    if (a5 != 0) {
+        lim = 0x800;
+        D_800569CC += 12;
+    } else {
+        lim = 0x1000;
+    }
+    temp2 = w * h;
+    scale = D_800569E0[a7];
+    if (lim < temp2 * scale) {
+        n = lim / (w * scale);
+        r->m16 = 1;
+        D_800569CC += 1 + (s16)((h + n - 1) / n) * 11;
+    } else {
+        r->m16 = 0;
+        D_800569CC += 12;
+    }
+}

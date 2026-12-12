@@ -42,6 +42,7 @@ void func_80246F50(s32, s32);
 void func_802C074C(s32, s32, s32);
 void func_8025E928(void)
 {
+    Level *__base_D_209890;
   s32 mode;
   func_802255C0();
   D_8002C1BC = 1;
@@ -73,9 +74,10 @@ void func_8025E928(void)
       func_802C074C(D_80030630[D_80074C3A[1]].unk0, 1, 0);
     }
   }
-  mode = (D_209890 + D_80074BB0)->unk8;
   D_80074C3C = -1;
-  D_80075F58.unk8 = -1;
+  do { D_80075F58.unk8 = -1;
+  __base_D_209890 = D_209890;
+  mode = (__base_D_209890 + D_80074BB0)->unk8;
   D_80075F58.unkA = -1;
   if (mode == 0)
   {
@@ -98,8 +100,8 @@ void func_8025E928(void)
     {
       D_80074C3C = 0x19;
     }
-  }
-  D_80044E9A = 0;
+  } } while (0);
+  (*(u16 *)&D_80044E9A) = 0;
   D_8002D424 = 0;
   D_8002DBD0[0].unkC = 0;
   D_8002DBD0[1].unkC = 0;

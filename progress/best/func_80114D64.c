@@ -2,7 +2,7 @@ s32 func_80115764();
 void func_80114F90(s32, s32);
 void __osSiRawStartDma(s32, void *);
 void func_80116D80(s32, s32, s32);
-s32 func_80115528(void *, void *);
+s32 func_80115528(void *);
 u32 func_802DCE50(s32, s32);
 void func_801157D0();
 extern u8 D_8004EE30;
@@ -36,7 +36,7 @@ u32 func_80114D64(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
         ret = (hdr[2] & 0xC0) >> 4;
         if (ret != 0) {
             ret = 1;
-        } else if ((func_80115528(&hdr[6], src + 0x20) & 0xFF) != hdr[0x26]) {
+        } else if ((func_80115528(&hdr[6]) & 0xFF) != hdr[0x26]) {
             ret = func_802DCE50(arg0, arg1);
             if (ret == 0) {
                 ret = 4;

@@ -19,6 +19,6 @@ void func_8027C03C(void) {
     p->flags |= 0x20004;
     r = func_80113AD0();
     D_8007AFF8->s98 = r % 127;
-    func_80271F88(0x11, 0xA);
+    { s32 a = 0x11; s32 b = 0xA; func_80271F88(b, a); }
     func_8027006C();
 }

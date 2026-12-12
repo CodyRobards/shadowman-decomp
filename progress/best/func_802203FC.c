@@ -16,11 +16,19 @@ s32 func_802203FC(s32 dl, Rec *rec)
   s16 rest;
   s32 data;
 
-  if (rec->pal) {
-    f = *(f32 *)0x2000F4 / (D_800569E0[rec->type] * rec->w);
+  do { if (rec->pal) {
+    f32 numerator;
+    f = rec->w;
+    f *= D_800569E0[rec->type];
+    numerator = *(f32 *)0x2000F4;
+    f = numerator / f;
   } else {
-    f = *(f32 *)0x2000F8 / (D_800569E0[rec->type] * rec->w);
-  }
+    f32 numerator;
+    f = rec->w;
+    f *= D_800569E0[rec->type];
+    numerator = *(f32 *)0x2000F8;
+    f = numerator / f;
+  } } while (0);
   count = (s16)rec->h / (s16)f;
   rowH = (s16)rec->h / count;
   y = rec->y;
@@ -46,3 +54,4 @@ s32 func_802203FC(s32 dl, Rec *rec)
   }
   return dl;
 }
+

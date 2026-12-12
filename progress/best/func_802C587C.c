@@ -26,9 +26,15 @@ f32 func_802C880C(Target587C *);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 
 static inline void rotate587C(Vec587C *v, f32 *m, Vec587C *out) {
-    out->x = v->x * m[0] + v->y * m[1] + v->z * m[2];
-    out->y = v->x * m[3] + v->y * m[4] + v->z * m[5];
-    out->z = v->x * m[6] + v->y * m[7] + v->z * m[8];
+    f32 x;
+    f32 y;
+    f32 z;
+    x = v->x * m[0] + v->y * m[1] + v->z * m[2];
+    y = v->y * m[4] + v->x * m[3] + v->z * m[5];
+    z = v->x * m[6] + v->y * m[7] + v->z * m[8];
+    out->x = x;
+    out->y = y;
+    out->z = z;
 }
 
 static inline void add587C(Vec587C *a, Vec587C *b) {
@@ -68,11 +74,15 @@ void func_802C587C(void) {
             if (diff > *(f32 *)0x2184B8) {
                 diff -= *(f32 *)0x2184B8;
             }
-            if (diff < *(f32 *)0x2184BC || diff > *(f32 *)0x2184C0) {
+            if (diff < *(f32 *)0x2184BC) {
+                D_80075568.angle = angle;
+                return;
+            }
+            if (diff > *(f32 *)0x2184C0) {
                 D_80075568.angle = angle;
                 return;
             }
         }
     }
-    func_8023DF7C(&D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
+    func_8023DF7C((void *)0x80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
 }

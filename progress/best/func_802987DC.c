@@ -39,6 +39,11 @@ inline static f32 inline_fn(Obj802987DC *arg0)
   return arg0->z;
 }
 
+inline static f32 inline_fn2(Obj802987DC *arg0)
+{
+  return arg0->frame;
+}
+
 void func_802987DC(Obj802987DC *obj)
 {
   s32 n;
@@ -62,7 +67,7 @@ void func_802987DC(Obj802987DC *obj)
   D_8002C1B0 = func_80296738(2);
   if (D_8002C1B0 != 0)
   {
-    func_8021E990(obj->x, obj->y, inline_fn(obj), (*((f32 *) 0x2159D8)) * obj->size, (*((f32 *) 0x2159D8)) * obj->size, *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, D_8002C1B0 + (((s32) obj->frame) * 0x10));
+    func_8021E990(obj->x, obj->y, inline_fn(obj), (*((f32 *) 0x2159D8)) * obj->size, (*((f32 *) 0x2159D8)) * obj->size, *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, D_8002C1B0 + (((s32) inline_fn2(obj)) * 0x10));
   }
 }
 

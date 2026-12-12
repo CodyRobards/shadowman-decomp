@@ -5,8 +5,8 @@ void func_802398C8(f32 *arg0, f32 *arg1, f32 *arg2) {
     f32 a1;
     f32 a2;
     f32 b;
-    f32 *src;
     f32 *dst;
+    f32 *src;
 
     base = 0;
     src = arg0;
@@ -17,8 +17,10 @@ rows: {
         a2 = arg0[2];
         j = 0;
         do {
+            f32 temp;
+            temp = a0 * arg1[j];
             b = arg1[j + 6];
-            arg2[j + base] = a0 * arg1[j] + a1 * arg1[j + 3] + a2 * b;
+            arg2[j + base] = (((a1 * arg1[j + 3] + a2 * b))) + temp;
             j++;
         } while (j < 3);
         arg0 += 3;

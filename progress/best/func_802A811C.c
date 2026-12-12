@@ -11,7 +11,8 @@ s32 func_802BA1E4(void *, void *, void *);
 extern s32 D_80036B1C;
 extern s32 D_8005EA30;
 extern s32 D_8006A510;
-extern s32 D_8007BD50;
+typedef struct { f32 x, y, z; } Vec3;
+extern Vec3 D_8007BD50;
 inline static char *inline_fn()
 {
   return (char *) (&D_8006A510);
@@ -23,9 +24,10 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   f32 sp28[3];
   f32 sp38[3];
   f32 sp48[4];
-  char sp58[0x38];
+  f32 sp58[12];
   f32 sp88[3];
-  f32 sp98;
+  volatile f32 sp98;
+  f32 strength;
   f32 temp_f0;
   f32 temp_f0_3;
   f32 temp_f0_4;
@@ -43,18 +45,12 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   void *temp_a1;
   void *temp_s0;
   void *temp_s0_2;
-  s32 *temp;
   if (arg1 == 1)
   {
-    s32 *temp;
-    temp = *((s32 **) (((char *) arg2) + 8));
-    temp_a1 = temp;
-    temp = *((s32 **) (((char *) temp_a1) + 0x6C));
-    temp_s0 = temp;
+    temp_a1 = *((void **) (((char *) arg2) + 8));
+    temp_s0 = *((void **) (((char *) temp_a1) + 0x6C));
     func_802BA1E4(temp_s0, temp_a1, arg0);
-    sp88[0] = *((f32 *) (((char *) (&D_8007BD50)) + 0));
-    sp88[1] = *((f32 *) (((char *) (&D_8007BD50)) + 4));
-    sp88[2] = *((f32 *) (((char *) (&D_8007BD50)) + 8));
+    *(Vec3 *)sp88 = D_8007BD50;
     if (func_802BA1A0(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
     {
       temp_f20 = *((f32 *) 0x216320);
@@ -118,9 +114,10 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     sp48[3] = temp_f2_2;
     sp28[0] = (*((f32 *) (inline_fn() + 0x80))) - ((*((f32 *) (((char *) temp_s0_2) + 0))) * temp_f9_2);
     sp28[1] = (*((f32 *) (inline_fn() + 0x84))) - ((*((f32 *) (((char *) temp_s0_2) + 4))) * temp_f9_2);
-    sp98 = temp_f9_2;
     sp28[2] = (*((f32 *) (inline_fn() + 0x88))) - ((*((f32 *) (((char *) temp_s0_2) + 8))) * temp_f9_2);
-    func_80299D50(5, sp28, NULL, 2.0f, *((f32 *) 0x21634C), 3);
+    strength = *(f32 *)0x21634C;
+    sp98 = temp_f9_2;
+    func_80299D50(5, sp28, NULL, 2.0f, strength, 3);
     if (!((*((u8 *) (((char *) arg0) + 0x50))) & 4))
     {
       func_802B6E54(arg0);

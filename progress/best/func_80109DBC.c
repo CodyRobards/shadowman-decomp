@@ -3,7 +3,7 @@ Vec3_9DBC *func_801043F8();
 s32 func_80104E4C();
 void func_80109870();
 void func_80109918();
-s32 func_80113AD0();
+u32 func_80113AD0(void);
 s32 func_8023646C();
 s16 func_8023648C();
 s32 func_802364D0();
@@ -41,7 +41,7 @@ void func_80109DBC(void) {
                 count = func_8023646C(D_8005E9FC);
                 a = func_8023648C(D_8005E9FC);
                 b = func_8023646C(D_8005E9FC);
-                r = (u32)func_80113AD0() % count;
+                r = (s32)func_80113AD0() % count;
                 while (--count != 0xFF) {
                     if (count == r) {
                         func_80109870(p, func_8023648C(D_8005E9FC), a, b);
@@ -56,3 +56,4 @@ void func_80109DBC(void) {
         D_8005EA0C = saved;
     }
 }
+

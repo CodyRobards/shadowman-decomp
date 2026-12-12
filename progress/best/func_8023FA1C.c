@@ -9,7 +9,7 @@ void func_8023FA1C(Vec3f *a, Vec3f *b, Quatf *q)
     f32 zz = a->z * a->z;
     f32 lenA = xx + yy + zz;
     f32 k = lenA * (b->x * b->x + b->y * b->y + b->z * b->z);
-    f32 d = a->x * b->x + a->y * b->y + a->z * b->z;
+    f32 d = (a->y * b->y + a->z * b->z) + (a->x * b->x);
     f32 temp;
 
     if (d * d < k) {

@@ -67,44 +67,33 @@ static inline void transform_ribbon_vec(RibbonVec *out, RibbonVec *in, RibbonMat
 void func_802B50D0(Ribbon *ribbon)
 {
     RibbonDraw draw;
-    struct {
-        RibbonVec first, next, radial;
-        char pad24[4];
-        RibbonVec transformed;
-        char pad34[0xB];
-        volatile u8 red, green;
-        char pad41[0xE];
-        volatile u8 alphaStep;
-            volatile s32 pass, count, angleOffset;
-    } scratch;
+    RibbonVec seg[2], radial, transformed;
     RibbonVertex *vertices, *v;
-    RibbonTexture *texture;
+    RibbonTexture *texture_1;
+    RibbonTexture *texture_2;
     RibbonData *data;
-    f32 texHeight, angle, phase, width, t, tStep, phaseStep, radialStep;
-    f32 alphaValue, limit;
-    s32 blue;
-    volatile s32 pass, count, angleOffset;
-    s32 row, pointOffset, vertexCount, passes;
-    s32 alpha;
-    s32 alpha_entry;
-    u32 rgba;
+    f32 texHeight, angle, phase, width, t, tStep, phaseStep, radialStep, value;
+    volatile u8 red, green;
+    u8 blue, alpha, alphaStep;
+    s32 passes;
+    s32 count, pass, row, vertexCount, color, a;
 
-    scratch.radial = D_2169F0;
+    passes = 4;
+    radial = D_2169F0;
     draw.position = ribbon->pos;
     draw.mesh = func_802968C0(0x20, 0.0f);
     draw.rotation.x = 0.0f;
     draw.rotation.y = *(f32 *)0x216ACC;
+    draw.rotation.z = ribbon->angle;
     draw.unk6C = 0;
     draw.unk68 = 0;
-    draw.rotation.z = ribbon->angle;
-    alphaValue = ribbon->length * *(f32 *)0x216AD0 / ribbon->extent;
-    limit = *(f32 *)0x216AD4;
-    if (limit <= alphaValue)
-        alpha_entry = (s32)(alphaValue - limit) | 0x80000000;
+    value = ribbon->length * *(f32 *)0x216AD0 / ribbon->extent;
+    if (!(*(f32 *)0x216AD4 <= value))
+        a = (s32)value;
     else
-        alpha_entry = (s32)alphaValue;
+        a = (s32)(value - *(f32 *)0x216AD4) | 0x80000000;
+    draw.alpha = a;
     texHeight = *(f32 *)0x216AD8;
-    draw.alpha = alpha_entry;
     draw.material = func_80296738(D_8002C844);
     draw.scale = func_802A65D0(ribbon, texHeight, 0.95f);
     func_802A5D00(&ribbon->rotation, &draw.matrix);
@@ -115,142 +104,132 @@ void func_802B50D0(Ribbon *ribbon)
     if (ribbon->length <= 0.0f)
         return;
     vertices = func_8021E37C(0x190);
-    if (!vertices)
+    if (vertices == NULL)
         return;
     data = ribbon->data;
-    row = data->count;
-    if (!row)
+    count = data->count;
+    if (count == 0)
         return;
-    scratch.count = row;
-    if (row <= 0)
+    if (count <= 0)
         return;
 
-    passes = 4;
-    {
-        s32 degrees = 360 / passes;
-        u8 fade = draw.alpha / scratch.count;
-        s32 distance = 80 / scratch.count;
-
-        scratch.green = 0x13;
-        blue = 0xFF;
-        scratch.pass = 0;
-        scratch.red = 0xA0;
-        D_8002C1B0 = &D_80036B9C;
-        phase = ribbon->angle + ribbon->angle;
-        tStep = texHeight / (f32)scratch.count;
-        phaseStep = (f32)degrees;
-        radialStep = (f32)distance;
-        scratch.alphaStep = fade;
-    }
+    red = 0xA0;
+    green = 0x13;
+    blue = 0xFF;
+    phaseStep = 360 / passes;
+    alphaStep = draw.alpha / count;
+    radialStep = 80 / count;
+    D_8002C1B0 = &D_80036B9C;
+    phase = ribbon->angle + ribbon->angle;
+    tStep = texHeight / count;
     width = *(f32 *)0x216ADC;
-    do {
+    for (pass = 0; pass < passes;) {
         angle = phase;
         t = 0.0f;
+        radial.x = 0.0f;
         alpha = draw.alpha;
-        row = 0;
-        scratch.radial.x = 0.0f;
         func_80239A94(phase);
-        vertexCount = row;
-        if (scratch.count - 1 > 0) {
-            v = vertices;
-            scratch.angleOffset = sizeof(RibbonVec);
-            pointOffset = row;
-            do {
-                scratch.radial.x += radialStep;
-                if (!row) {
-                    transform_ribbon_vec(&scratch.transformed, &scratch.radial, &D_8002D3C0);
-                    func_802A5D00(data->path->angles, &draw.matrix);
-                    transform_ribbon_vec(&scratch.first, &scratch.transformed, &draw.matrix);
-                    scratch.first.x += data->path->points[0].x - ribbon->pos.x;
-                    scratch.first.y += data->path->points[0].y - ribbon->pos.y;
-                    scratch.first.z += data->path->points[0].z - ribbon->pos.z;
-                } else {
-                    scratch.first = scratch.next;
-                }
-                angle += (f32)(360 / scratch.count);
-                func_80239A94(angle);
-                transform_ribbon_vec(&scratch.transformed, &scratch.radial, &D_8002D3C0);
-                func_802A5D00((RibbonVec *)((char *)data->path->angles + scratch.angleOffset), &draw.matrix);
-                transform_ribbon_vec(&scratch.next, &scratch.transformed, &draw.matrix);
-                scratch.next.x += ((RibbonVec *)((char *)data->path->points + pointOffset))[1].x - ribbon->pos.x;
-                scratch.next.y += ((RibbonVec *)((char *)data->path->points + pointOffset))[1].y - ribbon->pos.y;
-                scratch.next.z += ((RibbonVec *)((char *)data->path->points + pointOffset))[1].z - ribbon->pos.z;
-
-                v[0].x = (s32)scratch.first.x;
-                v[0].y = (s32)(scratch.first.y + width);
-                v[0].z = (s32)scratch.first.z;
-                v[1].x = (s32)scratch.first.x;
-                alpha -= scratch.alphaStep;
-                v[1].y = (s32)(scratch.first.y - width);
-                v[1].z = (s32)scratch.first.z;
-                v[2].x = (s32)scratch.next.x;
-                row++;
-                vertexCount += 4;
-                v[2].y = (s32)(scratch.next.y - width);
-                t += tStep;
-                v[2].z = (s32)scratch.next.z;
-                v[3].x = (s32)scratch.next.x;
-                scratch.angleOffset += sizeof(RibbonVec);
-                v[3].y = (s32)(scratch.next.y + width);
-                pointOffset += sizeof(RibbonVec);
-                v[3].z = (s32)scratch.next.z;
-                v += 4;
-            } while (row < scratch.count - 1);
+        vertexCount = 0;
+        for (row = 0; row < count - 1; row++) {
+            radial.x += radialStep;
+            if (row == 0) {
+                transform_ribbon_vec(&transformed, &radial, &D_8002D3C0);
+                func_802A5D00(&data->path->angles[0], &draw.matrix);
+                transform_ribbon_vec(&seg[0], &transformed, &draw.matrix);
+                seg[0].x += data->path->points[0].x - ribbon->pos.x;
+                seg[0].y += data->path->points[0].y - ribbon->pos.y;
+                seg[0].z += data->path->points[0].z - ribbon->pos.z;
+            } else {
+                seg[0] = seg[1];
+            }
+            angle += 360 / count;
+            func_80239A94(angle);
+            transform_ribbon_vec(&transformed, &radial, &D_8002D3C0);
+            func_802A5D00(&data->path->angles[row + 1], &draw.matrix);
+            transform_ribbon_vec(&seg[1], &transformed, &draw.matrix);
+            seg[1].x += data->path->points[row + 1].x - ribbon->pos.x;
+            seg[1].y += data->path->points[row + 1].y - ribbon->pos.y;
+            seg[1].z += data->path->points[row + 1].z - ribbon->pos.z;
+            {
+            RibbonVertex *q0 = &vertices[vertexCount + 0];
+            q0->x = seg[0].x;
+            q0->y = seg[0].y + width;
+            q0->z = seg[0].z;
+            {
+            RibbonVertex *q1 = q0 + 1;
+            q1->x = seg[0].x;
+            q1->y = seg[0].y - width;
+            q1->z = seg[0].z;
+            {
+            RibbonVertex *q2 = q0 + 2;
+            q2->x = seg[1].x;
+            q2->y = seg[1].y - width;
+            q2->z = seg[1].z;
+            {
+            RibbonVertex *q3 = q0 + 3;
+            q3->x = seg[1].x;
+            q3->y = seg[1].y + width;
+            q3->z = seg[1].z;
+            }}}}
+            alpha -= alphaStep;
+            t += tStep;
+            vertexCount += 4;
         }
-
-        if (vertexCount) {
-            texture = D_8002C1B0;
+        if (vertexCount != 0) {
+            texture_1 = D_8002C1B0;
             vertices[0].flag = 0;
             vertices[0].s = 0;
-            vertices[0].color = alpha & 0xFF;
+            vertices[0].t = (s32)(t * texture_1->height) << 6;
+            vertices[0].color = alpha;
             vertices[1].flag = 0;
-            vertices[0].t = (s32)(t * texture->height) << 6;
-            vertices[1].s = texture->width << 6;
-            vertices[1].color = alpha & 0xFF;
-            vertices[2].flag = 0;
-            alpha -= scratch.alphaStep;
-            vertices[1].t = (s32)(t * texture->height) << 6;
+            vertices[1].s = texture_1->width << 6;
+            vertices[1].t = (s32)(t * texture_1->height) << 6;
+            vertices[1].color = alpha;
+            alpha -= alphaStep;
             t += tStep;
-            vertices[2].s = texture->width << 6;
-            rgba = ((u32)scratch.red << 24) + ((u32)scratch.green << 16) + ((blue & 0xFF) << 8) + (alpha & 0xFF);
-            vertices[2].color = rgba;
+            color = (red << 24) + (green << 16) + (blue << 8) + alpha;
+            vertices[2].flag = 0;
+            vertices[2].s = texture_1->width << 6;
+            vertices[2].t = (s32)(t * texture_1->height) << 6;
+            vertices[2].color = color;
             vertices[3].flag = 0;
             vertices[3].s = 0;
-            vertices[2].t = (s32)(t * texture->height) << 6;
-            vertices[3].color = rgba;
-            vertices[3].t = (s32)(t * texture->height) << 6;
+            vertices[3].t = (s32)(t * texture_1->height) << 6;
+            vertices[3].color = color;
         }
-
-        row = 4;
-        if (row < vertexCount) {
-            texture = D_8002C1B0;
-            v = vertices + 4;
-            do {
-                v[0].flag = 0;
-                v[0].s = 0;
-                rgba = ((u32)scratch.red << 24) + ((u32)scratch.green << 16) + ((blue & 0xFF) << 8) + (alpha & 0xFF);
-                v[0].color = rgba;
-                v[0].t = (s32)(t * texture->height) << 6;
-                v[1].flag = 0;
-                v[1].s = texture->width << 6;
-                v[1].color = rgba;
-                v[1].t = (s32)(t * texture->height) << 6;
-                v[2].flag = 0;
-                t += tStep;
-                v[2].s = texture->width << 6;
-                v[2].color = rgba;
-                v[2].t = (s32)(t * texture->height) << 6;
-                v[3].flag = 0;
-                v[3].s = 0;
-                row += 4;
-                v[3].color = rgba;
-                v[3].t = (s32)(t * texture->height) << 6;
-                v += 4;
-                alpha -= scratch.alphaStep;
-            } while (row < vertexCount);
+        texture_2 = D_8002C1B0;
+        for (row = 4; row < vertexCount; row += 4) {
+            color = (red << 24) + (green << 16) + (blue << 8) + alpha;
+            {
+            RibbonVertex *q0 = &vertices[row];
+            q0->flag = 0;
+            q0->s = 0;
+            q0->t = (s32)(t * texture_2->height) << 6;
+            q0->color = color;
+            {
+            RibbonVertex *q1 = q0 + 1;
+            q1->flag = 0;
+            q1->s = texture_2->width << 6;
+            q1->t = (s32)(t * texture_2->height) << 6;
+            q1->color = color;
+            t += tStep;
+            {
+            RibbonVertex *q2 = q0 + 2;
+            q2->flag = 0;
+            q2->s = texture_2->width << 6;
+            q2->t = (s32)(t * texture_2->height) << 6;
+            q2->color = color;
+            {
+            RibbonVertex *q3 = q0 + 3;
+            q3->flag = 0;
+            q3->s = 0;
+            q3->t = (s32)(t * texture_2->height) << 6;
+            q3->color = color;
+            }}}}
+            alpha -= alphaStep;
         }
-        scratch.pass++;
+        pass++;
         func_80222D10(vertices, vertexCount, 4, D_8002C1B0, &ribbon->pos);
         phase += phaseStep;
-    } while (scratch.pass < passes);
+    }
 }

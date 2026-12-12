@@ -57,6 +57,7 @@ extern ActorState *D_8007AFF8;
 extern ActorTuning D_00212078[];
 extern u8 D_8007DB80;
 extern u8 D_80035270[], D_80035278[], D_80035280[], D_80035288[];
+extern void *jtbl_2150D0[];
 
 void func_80109A1C(s8 *);
 u32 func_80113AD0(void);
@@ -70,8 +71,6 @@ void func_80270E5C(void);
 void func_80271370(void);
 u8 func_80271F04(s32, s32, s32);
 s32 func_80271F88(s32, s32);
-s32 func_80272100(s32);
-f32 func_80272260(void);
 s32 func_80272354(s32, f32);
 void func_80273BCC(void);
 void func_80273E28(void);
@@ -92,8 +91,11 @@ void func_80275B40(s32, s32, s32, s32);
 void func_80275B84(s32, f32);
 void func_80277400(s32);
 void func_80277528(s32);
+s32 func_80272100(s32);
+f32 func_80272260(void);
 
 void func_80288780(void) {
+    ActorTuning *tab1;
     ActorState *actor;
     ActorState *damagedActor;
     ActorTuning *tuning;
@@ -101,7 +103,10 @@ void func_80288780(void) {
     s32 remaining;
     u8 updated;
     f32 speed;
+    u8 state;
+    static void *const keepAlive[] = { &&Lcase0, &&Lcase1, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6, &&Lcase7, &&Lcase8, &&Lcase9, &&Lcase10, &&Lcase11, &&Lcase12, &&Lcase13, &&Lcase14, &&Lcase15, &&Lcase16, &&Lcase17, &&Lcase21 };
 
+    (void)keepAlive;
     func_80273BCC();
     actor = D_8007AFF8;
     if (actor->unk90 == 0) {
@@ -128,155 +133,160 @@ void func_80288780(void) {
     func_80272260();
     func_80275B84(0xF, speed);
 
-    /* Case labels are provisional until the ROM jump table is available. */
-    switch (D_8007AFF8->unk3B) {
-    case 0:
-        if (D_8007AFF8->unk108 != 0) {
-            func_80109A1C(D_8007AFF8->unk108);
-            D_8007AFF8->unk108 = 0;
+    state = D_8007AFF8->unk3B;
+    if (state >= 0x16) {
+        goto Ldone;
+    }
+    goto *jtbl_2150D0[state];
+
+Lcase0:
+    if (D_8007AFF8->unk108 != 0) {
+        func_80109A1C(D_8007AFF8->unk108);
+        D_8007AFF8->unk108 = 0;
+    }
+    func_802745C4(0x1B, 6, 5, 0x4B);
+    return;
+Lcase1:
+    func_80271F88(0x19, 0x4B);
+    func_8026FDD8(D_00212078[D_8007AFF8->unk40].unk2C, 0x12);
+    return;
+Lcase2:
+    if ((u8)func_80274BA4(4, D_80035288, 3) == 1) {
+        func_80271F88(0x10, 0x4B);
+        func_80270090(4);
+    }
+    func_80274D6C(0x12, speed);
+    goto Ldone;
+Lcase3:
+    func_80275274(0xF, 0x4B, 2);
+    goto Ldone;
+Lcase4:
+    actor = D_8007AFF8;
+    { s32 andMask = ~0x8000; andMask &= actor->unk44; actor->unk44 = andMask; }
+    ready = func_80275244(actor);
+    if (ready == 1) {
+        updated = func_80270430(4);
+        if (updated == ready && (u8)func_80275468(D_8007AFF8->unk16) == updated) {
+            func_80270090(0x15);
         }
-        func_802745C4(0x1B, 6, 5, 0x4B);
-        return;
-    case 1:
-        func_80271F88(0x19, 0x4B);
-        func_8026FDD8(D_00212078[D_8007AFF8->unk40].unk2C, 0x12);
-        return;
-    case 2:
-        if ((u8)func_80274BA4(4, D_80035288, 3) == 1) {
-            func_80271F88(0x10, 0x4B);
-            func_80270090(4);
-        }
-        func_80274D6C(0x12, speed);
-        break;
-    case 3:
-        func_80275274(0xF, 0x4B, 2);
-        break;
-    case 4:
-        actor = D_8007AFF8;
-        actor->unk44 &= ~0x8000;
-        ready = func_80275244(actor);
-        if (ready == 1) {
-            updated = func_80270430(4);
-            if (updated == ready && (u8)func_80275468(D_8007AFF8->unk16) == updated) {
-                func_80270090(0x15);
-            }
-        } else {
-            func_80270430(4);
-        }
-        actor = D_8007AFF8;
-        if (actor->unk3C == 3) {
-            if (actor->unk10 == 0) {
-                if (actor->unk90 == 1) {
-                    func_80271F88(4, 0x4B);
-                } else {
-                    func_80271F88(0x16, 0x4B);
-                }
-                func_80274F0C(4, speed);
+    } else {
+        func_80270430(4);
+    }
+    actor = D_8007AFF8;
+    if (actor->unk3C == 3) {
+        if (actor->unk10 == 0) {
+            if (actor->unk90 == 1) {
+                func_80271F88(4, 0x4B);
             } else {
-                if (actor->unk90 == 1) {
-                    func_80271F88(0x10, 0x4B);
-                } else {
-                    func_80271F88(0x18, 0x4B);
-                }
-                func_80274F0C(0x12, speed);
+                func_80271F88(0x16, 0x4B);
             }
+            func_80274F0C(4, speed);
         } else {
             if (actor->unk90 == 1) {
                 func_80271F88(0x10, 0x4B);
             } else {
                 func_80271F88(0x18, 0x4B);
             }
-            tuning = &D_00212078[D_8007AFF8->unk40];
-            if ((u8)func_80274000(tuning->unk1C, tuning->unk20, 6) == 1) {
-                break;
-            }
+            func_80274F0C(0x12, speed);
         }
-        if ((u8)func_80272354(7, D_00212078[D_8007AFF8->unk40].unk10) == 1) {
-            break;
-        }
-        func_80274124(D_00212078[D_8007AFF8->unk40].unk40, 0x7F);
-        D_8007AFF8->unk9C = (func_80113AD0() & 4) * 10;
-        break;
-    case 5:
-        if ((u8)func_8026F078(2) == 1) {
-            D_8007AFF8->unk54 = 0xA;
-            D_8007AFF8->unk3C = 2;
-            break;
-        }
-        func_80272354(7, D_00212078[D_8007AFF8->unk40].unk10);
-        func_80271F88(D_8007AFF8->unk90 == 1 ? 4 : 0x16, 0x4B);
-        func_802754B0();
-        break;
-    case 6:
-        func_802705B8(5);
-        break;
-    case 7:
-        func_80277528(5);
-        return;
-    case 8:
-        func_80274A90(2, D_80035280, 2);
-        break;
-    case 9:
-        if (D_8007AFF8->unk90 == 1) {
-            func_80275B40(0x10, 4, 4, 0x4B);
+    } else {
+        if (actor->unk90 == 1) {
+            func_80271F88(0x10, 0x4B);
         } else {
-            func_80275B40(0x18, 0x16, 0x16, 0x4B);
+            func_80271F88(0x18, 0x4B);
         }
-        func_80277400(2);
-        if (D_8007AFF8->unk3C == 3) {
-            return;
+        tab1 = D_00212078;
+        tuning = tab1 + (D_8007AFF8->unk40);
+        if ((u8)func_80274000(tuning->unk1C, tuning->unk20, 6) == 1) {
+            goto Ldone;
         }
-        break;
-    case 10:
-        if (D_8007AFF8->unk90 == 1) {
-            func_802747B0(D_80035278, 2);
-        } else {
-            func_802747B0(D_80035270, 2);
-        }
-        break;
-    case 11:
-        func_80272100(7);
-        break;
-    case 12:
-        if (D_8007AFF8->unk3C == 3) {
-            func_80274D6C(4, speed);
-            func_80270090(4);
-        } else {
-            func_80270090(2);
-        }
-        break;
-    case 13:
-        func_80271370();
-        return;
-    case 14:
-        if (D_8007AFF8->unk90 == 1) {
-            func_80271F88(0, 0x64);
-        } else {
-            func_80271F88(0x15, 0x64);
-        }
-        func_80277400(2);
-        return;
-    case 15:
-        actor = D_8007AFF8;
-        if (actor->unk10C->unk04 == 0x11) {
-            actor->unk5A = 1;
-            actor->unk44 &= ~0x2000;
-        }
-        func_80271F04(8, 0x11, 0x50);
-        func_80272100(0xD);
-        break;
-    case 16:
-        func_80271F88(0xD, 0x4B);
-        func_80274204(2);
-        break;
-    case 17:
-        D_8007AFF8->unk54 = 0xA;
-        func_80271F88(0xB, 0x32);
-        func_80272100(2);
-        break;
-    case 21:
-        func_80277400(0x13);
-        break;
     }
+    if ((u8)func_80272354(7, D_00212078[D_8007AFF8->unk40].unk10) == 1) {
+        goto Ldone;
+    }
+    func_80274124(D_00212078[D_8007AFF8->unk40].unk40, 0x7F);
+    D_8007AFF8->unk9C = (func_80113AD0() & 4) * 10;
+    goto Ldone;
+Lcase5:
+    if ((u8)func_8026F078(2) == 1) {
+        D_8007AFF8->unk54 = 0xA;
+        D_8007AFF8->unk3C = 2;
+        goto Ldone;
+    }
+    func_80272354(7, D_00212078[D_8007AFF8->unk40].unk10);
+    func_80271F88(D_8007AFF8->unk90 == 1 ? 4 : 0x16, 0x4B);
+    func_802754B0();
+    goto Ldone;
+Lcase6:
+    func_802705B8(5);
+    goto Ldone;
+Lcase7:
+    func_80277528(5);
+    return;
+Lcase8:
+    func_80274A90(2, D_80035280, 2);
+    goto Ldone;
+Lcase9:
+    if (D_8007AFF8->unk90 == 1) {
+        func_80275B40(0x10, 4, 4, 0x4B);
+    } else {
+        func_80275B40(0x18, 0x16, 0x16, 0x4B);
+    }
+    func_80277400(2);
+    if (D_8007AFF8->unk3C == 3) {
+        return;
+    }
+    goto Ldone;
+Lcase10:
+    if (D_8007AFF8->unk90 == 1) {
+        func_802747B0(D_80035278, 2);
+    } else {
+        func_802747B0(D_80035270, 2);
+    }
+    goto Ldone;
+Lcase11:
+    func_80272100(7);
+    goto Ldone;
+Lcase12:
+    if (D_8007AFF8->unk3C == 3) {
+        func_80274D6C(4, speed);
+        func_80270090(4);
+    } else {
+        func_80270090(2);
+    }
+    goto Ldone;
+Lcase13:
+    func_80271370();
+    return;
+Lcase14:
+    if (D_8007AFF8->unk90 == 1) {
+        func_80271F88(0, 0x64);
+    } else {
+        func_80271F88(0x15, 0x64);
+    }
+    func_80277400(2);
+    return;
+Lcase15:
+    actor = D_8007AFF8;
+    if (actor->unk10C->unk04 == 0x11) {
+        actor->unk5A = 1;
+        actor->unk44 &= ~0x2000;
+    }
+    func_80271F04(8, 0x11, 0x50);
+    func_80272100(0xD);
+    goto Ldone;
+Lcase16:
+    func_80271F88(0xD, 0x4B);
+    func_80274204(2);
+    goto Ldone;
+Lcase17:
+    D_8007AFF8->unk54 = 0xA;
+    func_80271F88(0xB, 0x32);
+    func_80272100(2);
+    goto Ldone;
+Lcase21:
+    func_80277400(0x13);
+    goto Ldone;
+Ldone:
     func_80273E28();
 }

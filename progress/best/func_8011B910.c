@@ -1,12 +1,16 @@
 f64 func_8011B910(f64 arg0) {
-    f64 t = arg0 * *(f64 *)0x1029A0;
+    f64 t;
     f64 z;
     f64 w;
     s32 n;
+    f64 temp2;
+    do { do { do { t = arg0 * *(f64 *)0x1029A0; } while (0); } while (0); } while (0);
 
     {
-        f64 s = *(f64 *)0x1029B0;
-        if (*(f64 *)0x1029A8 <= arg0) {
+        f64 s;
+        temp2 = *(f64 *)0x1029A8;
+        s = *(f64 *)0x1029B0;
+        if (temp2 <= arg0) {
             s = *(f64 *)0x1029B8;
         }
         n = (s32)(t + s);

@@ -33,7 +33,7 @@ void *func_8028702C(Obj8028702C *obj) {
     kind = func_8010EA2C();
     w = obj->weights;
     total = w->a + w->b + w->c;
-    roll = (s32)func_80113AD0() % total;
+    roll = func_80113AD0() % (u32)total;
     if (roll < w->a) {
         switch (kind) {
         case 0:

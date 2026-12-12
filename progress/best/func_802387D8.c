@@ -16,14 +16,12 @@ extern s32 D_80072BFC;
 extern s32 D_8007B0F8;
 extern s32 D_8002DBF0;
 extern s32 D_80031C50;
-
 static inline void dot387D8(s8 *n, f32 *d, f32 *out, f32 k) {
     *out = n[0] * d[0];
     *out += n[1] * d[1];
     *out += n[2] * d[2];
     *out *= k;
 }
-
 void func_802387D8(Obj387D8 *obj) {
     Vtx387D8 *v = obj->model->verts;
     s32 n;
@@ -34,7 +32,6 @@ void func_802387D8(Obj387D8 *obj) {
     s32 i;
     s32 ir, ig, ib;
     Light387D8 *l;
-
     n = obj->model->count;
     n--;
     if (n != -1) {
@@ -44,25 +41,20 @@ void func_802387D8(Obj387D8 *obj) {
             g = D_8006987C;
             b = D_80069878;
             dot387D8(v->n, D_80069880, &d0, k);
-            if (d0 > 0.0f) {
+            do { do { do { if (d0 > 0.0f) {
                 r += d0 * D_80069898;
                 g += d0 * D_80069894;
                 b += d0 * D_80069890;
-            }
-            i = D_8006989C;
-            l = D_80069758;
-            i--;
-            if (i != -1) {
-                do {
-                    dot387D8(v->n, l->dir, &d1, k);
-                    if (d1 > 0.0f) {
-                        d1 *= l->scale;
-                        r += d1 * l->r;
-                        g += d1 * l->g;
-                        b += d1 * l->b;
-                    }
-                    l++;
-                } while (--i != -1);
+            } } while (0); } while (0); } while (0);
+            for (i = D_8006989C - 1, l = D_80069758; i != -1; i--) {
+                dot387D8(v->n, l->dir, &d1, k);
+                if (d1 > 0.0f) {
+                    d1 *= l->scale;
+                    r += d1 * l->r;
+                    g += d1 * l->g;
+                    b += d1 * l->b;
+                }
+                l++;
             }
             ib = b;
             if (ib > 0xFF) {

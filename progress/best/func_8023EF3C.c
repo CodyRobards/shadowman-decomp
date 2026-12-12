@@ -1,10 +1,7 @@
-/* DIAGNOSTIC stand-ins: target needs -ffast-math (bare sqrt.d/sqrt.s) */
-#define __builtin_fsqrt(v) __builtin_fabs((f64)(v))
-#define __builtin_sqrtf(v) __builtin_fabsf(v)
 void func_8023EF3C(f32 *m, f32 *q) {
     f32 m0, m3, m6, m1, m4, m7, m2, m5, m8;
     f32 l0, l1, l2;
-    f32 c640, c648, c64C;
+    f32 c640, c648;
     f32 s0, s1, s2;
     f32 w, x, y, z;
     f32 s;
@@ -25,21 +22,21 @@ void func_8023EF3C(f32 *m, f32 *q) {
                          + (c640 - l2) * (c640 - l2)) {
         c648 = *(f32 *)0x202648;
         if (c648 < l0) {
-            s0 = c640 / (f32)__builtin_fsqrt(l0);
+            s0 = c640 / (f32)sqrt((f64)l0);
             m0 *= s0; m3 *= s0; m6 *= s0;
         }
         if (c648 < l1) {
-            s1 = c640 / (f32)__builtin_fsqrt(l1);
+            s1 = c640 / (f32)sqrt((f64)l1);
             m1 *= s1; m4 *= s1; m7 *= s1;
         }
         if (c648 < l2) {
-            s2 = c640 / (f32)__builtin_fsqrt(l2);
+            s2 = c640 / (f32)sqrt((f64)l2);
             m2 *= s2; m5 *= s2; m8 *= s2;
         }
     }
-    c64C = *(f32 *)0x20264C;
-    p = c64C + m0;
-    qq = c64C - m0;
+    l2 = *(f32 *)0x20264C;
+    p = (m0) + (l2);
+    qq = l2 - m0;
     best = p + m4 + m8;
     t1 = p - m4 - m8;
     t2 = qq + m4 - m8;
@@ -58,7 +55,7 @@ void func_8023EF3C(f32 *m, f32 *q) {
         best = t3;
     }
     if (best < *(f32 *)0x202650) {
-        q[0] = c64C;
+        q[0] = l2;
         q[1] = 0.0f;
         q[2] = 0.0f;
         q[3] = 0.0f;
@@ -67,26 +64,26 @@ void func_8023EF3C(f32 *m, f32 *q) {
     switch (i) {
     case 0:
         w = best;
-        x = m7 - m5;
         y = m2 - m6;
+        x = m7 - m5;
         z = m3 - m1;
         break;
     case 1:
         w = m7 - m5;
-        x = best;
-        y = m3 + m1;
         z = m2 + m6;
+        y = m3 + m1;
+        x = best;
         break;
     case 2:
         w = m2 - m6;
-        x = m3 + m1;
         y = best;
+        x = m3 + m1;
         z = m7 + m5;
         break;
     case 3:
         w = m3 - m1;
-        x = m2 + m6;
         y = m7 + m5;
+        x = m2 + m6;
         z = best;
         break;
     }
@@ -99,3 +96,4 @@ void func_8023EF3C(f32 *m, f32 *q) {
     q[2] = y * s;
     q[3] = z * s;
 }
+

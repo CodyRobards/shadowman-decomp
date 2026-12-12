@@ -97,7 +97,10 @@ s32 func_8024423C(EventState *event)
             return 0;
         }
         if (actor->phase != 0) {
-            goto finish;
+            event->state = 4;
+            D_8002D488 = 0;
+            D_80075510->state = 2;
+            break;
         }
         if (func_80245684(event)) {
             D_8006A9C8 = func_80109318(0xD6, &actor->origin, 1);
@@ -110,8 +113,8 @@ s32 func_8024423C(EventState *event)
             timing->span = 3;
             event->ticks = 120;
             D_8006A9C0 = 0;
-            event->state = 2;
             event->nextTick = 120 - timing->span;
+            event->state = 2;
             event->limit = event->scale * 100;
             D_8002D48C = event->limit;
             D_8006A9CC = func_80109318(0xD5, &D_80075568.origin, 1);
@@ -121,16 +124,16 @@ s32 func_8024423C(EventState *event)
         break;
     case 2:
         D_8006A9D0 += D_80052774;
-        if (D_8006A9D0 <= 75) {
-            break;
-        }
+        if (75 < D_8006A9D0) {
         if (D_8006A9C4 == 255) {
             func_80293208(event);
             event->ticks -= D_80052774;
             if (event->ticks < event->nextTick) {
-                D_8006A9C0++;
-                event->nextTick -= timing->span;
-                if (D_8006A9C0 >= 6U) {
+                s32 nextTick = event->nextTick - timing->span;
+                u32 channel = D_8006A9C0 + 1;
+                event->nextTick = nextTick;
+                D_8006A9C0 = channel;
+                if (channel >= 6U) {
                     D_8006A9C0 = 0;
                 }
                 control->channel = D_8002D554[D_8006A9C0];
@@ -151,8 +154,7 @@ s32 func_8024423C(EventState *event)
                     f32 spread;
                     s32 i;
 
-                    D_8006A9C4--;
-                    D_8006A9C4 -= D_80052774;
+                    D_8006A9C4 -= D_80052774 + 1;
                     if (func_8026E2F4(8) == 0) {
                         func_8026E26C(8);
                     }
@@ -216,8 +218,12 @@ s32 func_8024423C(EventState *event)
             if (D_8006A9C4 <= 0) {
                 event->state = 999;
                 func_80293208(event);
-                goto finish;
+                event->state = 4;
+                D_8002D488 = 0;
+                D_80075510->state = 2;
+                break;
             }
+        }
         }
         break;
     case 0:
@@ -225,7 +231,6 @@ s32 func_8024423C(EventState *event)
     case 3:
         return 1;
     case 4:
-    finish:
         event->state = 4;
         D_8002D488 = 0;
         D_80075510->state = 2;
@@ -233,4 +238,3 @@ s32 func_8024423C(EventState *event)
     }
     return 1;
 }
-

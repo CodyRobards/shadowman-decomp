@@ -1,278 +1,207 @@
 typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
+
+#define GFX_PUT(pkt, c0, c1)     \
+    {                            \
+        Gfx *_g = (Gfx *)(pkt);  \
+        (pkt) = (u8 *)(pkt) + 8; \
+        _g->w0 = (u32)(c0);      \
+        _g->w1 = (u32)(c1);      \
+    }
+
+typedef struct {
     u8 pad00[8];
     void *result;
 } LoadObjectA208;
+
 typedef struct {
     u8 pad00[0xC];
-    u16 unkC, unkE, unk10, unk12;
+    u16 unkC;
+    u16 unkE;
+    u16 unk10;
+    u16 unk12;
     u8 pad14[0x28];
-    u32 unk3C;
-    u8 *unk40, *unk44, *unk48, *unk4C;
+    union {
+        u16 half;
+        u32 word;
+    } unk3C;
+    u8 *unk40;
+    u8 *unk44;
+    u8 *unk48;
+    u8 *unk4C;
 } PackageA208;
+
 typedef struct {
     u8 index;
     u8 kind;
     u16 offset;
 } PatchA208;
+
 typedef struct {
     u32 pad0;
     union {
         u32 word;
         u8 bytes[4];
     } size;
-    u32 unk8, unkC;
+    u32 unk8;
+    u32 unkC;
 } TextureA208;
 
 extern TextureA208 *D_8002C1B0;
+
 PackageA208 *func_801043F8(s32, s32, s32);
 void func_80104DE0(s32);
 s32 func_80104EA4(s32);
 void func_80104EC4(void *, s32, s32, s32);
 s32 func_8023646C(s32);
 s32 func_8023648C(s32);
-s32 func_802364D0(s32);
+void func_802364D0(s32);
 
-void func_8023A208(LoadObjectA208 *arg0, s32 arg1) {
+void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     PatchA208 patch;
-    s32 sp18;
-    u8 *temp_fp;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_s1;
-    s32 temp_s2;
-    s32 temp_s3;
-    s32 temp_s6;
-    s32 temp_v0_2;
-    s32 var_a0;
-    s32 var_a0_2;
-    s32 var_a0_3;
-    s32 var_a0_4;
-    s32 var_a0_5;
-    s32 var_a0_6;
-    u8 *var_s0;
-    s32 var_s0_2;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v1;
-    s32 var_v1_2;
-    u16 temp_v0_3;
-    u32 var_a1;
-    u32 var_a1_2;
-    u8 temp_a0;
-    u8 temp_a0_2;
-    u8 temp_a0_3;
-    u8 temp_a0_4;
-    u8 *temp_t2;
-    u8 *temp_t2_10;
-    u8 *temp_t2_11;
-    u8 *temp_t2_12;
-    u8 *temp_t2_13;
-    u8 *temp_t2_14;
-    u8 *temp_t2_15;
-    u8 *temp_t2_16;
-    u8 *temp_t2_2;
-    u8 *temp_t2_3;
-    u8 *temp_t2_4;
-    u8 *temp_t2_5;
-    u8 *temp_t2_6;
-    u8 *temp_t2_7;
-    u8 *temp_t2_8;
-    u8 *temp_t2_9;
-    TextureA208 *temp_t3;
-    PackageA208 *temp_v0;
-    u8 *var_a2;
-    u8 *var_a2_2;
-    u8 *var_t2;
+    s32 base;
+    s32 count;
+    s32 i;
+    s32 total;
+    s32 size1;
+    s32 size2;
+    s32 size3;
+    s32 size4;
+    s32 pitch;
+    s32 lim;
+    s32 line;
+    u32 x;
+    u16 off;
+    u8 *texels;
+    u8 *ptr;
+    u8 *cursor;
+    TextureA208 *tex;
+    PackageA208 *pkg;
 
-    func_802364D0(arg1);
-    temp_s3 = func_8023648C(arg1) & 0xFFFF;
-    temp_s0 = temp_s3 + 0x58;
-    temp_s2 = func_8023648C(arg1) & 0xFFFF;
-    temp_s0_2 = temp_s0 + temp_s2;
-    temp_s1 = func_8023648C(arg1) & 0xFFFF;
-    temp_s0_3 = (temp_s0_2 + temp_s1 + 0xF) & ~0xF;
-    temp_s6 = func_8023648C(arg1) & 0xFFFF;
-    temp_v0 = func_801043F8(temp_s0_3 + temp_s6, 3, 0);
-    temp_fp = (u8 *)(((u32)temp_v0 + 0x5B) & ~7U);
-    var_s0 = temp_fp;
-    if (temp_s3 != 0) {
-        temp_v0->unk40 = temp_fp;
-        var_s0 = temp_fp + temp_s3;
+    func_802364D0(handle);
+    size1 = func_8023648C(handle) & 0xFFFF;
+    total = size1 + 0x58;
+    size2 = func_8023648C(handle) & 0xFFFF;
+    total += size2;
+    size3 = func_8023648C(handle) & 0xFFFF;
+    total += size3;
+    total = (total + 0xF) & -0x10;
+    size4 = func_8023648C(handle) & 0xFFFF;
+    pkg = func_801043F8(total + size4, 3, 0);
+    texels = (u8 *)(((u32)pkg + 0x5B) & ~7U);
+    ptr = texels;
+    if (size1 != 0) {
+        pkg->unk40 = texels;
+        ptr = texels + size1;
     }
-    if (temp_s2 != 0) {
-        temp_v0->unk44 = var_s0;
-        var_s0 += temp_s2;
+    if (size2 != 0) {
+        pkg->unk44 = ptr;
+        ptr += size2;
     }
-    if (temp_s1 != 0) {
-        temp_v0->unk48 = var_s0;
-        var_s0 += temp_s1;
+    if (size3 != 0) {
+        pkg->unk48 = ptr;
+        ptr += size3;
     }
-    temp_v0->unkC = func_8023648C(arg1);
-    temp_v0->unkE = func_8023648C(arg1);
-    temp_v0->unk10 = func_8023648C(arg1);
-    temp_v0->unk12 = func_8023648C(arg1);
-    temp_v0->unk4C = (u8 *)(((u32)var_s0 + 0xF) & ~0xFU);
-    temp_v0->unk3C = 0xF;
-    temp_v0_2 = func_8023646C(arg1);
-    temp_v0->unk3C = (u32) (((((s32) temp_v0->unk3C & ~0x80) | (temp_v0_2 & 0x80)) & ~0x7F) | (temp_v0_2 & 0x7F));
-    temp_s0_4 = func_8023646C(arg1) & 0xFF;
-    sp18 = func_80104EA4(arg1);
-    func_80104EC4(temp_fp, temp_s3 + temp_s2 + temp_s1, 1, arg1);
-    func_80104EC4(temp_v0->unk4C, temp_s6, 1, arg1);
-    var_s0_2 = temp_s0_4 - 1;
-    if (temp_s0_4 != 0) {
+    pkg->unkC = func_8023648C(handle);
+    pkg->unkE = func_8023648C(handle);
+    pkg->unk10 = func_8023648C(handle);
+    pkg->unk12 = func_8023648C(handle);
+    ptr = (u8 *)(((u32)ptr + 0xF) & ~0xFU);
+    pkg->unk4C = ptr;
+    pkg->unk3C.half = 0xF;
+    x = func_8023646C(handle);
+    pkg->unk3C.word = ((((pkg->unk3C.word & ~0x80) | (x & 0x80)) & ~0x7F) | (x & 0x7F));
+    count = func_8023646C(handle) & 0xFF;
+    base = func_80104EA4(handle);
+    func_80104EC4(texels, (size1 + size2) + size3, 1, handle);
+    func_80104EC4(pkg->unk4C, size4, 1, handle);
+    if (count != 0) {
+        i = count - 1;
         do {
-            func_80104EC4(&patch, 4, 1, arg1);
-            temp_v0_3 = patch.offset - sp18;
-            patch.offset = temp_v0_3;
-            temp_t2 = temp_fp + (temp_v0_3 & 0xFFFF & 0xFFF8);
-            temp_t3 = &D_8002C1B0[patch.index];
-            switch (patch.kind) {                         /* irregular */
+            func_80104EC4(&patch, 4, 1, handle);
+            off = patch.offset - base;
+            patch.offset = off;
+            cursor = texels + (((off & 0xFFFF) & 0xFFF8));
+            tex = &D_8002C1B0[patch.index];
+            switch (patch.kind) {
             case 10:
-                temp_t2_2 = temp_t2 + 8;
-                (*(u32 *)(temp_t2 + 0x0)) = 0xF5180000;
-                (*(u32 *)(temp_t2 + 0x4)) = (u32) (((temp_t3->size.bytes[3] & 0xF) << 0xE) | ((((u32) temp_t3->size.word >> 4) & 0xF0) | 0x07000000));
-                temp_t2_3 = temp_t2_2 + 8;
-                (*(u32 *)(temp_t2 + 0x8)) = (u32) ((((u32) ((temp_t3->size.bytes[0] * 2) + 7) >> 3) << 9) | 0xF5180000);
-                (*(u32 *)(temp_t2_2 + 0x4)) = (u32) (((temp_t3->size.bytes[3] & 0xF) << 0xE) | (((u32) temp_t3->size.word >> 4) & 0xF0));
-                temp_t2_4 = temp_t2_3 + 8;
-                (*(u32 *)(temp_t2_2 + 0x8)) = 0xF2000000;
-                (*(u32 *)(temp_t2_3 + 0x4)) = (u32) (((((temp_t3->size.bytes[0] - 1) * 4) & 0xFFF) << 0xC) | (((temp_t3->size.bytes[1] - 1) * 4) & 0xFFF));
-                (*(u32 *)(temp_t2_3 + 0x8)) = 0xFD180000;
-                temp_t2_5 = temp_t2_4 + 8;
-                (*(u32 *)(temp_t2_4 + 0x4)) = (s32) temp_t3->unkC;
-                var_a2 = temp_t2_5 + 8;
-                (*(u32 *)(temp_t2_4 + 0x8)) = 0xE6000000;
-                (*(u32 *)(temp_t2_5 + 0x4)) = 0;
-                (*(u32 *)(temp_t2_5 + 0x8)) = 0xF3000000;
-                temp_a0 = temp_t3->size.bytes[0];
-                var_a1 = temp_a0 >> 1;
-                var_v1 = 0x800;
-                if ((s32) var_a1 > 0) {
-                    var_v1 = var_a1 + 0x7FF;
+                GFX_PUT(cursor, 0xF5180000,
+                        ((tex->size.bytes[3] & 0xF) << 0xE) | ((((u32)tex->size.word >> 4) & 0xF0) | 0x07000000));
+                GFX_PUT(cursor, ((((u32)((tex->size.bytes[0] * 2) + 7)) >> 3) << 9) | 0xF5180000,
+                        ((tex->size.bytes[3] & 0xF) << 0xE) | (((u32)tex->size.word >> 4) & 0xF0));
+                GFX_PUT(cursor, 0xF2000000,
+                        ((((tex->size.bytes[0] - 1) * 4) & 0xFFF) << 12) | (((tex->size.bytes[1] - 1) * 4) & 0xFFF));
+                GFX_PUT(cursor, 0xFD180000, tex->unkC);
+                GFX_PUT(cursor, 0xE6000000, 0);
+                pitch = tex->size.bytes[0] >> 1;
+                lim = (tex->size.bytes[0] * tex->size.bytes[1]) - 1;
+                if (lim >= 0x800) {
+                    lim = 0x7FF;
                 }
-                var_a0 = (temp_a0 * temp_t3->size.bytes[1]) - 1;
-                if (var_a0 >= 0x800) {
-                    var_a0 = 0x7FF;
-                }
-                var_a0_2 = ((var_a0 & 0xFFF) << 0xC) | 0x07000000;
-                if ((s32) var_a1 <= 0) {
-                    var_v0 = var_a0_2 | var_v1;
-                } else {
-block_26:
-                    var_v0 = var_a0_2 | ((u32)var_v1 / var_a1);
-                }
-block_28:
-                (*(u32 *)(var_a2 + 0x4)) = var_v0;
+                line = (s32)pitch > 0 ? pitch + 0x7FF : 0x800;
+                GFX_PUT(cursor, 0xF3000000,
+                        ((((lim & 0xFFF) << 12) | 0x07000000)) |
+                            ((s32)pitch > 0 ? line / pitch : line));
                 break;
             case 14:
-                (*(u32 *)(temp_t2 + 0x0)) = 0xFD180000;
-                temp_t2_6 = temp_t2 + 8;
-                (*(u32 *)(temp_t2 + 0x4)) = (s32) temp_t3->unkC;
-                var_a2 = temp_t2_6 + 8;
-                (*(u32 *)(temp_t2 + 0x8)) = 0xE6000000;
-                (*(u32 *)(temp_t2_6 + 0x4)) = 0;
-                (*(u32 *)(temp_t2_6 + 0x8)) = 0xF3000000;
-                temp_a0_2 = temp_t3->size.bytes[0];
-                var_a1 = temp_a0_2 >> 1;
-                var_v1 = 0x800;
-                if ((s32) var_a1 > 0) {
-                    var_v1 = var_a1 + 0x7FF;
+                GFX_PUT(cursor, 0xFD180000, tex->unkC);
+                GFX_PUT(cursor, 0xE6000000, 0);
+                pitch = tex->size.bytes[0] >> 1;
+                lim = (tex->size.bytes[0] * tex->size.bytes[1]) - 1;
+                if (lim >= 0x800) {
+                    lim = 0x7FF;
                 }
-                var_a0_3 = (temp_a0_2 * temp_t3->size.bytes[1]) - 1;
-                if (var_a0_3 >= 0x800) {
-                    var_a0_3 = 0x7FF;
-                }
-                var_a0_2 = ((var_a0_3 & 0xFFF) << 0xC) | 0x07000000;
-                if ((s32) var_a1 > 0) {
-                    goto block_26;
-                }
-                var_v0 = var_a0_2 | var_v1;
-                goto block_28;
+                line = (s32)pitch > 0 ? pitch + 0x7FF : 0x800;
+                GFX_PUT(cursor, 0xF3000000,
+                        ((((lim & 0xFFF) << 12) | 0x07000000)) |
+                            ((s32)pitch > 0 ? line / pitch : line));
+                break;
             case 3:
-                temp_t2_7 = temp_t2 + 8;
-                temp_t2_8 = temp_t2_7 + 8;
-                temp_t2_9 = temp_t2_8 + 8;
-                temp_t2_10 = temp_t2_9 + 8;
-                temp_t2_11 = temp_t2_10 + 8;
-                (*(u32 *)(temp_t2 + 0x0)) = 0xF5100000;
-                (*(u32 *)(temp_t2 + 0x4)) = (u32) (((temp_t3->size.bytes[3] & 0xF) << 0xE) | ((((u32) temp_t3->size.word >> 4) & 0xF0) | 0x07000000));
-                temp_t2_12 = temp_t2_11 + 8;
-                (*(u32 *)(temp_t2 + 0x8)) = (u32) ((((u32) ((temp_t3->size.bytes[0] >> 1) + 7) >> 3) << 9) | 0xF5000000);
-                (*(u32 *)(temp_t2_7 + 0x4)) = (u32) (((temp_t3->size.bytes[3] & 0xF) << 0xE) | (((u32) temp_t3->size.word >> 4) & 0xF0));
-                var_a2_2 = temp_t2_12;
-                (*(u32 *)(temp_t2_7 + 0x8)) = 0xF2000000;
-                (*(u32 *)(temp_t2_8 + 0x4)) = (u32) (((((temp_t3->size.bytes[0] - 1) * 4) & 0xFFF) << 0xC) | (((temp_t3->size.bytes[1] - 1) * 4) & 0xFFF));
-                (*(u32 *)(temp_t2_8 + 0x8)) = 0xF5000100;
-                (*(u32 *)(temp_t2_9 + 0x4)) = 0x06000000;
-                (*(u32 *)(temp_t2_9 + 0x8)) = 0xFD100000;
-                var_t2 = temp_t2_12 + 8;
-                (*(u32 *)(temp_t2_10 + 0x4)) = (s32) temp_t3->unkC;
-                (*(u32 *)(temp_t2_10 + 0x8)) = 0xE6000000;
-                (*(u32 *)(temp_t2_11 + 0x4)) = 0;
-                (*(u32 *)(temp_t2_11 + 0x8)) = 0xF3000000;
-                temp_a0_3 = temp_t3->size.bytes[0];
-                var_a1_2 = temp_a0_3 >> 4;
-                var_v1_2 = 0x800;
-                if (var_a1_2 != 0) {
-                    var_v1_2 = var_a1_2 + 0x7FF;
+                GFX_PUT(cursor, 0xF5100000,
+                        ((tex->size.bytes[3] & 0xF) << 0xE) | ((((u32)tex->size.word >> 4) & 0xF0) | 0x07000000));
+                GFX_PUT(cursor, ((((u32)((tex->size.bytes[0] >> 1) + 7)) >> 3) << 9) | 0xF5000000,
+                        ((tex->size.bytes[3] & 0xF) << 0xE) | (((u32)tex->size.word >> 4) & 0xF0));
+                GFX_PUT(cursor, 0xF2000000,
+                        ((((tex->size.bytes[0] - 1) * 4) & 0xFFF) << 12) | (((tex->size.bytes[1] - 1) * 4) & 0xFFF));
+                GFX_PUT(cursor, 0xF5000100, 0x06000000);
+                GFX_PUT(cursor, 0xFD100000, tex->unkC);
+                GFX_PUT(cursor, 0xE6000000, 0);
+                pitch = tex->size.bytes[0] >> 4;
+                lim = (((tex->size.bytes[0] * tex->size.bytes[1]) + 3) >> 2) - 1;
+                if (lim >= 0x800) {
+                    lim = 0x7FF;
                 }
-                var_a0_4 = ((s32) ((temp_a0_3 * temp_t3->size.bytes[1]) + 3) >> 2) - 1;
-                if (var_a0_4 >= 0x800) {
-                    var_a0_4 = 0x7FF;
-                }
-                var_a0_5 = ((var_a0_4 & 0xFFF) << 0xC) | 0x07000000;
-                if (var_a1_2 == 0) {
-                    var_v0_2 = var_a0_5 | var_v1_2;
-                } else {
-block_40:
-                    var_v0_2 = var_a0_5 | ((u32)var_v1_2 / var_a1_2);
-                }
-block_42:
-                temp_t2_13 = var_t2 + 8;
-                temp_t2_14 = temp_t2_13 + 8;
-                (*(u32 *)(var_a2_2 + 0x4)) = var_v0_2;
-                (*(u32 *)(var_t2 + 0x0)) = 0xE7000000;
-                (*(u32 *)(var_t2 + 0x4)) = 0;
-                (*(u32 *)(var_t2 + 0x8)) = 0xFD100000;
-                (*(u32 *)(temp_t2_13 + 0x4)) = (s32) temp_t3->unk8;
-                (*(u32 *)(temp_t2_13 + 0x8)) = 0xE6000000;
-                (*(u32 *)(temp_t2_14 + 0x4)) = 0;
-                (*(u32 *)(temp_t2_14 + 0x8)) = 0xF0000000;
-                (*(u32 *)((temp_t2_14 + 8) + 0x4)) = 0x0603C000;
+                line = pitch != 0 ? pitch + 0x7FF : 0x800;
+                GFX_PUT(cursor, 0xF3000000,
+                        ((((lim & 0xFFF) << 12) | 0x07000000)) |
+                            (pitch != 0 ? line / pitch : line));
+                GFX_PUT(cursor, 0xE7000000, 0);
+                GFX_PUT(cursor, 0xFD100000, tex->unk8);
+                GFX_PUT(cursor, 0xE6000000, 0);
+                GFX_PUT(cursor, 0xF0000000, 0x0603C000);
                 break;
             case 7:
-                temp_t2_15 = temp_t2 + 8;
-                temp_t2_16 = temp_t2_15 + 8;
-                var_a2_2 = temp_t2_16;
-                (*(u32 *)(temp_t2 + 0x0)) = 0xFD100000;
-                var_t2 = temp_t2_16 + 8;
-                (*(u32 *)(temp_t2 + 0x4)) = (s32) temp_t3->unkC;
-                (*(u32 *)(temp_t2 + 0x8)) = 0xE6000000;
-                (*(u32 *)(temp_t2_15 + 0x4)) = 0;
-                (*(u32 *)(temp_t2_15 + 0x8)) = 0xF3000000;
-                temp_a0_4 = temp_t3->size.bytes[0];
-                var_a1_2 = temp_a0_4 >> 4;
-                var_v1_2 = 0x800;
-                if (var_a1_2 != 0) {
-                    var_v1_2 = var_a1_2 + 0x7FF;
+                GFX_PUT(cursor, 0xFD100000, tex->unkC);
+                GFX_PUT(cursor, 0xE6000000, 0);
+                pitch = tex->size.bytes[0] >> 4;
+                lim = (((tex->size.bytes[0] * tex->size.bytes[1]) + 3) >> 2) - 1;
+                if (lim >= 0x800) {
+                    lim = 0x7FF;
                 }
-                var_a0_6 = ((s32) ((temp_a0_4 * temp_t3->size.bytes[1]) + 3) >> 2) - 1;
-                if (var_a0_6 >= 0x800) {
-                    var_a0_6 = 0x7FF;
-                }
-                var_a0_5 = ((var_a0_6 & 0xFFF) << 0xC) | 0x07000000;
-                if (var_a1_2 != 0) {
-                    goto block_40;
-                }
-                var_v0_2 = var_a0_5 | var_v1_2;
-                goto block_42;
+                line = pitch != 0 ? pitch + 0x7FF : 0x800;
+                GFX_PUT(cursor, 0xF3000000,
+                        ((((lim & 0xFFF) << 12) | 0x07000000)) |
+                            (pitch != 0 ? line / pitch : line));
+                GFX_PUT(cursor, 0xE7000000, 0);
+                GFX_PUT(cursor, 0xFD100000, tex->unk8);
+                GFX_PUT(cursor, 0xE6000000, 0);
+                GFX_PUT(cursor, 0xF0000000, 0x0603C000);
+                break;
             }
-            var_s0_2 -= 1;
-        } while (var_s0_2 != 0);
+        } while (i-- != 0);
     }
-    arg0->result = temp_v0;
-    func_80104DE0(arg1);
+    arg0->result = pkg;
+    func_80104DE0(handle);
 }

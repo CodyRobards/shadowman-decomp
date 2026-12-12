@@ -1,155 +1,202 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern void *D_8005E9F0;
-extern s32 D_8005E9F8;
-extern M2C_UNK D_8005EA30;
-extern void *D_80061A10;
-extern M2C_UNK D_80061A20;
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+} Vec3f;
+typedef struct 
+{
+  s8 nx;
+  s8 ny;
+  s8 nz;
+  u8 used;
+  u8 r;
+  u8 g;
+  u8 b;
+  u8 a;
+} LitColor;
+typedef struct 
+{
+  LitColor *color;
+  s32 saved;
+} LitSave;
+typedef struct 
+{
+  u8 pad0[4];
+  Vec3f pos;
+  f32 radius;
+  f32 range;
+  u8 pad18[4];
+  u8 r;
+  u8 g;
+  u8 b;
+  u8 pad1F;
+  Vec3f lastPos;
+} Light;
+typedef struct 
+{
+  u16 vtx;
+  u16 pad2;
+  u16 color;
+} LitPoly;
+typedef struct 
+{
+  u16 area;
+  u8 pad2[6];
+  u16 polyCount;
+  u8 padA[0xE];
+  s16 x;
+  s16 y;
+  s16 z;
+  u16 radius;
+  u8 pad20[8];
+} LitGroup;
+typedef struct 
+{
+  u8 pad0[6];
+  u16 firstPoly;
+  u8 pad8[0xA];
+} LitArea;
+typedef struct 
+{
+  u8 pad0[0x14];
+  LitArea *areas;
+  s16 *verts;
+  u8 pad1C[4];
+  LitPoly *polys;
+} LitWorld;
+typedef struct 
+{
+  u8 pad0[8];
+  LitGroup *groups;
+  u8 padC[0x14];
+  s16 groupCount;
+} LitMap;
+extern LitMap *D_8005E9F0;
+extern LitColor *D_8005E9F8;
+extern Vec3f D_8005EA30;
+extern LitWorld *D_80061A10;
+extern LitSave D_80061A20[];
 extern u32 D_80069720;
+inline static float inline_fn(f32 arg0, f32 arg1)
+{
+  return arg0 * arg1;
+}
 
-typedef struct { unsigned char pad[4]; int value; } __repair_field_4;
-void func_80237054(void *arg0) {
-                            u32 count_next;
-    f32 sp0[3];
-    f32 sp10[3];
-    f32 sp20;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f0_5;
-    f32 temp_f0_6;
-    f32 temp_f11;
-    f32 temp_f11_2;
-    f32 temp_f11_3;
-    f32 temp_f11_4;
-    f32 temp_f11_5;
-    f32 temp_f11_6;
-    f32 temp_f13;
-    f32 temp_f13_2;
-    f32 temp_f2;
-    f32 temp_f4;
-    f32 temp_f5;
-    s32 var_a3;
-    s32 var_t1;
-    s32 var_t4;
-    s32 var_t8;
-    s8 var_t0;
-    u16 *var_t7;
-    void *temp_a2;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *var_t2;
-    void *var_t3;
-    f32 temp;
+inline static float inline_fn2(f32 arg0, f32 arg1)
+{
+  return arg0 / arg1;
+}
 
-    temp_f5 = M2C_FIELD(arg0, f32 *, 0x14);
-    if (temp_f5 != 0.0f) {
-        temp_f0 = M2C_FIELD(arg0, f32 *, 4);
-        sp0[0] = temp_f0;
-        temp_f11 = M2C_FIELD(arg0, f32 *, 8);
-        M2C_FIELD(arg0, f32 *, 0x20) = temp_f0;
-        sp0[1] = temp_f11;
-        temp_f0_2 = M2C_FIELD(arg0, f32 *, 0xC);
-        M2C_FIELD(arg0, f32 *, 0x24) = temp_f11;
-        sp0[2] = temp_f0_2;
-        M2C_FIELD(arg0, f32 *, 0x28) = temp_f0_2;
-        sp0[0] -= M2C_FIELD(&D_8005EA30, f32 *, 0);
-        sp0[1] -= M2C_FIELD(&D_8005EA30, f32 *, 4);
-        sp0[2] = temp_f0_2 - M2C_FIELD(&D_8005EA30, f32 *, 8);
-        var_t7 = M2C_FIELD(D_8005E9F0, u16 **, 8);
-        var_t8 = 0;
-        if (M2C_FIELD(D_8005E9F0, s16 *, 0x20) > 0) {
-            var_t2 = (s8 *) var_t7 + 8;
-            for (;;) {
-                temp_f13 = (f32) M2C_FIELD(var_t2, s16 *, 0x10) - sp0[0];
-                sp10[0] = temp_f13;
-                temp_f2 = (f32) M2C_FIELD(var_t2, s16 *, 0x12) - sp0[1];
-                sp10[1] = temp_f2;
-                temp_f0_3 = (f32) M2C_FIELD(var_t2, s16 *, 0x14) - sp0[2];
-                sp10[2] = temp_f0_3;
-                temp_f11_2 = M2C_FIELD(arg0, f32 *, 0x10) + (f32) M2C_FIELD(var_t2, u16 *, 0x16);
-                if (!((temp_f11_2 * temp_f11_2) <= ((temp_f13 * temp_f13) + (temp_f2 * temp_f2) + (temp_f0_3 * temp_f0_3))) && (var_t4 = 0, var_t3 = M2C_FIELD(D_80061A10, s32 *, 0x20) + (M2C_FIELD((M2C_FIELD(D_80061A10, s32 *, 0x14) + (*var_t7 * 0x12)), u16 *, 6) * 6), (M2C_FIELD(var_t2, u16 *, 0) != 0))) {
-loop_6:
-                    temp_v1 = M2C_FIELD(D_80061A10, s32 *, 0x18) + (M2C_FIELD(var_t3, u16 *, 0) * 6);
-                    temp_f4 = (f32) M2C_FIELD(temp_v1, s16 *, 0) - sp0[0];
-                    sp10[0] = temp_f4;
-                    temp_f0_4 = (f32) M2C_FIELD(temp_v1, s16 *, 2) - sp0[1];
-                    sp10[1] = temp_f0_4;
-                    temp_f0_5 = (f32) M2C_FIELD(temp_v1, s16 *, 4) - sp0[2];
-                    temp_f13_2 = (temp_f4 * temp_f4) + (temp_f0_4 * temp_f0_4) + (temp_f0_5 * temp_f0_5);
-                    sp10[2] = temp_f0_5;
-                    if (!(temp_f5 <= temp_f13_2) && (temp_a2 = D_8005E9F8 + (M2C_FIELD(var_t3, u16 *, 4) * 8), temp_f11_3 = (f32) M2C_FIELD(temp_a2, s8 *, 0) * temp_f4, sp20 = temp_f11_3, temp_f11_4 = temp_f11_3 + ((f32) M2C_FIELD(temp_a2, s8 *, 1) * sp10[1]), sp20 = temp_f11_4, sp20 = (temp_f11_4 + ((f32) M2C_FIELD(temp_a2, s8 *, 2) * sp10[2])) * *(f32 *)0x202410, !(sp20 <= 0.0f))) {
-                        temp_f0_6 = sp20 * sp20;
-                        sp20 = temp_f0_6;
-                        if (temp_f13_2 != 0.0f) {
-                            sp20 = temp_f0_6 / temp_f13_2;
-                        }
-                        temp = *(f32 *)0x202414;
-                        do { temp_f11_5 = temp - (temp_f13_2 / temp_f5); } while (0);
-                        temp_f11_6 = temp_f11_5 * temp_f11_5 * sp20;
-                        if ((u32) D_80069720 < 0xFA0U) {
-                            if (M2C_FIELD(temp_a2, u8 *, 3) == 0) {
-                                temp_v1_2 = (D_80069720 * 8) + &D_80061A20;
-                                count_next = D_80069720 + 1;
-                                M2C_FIELD(temp_v1_2, M2C_UNK **, 0) = temp_a2;
-                                D_80069720 = count_next;
-                                ((__repair_field_4 *)temp_v1_2)->value = (s32) ((__repair_field_4 *)temp_a2)->value;
-                                M2C_FIELD(temp_a2, u8 *, 3) = 1U;
-                            }
-                            var_t0 = (s32) (temp_f11_6 * (f32) M2C_FIELD(arg0, u8 *, 0x1C)) + (u8) ((__repair_field_4 *)temp_a2)->value;
-                            var_t1 = (s32) (temp_f11_6 * (f32) M2C_FIELD(arg0, u8 *, 0x1D)) + M2C_FIELD(temp_a2, u8 *, 5);
-                            var_a3 = (s32) (temp_f11_6 * (f32) M2C_FIELD(arg0, u8 *, 0x1E)) + M2C_FIELD(temp_a2, u8 *, 6);
-                            if (var_t0 >= 0x100) {
-                                var_t0 = -1;
-                            }
-                            if (var_t1 >= 0x100) {
-                                var_t1 = 0xFF;
-                            }
-                            if (var_a3 >= 0x100) {
-                                var_a3 = 0xFF;
-                            }
-                            ((__repair_field_4 *)temp_a2)->value = var_t0;
-                            M2C_FIELD(temp_a2, u8 *, 5) = (u8) var_t1;
-                            M2C_FIELD(temp_a2, u8 *, 6) = (u8) var_a3;
-                            goto block_20;
-                        }
-                    } else {
-block_20:
-                        var_t4 += 1;
-                        var_t3 += 6;
-                        if (var_t4 >= (s32) M2C_FIELD(var_t2, u16 *, 0)) {
-                            goto block_21;
-                        }
-                        goto loop_6;
-                    }
-                } else {
-block_21:
-                    var_t8 += 1;
-                    var_t2 += 0x28;
-                    var_t7 += 20;
-                    if (var_t8 < M2C_FIELD(D_8005E9F0, s16 *, 0x20)) {
-                        continue;
-                    }
-                }
-                break;
-            }
-        }
+void func_80237054(Light *light)
+{
+  Vec3f pos;
+  Vec3f d;
+  f32 dot;
+  f32 range;
+  f32 lightRadius;
+  f32 dist;
+  f32 f;
+  LitGroup *grp;
+  s32 r;
+  s32 g;
+  s32 b;
+  s32 i;
+  s32 j;
+  LitPoly *poly;
+  LitColor *c;
+  s16 *v;
+  range = light->range;
+  if (range == 0.0f)
+  {
+    return;
+  }
+  lightRadius = light->radius;
+  pos.x = light->pos.x;
+  light->lastPos.x = pos.x;
+  pos.y = light->pos.y;
+  light->lastPos.y = pos.y;
+  pos.z = light->pos.z;
+  light->lastPos.z = pos.z;
+  pos.x -= D_8005EA30.x;
+  pos.y -= D_8005EA30.y;
+  pos.z -= D_8005EA30.z;
+  grp = D_8005E9F0->groups;
+  for (i = 0; i < D_8005E9F0->groupCount; i++, grp++)
+  {
+    f32 rad;
+    d.x = grp->x - pos.x;
+    d.y = grp->y - pos.y;
+    d.z = grp->z - pos.z;
+    rad = lightRadius + grp->radius;
+    if ((rad * rad) <= ((d.z * d.z) + ((d.x * d.x) + (d.y * d.y))))
+    {
+      continue;
     }
+    poly = &D_80061A10->polys[D_80061A10->areas[grp->area].firstPoly];
+    for (j = 0; j < grp->polyCount; j++, poly++)
+    {
+      v = &D_80061A10->verts[poly->vtx * 3];
+      d.x = v[0] - pos.x;
+      d.y = v[1] - pos.y;
+      d.z = v[2] - pos.z;
+      dist = ((d.x * d.x) + (d.y * d.y)) + (d.z * d.z);
+      if (range <= dist)
+      {
+        continue;
+      }
+      c = &D_8005E9F8[poly->color];
+      {
+        f32 *out = &dot;
+        *out = c->nx * d.x;
+        *out += c->ny * d.y;
+        *out = ((*out) + (c->nz * d.z)) * (*((f32 *) 0x202410));
+      }
+      if (dot <= 0.0f)
+      {
+        continue;
+      }
+      dot = inline_fn(dot, dot);
+      if (dist != 0.0f)
+      {
+        dot = inline_fn2(dot, dist);
+      }
+      f = (*((f32 *) 0x202414)) - inline_fn2(dist, range);
+      f = inline_fn(inline_fn(f, f), dot);
+      r = inline_fn(f, light->r);
+      g = inline_fn(f, light->g);
+      b = inline_fn(f, light->b);
+      if (D_80069720 >= 4000)
+      {
+        return;
+      }
+      if (c->used == 0)
+      {
+        D_80061A20[D_80069720].color = c;
+        D_80061A20[D_80069720].saved = *((s32 *) (&c->r));
+        D_80069720++;
+        c->used = 1;
+      }
+      r += c->r;
+      g += c->g;
+      b = b + c->b;
+      if (r >= 0x100)
+      {
+        r = 0xFF;
+      }
+      if (g >= 0x100)
+      {
+        g = 0xFF;
+      }
+      if (b >= 0x100)
+      {
+        b = 0xFF;
+      }
+      c->r = r;
+      c->g = g;
+      c->b = b;
+    }
+
+  }
+
 }

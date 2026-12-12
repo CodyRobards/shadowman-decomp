@@ -16,8 +16,7 @@ void func_802A7D38(Obj *arg0, f32 arg1) {
 
     if (arg0->flags & 2) {
         do { d.x = D_80075568[9] - arg0->pos.x; } while (0);
-        __repair_rows: { do { do { d.y = D_80075568[10] - arg0->pos.y; } while (0); } while (0); }
-if (0) goto __repair_rows;
+        { do { do { d.y = D_80075568[10] - arg0->pos.y; } while (0); } while (0); }
         do { do { do { d.z = D_80075568[11] - arg0->pos.z; } while (0); } while (0); } while (0);
         v = arg0->vel;
         func_8025D960(&v, arg1);

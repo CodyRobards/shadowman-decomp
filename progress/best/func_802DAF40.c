@@ -1,7 +1,8 @@
 typedef struct { s16 id; s16 w; u8 h; u8 x; u8 y; u8 pad; } Entry;
 typedef struct { u8 pad0[0x36]; u16 flags; } Obj;
 extern Entry D_2D70B0[];
-extern f32 D_8002D200[];
+extern f32 D_8002D200;
+extern f32 D_8002D204;
 extern s32 D_8000030C;
 extern u32 D_80000318;
 extern s8 D_80046390;
@@ -13,13 +14,16 @@ extern s32 D_800590C0;
 s32 func_80236450(void *, s32);
 void func_80103B98(s32);
 void func_8022953C(void *);
-void func_8021FB8C(s32, s32, int, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+void func_8021FB8C(s16, s16, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 static inline u32 toU32(f32 x, const f32 *limit) {
+    u32 t;
     if (!(*limit <= x)) {
-        return (s32)x;
+        t = (s32)x;
+    } else {
+        t = (s32)(x - *limit) | 0x80000000;
     }
-    return (s32)(x - *limit) | 0x80000000;
+    return t;
 }
 
 void func_802DAF40(Obj *obj) {
@@ -42,9 +46,9 @@ void func_802DAF40(Obj *obj) {
             }
             alpha = 0xFF;
         }
-        func_8021FB8C(D_2D70B0[D_80046391].x, D_2D70B0[D_80046391].y,
-                      D_2D70B0[D_80046391].w * D_8002D200[0], D_2D70B0[D_80046391].h * D_8002D200[1],
-                      D_2D70B0[D_80046391].w, D_2D70B0[D_80046391].h, D_80046394, 0, 0, 2, 0xFF, 0xFF, 0xFF, alpha);
+        { Entry *e = &D_2D70B0[D_80046391]; s32 x = e->x; s32 y = e->y; s32 w = e->w; s32 h = e->h;
+        func_8021FB8C(x, y, w * D_8002D200, h * D_8002D204,
+                      w, h, D_80046394, 0, 0, 2, 0xFF, 0xFF, 0xFF, alpha); }
         if (D_80046392 >= *(const f32 *)0x2D70FC) {
             func_80103B98(D_80046394);
             D_80046394 = 0;

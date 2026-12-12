@@ -122,17 +122,19 @@ void func_80258170(void *arg0)
       var_a1 = D_80052774;
       if (var_a1 != 0)
     {
-      temp_fv1f_2 = *((f32 *) 0x20381C);
-      temp_ft0f = *((f32 *) 0x203814);
-      temp_ft0 = *((f32 *) 0x203818);
+      f32 threshold = *(f32 *)0x20380C;
+      f32 gain = *(f32 *)0x203810;
+      temp_ft0f = *(f32 *)0x203814;
+      temp_ft0 = *(f32 *)0x203818;
+      temp_fv1f_2 = *(f32 *)0x20381C;
       loop_26:
       if (((__repair_record_temp_s0 *) temp_s0)->field_0 != 3)
       {
         temp_fv1 = *((f32 *) (((char *) temp_s4) + 0x10));
         temp_fv0f_2 = temp_fv1 - ((__repair_record_temp_s0 *) temp_s0)->field_10;
-        if ((*((f32 *) 0x20380C)) < fabsf(temp_fv0f_2))
+        if (threshold < fabsf(temp_fv0f_2))
         {
-          var_fv0f = temp_fv0f_2 * (*((f32 *) 0x203810));
+          var_fv0f = temp_fv0f_2 * gain;
           if (var_fv0f < 0.0f)
           {
             if (var_fv0f < temp_ft0f)
@@ -191,4 +193,5 @@ void func_80258170(void *arg0)
   }
 
 }
+
 

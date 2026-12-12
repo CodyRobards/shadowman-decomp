@@ -111,7 +111,9 @@ void func_802AAFC8(TrailObject *object)
                 func_8023F818(&rotation, 0.97814f);
                 func_8023F58C(&rotation, &direction, &object->velocity);
                 damping = *(f32 *)0x216500;
-                goto damp;
+                object->velocity.x *= damping;
+                object->velocity.y *= damping;
+                object->velocity.z *= damping;
             }
         } else if (object->arrived == 0) {
             object->arrived++;

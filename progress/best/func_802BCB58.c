@@ -1,4 +1,3 @@
-#define __builtin_sqrtf __builtin_fabsf  
 typedef struct 
 {
   f32 x;
@@ -30,6 +29,11 @@ extern W2BCB58 D_80075518;
 extern P2BCB58 D_80075568;
 extern V2BCB58 *D_8007BDF0;
 extern V2BCB58 *D_8007BE2C;
+inline static E2BCB58 *inline_fn(E2BCB58 *arg0)
+{
+  return arg0;
+}
+
 void func_802BCB58(void)
 {
   V2BCB58 v;
@@ -43,9 +47,9 @@ void func_802BCB58(void)
   V2BCB58 *p;
   func_8011BA20(&v, 0, 0xC);
   i = 5;
-  if (((D_8007BDF0 == NULL) || (D_8007BDF0 != D_8007BE2C)) || (D_800458F0 != 0))
+  if (((D_8007BDF0 == 0) || (D_8007BDF0 != D_8007BE2C)) || (D_800458F0 != 0))
   {
-    e = &D_80075518.ents[i];
+    e = inline_fn(&D_80075518.ents[i]);
     if (e->f2C != 0.0f)
     {
       e->f2C = e->f2C - (e->f2C * (*((f32 *) 0x218084)));
@@ -67,7 +71,7 @@ void func_802BCB58(void)
     else
     {
       p = D_8007BDF0;
-      if (p != NULL)
+      if (p != 0)
       {
         set:
         D_8007BE2C = p;
@@ -105,11 +109,13 @@ void func_802BCB58(void)
       j = 0;
       if (n > 0)
       {
+        f32 target = *(const f32 *)0x2180B0;
+        f32 factor = *(const f32 *)0x2180B4;
         do
         {
           f32 f = D_80075518.ents[i].f2C;
+          D_80075518.ents[i].f2C = f + ((target - f) * factor);
           j++;
-          D_80075518.ents[i].f2C = f + (((*((f32 *) 0x2180B0)) - f) * (*((f32 *) 0x2180B4)));
         }
         while (j < n);
       }
@@ -117,4 +123,5 @@ void func_802BCB58(void)
     }
   }
 }
+
 
