@@ -64,8 +64,7 @@ void func_80278B74(s32 arg0) {
     o->unk5B = 0x2E;
     o->unk65 = 0xD;
     o->unk68 = D_800313F8;
-    o->unk78 = o->unk7C;
-    o->unk6C = tbl[*(s16 *)0x2123D4];
+    { extern s16 D_2123D4; o->unk78 = o->unk7C; o->unk6C = tbl[D_2123D4]; }
     o->unk70 = D_8003188C;
     o->unk130 = -1;
     o->unk3C = D_8004ED60;
