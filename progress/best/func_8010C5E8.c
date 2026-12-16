@@ -19,6 +19,7 @@ s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
                 f32 var_f12;
 
     { __typeof__(*(f32 *)((u8 *)D_8006A4FC + 0x24)) __load_first = *(f32 *)((u8 *)D_8006A4FC + 0x24); temp_f5 = *(f32 *)((u8 *)arg1 + 0) - __load_first; }
+    sp14[0] = temp_f5;
     temp_f0 = *(f32 *)((u8 *)arg1 + 4) - *(f32 *)((u8 *)D_8006A4FC + 0x28);
     sp14[1] = temp_f0;
     temp_f4 = *(f32 *)((u8 *)arg1 + 8) - *(f32 *)((u8 *)D_8006A4FC + 0x2C);

@@ -41,13 +41,6 @@ void func_802316D4(Mdl316D4 *m)
   s32 i;
   s32 j;
   Grp316D4 *g = m->groups;
-  f32 halfC;
-  f32 threshC;
-  if (m->numGroups == 0) {
-    return;
-  }
-  halfC = *(const f32 *)0x202288;
-  threshC = *(const f32 *)0x20228C;
   for (i = 0; i < m->numGroups; g++, i++)
   {
     s32 count = g->count;
@@ -65,7 +58,11 @@ void func_802316D4(Mdl316D4 *m)
     f32 cz;
     f32 best;
     f32 r;
+    f32 halfC;
+    f32 threshC;
     u32 tmp;
+    halfC = *((f32 *) 0x202288);
+    threshC = *((f32 *) 0x20228C);
     minX = (maxX = v->x);
     minY = (maxY = v->y);
     minZ = (maxZ = v->z);
@@ -119,7 +116,7 @@ void func_802316D4(Mdl316D4 *m)
       }
     }
 
-    r = sqrtf(best);
+    r = __builtin_fabsf(best);
     g->cx = cx;
     g->cy = cy;
     g->cz = cz;
@@ -135,3 +132,4 @@ void func_802316D4(Mdl316D4 *m)
   }
 
 }
+

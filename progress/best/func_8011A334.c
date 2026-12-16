@@ -36,23 +36,34 @@ extern u16 D_8002882C;
 
 s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s32 stream)
 {
-    s16 node = 0;
-    s16 segment = 0;
-    s16 written = 0;
+    u16 *__base_D_8002882A;
+    s16 node;
+    s16 segment;
+    s16 written;
     DecodeTable *table;
     DecodeNode *nodes;
+    u16 temp;
+    u16 *sample;
+    segment = 0;
+    node = 0;
+    written = 0;
 
     *advance = 0;
     table = segments[0].table;
     nodes = table->nodes;
     if (length > 0) {
-        u16 *remaining = &D_8002882C;
-        u16 *buffer = &D_8002882A;
+        u16 *remaining;
+        u16 *buffer;
+        remaining = &D_8002882C;
+        __base_D_8002882A = &D_8002882A;
+        buffer = __base_D_8002882A;
         do {
-            if (*remaining != 0) {
-                u16 bits = *buffer;
+            temp = *remaining;
+            if (temp != 0) {
+                u16 bits;
                 u16 token;
                 s32 kind;
+                bits = *buffer;
                 *remaining -= 1;
                 *buffer = bits << 1;
                 if (bits & 0x8000) {
@@ -68,36 +79,38 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
                 kind = token & 0xF00;
                 node = 0;
                 if (kind == 0 || kind == 0xF00) {
-                    out[written++] = token;
+                    out[written] = token;
+                    written++;
                 } else if ((s16)token == 0x900) {
-                    u16 prefix = *buffer;
+                    
                     s32 count;
-                    u16 *sample;
+                    bits = *buffer;
                     if (!func_8011A160(buffer, table->extraBits, 1, 0, stream)) {
                         return -1;
                     }
-                    sample = &out[written++];
+                    sample = &out[written];
+                    written++;
                     count = D_8002882C;
-                    token = prefix | (*buffer >> count);
+                    token = bits | (*buffer >> count);
                     *buffer <<= 16 - count;
                     *sample = token;
                 } else if (kind == 0xA00) {
-                    s16 i = 0;
-                    DecodeSequence *sequence = &table->sequences[token & 0xFF];
-                    u16 *samples = &out[written];
+                    s16 i;
+                    DecodeSequence *sequence;
+                    i = 0;
+                    do { do { sequence = &table->sequences[token & 0xFF]; } while (0); } while (0);
+                    sample = &out[written];
                     if (sequence->count > 0) {
                         do {
-                            samples[i] = sequence->samples[i].sample;
+                            sample[i] = sequence->samples[i].sample;
                             i++;
                         } while (i < sequence->count);
                     }
                     written += i;
                 } else if (kind == 0xB00) {
-                    if (written < length) {
-                        do {
-                            out[written++] = 0;
-                        } while (written < length);
-                    }
+                    while (written < length) {
+                      out[written++] = 0;
+                  }
                     while (length >= segments[segment].start + segments[segment].count) {
                         (*advance)++;
                         segment++;
@@ -112,7 +125,7 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
                     nodes = table->nodes;
                 }
             } else {
-                if (!func_8011A160(&D_8002882A, 16, 1, 0, stream)) {
+                if (!func_8011A160(__base_D_8002882A, 16, 1, 0, stream)) {
                     return -1;
                 }
                 *remaining += 16;

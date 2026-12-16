@@ -96,7 +96,7 @@ else if (!D_800755F8) {
     inp = &frame.input;
     frame.direction.x = inp->y * rotp[1] + inp->z * rotp[2];
     frame.direction.y = inp->y * rotp[4] + inp->z * rotp[5];
-    frame.direction.z = inp->y * rotp[7] + inp->z * rotp[8];
+    frame.direction.z = inp->y * rotp[7] + rotp[8] * inp->z;
 } else {
     f32 x, y, z;
     f32 (*rot)[3] = frame.matrix;

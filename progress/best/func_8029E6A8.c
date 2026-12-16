@@ -49,7 +49,6 @@ void func_8029E6A8(void *arg0)
   f32 temp_f9;
   f32 temp_f9_2;
   f32 temp_f9_3;
-  f32 temp_f9_4;
   f32 var_f0;
   s32 temp_a0;
   s32 temp_v0;
@@ -139,8 +138,8 @@ void func_8029E6A8(void *arg0)
       var_v1 = (u32)temp_f0_7;
       var_f0_1 = inline_fn(0x215D94);
       var_t0 = var_v1;
-      temp_f9_4 = (*((f32 *) (((char *) arg0) + 0x4C)));
-      temp_f9_4 *= var_f0_1;
+      temp_f0_7 = (*((f32 *) (((char *) arg0) + 0x4C)));
+      temp_f0_7 *= var_f0_1;
     }
     else
     {
@@ -149,8 +148,8 @@ void func_8029E6A8(void *arg0)
       var_v1_2 = (u32)temp_f0_8;
       var_f0_2 = ((*((f32 *) (((char *) arg0) + 0x54))) / (*((f32 *) (((char *) arg0) + 0x50)))) * inline_fn(0x215DA0);
       var_t0 = var_v1_2;
-      temp_f9_4 = var_f0_2;
-      temp_f9_4 *= ((*((f32 *) (((char *) arg0) + 0x4C))));
+      temp_f0_7 = var_f0_2;
+      temp_f0_7 *= ((*((f32 *) (((char *) arg0) + 0x4C))));
     }
     var_v1_3 = &sp40;
     scale = *(const f32 *)0x215DA4;
@@ -186,7 +185,7 @@ void func_8029E6A8(void *arg0)
     while (var_v1_3 < ((char *) &sp40[16]));
     if (D_8002C1B0 != 0)
     {
-      func_8021E990(*((f32 *) (((char *) arg0) + 0)), *((f32 *) (((char *) arg0) + 4)), *((f32 *) (((char *) arg0) + 8)), temp_f9_4, temp_f9_4, inline_fn(0x215DAC), (s32) sp40[0], (s32) sp40[1], (s32) sp40[2], (s32) sp40[3], D_8002C1B0);
+      func_8021E990(*((f32 *) (((char *) arg0) + 0)), *((f32 *) (((char *) arg0) + 4)), *((f32 *) (((char *) arg0) + 8)), temp_f0_7, temp_f0_7, inline_fn(0x215DAC), (s32) sp40[0], (s32) sp40[1], (s32) sp40[2], (s32) sp40[3], D_8002C1B0);
     }
   }
 }

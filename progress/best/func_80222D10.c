@@ -174,8 +174,8 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
           EMIT(0xF5000000 | (((u32)((tex[4] >> 1) + 7) >> 3) << 9), TILE_FLAGS);
           EMIT(0xF2000000, TILE_SIZE);
           cmd = dl++;
-          cmd->w1 = 0x06000000;
           cmd->w0 = 0xF5000100;
+          cmd->w1 = 0x06000000;
           EMIT(0xFD100000, texWords[3]);
           EMIT(0xE6000000, 0);
           cmd = dl++;
@@ -237,9 +237,9 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
                 temp_a0_6 = ((s32) var_a2) & 0xFFFF;
                 var_a2 += 2;
                 temp_a0_7 = temp_t2 + temp_a0_6;
-                temp_v0_3 = ((temp_a0_7 + 1) * 2) & 0xFF;
-                *((s32 *) (((s8 *) var_a1) + 0)) = (s32) ((temp_t0 | (temp_v0_3 << 8)) | (((temp_a0_7 + 2) * 2) & 0xFF));
-                *((s32 *) (((s8 *) var_a1) + (-4))) = (s32) (((temp_t0 | ((temp_a0_7 << 9) & 0xFE00)) | temp_v0_3) | 0x06000000);
+                temp_lo = ((temp_a0_7 + 1) * 2); temp_v0_3 = temp_lo & 0xFF;
+                *((s32 *) (((s8 *) var_a1) + 0)) = (s32) ((temp_t0 | (((temp_a0_7 + 2) * 2) & 0xFF)) | (temp_v0_3 << 8));
+                *((s32 *) (((s8 *) var_a1) + (-4))) = (s32) ((temp_t0 | temp_v0_3) | (((temp_a0_7 << 9) & 0xFE00) | 0x06000000));
               }
               while (temp_t5 >= (((s32) var_a2) & 0xFFFF));
             }

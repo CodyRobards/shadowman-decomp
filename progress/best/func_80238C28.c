@@ -29,6 +29,7 @@ extern s32 D_80069838;
 extern s16 *D_800698A0;
 
 void func_80238C28(void *arg0) {
+    __typeof__(D_8006973C) mode;
     f32 sp10[3];
     f32 sp20[3];
     f32 k80;
@@ -55,8 +56,11 @@ void func_80238C28(void *arg0) {
     s8 *var_a2;
     s8 var_v0;
     u8 byte0;
+  u8 byte0_web;
     u8 byte1;
+  u8 byte1_web;
     u8 byte2;
+  u8 byte2_web;
     void **p9750;
     u32 var_a1;
     void *temp_a0;
@@ -83,15 +87,15 @@ void func_80238C28(void *arg0) {
         colors[2] = byte2;
         var_a2 = temp_v0 + 8;
         if ((*(u16 *)((s8 *)arg0 + 0x7E)) & 8) {
-            byte0 = D_8005E9E4.r;
-            (*(u8 *)((s8 *)var_a2 + 4)) = byte0;
-            (*(u8 *)((s8 *)temp_v0 + 8)) = byte0;
-            byte1 = D_8005E9E4.g;
-            (*(u8 *)((s8 *)var_a2 + 5)) = byte1;
-            (*(u8 *)((s8 *)var_a2 + 1)) = byte1;
-            byte2 = D_8005E9E4.b;
-            (*(u8 *)((s8 *)var_a2 + 6)) = byte2;
-            (*(u8 *)((s8 *)var_a2 + 2)) = byte2;
+            byte0_web = D_8005E9E4.r;
+            (*(u8 *)((s8 *)var_a2 + 4)) = byte0_web;
+            (*(u8 *)((s8 *)temp_v0 + 8)) = byte0_web;
+            byte1_web = D_8005E9E4.g;
+            (*(u8 *)((s8 *)var_a2 + 5)) = byte1_web;
+            (*(u8 *)((s8 *)var_a2 + 1)) = byte1_web;
+            byte2_web = D_8005E9E4.b;
+            (*(u8 *)((s8 *)var_a2 + 6)) = byte2_web;
+            (*(u8 *)((s8 *)var_a2 + 2)) = byte2_web;
             temp_fv0f = *(f32 *)0x20247C;
             (*(s8 *)((s8 *)var_a2 + 8)) = (s8) (s32) (-D_8002D2C8 * temp_fv0f);
             (*(s8 *)((s8 *)var_a2 + 9)) = (s8) (s32) (-D_8002D2CC * temp_fv0f);
@@ -108,35 +112,35 @@ void func_80238C28(void *arg0) {
             xx = x * matrix[0];
             y = (f32)position[1];
             yx = y * matrix[1];
-            xy = x * matrix[3];
             yy = y * matrix[4];
+            xy = x * matrix[3];
             z = (f32)position[2];
             zy = z * matrix[5];
             sp20[1] = (xy + yy + zy) + matrix[10];
             zx = z * matrix[2];
             tx = matrix[9];
-            xz = x * matrix[6];
             yz = y * matrix[7];
             zz = z * matrix[8];
+            xz = x * matrix[6];
             xx = (xx + yx + zx) + tx;
             var_a3 = D_800698A0;
             var_a1 = 0;
             sp20[0] = xx;
             sp20[2] = (xz + yz + zz) + matrix[11];
-            if (D_8006973C != 0) {
+            do { do { mode = D_8006973C; } while (0); } while (0);
+            if (mode != 0) {
                 void *temp_v0_2_a1;
                 u32 topBit = 0x80000000;
-                s16 inactive = -1;
                 f32 zero = 0.0f;
                 s32 *lightCount = &D_80069838;
-                var_a0 = (s8 *) var_a3 + 0x1E;
                 temp_v0_2_a1 = var_a2 + 0xA;
+                var_a0 = (s8 *) var_a3 + 0x1E;
                 k80 = *(f32 *)0x202480;
                 k84 = *(f32 *)0x202484;
                 temp_ft0 = k84;
                 k88 = *(f32 *)0x202488;
 loop_6:
-                if ((*var_a3 != inactive) && (temp_fv0 = sp20[0] - (*(f32 *)((s8 *)var_a0 + (-0x1A))), sp10[0] = temp_fv0, temp_fv0_2 = sp20[1] - (*(f32 *)((s8 *)var_a0 + (-0x16))), sp10[1] = temp_fv0_2, temp_fv0f_2 = sp20[2] - (*(f32 *)((s8 *)var_a0 + (-0x12))), sp10[2] = temp_fv0f_2, temp_fv1 = (temp_fv0 * temp_fv0) + (temp_fv0_2 * temp_fv0_2) + (temp_fv0f_2 * temp_fv0f_2), temp_fv0_3 = (*(f32 *)((s8 *)var_a0 + (-0xA))), (temp_fv1 < temp_fv0_3))) {
+                if ((*var_a3 != (-1)) && (temp_fv0 = sp20[0] - (*(f32 *)((s8 *)var_a0 + (-0x1A))), sp10[0] = temp_fv0, temp_fv0_2 = sp20[1] - (*(f32 *)((s8 *)var_a0 + (-0x16))), sp10[1] = temp_fv0_2, temp_fv0f_2 = sp20[2] - (*(f32 *)((s8 *)var_a0 + (-0x12))), sp10[2] = temp_fv0f_2, temp_fv1 = (temp_fv0 * temp_fv0) + (temp_fv0_2 * temp_fv0_2) + (temp_fv0f_2 * temp_fv0f_2), temp_fv0_3 = (*(f32 *)((s8 *)var_a0 + (-0xA))), (temp_fv1 < temp_fv0_3))) {
                     u32 component;
                     temp_fv0f_2 = k80 - temp_fv1 / temp_fv0_3;
                     temp_fv0_4 = (f32)*((u8 *)var_a0 + (-2)) * temp_fv0f_2;

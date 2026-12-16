@@ -62,7 +62,8 @@ s8 func_8023646C();
 s16 func_8023648C();
 s32 func_802364D0();
 void func_8023A208();
-extern s32 D_8002D400;
+typedef struct { s32 value; } __repair_global_s32;
+extern __repair_global_s32 D_8002D400;
 extern s32 D_8002D404;
 extern s32 D_8005E9FC;
 extern s32 D_800619D0;
@@ -90,6 +91,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     u8 *ptr;
     u32 i;
     s32 cnt;
+    s32 temp;
 
     flag = 0;
     n = 0;
@@ -133,7 +135,8 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         n = 0;
         break;
     }
-    size1 = ((a * 9 * 2 + 3) & ~3) + 0x54;
+    temp = ((a * 9 * 2 + 3) & ~3) + 0x54;
+    size1 = temp;
     size2 = size1 + ((n * 6 + 3) & ~3);
     size3 = size2 + ((c * 6 + 3) & ~3);
     size4 = size3 + ((f * 4 + 3) & ~3);
@@ -155,11 +158,11 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     obj->m36 = c;
     obj->m38 = f;
     obj->m3A = e;
-    obj->m3C = 15;
     D_8002D404 += total;
     obj->m34 = d;
-    D_8002D400++;
+    D_8002D400.value++;
     obj->m46 = func_8023648C(r);
+    obj->m3C = 15;
     obj->m48 = func_8023648C(r);
     obj->m4A = func_8023648C(r);
     obj->m40 = func_8023648C(r);
@@ -192,7 +195,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
             obj->parts->count = cnt;
             obj->parts->n1 = func_8023648C(r);
             obj->parts->p4 = func_80103878(obj->parts->n1, 2, 0);
-            ptr = func_80103878(obj->m32 * (obj->parts->count * 6), 2, 0);
+            ptr = func_80103878(obj->parts->count * (6 * obj->m32), 2, 0);
         } else {
             cnt = func_8023648C(r);
             obj->parts = func_801043F8(cnt * 12, 2, 0);

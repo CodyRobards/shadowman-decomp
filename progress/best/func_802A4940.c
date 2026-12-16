@@ -57,8 +57,10 @@ void func_802A4940(void *arg0)
   f32 var_fa0;
   f32 var_fz;
   u32 v;
+  f32 temp;
   temp_fv0 = (((Arg0 *) arg0)->m54 * (*((f32 *) 0x216178))) + (*((f32 *) 0x21617C));
-  if (!((*((f32 *) 0x216180)) <= temp_fv0))
+  temp = *((f32 *) 0x216180);
+  if (!(temp <= temp_fv0))
   {
     var_s1 = (s32) temp_fv0;
   }
@@ -69,15 +71,13 @@ void func_802A4940(void *arg0)
   temp_fv0f_2 = ((Arg0 *) arg0)->mC;
   if (temp_fv0f_2 <= 0.0f)
   {
-    var_s2 = 0;
-    if (var_s1 != 0)
-    {
-      temp_fs1 = *((f32 *) 0x216184);
-      temp_fs0f = *((f32 *) 0x216188);
-      temp_fs2 = *((f32 *) 0x21618C);
-      temp_fs0 = *((f32 *) 0x216190);
-      do
-      {
+    
+    
+      
+      
+      
+for (var_s2 = 0; var_s2 < ((u32) var_s1); var_s2 += 1) { temp_fs1 = *((f32 *) 0x216184); temp_fs0f = *((f32 *) 0x216188); temp_fs2 = *((f32 *) 0x21618C); temp_fs0 = *((f32 *) 0x216190);
+
         temp_v0 = func_802A3AD0(&D_80075568, func_80113AD0() % 2);
         if (temp_v0 != 0)
         {
@@ -142,13 +142,9 @@ void func_802A4940(void *arg0)
             ((T1 *) temp_v0_2)->m54 = var_fv0f_a2;
           }
           ((T1 *) temp_v0_2)->m5C = ((T1 *) temp_v0_2)->m5C + func_8022EBE8(var_fa0);
- do { ((T1 *) temp_v0_2)->m70 = *((f32 *) 0x2161A8); } while (0);
-          ((T1 *) temp_v0_2)->m58 = ((T1 *) temp_v0_2)->m58 + (func_8022EC3C(*((f32 *) 0x2161AC)) + (*((f32 *) 0x2161B0)));
+ do { ((T1 *) temp_v0_2)->m70 = *((f32 *) 0x2161A8); ((T1 *) temp_v0_2)->m58 = ((T1 *) temp_v0_2)->m58 + (func_8022EC3C(*((f32 *) 0x2161AC)) + (*((f32 *) 0x2161B0))); } while (0);
         }
-        var_s2 += 1;
-      }
-      while (var_s2 < ((u32) var_s1));
-    }
+}
     if (((u32) var_s1) >= 5U)
     {
       ((Arg0 *) arg0)->mC = *((f32 *) 0x2161B4);

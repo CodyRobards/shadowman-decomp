@@ -79,7 +79,6 @@ void func_802662B4(s32 arg0)
   Vec662B4 *op;
   f32 speed;
   s32 result;
-  s32 *effect;
   func_8011BA20(&first, 0, sizeof(first));
   func_8011BA20(&second, 0, sizeof(second));
   switch (arg0)
@@ -176,8 +175,7 @@ void func_802662B4(s32 arg0)
   }
   if (result != 0)
   {
-    effect = &D_80075508[arg0];
- do { if ((*effect) == 0) { *effect = func_80109918((s32) D_8007558C, 0x7F, *((s16 *) 0x216C08)); } func_8026B618(arg0, 1); } while (0);
+ do { if ((D_80075508[arg0]) == 0) { D_80075508[arg0] = func_80109918((s32) D_8007558C, 0x7F, *((s16 *) 0x216C08)); } func_8026B618(arg0, 1); } while (0);
     func_8026B718(arg0, -1);
     func_8022B114(3, 2.0f, 1.0f, 0.0f);
   }

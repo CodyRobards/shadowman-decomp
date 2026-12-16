@@ -40,10 +40,6 @@ void func_80104980(s16, s32, s32, s32);
 s32 func_801186D0(u8 *, u8 *, ...);
 void func_80221CE8(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
 void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
-inline static int inline_fn()
-{
-  return 255;
-}
 
 void func_8025F550(void)
 {
@@ -52,12 +48,13 @@ void func_8025F550(void)
   s32 item;
   s32 row;
   s32 y;
-  func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, inline_fn(), inline_fn(), inline_fn(), inline_fn());
+  func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, ((int) (255)), ((int) (255)), ((int) (255)), ((int) (255)));
   if (D_80074C39 < 17)
   {
     if (D_800309F0[D_80074C39].enabled)
     {
-      f32 scale = *((f32 *) 0x20b3c8);
+      f32 scale;
+      scale = *((f32 *) 0x20b3c8);
       func_80221CE8(D_100F80, D_800309F0[D_80074C39].labels[D_8007DC06], 160, 194, 2, color, scale, scale);
       func_801186D0(buf, D_20B32C, D_80030610[D_800309F0[D_80074C39].statsIndex][1]);
       func_80221CE8(D_100F80, buf, 207, 188, 2, color, scale, scale);
@@ -70,7 +67,8 @@ void func_8025F550(void)
     {
       if (D_80074C39 == 19)
       {
-        f32 scale = *((f32 *) 0x20b3cc);
+        f32 scale;
+        scale = *((f32 *) 0x20b3cc);
         func_80221CE8(D_100F80, D_80030C34[D_8007DC06], 160, 194, 2, color, scale, scale);
       }
     }
@@ -78,16 +76,18 @@ void func_8025F550(void)
   row = 0;
   func_801186D0(buf, D_20B3BC, D_80075F48);
   item = 0;
-  y = 19;
   {
-    f32 scale = *((f32 *) 0x20b3d0);
+    f32 scale;
+    scale = *((f32 *) 0x20b3d0);
     func_80221CE8(D_100F80, buf, 233, 188, 0, color, scale, scale);
     func_80221CE8(D_100F80, D_20B3C4, 246, 210, 0, color, scale, scale);
-    do
-    {
-      s32 col = 0;
-      s32 x = 180;
-      MenuEntry *entry = &D_800309F0[item];
+    for (; row < 5; row++) {
+      s32 col;
+      s32 x;
+      MenuEntry *entry;
+      col = 0;
+      do { x = 180; } while (0);
+      entry = &D_800309F0[item];
       scale = 0.0f;
       do
       {
@@ -97,7 +97,8 @@ void func_8025F550(void)
         }
         if (D_800309F0[item].enabled)
         {
-          s32 icon = item;
+          s32 icon;
+          icon = item;
           if ((item == 0) && D_80030BD0)
           {
             icon = 17;
@@ -118,26 +119,21 @@ void func_8025F550(void)
               D_80074C31 ^= 1;
               func_80104980(D_80074C30 + 0x4d, D_80074C28, (s32) D_8004AE08, (s32) D_8004AE18);
             }
-            func_8021F8CC(*((f32 *) 0x20b3d4), *((f32 *) 0x20b3d8), scale, scale, D_8002D200, D_8002D204, 104, 70, D_80074C28 + 0x200, D_80074C28, 0, 1, inline_fn(), inline_fn(), inline_fn(), inline_fn());
+            func_8021F8CC(*((f32 *) 0x20b3d4), *((f32 *) 0x20b3d8), scale, scale, D_8002D200, D_8002D204, 104, 70, D_80074C28 + 0x200, D_80074C28, 0, 1, ((int) (255)), ((int) (255)), ((int) (255)), ((int) (255)));
           }
-          do
           {
- do { func_8021F8CC(x, y, scale, scale, D_8002D200, D_8002D204, 24, 18, D_80074C24[icon] + 0x200, D_80074C24[icon], 0, 1, inline_fn(), inline_fn(), inline_fn(), inline_fn()); } while (0);
+ { func_8021F8CC(x, ((19) + row * 17), scale, scale, D_8002D200, D_8002D204, 24, 18, D_80074C24[icon] + 0x200, D_80074C24[icon], 0, 1, ((int) (255)), ((int) (255)), ((int) (255)), ((int) (255))); }
           }
-          while (0);
         }
-        x += 28;
+        do { x += 28; } while (0);
         col++;
         entry++;
         item++;
       }
       while (col < 4);
-      y += 17;
-      row++;
     }
-    while (row < 5);
   }
   draw_cursor:
-  func_8021F8CC((D_80074C37 * 28) + 179, (D_80074C38 * 17) + 17, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 20, D_80074C24[18] + 0x20, D_80074C24[18], 0, 0, inline_fn(), inline_fn(), inline_fn(), inline_fn());
+  func_8021F8CC((D_80074C37 * 28) + 179, (D_80074C38 * 17) + 17, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 20, D_80074C24[18] + 0x20, D_80074C24[18], 0, 0, ((int) (255)), ((int) (255)), ((int) (255)), ((int) (255)));
 
 }

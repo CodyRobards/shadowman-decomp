@@ -22,7 +22,6 @@ void func_8026B17C(void *arg0)
   s32 temp_v1_2;
   u32 var_a0;
   s32 var_s5;
-  s32 var_v1;
   s32 var_v0;
   void *temp_a0;
   void *temp_s0;
@@ -53,7 +52,7 @@ void func_8026B17C(void *arg0)
       }
       else
       {
-        temp = ((s32) (temp_fv0 - temp_fv0f)) | 0x80000000;
+        temp = ((s32) (temp_fv0 - temp_fv0f)); temp = temp | 0x80000000;
       }
       var_a0 = temp;
       temp_s7 = (*((s32 *) (((s8 *) temp_v1) + 4))) + (var_a0 * 8);
@@ -65,7 +64,7 @@ void func_8026B17C(void *arg0)
           {
             u8 *bp = D_8007DB78;
             u32 bb;
- do { do { bb = temp_s4; } while (0); temp_s3 = bp + (bb * 4); } while (0);
+ do { bb = temp_s4; temp_s3 = bp + (bb * 4); } while (0);
           }
           temp_fs0 = *((f32 *) 0x20E318);
           var_s5 = 0;
@@ -149,7 +148,7 @@ void func_8026B17C(void *arg0)
               if ((*((u8 *) (((s8 *) temp_s0_2) + 0x70))) != 0xFF)
               {
                 temp_a0 = *((s32 **) (((s8 *) temp_s0_2) + 0x64));
-                var_v1 = 0;
+                temp_v1_2 = 0;
                 {
                   u8 *color = *((u8 **) (((s8 *) temp_a0) + 0x28));
                   if ((*((u16 *) (((s8 *) temp_a0) + 0x3A))) != 0)
@@ -157,23 +156,23 @@ void func_8026B17C(void *arg0)
                     do
                     {
                       color[7] = *((u8 *) (((s8 *) temp_s0_2) + 0x70));
-                      var_v1 += 1;
+                      temp_v1_2 += 1;
                     }
-                    while (var_v1 < ((s32) (*((u16 *) (((s8 *) temp_a0) + 0x3A)))));
+                    while (temp_v1_2 < ((s32) (*((u16 *) (((s8 *) temp_a0) + 0x3A)))));
                   }
                 }
               }
               if (temp_s4 == 1)
               {
+                *((f32 *) (((s8 *) temp_s0_2) + 0x18)) = *((f32 *) ((f32 *) 0x20E320));
                 *((f32 *) (((s8 *) temp_s0_2) + 0x1C)) = 0.0f;
                 *((f32 *) (((s8 *) temp_s0_2) + 0x20)) = 0.0f;
-                *((f32 *) (((s8 *) temp_s0_2) + 0x18)) = *((f32 *) ((f32 *) 0x20E320));
               }
               else
               {
                 *((f32 *) (((s8 *) temp_s0_2) + 0x18)) = 0.0f;
-                *((f32 *) (((s8 *) temp_s0_2) + 0x20)) = 0.0f;
                 *((f32 *) (((s8 *) temp_s0_2) + 0x1C)) = *((f32 *) ((f32 *) 0x20E324));
+                *((f32 *) (((s8 *) temp_s0_2) + 0x20)) = 0.0f;
               }
               if ((*((u8 *) (((s8 *) temp_s1) + 0x10))) & 1)
               {
@@ -192,12 +191,8 @@ void func_8026B17C(void *arg0)
               {
                 *((s32 *) (((s8 *) temp_s0_2) + 0x80)) += (*((u8 *) (((s8 *) temp_s1) + 0xF))) * 0x10;
               }
+              func_8024727C(temp_s0_2, *((s16 *) (((s8 *) arg0) + 0x14)));
               var_s5 += 0x14;
-              do
-              {
-                func_8024727C(temp_s0_2, *((s16 *) (((s8 *) arg0) + 0x14)));
-              }
-              while (0);
               var_a0 += 1;
               if (var_a0 < ((u8) (*((u8 *) (((s8 *) temp_s7) + 0)))))
               {

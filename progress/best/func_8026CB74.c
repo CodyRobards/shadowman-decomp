@@ -21,7 +21,7 @@ typedef struct { char pad0[0x7]; s8 m7; } Rec_temp_v0_3;
 void func_8026CB74(void *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
     s32 sp10;
     s32 sp14;
-    f32 temp_fs0, temp_fs0_2, temp_fs0f, temp_fs0f_2, temp_fs0f_3;
+    f32 temp_fs0, temp_fs0_2, temp_fs0f, temp_fs0f_2;
     f32 temp_fs1, temp_fs1f, temp_fs2, temp_fs2f, temp_fs3, temp_fs3f;
     f32 temp_fs4, temp_fs4f, temp_fs5f;
     f32 temp_fv0, temp_fv0_2, temp_fv0_3, temp_fv0f, temp_fv0f_2;
@@ -77,11 +77,11 @@ void func_8026CB74(void *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
             temp_fs0_2 = temp_fs0 + (func_80113BE0(temp_fs1) * temp_fs5f);
             temp_fs0f_2 = temp_fs3f * (temp_fs0f * ((-func_801132A0(temp_fs1f) * temp_fs5f) + *(f32 *)0x20E4D4) * *(f32 *)0x20E4D8);
             temp_fv0f = *(f32 *)0x20E4DC;
-            temp_fs0f_3 = (temp_fs0f_2 + (func_80113BE0(temp_fs1) * temp_fs5f * temp_fs2)) * temp_fv0f;
+            temp_fs1f = (temp_fs0f_2 + (func_80113BE0(temp_fs1) * temp_fs5f * temp_fs2)) * temp_fv0f;
             var_v1_3 = (temp_s5 * 4);
             temp_v1 = var_v1_3 + sp14;
             ((Rec_temp_v1 *) temp_v1)->m0 = (s16) (s32) (temp_fs0_2 * temp_fv0f);
-            ((Rec_temp_v1 *) temp_v1)->m2 = (s16) (s32) temp_fs0f_3;
+            ((Rec_temp_v1 *) temp_v1)->m2 = (s16) (s32) temp_fs1f;
             if ((*(f32 *)0x20E4E0 < temp_fs3) && (temp_fs3 < *(f32 *)0x20E4E4)) {
 do {
                 temp_v1_2 = (temp_s0 * 8) + temp_s1;

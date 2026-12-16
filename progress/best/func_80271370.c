@@ -98,8 +98,8 @@ void func_80271370(void) {
     if (!(D_8007AFF8->unk44 & 1)) {
         s32 flags = D_8007AFF8->unk44;
         Motion71370 *motion = D_8006A4FC;
-        D_8007AFF8->unk70 = (f32) motion->unk24;
         D_8007AFF8->unk74 = (f32) motion->unk28;
+        D_8007AFF8->unk70 = (f32) motion->unk24;
         D_8007AFF8->unk44 = flags | 1;
         D_8007AFF8->unk78 = (f32) motion->unk2C;
         if (D_8007AFF8->unk51 == 3) {
@@ -196,10 +196,11 @@ void func_80271370(void) {
     temp_f0_4 = (f32) D_8007AFF8->unk68 + *(f32 *)0x213FB8;
     if (!(*(f32 *)0x213FBC <= temp_f0_4)) {
         converted = (s32)temp_f0_4;
+        do { D_8007AFF8->unk68 = (u8) converted; } while (0);
     } else {
         converted = (s32)(temp_f0_4 - *(f32 *)0x213FBC) | 0x80000000U;
+        do { D_8007AFF8->unk68 = (u8) converted; } while (0);
     }
-    D_8007AFF8->unk68 = (u8) converted;
     temp_a0_4 = D_8006A4FC;
     temp_a0_4->unk24 = (f32) (temp_a0_4->unk24 + sp28[0]);
     temp_a0_4->unk28 = (f32) (temp_a0_4->unk28 + sp28[1]);
@@ -251,6 +252,7 @@ block_43:
     }
 block_45:
     if ((u8) D_8007AFF8->unk68 >= 0xC8U) {
+        do { } while (0);
         D_8007AFF8->unk3E = 0;
         D_8007AFF8->unk3D = 0x28;
         D_8006A4FC->unk24 = (f32) D_8007AFF8->unk70;

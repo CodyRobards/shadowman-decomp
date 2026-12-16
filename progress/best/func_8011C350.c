@@ -1,11 +1,15 @@
 f64 func_8011C4D0(f64);
 f64 func_8011C5E0(f64);
-f64 func_8011C350(f64 x, f64 y)
+f64 func_8011C350(f64 x_in, f64 y_in)
 {
+    f64 x;
+    f64 y;
   s32 n;
   f64 base;
   f64 result;
   f64 t;
+    x = x_in;
+    y = y_in;
   n = (s32) y;
   if ((x != (*((f64 *) 0x102B40))) && (y == (*((f64 *) 0x102B40))))
   {
@@ -33,20 +37,13 @@ f64 func_8011C350(f64 x, f64 y)
       f64 step_a1;
       f64 t1;
       do { step_a1 = *((f64 *) 0x102B60); } while (0);
-      y -= step_a1;
-      loop_goto_1:
-      {
  base = x;
+      y -= step_a1;
       do { while ((t1 = y, y -= step_a1, t1 != zc))
       {
         x *= base;
       } } while (0);
-      }
-      if (0)
-      {
-          goto loop_goto_1;
-      }
-    }
+          }
     else
     {
       f64 step_a2;

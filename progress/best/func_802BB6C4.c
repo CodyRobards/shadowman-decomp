@@ -47,9 +47,7 @@ void func_802BB6C4(void *arg0)
   f32 temp_fv1;
   f32 temp_fv1_2;
   f32 angle;
-  f32 var_fv1;
   f32 temp_fv0_3;
-  f32 var_fv1_2;
   s32 temp_a0;
   void *temp_s0;
   void *temp_s1;
@@ -74,7 +72,7 @@ void func_802BB6C4(void *arg0)
       *((f32 *) (((s8 *) temp_s1) + 0x80)) = temp_fs0;
       temp_fv1_2 = (*((f32 *) (base_D_80075568 + 0x24))) - (*((f32 *) (target + 0x0)));
       temp_fv1_2 *= temp_fv1_2;
-      temp_fv0 = inline_fn(base_D_80075568, target);
+      temp_fv0 = ((*((f32 *) (base_D_80075568 + 0x2C))) - (*((f32 *) (target + 0x8))));
       temp_fv0 *= temp_fv0;
       temp_v1 = ((u8 *) __base_D_212078) + (18 * ((*((u8 *) (((s8 *) temp_s1) + 0x40))) * 6));
       temp_fv0_2 = (*((f32 *) (base_D_80075568 + 0x28))) - ((*((f32 *) (target + 0x28))) + (*((f32 *) (((s8 *) temp_v1) + 0x38))));
@@ -92,17 +90,17 @@ void func_802BB6C4(void *arg0)
         {
           if (D_8002D420 & 2)
           {
-            var_fv1 = (((*((f32 *) (base_D_80075568 + 0x1C))) + ((f32) (*((f32 *) 0x217FA8)))) - sp1C) + ((f32) (*((f32 *) 0x217FA8)));
-            if (var_fv1 < 0.0f)
+            temp_fv1_2 = (((*((f32 *) (base_D_80075568 + 0x1C))) + ((f32) (*((f32 *) 0x217FA8)))) - sp1C) + ((f32) (*((f32 *) 0x217FA8)));
+            if (temp_fv1_2 < 0.0f)
             {
-              var_fv1 = var_fv1 + (*((f32 *) 0x217FAC));
+              temp_fv1_2 = temp_fv1_2 + (*((f32 *) 0x217FAC));
             }
             temp_fv0_5 = *((f32 *) 0x217FB0);
-            if (temp_fv0_5 < var_fv1)
+            if (temp_fv0_5 < temp_fv1_2)
             {
-              var_fv1 -= temp_fv0_5;
+              temp_fv1_2 -= temp_fv0_5;
             }
-            if ((*((f32 *) 0x217FB4)) < var_fv1)
+            if ((*((f32 *) 0x217FB4)) < temp_fv1_2)
             {
               angle = sp1C - (*((f32 *) 0x217FB8));
             }
@@ -113,17 +111,17 @@ void func_802BB6C4(void *arg0)
           }
           else
           {
-            var_fv1_2 = ((*((f32 *) (base_D_80075568 + 0x1C))) - sp1C) + (*((f32 *) 0x217FC0));
-            if (var_fv1_2 < 0.0f)
+            temp_fv1_2 = ((*((f32 *) (base_D_80075568 + 0x1C))) - sp1C) + (*((f32 *) 0x217FC0));
+            if (temp_fv1_2 < 0.0f)
             {
-              var_fv1_2 += *((f32 *) 0x217FC4);
+              temp_fv1_2 += *((f32 *) 0x217FC4);
             }
             temp_fv0_6 = *((f32 *) 0x217FC8);
-            if (temp_fv0_6 < var_fv1_2)
+            if (temp_fv0_6 < temp_fv1_2)
             {
-              var_fv1_2 -= temp_fv0_6;
+              temp_fv1_2 -= temp_fv0_6;
             }
-            if ((*((f32 *) 0x217FCC)) < var_fv1_2)
+            if ((*((f32 *) 0x217FCC)) < temp_fv1_2)
             {
               angle = sp1C - (*((f32 *) 0x217FD0));
             }

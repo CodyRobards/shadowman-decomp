@@ -28,10 +28,9 @@ f64 func_8011BDB0(f64 arg0_in)
   f64 base;
   c = *((f64 *) 0x102A60);
   arg0 = arg0_in;
-  do { half = *((f64 *) 0x102A68); } while (0);
-  scaled = half;
-  do { do { do { do { scaled = scaled * (arg0); } while (0); } while (0); } while (0); } while (0);
+  { half = *((f64 *) 0x102A68); }
   base = *((f64 *) 0x102A70);
+  { { { { scaled = (arg0) * (scaled = half); } } } }
   if (c <= arg0)
   {
     n = (s32) (scaled + (*((f64 *) 0x102A78)));

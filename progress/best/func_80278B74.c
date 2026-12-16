@@ -41,11 +41,10 @@ void func_80278B74(s32 arg0) {
     v = func_801043F8(0x168, 2, 0);
     D_8007AFF8->unk94 = v;
     D_8007AFF8->unk92 = v >> 16;
-    o = (O78B74 *)func_8010B5CC(D_8007AFF8->unk94, D_8007AFF8->unk92);
-    D_8007B0C0 = o;
-    D_8004EC84 = 0;
-    D_8004EC28 = -1;
+    D_8007B0C0 = o = (O78B74 *)func_8010B5CC(D_8007AFF8->unk94, D_8007AFF8->unk92);
     o->unk0 = 4;
+    D_8004EC28 = -1;
+    D_8004EC84 = 0;
     func_80270090(2);
     func_8026F6BC(0x2E);
     do { func_8026F6BC(7); } while (0);

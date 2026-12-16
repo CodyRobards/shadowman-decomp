@@ -48,7 +48,7 @@ s32 func_8022C360(s32 arg0, u8 *arg1)
       break;
 
     case 1:
- do { count = arg1[5] * arg1[4]; rest = size - (count * 2); do { alpha = D_80059790 + count + rest; pal = (u16 *) (D_80059790 + count); } while (0); do { n = (rest >> 1) * 3; for (i = 0, k = 0; i < n; i += 3, k++) { D_800597A0[i] = (pal[k] >> 10) * 8; D_800597A0[i + 1] = (pal[k] >> 2) & 0xF8; D_800597A0[i + 2] = (((u8) pal[k]) & 0x1F) * 8; } for (i = 0; i < count; i++) { idx = D_80059790[i] * 3; *(dst++) = D_800597A0[idx]; *(dst++) = D_800597A0[idx + 1]; *(dst++) = D_800597A0[idx + 2]; *(dst++) = alpha[i]; } } while (0); } while (0);
+ do { count = arg1[5] * arg1[4]; rest = size - (count * 2); alpha = D_80059790 + count + rest; pal = (u16 *) (D_80059790 + count); do { n = (rest >> 1) * 3; for (i = 0, k = 0; i < n; i += 3, k++) { D_800597A0[i] = (pal[k] >> 10) * 8; D_800597A0[i + 1] = (pal[k] >> 2) & 0xF8; D_800597A0[i + 2] = (((u8) pal[k]) & 0x1F) * 8; } for (i = 0; i < count; i++) { idx = D_80059790[i] * 3; *(dst++) = D_800597A0[idx]; *(dst++) = D_800597A0[idx + 1]; *(dst++) = D_800597A0[idx + 2]; *(dst++) = alpha[i]; } } while (0); } while (0);
       break;
 
     case 2:

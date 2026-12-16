@@ -40,9 +40,9 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     bottom -= 3;
     outZ.half.hi = top;
     screenHeight = D_8002C110;
-    width = (p[11] & 0xffff0000) | (width & 0xffff);
     height = (screenHeight << 10) / ((s16)newX - (newX >> 16));
     outZ.half.lo = bottom;
+    width = (p[11] & 0xffff0000) | (width & 0xffff);
     if ((s16)right > (s16)origY)
         outY.half.lo = origY;
     if ((s16)bottom > (s16)origZ)

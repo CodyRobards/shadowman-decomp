@@ -39,8 +39,10 @@ case0:
         }
         FADE_TRIGGER(&D_80059848)
         if (D_80059848.remaining <= D_80052774) {
+            s8 temp;
             D_80059848.remaining = 0;
-            if (D_80059848.hold != 0) { D_80059848.hold--; }
+            temp = D_80059848.hold;
+            if (temp != 0) { D_80059848.hold--; }
         } else { D_80059848.remaining -= D_80052774; }
         goto end;
 case1:
@@ -78,31 +80,38 @@ case5:
         } else { D_80059848.remaining -= D_80052774; }
         goto end;
 case6: {
-        s32 i;
+        
         f32 unsignedThreshold;
-        s32 amount = D_80052774 * 2;
+        s32 amount;
+        amount = D_80052774 * 2;
         if (D_80059848.remaining <= (D_80052774 * 2)) {
             opacity = (D_80052774 * 2);
             D_80059848.remaining = 0;
             D_80059848.hold = 0;
             D_80059848.mode = 2;
         } else {
-            s16 remaining = D_80059848.remaining - (D_80052774 * 2);
+            s16 remaining;
+            remaining = D_80059848.remaining - (D_80052774 * 2);
             opacity = (D_80052774 * 2);
             D_80059848.remaining = remaining;
         }
+        (void)&unsignedThreshold;
         unsignedThreshold = *(f32 *)0x202134;
-        i = 0;
+        amount = 0;
         do {
-            u8 *entryPtr = &D_80059540[i];
-            f32 entry = *entryPtr;
-            u32 converted = 0;
+            u8 *entryPtr;
+            f32 entry;
+            u32 converted;
+            do { entryPtr = &D_80059540[amount]; } while (0);
+            entry = *entryPtr;
+            converted = 0;
             if (opacity < entry) {
-                f32 entryValue = entry - opacity;
+                f32 entryValue;
+                entryValue = entry - opacity;
                 if (!(unsignedThreshold <= entryValue)) { converted = (s32)entryValue; } else { converted = (s32)(entryValue - unsignedThreshold) | 0x80000000; }
             }
             *entryPtr = (u8)converted;
-        } while (++i < 256);
+        } while (++amount < 256);
         goto end;
     }
 end:

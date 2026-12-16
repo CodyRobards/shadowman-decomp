@@ -105,11 +105,7 @@ void func_8025E214(void)
                     time += *(f64 *)0x20B2A0;
                 }
                 remaining = (f32)time - period;
-                if (!(*(f32 *)0x20B2A8 <= remaining)) {
-                    D_80074C40 = (s32)remaining;
-                } else {
-                    D_80074C40 = (s32)(remaining - *(f32 *)0x20B2A8) | 0x80000000;
-                }
+                D_80074C40 = (!(*(f32 *)0x20B2A8 <= remaining)) ? (s32)remaining : (s32)(remaining - *(f32 *)0x20B2A8) | 0x80000000;
             }
         } else {
             D_80074C40 = 0;
@@ -122,11 +118,7 @@ void func_8025E214(void)
                 func_801186D0(text, D_20B078, entry->names[D_8007DC06], entry->count);
             } else {
                 const char *name;
-                if (entry->id == 7 && D_80074C32 == 2) {
-                    name = D_80030BD4[D_8007DC06];
-                } else {
-                    name = entry->names[D_8007DC06];
-                }
+                name = (entry->id == 7 && D_80074C32 == 2) ? D_80030BD4[D_8007DC06] : entry->names[D_8007DC06];
                 func_8011BFB0(text, name);
             }
             textY = 205;

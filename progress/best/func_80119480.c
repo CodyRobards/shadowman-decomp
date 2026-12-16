@@ -2,6 +2,7 @@ s32 func_80108BB4();
 void *func_80119FE4();
 void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
 {
+    s32 term;
   volatile unsigned int sp20;
   s16 temp_s6;
   
@@ -112,7 +113,8 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
           {
             var_s1 = (s32) temp_v1_5;
           }
-          var_a2 = var_s1 + ((*((s32 *) (((char *) arg0) + 0x3C))) - 0x10);
+          term = (*((s32 *) (((char *) arg0) + 0x3C))) - 0x10;
+          var_a2 = var_s1 + term;
           if (var_a2 < 0)
           {
             var_a2 = 0;

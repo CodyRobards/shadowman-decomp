@@ -77,7 +77,7 @@ void func_802AE290(Obj_AE290 *arg0)
       }
       {
         s32 tFF;
-        tFF = 0xFF;
+        do { tFF = 0xFF; } while (0);
       if ((f32)d < lim) {
         func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, tFF, 0x46, 0, D_800619F0);
       } else {
@@ -106,8 +106,8 @@ void func_802AE290(Obj_AE290 *arg0)
     } else {
       c = (s32)(f - *(f32 *)0x216710); c = c | 0x80000000;
     }
-    c &= 0xFF;
     func_8025DCDC(draw.unk70, c, c, c);
+    c &= 0xFF;
     func_8025DD7C(&draw, 6, 0x46, -1);
   }
 }

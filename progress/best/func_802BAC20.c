@@ -16,6 +16,19 @@ inline static s32 *inline_fn()
   return &D_80075568;
 }
 
+typedef struct {
+    char pad0[0x4];
+    f32 m4;
+    f32 m8;
+    f32 mC;
+    f32 m10;
+    f32 m14;
+    f32 m18;
+    f32 m1C;
+    f32 m20;
+    f32 m24;
+} Rec_func_802BAC20_hoist_D_800453D8;
+
 s32 func_802BAC20(f32 arg0, f32 arg1)
 {
   s32 *__base_D_8003A4F4;
@@ -46,10 +59,10 @@ f32 __repair_phase_temp_ft2f;
   __base_D_8003A4F4 = &D_8003A4F4;
   __repair_addr = (char *) __base_D_8003A4F4 + (D_8007551C * 0x38);
   temp2 = *(volatile f32 *)(sp + 0x10);
-  do { if ((*((f32 *) (((char *) __repair_addr) + 0x14))) < temp2)
+  { if ((*((f32 *) (((char *) __repair_addr) + 0x14))) < temp2)
   {
     *((f32 *) (((char *) sp) + 0x18)) = -arg1;
-  } } while (0);
+  } }
   func_80239A3C(*((f32 *) (((char *) inline_fn()) + 0x1C)));
   {
     volatile Vec3f *in = (volatile Vec3f *)(sp + 0x10);
@@ -60,25 +73,25 @@ f32 __repair_phase_temp_ft2f;
     f32 z = in->z;
     f32 xx = (x * m[0].x + y * m[0].y) + z * m[0].z;
     f32 yy = (x * m[1].x + y * m[1].y) + z * m[1].z;
-    f32 zz = (x * m[2].x + y * m[2].y) + z * m[2].z;
+    f32 zz = (m[2].x * x + y * m[2].y) + z * m[2].z;
     f32 scale = *(const f32 *)0x217F54;
     temp_ft0_1 = -xx * scale;
     hoist_D_800453D8 = &D_800453D8;
-    *(f32 *)((char *)hoist_D_800453D8 + 0x20) = arg0;
-    *(f32 *)((char *)hoist_D_800453D8 + 0x14) = arg0;
-    *(f32 *)((char *)hoist_D_800453D8 + 4) = *(f32 *)((char *)inline_fn() + 0x24);
-    *(f32 *)((char *)hoist_D_800453D8 + 8) = *(f32 *)((char *)inline_fn() + 0x28);
-    *(f32 *)((char *)hoist_D_800453D8 + 0xC) = *(f32 *)((char *)inline_fn() + 0x2C);
+    ((Rec_func_802BAC20_hoist_D_800453D8 *) hoist_D_800453D8)->m20 = arg0;
+    ((Rec_func_802BAC20_hoist_D_800453D8 *) hoist_D_800453D8)->m14 = arg0;
+    ((Rec_func_802BAC20_hoist_D_800453D8 *) hoist_D_800453D8)->m4 = *(f32 *)((char *)inline_fn() + 0x24);
+    ((Rec_func_802BAC20_hoist_D_800453D8 *) hoist_D_800453D8)->m8 = *(f32 *)((char *)inline_fn() + 0x28);
+    ((Rec_func_802BAC20_hoist_D_800453D8 *) hoist_D_800453D8)->mC = *(f32 *)((char *)inline_fn() + 0x2C);
     out->x = xx;
     out->y = yy;
     temp_ft2f = -zz * scale;
     out->y = arg0;
     out->z = zz;
   }
-  *(f32 *)((char *)hoist_D_800453D8 + 0x1C) = temp_ft0_1;
-  *(f32 *)((char *)hoist_D_800453D8 + 0x10) = temp_ft0_1;
-  *(f32 *)((char *)hoist_D_800453D8 + 0x24) = temp_ft2f;
-  *(f32 *)((char *)hoist_D_800453D8 + 0x18) = temp_ft2f;
+  ((Rec_func_802BAC20_hoist_D_800453D8 *) hoist_D_800453D8)->m1C = temp_ft0_1;
+  ((Rec_func_802BAC20_hoist_D_800453D8 *) hoist_D_800453D8)->m10 = temp_ft0_1;
+  ((Rec_func_802BAC20_hoist_D_800453D8 *) hoist_D_800453D8)->m24 = temp_ft2f;
+  ((Rec_func_802BAC20_hoist_D_800453D8 *) hoist_D_800453D8)->m18 = temp_ft2f;
   func_80234CDC();
   func_80234CE8(temp_s3, *((s32 *) (((char *) hoist_D_800453D8) + 0)));
   func_802657F8();
@@ -88,16 +101,16 @@ f32 __repair_phase_temp_ft2f;
   temp_fv0f_2 = ((f32) (*((f32 *) (((char *) sp) + 0x20))));
   temp_fv0f_2 *= temp_fv1_1;
   *((f32 *) (((char *) hoist_D_800453D8) + 0x14)) = temp2;
-  temp_fv1 = (*((f32 *) (((char *) sp) + 0x28))) * temp_fv1_1;
+  temp_fv1 = temp_fv1_1 * (*((f32 *) (((char *) sp) + 0x28)));
   *((f32 *) (((char *) inline_fn()) + 0x24)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x48));
   *((f32 *) (((char *) inline_fn()) + 0x28)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x4C));
   *((f32 *) (((char *) inline_fn()) + 0x2C)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x50));
   *((f32 *) (((char *) hoist_D_800453D8) + 4)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x48));
-  *((f32 *) (((char *) hoist_D_800453D8) + 8)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x4C));
   *((f32 *) (((char *) hoist_D_800453D8) + 0xC)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x50));
   *((f32 *) (((char *) hoist_D_800453D8) + 0x1C)) = temp_fv0f_2;
   *((f32 *) (((char *) hoist_D_800453D8) + 0x24)) = temp_fv1;
   *((f32 *) (((char *) hoist_D_800453D8) + 0x10)) = temp_fv0f_2;
+  *((f32 *) (((char *) hoist_D_800453D8) + 8)) = *((f32 *) (((char *) hoist_D_800453D8) + 0x4C));
   *((f32 *) (((char *) hoist_D_800453D8) + 0x18)) = temp_fv1;
   func_80234CDC();
   func_80234CE8(temp_s3, *((s32 *) (((char *) hoist_D_800453D8) + 0)));

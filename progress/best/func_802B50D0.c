@@ -69,8 +69,6 @@ void func_802B50D0(Ribbon *ribbon)
     RibbonDraw draw;
     RibbonVec seg[2], radial, transformed;
     RibbonVertex *vertices, *v;
-    RibbonTexture *texture_1;
-    RibbonTexture *texture_2;
     RibbonData *data;
     f32 texHeight, angle, phase, width, t, tStep, phaseStep, radialStep, value;
     volatile u8 red, green;
@@ -176,54 +174,52 @@ void func_802B50D0(Ribbon *ribbon)
             vertexCount += 4;
         }
         if (vertexCount != 0) {
-            texture_1 = D_8002C1B0;
             vertices[0].flag = 0;
             vertices[0].s = 0;
-            vertices[0].t = (s32)(t * texture_1->height) << 6;
+            vertices[0].t = (s32)(t * D_8002C1B0->height) << 6;
             vertices[0].color = alpha;
             vertices[1].flag = 0;
-            vertices[1].s = texture_1->width << 6;
-            vertices[1].t = (s32)(t * texture_1->height) << 6;
+            vertices[1].s = D_8002C1B0->width << 6;
+            vertices[1].t = (s32)(t * D_8002C1B0->height) << 6;
             vertices[1].color = alpha;
             alpha -= alphaStep;
             t += tStep;
             color = (red << 24) + (green << 16) + (blue << 8) + alpha;
             vertices[2].flag = 0;
-            vertices[2].s = texture_1->width << 6;
-            vertices[2].t = (s32)(t * texture_1->height) << 6;
+            vertices[2].s = D_8002C1B0->width << 6;
+            vertices[2].t = (s32)(t * D_8002C1B0->height) << 6;
             vertices[2].color = color;
             vertices[3].flag = 0;
             vertices[3].s = 0;
-            vertices[3].t = (s32)(t * texture_1->height) << 6;
+            vertices[3].t = (s32)(t * D_8002C1B0->height) << 6;
             vertices[3].color = color;
         }
-        texture_2 = D_8002C1B0;
         for (row = 4; row < vertexCount; row += 4) {
             color = (red << 24) + (green << 16) + (blue << 8) + alpha;
             {
             RibbonVertex *q0 = &vertices[row];
             q0->flag = 0;
+            q0->t = (s32)(t * D_8002C1B0->height) << 6;
             q0->s = 0;
-            q0->t = (s32)(t * texture_2->height) << 6;
             q0->color = color;
             {
             RibbonVertex *q1 = q0 + 1;
             q1->flag = 0;
-            q1->s = texture_2->width << 6;
-            q1->t = (s32)(t * texture_2->height) << 6;
+            q1->s = D_8002C1B0->width << 6;
+            q1->t = (s32)(t * D_8002C1B0->height) << 6;
             q1->color = color;
             t += tStep;
             {
             RibbonVertex *q2 = q0 + 2;
             q2->flag = 0;
-            q2->s = texture_2->width << 6;
-            q2->t = (s32)(t * texture_2->height) << 6;
+            q2->s = D_8002C1B0->width << 6;
+            q2->t = (s32)(t * D_8002C1B0->height) << 6;
             q2->color = color;
             {
             RibbonVertex *q3 = q0 + 3;
             q3->flag = 0;
             q3->s = 0;
-            q3->t = (s32)(t * texture_2->height) << 6;
+            q3->t = (s32)(t * D_8002C1B0->height) << 6;
             q3->color = color;
             }}}}
             alpha -= alphaStep;

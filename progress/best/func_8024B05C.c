@@ -22,7 +22,6 @@ void func_8024B05C(void *arg0)
   f32 temp_a3;
   f32 temp_ft0;
   f32 temp_ft0f;
-  f32 temp_ft1;
   f32 temp_fv0;
   f32 __repair_phase_temp_fv0;
   f32 temp_fv0f;
@@ -203,13 +202,13 @@ void func_8024B05C(void *arg0)
       block_41:
     sp10[1] = (*((f32 *) (inline_fn(temp_s1) + 0x18))) * (*((f32 *) (inline_fn(temp_s2) + 0x10)));
       sp10[2] = (*((f32 *) (inline_fn(temp_s1) + 0x18))) * (*((f32 *) (inline_fn(temp_s2) + 0x14)));
-      temp_ft1 = *((f32 *) (inline_fn(sp10) + 4));
+      temp_fv0f_2 = *((f32 *) (inline_fn(sp10) + 4));
       temp_v0_2 = temp_s0 + 0x34;
       temp_ft0f = *((f32 *) (inline_fn(sp10) + 8));
-      temp_ft0 = ((var_fv1f * (*((f32 *) (inline_fn(temp_s0) + 0x34)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0_2) + 4))))) + (temp_ft0f * (*((f32 *) (inline_fn(temp_v0_2) + 8))));
+      temp_ft0 = ((var_fv1f * (*((f32 *) (inline_fn(temp_s0) + 0x34)))) + (temp_fv0f_2 * (*((f32 *) (inline_fn(temp_v0_2) + 4))))) + (temp_ft0f * (*((f32 *) (inline_fn(temp_v0_2) + 8))));
       sp20[0] = temp_ft0;
-      sp20[1] = ((var_fv1f * (*((f32 *) (inline_fn(temp_v0_2) + 0xC)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0_2) + 0x10))))) + (temp_ft0f * (*((f32 *) (inline_fn(temp_v0_2) + 0x14))));
-      sp20[2] = (temp_ft0f * (*((f32 *) (inline_fn(temp_v0_2) + 0x20)))) + ((var_fv1f * (*((f32 *) (inline_fn(temp_v0_2) + 0x18)))) + (temp_ft1 * (*((f32 *) (inline_fn(temp_v0_2) + 0x1C)))));
+      sp20[1] = ((var_fv1f * (*((f32 *) (inline_fn(temp_v0_2) + 0xC)))) + (temp_fv0f_2 * (*((f32 *) (inline_fn(temp_v0_2) + 0x10))))) + (temp_ft0f * (*((f32 *) (inline_fn(temp_v0_2) + 0x14))));
+      sp20[2] = (temp_ft0f * (*((f32 *) (inline_fn(temp_v0_2) + 0x20)))) + ((var_fv1f * (*((f32 *) (inline_fn(temp_v0_2) + 0x18)))) + (temp_fv0f_2 * (*((f32 *) (inline_fn(temp_v0_2) + 0x1C)))));
       *((f32 *) (inline_fn(temp_s0) + 0x24)) = (f32) ((*((f32 *) (inline_fn(temp_s1) + 0xC))) + temp_ft0);
       *((f32 *) (inline_fn(temp_s0) + 0x28)) = (f32) ((*((f32 *) (inline_fn(temp_s1) + 0x10))) + sp20[1]);
       *((f32 *) (inline_fn(temp_s0) + 0x2C)) = (f32) ((*((f32 *) (inline_fn(temp_s1) + 0x14))) + sp20[2]);

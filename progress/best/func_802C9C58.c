@@ -85,6 +85,7 @@ s32 func_802C9C58(void)
   }
   if (D_80044EB0[0].n != 0)
   {
+    (void)&limit;
     limit = *((f32 *) 0x2185D0);
     vp = &vec.x;
     for (i = 0; i < 5; i++)
@@ -124,8 +125,8 @@ s32 func_802C9C58(void)
             pz = q[2];
             mat = &D_80044EB0[0].s[i].obj->mat;
             vec.x = ((px * D_80044EB0[0].s[i].obj->mat.m00) + (py * mat->m01)) + (pz * mat->m02);
-            vp[1] = ((px * mat->m10) + (py * mat->m11)) + (pz * mat->m12);
-            vp[2] = ((px * mat->m20) + (py * mat->m21)) + (pz * mat->m22);
+            { f32 *__fence_vp; do { __fence_vp = vp; } while (0); __fence_vp[1] = ((px * mat->m10) + (py * mat->m11)) + (pz * mat->m12); }
+            { f32 *__fence_vp; do { __fence_vp = vp; } while (0); __fence_vp[2] = ((px * mat->m20) + (py * mat->m21)) + (pz * mat->m22); }
             if (vec.y < limit)
             {
               return 0;

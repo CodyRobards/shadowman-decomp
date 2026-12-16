@@ -69,18 +69,18 @@ void func_80270E5C(void) {
     current = D_8007AFF8;
     if (current->flags & 0x10000)
         goto clearEffect;
-    kind = current->kind;
+    ( void ) & kind ; kind = current -> kind ;
     if (kind != 8 && kind != 0x33)
         func_802753F0();
     p = D_8007AFF8;
-    reaction = p->reaction;
+    ( void ) & reaction ; reaction = p -> reaction ;
     if (!reaction) {
-        linked = p->linked;
+        ( void ) & linked ; linked = p -> linked ;
         if (linked != NULL) {
             u16 effect = linked->effect & 2;
             linked->effect = effect;
             if (!effect)
-                goto clearEffect;
+                { D_8007AFF8->effect = 0; return; }
         }
         func_80274574(-1);
         goto clearEffect;
@@ -114,7 +114,7 @@ void func_80270E5C(void) {
     }
     p = D_8007AFF8;
     if (p->health > 0) {
-        flags = p->flags;
+        ( void ) & flags ; flags = p -> flags ;
         if (!(flags & 0x4000)) {
             { s32 andMask = ~1; andMask &= flags; flags = andMask; }
             types_2 = D_212078;
@@ -134,8 +134,8 @@ void func_80270E5C(void) {
             }
             p = D_8007AFF8;
             if (p->flags48 & 0x4000) {
-                p->effect = 0;
                 return;
+                p->effect = 0;
             }
             p->unk54 = 0;
             func_80270090(0xC);

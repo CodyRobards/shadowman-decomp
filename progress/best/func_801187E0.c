@@ -11,10 +11,11 @@ extern u8 D_80028644[];
 #define PAD(s, n) if (0 < (n)) { s32 i, j = (n); for (; 0 < j; j -= i) { i = 32 < (u32)j ? 32 : j; PUT(s, i); } }
 
 s32 func_801187E0(s32 (*pfn)(s32, u8 *, s32), s32 arg, u8 *fmt, s32 args) {
+    u8 *__base_D_102690;
     S_func_80118D24_arg0 x;
     u8 ac[32];
     u8 *s;
-    u8 c;
+    s32 c;
     u8 *t;
 
     x.unk_2C = 0;
@@ -23,18 +24,19 @@ s32 func_801187E0(s32 (*pfn)(s32, u8 *, s32), s32 arg, u8 *fmt, s32 args) {
         for (c = *s; c != 0 && c != '%';) {
             c = *++s;
         }
-        PUT(fmt, s - fmt);
+        do { PUT(fmt, s - fmt); } while (0);
         if (c == 0) {
             return x.unk_2C;
         }
         fmt = ++s;
-        for (x.unk_30 = 0; (t = func_80118778(D_102690, *s)) != 0; s++) {
-            x.unk_30 |= D_102698[t - D_102690];
+        __base_D_102690 = D_102690;
+        for (x.unk_30 = 0; (t = func_80118778(__base_D_102690, *s)) != 0; s++) {
+            x.unk_30 |= D_102698[t - __base_D_102690];
         }
         if (*s == '*') {
             s32 *p = (s32 *)((args + 3) & ~3);
-            args = (s32)(p + 1);
             x.unk_28 = *p;
+            args = (s32)(p + 1);
             if (x.unk_28 < 0) {
                 x.unk_28 = -x.unk_28;
                 x.unk_30 |= 4;
@@ -48,9 +50,9 @@ s32 func_801187E0(s32 (*pfn)(s32, u8 *, s32), s32 arg, u8 *fmt, s32 args) {
         } else if (*++s == '*') {
             s32 *p;
             ++s;
-            p = (s32 *)((args + 3) & ~3);
-            args = (s32)(p + 1);
+            p = (s32 *)((args + 3) & ~3); do { } while (0);
             x.unk_24 = *p;
+            args = (s32)(p + 1);
         } else {
             ATOI(x.unk_24, s);
         }

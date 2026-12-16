@@ -202,8 +202,7 @@ void func_802AF0B8(void *arg0) {
         break;
     case 2:
         if ((((Rec_func_802AF0B8_arg0 *) arg0)->m30) <= *(f32 *)0x2167AC) {
-            temp = arg0 + 0x54;
-            func_802A64B0(arg0, 2);
+            do { temp = arg0 + 0x54; func_802A64B0(arg0, 2); } while (0);
             temp_f20_3 = *(f64 *)0x2167B0;
             temp_f26 = *(f32 *)0x2167B8;
             temp_f25 = *(f32 *)0x2167BC;

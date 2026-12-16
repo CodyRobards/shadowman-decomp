@@ -190,7 +190,7 @@ void func_80272F38(void)
                     var_fv0f = ((Rec_func_80272F38_D_8006A4FC *) D_8006A4FC)->m1C - sp18[1];
                     var_fv0f += temp_fs1f;
                   }
- do { if (var_fv0f < zero) { var_fv0f += temp_fs0; } } while (0);
+ do { do { if (var_fv0f < zero) { var_fv0f += temp_fs0; } } while (0); } while (0);
                   if (temp_fs0 < var_fv0f)
                   {
                     var_fv0f -= temp_fs0;

@@ -138,8 +138,10 @@ s32 __repair_result_mode;
         func_80277400(25);
         break;
     case 3: {
-        f32 cooldown = D_8007AFF8->cooldown;
-        f32 zero = 0.0f;
+        f32 cooldown;
+        f32 zero;
+        do { do { do { do { cooldown = D_8007AFF8->cooldown; } while (0); } while (0); } while (0); } while (0);
+        do { zero = 0.0f; } while (0);
 
         D_8007AFF8->cooldown = cooldown - *(f32 *)0x2149F8;
         if (cooldown <= zero)
@@ -160,7 +162,8 @@ s32 __repair_result_mode;
         actor_3 = D_8007AFF8;
         M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += (f32)actor_3->turn;
         if (actor_3->turnTicks-- <= 0) {
-            s32 ticks = func_80113AD0() % 25;
+            s32 ticks;
+            ticks = func_80113AD0() % 25;
             actor_4 = D_8007AFF8;
             actor_4->movementScale = 0.0f;
             actor_4->pauseTicks = ticks + 25;
@@ -194,7 +197,8 @@ s32 __repair_result_mode;
             func_80270090(2);
         break;
     case 9: {
-        f32 speed = *(f32 *)0x214A00;
+        f32 speed;
+        speed = *(f32 *)0x214A00;
 
         if (D_8007AFF8->turn > 0)
             speed = *(f32 *)0x214A04;

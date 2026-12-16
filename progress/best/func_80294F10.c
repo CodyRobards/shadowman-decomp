@@ -44,8 +44,10 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
   {
     if (state->age < limit)
     {
-      f32 fraction = *((f32 *) 0x215860);
-      f32 size = *((f32 *) 0x215864);
+      f32 fraction;
+      f32 size;
+      fraction = *((f32 *) 0x215860);
+      size = *((f32 *) 0x215864);
       position_1 = positions;
       do
       {
@@ -60,7 +62,8 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
         i = count - 1;
         if (i >= 0)
         {
-          EffectVec *start = position_1;
+          EffectVec *start;
+          start = position_1;
           phase = &state->phase[i];
           loop_0:
           {
@@ -92,11 +95,14 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
     }
     else
     {
-      s32 remaining = state->count;
+      s32 remaining;
+      remaining = state->count;
       if (remaining >= 193)
       {
-        s32 size = (remaining - 192) / 2;
-        f32 fraction = *((f32 *) 0x21586C);
+        s32 size;
+        f32 fraction;
+        do { size = (remaining - 192) / 2; } while (0);
+        fraction = *((f32 *) 0x21586C);
         position = positions;
         do
         {
@@ -111,7 +117,8 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
           i = count - 1;
           if (i >= 0)
           {
-            EffectVec *start = position;
+            EffectVec *start;
+            start = position;
             phase = &state->phase[i];
             loop_1:
             {
@@ -121,7 +128,8 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
                 *phase = ((*phase) + phase[256]) & 0x1FF; packet_2 = D_8002C1B0;
                 if (packet_2 != 0)
                 {
-                  f32 extent = (f32) size;
+                  f32 extent;
+                  extent = (f32) size;
                   func_8021E990(point.x, point.y, point.z, extent, extent, *((f32 *) 0x215870), D_8007B340[0], D_8007B340[1], D_8007B340[2], D_8007B340[3], packet_2);
                 }
               }
@@ -143,7 +151,8 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
     i_1 = 0;
     if (state->count > 0)
     {
-      f32 size = *((f32 *) 0x215874);
+      f32 size;
+      size = *((f32 *) 0x215874);
       do
       {
         func_80239AEC(&state->rotation[i_1].x, &matrix[0][0]);

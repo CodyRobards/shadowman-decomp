@@ -24,16 +24,25 @@ void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
     Row8023EB4C *row = model->rows;
 
     for (i = 0; i < obj->numRows; i++, mtx++, row++) {
-        Child8023EB4C *child;
+        u8 *child;
         s32 j;
         s32 n;
+        s32 n2, v;
 
         func_8023EA30(&dst[row->vtx], mtx, row->unk4, &obj->src[row->vtx]);
-        child = &model->children[row->first];
+        child = (u8 *)&model->children[row->first] + 0xC;
         n = row->count;
-        for (j = 0; j < n; j++) {
-            u8 *matrix = child[j].mtx;
-            func_8023EA30(&dst[((s16 *)matrix)[-2]], matrix, ((s16 *)matrix)[-3], &obj->src[((s16 *)matrix)[-2]]);
+        j = 0;
+        if (j < n) {
+            u8 *matrix = child;
+            do {
+                j++;
+                n2 = *(s16 *)(child - 6);
+                v = *(s16 *)(child - 4);
+                child += 0x3C;
+                func_8023EA30(&dst[v], matrix, n2, &obj->src[v]);
+                matrix = child;
+            } while (j < n);
         }
     }
 }

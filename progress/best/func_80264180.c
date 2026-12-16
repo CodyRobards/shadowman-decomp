@@ -81,7 +81,7 @@ f32 __repair_phase_scale;
         __repair_phase_scale = *(f32 *)0x20DDF8;
         amplitude = amplitude * *(f32 *)0x20DDFC + *(f32 *)0x20DE00;
         phase = func_80113BE0((f32)D_80074E60 * __repair_phase_scale) * *(f32 *)0x20DE04;
-        base = &D_80075568;
+        base = &D_80075568; do { } while (0);
         desired.x = base->target.x + amplitude * func_80113BE0(phase * __repair_phase_scale);
         time = D_80074E60;
         y = base->target.y;

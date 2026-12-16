@@ -29,7 +29,7 @@ extern void *D_8007BD70;
 extern char D_8007DB88[];
 
 typedef struct { unsigned char pad_0[68]; int field_44; unsigned char pad_48[8]; unsigned char field_50; unsigned char pad_51[3]; float field_54; float field_58; float field_5C; unsigned char pad_60[12]; float field_6C; float field_70; float field_74; } __repair_record_arg0;
-void func_802A75E4(void *arg0, void *arg1) {
+void func_802A75E4(void *arg0, f32 unused_parameter, void *arg1) {
     F32x3 sp10;
     F32x3 sp20;
     F32x3 sp30;
@@ -72,8 +72,8 @@ void func_802A75E4(void *arg0, void *arg1) {
         D_80061A10 = (*(s32 *)((s8 *)arg1 + 4));
         temp_fs0f_2 = temp_fs0 - temp_fs0f;
         func_80235F38((void *)(*(s32 *)((s8 *)arg1 + 8)));
-        temp_fv0f_3 = (sp30.x * D_8005EA4C) + (sp30.z * D_8005EA44);
         temp_ft3 = -D_8005EA4C;
+        temp_fv0f_3 = ((sp30.z * D_8005EA44)) + ((sp30.x * D_8005EA4C));
         temp_fv0 = -D_8005EA48;
         temp_fv1_2 = -((sp30.y * D_8005EA40) + (temp_fv0f_3 * temp_fv0));
         temp_ft2 = (sp30.x * D_8005EA44) + (sp30.z * temp_ft3);
@@ -81,8 +81,8 @@ void func_802A75E4(void *arg0, void *arg1) {
         temp_fa0 = (temp_fv1_2 * D_8005EA40) + (temp_fv1f * D_8005EA48);
         temp_fv0 = (temp_fv1_2 * temp_fv0) + (temp_fv1f * D_8005EA40);
         temp_fv0 = (temp_ft2 * temp_ft3) + (temp_fv0 * D_8005EA44);
-        temp_fv0f_4 = (temp_ft2 * D_8005EA44) + (temp_fv0 * D_8005EA4C);
         ((__repair_record_arg0*)arg0)->field_58 += (temp_fa0 * temp_fs0f_2 * temp_fs1);
+        temp_fv0f_4 = (temp_ft2 * D_8005EA44) + (temp_fv0 * D_8005EA4C);
         ((__repair_record_arg0*)arg0)->field_70 = (f32) (temp_fa0 * temp_fs0 * temp_fs1);
         ((__repair_record_arg0*)arg0)->field_6C = (f32) (temp_fv0f_4 * temp_fs0 * temp_fs1);
         ((__repair_record_arg0*)arg0)->field_74 = (f32) (temp_fv0 * temp_fs0 * temp_fs1);

@@ -158,7 +158,7 @@ void func_802B1F74(Obj802B *arg0)
             dr = r / (trail->count - 1);
             dg = g / (trail->count - 1);
             f = 0.0f;
-            for (i = 0; i < nv; i += 4) {
+            do { for (i = 0; i < nv; i += 4) {
                 if (i == 0) {
                     verts[0].flag = 0;
                     verts[0].tc[0] = 0;
@@ -205,6 +205,7 @@ void func_802B1F74(Obj802B *arg0)
                     verts[i + 3].cn[1] = 0;
                     verts[i + 3].cn[2] = 0;
                     verts[i + 3].cn[3] = b;
+                    do { r -= dr; } while (0);
                 } else {
                     verts[i + 2].flag = 0;
                     verts[i + 2].tc[0] = D_8002C1B0->m34 << 6;
@@ -220,11 +221,11 @@ void func_802B1F74(Obj802B *arg0)
                     verts[i + 3].cn[1] = r;
                     verts[i + 3].cn[2] = g;
                     verts[i + 3].cn[3] = b;
+                    do { r -= dr; } while (0);
                 }
-                r -= dr;
                 g -= dg;
                 f += *(f32 *)0x2169C0;
-            }
+            } } while (0);
             func_80222D10(verts, nv, 4, D_8002C1B0, &arg0->pos);
         }
     }

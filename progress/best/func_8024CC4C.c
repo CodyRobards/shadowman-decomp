@@ -197,8 +197,8 @@ void func_8024CC4C(Object *obj)
     delta = &D_8007BE08;
     delta->x = newX;
     deltaZ = result.z - cam->pos.z;
-    delta->y = newY;
     cam->pos = result;
+    delta->y = newY;
     delta->z = deltaZ;
   }
   else

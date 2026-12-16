@@ -41,7 +41,7 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
     SndNode *next;
     SndNode *found;
     SndNode *node;
-    u8 exists;
+    s32 exists;
     s32 ret;
     s32 idx;
     f32 *p;
@@ -58,7 +58,7 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
         }
         n = next;
     }
-    if (exists == 1) {
+    if (((u8) exists) == 1) {
         if (found == NULL) {
             return 1;
         }
@@ -142,7 +142,7 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
         D_8007BD8C++;
     }
 check:
-    if (exists == 1) {
+    if (((u8) exists) == 1) {
         switch (type) {
         case 2:
             if (node->unk15 == 0) {

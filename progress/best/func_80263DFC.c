@@ -25,7 +25,7 @@ extern s32 D_800752D0;
 extern s32 D_800753E4;
 extern AnimObj D_80075518;
 extern PlayerObj D_80075568;
-extern u8 D_8007DB85;
+extern u8 D_8007DB85[];
 #define D_20DDCC (*(f32 *)0x20DDCC)
 #define D_20DDD0 (*(f32 *)0x20DDD0)
 #define D_20DDD4 (*(f32 *)0x20DDD4)
@@ -41,11 +41,13 @@ void func_80263DFC(CamState *cam) {
     f32 dy;
     f32 dx;
     s32 v;
+    s32 temp;
 
     func_8011BA20(&dir, 0, sizeof(Vec3f));
     v = D_80059098;
     if (v > 10) {
-        dy = (v - 10) * D_20DDCC;
+        temp = v - 10;
+        dy = temp * D_20DDCC;
     } else if (v < -10) {
         dy = (v + 10) * D_20DDCC;
     } else {
@@ -60,7 +62,7 @@ void func_80263DFC(CamState *cam) {
         dx = 0.0f;
     }
     cam->unk28 -= dy;
-    if (D_8007DB85 == 1) {
+    if (*(u8 *) D_8007DB85 == 1) {
         cam->unk24 -= dx;
     } else {
         cam->unk24 += dx;

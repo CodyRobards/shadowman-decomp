@@ -90,7 +90,6 @@ s64 func_8011D5C0(u64 n, u64 d) {
     } else {
         if (d1 > n1) {
             q0 = 0;
-            q1 = 0;
         } else {
             CLZ(bm, d1);
             if (bm == 0) {
@@ -101,7 +100,6 @@ s64 func_8011D5C0(u64 n, u64 d) {
                 } else {
                     q0 = 0;
                 }
-                q1 = 0;
             } else {
                 u32 m1, m0, n2;
                 u64 prod;
@@ -120,9 +118,9 @@ s64 func_8011D5C0(u64 n, u64 d) {
                     q0--;
                     m1 -= d1;
                 }
-                q1 = 0;
             }
         }
+        q1 = 0;
     }
     ww.s.low = q0;
     ww.s.high = q1;

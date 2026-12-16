@@ -9,7 +9,7 @@ s32 func_802217EC(void *arg0, s16 arg1, s16 arg2, s32 arg3, f32 arg4, f32 arg5, 
   
   s32 temp_s0 = arg3 & 255;
   s32 temp_t0;
-  u16 temp_a0;
+  s16 temp_a0;
   void *temp_a3;
   if (!temp_s0)
   {

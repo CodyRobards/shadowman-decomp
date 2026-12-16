@@ -61,7 +61,7 @@ s32 func_8010C35C(R_C35C *r) {
                 inv = C1F88 / sqrt((f64)d2);
                 n.x = d.x * inv;
                 n.z = d.z * inv;
-                do { dot = r->m4 * n.x + r->mC * n.z; } while (0);
+                { dot = r->m4 * n.x + r->mC * n.z; }
                 v = 2.0f * (C1F98 - (dot + C1F90) * C1F94);
                 if (v > C1F98) {
                     v = C1F98;

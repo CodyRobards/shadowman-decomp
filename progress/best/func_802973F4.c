@@ -46,7 +46,6 @@ s32 func_802973F4(void *arg0, f32 arg1)
   LocalLayout v;
   f32 temp_fa0;
   f32 temp_ft0;
-  f32 temp_ft1;
   f32 temp_ft2;
   f32 temp_ft2f;
   f32 temp_ft3;
@@ -94,20 +93,22 @@ s32 func_802973F4(void *arg0, f32 arg1)
     }
     temp_ft2f = -D_8005EA4C;
     temp_fa0 = v.sp30.z * temp_ft2f;
-    temp_ft2 = v.sp30.y * D_8005EA40;
-    temp_t1_1 = (v.sp30.x * D_8005EA4C) + (v.sp30.z * D_8005EA44);
+    temp_ft2 = D_8005EA40 * v.sp30.y;
+    temp_t1_1 = v.sp30.z * D_8005EA44;
+    temp_t1_1 = temp_t1_1 + (v.sp30.x * D_8005EA4C);
     temp_fv0f = -D_8005EA48;
     temp_ft2 += temp_t1_1 * temp_fv0f;
     temp_ft3 = temp_ft3 + temp_fa0;
-    temp_ft1 = -temp_ft2;
-    temp_t1_2 = (v.sp30.y * D_8005EA48) + (temp_t1_1 * D_8005EA40);
-    temp_fv0f_2 = (temp_ft1 * temp_fv0f) + (temp_t1_2 * D_8005EA40);
+    temp_fa0 = -temp_ft2;
+    temp_t1_2 = v.sp30.y * D_8005EA48;
+    temp_t1_2 = temp_t1_2 + (temp_t1_1 * D_8005EA40);
+    temp_fv0f_2 = (temp_fa0 * temp_fv0f) + (temp_t1_2 * D_8005EA40);
     temp_ft0 = (temp_ft3 * D_8005EA44) + (temp_fv0f_2 * D_8005EA4C);
     v.sp40.x = temp_ft3;
     v.sp40.y = temp_ft2;
     v.sp40.z = temp_t1_2;
-    v.sp40.y = temp_ft1;
-    v.sp30.y = (temp_ft1 * D_8005EA40) + (temp_t1_2 * D_8005EA48);
+    v.sp40.y = temp_fa0;
+    v.sp30.y = (temp_fa0 * D_8005EA40) + (temp_t1_2 * D_8005EA48);
     v.sp30.x = temp_ft0;
     v.sp30.z = (temp_ft3 * temp_ft2f) + (temp_fv0f_2 * D_8005EA44);
     *(f32 *)((s8 *)arg0 + 0x18) = temp_ft0 * arg1;

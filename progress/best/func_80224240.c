@@ -64,8 +64,8 @@ void func_80224240(void *arg0, s32 arg1)
             _g->w0 = 0xDA380002;
             _g->w1 = (u32)&D_800591A0;
         }
-        D_8005387C = p;
         s2 = func_802234F4(dl + 1, s2, rec, s3, *(u16 *)(rec + 0x46), 0, 0);
+        D_8005387C = p;
         s3 += *(u16 *)(rec + 0x46) * 0x12;
     } } while (0);
     if (*(u16 *)(rec + 0x42) != 0)

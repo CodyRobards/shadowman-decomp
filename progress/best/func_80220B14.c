@@ -60,9 +60,9 @@ DisplayCommand20B14 *__repair_phase_cmd2;
         temp = (u32)dl;
         cmd_1->w1 = temp;
         cmd1 = dl++;
-        cmd2 = dl++;
         cmd_2 = dl++;
         cmd_1->w0 = 0xDE000000;
+        cmd2 = dl++;
         cmd1->w0 = 0xE7000000;
         cmd1->w1 = 0;
         cmd2->w0 = w_e200;
@@ -86,9 +86,9 @@ do {
                     cmd1 = dl++;
                     usePalette = 1;
                     cmd_2->w0 = 0xE7000000;
-                    cmd_2->w1 = 0;
-                    cmd2 = dl++;
                     cmd1->w0 = 0xE3001001;
+                    cmd2 = dl++;
+                    cmd_2->w1 = 0;
                     cmd1->w1 = 0x8000;
                     cmd2->w0 = 0xE7000000;
                     cmd2->w1 = 0;
@@ -119,8 +119,8 @@ do {
                 tile->w1 = 0x07000000;
                 tile->w0 = w_f5;
                 load->w0 = 0xE6000000;
-                lut->w0 = 0xF0000000;
                 load->w1 = 0;
+                lut->w0 = 0xF0000000;
                 lut->w1 = lutWord;
                 sync->w0 = 0xE7000000;
                 sync->w1 = 0;
@@ -130,8 +130,8 @@ do {
                 usePalette = 0;
                 cmd_2->w0 = 0xE7000000;
                 cmd_2->w1 = 0;
-                cmd2 = dl++;
                 cmd1->w0 = 0xE3001001;
+                cmd2 = dl++;
                 cmd1->w1 = 0;
                 cmd2->w0 = 0xE7000000;
                 cmd2->w1 = 0;
@@ -148,8 +148,8 @@ do {
                 }
             } else if (sprite->flags & 2) {
                 s32 width = sprite->width;
-                s32 height = sprite->height;
                 s32 texWidth = sprite->texWidth;
+                s32 height = sprite->height;
                 s32 texHeight = sprite->texHeight;
                 dl = func_80220028(dl, sprite->paletteType, sprite->format, sprite->texture,
                                    width, sprite->height, (f32)sprite->x, (f32)sprite->y,

@@ -24,22 +24,26 @@ extern s32 D_80072BD8;
 extern s32 D_80072C18;
 extern f32 D_800754F0;
 extern s32 D_80075518;
-extern s32 D_80075568;
+typedef struct {
+    u8 pad0[0xC];
+    f32 x, y, z;
+    u8 pad18[0x10];
+    f32 height;
+} MotionCC460;
+extern MotionCC460 D_80075568;
 
-typedef struct { s32 a; s32 b; s32 c; } Words3;
+typedef struct { s32 items[3]; } Words3;
 
 void func_802CC460(u32 arg0) {
-    f32 __repair_fzero = 0.0f;
+    f32 __repair_fzero;
 
-    s32 *__base_D_80075568;
-    f32 __repair_pin_0 = __repair_fzero;
+    MotionCC460 *motion;
     f32 sp10[3];
     f32 sp20[3];
     f32 sp30[3];
     f32 sp40[3];
     Words3 sp50;
     Words3 sp60;
-    u8 pad[8];
     f32 temp_fs0;
     f32 temp_fs0f;
     u32 temp_lo;
@@ -47,39 +51,38 @@ void func_802CC460(u32 arg0) {
     u32 var_s0;
     u32 var_s1;
 
-    if (0) {
-        pad[0] = 0;
-    }
     do { var_s1 = 0; } while (0);
-    temp_fs0f = *(f32 *)0x218708;
-    { { temp_fs0 = *(f32 *)0x21870C;
-    temp_lo = arg0 / temp_div;
-    sp60.a = D_80072BD4;
-    sp60.b = D_80072BD8;
-    sp60.c = D_80072C18;
+    { { sp60.items[0] = D_80072BD4;
+    sp60.items[1] = D_80072BD8;
+    sp60.items[2] = D_80072C18;
     sp50 = sp60;
+    temp_div = 3;
+    __repair_fzero = 0.0f;
+    temp_fs0f = *(f32 *)0x218708;
+    temp_fs0 = *(f32 *)0x21870C;
+    temp_lo = arg0 / temp_div;
     do {
         sp30[2] = __repair_fzero;
         sp30[1] = __repair_fzero;
         sp30[0] = __repair_fzero;
-        func_8023E724(&D_80075518, ((s32 *)&sp50)[var_s1], sp30, sp40);
-        __base_D_80075568 = &D_80075568;
-        do { if (((D_800754F0 + (*(f32 *)((u8 *)(*__base_D_80075568) + 0x28) - sp40[1])) - *(f32 *)0x218710) > (__repair_pin_0 = 0.0f)) {
+        func_8023E724(&D_80075518, sp50.items[var_s1], sp30, sp40);
+        motion = &D_80075568;
+        do { if (((D_800754F0 + (motion->height - sp40[1])) - *(f32 *)0x218710) > __repair_fzero) {
             var_s0 = 0;
             if (temp_lo != 0) {
-                do {
+                loop_1: {
                     sp10[0] = sp40[0] + func_8022EBE8(temp_fs0f);
                     sp10[1] = sp40[1] + func_8022EBE8(temp_fs0f);
                     sp10[2] = sp40[2] + func_8022EBE8(temp_fs0f);
-                    sp20[0] = *(f32 *)((u8 *)(*__base_D_80075568) + 0xC) * func_8022EC3C(temp_fs0);
-                    sp20[1] = *(f32 *)((u8 *)(*(&D_80075568)) + 0x10) * func_8022EC3C(temp_fs0);
+                    sp20[0] = motion->x * func_8022EC3C(temp_fs0);
+                    sp20[1] = motion->y * func_8022EC3C(temp_fs0);
                     var_s0 += 1;
-                    sp20[2] = *(f32 *)((u8 *)(*__base_D_80075568) + 0x14) * func_8022EC3C(temp_fs0);
+                    sp20[2] = motion->z * func_8022EC3C(temp_fs0);
                     func_802978E4(sp10, sp20, D_8005E6E8);
-                } while (var_s0 < temp_lo);
+                } if (var_s0 < temp_lo) { goto loop_1; }
             }
         } } while (0);
         do { var_s1 += 1; } while (0);
-    } while (var_s1 < 3U); }
+    } while (var_s1 < temp_div); }
 }
 }

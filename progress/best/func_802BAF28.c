@@ -242,7 +242,8 @@ void func_802BAF28(void)
       {
         second = base * F32_AT(0x217F78);
         first = relative + F32_AT(0x217F7C);
-        goto play;
+        func_802BAC20(first, second);
+        return;
       }
       next_entry:
       i++;
@@ -287,7 +288,6 @@ void func_802BAF28(void)
     first = distance;
     second = F32_AT(0x217F9C);
   }
-  play:
   func_802BAC20(first, second);
 
 }

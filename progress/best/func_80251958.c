@@ -18,10 +18,13 @@ f32 __repair_phase_full;
 
     switch (spin->state) {
     case 0:
-        spin->dir = obj->trigger == 1;
-        do { obj->trigger = 0; } while (0);
-        do { spin->state = 2; } while (0);
-        spin->speed = *(f32 *)0x203298;
+        {
+          __typeof__((obj->trigger == 1) + 0) callArg = obj->trigger == 1;
+          spin->speed = *(f32 *)0x203298;
+          spin->dir = callArg;
+        }
+        obj->trigger = 0;
+        spin->state = 2;
         spin->active = 1;
         spin->sound = func_80109918(obj->pos, 0x7F, 0x192);
     case 2:
@@ -35,9 +38,9 @@ f32 __repair_phase_full;
         if (full <= angle) {
             obj->angle = angle - full;
         }
-        do { do { angle3 = obj->angle; } while (0); } while (0);
+        do { angle3 = obj->angle; } while (0);
         if (angle3 < 0.0f) {
-            obj->angle = angle3 + full;
+            obj->angle = ((angle3)) + ((full));
         }
         if (obj->trigger == 1) {
             spin->state = 3;

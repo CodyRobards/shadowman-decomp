@@ -48,7 +48,6 @@ s32 func_8010CACC(s32 unused, Act *arg1, V3 *arg2) {
     V3 old;
     V3 step;
     V3 end;
-    f64 len;
     U32F32 dist;
 
     old = D_8006A4FC->pos;
@@ -69,7 +68,7 @@ s32 func_8010CACC(s32 unused, Act *arg1, V3 *arg2) {
     tr.vel.x = arg2->x * (f32)D_80052774;
     tr.vel.y = arg2->y * (f32)D_80052774;
     tr.vel.z = arg2->z * (f32)D_80052774;
-    len = __builtin_sqrt((f64)(step.x * step.x + step.y * step.y + step.z * step.z));
+    
     tr.list = D_8006A4FC->list;
     tr.unk28 = 1;
     tr.hit = 0;
@@ -80,7 +79,7 @@ s32 func_8010CACC(s32 unused, Act *arg1, V3 *arg2) {
     pm.unk14 = 4;
     pm.unk10 = D_212078[D_8007AFF8->type].radius;
     tr.params = &pm;
-    dist.f = len + *(f64 *)0x101FF0;
+    dist.f = __builtin_sqrt((f64)(step.x * step.x + step.y * step.y + step.z * step.z)) + *(f64 *)0x101FF0;
     func_80234CDC(tr.list);
     func_80234CE8(&end, dist.i);
     func_8023641C(&end, dist.i);

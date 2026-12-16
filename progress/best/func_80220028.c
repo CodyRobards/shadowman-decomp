@@ -53,9 +53,9 @@ GfxWords *func_80220028(GfxWords *gdl, u8 siz, u8 fmt, void *img, s16 width, s16
   }
   {
     GfxWords *_g = gdl++;
-    a_1 = (f2u(x1 * (*((f32 *) 0x2000B4)), *((f32 *) 0x2000B8)) & 0xFFF) << 12;
+    b = (f2u(x1 * (*((f32 *) 0x2000B4)), *((f32 *) 0x2000B8)) & 0xFFF); a_1 = b << 12;
     b = f2u(y1 * (*((f32 *) 0x2000BC)), *((f32 *) 0x2000C0)) & 0xFFF;
-    _g->w0 = a_1 | (0xE4000000 | b);
+    _g->w0 = a_1 | ((~b & 0xE4000000) | b);
     a_2 = (f2u(x0 * (*((f32 *) 0x2000C4)), *((f32 *) 0x2000C8)) & 0xFFF) << 12;
     b = f2u(y0 * (*((f32 *) 0x2000CC)), *((f32 *) 0x2000D0));
     _g->w1 = a_2 | (b & 0xFFF);

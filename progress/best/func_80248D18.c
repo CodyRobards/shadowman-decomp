@@ -64,7 +64,7 @@ void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_80247600(Object48D18 *);
 void func_80248C84(void);
 s32 func_8026E2F4(s32);
-s32 func_8026E698(void *, Actor48D18 **, s32, s32);
+s32 func_8026E698(void *,  Actor48D18 **);
 void func_8026E82C(void *, s32);
 void func_802D1C9C(void);
 void func_802D2B40(s32);
@@ -104,6 +104,8 @@ s32 __repair_phase_i;
     u8 *position_3;
 u8 *__repair_phase_position;
     Actor48D18 *other;
+    Actor48D18 *other_1;
+    Actor48D18 *other_2;
     Entry48D18 *entry;
     Actor48D18 **out;
 
@@ -135,16 +137,16 @@ u8 *__repair_phase_position;
     return;
 modeZero:
         entry = *D_80030C58[actor->listIndex];
-        __repair_phase_i = 0;
         out = (Actor48D18 **)state;
+        __repair_phase_i = 0;
         while (entry != NULL) {
             if (__repair_phase_i >= 2) {
                 break;
             }
             if (entry->type == 2) {
-                other = entry->actor;
-                if (entry->id == 0x1B2 && other->enabled == 1) {
-                    out[3] = other;
+                other_1 = entry->actor;
+                if (entry->id == 0x1B2 && other_1->enabled == 1) {
+                    out[3] = other_1;
                     out++;
                     __repair_phase_i++;
                 }
@@ -156,7 +158,7 @@ modeZero:
             state->actors[0] = state->actors[1];
             state->actors[1] = other;
         }
-        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0]), out, __repair_phase_i, 1) + 1) < 2U) {
+        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0]),  out) + 1) < 2U) {
             state->selection = 0;
             state->active = 0;
             state->mode = 1;
@@ -257,9 +259,9 @@ modeOne:
 
 modeTwo:
         for (; i < 2; i++) {
-            other = *((state->actors) + i);
-            if ((u32)(other->player->mode - 1) < 2U) {
-                other->player->mode = 3;
+            other_2 = *((state->actors) + i);
+            if ((u32)(other_2->player->mode - 1) < 2U) {
+                other_2->player->mode = 3;
                 func_80109318(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
                 func_8023DF7C(D_80075568, D_80075518, 0, 10, 40, 2);
             }

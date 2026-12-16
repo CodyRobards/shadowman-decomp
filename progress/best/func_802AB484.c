@@ -51,6 +51,10 @@ u8 func_802B6E08(void);
 
 void func_802AB484(EffectAB484 *effect)
 {
+    int record_index_;
+    int unused_choice_;
+    int record_index;
+    int unused_choice;
     LinesAB484 *lines = effect->lines;
     RenderAB484 render;
     VecAB484 high, low;
@@ -59,11 +63,13 @@ void func_802AB484(EffectAB484 *effect)
     u32 temp;
     u32 ci;
     s32 red, green, blue;
+    f32 temp2;
 
     if (!func_802B6E08()) {
         D_8002C1B0 = D_8005E90C;
         if (D_8002C1B0) {
-            value = effect->frame;
+            temp2 = effect->frame;
+            value = temp2;
             edge = F_AB484(0x21650C);
             U_AB484(value, edge, frame);
             switch (frame) {
@@ -191,13 +197,17 @@ save_alpha:
                 low.x -= factor;
                 low.y -= factor;
                 low.z -= factor;
-                out[2].x = (s32)(low.x - D_8005EA2C->x);
-                out[2].y = (s32)(low.y - D_8005EA2C->y);
-                out[2].z = (s32)(low.z - D_8005EA2C->z);
-                out[3].x = (s32)(high.x - D_8005EA2C->x);
-                out[3].y = (s32)(high.y - D_8005EA2C->y);
+                record_index = 2;
+                unused_choice = effect ? 1 : 2;
+                out[record_index].x = (s32)(low.x - D_8005EA2C->x);
+                out[record_index].y = (s32)(low.y - D_8005EA2C->y);
+                out[record_index].z = (s32)(low.z - D_8005EA2C->z);
+                record_index_ = 3;
+                unused_choice_ = effect ? 1 : 2;
+                out[record_index_].x = (s32)(high.x - D_8005EA2C->x);
+                out[record_index_].y = (s32)(high.y - D_8005EA2C->y);
                 n += 4;
-                out[3].z = (s32)(high.z - D_8005EA2C->z);
+                out[record_index_].z = (s32)(high.z - D_8005EA2C->z);
                 out += 4;
             } if (i < lines->count[ci] - 1) { goto loop_1; }
         }
@@ -208,8 +218,7 @@ save_alpha:
         a0 = 0;
         a1 = 0xFF;
         step = intensity / (f32)countAsDouble;
-        if (n != 0) {
-            i = 0;
+        i = 0; if (n != 0) {
             out = verts;
             loop_2: {
                 out[0].r = red;
@@ -226,20 +235,20 @@ save_alpha:
                 out[1].g = green;
                 out[1].b = blue;
                 out[1].a = a0;
-                out[2].flag = 0;
-                out[2].s = D_8002C1B0[4] << 6;
-                out[2].t = D_8002C1B0[5] << 6;
-                out[2].r = red;
-                out[2].g = green;
-                out[2].b = blue;
-                out[2].a = a1;
-                out[3].flag = 0;
-                out[3].s = 0;
-                out[3].t = D_8002C1B0[5] << 6;
-                out[3].r = red;
-                out[3].g = green;
-                out[3].b = blue;
-                out[3].a = a1;
+                out[record_index].flag = 0;
+                out[record_index].s = D_8002C1B0[4] << 6;
+                out[record_index].t = D_8002C1B0[5] << 6;
+                out[record_index].r = red;
+                out[record_index].g = green;
+                out[record_index].b = blue;
+                out[record_index].a = a1;
+                out[record_index_].flag = 0;
+                out[record_index_].s = 0;
+                out[record_index_].t = D_8002C1B0[5] << 6;
+                out[record_index_].r = red;
+                out[record_index_].g = green;
+                out[record_index_].b = blue;
+                out[record_index_].a = a1;
                 U_AB484(intensity, edge, a0);
                 intensity -= step;
                 U_AB484(intensity, edge, a1);

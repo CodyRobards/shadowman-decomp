@@ -3,7 +3,8 @@ extern u16 D_8002C112;
 extern f32 D_800569E0[];
 s32 func_802206D4(s32 arg0, void *arg1)
 {
-  f32 temp_fv0;
+  f32 temp_fv0_1;
+  f32 temp_fv0_2;
   f32 temp_fv0f;
   f32 temp_fv1;
   f32 temp_fv1f;
@@ -15,8 +16,8 @@ s32 func_802206D4(s32 arg0, void *arg1)
   s32 temp_s6;
   s16 temp_s7;
   s16 temp_ft0;
-  s32 temp_ft0_2;
-  s32 temp_s4;
+  s16 temp_ft0_2;
+  s16 temp_s4;
   s16 temp_s5;
   s32 temp_t0;
   s32 var_a2;
@@ -25,8 +26,10 @@ s32 func_802206D4(s32 arg0, void *arg1)
   u16 var_s2;
   f32 temp;
   s32 __repair_narrow_temp_ft0;
+  s32 temp2;
   var_a2 = arg0;
-  if ((*((s32 *) (((char *) arg1) + 0x10))) != 0)
+  temp_s6 = *((s32 *) (((char *) arg1) + 0x10));
+  if (temp_s6 != 0)
   {
     do
     {
@@ -61,21 +64,21 @@ s32 func_802206D4(s32 arg0, void *arg1)
   {
     var_fs1 = temp_fv1f;
   } } while (0);
-  temp_fv0 = *((f32 *) 0x200110);
-  if (var_fs0f < temp_fv0)
+  temp_fv0_1 = *((f32 *) 0x200110);
+  if (var_fs0f < temp_fv0_1)
   {
-    var_fs0f = temp_fv0;
+    var_fs0f = temp_fv0_1;
   }
-  if (var_fs1 < temp_fv0)
+  if (var_fs1 < temp_fv0_1)
   {
-    var_fs1 = temp_fv0;
+    var_fs1 = temp_fv0_1;
   }
-  temp_fv0 = *((f32 *) 0x200114);
+  temp_fv0_2 = *((f32 *) 0x200114);
   var_s1 = (u16) (*((s16 *) (((char *) arg1) + 0xA)));
-  if (temp_fv0 <= var_fs0)
+  if (temp_fv0_2 <= var_fs0)
   {
     s32 tile_rows = (s16)temp_ft0_2;
-    f32 one = temp_fv0;
+    f32 one = temp_fv0_2;
     __repair_narrow_temp_ft0 = (s16) temp_ft0;
     temp_s7 = __repair_narrow_temp_ft0;
     temp_s6 = (s16) ((s32) (((f32) (temp_a1 * __repair_narrow_temp_ft0)) * D_800569E0[*((u8 *) (((char *) arg1) + 0x15))]));

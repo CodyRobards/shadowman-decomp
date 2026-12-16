@@ -62,7 +62,7 @@ void func_80247A20(FragObject *obj) {
                     center.y = zero;
                     center.x = zero;
                     j = 0;
-                    if (face->count) {
+                    if (face->count > j) {
                       idx = start;
                       do {
                         center.x += verts[idx->vertex].x;

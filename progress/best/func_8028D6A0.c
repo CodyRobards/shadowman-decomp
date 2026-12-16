@@ -11,7 +11,7 @@ f32 func_802712B0(f32, f32);
 f32 func_80272214(f32);
 f32 func_80272260(void);
 u8 func_8028DD98(s32, f32);
-void func_8028E3E8(f32, f32, s32, s32);
+void func_8028E3E8(f32, f32, s32, f32);
 s32 func_802745C4(s32, s32, s32, s32);
 u8 func_80272100(s32);
 void func_80271F88(s32, s32);
@@ -98,7 +98,7 @@ void func_8028D6A0(void) {
                 }
             }
         }
-        func_8028E3E8(PF32(0xC8), PF32(0xCC), PW32(0xD0), 0x3F666666);
+        func_8028E3E8(PF32(0xC8), PF32(0xCC), PW32(0xD0), 0.9f);
         PF32(0xC0) = OF32(0x1C);
     }
     switch (PU8(0x3B)) {

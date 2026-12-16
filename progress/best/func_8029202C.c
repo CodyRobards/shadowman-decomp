@@ -14,9 +14,9 @@ void func_8029202C(void) {
     base = D_80075568;
     n = 61;
     v = *(Vec3 *)(base + 0x24);
-    r = func_80113AD0() % n;
+    r = (s32)func_80113AD0() % n;
     hold = (f32)r;
-    r = func_80113AD0() % n;
+    r = (s32)func_80113AD0() % n;
     v.x = v.x + (hold - *(f32 *)0x2157D0);
     v.z = v.z + ((f32)r - v.y);
     v.y = v.y + *(f32 *)0x2157D4;

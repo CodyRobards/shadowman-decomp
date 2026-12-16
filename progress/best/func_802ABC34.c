@@ -78,8 +78,7 @@ void func_802ABC34(void *arg0, s32 arg1, void *arg2) {
     f32 var_f2_6;
     s32 temp_a0;
     s32 temp_ret;
-    s32 temp_v0;
-    s32 var_fp;
+    u8 var_fp;
     u32 var_s0;
     u32 var_s0_2;
     void *temp_s1;
@@ -124,9 +123,8 @@ void func_802ABC34(void *arg0, s32 arg1, void *arg2) {
             if ((temp_ret % 10) >= 7) {
                 var_fp = 1;
             }
-            if (((M2C_FIELD(temp_s4, u8 *, 0x3B) == 0xE) && (M2C_FIELD(temp_s4, s16 *, 0x5A) == 1)) || (M2C_FIELD(temp_s4, u8 *, 0x40) == 0x19) || (var_fp & 0xFF)) {
-                temp_v0 = func_802BA118(M2C_FIELD(temp_s4, u8 *, 0x40), 2);
-                if ((temp_v0 < 7) && (temp_v0 >= 4)) {
+            if (((M2C_FIELD(temp_s4, u8 *, 0x3B) == 0xE) && (M2C_FIELD(temp_s4, s16 *, 0x5A) == 1)) || (M2C_FIELD(temp_s4, u8 *, 0x40) == 0x19) || (var_fp)) {
+                if (((func_802BA118(M2C_FIELD(temp_s4, u8 *, 0x40), 2)) < 7) && ((func_802BA118(M2C_FIELD(temp_s4, u8 *, 0x40), 2)) >= 4)) {
                     if (((PtrRec_arg0 *) arg0)->f28 < *(f32 *)0x216590) {
                         temp_v1 = ((PtrRec_arg0 *) arg0)->fC;
                         if (temp_v1 != NULL) {
@@ -134,8 +132,8 @@ void func_802ABC34(void *arg0, s32 arg1, void *arg2) {
                             ((PtrRec_temp_v1 *) temp_v1)->f4 = temp_s5;
                             ((PtrRec_temp_v1 *) temp_v1)->f8 = 1;
                             (*(__repair_vec3 *) ((s8 *) (arg0) + 0x60)) = (*(__repair_vec3 *) ((s8 *) (temp_s5) + 0));
-                            temp_f0 = *(f32 *)0x216594;
                             temp_a0 = ((PtrRec_arg0 *) arg0)->f1C;
+                            temp_f0 = *(f32 *)0x216594;
                             ((PtrRec_arg0 *) arg0)->f51 = (s8) ((u8) ((PtrRec_arg0 *) arg0)->f51 + 1);
                             ((PtrRec_arg0 *) arg0)->f2C = temp_f0;
                             ((PtrRec_arg0 *) arg0)->f30 = temp_f0;
@@ -233,7 +231,7 @@ block_41:
                     temp_f2_2 = (temp_f2 * M2C_FIELD(temp_v0_2, f32 *, 0x18)) + (temp_f4 * M2C_FIELD(temp_v0_2, f32 *, 0x1C)) + (temp_f7 * M2C_FIELD(temp_v0_2, f32 *, 0x20));
                     sp60[2] = temp_f2_2;
                     sp20[0] = func_8011B7E0(__builtin_sqrtf((temp_f12 * temp_f12) + (temp_f2_2 * temp_f2_2)), -temp_f14);
-                    sp20[1] = func_8011B7E0(-temp_f12, -sp60[2]);
+                    sp20[1] = func_8011B7E0(-sp60[0], -sp60[2]);
                     sp20[2] = 0;
                     sp30[0] = source->position[0];
                     sp30[1] = source->position[1];

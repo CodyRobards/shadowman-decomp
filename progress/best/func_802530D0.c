@@ -20,10 +20,15 @@ void func_802530D0(void *arg0) {
     switch (W(s0, 0)) {
     case 0:
         base = F(s1, 0x1C);
-        if (H(arg0, 0x14) != 0xBE) {
-            F(s0, 4) = base + *(f32 *)0x203354;
-        } else {
-            F(s0, 4) = base + *(f32 *)0x203358;
+        {
+            f32 a = *(f32 *)0x203354;
+            f32 r;
+            if (H(arg0, 0x14) != 0xBE) {
+                r = base + a;
+            } else {
+                r = base + *(f32 *)0x203358;
+            }
+            F(s0, 4) = r;
         }
         if (func_8026E2F4(0x2D) != 0) {
             W(s0, 0) = 3;

@@ -32,6 +32,9 @@ RectGfx *func_8021ECEC(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
     f32 dtdy = height / (y1 - y0);
     u32 h, l;
     f32 limit;
+f32 __repair_limit_1;
+    f32 limit_entry;
+    f32 limit_entry_entry;
     u32 converted;
     if (x0 < 0.0f) {
         f32 r = -x0;
@@ -55,25 +58,33 @@ RectGfx *func_8021ECEC(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
     }
     {
         RectGfx *g = gdl++;
-        limit = RC(0x200080);
-        if (!(limit <= x1)) {
+        limit_entry_entry = RC(0x200080);
+        if (!(limit_entry_entry <= x1)) {
             converted = (s32)x1;
         } else {
-            converted = (s32)(x1 - limit) | 0x80000000U;
-            limit = RC(0x200084);
+            converted = (s32)(x1 - limit_entry_entry); converted = converted | 0x80000000U;
+            do
+            {
+              limit_entry = RC(0x200084);
+            }
+            while (0);
         }
         h = (converted & 0xFFF) << 12;
-        l = rect_float_to_u32(y1, limit) & 0xFFF;
+        l = rect_float_to_u32(y1, limit_entry) & 0xFFF;
         g->w0 = h | (0xE4000000U | l);
         limit = RC(0x200088);
         if (!(limit <= x0)) {
             converted = (s32)x0;
         } else {
             converted = (s32)(x0 - limit) | 0x80000000U;
-            limit = RC(0x20008C);
+            do
+            {
+              __repair_limit_1 = RC(0x20008C);
+            }
+            while (0);
         }
         h = (converted & 0xFFF) << 12;
-        l = rect_float_to_u32(y0, limit);
+        l = rect_float_to_u32(y0, __repair_limit_1);
         g->w1 = h | (l & 0xFFF);
     }
     {

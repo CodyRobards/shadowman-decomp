@@ -26,7 +26,6 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
   Vec4 sp58;
   f32 sp68[12];
   Vec3 sp98;
-  volatile f32 spA8;
   f32 temp_f0;
   f32 temp_f0_2;
   f32 temp_f0_3;
@@ -125,11 +124,10 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp28.x = d0 - (*(f32 *)((char *)temp_s0_2 + 0) * temp_f1_2);
     sp28.y = d1 - (*(f32 *)((char *)temp_s0_2 + 4) * temp_f1_2);
     temp_f21_2 = *(f32 *)0x21637C;
-    spA8 = temp_f1_2;
     temp = 0.0f;
+    sp28.z = d2 - (*(f32 *)((char *)temp_s0_2 + 8) * temp_f1_2);
     sp38.z = temp;
     sp38.x = temp;
-    sp28.z = d2 - (*(f32 *)((char *)temp_s0_2 + 8) * temp_f1_2);
     sp38.y = func_8022EC3C(temp_f21_2) + *(f32 *)0x216380;
     temp_f20_5 = *(f32 *)0x216384;
     temp_f21 = func_8022EC3C(temp_f20_5) + *(f32 *)0x216388;

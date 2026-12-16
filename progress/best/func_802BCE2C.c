@@ -26,7 +26,7 @@ extern TransitionMesh *D_800755CC;
 extern u8 D_80075F21;
 extern s32 D_8007BE00;
 extern f32 D_8007BEA8[3];
-extern s32 D_8007DC30;
+extern s32 D_8007DC30[];
 void func_8022B090(void);
 s32 func_8022B588(s32);
 void func_8022DDD0(s32, s16, s8, s8, s8);
@@ -117,7 +117,6 @@ void func_802BCE2C(void) {
         func_8023DF7C(&D_80075568, state, 0, 0xA, 0, 2);
         if ((u8)func_8022DEA0() == 0) {
             s32 mode, value;
-            s32 *message = &D_8007DC30;
             TransitionEntry *entry;
             index = D_8007BE00;
             mode = D_80074BB0;
@@ -133,10 +132,9 @@ void func_802BCE2C(void) {
                 index = 6;
             }
             entry = &table.entries[index];
-            value = entry->value;
-            D_8005E9CC = value;
+            D_8005E9CC = entry->value;
             D_80075F21 = entry->id;
-            func_8022B588((s32)message);
+            func_8022B588((s32)D_8007DC30);
             func_8022B090();
         }
     }

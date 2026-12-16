@@ -61,6 +61,11 @@ void func_8029045C(void);
 void func_8028FAC0(void)
 {
     Obj8028 *p;
+    Obj8028 *p_1____;
+    Obj8028 *p_1___;
+    Obj8028 *p_1__;
+    Obj8028 *p_1_;
+    Obj8028 *p_1;
     f32 d;
     f32 a;
     s16 t;
@@ -78,18 +83,18 @@ void func_8028FAC0(void)
             func_80109318(d < p->unkD4 ? 0xB1 : (s32)func_80113AD0() % 3 + 0x8E, (s32)&gCam->unk24, 0);
         }
     }
-    p = gObj;
-    if (p->unk98 != 0) {
-        p->unk98--;
+    p_1____ = gObj;
+    if (p_1____->unk98 != 0) {
+        p_1____->unk98--;
     }
     func_80270E5C();
-    p = gObj;
-    switch (p->unk3B) {
+    p_1___ = gObj;
+    switch (p_1___->unk3B) {
     case 0:
         func_802745C4(-1, -1, -1, 0);
         break;
     case 1:
-        if (p->unk38 == 1) {
+        if (p_1___->unk38 == 1) {
             if (func_80272144(*(const f32 *)0x215618, 1) && !func_8029001C()) {
                 func_80270090(0x14);
             }
@@ -98,10 +103,10 @@ void func_8028FAC0(void)
         }
         break;
     case 0x14:
-        p->unk70 = gPos.pos.x;
-        a = p->unk84 + *(const f32 *)0x21561C;
-        p->unk74 = gPos.pos.y;
-        p->unk78 = gPos.pos.z;
+        p_1___->unk70 = gPos.pos.x;
+        a = p_1___->unk84 + *(const f32 *)0x21561C;
+        p_1___->unk74 = gPos.pos.y;
+        p_1___->unk78 = gPos.pos.z;
         if (a < 0.0f) {
             a += *(const f32 *)0x215620;
         }
@@ -109,28 +114,28 @@ void func_8028FAC0(void)
             a -= *(const f32 *)0x215624;
         }
         gCam->unk1C = a;
-        func_802776D8(p->unk3B);
-        p = gObj;
-        p->unkAC = 0x32;
-        p->unkAA = 0xFA;
-        p->unkA0 = 0xC8;
+        func_802776D8(p_1___->unk3B);
+        p_1__ = gObj;
+        p_1__->unkAC = 0x32;
+        p_1__->unkAA = 0xFA;
+        p_1__->unkA0 = 0xC8;
         gObj->unkD4 = (s32)(func_80113AD0() & 0xF);
         func_80270090(2);
         break;
     case 2:
-        if (p->unkAC != 0) {
-            p->unkAC--;
-            func_80270E0C(((s8 *)&p->unk9C)[1]);
+        if (p_1___->unkAC != 0) {
+            p_1___->unkAC--;
+            func_80270E0C(((s8 *)&p_1___->unk9C)[1]);
         }
-        p = gObj;
-        if (p->unkA4 != 0) {
-            p->unkA4--;
+        p_1 = gObj;
+        if (p_1->unkA4 != 0) {
+            p_1->unkA4--;
             gCam->unk10 = *(const f32 *)0x215628;
         } else {
             gCam->unk10 = 0.0f;
-            if (p->unkA6 != 0) {
-                if (--p->unkA8 < 0) {
-                    p->unkA6--;
+            if (p_1->unkA6 != 0) {
+                if (--p_1->unkA8 < 0) {
+                    p_1->unkA6--;
                     gCam->unk10 = *(const f32 *)0x21562C;
                 }
             }
@@ -142,10 +147,10 @@ void func_8028FAC0(void)
             p->unkA6 = t;
             gObj->unkA8 = func_80113AD0() & 0x1E;
         }
-        p = gObj;
-        p->unkA0--;
-        if (p->unkAA != 0) {
-            if (--p->unkAA <= 0) {
+        p_1_ = gObj;
+        p_1_->unkA0--;
+        if (p_1_->unkAA != 0) {
+            if (--p_1_->unkAA <= 0) {
                 gObj->unkAA = func_80113AD0() & 0x16;
                 gObj->unkAC = func_80113AD0() & 0x16;
                 if ((s32)func_80113AD0() % 100 > 50) {

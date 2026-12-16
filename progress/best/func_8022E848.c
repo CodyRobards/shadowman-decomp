@@ -30,6 +30,7 @@ inline static float inline_fn(f32 arg0, f32 arg1)
 s32 func_8022E848(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 *arg7)
 {
   u8 *vtx;
+  f32 temp;
   vtx = func_8021E37C(4);
   if (vtx != 0)
   {
@@ -43,7 +44,9 @@ s32 func_8022E848(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8
     f32 dx;
     f32 dy;
     m = &D_8005EA2C->mtx;
-    y0 = ((((arg0->x * m->m[1][0]) + (arg0->y * m->m[1][1])) + (arg0->z * m->m[1][2])) + m->t[1]) * D_8005EA2C->scaleY;
+    temp = arg0->x;
+    y0 = ((((temp * m->m[1][0]) + (arg0->y * m->m[1][1])) + (arg0->z * m->m[1][2])) + m->t[1]);
+    y0 *= (D_8005EA2C->scaleY);
     z0 = (((arg0->x * m->m[2][0]) + (arg0->y * m->m[2][1])) + (arg0->z * m->m[2][2])) + m->t[2];
     z1 = (((arg1->x * m->m[2][0]) + (arg1->y * m->m[2][1])) + (arg1->z * m->m[2][2])) + m->t[2];
     x0 = (((arg0->x * m->m[0][0]) + (arg0->y * m->m[0][1])) + (arg0->z * m->m[0][2])) + m->t[0];
@@ -63,15 +66,15 @@ s32 func_8022E848(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8
       f32 f1;
       f32 f0;
       k = *((f32 *) 0x20213C);
-      inv = k / __builtin_fabsf((dx * dx) + inline_fn(dy, dy));
+      inv = k / __builtin_fabsf((dx * dx) + (dy * dy));
       color = arg4 & 0xFF;
-      f1 = (dx * inv) * arg2;
-      f0 = dy * inv;
-      f0 = f0 * arg2;
-      func_80222C6C(vtx, x1 - f0, y1 + f1, z1, 0, k, 0.0f, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + (arg3 * 0x10));
-      func_80222C6C(vtx + 0x10, x0 - f0, y0 + f1, z0, 0, k, k, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + (arg3 * 0x10));
-      func_80222C6C(vtx + 0x20, x0 + f0, y0 - f1, z0, 0, 0.0f, k, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + (arg3 * 0x10));
-      func_80222C6C(vtx + 0x30, x1 + f0, y1 - f1, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + (arg3 * 0x10));
+      dx = (dx * inv) * arg2;
+      dy = dy * inv;
+      dy = dy * arg2;
+      func_80222C6C(vtx, x1 - dy, y1 + dx, z1, 0, k, 0.0f, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + (arg3 * 0x10));
+      func_80222C6C(vtx + 0x10, x0 - dy, y0 + dx, z0, 0, k, k, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + (arg3 * 0x10));
+      func_80222C6C(vtx + 0x20, x0 + dy, y0 - dx, z0, 0, 0.0f, k, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + (arg3 * 0x10));
+      func_80222C6C(vtx + 0x30, x1 + dy, y1 - dx, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + (arg3 * 0x10));
       func_8021E81C(vtx, 0, D_80058E68, 4, 2, (u32 *) (D_8002C1B0 + (arg3 * 0x10)));
     }
   }

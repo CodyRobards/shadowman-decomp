@@ -37,11 +37,10 @@ void func_802B43A0(void *arg0) {
     Quat sp58;
     Vec3 *p18;
     f32 temp_fs0;
-    f32 temp_fs0f;
     f32 temp_fs1f;
     f32 temp_fv1_2;
-    f32 base_angle;
     f32 first_angle;
+    f32 base_angle;
     f32 temp_fv0_1;
     s8 temp_s1;
     u32 var_s0;
@@ -74,7 +73,7 @@ void func_802B43A0(void *arg0) {
         var_s0 = 0;
         p18 = &sp18;
         sp28.x -= r->v6C.x * 2.0f;
-        temp_fs0f = *(f32 *)0x216A6C;
+        temp_fv0_1 = *(f32 *)0x216A6C;
         sp28.y -= r->v6C.y * 2.0f;
         temp_fs1f = *(f32 *)0x216A70;
         base_angle = *(f32 *)0x216A74;
@@ -84,9 +83,9 @@ void func_802B43A0(void *arg0) {
         func_80299D50(0x46, (s32)&sp28, (s32)&D_80036B1C, 8.0f, first_angle, temp_s1);
         do {
             sp18 = sp28;
-            sp18.x = sp18.x + func_8022EBE8(temp_fs0f);
-            sp18.y = sp18.y + func_8022EBE8(temp_fs0f);
-            sp18.z = sp18.z + func_8022EBE8(temp_fs0f);
+            sp18.x = sp18.x + func_8022EBE8(temp_fv0_1);
+            sp18.y = sp18.y + func_8022EBE8(temp_fv0_1);
+            sp18.z = sp18.z + func_8022EBE8(temp_fv0_1);
             var_s0 += 1;
             temp_fs0 = func_8022EC3C(*(f32 *)0x216A78) + temp_fs1f;
             func_80299D50(0x46, (s32)p18, (s32)&D_80036B1C, temp_fs0, func_8022EC3C(*(f32 *)0x216A7C) + temp_fv1_2, 1);
@@ -106,9 +105,9 @@ block_9:
     if (r->m30 <= 0.0f) {
         if (r->m51 == 0) {
             r->v84 = D_80036B1C;
-            r->m51 = (u8)r->m51 + 1;
-            r->m2C = *(f32 *)0x216A80;
             r->m30 = *(f32 *)0x216A80;
+            r->m2C = *(f32 *)0x216A80;
+            r->m51 = (u8)r->m51 + 1;
             func_802A6508(r, 0x2D);
             return;
         }

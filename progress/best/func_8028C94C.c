@@ -116,7 +116,7 @@ void func_8028C94C(void) {
         {
             u8 selected = D_8007B242;
             if (D_8007AFF8->unkA0 == selected &&
-                D_8007AFF8->unk94 == selected &&
+                D_8007AFF8->unk94 == D_8007B242 &&
                 (u8)func_8028D200(*(f32 *)0x2153DC) == 1) {
                 D_8007AFF8->unk9E = -1;
             } else {

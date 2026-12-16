@@ -23,9 +23,9 @@ f32 func_80113BE0(f32 arg0)
       f32 t_arm;
       if (v1 >= 0xE6)
       {
-        xx = xarg * xarg;
         y = xx;
         p_arm = ((((D_1024B0[4] * y) + D_1024B0[3]) * y) + D_1024B0[2]) * y;
+        xx = xarg * xarg;
         t_arm = xarg * xx;
         return xarg + (t_arm * ((f32) (p_arm + D_1024B0[1])));
       }

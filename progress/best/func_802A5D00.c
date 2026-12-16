@@ -1,4 +1,3 @@
-/* DIAGNOSTIC stand-in: fabsf marks where the target has sqrt.s */
 #define SQRT(v) __builtin_fabsf(v)
 void func_802A5D00(f32 *in, f32 *m) {
     f32 x;

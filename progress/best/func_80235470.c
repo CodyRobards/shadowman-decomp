@@ -25,8 +25,9 @@ static inline void collect47(Obj47 *obj, void *owner, f32 x, f32 y, f32 z, f32 r
     planes = obj->planes;
     out = &D_8005EA80[num];
     rad = radius;
-    self = obj;
-    for (n--; n != -1; n--) {
+    if (--n != -1) {
+        self = obj;
+        do {
         if (!(node->flags & 1)) {
             Pln47 *pl = &planes[node->plane];
             f32 da = pl->a * x;
@@ -50,6 +51,7 @@ static inline void collect47(Obj47 *obj, void *owner, f32 x, f32 y, f32 z, f32 r
             }
         }
         node++;
+        } while (--n != -1);
     }
     D_8006196C = num;
 }
@@ -76,3 +78,4 @@ void func_80235470(s32 arg0, f32 radius, void *owner) {
         collect47(obj, owner, x, y, z, radius, ext);
     } }
 }
+

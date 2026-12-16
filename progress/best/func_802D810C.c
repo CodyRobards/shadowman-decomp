@@ -102,7 +102,7 @@ void func_802D810C(void)
   D_8007DB68.ptr = func_8022ADB0(&D_8004ADF8, 0, sp18.v);
   D_8007DB68.unkC.h = 0x708;
   D_8007DB68.unk4 = 0;
-  D_80000320 = 0;
+  (&D_80000322)[-1] = 0;
   D_8007DB68.unkC.b15 = 0;
   D_8007DB68.unkC.b8 = 0;
   func_8022E66C();

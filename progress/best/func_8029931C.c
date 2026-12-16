@@ -225,8 +225,7 @@ void func_8029931C(void *arg0, void *arg1)
   {
     f32 mul = *((f32 *) 0x215A48);
     f32 lim = *((f32 *) 0x215A4C);
-    do
-    {
+    loop_0: {
       f32 f = (p->remaining / p->lifetime) * mul;
       u32 t;
       if (!(lim <= f))
@@ -236,8 +235,7 @@ void func_8029931C(void *arg0, void *arg1)
       color->r = (color->g = (color->b = t));
       color->a = ((u8 *) (&alpha))[3];
       color++;
-    }
-    while (color < (colors + ARRAY_COUNT(colors)));
+    } if (color < (colors + ARRAY_COUNT(colors))) { goto loop_0; }
   }
   D_8002C1B0 = (texture = func_80296738(0x17));
   if (texture != NULL)

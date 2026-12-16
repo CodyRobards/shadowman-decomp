@@ -86,6 +86,7 @@ extern s32 D_800752D0;
 extern void *D_80075510;
 extern s16 D_80075518;
 extern void *D_80075560;
+extern M2C_UNK data_80075568;
 extern M2C_UNK D_80075568;
 extern M2C_UNK D_80075598;
 extern s32 D_800755F8;
@@ -137,13 +138,13 @@ void func_802BFE08(void) {
     {
         D_8004563C = 0;
     }
-    D_80045930.state1 = &D_80075568;
+    D_80045930.state1 = &data_80075568;
     D_80045930.map1 = &D_80075518;
     D_80045930.state2 = &D_80075568;
     D_80045930.map2 = &D_80075518;
-    hoist_D_80075568 = &D_80075568;
     func_8023DCBC(&D_800374B4);
     D_800752D0 = 0;
+    hoist_D_80075568 = &D_80075568;
     ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f6C = &D_80075518;
     M2C_FIELD(&D_80075518, M2C_UNK **, 0x30) = &D_8003A4F4;
     M2C_FIELD(&D_80075518, M2C_UNK **, 0x34) = &D_800374B4;
@@ -195,8 +196,7 @@ else
             func_8026E26C(0x43);
         }
     }
-    temp_v0_3 = (u8 *)&D_80075598 + 4;
-    D_80045438 = temp_v0_3;
+    D_80045438 = temp_v0_3 = (u8 *)&D_80075598 + 4;
     temp_v0_4 = (u8 *)temp_v0_3 - 0x34;
     M2C_FIELD(temp_v0_4, s32 *, 0x68) = 0;
     M2C_FIELD(temp_v0_4, f32 *, 0x30) = *(f32 *)(f32 *)0x2181E4;

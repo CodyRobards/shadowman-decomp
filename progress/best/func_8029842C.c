@@ -23,7 +23,6 @@ void func_8029842C(void *arg0)
   s32 temp_fv1f_5;
   s32 temp_v0;
   s32 temp_v1;
-  s32 temp_v1_2;
   u8 var_s2;
   void *temp_a2;
   void *temp_v0_2;
@@ -67,8 +66,8 @@ void func_8029842C(void *arg0)
       temp_v0_2 = func_8021E37C(4);
       if (temp_v0_2 != NULL)
       {
-        f32 angle = *((f32 *) (((s8 *) arg0) + 0x2C));
         f32 sine;
+        f32 angle = *((f32 *) (((s8 *) arg0) + 0x2C));
         f32 scale;
         temp_fs0 = *((f32 *) 0x2159B4);
         sine = func_801132A0(angle * temp_fs0);
@@ -98,25 +97,23 @@ void func_8029842C(void *arg0)
         *((s16 *) (((s8 *) temp_v0_2) + 6)) = 0;
         do
         {
-          temp_v1_2 = var_s2 * 0x01010101;
         }
         while (0);
-        *((s16 *) (((s8 *) temp_v0_2) + 0xA)) = 0;
-        *((s32 *) (((s8 *) temp_v0_2) + 0xC)) = temp_v1_2;
         *((s16 *) (((s8 *) temp_v0_2) + 0x16)) = 0;
         *((s16 *) (((s8 *) temp_v0_2) + 8)) = (s16) ((*((u8 *) (((s8 *) temp_a2) + 4))) << 6);
+        *((s16 *) (((s8 *) temp_v0_2) + 0xA)) = 0;
+        *((s32 *) (((s8 *) temp_v0_2) + 0xC)) = (var_s2 * 0x1010101);
         *((s16 *) (((s8 *) temp_v0_2) + 0x18)) = (s16) ((*((u8 *) (((s8 *) temp_a2) + 4))) << 6);
-        *((s32 *) (((s8 *) temp_v0_2) + 0x1C)) = temp_v1_2;
+        *((s16 *) (((s8 *) temp_v0_2) + 0x1A)) = (s16) ((*((u8 *) (((s8 *) temp_a2) + 5))) << 6);
+        *((s32 *) (((s8 *) temp_v0_2) + 0x1C)) = (var_s2 * 0x1010101);
         *((s16 *) (((s8 *) temp_v0_2) + 0x26)) = 0;
         *((s16 *) (((s8 *) temp_v0_2) + 0x28)) = 0;
-        *((s16 *) (((s8 *) temp_v0_2) + 0x1A)) = (s16) ((*((u8 *) (((s8 *) temp_a2) + 5))) << 6);
-        *((s32 *) (((s8 *) temp_v0_2) + 0x2C)) = temp_v1_2;
+        *((s16 *) (((s8 *) temp_v0_2) + 0x2A)) = (s16) ((*((u8 *) (((s8 *) temp_a2) + 5))) << 6);
+        *((s32 *) (((s8 *) temp_v0_2) + 0x2C)) = (var_s2 * 0x1010101);
         *((s16 *) (((s8 *) temp_v0_2) + 0x36)) = 0;
         *((s16 *) (((s8 *) temp_v0_2) + 0x3A)) = 0;
-        *((s16 *) (((s8 *) temp_v0_2) + 0x2A)) = (s16) ((*((u8 *) (((s8 *) temp_a2) + 5))) << 6);
-        *((s32 *) (((s8 *) temp_v0_2) + 0x3C)) = temp_v1_2;
-        *((s16 *) (((s8 *) temp_v0_2) + 0x38)) = 0;
-        do { func_8022E6D0(temp_v0_2, temp_fv1f_5, 0x46, arg0); } while (0);
+        *((s32 *) (((s8 *) temp_v0_2) + 0x3C)) = (var_s2 * 0x1010101);
+        do { *((s16 *) (((s8 *) temp_v0_2) + 0x38)) = 0; func_8022E6D0(temp_v0_2, temp_fv1f_5, 0x46, arg0); } while (0);
       }
     }
   }

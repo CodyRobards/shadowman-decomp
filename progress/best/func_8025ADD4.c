@@ -53,9 +53,11 @@ void func_8025ADD4(void *arg0)
   void *temp_s1;
   float temp;
   f32 temp_fs0f2;
+  void *temp2;
   {
     delays = D_2039A8;
-    temp_s1 = *((void **) (((char *) arg0) + 8));
+    temp2 = *((void **) (((char *) arg0) + 8));
+    temp_s1 = temp2;
     temp_s0 = *((void **) (((char *) temp_s1) + 0x6C));
     temp_v1 = *((s32 *) (((char *) temp_s0) + 0));
   }
@@ -68,8 +70,8 @@ void func_8025ADD4(void *arg0)
       *((s32 *) (((char *) temp_s0) + 0)) = 3;
       return;
     }
-      *((s32 *) (((char *) temp_s0) + 0)) = 1;
       *((s32 *) (((char *) temp_s0) + 4)) = (s32) (*((s32 *) (((char *) ((inline_fn(delays.values) + (((s32) (temp_a0 << 16)) >> 14)) - 0x310)) + 0)));
+      *((s32 *) (((char *) temp_s0) + 0)) = 1;
       return;
 
     case 1:

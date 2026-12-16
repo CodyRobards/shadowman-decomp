@@ -35,8 +35,10 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
     u8 probe[32];
     MotorPacket packet;
     MotorPacket *pkt;
+    MotorPacket *pkt_1;
     s32 ret, i;
     u8 *bytes;
+    u8 *bytes_1;
     u8 *fill0, *fill1;
     u32 *words;
     u8 *start, *stop;
@@ -45,12 +47,12 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
     pak->channel = channel;
     pak->status = 0;
     pak->activeBank = 0x80;
-    bytes = &probe[31];
+    bytes_1 = &probe[31];
     i = 31;
     do {
-        *bytes = 0xFE;
+        *bytes_1 = 0xFE;
         --i;
-        --bytes;
+        --bytes_1;
     } while (i >= 0);
 
     ret = func_80115120(queue, channel, 0x400, probe, 0);
@@ -100,16 +102,16 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
         goto __shared_return_0;
     }
 
+    i = 0;
     fill0 = D_8004EF40;
     fill1 = D_8004F060;
-    i = 0;
     do {
         fill0[i] = 1;
         fill1[i] = 0;
         i++;
     } while (i < 32);
 
-    pkt = &packet;
+    pkt_1 = &packet;
     start = (u8 *)D_8004EE40[channel];
     i = 14;
     words = (u32 *)(start + 0x38);
@@ -119,15 +121,15 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
         --words;
     } while (i >= 0);
     ((u32 *)start)[15] = 1;
-    pkt->dummy = 0xFF;
-    pkt->txsize = 0x23;
-    pkt->rxsize = 1;
-    pkt->command = 3;
+    pkt_1->dummy = 0xFF;
+    pkt_1->txsize = 0x23;
+    pkt_1->rxsize = 1;
+    pkt_1->command = 3;
     packet.address = (0x600 << 5) | (func_801154E0(0x600) & 0xFF);
-    pkt->dataCrc = 0xFF;
+    pkt_1->dataCrc = 0xFF;
     i = 0;
     do {
-        pkt->data[i] = *fill0++;
+        pkt_1->data[i] = *fill0++;
         i++;
     } while (i < 32);
     if (channel != 0) {
@@ -135,13 +137,13 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
             *start++ = 0;
         }
     }
-    *(BytePacket *)start = *(BytePacket *)pkt;
+    *(BytePacket *)start = *(BytePacket *)pkt_1;
     start[40] = 0xFE;
 
     pkt = &packet;
     stop = (u8 *)D_8004EF60[channel];
-    words = (u32 *)(stop + 0x38);
     i = 14;
+    words = (u32 *)(stop + 0x38);
     do {
         *words = 0;
         --i;
@@ -159,11 +161,11 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
         pkt->data[i] = *fill1++;
         i++;
     } while (i < 32);
-    if (channel != 0) {
+    do { if (channel != 0) {
         for (i = 0; i < channel; i++) {
             *stop++ = 0;
         }
-    }
+    } } while (0);
     *(BytePacket *)stop = *(BytePacket *)pkt;
     stop[40] = 0xFE;
     D_80027700[channel] = 1;

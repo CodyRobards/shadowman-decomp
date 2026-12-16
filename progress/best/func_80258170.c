@@ -33,10 +33,8 @@ void func_80258170(void *arg0)
   f32 temp_fv0;
   f32 temp_fv0_2;
   f32 temp_fv0f;
-  f32 temp_fv0f_2;
   f32 temp_fv1;
   f32 temp_fv1f;
-  f32 temp_fv1f_2;
   f32 var_fv0f;
   char *var_a0;
   s32 temp_v1;
@@ -126,15 +124,15 @@ void func_80258170(void *arg0)
       f32 gain = *(f32 *)0x203810;
       temp_ft0f = *(f32 *)0x203814;
       temp_ft0 = *(f32 *)0x203818;
-      temp_fv1f_2 = *(f32 *)0x20381C;
+      temp_fv1f = *(f32 *)0x20381C;
       loop_26:
       if (((__repair_record_temp_s0 *) temp_s0)->field_0 != 3)
       {
         temp_fv1 = *((f32 *) (((char *) temp_s4) + 0x10));
-        temp_fv0f_2 = temp_fv1 - ((__repair_record_temp_s0 *) temp_s0)->field_10;
-        if (threshold < fabsf(temp_fv0f_2))
+        temp_fv0f = temp_fv1 - ((__repair_record_temp_s0 *) temp_s0)->field_10;
+        if (threshold < fabsf(temp_fv0f))
         {
-          var_fv0f = temp_fv0f_2 * gain;
+          var_fv0f = temp_fv0f * gain;
           if (var_fv0f < 0.0f)
           {
             if (var_fv0f < temp_ft0f)
@@ -153,9 +151,9 @@ void func_80258170(void *arg0)
           }
           else
           {
-            if (temp_fv1f_2 < var_fv0f)
+            if (temp_fv1f < var_fv0f)
             {
-              var_fv0f = temp_fv1f_2;
+              var_fv0f = temp_fv1f;
             }
             temp_fv0_2 = ((__repair_record_temp_s0 *) temp_s0)->field_14;
             if (temp_fv0_2 < var_fv0f)
@@ -168,6 +166,7 @@ void func_80258170(void *arg0)
             }
           }
           ((__repair_record_temp_s0 *) temp_s0)->field_10 += ((__repair_record_temp_s0 *) temp_s0)->field_14;
+            do { var_a1 -= 1; } while (0);
         }
         else
         {
@@ -177,8 +176,8 @@ void func_80258170(void *arg0)
             ((__repair_record_temp_s0 *) temp_s0)->field_0 = 3;
           }
           while (0);
+            do { var_a1 -= 1; } while (0);
         }
-        var_a1 -= 1;
         if (var_a1 != 0)
         {
           goto loop_26;

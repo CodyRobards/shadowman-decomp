@@ -24,80 +24,78 @@ s32 func_80296738(s32);
 extern s32 D_8002C1B0;
 void func_802AEB60(Rec_func_802AEB60 *arg0)
 {
-  u8 color[4];
-  List_func_802AEB60 *list;
-  u32 i;
-  s32 mode;
-  list = arg0->list;
-  if (list != NULL)
-  {
-    D_8002C1B0 = func_80296738(0x26);
-    if ((D_8002C1B0 != 0) && (list->count != 0))
-    {
-      if ((long long) (arg0->unk2C == 0.0f))
-      {
-        color[0] = (color[1] = (color[2] = (color[3] = 0)));
-      }
-      else
-      {
-        f32 v;
-        f32 lim;
-        u32 a;
-        v = (arg0->unk30 / arg0->unk2C) * (*((f32 *) 0x21675C));
-        lim = *((f32 *) 0x216760);
-        if (!(lim <= v))
-        {
-          a = (s32) v;
-        }
-        else
-        {
-          a = ((s32) (v - lim)) | 0x80000000;
-        }
-        color[0] = (color[1] = (color[2] = (color[3] = a)));
-      }
-      for (i = 0; i < (list->count - 1); i++)
-      {
-        do
-        {
-          __repair_rows:
-          {
-            do
-            {
-              mode = 0;
-            }
-            while (0);
-          }
+    u8 dead_count_0 = 0;
+    u8 dead_count_1 = 0;
+    u8 dead_count_2 = 0;
+    u8 dead_count_3 = 0;
+    u8 dead_count_4 = 0;
+    u8 color[4];
+    List_func_802AEB60 *list = arg0->list;
+    u32 i;
+    f32 temp;
 
-          if (0)
-          {
-            goto __repair_rows;
-          }
-        }
-        while (0);
-        if (i != 0)
-        {
-          mode = 3;
-          if (i != (list->count - 2))
-          {
-            f32 w;
-            f32 lim2;
-            do { do { w = arg0->unk34; } while (0); } while (0);
-            lim2 = *((f32 *) 0x216764);
-            if (!((lim2 - 1) <= (w - 1)))
-            {
-              mode = (s32) w; mode += i;
-            }
-            else
-            {
-              mode = ((s32) (w - lim2)); mode = mode | 0x80000000; mode += i;
-            }
-            mode &= 1; mode = mode + 1;
-          }
-        }
-        func_8022E848(&list->pts[i], &list->pts[i + 1], (f32) ((u32) (0x40 - ((i << 6) / list->count))), mode, 0xFF, 0x46, 0, color);
-      }
-
+    if (list == NULL) {
+        return;
     }
-  }
-}
+    D_8002C1B0 = func_80296738(0x26);
+    if (D_8002C1B0 == 0 || list->count == 0) {
+        return;
+    }
+    temp = arg0->unk2C;
+    if (temp == 0.0f) {
+        color[0] = color[1] = color[2] = color[3] = 0;
+    } else {
+        f32 v = (arg0->unk30 / arg0->unk2C) * *(const f32 *)0x21675C;
+        f32 limit = *(const f32 *)0x216760;
+        u32 converted;
+        if (!(limit <= v)) {
+            converted = (s32)v;
+        } else {
+            converted = (s32)(v - limit) | 0x80000000;
+        }
+        color[0] = color[1] = color[2] = color[3] = converted;
+    }
 
+    i = 0;
+    if (i < list->count - 1) {
+        s32 k0x40 = 0x40;
+        f32 limit = *(const f32 *)0x216764;
+        do {
+            u32 mode;
+            if (i == 0) {
+                mode = 0;
+            } else if (i == list->count - 2) {
+                mode = 3;
+            } else {
+                f32 value = arg0->unk34;
+                if (!(limit <= value)) {
+                    mode = (s32)value;
+                    mode += i;
+                } else {
+                    mode = (s32)(value - limit);
+                    mode |= 0x80000000;
+                    mode += i;
+                }
+                mode &= 1;
+                mode++;
+            }
+            {
+                s32 weight = k0x40 - ((i << 6) / list->count);
+                f64 weightDouble = weight;
+
+                if (weight < 0) {
+                    weightDouble += *(const f64 *)0x216768;
+                } else {
+                    dead_count_0++;
+                }
+                func_8022E848(&list->pts[i], &list->pts[i + 1],
+                              (f32)weightDouble, mode, 0xFF, 0x46, 0, color);
+            }
+            i++;
+            dead_count_1++;
+            dead_count_2++;
+            dead_count_3++;
+            dead_count_4++;
+        } while (i < list->count - 1);
+    }
+}

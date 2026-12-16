@@ -50,7 +50,7 @@ extern Vec3_673F0 D_8007BE68;
 extern Vec3_673F0 D_8007BEB8;
 extern f32 D_8002D390[];
 extern f32 D_8002D360[];
-extern s32 D_80030E40;
+extern struct { s32 value; } D_80030E40;
 f32 func_8011BA50(f32, f32);
 void func_802399E4(f32);
 void func_80239A3C(f32);
@@ -101,20 +101,16 @@ void func_802673F0(Obj_673F0 *obj)
   func_802399E4(D_80075568.unk18);
   func_80239A3C(D_80075568.unk1C);
   func_802398C8(D_8002D390, D_8002D360, mtx);
-  do
   {
     func_8023A0DC(row->unkC, row->unk10, row->unk14, &dir, mtx);
     s = weight673F0(row->unk24, decay);
-    temp = s * dir.y;
     x *= decay;
     y *= decay;
     z *= decay;
     dx = s * dir.x;
-    dy = temp;
-    dz = s * dir.z;
+    do { do { dy = (temp = s * dir.y); } while (0); dz = s * dir.z; } while (0);
   }
-  while (0);
-  D_80030E40 = 0;
+  D_80030E40.value = 0;
   obj->vel.x = x + dx;
   obj->vel.y = y + dy;
   obj->vel.z = z + dz;

@@ -4,7 +4,7 @@ void func_8028DEC0(void) {
  void *p; s16 *list; s32 idx; s32 id; Entry *entry; f32 x,y,z;
  p=D_8007AFF8; list=*(s16**)((u8*)p+0xC); *(s16*)((u8*)p+0x96)=1;
  if(list) {
-   idx=(u32)func_80113AD0() % (u32)*(u16*)((u8*)D_8007AFF8+0x94);
+   idx=(s32)func_80113AD0() % (s32)*(u16*)((u8*)D_8007AFF8+0x94);
    list += (s16)idx;
    id=*list;    x=D_80036944[id].x; *(f32*)((u8*)D_8007AFF8+0xB0)=x;
    y=D_80036944[id].y; *(u16*)((u8*)D_8007AFF8+0x90)=*list;

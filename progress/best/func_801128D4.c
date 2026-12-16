@@ -47,9 +47,10 @@ s32 func_801128D4(const void *filter, s32 paramID, const void *param) {
     case 6: {
         u32 distance = f->delay[s].output - f->delay[s].input;
         f64 converted = (s32)distance;
-        if ((s32)distance < 0)
+        do { if ((s32)distance < 0)
             converted += *(f64 *)0x1023A0;
-        f->delay[s].rsgain = (f32)val * (*(f32 *)0x1023A8 * (f32)converted);
+        temp = *(f32 *)0x1023A8; } while (0);
+        do { f->delay[s].rsgain = (f32)val * (temp * (f32)converted); } while (0);
         break;
     }
     case 7:

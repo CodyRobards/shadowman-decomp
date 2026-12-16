@@ -52,7 +52,6 @@ void func_802341E4(void *a0)
     f32 v;
     s32 d;
     s32 s;
-    f32 *vec;
 
     if (D_8002D318 != 0) {
         D_8002D314 += (f32)(D_80052770[1] + 1);
@@ -63,11 +62,10 @@ void func_802341E4(void *a0)
             return;
         }
         func_802399E4(D_80074BC0);
-        vec = D_8005EA20;
-        xform(sp20, vec, D_8002D360);
-        vec[0] = sp20[0];
-        vec[1] = sp20[1];
-        vec[2] = sp20[2];
+        xform(sp20, D_8005EA20, D_8002D360);
+        D_8005EA20[0] = sp20[0];
+        D_8005EA20[1] = sp20[1];
+        D_8005EA20[2] = sp20[2];
         arg0->pos[0] = D_80075568.pos.x + sp20[0];
         arg0->pos[1] = D_80075568.pos.y + sp20[1];
         arg0->pos[2] = D_80075568.pos.z + sp20[2];

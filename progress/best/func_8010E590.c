@@ -45,14 +45,15 @@ void func_8010E590(A8010E590 *arg0, V8010E590 *arg1)
     f32 temp2;
     f32 temp3;
     f32 temp4;
+    f32 temp5;
 
     func_8023E724(D_8007AFF8->model, arg0->bone, arg0, &pos);
     rot(&axis, &arg0->dir, (f32 (*)[3])((arg0->bone << 6) + (s32)D_8007AFF8->model->mtx));
-    temp3 = arg1->x - pos.x;
-    d.x = temp3;
+    temp5 = pos.x; do { temp3 = arg1->x - temp5; } while (0);
     d.y = arg1->y - pos.y;
     temp4 = pos.z;
     d.z = arg1->z - temp4;
+    d.x = temp3;
     func_80234B70(&d);
     if ((f32)func_8011B910(arg0->angle * *(f32 *)0x1020D0) <= __builtin_fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
         dir = &d;

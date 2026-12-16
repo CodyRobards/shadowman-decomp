@@ -106,7 +106,7 @@ void func_8029A778(void *arg0)
       { f64 d = (f64) var_s1; if (var_s1 < 0) d += temp_f26; sp38[0] = origin_1->pos.x + (func_80113BE0(((*((f32 *) (((char *) arg0) + 0x28))) + ((f32) d)) * temp_f24) * temp_f20); }
       { f64 d = (f64) var_s1; if (var_s1 < 0) d += temp_f26; sp38[2] = origin_1->pos.z + ((-func_801132A0(((*((f32 *) (((char *) arg0) + 0x28))) + ((f32) d)) * temp_f24)) * temp_f20); }
       temp_v0 = func_80296BC0(sp38, 0, &D_80036D48);
-      if (temp_v0 != NULL)
+      do { do { do { if (temp_v0 != NULL)
       {
         f32 threshold = *((f32 *) 0x215AEC);
         s32 angle;
@@ -119,7 +119,7 @@ void func_8029A778(void *arg0)
         *((f32 *) (((char *) temp_v0) + 0x4C)) = *((f32 *) ((f32 *) 0x215AF0));
         *((u8 *) (((char *) temp_v0) + 0x72)) = (u8) ((*((u8 *) (((char *) temp_v0) + 0x72))) | 8);
         *((f32 *) (((char *) temp_v0) + 0x28)) = (f32) (temp_v0_2 % 360);
-      }
+      } } while (0); } while (0); } while (0);
       var_s2 += 1;
     var_s1 += 0xB4;
     if (var_s2 >= 2U) break;

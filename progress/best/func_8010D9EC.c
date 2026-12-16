@@ -125,7 +125,6 @@ s32 __repair_phase_t;
     }
     func_8010BCF4(a);
 
-    pb = &b2;
     k0 = *(f32 *)0x102048;
     k1 = *(f32 *)0x10204C;
     k2 = *(f32 *)0x102050;
@@ -152,7 +151,7 @@ s32 __repair_phase_t;
                 b2.y += a->vy * k0 + k1;
                 b2.z += a->vz * k0;
                 r1 = func_802403D4(&D_80075568.pos, &b1, k2);
-                r2 = func_802403D4(&D_80075568.pos, pb, k2);
+                r2 = func_802403D4(&D_80075568.pos, &b2, k2);
                 if (r2 == 0.0f) r2 = *(f32 *)0x102044;
                 if (r1 == 0.0f) r1 = *(f32 *)0x102044;
                 if (r2 < r1) {
@@ -331,14 +330,14 @@ s32 __repair_phase_t;
             break;
         }
         c = s->cur;
-        if (c->type != 0x11 && s->f40 != 0.0f) {
+        do { do { if (c->type != 0x11 && s->f40 != 0.0f) {
             f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
             f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
             if (__builtin_fabsf(dx * dx + dz * dz) < s->f40 * s->f40) {
                 s->flag = 1;
                 s->f40 = 0.0f;
             }
-        }
+        } } while (0); } while (0);
         c = s->cur;
         if (s->timer >= c->dur * 10 || s->flag == 1 || c->dur == 0xFE) {
             s->flag = 0;

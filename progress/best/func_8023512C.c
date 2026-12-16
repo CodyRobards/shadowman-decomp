@@ -57,9 +57,7 @@ void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
     f32 rel[3];
     f32 loc[3];
     f32 dx;
-f32 __repair_phase_dx;
     f32 dy;
-f32 __repair_phase_dy;
     f32 dz;
 f32 __repair_phase_dz;
     f32 rr;
@@ -112,13 +110,13 @@ s16 *__repair_phase_src;
         for (; count != -1; count--) {
             if (!(rec->flags & 1)) {
                 CollPlane *p = &planes[rec->planeIndex];
-                if (__builtin_fabsf(p->nx * lx + p->ny * ly + p->nz * lz + p->d) < rad) {
+                if (__builtin_fabsf(p->d + (p->nx * lx + p->ny * ly + p->nz * lz)) < rad) {
                     rr = rec->radius;
                     rr = rr * rr;
-                    __repair_phase_dx = lx - rec->x;
-                    __repair_phase_dy = ly - rec->y;
+                    dx = lx - rec->x;
+                    dy = ly - rec->y;
                     __repair_phase_dz = lz - rec->z;
-                    if (__repair_phase_dx * __repair_phase_dx + __repair_phase_dy * __repair_phase_dy + __repair_phase_dz * __repair_phase_dz < rr + scale) {
+                    if (dx * dx + dy * dy + __repair_phase_dz * __repair_phase_dz < rr + scale) {
                         if (D_8006196C >= 1000) {
                             return;
                         }

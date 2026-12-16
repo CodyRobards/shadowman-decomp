@@ -47,10 +47,10 @@ void func_80241838(Vec3 *arg0, Vec3 *arg1, f32 arg2, State *arg3) {
     arg3->len2 = arg3->diff.x * arg3->diff.x + arg3->diff.y * arg3->diff.y + arg3->diff.z * arg3->diff.z;
     arg3->bMinus.z = arg3->b.z - arg2;
     arg3->bPlus.z = arg3->b.z + arg2;
-    arg3->dist = __builtin_fabsf(arg3->len2);
+    arg3->dist = sqrtf(arg3->len2);
     arg3->mid.x = arg3->diff.x * *(f32 *)0x2027A0 + arg3->a.x;
-    arg3->mid.y = arg3->diff.y * *(f32 *)0x2027A0 + arg3->a.y;
-    arg3->mid.z = arg3->a.z + arg3->diff.z * *(f32 *)0x2027A0;
+    arg3->mid.y = arg3->a.y + arg3->diff.y * *(f32 *)0x2027A0;
+    arg3->mid.z = arg3->diff.z * *(f32 *)0x2027A0 + arg3->a.z;
     arg3->f60 = *(f32 *)0x2027A4 / arg3->len2;
     arg3->f74 = arg3->dist + arg3->dist;
     arg3->f78 = 0;

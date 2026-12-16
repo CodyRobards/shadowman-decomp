@@ -101,6 +101,11 @@ u8 func_802757B4(s32, f32);
 void func_8023B094(void *);
 void func_802BC4F0(s32, s32, void *, void *, void *, void *, f32);
 
+typedef struct {
+    char pad0[0x2C];
+    s16 m2C;
+} Rec_func_80290BE0_p;
+
 void func_80290BE0(void) {
     Obj *p8007AFF8;
     s32 x;
@@ -297,7 +302,7 @@ L27C:
                 D_8006A4FC->f1C = g;
                 if (!(*(f32 *)0x21579C <= g)) t = (s32)g;
                 else t = (s32)(g - *(f32 *)0x21579C) | 0x80000000;
-                *(s16 *)((char *)p + 0x2C) = t;
+                ((Rec_func_80290BE0_p *) p)->m2C = t;
                 func_8023B094(D_8006A4FC);
             }
         } else {

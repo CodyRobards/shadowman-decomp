@@ -50,33 +50,38 @@ extern Model4F44 *D_80061A10;
 void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
 {
   f32 radius;
-  f32 k;
+  f32 k_1;
+  f32 k_2;
   f32 x;
   f32 y;
   f32 z;
   f32 dx;
+f32 __repair_phase_dx;
   f32 dy;
   f32 __repair_phase_dy;
   f32 dz;
+f32 __repair_phase_dz;
   s32 count;
   Hit4F44 *hit;
   Face4F44 *face;
   Plane4F44 *planes;
   Plane4F44 *p;
   f32 dx2;
-  radius = s->r;
-  k = radius * radius;
+    f32 ez_1;
+    f32 ez_2;
+  do { radius = s->r; } while (0);
+  do { k_1 = radius * radius; } while (0);
   dx2 = obj->r;
   dy = ((float) dx2) * dx2;
-  k = k * (*((f32 *) 0x2023A4));
   dx = obj->x - (x = s->x);
   dz = dy;
+  k_2 = k_1 * (*((f32 *) 0x2023A4));
   {
     f32 ey = obj->y - (y = s->y);
-    f32 ez = obj->z - (z = s->z);
-    dy = ((dx * dx) + (ey * ey)) + (ez * ez);
+    ez_1 = obj->z - (z = s->z);
+    dy = ((ez_1 * ez_1)) + (((dx * dx) + (ey * ey)));
   }
-  if (dy < (dz + k))
+  if (dy < (dz + k_2))
   {
     num--;
     count = D_8006196C;
@@ -92,12 +97,13 @@ void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
           p = &planes[face->plane];
           if (__builtin_fabsf(p->d + (((p->a * x) + (p->b * y)) + (p->c * z))) < radius)
           {
-            f32 fr = face->r;
-            f32 fr2 = fr * fr;
-            dx = x - face->x;
+            f32 fr;
+            fr = face->r;
+            ez_2 = fr * fr;
+            __repair_phase_dx = x - face->x;
             __repair_phase_dy = y - face->y;
-            dz = z - face->z;
-            if ((((dx * dx) + (__repair_phase_dy * __repair_phase_dy)) + (dz * dz)) < (fr2 + k))
+            __repair_phase_dz = z - face->z;
+            if ((((__repair_phase_dx * __repair_phase_dx) + (__repair_phase_dy * __repair_phase_dy)) + (__repair_phase_dz * __repair_phase_dz)) < (ez_2 + k_2))
             {
               if (count >= 1000)
               {

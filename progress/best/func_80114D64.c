@@ -1,58 +1,66 @@
-s32 func_80115764();
-void func_80114F90(s32, s32);
-void __osSiRawStartDma(s32, void *);
-void func_80116D80(s32, s32, s32);
-s32 func_80115528(void *);
-u32 func_802DCE50(s32, s32);
-void func_801157D0();
+/* draft from the matched look-alike func_80114D60 (100% similar), tried by autopilot */
+typedef struct {
+    u8 dummy;
+    u8 txsize;
+    u8 rxsize;
+    u8 cmd;
+    u8 addrh;
+    u8 addrl;
+    u8 data[32];
+    u8 datacrc;
+    u8 end;
+} RamFmt114D60;
 extern u8 D_8004EE30;
-extern u8 D_8007E680[];
+extern u32 D_8007E680[];
+void func_80115764(void);
+void func_80114F90(s32, u16);
+s32 __osSiRawStartDma(s32, void *);
+s32 func_80116D80(void *, void *, s32);
+u8 func_80115528(u8 *);
+s32 func_802DCE50(void *, s32);
+void func_801157D0(void);
 
-u32 func_80114D64(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
-  u8 *__repair_entry_src;
-    u8 hdr[0x28];
-    s32 retries = 2;
-    u8 *src;
-    u32 ret;
+s32 func_80114D64(void *mq, s32 channel, u16 address, u8 *buffer) {
+    s32 ret;
     s32 i;
-    u8 *dst;
+    u8 *ptr;
+    RamFmt114D60 fmt;
+    s32 retry;
 
+    ptr = (u8 *)D_8007E680;
+    retry = 2;
     func_80115764();
     D_8004EE30 = 2;
-    func_80114F90(arg1, arg2 & 0xFFFF);
-    __osSiRawStartDma(1, D_8007E680);
-    func_80116D80(arg0, 0, 1);
-    for (;;) {
-        __repair_entry_src = src;
+    func_80114F90(channel, address);
+    __osSiRawStartDma(1, ptr);
+    func_80116D80(mq, NULL, 1);
+    do {
         __osSiRawStartDma(0, D_8007E680);
-        func_80116D80(arg0, 0, 1);
-        src = D_8007E680;
-        for (i = 0; i < arg1; i++) {
-            src++;
+        func_80116D80(mq, NULL, 1);
+        ptr = (u8 *)D_8007E680;
+        if (channel != 0) {
+            for (i = 0; i < channel; i++) {
+                ptr++;
+            }
         }
-        for (i = 0; i < 0x28; i++) {
-            hdr[i] = __repair_entry_src[i];
-        }
-        ret = (hdr[2] & 0xC0) >> 4;
-        if (ret != 0) {
-            ret = 1;
-        } else if ((func_80115528(&hdr[6]) & 0xFF) != hdr[0x26]) {
-            ret = func_802DCE50(arg0, arg1);
-            if (ret == 0) {
+        fmt = *(RamFmt114D60 *)ptr;
+        ret = (fmt.rxsize & 0xC0) >> 4;
+        if (ret == 0) {
+            if (func_80115528(fmt.data) != fmt.datacrc) {
+                ret = func_802DCE50(mq, channel);
+                if (ret != 0) {
+                    break;
+                }
                 ret = 4;
+            } else {
+                for (i = 0; i < 32; i++) {
+                    *buffer++ = fmt.data[i];
+                }
             }
         } else {
-            for (i = 0; i < 0x20; i++) {
-                *arg3++ = hdr[6 + i];
-            }
+            ret = 1;
         }
-        if (ret == 4) {
-            if (retries-- >= 0) {
-                continue;
-            }
-        }
-        break;
-    }
+    } while (ret == 4 && retry-- >= 0);
     func_801157D0();
     return ret;
 }

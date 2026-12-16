@@ -39,7 +39,7 @@ extern u16 D_80059200[];
 extern u8 D_80059540[];
 extern u8 D_8006A820[];
 void func_802421A4(u8, Material *);
-void func_8021E3BC(void);
+void func_8021E3BC(Gfx *gfx);
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -200,6 +200,6 @@ Vtx *func_802262A4(Gfx *gfx, Vtx *vtx, Model *model, s16 index) {
     }
     gSPPopMatrix(gfx++, 1);
     gSPEndDisplayList(gfx++);
-    func_8021E3BC();
+    func_8021E3BC(gfx);
     return vtx;
 }

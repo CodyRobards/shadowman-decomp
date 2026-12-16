@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math -fno-expensive-optimizations -fno-schedule-insns, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,25 +19,27 @@ extern f32 m2c_fbits;
 f32 func_8025D960(void *arg0) {
     f32 sp0[3];
     f32 temp_fv0;
+f32 __repair_phase_temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv0_3;
     f32 temp_fv0f;
     f32 var_fv0;
     f32 var_fv0f;
-    f32 var_fv1;
+    f32 temp;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0);
-    sp0[0] = temp_fv0;
+    do { do { temp = *(f32 *)0x20A1B0; } while (0); } while (0);
+    __repair_phase_temp_fv0 = M2C_FIELD(arg0, f32 *, 0);
+    sp0[0] = __repair_phase_temp_fv0;
     temp_fv0_2 = M2C_FIELD(arg0, f32 *, 4);
     sp0[1] = temp_fv0_2;
     temp_fv0_3 = M2C_FIELD(arg0, f32 *, 8);
-    temp_fv0f = (temp_fv0 * temp_fv0) + (temp_fv0_2 * temp_fv0_2) + (temp_fv0_3 * temp_fv0_3);
-    var_fv1 = *(f32 *)0x20A1B0;
+    temp_fv0f = (__repair_phase_temp_fv0 * __repair_phase_temp_fv0) + (temp_fv0_2 * temp_fv0_2) + (temp_fv0_3 * temp_fv0_3);
+    temp_fv0 = temp;
     sp0[2] = temp_fv0_3;
     if (temp_fv0f != 0.0f) {
-        var_fv1 = temp_fv0f;
+        temp_fv0 = temp_fv0f;
     }
-    if (sqrtf(var_fv1) != 0.0f) {
+    if (sqrtf(temp_fv0) != 0.0f) {
         var_fv0 = *(f32 *)0x20A1B4;
         if (temp_fv0f != 0.0f) {
             var_fv0 = temp_fv0f;

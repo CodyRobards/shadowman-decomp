@@ -1,6 +1,6 @@
 extern u8 D_212078[];
 extern u8 *D_8007AFF8;
-u32 func_80113AD0(s32, void *);
+u32 func_80113AD0(void);
 s32 func_8026F078(s32);
 void func_80270090(s32);
 void func_8027206C(s16, s16);
@@ -14,7 +14,7 @@ void func_802748D4(s32 arg0, u8 arg1)
     u8 *__base_D_212078;
   u8 *ent;
   f32 r;
-  u32 var;
+  u16 var;
   if ((func_8026F078(2) & 0xFF) != 1)
   {
     __base_D_212078 = D_212078;
@@ -25,19 +25,25 @@ void func_802748D4(s32 arg0, u8 arg1)
     {
       if (!((*((u32 *) (D_8007AFF8 + 0x44))) & 0x400))
       {
-        var = 0;
+        u32 var_a1;
+        s32 divisor;
+        var_a1 = 0;
         if ((arg1 & 0xFF) >= 2)
         {
-          u16 m = (u16) (func_80113AD0(2, D_8007AFF8) % ((u32) (inline_fn(arg1, 0xFF) - 1)));
-          var = m / 100;
+          u16 m;
+          divisor = (s32)(inline_fn(arg1, 0xFF) - 1);
+          m = (u16) ((s32)func_80113AD0() % divisor);
+          var_a1 = m / 100;
         }
-        func_8027206C(*((s16 *) (arg0 + (var * 4))), *((s16 *) ((arg0 + (var * 4)) + 2)));
+        func_8027206C(*((s16 *) (arg0 + (var_a1 * 4))), *((s16 *) ((arg0 + (var_a1 * 4)) + 2)));
         var = 10;
-        func_80270090(var);
-        return;
+        goto block_7;
       }
     }
-    func_80270090(var);
+    else
+    {
+block_7:
+      func_80270090(var);
+    }
   }
 }
-

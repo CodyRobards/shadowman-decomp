@@ -99,7 +99,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
         probe = sweep->probes;
         D_8006197C = -1;
         D_80061974 = 1.1f;
-        for (i = 0; i < sweep->count; i++, probe++) {
+        for (i = 0; i < sweep->count; probe++, i++) {
             if (probe->active) {
                 f32 ox = probe->offset.x;
                 f32 oy = probe->offset.y;
@@ -141,7 +141,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             break;
         }
         {
-            SweepContact *contact = &D_8005EA80[D_8006197C];
+            SweepContact *__repair_base = D_8005EA80; SweepContact *contact = &__repair_base[D_8006197C];
             SweepMesh *mesh = contact->mesh;
             SweepTransform *transform = contact->transform;
             SweepHit *hit = contact->hit;
@@ -160,8 +160,8 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                 dy = local.y;
                 dz = local.z;
                 func_8023A154(vx, vy, vz, &local, D_8005EA60->matrix);
-                vx = local.x;
                 vy = local.y;
+                vx = local.x;
                 vz = local.z;
             } else {
                 D_80061960 -= transform->translation.x;
@@ -186,7 +186,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             func_80235F38();
         }
         {
-            f32 a, b, c, d, f;
+            f32 a, c, d, f;
             f32 e, g, h, j;
 
             cosYaw = D_8005EA44;
@@ -195,19 +195,18 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             sinPitch = D_8005EA48;
 
             a = dx * cosYaw + dz * -sinYaw;
-            b = dx * sinYaw + dz * cosYaw;
-            d = dy * cosPitch + b * -sinPitch;
-            c = dy * sinPitch + b * cosPitch;
+            d = dy * cosPitch + (dx * sinYaw + dz * cosYaw) * -sinPitch;
+            c = dy * sinPitch + (dx * sinYaw + dz * cosYaw) * cosPitch;
             d = -(d * bounce);
             dy = d * cosPitch + c * sinPitch;
             f = d * -sinPitch + c * cosPitch;
             dx = a * cosYaw + f * sinYaw;
             dz = a * -sinYaw + f * cosYaw;
 
-            e = vx * cosYaw + vz * -sinYaw;
             g = vx * sinYaw + vz * cosYaw;
             d = vy * cosPitch + g * -sinPitch;
             h = vy * sinPitch + g * cosPitch;
+            e = vx * cosYaw + vz * -sinYaw;
             d = -(d * bounce);
             vy = d * cosPitch + h * sinPitch;
             j = d * -sinPitch + h * cosPitch;
@@ -216,8 +215,8 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
         }
         if (D_80061A10->flags & 2) {
             func_8023A0DC(x, y, z, &local, D_8005EA60->matrix);
-            x = local.x + D_8005EA60->origin.x;
             y = local.y + D_8005EA60->origin.y;
+            x = local.x + D_8005EA60->origin.x;
             z = local.z + D_8005EA60->origin.z;
             func_8023A0DC(dx, dy, dz, &local, D_8005EA60->matrix);
             dx = local.x;

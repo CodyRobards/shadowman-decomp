@@ -40,7 +40,9 @@ void func_8011AE5C(s16 *out, u8 *in)
     f32 tmp[256];
     f32 buf[256];
     f32 gain;
-    f32 *q;
+    f32 *q_1;
+    f32 *q_2;
+    f32 *q_3;
     f32 x, y, a, b, c, v, w;
     f32 x2, y2, a2, b2;
     f32 x3, y3, a3, b3;
@@ -51,40 +53,42 @@ void func_8011AE5C(s16 *out, u8 *in)
     s16 i_d;
 
     s16 *init = (s16 *) 0x80028830;
+    s16 temp;
 
-    if (*init == 0) {
+    temp = *init;
+    if (temp == 0) {
         func_8011A8C4();
         D_800510D0 = func_8011AA2C(0x80);
         *init = 1;
     }
-    gain = *(f32 *)0x102878;
+    do { do { do { do { gain = *(f32 *)0x102878; } while (0); } while (0); } while (0); } while (0);
     func_8011ABB4(buf, (s16 *)(in + 0x18));
-    q = tmp;
+    q_1 = tmp;
     for (i_b = 0; i_b < 0x80; i_b++) {
-        q[0] = buf[i_b * 2];
-        q[1] = buf[0xFF - i_b * 2];
-        q += 2;
+        q_1[0] = buf[i_b * 2];
+        q_1[1] = buf[0xFF - i_b * 2];
+        q_1 += 2;
     }
     for (i_c = 0; i_c < 0x80; i_c++) {
-        q = &tmp[i_c * 2];
-        x2 = q[0];
+        q_2 = (f32 *) ((i_c * 2) * 4 + (s32) tmp);
+        x2 = q_2[0];
         a2 = D_800506D0[i_c];
-        y2 = q[1];
+        y2 = q_2[1];
         b2 = D_800508D0[i_c];
-        q[0] = x2 * a2 - y2 * b2;
-        q[1] = x2 * b2 + y2 * a2;
+        q_2[0] = x2 * a2 - y2 * b2;
+        q_2[1] = x2 * b2 + y2 * a2;
     }
     {
     f32 *work = tmp;
     func_8011ACD8(work, D_800510D0->n, -1, D_800510D0->w1, D_800510D0->w2, D_800510D0->perm);
     for (i_d = 0; i_d < 0x80; i_d++) {
-        q = &work[i_d * 2];
-        x3 = q[0];
+        q_3 = (f32 *) ((i_d * 2) * 4 + (s32) work);
+        x3 = q_3[0];
         a3 = D_80050AD0[i_d];
-        y3 = q[1];
+        y3 = q_3[1];
         b3 = D_80050CD0[i_d];
-        q[0] = x3 * a3 - y3 * b3;
-        q[1] = x3 * b3 + y3 * a3;
+        q_3[0] = x3 * a3 - y3 * b3;
+        q_3[1] = x3 * b3 + y3 * a3;
     }
     }
     bias = *(f32 *)0x10287C;
@@ -97,8 +101,8 @@ void func_8011AE5C(s16 *out, u8 *in)
         c = D_800508D0[i];
         v = gain * (a * b + y * c);
         w = a * c - y * b;
-        D_80050ED0[i] = tmp[i * 2];
-        out[i * 2] = clip_8011AE5C(v, bias, hi, lo);
+        do { D_80050ED0[i] = tmp[i * 2]; } while (0);
+        out[i * 2] = ({ clip_8011AE5C(v, bias, hi, lo); });
         out[0xFF - i * 2] = clip_8011AE5C(gain * w, bias, hi, lo);
     }
 }
