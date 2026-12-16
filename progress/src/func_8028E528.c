@@ -15,7 +15,7 @@ void func_8028E528(void) {
     f32 temp_fs0_2;
     f32 temp_fv1;
     s32 temp_v1;
-    u32 sixty;
+    s32 sixty;
     f32 temp;
 
     sixty = 60;
@@ -23,7 +23,7 @@ void func_8028E528(void) {
     sp18[0] += *(f32 *)(D_8006A4FC + 0x24);
     sp18[1] += *(f32 *)(D_8006A4FC + 0x28) + *(f32 *)0x215528;
     sp18[2] += *(f32 *)(D_8006A4FC + 0x2C);
-    temp_fs0 = (f32)(((s32)((u32)func_80113AD0() % sixty)) + 1);
+    temp_fs0 = (f32)(((s32)((s32)func_80113AD0() % sixty)) + 1);
     temp_v1 = func_80113AD0() % sixty;
     temp_fv1 = *(f32 *)0x21552C;
     temp_fs0_2 = temp_fs0 - temp_fv1;
