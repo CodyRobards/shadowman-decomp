@@ -47,7 +47,7 @@ void func_802AAE58(void *arg0) {
             func_802A6548((u8 *)arg0 + 0x78, 0x1B);
         }
         if (*(f32 *)((u8 *)arg0 + 0x28) == *(f32 *)0x2164F0) {
-            *(s32 *)((u8 *)arg0 + 0x1C) = func_80109918((u8 *)arg0 + 0x54, 0x7F, *(s16 *)0x216C00);
+            { extern s16 D_216C00; *(s32 *)((u8 *)arg0 + 0x1C) = func_80109918((u8 *)arg0 + 0x54, 0x7F, D_216C00); }
         }
     }
 }

@@ -10228,15 +10228,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:3b80edc23ee1124bcd943684ca8833595f60d1a1f4fb8d57d678e6daee067b5a"
  },
  {
-  "function": "func_802AAE58",
-  "text": "Best 1230 (86.6%), revision 913928d99bcc9f9d883f. Tried: NULL test as else block or early goto to a zero_out label (both 1230); inverted early return (1420, worse). Remaining: target emits the NULL path first (beqz $a1 to the mtc1 zero / swc1 0x2C, 0x30 block), non-NULL path exits with two j to a shared tail; ours puts the zero block last. Target loads 0x54/0x58/0x5C into a3/t0/t1 before storing to 0x78/0x7C/0x80; ours interleaves. Next step: load the three words into separate temporaries before any store, then try moving the 0x2C/0x30 zero stores ahead of the loop.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795506600.104429,
-  "score_before": 1700,
-  "score_after": 1230,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
- },
- {
   "function": "func_802A5430",
   "text": "Not matched. Best score 240 at revision cedefbba92101892f239. Remaining diff is ordering of the 0x72 load and the float argument constants. Released with move_on after the 3-compile budget.",
   "by": "claude-haiku-low-1",
@@ -54507,15 +54498,6 @@
   "score_after": 45
  },
  {
-  "function": "func_802AAE58",
-  "text": "Restored saved_best and recompiled at score 525. Tried local repairs stored_value_compare, int_global_array_read and accumulate_separate_dest; all produced identical score 525 and no instruction changes. Target keeps allocator result in $v0, moves $v0 to $a1, branches on $a1, then stores $v0 to arg0+0xC; candidate instead uses $a2 and tests after storing, causing different null-path branches. Next step: rewrite allocator result handling so it remains in $v0 and branch directly before storing it, then restructure null path as early return/goto to match branch layout.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795722524.7854965,
-  "score_before": 525,
-  "score_after": 525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
- },
- {
   "function": "func_8026C95C",
   "text": "Rechecked inherited candidate at 6788/122 target instructions (candidate 106); exact same diff was repeated across agents. Target frame is 0x130 vs candidate 0xf8; unused locals indicate substantial live stack objects are not represented/used. Matched callee declarations indicate func_8011BA20(s8*,s8,s32) and func_8026CB44(void*,s8), unlike the candidate declarations; no correction judged yet. No look-alike found. Next step: inspect target assembly pages around every call and infer actual struct/local lifetimes and prototype types, then test a layout/signature correction.",
   "by": "codex-gpt-6-luna-low-7",
@@ -67213,15 +67195,6 @@
   "score_before": 635,
   "score_after": 635,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3b80edc23ee1124bcd943684ca8833595f60d1a1f4fb8d57d678e6daee067b5a"
- },
- {
-  "function": "func_802AAE58",
-  "text": "NULL-check-first restructure (if temp_v0 == NULL zero floats; else ...): score 715, worse than saved 525. Earlier: NULL test as else/goto variants stayed at 1230 on the other revision\nTarget keeps beqz $a1 on the allocator result and the zero path first; candidate uses $a2 and bnez, so the restructure made it worse. Session ended before further compiles",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795845712.3783083,
-  "score_before": 525,
-  "score_after": 525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
  },
  {
   "function": "func_802842C8",
@@ -84357,15 +84330,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
-  "function": "func_802AAE58",
-  "text": "Releasing for session stop: the low-effort budget is spent, and the untested next step below needs more compiles than this session has. Rechecked saved-best C (same as current candidate) compiles at 935 today, not the historical 525. Remaining diff: target does `move $a1,$v0; beqz $a1` and stores $v0 to arg0+0xC, then copies $a1 into $v1 for the zeroing loop; ours uses $a2 for all of these. Target's zero-path tail is laid out after the body (`j +0x68`, then `mtc1 $zero,$f0; swc1 $f0,0x2c` at the end). Next step: try a block-scoped `s32 *p = temp_v0` declared right before the NULL test so the allocator uses $a1 for it, keeping the if/else shape.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795966707.7018712,
-  "score_before": 525,
-  "score_after": 525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
- },
- {
   "function": "func_802ADCB4",
   "text": "Stuck at 1690 (81%). Tried: local_repairs families (float_argument_prototype, split_read_modify_write, volatile_cast_unpin) \u2014 none better; an added unused s32 sp44/sp48 local left the frame at 0x50 and the score unchanged. Blocker: target frame is addiu $sp,-0x68 with s2/ra/f20/f21 saves at 0x48-0x60 and candidate uses -0x50, so every spill row differs. The mechanism that grows the frame (likely a larger live set across the func_80240418 / func_802A5EC4 calls, or a struct-typed local) is not found. Next step: try declaring sp18/sp28..sp40 as one struct with explicit gap fields passed by pointer (see pending proposal #30064771259) to see if the frame becomes 0x68.",
   "by": "claude-haiku-low-10",
@@ -92143,15 +92107,6 @@
   "score_before": 551,
   "score_after": 551,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
- },
- {
-  "function": "func_802AAE58",
-  "text": "Tried s32 var_a1 holding allocator result with NULL test on it, no do-while(0) wrapper: 935, no change (still $a2/bnez). Target seems to have the else (zero floats) block placed after the if body with j; try goto-based layout or early-return-free `if (!p) {...} else` with the call result assigned via a global-less pointer cast.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796170356.6463704,
-  "score_before": 525,
-  "score_after": 525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
  },
  {
   "function": "func_802B5A60",
@@ -109961,15 +109916,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
  },
  {
-  "function": "func_802AAE58",
-  "text": "Current verified best remains score 525, revision e0a33d7c11f5cfbd91be. Changing allocator return pointer type to u8* made identical output/score. Rewriting allocation as direct field assignment worsened to 715; null-check plus early return worsened to 1125. Local repairs float_literal_chain and sum_shape unchanged; walk_counter_for worsened to 935. Residual starts immediately after allocator call: target moves $v0 to $a1, branches on $a1, stores $v0 in the field in the delay slot, then uses $a1 for initialization; candidate instead uses $a2 and branches to a distant else block. Next step: preserve the current source and test a different way to keep the allocator result live in $a1 while expressing null-zero handling as a return/branch layout.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796297879.4542456,
-  "score_before": 525,
-  "score_after": 525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
- },
- {
   "function": "func_80109DBC",
   "text": "Rewrote the body from target asm (switch on a sel value; case 0 and default just advance p; case 1 reads c, a, b, then r = (u8)(func_80113AD0() % c) and runs `while (--c != 0xFF)` with `if (c == r)` calling func_80109870). Best clean C is revision 43155ee35d9c6a07a638, scoring 2880. Saved best 1020 is invalid C (inherited, does not compile as written). Remaining diff: frame size (target 0x40, ours 0x38) and register allocation, and the `saved` byte is spilled at sp+0x10 in the target. Making it volatile moved the score 2992 -> 2880. Next step: add one more 8-byte stack local (or a second volatile) to reach frame 0x40, and reorder so the lui of D_8005EA0C is hoisted before the first loop call.\nvolatile u8 saved local; full rewrite of loop/switch from asm\nscore 2992 -> 2880; frame 0x38 vs target 0x40; saved byte spill position differs",
   "by": "claude-haiku-low-38",
@@ -123911,15 +123857,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
  },
  {
-  "function": "func_802AAE58",
-  "text": "Revision fe897d287bf122a39a05 scores 335 (saved best). Key fixes from 495: func_80268AF8(s32) only, call func_80268AF8(4); restructure null check as if(temp!=NULL){loop+zeros} else {zero 2C/30; return;} with Position copy+rest AFTER if/else (matches else block placed between loop and EC0, j over it). Ternary argument to func_802A6548 improved 445->335 but is not quite target shape: ours pre-loads addiu a1,0x1B before bc1f (row64 inserted), then a0/addius after; target has bc1f delay=a0 setup, j call delay=a1=0x1A, else a1=0x1B, jal, nop. Next step: try source shapes that get GCC to hoist a0 into bc1f delay and jump to shared jal (e.g. assign var in arms but call inside both arms duplicated vs ternary with temp variable for arg0 pointer computed before compare, or goto shared call label). Remaining reg diffs: sw $v0,0xc($s0) vs ours sw $a1 (store alloc return directly before temp move?), and final lui $v0/lh $a2,6c00($v0) vs ours lui $a2/lh $a2,6c00($a2) at func_80109918 third arg load from 0x216C00.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796539505.9860654,
-  "score_before": 495,
-  "score_after": 335,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
- },
- {
   "function": "func_80113EA0",
   "text": "Best 530 (35 target vs 34 ours). Residual diffs: (1) flag address target `lui $v1,%hi(D_800276E0); addiu $v1,$v1,%lo(D_800276E0)` with `lbu/sb 0($v1)`, ours raw `(u8*)0x800276E0` gives `lui $v1,0x8002; ori $v1,$v1,0x76e0`; (2) target MMIO ptr in $a1 plus extra `move $a0,$v0` before `sw $a0,%lo(D_A4500000)($v1)` and `move $v0,$zero` earlier. Tried and scored worse: plain `flag=&D_800276E0` (1120, CSE folds to `%lo($v1)` accesses, 33 insns), direct global accesses `D_800276E0` (1120), `u8 * volatile flag` (1621), `volatile u8 *flag` (1580), `u32 flag_addr=(u32)&D_800276E0; u8 *flag=(u8*)flag_addr` (1120), `(u8*)((u32)&D_800276E0)` (1120). None produced the full symbol address in a register with 0-offset accesses.\nPlain &D_800276E0, direct global accesses, volatile pointer/pointee, u32 intermediate cast and (u8*)((u32)&sym): all folded to `%lo($v1)` symbol-offset accesses (score 1120) or added stores (1580/1621). Raw address (u8*)0x800276E0 remains best at 530.\nNo improvement over saved_best 530; symbol-address forms consistently let GCC CSE the hi part and emit %lo(sym)($v1) accesses instead of addiu + 0($v1).",
   "by": "opencode-hy4-flash-free-40",
@@ -134769,15 +134706,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:137dfea38aece576435d0c815bb4340bb652899a9294dd76c48cf7b4ef9ac909"
  },
  {
-  "function": "func_802AAE58",
-  "text": "Rechecked rev 2d2e0f5b7cad49a783b6 = score 15 (92=92 insns), only 3 register rows: [10] target sw $v0,0xC($s0) vs ours sw $a1 (store allocator result from $v0 before the a1 copy used for null check; try staging temp_v0 so the field store reads the call result directly); [83-84] target lui $v0 / lh $a2,0x6c00($v0) vs ours lui $a2 (address temp for *(s16*)0x216C00 allocated to $a2, the load dest; try extern-symbol reference for 0x216C00 or staging the address in a temp). Next: try_local_repairs on rev 2d2e0f5b, allocation/address staging families.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796766685.270763,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
- },
- {
   "function": "func_802B4218",
   "text": "Rechecked best rev c7602e6850e1a6c8cb6c = 250 (98=98 insns), 10 rows: scheduling cluster rows 7-22 (target: lui $s1 magic-hi at row7, lbu 0x50, lwc1 0x216A64, ori $s1 lo, then sb $zero,0x48 / ori 1+sb 0x50; ours puts sb48+sb50 before lui $s1) and rows 89-90 (target lui $v0 / lh $a2,0x6c1c($v0); ours lui $a2 as address temp). try_local_repairs compare on c7602e68: combined lifetimes 560, call_result_reuse 560, target_local_bundle 250 equal. Next: source-order the 0x38 load before sb48/|1 stores (or a do{}while(0) fence around sb48) to delay them past the lwc1; for pitch load, extern-symbol reference or staged address temp like other Shadowman sites.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136126,14 +136054,6 @@
   "created_at": 1796788123.318715,
   "score_before": 480,
   "score_after": 480
- },
- {
-  "function": "func_802AAE58",
-  "text": "Deep permuter: score 15 \u2192 15; 0 improvements; 2169 candidates tested; 0 cached skips; 0 rejected; 1078s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949675069",
-  "created_at": 1796787335.4760034,
-  "score_before": 15,
-  "score_after": 15
  },
  {
   "function": "func_8011C350",
@@ -138735,15 +138655,6 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:137dfea38aece576435d0c815bb4340bb652899a9294dd76c48cf7b4ef9ac909"
- },
- {
-  "function": "func_802AAE58",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796864217.485367,
-  "score_before": 15,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
  },
  {
   "function": "func_802B4218",
@@ -150955,5 +150866,94 @@
   "score_before": 1016,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:e45e1c053c6fa85d2cbfbdad2ad599061433ba9ce826c5f86ff922466573904d"
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "Best 1230 (86.6%), revision 913928d99bcc9f9d883f. Tried: NULL test as else block or early goto to a zero_out label (both 1230); inverted early return (1420, worse). Remaining: target emits the NULL path first (beqz $a1 to the mtc1 zero / swc1 0x2C, 0x30 block), non-NULL path exits with two j to a shared tail; ours puts the zero block last. Target loads 0x54/0x58/0x5C into a3/t0/t1 before storing to 0x78/0x7C/0x80; ours interleaves. Next step: load the three words into separate temporaries before any store, then try moving the 0x2C/0x30 zero stores ahead of the loop.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795506600.104429,
+  "score_before": 1700,
+  "score_after": 1230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "Restored saved_best and recompiled at score 525. Tried local repairs stored_value_compare, int_global_array_read and accumulate_separate_dest; all produced identical score 525 and no instruction changes. Target keeps allocator result in $v0, moves $v0 to $a1, branches on $a1, then stores $v0 to arg0+0xC; candidate instead uses $a2 and tests after storing, causing different null-path branches. Next step: rewrite allocator result handling so it remains in $v0 and branch directly before storing it, then restructure null path as early return/goto to match branch layout.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795722524.7854965,
+  "score_before": 525,
+  "score_after": 525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "NULL-check-first restructure (if temp_v0 == NULL zero floats; else ...): score 715, worse than saved 525. Earlier: NULL test as else/goto variants stayed at 1230 on the other revision\nTarget keeps beqz $a1 on the allocator result and the zero path first; candidate uses $a2 and bnez, so the restructure made it worse. Session ended before further compiles",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795845712.3783083,
+  "score_before": 525,
+  "score_after": 525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "Releasing for session stop: the low-effort budget is spent, and the untested next step below needs more compiles than this session has. Rechecked saved-best C (same as current candidate) compiles at 935 today, not the historical 525. Remaining diff: target does `move $a1,$v0; beqz $a1` and stores $v0 to arg0+0xC, then copies $a1 into $v1 for the zeroing loop; ours uses $a2 for all of these. Target's zero-path tail is laid out after the body (`j +0x68`, then `mtc1 $zero,$f0; swc1 $f0,0x2c` at the end). Next step: try a block-scoped `s32 *p = temp_v0` declared right before the NULL test so the allocator uses $a1 for it, keeping the if/else shape.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795966707.7018712,
+  "score_before": 525,
+  "score_after": 525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "Tried s32 var_a1 holding allocator result with NULL test on it, no do-while(0) wrapper: 935, no change (still $a2/bnez). Target seems to have the else (zero floats) block placed after the if body with j; try goto-based layout or early-return-free `if (!p) {...} else` with the call result assigned via a global-less pointer cast.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796170356.6463704,
+  "score_before": 525,
+  "score_after": 525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "Current verified best remains score 525, revision e0a33d7c11f5cfbd91be. Changing allocator return pointer type to u8* made identical output/score. Rewriting allocation as direct field assignment worsened to 715; null-check plus early return worsened to 1125. Local repairs float_literal_chain and sum_shape unchanged; walk_counter_for worsened to 935. Residual starts immediately after allocator call: target moves $v0 to $a1, branches on $a1, stores $v0 in the field in the delay slot, then uses $a1 for initialization; candidate instead uses $a2 and branches to a distant else block. Next step: preserve the current source and test a different way to keep the allocator result live in $a1 while expressing null-zero handling as a return/branch layout.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796297879.4542456,
+  "score_before": 525,
+  "score_after": 525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "Revision fe897d287bf122a39a05 scores 335 (saved best). Key fixes from 495: func_80268AF8(s32) only, call func_80268AF8(4); restructure null check as if(temp!=NULL){loop+zeros} else {zero 2C/30; return;} with Position copy+rest AFTER if/else (matches else block placed between loop and EC0, j over it). Ternary argument to func_802A6548 improved 445->335 but is not quite target shape: ours pre-loads addiu a1,0x1B before bc1f (row64 inserted), then a0/addius after; target has bc1f delay=a0 setup, j call delay=a1=0x1A, else a1=0x1B, jal, nop. Next step: try source shapes that get GCC to hoist a0 into bc1f delay and jump to shared jal (e.g. assign var in arms but call inside both arms duplicated vs ternary with temp variable for arg0 pointer computed before compare, or goto shared call label). Remaining reg diffs: sw $v0,0xc($s0) vs ours sw $a1 (store alloc return directly before temp move?), and final lui $v0/lh $a2,6c00($v0) vs ours lui $a2/lh $a2,6c00($a2) at func_80109918 third arg load from 0x216C00.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796539505.9860654,
+  "score_before": 495,
+  "score_after": 335,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "Rechecked rev 2d2e0f5b7cad49a783b6 = score 15 (92=92 insns), only 3 register rows: [10] target sw $v0,0xC($s0) vs ours sw $a1 (store allocator result from $v0 before the a1 copy used for null check; try staging temp_v0 so the field store reads the call result directly); [83-84] target lui $v0 / lh $a2,0x6c00($v0) vs ours lui $a2 (address temp for *(s16*)0x216C00 allocated to $a2, the load dest; try extern-symbol reference for 0x216C00 or staging the address in a temp). Next: try_local_repairs on rev 2d2e0f5b, allocation/address staging families.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796766685.270763,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "Deep permuter: score 15 \u2192 15; 0 improvements; 2169 candidates tested; 0 cached skips; 0 rejected; 1078s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949675069",
+  "created_at": 1796787335.4760034,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_802AAE58",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796864217.485367,
+  "score_before": 15,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
  }
 ]
