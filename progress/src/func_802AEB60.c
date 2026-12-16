@@ -58,8 +58,8 @@ void func_802AEB60(Rec_func_802AEB60 *arg0)
 
     i = 0;
     if (i < list->count - 1) {
-        s32 k0x40 = 0x40;
         f32 limit = *(const f32 *)0x216764;
+        u32 negBit = 0x80000000;
         do {
             u32 mode;
             if (i == 0) {
@@ -73,14 +73,16 @@ void func_802AEB60(Rec_func_802AEB60 *arg0)
                     mode += i;
                 } else {
                     mode = (s32)(value - limit);
-                    mode |= 0x80000000;
+                    mode |= negBit;
                     mode += i;
                 }
                 mode &= 1;
                 mode++;
             }
             {
-                s32 weight = k0x40 - ((i << 6) / list->count);
+                Vec_func_802AEB60 *p0 = &list->pts[i];
+                Vec_func_802AEB60 *p1 = &list->pts[i + 1];
+                s32 weight = 0x40 - ((i << 6) / list->count);
                 f64 weightDouble = weight;
 
                 if (weight < 0) {
@@ -88,7 +90,7 @@ void func_802AEB60(Rec_func_802AEB60 *arg0)
                 } else {
                     dead_count_0++;
                 }
-                func_8022E848(&list->pts[i], &list->pts[i + 1],
+                func_8022E848(p0, p1,
                               (f32)weightDouble, mode, 0xFF, 0x46, 0, color);
             }
             i++;
