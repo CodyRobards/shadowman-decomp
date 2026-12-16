@@ -10067,15 +10067,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:429dc8bcb0810d922989ff9e7cdc9be8ff169cdfc2eb501a3000dc86081c57b2"
  },
  {
-  "function": "func_802A9474",
-  "text": "Best 4776 (44.4%). Machine draft had a syntax error ((second half of f64)); rewrote from asm with raw-address float loads (*(f32*)0x216408 etc.) and fields via (u8*)arg0+off. Control flow (c.le.s, bc1tl selecting the sub path vs the or-0x80000000 path) matches. Remaining diffs: frame is 0x38 vs target 0xB8, so locals are sized too small. Target saves $s0/$s1 and sdc1 $f20 at 0xB0, suggesting a double-typed local or a larger struct/array at 0x10..0xA0 that I did not reconstruct. The target's bc1tl is a likely-branch; mine compiled to bc1f. Next step: enlarge the sp10 local (try a struct/array covering 0x10..0x30, or a 0x40-byte block), check whether the frame becomes 0xB8, then fix the sp90/sp44 types.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795506373.590107,
-  "score_before": 4776,
-  "score_after": 4776,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
- },
- {
   "function": "func_802853B0",
   "text": "Two compiles of the m2c draft with plain division for the MULT_HI step and an extern float D_80075568[] declaration; no improvement over 3812.\nScore 3812 (56.6%), saved_best 3065 is better. Target uses a 0x18 frame saving $ra at 0x14 and $s0 at 0x10, and loads the float block via D_80075568 with lwc1 offsets 0x24/0x28; the candidate uses 0x10 for $ra and has no $s0 save.",
   "by": "claude-haiku-low-6",
@@ -53513,15 +53504,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f765bd3fbcf422775d5489db3b18220594a1ec4681d357af17f1cf4e7d41ca57"
  },
  {
-  "function": "func_802A9474",
-  "text": "Current candidate rechecked 955. Tried making high-bit branch conversion one expression, split OR into temp, and local repair families; none changed best diff. Full target shows branch path `lui $v0,0x80000000; trunc.w.s $fv1f,$fv0; mfc1 $a0,$fv1f; or $a0,$a0,$v0`, while C omits lui/or and mfc1 uses v0/v1, so key issue is signed conversion/materialization and register pressure. Callee func_802A5D00 is void in its own saved C; hypothesis from prior handoff was incorrect.\nNext experiment: express the float's converted signed word as a `union { f32 f; s32 i; }` temp on the second branch, OR `i` with 0x80000000, and inspect whether target's s32 path appears without changing the first branch.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795719406.1479409,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
- },
- {
   "function": "func_8025DF30",
   "text": "claude-haiku-low-10: Two compiles of the saved best (score 190) and a do-while variant of the second loop both stayed at 190, with the same diff. Target keeps the counter in $a0 (addiu $a0,$zero,2 and addiu $a0,$a0,-1 with bgez $a0), while the candidate uses $v1. Next step: put the second loop's counter in a separate local that is loaded before the address computation, or use compile_patch on the `addiu` row only. Do not resend the same two sources.",
   "by": "claude-haiku-low-10",
@@ -56701,15 +56683,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:69a065c5ecdc56787929e2c7d7d545df164a2134d39d876ba7335ea30b80d905"
  },
  {
-  "function": "func_802A9474",
-  "text": "Unsigned OR cast and explicit temp_v0 OR assignment; two further forms compiled to the same 84-instruction output and score 955.\nTried making intermediate integer signed/unsigned and byte mask explicit. No instruction improvement; high-bit OR optimized away because final result is low byte.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795730827.0438673,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
- },
- {
   "function": "func_80112144",
   "text": "Recompiled saved_best rev 3a4ac1085ca21ad245a7 in this session: score 100 (rechecked). Only local repair family that applied was signedness (unsigned char a -> char a), also 100. Mismatch: candidate has an extra leading `addiu $sp,$sp,-0x40` / prologue offset relative to target. Body-only compile drops typedefs, so always compile with full header. Next step: check the target prologue with get_assembly(focus=\"mismatch\") and try moving the frame-size/saved-register layout (e.g. the 0x10 pad trick from handoff notes) before changing loop body.",
   "by": "claude-haiku-low-4",
@@ -59773,15 +59746,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e86cd8db0947ea6a26dbdc2f578a8d23ee67484cbe450e741dd0773b8164558b"
- },
- {
-  "function": "func_802A9474",
-  "text": "Not matched. New best 875 (89.8%, rechecked). Change that worked: the negative branch computes `hi = (s32)(temp_fv0 - temp_fv0f) | 0x80000000; sp34 = hi; var_s1 = hi & 0xFF;`, which keeps the OR live through the store so the compiler no longer folds it away. Remaining difference: frame size. Target is `addiu $sp,-0xb8` with s0@0xa0, ra@0xa8, s1@0xa4, f20 sdc1@0xb0; ours is -0xb0 with saves at 0x98/0xa0/0x9c/0xa8. So the target has an 8-byte larger frame; add one more local (or widen sp10 by 2 words) to get the frame to 0xb8 and then re-check the save slots. Also target loads 0x54/0x58/0x5c into $t0/$t1/$t2 before the first store (ours loads into $v0 and stores immediately); reordering the three sp34/sp38/sp3C assignments to load all three first may fix it.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795805355.3650146,
-  "score_before": 955,
-  "score_after": 875,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  },
  {
   "function": "func_802673F0",
@@ -63870,15 +63834,6 @@
   "created_at": 1795821512.3284564,
   "score_before": 4305,
   "score_after": 4305
- },
- {
-  "function": "func_802A9474",
-  "text": "func_802A9474 stalled at 865 (89.9%). The 8-byte dead pad fixes the frame. Removing the sp34 store is worse (965). Unmatched.\nAdded dead `u8 pad[8]; if (0) pad[0]=0;` (fixes frame to 0xb8), and tested removing `sp34 = hi;` in the negative branch.\nPad version: 865 (best, 89.9%). Removing sp34 store: 965 (worse, frame jumped to 0xc0 and the lui/or was folded away). Only remaining extra in best: `sw $v0,0x34($sp)`; mfc1 register choice differs.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795821512.7358057,
-  "score_before": 875,
-  "score_after": 865,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  },
  {
   "function": "func_80228CE0",
@@ -80426,15 +80381,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f53e498bf8e91f9f3a4d1df5c1da639149640ae7d60ac792786c3264d555473a"
  },
  {
-  "function": "func_802A9474",
-  "text": "Best score 745 (91.3%), revision ef3a40ae087e3d07d530 (sp10[36], no pad, sp34=hi kept in else branch). Frame now matches target (-0xb8). Only remaining diff: extra `sw $v0,0x34($sp)` (target has none) plus register/order rows downstream.\n\nTried this session:\n- Removing `sp34 = hi;`: score 845, frame reverts to -0xc0, so the store is needed for the frame layout. Dead end as-is.\n- Keeping sp34 store, sp10[34] with no pad: 755, frame -0xb0.\n- sp10[34] with pad[8]: the 745 base still had the extra store.\n\nNext step: explain the extra store as a call-argument producer. The target's arg for func_802A5D00/func_8025DCDC region may need the struct copy (lw t0/t1/t2 at 0x54/0x58/0x5C) to go through a local temp instead of direct sp stores, not by removing sp34 = hi.\nRemoving sp34 = hi (845, frame broke); sp10[34] no pad (755); sp10[36] with sp34=hi (745, frame OK)\n745 best; only extra sw $v0,0x34($sp) left",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795955254.8503394,
-  "score_before": 745,
-  "score_after": 745,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
- },
- {
   "function": "func_802A5738",
   "text": "Saved best 220 (revision 9c18226dd42829c657ca, autopilot draft). Only residual found: the target does `sb $v0,0x68` then `lbu $v0,0x72` BEFORE the `lui $at,0x21; lwc1 0x625c` float load, and the `|= 4` on byte 0x72 is an lbu/ori/sb sequence placed after that. Tried: moving `|= 4` ahead of the 0x60 float store (variant 450 vs 220 rechecked): that put `addiu $v1` for 0xff and reordered the sb 0x68 and lbu 0x72, plus an extra andi 0xffff. Local repairs on 9c18226: type/declaration/arity/temp variants were all equal or worse (best equal 220, others 370-1320).\nNext step: keep `*(u8*)(arg0+0x68)=0xFF` as the first statement, then the `|= 4` line, then the 0x60 float assignment, and do NOT add a separate `(f32)` temp; check the andi 0xffff that appears from the u8 cast on the |= line (try `*(u8*)` -> `*(s8*)` or move the `|=` after the float store).",
   "by": "claude-haiku-low-1",
@@ -84380,14 +84326,6 @@
   "score_before": 3467,
   "score_after": 2546,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9be9d7839d0e47fed3f0aba0c930f79e0619cb48d44905d1ba9a4f53ffe6686a"
- },
- {
-  "function": "func_802A9474",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 745 (91.3%) kept, revision db7fd610ddc808e18edd. I did not recompile this session. Remaining residual per earlier handoff: the target does mfc1 into $a0 and then andi $s1,$a0,0xff, with lui $v0,0x8000 for the sign bit; the draft uses $v0 for both. Also the j target is +0x6c vs draft +0x70, so one instruction is extra on the float-to-int branch. Next step: move the trunc/mfc1 result into a separate local that is consumed only once in the else branch, to free $a0 for the int result.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795966513.8550541,
-  "score_before": 745,
-  "score_after": 745
  },
  {
   "function": "func_80119C48",
@@ -92211,15 +92149,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:429dc8bcb0810d922989ff9e7cdc9be8ff169cdfc2eb501a3000dc86081c57b2"
- },
- {
-  "function": "func_802A9474",
-  "text": "Improved 735 to 625 (rev 0d6f26185bd23a3e7c54). Two edits: dropped `register` on var_s1, and replaced the three sp34/sp38/sp3C copies from arg0+0x54..0x5C with one struct copy (`struct W3 {s32 a,b,c;}` declared at the top; `*(struct W3*)&sp34 = *(struct W3*)((u8*)arg0+0x54)`), which fits the target's lw $t0/$t1/$t2 loads before the stores. Removing `sp34 = hi` scored 723 (frame -0xc0 vs target -0xb8), so keep it. Swapping the var_s1/hi declaration order gave the same 625 diff. Remaining: target has s0=arg0 and s1=var_s1 (we have them reversed), the mfc1/andi/or use $a0 where we use $v0, and we emit an extra `sw $v0,0x34($sp)` in the hi path. This is the same family as func_802B4F8C (shared $a0-vs-$v0 mask pattern). Next step: make the stack temp a typed struct with named fields instead of the sp10[] macros, and test `s = raw & 0xFF` as a separate local from the stored hi.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796170253.2409563,
-  "score_before": 735,
-  "score_after": 625,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  },
  {
   "function": "func_802B4E28",
@@ -100573,15 +100502,6 @@
   "score_before": 2546,
   "score_after": 2546,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9be9d7839d0e47fed3f0aba0c930f79e0619cb48d44905d1ba9a4f53ffe6686a"
- },
- {
-  "function": "func_802A9474",
-  "text": "Best saved is 550 (rev ab116cc06fd226762ceb). Tried removing `sp34 = hi;`: 1040, worse (frame becomes -0xc0 vs target -0xb8, and the bc1tl target changes). Next step: keep the sp34 store and instead fix the frame size from -0xc0 to -0xb8 by shrinking the pad/sp10 array, then revisit the mfc1 $a0 / andi $s1 register choice.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796217111.5476668,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  },
  {
   "function": "func_802A55DC",
@@ -116172,15 +116092,6 @@
   "score_before": 715,
   "score_after": 700,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
- },
- {
-  "function": "func_802A9474",
-  "text": "Saved 2f8bd864d46f8e195393 at 300. Donor func_802B0140's typed stack packet fixed the entire store schedule. Native `(u32)temp_fv0` matches every instruction except unresolved .rdata+0 (ROM threshold 0x21640C), and restores both mfc1 destinations and branch shape. Next step: preserve typed packet and re-test the explicit threshold conversion with a block-scoped f32 local and s32 converted temporary. Last attempt declared the float after a statement and hit C89 parsing before the app advanced.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796358410.332867,
-  "score_before": 560,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  },
  {
   "function": "func_802C9C58",
@@ -134874,15 +134785,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e45e1c053c6fa85d2cbfbdad2ad599061433ba9ce826c5f86ff922466573904d"
  },
  {
-  "function": "func_802A9474",
-  "text": "Score 25 baseline (rev 7a0a0e2973d23d0165db): only 5 rows differ \u2014 mfc1 dest $v1 vs target $a0 (and following andi/or). Variants tried this session: temp_t s32 vs u32 = identical 25; moving temp_t declaration to top = identical 25; var_s1=(u8)temp_t = identical 25; var_s1 s32 = worse 390 (regalloc shifts). Next step: change temp lifetime/use so GCC allocates conversion temp to $a0 \u2014 e.g. single temp used in both arms already; try declaring temp inside the if block, or assign var_s1 directly in arms with a cast that preserves OR (test), or try_local_repairs on baseline.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796766263.1622758,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
- },
- {
   "function": "func_802A7D38",
   "text": "Score 120 saved-best uses do-while(0) wrappers (and a label/goto block) around the d.x/d.y/d.z subtractions; that fixes the z FP-register choice but leaves sub.s+swc1 for d.z scheduled before `addiu $s1,$sp,0x20` (target: two z loads, addiu $s1, sub.s, move $a0,$s1, swc1). Clean unwrapped version scores 140: addiu hoisted before z loads and z FP regs swapped ($f0 global/$f1 pos vs target $f1/$f0). Pointer var vp=&v assigned between d.y and d.z (with wrappers kept, *vp=vel, calls via vp) regressed to 390: scheduler hoisted addiu even earlier (before z loads) and $s2 copy moved early too \u2014 do not retry pointer-between-y-and-z. Next step: find a statement/block structure that delays the z sub/store by one slot relative to addiu $s1 without moving addiu itself \u2014 e.g. try_local_repairs on the 120 candidate (scheduling families), or scope the z subtraction into its own block after an address-taking statement that cannot be hoisted.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136200,14 +136102,6 @@
   "created_at": 1796783765.2505405,
   "score_before": 2400,
   "score_after": 1770
- },
- {
-  "function": "func_802A9474",
-  "text": "Deep permuter: score 25 \u2192 25; 0 improvements; 3066 candidates tested; 0 cached skips; 0 rejected; 1444s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949675056",
-  "created_at": 1796785237.1041017,
-  "score_before": 25,
-  "score_after": 25
  },
  {
   "function": "func_80112144",
@@ -138900,15 +138794,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e45e1c053c6fa85d2cbfbdad2ad599061433ba9ce826c5f86ff922466573904d"
- },
- {
-  "function": "func_802A9474",
-  "text": "Score 25, 5 regalloc rows: mfc1/andi/or conversion temp in $v1 vs target $a0. Tried: block-local t, register temp_t, decl reorder, u8 staging, arg-copy p=arg0 (identical asm, target copies arg0 to $s0 at entry freeing $a0 but ours still picks $v1), direct-to-var_s1 arms (610), var_s1=temp_t&0xFF identical, local repairs (385/230/565). Permuter exhausted 3066 @25.\nblock-local/register/decl-order u8 staging arg-copy all identical 25; direct arms 610; local repairs worse\nno improvement; conversion pseudo consistently $v1",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796863924.358165,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  },
  {
   "function": "func_802A7D38",
@@ -145299,15 +145184,6 @@
   "score_after": 285
  },
  {
-  "function": "func_802A9474",
-  "text": "Best 25 (rev 7a0a0e2973d23d0165db), 5 register rows only: target does the float->u32 conversion into $a0 (mfc1 $a0,$f3; andi $s1,$a0,0xFF; or $a0,$a0,$v0 in the |0x80000000 arm) while candidate uses $v1. Everything else identical. This session declaration_order variants temp_v0->var_s1 and var_s1->temp_t were both neutral. Prior agents exhausted 3066 permuter candidates (arg-copy p=arg0 identical, direct-to-var_s1 arms 610). $a0 is free because arg0 was copied to $s0 at entry but the allocator prefers $v1 for the trunc temp.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796945367.741215,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
- },
- {
   "function": "func_802BD2B0",
   "text": "Isolated experiment this session: reordering only the two global stores (D_8007BE5C = var_s3 before the D_8007BE60 sum) scored 610 (worse than saved best 585). It did force a second load of fn (lw a1,0x24(a0) for the call/arg) instead of move a1,v0, but regressed $s4/$s5 allocation and swapped the beql register ($a0 vs $a1) at row 29. The combined version of this was already 1300. Best remains 585, rev cd08e07e85f07b58ce75.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -145538,15 +145414,6 @@
   "created_at": 1796946884.193005,
   "score_before": 1000,
   "score_after": 1000
- },
- {
-  "function": "func_802A9474",
-  "text": "Session attempt on rev 7a0a0e2973d23d0165db (score 25, 5 register rows: target mfc1/andi/or use $a0 for the float->u32 temp, ours uses $v1). compiler_passes(lreg,greg) shows pseudo 84 (fix_trunc output, 3 refs/4 live, prio 0.75) allocated to v1 because v1 is free there; the 0x80000000 constant pseudo 95 also lands in v1 (non-overlapping), while pseudo 82 (temp_v0 from func_80296738) is v1 with prio 0.8. To get a0, v1 must be unavailable at the conversion or the trunc pseudo must prefer a0. Tried variant `s32 temp_t` instead of u32: neutral (25, 0 rows changed), budget exhausted after one variant. Untried: repeated `temp_t & 0xFF` expressions (CSE into one long-lived pseudo), u32 var_s1 with explicit mask, assigning var_s1 in each arm.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796947110.0631833,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  },
  {
   "function": "func_8029297C",
@@ -150955,5 +150822,138 @@
   "created_at": 1797051029.4439592,
   "score_before": 1240,
   "score_after": 640
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Best 4776 (44.4%). Machine draft had a syntax error ((second half of f64)); rewrote from asm with raw-address float loads (*(f32*)0x216408 etc.) and fields via (u8*)arg0+off. Control flow (c.le.s, bc1tl selecting the sub path vs the or-0x80000000 path) matches. Remaining diffs: frame is 0x38 vs target 0xB8, so locals are sized too small. Target saves $s0/$s1 and sdc1 $f20 at 0xB0, suggesting a double-typed local or a larger struct/array at 0x10..0xA0 that I did not reconstruct. The target's bc1tl is a likely-branch; mine compiled to bc1f. Next step: enlarge the sp10 local (try a struct/array covering 0x10..0x30, or a 0x40-byte block), check whether the frame becomes 0xB8, then fix the sp90/sp44 types.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795506373.590107,
+  "score_before": 4776,
+  "score_after": 4776,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Current candidate rechecked 955. Tried making high-bit branch conversion one expression, split OR into temp, and local repair families; none changed best diff. Full target shows branch path `lui $v0,0x80000000; trunc.w.s $fv1f,$fv0; mfc1 $a0,$fv1f; or $a0,$a0,$v0`, while C omits lui/or and mfc1 uses v0/v1, so key issue is signed conversion/materialization and register pressure. Callee func_802A5D00 is void in its own saved C; hypothesis from prior handoff was incorrect.\nNext experiment: express the float's converted signed word as a `union { f32 f; s32 i; }` temp on the second branch, OR `i` with 0x80000000, and inspect whether target's s32 path appears without changing the first branch.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795719406.1479409,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Unsigned OR cast and explicit temp_v0 OR assignment; two further forms compiled to the same 84-instruction output and score 955.\nTried making intermediate integer signed/unsigned and byte mask explicit. No instruction improvement; high-bit OR optimized away because final result is low byte.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795730827.0438673,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Not matched. New best 875 (89.8%, rechecked). Change that worked: the negative branch computes `hi = (s32)(temp_fv0 - temp_fv0f) | 0x80000000; sp34 = hi; var_s1 = hi & 0xFF;`, which keeps the OR live through the store so the compiler no longer folds it away. Remaining difference: frame size. Target is `addiu $sp,-0xb8` with s0@0xa0, ra@0xa8, s1@0xa4, f20 sdc1@0xb0; ours is -0xb0 with saves at 0x98/0xa0/0x9c/0xa8. So the target has an 8-byte larger frame; add one more local (or widen sp10 by 2 words) to get the frame to 0xb8 and then re-check the save slots. Also target loads 0x54/0x58/0x5c into $t0/$t1/$t2 before the first store (ours loads into $v0 and stores immediately); reordering the three sp34/sp38/sp3C assignments to load all three first may fix it.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795805355.3650146,
+  "score_before": 955,
+  "score_after": 875,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "func_802A9474 stalled at 865 (89.9%). The 8-byte dead pad fixes the frame. Removing the sp34 store is worse (965). Unmatched.\nAdded dead `u8 pad[8]; if (0) pad[0]=0;` (fixes frame to 0xb8), and tested removing `sp34 = hi;` in the negative branch.\nPad version: 865 (best, 89.9%). Removing sp34 store: 965 (worse, frame jumped to 0xc0 and the lui/or was folded away). Only remaining extra in best: `sw $v0,0x34($sp)`; mfc1 register choice differs.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795821512.7358057,
+  "score_before": 875,
+  "score_after": 865,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Best score 745 (91.3%), revision ef3a40ae087e3d07d530 (sp10[36], no pad, sp34=hi kept in else branch). Frame now matches target (-0xb8). Only remaining diff: extra `sw $v0,0x34($sp)` (target has none) plus register/order rows downstream.\n\nTried this session:\n- Removing `sp34 = hi;`: score 845, frame reverts to -0xc0, so the store is needed for the frame layout. Dead end as-is.\n- Keeping sp34 store, sp10[34] with no pad: 755, frame -0xb0.\n- sp10[34] with pad[8]: the 745 base still had the extra store.\n\nNext step: explain the extra store as a call-argument producer. The target's arg for func_802A5D00/func_8025DCDC region may need the struct copy (lw t0/t1/t2 at 0x54/0x58/0x5C) to go through a local temp instead of direct sp stores, not by removing sp34 = hi.\nRemoving sp34 = hi (845, frame broke); sp10[34] no pad (755); sp10[36] with sp34=hi (745, frame OK)\n745 best; only extra sw $v0,0x34($sp) left",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795955254.8503394,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 745 (91.3%) kept, revision db7fd610ddc808e18edd. I did not recompile this session. Remaining residual per earlier handoff: the target does mfc1 into $a0 and then andi $s1,$a0,0xff, with lui $v0,0x8000 for the sign bit; the draft uses $v0 for both. Also the j target is +0x6c vs draft +0x70, so one instruction is extra on the float-to-int branch. Next step: move the trunc/mfc1 result into a separate local that is consumed only once in the else branch, to free $a0 for the int result.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795966513.8550541,
+  "score_before": 745,
+  "score_after": 745
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Improved 735 to 625 (rev 0d6f26185bd23a3e7c54). Two edits: dropped `register` on var_s1, and replaced the three sp34/sp38/sp3C copies from arg0+0x54..0x5C with one struct copy (`struct W3 {s32 a,b,c;}` declared at the top; `*(struct W3*)&sp34 = *(struct W3*)((u8*)arg0+0x54)`), which fits the target's lw $t0/$t1/$t2 loads before the stores. Removing `sp34 = hi` scored 723 (frame -0xc0 vs target -0xb8), so keep it. Swapping the var_s1/hi declaration order gave the same 625 diff. Remaining: target has s0=arg0 and s1=var_s1 (we have them reversed), the mfc1/andi/or use $a0 where we use $v0, and we emit an extra `sw $v0,0x34($sp)` in the hi path. This is the same family as func_802B4F8C (shared $a0-vs-$v0 mask pattern). Next step: make the stack temp a typed struct with named fields instead of the sp10[] macros, and test `s = raw & 0xFF` as a separate local from the stored hi.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796170253.2409563,
+  "score_before": 735,
+  "score_after": 625,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Best saved is 550 (rev ab116cc06fd226762ceb). Tried removing `sp34 = hi;`: 1040, worse (frame becomes -0xc0 vs target -0xb8, and the bc1tl target changes). Next step: keep the sp34 store and instead fix the frame size from -0xc0 to -0xb8 by shrinking the pad/sp10 array, then revisit the mfc1 $a0 / andi $s1 register choice.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796217111.5476668,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Saved 2f8bd864d46f8e195393 at 300. Donor func_802B0140's typed stack packet fixed the entire store schedule. Native `(u32)temp_fv0` matches every instruction except unresolved .rdata+0 (ROM threshold 0x21640C), and restores both mfc1 destinations and branch shape. Next step: preserve typed packet and re-test the explicit threshold conversion with a block-scoped f32 local and s32 converted temporary. Last attempt declared the float after a statement and hit C89 parsing before the app advanced.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796358410.332867,
+  "score_before": 560,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Score 25 baseline (rev 7a0a0e2973d23d0165db): only 5 rows differ \u2014 mfc1 dest $v1 vs target $a0 (and following andi/or). Variants tried this session: temp_t s32 vs u32 = identical 25; moving temp_t declaration to top = identical 25; var_s1=(u8)temp_t = identical 25; var_s1 s32 = worse 390 (regalloc shifts). Next step: change temp lifetime/use so GCC allocates conversion temp to $a0 \u2014 e.g. single temp used in both arms already; try declaring temp inside the if block, or assign var_s1 directly in arms with a cast that preserves OR (test), or try_local_repairs on baseline.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796766263.1622758,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Deep permuter: score 25 \u2192 25; 0 improvements; 3066 candidates tested; 0 cached skips; 0 rejected; 1444s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949675056",
+  "created_at": 1796785237.1041017,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Score 25, 5 regalloc rows: mfc1/andi/or conversion temp in $v1 vs target $a0. Tried: block-local t, register temp_t, decl reorder, u8 staging, arg-copy p=arg0 (identical asm, target copies arg0 to $s0 at entry freeing $a0 but ours still picks $v1), direct-to-var_s1 arms (610), var_s1=temp_t&0xFF identical, local repairs (385/230/565). Permuter exhausted 3066 @25.\nblock-local/register/decl-order u8 staging arg-copy all identical 25; direct arms 610; local repairs worse\nno improvement; conversion pseudo consistently $v1",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796863924.358165,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Best 25 (rev 7a0a0e2973d23d0165db), 5 register rows only: target does the float->u32 conversion into $a0 (mfc1 $a0,$f3; andi $s1,$a0,0xFF; or $a0,$a0,$v0 in the |0x80000000 arm) while candidate uses $v1. Everything else identical. This session declaration_order variants temp_v0->var_s1 and var_s1->temp_t were both neutral. Prior agents exhausted 3066 permuter candidates (arg-copy p=arg0 identical, direct-to-var_s1 arms 610). $a0 is free because arg0 was copied to $s0 at entry but the allocator prefers $v1 for the trunc temp.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796945367.741215,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
+ },
+ {
+  "function": "func_802A9474",
+  "text": "Session attempt on rev 7a0a0e2973d23d0165db (score 25, 5 register rows: target mfc1/andi/or use $a0 for the float->u32 temp, ours uses $v1). compiler_passes(lreg,greg) shows pseudo 84 (fix_trunc output, 3 refs/4 live, prio 0.75) allocated to v1 because v1 is free there; the 0x80000000 constant pseudo 95 also lands in v1 (non-overlapping), while pseudo 82 (temp_v0 from func_80296738) is v1 with prio 0.8. To get a0, v1 must be unavailable at the conversion or the trunc pseudo must prefer a0. Tried variant `s32 temp_t` instead of u32: neutral (25, 0 rows changed), budget exhausted after one variant. Untried: repeated `temp_t & 0xFF` expressions (CSE into one long-lived pseudo), u32 var_s1 with explicit mask, assigning var_s1 in each arm.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796947110.0631833,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  }
 ]

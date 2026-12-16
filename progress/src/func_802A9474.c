@@ -28,10 +28,7 @@ void func_802A9474(void *arg0) {
     u32 temp_t;
 
     temp_fv0 = (*(f32 *)((u8 *)arg0 + 0x30) / *(f32 *)((u8 *)arg0 + 0x2C)) * *(f32 *)0x216408;
-    if (!(*(f32 *)0x21640C <= temp_fv0))
-        temp_t = (s32)temp_fv0;
-    else
-        temp_t = (s32)(temp_fv0 - *(f32 *)0x21640C) | 0x80000000;
+    temp_t = (u32)temp_fv0;
     var_s1 = temp_t;
     if (var_s1 != 0) {
         temp_v0 = func_80296738(D_8002C794);
