@@ -70,6 +70,7 @@ void func_8028F624(V3_73A60 pos)
   func_802403D4(&start, &end, 1.0f);
   if (D_8006A510.hit != 0)
   {
+    f32 v;
     T_73A60 *tri = D_8006A510.tri;
     G_73A60 *state = D_8007AFF8;
     u16 index = tri->idx;
@@ -77,9 +78,10 @@ void func_8028F624(V3_73A60 pos)
     f32 y = inline_fn();
     state->surf = mesh->base + (index * 16);
     state->floorY = inline_fn();
-    y -= D_212078[state->type].f30;
+    v = D_212078[state->type].f30;
+    v = y - v;
     state->kind = D_8006A510.tri->kind;
-    D_8006A4FC->pos.y = y;
+    D_8006A4FC->pos.y = v;
   }
   else
   {
@@ -87,4 +89,3 @@ void func_8028F624(V3_73A60 pos)
     D_8007AFF8->floorY = *((f32 *) 0x2155F8);
   }
 }
-
