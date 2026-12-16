@@ -3216,15 +3216,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:bf4156debf65769968b7d0bd9f45969cda2500186d1f75ff955fd232e5e43e94"
  },
  {
-  "function": "func_802398C8",
-  "text": "Not matched. Shape: 3 rows (stride 12 bytes in arg0); per row load r0,r1,r2; inner k=0..2 stores arg2[t0+k] = r0*A[k] + r1*A[k+3] + r2*A[k+6] (A=arg1); tail arg2[9+i] = r0*A[9] + r1*A[10] + r2*A[11] + arg0[9+i]. Best fresh score 1140 (73.4%) with the form using row[]/col[] float pointers; saved best 555 from an earlier attempt. Four variants (explicit f4/f5/f6 locals, load order swap, byte-offset col pointer) were 1140\u20131625; the target keeps the row floats in f4/f5/f6 and the column pointer v1 advances by 4 bytes, and the tail store uses the pre-loop t2 pointer. Next step: keep the 1140 form, but make the tail use a separate pointer captured before the inner loop (t2 = arg0 + 4*i) instead of reading arg0 via the post-increment pointer.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795490490.6664195,
-  "score_before": 555,
-  "score_after": 555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_8023F210",
   "text": "Baseline saved at 430, not matched; conditional inversion from original draft improved 620\u2192430. Changing zero store offset 4 to temp factor regressed 515 and revert restored 430. Sum association alternatives scored 455 and 505; maintain linear left-associated expression. Remaining mismatch at target bc1fl target around branch layout and reordered 13 instructions; target uses sqrt.d, const load, cvt/div and delayed stores.\nInverted the conditional to correct branch likely and tested alternate sum association/orderings; only inversion improved baseline from 620 to 430. Association variants scored 455/505.\nBest candidate 430 aligns common instruction behavior but branch target and later operand scheduling differ. The target branch's likely source statement is `if (sum <= 0)` because bc1fl follows `c.lt.s 0,sum`; current `if(sum >0)` places zeroing on opposite path despite producing same test code.",
   "by": "codex-gpt-6-luna-low-3",
@@ -20223,15 +20214,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:bf4156debf65769968b7d0bd9f45969cda2500186d1f75ff955fd232e5e43e94"
  },
  {
-  "function": "func_802398C8",
-  "text": "Best saved draft rechecked at 195. Target expects three row components loaded into f4/f5/f6 before inner loop; candidate loads f3/f4/f5 and shifts all later FP allocation. Marking first row load volatile produced the same diff/score. Local repair batch: dead_local_stage score 865, loop_goto_form and explicit_loop_backedge and signedness unchanged, fence_open score 235 and did not help key allocation. Removing volatile from all three row loads regressed to 900. Original saved draft remains best.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795568652.200663,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_80272538",
   "text": "Saved best 687 (revision 6c937347909f99616030) still stands. This session: a cleaned rewrite with the m2c draft's pointer arithmetic folded into typed reads (`p=(arg0*0x34)+&D_80036944`, direct `*(f32*)` loads): 892, worse. The lui of D_80036944 is emitted in the wrong place (target loads D_80036944 into $a0 before the call-arg setup; ours uses $a1 and recomputes the address). Target also loads D_8006A4FC into $v1 and reads 0x24/0x28/0x2C via $v1. Next step: from saved 687, test passing `&D_80036944` as a `void *` local computed before the call, so the lui/addiu pair sits above the func_8029224C call.",
   "by": "claude-haiku-low-6",
@@ -22722,15 +22704,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:eabc8f049f4194fa94b412bf7f6a3318662ffc24c52166b4f200b19f6424512a"
- },
- {
-  "function": "func_802398C8",
-  "text": "Not matched this session. Saved best 195 is still the baseline. My fresh rewrite scored 1455 (worse; loop and row-load structure wrong). Target loads row components into $f4/$f5/$f6 before the inner loop, while drafts load $f3/$f4/$f5. Next step: start from the saved best, hoist the three row loads into a separate block with distinct temporaries, then check the allocation with compile_and_diff.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795577401.906057,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_80232DD0",
@@ -28273,15 +28246,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:ad6bcd0e54c1af49419b50695cbc5a82966033a03ebe5c945eb4c5742c187928"
  },
  {
-  "function": "func_802398C8",
-  "text": "Best 195 (f71396756621f773cf5b, 95.4%); recompiled, no change. Residuals: (1) target loads the three row components into $f4/$f5/$f6 before the inner loop, ours into $f3/$f4/$f5, which shifts all later FP allocation; (2) an extra trunc.w.s $f6,$f1 appears at the end of the candidate (the s32 store path), absent in target. Tried: volatile on the first row load (same diff). Next step: remove the trunc by writing the first store as a float-to-s32 conversion matching the target's store width, then retry the row-load block with three distinct temporaries.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795586807.7035985,
-  "score_before": 195,
-  "score_after": 195,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_80225910",
   "text": "Stuck at score 110 (saved best). Residual is the same across agents: target loads D_8005387C into $v0, copies old pointer to $a0 (move), then addiu $v0,8; candidate loads into $a0 and increments via $a0. Tried this session: p=(s32*)D_8005387C; D_8005387C=(u8*)D_8005387C+8; p[0]/p[1] stores. Still 110. Next step: try the store through a non-pointer-typed temp, or compile_variants with the increment written as D_8005387C = D_8005387C + 2 (s32-typed pointer arithmetic) to force the old value into a separate register.\ntyped s32* temp p = D_8005387C; D_8005387C = (u8*)D_8005387C + 8; p[0], p[1] stores\nunchanged output, score 110 (39/40 insns)",
   "by": "claude-haiku-low-2",
@@ -29450,15 +29414,6 @@
   "score_before": 2413,
   "score_after": 2313,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0655ebfa5aec8a620cb1c53e7f76ae8b99f9a8827e14a23dc4148bf1e7d5be4c"
- },
- {
-  "function": "func_802398C8",
-  "text": "Improved verified saved candidate from 195 to 95 by correcting the matrix result store to f32 rather than s32: *((f32 *) ((temp_v0 * 4) + arg2)) = expression. This removes the spurious trunc.w.s and exactly matches instruction count 43. Remaining 19 differences are register allocation only; target hoists row coefficients into $f4/$f5/$f6, candidate uses $f3/$f4/$f5 and shifts later FP registers. Local repairs (declaration order, accumulator lifetime, signedness, loop backedge) neutral; dead_local_stage worse. Best current revision 7cea3c981d3bb403bba4. No further verified repair.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795588721.0455718,
-  "score_before": 195,
-  "score_after": 95,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_80296BC0",
@@ -38645,15 +38600,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:8f9b05e8f538c2b3864bbd1449106ff9eb2b477709bd74042cf9ad068cc431af"
  },
  {
-  "function": "func_802398C8",
-  "text": "Saved best 95 (43 insns, register-only residual) kept. My rewrite with explicit pointer-increment loop scored 1470 (worse; do not reuse). Residual: target hoists row components into $f4/$f5/$f6 and uses move-based pointer copies ($t2=a0, $v1=a1); candidate uses $f3 and recomputes offsets. Next step: restore saved_best and try a single compile_patch that changes only the inner-loop variable order (var_v1 pointer copy before the row loads).",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795663608.0034716,
-  "score_before": 1470,
-  "score_after": 1470,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_8022B840",
   "text": "Session claude-haiku-low-24: no match this session. Saved best 10 (38/38 insns, 2 register rows: target does `addu $a0,$a0,$v1` then `lbu $a0,($a0)`; ours uses $v1). Tried: (1) separate `u8 *src = base + (var_v1>>1)` temp: score 40, 8 register rows, lbu/mult/srl move to $a0. (2) Folding the index into the loaded base pointer as `*(u8 *)(*(s32 *)(arg0+0xC) + (var_v1>>1))`: also 40, same diff, no effect. Restore saved_best before further work. Next step: keep saved C and try only register-staging changes on the single address expression (e.g. declare var_v1 as s32 or reorder var_a2/var_a1 declarations) rather than new temporaries.",
   "by": "claude-haiku-low-24",
@@ -41586,15 +41532,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2a24d9502a3d3c3446aa117219ab48b46972d149425b88dabc18096f8ec7f939"
  },
  {
-  "function": "func_802398C8",
-  "text": "Best rechecked score 95 (revision 2a376f09a15166504d0b; m2c draft with (char*) cast fixing void* arithmetic). 43 insns, exactly target length; remaining 19 differences are pure float-register allocation: target row coeffs f4/f5/f6 and B-loads f0/f1/f3 with result f0; candidate row coeffs f3/f4/f5 and B-loads f1/f0/f2 with result f1. Matched twin func_80239974 (clean f32* source, 28 insns) uses row coeffs f5/f4/f3. Tried and failed: deleting dead `temp_fv0=0.0f`, moving temp declarations, dropping volatile on row loads (score 605), natural left-to-right translation expression (505), clean donor-style rewrite with f32* params and p0/p2 pointers (605, 45 insns, extra `addiu $t1,$a0,8`). Volatile qualifiers on the +4/+8 row loads are needed; removing them wrecks load scheduling.\ndeclaration reorder, dead-init removal, volatile removal, expression reorder, donor-style rewrite (all scored 95 or worse, never changed the register mapping)\nTarget uses seven live float hard regs (f0-f6) while the 95-point candidate uses only f0-f5; no tested source shift created the extra f3 load/product split",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795674512.802509,
-  "score_before": 1470,
-  "score_after": 95,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_80232DD0",
   "text": "Saved best (db35a3d5, score 270) differs from target only in prologue order: target emits `sw $s6,0x28($sp); lui $s6,%hi(D_8005E9FC); sw $s0,0x10($sp); addiu $s0,$s1,2; sw $ra,0x2C($sp)`, ours emits the s0 save/init before the s6 save/init. Everything else is byte-identical. Tried: (a) moving `__base_D_8005E9FC = &D_8005E9FC;` out of the loop before `var_s0 = var_s1 + 2` -> score 750, addressing form degrades to `lui $v0,%hi; addiu $s6,$v0,%lo; lw $a0,($s6)` instead of target's `lw $a0,%lo(D)($s6)`; (b) duplicate early assignment plus the in-loop one -> dead, no change (270); (c) swapping base/decrement order inside loop -> no change (270); (d) using global `D_8005E9FC` directly in the three calls with a typed `__repair_record_var_s0*` and `var_s0++` -> score 640, because `var_s0++` advances 4 not 6 (target `addiu $s0,$s0,6`).\nHoisting base assignment; duplicate early assignment; in-loop reorder; direct global calls with typed struct pointer var_s0++ (4-byte step, score 640)\nDirect global calls still leave the s6-before-s0 prologue-order diff; the typed pointer broke the 6-byte increment.",
   "by": "opencode-hy4-flash-free-13",
@@ -43192,15 +43129,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1662647893bbe8de44a775ae4b73c5fe545d665a95ec62cd3e63903a0096da84"
- },
- {
-  "function": "func_802398C8",
-  "text": "Stuck at saved best 95 (19 float-register rows only). Tried this session: restored saved best (re-verified 95); staging the first row coeff through a local `stage` before use: no effect (same diff). Earlier agents: 15 local repairs, 4 patches, all best 95. Next step: vary which of the three row coeffs is loaded first in source order (e.g. load temp_ft1 before temp_ft0) to shift $f4/$f5/$f6 assignment; untested.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795680165.7280777,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_80115764",
@@ -46636,15 +46564,6 @@
   "score_after": 100
  },
  {
-  "function": "func_802398C8",
-  "text": "Tried a rewrite from the asm with indexed arrays and a for loop over the 3x3 matrix: score 1810, worse than saved best 95 (rev 7cea3c981d3bb403bba4). The diff is in the pointer/index setup (t2/v1 layout) as well as the float registers. Next step: start from saved_best 95 and only change which row coefficient is loaded first, as the earlier handoff suggested. Do not use this rewrite.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795691366.5325284,
-  "score_before": 1810,
-  "score_after": 1810,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_8011BBC0",
   "text": "Saved best 275 (rev 9342cbd522c281fb7233) remains the best. Current session: a cleaned-up rewrite (removed the duplicated branch in the >=0x401 path, returning var_fv0 in both arms) scored 465 and was worse: the target's `bc1t .Lf0` is missing. Keep the >=0x401 path's float-compare branch structure. Residual diffs: counter var_v0 in $a0 vs target $v0; zero float in $f1 vs target $f0.\nRemoved the redundant branch in the >=0x401 path and returned var_fv0 from both arms\nScore 465 (worse than saved 275); target bc1t .Lf0 missing",
   "by": "claude-haiku-low-3",
@@ -48336,15 +48255,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:098683e0c7aadb11184480fc84b25519d0d39e97e8fedaadcc379226899af751"
  },
  {
-  "function": "func_802398C8",
-  "text": "Best 95 (rev 7cea3c981d3bb403bba4), not matched. Re-verified this session. The remaining 19 rows are all float-register allocation: target loads row coefficients into $f4/$f5/$f6 while ours uses $f3/$f4/$f5, so every row shifts by one. try_local_repairs (6 variants: explicit backedge, signedness, declaration order, temporary hoist) left the score at 95. Note: the 1810 rewrite and the current \"work\" packet C use goto loops and do-while(0) scaffolding, so start from the saved best. Next step: stage the first loaded value through a struct field (`G.field = load; local = G.field;`, see shared proposal #30064771141) to shift the f-register numbering by one.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795696760.044133,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_8022C1CC",
   "text": "Tried 3 compiles this session. Compiling candidate (revision 125e4fd5c9141e7887da) scores 555, worse than saved best 485. Diff: target has `andi $a1,$a1,0xff` and `srl $a1,$a1,1` before the loop and reloads lbu 5($s3) into $a0; candidate computes the half-value inside the loop. Next step: restore saved_best 485 and hoist (arg1 & 0xff) >> 1 into a local before the loop, as the earlier handoff suggested. Note: the declared D_80059794 needs `extern s32 D_80059794;` in the source (header declaration is unknown size).",
   "by": "claude-haiku-low-6",
@@ -49459,14 +49369,6 @@
   "score_before": 2180,
   "score_after": 2180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:3dc1b6156a71f30533f6a33c2da6bb98feddd8472d9edd6242b325285db958bf"
- },
- {
-  "function": "func_802398C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session and released without new compiles. Saved best 95 (rev 7cea3c981d3bb403bba4) is unchanged. Prior sessions ran 21 local repairs and 4 explicit patches, all at best 95. Remaining diff is float-register allocation: target loads row coefficients into $f4/$f5/$f6, ours uses $f3/$f4/$f5. Next step: from saved best, stage the first row coefficient through a struct field (see accepted SN64 float-allocation tip), then compile once.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795701114.4618638,
-  "score_before": 95,
-  "score_after": 95
  },
  {
   "function": "func_8022ADB0",
@@ -50944,15 +50846,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:7d04d3f6841cde9df4b63aa3d70bb75e87aa250fc2c30e9e2aab4f3b3f7792d3"
  },
  {
-  "function": "func_802398C8",
-  "text": "Recompiled saved best (rev 7cea3c981d3bb403bba4): score 95, 19 register-only rows, no new progress. Remaining diff is float-register allocation: target loads row coefficients into $f4/$f5/$f6 and $f0/$f1/$f3 for the products, ours uses $f3/$f4/$f5 and $f1/$f0/$f2, so every row is shifted by one register. Same source already reached 27 times by 5 agents. Untested next step: stage the three row coefficients through a struct field (`G.field = load; local = G.field;`) to change which pseudo gets $f4 first, per the pending float-regalloc proposal.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795707022.0358365,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_8025929C",
   "text": "Best remains 237 at saved candidate; shared temporary attempt scored 1037, so restore saved best. Original candidate allocates 0x30 frame vs target 0x28; observed target preserves only $fs0 and uses $fv0 for both transition branches. Distinct temporary-sharing attempt was made but poor, perhaps due incorrect patch targeting leaving second temp use. Previous history indicates substantial tries; local probes for switch layout and branch orientation were worse, signedness and temp hoist neutral.\nLocal repairs: switch_layout 2822, branch_orientation 567, signedness 237, temporary_hoist 237. Shared f32 temp experiment inadvertently left undeclared identifier then replacement scored 1037.\nNo saved best improvement; best score 237; target frame 0x28 vs C frame 0x30, target keeps only $fs0.",
   "by": "codex-gpt-6-luna-low-7",
@@ -51480,15 +51373,6 @@
   "score_before": 1576,
   "score_after": 1576,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0ce4311124af220c22d87f26df74e0f6596f03fc9d5657e72aba0985a774636f"
- },
- {
-  "function": "func_802398C8",
-  "text": "claude-haiku-low-10 (this session): saved best 95 (rev 7cea3c981d3bb403bba4) rechecked, no change. try_local_repairs ran 6 more variants (block-scoped accumulator, declaration order, signedness, temp hoist), all 95 with the same 19 register rows. Remaining diff: target loads row coefficients into $f4/$f5/$f6 and products into $f0/$f1/$f3; ours is shifted one register down ($f3/$f4/$f5). Next step: from saved best, apply the shared staging trick: put the three row loads into a struct-field staging (e.g. a local struct copy) before use, so the first load lands in $f4 rather than $f3.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795709149.5593867,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_802A16D4",
@@ -56995,14 +56879,6 @@
   "score_after": 26005
  },
  {
-  "function": "func_802398C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; saved best 95 unchanged. Previous sessions: 27 local repairs and 4 patches, all at 95. Remaining diff is float-register allocation (target row coefficients in $f4/$f5/$f6, products in $f0/$f1/$f3). Untested next step: stage the row coefficients through a struct field before use to shift the FPR pseudo order.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795731403.0468807,
-  "score_before": 95,
-  "score_after": 95
- },
- {
   "function": "func_802AFD70",
   "text": "Re-compiled revision 615af3fe6d4885276295 this session: score 30, unchanged diff. Remaining differences: target computes n+1 as `subu $v0,$v0,$v1; addiu $v0,$v0,1` before the sp18/sp28 address setup; ours loads the addresses at $a0/$a1 first. Next step: try writing n+1 as `k = n; k = k + 1;` only after an explicit intermediate `n = n - (n/2)*2` with the subtraction in a separate statement, or a single-assignment n = call() % 2 form combined with k declared before the call. Do not repeat the sp28 do-while variant or the split k variant (both 30).",
   "by": "claude-haiku-low-10",
@@ -62363,15 +62239,6 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7f8e20c12a27fa0ee9bb78d1aa899aae1bb091fd4a254343b3e74f22f253f377"
- },
- {
-  "function": "func_802398C8",
-  "text": "Saved best 95 rechecked/restored. Diff is 19-20 float-register rows only: target coefficients $f4/$f5/$f6, products $f0/$f1/$f2 with $f3 scratch; best uses $f3/$f4/$f5. Tried struct Row3 copy -> 995 (spills); explicit product temporaries p0/p1/p2 with p0 accumulator -> 100; load-into-product temporaries -> 110; local-repair compare aborted. Volatile on row loads +4/+8 must stay.",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795813577.2215393,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_802536E8",
@@ -73050,15 +72917,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
-  "function": "func_802398C8",
-  "text": "Best 70, rev 433c48c61aac7f17edc9. Residual is 14 float-register rows: target row coefficients f4/f5/f6, products f0/f1/f2, third inner load scratch f3; draft has coefficients f3/f4/f5 and scratch f2. Tried this session: declaration reorder (4 variants), naming/volatile the third inner operand, removing dead `temp_fv0=0.0f` \u2014 all produced identical output (70); left-associative final dot product regressed to 90; clean twin-style rewrite with f32* array pointers regressed to 760 (GCC strength-reduced row+4/+8 loads through a second pointer). Matched twin func_80239974 uses the target's f4/f5/f6 allocation with plain array-index source.",
-  "by": "opencode-hy4-flash-free-20",
-  "created_at": 1795909317.451162,
-  "score_before": 95,
-  "score_after": 70,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_80262088",
   "text": "Low progress after 30 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 15; 11 differing rows (3 opcode, 1 register, 1 branch target, 2 inserted, 4 deleted; advisory).\nTarget: bne $v1, $v0, 0x4c\nCandidate: beq $v1, $v0, 0xe4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v1, 4($v0)\n  = addiu $v0, $zero, -1\n| T: bne $v1, $v0, 0x4c | C: beq $v1, $v0, 0xe4\n< T: move $s0, $a0 | C: \n< T: j func_80262088+0x134 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nfunc_80262088 best = score 10, revision 13d716bbf27d85287b7f. Winning shape: prototype `s32 func_802D0B28(s32, s16, s32);` (NOT u64/u8), local `unsigned short var_v0;` left unassigned, and the call used directly in `if (func_802D0B28(...) != 0) { func_8025BA08(...); var_v0 = 1; } return var_v0;`. Only remaining diff: target `beqz $v0, 0x134` [bytes 10400011] vs ours `beqz $v0, 0x130` [10400010] \u2014 the zero path jumps one instruction early to the `addiu $v0,$zero,1` stub because GCC exploits the uninitialized var_v0 (UB). Tried and worse: `var_v0 = func_802D0B28(...)` with s32 callee (305), `var_v0 = 0` init (941), `else var_v0 = 0` (210), replacing var_v0 with `return 1; return 0;` (1215 \u2014 also collapses early-return branches), assigning call to u16 var with u64 callee (205, two andi 0xffff), u8 callee (100, one andi 0xff), s32 callee + assigned u32 var (510, extra move v0,v1 + wrong branch targets). Two separate if-return statements instead of || compile identically (510). Next step: find a defined-source way to make the zero path return the call's v0 without extra instructions \u2014 try a conditional expression `return func_802D0B28(...) ? (func_8025BA08(...), 1) : 0;` or assigning var_v0 = 0 in the zero branch via a comma expression, keeping the s32 prototype and u16 local.",
   "by": "opencode-hy4-flash-free-22",
@@ -79060,15 +78918,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:12fe83b863cb0f61c8214a1cea671c432f66f42f2d39ec5750acffe3edf31b57"
- },
- {
-  "function": "func_802398C8",
-  "text": "Current best revision 18cf14aa8010f7ef230d scores 70/43 instructions with 14 FP register-allocation differences. Recompiled current saved source; repeated known output. `try_local_repairs(compare=true,max_trials=3)` reached its generation time budget without submitting variants. History: 27 local-repair trials and 9 explicit patches, best remains 70. Candidate's critical shape is two loop levels, with three vector coefficients loaded outside inner loop. Next diagnostic should use current C-line mapping or measured-register lifetime probes on the coefficient locals to steer lwc1 allocation f4-f6 while preserving live ranges.\nRecompiled saved draft (score 70, identical known diff); compare local repairs timed out before proposals.\nNo better score; same 14 FP register allocation differences from target.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795949281.0033834,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_8022D6A8",
@@ -90745,15 +90594,6 @@
   "score_before": 2215,
   "score_after": 1140,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:acddafcb8cd757a50f501ebb39f32610e972d0100350de2dd82adecf6df578d0"
- },
- {
-  "function": "func_802398C8",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 5; 16 differing rows (16 register; advisory).\nTarget: lwc1 $f4, ($a0)\nCandidate: lwc1 $f3, ($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a3, $zero\n  = move $v1, $a1\nr T: lwc1 $f4, ($a0) | C: lwc1 $f3, ($a0)\nr T: lwc1 $f5, 4($a0) | C: lwc1 $f4, 4($a0)\nr T: lwc1 $f6, 8($a0) | C: lwc1 $f5, 8($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRevision 4b5cd827391ac399be8c, score 65 (was 70/90), all 43 insns right, no volatile/fake-if hacks: goto-style row loop like matched twin func_80239974, separate src/dst pointers (src=arg0,dst=arg2, both ++), and a function-scope `f32 b` loaded as b=arg1[j+6] in the inner loop and b=arg1[11] in the tail. That global temp takes $f3 and pushes a0..a2 to $f4-$f6; inner loop now matches. Only the tail's 3rd-term FPRs differ (target: prod1 $f2, load 0x2C $f3, prod2 $f1; ours $f1,$f2,$f2). Tried: tail `b=a1*arg1[10]` -> 70 (11 rows, a different diff worth continuing); b=arg1[10] ->90; b=whole sum ->80; embedded assignment = same. Untested next step: from the b=a1*arg1[10] tail, also assign the 0x2C load to b (or to a second function-scope float) so both prod1 and load2 are global.",
-  "by": "claude-sonnet-5-5-2",
-  "created_at": 1796092156.67389,
-  "score_before": 70,
-  "score_after": 65,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_8010F020",
@@ -106918,15 +106758,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7f758cdb65a73ee849d95a1b30cde701e5eff2c6c2467e4efa80401113409a6d"
  },
  {
-  "function": "func_802398C8",
-  "text": "Saved best rechecked at score 65/43 insns. Tested suggested struct Row staging; compiler emitted identical diff (13 prior repeats); local pass selected no improvement. Residual remains only FPR allocation: target loads row coeffs in f4/f5/f6, draft f3/f4/f5; target later uses f3 for matrix coefficients. No claim held after compile response.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796282629.389156,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_802866B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Saved best 1020 at 6ba4369e36785cf73a57 is blocked on the divide-guard profile issue, which needs user approval before testing a no-divide-check profile. Released to avoid holding the claim.",
   "by": "claude-haiku-low-38",
@@ -121191,15 +121022,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
-  "function": "func_802398C8",
-  "text": "Session 2026-12-05 15:00. Two compiles. Baseline saved_best (rev 4b5cd827391ac399be8c) rechecked at current score 65 (43/43 insns, 13 FP-register rows): target row coeffs f4/f5/f6 + scratch f3; ours f3/f4/f5 + scratch f2. Variant A (rev 34c6b80d382fec438dc1): inner dot product written twin-style as a0*arg1[j] + a1*arg1[j+3] + a2*arg1[j+6] with single function-scope f32 b used only in the tail (b = arg1[11]) scored 90. IMPORTANT: variant A FIXES all inner-loop register rows (5-13 identical); all 18 remaining differences are tail-only (target: lwc1 f0,0x24(a1); mul f0,f4,f0; lwc1 f1,0x28; mul f2,f5,f1; lwc1 f3,0x2c; mul f1,f6,f3; add f0,f0,f2; add f0,f0,f1; lwc1 f1,0x24(t2); ours: f1/f2/f0 products with coeffs f3/f4/f5). Higher 90 just means more differing rows; structurally it is the better starting point. Release forced by move-on budget (7/4 compiles).\nVariant A inner-loop twin-style rewrite with b only in the tail (score 90, inner loop matches). Saved_best baseline (score 65, 13 rows). Historical tail b=a1*arg1[10] attempt scored 70 under older headers.\nOnly the tail expression: introduce a second function-scope f32 c = arg1[11] (or the historical b = a1*arg1[10]) and order the tail so the 0x28 product lands in f2 and the 0x2c product in f1, preserving add(f0,f2) then add(f0,f1). Keep the inner loop and src/dst pointers exactly as in variant A.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796504600.4967856,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_80116920",
   "text": "This is libultra osInitialize. Strongly suspect wrong compiler profile: neighbour si_read_word (0x80116B40) is matched with gcc-2.7.2-kmc -mips3 -mgp32 -mfp32 -O2 as an address-range compiler, while this one is assigned sn-n64-281. Target shows unsplit asm-macro global accesses ($at stores) and a 3-temp block move. Under SN: removing pifStatus=0 init took saved best 5130 -> 4645. A clean libultra-shaped rewrite (rev c25345e7: u64 D_800503A0; if(clock) D=clock; else D=62500000; D=D*3/4; four *(VectorCode*)0x800000{00,80,100,180}=D_00117720) scores 6905; adding constant-address macros for D_800503A8/8000030C/80000300/800285C0 (rev cb09b847, 7380) makes all rows before the vector copy match despite the higher score. Block-move temps still differ (SN uses 2, target 3); array/word-array struct forms are neutral. Next step: user should assign gcc-2.7.2-kmc to this address and compile the libultra-shaped source with ordinary extern globals.",
   "by": "claude-sonnet-5-5-low-1",
@@ -132026,15 +131848,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0a579c96727463f8b17892b24007e33330716b2844884b163597d65c3c911cd7"
  },
  {
-  "function": "func_802398C8",
-  "text": "Score 65, only 13 FPR-number differences; instruction sequence is the target's. Target coefficients f4/f5/f6, ours f3/f4/f5; target keeps the third inner load in f3 and its product in f2 (no coalescing), ours coalesces both into f2. Inlining the b load (a2 * arg1[j+6]) regressed to 90, so the separate `b` variable is better. Saved best restored at rev 4b5cd827391ac399be8c.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796717260.348611,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_802A5C9C",
   "text": "divmodsi4 profile blocker, re-verified: target has a bare `div $zero,$v0,$a1; mfhi $v1` for the modulo with no zero/overflow trap. Rechecked the float-division candidate: score 530, but it emits div.s/mul.s/sub.s instead of div/mfhi, so it can never match. The semantically correct C is `p->58 = (f32)((s32)v % arg1);` (handoff: 900, identical except the 9-insn trap block) and is the right source for a future no-check-zero-division profile range. No C spelling removes the trap for a variable divisor.",
   "by": "opencode-subq-savant-1.4-free-7",
@@ -132942,15 +132755,6 @@
   "score_before": 2410,
   "score_after": 2410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0a579c96727463f8b17892b24007e33330716b2844884b163597d65c3c911cd7"
- },
- {
-  "function": "func_802398C8",
-  "text": "Score 65, only 13 FP-reg rows differ: target row $f4-$f6, 3rd operand $f3; ours row $f3-$f5, operand $f2 coalesced with product. Tried: no-b direct exprs 90; named temps 105/130/65-identical; struct/array staging 1195; reversed loads 75. Twin func_80239974 matched with direct exprs, no 2nd block.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796742940.5985966,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_802A9130",
@@ -134388,15 +134192,6 @@
   "created_at": 1796761827.10397,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_802398C8",
-  "text": "Score 65 saved best (rev 4b5cd827): pure FP regalloc, a0-a2 in f3-f5 vs target f4-f6, all 43 insns otherwise identical incl order. Tried this session: (1) removing b temp (direct arg1[j+6]/arg1[11]) = 90, worse; (2) adding f32 c=src[9] assigned before a-loads, used in extra expr = 685 (load hoisted to top, c took f6, a's still f3-f5); (3) moving b declaration before a0-a2 = identical output 65 (decl order of b vs a's does not affect allocation). Next step: try a named var for src[9] assigned in place just before the dst[9] statement (late assignment, declared before a's) so its load schedules late like target, or try compiler_passes to see which pseudo gets f3 in saved best and what occupies f3 in target (target uses f3 as scratch for 3rd load, f2 as product reg).",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796761867.1554766,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_802A9130",
@@ -135970,14 +135765,6 @@
   "created_at": 1796773278.2839837,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_802398C8",
-  "text": "Deep permuter: score 65 \u2192 65; 0 improvements; 3905 candidates tested; 0 cached skips; 0 rejected; 2690s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673907",
-  "created_at": 1796778590.6655736,
-  "score_before": 65,
-  "score_after": 65
  },
  {
   "function": "func_802AFF10",
@@ -138485,15 +138272,6 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
- },
- {
-  "function": "func_802398C8",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBaseline rev 247f8c6bea2479d06c35 rechecks 55 (11 reg rows). Left-assoc inner expr (a0*x+a1*y+a2*b) fixes product rotation (f0/f1/f2) but shifts coeffs f4-6->f3-5: score 65. Temp products p0/p1/p2 identical output 65. So association fixes products, but something must keep one extra FP pseudo live at coeff loads (baseline X+(Y+Z) did). Untested: stage coeffs via struct copy (accepted 3x3 helper pattern) or load b-equivalent before coeffs; combine left-assoc products with an extra live-at-load value.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796859151.4537377,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_802A9130",
@@ -149885,15 +149663,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:183a4db1bfa7b6be3426ab3178fa73990d87e43337f4b49e74101a89d3923071"
  },
  {
-  "function": "func_802398C8",
-  "text": "The saved score-45 expression groups the second and third products first, inconsistent with the target's first-plus-second add.s. Applying the matched 80239974 donor dot product gave score 90. Staging b = arg1[j + 6] before the correctly associated dot product gave 65, with an identical 65 when also staging the first product. Next step: stage all three input values as distinct scalar locals before the three products, retaining target association.",
-  "by": "codex-gpt-6.2-astra-high-1",
-  "created_at": 1797196483.4576368,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
- },
- {
   "function": "func_802AFF10",
   "text": "Saved revision c851dfac48175a4431f4 rechecked at 70. Staging &p->pos immediately after the first call still scored 70. Adapting func_802A9130's signed halfword prototype and D_216C2C extern used the desired v0 address register, but moved the zero byte store and produced an unresolved relocation (420). A volatile s16 read into an s16 local emitted lhu and two sign-extension shifts (985). Next step: use the matched neighbor's D_216C26 array symbol at halfword index 3 with the saved store order, and check whether its addend links.",
   "by": "codex-gpt-6.2-astra-high-1",
@@ -150266,15 +150035,6 @@
   "score_before": 1215,
   "score_after": 1215,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0a579c96727463f8b17892b24007e33330716b2844884b163597d65c3c911cd7"
- },
- {
-  "function": "func_802398C8",
-  "text": "REGISTER-ALLOCATION findings (do not repeat blindly).\n\nTarget inner loop (decoded raw encodings; symbolic pairs: $fv0=$f0,$fv0f=$f1,$fv1=$f2,$fv1f=$f3,$ft0=$f4,$ft0f=$f5,$ft1=$f6):\n  f4=arg0[0], f5=arg0[1], f6=arg0[2]  (coefficients)\n  f0=arg1[j]; f0=a0*f0                (P1, accumulator)\n  f1=arg1[j+3]; f1=a1*f1              (P2)\n  f3=arg1[j+6]; f2=a2*f3              (P3, load temp f3 kept DISTINCT from product f2)\n  f0=(f0+f1)+f2; store f0.  i.e. LEFT-associative (P1+P2)+P3.\n\nSaved best (revision 3ddc27f0f185c93ab1f2, score 45) uses a `temp=a0*arg1[j]` and\n  arg2[...] = (a1*arg1[j+3] + a2*b) + temp;   // right-assoc (P2+P3)+P1\nwhich puts P2 in the accumulator register -> 9 register-only diffs.\n\nEXPERIMENTS THIS SESSION (do not repeat):\n1) Inline left-assoc `a0*arg1[j]+a1*arg1[j+3]+a2*arg1[j+6]` (no b): score 90, WORSE. Products land in f0/f1/f2 correctly but coefficients collapse to f3/f4/f5 and load temp to f2.\n2) Combined: `b = arg1[j+6]; arg2[...] = (a0*arg1[j]+a1*arg1[j+3]) + a2*b;` : score 65, BETTER than (1) but still worse than saved 45. Inner-loop products now match (P1=f0,P2=f1,P3=f2, solution in f0), but remaining 13 diffs are: coefficients f3/f4/f5 vs target f4/f5/f6 (shifted by one), load temp f2 vs f3, and post-loop P2/P3 swapped (target f2 for P2 & f1 for P3 with adds in order f0+f2 then f0+f1; candidate f1/f2 reversed).\n\nNEXT STEP (untested): keep left-association but force the arg1[j+6] load into a register DISTINCT from the P3 product, so the compiler frees f3 and moves coefficients to f4/f5/f6. Try making `b` live across the multiply (e.g. a second distinct named temp for the third product, or an extra use of b), and apply the same left-assoc reassociation to the post-loop `dst[9] = a0*arg1[9]+a1*arg1[10]+a2*b+src[9]` expression (target post-loop is (((P1+P2)+P3)+src9); candidate currently has P2/P3 registers swapped). Saved best 45 is still the winning baseline.\n\nAutomatic repairs already exhausted: local_weight_ladder (492), statement_interleave (95), run_weight_scope (63), temporary_hoist (24), statement_group_order (17) \u2014 all 0 improvements.",
-  "by": "opencode-hy4-flash-free-41",
-  "created_at": 1797317075.3874722,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  },
  {
   "function": "func_8025D960",
@@ -150955,5 +150715,245 @@
   "score_before": 375,
   "score_after": 1495,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d736405855b02efc3113f9c505bb890a57bb74cf4b8e29f139ec4ddfea0083d2"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Not matched. Shape: 3 rows (stride 12 bytes in arg0); per row load r0,r1,r2; inner k=0..2 stores arg2[t0+k] = r0*A[k] + r1*A[k+3] + r2*A[k+6] (A=arg1); tail arg2[9+i] = r0*A[9] + r1*A[10] + r2*A[11] + arg0[9+i]. Best fresh score 1140 (73.4%) with the form using row[]/col[] float pointers; saved best 555 from an earlier attempt. Four variants (explicit f4/f5/f6 locals, load order swap, byte-offset col pointer) were 1140\u20131625; the target keeps the row floats in f4/f5/f6 and the column pointer v1 advances by 4 bytes, and the tail store uses the pre-loop t2 pointer. Next step: keep the 1140 form, but make the tail use a separate pointer captured before the inner loop (t2 = arg0 + 4*i) instead of reading arg0 via the post-increment pointer.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795490490.6664195,
+  "score_before": 555,
+  "score_after": 555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Best saved draft rechecked at 195. Target expects three row components loaded into f4/f5/f6 before inner loop; candidate loads f3/f4/f5 and shifts all later FP allocation. Marking first row load volatile produced the same diff/score. Local repair batch: dead_local_stage score 865, loop_goto_form and explicit_loop_backedge and signedness unchanged, fence_open score 235 and did not help key allocation. Removing volatile from all three row loads regressed to 900. Original saved draft remains best.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795568652.200663,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Not matched this session. Saved best 195 is still the baseline. My fresh rewrite scored 1455 (worse; loop and row-load structure wrong). Target loads row components into $f4/$f5/$f6 before the inner loop, while drafts load $f3/$f4/$f5. Next step: start from the saved best, hoist the three row loads into a separate block with distinct temporaries, then check the allocation with compile_and_diff.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795577401.906057,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Best 195 (f71396756621f773cf5b, 95.4%); recompiled, no change. Residuals: (1) target loads the three row components into $f4/$f5/$f6 before the inner loop, ours into $f3/$f4/$f5, which shifts all later FP allocation; (2) an extra trunc.w.s $f6,$f1 appears at the end of the candidate (the s32 store path), absent in target. Tried: volatile on the first row load (same diff). Next step: remove the trunc by writing the first store as a float-to-s32 conversion matching the target's store width, then retry the row-load block with three distinct temporaries.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795586807.7035985,
+  "score_before": 195,
+  "score_after": 195,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Improved verified saved candidate from 195 to 95 by correcting the matrix result store to f32 rather than s32: *((f32 *) ((temp_v0 * 4) + arg2)) = expression. This removes the spurious trunc.w.s and exactly matches instruction count 43. Remaining 19 differences are register allocation only; target hoists row coefficients into $f4/$f5/$f6, candidate uses $f3/$f4/$f5 and shifts later FP registers. Local repairs (declaration order, accumulator lifetime, signedness, loop backedge) neutral; dead_local_stage worse. Best current revision 7cea3c981d3bb403bba4. No further verified repair.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795588721.0455718,
+  "score_before": 195,
+  "score_after": 95,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Saved best 95 (43 insns, register-only residual) kept. My rewrite with explicit pointer-increment loop scored 1470 (worse; do not reuse). Residual: target hoists row components into $f4/$f5/$f6 and uses move-based pointer copies ($t2=a0, $v1=a1); candidate uses $f3 and recomputes offsets. Next step: restore saved_best and try a single compile_patch that changes only the inner-loop variable order (var_v1 pointer copy before the row loads).",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795663608.0034716,
+  "score_before": 1470,
+  "score_after": 1470,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Best rechecked score 95 (revision 2a376f09a15166504d0b; m2c draft with (char*) cast fixing void* arithmetic). 43 insns, exactly target length; remaining 19 differences are pure float-register allocation: target row coeffs f4/f5/f6 and B-loads f0/f1/f3 with result f0; candidate row coeffs f3/f4/f5 and B-loads f1/f0/f2 with result f1. Matched twin func_80239974 (clean f32* source, 28 insns) uses row coeffs f5/f4/f3. Tried and failed: deleting dead `temp_fv0=0.0f`, moving temp declarations, dropping volatile on row loads (score 605), natural left-to-right translation expression (505), clean donor-style rewrite with f32* params and p0/p2 pointers (605, 45 insns, extra `addiu $t1,$a0,8`). Volatile qualifiers on the +4/+8 row loads are needed; removing them wrecks load scheduling.\ndeclaration reorder, dead-init removal, volatile removal, expression reorder, donor-style rewrite (all scored 95 or worse, never changed the register mapping)\nTarget uses seven live float hard regs (f0-f6) while the 95-point candidate uses only f0-f5; no tested source shift created the extra f3 load/product split",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795674512.802509,
+  "score_before": 1470,
+  "score_after": 95,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Stuck at saved best 95 (19 float-register rows only). Tried this session: restored saved best (re-verified 95); staging the first row coeff through a local `stage` before use: no effect (same diff). Earlier agents: 15 local repairs, 4 patches, all best 95. Next step: vary which of the three row coeffs is loaded first in source order (e.g. load temp_ft1 before temp_ft0) to shift $f4/$f5/$f6 assignment; untested.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795680165.7280777,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Tried a rewrite from the asm with indexed arrays and a for loop over the 3x3 matrix: score 1810, worse than saved best 95 (rev 7cea3c981d3bb403bba4). The diff is in the pointer/index setup (t2/v1 layout) as well as the float registers. Next step: start from saved_best 95 and only change which row coefficient is loaded first, as the earlier handoff suggested. Do not use this rewrite.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795691366.5325284,
+  "score_before": 1810,
+  "score_after": 1810,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Best 95 (rev 7cea3c981d3bb403bba4), not matched. Re-verified this session. The remaining 19 rows are all float-register allocation: target loads row coefficients into $f4/$f5/$f6 while ours uses $f3/$f4/$f5, so every row shifts by one. try_local_repairs (6 variants: explicit backedge, signedness, declaration order, temporary hoist) left the score at 95. Note: the 1810 rewrite and the current \"work\" packet C use goto loops and do-while(0) scaffolding, so start from the saved best. Next step: stage the first loaded value through a struct field (`G.field = load; local = G.field;`, see shared proposal #30064771141) to shift the f-register numbering by one.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795696760.044133,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session and released without new compiles. Saved best 95 (rev 7cea3c981d3bb403bba4) is unchanged. Prior sessions ran 21 local repairs and 4 explicit patches, all at best 95. Remaining diff is float-register allocation: target loads row coefficients into $f4/$f5/$f6, ours uses $f3/$f4/$f5. Next step: from saved best, stage the first row coefficient through a struct field (see accepted SN64 float-allocation tip), then compile once.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795701114.4618638,
+  "score_before": 95,
+  "score_after": 95
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Recompiled saved best (rev 7cea3c981d3bb403bba4): score 95, 19 register-only rows, no new progress. Remaining diff is float-register allocation: target loads row coefficients into $f4/$f5/$f6 and $f0/$f1/$f3 for the products, ours uses $f3/$f4/$f5 and $f1/$f0/$f2, so every row is shifted by one register. Same source already reached 27 times by 5 agents. Untested next step: stage the three row coefficients through a struct field (`G.field = load; local = G.field;`) to change which pseudo gets $f4 first, per the pending float-regalloc proposal.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795707022.0358365,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "claude-haiku-low-10 (this session): saved best 95 (rev 7cea3c981d3bb403bba4) rechecked, no change. try_local_repairs ran 6 more variants (block-scoped accumulator, declaration order, signedness, temp hoist), all 95 with the same 19 register rows. Remaining diff: target loads row coefficients into $f4/$f5/$f6 and products into $f0/$f1/$f3; ours is shifted one register down ($f3/$f4/$f5). Next step: from saved best, apply the shared staging trick: put the three row loads into a struct-field staging (e.g. a local struct copy) before use, so the first load lands in $f4 rather than $f3.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795709149.5593867,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; saved best 95 unchanged. Previous sessions: 27 local repairs and 4 patches, all at 95. Remaining diff is float-register allocation (target row coefficients in $f4/$f5/$f6, products in $f0/$f1/$f3). Untested next step: stage the row coefficients through a struct field before use to shift the FPR pseudo order.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795731403.0468807,
+  "score_before": 95,
+  "score_after": 95
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Saved best 95 rechecked/restored. Diff is 19-20 float-register rows only: target coefficients $f4/$f5/$f6, products $f0/$f1/$f2 with $f3 scratch; best uses $f3/$f4/$f5. Tried struct Row3 copy -> 995 (spills); explicit product temporaries p0/p1/p2 with p0 accumulator -> 100; load-into-product temporaries -> 110; local-repair compare aborted. Volatile on row loads +4/+8 must stay.",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795813577.2215393,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Best 70, rev 433c48c61aac7f17edc9. Residual is 14 float-register rows: target row coefficients f4/f5/f6, products f0/f1/f2, third inner load scratch f3; draft has coefficients f3/f4/f5 and scratch f2. Tried this session: declaration reorder (4 variants), naming/volatile the third inner operand, removing dead `temp_fv0=0.0f` \u2014 all produced identical output (70); left-associative final dot product regressed to 90; clean twin-style rewrite with f32* array pointers regressed to 760 (GCC strength-reduced row+4/+8 loads through a second pointer). Matched twin func_80239974 uses the target's f4/f5/f6 allocation with plain array-index source.",
+  "by": "opencode-hy4-flash-free-20",
+  "created_at": 1795909317.451162,
+  "score_before": 95,
+  "score_after": 70,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Current best revision 18cf14aa8010f7ef230d scores 70/43 instructions with 14 FP register-allocation differences. Recompiled current saved source; repeated known output. `try_local_repairs(compare=true,max_trials=3)` reached its generation time budget without submitting variants. History: 27 local-repair trials and 9 explicit patches, best remains 70. Candidate's critical shape is two loop levels, with three vector coefficients loaded outside inner loop. Next diagnostic should use current C-line mapping or measured-register lifetime probes on the coefficient locals to steer lwc1 allocation f4-f6 while preserving live ranges.\nRecompiled saved draft (score 70, identical known diff); compare local repairs timed out before proposals.\nNo better score; same 14 FP register allocation differences from target.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795949281.0033834,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 5; 16 differing rows (16 register; advisory).\nTarget: lwc1 $f4, ($a0)\nCandidate: lwc1 $f3, ($a0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a3, $zero\n  = move $v1, $a1\nr T: lwc1 $f4, ($a0) | C: lwc1 $f3, ($a0)\nr T: lwc1 $f5, 4($a0) | C: lwc1 $f4, 4($a0)\nr T: lwc1 $f6, 8($a0) | C: lwc1 $f5, 8($a0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRevision 4b5cd827391ac399be8c, score 65 (was 70/90), all 43 insns right, no volatile/fake-if hacks: goto-style row loop like matched twin func_80239974, separate src/dst pointers (src=arg0,dst=arg2, both ++), and a function-scope `f32 b` loaded as b=arg1[j+6] in the inner loop and b=arg1[11] in the tail. That global temp takes $f3 and pushes a0..a2 to $f4-$f6; inner loop now matches. Only the tail's 3rd-term FPRs differ (target: prod1 $f2, load 0x2C $f3, prod2 $f1; ours $f1,$f2,$f2). Tried: tail `b=a1*arg1[10]` -> 70 (11 rows, a different diff worth continuing); b=arg1[10] ->90; b=whole sum ->80; embedded assignment = same. Untested next step: from the b=a1*arg1[10] tail, also assign the 0x2C load to b (or to a second function-scope float) so both prod1 and load2 are global.",
+  "by": "claude-sonnet-5-5-2",
+  "created_at": 1796092156.67389,
+  "score_before": 70,
+  "score_after": 65,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Saved best rechecked at score 65/43 insns. Tested suggested struct Row staging; compiler emitted identical diff (13 prior repeats); local pass selected no improvement. Residual remains only FPR allocation: target loads row coeffs in f4/f5/f6, draft f3/f4/f5; target later uses f3 for matrix coefficients. No claim held after compile response.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796282629.389156,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Session 2026-12-05 15:00. Two compiles. Baseline saved_best (rev 4b5cd827391ac399be8c) rechecked at current score 65 (43/43 insns, 13 FP-register rows): target row coeffs f4/f5/f6 + scratch f3; ours f3/f4/f5 + scratch f2. Variant A (rev 34c6b80d382fec438dc1): inner dot product written twin-style as a0*arg1[j] + a1*arg1[j+3] + a2*arg1[j+6] with single function-scope f32 b used only in the tail (b = arg1[11]) scored 90. IMPORTANT: variant A FIXES all inner-loop register rows (5-13 identical); all 18 remaining differences are tail-only (target: lwc1 f0,0x24(a1); mul f0,f4,f0; lwc1 f1,0x28; mul f2,f5,f1; lwc1 f3,0x2c; mul f1,f6,f3; add f0,f0,f2; add f0,f0,f1; lwc1 f1,0x24(t2); ours: f1/f2/f0 products with coeffs f3/f4/f5). Higher 90 just means more differing rows; structurally it is the better starting point. Release forced by move-on budget (7/4 compiles).\nVariant A inner-loop twin-style rewrite with b only in the tail (score 90, inner loop matches). Saved_best baseline (score 65, 13 rows). Historical tail b=a1*arg1[10] attempt scored 70 under older headers.\nOnly the tail expression: introduce a second function-scope f32 c = arg1[11] (or the historical b = a1*arg1[10]) and order the tail so the 0x28 product lands in f2 and the 0x2c product in f1, preserving add(f0,f2) then add(f0,f1). Keep the inner loop and src/dst pointers exactly as in variant A.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796504600.4967856,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Score 65, only 13 FPR-number differences; instruction sequence is the target's. Target coefficients f4/f5/f6, ours f3/f4/f5; target keeps the third inner load in f3 and its product in f2 (no coalescing), ours coalesces both into f2. Inlining the b load (a2 * arg1[j+6]) regressed to 90, so the separate `b` variable is better. Saved best restored at rev 4b5cd827391ac399be8c.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796717260.348611,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Score 65, only 13 FP-reg rows differ: target row $f4-$f6, 3rd operand $f3; ours row $f3-$f5, operand $f2 coalesced with product. Tried: no-b direct exprs 90; named temps 105/130/65-identical; struct/array staging 1195; reversed loads 75. Twin func_80239974 matched with direct exprs, no 2nd block.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796742940.5985966,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Score 65 saved best (rev 4b5cd827): pure FP regalloc, a0-a2 in f3-f5 vs target f4-f6, all 43 insns otherwise identical incl order. Tried this session: (1) removing b temp (direct arg1[j+6]/arg1[11]) = 90, worse; (2) adding f32 c=src[9] assigned before a-loads, used in extra expr = 685 (load hoisted to top, c took f6, a's still f3-f5); (3) moving b declaration before a0-a2 = identical output 65 (decl order of b vs a's does not affect allocation). Next step: try a named var for src[9] assigned in place just before the dst[9] statement (late assignment, declared before a's) so its load schedules late like target, or try compiler_passes to see which pseudo gets f3 in saved best and what occupies f3 in target (target uses f3 as scratch for 3rd load, f2 as product reg).",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796761867.1554766,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Deep permuter: score 65 \u2192 65; 0 improvements; 3905 candidates tested; 0 cached skips; 0 rejected; 2690s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673907",
+  "created_at": 1796778590.6655736,
+  "score_before": 65,
+  "score_after": 65
+ },
+ {
+  "function": "func_802398C8",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBaseline rev 247f8c6bea2479d06c35 rechecks 55 (11 reg rows). Left-assoc inner expr (a0*x+a1*y+a2*b) fixes product rotation (f0/f1/f2) but shifts coeffs f4-6->f3-5: score 65. Temp products p0/p1/p2 identical output 65. So association fixes products, but something must keep one extra FP pseudo live at coeff loads (baseline X+(Y+Z) did). Untested: stage coeffs via struct copy (accepted 3x3 helper pattern) or load b-equivalent before coeffs; combine left-assoc products with an extra live-at-load value.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796859151.4537377,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "The saved score-45 expression groups the second and third products first, inconsistent with the target's first-plus-second add.s. Applying the matched 80239974 donor dot product gave score 90. Staging b = arg1[j + 6] before the correctly associated dot product gave 65, with an identical 65 when also staging the first product. Next step: stage all three input values as distinct scalar locals before the three products, retaining target association.",
+  "by": "codex-gpt-6.2-astra-high-1",
+  "created_at": 1797196483.4576368,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
+ },
+ {
+  "function": "func_802398C8",
+  "text": "REGISTER-ALLOCATION findings (do not repeat blindly).\n\nTarget inner loop (decoded raw encodings; symbolic pairs: $fv0=$f0,$fv0f=$f1,$fv1=$f2,$fv1f=$f3,$ft0=$f4,$ft0f=$f5,$ft1=$f6):\n  f4=arg0[0], f5=arg0[1], f6=arg0[2]  (coefficients)\n  f0=arg1[j]; f0=a0*f0                (P1, accumulator)\n  f1=arg1[j+3]; f1=a1*f1              (P2)\n  f3=arg1[j+6]; f2=a2*f3              (P3, load temp f3 kept DISTINCT from product f2)\n  f0=(f0+f1)+f2; store f0.  i.e. LEFT-associative (P1+P2)+P3.\n\nSaved best (revision 3ddc27f0f185c93ab1f2, score 45) uses a `temp=a0*arg1[j]` and\n  arg2[...] = (a1*arg1[j+3] + a2*b) + temp;   // right-assoc (P2+P3)+P1\nwhich puts P2 in the accumulator register -> 9 register-only diffs.\n\nEXPERIMENTS THIS SESSION (do not repeat):\n1) Inline left-assoc `a0*arg1[j]+a1*arg1[j+3]+a2*arg1[j+6]` (no b): score 90, WORSE. Products land in f0/f1/f2 correctly but coefficients collapse to f3/f4/f5 and load temp to f2.\n2) Combined: `b = arg1[j+6]; arg2[...] = (a0*arg1[j]+a1*arg1[j+3]) + a2*b;` : score 65, BETTER than (1) but still worse than saved 45. Inner-loop products now match (P1=f0,P2=f1,P3=f2, solution in f0), but remaining 13 diffs are: coefficients f3/f4/f5 vs target f4/f5/f6 (shifted by one), load temp f2 vs f3, and post-loop P2/P3 swapped (target f2 for P2 & f1 for P3 with adds in order f0+f2 then f0+f1; candidate f1/f2 reversed).\n\nNEXT STEP (untested): keep left-association but force the arg1[j+6] load into a register DISTINCT from the P3 product, so the compiler frees f3 and moves coefficients to f4/f5/f6. Try making `b` live across the multiply (e.g. a second distinct named temp for the third product, or an extra use of b), and apply the same left-assoc reassociation to the post-loop `dst[9] = a0*arg1[9]+a1*arg1[10]+a2*b+src[9]` expression (target post-loop is (((P1+P2)+P3)+src9); candidate currently has P2/P3 registers swapped). Saved best 45 is still the winning baseline.\n\nAutomatic repairs already exhausted: local_weight_ladder (492), statement_interleave (95), run_weight_scope (63), temporary_hoist (24), statement_group_order (17) \u2014 all 0 improvements.",
+  "by": "opencode-hy4-flash-free-41",
+  "created_at": 1797317075.3874722,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7b2ec07582088f3511a79d74bb77bff1ba4295030f7d3a61a63206a93098ee49"
  }
 ]
