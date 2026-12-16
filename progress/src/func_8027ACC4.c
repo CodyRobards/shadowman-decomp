@@ -51,12 +51,12 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     }
     do { do { if (*(f32 *)0x2144EC < ang && ang < *(f32 *)0x2144F0) {
         s32 n = 20;
-        a = (s32)((u32)func_80113AD0() % (u32)n) + 1;
+        a = (s32)func_80113AD0() % n + 1;
         t = a;
-        b = (s32)((u32)func_80113AD0() % (u32)n) + 1;
+        b = (s32)func_80113AD0() % n + 1;
         t -= *(f32 *)0x2144F4;
         out.x = D_80075568.pos.x - D_8006A4FC->pos.x + t;
-        out.y = (b - *(f32 *)0x2144F4) + (D_80075568.pos.y - D_8006A4FC->pos.y);
+        { f32 bf; bf = (f32)b - *(f32 *)0x2144F4; out.y = (D_80075568.pos.y - D_8006A4FC->pos.y) + bf; }
         out.z = D_80075568.pos.z - D_8006A4FC->pos.z - t;
     } else {
         func_8023A0DC(0.0f, 0.0f, -200.0f, &out, D_8006A4FC->rot);
