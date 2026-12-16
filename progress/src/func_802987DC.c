@@ -67,7 +67,6 @@ void func_802987DC(Obj802987DC *obj)
   D_8002C1B0 = func_80296738(2);
   if (D_8002C1B0 != 0)
   {
-    func_8021E990(obj->x, obj->y, (obj->z), (*((f32 *) 0x2159D8)) * obj->size, (*((f32 *) 0x2159D8)) * obj->size, *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, D_8002C1B0 + (((s32) inline_fn2(obj)) * 0x10));
+    func_8021E990(obj->x, obj->y, (obj->z), obj->size * (*((f32 *) 0x2159D8)), obj->size * (*((f32 *) 0x2159D8)), *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, D_8002C1B0 + (((s32) inline_fn2(obj)) * 0x10));
   }
 }
-
