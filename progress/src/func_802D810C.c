@@ -96,7 +96,7 @@ void func_802D810C(void)
   s32 i;
   sp18 = D_2D6D80;
   func_80109D88();
-  D_8002D18C = (short) func_80221E98(0x35);
+  D_8002D18C = func_80221E98(0x35);
   func_80225570();
   func_802DB660();
   D_8007DB68.ptr = func_8022ADB0(&D_8004ADF8, 0, sp18.v);
@@ -174,7 +174,7 @@ void func_802D810C(void)
       break;
 
     case 2:
-      if (D_8004DF18 != 0x4B)
+      if ((s16)*(volatile u16 *)&D_8004DF18 != 0x4B)
     {
       func_80107D8C(0, 0x4B, 0, 0x7F);
     }
