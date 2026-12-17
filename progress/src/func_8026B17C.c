@@ -70,7 +70,7 @@ void func_8026B17C(void *arg0)
           var_s5 = 0;
           for (;;)
           {
-            temp_s1 = (*((s32 *) (((s8 *) temp_s7) + 4))) + var_s5;
+            temp_s1 = (*((s32 *) (((s8 *) temp_s7) + 4))) + (var_a0 * 0x14);
             temp_s0_2 = *((s32 **) (((s8 *) arg0) + 8));
             __index_D_8002C63C = (*((s32 *) (((s8 *) temp_s1) + 4))) * 0x10;
             __base_D_8002C63C = D_8002C63C;
@@ -80,7 +80,8 @@ void func_8026B17C(void *arg0)
             if (((*((s32 *) (((s8 *) temp_s0_2) + 0x80))) != 0) && (temp_v0 != NULL))
             {
               temp_v1_2 = *((s32 *) (((s8 *) temp_s3) + 0x5C));
-              if (temp_v1_2 == (-1))
+              temp_v0 = (-1);
+              if (temp_v1_2 == temp_v0)
               {
                 *((f32 *) (((s8 *) temp_s0_2) + 0x30)) = (f32) (*((f32 *) (((s8 *) temp_s3) + 0x4C)));
               }
