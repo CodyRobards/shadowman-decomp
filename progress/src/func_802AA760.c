@@ -69,6 +69,7 @@ f32 __repair_phase_spread;
     f32 randomA;
 f32 __repair_phase_randomA;
     f32 randomB;
+    f32 early;
     s32 random;
     u32 i;
 
@@ -95,10 +96,11 @@ f32 __repair_phase_randomA;
             spread_1 = F(0x216480);
             velocity.x = velocity.z = 0.0f;
             velocity.y = func_8022EC3C(F(0x216484)) + F(0x216488);
+            early = F(0x21648C);
             actor->started = 1;
             actor->delay = spread_1;
             actor->timer = spread_1;
-            func_80299D50(0x2D, &position, &velocity, func_8022EC3C(F(0x21648C)) + F(0x216490), F(0x216494), 1);
+            func_80299D50(0x2D, &position, &velocity, func_8022EC3C(early) + F(0x216490), F(0x216494), 1);
             func_802A7E94(origin, &D_80036B1C, 150.0f, 0x14, 1, 0x13, 0);
             func_802A6508(actor, 0x41);
         }
