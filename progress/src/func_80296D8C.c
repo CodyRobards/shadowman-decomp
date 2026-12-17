@@ -12,29 +12,6 @@ extern s32 D_8007BADC;
 extern void *D_8007BAF4[];
 extern u8 D_8007DB78[];
 
-static inline s32 isListed(char *obj)
-{
-  s32 i;
-  s32 found = 1;
-  s16 id = *(s16 *)(obj + 0x70);
-  if (id != -1 && id != D_8002D2B4)
-  {
-    found = 0;
-    if (*(char **)(obj + 0x48) == D_80036C10 || *(char **)(obj + 0x48) == D_80036D40)
-    {
-      for (i = 0; D_80074CF8[i] != -1; )
-      {
-        if (D_80074CF8[i++] == id)
-        {
-          found = 1;
-          break;
-        }
-      }
-    }
-  }
-  return found;
-}
-
 void func_80296D8C(void)
 {
   char *obj;
@@ -51,10 +28,30 @@ void func_80296D8C(void)
   obj = D_8007BAF4[0];
   while (obj != NULL)
   {
+    s32 found;
+    s32 i;
+    s16 id;
     next = *(char **)(obj + 0x3C);
+    found = 1;
     if (*(char **)(obj + 0x48) != 0)
     {
-      if (isListed(obj) == 1 && D_8007DB78[0x23] == 0)
+      id = *(s16 *)(obj + 0x70);
+      if (id != -1 && id != D_8002D2B4)
+      {
+        found = 0;
+        if (*(char **)(obj + 0x48) == D_80036C10 || *(char **)(obj + 0x48) == D_80036D40)
+        {
+          for (i = 0; D_80074CF8[i] != -1; )
+          {
+            if (D_80074CF8[i++] == id)
+            {
+              found = 1;
+              break;
+            }
+          }
+        }
+      }
+      if (found == 1 && D_8007DB78[0x23] == 0)
       {
         if (D_8007DB78[0x20] == 1)
         {

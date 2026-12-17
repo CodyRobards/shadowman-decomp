@@ -11889,15 +11889,6 @@
   "score_after": null
  },
  {
-  "function": "func_80296D8C",
-  "text": "Target holds D_80036C10 in s3, D_80036D40 in s7, D_80074CF8 base in s5/s6 and D_8007DB78 in s2 across loop. Candidate relocations map these expressions to wrong symbols (diff flags target 0x80036D40 vs C 0x80036C00; target 0x80074CF8 vs C 0x80036C08; target 0x8007DB78 vs C 0x80036C20). Confirm declarations/address mapping via supporting context; then reshape initialization to keep these values live and get target s-register allocation.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795539351.8345406,
-  "score_before": 3421,
-  "score_after": 3421,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
- },
- {
   "function": "func_8023CA64",
   "text": "Best candidate is revision 8d6826e6560a0bba233f, score 7461 (59.0%). Still open: the target has an early return after func_80103878 + func_8023CABC when arg1&0xFF, and then a single arg1 check. Keep that single check, with no second check mid-function. Do not use the else-form or the early-return variant I tried (both scored 7946). Remaining diffs are register allocation for s3/s4 (target uses s5 for arg0) and the callee-saved set. Next step: keep arg0 in s5 and the temp_s3 result in s3, then compile the early-return form with the single check.\nRemoved the second arg1 check mid-function and used an else-branch for the first allocation.\nScore 7946 -> 7461 (better). Early-return-plus-fallthrough variant scored 7946 (worse).",
   "by": "claude-haiku-low-4",
@@ -68649,14 +68640,6 @@
   "score_after": 16872
  },
  {
-  "function": "func_80296D8C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Draft does not compile: D_80036D48 and D_80036D58 are undeclared in the candidate's extern list (the header/extern set needs them). Target keeps D_80036C10 in s3, D_80036D40 in s7, D_80074CF8 base in s5/s6, D_8007DB78 in s2 across the loop. Best saved score 3421 from an earlier agent. Next step: declare D_80036D48 and D_80036D58 as extern, compile, then fix the address mapping for the loop-held globals using get_function(section=\"brief\") for the supporting evidence.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795861791.8857527,
-  "score_before": 3081,
-  "score_after": 3081
- },
- {
   "function": "func_80223F4C",
   "text": "Releasing without further compiles: this is a 756-byte function with a 0x80 frame, and the candidate draft does not parse in the shared header (M2C_UNK typedefs missing). A rewrite from the assembly is needed before any score can move; I could not finish it within this session's effort. Next step: replace every M2C_UNK with s32/void*, keep the three store blocks (D_8005387C, D_80056998, D_800569A4 with func_802234F4), and match the 0x80 frame and callee-saved s0-s5 before tuning registers.",
   "by": "claude-haiku-low-2",
@@ -78512,15 +78495,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7cfff40e26b840b472521ff8f172147bfd642853a8cb54589a51ccccf113adc3"
  },
  {
-  "function": "func_80296D8C",
-  "text": "Cannot get closer in this session: the saved draft's extern D_* symbols resolve to the wrong addresses (target loads D_80036D40 / D_80074CF8 / D_8007DB78 where the draft gets D_80036C08 / D_80036C20 / D_80036D50). Changing loop code will not fix that. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then verify the extern address mapping against the ROM before any loop changes.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795949337.862862,
-  "score_before": 3281,
-  "score_after": 3281,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
- },
- {
   "function": "func_802203FC",
   "text": "Compiled the saved m2c-based draft (revision e24d3d55eb8d8337adb6): score 4565 (74.9%), 205 vs 182 insns. No improvement. First mismatch at row 14: target `move $a3,$a0`, ours `move $a1,$a0`. The target loads three f32 values with `lwc1 $f0,($v0)` and uses `mtc1 $v1,$f1; cvt.s.w $f1,$f1`; ours uses `lb $v0,($v0)` and `mtc1 $v0,$f0; cvt.s.w $f0,$f0`. Next step: rework the s16/u8 field reads at 0x0, 0x8, 0x15 so the int->float conversions land in $f1 and the first call arg lives in $a3, then recompile.",
   "by": "claude-haiku-low-2",
@@ -79608,15 +79582,6 @@
   "score_before": 6792,
   "score_after": 4537,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6e479d230ce3c21b9ff29e1e4532f7bfc559df1186c8eeab63a8d6b3c026daba"
- },
- {
-  "function": "func_80296D8C",
-  "text": "Best full-body candidate remains score 2551. One guessed-address edit produced identical code; attempted abbreviated declarations failed to compile (old SN64 C dialect rejects mixed declarations), then restored the full saved candidate and verified its score. Target entry is 0x38-byte frame with ra at 0x30 and s0-s7 saves; body establishes s4=-1 and symbols s3=D_80036C10, s7=D_80036D40, s5/s6 around D_80074CF8, s2=D_8007DB78, then iterates +0x48/+0x3C. Current best still has address and stack/register shape mismatches; require full C loop, not abbreviated stub.\nRepeated saved-best compile verified score 2551. A raw address edit was neutral; abbreviated declarations failed due to old compiler dialect.\nNo improvement; best saved candidate remains full source.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795953738.7743015,
-  "score_before": 3281,
-  "score_after": 2551,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
  },
  {
   "function": "func_802A3AD0",
@@ -110470,14 +110435,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b3a880b6d7b45015a224d111f88bc24f076d790c0a4c5773fd20a820941e6aba"
  },
  {
-  "function": "func_80296D8C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 2551 (revision f593b8d3a02685d9b964), rechecked unchanged. The draft's loop shape is roughly right (list walk over *D_8007BAF4 via +0x3C, vtable calls at +0x48/+0x4C), but the target uses different extern addresses than the draft: D_80036C10/D_80036D40 are loaded as addiu-of-lui addresses kept in s3/s7, and D_8007DB78 is kept in s2. The draft's extern names D_80036D48/D_80036D58 are not in the target's address set, so the pointer-compare chain is wrong. Next step: re-derive the compare chain from the target assembly at lines 52-92 before touching register allocation.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796301739.793043,
-  "score_before": 2551,
-  "score_after": 2551
- },
- {
   "function": "func_802D282C",
   "text": "Target holds zero in $f3 across repeated comparisons, while candidate assigns it to $f4 and pool constant to $f3 in the corresponding arithmetic. A scope/declaration change may pin register lifetime; prior simple compare rewrite and broad local repair families did not improve.\nRecompiled saved C (score 40, same 8 register-only rows); tried local repairs float_hold_reuse/float_zero_local/constant_local, no applicable variants. Candidate function remains mathematically sound, residual $f3/$f4 swap on zero compare and pool constant in subsequent arithmetic.\nNo score improvement. Existing prior trials also explored several declaration/temporary forms without change.",
   "by": "codex-gpt-6-luna-low-20",
@@ -114332,14 +114289,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:13cf8dc5cc8580aabe7bd8dd62f792792b21f0b8f33782519adefda844c705ba"
  },
  {
-  "function": "func_80296D8C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. Nothing new tried. The saved best (2551) still has the frame wrong: target saves ra at 0x30 in a -0x38 frame, but the draft saves fp there, and the draft's D_80036D48/D_80036D58 are undeclared. Next step: declare those two externs and check the extern addresses in the target before changing the loop.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796354666.4484649,
-  "score_before": 2551,
-  "score_after": 2551
- },
- {
   "function": "func_802A3AD0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. Nothing new tried. Residual per the handoff: the D_80036B1C record copy (target uses three lw/sw pairs at 0x18/0x1C/0x20 from $t2) and the 0x9c/2 allocator arguments set before the float setup. Next step: declare D_80036B1C as an extern u32 array and check whether the copy order matches the target's lw order.",
   "by": "claude-haiku-low-38",
@@ -114588,15 +114537,6 @@
   "score_before": 2363,
   "score_after": 2363,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2d673bfeaa2e28651018ce6b7a856422f83f7a8bea1da6d55e7c81326c53934e"
- },
- {
-  "function": "func_80296D8C",
-  "text": "Not matched. Saved best 2551 (rev f593b8d3a02685d9b964) is the start point; the note about undeclared D_80036D48/D_80036D58 is stale, both are declared. Tried a while-loop rewrite with the next pointer read from 0x3C first (rev 2f1275f4d2502f83138c): 3856, worse. Target loads D_80036C10/D_80036D40 (s3/s7), then D_80074CF8 (s5/s6), then D_8007DB78 (s2) before the loop; that rewrite loads D_80036C00/C08/C20 instead. Changing the compare targets alone had no effect. Target saves ra at 0x30 in the -0x38 frame; the saved best saves fp there. Next step: restructure the initial global loads to match the target's order, then recheck the ra/fp frame save.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796355657.6953568,
-  "score_before": 3856,
-  "score_after": 3856,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
  },
  {
   "function": "func_802A3AD0",
@@ -121827,15 +121767,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:13cf8dc5cc8580aabe7bd8dd62f792792b21f0b8f33782519adefda844c705ba"
  },
  {
-  "function": "func_80296D8C",
-  "text": "Best 360 (revision f36c93882dc63e469407), 2551->360. Rewritten with a static inline isListed(obj) (as in func_8029FC10, plus a vtable==D_80036C10||D_80036D40 gate around the search) and `if (D_8007DB78[0x20]==1) { if (type==list...) call; } else call;`. Only 4 rows left: target `beqz $v1` with `addiu $a1,$zero,1` in the delay slot; ours `beql` with `move $s0,$s1`, so found=1 needs to be emitted before the lh of obj+0x70. Next step: in the inline put `s32 found = 1;` before loading id (use *(s16*)(obj+0x70) after it, or declare id after found and assign separately).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796522523.3625312,
-  "score_before": 1030,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
- },
- {
   "function": "func_80260F00",
   "text": "Best 585 (rev fe6faf9323eabd653514), only 11 diff rows, all at top. Target: move $s1,$zero before call1, move $a2,$s1, after call slt $v0,$s1,count; beqz exit; addu $s4,$s1 (i=n) in delay slot. Ours: move $a2,$zero, move $s4,$zero after call, blez count, move $s1,$s4. Rest identical. Tried for(i=n) and pass n as 3rd arg: unchanged 585 (const-folded). try_local_repairs variants worse (2570/1395). Next step: compiler_passes(loop/jump) on best rev to see where blez simplification happens; try a separate if(n<count) guard around for(i=n;...) or while form that keeps entry test on n; or find_similar twin with slt-vs-blez loop entry.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -125007,15 +124938,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:42dd8b4419e8c73e3441af12510a70e98146256d871e66960d40ae0b1a056582"
  },
  {
-  "function": "func_80296D8C",
-  "text": "Score 360, only 4 rows differ. Target: beqz $v1 to tail F40 with addiu $a1,$zero,1 (found=1) in delay slot. Ours (rev f36c93882dc63e469407): beql $v1,$zero with move $s0,$s1 (obj=next) in delay, found=1 after lh/beq id==-1. Goal: stop reorg pulling obj=next (loop tail) into likely-branch delay; need found=1 scheduled into beqz delay instead. Tried neutral variants (all 360, 0 rows changed): for-loop header obj=next increment (kept bottom obj=next), swapping i/found decl order in isListed, while(obj), (char*) cast on obj=next. Separate found init failed parse (s16 decl after statement, C89). Untested next steps: (1) inline isListed body into main with found/i/id locals declared in main,keeping vtable!=0 guard outside; (2) true for-loop with bottom obj=next removed (only increment obj=next); (3) isListed(s16 id, char *vt) signature with gate on vt param, call site passing *(obj+0x48); (4) do-while form with pre-checked obj; (5) restructure vtable==0 path as explicit goto to a label at obj=next so tail block is a named block inside loop body. Baseline C is in rev f36c93882dc63e469407 candidate.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796565342.0702927,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
- },
- {
   "function": "func_802217EC",
   "text": "Claimed after prior unworked release; compile attempt was rejected because the app had already reached 6/6 tries (explicit patches historically best 1201, local repairs 1521). Use get_candidate 976f54a57d9a4012899c and last_diff to inspect current best. Draft needs D_8002C260 declaration and removal of __repair_literal; struct p stride appears to be 8 at offsets 0xE0-0xE7.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -127401,15 +127323,6 @@
   "score_before": 940,
   "score_after": 940,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5d207e76ddf3426177cefa538a8d4597a63f65f638f5674fcf4c1b01f4a14f49"
- },
- {
-  "function": "func_80296D8C",
-  "text": "Best remains 360 (revision f36c93882dc63e469407), with only 4 differing rows: target `beqz $v1,0x1b4` has `addiu a1,zero,1` in the delay slot; candidate `beql $v1,$zero,0x1bc` has `move s0,s1` there and sets a1 later. Failed trials: swapped D_8007DB78[0x20] if/else polarity = 1290; isListed result held in temp before ==1 = 1975; explicit field48==0 continue/break path = 1390. The branch is the top-of-loop field48 null test; extra move is loop-tail `obj = next` folded into likely-branch delay slot.\nPolarity, isListed temp, and explicit null-path rewrites.\nAll scored worse; same four differing rows remain.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796624156.9257703,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
  },
  {
   "function": "func_8025BA08",
@@ -135753,15 +135666,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:13cf8dc5cc8580aabe7bd8dd62f792792b21f0b8f33782519adefda844c705ba"
  },
  {
-  "function": "func_80296D8C",
-  "text": "Saved best f36c93882dc63e469407 rechecked score 360. Current source d5217f567b7d49461a30 also 360. Main target starts object loop with lw v1,0x48(s0); lw s1,0x3c(s0); beqz v1,loop_end; addiu a1,zero,1, then lh object id. Candidate instead emits beql v1,zero with move s0,s1 in delay slot, changing loop branch extent/slot and causing downstream shifts. 3 focused local repairs (return width, hoist top flag, hoist byte flag) all score 360/no diff change. Same mismatch repeatedly seen across 5 agents. Next step: try restructuring loop so obj field-null check is outermost and next assignment happens inside valid-object arm; target reload/advance state may naturally land after the taken branch.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796791926.525192,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
- },
- {
   "function": "func_8024B05C",
   "text": "Clean rewrite in twin style (func_80251BD4: Arg/Obj/State/Info structs, static inline rotate(&out,&v,obj->m), switch on s->state cases 3,0,2,1, for-loop search over D_8002E0A0 list with break, u8 flag=(u16)(a0->unk14-0x12D)<2, extern s32 D_80052774) scored 805 at rev 0dd617197726d7c576c1. Its one real bug: other = s->unk20->[+8] is a struct whose f32 at +8 is compared (fabsf(obj->pos.z - other->f8)); I used offset 0x24 by mistake. Remaining after that: loop branch target (bnez 0x80 vs 0x78) and f0/f1 swap in case 2 (target computes D_80074BC0*K first into f0, then loads t into f1). Next step: take rev 0dd617 C, change other's type to {u8 pad[8]; f32 f8;}, then try `f32 t = s->t - D_80074BC0*K; D_8002DC40=1; s->t=t; if (t<=0)` for case 2.",
   "by": "claude-opus-5-5-high-1",
@@ -139338,15 +139242,6 @@
   "score_before": 2470,
   "score_after": 2470,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
- },
- {
-  "function": "func_80296D8C",
-  "text": "Score 360, only diff: target beqz $v1 with found=1 in delay slot; candidate beql with move $s0,$s1 hoisted into delay slot (130 vs 129 insns). Tried unchanged: for-loop increment, continue guard, bare guard, signedness, manual isListed expansion. Local repair pointer_web_split worse (701).\nManual isListed expansion, for/continue forms: all 360 identical diff\nunchanged (360)",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796874377.9954681,
-  "score_before": 1290,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
  },
  {
   "function": "func_80292ACC",
@@ -147528,15 +147423,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
  },
  {
-  "function": "func_80296D8C",
-  "text": "Verified revision f36c93882dc63e469407 scores 360. Sole structural difference: null-vtable guard uses beql with obj=next in its delay slot, whereas target branches normally to the shared obj=next block and schedules found=1 in the delay slot. Rewriting outer while as guarded do-while, using explicit goto advance, combining those, and initializing found outside the guard as an input to isListed all produced the identical diff at 360. Tool released automatically. Next step: try one rotated for loop where the advance expression assigns obj and then computes the loop condition, keeping the next-pointer load and vtable guard in the body.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797095885.1610847,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
- },
- {
   "function": "func_802C880C",
   "text": "The score-245 fabsf candidate is semantically wrong: the target uses sqrt.s to normalize the components before its two-argument angle call. The measured __builtin_sqrtf source (score 2397) emits the true sqrt.s but adds an NaN test, fallback jal to the existing sqrtf symbol and FPR saves. The fallback is unreachable: max starts at zero and is only updated when max < d. Keep the corrected source for profile investigation. The compiler trial tools are unavailable in this session. Next step: measure the corrected C with the ordinary profile plus -ffast-math, then inspect arithmetic and allocation changes independently.\n(The best attempt is now C that does what the game does, score 2397: the lower-scoring C before it doesn't.)\nReplace the fabsf surrogate with __builtin_sqrtf.\nScore 2397. Hardware sqrt.s is present; the ordinary compiler adds the fallback and grows the stack frame from 0x38 to 0x48.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -150964,5 +150850,119 @@
   "score_before": 45,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:292269b31f16400355ce605cbf9509b866899fbd0ad8548262e58cfebaeb7069"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Target holds D_80036C10 in s3, D_80036D40 in s7, D_80074CF8 base in s5/s6 and D_8007DB78 in s2 across loop. Candidate relocations map these expressions to wrong symbols (diff flags target 0x80036D40 vs C 0x80036C00; target 0x80074CF8 vs C 0x80036C08; target 0x8007DB78 vs C 0x80036C20). Confirm declarations/address mapping via supporting context; then reshape initialization to keep these values live and get target s-register allocation.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795539351.8345406,
+  "score_before": 3421,
+  "score_after": 3421,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Draft does not compile: D_80036D48 and D_80036D58 are undeclared in the candidate's extern list (the header/extern set needs them). Target keeps D_80036C10 in s3, D_80036D40 in s7, D_80074CF8 base in s5/s6, D_8007DB78 in s2 across the loop. Best saved score 3421 from an earlier agent. Next step: declare D_80036D48 and D_80036D58 as extern, compile, then fix the address mapping for the loop-held globals using get_function(section=\"brief\") for the supporting evidence.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795861791.8857527,
+  "score_before": 3081,
+  "score_after": 3081
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Cannot get closer in this session: the saved draft's extern D_* symbols resolve to the wrong addresses (target loads D_80036D40 / D_80074CF8 / D_8007DB78 where the draft gets D_80036C08 / D_80036C20 / D_80036D50). Changing loop code will not fix that. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then verify the extern address mapping against the ROM before any loop changes.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795949337.862862,
+  "score_before": 3281,
+  "score_after": 3281,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Best full-body candidate remains score 2551. One guessed-address edit produced identical code; attempted abbreviated declarations failed to compile (old SN64 C dialect rejects mixed declarations), then restored the full saved candidate and verified its score. Target entry is 0x38-byte frame with ra at 0x30 and s0-s7 saves; body establishes s4=-1 and symbols s3=D_80036C10, s7=D_80036D40, s5/s6 around D_80074CF8, s2=D_8007DB78, then iterates +0x48/+0x3C. Current best still has address and stack/register shape mismatches; require full C loop, not abbreviated stub.\nRepeated saved-best compile verified score 2551. A raw address edit was neutral; abbreviated declarations failed due to old compiler dialect.\nNo improvement; best saved candidate remains full source.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795953738.7743015,
+  "score_before": 3281,
+  "score_after": 2551,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 2551 (revision f593b8d3a02685d9b964), rechecked unchanged. The draft's loop shape is roughly right (list walk over *D_8007BAF4 via +0x3C, vtable calls at +0x48/+0x4C), but the target uses different extern addresses than the draft: D_80036C10/D_80036D40 are loaded as addiu-of-lui addresses kept in s3/s7, and D_8007DB78 is kept in s2. The draft's extern names D_80036D48/D_80036D58 are not in the target's address set, so the pointer-compare chain is wrong. Next step: re-derive the compare chain from the target assembly at lines 52-92 before touching register allocation.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796301739.793043,
+  "score_before": 2551,
+  "score_after": 2551
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. Nothing new tried. The saved best (2551) still has the frame wrong: target saves ra at 0x30 in a -0x38 frame, but the draft saves fp there, and the draft's D_80036D48/D_80036D58 are undeclared. Next step: declare those two externs and check the extern addresses in the target before changing the loop.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796354666.4484649,
+  "score_before": 2551,
+  "score_after": 2551
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Not matched. Saved best 2551 (rev f593b8d3a02685d9b964) is the start point; the note about undeclared D_80036D48/D_80036D58 is stale, both are declared. Tried a while-loop rewrite with the next pointer read from 0x3C first (rev 2f1275f4d2502f83138c): 3856, worse. Target loads D_80036C10/D_80036D40 (s3/s7), then D_80074CF8 (s5/s6), then D_8007DB78 (s2) before the loop; that rewrite loads D_80036C00/C08/C20 instead. Changing the compare targets alone had no effect. Target saves ra at 0x30 in the -0x38 frame; the saved best saves fp there. Next step: restructure the initial global loads to match the target's order, then recheck the ra/fp frame save.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796355657.6953568,
+  "score_before": 3856,
+  "score_after": 3856,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Best 360 (revision f36c93882dc63e469407), 2551->360. Rewritten with a static inline isListed(obj) (as in func_8029FC10, plus a vtable==D_80036C10||D_80036D40 gate around the search) and `if (D_8007DB78[0x20]==1) { if (type==list...) call; } else call;`. Only 4 rows left: target `beqz $v1` with `addiu $a1,$zero,1` in the delay slot; ours `beql` with `move $s0,$s1`, so found=1 needs to be emitted before the lh of obj+0x70. Next step: in the inline put `s32 found = 1;` before loading id (use *(s16*)(obj+0x70) after it, or declare id after found and assign separately).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796522523.3625312,
+  "score_before": 1030,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Score 360, only 4 rows differ. Target: beqz $v1 to tail F40 with addiu $a1,$zero,1 (found=1) in delay slot. Ours (rev f36c93882dc63e469407): beql $v1,$zero with move $s0,$s1 (obj=next) in delay, found=1 after lh/beq id==-1. Goal: stop reorg pulling obj=next (loop tail) into likely-branch delay; need found=1 scheduled into beqz delay instead. Tried neutral variants (all 360, 0 rows changed): for-loop header obj=next increment (kept bottom obj=next), swapping i/found decl order in isListed, while(obj), (char*) cast on obj=next. Separate found init failed parse (s16 decl after statement, C89). Untested next steps: (1) inline isListed body into main with found/i/id locals declared in main,keeping vtable!=0 guard outside; (2) true for-loop with bottom obj=next removed (only increment obj=next); (3) isListed(s16 id, char *vt) signature with gate on vt param, call site passing *(obj+0x48); (4) do-while form with pre-checked obj; (5) restructure vtable==0 path as explicit goto to a label at obj=next so tail block is a named block inside loop body. Baseline C is in rev f36c93882dc63e469407 candidate.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796565342.0702927,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Best remains 360 (revision f36c93882dc63e469407), with only 4 differing rows: target `beqz $v1,0x1b4` has `addiu a1,zero,1` in the delay slot; candidate `beql $v1,$zero,0x1bc` has `move s0,s1` there and sets a1 later. Failed trials: swapped D_8007DB78[0x20] if/else polarity = 1290; isListed result held in temp before ==1 = 1975; explicit field48==0 continue/break path = 1390. The branch is the top-of-loop field48 null test; extra move is loop-tail `obj = next` folded into likely-branch delay slot.\nPolarity, isListed temp, and explicit null-path rewrites.\nAll scored worse; same four differing rows remain.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796624156.9257703,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Saved best f36c93882dc63e469407 rechecked score 360. Current source d5217f567b7d49461a30 also 360. Main target starts object loop with lw v1,0x48(s0); lw s1,0x3c(s0); beqz v1,loop_end; addiu a1,zero,1, then lh object id. Candidate instead emits beql v1,zero with move s0,s1 in delay slot, changing loop branch extent/slot and causing downstream shifts. 3 focused local repairs (return width, hoist top flag, hoist byte flag) all score 360/no diff change. Same mismatch repeatedly seen across 5 agents. Next step: try restructuring loop so obj field-null check is outermost and next assignment happens inside valid-object arm; target reload/advance state may naturally land after the taken branch.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796791926.525192,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Score 360, only diff: target beqz $v1 with found=1 in delay slot; candidate beql with move $s0,$s1 hoisted into delay slot (130 vs 129 insns). Tried unchanged: for-loop increment, continue guard, bare guard, signedness, manual isListed expansion. Local repair pointer_web_split worse (701).\nManual isListed expansion, for/continue forms: all 360 identical diff\nunchanged (360)",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796874377.9954681,
+  "score_before": 1290,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_80296D8C",
+  "text": "Verified revision f36c93882dc63e469407 scores 360. Sole structural difference: null-vtable guard uses beql with obj=next in its delay slot, whereas target branches normally to the shared obj=next block and schedules found=1 in the delay slot. Rewriting outer while as guarded do-while, using explicit goto advance, combining those, and initializing found outside the guard as an input to isListed all produced the identical diff at 360. Tool released automatically. Next step: try one rotated for loop where the advance expression assigns obj and then computes the loop condition, keeping the next-pointer load and vtable guard in the body.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797095885.1610847,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
  }
 ]
