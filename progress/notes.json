@@ -12491,15 +12491,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:a5f5efe93471b24e86289834304d76dcf498bcfd93cbe1de4757779996fb7767"
  },
  {
-  "function": "func_802CCD90",
-  "text": "Not matched. Best so far is 12518 from an earlier attempt; my latest skeleton scored 23421 (5.5%) with 49 of the target's 248 instructions. The m2c draft is unusable as-is: its *(f32*)0x21xxxx reads are constant-pool loads, not addresses, and the __repair_record_temp_s1 and M2C_FIELD casts are guesses. The function is a long body (frame 0x60, saves $ra/$s0-$s3/$f20-$f21, several func_802BAAF8 calls with stack f32[3] pairs, a D_8006A510 conditional, and a D_8002D424 & 0x80 tail call). It needs a full rewrite from get_assembly, not tuning. Next step: start from saved_best (12518), then rebuild the prologue, the D_8002DBD0/D_8002DBD8 early-out branches, and the call sequence from get_assembly before any register or float work. Verify D_80075518 vs D_80075568 base addresses: the target uses lui $v0 %hi(D_80075568) for the first store.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795541097.5073285,
-  "score_before": 23421,
-  "score_after": 23421,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
- },
- {
   "function": "func_80245E4C",
   "text": "Saved best improved from 7493 to 7125. Explicit backedge on second loop scored 7313; reducing first local byte stride 0x50 to 20 scored 7125. Reducing local frame array 128 to 72 matched the target 0x80 frame but subsequent best was 7275. Other local repair variants did not improve. Address mismatch persists at target 0x8002D4CC vs candidate 0x8006A9D8 near row 174; attempted symbol declaration substitution caused undeclared symbol compile error, restored last compiling candidate. Main remaining issue prologue uses s7/frame offsets rather than target s6 and 0x78 layout. Next step: inspect assembly and correct D_8002D4CC / D_8006A9D8 data references and arg/local layouts, preserving both improved loop forms.\nexplicit backedge and frame size correction; pointer stride 0x50 to 20 was judged equal at saved best score 7125\nBest score 7125, diff still stack layout and symbol address mismatch; no further change compiled.",
   "by": "codex-gpt-6-luna-low-1",
@@ -69225,15 +69216,6 @@
   "handoff_inputs": "a1703e1eaaa1a4e7855b06a9d26d50412939613b00e40fd797fa04363f15359c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6e48042bdd4349ff2eda03497515d063c5eae5c46fac7444c4ad74d8b0d3eec5"
  },
  {
-  "function": "func_802CCD90",
-  "text": "Compiled a partial stub (first block only): 23362 (5.7%), 27 of 248 target insns. Best saved remains 8887. The target has a 0x60 frame with saved s0-s3, ra, and f20/f21 spills, which the stub doesn't reproduce yet. Not matched; no verified repair. The draft's literal float addresses (*(f32*)0x2187xx) are constant-pool loads that need named f32 locals; D_80044E90, D_8002D424 are declared in my stub but not in the header. Next step: rebuild the full body from the assembly starting at the 0x60 prologue (frame and saved registers first), then the D_8002DBD0 flag branches.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795867638.3621094,
-  "score_before": 23362,
-  "score_after": 23362,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
- },
- {
   "function": "func_80265B68",
   "text": "Not matched. Two compile attempts this session failed on undeclared globals (D_80030EB4, D_80030EA8, D_80075518, D_800752D0, D_8007558C) because my source omitted the header externs. The simplified rewrite did not compile, so there is no measured score. Next step: add the extern declarations from get_context for those symbols, then recompile the m2c draft with the 0x78 frame (one struct at sp+0x18..0x60) before editing arithmetic.",
   "by": "claude-haiku-low-4",
@@ -80462,14 +80444,6 @@
   "score_before": 6205,
   "score_after": 6205,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:556db1e988aa347ee30af742a56cfc3c68450b9314d31712ff47bfd46d65c556"
- },
- {
-  "function": "func_802CCD90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; nothing compiled this session. The inherited draft does not compile: D_80044E90 and D_8002D424 are undeclared in the draft's context, and the float literals are read as *(f32*)0x21xxxx, which are constant-pool loads that need named f32 locals. Best saved is 8887 per the handoff. Next step: replace each *(f32*)0x21xxxx with a named f32 local or literal, add the missing extern declarations, and compile the first block only to check frame size (target 0x60, saved s0-s3, ra, f20/f21) before the rest of the body.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795956910.4132621,
-  "score_before": 8887,
-  "score_after": 8887
  },
  {
   "function": "func_802D810C",
@@ -117400,14 +117374,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f0d2d1f9ab1b0c4945ae84d82878d4f8e2e2ec7f30634d8387be370c24130e82"
  },
  {
-  "function": "func_802CCD90",
-  "text": "Not matched. Target is 248 insns with a 0x60 frame (ra at 0x48, s0-s3 saves, sdc1 $f20/$f21). The saved candidate (rev 482802505aa1) is a stub that emits only ~41 insns; the draft fails to compile because D_80044E90 and D_8002D424 are undeclared and the literal floats are read as *(f32*)0x21xxxx. Next step: rebuild the control flow from get_assembly page 2 onward (the loop and the call sequence through the sp18/sp28 vector math) before tuning registers. Start from the saved best for the frame layout.\nStub rebuild of the first block only; no full control flow yet.\nNot verified. Previous stub scored 22777 to 23362, worse than saved best 4623 to 8887.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796424924.6388273,
-  "score_before": 4623,
-  "score_after": 4623
- },
- {
   "function": "func_802BCB58",
   "text": "Compiled the saved candidate once (rev 29512ee5b0c07c20c021): still score 10491, 178 differing rows. Target frame is 0x48, candidate 0x60, and the candidate's sdc1 $f22 spill is extra. Target has no f22 spill. The `sp[0x2C]` replacement did not change the score. Next step: remove the f22 spill (make the t5/d accumulation use no callee-saved FP) before touching branches.\nreplace u8 sp[72] with sp[0x2C]; compile of saved best\nscore unchanged at 10491; frame still 0x60 vs target 0x48; extra sdc1 $f22 spill",
   "by": "claude-haiku-low-38",
@@ -117685,15 +117651,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
  },
  {
-  "function": "func_802CCD90",
-  "text": "Not matched. One measured trial (rev ebf89d87183337ed562f, score 16163) was worse than saved best 4623, so I did not adopt it. That trial dropped the m2c frame logic and stripped the body; it emitted 146 of 248 insns with a 0x48 frame instead of 0x60. Next step: restore saved_best (rev 36902c2b01ad70499189), then fix the prologue (addiu $sp,-0x60; saves at 0x38 s0, 0x3c s1, 0x40 s2, 0x44 s3, 0x48 ra, 0x58 sdc1 $f20/$f21) before touching the body. The target's first call block loads D_80075568 into $s0 via move $a0,$s0 and reads D_8002DBD0+8 and +0x18 through addiu $v1 base.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425903.4033656,
-  "score_before": 22777,
-  "score_after": 16163,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
- },
- {
   "function": "func_802D810C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best saved score 6959 (rev 45e8a4c57fae449b6ea2). Current draft is structurally far off: it has a phantom-wide-local block and a switch whose case bodies are not in the ROM's order. Next step: rebuild the switch from the assembly, starting with the 0/1/2 case order, then fix the frame layout (0x40 frame, sw $ra at 0x3c, s0-s2 saved). Next step: compile that rebuilt skeleton once before tuning registers.",
   "by": "claude-haiku-low-38",
@@ -117869,14 +117826,6 @@
   "score_before": 22675,
   "score_after": 20380,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "func_802CCD90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without new compiles. Saved best (score 4623, rev 36902c2b01ad70499189) is still the starting point. Target prologue: addiu $sp,-0x60; saves at 0x38 s0, 0x3c s1, 0x40 s2, 0x44 s3, 0x48 ra; sdc1 fs0 at 0x50 and fs0f at 0x58. The 0x4c gap is real. The m2c draft fails to compile (D_80044E90 and D_8002D424 undeclared), and the best has a stray __repair_field_78 typedef. Clean those declarations before judging diffs. Next step: make the draft compile, then compare the prologue and first 40 instructions against the best.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796426828.1836298,
-  "score_before": 4623,
-  "score_after": 4623
  },
  {
   "function": "func_8026CB74",
@@ -122385,15 +122334,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f0d2d1f9ab1b0c4945ae84d82878d4f8e2e2ec7f30634d8387be370c24130e82"
  },
  {
-  "function": "func_802CCD90",
-  "text": "Best 4623 (81%). Target uses D_80075568 base in $s0 (addiu $s0,$v0,%lo(D_80075568)) and global stores via $s0 offsets (e.g. sw $zero,0x18($s0)), i.e. D_80075580 is likely a field of a struct based at D_80075568 (0x18 off), not a separate symbol. Frame in target: ra at 0x48. Next step: rewrite D_80075580 as ((s32*)D_80075568)[6] and reuse that base pointer.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796527482.5760705,
-  "score_before": 16163,
-  "score_after": 4623,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
- },
- {
   "function": "func_802D810C",
   "text": "Not matched, no real progress. Saved draft (6959) fails to compile (D_8004AEB0/B4 undeclared despite extern); structurally far off. Next step: rewrite as plain C from get_assembly with the ROM case order, no phantom locals or gotos.",
   "by": "claude-sonnet-5-5-low-1",
@@ -125772,14 +125712,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f0d2d1f9ab1b0c4945ae84d82878d4f8e2e2ec7f30634d8387be370c24130e82"
  },
  {
-  "function": "func_802CCD90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-low-38: released without a compile. The work packet's current C (rev 36902c2b01ad70499189) is the m2c-style draft with undeclared D_80044E90/D_8002D424 usage and raw 0x21xxxx float-literal reads, so it does not compile as-is. A rebuild from get_assembly is needed before any score is meaningful. Next step: rewrite from the assembly with the 0x38-0x48 callee-saved layout (gap at 0x4c) and bind the float literals to extern f32 symbols at their ROM addresses.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796611559.5900896,
-  "score_before": 4623,
-  "score_after": 4623
- },
- {
   "function": "func_802D810C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-low-38: released at session end without a compile. The current draft does not compile (D_8004AEB0/D_8004AEB4 undeclared, phantom-wide locals, switch case order not matched to ROM). Next step: rebuild the switch from get_assembly, starting with case order 0/1/2, then fix the frame layout.",
   "by": "claude-haiku-low-38",
@@ -125872,15 +125804,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b7100620c13cb5f52d0ae574eeb5c47438f334750c35ea7c168ffd855086520c"
  },
  {
-  "function": "func_802CCD90",
-  "text": "Measured this session: saved candidate rev 36902c2b01ad70499189 scores 4623 (100 differing rows: 28 register, 35 operand, 12 reordered, 8 inserted, 9 deleted, 3 stack). Frame mismatch: candidate prologue is addiu $sp,-0x60 vs the target's frame. The candidate also has undeclared/duplicated externs (D_80044E90, D_8002D424) and raw 0x2187xx float-literal reads that don't link. A nested_and_if local repair (variant 1) did not change the score. Next step: rebuild the C from get_assembly rather than patching this draft: match the frame and save layout first, then bind float constants to their ROM addresses.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796612785.2730124,
-  "score_before": 8887,
-  "score_after": 4623,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
- },
- {
   "function": "func_802D810C",
   "text": "Session claude-haiku-low-38: releasing now. The only compiling rewrite I tried covered just the head of the function (struct init, D_80000318 branch, 0x29-element copy loop). It emitted 103 of 254 target instructions and scored 19469, worse than saved best 6959. Dropping the switch and tail is why it can't get closer. Next step: start from saved_best 6959, restore the switch with case bodies in source order 0,1,2 (default first), then fix the frame (addiu $sp,-0x40 with saved s0-s2 at 0x30-0x3c). Use *((u8 *) ((char *) &D_8007DB78 + off)) for struct byte offsets; D_8007DB83 is undeclared.",
   "by": "claude-haiku-low-38",
@@ -125955,14 +125878,6 @@
   "score_before": 5270,
   "score_after": 3945,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
- },
- {
-  "function": "func_802CCD90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Function is 264 target lines with many float constants at 0x2187xx and a 0x80040000 pointer. The inherited draft is not link-clean; start from the assembly, not the draft. Nothing matched this session.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796613847.6433263,
-  "score_before": 4623,
-  "score_after": 4623
  },
  {
   "function": "func_802D810C",
@@ -140142,15 +140057,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:f0d2d1f9ab1b0c4945ae84d82878d4f8e2e2ec7f30634d8387be370c24130e82"
  },
  {
-  "function": "func_802CCD90",
-  "text": "1030, 248=248 insns, 7 rows. Tried: f32 kc=K(...) temp at block start (no change, still scheduled late); (x1C+idx)->y spelling (no change). Untested: reorder the +0x3D8 store statement earlier in source; temps for idx/base.\n7 diff rows only at 1030. (1) addu $v1,$v1,$v0 target vs ours reversed for x1C[idx] fabsf arg. (2) lui/lwc1 of K(0x2187B8) scheduled late (after lw $v0,0x30) vs target early before sw D_80030E40.\nkc temp and (ptr+idx)->y: unchanged 1030",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796880056.1335223,
-  "score_before": 1030,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
- },
- {
   "function": "func_802D810C",
   "text": "Saved best 500 (rev 70652dc1) retained. Target: no sign-extend on D_8002D18C=func(0x35) store (but removing (short) cast worsened score to 580 via regalloc shift at case2). Case2 target: lhu $v0; sll/sra; beq $v0,$v1 - s16 extern and (s16)cast both fold to lh, worse.\nSaved=500: extra sll/sra at row22 from (short)cast assign, reorder sw unk4 at row40, case2 needs lhu+sll/sra to $v0. Removing cast ->580 & $v0/$v1 swap at 188. s16 extern or (s16) compare -> lh (775).\nno-cast=580 (8 rows), s16 extern=775 lh, (s16)cast compare=775 lh",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -145333,15 +145239,6 @@
   "score_before": 1174,
   "score_after": 1125,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
- },
- {
-  "function": "func_802CCD90",
-  "text": "Saved revision 6752e994a3c0e3569fa4 scored 760. Loading camera pointer and 0x2187B8 float into locals before reset moved the constant to the right block, leaving only the camera load on the wrong side of the constant pair and the entity address addu/lwc1 using $v0 instead of $v1. Float-only temp scored 820. Raw integer base+scaled-index+4 scored 1020 from the old 1030 baseline; reversed integer addition cast back to Ent16 scored 1030. Claim auto-released after five builds. Next step: stage the existing camera pointer load and fixed-address float read as qualified reads in that source order, retaining the later camera reload, to test whether scheduling preserves the target load order. For the entity address independently test updating an Ent16* base with += index before the y load.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796965967.4239295,
-  "score_before": 1030,
-  "score_after": 760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
  },
  {
   "function": "func_8024B05C",
@@ -150964,5 +150861,108 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6ba6a89e2877f785f96adf30abb2068e1f09d7663ddfffe485f7b23ba338b28e"
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "Not matched. Best so far is 12518 from an earlier attempt; my latest skeleton scored 23421 (5.5%) with 49 of the target's 248 instructions. The m2c draft is unusable as-is: its *(f32*)0x21xxxx reads are constant-pool loads, not addresses, and the __repair_record_temp_s1 and M2C_FIELD casts are guesses. The function is a long body (frame 0x60, saves $ra/$s0-$s3/$f20-$f21, several func_802BAAF8 calls with stack f32[3] pairs, a D_8006A510 conditional, and a D_8002D424 & 0x80 tail call). It needs a full rewrite from get_assembly, not tuning. Next step: start from saved_best (12518), then rebuild the prologue, the D_8002DBD0/D_8002DBD8 early-out branches, and the call sequence from get_assembly before any register or float work. Verify D_80075518 vs D_80075568 base addresses: the target uses lui $v0 %hi(D_80075568) for the first store.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795541097.5073285,
+  "score_before": 23421,
+  "score_after": 23421,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "Compiled a partial stub (first block only): 23362 (5.7%), 27 of 248 target insns. Best saved remains 8887. The target has a 0x60 frame with saved s0-s3, ra, and f20/f21 spills, which the stub doesn't reproduce yet. Not matched; no verified repair. The draft's literal float addresses (*(f32*)0x2187xx) are constant-pool loads that need named f32 locals; D_80044E90, D_8002D424 are declared in my stub but not in the header. Next step: rebuild the full body from the assembly starting at the 0x60 prologue (frame and saved registers first), then the D_8002DBD0 flag branches.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795867638.3621094,
+  "score_before": 23362,
+  "score_after": 23362,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; nothing compiled this session. The inherited draft does not compile: D_80044E90 and D_8002D424 are undeclared in the draft's context, and the float literals are read as *(f32*)0x21xxxx, which are constant-pool loads that need named f32 locals. Best saved is 8887 per the handoff. Next step: replace each *(f32*)0x21xxxx with a named f32 local or literal, add the missing extern declarations, and compile the first block only to check frame size (target 0x60, saved s0-s3, ra, f20/f21) before the rest of the body.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795956910.4132621,
+  "score_before": 8887,
+  "score_after": 8887
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "Not matched. Target is 248 insns with a 0x60 frame (ra at 0x48, s0-s3 saves, sdc1 $f20/$f21). The saved candidate (rev 482802505aa1) is a stub that emits only ~41 insns; the draft fails to compile because D_80044E90 and D_8002D424 are undeclared and the literal floats are read as *(f32*)0x21xxxx. Next step: rebuild the control flow from get_assembly page 2 onward (the loop and the call sequence through the sp18/sp28 vector math) before tuning registers. Start from the saved best for the frame layout.\nStub rebuild of the first block only; no full control flow yet.\nNot verified. Previous stub scored 22777 to 23362, worse than saved best 4623 to 8887.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796424924.6388273,
+  "score_before": 4623,
+  "score_after": 4623
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "Not matched. One measured trial (rev ebf89d87183337ed562f, score 16163) was worse than saved best 4623, so I did not adopt it. That trial dropped the m2c frame logic and stripped the body; it emitted 146 of 248 insns with a 0x48 frame instead of 0x60. Next step: restore saved_best (rev 36902c2b01ad70499189), then fix the prologue (addiu $sp,-0x60; saves at 0x38 s0, 0x3c s1, 0x40 s2, 0x44 s3, 0x48 ra, 0x58 sdc1 $f20/$f21) before touching the body. The target's first call block loads D_80075568 into $s0 via move $a0,$s0 and reads D_8002DBD0+8 and +0x18 through addiu $v1 base.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425903.4033656,
+  "score_before": 22777,
+  "score_after": 16163,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without new compiles. Saved best (score 4623, rev 36902c2b01ad70499189) is still the starting point. Target prologue: addiu $sp,-0x60; saves at 0x38 s0, 0x3c s1, 0x40 s2, 0x44 s3, 0x48 ra; sdc1 fs0 at 0x50 and fs0f at 0x58. The 0x4c gap is real. The m2c draft fails to compile (D_80044E90 and D_8002D424 undeclared), and the best has a stray __repair_field_78 typedef. Clean those declarations before judging diffs. Next step: make the draft compile, then compare the prologue and first 40 instructions against the best.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796426828.1836298,
+  "score_before": 4623,
+  "score_after": 4623
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "Best 4623 (81%). Target uses D_80075568 base in $s0 (addiu $s0,$v0,%lo(D_80075568)) and global stores via $s0 offsets (e.g. sw $zero,0x18($s0)), i.e. D_80075580 is likely a field of a struct based at D_80075568 (0x18 off), not a separate symbol. Frame in target: ra at 0x48. Next step: rewrite D_80075580 as ((s32*)D_80075568)[6] and reuse that base pointer.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796527482.5760705,
+  "score_before": 16163,
+  "score_after": 4623,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-low-38: released without a compile. The work packet's current C (rev 36902c2b01ad70499189) is the m2c-style draft with undeclared D_80044E90/D_8002D424 usage and raw 0x21xxxx float-literal reads, so it does not compile as-is. A rebuild from get_assembly is needed before any score is meaningful. Next step: rewrite from the assembly with the 0x38-0x48 callee-saved layout (gap at 0x4c) and bind the float literals to extern f32 symbols at their ROM addresses.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796611559.5900896,
+  "score_before": 4623,
+  "score_after": 4623
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "Measured this session: saved candidate rev 36902c2b01ad70499189 scores 4623 (100 differing rows: 28 register, 35 operand, 12 reordered, 8 inserted, 9 deleted, 3 stack). Frame mismatch: candidate prologue is addiu $sp,-0x60 vs the target's frame. The candidate also has undeclared/duplicated externs (D_80044E90, D_8002D424) and raw 0x2187xx float-literal reads that don't link. A nested_and_if local repair (variant 1) did not change the score. Next step: rebuild the C from get_assembly rather than patching this draft: match the frame and save layout first, then bind float constants to their ROM addresses.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796612785.2730124,
+  "score_before": 8887,
+  "score_after": 4623,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Function is 264 target lines with many float constants at 0x2187xx and a 0x80040000 pointer. The inherited draft is not link-clean; start from the assembly, not the draft. Nothing matched this session.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796613847.6433263,
+  "score_before": 4623,
+  "score_after": 4623
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "1030, 248=248 insns, 7 rows. Tried: f32 kc=K(...) temp at block start (no change, still scheduled late); (x1C+idx)->y spelling (no change). Untested: reorder the +0x3D8 store statement earlier in source; temps for idx/base.\n7 diff rows only at 1030. (1) addu $v1,$v1,$v0 target vs ours reversed for x1C[idx] fabsf arg. (2) lui/lwc1 of K(0x2187B8) scheduled late (after lw $v0,0x30) vs target early before sw D_80030E40.\nkc temp and (ptr+idx)->y: unchanged 1030",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796880056.1335223,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
+ },
+ {
+  "function": "func_802CCD90",
+  "text": "Saved revision 6752e994a3c0e3569fa4 scored 760. Loading camera pointer and 0x2187B8 float into locals before reset moved the constant to the right block, leaving only the camera load on the wrong side of the constant pair and the entity address addu/lwc1 using $v0 instead of $v1. Float-only temp scored 820. Raw integer base+scaled-index+4 scored 1020 from the old 1030 baseline; reversed integer addition cast back to Ent16 scored 1030. Claim auto-released after five builds. Next step: stage the existing camera pointer load and fixed-address float read as qualified reads in that source order, retaining the later camera reload, to test whether scheduling preserves the target load order. For the entity address independently test updating an Ent16* base with += index before the y load.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796965967.4239295,
+  "score_before": 1030,
+  "score_after": 760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
  }
 ]

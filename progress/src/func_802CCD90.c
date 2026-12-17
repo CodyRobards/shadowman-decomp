@@ -105,7 +105,7 @@ void func_802CCD90(void) {
     pl = &D_8006A510;
     if (pl->x78 != 0) {
         D_80061A10 = pl->x8C;
-        if (fabsf(pl->x8C->x1C[pl->x90->x8].y) < K(0x2187B0)) {
+        if (fabsf(((Ent16 *)((u8 *)pl->x8C->x1C + (pl->x90->x8 << 4)))->y) < K(0x2187B0)) {
             w.y += K(0x2187B4);
             v.y += K(0x2187B4);
             func_802BAAF8(&v, &w, rad);
