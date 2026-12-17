@@ -38,6 +38,7 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
+f64 sqrt(f64);
 extern f32 D_80074BC0;
 
 typedef struct S_func_8029706C_arg1 {
@@ -80,6 +81,7 @@ void func_80119190(S_func_80118D24_arg0 *, u8);
 void func_80119470();
 
 extern void (*jtbl_218A50[])(void *);
+extern void *jtbl_102378[];
 extern void *jtbl_1026B8[];
 extern const f32 D_0021428C;
 extern f32 D_202E88;
