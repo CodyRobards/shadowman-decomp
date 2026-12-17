@@ -14,23 +14,17 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-
 s32 func_80113AD0();
 s32 func_8011BA20();
-f32 func_8022EBE8(f32);                             /* extern */
+f32 func_8022EBE8(f32);
 f32 func_8022EC3C(f32);
 s32 func_8023E724();
-s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32); /* extern */
-s32 func_8029B14C(f32 *, f32 *, f32, f32, s32); /* extern */
+s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32);
+s32 func_8029B14C(f32 *, f32 *, f32, f32, s32);
 extern u8 D_217D88[];
-
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x58, 0x5c, 0x60, 0x64, 0x68, 0x6c, 0x70, 0x74, 0x80, 0x84, 0x90, 0x94], gap at: 0x78. */
 typedef struct { f32 x, y, z; } F32x3;
 void func_802B83F4(void *arg0, void *arg1, void *arg2) {
     u8 *base_D_217D88 = D_217D88;
-
     char sp18[0x10];
     f32 sp28[3];
     f32 sp38[3];
@@ -49,9 +43,7 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
     u32 var_s0;
     void *temp_s2;
     void *temp_v0;
-    
     void *var_s4;
-
     func_8011BA20(sp18, 0, 0xC);
     *(F32x3 *)&sp38[0] = *(F32x3 *)base_D_217D88;
     temp_v0 = (*(s32 **)((s8 *)arg0 + 0x20));
@@ -103,8 +95,9 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
             } while (var_s0 < (u32) (*(s16 *)((s8 *)temp_s2 + 0x3E)));
         }
     } else {
-        f32 fzero = 0.0f;
-        temp_fs0f_2 = *(f32 *)0x217DC8;
+        f32 fzero;
+        do { temp_fs0f_2 = *(f32 *)0x217DC8; } while (0);
+        fzero = 0.0f;
         sp28[2] = fzero;
         sp28[1] = fzero;
         sp28[0] = fzero;
