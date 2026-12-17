@@ -125,6 +125,7 @@ extern u8 D_800317B8[];
 extern u8 D_8003188C[];
 extern u8 D_800313F0[];
 extern u8 D_203D80[];
+extern void *jtbl_214318[];
 
 void func_80278130(void)
 {
@@ -143,6 +144,7 @@ void func_80278130(void)
     u32 temp_a0;
     u8 temp_a1;
     u8 temp_v1;
+    static void *const keep[] = { &&case0_lbl, &&case1_lbl, &&case2_lbl, &&case3_lbl, &&case4_lbl, &&case5_lbl, &&case6_lbl, &&default_lbl };
 
     func_8011BA20(origin, 0, 0xC);
     sp88 = 0;
@@ -253,19 +255,21 @@ void func_80278130(void)
 dispatch:
         temp_v1 = D_8007AFF8->mode;
         if (temp_v1 < 0x15) {
-            switch (temp_v1) {
-            case 0:
-                func_802745C4(10, 10, 10, 75);
-                if (func_8026E2F4(0x82) != 0) {
-                    return;
-                }
-                if (D_8007B0C0->field5C == 0) {
-                    func_8023E724(D_8007AFF8->field10C, D_8007B0C0->field65, origin, transformed);
-                    func_8025BA08(transformed, (u8 *)D_8006A4FC + 0x18, 0x14, 0, 0, D_203D80);
-                    D_8007B0C0->field5C = 1;
-                }
+            void **jtbl = jtbl_214318;
+            goto *jtbl[temp_v1];
+case0_lbl:
+            func_802745C4(10, 10, 10, 75);
+            if (func_8026E2F4(0x82) != 0) {
                 return;
-            case 1: {
+            }
+            if (D_8007B0C0->field5C == 0) {
+                func_8023E724(D_8007AFF8->field10C, D_8007B0C0->field65, origin, transformed);
+                func_8025BA08(transformed, (u8 *)D_8006A4FC + 0x18, 0x14, 0, 0, D_203D80);
+                D_8007B0C0->field5C = 1;
+            }
+            return;
+case1_lbl:
+            {
                 void *animation;
                 s16 animationId;
 
@@ -273,93 +277,82 @@ dispatch:
                 animation = actor_2->field10C;
                 animationId = *(s16 *)((u8 *)animation + 4);
                 if (animationId == 0xB) {
-                    if ((*(s16 *)((u8 *)animation + 0x1C) & 2) == 0) {
-                        break;
+                    s32 animFlags = *(s16 *)((u8 *)animation + 0x1C);
+                    if ((animFlags & 2) == 0) {
+                        goto dispatch_end;
                     }
                     actor_2->field5A = 1;
                     actor_2->fieldA0 = actor_2->fieldA0 + D_80052776;
                     actor_2->flags &= ~0x2000;
                     if ((s16)actor_2->fieldA0 < 0x79) {
-                        break;
+                        goto dispatch_end;
                     }
                     func_80271F88(0x10, 10);
                 } else if (animationId == 0x10) {
+                    s32 row8;
                     if ((func_80272100(0xD) & 0xFF) == 0) {
-                        break;
+                        goto dispatch_end;
                     }
+                    row8 = D_209890[D_80074BB0].field8;
                     D_8007AFF8->fieldA0 = 0;
-                    if (D_209890[D_80074BB0].field8 != 0) {
-                        break;
+                    if (row8 != 0) {
+                        goto dispatch_end;
                     }
                     func_80108AAC((func_80113AD0() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
                 } else {
                     func_80271F88(0xB, 10);
                 }
-                break;
             }
-            case 2:
-                func_80271F88(0xD, 75);
-                func_80274204(2);
-                break;
-            case 3:
-                func_80271F88(0xC, 100);
-                return;
-            case 4:
-                D_8007AFF8->flags &= ~0x8000;
-                func_8010D9EC(D_8007B0C0->field104, D_8007B0C0);
-                break;
-            case 5:
-                if (D_8007B0C0->field54 == 0) {
-                    D_8007B0C0->field54 = 1;
-                    D_8007B0C0->field4E = 0;
-                    D_8007B0C0->field52 = 0;
-                }
-                func_80274A90(2, D_800313F0, 2);
-                D_8007B0C0->field5D = 1;
-                break;
-            case 6:
-                switch (D_8007B0C0->field140) {
-                case 0:
-                    D_8007B0C0->field28 = -3;
+            goto dispatch_end;
+case2_lbl:
+            func_80271F88(0xD, 75);
+            func_80274204(2);
+            goto dispatch_end;
+case3_lbl:
+            func_80271F88(0xC, 100);
+            return;
+case4_lbl:
+            D_8007AFF8->flags &= ~0x8000;
+            func_8010D9EC(D_8007B0C0->field104, D_8007B0C0);
+            goto dispatch_end;
+case5_lbl:
+            if (D_8007B0C0->field54 == 0) {
+                D_8007B0C0->field54 = 1;
+                D_8007B0C0->field4E = 0;
+                D_8007B0C0->field52 = 0;
+            }
+            func_80274A90(2, D_800313F0, 2);
+            D_8007B0C0->field5D = 1;
+            goto dispatch_end;
+case6_lbl:
+            switch (D_8007B0C0->field140) {
+            case 0:
+                D_8007B0C0->field28 = -3;
+                D_8007B0C0->field140++;
+                /* fall through */
+            case 1:
+                func_8010BD70(D_8007B0C0, *(u16 *)((u8 *)D_8007B0C0->field68 + 2));
+                if ((func_8010C35C(D_8007B0C0) & 0xFF) != 0) {
                     D_8007B0C0->field140++;
-                    /* fall through */
-                case 1:
-                    func_8010BD70(D_8007B0C0, *(u16 *)((u8 *)D_8007B0C0->field68 + 2));
-                    if (func_8010C35C(D_8007B0C0) != 0) {
-                        D_8007B0C0->field140++;
-                    }
-                    break;
-                case 2:
-                    if (D_8007B0C0->field01 == 0) {
-                        func_8010BD70(D_8007B0C0, 8);
-                    } else {
-                        func_80270090(2);
-                    }
-                    break;
                 }
-                func_80270090(2);
                 break;
-            case 7:
-            case 8:
-            case 9:
-            case 10:
-            case 11:
-            case 12:
-            case 13:
-            case 14:
-            case 15:
-            case 16:
-            case 17:
-            case 18:
-            case 19:
-            case 20:
-            default:
-                func_80270090(2);
+            case 2:
+                if (D_8007B0C0->field01 == 0) {
+                    func_8010BD70(D_8007B0C0, 8);
+                } else {
+                    func_80270090(2);
+                }
                 break;
             }
+            func_80270090(2);
+            goto dispatch_end;
+default_lbl:
+            func_80270090(2);
+            goto dispatch_end;
         } else {
             func_80270090(2);
         }
+dispatch_end:
         func_8010E7D8(D_8007B0C0, D_8003188C);
         func_8010CDA8(D_8007AFF8, D_8007B0C0);
         D_8004EC88[0] = 0;
