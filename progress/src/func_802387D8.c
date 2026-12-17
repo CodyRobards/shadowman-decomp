@@ -46,7 +46,7 @@ void func_802387D8(Obj387D8 *obj) {
                 g += d0 * D_80069894;
                 b += d0 * D_80069890;
             } } while (0); } while (0); } while (0);
-            for (i = D_8006989C - 1, l = D_80069758; i != -1; i--) {
+            for (i = D_8006989C, l = D_80069758; --i != -1;) {
                 dot387D8(v->n, l->dir, &d1, k);
                 if (d1 > 0.0f) {
                     d1 *= l->scale;
