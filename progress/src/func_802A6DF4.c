@@ -72,6 +72,10 @@ extern E6D D_8007BBD0[];
 s32 func_80241504(V6D *, V6D *, f32, V6D *, f32);
 void func_802A6DF4(A6D *arg0)
 {
+    s16 dead_count_0 = 0;
+    s16 dead_count_1 = 0;
+    s16 dead_count_2 = 0;
+    s16 dead_count_3 = 0;
   V6D start;
   V6D end;
   V6D p;
@@ -80,7 +84,7 @@ void func_802A6DF4(A6D *arg0)
   u32 i;
   if ((D_8007BD70->items[arg0->id].flags & 2) && ((D_8007BD70->unk0 != 0x1E) || (D_800458F0 == 0)))
   {
-    end = a->pos;
+    { end = a->pos;
     start = end;
     end.x += a->vel.x * D_8007DB88[1];
     end.y += a->vel.y * D_8007DB88[1];
@@ -105,18 +109,22 @@ void func_802A6DF4(A6D *arg0)
           {
             if (D_80036E08 < 10)
             {
-              D_8007BBD0[D_80036E08].type = 3;
+              { D_8007BBD0[D_80036E08].type = 3; }
               D_8007BBD0[D_80036E08].pos = end;
               D_8007BBD0[D_80036E08].index = i;
               D_80036E08++;
+            } else {
+                dead_count_0++;
             }
           }
           i++;
           q++;
         }
-        while ((i + 1) < (D_80075518.count + 1));
+        while (i < D_80075518.count);
       }
-    }
+    }        dead_count_1++;
+        dead_count_2++;
+        dead_count_3++;
+ }
   }
 }
-
