@@ -38,6 +38,7 @@ void func_802CC460(u32 arg0) {
     f32 __repair_fzero;
 
     MotionCC460 *motion;
+    u8 *heightBias;
     f32 sp10[3];
     f32 sp20[3];
     f32 sp30[3];
@@ -52,7 +53,8 @@ void func_802CC460(u32 arg0) {
     u32 var_s1;
 
     do { var_s1 = 0; } while (0);
-    { { sp60.items[0] = D_80072BD4;
+    { { heightBias = (u8 *)0x80070000;
+    sp60.items[0] = D_80072BD4;
     sp60.items[1] = D_80072BD8;
     sp60.items[2] = D_80072C18;
     sp50 = sp60;
@@ -67,7 +69,7 @@ void func_802CC460(u32 arg0) {
         sp30[0] = __repair_fzero;
         func_8023E724(&D_80075518, sp50.items[var_s1], sp30, sp40);
         motion = &D_80075568;
-        do { if (((D_800754F0 + (motion->height - sp40[1])) - *(f32 *)0x218710) > __repair_fzero) {
+        do { if (((*(f32 *)(heightBias + 0x54F0) + (motion->height - sp40[1])) - *(f32 *)0x218710) > __repair_fzero) {
             var_s0 = 0;
             if (temp_lo != 0) {
                 loop_1: {
@@ -86,3 +88,4 @@ void func_802CC460(u32 arg0) {
     } while (var_s1 < temp_div); }
 }
 }
+
