@@ -17,8 +17,10 @@ void func_8029202C(void) {
     x = (f32)((s32)func_80113AD0() % range);
     zRemainder = (s32)func_80113AD0() % range;
     center = *(f32 *)0x2157D0;
-    v.x += x - center;
-    z = (f32)zRemainder - center;
+    x -= center;
+    v.x += x;
+    z = (f32)zRemainder;
+    z -= center;
     v.y += *(f32 *)0x2157D4;
     v.z += z;
     func_80291C08(D_8003669C, &v);
