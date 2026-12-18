@@ -28,16 +28,12 @@ typedef struct
 } B;
 extern A *D_8006A4FC;
 extern B *D_8007AFF8;
-extern void func_8027003C(void);
+extern void func_8027003C(char *);
 extern void func_8027006C(void);
 extern u32 func_80113AD0(void);
 extern s32 func_8027206C(s32, s32);
-inline static int inline_fn(s32 arg0)
-{
-  return arg0 * 0x66666667LL;
-}
 
-void func_80280FE4(void)
+void func_80280FE4(char *arg0)
 {
   s32 r;
   s32 q;
@@ -46,12 +42,12 @@ void func_80280FE4(void)
   f32 temp;
   f32 temp4;
   s32 temp5;
-  func_8027003C();
+  func_8027003C(arg0);
   D_8007AFF8->s90 = 0; temp4 = *((f32 *) 0x214AD4); temp = temp4; D_8007AFF8->x3b = 1; D_8007AFF8->fbc = temp;
  if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { }
   D_8007AFF8->sa2 = 0x32;
   D_8007AFF8->b0 = D_8006A4FC->x; D_8007AFF8->b4 = D_8006A4FC->y; D_8007AFF8->b8 = D_8006A4FC->z; D_8007AFF8->s92 = 3;
-  r = func_80113AD0(); temp5 = r % 10; temp2 = (((s32) (inline_fn(r) >> 32)) >> 2) - (r >> 31); D_8007AFF8->flags |= 0x20000; D_8007AFF8->flags |= 0x20000080;
+  r = func_80113AD0(); temp5 = r % 10; D_8007AFF8->flags |= 0x20000; D_8007AFF8->flags |= 0x20000080;
   D_8007AFF8->s9c = r % 10;
   D_8007AFF8->sa6 = func_80113AD0() & 0x7e;
   func_8027206C(4, 0x4b);
