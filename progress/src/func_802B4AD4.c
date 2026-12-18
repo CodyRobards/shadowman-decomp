@@ -40,7 +40,7 @@ void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
         arg0->unk84 = D_80036B1C;
     } else if (arg1 == 0) {
         E_4AD4 *e = &arg2->table->entries[arg2->info->index];
-        arg0->unk84.x = ((f32 (*)(f32, f32))sqrtf)(e->x * e->x + e->z * e->z, -e->y);
+        arg0->unk84.x = ((f32 (*)(f32, f32))sqrtf)(__builtin_sqrtf(e->x * e->x + e->z * e->z), -e->y);
         arg0->unk84.y = ((f32 (*)(f32, f32))sqrtf)(-e->x, -e->z);
         arg0->unk84.z = 0.0f;
         arg0->flags |= 4;
@@ -55,3 +55,4 @@ void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
         func_802A6508((s32)arg0, 0x2D);
     }
 }
+
