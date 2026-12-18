@@ -1,5 +1,5 @@
 typedef f32 (*Atan2_8023FC14)(f32, f32);
-#define ATAN2(y, x) (((Atan2_8023FC14)sqrtf)((y), (x)))
+#define ATAN2(y, x) (((Atan2_8023FC14)&sqrtf)((y), (x)))
 
 void func_8023FC14(f32 *quat, f32 *out_in, s32 order) {
   f32 * out;
@@ -40,7 +40,7 @@ void func_8023FC14(f32 *quat, f32 *out_in, s32 order) {
         y1 = (zx + yw) * 2.0f;
         x0 = ww - xx - yy + zz;
         x2 = ww + xx - yy - zz;
-        x1 = __builtin_fsqrt(nn - y1 * y1);
+        x1 = (f32)sqrt((f64)(nn - y1 * y1));
         break;
     case 1:
         y1 = (xy - zw) * *(f32 *)0x20270C;
@@ -80,6 +80,8 @@ void func_8023FC14(f32 *quat, f32 *out_in, s32 order) {
         y2 = (yz + xw) * 2.0f;
         x0 = ww + xx - yy - zz;
         x2 = ww - xx - yy + zz;
+        x1 = __builtin_sqrtf(nn - y1 * y1);
+        break;
     case 6:
     case 7:
     case 8:
@@ -87,8 +89,6 @@ void func_8023FC14(f32 *quat, f32 *out_in, s32 order) {
     case 10:
     case 11:
         out[0] = 0.0f;
-        x1 = __builtin_sqrtf(nn - y1 * y1);
-        break;
         out[1] = 0.0f;
         out[2] = 0.0f;
         return;
@@ -97,3 +97,5 @@ void func_8023FC14(f32 *quat, f32 *out_in, s32 order) {
     out[1] = ATAN2(y1, x1);
     out[2] = ATAN2(y2, x2);
 }
+
+
