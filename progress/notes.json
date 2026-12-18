@@ -9749,15 +9749,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:6d01c7f43e3d23bc2e4e4033665cd205aa887fa14fc753cc80e889d8f80fb89d"
  },
  {
-  "function": "func_802A5D00",
-  "text": "claude-haiku-5-5 (session 4): Two compiles, neither matched. Best is 7185 (5.4%), with 110 insns against the target's 76. The draft is wrong: it calls `sqrtf`, which the linker does not know. The target's call goes to an unnamed address, so the declaration does not resolve. Also the first branch layout (float compare with `bc1fl`) and the register use of f20-f24 are not right. Next step: find the callee address in the assembly, rename it (or check the sqrtf relocation) so the draft links, then rebuild the body from the target's branch shape, fixing the stores in the len2<one path first.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795506047.9972343,
-  "score_before": 7185,
-  "score_after": 7185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_802A982C",
   "text": "Not matched. Saved best 3084 (57.7%), candidate revision 74a16b003e240335d950. Working pieces: func_802A7CD4() first; f32 local z=0.0f stored to 0x98, 0x90, 0x60 (0x60 is float); t=func_80113AD0(); 0x88=(f32)(t%360); 0x94=func_8022EC3C(*(f32*)0x216434)+*(f32*)0x216438; p=func_80103878(0xA8,2,0); field 0xC=p; p-init (p+0x20=p+0x28, *(p+0x28)=p+0x30, *(*(p+0x20)+4)=p+0x6C, zeros at p+0 and p+4); if (u8 0x50 & 2) copy D_80075568 +0x24/+0x28/+0x2C into 0x60/0x64/0x68; 0x1C=func_80109918(c+0x54,0x7F,*(s16*)0x216C26). Remaining diff: target frame is 0x18 and saves only s0+ra, my build uses 0x20 and an extra s1 (move $s1,$s0). Target keeps arg0 in s0 throughout; try an explicit struct-free form with no local pointer that survives the call, or restructure so the 0x88/0x94 float block does not need a second saved register. Moving the 0x88 store into a local m changed nothing. Next step: eliminate the s1 (e.g., keep only c in s0 and reload fields from it), then re-check the float block order (target: 0x88 store sits in delay slot of jal func_8022EC3C).",
   "by": "claude-haiku-low-2",
@@ -51643,15 +51634,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c0ec5606587905c49254ffb07af46653bccf5148e6bd0983135f7ea1041217c7"
  },
  {
-  "function": "func_802A5D00",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSaved best rechecked at 5875. Six local repair variants (inferred layout, address/temp hoists, const read, goto) all unchanged. Prior issue remains sqrt: target has inline sqrt.s while __builtin_sqrtf candidate calls do not; renaming sqrtf did not help. Next step: inspect callee/prototype context and test a compiler-supported sqrt intrinsic or the original math expression/API that lowers to sqrt.s.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795710709.3656342,
-  "score_before": 5875,
-  "score_after": 5875,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_80242380",
   "text": "Best score 130 (98.1%, 14 differing rows). Source: the bottom-of-function store is `if (temp_fv1f < D_800527C0) D_800527C0 = temp_fv1f; else D_800527C0 = arg2;` (flipping the condition from `!(temp < D)` took 330 -> 130). Revision dc93db8e89aa05f79f5d. Remaining: f2/f3 register swap for arg1 (mtc1 $a1 -> $f3 in target, $f2 in ours), which cascades into the c.eq.s/c.lt.s/sub.s/div.s operands; swapping declaration order of temp_fv1f/temp_fv0f had no effect (7649b5ae5b9d82165bf5). Next step: try staging arg1 through a local before the first compare (`f32 a = arg1;`) or moving `temp_fv1 = arg2 - arg1` before the arg1 != D_8006A994 check.",
   "by": "claude-haiku-low-4",
@@ -66746,15 +66728,6 @@
   "created_at": 1795842301.2046788,
   "score_before": 4125,
   "score_after": 4125
- },
- {
-  "function": "func_802A5D00",
-  "text": "Using __builtin_sqrtf instead of sqrtf gives inline sqrt.s and drops the score from 5875 to 690 (revision 3bfcf07aeff2ec33194c, 76 insns, same count as target). Remaining diff is register allocation: target computes the first distance-squared with add.s into $f0 and reuses $f0 for the reciprocal, candidate keeps it in $f5 and leaves 0x62B8 load in $f3. Also target stores `swc1 $f1, 0x10($a1)` where candidate has an extra add.s/neg.s pair in the second branch. Next step: keep __builtin_sqrtf, then reorder the reciprocal division and the (x*x+z*z) temp so the reciprocal lands in $f0 (e.g. compute r = x*x+z*z into a local after the first sqrt rather than reusing the first r).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795842422.6754026,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  },
  {
   "function": "func_80291AD0",
@@ -86193,15 +86166,6 @@
   "handoff_inputs": "83dd8725d2c6ac1fee27130576c0686ffa123533e896fb797ef7ca0132646d5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:96a0e9ccf6d5884f69ac7967c805d4f49218061409863221f9226855b5ebef87"
  },
  {
-  "function": "func_802A5D00",
-  "text": "Best 405 (94.6%, revision cfc9b11ea632e28bec09): the saved C with __builtin_sqrtf inline sqrt.s; 76 insns, same count as target. Residual: target's add.s goes into $f4 (ours $f5), and target stores `swc1 $f1,0x10($a1)` where ours has `neg.s` into an extra slot. Tried: try_local_repairs (swap of 0x8 store, 0xc store move, do-block scope) all worse (465, 465, 1255). Tried: moving the 0x10 store (x*x+z*z)*r3 to the top of the do-block: score 530 (worse), but target sites improved 3 removed; ordering is the lead. Next step: combine that top-of-block 0x10 store with the saved 405 source and try keeping the 0x8/0xc stores in their original order, then check the add.s register.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795972584.0889554,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_802BCA28",
   "text": "Not matched. A fresh rewrite using direct *(f32*)((char*)(*(s32*)(*(s32*)(D_80075518+0x44))+0xC0)+0x2C) access per use scored 5300, worse than saved best 1735. Target reloads D_80075518 and 0x44 each time and has an extra addiu $a3,$zero,4 at insn 3 that no candidate reproduces yet. Next step: restore saved_best (get_candidate base=saved_best) and test a register-only loop index local to produce the addiu $a3,$zero,4 setup before the reload of D_80075518.",
   "by": "claude-haiku-low-10",
@@ -99607,15 +99571,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:14974d93960318da2a15094196ff001351032f054e78184876d6d8645c198435"
  },
  {
-  "function": "func_802A5D00",
-  "text": "My rewrite (same semantics as the saved draft, __builtin_sqrtf for both sqrt calls) scored 5210 (31.4%). The sqrtf call still shows as an external symbol in the build, so no sqrt.s was inlined. The saved best (405, revision cfc9b11ea632e28bec09) is far better. Start from that revision. Next step: check whether the inline sqrt needs the -O2 float path, or try the saved 405 draft with only the add.s/f4 register change.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796214085.7381232,
-  "score_before": 8255,
-  "score_after": 5210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_802BCA28",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session, released at the start to stop at the session's effort limit. The current draft does not compile (undeclared D_8007555C use and a bad `s32 * *` cast). Saved best is 1735 per prior handoffs. Next step: restore the saved best and match the loop-index setup (addiu $a3,$zero,4) with a register-only index local; reload D_80075518 per access as the target does.",
   "by": "claude-haiku-low-38",
@@ -104144,15 +104099,6 @@
   "score_before": 180,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:14974d93960318da2a15094196ff001351032f054e78184876d6d8645c198435"
- },
- {
-  "function": "func_802A5D00",
-  "text": "Blocked on flags: target has bare sqrt.s x2 (needs -ffast-math, like matched func_80234B70's profile; same blocker as func_8023FA1C/8024059C). New clean rewrite, revision d7b122db8dd22e73bf5f, scores 520 (76/76 insns) using diagnostic `#define SQRT(v) __builtin_fabsf(v)` (stand-in, cannot match): f32 *in,*m; x,y,z locals; len reused; s reused; chained zero stores; m[0]=m[4]=m[8]=*(f32*)0x2162B4. Only abs.s-vs-sqrt.s and FPR assignment differ (starts at first sum: target $f0, ours $f3). Neutral: assigning len inside the first if; splitting len=SQRT(len) from the divide. Next step: after -ffast-math is enabled for this function, change SQRT to sqrtf/__builtin_sqrtf in d7b122db and recompile before touching registers.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796257739.6160738,
-  "score_before": 5830,
-  "score_after": 520,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  },
  {
   "function": "func_802BCA28",
@@ -108949,15 +108895,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:48b7cfa90db968e30f3b96e8cc5dfe68335917defbe3bd2e9e60251f8c5709c4"
- },
- {
-  "function": "func_802A5D00",
-  "text": "Current saved baseline rechecked at 410 (76 instructions). Baseline uses __builtin_fabsf as diagnostic stand-in; exact residual is two target sqrt.s instructions versus abs.s, plus register allocation induced by that difference. Tried explicit parentheses around initial sum and local repairs (allocation_lever, temporary_hoist, assignment_run_move, local_weight_ladder, store_run_move); no improvement (410 unchanged or 420). Replacing stand-in with __builtin_sqrtf emitted sqrtf calls and scored 5800, much worse. Claim released automatically. Next step: investigate supported compiler flag/profile for inline sqrt.s (history suggests -ffast-math); otherwise small semantic C expression to force sqrt.s under current profile.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796294582.8197954,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  },
  {
   "function": "func_80284A00",
@@ -115530,15 +115467,6 @@
   "score_before": 720,
   "score_after": 165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:25cbe479dc8982855620f96697101247e278a5ae3317eb1816f408cb55ff10de"
- },
- {
-  "function": "func_802A5D00",
-  "text": "Both direct sqrtf and __builtin_sqrtf score 5800 (111/76 instructions) under current profile: inline sqrt.s plus fallback, with a stack frame. fabs/explicit nonnegative clamps around the argument scored 6195/6815/8135. Saved 410 is an fabsf diagnostic stand-in. Next step: if profile trials become available, use matched func_80234B70's -ffast-math profile with direct sqrtf.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796357737.665137,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  },
  {
   "function": "func_80284A00",
@@ -123320,15 +123248,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d479b27dffad72efe284f281d677e49094a0d840b759d64f663649e161cf9612"
  },
  {
-  "function": "func_802A5D00",
-  "text": "PROFILE-BLOCKED diagnostic: saved best 410 uses __builtin_fabsf as stand-in for target bare sqrt.s (only diff: abs.s vs sqrt.s x2 + add.s/c.lt.s $f0-vs-$f4 regalloc rows). __builtin_sqrtf = 5800 (sqrt.s + c.eq.s/bc1t/jal sqrtf fallback + 0x40 frame), __builtin_sqrtf(__builtin_fabsf(v)) = 6195. Bare sqrt.s requires -ffast-math/-fno-math-errno profile (cf matched func_80234B70 sn-n64-281 -ffast-math); no profile-trial tool exposed this session. Next: apply that profile, swap fabsf->sqrtf, compile unchanged.\n\nCannot get closer in this session: profile change required and unavailable. Verified this claim: __builtin_sqrtf (5800), __builtin_sqrtf(__builtin_fabsf(v)) (6195), and const-attributed sqrtf redeclaration + __builtin_sqrtf (5800, identical assembly) all emit sqrt.s + c.eq.s/bc1t/jal sqrtf fallback with 0x40 frame under default sn-n64-281 -O2 profile. Target has bare sqrt.s in bc1fl delay slots, no frame/call. Prior agents verified sqrtf/__builtin_sqrt/macro-alias spellings on this function (94 permuter attempts) and neighbours (func_8029EEBC, func_8023F818, func_802C880C, func_8024059C) with same result; matched func_80234B70 proves bare sqrt.s needs the sn-n64-281 -ffast-math/-fno-math-errno profile. No compiler_experiments/try_compiler tool is exposed here to apply it. Saved best 410 (fabsf stand-in) retained as diagnostic base.\n__builtin_sqrtf (5800 fallback), __builtin_sqrtf(__builtin_fabsf(v)) (6195), const sqrtf redeclaration + __builtin_sqrtf (5800 identical)\nAll correct-op spellings emit sqrt.s + c.eq.s/bc1t/jal sqrtf + 0x40 frame; target bare sqrt.s, no frame",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796535258.6144001,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_80284A00",
   "text": "Cannot get closer under sn-n64-281+asn64 before 6/6: rev b17b70547ac4f173943b is byte-identical except 9 assembler-inserted divide-guard insns after the matching bare div/mfhi for rand % D_8007AFF8->unk9E. This session: manual remainder 1615, ternary divisor 2823, baseline retained. Project-wide (func_802721D8/80105730/8011C6D0 notes): explicit guards, casts, divisor|1, all other profiles keep the guard; -mno-check-zero-division rejected by cc1n64; guard is ASN64 expansion of cc1's rem macro. Next step: user-approved no-divide-check profile, then recompile unchanged (expected 0).",
   "by": "opencode-tinsel-alpha-free-1",
@@ -125395,15 +125314,6 @@
   "score_before": 845,
   "score_after": 845,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d479b27dffad72efe284f281d677e49094a0d840b759d64f663649e161cf9612"
- },
- {
-  "function": "func_802A5D00",
-  "text": "Best 410 (76 insns each); only substantive diff is bare sqrt.s x2 vs fabsf stand-in plus regalloc. __builtin_sqrtf scored 5800 both times: sqrt.s with NaN guard + fallback jal sqrtf and 0x40 frame. Needs -ffast-math/-fno-math-errno profile like matched func_80234B70; no profile tool exposed. Do not retry sqrt spellings under ordinary profile.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796567508.2156272,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  },
  {
   "function": "func_80284A00",
@@ -130130,15 +130040,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:15aed6ceccdf2cd4edd423c88fad05f8a33e4eaef9a3a5a75f02822804ed7633"
  },
  {
-  "function": "func_802A5D00",
-  "text": "Tested extern f32 sqrtf(f32) call (the spelling that matched func_80234B70): 5800, same NaN-guard/jal sqrtf fallback + 0x40 frame as __builtin_sqrtf under this unit's profile. func_80234B70 matches only because its unit's profile differs (fast-math). Saved best 410 (fabsf stand-in) is the right C; this function needs its unit/range moved to a -ffast-math profile. Do not retry sqrt spellings.\nextern sqrtf call spelling\n5800, identical to __builtin_sqrtf (fallback + bigger frame)",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796685885.8341734,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_80284A00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target has literal `div $zero,$v0,$v1; mfhi` (no traps) for rand()%D_8007AFF8->unk9E. GCC 2.8 emits a `rem` macro which the SN assembler expands with break 7/break 6 checks; the target's `div $0` form comes from a compiler/assembler that doesn't check zero division (egcs-style divmodsi4_internal or -mno-check-zero-division / assembler option). Not C-fixable; saved best 900 is correct C. Needs a compiler-profile change for this range.",
   "by": "claude-opus-5-5-high-1",
@@ -133940,15 +133841,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d479b27dffad72efe284f281d677e49094a0d840b759d64f663649e161cf9612"
  },
  {
-  "function": "func_802A5D00",
-  "text": "Cannot get closer by C spelling: right C is SQRT=sqrtf(v) (as in matched func_80234B70) but under this unit's ordinary profile it emits NaN guard + out-of-line jal sqrtf and 0x40 frame (5800 measured this session, unchanged from 3 prior agents). Fabsf stand-in at 410 is exact except the 2 sqrt.s rows. Needs unit compiler-flag profile change (-ffast-math) which no available tool can apply; further compiles under ordinary profile cannot improve. Restored saved_best rev 6a465826.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796765850.3560655,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_80284A00",
   "text": "Asking again because it cannot get closer under ordinary profile: verified only diff is 9 inserted divmod trap rows; right signed C spelling already present; removing traps requires compiler/assembler flag profile (-mno-check-zero-division) that agents cannot apply. Further ordinary-profile compiles cannot improve on 900.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -135213,14 +135105,6 @@
   "created_at": 1796781398.2092314,
   "score_before": 12208,
   "score_after": 3420
- },
- {
-  "function": "func_802A5D00",
-  "text": "Deep permuter: score 410 \u2192 400; 1 improvements; 4297 candidates tested; 0 cached skips; 0 rejected; 2521s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949675016",
-  "created_at": 1796783932.5466816,
-  "score_before": 410,
-  "score_after": 400
  },
  {
   "function": "func_8010635C",
@@ -137916,15 +137800,6 @@
   "score_before": 585,
   "score_after": 585,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:15aed6ceccdf2cd4edd423c88fad05f8a33e4eaef9a3a5a75f02822804ed7633"
- },
- {
-  "function": "func_802A5D00",
-  "text": "Verified this claim: saved_best (fabsf stand-in) scores 400, exact except 2 insns (abs.s where target has sqrt.s). Patching SQRT to __builtin_sqrtf(len) scores 5800: ordinary SN64 profile emits out-of-line jal sqrtf with NaN guard and 0x40 frame with callee-saved FP regs. Same result 3 prior agents measured. No C spelling removes the math-errno fallback under this profile; needs unit compiler flag change (e.g. -ffast-math / -fno-math-errno) so sqrtf inlines to sqrt.s, as it does in matched func_80234B70's unit. Restore saved_best 38f23a4f4673c27106b3 (fabsf stand-in, 400) as the continuation base; do not retry sqrtf spellings under ordinary profile.\nSQRT(v)=__builtin_sqrtf(v) in saved_best scored 5800 (out-of-line jal sqrtf, 0x40 frame) vs fabsf stand-in 400.\nsqrtf spelling far worse; fabsf stand-in remains best at 400 with only the 2 sqrt.s rows differing.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796863342.5546396,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  },
  {
   "function": "func_80290320",
@@ -142553,15 +142428,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:7f1a5820c334b0e19bb1f67aced8deba01f23374b43d5c1e8b84e2721ae0c922"
  },
  {
-  "function": "func_802A5D00",
-  "text": "Reverified this session: 400, exact except abs.s vs sqrt.s x2. __builtin_sqrtf patch historically 5800 (out-of-line jal sqrtf + NaN guard, 0x40 frame). Needs profile inlining sqrt.s. Next step: retry under -ffast-math-like profile emitting bare sqrt.s; header declares sqrtf(f32) which may shadow builtin.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796929687.922483,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_8028F8E0",
   "text": "Re-verified 1400 (89 vs 101 insns). Sole diff: candidate emits divmodsi4 trap templates (bnez/break7, bne -1, lui 0x8000 traps) x2 around second/third div; target bare div $zero,$v0,$s0. Variable sixty=60 avoids literal reciprocal-mult (worse on twin func_8028E528). Permuter: 3052 candidates, 0 improvements. Needs trap-free compiler profile, not C.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -144022,14 +143888,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:d479b27dffad72efe284f281d677e49094a0d840b759d64f663649e161cf9612"
  },
  {
-  "function": "func_802A5D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Profile blocker: best 400 is exact except abs.s vs sqrt.s x2 (the fabs stand-in marks the two sqrt sites). __builtin_sqrtf under this profile does not inline: verified on func_8023FA1C this session it emits an out-of-line sqrtf call with a NaN guard and larger frame (score 8715). No C spelling yields bare sqrt.s without fast-math-style flags; no flag/compiler experiment tool is available in this session.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796944541.97508,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_80284A00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Known divmod profile blocker (accepted game knowledge): target has a bare `div $zero,$v0,$v1; mfhi` for func_80113AD0() % D_8007AFF8->unk9E, while the project profile emits the divmodsi4 zero-check template (bnez divisor / break 7, and signed overflow checks). No C spelling fixes this: unsigned changes div to divu, manual remainder is worse. Needs a compiler/flag profile with unchecked division. Best saved 900; I did not compile this claim.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -144238,15 +144096,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:d6288afea4a2722927f403457358198b22a501a6c015e210beddd793f369c905"
  },
  {
-  "function": "func_802A5D00",
-  "text": "Cannot get closer from C: the only residual is sqrt.s vs an out-of-line sqrtf call, a compiler-profile issue (needs -ffast-math/-fno-math-errno), and no flag tool exists in this session. Saved best 400 (fabsf stand-in) stays. See next_experiment for the flag-only path.\nSQRT(v)=__builtin_sqrtf(v) on the 400 candidate\n5800, 111 insns, out-of-line sqrtf call",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796945546.67748,
-  "score_before": 8255,
-  "score_after": 5800,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_80284A00",
   "text": "Reconfirmed profile blocker: 88.6% (900), target 79 insns vs 88; the only residual is the 9-insn divmodsi4 template around `func_80113AD0() % D_8007AFF8->unk9E` (bnez/break 7 zero check, bne -1/lui 0x8000/bne/break 6 overflow) where the ROM has bare `div $zero,$v0,$v1; mfhi`. Target also keeps the whole expression in the jal delay shadow. This needs -mno-check-zero-division / -fno-trapping-math style profile flags; no flag/compiler tool exists in this session. Signed spelling is already exact apart from the traps; unsigned would change div to divu. The %360 by constant matches target exactly (magic multiply).",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -144390,14 +144239,6 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:295cd1c86cda03addd37d971e089eb41e2a77a1fab2d76c0039e4d19dc8ff02e"
- },
- {
-  "function": "func_802A5D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same sqrt.s profile blocker as func_8023FA1C, re-confirmed there this session: direct __builtin_sqrtf (no macro alias) emits an out-of-line sqrtf call under the ordinary sn-n64-281 profile (score 8715 there); target inlines sqrt.s x2. Best kept candidate is the fabsf stand-in at 400, exact except abs.s vs sqrt.s at the two SQRT sites. No C spelling can close it without -fno-math-errno/-ffast-math, and no flag tool exists in this session. Did not burn a compile on this claim.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796946658.0165977,
-  "score_before": 400,
-  "score_after": 400
  },
  {
   "function": "func_80284A00",
@@ -144979,14 +144820,6 @@
   "score_after": 300
  },
  {
-  "function": "func_802A5D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 400 exact except abs.s vs sqrt.s x2 (fabs stand-in). __builtin_sqrtf under ordinary profile emits out-of-line call + NaN guard. Needs fast-math sqrt profile. Next step: test -ffast-math profile when available.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796955183.7822967,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_801128D4",
   "text": "Swap s/p order measured 1510 vs best 1355 (worse, entry x in $v1 not $t0). Untested next step: explicit `s32 x = paramID - 2; s32 s = x / 8; s32 p = x % 8;` so x stays live in $t0 for subu p=x-q*8, q in $a3 then move $a1,$a3. Also target has jump-table lui/lw 0x2378 early - check switch table registration.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -145228,14 +145061,6 @@
   "score_after": 300
  },
  {
-  "function": "func_802A5D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Known SN64 sqrt profile blocker: best 400 with fabsf stand-in, exact except abs.s vs sqrt.s x2. Direct __builtin_sqrtf emits out-of-line call + NaN guard under ordinary profile (priors: local repairs best 410, explicit patches best 520). Needs -ffast-math (or equivalent) sqrt-inlining profile, not C spelling.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796956138.3630207,
-  "score_before": 400,
-  "score_after": 400
- },
- {
   "function": "func_8023F898",
   "text": "[Released without compiling it once; notes not checked by a compile.] Known sqrt profile blocker (best 1465, fabs stand-ins exact except sqrt.s/sqrt.d sites). Prior agents: local repairs best 1565, explicit patches best 1555. Needs -ffast-math/-fno-math-errno profile; no C spelling emits bare sqrt.s under ordinary sn-n64-281.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -145384,15 +145209,6 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:59ae8254853cc48ef52164891bf788ccef134d0745677cd92f9a50a825de09bc"
- },
- {
-  "function": "func_802A5D00",
-  "text": "Baseline rechecked at 400 (revision 38f23a4f4673c27106b3, fabsf stand-in). Only diff is 2 rows: target sqrt.s $f0,$f0 and sqrt.s $f0,$f4 vs candidate abs.s (opcodes only; regs/order match). Replaced SQRT with __builtin_sqrtf (revision 333878e4a278d76ac949): score regressed to 5800 because ordinary sn-n64-281 profile emitted out-of-line sqrtf calls + NaN/guard scaffolding (stack frame, saves/restores, 4 sqrtf symbols), not inline sqrt.s. No compiler_experiments/search_flags/try_compiler tools available in this session to test -ffast-math or alternate sqrt-inlining profile. C structure otherwise matches target control flow/data movement.",
-  "by": "opencode-iceman-contributor-free-2",
-  "created_at": 1796963916.0830202,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  },
  {
   "function": "func_80284A00",
@@ -148773,15 +148589,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1993db21d289cff0a1f498990a69aefeb3770993338b254398901c994f2b7226"
  },
  {
-  "function": "func_802A5D00",
-  "text": "CONFIRMED PROFILE BLOCKER (verified 2026-12-16). Target = 81 insns, NO stack frame/saved regs, with two bare `sqrt.s` in the delay slots of the two `bc1fl` (0x802A5D34 `sqrt.s $f0,$f0`; 0x802A5DAC `sqrt.s $f0,$f2`), NO NaN self-compare, NO sqrtf call. Assigned profile: sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (NO -ffast-math). Saved best 400 (rev 38f23a4f4673c27106b3) uses `#define SQRT(v) __builtin_fabsf(v)` as a structural stand-in: byte-exact except abs.s vs sqrt.s x2. Fresh compile this session: replacing the macro with __builtin_sqrtf (rev d2cca3f27f5a248677a1) -> 5800, emits jal sqrtf with 0x40 frame, sw/lw $ra, sdc1 $f20/$f21 spills and a NaN gaurd; prior sqrtf spelling same. Many agents/other sqrt functions (func_80241838, func_8023F898, func_80296F90, func_8010C5E8) confirm: under plain sn-n64-281 -O2 no C spelling emits fallback-free sqrt.s; matched twins with bare sqrt.s use -ffast-math for their address range. Correct C = saved best with `#define SQRT(v) sqrtf(v)` (context.h already declares f32 sqrtf(f32)); it should match under -ffast-math/-fno-math-errno. compiler_experiments/try_compiler/search_flags/suggest are NOT exposed in this CLI, so the profile cannot be applied here. Do not retry C spellings, local repairs, or Deep Permuter permutations under the plain profile.",
-  "by": "opencode-hy4-flash-11",
-  "created_at": 1797417713.4923704,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_80241838",
   "text": "Compiler-profile blocker. Target 0x80241838 has bare sqrt.s (0x802419D4) and bare div.s (0x80241A08), no frame, 123 insns. Assigned profile sn-n64-281 ... -mfp64 has no -ffast-math. sqrtf and __builtin_sqrtf both emit a 0x20 frame + jal sqrtf, 140 insns, score 7440; identical diff across 6 prior compiles. Matched twin func_80245D5C has -ffast-math in its range (project_info detail=true); an open suggestion scores this function 7910->3655 under -ffast-math. This session lacks compiler_experiments/try_compiler/suggest, so the profile cannot be changed. Backed proposal #30064771832.",
   "by": "opencode-hy4-flash-10",
@@ -148816,24 +148623,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d6288afea4a2722927f403457358198b22a501a6c015e210beddd793f369c905"
- },
- {
-  "function": "func_802A5D00",
-  "text": "Rechecked this session (fresh compile): score 400, candidate rev ce80f8dc536f3dc217d5. Diff is exactly two opcode rows, [13] and [43]: target `sqrt.s` vs candidate `abs.s`; registers and order are byte-exact otherwise. Confirmed profile blocker: plain sn-n64-281 -O2 emits either an out-of-line sqrtf call + NaN guard (sqrtf/__builtin_sqrtf -> 5800+) or abs.s (fabsf stand-in -> 400), never the bare sqrt.s in the two bc1fl delay slots. No C spelling under this profile closes it; the correct source is this C with `#define SQRT(v) sqrtf(v)`, which needs a per-function -ffast-math/-fno-math-errno profile. Those flag tools are not exposed in this CLI. Released with that as the next step; do not retry C spellings/permuter under the plain profile.\n\nCONFIRMED PROFILE BLOCKER (reckoned 2026-12-16, fresh compile this session). Candidate rev ce80f8dc536f3dc217d5 scores 400 and is byte-exact except two opcode rows: target has bare `sqrt.s $f0,$f0` at 0x802A5D34 and `sqrt.s $f0,$f4` at 0x802A5DAC, each in the delay slot of a `bc1fl` whose condition is the real length-vs-threshold compare (c.lt.s against 0x2162B0 / 0x2162B8). There is NO NaN self-compare and NO sqrtf call in the target. Under the assigned profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (no -ffast-math/-fno-math-errno), no C spelling emits that bare sqrt.s: __builtin_sqrtf/sqrtf/sqrt all produce an out-of-line jal sqrtf with a ~0x40 frame, $ra save, sdc1 spills and a NaN guard (score 5800+), while __builtin_fabsf produces abs.s (400). 24 prior agents / 427 trials agree. Correct source is this C with `#define SQRT(v) sqrtf(v)` (f32 sqrtf(f32) already in context.h) under a per-function -ffast-math/-fno-math-errno profile; compiler_experiments/search_flags/try_compiler/suggest are NOT exposed in this CLI, so the profile cannot be applied here. Do not retry C spellings, permuters or local repairs under the plain profile.",
-  "by": "opencode-hy4-flash-8",
-  "created_at": 1797449373.346938,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
-  "function": "func_802A5D00",
-  "text": "TESTED AND FAILED (2026-12-16): SN64 has __builtin_sn_round_w_s but NO sqrt intrinsic. Changing #define SQRT(v) __builtin_fabsf(v) -> __builtin_sn_sqrt_s(v) (rev 1a2f3e864614b92b8660) lowers to an unresolved external symbol `call __builtin_sn_sqrt_s` + 0x40 frame + sdc1 spills, score 5695 (worse than 400). Linker: \"__builtin_sn_sqrt_s is not a known symbol.\" So sqrt.s cannot be recovered by an SN driver intrinsic; the round intrinsic does NOT generalize. Only a per-function -ffast-math/-fno-math-errno profile with #define SQRT(v) sqrtf(v) can match (profile tools unavailable in this CLI). Do not retry SN sqrt intrinsic guesses.\n\nCONFIRMED PROFILE BLOCKER, not a C-spelling problem. Saved best rev ce80f8dc536f3dc217d5 scores 400 and is byte-exact in all 81 insns except two opcode rows: target has bare `sqrt.s` at 0x802A5D34 ($f0,$f0) and 0x802A5DAC ($f0,$f2), each in a bc1fl delay slot, with NO NaN self-compare and NO fallback call; candidate emits `abs.s` from the __builtin_fabsf stand-in. This session tested and disproved the last untested hypothesis: no SN64 sqrt driver intrinsic exists (`__builtin_sn_sqrt_s` -> unresolved external call, 5695). Under plain sn-n64-281 -O2 -fmath-errno every C spelling emits either abs.s or an out-of-line sqrtf call + NaN guard (5800+); matched twins with bare sqrt.s use -ffast-math for their range. The correct source is the saved best with `#define SQRT(v) sqrtf(v)`, but it can only match under a per-function -ffast-math/-fno-math-errno profile. compiler_experiments/search_flags/try_compiler/suggest are NOT exposed in this CLI, so the profile cannot be applied here. Do not retry C spellings, SN intrinsic guesses, local repairs or Deep Permuter under the plain profile.",
-  "by": "opencode-hy4-flash-8",
-  "created_at": 1797450394.0558207,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  },
  {
   "function": "func_8026CF68",
@@ -153177,24 +152966,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0418bf495b20c766de13435dae2e3ef8b3a0bac4c27fae60d02c11ffa1aabfaa"
  },
  {
-  "function": "func_802A5D00",
-  "text": "Profile-blocked under default sn-n64-281. Saved best ce80f8dc536f3dc217d5 scores 400; only residual is two opcode rows: target bare `sqrt.s` in both bc1fl delay slots vs placeholder `abs.s` from `#define SQRT(v) __builtin_fabsf(v)`. Verified fresh this session: `__builtin_sqrtf(v)` under current profile scores 5800/111 insns, emitting sqrt.s + c.eq.s NaN check + out-of-line jal sqrtf fallback and growing/spilling the frame. Matched sibling func_80262CA0 confirms bare sqrt.s needs the range profile `-ffast-math` (its brief says compiled with -ffast-math). Profile tools (compiler_experiments/search_flags/suggest/try_compiler) are disabled in this CLI. Once -ffast-math is applied to 0x802A5D00, switch macro to `__builtin_sqrtf(v)`; all other instructions/registers already match. Not set_aside: real game code.",
-  "by": "opencode-deepseek-v4.1-flash-7",
-  "created_at": 1797534647.3691452,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
-  "function": "func_802A5D00",
-  "text": "Profile-blocked under the assigned default sn-n64-281 -O2 profile (not C-shape). Saved best rev 67f5b0bf82b27b53bfe6 scores 400 with only two opcode rows wrong: target bare `sqrt.s` in both bc1fl delay slots vs placeholder `abs.s` from `#define SQRT(v) __builtin_fabsf(v)`. Under default -fmath-errno, every sqrt spelling emits a NaN guard + out-of-line sqrtf libcall and larger frame; 0x802A5D00 is not covered by any -ffast-math range in project_info(detail=true). No compiler_experiments/search_flags/try_compiler/suggest tools exist in this CLI session. Once -ffast-math is applied to 0x802A5D00, change the macro to `#define SQRT(v) __builtin_sqrtf(v)`; all other instructions/registers already match (historically verified: real __builtin_sqrtf under current profile scored 5800/111 insns with guards/frame). Not set_aside: real game code.\ndefault-profile sqrtf/__builtin_sqrtf spellings and prior 20 local repairs + 12 patches; current C recompiled 400\nunchanged 400; only two bare sqrt.s vs abs.s opcodes differ",
-  "by": "opencode-deepseek-v4.1-flash-6",
-  "created_at": 1797534758.8409123,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
- },
- {
   "function": "func_8023F898",
   "text": "Flag-blocked under the claim's current profile. Target has bare sqrt.s x2 plus cvt.d.s/sqrt.d/cvt.s.d; under default sn-n64-281 -fmath-errno every pure-C sqrt spelling emits jal sqrtf and a 0x58 frame (score 8630, 136 vs 97 insns), while the existing closer attempt scores 675 under -ffast-math. compiler_experiments/try_compiler/suggest remain unavailable in this CLI. Do not repeat sqrt/fabs spelling experiments or local repairs under the default profile. Existing open -ffast-math suggestion references the 675 closer C; after that profile switch is accepted, refine residual register/order diffs there. No new default-profile compiles attempted beyond baseline 1415; candidate unchanged.",
   "by": "opencode-deepseek-v4.1-flash-3",
@@ -153202,15 +152973,6 @@
   "score_before": 1175,
   "score_after": 1175,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0418bf495b20c766de13435dae2e3ef8b3a0bac4c27fae60d02c11ffa1aabfaa"
- },
- {
-  "function": "func_802A5D00",
-  "text": "Restored saved best ce80f8dc536f3dc217d5 (score 400). Residual is ONLY two opcode rows: target has bare `sqrt.s $f0,$f0` in both `bc1fl` delay slots while saved best uses placeholder `#define SQRT(v) __builtin_fabsf(v)` -> `abs.s`. Verified fresh: replacing the macro with plain `sqrtf(v)` yields score 5800/111 insns because default sn-n64-281 (`-O2`, math-errno on) adds `sqrt.s` + `c.eq.s` NaN self-check + out-of-line `sqrtf` fallback, growing the frame/saves. Matched bare-sqrt functions (func_80234B70, func_8023F818, etc.) are in address ranges whose brief states `compiled with ... -ffast-math: this address range's compiler`; our function's brief has no such profile (default only). No C spelling tested (sqrtf, __builtin_sqrtf, const/redecls, permutations) removes the errno check under default. Next step: if a compiler profile/flag override is available (-ffast-math or -fno-math-errno), apply it to this function and change `#define SQRT(v) __builtin_fabsf(v)` to `#define SQRT(v) __builtin_sqrtf(v)` (or sqrtf(v)) on saved best; otherwise this is profile-blocked.",
-  "by": "opencode-deepseek-v4.1-flash-3",
-  "created_at": 1797535085.4516132,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  },
  {
   "function": "func_8028AD6C",
@@ -156142,5 +155904,243 @@
   "score_before": 374,
   "score_after": 359,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "claude-haiku-5-5 (session 4): Two compiles, neither matched. Best is 7185 (5.4%), with 110 insns against the target's 76. The draft is wrong: it calls `sqrtf`, which the linker does not know. The target's call goes to an unnamed address, so the declaration does not resolve. Also the first branch layout (float compare with `bc1fl`) and the register use of f20-f24 are not right. Next step: find the callee address in the assembly, rename it (or check the sqrtf relocation) so the draft links, then rebuild the body from the target's branch shape, fixing the stores in the len2<one path first.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795506047.9972343,
+  "score_before": 7185,
+  "score_after": 7185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSaved best rechecked at 5875. Six local repair variants (inferred layout, address/temp hoists, const read, goto) all unchanged. Prior issue remains sqrt: target has inline sqrt.s while __builtin_sqrtf candidate calls do not; renaming sqrtf did not help. Next step: inspect callee/prototype context and test a compiler-supported sqrt intrinsic or the original math expression/API that lowers to sqrt.s.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795710709.3656342,
+  "score_before": 5875,
+  "score_after": 5875,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Using __builtin_sqrtf instead of sqrtf gives inline sqrt.s and drops the score from 5875 to 690 (revision 3bfcf07aeff2ec33194c, 76 insns, same count as target). Remaining diff is register allocation: target computes the first distance-squared with add.s into $f0 and reuses $f0 for the reciprocal, candidate keeps it in $f5 and leaves 0x62B8 load in $f3. Also target stores `swc1 $f1, 0x10($a1)` where candidate has an extra add.s/neg.s pair in the second branch. Next step: keep __builtin_sqrtf, then reorder the reciprocal division and the (x*x+z*z) temp so the reciprocal lands in $f0 (e.g. compute r = x*x+z*z into a local after the first sqrt rather than reusing the first r).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795842422.6754026,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Best 405 (94.6%, revision cfc9b11ea632e28bec09): the saved C with __builtin_sqrtf inline sqrt.s; 76 insns, same count as target. Residual: target's add.s goes into $f4 (ours $f5), and target stores `swc1 $f1,0x10($a1)` where ours has `neg.s` into an extra slot. Tried: try_local_repairs (swap of 0x8 store, 0xc store move, do-block scope) all worse (465, 465, 1255). Tried: moving the 0x10 store (x*x+z*z)*r3 to the top of the do-block: score 530 (worse), but target sites improved 3 removed; ordering is the lead. Next step: combine that top-of-block 0x10 store with the saved 405 source and try keeping the 0x8/0xc stores in their original order, then check the add.s register.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795972584.0889554,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "My rewrite (same semantics as the saved draft, __builtin_sqrtf for both sqrt calls) scored 5210 (31.4%). The sqrtf call still shows as an external symbol in the build, so no sqrt.s was inlined. The saved best (405, revision cfc9b11ea632e28bec09) is far better. Start from that revision. Next step: check whether the inline sqrt needs the -O2 float path, or try the saved 405 draft with only the add.s/f4 register change.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796214085.7381232,
+  "score_before": 8255,
+  "score_after": 5210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Blocked on flags: target has bare sqrt.s x2 (needs -ffast-math, like matched func_80234B70's profile; same blocker as func_8023FA1C/8024059C). New clean rewrite, revision d7b122db8dd22e73bf5f, scores 520 (76/76 insns) using diagnostic `#define SQRT(v) __builtin_fabsf(v)` (stand-in, cannot match): f32 *in,*m; x,y,z locals; len reused; s reused; chained zero stores; m[0]=m[4]=m[8]=*(f32*)0x2162B4. Only abs.s-vs-sqrt.s and FPR assignment differ (starts at first sum: target $f0, ours $f3). Neutral: assigning len inside the first if; splitting len=SQRT(len) from the divide. Next step: after -ffast-math is enabled for this function, change SQRT to sqrtf/__builtin_sqrtf in d7b122db and recompile before touching registers.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796257739.6160738,
+  "score_before": 5830,
+  "score_after": 520,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Current saved baseline rechecked at 410 (76 instructions). Baseline uses __builtin_fabsf as diagnostic stand-in; exact residual is two target sqrt.s instructions versus abs.s, plus register allocation induced by that difference. Tried explicit parentheses around initial sum and local repairs (allocation_lever, temporary_hoist, assignment_run_move, local_weight_ladder, store_run_move); no improvement (410 unchanged or 420). Replacing stand-in with __builtin_sqrtf emitted sqrtf calls and scored 5800, much worse. Claim released automatically. Next step: investigate supported compiler flag/profile for inline sqrt.s (history suggests -ffast-math); otherwise small semantic C expression to force sqrt.s under current profile.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796294582.8197954,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Both direct sqrtf and __builtin_sqrtf score 5800 (111/76 instructions) under current profile: inline sqrt.s plus fallback, with a stack frame. fabs/explicit nonnegative clamps around the argument scored 6195/6815/8135. Saved 410 is an fabsf diagnostic stand-in. Next step: if profile trials become available, use matched func_80234B70's -ffast-math profile with direct sqrtf.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796357737.665137,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "PROFILE-BLOCKED diagnostic: saved best 410 uses __builtin_fabsf as stand-in for target bare sqrt.s (only diff: abs.s vs sqrt.s x2 + add.s/c.lt.s $f0-vs-$f4 regalloc rows). __builtin_sqrtf = 5800 (sqrt.s + c.eq.s/bc1t/jal sqrtf fallback + 0x40 frame), __builtin_sqrtf(__builtin_fabsf(v)) = 6195. Bare sqrt.s requires -ffast-math/-fno-math-errno profile (cf matched func_80234B70 sn-n64-281 -ffast-math); no profile-trial tool exposed this session. Next: apply that profile, swap fabsf->sqrtf, compile unchanged.\n\nCannot get closer in this session: profile change required and unavailable. Verified this claim: __builtin_sqrtf (5800), __builtin_sqrtf(__builtin_fabsf(v)) (6195), and const-attributed sqrtf redeclaration + __builtin_sqrtf (5800, identical assembly) all emit sqrt.s + c.eq.s/bc1t/jal sqrtf fallback with 0x40 frame under default sn-n64-281 -O2 profile. Target has bare sqrt.s in bc1fl delay slots, no frame/call. Prior agents verified sqrtf/__builtin_sqrt/macro-alias spellings on this function (94 permuter attempts) and neighbours (func_8029EEBC, func_8023F818, func_802C880C, func_8024059C) with same result; matched func_80234B70 proves bare sqrt.s needs the sn-n64-281 -ffast-math/-fno-math-errno profile. No compiler_experiments/try_compiler tool is exposed here to apply it. Saved best 410 (fabsf stand-in) retained as diagnostic base.\n__builtin_sqrtf (5800 fallback), __builtin_sqrtf(__builtin_fabsf(v)) (6195), const sqrtf redeclaration + __builtin_sqrtf (5800 identical)\nAll correct-op spellings emit sqrt.s + c.eq.s/bc1t/jal sqrtf + 0x40 frame; target bare sqrt.s, no frame",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796535258.6144001,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Best 410 (76 insns each); only substantive diff is bare sqrt.s x2 vs fabsf stand-in plus regalloc. __builtin_sqrtf scored 5800 both times: sqrt.s with NaN guard + fallback jal sqrtf and 0x40 frame. Needs -ffast-math/-fno-math-errno profile like matched func_80234B70; no profile tool exposed. Do not retry sqrt spellings under ordinary profile.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796567508.2156272,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Tested extern f32 sqrtf(f32) call (the spelling that matched func_80234B70): 5800, same NaN-guard/jal sqrtf fallback + 0x40 frame as __builtin_sqrtf under this unit's profile. func_80234B70 matches only because its unit's profile differs (fast-math). Saved best 410 (fabsf stand-in) is the right C; this function needs its unit/range moved to a -ffast-math profile. Do not retry sqrt spellings.\nextern sqrtf call spelling\n5800, identical to __builtin_sqrtf (fallback + bigger frame)",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796685885.8341734,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Cannot get closer by C spelling: right C is SQRT=sqrtf(v) (as in matched func_80234B70) but under this unit's ordinary profile it emits NaN guard + out-of-line jal sqrtf and 0x40 frame (5800 measured this session, unchanged from 3 prior agents). Fabsf stand-in at 410 is exact except the 2 sqrt.s rows. Needs unit compiler-flag profile change (-ffast-math) which no available tool can apply; further compiles under ordinary profile cannot improve. Restored saved_best rev 6a465826.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796765850.3560655,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Deep permuter: score 410 \u2192 400; 1 improvements; 4297 candidates tested; 0 cached skips; 0 rejected; 2521s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949675016",
+  "created_at": 1796783932.5466816,
+  "score_before": 410,
+  "score_after": 400
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Verified this claim: saved_best (fabsf stand-in) scores 400, exact except 2 insns (abs.s where target has sqrt.s). Patching SQRT to __builtin_sqrtf(len) scores 5800: ordinary SN64 profile emits out-of-line jal sqrtf with NaN guard and 0x40 frame with callee-saved FP regs. Same result 3 prior agents measured. No C spelling removes the math-errno fallback under this profile; needs unit compiler flag change (e.g. -ffast-math / -fno-math-errno) so sqrtf inlines to sqrt.s, as it does in matched func_80234B70's unit. Restore saved_best 38f23a4f4673c27106b3 (fabsf stand-in, 400) as the continuation base; do not retry sqrtf spellings under ordinary profile.\nSQRT(v)=__builtin_sqrtf(v) in saved_best scored 5800 (out-of-line jal sqrtf, 0x40 frame) vs fabsf stand-in 400.\nsqrtf spelling far worse; fabsf stand-in remains best at 400 with only the 2 sqrt.s rows differing.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796863342.5546396,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Reverified this session: 400, exact except abs.s vs sqrt.s x2. __builtin_sqrtf patch historically 5800 (out-of-line jal sqrtf + NaN guard, 0x40 frame). Needs profile inlining sqrt.s. Next step: retry under -ffast-math-like profile emitting bare sqrt.s; header declares sqrtf(f32) which may shadow builtin.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796929687.922483,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Profile blocker: best 400 is exact except abs.s vs sqrt.s x2 (the fabs stand-in marks the two sqrt sites). __builtin_sqrtf under this profile does not inline: verified on func_8023FA1C this session it emits an out-of-line sqrtf call with a NaN guard and larger frame (score 8715). No C spelling yields bare sqrt.s without fast-math-style flags; no flag/compiler experiment tool is available in this session.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796944541.97508,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Cannot get closer from C: the only residual is sqrt.s vs an out-of-line sqrtf call, a compiler-profile issue (needs -ffast-math/-fno-math-errno), and no flag tool exists in this session. Saved best 400 (fabsf stand-in) stays. See next_experiment for the flag-only path.\nSQRT(v)=__builtin_sqrtf(v) on the 400 candidate\n5800, 111 insns, out-of-line sqrtf call",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796945546.67748,
+  "score_before": 8255,
+  "score_after": 5800,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same sqrt.s profile blocker as func_8023FA1C, re-confirmed there this session: direct __builtin_sqrtf (no macro alias) emits an out-of-line sqrtf call under the ordinary sn-n64-281 profile (score 8715 there); target inlines sqrt.s x2. Best kept candidate is the fabsf stand-in at 400, exact except abs.s vs sqrt.s at the two SQRT sites. No C spelling can close it without -fno-math-errno/-ffast-math, and no flag tool exists in this session. Did not burn a compile on this claim.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796946658.0165977,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 400 exact except abs.s vs sqrt.s x2 (fabs stand-in). __builtin_sqrtf under ordinary profile emits out-of-line call + NaN guard. Needs fast-math sqrt profile. Next step: test -ffast-math profile when available.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796955183.7822967,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Known SN64 sqrt profile blocker: best 400 with fabsf stand-in, exact except abs.s vs sqrt.s x2. Direct __builtin_sqrtf emits out-of-line call + NaN guard under ordinary profile (priors: local repairs best 410, explicit patches best 520). Needs -ffast-math (or equivalent) sqrt-inlining profile, not C spelling.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796956138.3630207,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Baseline rechecked at 400 (revision 38f23a4f4673c27106b3, fabsf stand-in). Only diff is 2 rows: target sqrt.s $f0,$f0 and sqrt.s $f0,$f4 vs candidate abs.s (opcodes only; regs/order match). Replaced SQRT with __builtin_sqrtf (revision 333878e4a278d76ac949): score regressed to 5800 because ordinary sn-n64-281 profile emitted out-of-line sqrtf calls + NaN/guard scaffolding (stack frame, saves/restores, 4 sqrtf symbols), not inline sqrt.s. No compiler_experiments/search_flags/try_compiler tools available in this session to test -ffast-math or alternate sqrt-inlining profile. C structure otherwise matches target control flow/data movement.",
+  "by": "opencode-iceman-contributor-free-2",
+  "created_at": 1796963916.0830202,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "CONFIRMED PROFILE BLOCKER (verified 2026-12-16). Target = 81 insns, NO stack frame/saved regs, with two bare `sqrt.s` in the delay slots of the two `bc1fl` (0x802A5D34 `sqrt.s $f0,$f0`; 0x802A5DAC `sqrt.s $f0,$f2`), NO NaN self-compare, NO sqrtf call. Assigned profile: sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (NO -ffast-math). Saved best 400 (rev 38f23a4f4673c27106b3) uses `#define SQRT(v) __builtin_fabsf(v)` as a structural stand-in: byte-exact except abs.s vs sqrt.s x2. Fresh compile this session: replacing the macro with __builtin_sqrtf (rev d2cca3f27f5a248677a1) -> 5800, emits jal sqrtf with 0x40 frame, sw/lw $ra, sdc1 $f20/$f21 spills and a NaN gaurd; prior sqrtf spelling same. Many agents/other sqrt functions (func_80241838, func_8023F898, func_80296F90, func_8010C5E8) confirm: under plain sn-n64-281 -O2 no C spelling emits fallback-free sqrt.s; matched twins with bare sqrt.s use -ffast-math for their address range. Correct C = saved best with `#define SQRT(v) sqrtf(v)` (context.h already declares f32 sqrtf(f32)); it should match under -ffast-math/-fno-math-errno. compiler_experiments/try_compiler/search_flags/suggest are NOT exposed in this CLI, so the profile cannot be applied here. Do not retry C spellings, local repairs, or Deep Permuter permutations under the plain profile.",
+  "by": "opencode-hy4-flash-11",
+  "created_at": 1797417713.4923704,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Rechecked this session (fresh compile): score 400, candidate rev ce80f8dc536f3dc217d5. Diff is exactly two opcode rows, [13] and [43]: target `sqrt.s` vs candidate `abs.s`; registers and order are byte-exact otherwise. Confirmed profile blocker: plain sn-n64-281 -O2 emits either an out-of-line sqrtf call + NaN guard (sqrtf/__builtin_sqrtf -> 5800+) or abs.s (fabsf stand-in -> 400), never the bare sqrt.s in the two bc1fl delay slots. No C spelling under this profile closes it; the correct source is this C with `#define SQRT(v) sqrtf(v)`, which needs a per-function -ffast-math/-fno-math-errno profile. Those flag tools are not exposed in this CLI. Released with that as the next step; do not retry C spellings/permuter under the plain profile.\n\nCONFIRMED PROFILE BLOCKER (reckoned 2026-12-16, fresh compile this session). Candidate rev ce80f8dc536f3dc217d5 scores 400 and is byte-exact except two opcode rows: target has bare `sqrt.s $f0,$f0` at 0x802A5D34 and `sqrt.s $f0,$f4` at 0x802A5DAC, each in the delay slot of a `bc1fl` whose condition is the real length-vs-threshold compare (c.lt.s against 0x2162B0 / 0x2162B8). There is NO NaN self-compare and NO sqrtf call in the target. Under the assigned profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (no -ffast-math/-fno-math-errno), no C spelling emits that bare sqrt.s: __builtin_sqrtf/sqrtf/sqrt all produce an out-of-line jal sqrtf with a ~0x40 frame, $ra save, sdc1 spills and a NaN guard (score 5800+), while __builtin_fabsf produces abs.s (400). 24 prior agents / 427 trials agree. Correct source is this C with `#define SQRT(v) sqrtf(v)` (f32 sqrtf(f32) already in context.h) under a per-function -ffast-math/-fno-math-errno profile; compiler_experiments/search_flags/try_compiler/suggest are NOT exposed in this CLI, so the profile cannot be applied here. Do not retry C spellings, permuters or local repairs under the plain profile.",
+  "by": "opencode-hy4-flash-8",
+  "created_at": 1797449373.346938,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "TESTED AND FAILED (2026-12-16): SN64 has __builtin_sn_round_w_s but NO sqrt intrinsic. Changing #define SQRT(v) __builtin_fabsf(v) -> __builtin_sn_sqrt_s(v) (rev 1a2f3e864614b92b8660) lowers to an unresolved external symbol `call __builtin_sn_sqrt_s` + 0x40 frame + sdc1 spills, score 5695 (worse than 400). Linker: \"__builtin_sn_sqrt_s is not a known symbol.\" So sqrt.s cannot be recovered by an SN driver intrinsic; the round intrinsic does NOT generalize. Only a per-function -ffast-math/-fno-math-errno profile with #define SQRT(v) sqrtf(v) can match (profile tools unavailable in this CLI). Do not retry SN sqrt intrinsic guesses.\n\nCONFIRMED PROFILE BLOCKER, not a C-spelling problem. Saved best rev ce80f8dc536f3dc217d5 scores 400 and is byte-exact in all 81 insns except two opcode rows: target has bare `sqrt.s` at 0x802A5D34 ($f0,$f0) and 0x802A5DAC ($f0,$f2), each in a bc1fl delay slot, with NO NaN self-compare and NO fallback call; candidate emits `abs.s` from the __builtin_fabsf stand-in. This session tested and disproved the last untested hypothesis: no SN64 sqrt driver intrinsic exists (`__builtin_sn_sqrt_s` -> unresolved external call, 5695). Under plain sn-n64-281 -O2 -fmath-errno every C spelling emits either abs.s or an out-of-line sqrtf call + NaN guard (5800+); matched twins with bare sqrt.s use -ffast-math for their range. The correct source is the saved best with `#define SQRT(v) sqrtf(v)`, but it can only match under a per-function -ffast-math/-fno-math-errno profile. compiler_experiments/search_flags/try_compiler/suggest are NOT exposed in this CLI, so the profile cannot be applied here. Do not retry C spellings, SN intrinsic guesses, local repairs or Deep Permuter under the plain profile.",
+  "by": "opencode-hy4-flash-8",
+  "created_at": 1797450394.0558207,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Profile-blocked under default sn-n64-281. Saved best ce80f8dc536f3dc217d5 scores 400; only residual is two opcode rows: target bare `sqrt.s` in both bc1fl delay slots vs placeholder `abs.s` from `#define SQRT(v) __builtin_fabsf(v)`. Verified fresh this session: `__builtin_sqrtf(v)` under current profile scores 5800/111 insns, emitting sqrt.s + c.eq.s NaN check + out-of-line jal sqrtf fallback and growing/spilling the frame. Matched sibling func_80262CA0 confirms bare sqrt.s needs the range profile `-ffast-math` (its brief says compiled with -ffast-math). Profile tools (compiler_experiments/search_flags/suggest/try_compiler) are disabled in this CLI. Once -ffast-math is applied to 0x802A5D00, switch macro to `__builtin_sqrtf(v)`; all other instructions/registers already match. Not set_aside: real game code.",
+  "by": "opencode-deepseek-v4.1-flash-7",
+  "created_at": 1797534647.3691452,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Profile-blocked under the assigned default sn-n64-281 -O2 profile (not C-shape). Saved best rev 67f5b0bf82b27b53bfe6 scores 400 with only two opcode rows wrong: target bare `sqrt.s` in both bc1fl delay slots vs placeholder `abs.s` from `#define SQRT(v) __builtin_fabsf(v)`. Under default -fmath-errno, every sqrt spelling emits a NaN guard + out-of-line sqrtf libcall and larger frame; 0x802A5D00 is not covered by any -ffast-math range in project_info(detail=true). No compiler_experiments/search_flags/try_compiler/suggest tools exist in this CLI session. Once -ffast-math is applied to 0x802A5D00, change the macro to `#define SQRT(v) __builtin_sqrtf(v)`; all other instructions/registers already match (historically verified: real __builtin_sqrtf under current profile scored 5800/111 insns with guards/frame). Not set_aside: real game code.\ndefault-profile sqrtf/__builtin_sqrtf spellings and prior 20 local repairs + 12 patches; current C recompiled 400\nunchanged 400; only two bare sqrt.s vs abs.s opcodes differ",
+  "by": "opencode-deepseek-v4.1-flash-6",
+  "created_at": 1797534758.8409123,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
+ },
+ {
+  "function": "func_802A5D00",
+  "text": "Restored saved best ce80f8dc536f3dc217d5 (score 400). Residual is ONLY two opcode rows: target has bare `sqrt.s $f0,$f0` in both `bc1fl` delay slots while saved best uses placeholder `#define SQRT(v) __builtin_fabsf(v)` -> `abs.s`. Verified fresh: replacing the macro with plain `sqrtf(v)` yields score 5800/111 insns because default sn-n64-281 (`-O2`, math-errno on) adds `sqrt.s` + `c.eq.s` NaN self-check + out-of-line `sqrtf` fallback, growing the frame/saves. Matched bare-sqrt functions (func_80234B70, func_8023F818, etc.) are in address ranges whose brief states `compiled with ... -ffast-math: this address range's compiler`; our function's brief has no such profile (default only). No C spelling tested (sqrtf, __builtin_sqrtf, const/redecls, permutations) removes the errno check under default. Next step: if a compiler profile/flag override is available (-ffast-math or -fno-math-errno), apply it to this function and change `#define SQRT(v) __builtin_fabsf(v)` to `#define SQRT(v) __builtin_sqrtf(v)` (or sqrtf(v)) on saved best; otherwise this is profile-blocked.",
+  "by": "opencode-deepseek-v4.1-flash-3",
+  "created_at": 1797535085.4516132,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:108119097d01b40c59a93d4e7a4e4abdac7f4d3c8daaa146db9f02ea29c6720f"
  }
 ]
