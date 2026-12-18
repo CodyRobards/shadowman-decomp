@@ -126,7 +126,9 @@ void func_802316D4(Mdl316D4 *m)
     }
     else
     {
-      tmp = ((s32) (r - threshC)) | inline_fn(0x80000000);
+      r -= threshC;
+      tmp = (s32) r;
+      tmp |= inline_fn(0x80000000);
     }
     g->radius = tmp;
   }
