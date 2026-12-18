@@ -49,8 +49,10 @@ f32 func_802C880C(O880C *obj) {
             }
         }
         if (max != 0.0f) {
-            max = __builtin_sqrtf(max);
-            return ((f32 (*)(f32, f32))sqrtf)(bx / max, bz / max) * *(f32 *)0x218578 + *(f32 *)0x21857C;
+            f32 length = __builtin_sqrtf(max);
+            bz = bz / length;
+            bx = bx / length;
+            return ((f32 (*)(f32, f32))sqrtf)(bx, bz) * *(f32 *)0x218578 + *(f32 *)0x21857C;
         }
     }
     return ((f32 (*)(f32, f32))sqrtf)(x, z) * *(f32 *)0x218580;
