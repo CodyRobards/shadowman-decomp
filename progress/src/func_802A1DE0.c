@@ -51,8 +51,12 @@ extern Time_802A1DE0 D_8007DB88;
 void func_802A1DE0(Obj_802A1DE0 *obj)
 {
     Rec_802A1DE0 rec;
-    f32 x;
-    f32 limit;
+    f32 x_1;
+    f32 x_2;
+    f32 x_3;
+    f32 limit_1;
+    f32 limit_2;
+    f32 limit_3;
 
     obj->unk_54 -= D_8007DB88.unk_4;
     if (obj->unk_54 <= 0.0f) {
@@ -68,26 +72,26 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
         rec.unk_68 = rec.unk_6C = 0;
         {
             u32 first;
-            x = obj->unk_0C;
-            limit = *(f32 *)0x215FB0;
-            if (!(limit <= x)) {
-                first = (s32)x;
+            x_1 = obj->unk_0C;
+            limit_1 = *(f32 *)0x215FB0;
+            if (!(limit_1 <= x_1)) {
+                first = (s32)x_1;
             } else {
-                first = (s32)(x - limit) | 0x80000000;
+                first = (s32)(x_1 - limit_1) | 0x80000000;
             }
             rec.unk_70 = first;
         }
         func_80239C38(&obj->unk_24, rec.mtx);
         if (!(obj->unk_72 & 2)) {
             u32 alpha;
-            x = obj->unk_0C;
-            limit = *(f32 *)0x215FB4;
+            x_2 = obj->unk_0C;
+            limit_2 = *(f32 *)0x215FB4;
             {
                 u32 t;
-                if (!(limit <= x)) {
-                    t = (s32)x;
+                if (!(limit_2 <= x_2)) {
+                    t = (s32)x_2;
                 } else {
-                    t = (s32)(x - limit) | 0x80000000;
+                    t = (s32)(x_2 - limit_2) | 0x80000000;
                 }
                 alpha = t;
             }
@@ -95,14 +99,15 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
             func_8025DD7C(&rec, 2, 6, 0);
         } else {
             u32 color;
-            x = obj->unk_0C;
-            limit = *(f32 *)0x215FB8;
+            x_3 = obj->unk_0C;
+            limit_3 = *(f32 *)0x215FB8;
             {
                 u32 t;
-                if (!(limit <= x)) {
-                    t = (s32)x;
+                if (!(limit_3 <= x_3)) {
+                    t = (s32)x_3;
                 } else {
-                    t = (s32)(x - limit) | 0x80000000;
+                    t = (s32)(x_3 - limit_3);
+                    t |= 0x80000000;
                 }
                 color = t;
             }

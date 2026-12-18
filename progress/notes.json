@@ -10641,14 +10641,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:ede916ad358052605808cdd04a39863ba45e2b05210d0eb847979239dc67aad8"
  },
  {
-  "function": "func_802A1DE0",
-  "text": "Tried one reduced rewrite, which failed to compile because I left out the M2C_UNK typedef. Nothing was measured. The m2c draft's 152-byte union frame and the float literals at 0x215FB0/B4/B8 still need checking against get_assembly, and the literals need symbol names. Next step: add the typedefs, compile the reduced version, then compare the frame layout.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795507169.9632304,
-  "score_before": 5195,
-  "score_after": 5195
- },
- {
   "function": "func_802A0B68",
   "text": "Not matched. Best current candidate scores 2485 (79.7%) vs saved best 1944; restore saved_best before continuing. Names that work for linking: D_8007DB8C (not D_8007DB88) and D_8007558C; the 0x215Exx-0x215F18 constants are literal-address loads (lui $at,0x21), so writing *(f32 *)0x215EFC etc. compiles. The M2C_FIELD-macro draft crashes the compiler (SIGSEGV), so avoid it. Remaining diff: the target re-loads arg0[0]/[4]/[8] (lw $v1/$t0/$t1) into the sp10/sp14/sp18 block after the first func_8023B800 call, and the add.s of 0x215F04 and 0x215F0C is ordered differently.\nliteral-address constants with D_8007DB8C/D_8007558C externs\nscore 2485, worse than saved best 1944",
   "by": "claude-haiku-low-2",
@@ -56896,14 +56888,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:198f060a9b4b58056cb0d6b0de7ddc9c5544e6823dff6b0fbb57a3f99817f26a"
  },
  {
-  "function": "func_802A1DE0",
-  "text": "Historical best 4641, objective was get one compiling candidate and first mismatch. Two attempted compact rewrites failed C parsing because the original large stack-offset macros were defined in terms of a local named `sp` that the rewrite removed. Compile_patch was serialized and could not be run against stale revision. Next step: preserve the original complete draft and its typedefs/macros; correct only the unaligned/overlapping accesses around spA3/spA7 based on assembly, then compile once.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795732928.531887,
-  "score_before": 4641,
-  "score_after": 4641
- },
- {
   "function": "func_802C3BC0",
   "text": "Compiled saved best 29c4f1281b1fbdeb46c9: score 1850 (74.6%), unchanged. Target shares one call tail at 0xA8 for the 0x32/0x33 cases: it sets $a2/$a3 and jumps to a shared `func_802C3BC0+0xa8` path with $v0=0x19, while ours emits three separate jal/j sites. Tried: none this session beyond the compile (low effort). Next step: write the 0x32/0x33 cases as one call with computed a2 (0x32 or 0x33) and a3=0xA, under a common label, and compile; the 0x19 tail then can reuse the same call.",
   "by": "claude-haiku-low-10",
@@ -67256,15 +67240,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f943331575e1633d17987ed5377cd39d35757b53c1f2e9fcde5e561869a9d599"
  },
  {
-  "function": "func_802A1DE0",
-  "text": "Compiled the m2c-derived rewrite (revision ff0feecbbfcd9e002e6a): 5104 (58.5%), worse than saved best 4367. Stack frame is 0xd8 in mine vs 0xb8 in target, and the target's address math is `lui %hi(D_8002C63C)` with `sll $v1,4` (index*16) while mine uses sll 6 and D_8002C644 (wrong base offset, 8 bytes off; the 0x6C*0x10 index is plus D_8002C63C, and my M2C_FIELD(...,8) read adds 8 to the wrong expression). Also target uses bc1tl branches, mine bc1f. Next step: restore saved_best (4367), fix the base to `&D_8002C63C` with the +8 field read on `(s32*)(base+0x6C*16)` and get the frame to 0xb8 before touching the branches.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795849819.1421564,
-  "score_before": 5104,
-  "score_after": 5104,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
- },
- {
   "function": "func_8029E4BC",
   "text": "Stopping this claim: the saved best (4666) is the starting point and my rewrite is 1415 points worse. The remaining gap is a frame layout mismatch (8 bytes in the saved-register area, sdc1 at 0x38 vs 0x30) plus float constant addresses that don't match the ROM (0x215D64/0x215D70 vs my 0x215D68/0x215D74). Next step: restore saved_best, check the 0x215D6x literal loads against the raw assembly, then adjust the frame with a dead pad local.",
   "by": "claude-haiku-low-10",
@@ -76775,15 +76750,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5261573437db023a60b1ca21d8659c547a03936cca34b9b9c69045d42557610b"
  },
  {
-  "function": "func_802A1DE0",
-  "text": "Release requested now: this session's effort is low and the function is 492 bytes with 5 calls and a 0xb8 frame. The saved draft is m2c output with bogus unk-offset stack macros, and my probes are stubs that cannot get closer in this session. Next step: restore saved_best (3179) and rebuild the call structure: 12 `sw $s0,0xa8($sp)`, 6 `move $s0,$a0`, 5 `jal func_80296738`. Fix the frame to 0xb8 first. Note: the global D_8007DB88 needs an extern declaration in source.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795944233.5345602,
-  "score_before": 5104,
-  "score_after": 5104,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
- },
- {
   "function": "func_8029C5E4",
   "text": "Cannot get closer at this effort level: saved best 5282 is stable under all six local repair families, and the gap is structural (four `sw $v1,0x30($sp)` stores and two `bc1t` branches vs our `bc1tl`; per-arm store attempt scored 6292). Next step: restructure the two float-compare arms with explicit gotos so each arm stores 0x30($sp) and branches with `bc1t`, then tune float register order. Restored saved best rev ef68d225d3dc701b22d9 at 5282.",
   "by": "claude-haiku-low-9",
@@ -79748,14 +79714,6 @@
   "score_before": 7205,
   "score_after": 7185,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d16a43b21b2e91b886b2fed16192b7ee60b394b9e50bfe3814727abbb79fb427"
- },
- {
-  "function": "func_802A1DE0",
-  "text": "Failed compile because I omitted saved draft typedefs, declarations, and stack macros. No usable result. Restore saved_best and preserve its full preamble; objective is frame 0xb8 vs candidate 0xd8.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795955516.4656165,
-  "score_before": 3179,
-  "score_after": 3179
  },
  {
   "function": "func_8029C5E4",
@@ -85797,15 +85755,6 @@
   "score_before": 6143,
   "score_after": 6143,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f53e498bf8e91f9f3a4d1df5c1da639149640ae7d60ac792786c3264d555473a"
- },
- {
-  "function": "func_802A1DE0",
-  "text": "Compiled once this session. A minimal stub (the first temp-subtract/clamp block only) scored 11395, worse than the saved best 3179, so it was not kept. The saved best (3179) and the saved m2c draft are unchanged. The target is 123 insns; the draft's control flow (the three func_8025DD7C branches and the trunc.w.s/mfc1 sequences) must be rebuilt before tuning registers. Next step: restore the saved best with get_candidate(base=\"saved_best\") and fix the frame size from 0xd8 to 0xb8 (sw $s0 at 0xa8, $ra at 0xac, sdc1 $f20 at 0xb0) before anything else.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795973545.1229274,
-  "score_before": 3179,
-  "score_after": 3179,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
  },
  {
   "function": "func_8029D040",
@@ -100413,15 +100362,6 @@
   "score_after": 4110
  },
  {
-  "function": "func_802A1DE0",
-  "text": "Cannot get closer from the saved draft. Its C is garbled (unkspA3/unkspA7 macros written into sp80 and func args, sp array sized 184 so the frame is 0xd8 not 0xb8). My cleaned rewrite scored 4812, worse than saved best 2035. The linker also reports a .rdata reference: float compares read absolute addresses (*(f32*)0x215FB0 / 0x215FB4 / 0x215FB8), which the ROM code does not reference as data. Those constants need proper float literals or a different extent check before any residual is meaningful. Recommend a fresh draft from the assembly, not edits to the saved C.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796220921.3930764,
-  "score_before": 7629,
-  "score_after": 4812,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
- },
- {
   "function": "func_8029A354",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Inherited draft does not compile: it uses D_8007DB78 via undeclared __base_ pointer casts and has leftover do{}while(0) scaffolding. Next step: rewrite from the assembly with `extern u8 D_8007DB78[]` used as base+0x14 for each load, frame 0xb8.",
   "by": "claude-haiku-low-38",
@@ -103979,15 +103919,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
  },
  {
-  "function": "func_802A1DE0",
-  "text": "Saved best 25 (rev 46bbdde1de44970d9f2e, clean struct rewrite, 123/123). Only diff: in the third float->u32 split (0x215FB8, flags&2 branch) target holds the result in $a0, draft in $v1, before sw to 0xA4(sp). Each split goes through a block-local `u32 t` then assigns the address-taken u32 (alpha/color), whose byte [3] is read. Giving that block's byte a `u8 c` local did not change anything (25); claim ended before the other variants ran. Untested next step: `color = t = ...` in each arm, `s32 t`, or one function-scope t; or a static inline f32->u32 helper used by all three conversions.\n\nRelated match: func_8029C5E4 matched using blocks shaped `{ f32 x = value; f32 limit = *(f32*)ADDR; u32 t; if (!(limit <= x)) t = (s32)x; else t = (s32)(x - limit) | 0x80000000; alpha = t; }` (x and limit declared inside each block, not shared at function scope). Untested next step from saved score 25: make x/limit block-local in all three splits.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796274503.3141415,
-  "score_before": 1860,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
- },
- {
   "function": "func_802C880C",
   "text": "Revision 00a573bc7e3f91379d12 scores 260 (129/129 insns), clean typed rewrite with a diagnostic stand-in #define SQRT(v) __builtin_fabsf(v) (cannot match; target is bare sqrt.s, so it needs -ffast-math). Keys: named \"sqrtf\" is a 2-arg atan2 called via cast; V{f32 x,y,z} a,b stack locals; s32 ia/ib vertex indices from faces[obj->first+i(+1)].v (that took 6175 -> 260). Only other diff: FPR swap of max ($f14 in target) and bz ($f5). Neutral for that: max=bx chain init, bz declared before max; `max,bx,bz; bz=max=bx=0` form 260; separate bx/=max statements 275. Next step: once -ffast-math is approved use sqrtf there and recheck the max/bz swap (try reusing max as the final atan2 z argument variable).",
   "by": "claude-sonnet-5-5-low-1",
@@ -104947,15 +104878,6 @@
   "score_before": 235,
   "score_after": 235,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
-  "function": "func_802A1DE0",
-  "text": "Best score 25 (99.7%, 123/123 insns) at revision 46bbdde1de44970d9f2e. Five register-only rows remain, all in the flags&2 (color) split: target keeps the converted word in $a0 (mfc1 $a0,$f2; sw $a0,0xa4(sp); or $a0,$a0,$v0), ours uses $v1. Re-measured this session with no change; the source was already judged 4 times. Next step: try a block-local temporary for the color word's byte-3 extraction (or assign t directly into the address-taken local) so the allocator picks $a0; use try_local_repairs on the color block only.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796280789.2865782,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
  },
  {
   "function": "func_80117040",
@@ -109704,15 +109626,6 @@
   "score_before": 13121,
   "score_after": 13121,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5cf4e82258224e3015753604f9f50d23e0c3f15e8408b5a412623c9d51038b95"
- },
- {
-  "function": "func_802A1DE0",
-  "text": "Best score 25 on saved revision 46bbdde1de44970d9f2e. Tried a broad simplification of the conversion blocks; score regressed to 835, so restored saved best. Tried moving the flags&2 color byte extraction into a local u8 while preserving nested u32 t conversion; score stayed 25. Local repairs tried matched integer prototype and callee parameter width (both unchanged at 25) plus wrapping the matrix call (worsened to 495). Residual is five register-only differences in color conversion: target mfc1/sw/or uses $a0, candidate uses $v1. These same differences have been reached repeatedly in earlier sessions.\nBroad rewrite 835; local color byte temporary 25; local repair prototypes unchanged at 25 and wrapped call worsened to 495.\nSaved best 25 has five color-split register mismatches: target $a0, candidate $v1.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796301276.9806368,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
  },
  {
   "function": "func_8023EF3C",
@@ -123006,15 +122919,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
  },
  {
-  "function": "func_802A1DE0",
-  "text": "Best remains 25 (rev 46bbdde1de44970d9f2e): only residual is color conversion pseudo reg: target mfc1/sw $a0 in else branch, candidate $v1 (5 register rows). Tried and rejected: (1) direct assignment color=(s32)x / color=(s32)(x-limit)|0x80000000 in arms (score 420; GCC emits swc1 FP store in first arm and mfc1 $v0 in second). (2) Stores color=t inside each arm with temp t (score 415; same swc1 first-arm issue, second arm still $v1). Local repairs (matched_integer_prototype, join_tail_arm_split, copy_back_set) all stayed 25 or worse. Next step: try a named byte local for the DCDC args, e.g. u8 b; b=((u8*)&color)[3]; func_8025DCDC(b,b,b,b); or declare color's temp at else-block scope instead of nested block, to change temp/byte pseudo conflict (they likely conflict at block granularity in global alloc, giving temp $v1 after byte pseudo takes $a0).",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796545664.7743251,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
- },
- {
   "function": "func_802BFE08",
   "text": "Best 4433 (rev 9a802f63690b704aa78c). Adding `char frame_pad[8];` local gives frame 0x38 like the target (score 4441, 0x10 pad -> 0x40 wrong). Remaining: target keeps &D_800374B4 in callee-saved $s2 (used for func_8023DCBC arg, store at D_80075518+0x34, one more), &D_80075568 in $s0, &D_80075518 in $s1 and %hi(D_80075518) in $s3, so it saves $s0-$s5; mine saves $s0-$s4 and uses $s1 for D_800374B4. Also D_80045930 base is computed before D_80075568 in target. Next step: declare `M2C_UNK *tblp;` at the top (C89, before statements) with `tblp = &D_800374B4;` before the state1 stores, use tblp in func_8023DCBC and the 0x34 store, combined with frame_pad[8].",
   "by": "claude-sonnet-high-1",
@@ -132886,15 +132790,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7f1a5820c334b0e19bb1f67aced8deba01f23374b43d5c1e8b84e2721ae0c922"
  },
  {
-  "function": "func_802A1DE0",
-  "text": "Rechecked 25 (rev 46bbdde1 retained): only diff is else-branch (limit 0x215FB8) conversion temp: target mfc1/or/sw $a0, candidate $v1 (5 rows). Alpha (0x215FB4) and first (0x215FB0) conversions correctly use $v1. greg: pseudo117 (else t) has preference 3 ($v1), conflicts only 4,5,6. Tried: byte temp c=((u8*)&color)[3] used for all 4 DCDC args = identical 25; removing color var & using ((u8*)&t)[3] directly = 420; same for alpha = 440; DCDC prototype u8->int (local repair matched_integer_prototype) = 25 equal; loop_weight/do-while variants worse. Next step: give else t a copy-preference to $a0, e.g. flip if/else branch order (layout/pseudo numbering change), or declare else-branch t/color at function scope with distinct names, or assign byte through a top-level u8 var passed as first arg. Do not retry direct-t or byte-temp forms (judged).",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796767312.9236672,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
- },
- {
   "function": "func_802C880C",
   "text": "#2026 session: saved_best rev 0b99453 (245) = fabsf stand-in for sqrt.s (abs.s rows) + bx/max/bz rotation (target bx=$f12,max=$f14,bz=$f5; cand max=$f5,bx=$f12,bz=$f14). Tried __builtin_sqrtf macro ->2397 (double promotion, sdc1 $f20/$f21, frame 0x48, NaN guard) worse. Decl-order variants vs 0b99453: (max,bx,bz) init order=245 identical; (bz,max,bx)=260; (bx,bz,max)=260; max tries stopped rest. sqrt.s is accepted -ffast-math profile blocker (notes on many funcs); under fast-math retry real sqrtf/__builtin_sqrtf spelling (variant rev 578ea8c sqrtf form excluding double prom issue - check). Next step untested: on saved_best, try struct/vector best={0,lenMax,0} fields or separate temp for bx/max in atan2 call to flip arg-reg preferences; and remaining decl orders (max,bz,bx),(bz,bx,max), chained assigns.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136650,15 +136545,6 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
-  "function": "func_802A1DE0",
-  "text": "25/123 insns. Only else-branch conversion reg differs: target $a0, candidate $v1. Direct color assignment 420, >>24 515, u8 temp/top decls identical 25. Likely compiler profile issue.\ndirect assignment, u8 b temp, >>24, top-level decls, local repairs\nunchanged diff, mfc1 $v1 vs $a0",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796865680.8345912,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
  },
  {
   "function": "func_8024059C",
@@ -142935,15 +142821,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
  },
  {
-  "function": "func_802A1DE0",
-  "text": "Best 25 (rev 46bbdde1de44970d9f2e, 123/123 insns): only 5 register diffs, all in the else branch (0x215FB8): target trunc result is $a0 (mfc1 a0; sw a0,0xA4; mfc1 a0; or a0,a0,v0; sw a0,0xA4), candidate uses $v1. Everything else identical. Tried this session: (1) introducing `u8 c = ((u8*)&color)[3]; func_8025DCDC(c,c,c,c);` -> still 25, no change. (2) sharing one function-scope `u32 cvt` across all three conversion blocks -> 1411 (worse; GCC kept the value in an FP stack slot instead of mfc1). Saved best remains 25. Untested: anything that changes the else temp's live range/coalescing with the a0 argument; the alpha branch temp correctly stays $v1.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796948006.0079257,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
- },
- {
   "function": "func_802C880C",
   "text": "Best 245 (rev 0b99453fd47835ecdedf), 129/129 insns, only 10 register rows + 1 opcode. Blocker is the known profile issue: target has bare `sqrt.s $f14,$f14` at the `max = SQRT(max)` site; `__builtin_fabsf` gives `abs.s $f5,$f5`, and __builtin_sqrtf under this profile adds a NaN guard (verified on func_802B6C20: 275->1305). The remaining diffs are FP register allocation: target max=$f14, bz=$f5, bx=$f12; candidate max=$f5, bz=$f14. Tried this session: swapping the declarations of max/bz -> 260 (worse), reverted. Saved best restored to 245.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -146441,15 +146318,6 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
-  "function": "func_802A1DE0",
-  "text": "Verified 46bbdde1de44970d9f2e at 25, five v1 vs a0 differences in the color conversion. Reusing the conversion temp for byte extraction, signed temp and ternary conversion all scored the same 25. Direct u32 cast scored 720. Reusing a function-scope signed scratch for the flags read and split conversion (with separate OR) scored 35: only added a flags lbu/andi register change, preserving the five residuals. Next step: stage the matrix call's first pointer argument and the later conversion word through different members of one local union to test a real $a0 copy preference (no added uses).",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797231214.9118552,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
  },
  {
   "function": "func_802B4F8C",
@@ -151106,5 +150974,137 @@
   "score_before": 210,
   "score_after": 65,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:bd8515e3f4b702a1d6acce08445a7c73681278876c3dba6f8757e9101c68cf16"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Tried one reduced rewrite, which failed to compile because I left out the M2C_UNK typedef. Nothing was measured. The m2c draft's 152-byte union frame and the float literals at 0x215FB0/B4/B8 still need checking against get_assembly, and the literals need symbol names. Next step: add the typedefs, compile the reduced version, then compare the frame layout.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795507169.9632304,
+  "score_before": 5195,
+  "score_after": 5195
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Historical best 4641, objective was get one compiling candidate and first mismatch. Two attempted compact rewrites failed C parsing because the original large stack-offset macros were defined in terms of a local named `sp` that the rewrite removed. Compile_patch was serialized and could not be run against stale revision. Next step: preserve the original complete draft and its typedefs/macros; correct only the unaligned/overlapping accesses around spA3/spA7 based on assembly, then compile once.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795732928.531887,
+  "score_before": 4641,
+  "score_after": 4641
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Compiled the m2c-derived rewrite (revision ff0feecbbfcd9e002e6a): 5104 (58.5%), worse than saved best 4367. Stack frame is 0xd8 in mine vs 0xb8 in target, and the target's address math is `lui %hi(D_8002C63C)` with `sll $v1,4` (index*16) while mine uses sll 6 and D_8002C644 (wrong base offset, 8 bytes off; the 0x6C*0x10 index is plus D_8002C63C, and my M2C_FIELD(...,8) read adds 8 to the wrong expression). Also target uses bc1tl branches, mine bc1f. Next step: restore saved_best (4367), fix the base to `&D_8002C63C` with the +8 field read on `(s32*)(base+0x6C*16)` and get the frame to 0xb8 before touching the branches.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795849819.1421564,
+  "score_before": 5104,
+  "score_after": 5104,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Release requested now: this session's effort is low and the function is 492 bytes with 5 calls and a 0xb8 frame. The saved draft is m2c output with bogus unk-offset stack macros, and my probes are stubs that cannot get closer in this session. Next step: restore saved_best (3179) and rebuild the call structure: 12 `sw $s0,0xa8($sp)`, 6 `move $s0,$a0`, 5 `jal func_80296738`. Fix the frame to 0xb8 first. Note: the global D_8007DB88 needs an extern declaration in source.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795944233.5345602,
+  "score_before": 5104,
+  "score_after": 5104,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Failed compile because I omitted saved draft typedefs, declarations, and stack macros. No usable result. Restore saved_best and preserve its full preamble; objective is frame 0xb8 vs candidate 0xd8.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795955516.4656165,
+  "score_before": 3179,
+  "score_after": 3179
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Compiled once this session. A minimal stub (the first temp-subtract/clamp block only) scored 11395, worse than the saved best 3179, so it was not kept. The saved best (3179) and the saved m2c draft are unchanged. The target is 123 insns; the draft's control flow (the three func_8025DD7C branches and the trunc.w.s/mfc1 sequences) must be rebuilt before tuning registers. Next step: restore the saved best with get_candidate(base=\"saved_best\") and fix the frame size from 0xd8 to 0xb8 (sw $s0 at 0xa8, $ra at 0xac, sdc1 $f20 at 0xb0) before anything else.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795973545.1229274,
+  "score_before": 3179,
+  "score_after": 3179,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Cannot get closer from the saved draft. Its C is garbled (unkspA3/unkspA7 macros written into sp80 and func args, sp array sized 184 so the frame is 0xd8 not 0xb8). My cleaned rewrite scored 4812, worse than saved best 2035. The linker also reports a .rdata reference: float compares read absolute addresses (*(f32*)0x215FB0 / 0x215FB4 / 0x215FB8), which the ROM code does not reference as data. Those constants need proper float literals or a different extent check before any residual is meaningful. Recommend a fresh draft from the assembly, not edits to the saved C.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796220921.3930764,
+  "score_before": 7629,
+  "score_after": 4812,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Saved best 25 (rev 46bbdde1de44970d9f2e, clean struct rewrite, 123/123). Only diff: in the third float->u32 split (0x215FB8, flags&2 branch) target holds the result in $a0, draft in $v1, before sw to 0xA4(sp). Each split goes through a block-local `u32 t` then assigns the address-taken u32 (alpha/color), whose byte [3] is read. Giving that block's byte a `u8 c` local did not change anything (25); claim ended before the other variants ran. Untested next step: `color = t = ...` in each arm, `s32 t`, or one function-scope t; or a static inline f32->u32 helper used by all three conversions.\n\nRelated match: func_8029C5E4 matched using blocks shaped `{ f32 x = value; f32 limit = *(f32*)ADDR; u32 t; if (!(limit <= x)) t = (s32)x; else t = (s32)(x - limit) | 0x80000000; alpha = t; }` (x and limit declared inside each block, not shared at function scope). Untested next step from saved score 25: make x/limit block-local in all three splits.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796274503.3141415,
+  "score_before": 1860,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Best score 25 (99.7%, 123/123 insns) at revision 46bbdde1de44970d9f2e. Five register-only rows remain, all in the flags&2 (color) split: target keeps the converted word in $a0 (mfc1 $a0,$f2; sw $a0,0xa4(sp); or $a0,$a0,$v0), ours uses $v1. Re-measured this session with no change; the source was already judged 4 times. Next step: try a block-local temporary for the color word's byte-3 extraction (or assign t directly into the address-taken local) so the allocator picks $a0; use try_local_repairs on the color block only.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796280789.2865782,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Best score 25 on saved revision 46bbdde1de44970d9f2e. Tried a broad simplification of the conversion blocks; score regressed to 835, so restored saved best. Tried moving the flags&2 color byte extraction into a local u8 while preserving nested u32 t conversion; score stayed 25. Local repairs tried matched integer prototype and callee parameter width (both unchanged at 25) plus wrapping the matrix call (worsened to 495). Residual is five register-only differences in color conversion: target mfc1/sw/or uses $a0, candidate uses $v1. These same differences have been reached repeatedly in earlier sessions.\nBroad rewrite 835; local color byte temporary 25; local repair prototypes unchanged at 25 and wrapped call worsened to 495.\nSaved best 25 has five color-split register mismatches: target $a0, candidate $v1.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796301276.9806368,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Best remains 25 (rev 46bbdde1de44970d9f2e): only residual is color conversion pseudo reg: target mfc1/sw $a0 in else branch, candidate $v1 (5 register rows). Tried and rejected: (1) direct assignment color=(s32)x / color=(s32)(x-limit)|0x80000000 in arms (score 420; GCC emits swc1 FP store in first arm and mfc1 $v0 in second). (2) Stores color=t inside each arm with temp t (score 415; same swc1 first-arm issue, second arm still $v1). Local repairs (matched_integer_prototype, join_tail_arm_split, copy_back_set) all stayed 25 or worse. Next step: try a named byte local for the DCDC args, e.g. u8 b; b=((u8*)&color)[3]; func_8025DCDC(b,b,b,b); or declare color's temp at else-block scope instead of nested block, to change temp/byte pseudo conflict (they likely conflict at block granularity in global alloc, giving temp $v1 after byte pseudo takes $a0).",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796545664.7743251,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Rechecked 25 (rev 46bbdde1 retained): only diff is else-branch (limit 0x215FB8) conversion temp: target mfc1/or/sw $a0, candidate $v1 (5 rows). Alpha (0x215FB4) and first (0x215FB0) conversions correctly use $v1. greg: pseudo117 (else t) has preference 3 ($v1), conflicts only 4,5,6. Tried: byte temp c=((u8*)&color)[3] used for all 4 DCDC args = identical 25; removing color var & using ((u8*)&t)[3] directly = 420; same for alpha = 440; DCDC prototype u8->int (local repair matched_integer_prototype) = 25 equal; loop_weight/do-while variants worse. Next step: give else t a copy-preference to $a0, e.g. flip if/else branch order (layout/pseudo numbering change), or declare else-branch t/color at function scope with distinct names, or assign byte through a top-level u8 var passed as first arg. Do not retry direct-t or byte-temp forms (judged).",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796767312.9236672,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "25/123 insns. Only else-branch conversion reg differs: target $a0, candidate $v1. Direct color assignment 420, >>24 515, u8 temp/top decls identical 25. Likely compiler profile issue.\ndirect assignment, u8 b temp, >>24, top-level decls, local repairs\nunchanged diff, mfc1 $v1 vs $a0",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796865680.8345912,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Best 25 (rev 46bbdde1de44970d9f2e, 123/123 insns): only 5 register diffs, all in the else branch (0x215FB8): target trunc result is $a0 (mfc1 a0; sw a0,0xA4; mfc1 a0; or a0,a0,v0; sw a0,0xA4), candidate uses $v1. Everything else identical. Tried this session: (1) introducing `u8 c = ((u8*)&color)[3]; func_8025DCDC(c,c,c,c);` -> still 25, no change. (2) sharing one function-scope `u32 cvt` across all three conversion blocks -> 1411 (worse; GCC kept the value in an FP stack slot instead of mfc1). Saved best remains 25. Untested: anything that changes the else temp's live range/coalescing with the a0 argument; the alpha branch temp correctly stays $v1.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796948006.0079257,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_802A1DE0",
+  "text": "Verified 46bbdde1de44970d9f2e at 25, five v1 vs a0 differences in the color conversion. Reusing the conversion temp for byte extraction, signed temp and ternary conversion all scored the same 25. Direct u32 cast scored 720. Reusing a function-scope signed scratch for the flags read and split conversion (with separate OR) scored 35: only added a flags lbu/andi register change, preserving the five residuals. Next step: stage the matrix call's first pointer argument and the later conversion word through different members of one local union to test a real $a0 copy preference (no added uses).",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797231214.9118552,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
  }
 ]
