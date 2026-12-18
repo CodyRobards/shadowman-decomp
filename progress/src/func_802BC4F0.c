@@ -13,7 +13,6 @@ void func_802BC4F0(s32 arg0, s32 arg1, Obj_802BC4F0 *arg2, Vec3_802BC4F0 *arg3, 
     f32 scale;
     s32 i;
     f32 a6;
-#define __builtin_sqrtf __builtin_fabsf
     a6 = arg6;
     func_8011BA20(&ang, 0, 0xC);
     if (arg1 == 0) {
@@ -74,3 +73,5 @@ void func_802BC4F0(s32 arg0, s32 arg1, Obj_802BC4F0 *arg2, Vec3_802BC4F0 *arg3, 
         arg2->entries[arg0].v.y += a6;
     }
 }
+
+
