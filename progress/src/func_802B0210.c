@@ -16,38 +16,35 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 sqrtf();              /* extern */
+f32 sqrtf(f32, f32);              /* extern */
 M2C_UNK func_8025DAB8(f32 *, M2C_UNK *);            /* extern */
 M2C_UNK func_8029C7DC(void *, M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK *, f32 *, f32); /* extern */
 M2C_UNK func_802A6508(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802A6588(void *);              /* extern */
+M2C_UNK func_802A6588(void *, void *);              /* extern */
 M2C_UNK func_802BA1E4(s32, void *, void *);         /* extern */
 extern M2C_UNK D_80036B1C;
 
-void func_802B0210(void *arg0, s32 arg1, void *arg2_in) {
-  void * arg2;
+void func_802B0210(void *arg0, s32 arg1, void *arg2) {
     f32 sp20[3];
     f32 sp30[3];
     char sp40[0x30];
     M2C_UNK var_a1;
     f32 temp_fa0;
     f32 temp_fv0;
-    void *temp_a1;
     void *temp_s0;
-  arg2 = arg2_in;
 
     if (arg1 == 1) {
-        temp_a1 = M2C_FIELD(arg2, M2C_UNK **, 8);
-        do { func_802BA1E4(M2C_FIELD(temp_a1, s32 *, 0x6C), temp_a1, arg0); } while (0);
+        arg2 = M2C_FIELD(arg2, M2C_UNK **, 8);
+        do { func_802BA1E4(M2C_FIELD(arg2, s32 *, 0x6C), arg2, arg0); } while (0);
     } else if (arg1 == 2) {
-        do { func_802A6588(arg0); } while (0);
+        do { func_802A6588(arg0, arg2); } while (0);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
     } else if (arg1 == 0) {
         temp_s0 = M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 0), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 4), u16 *, 8) * 0x10);
         temp_fa0 = M2C_FIELD(temp_s0, f32 *, 0);
         temp_fv0 = M2C_FIELD(temp_s0, f32 *, 8);
-        sp30[0] = ((f32 (*)(f32, f32))sqrtf)((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0), -M2C_FIELD(temp_s0, f32 *, 4));
-        sp30[1] = ((f32 (*)(f32, f32))sqrtf)(-M2C_FIELD(temp_s0, f32 *, 0), -M2C_FIELD(temp_s0, f32 *, 8));
+        sp30[0] = sqrtf(__builtin_sqrtf((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0)), -M2C_FIELD(temp_s0, f32 *, 4));
+        sp30[1] = sqrtf(-M2C_FIELD(temp_s0, f32 *, 0), -M2C_FIELD(temp_s0, f32 *, 8));
         sp30[2] = 0;
         func_8025DAB8(sp30, sp40);
         temp_fv0 = *(f32 *)0x216854;
