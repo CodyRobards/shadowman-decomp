@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern signed char D_8007AFE1;
 extern signed char D_8007AFE0;
 s32 func_8027363C();

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern int D_8002DBD0[];
 extern char D_80075518[];
 extern char D_80075568[];
@@ -12,4 +12,3 @@ void func_802CF418(void) {
         func_8023DF7C(D_80075568, D_80075518, 0x10B, 0xA, 0x28, 1);
     }
 }
-

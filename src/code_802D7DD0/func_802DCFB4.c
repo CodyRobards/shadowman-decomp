@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 D_8007E680[];
 
 void func_802DCFB4(s32 arg0, u8 *arg1) {
@@ -20,4 +20,3 @@ void func_802DCFB4(s32 arg0, u8 *arg1) {
         arg1[2] = sp.b[5];
     }
 }
-

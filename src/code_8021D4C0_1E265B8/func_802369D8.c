@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3;
 extern f32 sqrtf(f32);
 f32 func_802369D8(V3 *a, V3 *b) {

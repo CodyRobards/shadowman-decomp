@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Partial candidate from function #85899348303 in project #20; rechecked locally. */
 /* adapted from similar verified C in alSynSetPan in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
 /* identical to func_801101B0 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -54,4 +54,3 @@ void func_801101B0(void *synth, void *voice, s32 pan)
     }
   }
 }
-

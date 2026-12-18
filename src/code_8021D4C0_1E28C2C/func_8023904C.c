@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,8 +26,8 @@ void *func_8023904C(void) {
         temp_v0_2 = func_802390CC();
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0, s32 *, 4) = 0;
-            M2C_FIELD(temp_v0, M2C_UNK **, 0) = temp_v0_2;
-            M2C_FIELD(temp_v0_2, M2C_UNK **, 4) = temp_v0;
+            M2C_FIELD(temp_v0, void **, 0) = temp_v0_2;
+            M2C_FIELD(temp_v0_2, void **, 4) = temp_v0;
             M2C_FIELD(temp_v0_2, s32 *, 0) = 0;
             M2C_FIELD(temp_v0, s16 *, 0x14) = 0;
             M2C_FIELD(temp_v0, s32 *, 8) = 0;
@@ -45,4 +45,3 @@ void *func_8023904C(void) {
     }
     return NULL;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 a, b, c; } V3;
 void func_80251B7C(void *arg0) {
     char *a1 = *(char **)((char *)arg0 + 8);

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,4 +20,3 @@ extern s16 D_8002C974;
 void func_802286C0(void) {
     func_80108AAC(D_8002C974, 0x3F, 0x7FFF);
 }
-

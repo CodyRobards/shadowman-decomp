@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     char pad0[0x2F0];
     f32 p0[3];
@@ -28,4 +28,3 @@ void func_802D25C0(void) {
     }
     s->t1 -= D_80074BC0;
 }
-

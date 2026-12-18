@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_802DEC84(u16 *arg0, u16 *arg1, u16 *arg2) {
     u32 i = 0;
     u16 t;

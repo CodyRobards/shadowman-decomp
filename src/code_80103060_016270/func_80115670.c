@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8003CF70 in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to func_8008CFF0 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern u32 D_80000308;
@@ -28,4 +28,3 @@ s32 func_80115670(s32 romOffsetArg, s32 *dstArg)
   
   return 0;
 }
-

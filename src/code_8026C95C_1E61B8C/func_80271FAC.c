@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { char pad[4]; s16 f4; char pad2[0x1C-6]; u16 f1c; } Inner;
 typedef struct { char pad[0x3B]; u8 f3b; char pad2[4]; u8 f40; char pad3[0x108-0x41]; void *f108; Inner *f10c; } Obj;
 extern Obj *D_8007AFF8;
@@ -26,4 +26,3 @@ s32 func_80271FAC(s32 arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
-

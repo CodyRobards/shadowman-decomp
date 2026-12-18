@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern struct { char pad[0xA]; s16 f; } D_8002D270[];
 extern char D_8005E6C0[];
 

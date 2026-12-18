@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 u16 func_802DEC54(u8 *p, s32 n) {
     int sum;
     s32 i;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 pad[4]; void *p; s32 pad2[1]; } E18;
 extern E18 D_8007D100[];
 
@@ -7,4 +7,3 @@ void *func_802D3DB8(char *arg0) {
     D_8007D100[((s32 *)arg0)[1]].p = arg0 + 8;
     return arg0 + 0x108;
 }
-

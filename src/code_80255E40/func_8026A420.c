@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8026A4B4 in Shadowman (matched), with its names changed by decompdecomp */
 typedef struct { char pad0[0x14]; s32 f14; char pad18[8]; s32 f30; s32 f34; char pad38[48]; s32 f64; } S8026;
 extern S8026 D_80075AA8;

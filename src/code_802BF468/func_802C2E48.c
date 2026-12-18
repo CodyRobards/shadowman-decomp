@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { int a; unsigned short b; } SA;
 typedef struct { int pad[4]; int x10; int pad2; float x18; } SB;
 extern int D_800755F8;
@@ -32,4 +32,3 @@ void func_802C2E48(void) {
         func_802A241C();
     }
 }
-

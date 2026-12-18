@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void func_80109318(int, void *, int);
 
 void func_802505E8(void *arg0) {
