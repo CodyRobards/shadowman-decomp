@@ -35,7 +35,7 @@ typedef struct {
 extern Material *D_8002C1B0;
 extern u16 D_8002C290;
 extern u16 D_8002C292;
-extern u16 D_80059200[];
+extern s16 D_80059200[];
 extern u8 D_80059540[];
 extern u8 D_8006A820[];
 void func_802421A4(u8, Material *);
@@ -73,23 +73,23 @@ void func_8021E3BC(Gfx *gfx);
 #define CALC_DXT_4b(w) (((1 << 11) + TXL2WORDS_4b(w) - 1) / TXL2WORDS_4b(w))
 
 #define TILES_32(g, m) \
-    gDPSetTile(g++, 0, 3, 0, 0, 7, 0, 0, m->maskt, 0, 0, m->masks, 0); \
-    gDPSetTile(g++, 0, 3, ((m->width * 2) + 7) >> 3, 0, 0, 0, 0, m->maskt, 0, 0, m->masks, 0); \
+    gDPSetTile(g++, 0, 3, 0, 0, 7, 0, 0, (((u8 *)(m))[7] & 0xF), 0, 0, m->masks, 0); \
+    gDPSetTile(g++, 0, 3, ((m->width * 2) + 7) >> 3, 0, 0, 0, 0, (((u8 *)(m))[7] & 0xF), 0, 0, m->masks, 0); \
     gDPSetTileSize(g++, 0, 0, 0, (m->width - 1) << 2, (m->height - 1) << 2);
 
-#define LOAD_32(g, m) \
-    gDPSetTextureImage(g++, 0, 3, 1, m->image); \
+#define LOAD_32_AT(g, m, first) \
+    gDPSetTextureImage(first, 0, 3, 1, m->image); \
     gDPLoadSync(g++); \
     gDPLoadBlock(g++, 7, 0, 0, (m->width * m->height) - 1, CALC_DXT(m->width, 4));
 
 #define TILES_4(g, m) \
-    gDPSetTile(g++, 0, 2, 0, 0, 7, 0, 0, m->maskt, 0, 0, m->masks, 0); \
-    gDPSetTile(g++, 0, 0, ((m->width >> 1) + 7) >> 3, 0, 0, 0, 0, m->maskt, 0, 0, m->masks, 0); \
+    gDPSetTile(g++, 0, 2, 0, 0, 7, 0, 0, (((u8 *)(m))[7] & 0xF), 0, 0, m->masks, 0); \
+    gDPSetTile(g++, 0, 0, ((m->width >> 1) + 7) >> 3, 0, 0, 0, 0, (((u8 *)(m))[7] & 0xF), 0, 0, m->masks, 0); \
     gDPSetTileSize(g++, 0, 0, 0, (m->width - 1) << 2, (m->height - 1) << 2); \
     gDPSetTile(g++, 0, 0, 0, 0x100, 6, 0, 0, 0, 0, 0, 0, 0);
 
-#define LOAD_4(g, m) \
-    gDPSetTextureImage(g++, 0, 2, 1, m->image); \
+#define LOAD_4_AT(g, m, first) \
+    gDPSetTextureImage(first, 0, 2, 1, m->image); \
     gDPLoadSync(g++); \
     gDPLoadBlock(g++, 7, 0, 0, ((m->width * m->height + 3) >> 2) - 1, CALC_DXT_4b(m->width)); \
     gDPPipeSync(g++); \
@@ -101,12 +101,12 @@ inline static void drawFace(Gfx **gfxp, Vtx **vtxp, Model *model, Face *face, u8
     Gfx *gfx = *gfxp;
     Vtx *vtx = *vtxp;
     FaceVtx *fv = &model->faceVtx[face->start];
+    s32 num = face->num;
     TexCoord *tc = model->texCoords;
     Color *col = model->colors;
-    s32 num = face->num;
     s32 i;
 
-    for (i = 0; i < num; i++) {
+    for (i = 0; i < num;) {
         Pos *p = &model->positions[fv->pos];
 
         vtx->ob[0] = p->x;
@@ -119,11 +119,19 @@ inline static void drawFace(Gfx **gfxp, Vtx **vtxp, Model *model, Face *face, u8
         vtx->cn[1] = D_80059540[col[fv->color].g];
         vtx->cn[2] = D_80059540[col[fv->color].b];
         vtx->cn[3] = col[fv->color].a;
-        vtx++;
+        i++;
         fv++;
+        vtx++;
     }
-    for (i = 1; i < num - 2; i += 2) {
-        gSP2Triangles(gfx++, base, base + i, base + i + 1, base, base + i + 1, base + i + 2);
+    {
+    s32 last = num - 3;
+    i = 1;
+    if (last > 0) {
+        do {
+            gSP2Triangles(gfx++, base, base + i, base + i + 1, base, base + i + 1, base + i + 2);
+            i += 2;
+        } while (last >= i);
+    }
     }
     if (num & 1) {
         gSP1Triangle(gfx++, base, base + i, base + i + 1);
@@ -149,24 +157,27 @@ Vtx *func_802262A4(Gfx *gfx, Vtx *vtx, Model *model, s16 index) {
         s16 tri;
         Face *face;
 
+        Gfx *first = g;
+
         if (prev != NULL && mat->width == prev->width && mat->height == prev->height) {
+            g++;
             if (mat->type == 1) {
-                LOAD_32(g, mat);
+                LOAD_32_AT(g, mat, first);
             } else {
-                LOAD_4(g, mat);
+                LOAD_4_AT(g, mat, first);
             }
         } else {
             if (mat->type == 1) {
                 TILES_32(g, mat);
-                LOAD_32(g, mat);
+                LOAD_32_AT(g, mat, g++);
             } else {
                 TILES_4(g, mat);
-                LOAD_4(g, mat);
+                LOAD_4_AT(g, mat, g++);
             }
         }
-        if (mat->flag) {
+        if (*(u32 *)(void *)mat & 0x800000) {
             func_802421A4(id, mat);
-        } else if (prev != NULL && prev->flag) {
+        } else if (prev != NULL && (*(u32 *)(void *)prev & 0x800000)) {
             D_8002C292 = 0;
             D_8002C290 = 0;
         }
@@ -203,3 +214,4 @@ Vtx *func_802262A4(Gfx *gfx, Vtx *vtx, Model *model, s16 index) {
     func_8021E3BC(gfx);
     return vtx;
 }
+
