@@ -89,10 +89,11 @@ void func_8025DAB8(ProjectVec *, f32 *);
 ProjectTexture *func_80296738(s32);
 s32 func_802D0B28(s32, s8, s32);
 
-static inline void project_transform(ProjectVec *out, const ProjectVec *in,
+static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
                                      const ProjectTransform *xf)
 {
     f32 x, y, z, xx, xy, ox, oy, oz;
+    s32 clip;
     x = in->x;
     xx = x * xf->m[0][0];
     y = in->y;
@@ -101,9 +102,15 @@ static inline void project_transform(ProjectVec *out, const ProjectVec *in,
     oy = x * xf->m[1][0] + y * xf->m[1][1] + z * xf->m[1][2] + xf->origin.y;
     ox = xx + xy + z * xf->m[0][2] + xf->origin.x;
     out->y = oy;
-    out->x = ox;
     oz = x * xf->m[2][0] + y * xf->m[2][1] + z * xf->m[2][2] + xf->origin.z;
+    clip = 0;
+    out->x = ox;
     out->z = oz;
+    if ((oz) < (ox)) clip = 1;
+    if ((oz) < (oy)) clip |= 8;
+    if ((ox) < (-(oz))) clip |= 2;
+    if ((oy) < (-(oz))) clip |= 4;
+    return clip;
 }
 
 void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeight, s32 arg4)
@@ -124,12 +131,7 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     s32 i;
     s32 temp;
 
-    project_transform(&work.start, point, &D_8005EA2C->view);
-    do { clip = 0; } while (0);
-    if ((work.start.z) < (work.start.x)) clip = 1;
-    if ((work.start.z) < (work.start.y)) clip |= 8;
-    if ((work.start.x) < (-(work.start.z))) clip |= 2;
-    if ((work.start.y) < (-(work.start.z))) clip |= 4;
+    clip = project_transform(&work.start, point, &D_8005EA2C->view);
     temp = clip & ~8;
     if (temp) return;
 
@@ -178,39 +180,41 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     work.center.y -= normal->direction.y * (*(f32 *)0x215E00);
     work.center.z -= normal->direction.z * (*(f32 *)0x215E00);
 
+    corner = work.corners;
     i = 0;
     for (; i < 4; i++) {
-        work.projected.x = work.corners[i].x * work.rotation[0] + work.corners[i].z * work.rotation[2] + work.center.x;
-        work.projected.y = work.corners[i].x * work.rotation[3] + work.corners[i].z * work.rotation[5] + work.center.y;
-        work.projected.z = work.corners[i].x * work.rotation[6] + work.corners[i].z * work.rotation[8] + work.center.z;
+        work.projected.x = corner[i].x * work.rotation[0] + corner[i].z * work.rotation[2] + work.center.x;
+        work.projected.y = corner[i].x * work.rotation[3] + corner[i].z * work.rotation[5] + work.center.y;
+        work.projected.z = corner[i].x * work.rotation[6] + corner[i].z * work.rotation[8] + work.center.z;
         vertices[i].x = (s32)(work.projected.x - D_8005EA2C->origin.x);
         vertices[i].y = (s32)(work.projected.y - D_8005EA2C->origin.y);
         vertices[i].z = (s32)(work.projected.z - D_8005EA2C->origin.z);
     }
 
-    vertices[0].flag = 0;
-    vertices[0].t = 0;
-    vertices[0].s = 0;
-    vertices[0].rgba = -0x80;
-    vertices[1].flag = 0;
-    vertices[1].t = 0;
-    vertices[1].rgba = -0x80;
-    vertices[2].flag = 0;
-    p8002C1B0 = D_8002C1B0;
-    vertices[1].s = p8002C1B0->width << 6;
-    do {
+    {
+        s32 texCoord;
         p8002C1B0 = D_8002C1B0;
+        vertices[0].flag = 0;
+        vertices[0].t = 0;
+        vertices[0].s = 0;
+        vertices[0].rgba = -0x80;
+        vertices[1].flag = 0;
+        texCoord = p8002C1B0->width;
+        vertices[1].t = 0;
+        vertices[1].rgba = -0x80;
+        vertices[2].flag = 0;
+        vertices[1].s = texCoord << 6;
         vertices[2].s = p8002C1B0->width << 6;
-    } while (0);
-    vertices[2].rgba = -0x80;
-    vertices[3].flag = 0;
-    vertices[3].s = 0;
-    p8002C1B0 = D_8002C1B0;
-    vertices[2].t = p8002C1B0->height << 6;
-    vertices[3].rgba = -0x80;
-    p8002C1B0 = D_8002C1B0;
-    vertices[3].t = p8002C1B0->height << 6;
-    if (D_8002C1B0) {
-        func_8021E81C(vertices, 0, 0, 4, 0, D_8002C1B0);
+        texCoord = p8002C1B0->height;
+        vertices[2].rgba = -0x80;
+        vertices[3].flag = 0;
+        vertices[3].s = 0;
+        vertices[2].t = texCoord << 6;
+        texCoord = p8002C1B0->height;
+        vertices[3].rgba = -0x80;
+        vertices[3].t = texCoord << 6;
+    }
+    if (p8002C1B0) {
+        func_8021E81C(vertices, 0, 0, 4, 0, p8002C1B0);
     }
 }
