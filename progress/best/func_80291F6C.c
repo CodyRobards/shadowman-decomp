@@ -17,8 +17,15 @@ void func_80291F6C(void) {
     r = (s32)func_80113AD0() % n;
     hold = (f32)r;
     r = (s32)func_80113AD0() % n;
-    v.x = v.x + (hold - *(f32 *)0x2157C8);
-    v.z = v.z + ((f32)r - v.y);
-    v.y = v.y + *(f32 *)0x2157CC;
+    {
+        f32 center = *(f32 *)0x2157C8;
+        f32 dz;
+        f32 y;
+        v.x += hold - center;
+        y = v.y;
+        dz = (f32)r - center;
+        v.z += dz;
+        v.y = *(f32 *)0x2157CC + y;
+    }
     func_80291C08(D_80036664, &v);
 }

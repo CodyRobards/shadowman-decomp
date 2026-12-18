@@ -4,8 +4,7 @@ extern unsigned char D_102E00[];
     u32 __xr = (u32)(x); \
     u32 __a; \
     if (!(0xffffU < __xr)) { \
-        if (0x100U <= __xr) __a = 8; \
-        else __a = 0; \
+        __a = (__xr >= 0x100U) << 3; \
     } else { \
         if (!(0xffffffU < __xr)) __a = 16; \
         else __a = 24; \
@@ -110,9 +109,12 @@ s64 func_8011D5C0(u64 n, u64 d) {
                 n1 = (n1 << bm) | (n0 >> b);
                 n0 = n0 << bm;
                 UDIV(q0, n1, n2, n1, d1);
-                do { do { do { do { prod = (u64)q0 * (u64)d0; } while (0); } while (0); } while (0); } while (0);
-                m1 = (u32)(prod >> 32);
-                m0 = (u32)prod;
+                {
+                    DIu product;
+                    product.ll = (u64)q0 * (u64)d0;
+                    m1 = product.s.high;
+                    m0 = product.s.low;
+                }
                 if (m1 > n1 || (m1 == n1 && m0 > n0)) {
                     m0 -= d0;
                     q0--;

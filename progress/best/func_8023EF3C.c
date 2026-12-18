@@ -1,99 +1,132 @@
-void func_8023EF3C(f32 *m, f32 *q) {
-    f32 m0, m3, m6, m1, m4, m7, m2, m5, m8;
-    f32 l0, l1, l2;
-    f32 c640, c648;
-    f32 s0, s1, s2;
-    f32 w, x, y, z;
-    f32 s;
-    f32 p, qq;
-    f32 best, t1, t2, t3;
-    s32 i;
-
-    m0 = m[0]; m3 = m[3]; m6 = m[6];
-    m1 = m[1]; m4 = m[4]; m7 = m[7];
-    m2 = m[2]; m5 = m[5]; m8 = m[8];
-    l0 = m0 * m0 + m3 * m3 + m6 * m6;
-    l1 = m1 * m1 + m4 * m4 + m7 * m7;
-    l2 = m2 * m2 + m5 * m5 + m8 * m8;
-    w = x = y = z = 0.0f;
-    c640 = *(f32 *)0x202640;
-    if (*(f32 *)0x202644 < (c640 - l0) * (c640 - l0)
-                         + (c640 - l1) * (c640 - l1)
-                         + (c640 - l2) * (c640 - l2)) {
-        c648 = *(f32 *)0x202648;
-        if (c648 < l0) {
-            s0 = c640 / (f32)sqrt((f64)l0);
-            m0 *= s0; m3 *= s0; m6 *= s0;
-        }
-        if (c648 < l1) {
-            s1 = c640 / (f32)sqrt((f64)l1);
-            m1 *= s1; m4 *= s1; m7 *= s1;
-        }
-        if (c648 < l2) {
-            s2 = c640 / (f32)sqrt((f64)l2);
-            m2 *= s2; m5 *= s2; m8 *= s2;
-        }
+void func_8023EF3C(f32 *m, f32 *q)
+{
+  f32 m0;
+  f32 m3;
+  f32 m6;
+  f32 m1;
+  f32 m4;
+  f32 m7;
+  f32 m2;
+  f32 m5;
+  f32 m8;
+  f32 l0;
+  f32 l1;
+  f32 l2;
+  f32 c640;
+  f32 c648;
+  f32 s0;
+  f32 s1;
+  f32 s2;
+  f32 w;
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 s;
+  f32 p;
+  f32 qq;
+  f32 best;
+  f32 t1;
+  f32 t2;
+  f32 t3;
+  s32 i;
+  m0 = m[0]; m3 = m[3]; m6 = m[6];
+  m1 = m[1]; m4 = m[4]; m7 = m[7];
+  m2 = m[2]; m5 = m[5]; m8 = m[8];
+  l0 = ((m0 * m0) + (m3 * m3)) + (m6 * m6);
+  l1 = ((m4 * m4) + (m1 * m1)) + (m7 * m7);
+  l2 = ((m2 * m2) + (m5 * m5)) + (m8 * m8);
+  w = (x = (y = (z = 0.0f)));
+  c640 = *((f32 *) 0x202640);
+  if ((*((f32 *) 0x202644)) < ((((c640 - l0) * (c640 - l0)) + ((c640 - l1) * (c640 - l1))) + ((c640 - l2) * (c640 - l2))))
+  {
+    c648 = *((f32 *) 0x202648);
+    if (c648 < l0)
+    {
+      s0 = c640 / ((f32) sqrt((f64) l0));
+      m0 *= s0; m3 *= s0; m6 *= s0;
     }
-    l2 = *(f32 *)0x20264C;
-    p = (m0) + (l2);
-    qq = l2 - m0;
-    best = p + m4 + m8;
-    t1 = p - m4 - m8;
-    t2 = qq + m4 - m8;
-    t3 = qq - m4 + m8;
-    i = 0;
-    if (best < t1) {
-        i = 1;
-        best = t1;
+    if (c648 < l1)
+    {
+      s1 = c640 / ((f32) sqrt((f64) l1));
+      m1 *= s1; m4 *= s1; m7 *= s1;
     }
-    if (best < t2) {
-        i = 2;
-        best = t2;
+    if (c648 < l2)
+    {
+      s2 = c640 / ((f32) sqrt((f64) l2));
+      m2 *= s2; m5 *= s2; m8 *= s2;
     }
-    if (best < t3) {
-        i = 3;
-        best = t3;
-    }
-    if (best < *(f32 *)0x202650) {
-        q[0] = l2;
-        q[1] = 0.0f;
-        q[2] = 0.0f;
-        q[3] = 0.0f;
-        return;
-    }
-    switch (i) {
+  }
+  l2 = *((f32 *) 0x20264C);
+  p = m0 + l2;
+  qq = l2 - m0;
+  best = (p + m4) + m8;
+  t1 = (p - m4) - m8;
+  t2 = (qq + m4) - m8;
+  t3 = (qq - m4) + m8;
+  i = 0;
+  if (best < t1)
+  {
+    i = 1;
+    best = t1;
+  }
+  if (best < t2)
+  {
+    i = 2;
+    best = t2;
+  }
+  if (best < t3)
+  {
+    i = 3;
+    best = t3;
+  }
+  if (best < (*((f32 *) 0x202650)))
+  {
+    q[0] = l2;
+    q[1] = 0.0f;
+    q[2] = 0.0f;
+    q[3] = 0.0f;
+    return;
+  }
+  switch (i)
+  {
     case 0:
-        w = best;
-        y = m2 - m6;
-        x = m7 - m5;
-        z = m3 - m1;
-        break;
+      w = best;
+      y = m2 - m6;
+      x = m7 - m5;
+      z = m3 - m1;
+      break;
+
     case 1:
-        w = m7 - m5;
-        z = m2 + m6;
-        y = m3 + m1;
-        x = best;
-        break;
+      w = m7 - m5;
+      z = m2 + m6;
+      y = m3 + m1;
+      x = best;
+      break;
+
     case 2:
-        w = m2 - m6;
-        y = best;
-        x = m3 + m1;
-        z = m7 + m5;
-        break;
+      w = m2 - m6;
+      y = best;
+      x = m3 + m1;
+      z = m7 + m5;
+      break;
+
     case 3:
-        w = m3 - m1;
-        y = m7 + m5;
-        x = m2 + m6;
-        z = best;
-        break;
-    }
-    s = *(f32 *)0x202654 / __builtin_sqrtf(best);
-    if (w < 0.0f) {
-        s = -s;
-    }
-    q[0] = w * s;
-    q[1] = x * s;
-    q[2] = y * s;
-    q[3] = z * s;
+      w = m3 - m1;
+      y = m7 + m5;
+      x = m2 + m6;
+      z = best;
+      break;
+
+  }
+
+  s = (*((f32 *) 0x202654)) / __builtin_sqrtf(best);
+  if (w < 0.0f)
+  {
+    s = -s;
+  }
+  q[0] = w * s;
+  q[1] = x * s;
+  q[2] = y * s;
+  q[3] = z * s;
 }
 
