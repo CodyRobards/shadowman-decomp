@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3_73A60;
 typedef struct { u8 pad0[0x24]; V3_73A60 pos; } P_73A60;
 typedef struct { u8 pad0[0x40]; u8 type; u8 pad41[0x97]; f32 floorY; s32 surf; s16 kind; } G_73A60;
@@ -39,3 +39,4 @@ f32 func_80273A60(V3_73A60 pos) {
     }
     return y;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx80226BCC;
 typedef struct { f32 x, y, z; } V80226BCC;
 typedef struct { u8 pad0[0x3C]; u8 unk3C[0x24]; V80226BCC vel; } O80226BCC;
@@ -78,3 +78,4 @@ void func_80226BCC(void)
         o->vel.z -= D_80059410.z;
     }
 }
+

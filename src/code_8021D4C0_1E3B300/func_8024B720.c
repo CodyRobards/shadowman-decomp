@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { u32 state; s32 timer; } SA;
 typedef struct { s32 a; s32 reload; s32 max; } SCfg;
 typedef struct { s32 pos; s32 pad; s32 pad2; s32 pad3; SCfg *cfg; } SB;
@@ -44,3 +44,4 @@ void func_8024B720(void *arg0) {
         break;
     }
 }
+

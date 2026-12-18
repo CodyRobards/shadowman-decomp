@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { u32 start; u32 end; u32 count; s16 state[16]; } AdpcmLoop;
 typedef struct { u32 start; u32 end; u32 count; } RawLoop;
 typedef struct { s32 order; s32 npredictors; s16 book[1]; } AdpcmBook;
@@ -90,3 +90,4 @@ void func_80119E54(void *filter, s32 paramID, void *param)
         break;
     }
 }
+

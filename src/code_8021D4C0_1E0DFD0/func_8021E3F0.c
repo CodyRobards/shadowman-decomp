@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -44,3 +44,4 @@ GfxWords *func_8021E3F0(GfxWords *gdl, u8 siz, s32 fmt, void *img, s16 width, s1
     }
     return gdl;
 }
+

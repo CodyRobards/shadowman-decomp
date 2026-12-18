@@ -1,5 +1,5 @@
-#include "common_local_source_30064773264.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -44,3 +44,4 @@ block_6:
         *(s8 *)((u8 *)arg0 + 0x56) = func_802BA180(*(s16 *)((u8 *)arg2 + 0x52), temp_a1);
     }
 }
+

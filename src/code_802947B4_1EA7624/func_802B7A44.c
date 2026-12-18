@@ -1,5 +1,5 @@
-#include "common_local_source_30064773251.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern float D_8007DB8C;
 u32 func_80113AD0(void);
 s32 func_8011BA20();
@@ -256,3 +256,4 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
     func_802BA2B0(4, ((Rec_func_802B7A44_arg0 *) arg0)->m0, ((Rec_func_802B7A44_arg0 *) arg0)->m8);
   }
 }
+

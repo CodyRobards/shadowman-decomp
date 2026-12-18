@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern void *D_8007AFF8;
 extern int D_8007B0C0;
 extern float D_0021437C;
@@ -13,3 +13,4 @@ void func_80278E54(void) {
     func_8023E724(*(int *)((char *)D_8007AFF8 + 0x10C), 0x1B, sp10, D_8007B0C0 + 0x144);
     func_80278DA0();
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 pad0; f32 minR; f32 maxR; u8 mC; u8 lo; u8 hi; u8 padF; u16 a10; u16 a12; } E_D6F8;
 typedef struct { u8 pad0[0x5A]; s16 m5A; u8 pad5C[0x24]; f32 m80; u8 pad84[0x1A]; s16 m9E; } G_D6F8;
 s32 func_80113AD0(void);

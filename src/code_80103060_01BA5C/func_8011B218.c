@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 void func_8011B218(s32 *arg0, s32 arg1) {
     s32 *temp_a0;
     s32 *temp_v0;
@@ -41,3 +41,4 @@ void func_8011B218(s32 *arg0, s32 arg1) {
         } while (temp_t0 >= var_a3);
     }
 }
+

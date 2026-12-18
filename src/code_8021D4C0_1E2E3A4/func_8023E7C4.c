@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[0x24];
     f32 x, y, z;
@@ -49,3 +49,4 @@ void func_8023E7C4(u8 *arg0, u8 *arg1) {
         out[2] = sp18[2];
     }
 }
+

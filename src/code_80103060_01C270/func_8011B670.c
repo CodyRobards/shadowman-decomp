@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern f64 fabs(f64);
 f64 func_8011B670(f64 arg0, f64 arg1) {
     f64 q;

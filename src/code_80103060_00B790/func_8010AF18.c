@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_80105B78();
 u32 func_8010B054();
 s32 func_80113D60();
@@ -49,3 +49,4 @@ void func_8010AF18(void) {
 hang:
     for (;;) { }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* identical to alSynStopVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -52,3 +52,4 @@ void alSynStopVoice(void *synth, void *voice) {
         }
     }
 }
+

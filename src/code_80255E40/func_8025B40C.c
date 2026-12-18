@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern u8 D_8002E088[];
 
 void func_8025B40C(void *arg0) {
@@ -17,3 +17,4 @@ void func_8025B40C(void *arg0) {
         base[D_8002E088[i] * 0x12 + 2] = var_a2 + i;
     }
 }
+

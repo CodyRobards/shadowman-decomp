@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern s32 D_8002D2B4;
 extern void **D_8002E0A0;
 extern s32 *D_80030C54;
@@ -61,3 +61,4 @@ void func_8023959C(void (*arg0)(void *, void *)) {
         n = next;
     }
 }
+

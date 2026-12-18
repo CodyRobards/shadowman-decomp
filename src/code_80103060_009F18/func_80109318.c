@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef s16 (*Cb80109318)(s16);
 typedef struct { s32 unk0; Cb80109318 cb1; Cb80109318 cb2; } E80109318;
 s32 func_80108908(s16, s8, s8, s16, f32, u8);

@@ -1,5 +1,5 @@
-#include "common_local_source_30064772538.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 s32 func_80104C50();
 s32 func_80104DE0();
@@ -46,3 +46,4 @@ void func_8026E0BC(s32 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4) {
         func_80104DE0(temp_v0);
     }
 }
+

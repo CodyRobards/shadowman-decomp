@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 void func_802398C8(f32 *arg0, f32 *arg1, f32 *arg2) {
     u32 j;
     u32 base;
@@ -38,3 +38,4 @@ rows: {
     }
     if (base < 9) goto rows;
 }
+

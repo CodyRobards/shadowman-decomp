@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 a, b, c, d, e; } Blk5;
 typedef struct { s32 pad[3]; s32 w; } DB68;
 typedef struct { u8 pad0[0xD2]; u16 flags; } Ent8A;
@@ -74,3 +74,4 @@ void func_80228A8C(void) {
         D_80059648->mid->ent->flags |= 0x80;
     }
 }
+

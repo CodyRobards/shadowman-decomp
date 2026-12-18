@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern s32 D_8002D270;
 extern s32 D_800590C0;
 extern u8 D_8005E6C0[];
@@ -40,3 +40,4 @@ void func_80230DF8(u32 arg0) {
         a3 += 3;
     } while (t0 < 2);
 }
+

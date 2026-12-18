@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern s32 func_8023A0DC(f32, f32, f32, f32 *, void *);
 extern u8 *D_8005EA2C;
 

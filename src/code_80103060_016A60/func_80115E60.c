@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80039B10 in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to func_80039AD0 (matched), with its names changed by decompdecomp */
 s32 func_80118330(void);
@@ -15,3 +15,4 @@ s32 func_80115E60(void) {
     func_80118350(temp_v0);
     return temp_s0;
 }
+

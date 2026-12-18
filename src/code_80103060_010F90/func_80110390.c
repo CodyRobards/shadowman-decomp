@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in alSynStartVoice in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Layouts used by func_80110390 (audio synth, libaudio). */
 #define AL_EVT_START_VOICE 0xE
@@ -35,3 +35,4 @@ void func_80110390(AlSynth *synth, AlVoice *voice, s32 param) {
         }
     }
 }
+

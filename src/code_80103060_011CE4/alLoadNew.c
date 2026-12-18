@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in alLoadNew in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 func_80112120(void *a0, void *fn2, void *fn3, s32 n4);
@@ -16,3 +16,4 @@ void alLoadNew(void *arg0, s32 (*arg1)(void *), s32 arg2) {
     *(s32 *)((s8 *)arg0 + 0x40) = 1;
     *(s32 *)((s8 *)arg0 + 0x44) = 0;
 }
+

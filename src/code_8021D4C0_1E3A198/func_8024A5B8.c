@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { int state; int handle; } Inner;
 typedef struct { char pad[0x8]; int a; } Dummy;
 extern int func_8026E2F4(int);
@@ -33,3 +33,4 @@ void func_8024A5B8(void *arg0) {
         }
     }
 }
+

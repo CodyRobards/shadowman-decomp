@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     void *unk0;
     s32 unk4[4];
@@ -104,3 +104,4 @@ void func_80246DA8(Arg6DA8 *arg0) {
     arg0->unkC = 0;
     D_80072BB4 = arg0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_30064772742.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V7FAD0;
 typedef struct { u8 pad0[0x18]; V7FAD0 unk18; V7FAD0 unk24; } O7FAD0;
 typedef struct {

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern struct { s16 id; char pad[0x1E]; } D_80030630[];
 extern s8 D_80074C34;
 extern s8 D_80074C35;
@@ -19,3 +19,4 @@ void func_8025F15C(s16 arg0) {
     D_80074C35 = 0;
     D_80074C34 = 0;
 }
+

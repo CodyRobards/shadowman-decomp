@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern unsigned char D_800755D9;
 volatile long func_80231D44(f32, f32, f32, s32);
 s32 func_802D0B28();
@@ -34,3 +34,4 @@ void func_802BDFA8(f32 arg0, f32 arg1, f32 arg2)
     while (var_s2 < temp_s3);
   }
 }
+

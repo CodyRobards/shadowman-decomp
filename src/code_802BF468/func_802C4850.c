@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_8023DF7C(s32*,s32*,s32,s16,s32,s32); s32 func_802C2F30(void); s32 func_802C2FE4(void); s32 func_802C3274(void); s32 func_802C382C(void); s32 func_802C3934(f32); s32 func_802C3E58(void); s32 func_802C413C(void); s32 func_802CC190(void); extern f32 D_8002D418; extern s32 D_8002D420; extern s32 D_80075518,D_80075568;
 void func_802C4850(void){s32 a,b;
   u8 *temp; if(D_8002D420&0x01800020){if(D_8002D420&0x800004){a=0x62;func_8023DF7C(&D_80075568,&D_80075518,a,0xA,0x4B,2);

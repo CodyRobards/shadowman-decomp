@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in _loadBuffer in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to func_80112E2C in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80112E2C in V-RALLY (matched), with its names changed by decompdecomp */
@@ -8214,3 +8214,4 @@ Acmd *func_80112E2C(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
     return ptr;
 
 }
+

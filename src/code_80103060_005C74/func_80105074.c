@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_80103878(s32, s32, s32);
 s32 func_80104A14(s32);
 extern s32 *D_8004ADE0;
@@ -57,3 +57,4 @@ void func_80105074(s32 *arg0, s32 arg1, Obj80105074 *arg2) {
         }
     } while (tag != 0x454E4421);
 }
+

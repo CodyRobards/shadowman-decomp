@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 void *func_801088D4();
 volatile unsigned short func_80116EB0(void *, void *, s32);
 extern s8 D_8001FDA4[];
@@ -35,3 +35,5 @@ void func_80107D8C(s32 arg0, s16 arg1, s32 arg2, s32 arg3)
     func_80116EB0(&D_8004DF20, temp_v0, 1);
   }
 }
+
+

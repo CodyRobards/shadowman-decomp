@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 
@@ -30,3 +30,4 @@ void func_8023B630(f32 *arg0, f32 *arg1, f32 *arg2) {
     arg1[10] = arg2[1];
     arg1[11] = arg2[2];
 }
+

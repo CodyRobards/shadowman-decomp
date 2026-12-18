@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     u8 dummy;
     u8 txsize;
@@ -62,3 +62,4 @@ s32 func_80115120(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) {
     func_801157D0();
     return ret;
 }
+

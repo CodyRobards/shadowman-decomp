@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern struct { s32 a; f32 b; f32 c; } D_80045680;
 extern short D_80075518;
 extern int D_80075548;
@@ -48,3 +48,4 @@ void func_802CEF34(void) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_80108AAC();
 s32 func_80108B30();
 s32 func_8023DF7C();
@@ -36,3 +36,4 @@ tail:
         func_80268E6C(0, 0x3E8);
     }
 }
+

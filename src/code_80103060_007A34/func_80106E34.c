@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_80106EB4(); s32 func_801073F4(s32 *,s32); s32 func_80107424(s32 *,s32); s32 func_80107554(s16,s32,u8,u8 *); s32 func_80116EB0(s32 *,void *,s32); s32 func_801171A0(void *); s32 func_80118370(s32,s32); s32 func_80118410(s32,s32); extern s32 D_8004C648,D_8004C798;
 void func_80106E34(void *arg0) {
  if (*(*(u8 **)((char*)arg0+0x18)) == 0xFF) {

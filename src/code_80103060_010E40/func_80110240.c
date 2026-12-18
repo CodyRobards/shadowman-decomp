@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 void *__allocParam();
 
 void func_80110240(void *arg0, void *arg1, f32 arg2) {
@@ -17,3 +17,4 @@ void func_80110240(void *arg0, void *arg1, f32 arg2) {
         }
     }
 }
+

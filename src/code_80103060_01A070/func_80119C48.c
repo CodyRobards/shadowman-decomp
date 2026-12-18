@@ -1,5 +1,5 @@
-#include "common_local_source_30064771501.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Awords19C48;
 typedef union { Awords19C48 words; long long int force; } Acmd19C48;
 typedef struct { u8 pad_0[0x28]; s32 *unk_28; u8 pad_2C[0xC]; s32 unk_38; } S19C48;
@@ -63,3 +63,5 @@ Acmd19C48 *func_80119C48(S19C48 *arg0_in, s16 *arg1, s32 count, s32 arg3, Acmd19
     }
     return ptr;
 }
+
+

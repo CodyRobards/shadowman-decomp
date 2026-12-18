@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Words3_802A1DE0;
 typedef struct {
     u8 pad_00[0x18];
@@ -118,3 +118,4 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
         }
     }
 }
+

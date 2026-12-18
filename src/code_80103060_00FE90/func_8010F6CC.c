@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_8010F290(void *, s32);
 s32 alEvtqNextEvent(void *, void *);
 s32 func_8010F9A4(void *, s16 *, s32);
@@ -30,3 +30,4 @@ s32 func_8010F6CC(void *arg0)
     }
   }
 }
+

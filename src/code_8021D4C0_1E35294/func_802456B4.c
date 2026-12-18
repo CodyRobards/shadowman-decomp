@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_802456B4(s32 arg0, s32 arg1) {
     s32 v;
     if (arg0 < 0) {
@@ -16,3 +16,4 @@ s32 func_802456B4(s32 arg0, s32 arg1) {
     }
     return v;
 }
+

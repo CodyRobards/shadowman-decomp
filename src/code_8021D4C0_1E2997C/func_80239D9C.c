@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 typedef struct { u8 pad0[0xDC]; f32 mDC; u8 padE0[0x18]; f32 mF8; } S9D9C;
@@ -42,3 +42,4 @@ void func_80239D9C(f32 *arg0, f32 *arg1) {
     arg1[4] *= D_8005EA2C->mDC;
     arg1[5] *= D_8005EA2C->mDC;
 }
+

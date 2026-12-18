@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } MBWords;
 typedef union { MBWords words; long long int align; } MBAcmd;
 struct MBFilter;
@@ -29,3 +29,4 @@ MBAcmd *pad_80112140(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, MB
     }
     return ptr;
 }
+

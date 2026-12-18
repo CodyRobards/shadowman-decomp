@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern s32 (*D_800698B0)(s32 *, s32 *);
 s32 *func_80239240(s32 *arg0)
 {
@@ -32,3 +32,4 @@ s32 *func_80239240(s32 *arg0)
   }
   do { s3 = NULL; s1 = NULL; p = s2; while (p != NULL) { next = (s32 *) (*p); if (D_800698B0(s4, p) < 0) { *p = (s32) s3; s3 = p; } else { *p = (s32) s1; s1 = p; } p = next; } s1 = func_80239240(s1); s3 = func_80239240(s3); p = s1; if ((*s1) != 0) { do { p = (s32 *) (*p); } while ((*p) != 0); } *p = (s32) s3; return s1; } while (0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct 
 {
   u8 b[43];
@@ -131,3 +131,5 @@ s32 __repair_phase_a;
   D_8007C32A = func_80228FE0(D_8007C340, D_219F50);
   return 1;
 }
+
+

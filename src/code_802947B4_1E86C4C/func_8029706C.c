@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3_706C;
 typedef struct { f32 m[3][3]; f32 t[3]; f32 pad[4]; } Mtx_706C;
 typedef struct { u8 pad[0x40]; Mtx_706C *mtx; } Obj_706C;
@@ -37,3 +37,4 @@ void func_8029706C(s32 which, Vec3_706C *out) {
     }
     xform_706C(&D_80075518, idx, v, out);
 }
+

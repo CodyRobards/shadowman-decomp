@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in alFxPull in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80112530 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct { u32 w0, w1; } Acmd;
@@ -128,3 +128,4 @@ Acmd *func_80112530(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acm
     aDMEMMove(ptr++, output, 0x6C0, outCount << 1);
     return ptr;
 }
+

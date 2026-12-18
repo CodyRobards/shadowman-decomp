@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 
@@ -17,3 +17,4 @@ void func_80109A1C(s8 *arg0) {
         func_802391FC(arg0);
     }
 }
+

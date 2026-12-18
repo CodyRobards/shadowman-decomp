@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { u16 a; u8 pad[0x10]; } Ent;
 typedef struct { u8 pad0[0x14]; Ent *ents; u8 pad1[0x18]; u16 count; } Inner;
 typedef struct { u8 pad[0x64]; Inner *in; } Outer;
@@ -16,3 +16,4 @@ void func_8026199C(Outer *arg0) {
         } while (i < in->count);
     }
 }
+

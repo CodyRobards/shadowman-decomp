@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 f32 func_8022EBE8(f32);
 f32 func_8022EC3C(f32);
 s32 func_80299D50(s32, f32 *, s32 *, f32, f32, s32);
@@ -138,3 +138,4 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
     *((s32 *) (inline_fn(arg0) + 0x30)) = 0;
   }
 }
+

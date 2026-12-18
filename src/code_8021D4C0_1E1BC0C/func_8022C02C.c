@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern s32 D_8005979C;
 volatile char func_80103480(s32 *, s32, s32, s32);
 void func_8022C02C(u8 *arg0)
@@ -32,3 +32,5 @@ void func_8022C02C(u8 *arg0)
   }
   func_80103480(*((s32 **) (arg0 + 0xC)), D_8005979C, (arg0[4] * arg0[5]) * 4, i);
 }
+
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x2750]; u32 seed; } RandState;
 
 s32 func_8011BEDC(void) {
@@ -10,3 +10,4 @@ s32 func_8011BEDC(void) {
     st->seed = v;
     return (v >> 0x10) & 0x7FFF;
 }
+

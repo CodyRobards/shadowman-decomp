@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 w[20]; } S_80103170_Blk;
 extern S_80103170_Blk *D_8002D210;
 extern S_80103170_Blk D_800597C8;
@@ -17,3 +17,4 @@ void func_80103170(void)
   func_80116200(D_800278A0 + (D_8001E404[D_80000300] * 0x50));
   osViBlack(1);
 }
+

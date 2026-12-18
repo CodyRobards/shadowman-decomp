@@ -1,5 +1,5 @@
-#include "common_local_source_30064771574.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     s16 x, y, w, h, srcW, srcH;
     s32 tex;
@@ -61,3 +61,4 @@ void func_8021F8CC(f32 x, f32 y, f32 cx, f32 cy, f32 sx, f32 sy, s16 w, s16 h, s
         }
     }
 }
+

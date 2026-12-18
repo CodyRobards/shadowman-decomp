@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* Partial candidate from function #85899348443 in project #20; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -28,3 +28,4 @@ s32 func_801176C0(s32 arg0) {
 block_4:
     return ((u32) (arg0 + 0x60000000) <= 0x1FFFFFFFU) ? arg0 & 0x1FFFFFFF : func_80118480();
 }
+

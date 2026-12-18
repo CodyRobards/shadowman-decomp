@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s8 a, b, c; } T3;
 extern T3 D_2D70E0;
 extern u8 D_8007DC06;
@@ -12,3 +12,4 @@ void func_802DAB7C(void *arg0) {
     D_8007DC06 = ((s8 *)&buf)[i];
     func_8022953C(arg0);
 }
+

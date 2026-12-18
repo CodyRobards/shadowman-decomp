@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { s16 f0; u8 pad_2[2]; f32 px, py, pz; f32 f10; f32 f14; f32 f18; u8 f1C; u8 f1D; u8 f1E; u8 pad_1F; f32 qx, qy, qz; void *owner; s32 f30; u8 pad_34[0x14]; f32 f48; u8 pad_4C[0x10]; } Rec;
 typedef struct { s32 state; u8 pad4[0xC]; V3 saved; u8 pad1C[0x10]; Rec *recs[3]; } Data;
@@ -81,3 +81,4 @@ void func_80259F34(Actor *arg0) {
         } while (i < 3);
     }
 }
+

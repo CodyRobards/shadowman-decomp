@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Words802972BC;
 typedef struct { f32 x, y, z; } Vec802972BC;
 typedef struct { Vec802972BC pos; u8 padC[0xC]; Vec802972BC vel; u8 pad24[0x24]; void *unk48; } Obj802972BC;
@@ -30,3 +30,4 @@ void func_802972BC(Obj802972BC *arg0) {
     arg0->pos.y += arg0->vel.y * D_8007DB78.unk14;
     arg0->pos.z += arg0->vel.z * D_8007DB78.unk14;
 }
+

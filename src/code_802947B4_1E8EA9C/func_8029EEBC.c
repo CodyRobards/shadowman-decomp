@@ -1,5 +1,5 @@
-#include "common_local_source_30064773000.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V29EEBC;
 typedef struct { s16 x, y, z, flag, s, t; s32 color; } Vtx29EEBC;
 typedef struct { u8 pad0[4]; u8 w; u8 h; } Tex29EEBC;
@@ -82,3 +82,4 @@ void func_8029EEBC(Obj29EEBC *arg0) {
         }
     }
 }
+

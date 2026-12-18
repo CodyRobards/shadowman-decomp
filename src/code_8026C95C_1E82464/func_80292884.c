@@ -1,5 +1,5 @@
-#include "common_local_source_30064772894.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 pad0; s32 pad4; s32 f8; u32 fC; s32 f10; } Ctx;
 extern Ctx D_80036920;
 extern s32 *D_80036934;
@@ -34,3 +34,4 @@ s32 func_80292884(void)
   }
   return count;
 }
+

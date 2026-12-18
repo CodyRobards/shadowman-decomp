@@ -1,5 +1,5 @@
-#include "common_local_source_30064773721.h"
-
+#include "decompdecomp_sync_bd3b318479f94f3c5419.h"
+#line 1 "func.c"
 extern char D_8007E680[];
 extern s8 D_8004EE30;
 
@@ -41,3 +41,4 @@ void func_802DCF28(s32 zero_count) {
     *pif = cmd;
     ((u8 *)pif)[6] = 0xFE;
 }
+

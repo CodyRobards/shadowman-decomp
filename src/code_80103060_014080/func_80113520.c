@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 m[4][4]; } Mtx;
 static __inline__ void identF(float mf[4][4]) {
   int i, j;
@@ -30,3 +30,4 @@ static __inline__ void f2l(float mf[4][4], Mtx *m) {
   }
 }
 void func_80113520(Mtx *m){float mf[4][4];identF(mf);f2l(mf,m);}
+

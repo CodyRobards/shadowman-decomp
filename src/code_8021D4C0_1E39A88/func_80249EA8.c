@@ -1,5 +1,5 @@
-#include "common_local_source_30064772137.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern s32 func_80109318(s32, void *, s32);
 extern f64 func_8011BDB0(f64);
 extern s32 func_80239C38(void *, void *);
@@ -108,3 +108,5 @@ void func_80249EA8(Arg *arg0) {
         o->p58.z = o->p24.z;
     }
 }
+
+

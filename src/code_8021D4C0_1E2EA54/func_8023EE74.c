@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 void func_8023EE74(f32 *q, f32 *m)
 {
     f32 x = q[0];
@@ -21,3 +21,4 @@ void func_8023EE74(f32 *q, f32 *m)
     m[7] = 2.0f * (z * w + y * x);
     m[8] = xx - yy - zz + ww;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_30064771085.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 typedef struct Node { struct Node *next; u32 flags; u32 base; u32 flags_size; } Node;
 typedef struct Pool { u32 pad0; Node *head; } Pool;
 s32 func_80103A48(void);
@@ -41,3 +41,4 @@ s32 func_801038FC(u32 arg0, s32 arg1) {
  } while (cur);
  return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct Node { struct Node *next; u16 key; u16 cnt; u32 pad[2]; u8 *list; } Node;
 extern Node D_8004CA1C;
 extern char D_8004BD48[];
@@ -37,3 +37,4 @@ void func_80107018(s32 *arg0) {
     }
     func_80116EB0(arg0[2], n, 1);
 }
+

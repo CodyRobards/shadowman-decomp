@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 void func_80250D5C(void *arg0, void *arg1) {
     s32 i;
     char *v1;
@@ -24,3 +24,4 @@ do {
     i++;
     if (i < 8) goto loop;
 }
+

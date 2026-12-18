@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 void *func_80103878(s32, s32, s32);
 void *func_801043F8(s32, s32, s32);
 void func_80103B98(void *);
@@ -91,3 +91,4 @@ void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
     func_80104DE0(file);
     owner->model = model;
 }
+

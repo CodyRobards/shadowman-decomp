@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     s32 status;
     void *queue;
@@ -101,3 +101,4 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     pfs->status |= 1;
     return ret;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_801176C0(s32);
 u8 *memcpy(u8 *, u8 *, s32);
 typedef struct {
@@ -32,3 +32,4 @@ S_801158E0 *func_801158E0(S_801158E0 *arg0)
   if (p->unk38 != 0) p->unk38 = func_801176C0(p->unk38);
   return ret;
 }
+

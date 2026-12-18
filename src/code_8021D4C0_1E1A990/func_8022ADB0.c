@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_80104980(s16, s32, s32, s32 *);
 s32 func_80104BC0(s32, s16);
 s32 func_802304E0(s32);
@@ -171,3 +171,4 @@ void *func_8022ADB0(s32 arg0, s16 arg1, void *arg2)
   }
   return hdr;
 }
+

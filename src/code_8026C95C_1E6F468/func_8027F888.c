@@ -1,5 +1,5 @@
-#include "common_local_source_30064772740.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_80113AD0();
 void func_8023B714(void *, void *, void *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
@@ -39,3 +39,4 @@ void func_8027F888(void)
   D_8007AFF8->unk90 = 1;
   D_8007AFF8->unkA0 = (func_80113AD0() & 0xFF) + 0x7F;
 }
+

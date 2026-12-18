@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern u32 D_8002D174;
 extern f32 D_8002D178[];
 void func_80229114(s32 arg0) {
@@ -17,3 +17,4 @@ void func_80229114(s32 arg0) {
         *p = v;
     }
 }
+

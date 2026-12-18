@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec8028702C;
 typedef struct { u8 a, b, c; } Weights8028702C;
 typedef struct { u8 unk0; u8 unk1; u8 pad2[2]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[0x110]; Weights8028702C *weights; } Obj8028702C;
@@ -71,3 +71,4 @@ void *func_8028702C(Obj8028702C *obj) {
     }
     return ret;
 }
+

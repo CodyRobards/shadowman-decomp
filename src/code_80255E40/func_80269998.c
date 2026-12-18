@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* identical to func_80269894 (matched), with its names changed by decompdecomp */
 extern u8 D_80030F28[];
 extern u16 D_80030F08, D_80030F0A, D_80030F0C;
@@ -18,3 +18,4 @@ void func_80269998(void) {
         func_8026A714(D_80030F28, 10.0f, (f32)D_80075AA8.a, 10000.0f, 0);
     }
 }
+

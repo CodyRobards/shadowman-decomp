@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_802364D0(s32);
 void func_80241EAC(void);
 extern s32 D_8005E9FC;
@@ -20,3 +20,4 @@ void func_80241DC0(void) {
         p->e = func_802364D0(D_8005E9FC) * 2;
     }
 }
+

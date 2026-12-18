@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x; f32 y; f32 z; } Vec;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[3]; s32 unk44; u8 pad48[0x24]; f32 unk6C; Vec unk70; } Actor;
 typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
@@ -43,3 +43,4 @@ s32 func_8026F9B4(s32 arg0) {
     }
     return r;
 }
+

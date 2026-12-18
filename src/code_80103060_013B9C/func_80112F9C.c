@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_801176C0(void *a);
 
 void *func_80112F9C(void *arg0, s32 arg1, s32 arg2, void *arg3)
@@ -22,3 +22,4 @@ void *func_80112F9C(void *arg0, s32 arg1, s32 arg2, void *arg3)
     *((s32 *) ((char *) arg0 + 0x2C)) = 0;
     return new_var;
 }
+

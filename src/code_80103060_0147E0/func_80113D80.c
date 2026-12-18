@@ -1,5 +1,5 @@
-#include "common_local_source_30064771398.h"
-
+#include "decompdecomp_sync_af4c5b9c2d4ed98cfd3b.h"
+#line 1 "func.c"
 extern s32 D_800285C0;
 s32 func_80113D80(s32 frequency)
 {
@@ -38,3 +38,5 @@ s32 func_80113D80(s32 frequency)
   *((volatile u32 *) 0xA4500008) = 1;
   return D_800285C0 / ((s32) dacRate);
 }
+
+

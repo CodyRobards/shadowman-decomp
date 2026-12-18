@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern s32 D_8005E9FC;
 u16 func_8023648C(s32);
 typedef struct {
@@ -31,3 +31,4 @@ void func_80233578(Rec80233578 *p, s32 n)
     p++;
   } while (--n);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_801154E0(u32 arg0) {
     s32 temp_v0;
     s32 var_a1;

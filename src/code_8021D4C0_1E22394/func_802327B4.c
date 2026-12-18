@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 a,b,c,d; f32 *p[6]; } __repair_item;
 extern f32 D_8005E6D0,D_8005E6D4,D_8005E6D8,D_8005E6DC,D_8005E6E0,D_8005E6E4;
 extern __repair_item D_8005E910[];

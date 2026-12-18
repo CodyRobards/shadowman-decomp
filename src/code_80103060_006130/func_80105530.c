@@ -1,5 +1,5 @@
-#include "common_local_source_30064771131.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 s32 func_801056DC(); s32 func_80105730();
 void func_80105530(void *arg0, s32 arg1, void *arg2) {
 u16 var_t0_2; s32 temp_a0,temp_a0_2,var_a3,var_a3_2,var_t0,var_t1,var_t1_2,var_t2,var_t4; u32 temp_a1_2,temp_v0_2; void *temp_v0_3,*var_t3;

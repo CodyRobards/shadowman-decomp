@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 unk30; f32 mtx[9]; } Cam;
 typedef struct { u8 pad[0x40]; u8 type; u8 pad41[3]; s32 flags; } Obj;
@@ -47,3 +47,4 @@ clear:
   if (D_8007AFF8->flags & 0x100)
     D_8007AFF8->flags &= ~0x100;
 }
+

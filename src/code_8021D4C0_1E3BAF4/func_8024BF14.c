@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V;
 typedef struct { s32 frame; u8 p[8]; s32 active; void *anim; } S;
 typedef struct { u8 p[8]; s32 count; } A;
@@ -34,3 +34,4 @@ void func_8024BF14(Arg *a) {
         if (s->frame == 0x15) d->timer = o->delay;
     }
 }
+

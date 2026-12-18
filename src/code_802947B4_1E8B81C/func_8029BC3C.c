@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 void *func_80296BC0();
 extern char D_80036D28[];
 
@@ -28,3 +28,4 @@ void *func_8029BC3C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
     }
     return temp_v0;
 }
+

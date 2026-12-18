@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef u64 OSTime;
 typedef void *OSMesg;
 typedef struct { void *a; void *b; s32 c; s32 d; s32 e; OSMesg *f; } OSMesgQueue;

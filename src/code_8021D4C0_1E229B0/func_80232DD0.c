@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_8023648C(s32);
 extern s32 D_8005E9FC;
 
@@ -24,3 +24,4 @@ void func_80232DD0(Vec80232DD0 *v, s32 count) {
         v++;
     } while (count != 0);
 }
+

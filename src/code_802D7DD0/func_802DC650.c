@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef union { struct { u8 bank; u8 page; } b; u16 ipage; } PageC650;
 typedef struct { PageC650 page[128]; } InodeC650;
 typedef struct { u32 game_code; u16 company_code; PageC650 start_page; u8 status; s8 reserved; u16 data_sum; u8 ext_name[4]; u8 game_name[16]; } DirC650;
@@ -82,3 +82,4 @@ s32 func_802DC650(PfsC650 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
     ret = func_80115120(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir, 0);
     return ret;
 }
+

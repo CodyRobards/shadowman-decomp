@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 #define arg0 p
 s32 func_80109318(s32, void *, s32);
 s32 func_80232BD8(void *, s32, s32);
@@ -65,3 +65,4 @@ void func_802A0B68(u8 *p)
     *((f32 *) (p + 0x14)) = (f32) (temp_fv0f - (*((f32 *) (D_8007DB88 + 4))));
   }
 }
+

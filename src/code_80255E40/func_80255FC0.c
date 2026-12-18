@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern s32 D_8002DF48[]; extern f32 D_8002DF90[]; extern f32 D_8002DF98[]; extern f32 D_80074BC0;
 void func_80255FC0(void *arg0) {
 int __repair_load_1C;
@@ -23,3 +23,4 @@ temp_v1_4=*(s32 *)((char *)temp_a2 + 0x18);if(__repair_load_1C!=temp_v1_4){temp_
   *(s8 *)((char *)temp_a2 + 0xc)=(s8)(*(s32 *)((char *)temp_a2 + 0x1c)==*(s32 *)((char *)temp_a2 + 0x14)); return;
  }
 }
+

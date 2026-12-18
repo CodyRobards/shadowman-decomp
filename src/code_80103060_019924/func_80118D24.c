@@ -1,5 +1,5 @@
-#include "common_local_source_30064771495.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 #define VA4(ap) ({ s32 _a = (*(ap) + 3) & ~3; *(ap) = _a + 4; _a; })
 #define VA8(ap) ({ s32 _a = (*(ap) + 7) & ~7; *(ap) = _a + 8; _a; })
 #define LL(p) (*(s64 *)&(p)->unk_00)

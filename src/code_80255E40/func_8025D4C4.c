@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct N { struct N *next; } N;
 void func_8025BF58(void *);
 extern s32 D_80052770[];
@@ -25,3 +25,4 @@ void func_8025D4C4(void) {
         D_80074BA8 = node;
     }
 }
+

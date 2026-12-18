@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8002D270 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_8004AD78[];
 s32 func_80104114(s32);
@@ -10,3 +10,4 @@ void func_80104130(void)
 {
     func_80104114(*(s32 *)((u8 *)&D_8004AD78));
 }
+

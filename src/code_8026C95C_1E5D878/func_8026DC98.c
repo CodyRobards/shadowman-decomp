@@ -1,5 +1,5 @@
-#include "common_local_source_30064772534.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 w[8]; } Words8;
 typedef struct { s16 unk0; s16 unk2; s32 unk4; s16 unk8; s16 unkA; } EntL;
 extern Words8 D_211DE4;
@@ -47,3 +47,4 @@ void func_8026DC98(void *arg0, s32 arg1, EntL *arg2) {
     while (i != -1);
     }
 }
+

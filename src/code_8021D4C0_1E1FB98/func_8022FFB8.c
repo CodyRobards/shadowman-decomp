@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { u16 id; u16 pad[3]; } Entry8022FFB8;
 extern Entry8022FFB8 *D_80059874;
 extern u16 D_80059880;
@@ -20,3 +20,4 @@ u32 func_8022FFB8(void) {
     }
     return count;
 }
+

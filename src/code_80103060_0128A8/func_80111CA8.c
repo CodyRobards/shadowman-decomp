@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f64 v[8]; } LogTable;
 extern LogTable D_00102238;
 #define K_RATE (*(f32 *)0x102278)
@@ -77,3 +77,4 @@ s16 func_80111CA8(f64 vol, f64 tgt, s32 count, u16 *ratel) {
     *ratel = (s32)((r - (f64)(f32)s) * K2E0);
     return s;
 }
+

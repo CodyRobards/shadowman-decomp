@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern u32 D_8002D170; extern s32 D_800458F0; extern s32 D_8004DA90; extern u32 D_80052768;
 s32 func_80108B30(void) {
     if (D_800458F0 != 0) return (u32)D_8002D170 >= (u32)D_80052768;

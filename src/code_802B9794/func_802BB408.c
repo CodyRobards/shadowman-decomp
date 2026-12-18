@@ -1,5 +1,5 @@
-#include "common_local_source_30064773298.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct {
     f32 x, y, z;
 } Vec3_802BB408;

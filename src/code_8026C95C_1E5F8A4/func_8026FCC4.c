@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct
 {
   f32 x;
@@ -58,3 +58,4 @@ void func_8026FCC4(V a, V b, f32 a6)
     t->flags |= 0x400;
   }
 }
+

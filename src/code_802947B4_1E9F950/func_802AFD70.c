@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_80113AD0();
 void func_8029B14C(f32 *, f32 *, f32, f32, s32);
 
@@ -20,3 +20,4 @@ void func_802AFD70(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     n = n - (n / 2) * 2;
     func_8029B14C(sp18, sp28, 0.95f, 25.0f, n + 1);
 }
+

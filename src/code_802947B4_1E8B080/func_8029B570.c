@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct 
 {
   f32 x;
@@ -72,3 +72,5 @@ void func_8029B570(Obj8029B570 *arg0)
     }
   }
 }
+
+

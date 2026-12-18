@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern char D_8007DB78[];
 extern char D_2D7100[];
 
@@ -23,3 +23,4 @@ s32 func_802DB2C4(s32 arg0) {
         off += 0x1C;
     }
 }
+

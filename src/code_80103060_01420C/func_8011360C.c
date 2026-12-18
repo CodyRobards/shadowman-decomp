@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in guMtxIdentF in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to func_8011360C in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 void func_8011360C(s32 *arg0)
@@ -30,3 +30,4 @@ void func_8011360C(s32 *arg0)
     arg0 += 4;
   } while (i < 4);
 }
+

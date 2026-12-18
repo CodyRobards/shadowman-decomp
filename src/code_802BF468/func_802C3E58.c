@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3_C3E58;
 typedef struct {
     u8 pad_00[0x10];
@@ -93,3 +93,4 @@ void func_802C3E58(void) {
 if (0) goto __repair_rows;
     }
 }
+

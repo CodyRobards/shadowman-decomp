@@ -1,5 +1,5 @@
-#include "common_local_source_30064772405.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; u8 pad[0xC]; f32 len; } Rec62CA0;
 extern u8 D_80030C60[];
 extern Rec62CA0 D_80030D38[];
@@ -30,3 +30,4 @@ void func_80262CA0(void) {
         D_80030D38[i].len = __builtin_sqrtf(D_80030D38[i].x * D_80030D38[i].x + D_80030D38[i].y * D_80030D38[i].y + D_80030D38[i].z * D_80030D38[i].z) + *(f32 *)0x20DD34;
     }
 }
+

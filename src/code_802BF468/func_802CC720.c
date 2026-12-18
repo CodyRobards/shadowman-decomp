@@ -1,5 +1,5 @@
-#include "common_local_source_30064773459.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 #define sqrtf(v) __builtin_sqrtf(v)
 typedef struct 
 {
@@ -76,3 +76,6 @@ void func_802CC720(f32 arg0)
   }
 
 }
+
+
+

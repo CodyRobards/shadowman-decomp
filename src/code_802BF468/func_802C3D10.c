@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { char pad[0x1C]; u16 flags; } S1;
 typedef struct { char pad[0x18]; s32 v; } S2;
 extern S1 D_80075518;
@@ -19,3 +19,4 @@ void func_802C3D10(void) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_30064771508.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     f32 *cosTable;
     f32 *sinTable;
@@ -69,3 +69,4 @@ FftTables *func_8011AA2C(s32 n) {
     t->n = n;
     return t;
 }
+

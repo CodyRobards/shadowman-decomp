@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V24A;
 typedef struct { u32 state; V24A pos; } D24A;
 typedef struct { u8 p0[0x12]; u16 h; } I24A;
@@ -54,3 +54,4 @@ void func_8024A1C0(A24A *arg0) {
         o->v58.z = o->v24.z;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V4FC;
 typedef struct { f32 x, y, z, d; } P4FC;
 typedef struct { u8 pad0[0x1C]; P4FC *planes; } A4FC;
@@ -70,3 +70,4 @@ void func_802AC4FC(O4FC *arg0) {
     }
     arg0->unk1C = func_80109918(&arg0->pos, 0x7F, D_216C2C);
 }
+

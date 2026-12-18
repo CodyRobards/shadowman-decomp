@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* identical to func_80237570 (matched), with its names changed by decompdecomp */
 extern void *D_80069738;
 void func_80237470(void *);
@@ -16,3 +16,4 @@ void func_802375D4(char *a) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_30064771988.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 f32 func_8023F2B0(f32, f32);
 
 typedef struct { f32 x, y, z, w; } Quat8023F364;
@@ -56,3 +56,4 @@ void func_8023F364(Quat8023F364 *p, Quat8023F364 *q, Quat8023F364 *out, f32 t)
     out->z = az * b + bz * a;
     out->w = aw * b + bw * a;
 }
+

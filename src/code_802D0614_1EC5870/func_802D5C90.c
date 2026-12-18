@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern int D_80045C80[];
 int func_8011BF70(int, int);
 
@@ -17,3 +17,4 @@ unsigned func_802D5C90(int arg0, int arg1) {
     } while (i < 0x4B && r == 0);
     return r;
 }
+

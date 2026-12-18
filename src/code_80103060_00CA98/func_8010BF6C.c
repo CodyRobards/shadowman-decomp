@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 x; f32 y; s32 z; } Vec3I;
 typedef s32 M2C_UNK;
 M2C_UNK func_80240418(Vec3I *, Vec3I *, M2C_UNK, M2C_UNK);
@@ -32,3 +32,4 @@ void func_8010BF6C(u8 *arg0) {
     if (lower < *(f32 *)(arg0 + 0x1c)) *(f32 *)(arg0 + 0x1c) = *(f32 *)(arg0 + 0x1c) - t;
     *(f32 *)(arg0 + 0x1c) = -*(f32 *)(arg0 + 0x1c);
 }
+

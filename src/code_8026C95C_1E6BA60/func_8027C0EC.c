@@ -1,5 +1,5 @@
-#include "common_local_source_30064772719.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[0x24];
     f32 x, y, z;
@@ -38,3 +38,4 @@ void func_8027C0EC(void) {
     dir[1] = func_802759C4(dir[1]);
     func_802A5EC4(pos, dir, D_2178AC, 0, 1, D_8007AFF8[0x40]);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_30064771101.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 void func_801035A4(void); u8 *memcpy(u8 *,u8 *,s32);
 typedef struct Node { struct Node *next; } Node;
 typedef struct { u16 n0, n1, n2, pad; Node *a[16]; Node *b[16]; u8 *data; } S_4A510;

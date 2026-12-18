@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 #define GCMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 #define RMODE(pkt, a, b) { if (D_800591E0 & 0x40) { GCMD(pkt, 0xE200001C, a); } else { GCMD(pkt, 0xE200001C, b); } }
 typedef struct 
@@ -56,3 +56,5 @@ void func_8021DDE8(void)
   GCMD(D_800569A4++, 0xE7000000, 0);
   RMODE(D_800569A4++, 0x553078, 0x553048);
 }
+
+

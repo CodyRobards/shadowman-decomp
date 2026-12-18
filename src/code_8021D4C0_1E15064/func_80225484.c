@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } V3s;
 typedef struct { u16 v, b, c; } Ent;
 extern V3s *D_800619D4;
@@ -24,3 +24,4 @@ s32 func_80225484(void *arg0, void *arg1)
   cy = D_800619D4[k].y;
   return (bx - ax) * (cy - by) - (cx - bx) * (by - ay) >= 0.0f;
 }
+

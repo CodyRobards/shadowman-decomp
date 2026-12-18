@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3_9DBC;
 Vec3_9DBC *func_801043F8();
 s32 func_80104E4C();
@@ -58,3 +58,5 @@ void func_80109DBC(void) {
         D_8005EA0C = saved;
     }
 }
+
+

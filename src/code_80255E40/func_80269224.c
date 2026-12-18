@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     f32 x, y;
     s32 pad[2];
@@ -15,3 +15,4 @@ void func_80269224(void) {
 char __repair_stack_padding[8];
     func_8026A5E8(D_80075AA8.x, D_80075AA8.y, 0x40, 0x40, *D_80075AA8.p10 + 0x200, *D_80075AA8.p10, ((u8 *)&D_80075AA8)[0x6B]);
 }
+

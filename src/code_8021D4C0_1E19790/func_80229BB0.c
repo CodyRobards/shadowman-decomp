@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern u8 D_8005E6C0;
 
 s32 func_80229BB0(void *arg0) {
@@ -19,3 +19,4 @@ s32 func_80229BB0(void *arg0) {
     }
     return 1;
 }
+

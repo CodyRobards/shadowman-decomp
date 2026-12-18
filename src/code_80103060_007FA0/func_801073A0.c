@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 void func_801073C8(void);
 
 void func_801073A0(void *arg0, void *arg1) {
@@ -16,3 +16,4 @@ void func_801073A0(void *arg0, void *arg1) {
     *(void **)((char *)arg0 + 4) = *(void **)((char *)arg1 + 4);
     *(void **)(*(void **)((char *)arg1 + 4)) = 0;
 }
+

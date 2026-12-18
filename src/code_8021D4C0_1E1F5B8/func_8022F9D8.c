@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x1C];
     s32 unk1C;
@@ -73,3 +73,4 @@ void func_8022F9D8(A8022F9D8 *arg0) {
         dead_count_4++;
     } while (D_8005987C != 0);
 }
+

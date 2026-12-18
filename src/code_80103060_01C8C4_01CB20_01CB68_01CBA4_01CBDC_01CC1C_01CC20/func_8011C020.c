@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 s32 func_8011C020(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 temp_v0;
@@ -33,3 +33,4 @@ s32 func_8011C020(u8 *arg0, u8 *arg1, s32 arg2) {
     __shared_return_0:
     return 0;
 }
+

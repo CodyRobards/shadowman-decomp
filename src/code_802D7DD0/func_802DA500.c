@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 a[13]; u16 n; } B;
 typedef struct { s32 f0; s32 f4; s32 f8; } O;
 extern u8 D_8001E400;
@@ -26,3 +26,4 @@ void func_802DA500(void) {
         D_8001E400 = 0;
     }
 }
+

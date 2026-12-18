@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 alHeapInit(void *, void *, s32);
 void *func_801043F8(s32, s32, s32);
 void *func_8010670C(s32, s32);
@@ -81,3 +81,4 @@ void func_80107BC0(void) {
     D_8004DA9C = func_8010670C(0x9A800, 0);
     D_8004DAD4 = 0xF;
 }
+

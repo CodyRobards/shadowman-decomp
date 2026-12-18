@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 void func_80239C38(void *arg0, void *arg1)
@@ -51,3 +51,5 @@ void func_80239C38(void *arg0, void *arg1)
   *((f32 *) (((char *) arg1) + 0x14)) = (f32) (((temp_fs2 * temp_fs1f) * temp_fs0_2) - (temp_fs2f * temp_fv0_2));
   *((f32 *) (((char *) arg1) + 0x20)) = (f32) (temp_fs2 * temp_fs0f_2);
 }
+
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3C8AC;
 typedef struct { V3C8AC pos; V3C8AC vel; } PartC8AC;
 typedef struct { u8 pad0[0x28]; u8 *verts; u8 pad2C[0xE]; u16 count; } ModelC8AC;
@@ -121,3 +121,4 @@ void func_8029C8AC(ObjC8AC *arg0) {
         }
     }
 }
+

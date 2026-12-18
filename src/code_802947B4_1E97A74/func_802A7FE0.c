@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_8023204C(f32, f32, s32);
 s32 func_8029FB2C(void *, f32, f32, s32, s32, s32);
 s32 func_802A6508(void *, s32);
@@ -22,3 +22,4 @@ if (0) goto __repair_rows;
       func_802A6508(arg0, n);
     }
 }
+

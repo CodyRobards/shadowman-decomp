@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* identical to alSynAddPlayer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 func_80118570(s32);
 
@@ -13,3 +13,4 @@ void alSynAddPlayer(void *arg0, void *arg1) {
     *(void **)((char *)arg0 + 0) = arg1;
     func_80118570(temp_v0);
 }
+

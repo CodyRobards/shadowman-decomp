@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_8021DD0C(s32 *, s32);              /* extern */
@@ -22,3 +22,4 @@ void func_80296640(void) {
     D_8002C4DC = 1;
     D_8007BAA0 = func_8021DD0C(&D_8004AE98, 0xA5);
 }
+

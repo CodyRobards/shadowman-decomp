@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -44,3 +44,4 @@ void func_802543C4(void *arg0) {
  if (((__repair_record_temp_s0*)temp_s0)->field_7A==3){((__repair_record_temp_s0*)temp_s0)->field_7A=0;if(D_8002D4B4==0){var_v0=1;((__repair_record_temp_s1*)temp_s1)->field_0=var_v0;D_8002DDA8=func_80109318(0x1BA,temp_s0+0x24,1);}} break; }
  }
 }
+

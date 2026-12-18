@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 #define SHL(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
 #define aSetBuf(pkt, i, o, c) { Cmd_801198C4 *_a = (pkt); _a->w0 = SHL(8, 24, 8) | SHL(i, 0, 16); _a->w1 = SHL(o, 16, 16) | SHL(c, 0, 16); }
 #define aLoadBuf(pkt, s) { Cmd_801198C4 *_a = (pkt); _a->w0 = SHL(4, 24, 8); _a->w1 = (u32)(s); }
@@ -92,3 +92,4 @@ Cmd_801198C4 *func_801198C4(void *filter, s16 *outp, s32 count, s32 sampleOffset
   }
   return ptr;
 }
+

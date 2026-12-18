@@ -1,5 +1,5 @@
-#include "common_local_source_30064773200.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -40,3 +40,4 @@ void func_802B1D64(void *arg0, s32 arg1) {
         *(s32 *)((u8 *)temp_v0 + 4) = 0;
     }
 }
+

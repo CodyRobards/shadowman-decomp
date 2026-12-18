@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 s32 func_802A6508(void *, s32);
 s32 func_802A6588(void *, void *);
 s32 func_802BA1E4(s32, void *, void *);
@@ -20,3 +20,4 @@ void func_802ACA50(void *arg0, s32 arg1, void *arg2) {
     }
     *(s32 *)((u8 *)arg0 + 0x30) = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s8 n[3]; u8 pad; u32 color; } Vtx387D8;
 typedef struct { f32 dir[3]; f32 r, g, b; f32 scale; } Light387D8;
 typedef struct { u8 unk0[0x28]; Vtx387D8 *verts; u8 unk2C[0xE]; u16 count; } Model387D8;
@@ -81,3 +81,4 @@ void func_802387D8(Obj387D8 *obj) {
         func_80237B58(obj, &D_80031C50);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 extern s32 D_8002C0F0;
 extern u8 D_8002C1BD;
@@ -20,3 +20,4 @@ void func_802428D8(void) {
         PUSH(0xE7000000, 0);
     }
 }
+

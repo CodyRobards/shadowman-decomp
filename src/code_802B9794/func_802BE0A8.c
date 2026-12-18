@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 minX, maxX, minY, maxY, minZ, maxZ; } Box802BE0A8;
 typedef struct { s16 type; s16 pad; Box802BE0A8 box; } Rec802BE0A8;
 typedef struct { u8 pad0[0xC]; Rec802BE0A8 *recs; u8 pad10[0x12]; s16 count; } Hdr802BE0A8;
@@ -71,3 +71,4 @@ void func_802BE0A8(void) {
         } while (node != NULL);
     }
 }
+

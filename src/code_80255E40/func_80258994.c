@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     s32 state;
     f32 base;
@@ -70,3 +70,4 @@ void func_80258994(Arg80258994 *arg0) {
         break;
     }
 }
+

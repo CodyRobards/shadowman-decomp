@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in alAuxBusPull in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to func_80110B40 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80110B40 in V-RALLY (matched), with its names changed by decompdecomp */
@@ -4215,3 +4215,4 @@ s32 alAuxBusParam(void *filter, s32 paramID, void *param);
 
     return cmd;
 }
+

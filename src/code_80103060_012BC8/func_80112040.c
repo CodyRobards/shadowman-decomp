@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern f64 fabs(f64);
 f64 func_80112040(f64 arg0, s32 *arg1) {
     f64 value;
@@ -31,3 +31,4 @@ f64 func_80112040(f64 arg0, s32 *arg1) {
     if (*(f64 *)0x102310 < arg0) { } else result = -value;
     return result;
 }
+

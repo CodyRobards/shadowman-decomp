@@ -1,5 +1,5 @@
-#include "common_local_source_30064772144.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 extern s32 D_80052770[];
 extern void func_80109318(s32, void *, s32);
 typedef struct { s32 unk_00; s32 unk_04; } State;

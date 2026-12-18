@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 text; s32 key; } Entry_80260888;
 typedef struct { u8 unk0; u8 count; } Count_80260888;
 typedef struct { u8 pad0[0x28]; u16 total; } Stats_80260888;
@@ -73,3 +73,4 @@ s32 func_80260888(s32 key) {
     }
     return result;
 }
+

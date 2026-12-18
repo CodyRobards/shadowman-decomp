@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct {
     f32 x, y, z;
     u8 padC[0x18 - 0xC];
@@ -49,3 +49,4 @@ void func_8029798C(Obj8029798C *obj) {
         func_8021E990(obj->x, obj->y, obj->z, s, s, obj->size, D_80036B28.r, D_80036B28.g, D_80036B28.b, 0xFF, D_8002C1B0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern f32 D_80074BC0;
 typedef struct { f32 a; f32 b; s32 st; } S1;
 typedef struct { char pad0[0x1C]; f32 f; char pad1[0x4C]; s32 p; s32 pad2; } S0;
@@ -33,3 +33,4 @@ void func_80253B04(void *arg0) {
         break;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 /* adapted from similar verified C in _allocatePVoice in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 alLink();
 s32 alUnlink();
@@ -35,3 +35,4 @@ s32 func_8010FF90(u8 *pool, void **voiceOut, s16 prio)
     }
     return found;
 }
+

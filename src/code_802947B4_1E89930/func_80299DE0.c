@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 unk_00[5]; f32 dt; } Time99DE0;
 extern Time99DE0 D_8007DB78;
 extern u8 *D_8002C1B0;
@@ -60,3 +60,4 @@ void func_80299DE0(P99DE0 *p) {
         }
     }
 }
+

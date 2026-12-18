@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { s32 field_0; s32 field_4; s32 field_8; u8 pad_C[8]; s8 field_14; s8 field_15; u8 pad_16; s8 field_17; u8 pad_18; s8 field_19; u8 pad_1A[6]; s32 field_20; s32 field_24; void *field_28; void *field_2C; } Record;
 extern s32 D_8007AFAC; extern void *D_8007BD80; extern void *D_8007BD88; extern s32 D_8007BD8C;
 extern s32 func_80103B98(s32); extern s32 func_802737DC(void);

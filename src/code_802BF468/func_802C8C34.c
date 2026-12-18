@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 extern short D_80075F60;
 extern short D_80075F5C;
 s32 func_8011BA20();
@@ -40,3 +40,4 @@ void func_802C8C34(void)
   sp30[2] = ((sp10.x * (*((f32 *) (((char *) temp_v0) + 0x18)))) + (temp_ft1f * (*((f32 *) (((char *) temp_v0) + 0x1C))))) + (temp_ft1 * (*((f32 *) (((char *) temp_v0) + 0x20))));
   func_802C8A48();
 }
+

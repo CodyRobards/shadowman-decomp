@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct 
 {
   f32 x;
@@ -63,3 +63,4 @@ void func_802B9B60(s32 arg0, unsigned short arg1, void *arg2)
   }
   while (var_s0_2 < 8U);
 }
+

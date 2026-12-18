@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 m[4][4]; } Mat;
 void func_8011360C(Mat *); s32 func_8011365C(Mat *, s32);
 void func_80113B00(s32 out, f32 x, f32 y, f32 z) {

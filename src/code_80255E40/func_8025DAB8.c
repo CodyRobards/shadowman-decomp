@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 void func_8025DAB8(f32 *arg0, f32 (*mf)[3])
@@ -29,3 +29,4 @@ void func_8025DAB8(f32 *arg0, f32 (*mf)[3])
     mf[2][1] = sysz + sx * cycz;
     mf[2][2] = cx * cy;
 }
+
