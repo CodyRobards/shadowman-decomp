@@ -13,6 +13,7 @@ void func_8028AD6C(void) {
     f32 k2;
     s32 m;
     f32 temp;
+    f32 y;
 
     m = 61;
 
@@ -20,18 +21,23 @@ void func_8028AD6C(void) {
     a = (f32)((s32)func_80113AD0() % m);
     b = (f32)((s32)func_80113AD0() % m);
     k1 = *(f32 *)0x21527C;
+    y = v.y;
+    a -= k1;
     k2 = *(f32 *)0x215280;
     temp = b - k1;
-    v.x += a - k1;
-    v.y += k2;
+    v.x += a;
+    v.y = y + k2;
     v.z += temp;
     func_80291C08(D_800355D0, &v);
 
     v = D_80075568.v;
     a = (f32)((s32)func_80113AD0() % m);
     b = (f32)((s32)func_80113AD0() % m);
-    v.x += a - k1;
+    a -= k1;
+    v.x += a;
     v.y += k2;
-    v.z += b - k1;
+    b -= k1;
+    v.z += b;
     func_80291C08(D_80035608, &v);
 }
+
