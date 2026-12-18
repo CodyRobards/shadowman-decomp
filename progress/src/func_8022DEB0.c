@@ -28,8 +28,11 @@ void func_8022DEB0(void)
         D_80059848.hold = 0;
         return;
     }
-    if ((u32)D_80059848.mode < 7) {
-        goto *jtbl_202100[D_80059848.mode];
+    {
+        u32 mode = D_80059848.mode;
+        if (mode < 7) {
+            goto *jtbl_202100[mode];
+        }
     }
     goto end;
 case0:
@@ -102,13 +105,19 @@ case6: {
             u8 *entryPtr;
             f32 entry;
             u32 converted;
-            do { entryPtr = &D_80059540[amount]; } while (0);
-            entry = *entryPtr;
-            converted = 0;
+            entryPtr = &D_80059540[amount];
+            entry = *(volatile u8 *)entryPtr;
             if (opacity < entry) {
                 f32 entryValue;
                 entryValue = entry - opacity;
-                if (!(unsignedThreshold <= entryValue)) { converted = (s32)entryValue; } else { converted = (s32)(entryValue - unsignedThreshold) | 0x80000000; }
+                if (!(unsignedThreshold <= entryValue)) {
+                    converted = (s32)entryValue;
+                } else {
+                    converted = (s32)(entryValue - unsignedThreshold);
+                    converted |= 0x80000000;
+                }
+            } else {
+                converted = 0;
             }
             *entryPtr = (u8)converted;
         } while (++amount < 256);
@@ -117,3 +126,4 @@ case6: {
 end:
     ;
 }
+
