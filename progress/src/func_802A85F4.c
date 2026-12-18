@@ -89,7 +89,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     temp_s0_2 = (void *)((*(s32 *)((char *)(*(void **)((char *)arg2 + 0)) + 0x1C)) + ((*(u16 *)((char *)(*(void **)((char *)arg2 + 4)) + 8)) * 0x10));
     temp_f12 = *(f32 *)((char *)temp_s0_2 + 0);
     temp_f0 = *(f32 *)((char *)temp_s0_2 + 8);
-    sp18.x = sqrtf(((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -*(f32 *)((char *)temp_s0_2 + 4));
+    sp18.x = sqrtf(__builtin_sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -*(f32 *)((char *)temp_s0_2 + 4));
     sp18.y = sqrtf(-*(f32 *)((char *)temp_s0_2 + 0), -*(f32 *)((char *)temp_s0_2 + 8));
     sp18.z = 0;
     func_8025DAB8(&sp18.x, (f32 (*)[3])sp68);
@@ -122,11 +122,17 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp58.f[3] = temp_f2_2;
     sp28.x = d0 - (*(f32 *)((char *)temp_s0_2 + 0) * temp_f1_2);
     sp28.y = d1 - (*(f32 *)((char *)temp_s0_2 + 4) * temp_f1_2);
-    temp_f21_2 = *(f32 *)0x21637C;
-    temp = 0.0f;
-    sp28.z = d2 - (*(f32 *)((char *)temp_s0_2 + 8) * temp_f1_2);
-    sp38.z = temp;
-    sp38.x = temp;
+    {
+      f32 normal_z = *(f32 *)((char *)temp_s0_2 + 8);
+      f32 scaled_z;
+      temp_f21_2 = *(f32 *)0x21637C;
+      scaled_z = normal_z * temp_f1_2;
+      { volatile f32 spA8 = temp_f1_2; }
+      temp = 0.0f;
+      sp38.z = temp;
+      sp38.x = temp;
+      sp28.z = d2 - scaled_z;
+    }
     sp38.y = func_8022EC3C(temp_f21_2) + *(f32 *)0x216380;
     temp_f20_5 = *(f32 *)0x216384;
     temp_f21 = func_8022EC3C(temp_f20_5) + *(f32 *)0x216388;

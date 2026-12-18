@@ -13231,15 +13231,6 @@
   "score_after": 19975
  },
  {
-  "function": "func_802A85F4",
-  "text": "Best score 10336 (58.6%, target 250 insns; candidate 234). Prototype corrections for func_8011B7E0(f32,f32), func_80299D50(s32,s32,s32,f32,f32,s32), func_8029CFA0(s32,s32,f32,f32), and func_802A6588(s32,void*) improved from initial 12983 to 12583; using __builtin_sqrtf had no score effect. Copying D_8007BD50 words into local slots with u32 accesses improved to 10346. Wrapping func_8029CFA0 in do/while improved to 10336; wrapping other calls tied or worsened. Replacing final literal 1 with arg1 and expressing vector address arithmetic as f32 (*)[4] pointer addition had no effect. Casts on pointer-to-int args had no effect. search_flags found no better flags. Main remaining mismatch is structural: target has -0xD0 frame, saves s0-s2 and FP regs, begins with bne a1,s2 to the non-1 path; switch candidate frame -0x58 and emits switch dispatch/jumps. Target sqrt.s is scheduled in the delay slot of func_8011B7E0; candidate still diagnoses sqrtf as an unknown symbol. Candidate revision 37e2e6f37629d9ea64b8 is the current tie candidate; saved best score/source is 10336.\nCallee prototypes, sqrtf builtin spelling, global word copies, call wrappers, call argument expression, pointer arithmetic type, and pointer-to-int casts.\nBest reached 10336 but repeated candidates retain the same 159-row mismatch; frame/control-flow remain far from target, sqrtf unknown.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795543762.1091363,
-  "score_before": 10346,
-  "score_after": 10336,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
- },
- {
   "function": "func_8024DC54",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before drafting: func_8024DC54 (1088 bytes) dispatches via `jr` at line 18 (switch on 0x6C(s1) type field, sltiu bound 5 at the start), but the jump table address has no bytes in the imported data, so m2c cannot draft it. Next step: add the jump table to memory_regions.json (overlay) or locate its address from the .s file, then redraft. No C attempted yet.",
   "by": "claude-haiku-low-1",
@@ -69939,14 +69930,6 @@
   "score_after": null
  },
  {
-  "function": "func_802A85F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Saved best 10336 (rev 5f1a85355a20e29f75b0), 58.6%, about 250 target insns. Next: rebuild with full m2c prelude.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795872225.0925357,
-  "score_before": 4822,
-  "score_after": 4822
- },
- {
   "function": "func_802A811C",
   "text": "Not matched. Best saved score stays 4802 (use get_candidate(base=\"saved_best\") to start from it). The machine-draft rewrite I compiled (revision 059bb722cc2ec1d319dd, score 13071) is far from the target: the target frame is 0xC0 and the candidate's is 0x68, the saved-register and float-spill slots sit in different places, and the target has many more sqrtf/mul.s/swc1 operations than this version (140 insns vs 239). The draft's arg1==0 branch is missing entirely. Next step: rebuild the arg1==0 branch from the assembly (sqrtf calls, 0x1C/0x10 struct indexing from arg2), then fix the frame size before touching registers. Globals D_80036B1C, D_8005EA30, D_8006A510, D_8007BD50 are declared as extern u8[] in the compiling candidate; use those.",
   "by": "claude-haiku-low-6",
@@ -81436,15 +81419,6 @@
   "created_at": 1795958889.1020079,
   "score_before": 922,
   "score_after": 922
- },
- {
-  "function": "func_802A85F4",
-  "text": "Best now 4477 (82.0%), revision 1c1f83e1d3226f870246. Change tried: sp68 buffer 0x30 -> 0x38, which fixes the frame toward 0xd0. Remaining diff is the D_8007BD50 copy: target does addiu $t3 then lw/lw/lw and sw x3 to 0x98-0xa0($sp); draft uses lwc1 pairs and swc1 to 0xa0-0xa8. Next step: write the three sp98 initialisations from D_8007BD50 as one 3-word struct copy so GCC emits integer lw/sw through a $t3 base, then recheck slots 0x98-0xa0.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795958899.6941533,
-  "score_before": 4769,
-  "score_after": 4477,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
   "function": "func_802B10D8",
@@ -119288,15 +119262,6 @@
   "score_after": 21235
  },
  {
-  "function": "func_802A85F4",
-  "text": "Tried two forms of the first sp18 call. (a) 2-arg `atan2f` with unknown symbol: linker error. (b) unprototyped `sqrtf()` with __builtin_sqrtf inner: score 4502, worse, emits cvt.d.s because the unprototyped float call promotes to double. Best remains 3902 (saved 3097). The target calls the 2-arg symbol named `sqrtf` after `sqrt.s $f12` with the neg of the y term in $f14. Next step: declare that callee as `f32 sqrtf(f32, f32);` and drop the `sqrtf` prototype from the shared header if needed, then compare only the sp18 region. Also sp98 copy: target loads D_8007BD50 with addiu $t3 then lw x3 and stores to 0x98..0xa0($sp); candidate uses lwc1 pairs, so try a `s32` word copy.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430739.6922617,
-  "score_before": 3902,
-  "score_after": 3902,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
- },
- {
   "function": "func_802A8A60",
   "text": "Tried a clean rewrite from the m2c draft (loops over arg0 offsets, sp18[3]/sp28[3] vector temps, extern D_8007DB88[] indexed as [1] for the 0x4 offset). Scored 10782, worse than saved best 1460. Diff: the target keeps arg0 in $s1 (move $s1,$a0 after jal func_802A6808) and saves $s0-$s2, $ra, $f20 (sdc1 $f20,0x48($sp)); mine uses $s2 and omits the $f20 save. Target has 8 jal func_802A6808 and 8 mov.s $f12,$f20, so the f20 constant (0.9/0.94 style values) is held across calls; my version reloads float constants from raw addresses each time. Next step: start from the saved best (1460) and only fix the prologue: keep arg0 in $s1 across the initial jal, load the 0x2163AC/0x2163BC constants into callee-saved $f20 before the loops, and check the 16-iteration loop tail against the target.",
   "by": "claude-haiku-low-38",
@@ -119528,14 +119493,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
  },
  {
-  "function": "func_802A85F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: the claim was taken at the three-claim limit, so it is released without a compile. The inherited candidate does not compile as written (sqrtf is called with the wrong argument count at the sn.i:234/235 lines, and inline_fn is a non-essential helper). Next step: rewrite the sqrtf calls as the two-argument form the target uses, then compile once to measure the first mismatch. The saved best (3902 / 3097 history) is from the earlier handoff.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431759.9709587,
-  "score_before": 3097,
-  "score_after": 3097
- },
- {
   "function": "func_802AF97C",
   "text": "Best so far score 10133 (revision 82692c79dcdbf595d55c), 51.9% match. Modeled the stack locals as one struct (Stack st) and pass &st.spD0 etc. Frame is 0x110 against target 0x120; target saves $s5 at 0x114 and $ra at 0x118, so the struct needs about 0x18 more bytes of padding/locals before the saved-register area. Tried: struct locals (10133, improved from 10232). Untested next step: add an extra 0x10 byte pad to the struct (or split sp10 into a larger local) to reach frame 0x120, then recheck the sw $s5/$ra offsets and the vec copy slots at 0x28-0x40.",
   "by": "claude-haiku-low-38",
@@ -119699,15 +119656,6 @@
   "score_before": 21775,
   "score_after": 21775,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
-  "function": "func_802A85F4",
-  "text": "Not matched. Saved best 3097 (revision 69d90131cc923cf9f32e) is the starting point. A from-scratch rewrite scored 14913 (worse), so do not restart from it. Target is 250 insns with a 0xc8/0xd0 frame, saved regs s0/s1/s2/ra, and an sdc1 f21 save. Calls to func_8022EBE8/func_8022EC3C take float args with constants loaded via lui $at from 0x2163xx. Next step: start from saved_best, keep the sqrtf calls, and fix the frame size and save set before changing call arguments.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432817.3022397,
-  "score_before": 3902,
-  "score_after": 3902,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
   "function": "func_802D9924",
@@ -127091,15 +127039,6 @@
   "created_at": 1796620439.47205,
   "score_before": 21235,
   "score_after": 21235
- },
- {
-  "function": "func_802A85F4",
-  "text": "Compiles now with one-arg sqrtf(x) (inherited sqrtf(a,b) calls were invalid). Best measured score 4127 on revision 12b3055ce592d6bd8237, worse than saved best 3097 (revision 69d90131cc923cf9f32e). Mismatch: target copies the D_8007BD50 vector via addiu $t3 + lw/lw/lw into $t0-$t2 then sw to 0x98/0x9c/0xa0($sp); candidate uses scalar lwc1/swc1 copies to 0xa0/0xa4/0xa8. Next step: start from saved_best (3097) and make the D_8007BD50 copy use the same 3-float struct type as the source (aggregate assignment) so it emits the integer word copy; then recheck both sqrtf sites in sp18, which currently use the same argument as a guess.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796620469.8236961,
-  "score_before": 7072,
-  "score_after": 4127,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
   "function": "func_802DD200",
@@ -140773,15 +140712,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
  },
  {
-  "function": "func_802A85F4",
-  "text": "Best compiling candidate this session: revision 1559516b3707f8643056, score 3123 (87.5%). It uses the ATAN2 macro (((f32(*)(f32,f32))&sqrtf)((y),(x))) for 2-arg calls and raw casts *(f32*)0x216354 etc. DO NOT use the extern f32 D_216354.. symbols added to context v114 for this function: GCC then emits lui $v0,%hi + lwc1 %lo($v0) per constant, but the target emits `lui $at, 0x21` + `lwc1 0x6354($at)` \u2014 the raw-cast spelling is correct (GCC hi/lo-splits literal addresses into $at). Key insight verified in target assembly (arg1==0 path): `jal sqrtf` is the 2-arg atan2 library call, and the first arg is a real square root \u2014 `sqrt.s $fa0, $fa0` sits in the jal's DELAY SLOT (executes before the call). So sp18.x = ATAN2(__builtin_sqrtf(x0*x0 + z0*z0), -y0), NOT ATAN2(__builtin_fabsf(...), -y0). The fabsf->sqrtf change is untested against the 3123 baseline (3123 used __builtin_fabsf + casts; later variants mixed externs in and scored 6768-8368). Next steps: (1) start from 1559516b, replace __builtin_fabsf with __builtin_sqrtf, keep casts; (2) frame: target 0xd0 saves s0@0xb0, s1@0xb4, s2@0xb8, ra@0xbc; mine 0xc8 with extra s3 (mine allocates 1 constant to s3; target uses s2=1) \u2014 one fewer live s-reg needed; (3) D_8006A510 loads: target lui+addiu %hi/%lo pair then lwc1 0x80/0x84/0x88($v0) \u2014 check the pad00[0x80] struct layout is right (x at 0x80).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796882028.1871605,
-  "score_before": 8368,
-  "score_after": 6768,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
- },
- {
   "function": "func_8010AB90",
   "text": "460 best (rev 12edaa23). Left: (1) volatile D_8004E120=0 at rows19-20 vs target rows5-6 (drop volatile=560, fills jal delay). (2) task-init regalloc rows118-167: target s1=&boot,s4=size,s7=&ucode recomputed,s6=&data,s0=&E070 late; candidate CSEs/permutes. Local OSTaskT* task tried: 3515 - target reloads task ptr (lw 0x10($s0) x13) so NO local pointer in original. (char)-cast removal alone: 675.\nlocal task ptr 3515 (bad); volatile drop 560; cast removal 675\nnothing beat 460",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -140897,15 +140827,6 @@
   "score_before": 240,
   "score_after": 220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
- },
- {
-  "function": "func_802A85F4",
-  "text": "Rechecked 1959 (92.1%, 256 vs 250 insns) after fixing atan2 calls to ((f32(*)(f32,f32))&sqrtf)(sqrtf(x*x+z*z), -y) and (..., -x, -z): both jal sqrtf sites now match target. Remaining: (1) frame 0xc8 vs target 0xd0 (all save offsets -8) - missing 8-byte stack local; (2) sqrtf/__builtin_sqrtf inner sqrt emits sqrt.s + c.eq.s/bc1t NaN guard + jal sqrtf fallback, target has bare sqrt.s in jal delay slot; fabsf wrapper made it worse (2059, adds abs.s, guard stays); (3) s0 vs v1/f12 vs f1 regalloc in arg1==0 prologue, f20/f21 swap, $at/0x216384 operand order near end.\natan2 via ((f32(*)(f32,f32))&sqrtf) cast (works, jal sites match); inner sqrt as sqrtf() and __builtin_sqrtf() (identical, guard emitted); sqrtf(fabsf(...)) worse\nscore 1959->2059 worse; fabsf adds abs.s and guard persists. Removing candidate 2-arg sqrtf decl / using __builtin_sqrtf vs sqrtf: identical 1959 output.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796882971.2713575,
-  "score_before": 6768,
-  "score_after": 1959,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
   "function": "func_8024DC54",
@@ -145656,15 +145577,6 @@
   "score_before": 1225,
   "score_after": 1055,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
- },
- {
-  "function": "func_802A85F4",
-  "text": "Revision 9838ab4b646e7a2aefac scores 1125, 250/250. Volatile spA8 restores frame 0xD0 and target store; reusing temp_f20_3 for the second arg1==1 arm's intermediate fixes f20/f21; moving the 0x216384 load after the first func_8022EC3C call improved the tail. The abs.s stand-in is semantically wrong. __builtin_sqrtf on the x*x+z*z sum scored 1910 (257 insns) with the NaN guard and fallback. Splitting the sp28.z product early disturbed the front of the vector block (1240). Next step: test a compiler profile suppressing the sqrt builtin NaN fallback, preserving the two-argument atan2 call presently named sqrtf. Compiler experiments were unavailable in this session.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796965884.682614,
-  "score_before": 1174,
-  "score_after": 1125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
   "function": "func_802CCD90",
@@ -150428,15 +150340,6 @@
   "score_before": 560,
   "score_after": 525,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
-  "function": "func_802A85F4",
-  "text": "Best saved C: revision 6a0fd8f44e2abff9c72d, score 359 (250 target insns, 248 ours). Remaining diffs: 14 stack (frame -0xc8 vs target -0xd0 and missing `swc1 $f1,0xa8($sp)`), 5 register, 4 reordered, 2 deleted (`sqrt.s $f12,$f12` in first `jal sqrtf` delay slot, and that spill). Tried and failed: (a) keeping `__builtin_fabsf` in the first sqrtf arg = worse (374); removing it improved 374 -> 359. (b) Swapping the two squares in sum `(f12*f12)+(f0*f0)` -> `(f0*f0)+(f12*f12)` gave 369. (c) Declaring sqrtf with 1 arg and calling with 1 arg produced the full builtin folding sequence (c.eq.s/bc1tl/sqrt.s) = 2174; the source must keep the 2-arg `f32 sqrtf(f32, f32);` declaration from the candidate. (d) Removing the sqrtf declaration entirely gave \"too many arguments\" compile error. The target's 2-arg sqrtf calls pass -val4/-val8 in $f14; the lone `sqrt.s $f12,$f12` in the first call's delay slot is NOT reproduced by any 2-arg declaration form tried.\nMoved `sp28.z = d2 - (*(f32 *)((char *)temp_s0_2 + 8) * temp_f1_2);` from before to immediately after `sp38.y = func_8022EC3C(temp_f21_2) + *(f32 *)0x216380;` (revision 4fbeb1fdb8c5a5de41f0).\nFrame grew to the target -0xd0 and the 0xa8 spill appeared, but GCC allocated a THIRD saved float register (sdc1 $f22,0xc8) instead of the target's two, plus many register changes: score 359 -> 1420. The sqrt.s delay slot still missing.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797493162.160136,
-  "score_before": 374,
-  "score_after": 359,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
   "function": "func_802C7ABC",
@@ -156142,5 +156045,102 @@
   "created_at": 1797518944.9801536,
   "score_before": 305,
   "score_after": 305
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "Best score 10336 (58.6%, target 250 insns; candidate 234). Prototype corrections for func_8011B7E0(f32,f32), func_80299D50(s32,s32,s32,f32,f32,s32), func_8029CFA0(s32,s32,f32,f32), and func_802A6588(s32,void*) improved from initial 12983 to 12583; using __builtin_sqrtf had no score effect. Copying D_8007BD50 words into local slots with u32 accesses improved to 10346. Wrapping func_8029CFA0 in do/while improved to 10336; wrapping other calls tied or worsened. Replacing final literal 1 with arg1 and expressing vector address arithmetic as f32 (*)[4] pointer addition had no effect. Casts on pointer-to-int args had no effect. search_flags found no better flags. Main remaining mismatch is structural: target has -0xD0 frame, saves s0-s2 and FP regs, begins with bne a1,s2 to the non-1 path; switch candidate frame -0x58 and emits switch dispatch/jumps. Target sqrt.s is scheduled in the delay slot of func_8011B7E0; candidate still diagnoses sqrtf as an unknown symbol. Candidate revision 37e2e6f37629d9ea64b8 is the current tie candidate; saved best score/source is 10336.\nCallee prototypes, sqrtf builtin spelling, global word copies, call wrappers, call argument expression, pointer arithmetic type, and pointer-to-int casts.\nBest reached 10336 but repeated candidates retain the same 159-row mismatch; frame/control-flow remain far from target, sqrtf unknown.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795543762.1091363,
+  "score_before": 10346,
+  "score_after": 10336,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Saved best 10336 (rev 5f1a85355a20e29f75b0), 58.6%, about 250 target insns. Next: rebuild with full m2c prelude.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795872225.0925357,
+  "score_before": 4822,
+  "score_after": 4822
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "Best now 4477 (82.0%), revision 1c1f83e1d3226f870246. Change tried: sp68 buffer 0x30 -> 0x38, which fixes the frame toward 0xd0. Remaining diff is the D_8007BD50 copy: target does addiu $t3 then lw/lw/lw and sw x3 to 0x98-0xa0($sp); draft uses lwc1 pairs and swc1 to 0xa0-0xa8. Next step: write the three sp98 initialisations from D_8007BD50 as one 3-word struct copy so GCC emits integer lw/sw through a $t3 base, then recheck slots 0x98-0xa0.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795958899.6941533,
+  "score_before": 4769,
+  "score_after": 4477,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "Tried two forms of the first sp18 call. (a) 2-arg `atan2f` with unknown symbol: linker error. (b) unprototyped `sqrtf()` with __builtin_sqrtf inner: score 4502, worse, emits cvt.d.s because the unprototyped float call promotes to double. Best remains 3902 (saved 3097). The target calls the 2-arg symbol named `sqrtf` after `sqrt.s $f12` with the neg of the y term in $f14. Next step: declare that callee as `f32 sqrtf(f32, f32);` and drop the `sqrtf` prototype from the shared header if needed, then compare only the sp18 region. Also sp98 copy: target loads D_8007BD50 with addiu $t3 then lw x3 and stores to 0x98..0xa0($sp); candidate uses lwc1 pairs, so try a `s32` word copy.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430739.6922617,
+  "score_before": 3902,
+  "score_after": 3902,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: the claim was taken at the three-claim limit, so it is released without a compile. The inherited candidate does not compile as written (sqrtf is called with the wrong argument count at the sn.i:234/235 lines, and inline_fn is a non-essential helper). Next step: rewrite the sqrtf calls as the two-argument form the target uses, then compile once to measure the first mismatch. The saved best (3902 / 3097 history) is from the earlier handoff.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431759.9709587,
+  "score_before": 3097,
+  "score_after": 3097
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "Not matched. Saved best 3097 (revision 69d90131cc923cf9f32e) is the starting point. A from-scratch rewrite scored 14913 (worse), so do not restart from it. Target is 250 insns with a 0xc8/0xd0 frame, saved regs s0/s1/s2/ra, and an sdc1 f21 save. Calls to func_8022EBE8/func_8022EC3C take float args with constants loaded via lui $at from 0x2163xx. Next step: start from saved_best, keep the sqrtf calls, and fix the frame size and save set before changing call arguments.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432817.3022397,
+  "score_before": 3902,
+  "score_after": 3902,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "Compiles now with one-arg sqrtf(x) (inherited sqrtf(a,b) calls were invalid). Best measured score 4127 on revision 12b3055ce592d6bd8237, worse than saved best 3097 (revision 69d90131cc923cf9f32e). Mismatch: target copies the D_8007BD50 vector via addiu $t3 + lw/lw/lw into $t0-$t2 then sw to 0x98/0x9c/0xa0($sp); candidate uses scalar lwc1/swc1 copies to 0xa0/0xa4/0xa8. Next step: start from saved_best (3097) and make the D_8007BD50 copy use the same 3-float struct type as the source (aggregate assignment) so it emits the integer word copy; then recheck both sqrtf sites in sp18, which currently use the same argument as a guess.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620469.8236961,
+  "score_before": 7072,
+  "score_after": 4127,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "Best compiling candidate this session: revision 1559516b3707f8643056, score 3123 (87.5%). It uses the ATAN2 macro (((f32(*)(f32,f32))&sqrtf)((y),(x))) for 2-arg calls and raw casts *(f32*)0x216354 etc. DO NOT use the extern f32 D_216354.. symbols added to context v114 for this function: GCC then emits lui $v0,%hi + lwc1 %lo($v0) per constant, but the target emits `lui $at, 0x21` + `lwc1 0x6354($at)` \u2014 the raw-cast spelling is correct (GCC hi/lo-splits literal addresses into $at). Key insight verified in target assembly (arg1==0 path): `jal sqrtf` is the 2-arg atan2 library call, and the first arg is a real square root \u2014 `sqrt.s $fa0, $fa0` sits in the jal's DELAY SLOT (executes before the call). So sp18.x = ATAN2(__builtin_sqrtf(x0*x0 + z0*z0), -y0), NOT ATAN2(__builtin_fabsf(...), -y0). The fabsf->sqrtf change is untested against the 3123 baseline (3123 used __builtin_fabsf + casts; later variants mixed externs in and scored 6768-8368). Next steps: (1) start from 1559516b, replace __builtin_fabsf with __builtin_sqrtf, keep casts; (2) frame: target 0xd0 saves s0@0xb0, s1@0xb4, s2@0xb8, ra@0xbc; mine 0xc8 with extra s3 (mine allocates 1 constant to s3; target uses s2=1) \u2014 one fewer live s-reg needed; (3) D_8006A510 loads: target lui+addiu %hi/%lo pair then lwc1 0x80/0x84/0x88($v0) \u2014 check the pad00[0x80] struct layout is right (x at 0x80).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796882028.1871605,
+  "score_before": 8368,
+  "score_after": 6768,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "Rechecked 1959 (92.1%, 256 vs 250 insns) after fixing atan2 calls to ((f32(*)(f32,f32))&sqrtf)(sqrtf(x*x+z*z), -y) and (..., -x, -z): both jal sqrtf sites now match target. Remaining: (1) frame 0xc8 vs target 0xd0 (all save offsets -8) - missing 8-byte stack local; (2) sqrtf/__builtin_sqrtf inner sqrt emits sqrt.s + c.eq.s/bc1t NaN guard + jal sqrtf fallback, target has bare sqrt.s in jal delay slot; fabsf wrapper made it worse (2059, adds abs.s, guard stays); (3) s0 vs v1/f12 vs f1 regalloc in arg1==0 prologue, f20/f21 swap, $at/0x216384 operand order near end.\natan2 via ((f32(*)(f32,f32))&sqrtf) cast (works, jal sites match); inner sqrt as sqrtf() and __builtin_sqrtf() (identical, guard emitted); sqrtf(fabsf(...)) worse\nscore 1959->2059 worse; fabsf adds abs.s and guard persists. Removing candidate 2-arg sqrtf decl / using __builtin_sqrtf vs sqrtf: identical 1959 output.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796882971.2713575,
+  "score_before": 6768,
+  "score_after": 1959,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "Revision 9838ab4b646e7a2aefac scores 1125, 250/250. Volatile spA8 restores frame 0xD0 and target store; reusing temp_f20_3 for the second arg1==1 arm's intermediate fixes f20/f21; moving the 0x216384 load after the first func_8022EC3C call improved the tail. The abs.s stand-in is semantically wrong. __builtin_sqrtf on the x*x+z*z sum scored 1910 (257 insns) with the NaN guard and fallback. Splitting the sp28.z product early disturbed the front of the vector block (1240). Next step: test a compiler profile suppressing the sqrt builtin NaN fallback, preserving the two-argument atan2 call presently named sqrtf. Compiler experiments were unavailable in this session.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796965884.682614,
+  "score_before": 1174,
+  "score_after": 1125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
+ },
+ {
+  "function": "func_802A85F4",
+  "text": "Best saved C: revision 6a0fd8f44e2abff9c72d, score 359 (250 target insns, 248 ours). Remaining diffs: 14 stack (frame -0xc8 vs target -0xd0 and missing `swc1 $f1,0xa8($sp)`), 5 register, 4 reordered, 2 deleted (`sqrt.s $f12,$f12` in first `jal sqrtf` delay slot, and that spill). Tried and failed: (a) keeping `__builtin_fabsf` in the first sqrtf arg = worse (374); removing it improved 374 -> 359. (b) Swapping the two squares in sum `(f12*f12)+(f0*f0)` -> `(f0*f0)+(f12*f12)` gave 369. (c) Declaring sqrtf with 1 arg and calling with 1 arg produced the full builtin folding sequence (c.eq.s/bc1tl/sqrt.s) = 2174; the source must keep the 2-arg `f32 sqrtf(f32, f32);` declaration from the candidate. (d) Removing the sqrtf declaration entirely gave \"too many arguments\" compile error. The target's 2-arg sqrtf calls pass -val4/-val8 in $f14; the lone `sqrt.s $f12,$f12` in the first call's delay slot is NOT reproduced by any 2-arg declaration form tried.\nMoved `sp28.z = d2 - (*(f32 *)((char *)temp_s0_2 + 8) * temp_f1_2);` from before to immediately after `sp38.y = func_8022EC3C(temp_f21_2) + *(f32 *)0x216380;` (revision 4fbeb1fdb8c5a5de41f0).\nFrame grew to the target -0xd0 and the 0xa8 spill appeared, but GCC allocated a THIRD saved float register (sdc1 $f22,0xc8) instead of the target's two, plus many register changes: score 359 -> 1420. The sqrt.s delay slot still missing.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797493162.160136,
+  "score_before": 374,
+  "score_after": 359,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  }
 ]
