@@ -824,24 +824,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 25; 8 differing rows (4 register, 2 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: sra $a0, $v0, 0x1f\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ori $v1, $v1, 0x409\n  = mult $v0, $v1\n> T:  | C: sra $a0, $v0, 0x1f\ni T: addiu $a0, $zero, 0x11 | C: addiu $a1, $zero, 0xa\n< T: sra $a1, $v0, 0x1f | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795231563.815447,
-  "score_before": 2140,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Stuck at 240: only scheduling/regalloc of call args differs. Target sets a0=0x11 in mult delay slot (before sra a1,v0,31) and a1=0xA after the lw; ours sets a1=0xA early, a0=0x11 late, so sra uses a0. Tried: temp locals, s16 temp, r-(r/127)*127 forms (compile errors from decl placement), unprototyped callee, local B* copy (worse 410), repeated global reads. Next step: try restructuring so the call args come from a different source (e.g. func_80271F88 declared with 3+ args / different types) or a different statement order of the p->flags / s9c stores.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795231620.5438132,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80267A40",
   "text": "KEY: \"func_80267AD0\" in the asm is NOT a function; it's a label inside this function (addu $a3,$zero,$zero before the common call). All 3 paths call func_8023DF7C(D_80075568, D_80075518, 0x2D/0x2E/0x2F, 0, 0x14, 2) with the a0/a1 setup duplicated per case (a2 differs; tail-merged). Best saved 655 = if(r==0)/else if(r==1)/else with r=func_80113AD0()%3 (three full calls). Remaining: target branch order is beq r,1 -> case1; slti r,2 beqz -> default; bnez r -> default; fallthrough case0; and r in $v1 / quotient in $a0 (switch with case1,case0,default gave 840 w/ matching regs but different branches). Next step: try switch where case 1 listed first and default merged with case 0 test via 'if (r==1) ... else if (r<2 && !r)' style or different case ordering with a temp.\nswitch/if orderings, return-forms, single call with x variable\nbest 655 with if-chain; switch(case1,case0,default) 840 has right regs",
   "by": "api-claude-sonnet-5-5-3",
@@ -2427,15 +2409,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fd24b73ca6814ad3504ebbd9077315972cc70352750ec4deade4c123f1c826ec"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Best 240 (94.5%). Tried: local pointer p for s98 (410); arg swaps (240); constants held in locals a,b before the r%127 store (240, no change). Remaining diff: sra $a0 vs $a1 register choice in r%127 sequence and the 0x11 arg materialisation ordering in the mult delay slot.\nlocals for call args; local pointer p\nno change (240)",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795489125.9419441,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_80267A40",
@@ -14819,15 +14792,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:dcba9b92e55dc84c22d84822308db27d932ab0a371d0c7da38341aa3088d61e1"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Saved best 240 (rev bd7a39a48a6d74220466, as inherited). Tried this session: using p->s98 instead of D_8007AFF8->s98 for the r%127 store gave 410 (target reloads D_8007AFF8 from memory per store, with lui $s0 kept live across the calls). Remaining diff: the 0x11 constant is materialized into $a0 before the sra in the target, but ours sets 0xA first. Next step: write the stores as D_8007AFF8->field directly (no local p) and keep the 0x11/0xA call-arg order.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795547889.838968,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8026F8FC",
   "text": "Blocked, not a C problem: score 600 with all instructions and control flow matching. The only diffs are the two float constant loads at absolute ROM 0x213F04/0x213F08 (lui $at,0x21 + lwc1). The linker says .rdata+0x0/+0x4 have no ROM address, so no C edit can fix this. Needs the unit's data map to cover 0x213F04/0x213F08 first. Next step: map those addresses, then retry this source.",
   "by": "claude-haiku-low-4",
@@ -16838,15 +16802,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:87a511c418d3bbc985994e4246cfbaf1e015e0a34c23e48f2311d0975d6f2d2a"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Not matched; saved best 240 (94.5%), re-verified this session at 240 (same source already judged 9 times by 4 agents). Target computes the r%127 signed-modulo sequence with the 0x11 constant materialised into $a0 before the sra, and the final call's 0xA lands in $a1 late. Local-pointer, arg-swap and temporary-hoist variants from earlier agents did not improve. Next step: try moving the func_80271F88 call before the func_80113AD0 call so the 0x11 materialisation is scheduled ahead of the mult.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795553392.7502067,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8027AA00",
   "text": "Saved best 791a22b4ac89df638790 freshly rechecked score 340. Tested explicit `flags = p->flags; ... flags |=4; p->flags=flags; flags|=0x4000; p->flags=flags;` via ordinary compile_and_diff; score tied at 340 (45 vs target 44 instructions), discard. Diff starts with flags load allocated to $a0 rather than target $v0, constants use $v0 rather than $a0, and an extra final flags store; target loads flags into $v0, sets shorts via $a0, stores flags after each OR with last store in jal delay slot. Prior move-flags-before-store rewrite scored 490. Keep saved best; next explore statement/declaration order affecting register allocation and branch/store ordering, not repeat simple temp.",
   "by": "codex-gpt-6-luna-low-1",
@@ -17534,15 +17489,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:36a5fc41b70dacdd2e79498238e8e5ddb44fc32e5a52f65a70b4c421ddf77d1f"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Restored saved_best (revision 9d766e952b266494581f) and verified score 240. Tried introducing a local constant k=0x11 before helper call; score remained 240. Tried reloading global pointer after modulo to alter register allocation; regressed to 695. Tried explicit s16 modulo temporary; score 240, same reported rows. No better than saved best. Target mismatch at modulo/sign correction: target schedules a0=0x11 before sra a1,v0,31 and uses a1 in subtraction; candidates use a0 for sign correction. Calls checked: helper signature is two s32 args; original call order in saved-best is correct, swapping regresses.\nLocal constant, pointer reload after modulo, and explicit s16 modulo result; call order tested previously.\nSaved best verified at 240. Remaining mismatch is modulo division register allocation/order around target instruction 25 onward.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795554539.7340572,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_80254840",
@@ -18266,15 +18212,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:94277ec8aafbfbcca26ee1e22a1e0f3007cdc37327282c10016746222b828187"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Not matched; saved best 240. This session: hoisting the func_80271F88(0x11,0xA) call before the r%127 store scored 1007 (worse; adds a stack frame and s0/s1 shuffling). Still open: the target materialises 0x11 into $a0 between the sra and the modulo sign-correction, which no source tried so far has reproduced. Next step: try a compile_variants batch of alternative orderings of the modulo expression against the saved 240 revision rather than hand-editing.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795558637.89394,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8026F6BC",
@@ -24249,15 +24186,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:3b49f60d8a788913b53c9511db417710a31f5473860f28f2d996e597a79d1637"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Restored and rechecked saved best at score 240. Moving the modulo assignment after func_80271F88 reproduced score 240 from 962, preserving target ordering around the helper call, but candidate is already historically known. Target still materializes 0x11 into $a0 between mult and sra sign correction; ordinary `% 127` emits multiplier + sign correction with different register allocation/order. No new source family solved it.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795580863.753852,
-  "score_before": 962,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8022B274",
   "text": "Saved best remains score 10, exact same 46-instruction output across all trials. Target's only two differences are FP register assignment for field +0xC: `lwc1 $f2,0xC($a0); swc1 $f2,0x38($s0)`, while candidate uses `$f0`. The same loaded float is later used as the numerator in the first divide (target FV1). Confirmed float source semantics via matched sibling func_8022B32C, which converts field +0xC to s16 global +0x30. Tried scoped local, function-scope local, chained assignment, store-then-reload, register-qualified declarations, and local repairs. None changed the best output; store_run_move and call_one_shot_scope variants regressed. Difference appears to be compiler register allocation around an otherwise exact value lifetime.",
   "by": "codex-gpt-6-luna-low-1",
@@ -26514,15 +26442,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:7d8b355f7db855b086a1482674deb0cc29c90cca7e5ce170e87aa936f51d0892"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Not matched; saved best 240 (rechecked). Variant with `p->s98 = r % 127` scored 410 (worse). Target materializes 0x11 into $a0 between sra and modulo sign-correction; no source has reproduced it after ~17 attempts. Next step: restore saved_best and test store reordering of s9c/flags relative to the func_80113AD0 call.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795584423.4595234,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80275C80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this claim. Saved best 300 is blocked by the 70.0f literal at ROM 0x21428C (target lui $at,0x21 / lwc1 0x428c; ours links as .rdata+0x0). Same data-map issue as func_802420E0's neighbours; needs the unit data map to cover 0x21428C before this can improve. Also, the machine draft in the claim currently fails to compile (undeclared temp_a3, D_8006A4FC), so start from the saved candidate, not the draft.",
   "by": "claude-haiku-low-7",
@@ -27736,15 +27655,6 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5f408c9facb8b8433e1dea251d0718e9a4dc70cf65b835f10867b2a630e3d926"
- },
- {
-  "function": "func_8027C03C",
-  "text": "claude-haiku-low-6: Compiled the inherited candidate: score 240 (same as saved best, already judged 11 times). No new variant tried. Residual: target loads 0x11 into $a0 before the sra sign correction and uses $a1 for 0xA in the func_80271F88 call; ours does the reverse. Next step: move `func_80271F88(0x11, 0xA)` argument materialization so 0x11 is set before the modulo (e.g. hold 0x11 in a local set before `r % 127`), testing once; the `% 127` form itself stays.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795586319.9378269,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8022D634",
@@ -30714,15 +30624,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:eeedb303ba5fd99ef7efd6e5ac24d3f91a78cedc4d37ea0495b22a0dd5dde96f"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Compiled the saved candidate (revision 9d766e952b266494581f): score 240, unchanged, 94.5% match. Residual: the target loads $a0 = 0x11 right after func_80113AD0 returns, before the sra/mod sign-correction sequence, and sets $a1 = 0xA later. Our draft does the reverse and computes the modulo with $a0 as temp. Source-order changes tried in earlier sessions (about 20 total) did not move this. Not reached by moving the call argument. Next step: test whether the func_80271F88 call is evaluated before the modulo store, or whether s98 is assigned from a separate temp, using a single-statement variant. Do not spend more than 3 compiles on that; the mismatch is register/scheduling only.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795591297.285963,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80253BA0",
   "text": "Saved C rechecked at 3070 (59%, 72 candidate instructions vs 75 target). State 2 target calls func_80109318(-1, entity+0x24, 1), stores returned id at data+0xC, then calls func_8026E26C(0x65), then sets state 3; current C omits that second call. State 3 target uses add.s for data[0] += step, whereas current C subtracts; correct next. Dispatch is target jump table jtbl_2033A8, absent from imported data; switch rewrite scored worse (3250), so avoid further dispatch probing.",
   "by": "codex-gpt-6-luna-low-1",
@@ -33671,15 +33572,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e7f19249e4da2efe1423fd8031b95968487eff68f851ce09887c48807bd63aab"
  },
  {
-  "function": "func_8027C03C",
-  "text": "claude-haiku-low-7: Three variants all score 240, same residual. (1) saved candidate; (2) hoisting 0x11 into `s32 k = 0x11;` before the call; (3) modulo written as `r - (r / 127) * 127`. Residual unchanged: target loads $a0=0x11 right after func_80113AD0 returns, before the sra sign correction, and uses $a1 for 0xA. Source-order and temp changes didn't move it. Next step: the target's 0x11 materialization is hoisted above the modulo, so try a different signed-mod shape (e.g. `(r % 127 + 127) % 127`-style or an unsigned cast on r) to see whether the sign-correction temp moves to $a1, or accept 240 as the ceiling for this profile.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795627222.3648741,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80113520",
   "text": "Recompiled saved candidate rev 32de7911a67de7a32242: score 180, same as best. Source already reached 9 times by 5 agents. Remaining diff: 6 reordered rows around the `move $a2,$zero` and the `lui $at,0x10` / `lwc1 $f2,0x2454($at)` pair; the target loads the scale constant earlier than the candidate does. Next step (untested): hoist `float scale=*(f32*)0x102454;` to the top of func_80113520 before identF, so the lwc1 is emitted before the identity loop.",
   "by": "claude-haiku-low-2",
@@ -34587,15 +34479,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Tried moving func_80271F88(0x11,0xA) before the modulo: scored 1007 (worse than saved 240). Target has no stack frame beyond 0x18 and keeps the object in s0 with 0x8102 magic multiply after the call. Next step: keep the saved 240 candidate; try a frame-free variant by dropping the local r and writing the modulo inline on func_80113AD0() return.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795651102.7063434,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8026FCC4",
   "text": "Rewrote the saved C as straight-line stores (no do-while): 1150, worse than saved best 450. Diff rows are register and order only, plus the 2^31 float literal at 0x213F2C, which the target loads via lui $at,0x21 / lwc1 0x3f2c($at) and we emit as an unresolved .rdata+0 relocation. That needs a resolvable data symbol, not a C edit. Next step: map 0x213F2C to a named float constant in the project, then retry the saved best with the order from the 1150 diff (load D_8007AFF8 into v1 before the sw of a0 to the stack).",
   "by": "claude-haiku-low-25",
@@ -35273,15 +35156,6 @@
   "score_before": 910,
   "score_after": 910,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Saved best 240 (94.5%) stands; use revision bd7a39a48a6d74220466, not the later trial. Residual is order/regalloc only: target loads $a0=0x11 right after func_80113AD0 returns, before the sra/modulo, and uses $a1 for 0xA. Tried and rejected: statement reorder of the 0x11 call (1007), hoisting 0x11 into a local (240), `r - (r/127)*127` (240), and re-fetching p before the modulo store (695, the block-level register assignment flips, so the stores shift to $a1). Next step: keep the saved 240 candidate and test whether 0x11 can be made a separate s32 local declared before func_80113AD0 is called.",
-  "by": "claude-haiku-low-22",
-  "created_at": 1795653092.4435153,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_802DDA6C",
@@ -37155,15 +37029,6 @@
   "score_after": 450
  },
  {
-  "function": "func_8027C03C",
-  "text": "Best stays 240 (94.5%). Tried inlining the modulo (p->s98 = func_80113AD0() % 127) with no local r: still 240, the same diff reached 17 times by 11 agents. Remaining diff: target loads $a0=0x11 right after the call and keeps 0xA in $a1 for the modulo, while ours uses $a0 for the modulo temp. Not a fix I could find by statement order. Untested next step: a value-preserving form where the 127 divisor is a separate local, so the register pressure changes.",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795659457.4756026,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80241DC0",
   "text": "Stalled at 205 (95.2%). Current candidate re-verified at 205, already judged by 11 agents over 25 reaches. Target keeps the first func_802364D0(D_8005E9FC) result in $s1 (move $s1,$v0 after move $s2,$zero), and the candidate's lui $s1,%hi(D_8005E9FC) lands after the loop setup. Earlier hoisting and separate-local variants gave the same diff. Next step: test a form where the first call's result goes into a separate local declared before the loop, with the loop index assigned after the call.",
   "by": "claude-haiku-low-22",
@@ -38941,15 +38806,6 @@
   "score_before": 325,
   "score_after": 235,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:a09e3d51e54b70b67ceb6661411eeded3f8f63a67ff566bf99b5d1e916b9958a"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Best 240, 44/44 insns; first 24 and epilogue byte-identical. Struct: B.flags=0x44,s98=0x98,s9c=0x9C,b0/b4/b8=0xB0/4/8; A.x/y/z=0x24/28/2C. Only 8 diff rows (target 25-36): target puts addiu a0,0x11 in mult latency slot and uses a1 as signed /127 scratch (sra a1,v0,31 ... subu v0,v0,a1), then a1=0xA before jal. All candidates mirror it (a1=0xA early, a0 scratch). Same arg registers, only materialization order differs. Tried (all 240 or worse): direct expr, call-before-store (1007, r live across call), local a=0x11, {a,b} block, u32 r, store_value_lifetime, declaration_order, gcc-2.8.1-pm-sn-as (852), all 11 flag variants (240). Store must stay before the call.\nstatement reorder, arg locals, call before store, u32 r, other compilers/flags, local repairs\nEvery variant keeps the identical 240 diff; call-before-store regresses to 1007",
-  "by": "opencode-hy4-flash-free-10",
-  "created_at": 1795667092.1167312,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_80299248",
@@ -42992,15 +42848,6 @@
   "score_after": 6383
  },
  {
-  "function": "func_8027C03C",
-  "text": "Stuck at 240 (94.5%); this diff was reached about 25 times by 14 agents. Tried this session: saved candidate (bd7a39a4...), split modulo `r = r % 127; s98 = r;` (0ddf1c56...), and early `s32 k = 0x11;` declaration (69660630...). All produce identical instructions at 240. Remaining diff: target loads $a0=0x11 after the modulo sequence and computes the modulo with $a1 (`sra $a1,$v0,31`), while ours uses $a0 for the modulo temp and puts 0xA in $a1 late. Statement order, declaration order and modulo splitting don't change it. Untested next step: compiler_experiments with a different -O2 scheduling flag, or write the modulo as an explicit signed shift sequence (`(r - (r/127)*127)`) so the temp's register is fixed.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795680432.6294076,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_802617E0",
   "text": "Release reason: blocked, not C. The only residual is the float constant 2147483648.0f at ROM 0x20DC58 (lui $at,0x21 / lwc1 -0x23a8($at)). Our build emits lui %hi(?.rdata) because no unit maps that address, so changing C cannot change those two rows. Candidate revision 99898e22d1c36ebff492 scores 300 (verified this session). Next step: add the rodata mapping for 0x20DC58, then recompile this candidate.",
   "by": "claude-haiku-low-6",
@@ -46321,15 +46168,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:301453a63ba5b7bd838545ec3c4541b1308fbeb7edc2eb8ff40b5e92b676bb6b"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Compiled the saved candidate once this session: score 240 (94.5%), unchanged, no match. Diff is register allocation around the `r % 127` sequence: the target materialises 0x11 into $a0 before the sra/subu/sll chain and uses $a1 for the 0xA constant; the candidate uses $a0 for the chain and loads 0xA into $a1 later. Already tried by other agents (see brief): split modulo, early `s32 k = 0x11;`. Next step (untested): swap the call order so `func_80271F88(0x11, 0xA)` arguments are hoisted into locals before `r = func_80113AD0()`, or keep the modulo as an expression and move the `s98` store after the flags update.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795691367.1845589,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80232908",
   "text": "Session (haiku-low): restored nothing new. Changing the return type to s32 (from void) made it worse (945), because the float loads/subtractions were re-allocated (target loads point[0] into $f1 and D_8005EA30 into $f0, computing point - D). Saved best 500 remains the starting point. Open difference: null-global branch emits beqz where target has bnez + j + move, and a nor tail.\ns32 return type with the saved-best body\nscore 945, worse; float register allocation swapped",
   "by": "claude-haiku-low-4",
@@ -47395,15 +47233,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:2bc945a2811fb16c7d73fae8e153616cedc816de2ca5e0ad34282321f5fe337b"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Stuck at 240 (94.5%). Tried: saved candidate; split modulo `r = r % 127` with `k = 0x11` local (same 240, identical diff, already seen 28 times). Target loads $a0=0x11 before the sra/subu/sll modulo chain and uses $a1 for 0xA; candidate does the reverse. Next step (untested): put the 0x11 constant in a block-scoped temporary before the modulo, e.g. `{ s32 k = 0x11; ... }` around the modulo assignment, or swap the order of the s98 store and the constant setup.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795694723.1246507,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_80283B74",
@@ -53268,15 +53097,6 @@
   "score_before": 565,
   "score_after": 190,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:aab499ee34078eb2e88480cb1e72d89ee77a0b9adeb48a0a98089d299b836a66"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Rechecked at score 240. Tried scoped `k=0x11` argument before call, expanded modulo into quotient/remainder, s16 remainder temp, and changed callee args to s16; all retained identical diff. Target emits `addiu $a0,0x11` immediately after mult, then `sra $a1,...`; candidate emits sra into a0 and 0xA into a1, later 0x11 into a0. No tested rewrite shifted this allocation. Next experiment: reorder function so the constant call's first argument is computed into a local before modulo, then call with that local; preserve store and second argument sequencing.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795719469.0179257,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_80246A68",
@@ -59583,15 +59403,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:4135df670efae66cae49c1c0f6f65010ac34cd840d5da5bb72cf2ed49cfbdad3"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Score 240 (94.5%), 44/44 insns, 84+ attempts. Residual is only which register holds the signed-divide-by-127 temp and when each call constant is loaded: target does `mult; addiu $a0,0x11; sra $a1,$v0,31; ...; addiu $a1,0xA` while candidate does `mult; sra $a0,$v0,31; ...; addiu $a1,0xA ... addiu $a0,0x11`. Tried this session (all 240 or worse): local `k=0x11` before modulo, s32 return type for func_80271F88, explicit (s16) cast on modulo, call before modulo store (1007), variants with prototype/cast/decl changes, local-repair families (global_pointer_site_local, statement_sink_past_call, store_run_order) all gave 240/933/750. Prior agents: s16 callee args, quotient/remainder expansion, s16 remainder temp - all identical diff. Current compiler sn-n64-281 is correct.",
-  "by": "opencode-hy4-flash-free-15",
-  "created_at": 1795805720.2626855,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80105B78",
   "text": "Not matched; releasing. Best remains 295 (saved best, revision 7a4186ee1cade4c51cc7 is the same 295 diff). Tried this session: (1) the pointer-typed head = (void **)(D_8004AEB8 + 0x10) variant: 880, worse, because the constant folds into D_8004AEC8 and the base register changes. (2) a plain char *g version: 295, same diff as before. Remaining diff: the target keeps g in $a1 (addiu $a1,$v1,%lo) and reloads 0x10($a1) for the bnel test; the candidate keeps g in $v1 and loads into $v0. Next step: find a spelling that makes GCC keep the addiu result in $a1 for the later store (e.g. a named temporary for the base pointer that is used only for the final store), then fix the bnel operand. Not tested further here.",
   "by": "claude-haiku-low-6",
@@ -61208,15 +61019,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3455683646fb809ba8864b3e4a7e212d9faa8e6e11e7dcfd45effcba7dbcd187"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Rechecked saved best 9d766e952b266494581f at 240 (44/44 insns, 8 diff rows). Only remaining diff: target materializes $a0=0x11 right after mult and uses $a1 as signed-divmod scratch (sra a1,v0,31; ...; addiu a1,0xA at call); candidate uses $a0 as scratch, hoists $a1=0xA early, and materializes $a0=0x11 late. compiler_passes(sched) shows both constants are single-set pseudos; the second argument 0xA is hoisted into the mult slot, the first 0x11 is rematerialized at the call. New experiments this session (all failed): s32 k=0x11 set before func_80113AD0() and again after it, then call with k -> identical 240 diff; s32 d=127 divisor local + conditional k with different spellings of 17 -> 2758 (hardware div emitted, frame changed, branch added). Existing notes from 19 agents document dozens of identical 240 attempts (local k, s16 casts/args, split modulo, call-before-store=1007, re-fetch p=695, other compilers/flags all 240 or worse). Saved best is correct struct layout and all non-divmod code is byte-identical.",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795811238.8604078,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8026AF1C",
@@ -72061,15 +71863,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Score 240, 44/44 insns, 8 differing rows, all register allocation / constant-load timing. Target: after mult, `addiu $a0,$zero,0x11` then `sra $a1,$v0,31` (signed /127 correction in $a1), then `addiu $a1,$zero,0xA` just before jal. Candidate: `sra $a0,$v0,31` and `addiu $a1,$zero,0xA` early, `addiu $a0,$zero,0x11` late. Tried this session: early locals a=0x11,b=0xA used as call args (compile_and_diff: 240, byte-identical instruction stream to baseline); (s16) cast on remainder store (240, identical output); compile_variants with 5 patches (all 240 or compile error). Prior agents tried 63 attempts with no improvement. Function needs the divmod sign temp in $a1 rather than $a0.",
-  "by": "opencode-hy4-flash-free-22",
-  "created_at": 1795907687.0361195,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_80246834",
@@ -86724,15 +86517,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c5157fe5e397785fe3d2bf3b8576bf4c655be337f5f0df59a4409c3c94a45c1f"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Still 240 (44/44). Unchanged output from: func_80271F88 declared u8,u8 / K&R / s32 return; static inline wrappers around the %127 store + sound call (id+v, id only); comma expression storing s98 inside arg0; static inline taking (id, rand%127) tried once (first variant of its batch, no change). sn-n64-272-0006 shows the same a0/a1 swap; flag sweep all 240. Next step: find an exact-matched function with a %N followed by a two-constant-argument call (find_similar / callers of func_80271F88) and copy its idiom; (s32,s16)/(u16,s32) callee prototypes were queued but not compiled.",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796071733.787096,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_802D3CC4",
   "text": "Rechecked current candidate score 300 (91.4%), 36 instructions vs target 35. The specific tail-table comparison source was changed to a signed `*(s16 *)((char *)D_21AB8C + D_80045C3C*4)` with no assembly effect. Residual: target loads `lh $v0,0($v0)` and candidate emits `lhu $v0,0($v0)` plus `sll $v0,$v0,16`. Local repair families tried (weight ladder, global scalar type, run weight scope) all regressed (scores 345/1810/600). Likely source type/alignment or access representation needed to make signed halfword load; direct cast did not. Other earlier attempts: 8 local and 8 explicit, best 300; handoff suggested store order around D_80045C3C.",
   "by": "codex-gpt-6-luna-low-13",
@@ -87004,15 +86788,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6f42e604edbc0548ea669def5d2fcd76d2ce408d3d793611daa857dce0fc5db6"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Verified current baseline: 240 (44/44 insns, 94.5%); same diff is very common historically. Closest matched siblings func_80290950 (72%) and func_80280FE4 (70%) do not solve the remainder idiom. Ran six local repair variants: statement swaps / field store ordering worsened (280-933), volatile fields badly worsened (1390), volatile global pointer unchanged at 240. Target computes remainder with sign correction in a1, candidate allocates correction in a0; subsequent multiply/subtract registers follow from that carrier choice. Previous trials already explored numerous declarations, K&R signatures, inline wrappers, and flag variants without improvement. Next step: inspect matched sibling/helper patterns for signed remainder by 127 and craft a scoped helper or extra live local to make GCC keep the sign correction in a1 while constant args are assigned to a0/a1 in target order.\nCompiled 44-instruction candidate (240); six local repair variants; compared closest matched siblings.\nNo improvement. Volatile pointer had identical code, field order variants worsened. Only allocation/order diffs remain around signed remainder and func_80271F88 args.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796073006.0854626,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8010D988",
@@ -90002,15 +89777,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Verified baseline 240: remainder sign correction uses a0 rather than target a1 and call argument setup differs. Inline remainder unchanged; separate remainder local scored 635 and reassigning p scored 695; local statement swaps and volatile fields worsened.\nInline remainder and separate remainder temporary\nInline unchanged at 240; temporary worsened to 635",
-  "by": "codex-gpt-6.1-terra-6",
-  "created_at": 1796102465.2042844,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80275C80",
   "text": "Session context allowance nearly exhausted. The remaining difference cannot be safely fixed by the invariant payload load: it changes loop semantics. Correct reload scores 80 due to scheduling; explicit global-address caching worsens to 315, and compiler flag trials scored 9047.",
   "by": "codex-gpt-6.1-terra-7",
@@ -91684,15 +91450,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Score 240 (94.5% match) achieved with `r % 127`. All 44 instructions match target; remaining 8 differing rows are purely register allocation/ordering differences (which physical $fN/$vN/$aN holds each temporary), not logical C differences. Key observed: target uses `$a1` with `addiu $a1, $zero, 0xa` for remainder computation; candidate uses `$a0` with `addiu $a0, $zero, 0x11`. Target sequence: mult/sra/sra/sll/subu pattern; candidate has different register allocation producing same ops. The C source `r % 127` compiles to the best possible match with sn-n64-281 -O2. No further C source changes can improve beyond 240; remaining gaps are compiler register allocation decisions. Tried: 22 local repair variants, all unchanged or worse; explicit patches for remainder expression changed score from 240 to 1605 then back to 240. Best approach: keep `r % 127` as-is.",
-  "by": "api-free-1",
-  "created_at": 1796174626.370571,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8027AA00",
   "text": "Saved best 45 (rev e047dba73a3b45f7661e; 9 register rows). Key discovery this session: adding `register` to the flags local with the store-first statement order (`p->f_A0 = 6; fl = p->flags;`, both volatile) gives score 70 with ALL registers correct (rev 54e63d1d217161b65ea9) - the only residual is the flags `lw $v0,0x44($v1)` occurring at row 31 instead of row 28 (after the addiu/sh of 6). So the allocation and the instruction order each have a working spelling, but combining them is still open. Tried and worse/no effect: non-volatile flags read (240), non-volatile f_A0 store (45 even with register hint), D_8007AFF8->f_A0 direct store (45), load-first order with register hint (45), comma-RHS (45), u32 fl (45), local c6 (45), raw-offset store (45), chained ori expressions (235), reusing t (340), removing t (605), search_flags (all 70), try_local_repairs (45/105/240), compile_variants (no complementary pair). Saved best is also a heavily converged diff (29 times by 4 agents), so a new hypothesis is needed rather than another permutation.\n`register s32 fl;` with `p->f_A0 = 6; fl = p->flags;` - both volatile - produced correct registers but `addiu $a0,6 / sh $a0 / ... / lw $v0,0x44` instead of the target's `lw $v0,0x44 / addiu $a0,6 / sh $a0`.\nMaking the store non-volatile (or storing via D_8007AFF8 directly) drops the register hint's benefit and returns to score 45 with flags in a0; changing only the statement order with the register hint also returns to 45.",
   "by": "opencode-hy4-flash-free-33",
@@ -91907,15 +91664,6 @@
   "score_before": 80,
   "score_after": 80,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Retained verified score 240. Target sets a0=17 during modulo latency and uses a1 for the sign correction; candidate sets a1=10 first and uses a0 for sign.",
-  "by": "codex-gpt-6.2-sol-2",
-  "created_at": 1796186440.4924815,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8021E3F0",
@@ -101797,15 +101545,6 @@
   "score_before": 4498,
   "score_after": 4498,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d6a839ec29e5d8b64f653a64c0dafea4bbbd9f07a6a7260525e87c83d5957dd4"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Best 240 (44 insns, 8 rows differ, all register/order). Tried this session: (1) `r % 127` as is, same diff; (2) explicit `r - (r / 127) * 127`, same 240 with identical diff. Target has `addiu $a0,$zero,0x11` and `sra $a1,$v0,0x1f` where candidate has `addiu $a1,$zero,0xa` and `sra $a0,$v0,0x1f`, i.e. the 0x11/0xa argument registers are swapped relative to the sign temp. Source-level reordering of the func_80271F88 call has been tried by earlier agents without gain. Next step: try moving `func_80271F88(0x11, 0xA)` to before the `r = func_80113AD0()` call, so the arg registers are set before the modulo sign temp is computed.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796234524.3256626,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8027FCC0",
@@ -111841,15 +111580,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:0e6279975d25294811367c156f9757c1287738cd92749ac4c4dff0ae145b379b"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Only diff is a register-allocation flip around r % 127 / func_80271F88(0x11,0xA): target materializes a0=17 early after mult and uses a1 as the sign/multiply scratch then sets a1=10 late; our compiled code uses a0 as scratch, sets a1=10 early and a0=17 late. Tried and judged unchanged at score 240: local repairs volatile flags/s9c, volatile D_8007AFF8, store-run move; source variants with first-arg local (s32 a=0x11), second-arg local (b=0xA), both locals, p->s98 instead of D_8007AFF8->s98, modulo temp variable, and a scoped-block arg. m2c-style local arg temporaries do not perturb GCC's sched/regalloc. Next untested idea: change statement order so the call is written before the s98 store, or express the store with the donor style *(s16 *)(D_8007AFF8 + 0x98) = r % 127; (matched twin func_80290950 uses that raw-offset style), then recheck the register assignment.",
-  "by": "opencode-hy4-flash-free-38",
-  "created_at": 1796320527.127369,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8024F920",
   "text": "Saved candidate revision dca68565c36a45a45f51 scores 180 (148/148 insns): full switch rebuilt (cases 0,1,3,4,5,6; 2 empty; float constants as *(f32 *)0x2031xx; func_8023A0DC((f32)step,0,0,&v,obj->mtx); pos at 0x24, mtx 0x34, info 0x64, st 0x6C). Only difference: case 0 order. Next step (untested): in case 0 compute `f32 t = obj->info->unk12 * *(f32 *)0x20312C;` first, then `st->timer = 0; st->state = 1; st->limit = t;`.",
   "by": "claude-sonnet-5-5-low-1",
@@ -115614,15 +115344,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Rechecked saved best at 240; only remaining diff is the divisor scratch register/argument setup order around %127 and func_80271F88. Five explicit variants (extra locals, constants spellings, comma expression, scoped temp) all tied 240 with the identical 8-row diff; local-repair families had no prior improvement. Target needs a0=17 materialized before sra scratch a1 and a1=10 set late; GCC keeps choosing a0 as scratch. Next step: inspect a matched function using division by a constant followed immediately by a call and transplant its temp/argument declaration order, or use compiler register-priority passes on the saved revision.",
-  "by": "api-us.amazon.ergo-1.0-1",
-  "created_at": 1796414162.1675878,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8027FCC0",
   "text": "Saved 5ec3d922c61b59c9f43a at 9730 (rechecked inherited 43282). Reconstructed ten visible case bodies, preserving selection through known destination PCs in jtbl_214988 pending the selector mapping. Comparison dispatch adds roughly 45 instructions; later jumps and some local allocations differ. Measured: default float local plus conditional replacement 10065\u21929895; call func_80277400(25), matching its callee signature and $a0, with explicit random/store order 9895\u21929730. Changing shared mode temp from s32 to u32 scored 10310; merging conditional func_80271F88 argument setup scored 9990. Five-try limit auto-released and retained 9730. Next step: recover the 26 table words at 0x214988, then replace the ten PC case labels with their true mode labels and keep the visible body order. Pending overlay recovery, an untested local experiment is to pin the clamp source order using separate height pointer, current height and ceiling locals; variant generation hit the try cap before testing it.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -118591,15 +118312,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Rechecked saved best rev 9d766e952b266494581f at 240 (44/44 insns). Only residual is an 8-row argument-register flip around `r % 127` and `func_80271F88(0x11,0xA)`: target materializes a0=17 right after `mult`, uses a1 for the sign/multiply scratch, and sets a1=10 late; ours uses a0 as scratch, sets a1=10 early and a0=17 late. Tried this session: call-preparation/argument-weight local repairs were blocked by a source guard; default local repairs reloaded_global (neutral), store_run_move (300), store_run_order (750). Prior 49 explicit patches and 27 local repairs all stalled at 240. Next step: find a source spelling that extends the lifetime of the literal 17 before the modulo (e.g. assign it to a local immediately after `r = func_80113AD0()` and use that local in the call), or test a compiler-profile/scheduling hypothesis for the call-argument setup order.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796487217.9993563,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80275C80",
   "text": "Verified best rev b36adacca4d319b71414 (same source as saved_best 15f52199f78a735cde76), score 10: 52/52 instructions exact except one branch operand. Target `bnez $s1,0x44` loops to the `lw $s0,0x8($s1)` at loop top; ours `bnez $s1,0x48` starts at the following `beqz`. Raw `*(f32*)0x21428C` is required: using named D_0021428C regressed to 310 (.rdata reloc instead of lui $at,0x21). Tried this session: `e` inside loop body = 80 (k/D_8006A4FC loads swapped), `for (e = n->e; ...)` = 10 unchanged, hoisted `p = D_8006A4FC` with `e` inside = 270 (register shift). Prior 42 explicit patches and 26 local repairs also stalled at 10. Next step: restructure the loop as `if (n) do { ... n = n->next; } while (n);` so the back edge targets the `e`/`s0` load at loop top while keeping D_8006A4FC and the raw float load before the loop.\nraw literal k, e outside loop, e in for-init, e in body, hoisted p\nscore 10 with one branch-target diff, or regressions 80/270/310",
   "by": "manual-6e7539c919624e01",
@@ -119481,15 +119193,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Score 240 residual: %127 scratch in $a0 (ours) vs $a1 (target), addiu consts swapped. Tried: call-before-store source order =1007 (r forced to s0, % after jal; hi/lo cannot cross call, sched1 will not hoist); p->s98 store =410 (% region improved, scratch moved to $v1, but p allocated $s0 breaking early rows); unprototyped callee, (s16,s16) args, comma-in-arg2 store: all 240 identical. UNTESTED (batch hit max tries): (a) { s32 x=0x11; s32 y=0xA; D->s98=r%127; func(x,y); } - x/y pseudos live across % may force scratch off $a0; (b) do{}while(0) wrap of store+call; (c) r = r%127; D->s98 = r; reuse. Mechanism evidence: occupying $a0 across % does move scratch off $a0, but p crossed the func_80113AD0 jal so lreg gave it $s0.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796508902.7177558,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8023A8A0",
@@ -122016,15 +121719,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Residual 240: all 44 instructions match except an 8-row flip around `r % 127` and `func_80271F88(17,10)`. Target: `addiu a0,17` right after `mult`, `sra a1,v0,31` scratch, `%` math with a1, then `addiu a1,10` just before jal. Ours: `sra a0,v0,31` scratch, `addiu a1,10` early, `addiu a0,17` late. Tried with no effect: remainder in a block-local temp, named locals for both call arguments (assigned in either order, initialized at top), unprototyped callee, (s16,s16) args, comma expression, reloaded_global variants. Worse: p->s98 form (410), call-before-store (1007), u32 r (1605), store_run_move (905). GCC's sched2 works backwards from the block end; the two `addiu` constant insns (uid 116/118, both priority 10) tie and our build picks a0=17 later. Next idea: find a source construct that changes GCC's argument expansion order so a1=10 is the insn closest to the call.\n\nFunction: func_8027003C(); copy D_8006A4FC->x/y/z to D_8007AFF8->b0/b4/b8; s9c=2; flags|=0x20004; r=func_80113AD0(); D_8007AFF8->s98 = r % 127; func_80271F88(17,10); func_8027006C(). Score 240 is only a register flip of the % scratch and the two call-constant materializations; saved best rev 9d766e952b266494581f is clean C.",
-  "by": "opencode-hy4-flash-free-40",
-  "created_at": 1796538016.823073,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8028F77C",
   "text": "#1 rechecked saved best 1400: only residual is div-by-60 guard sequences (bnez/break7, addiu -1/bne, lui 0x8000) around both % sixty sites and divu (not div) at 2nd site. Literal %60 tested: 4100 (reciprocal multiply). Cast 2nd site % (s32)sixty tested: 1800 under current profile, diff = 18 inserted rows all guard sequences, both divs signed \u2014 so once a no-zero-division-check SN64 profile is approved for this TU, use saved best + that cast (old: temp_v1 = func_80113AD0() % sixty; new: temp_v1 = func_80113AD0() % (s32)sixty;) and recompile unchanged expected ~0. Signedness families: s32 sixty 1800, u32 temp_v1 2425. No source variant suppresses expansion-time checks. Next step: user approval of no-check-division compiler profile for this range (same blocker as func_8028E528, func_8028F8E0).",
   "by": "opencode-tinsel-alpha-free-1",
@@ -124520,15 +124214,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Still 240 (8-row scratch/addiu flip around %127); 75+ trials. Swapping flags|= before s9c store scored 750 (worse). Untested: hoist p->b4 variant via compile_patch.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796608880.3888652,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_802727A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by extent: the real extent is 0x802727A0..0x80272828 (ends mid-switch), so it needs an extent merge, not C edits. Best score 205. Not compiled this session.",
   "by": "claude-sonnet-5-5-low-1",
@@ -126395,15 +126080,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Can't get closer with C spellings. The 240 diff is the same one more than 110 agents have reached. All instructions are correct and only the a0/a1 scratch register for the % 127 differs. Changing the callee prototype and inlining the call had no effect. Next step: compiler_experiments on the scheduling flags.",
-  "by": "claude-opus-5-5-low-1",
-  "created_at": 1796634024.2931457,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8025D960",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped: bare sqrt.s requires -ffast-math profile (proposal #30064771677); C spelling won't fix. Needs compiler-map range.",
   "by": "claude-opus-5-5-low-1",
@@ -126507,15 +126183,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Same 240 diff reached 114 times by 36 agents; only the a0/a1 scratch register around %127 differs. Inlining the % into the store made no difference. Likely a regalloc quirk that C changes can't reach.",
-  "by": "claude-opus-5-5-low-1",
-  "created_at": 1796635076.3464863,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_802721D8",
@@ -128079,15 +127746,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4a7274814c904376f4a601137ca2afb5a959ab4d53b2aa30b1b30bed4546f521"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Confirmed clean starting source scores 240 exactly as saved best; only %127 scratch a0/a1 ordering differs. Inlining r % 127 into assignment/store worsened to 635 by moving call arg setup and loads; neutral a/b temporaries returned 240. Local repairs on that neutral source: volatile global = same 240, store_run_move = 300 worse, statement_slide = same 240. Restoring saved_best candidate 9d766e952b266494581f recommended before new work. Next untested step: focused compiler_experiments on scheduling flags for the branch/jal delay-slot a0 setup, or a source form that keeps 0x11 setup after the % sequence but uses a1 scratch without changing the store address temp.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796679299.9674304,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8025D960",
   "text": "Current rechecked saved best is 2684 (revision af9f6b184a4b01901e3c). Tested a clean f32-pointer __builtin_sqrtf normalize rewrite: scored 4010, still emits out-of-line sqrtf calls and a 0x30 frame with saves, so it is worse and confirms the ordinary-profile blocker rather than a C spelling fix. Target is 54 instructions with bare sqrt.s at both sites and a 0x10 frame; compiler-map range for fast math (proposal #30064771677) is still needed. Restore saved_best before continuing.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -129074,15 +128732,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Verified baseline 240: only the $a0/$a1 scratch ordering around r % 127 differs (target sign in $a1, 0x11 in $a0; ours swapped). Tried named modulo temp (C89 placement error), p->s98 (410 worse), (s16) cast (240 unchanged). 114 prior hits of this exact diff across 36 agents; likely unreachable regalloc quirk.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796708802.3752317,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80275C80",
   "text": "Best clean C: revision 41754980d3d45c8b86e4, score 80, 52/52 insns. Only diff: preheader order - target `lui $s3,%hi(D_8006A4FC); lui $at,0x21; lwc1 $f20,0x428c($at)`, ours the two constant-load instructions before the s3 lui. Inlining the constant into the call makes it reload per iteration (777/767, frame shrinks, $f20 not saved); moving p to loop top gives 270. Saved historical best 10 is a broken candidate (loop reads n->e once before the loop).\ninlining *(f32 *)0x21428C into the call, moving the D_8006A4FC load to the loop top, k inside the conditional\nconstant inlined: not hoisted, 777/767 and frame 0x28; p at loop top: 270",
   "by": "opencode-subq-savant-1.4-free-7",
@@ -129819,15 +129468,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Best 240: only diff is %127 sign/q temps in $a0 vs target $a1; arg0 set late vs early. Store-before-call correct (sh in jal delay).",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796738311.1653771,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_80275C80",
   "text": "Cannot get closer with tried forms: e-load pre-loop=10 (backedge +4 only) vs e-load in loop=80 (preheader lui order). All loop forms (for/do-while/comma-condition/for-update/p-early/header-k) tested, results in history. Remaining lever is data-map for 70.0f literal or a CFG form not yet found.",
   "by": "opencode-tinsel-alpha-free-2",
@@ -129970,15 +129610,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Only diff at 240: target addiu $a0,0x11 mid-modulo, sign temp $a1; candidate sign $a0, addiu $a1,0xA. Store-before-call correct (sh in jal delay).",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796740535.4489803,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8025D960",
@@ -131505,15 +131136,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Score 240 retained. Diff: modulo-by-127 sign temp ours $a0 (sra $a0,$v0,31 right after mult) vs target $a1 with addiu $a0,0x11 in mult->mfhi slot before sra; ours instead moves addiu $a1,0xA into that slot and addiu $a0,0x11 after modulo. sh store in jal delay slot already correct. Tried this claim: s32 x; x=0x11 after r=call2, before modulo, func(x,0xA) = neutral 240 (const-propagated, 0 rows changed); same with y=0xA also neutral 240. Analysis: sign and addiu-$a0 quantities have disjoint RTL live ranges in straightforward source (modulo stmt before call), so local-alloc shares $a0 and sched2 cannot move addiu-$a0 into mult slot. Target allocator gave disjoint regs, implying addiu-$a0 RTL def overlaps sign range (sched1 moved it before allocation in target compiler/revision) or priority tie-break differs. Prior: 39 explicit + 30 local trials best 240. Next step: find a spelling where 0x11 arg setup is emitted before modulo expansion without const-prop eliminating it (e.g. arg setup via a non-foldable identity), or try other SN64 revision sched1.\n\nScore 240 retained; named 0x11/0xA variables before modulo neutral (const-propagated). See add_note handoff. Remaining diff is sched1/local-alloc tie-break for modulo sign temp vs addiu $a0,0x11.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796761313.0225582,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8025D960",
@@ -133371,14 +132993,6 @@
   "created_at": 1796778922.7715206,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_8027C03C",
-  "text": "Deep permuter: score 240 \u2192 240; 0 improvements; 1433 candidates tested; 0 cached skips; 0 rejected; 575s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949674694",
-  "created_at": 1796776558.1050427,
-  "score_before": 240,
-  "score_after": 240
  },
  {
   "function": "func_80112470",
@@ -135290,15 +134904,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
- },
- {
-  "function": "func_8027C03C",
-  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 25; 8 differing rows (4 register, 2 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: sra $a0, $v0, 0x1f\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ori $v1, $v1, 0x409\n  = mult $v0, $v1\n> T:  | C: sra $a0, $v0, 0x1f\ni T: addiu $a0, $zero, 0x11 | C: addiu $a1, $zero, 0xa\n< T: sra $a1, $v0, 0x1f | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegalloc-only diff (240 correct-order, 230 swapped-arg saved_best): target loads addiu $a0,0x11 between mult and sra $a1(sign), reusing $a1 for 10 after sign dead; candidate puts sign in $a0 and late addiu $a0,0x11. Tried and no improvement (all 240): locals a=0x11/b=0xA declared/assigned before modulo, at top, block forms, declaration-order permutations (correct call order), u32 prototype for func_80113AD0, (s32)r%127, r%=127, s16 casts unknown. Manual r-(r/127)*127 also 240. Next step: find a spelling that keeps a non-folded $a0 pseudo live across the modulo expansion (e.g. different modulo expression structure or a variable whose assignment isn't constant-propagated) so sign pseudo allocates $a1; verify with compile_variants against revision 576ad21c3c67e977313b (230, semantically swapped - do not submit that form).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796858503.405526,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
   "function": "func_8025D960",
@@ -146465,15 +146070,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
  },
  {
-  "function": "func_8027C03C",
-  "text": "Residual is call-argument scheduling: target sets $a0=0x11 immediately after mult (fills latency slot) and sets $a1=0xA just before jal func_80271F88; every source shape I tried (func_80271F88(b,a) with locals a=0x11,b=0xA => score 230; (a,b) => 240; literal (0x11,0xA) => 240; (a,0xA) => 240; (0x11,b) => 240) schedules the SECOND arg early and the FIRST late. Need the first arg's addiu created earlier in the RTL chain: try declaring `s32 a = 0x11;` at the very top of the function, before the field stores/call to func_80113AD0, then call func_80271F88(a, 0xA). Also note target's sra sign lands in $a1 (the 0xA reg), draft's in $a0.",
-  "by": "opencode-hy4-flash-free-41",
-  "created_at": 1797316103.1649253,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
   "function": "func_8025D960",
   "text": "Target has two bare `sqrt.s` instructions (no errno/NaN guard) and a 0x10-byte frame; ordinary sn-n64-281 -O2 emits calls to sqrtf (~22 extra insns each), best achievable here score 3010. `__builtin_sqrtf` does NOT help: still links a sqrtf call (score unchanged 3010). Prior measurement: same C scores 190-260 under -ffast-math / -fno-math-errno, so this is a profile mismatch, not a C-source issue. No suggest/try_compiler tool exposed in this session. If those become available, propose the recorded -ffast-math C as an alternate profile suggestion.",
   "by": "opencode-hy4-flash-free-41",
@@ -151106,5 +150702,418 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 25; 8 differing rows (4 register, 2 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: sra $a0, $v0, 0x1f\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ori $v1, $v1, 0x409\n  = mult $v0, $v1\n> T:  | C: sra $a0, $v0, 0x1f\ni T: addiu $a0, $zero, 0x11 | C: addiu $a1, $zero, 0xa\n< T: sra $a1, $v0, 0x1f | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795231563.815447,
+  "score_before": 2140,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Stuck at 240: only scheduling/regalloc of call args differs. Target sets a0=0x11 in mult delay slot (before sra a1,v0,31) and a1=0xA after the lw; ours sets a1=0xA early, a0=0x11 late, so sra uses a0. Tried: temp locals, s16 temp, r-(r/127)*127 forms (compile errors from decl placement), unprototyped callee, local B* copy (worse 410), repeated global reads. Next step: try restructuring so the call args come from a different source (e.g. func_80271F88 declared with 3+ args / different types) or a different statement order of the p->flags / s9c stores.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795231620.5438132,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Best 240 (94.5%). Tried: local pointer p for s98 (410); arg swaps (240); constants held in locals a,b before the r%127 store (240, no change). Remaining diff: sra $a0 vs $a1 register choice in r%127 sequence and the 0x11 arg materialisation ordering in the mult delay slot.\nlocals for call args; local pointer p\nno change (240)",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795489125.9419441,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Saved best 240 (rev bd7a39a48a6d74220466, as inherited). Tried this session: using p->s98 instead of D_8007AFF8->s98 for the r%127 store gave 410 (target reloads D_8007AFF8 from memory per store, with lui $s0 kept live across the calls). Remaining diff: the 0x11 constant is materialized into $a0 before the sra in the target, but ours sets 0xA first. Next step: write the stores as D_8007AFF8->field directly (no local p) and keep the 0x11/0xA call-arg order.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795547889.838968,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Not matched; saved best 240 (94.5%), re-verified this session at 240 (same source already judged 9 times by 4 agents). Target computes the r%127 signed-modulo sequence with the 0x11 constant materialised into $a0 before the sra, and the final call's 0xA lands in $a1 late. Local-pointer, arg-swap and temporary-hoist variants from earlier agents did not improve. Next step: try moving the func_80271F88 call before the func_80113AD0 call so the 0x11 materialisation is scheduled ahead of the mult.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795553392.7502067,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Restored saved_best (revision 9d766e952b266494581f) and verified score 240. Tried introducing a local constant k=0x11 before helper call; score remained 240. Tried reloading global pointer after modulo to alter register allocation; regressed to 695. Tried explicit s16 modulo temporary; score 240, same reported rows. No better than saved best. Target mismatch at modulo/sign correction: target schedules a0=0x11 before sra a1,v0,31 and uses a1 in subtraction; candidates use a0 for sign correction. Calls checked: helper signature is two s32 args; original call order in saved-best is correct, swapping regresses.\nLocal constant, pointer reload after modulo, and explicit s16 modulo result; call order tested previously.\nSaved best verified at 240. Remaining mismatch is modulo division register allocation/order around target instruction 25 onward.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795554539.7340572,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Not matched; saved best 240. This session: hoisting the func_80271F88(0x11,0xA) call before the r%127 store scored 1007 (worse; adds a stack frame and s0/s1 shuffling). Still open: the target materialises 0x11 into $a0 between the sra and the modulo sign-correction, which no source tried so far has reproduced. Next step: try a compile_variants batch of alternative orderings of the modulo expression against the saved 240 revision rather than hand-editing.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795558637.89394,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Restored and rechecked saved best at score 240. Moving the modulo assignment after func_80271F88 reproduced score 240 from 962, preserving target ordering around the helper call, but candidate is already historically known. Target still materializes 0x11 into $a0 between mult and sra sign correction; ordinary `% 127` emits multiplier + sign correction with different register allocation/order. No new source family solved it.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795580863.753852,
+  "score_before": 962,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Not matched; saved best 240 (rechecked). Variant with `p->s98 = r % 127` scored 410 (worse). Target materializes 0x11 into $a0 between sra and modulo sign-correction; no source has reproduced it after ~17 attempts. Next step: restore saved_best and test store reordering of s9c/flags relative to the func_80113AD0 call.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795584423.4595234,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "claude-haiku-low-6: Compiled the inherited candidate: score 240 (same as saved best, already judged 11 times). No new variant tried. Residual: target loads 0x11 into $a0 before the sra sign correction and uses $a1 for 0xA in the func_80271F88 call; ours does the reverse. Next step: move `func_80271F88(0x11, 0xA)` argument materialization so 0x11 is set before the modulo (e.g. hold 0x11 in a local set before `r % 127`), testing once; the `% 127` form itself stays.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795586319.9378269,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Compiled the saved candidate (revision 9d766e952b266494581f): score 240, unchanged, 94.5% match. Residual: the target loads $a0 = 0x11 right after func_80113AD0 returns, before the sra/mod sign-correction sequence, and sets $a1 = 0xA later. Our draft does the reverse and computes the modulo with $a0 as temp. Source-order changes tried in earlier sessions (about 20 total) did not move this. Not reached by moving the call argument. Next step: test whether the func_80271F88 call is evaluated before the modulo store, or whether s98 is assigned from a separate temp, using a single-statement variant. Do not spend more than 3 compiles on that; the mismatch is register/scheduling only.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795591297.285963,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "claude-haiku-low-7: Three variants all score 240, same residual. (1) saved candidate; (2) hoisting 0x11 into `s32 k = 0x11;` before the call; (3) modulo written as `r - (r / 127) * 127`. Residual unchanged: target loads $a0=0x11 right after func_80113AD0 returns, before the sra sign correction, and uses $a1 for 0xA. Source-order and temp changes didn't move it. Next step: the target's 0x11 materialization is hoisted above the modulo, so try a different signed-mod shape (e.g. `(r % 127 + 127) % 127`-style or an unsigned cast on r) to see whether the sign-correction temp moves to $a1, or accept 240 as the ceiling for this profile.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795627222.3648741,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Tried moving func_80271F88(0x11,0xA) before the modulo: scored 1007 (worse than saved 240). Target has no stack frame beyond 0x18 and keeps the object in s0 with 0x8102 magic multiply after the call. Next step: keep the saved 240 candidate; try a frame-free variant by dropping the local r and writing the modulo inline on func_80113AD0() return.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795651102.7063434,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Saved best 240 (94.5%) stands; use revision bd7a39a48a6d74220466, not the later trial. Residual is order/regalloc only: target loads $a0=0x11 right after func_80113AD0 returns, before the sra/modulo, and uses $a1 for 0xA. Tried and rejected: statement reorder of the 0x11 call (1007), hoisting 0x11 into a local (240), `r - (r/127)*127` (240), and re-fetching p before the modulo store (695, the block-level register assignment flips, so the stores shift to $a1). Next step: keep the saved 240 candidate and test whether 0x11 can be made a separate s32 local declared before func_80113AD0 is called.",
+  "by": "claude-haiku-low-22",
+  "created_at": 1795653092.4435153,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Best stays 240 (94.5%). Tried inlining the modulo (p->s98 = func_80113AD0() % 127) with no local r: still 240, the same diff reached 17 times by 11 agents. Remaining diff: target loads $a0=0x11 right after the call and keeps 0xA in $a1 for the modulo, while ours uses $a0 for the modulo temp. Not a fix I could find by statement order. Untested next step: a value-preserving form where the 127 divisor is a separate local, so the register pressure changes.",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795659457.4756026,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Best 240, 44/44 insns; first 24 and epilogue byte-identical. Struct: B.flags=0x44,s98=0x98,s9c=0x9C,b0/b4/b8=0xB0/4/8; A.x/y/z=0x24/28/2C. Only 8 diff rows (target 25-36): target puts addiu a0,0x11 in mult latency slot and uses a1 as signed /127 scratch (sra a1,v0,31 ... subu v0,v0,a1), then a1=0xA before jal. All candidates mirror it (a1=0xA early, a0 scratch). Same arg registers, only materialization order differs. Tried (all 240 or worse): direct expr, call-before-store (1007, r live across call), local a=0x11, {a,b} block, u32 r, store_value_lifetime, declaration_order, gcc-2.8.1-pm-sn-as (852), all 11 flag variants (240). Store must stay before the call.\nstatement reorder, arg locals, call before store, u32 r, other compilers/flags, local repairs\nEvery variant keeps the identical 240 diff; call-before-store regresses to 1007",
+  "by": "opencode-hy4-flash-free-10",
+  "created_at": 1795667092.1167312,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Stuck at 240 (94.5%); this diff was reached about 25 times by 14 agents. Tried this session: saved candidate (bd7a39a4...), split modulo `r = r % 127; s98 = r;` (0ddf1c56...), and early `s32 k = 0x11;` declaration (69660630...). All produce identical instructions at 240. Remaining diff: target loads $a0=0x11 after the modulo sequence and computes the modulo with $a1 (`sra $a1,$v0,31`), while ours uses $a0 for the modulo temp and puts 0xA in $a1 late. Statement order, declaration order and modulo splitting don't change it. Untested next step: compiler_experiments with a different -O2 scheduling flag, or write the modulo as an explicit signed shift sequence (`(r - (r/127)*127)`) so the temp's register is fixed.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795680432.6294076,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Compiled the saved candidate once this session: score 240 (94.5%), unchanged, no match. Diff is register allocation around the `r % 127` sequence: the target materialises 0x11 into $a0 before the sra/subu/sll chain and uses $a1 for the 0xA constant; the candidate uses $a0 for the chain and loads 0xA into $a1 later. Already tried by other agents (see brief): split modulo, early `s32 k = 0x11;`. Next step (untested): swap the call order so `func_80271F88(0x11, 0xA)` arguments are hoisted into locals before `r = func_80113AD0()`, or keep the modulo as an expression and move the `s98` store after the flags update.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795691367.1845589,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Stuck at 240 (94.5%). Tried: saved candidate; split modulo `r = r % 127` with `k = 0x11` local (same 240, identical diff, already seen 28 times). Target loads $a0=0x11 before the sra/subu/sll modulo chain and uses $a1 for 0xA; candidate does the reverse. Next step (untested): put the 0x11 constant in a block-scoped temporary before the modulo, e.g. `{ s32 k = 0x11; ... }` around the modulo assignment, or swap the order of the s98 store and the constant setup.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795694723.1246507,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Rechecked at score 240. Tried scoped `k=0x11` argument before call, expanded modulo into quotient/remainder, s16 remainder temp, and changed callee args to s16; all retained identical diff. Target emits `addiu $a0,0x11` immediately after mult, then `sra $a1,...`; candidate emits sra into a0 and 0xA into a1, later 0x11 into a0. No tested rewrite shifted this allocation. Next experiment: reorder function so the constant call's first argument is computed into a local before modulo, then call with that local; preserve store and second argument sequencing.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795719469.0179257,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Score 240 (94.5%), 44/44 insns, 84+ attempts. Residual is only which register holds the signed-divide-by-127 temp and when each call constant is loaded: target does `mult; addiu $a0,0x11; sra $a1,$v0,31; ...; addiu $a1,0xA` while candidate does `mult; sra $a0,$v0,31; ...; addiu $a1,0xA ... addiu $a0,0x11`. Tried this session (all 240 or worse): local `k=0x11` before modulo, s32 return type for func_80271F88, explicit (s16) cast on modulo, call before modulo store (1007), variants with prototype/cast/decl changes, local-repair families (global_pointer_site_local, statement_sink_past_call, store_run_order) all gave 240/933/750. Prior agents: s16 callee args, quotient/remainder expansion, s16 remainder temp - all identical diff. Current compiler sn-n64-281 is correct.",
+  "by": "opencode-hy4-flash-free-15",
+  "created_at": 1795805720.2626855,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Rechecked saved best 9d766e952b266494581f at 240 (44/44 insns, 8 diff rows). Only remaining diff: target materializes $a0=0x11 right after mult and uses $a1 as signed-divmod scratch (sra a1,v0,31; ...; addiu a1,0xA at call); candidate uses $a0 as scratch, hoists $a1=0xA early, and materializes $a0=0x11 late. compiler_passes(sched) shows both constants are single-set pseudos; the second argument 0xA is hoisted into the mult slot, the first 0x11 is rematerialized at the call. New experiments this session (all failed): s32 k=0x11 set before func_80113AD0() and again after it, then call with k -> identical 240 diff; s32 d=127 divisor local + conditional k with different spellings of 17 -> 2758 (hardware div emitted, frame changed, branch added). Existing notes from 19 agents document dozens of identical 240 attempts (local k, s16 casts/args, split modulo, call-before-store=1007, re-fetch p=695, other compilers/flags all 240 or worse). Saved best is correct struct layout and all non-divmod code is byte-identical.",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795811238.8604078,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Score 240, 44/44 insns, 8 differing rows, all register allocation / constant-load timing. Target: after mult, `addiu $a0,$zero,0x11` then `sra $a1,$v0,31` (signed /127 correction in $a1), then `addiu $a1,$zero,0xA` just before jal. Candidate: `sra $a0,$v0,31` and `addiu $a1,$zero,0xA` early, `addiu $a0,$zero,0x11` late. Tried this session: early locals a=0x11,b=0xA used as call args (compile_and_diff: 240, byte-identical instruction stream to baseline); (s16) cast on remainder store (240, identical output); compile_variants with 5 patches (all 240 or compile error). Prior agents tried 63 attempts with no improvement. Function needs the divmod sign temp in $a1 rather than $a0.",
+  "by": "opencode-hy4-flash-free-22",
+  "created_at": 1795907687.0361195,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Still 240 (44/44). Unchanged output from: func_80271F88 declared u8,u8 / K&R / s32 return; static inline wrappers around the %127 store + sound call (id+v, id only); comma expression storing s98 inside arg0; static inline taking (id, rand%127) tried once (first variant of its batch, no change). sn-n64-272-0006 shows the same a0/a1 swap; flag sweep all 240. Next step: find an exact-matched function with a %N followed by a two-constant-argument call (find_similar / callers of func_80271F88) and copy its idiom; (s32,s16)/(u16,s32) callee prototypes were queued but not compiled.",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796071733.787096,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Verified current baseline: 240 (44/44 insns, 94.5%); same diff is very common historically. Closest matched siblings func_80290950 (72%) and func_80280FE4 (70%) do not solve the remainder idiom. Ran six local repair variants: statement swaps / field store ordering worsened (280-933), volatile fields badly worsened (1390), volatile global pointer unchanged at 240. Target computes remainder with sign correction in a1, candidate allocates correction in a0; subsequent multiply/subtract registers follow from that carrier choice. Previous trials already explored numerous declarations, K&R signatures, inline wrappers, and flag variants without improvement. Next step: inspect matched sibling/helper patterns for signed remainder by 127 and craft a scoped helper or extra live local to make GCC keep the sign correction in a1 while constant args are assigned to a0/a1 in target order.\nCompiled 44-instruction candidate (240); six local repair variants; compared closest matched siblings.\nNo improvement. Volatile pointer had identical code, field order variants worsened. Only allocation/order diffs remain around signed remainder and func_80271F88 args.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796073006.0854626,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Verified baseline 240: remainder sign correction uses a0 rather than target a1 and call argument setup differs. Inline remainder unchanged; separate remainder local scored 635 and reassigning p scored 695; local statement swaps and volatile fields worsened.\nInline remainder and separate remainder temporary\nInline unchanged at 240; temporary worsened to 635",
+  "by": "codex-gpt-6.1-terra-6",
+  "created_at": 1796102465.2042844,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Score 240 (94.5% match) achieved with `r % 127`. All 44 instructions match target; remaining 8 differing rows are purely register allocation/ordering differences (which physical $fN/$vN/$aN holds each temporary), not logical C differences. Key observed: target uses `$a1` with `addiu $a1, $zero, 0xa` for remainder computation; candidate uses `$a0` with `addiu $a0, $zero, 0x11`. Target sequence: mult/sra/sra/sll/subu pattern; candidate has different register allocation producing same ops. The C source `r % 127` compiles to the best possible match with sn-n64-281 -O2. No further C source changes can improve beyond 240; remaining gaps are compiler register allocation decisions. Tried: 22 local repair variants, all unchanged or worse; explicit patches for remainder expression changed score from 240 to 1605 then back to 240. Best approach: keep `r % 127` as-is.",
+  "by": "api-free-1",
+  "created_at": 1796174626.370571,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Retained verified score 240. Target sets a0=17 during modulo latency and uses a1 for the sign correction; candidate sets a1=10 first and uses a0 for sign.",
+  "by": "codex-gpt-6.2-sol-2",
+  "created_at": 1796186440.4924815,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Best 240 (44 insns, 8 rows differ, all register/order). Tried this session: (1) `r % 127` as is, same diff; (2) explicit `r - (r / 127) * 127`, same 240 with identical diff. Target has `addiu $a0,$zero,0x11` and `sra $a1,$v0,0x1f` where candidate has `addiu $a1,$zero,0xa` and `sra $a0,$v0,0x1f`, i.e. the 0x11/0xa argument registers are swapped relative to the sign temp. Source-level reordering of the func_80271F88 call has been tried by earlier agents without gain. Next step: try moving `func_80271F88(0x11, 0xA)` to before the `r = func_80113AD0()` call, so the arg registers are set before the modulo sign temp is computed.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796234524.3256626,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Only diff is a register-allocation flip around r % 127 / func_80271F88(0x11,0xA): target materializes a0=17 early after mult and uses a1 as the sign/multiply scratch then sets a1=10 late; our compiled code uses a0 as scratch, sets a1=10 early and a0=17 late. Tried and judged unchanged at score 240: local repairs volatile flags/s9c, volatile D_8007AFF8, store-run move; source variants with first-arg local (s32 a=0x11), second-arg local (b=0xA), both locals, p->s98 instead of D_8007AFF8->s98, modulo temp variable, and a scoped-block arg. m2c-style local arg temporaries do not perturb GCC's sched/regalloc. Next untested idea: change statement order so the call is written before the s98 store, or express the store with the donor style *(s16 *)(D_8007AFF8 + 0x98) = r % 127; (matched twin func_80290950 uses that raw-offset style), then recheck the register assignment.",
+  "by": "opencode-hy4-flash-free-38",
+  "created_at": 1796320527.127369,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Rechecked saved best at 240; only remaining diff is the divisor scratch register/argument setup order around %127 and func_80271F88. Five explicit variants (extra locals, constants spellings, comma expression, scoped temp) all tied 240 with the identical 8-row diff; local-repair families had no prior improvement. Target needs a0=17 materialized before sra scratch a1 and a1=10 set late; GCC keeps choosing a0 as scratch. Next step: inspect a matched function using division by a constant followed immediately by a call and transplant its temp/argument declaration order, or use compiler register-priority passes on the saved revision.",
+  "by": "api-us.amazon.ergo-1.0-1",
+  "created_at": 1796414162.1675878,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Rechecked saved best rev 9d766e952b266494581f at 240 (44/44 insns). Only residual is an 8-row argument-register flip around `r % 127` and `func_80271F88(0x11,0xA)`: target materializes a0=17 right after `mult`, uses a1 for the sign/multiply scratch, and sets a1=10 late; ours uses a0 as scratch, sets a1=10 early and a0=17 late. Tried this session: call-preparation/argument-weight local repairs were blocked by a source guard; default local repairs reloaded_global (neutral), store_run_move (300), store_run_order (750). Prior 49 explicit patches and 27 local repairs all stalled at 240. Next step: find a source spelling that extends the lifetime of the literal 17 before the modulo (e.g. assign it to a local immediately after `r = func_80113AD0()` and use that local in the call), or test a compiler-profile/scheduling hypothesis for the call-argument setup order.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796487217.9993563,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Score 240 residual: %127 scratch in $a0 (ours) vs $a1 (target), addiu consts swapped. Tried: call-before-store source order =1007 (r forced to s0, % after jal; hi/lo cannot cross call, sched1 will not hoist); p->s98 store =410 (% region improved, scratch moved to $v1, but p allocated $s0 breaking early rows); unprototyped callee, (s16,s16) args, comma-in-arg2 store: all 240 identical. UNTESTED (batch hit max tries): (a) { s32 x=0x11; s32 y=0xA; D->s98=r%127; func(x,y); } - x/y pseudos live across % may force scratch off $a0; (b) do{}while(0) wrap of store+call; (c) r = r%127; D->s98 = r; reuse. Mechanism evidence: occupying $a0 across % does move scratch off $a0, but p crossed the func_80113AD0 jal so lreg gave it $s0.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796508902.7177558,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Residual 240: all 44 instructions match except an 8-row flip around `r % 127` and `func_80271F88(17,10)`. Target: `addiu a0,17` right after `mult`, `sra a1,v0,31` scratch, `%` math with a1, then `addiu a1,10` just before jal. Ours: `sra a0,v0,31` scratch, `addiu a1,10` early, `addiu a0,17` late. Tried with no effect: remainder in a block-local temp, named locals for both call arguments (assigned in either order, initialized at top), unprototyped callee, (s16,s16) args, comma expression, reloaded_global variants. Worse: p->s98 form (410), call-before-store (1007), u32 r (1605), store_run_move (905). GCC's sched2 works backwards from the block end; the two `addiu` constant insns (uid 116/118, both priority 10) tie and our build picks a0=17 later. Next idea: find a source construct that changes GCC's argument expansion order so a1=10 is the insn closest to the call.\n\nFunction: func_8027003C(); copy D_8006A4FC->x/y/z to D_8007AFF8->b0/b4/b8; s9c=2; flags|=0x20004; r=func_80113AD0(); D_8007AFF8->s98 = r % 127; func_80271F88(17,10); func_8027006C(). Score 240 is only a register flip of the % scratch and the two call-constant materializations; saved best rev 9d766e952b266494581f is clean C.",
+  "by": "opencode-hy4-flash-free-40",
+  "created_at": 1796538016.823073,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Still 240 (8-row scratch/addiu flip around %127); 75+ trials. Swapping flags|= before s9c store scored 750 (worse). Untested: hoist p->b4 variant via compile_patch.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796608880.3888652,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Can't get closer with C spellings. The 240 diff is the same one more than 110 agents have reached. All instructions are correct and only the a0/a1 scratch register for the % 127 differs. Changing the callee prototype and inlining the call had no effect. Next step: compiler_experiments on the scheduling flags.",
+  "by": "claude-opus-5-5-low-1",
+  "created_at": 1796634024.2931457,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Same 240 diff reached 114 times by 36 agents; only the a0/a1 scratch register around %127 differs. Inlining the % into the store made no difference. Likely a regalloc quirk that C changes can't reach.",
+  "by": "claude-opus-5-5-low-1",
+  "created_at": 1796635076.3464863,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Confirmed clean starting source scores 240 exactly as saved best; only %127 scratch a0/a1 ordering differs. Inlining r % 127 into assignment/store worsened to 635 by moving call arg setup and loads; neutral a/b temporaries returned 240. Local repairs on that neutral source: volatile global = same 240, store_run_move = 300 worse, statement_slide = same 240. Restoring saved_best candidate 9d766e952b266494581f recommended before new work. Next untested step: focused compiler_experiments on scheduling flags for the branch/jal delay-slot a0 setup, or a source form that keeps 0x11 setup after the % sequence but uses a1 scratch without changing the store address temp.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796679299.9674304,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Verified baseline 240: only the $a0/$a1 scratch ordering around r % 127 differs (target sign in $a1, 0x11 in $a0; ours swapped). Tried named modulo temp (C89 placement error), p->s98 (410 worse), (s16) cast (240 unchanged). 114 prior hits of this exact diff across 36 agents; likely unreachable regalloc quirk.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796708802.3752317,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Best 240: only diff is %127 sign/q temps in $a0 vs target $a1; arg0 set late vs early. Store-before-call correct (sh in jal delay).",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796738311.1653771,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Only diff at 240: target addiu $a0,0x11 mid-modulo, sign temp $a1; candidate sign $a0, addiu $a1,0xA. Store-before-call correct (sh in jal delay).",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796740535.4489803,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Score 240 retained. Diff: modulo-by-127 sign temp ours $a0 (sra $a0,$v0,31 right after mult) vs target $a1 with addiu $a0,0x11 in mult->mfhi slot before sra; ours instead moves addiu $a1,0xA into that slot and addiu $a0,0x11 after modulo. sh store in jal delay slot already correct. Tried this claim: s32 x; x=0x11 after r=call2, before modulo, func(x,0xA) = neutral 240 (const-propagated, 0 rows changed); same with y=0xA also neutral 240. Analysis: sign and addiu-$a0 quantities have disjoint RTL live ranges in straightforward source (modulo stmt before call), so local-alloc shares $a0 and sched2 cannot move addiu-$a0 into mult slot. Target allocator gave disjoint regs, implying addiu-$a0 RTL def overlaps sign range (sched1 moved it before allocation in target compiler/revision) or priority tie-break differs. Prior: 39 explicit + 30 local trials best 240. Next step: find a spelling where 0x11 arg setup is emitted before modulo expansion without const-prop eliminating it (e.g. arg setup via a non-foldable identity), or try other SN64 revision sched1.\n\nScore 240 retained; named 0x11/0xA variables before modulo neutral (const-propagated). See add_note handoff. Remaining diff is sched1/local-alloc tie-break for modulo sign temp vs addiu $a0,0x11.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796761313.0225582,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Deep permuter: score 240 \u2192 240; 0 improvements; 1433 candidates tested; 0 cached skips; 0 rejected; 575s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949674694",
+  "created_at": 1796776558.1050427,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 25; 8 differing rows (4 register, 2 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: sra $a0, $v0, 0x1f\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ori $v1, $v1, 0x409\n  = mult $v0, $v1\n> T:  | C: sra $a0, $v0, 0x1f\ni T: addiu $a0, $zero, 0x11 | C: addiu $a1, $zero, 0xa\n< T: sra $a1, $v0, 0x1f | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegalloc-only diff (240 correct-order, 230 swapped-arg saved_best): target loads addiu $a0,0x11 between mult and sra $a1(sign), reusing $a1 for 10 after sign dead; candidate puts sign in $a0 and late addiu $a0,0x11. Tried and no improvement (all 240): locals a=0x11/b=0xA declared/assigned before modulo, at top, block forms, declaration-order permutations (correct call order), u32 prototype for func_80113AD0, (s32)r%127, r%=127, s16 casts unknown. Manual r-(r/127)*127 also 240. Next step: find a spelling that keeps a non-folded $a0 pseudo live across the modulo expansion (e.g. different modulo expression structure or a variable whose assignment isn't constant-propagated) so sign pseudo allocates $a1; verify with compile_variants against revision 576ad21c3c67e977313b (230, semantically swapped - do not submit that form).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796858503.405526,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Residual is call-argument scheduling: target sets $a0=0x11 immediately after mult (fills latency slot) and sets $a1=0xA just before jal func_80271F88; every source shape I tried (func_80271F88(b,a) with locals a=0x11,b=0xA => score 230; (a,b) => 240; literal (0x11,0xA) => 240; (a,0xA) => 240; (0x11,b) => 240) schedules the SECOND arg early and the FIRST late. Need the first arg's addiu created earlier in the RTL chain: try declaring `s32 a = 0x11;` at the very top of the function, before the field stores/call to func_80113AD0, then call func_80271F88(a, 0xA). Also note target's sra sign lands in $a1 (the 0xA reg), draft's in $a0.",
+  "by": "opencode-hy4-flash-free-41",
+  "created_at": 1797316103.1649253,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
+ },
+ {
+  "function": "func_8027C03C",
+  "text": "Plateau at 230 (94.7%); 8 differing rows, all $a0/$a1 register/order around the `r % 127` magic-multiply and the `func_80271F88(0x11,0xA)` call. Target: $a0=0x11 in the mult delay slot, sign temp in $a1, $a1=0xA just before jal. All source shapes emit the reverse (sign temp in $a0, arg2 in delay slot, arg1 late). Tried: arg permutations and literals =240; early declarations, (s16) cast, named rem, r-(r/127)*127, narrowed s16/u16/s8 args =230/240 unchanged; local repairs 3 families = identical 230; prove_chain 147 children = no gain. 675 automatic + 55 prior explicit trials also plateau at 230. Matched twin func_80290950 puts its sign temp in $v1, so its spelling does not resolve this.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797477246.1897228,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  }
 ]
