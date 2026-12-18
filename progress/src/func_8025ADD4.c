@@ -70,7 +70,7 @@ void func_8025ADD4(void *arg0)
       *((s32 *) (((char *) temp_s0) + 0)) = 3;
       return;
     }
-      *((s32 *) (((char *) temp_s0) + 4)) = (s32) (*((s32 *) (((char *) ((inline_fn(delays.values) + (((s32) (temp_a0 << 16)) >> 14)) - 0x310)) + 0)));
+      *((s32 *) (((char *) temp_s0) + 4)) = *(s32 *)((((s32)(temp_a0 << 16) >> 14) + (u32)delays.values) - 0x310);
       *((s32 *) (((char *) temp_s0) + 0)) = 1;
       return;
 

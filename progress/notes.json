@@ -13739,15 +13739,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
  },
  {
-  "function": "func_8025ADD4",
-  "text": "Tried saved-best baseline and local repair variants. float_record_copy changed two sets of three f32 field transfers into __repair_vec3 aggregate assignments, improving 12783 to 10303. Removing the two extra arguments from func_8026E2F4 improved to 9948. Further local repairs report no applicable variants. Remaining mismatch is broad (146 rows); prologue target loads four D_2039A8 words into stack locals while current source emits a different global access pattern. Next step: model D_2039A8 as a four-word struct copied into a local, then compile and compare prologue.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795545102.182474,
-  "score_before": 12783,
-  "score_after": 9948,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
- },
- {
   "function": "func_80276EC0",
   "text": "Fixed invalid generated expression by reconstructing target's later double-precision threshold check: fabs((double)(current Y - temp_fv1f)) > D_8007AFE4, combined with the D_8007AFF8 0x8C comparison. This compiles, score 9094; prior malformed starting C failed compilation. Local repair variants: field_width and call_one_shot_scope neutral (9094), call_weight_ladder worsened (10535). Remaining broad mismatch (147 rows); frame -0x58 vs target -0x68, callee-save stack offsets shifted by 0x10. Need investigate larger local frame/variable lifetime and D_8006A510 vs D_8006A588 global address mismatch. Also func_8023A0DC currently has incompatible arg3 pointer type.",
   "by": "codex-gpt-6-luna-low-4",
@@ -70901,15 +70892,6 @@
   "score_after": 6523
  },
  {
-  "function": "func_8025ADD4",
-  "text": "Not matched (claude-haiku-low-6). I compiled only a stub (2 of 325 instructions, score 32360), so it says nothing about the real body. The inherited best (9831) is still the base. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the switch on the state word at arg0+8 -> 0x6C from the target's case order, using literal-pool float constants instead of the invented 0x2039xx addresses, before tuning registers.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795876843.393498,
-  "score_before": 15961,
-  "score_after": 15961,
-  "handoff_inputs": "3062e0dfceba8bba5044ef315953b1c070130bc48baa2ec29e25797617c524a1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
- },
- {
   "function": "func_80256178",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read only; no compile run. The saved candidate is a stub (`void func_80256178(void *arg0) {}`) and the machine draft fails to compile (`Unacceptable operand of '+'` on `((Rec_func_80256178_arg0 *) arg0)->m20) + 0x24`). A proper draft is needed before scoring. Next step: redraft with a struct for arg0, then compile.",
   "by": "claude-haiku-low-1",
@@ -122473,15 +122455,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:699c4e9d5da57e96a1e3c9df694f800a8a82e1ce8f00626b673faa984553d7aa"
  },
  {
-  "function": "func_8025ADD4",
-  "text": "Revision 3ae548fa917960a68ad7, 2675 (auto-release at 5/5). Rechecked inherited 5680; corrected unary float math prototypes and actual arguments, replaced table initialization with aggregate copy, restored loop-invariant limit/acceleration and %16, reaching 2930. Moving the 0x2039D4 load after the first func_8022EBE8 call took it to 2675. Independent table pointer + load-before-state-store patch scored 2735, and branch-local f32 zero patch scored 2685. Target signed variable remainder is div/mfhi while build adds nine guard instructions, including break 7 and break 6. Next step: test the current SN64 profile with a division-check suppression setting via compiler_experiments when available, then compare table base materialization separately.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796513188.7073627,
-  "score_before": 5680,
-  "score_after": 2675,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
- },
- {
   "function": "func_8023F210",
   "text": "Profile-blocked under default SN64 profile: __builtin_sqrt((f64)n), sqrtf(n), and __builtin_sqrtf(n) all emit out-of-line calls (frame 0x18-0x20, callee-saved $s0/$ra) - verified scores 2765/3385/3385 vs saved best 2425. Target inlines cvt.d.s/sqrt.d/cvt.s.d, which needs a -ffast-math style profile (cf. matched neighbour func_8023F678). Next step: when compiler_experiments/profile tooling is exposed, apply the clean source (4-component sum, if (n > 0.0f), f32 k = *(f32*)0x202658 / (f32)__builtin_sqrt((f64)n), v[i] *= k; else v[0]=*(f32*)0x20265c, v[1]=v[2]=v[3]=0.0f) under -ffast-math. Else-branch store order target: v1=0 in branch delay slot, then v2=0, v3=0, v0=const. Do not retry sqrt spellings under default profile.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -128850,15 +128823,6 @@
   "score_before": 4105,
   "score_after": 4105,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
- },
- {
-  "function": "func_8025ADD4",
-  "text": "Stalled at 2675 (saved best, revision 3ae548fa917960a68ad7). One try_local_repairs pass (6 variants: nested_and_if split, extra case 3, record view struct, u16->s32 temp, u32 temp, extra temp_fv0_2 copy) all scored 2675 with the same 35 mismatch rows. First diff is in the prologue: target loads D_002039A8 via lui $v0 before saving $s2/$s3. Untested next step: drop the whole-struct Delays copy at entry and read D_2039A8 fields directly, to see whether the save order matches.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796624410.842674,
-  "score_before": 14790,
-  "score_after": 2675,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
  },
  {
   "function": "func_80256178",
@@ -137956,15 +137920,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6956131dcbbe1339606d5d8aa0071272810536ddaaf48484bd28f80d25037c4f"
  },
  {
-  "function": "func_8025ADD4",
-  "text": "Best rechecked candidate score 1620/325 instructions, revision 8f6157f114866f9e3480; saved_best revision 326660a4f65c5eff7fb5 restored before release. Local repairs and attempts did not improve. Candidate divergence includes early switch argument/register ordering and signed variable remainder emitting divide-by-zero/overflow traps absent in ROM. A trial replacing shared float zero temp with direct literal stores worsened score to 2320, though it restored some FP stores; do not retain. Historical prior agents likewise stalled at 2675. Next step: independently test whether the variable signed remainder can be lowered without emitted safety traps under a supported compiler/profile, then address early register allocation; avoid broad rewrites.",
-  "by": "opencode-gpt-6-luna-low-1",
-  "created_at": 1796849402.0166976,
-  "score_before": 1620,
-  "score_after": 1620,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
- },
- {
   "function": "func_802BFE08",
   "text": "Inherited candidate compiles and rechecks at score 3681. I mistakenly submitted an empty stub once (score 53760); restored saved_best before continuing. Bounded local repairs: symbol_address_local was score-neutral (3681); address_alias_spelling worsened to 5331. Best remains unchanged. Target starts with 0x38 frame and saves ra at 0x30, s5 at 0x2c through s0 at 0x18. Candidate already includes frame_pad[8], from historical experiments. No reusable global finding; no better reconstruction made.",
   "by": "opencode-gpt-6-luna-low-1",
@@ -138528,15 +138483,6 @@
   "score_before": 3960,
   "score_after": 3960,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bd1e0a9efdf044bc2dd95909c5b7e0ddacd3a14c3ff9555e50763b12d27b5316"
- },
- {
-  "function": "func_8025ADD4",
-  "text": "Best rechecked 1620/325 insns (revision 326660a4f65c5eff7fb5). Remaining 18 diff rows: first mismatch is target `addiu $a2,$zero,1; beq $v1,$a2; addiu $a1,$sp,0x18` vs candidate's swapped $a1/$a2 \u2014 the switch case-1 constant lives in $a2 and a stack pointer in $a1 in the target. Signed remainder sites (func_80113AD0()%6000, %16, %var) emit divmodsi4 traps in candidate, absent in ROM (known compiler-profile issue).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796858932.1341867,
-  "score_before": 1620,
-  "score_after": 1620,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
  },
  {
   "function": "func_80112470",
@@ -142751,15 +142697,6 @@
   "score_before": 4475,
   "score_after": 3465,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
- },
- {
-  "function": "func_8025ADD4",
-  "text": "1620 best retained. Remaining: a1/a2 swap at switch dispatch (target const1 in a2, delays addr sp+0x18 in a1) plus signed % div traps (compiler profile issue per accepted knowledge). Moving delays copy last: 2055, still swapped. Local repairs tried: branch_orientation 2500, float reuse 1725, literal chain neutral.\ndelays copy last gave 2055 still swapped\nworse, insns 333 vs 325",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796885325.8874085,
-  "score_before": 1620,
-  "score_after": 1620,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
  },
  {
   "function": "func_80256178",
@@ -149308,15 +149245,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1fc4f785bed018b4c0c60ed484099c47cecaa7787ea0c6c7a4a33e7ca28d7a2c"
  },
  {
-  "function": "func_8025ADD4",
-  "text": "Profile probe: this saved C scores 220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 1120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797053742.6823232,
-  "score_before": 1120,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
- },
- {
   "function": "func_8023A208",
   "text": "Profile probe: this saved C scores 11085 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 14235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -149698,14 +149626,6 @@
   "created_at": 1797110980.1032176,
   "score_before": 2240,
   "score_after": 1635
- },
- {
-  "function": "func_8025ADD4",
-  "text": "Profile probe: this saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772291",
-  "created_at": 1797112978.842531,
-  "score_before": 905,
-  "score_after": 5
  },
  {
   "function": "func_801187E0",
@@ -152941,14 +152861,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8a4ff18137e4dbef453ad744ad5d15d3475360a4e393ebdf281d1828db7aeb9f"
  },
  {
-  "function": "func_8025ADD4",
-  "text": "Dead-end under available tools. Best under project profile (-O2, no -mno-check-zero-division) is 505; same C scores 5 under sn-n64-281 with -mno-check-zero-division. The ~500-point project-profile gap is the compiler-generated div-by-zero guard (bnez/break 7) after `div $zero,$v0,$v1`; documented accepted knowledge says this guard cannot be removed from C under -O2 without that flag. No tool in this CLI applies the flag profile (no try_compiler/suggest/compiler_experiments), so score 0 is unreachable here. Tried this lease: rechecked saved_best (505), read last_diff (first/only early row is `r addu $v0,$v0,$a1` vs `addu $v0,$a1,$v0` at instr 47); prior agents exhausted branch_orientation, one_shot_scope, structured_backedge (0 improvements) and 382 auto trials. Do not repeat operand-order/div rewrites under the project profile \u2014 they cannot remove the guard.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797497781.6000745,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_80256178",
   "text": "Target has raw sqrt.d twice (0x80256264, 0x80256338), no c.eq.d/bc1t check, no jal sqrt. Saved best b5e0027d9bb8b10db6b6 rechecks 2925 (historical 1760), 85 diff rows, ~51 regalloc, frame 152 matches. Tested: first sqrt -> __builtin_sqrt regressed 2925->3155 with unresolved 'jal ?__builtin_sqrt'; this compiler does not know that spelling. Root cause is compiler settings: project_info gives 0x8028D200-0x8028D27C the same SN64 profile plus -ffast-math, and its plain sqrt((f64)...) emits raw inline sqrt.d. Cannot emulate -fno-math-errno in C. Knowledge proposal #30064771868 filed. Next agent needs search_flags/try_compiler to test -ffast-math.",
   "by": "opencode-hy4-flash-15",
@@ -154289,15 +154201,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
  },
  {
-  "function": "func_8025ADD4",
-  "text": "Saved best rev 49496dceae2208faa8ac scores 505 under project profile (divu + bnez/break 7 guard) but 5 under `sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division`; only remaining flag-profile diff is `addu $v0,$v0,$a1` vs ours `addu $v0,$a1,$v0` at row 46 (address `inline_fn(delays.values) + ((s32)(temp_a0<<16))>>14 - 0x310`). Tried: moving offset into a case-local `delayOffset` (C89 parse error when declared inline), reusing existing `temp_a0_2` (score unchanged 505), swapping addend order (score unchanged 505), try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source (no applicable repairs). try_compiler/search_flags/suggest are NOT in this session's tool schema, so the flag-profile match cannot be executed or saved here. Do not retry expression permutations.\n\nBest rev 49496dceae2208faa8ac: score 505 under project profile, 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (only remaining diff: addu $v0,$v0,$a1 vs addu $v0,$a1,$v0 at row 46). Project-profile diff is divu+bnez/break 7 guard plus dependent register rows; no C removes it under -O2. Tried: case-local delayOffset (C89 parse error), reuse of temp_a0_2 (505), addend swap (505), try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable). Next step: run try_compiler with the -mno-check-zero-division flag profile on saved_best, then suggest(); those tools are absent from this session's schema, so this claim must be handed off.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797512353.9019787,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
- },
- {
   "function": "func_80237F4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by compiler settings, not C shape: target inner loop has bare `sqrt.s` then `div.s` at 0x8023826C with no errno guard and no `jal sqrtf`; frame -0x48 saving only s0/ra (282 insns). Under this claim's fixed sn-n64-281 profile (no -ffast-math/-fno-math-errno) every spelling (`sqrtf`, `__builtin_sqrtf`, builtin+fabs) emits `sqrt.s; c.eq.s; bc1tl; jal sqrtf`, forcing frame -0xb0 with s0-s7/fp saved and seven `sdc1 $f26` spills (315 insns). Prior scores: baseline 16692 rechecked (historical 9985/16572), sqrtf 16692, __builtin_sqrtf 16692, builtin+fabs 16792; `__repair_pin_0` -> literal 0.0f gave 16937. `__builtin_sqrtf` does produce bare sqrt.s in matched func_8023F818, but that function's address range is an explicit -ffast-math -fno-strength-reduce range in project_info detail; 0x80237F4C is not. project_info(detail=true) confirms no -ffast-math range covers 0x80237F4C, and this session has no compiler-profile tool (search_flags/try_compiler/suggest are disabled). Needs a per-function -ffast-math/-fno-math-errno profile, then regalloc from saved best revision 1bec5fccde00f00cd403.",
   "by": "opencode-hy4-flash-12",
@@ -154405,15 +154308,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
  },
  {
-  "function": "func_8025ADD4",
-  "text": "Blocked by compiler profile, not C structure. Target at [205] has bare `div $zero,$v0,$v1` (signed, no zero-divisor check); the project's sn-n64-281 -O2 profile cannot emit that from C \u2014 it always adds `bnez`/`nop`/`break 7` (unsigned form) or a longer `break 6` path (signed form). Verified this session: `divu` candidate rev b4064685a1ac601159b1 scores 505; switching the sp38[1] modulo to signed (`func_80113AD0() % ((s32)(var_fs0 - *0x2039D0))`) scores 905 under the default profile (adds `addiu $at,$zero,-1`, `bne` x2, `lui`, `break 6`). Recorded evidence from another agent: that same signed-div C scores 5 under `sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division`; only remaining diff there is [46] `addu $v0,$v0,$a1` vs ours `addu $v0,$a1,$v0` in `inline_fn(delays.values) + (((s32)(temp_a0<<16))>>14) - 0x310`. try_compiler/suggest/search_flags are NOT exposed in this session, so the flag cannot be applied here. Tried earlier by prior agents with no score gain: temp_a0_2 offset local, addend swap, 23 local repairs, C89 inline declaration (failed to compile). Do not re-try those under the default profile. start_from holds the signed-div C (rev 305eb7dbfb7f6a40362f), the semantically correct one needed once the flag is available.\n(The best attempt is now C that does what the game does, score 905: the lower-scoring C before it doesn't.)",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797514103.247812,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
- },
- {
   "function": "func_80264698",
   "text": "1632-byte function, ~30 prior trials, best 2902 (92.8%), 49 differing rows. Objective met: one compiling candidate measured. First 100 insns match; first mismatch is register roles in the `else if (!D_800755F8)` rotation branch: target keeps `rotp` (D_8007559C) in $s0 and &frame.input in $v0; ours has rotp in $v0 and frame.input in $v1. Target also stores direction at addiu $a1,$sp,0x88 / swc1 0x34($a1) while ours uses swc1 0xa4($a1). Prior win: materialize base of D_80030E5C into a temp local before adding arg0*12. Three source variants (float_argument_bits, load_before_store, statement_macro_expand) produced identical output; change hypothesis before repeating.\nCompiled inherited candidate once: 2902 (matches saved best), 408/408 insns, first mismatch at row 101. try_local_repairs with scratch_role_reuse/parameter_carriers/dead_copy_source found no untried applicable repairs (scratch declined: unsupported function syntax).\nTarget addiu $s0,$v0,%lo(D_8007559C) / addiu $v0,$sp,0x18 / lwc1 $f2,4($v0) / lwc1 $f1,4($s0); ours uses $v0 for rotp and $v1 for frame.input, plus extra lwc1 0x10/0x14($v0) and mul.s.",
   "by": "opencode-hy4-flash-12",
@@ -154509,15 +154403,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "func_8025ADD4",
-  "text": "Blocked by compiler profile: target has bare signed `div $zero,$v0,$v1` (row 217) with no zero-divisor guard; default sn-n64-281 -O2 always emits the divmodsi4 guard (bnez/nop/break 7 or the longer break 6 path). Best under project profile 905; ~5 under -mno-check-zero-division. This session had no try_compiler/suggest/compiler_experiments tool, so score 0 is unreachable here.\nSource reorder of delays-base + index to index + delays-base left addu operand diff unchanged (score 905, identical diff); signed and unsigned div forms both keep the guard under default profile.\nNo improvement; score stayed 905 and instruction diff unchanged.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797515601.0114884,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
  },
  {
   "function": "func_80294F10",
@@ -154647,15 +154532,6 @@
   "created_at": 1797516730.3413987,
   "score_before": 5533,
   "score_after": 5533
- },
- {
-  "function": "func_8025ADD4",
-  "text": "Cannot be saved with this session's toolset. Under the function's own fixed sn-n64-281 -O2 profile the C is already essentially exact: only substantive diff is the zero-divisor guard the target lacks \u2014 candidate emits `bnez $v1,0x344; nop; break 7; ... break 6` at rows 206-214, target has bare `div $zero,$v0,$v1` at [205] with no guard. This guard cannot be removed from C under -O2 (accepted knowledge). The sanctioned path is the -mno-check-zero-division profile, which scores 5 on this same C, BUT that requires try_compiler + suggest, neither of which exists in this session's schema; compile_and_diff always judges under the fixed profile. Own-profile score is a flat 905 (best=905, 0/4 improvement). Also one operand-order diff at row 46: target `addu $v0,$v0,$a1` vs ours `addu $v0,$a1,$v0` in the case-0 address computation `inline_fn(delays.values) + (((s32)(temp_a0<<16))>>14) - 0x310`.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797516760.6738207,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
  },
  {
   "function": "func_8025E214",
@@ -155478,14 +155354,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
  },
  {
-  "function": "func_8025ADD4",
-  "text": "Profile probe: this saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772291",
-  "created_at": 1797541848.9027035,
-  "score_before": 505,
-  "score_after": 5
- },
- {
   "function": "func_802AAFC8",
   "text": "Profile probe: this saved C scores 680 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (48 functions of this project were built with it), 1425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064773124",
@@ -156124,5 +155992,137 @@
   "created_at": 1797544110.2290764,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Tried saved-best baseline and local repair variants. float_record_copy changed two sets of three f32 field transfers into __repair_vec3 aggregate assignments, improving 12783 to 10303. Removing the two extra arguments from func_8026E2F4 improved to 9948. Further local repairs report no applicable variants. Remaining mismatch is broad (146 rows); prologue target loads four D_2039A8 words into stack locals while current source emits a different global access pattern. Next step: model D_2039A8 as a four-word struct copied into a local, then compile and compare prologue.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795545102.182474,
+  "score_before": 12783,
+  "score_after": 9948,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Not matched (claude-haiku-low-6). I compiled only a stub (2 of 325 instructions, score 32360), so it says nothing about the real body. The inherited best (9831) is still the base. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the switch on the state word at arg0+8 -> 0x6C from the target's case order, using literal-pool float constants instead of the invented 0x2039xx addresses, before tuning registers.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795876843.393498,
+  "score_before": 15961,
+  "score_after": 15961,
+  "handoff_inputs": "3062e0dfceba8bba5044ef315953b1c070130bc48baa2ec29e25797617c524a1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Revision 3ae548fa917960a68ad7, 2675 (auto-release at 5/5). Rechecked inherited 5680; corrected unary float math prototypes and actual arguments, replaced table initialization with aggregate copy, restored loop-invariant limit/acceleration and %16, reaching 2930. Moving the 0x2039D4 load after the first func_8022EBE8 call took it to 2675. Independent table pointer + load-before-state-store patch scored 2735, and branch-local f32 zero patch scored 2685. Target signed variable remainder is div/mfhi while build adds nine guard instructions, including break 7 and break 6. Next step: test the current SN64 profile with a division-check suppression setting via compiler_experiments when available, then compare table base materialization separately.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796513188.7073627,
+  "score_before": 5680,
+  "score_after": 2675,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Stalled at 2675 (saved best, revision 3ae548fa917960a68ad7). One try_local_repairs pass (6 variants: nested_and_if split, extra case 3, record view struct, u16->s32 temp, u32 temp, extra temp_fv0_2 copy) all scored 2675 with the same 35 mismatch rows. First diff is in the prologue: target loads D_002039A8 via lui $v0 before saving $s2/$s3. Untested next step: drop the whole-struct Delays copy at entry and read D_2039A8 fields directly, to see whether the save order matches.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796624410.842674,
+  "score_before": 14790,
+  "score_after": 2675,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Best rechecked candidate score 1620/325 instructions, revision 8f6157f114866f9e3480; saved_best revision 326660a4f65c5eff7fb5 restored before release. Local repairs and attempts did not improve. Candidate divergence includes early switch argument/register ordering and signed variable remainder emitting divide-by-zero/overflow traps absent in ROM. A trial replacing shared float zero temp with direct literal stores worsened score to 2320, though it restored some FP stores; do not retain. Historical prior agents likewise stalled at 2675. Next step: independently test whether the variable signed remainder can be lowered without emitted safety traps under a supported compiler/profile, then address early register allocation; avoid broad rewrites.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796849402.0166976,
+  "score_before": 1620,
+  "score_after": 1620,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Best rechecked 1620/325 insns (revision 326660a4f65c5eff7fb5). Remaining 18 diff rows: first mismatch is target `addiu $a2,$zero,1; beq $v1,$a2; addiu $a1,$sp,0x18` vs candidate's swapped $a1/$a2 \u2014 the switch case-1 constant lives in $a2 and a stack pointer in $a1 in the target. Signed remainder sites (func_80113AD0()%6000, %16, %var) emit divmodsi4 traps in candidate, absent in ROM (known compiler-profile issue).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796858932.1341867,
+  "score_before": 1620,
+  "score_after": 1620,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "1620 best retained. Remaining: a1/a2 swap at switch dispatch (target const1 in a2, delays addr sp+0x18 in a1) plus signed % div traps (compiler profile issue per accepted knowledge). Moving delays copy last: 2055, still swapped. Local repairs tried: branch_orientation 2500, float reuse 1725, literal chain neutral.\ndelays copy last gave 2055 still swapped\nworse, insns 333 vs 325",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796885325.8874085,
+  "score_before": 1620,
+  "score_after": 1620,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Profile probe: this saved C scores 220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 1120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797053742.6823232,
+  "score_before": 1120,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Profile probe: this saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772291",
+  "created_at": 1797112978.842531,
+  "score_before": 905,
+  "score_after": 5
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Dead-end under available tools. Best under project profile (-O2, no -mno-check-zero-division) is 505; same C scores 5 under sn-n64-281 with -mno-check-zero-division. The ~500-point project-profile gap is the compiler-generated div-by-zero guard (bnez/break 7) after `div $zero,$v0,$v1`; documented accepted knowledge says this guard cannot be removed from C under -O2 without that flag. No tool in this CLI applies the flag profile (no try_compiler/suggest/compiler_experiments), so score 0 is unreachable here. Tried this lease: rechecked saved_best (505), read last_diff (first/only early row is `r addu $v0,$v0,$a1` vs `addu $v0,$a1,$v0` at instr 47); prior agents exhausted branch_orientation, one_shot_scope, structured_backedge (0 improvements) and 382 auto trials. Do not repeat operand-order/div rewrites under the project profile \u2014 they cannot remove the guard.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797497781.6000745,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Saved best rev 49496dceae2208faa8ac scores 505 under project profile (divu + bnez/break 7 guard) but 5 under `sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division`; only remaining flag-profile diff is `addu $v0,$v0,$a1` vs ours `addu $v0,$a1,$v0` at row 46 (address `inline_fn(delays.values) + ((s32)(temp_a0<<16))>>14 - 0x310`). Tried: moving offset into a case-local `delayOffset` (C89 parse error when declared inline), reusing existing `temp_a0_2` (score unchanged 505), swapping addend order (score unchanged 505), try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source (no applicable repairs). try_compiler/search_flags/suggest are NOT in this session's tool schema, so the flag-profile match cannot be executed or saved here. Do not retry expression permutations.\n\nBest rev 49496dceae2208faa8ac: score 505 under project profile, 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (only remaining diff: addu $v0,$v0,$a1 vs addu $v0,$a1,$v0 at row 46). Project-profile diff is divu+bnez/break 7 guard plus dependent register rows; no C removes it under -O2. Tried: case-local delayOffset (C89 parse error), reuse of temp_a0_2 (505), addend swap (505), try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable). Next step: run try_compiler with the -mno-check-zero-division flag profile on saved_best, then suggest(); those tools are absent from this session's schema, so this claim must be handed off.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797512353.9019787,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Blocked by compiler profile, not C structure. Target at [205] has bare `div $zero,$v0,$v1` (signed, no zero-divisor check); the project's sn-n64-281 -O2 profile cannot emit that from C \u2014 it always adds `bnez`/`nop`/`break 7` (unsigned form) or a longer `break 6` path (signed form). Verified this session: `divu` candidate rev b4064685a1ac601159b1 scores 505; switching the sp38[1] modulo to signed (`func_80113AD0() % ((s32)(var_fs0 - *0x2039D0))`) scores 905 under the default profile (adds `addiu $at,$zero,-1`, `bne` x2, `lui`, `break 6`). Recorded evidence from another agent: that same signed-div C scores 5 under `sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division`; only remaining diff there is [46] `addu $v0,$v0,$a1` vs ours `addu $v0,$a1,$v0` in `inline_fn(delays.values) + (((s32)(temp_a0<<16))>>14) - 0x310`. try_compiler/suggest/search_flags are NOT exposed in this session, so the flag cannot be applied here. Tried earlier by prior agents with no score gain: temp_a0_2 offset local, addend swap, 23 local repairs, C89 inline declaration (failed to compile). Do not re-try those under the default profile. start_from holds the signed-div C (rev 305eb7dbfb7f6a40362f), the semantically correct one needed once the flag is available.\n(The best attempt is now C that does what the game does, score 905: the lower-scoring C before it doesn't.)",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797514103.247812,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Blocked by compiler profile: target has bare signed `div $zero,$v0,$v1` (row 217) with no zero-divisor guard; default sn-n64-281 -O2 always emits the divmodsi4 guard (bnez/nop/break 7 or the longer break 6 path). Best under project profile 905; ~5 under -mno-check-zero-division. This session had no try_compiler/suggest/compiler_experiments tool, so score 0 is unreachable here.\nSource reorder of delays-base + index to index + delays-base left addu operand diff unchanged (score 905, identical diff); signed and unsigned div forms both keep the guard under default profile.\nNo improvement; score stayed 905 and instruction diff unchanged.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797515601.0114884,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Cannot be saved with this session's toolset. Under the function's own fixed sn-n64-281 -O2 profile the C is already essentially exact: only substantive diff is the zero-divisor guard the target lacks \u2014 candidate emits `bnez $v1,0x344; nop; break 7; ... break 6` at rows 206-214, target has bare `div $zero,$v0,$v1` at [205] with no guard. This guard cannot be removed from C under -O2 (accepted knowledge). The sanctioned path is the -mno-check-zero-division profile, which scores 5 on this same C, BUT that requires try_compiler + suggest, neither of which exists in this session's schema; compile_and_diff always judges under the fixed profile. Own-profile score is a flat 905 (best=905, 0/4 improvement). Also one operand-order diff at row 46: target `addu $v0,$v0,$a1` vs ours `addu $v0,$a1,$v0` in the case-0 address computation `inline_fn(delays.values) + (((s32)(temp_a0<<16))>>14) - 0x310`.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797516760.6738207,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
+ },
+ {
+  "function": "func_8025ADD4",
+  "text": "Profile probe: this saved C scores 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772291",
+  "created_at": 1797541848.9027035,
+  "score_before": 505,
+  "score_after": 5
  }
 ]
