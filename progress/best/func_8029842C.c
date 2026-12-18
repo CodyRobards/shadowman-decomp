@@ -57,7 +57,7 @@ void func_8029842C(void *arg0)
       }
       else
       {
-        var_t = (((s32) (temp_fv0_2 - temp_fv0f)) | 0x80000000);
+        var_t = ((s32) (temp_fv0_2 - temp_fv0f)); var_t = var_t | 0x80000000;
       }
       var_s2 = var_t;
     }

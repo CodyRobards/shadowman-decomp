@@ -15,12 +15,10 @@ void func_802748D4(s32 arg0, u8 arg1)
   u8 *ent;
   f32 r;
   u16 var;
-  u8 *temp;
   if ((func_8026F078(2) & 0xFF) != 1)
   {
     __base_D_212078 = D_212078;
-    temp = __base_D_212078 + (D_8007AFF8[0x40] * 0x6C);
-    ent = temp;
+    ent = __base_D_212078 + (D_8007AFF8[0x40] * 0x6C);
     r = *((f32 *) (D_8007AFF8 + 0x80));
     var = 2;
     if ((!(r < ((*((f32 *) (ent + 0x14))) * (*((f32 *) (ent + 0x14)))))) && (!(((*((f32 *) (ent + 0x18))) * (*((f32 *) (ent + 0x18)))) < r)))
@@ -35,7 +33,7 @@ void func_802748D4(s32 arg0, u8 arg1)
         {
           u16 m;
           divisor = (s32)(inline_fn(arg1, 0xFF) - 1);
-          m = (u16) (func_80113AD0() % divisor);
+          m = (u16) ((s32)func_80113AD0() % divisor);
           var_a1 = m / 100;
         }
         temp_v0 = (void *)(((var_a1 & 0xFFFF) * 4) + arg0);

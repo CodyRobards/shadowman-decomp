@@ -22,21 +22,19 @@ static inline void transform(Vec *out, SVec *in, f32 (*m)[3]) {
 }
 
 void func_80238548(Obj *obj) {
-    f32 __repair_pin_0 = 0.0f;
     Vec diff;
     Vec pos;
     Light *light;
     LightOut *out;
     u32 i;
-    f32 one;
 
     do { do { transform(&pos, (SVec *)(obj->data + 0xC), obj->mtx); } while (0); } while (0);
     out = D_80069758;
-    /*__repair_loop_weight*/do {do { i = 0; } while (0);} while (0);
+    light = D_800698A0;
+    i = 0;
     if (i < D_8006973C) {
-        do { one = *(const f32 *)0x202470; } while (0);
-        light = D_800698A0;
-        do { for (; i < D_8006973C; i++) {
+        f32 one = *(const f32 *)0x202470;
+        for (; i < D_8006973C; i++) {
             if (D_8006989C < 8) {
                 if (light->id != -1) {
                     f32 distSq;
@@ -47,8 +45,8 @@ void func_80238548(Obj *obj) {
                     if (distSq < light->radiusSq) {
                         f32 scale;
                         f32 t;
-                        distSq = __builtin_fabsf(distSq);
-                        if (distSq == (__repair_pin_0 = 0.0f)) {
+                        distSq = __builtin_sqrtf(distSq);
+                        if (distSq == 0.0f) {
                             distSq = *(const f32 *)0x202474;
                         }
                         scale = one / distSq;
@@ -67,6 +65,6 @@ void func_80238548(Obj *obj) {
                 }
                 light++;
             }
-        } } while (0);
+        }
     }
 }

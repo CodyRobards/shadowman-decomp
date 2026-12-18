@@ -1,4 +1,8 @@
-void func_802316D4(void *);
+void func_802316D4(void *, void *);
+inline static int inline_fn(s32 arg0)
+{
+  return arg0 > 1;
+}
 
 void func_80231380(void *arg0, void *arg1)
 {
@@ -27,13 +31,13 @@ void func_80231380(void *arg0, void *arg1)
   char *var_a2_2;
   s32 var_a3_1;
   s32 var_a3_2;
+  
   u16 temp_v0;
   u16 temp_v1;
   void *var_v1;
   void *var_v1_2;
   s32 temp;
   s32 var_a3_3;
-
   var_a3_1 = 1;
   temp = (*((s32 *) (((char *) arg0) + 0x3C))) & 0x7F;
   if (!temp)
@@ -48,7 +52,6 @@ void func_80231380(void *arg0, void *arg1)
     var_fv1f = var_ft1;
     if (var_a3_1 < (s32) temp_v1)
     {
-      s32 bound1 = (s32) temp_v1;
       var_v1 = (void *) (4 + ((s32) temp_a2));
       var_a2 = (void *) (6 + ((s32) temp_a2));
       do
@@ -84,7 +87,7 @@ void func_80231380(void *arg0, void *arg1)
         var_a3_1 += 1;
         var_a2 += 6;
       }
-      while (var_a3_1 < bound1);
+      while (var_a3_1 < ((s32) temp_v1));
     }
     temp_fv0_4 = *((f32 *) 0x202280);
     temp_ft1f = var_ft0 + ((var_fv0f - var_ft0) * temp_fv0_4);
@@ -96,7 +99,6 @@ void func_80231380(void *arg0, void *arg1)
     temp_fv1f = var_ft1 + ((var_fv1f - var_ft1) * temp_fv0_4);
     if (temp_v0 != 0)
     {
-      s32 bound2 = (s32) temp_v0;
       var_v1_2 = (void *) (4 + ((s32) var_a2_2));
       do
       {
@@ -111,11 +113,11 @@ void func_80231380(void *arg0, void *arg1)
         var_a3_3 += 1;
         var_a2_2 += 6;
       }
-      while (var_a3_3 < bound2);
+      while (var_a3_3 < ((s32) temp_v0));
     }
     *((s16 *) (((char *) arg1) + 0)) = (s16) ((s32) temp_ft1f);
     *((s16 *) (((char *) arg1) + 2)) = (s16) ((s32) temp_ft0f);
-    temp_fv0f_3 = *((f32 *) 0x202284);
+    { temp_fv0f_3 = *((f32 *) 0x202284); }
     temp_fv0_6 = sqrtf(var_ft0_2);
     *((s16 *) (((char *) arg1) + 4)) = (s16) ((s32) temp_fv1f);
     if (!(temp_fv0f_3 <= temp_fv0_6))
@@ -124,9 +126,10 @@ void func_80231380(void *arg0, void *arg1)
     }
     else
     {
-      var_a3_2 = ((s32) (temp_fv0_6 - temp_fv0f_3)) | 0x80000000;
+      var_a3_2 = ((s32) (temp_fv0_6 - temp_fv0f_3)); var_a3_2 = var_a3_2 | 0x80000000;
     }
     *((s16 *) (((char *) arg1) + 6)) = (s16) var_a3_2;
-    func_802316D4(arg0);
+    func_802316D4(arg0, arg1);
   }
 }
+

@@ -116,7 +116,7 @@ void func_802316D4(Mdl316D4 *m)
       }
     }
 
-    r = __builtin_fabsf(best);
+    r = sqrtf(best);
     g->cx = cx;
     g->cy = cy;
     g->cz = cz;

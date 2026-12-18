@@ -1,4 +1,3 @@
-#define __builtin_sqrtf __builtin_fabsf  
 typedef struct 
 {
   f32 x;
@@ -30,9 +29,13 @@ extern W2BCB58 D_80075518;
 extern P2BCB58 D_80075568;
 extern V2BCB58 *D_8007BDF0;
 extern V2BCB58 *D_8007BE2C;
+inline static E2BCB58 *inline_fn(E2BCB58 *arg0)
+{
+  return arg0;
+}
+
 void func_802BCB58(void)
 {
-    float limit;
   V2BCB58 v;
   V2BCB58 d;
   f32 t;
@@ -40,19 +43,20 @@ void func_802BCB58(void)
   s32 i;
   s32 n;
   s32 j;
-E2BCB58 *__repair_phase_e;
+  E2BCB58 *e;
   V2BCB58 *p;
   func_8011BA20(&v, 0, 0xC);
   i = 5;
-  if (((D_8007BDF0 == NULL) || (D_8007BDF0 != D_8007BE2C)) || (D_800458F0 != 0))
+  if (((D_8007BDF0 == 0) || (D_8007BDF0 != D_8007BE2C)) || (D_800458F0 != 0))
   {
-    if ((&D_80075518.ents[i])->f2C != 0.0f)
+    e = inline_fn(&D_80075518.ents[i]);
+    if (e->f2C != 0.0f)
     {
-      (&D_80075518.ents[i])->f2C = (&D_80075518.ents[i])->f2C - ((&D_80075518.ents[i])->f2C * (*((f32 *) 0x218084)));
-      __repair_phase_e = (E2BCB58 *)((u32)i * 0x30 + (u32)D_80075518.ents);
-      if (__builtin_fabsf(__repair_phase_e->f2C) < (*((f32 *) 0x218088)))
+      e->f2C = e->f2C - (e->f2C * (*((f32 *) 0x218084)));
+      e = &D_80075518.ents[i];
+      if (__builtin_fabsf(e->f2C) < (*((f32 *) 0x218088)))
       {
-        __repair_phase_e->f2C = 0.0f;
+        e->f2C = 0.0f;
         D_80075518.ents[i].vel.x = 0.0f;
         D_80075518.ents[i].vel.y = 0.0f;
         do
@@ -61,15 +65,15 @@ E2BCB58 *__repair_phase_e;
         }
         while (0);
         p = D_8007BDF0;
-        D_8007BE2C = p;
-        return;
+        goto set;
       }
     }
     else
     {
       p = D_8007BDF0;
-      if (p != NULL)
+      if (p != 0)
       {
+        set:
         D_8007BE2C = p;
 
       }
@@ -77,12 +81,11 @@ E2BCB58 *__repair_phase_e;
   }
   else
   {
-    do { do { d.x = D_8007BDF0->x - D_80075568.pos.x;
+    d.x = D_8007BDF0->x - D_80075568.pos.x;
     d.y = D_8007BDF0->y - D_80075568.pos.y;
     d.z = D_8007BDF0->z - D_80075568.pos.z;
     t = __builtin_sqrtf((d.x * d.x) + (d.z * d.z));
-    limit = 0.0f; } while (0); } while (0);
-    if (t != limit)
+    if (t != 0.0f)
     {
       k = *((f32 *) 0x21808C);
       v.x = func_8011B7E0(-d.y, t) * k;
@@ -106,11 +109,13 @@ E2BCB58 *__repair_phase_e;
       j = 0;
       if (n > 0)
       {
+        f32 target = *(const f32 *)0x2180B0;
+        f32 factor = *(const f32 *)0x2180B4;
         do
         {
           f32 f = D_80075518.ents[i].f2C;
+          D_80075518.ents[i].f2C = f + ((target - f) * factor);
           j++;
-          D_80075518.ents[i].f2C = f + (((*((f32 *) 0x2180B0)) - f) * (*((f32 *) 0x2180B4)));
         }
         while (j < n);
       }
@@ -118,4 +123,5 @@ E2BCB58 *__repair_phase_e;
     }
   }
 }
+
 

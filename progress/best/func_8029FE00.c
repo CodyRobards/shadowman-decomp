@@ -39,7 +39,7 @@ void func_8029FE00(void *arg0)
   f32 var_f0_3;
   f32 var_f5;
   s32 *var_s0;
-  u8 var_s1;
+  u32 var_s1;
   u32 temp_a0_2;
   u32 temp_a1_2;
   u8 temp_a0;

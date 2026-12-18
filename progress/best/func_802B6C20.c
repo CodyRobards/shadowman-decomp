@@ -36,10 +36,10 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
         arg0->unk84 = D_80036B1C;
     } else if (arg1 == 0) {
         E_802B6C20 *e = &arg2->unk0->unk1C[arg2->unk4->unk8];
-        arg0->unk84.x = ((f32 (*)(f32, f32))sqrtf)(__builtin_fabsf(e->x * e->x + e->z * e->z), -e->y);
+        arg0->unk84.x = ((f32 (*)(f32, f32))sqrtf)(__builtin_sqrtf(e->x * e->x + e->z * e->z), -e->y);
         arg0->unk84.y = ((f32 (*)(f32, f32))sqrtf)(-e->x, -e->z);
-        arg0->unk50 |= 4;
         arg0->unk84.z = 0.0f;
+        arg0->unk50 |= 4;
         arg0->unk6C = D_80036B1C;
         func_802A64B0(arg0, 2);
         {
@@ -53,3 +53,4 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
     }
     arg0->unk90 = arg0->unk6C;
 }
+
