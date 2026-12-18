@@ -131,6 +131,7 @@ void func_8029931C(void *arg0, void *arg1)
     case 1:
       switch (p->state)
     {
+        f32 temp;
       case 0:
         p->position.x += parent->position.x;
         p->position.y += parent->position.y;
@@ -151,8 +152,9 @@ void func_8029931C(void *arg0, void *arg1)
       case 1:
         randomRange = *((f32 *) 0x215A1C);
         jitter = func_8022EBE8(randomRange);
+        temp = D_8007DB78.dt;
         accel_1_1 = *((f32 *) 0x215A20);
-        p->velocity.x += ((D_80075568.position.x + jitter) - p->position.x) * (D_8007DB78.dt * accel_1_1);
+        p->velocity.x += ((D_80075568.position.x + jitter) - p->position.x) * (temp * accel_1_1);
         jitter = func_8022EBE8(randomRange);
         p->velocity.y += (((D_80075568.position.y + (*((f32 *) 0x215A24))) + jitter) - p->position.y) * (D_8007DB78.dt * accel_1_1);
         jitter = func_8022EBE8(randomRange);

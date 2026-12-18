@@ -32,7 +32,6 @@ RectGfx *func_8021ECEC(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
     f32 dtdy = height / (y1 - y0);
     u32 h, l;
     f32 limit;
-f32 __repair_limit_1;
     f32 limit_entry;
     f32 limit_entry_entry;
     u32 converted;
@@ -79,12 +78,12 @@ f32 __repair_limit_1;
             converted = (s32)(x0 - limit) | 0x80000000U;
             do
             {
-              __repair_limit_1 = RC(0x20008C);
+              limit = RC(0x20008C);
             }
             while (0);
         }
         h = (converted & 0xFFF) << 12;
-        l = rect_float_to_u32(y0, __repair_limit_1);
+        l = rect_float_to_u32(y0, limit);
         g->w1 = h | (l & 0xFFF);
     }
     {

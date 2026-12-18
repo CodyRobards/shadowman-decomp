@@ -69,7 +69,7 @@ void func_802705B8(s32 arg0)
   f32 temp_fv0f;
   s16 temp_a0_3;
   s16 temp_a0;
-  s16 temp_a2;
+  s32 temp_a2;
   s16 temp_s0;
   s16 temp_s1;
   s16 temp_v0;
@@ -139,7 +139,7 @@ void func_802705B8(s32 arg0)
         return;
       }
       block_21:
-      temp_a2 = func_80274C6C(*((s16 *) (((char *) D_8007AFF8) + 0x16)), (s16) (*((u16 *) (((char *) D_8007AFF8) + 0x18))));
+      temp_a2 = (s16) func_80274C6C(*((s16 *) (((char *) D_8007AFF8) + 0x16)), (s16) (*((u16 *) (((char *) D_8007AFF8) + 0x18))));
 
       temp_a0_3 = temp_a2;
       *((u16 *) (((char *) D_8007AFF8) + 0x1E)) = temp_s2;

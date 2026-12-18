@@ -5,8 +5,6 @@ typedef struct { u8 count; u8 pad1[5]; u16 first; u16 normal; } PolyBA800;
 extern MeshBA800 *D_80061A10;
 
 s32 func_802BA800(f32 u, f32 v, f32 w, PolyBA800 *poly) {
-    int u_flag1;
-    int u_flag;
     s16 *pu;
     s16 *pv;
     s32 flip;
@@ -23,9 +21,12 @@ s32 func_802BA800(f32 u, f32 v, f32 w, PolyBA800 *poly) {
     f32 dv;
     f32 pup;
     f32 pvp;
+    f32 queryU;
+f32 __repair_phase_queryU;
+    f32 queryV;
+    f32 querySum;
     s32 a;
     s32 a_b1;
-    s16 *pu2;
 
     pu = 0;
     pv = pu;
@@ -57,7 +58,7 @@ s32 func_802BA800(f32 u, f32 v, f32 w, PolyBA800 *poly) {
     case 0:
         u = v;
         v = w;
-        pu2 = verts + 1;
+        pu = verts + 1;
         pv = verts + 2;
         break;
     case 1:
@@ -78,10 +79,13 @@ s32 func_802BA800(f32 u, f32 v, f32 w, PolyBA800 *poly) {
             a = prev->v * 3;
             pvp = pv[a];
             dv = pvp - (f32)pv[(cur->v * 3)];
-            do { pup = pu[a];
+            pup = pu[a];
+            queryU = u * dv;
             du = (f32)pu[(cur->v * 3)] - pup;
-            do { u_flag = pup * dv + pvp * du < u * dv + v * du; } while (0);
-            if (u_flag) {
+            do { queryV = v * du;
+            querySum = queryV;
+            querySum += queryU;
+            if ((pup * dv + pvp * du) < querySum) {
                 return 0;
             }
             prev = cur;
@@ -95,14 +99,16 @@ s32 func_802BA800(f32 u, f32 v, f32 w, PolyBA800 *poly) {
             a_b1 = prev->v * 3;
             pvp = pv[a_b1];
             dv = pvp - (f32)pv[(cur->v * 3)];
-            do { pup = pu[a_b1];
+            pup = pu[a_b1];
+            __repair_phase_queryU = u * dv;
             du = (f32)pu[(cur->v * 3)] - pup;
-            do { u_flag1 = pup * dv + pvp * du < u * dv + v * du; } while (0);
-            if (u_flag1) {
+            queryV = v * du;
+            querySum = __repair_phase_queryU + queryV;
+            if ((pup * dv + pvp * du) < querySum) {
                 return 0;
             }
             prev = cur;
-            cur--; } while (0);
+            cur--;
         }
     }
     return 1;

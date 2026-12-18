@@ -177,7 +177,7 @@ else
         {
             var_s2 = D_80044EA0[D_8007DB79];
         }
-        temp_v0_2 = D_8004566C[D_8007DB79];
+        temp_v0_2 = (*(u8 *)(D_8007DB79 + (u8 *)D_8004566C));
         D_80030E40.flags = (s32) temp_v0_2;
         if (temp_v0_2 & 1)
         {

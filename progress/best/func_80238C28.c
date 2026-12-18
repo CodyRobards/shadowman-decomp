@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8021E320(s32);                       /* extern */
+void *func_8021E320(s32);
 typedef struct { u8 r, g, b; } Rgb;
 extern f32 D_8002D2C8;
 extern f32 D_8002D2CC;
@@ -56,11 +55,11 @@ void func_80238C28(void *arg0) {
     s8 *var_a2;
     s8 var_v0;
     u8 byte0;
-  u8 byte0_web;
+    u8 byte0_web;
     u8 byte1;
-  u8 byte1_web;
+    u8 byte1_web;
     u8 byte2;
-  u8 byte2_web;
+    u8 byte2_web;
     void **p9750;
     u32 var_a1;
     void *temp_a0;
@@ -133,8 +132,8 @@ void func_80238C28(void *arg0) {
                 u32 topBit = 0x80000000;
                 f32 zero = 0.0f;
                 s32 *lightCount = &D_80069838;
-                temp_v0_2_a1 = var_a2 + 0xA;
                 var_a0 = (s8 *) var_a3 + 0x1E;
+                temp_v0_2_a1 = var_a2 + 0xA;
                 k80 = *(f32 *)0x202480;
                 k84 = *(f32 *)0x202484;
                 temp_ft0 = k84;
@@ -178,8 +177,8 @@ loop_6:
                     (*(s8 *)((s8 *)temp_v0_2_a1 + (-1))) = (s8) (s32) (sp10[1] * var_fv1);
                     var_a2 += 0x10;
                     (*(s8 *)((s8 *)temp_v0_2_a1 + 0)) = (s8) (s32) (sp10[2] * var_fv1);
-                    temp_v0_4 = *lightCount + 1;
-                    *lightCount = temp_v0_4;
+                    temp_v0_4 = D_80069838 + 1;
+                    D_80069838 = temp_v0_4;
                     temp_v0_2_a1 += 0x10;
                     if (temp_v0_4 < 6) {
                         goto block_27;

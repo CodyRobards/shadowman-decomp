@@ -51,6 +51,8 @@ u8 func_802B6E08(void);
 
 void func_802AB484(EffectAB484 *effect)
 {
+    int record_index__;
+    int unused_choice__;
     int record_index_;
     int unused_choice_;
     int record_index;
@@ -68,10 +70,11 @@ void func_802AB484(EffectAB484 *effect)
     if (!func_802B6E08()) {
         D_8002C1B0 = D_8005E90C;
         if (D_8002C1B0) {
-            temp2 = effect->frame;
-            value = temp2;
-            edge = F_AB484(0x21650C);
-            U_AB484(value, edge, frame);
+            {
+                f32 v = effect->frame;
+                f32 threshold = F_AB484(0x21650C);
+                U_AB484(v, threshold, frame);
+            }
             switch (frame) {
                 case 0: render.image = func_802968C0(2, 0.0f); break;
                 case 1: render.image = func_802968C0(2, 1.0f); break;
@@ -148,12 +151,12 @@ save_alpha:
     if (!lines) return;
     D_8002C1B0 = func_80296738(0x18);
     if (!D_8002C1B0) return;
-    red = 8;
     if (func_802B6E08() == 1) {
         red = 0x4A;
         green = 0xF;
         blue = 0x80;
     } else {
+        red = 8;
         green = 0xFF;
         blue = 0xD2;
     }
@@ -185,10 +188,12 @@ save_alpha:
                 out[0].x = (s32)(high.x - D_8005EA2C->x);
                 out[0].y = (s32)(high.y - D_8005EA2C->y);
                 out[0].z = (s32)(high.z - D_8005EA2C->z);
-                out[1].x = (s32)(low.x - D_8005EA2C->x);
-                out[1].y = (s32)(low.y - D_8005EA2C->y);
+                record_index__ = 1;
+                unused_choice__ = effect ? 1 : 2;
+                out[record_index__].x = (s32)(low.x - D_8005EA2C->x);
+                out[record_index__].y = (s32)(low.y - D_8005EA2C->y);
                 i++;
-                out[1].z = (s32)(low.z - D_8005EA2C->z);
+                out[record_index__].z = (s32)(low.z - D_8005EA2C->z);
                 low = lines->points[ci][i];
                 high = low;
                 high.x += factor;
@@ -228,13 +233,13 @@ save_alpha:
                 out[0].flag = 0;
                 out[0].t = 0;
                 out[0].s = 0;
-                out[1].flag = 0;
-                out[1].s = D_8002C1B0[4] << 6;
-                out[1].t = 0;
-                out[1].r = red;
-                out[1].g = green;
-                out[1].b = blue;
-                out[1].a = a0;
+                out[record_index__].flag = 0;
+                out[record_index__].s = D_8002C1B0[4] << 6;
+                out[record_index__].t = 0;
+                out[record_index__].r = red;
+                out[record_index__].g = green;
+                out[record_index__].b = blue;
+                out[record_index__].a = a0;
                 out[record_index].flag = 0;
                 out[record_index].s = D_8002C1B0[4] << 6;
                 out[record_index].t = D_8002C1B0[5] << 6;

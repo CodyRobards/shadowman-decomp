@@ -53,7 +53,7 @@ extern s32 D_80061980;
 extern SweepMesh *D_80061A10;
 extern void func_8023A0DC(f32, f32, f32, SweepVec *, f32 (*)[3]);
 extern void func_8023A154(f32, f32, f32, SweepVec *, f32 (*)[3]);
-extern s32 func_80235FD8(SweepVec *, SweepVec *, s32, s32);
+extern s32 func_80235FD8(SweepVec *,  SweepVec *);
 extern void func_80235F38(void);
 extern void func_802CB820(void);
 
@@ -119,7 +119,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                 end.y = D_8005EA68 + oy;
                 end.z = D_8005EA6C + oz;
                 D_8005EA5C = probe->flags;
-                probe->result |= func_80235FD8(&start, &end, probe->parameter, i);
+                probe->result |= func_80235FD8(&start,  &end);
                 if (probe->result) {
                     if (D_8006197C != -1) {
                         probe->surface = D_8006197C;
@@ -247,7 +247,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
     } while (0.001f < __builtin_fabsf(dx) + __builtin_fabsf(dy) + __builtin_fabsf(dz));
     if (pass < 5) {
         probe = sweep->probes;
-        for (i = 0; i < sweep->count; i++, probe++) {
+        for (i = 0; i < sweep->count; probe++, i++) {
             probe->contacts[pass].mesh = (SweepMesh *)-1;
         }
     }

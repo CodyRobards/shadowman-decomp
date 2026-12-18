@@ -32,11 +32,6 @@ void func_8029A778(void *arg0)
 {
   f32 sp38[3];
   f32 temp_f20_3;
-  volatile union 
-  {
-    s32 value;
-    u8 bytes[4];
-  } alpha;
   f32 temp_f0;
   f32 temp_f0_2;
   f32 temp_f0_3;

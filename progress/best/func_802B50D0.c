@@ -204,8 +204,8 @@ void func_802B50D0(Ribbon *ribbon)
             q0->color = color;
             {
             RibbonVertex *q1 = q0 + 1;
-            q1->flag = 0;
             q1->s = D_8002C1B0->width << 6;
+            q1->flag = 0;
             q1->t = (s32)(t * D_8002C1B0->height) << 6;
             q1->color = color;
             t += tStep;

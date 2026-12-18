@@ -1,5 +1,3 @@
-extern double __sqrt(double);
-#define __builtin_sqrt __sqrt
 void func_8010B470(f32);
 extern void *D_8006A4FC;
 
@@ -16,9 +14,9 @@ s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
     f32 temp_f4_2;
     f32 temp_f5;
     f32 temp_f8;
-                f32 var_f12;
+    f32 var_f12;
 
-    { __typeof__(*(f32 *)((u8 *)D_8006A4FC + 0x24)) __load_first = *(f32 *)((u8 *)D_8006A4FC + 0x24); temp_f5 = *(f32 *)((u8 *)arg1 + 0) - __load_first; }
+    temp_f5 = *(f32 *)((u8 *)arg1 + 0) - *(f32 *)((u8 *)D_8006A4FC + 0x24);
     sp14[0] = temp_f5;
     temp_f0 = *(f32 *)((u8 *)arg1 + 4) - *(f32 *)((u8 *)D_8006A4FC + 0x28);
     sp14[1] = temp_f0;
@@ -28,7 +26,7 @@ s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
     if ((temp_f8 + (temp_f0 * temp_f0)) <= (arg2 * arg2)) {
         return 1;
     }
-    temp_f8 = (f32)(*(f64 *)0x101FB0 / __builtin_sqrt((f64)temp_f8));
+    temp_f8 = (f32)(*(f64 *)0x101FB0 / sqrt((f64)temp_f8));
     temp_f0_2 = temp_f5 * temp_f8;
     temp_f2 = temp_f4 * temp_f8;
     sp14[1] = 0.0f;

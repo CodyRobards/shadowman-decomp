@@ -30,7 +30,7 @@ static inline void rot(V8010E590 *out, V8010E590 *in, f32 (*m)[3]) {
     f32 mx1 = m[0][1];
     f32 mx2 = m[0][2];
     out->y = y;
-    out->z = ix * m[2][0] + iy * m[2][1] + iz * m[2][2];
+    out->z = ix * m[2][0] + iz * m[2][2] + iy * m[2][1];
     out->x = x0 + iy * mx1 + iz * mx2;
 }
 

@@ -148,8 +148,8 @@ void func_8029E6A8(void *arg0)
       var_v1_2 = (u32)temp_f0_8;
       var_f0_2 = ((*((f32 *) (((char *) arg0) + 0x54))) / (*((f32 *) (((char *) arg0) + 0x50)))) * inline_fn(0x215DA0);
       var_t0 = var_v1_2;
-      temp_f0_7 = var_f0_2;
-      temp_f0_7 *= ((*((f32 *) (((char *) arg0) + 0x4C))));
+      temp_f0_7 = ((*((f32 *) (((char *) arg0) + 0x4C))));
+      temp_f0_7 *= var_f0_2;
     }
     var_v1_3 = &sp40;
     scale = *(const f32 *)0x215DA4;

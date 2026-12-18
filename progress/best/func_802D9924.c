@@ -63,7 +63,6 @@ void func_802D9924(MenuOwner *owner)
     MenuState *loopState;
     MenuList *list;
     const char *defaultLabel;
-    s32 one;
     MenuItem *item;
     MenuItem *selected;
     s32 selection;
@@ -154,10 +153,9 @@ cancel:
         item = func_80229AD8(list, loopState->start);
         if (item != NULL) {
             rowIndex = loopState->first;
-            defaultLabel = D_2D6E28;
-            one = 1;
+            defaultLabel = D_2D6E24;
             row = loopState->rows + rowIndex * 0x3C;
-            rowNumber = rowIndex + one;
+            rowNumber = rowIndex + 1;
             rowArg = (loopState->rows + 0x20) + rowIndex * 0x3C;
             do {
                 if (rowIndex >= 16) {
@@ -188,13 +186,11 @@ cancel:
                     func_801186D0(item->text[D_8007DB78[0x8E]], D_2D6E08, rowNumber, rowArg);
                 } else {
                     const char *fmt;
-                    const char *label;
 unnamed:
                     fmt = D_2D6E10;
-                    label = D_2D6E24;
                     do { func_801186D0(item->text[D_8007DB78[0x8E]], fmt, rowNumber, rowArg,
                                   *(s16 *)(row + 0x58),
-                                  *(s16 *)(row + 0x58) == one ? label : defaultLabel); } while (0);
+                                  *(s16 *)(row + 0x58) == 1 ? D_2D6E28 : defaultLabel); } while (0);
                 }
                 item = item->previous;
                 row += 0x3C;

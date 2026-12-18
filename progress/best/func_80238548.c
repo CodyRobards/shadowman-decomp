@@ -22,6 +22,7 @@ static inline void transform(Vec *out, SVec *in, f32 (*m)[3]) {
 }
 
 void func_80238548(Obj *obj) {
+    f32 __repair_pin_0 = 0.0f;
     Vec diff;
     Vec pos;
     Light *light;
@@ -47,7 +48,7 @@ void func_80238548(Obj *obj) {
                         f32 scale;
                         f32 t;
                         distSq = __builtin_fabsf(distSq);
-                        if (distSq == 0.0f) {
+                        if (distSq == (__repair_pin_0 = 0.0f)) {
                             distSq = *(const f32 *)0x202474;
                         }
                         scale = one / distSq;

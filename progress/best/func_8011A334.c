@@ -60,13 +60,12 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
         do {
             temp = *remaining;
             if (temp != 0) {
-                u16 bits;
                 u16 token;
                 s32 kind;
-                bits = *buffer;
+                token = *buffer;
                 *remaining -= 1;
-                *buffer = bits << 1;
-                if (bits & 0x8000) {
+                *buffer = token << 1;
+                if (token & 0x8000) {
                     node = nodes[node].child[1];
                 } else {
                     node = nodes[node].child[0];
@@ -84,14 +83,14 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
                 } else if ((s16)token == 0x900) {
                     
                     s32 count;
-                    bits = *buffer;
+                    token = *buffer;
                     if (!func_8011A160(buffer, table->extraBits, 1, 0, stream)) {
                         return -1;
                     }
                     sample = &out[written];
                     written++;
                     count = D_8002882C;
-                    token = bits | (*buffer >> count);
+                    token = token | (*buffer >> count);
                     *buffer <<= 16 - count;
                     *sample = token;
                 } else if (kind == 0xA00) {

@@ -116,9 +116,8 @@ typedef struct
 SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot)
 {
   SpawnDefinition *tab1;
-  SpawnDefinition *tab2;
-  SpawnDefinition *tab4;
-  SpawnDefinition *tab5;
+  
+  
   SpawnDefinition *tab6;
   SpawnObject *obj;
   SpawnDefinition *def;
@@ -182,8 +181,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
 
     case 6:
       resourceIndex = -1;
-      tab2 = D_00203A10;
-      def = tab2 + type;
+      tab1 = D_00203A10;
+      def = tab1 + type;
       SLOT_WORDS->mode = 6;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
@@ -224,8 +223,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
 
     case 12:
       resourceIndex = -1;
-      tab4 = D_00203A10;
-      def = tab4 + type;
+      tab1 = D_00203A10;
+      def = tab1 + type;
       SLOT_WORDS->mode = 4;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
@@ -238,8 +237,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
 
     case 14:
       resourceIndex = -1;
-      tab5 = D_00203A10;
-      def = tab5 + type;
+      tab1 = D_00203A10;
+      def = tab1 + type;
       SLOT_WORDS->mode = 7;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;

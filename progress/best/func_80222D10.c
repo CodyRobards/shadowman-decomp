@@ -238,7 +238,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
                 var_a2 += 2;
                 temp_a0_7 = temp_t2 + temp_a0_6;
                 temp_lo = ((temp_a0_7 + 1) * 2); temp_v0_3 = temp_lo & 0xFF;
-                *((s32 *) (((s8 *) var_a1) + 0)) = (s32) ((temp_t0 | (((temp_a0_7 + 2) * 2) & 0xFF)) | (temp_v0_3 << 8));
+                *((s32 *) (((s8 *) var_a1) + 0)) = (s32) ((temp_t0 | (temp_v0_3 << 8)) | (((temp_a0_7 + 2) * 2) & 0xFF));
                 *((s32 *) (((s8 *) var_a1) + (-4))) = (s32) ((temp_t0 | temp_v0_3) | (((temp_a0_7 << 9) & 0xFE00) | 0x06000000));
               }
               while (temp_t5 >= (((s32) var_a2) & 0xFFFF));

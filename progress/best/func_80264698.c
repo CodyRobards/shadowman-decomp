@@ -71,6 +71,8 @@ Frame64698 frame;
 M2C_UNK *v0; f32 fs0; s32 s0,v1,a1,a2; M2C_UNK *a0; void *a3; f32 ft0,ft1; u32 i;
 u8 *temp;
 Vec64698 *p;
+f32 *mat;
+Vec64698 *inp;
 temp = (u8 *)&D_80030E5C;
 p = (Vec64698 *)(temp + arg0 * sizeof(Vec64698));
 sp18 = p->x;
@@ -90,26 +92,25 @@ fs0=*(f32*)0x20DE30;sp18=0;sp1C=0;sp20=fs0;
 if(D_800752D0){frame.position=*(Vec64698 *)D_8005EA2C;func_80265E80(&sp28,arg0);sp38=M2C_FIELD(&D_8007BB10,f32*,0)-sp28;sp3C=M2C_FIELD(&D_8007BB10,f32*,4)-sp2C;sp40=M2C_FIELD(&D_8007BB10,f32*,8)-sp30;}
 else if((&D_8007BDE8)[arg0]){func_802645F0(arg0,&sp38,&sp28);sp38=(f32)sp38*fs0;sp3C*=fs0;sp40*=fs0;}
 else if (!D_800755F8) {
-    f32 *rotp;
-    Vec64698 *inp;
-    rotp = (f32 *)((u8 *)&D_80075598 + 4);
+    mat = (f32 *)((u8 *)&D_80075598 + 4);
     inp = &frame.input;
-    frame.direction.x = inp->y * rotp[1] + inp->z * rotp[2];
-    frame.direction.y = inp->y * rotp[4] + inp->z * rotp[5];
-    frame.direction.z = inp->y * rotp[7] + rotp[8] * inp->z;
+    frame.direction.x = inp->y * mat[1] + inp->z * mat[2];
+    frame.direction.y = inp->y * mat[4] + inp->z * mat[5];
+    frame.direction.z = inp->y * mat[7] + inp->z * mat[8];
 } else {
     f32 x, y, z;
-    f32 (*rot)[3] = frame.matrix;
     u8 *t = (u8 *)&D_80075568;
     frame.point = *(Vec64698 *)(t + 0x18);
     frame.point.x -= *(f32 *)0x20DE34;
-    func_8023B714(&frame.point.x, &rot[0][0], t + 0x24);
+    mat = frame.matrix[0];
+    func_8023B714(&frame.point.x, mat, t + 0x24);
+    inp = &frame.input;
     x = frame.input.x;
-    y = frame.input.y;
-    z = frame.input.z;
-    frame.direction.x = (x * rot[0][0] + y * rot[0][1]) + z * rot[0][2];
-    frame.direction.y = (x * rot[1][0] + y * rot[1][1]) + z * rot[1][2];
-    frame.direction.z = (x * rot[2][0] + y * rot[2][1]) + z * rot[2][2];
+    y = inp->y;
+    z = inp->z;
+    frame.direction.x = (x * mat[0] + y * mat[1]) + z * mat[2];
+    frame.direction.y = (x * mat[3] + y * mat[4]) + z * mat[5];
+    frame.direction.z = (x * mat[6] + y * mat[7]) + z * mat[8];
 }
 D_8007BD90=0;
 if(D_209890[D_80074BB0].f8==1){func_8026B618(arg0,2);func_8026B718(arg0,0);if(!(((S38 *)D_80075518.f30)[D_80075518.f4].f4&0x20)){D_8006A5B4=3;a0=D_800458F0?&D_80075568:&D_8007558C;func_802401D0(a0,&sp28,1.0f);if(D_8006A510.f78){frame.position.x=D_8006A510.x80;frame.position.y=D_8006A510.y84;frame.position.z=D_8006A510.z88;}}
@@ -141,8 +142,8 @@ LC_N:;
 if(arg0==0)goto LA0;
 if(arg0==1)goto LA1;
 goto LCOMMON;
-LA0:func_8023E724(&D_80075518,D_80072BC8,&sp78,&sp118);for(i=0;i<12;i++)((f32*)frame.pad88)[i+13]=*(f32*)((D_80072BC8<<6)+D_80075518.f40+i*4);goto LCOMMON;
-LA1:func_8023E724(&D_80075518,D_80072BCC,&sp78,&sp118);for(i=0;i<12;i++)((f32*)&sp88)[i]=*(f32*)((D_80072BCC<<6)+D_80075518.f40+i*4);
+LA0:func_8023E724(&D_80075518,D_80072BC8,&sp78,&sp118);{f32 *dst=(f32*)frame.pad88;for(i=0;i<12;i++)dst[i+13]=*(f32*)((D_80072BC8<<6)+D_80075518.f40+i*4);}goto LCOMMON;
+LA1:func_8023E724(&D_80075518,D_80072BCC,&sp78,&sp118);{f32 *dst=(f32*)frame.pad88;for(i=0;i<12;i++)dst[i+13]=*(f32*)((D_80072BCC<<6)+D_80075518.f40+i*4);}
 LCOMMON:frame.parameters=*(Vec64698 *)&D_20DE20;func_80299D50(3,&sp118,&sp128,0x40000000,*(f32*)0x20DE4C,1);}
 #undef sp18
 #undef sp1C

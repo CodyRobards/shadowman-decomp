@@ -32,7 +32,6 @@ void func_802B0210(void *arg0, s32 arg1, void *arg2_in) {
     M2C_UNK var_a1;
     f32 temp_fa0;
     f32 temp_fv0;
-    f32 temp_fv0_2;
     void *temp_a1;
     void *temp_s0;
   arg2 = arg2_in;
@@ -47,13 +46,13 @@ void func_802B0210(void *arg0, s32 arg1, void *arg2_in) {
         temp_s0 = M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 0), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 4), u16 *, 8) * 0x10);
         temp_fa0 = M2C_FIELD(temp_s0, f32 *, 0);
         temp_fv0 = M2C_FIELD(temp_s0, f32 *, 8);
-        sp30[0] = ((f32 (*)(f32, f32))sqrtf)(sqrtf((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0)), -M2C_FIELD(temp_s0, f32 *, 4));
+        sp30[0] = ((f32 (*)(f32, f32))sqrtf)((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0), -M2C_FIELD(temp_s0, f32 *, 4));
         sp30[1] = ((f32 (*)(f32, f32))sqrtf)(-M2C_FIELD(temp_s0, f32 *, 0), -M2C_FIELD(temp_s0, f32 *, 8));
         sp30[2] = 0;
         func_8025DAB8(sp30, sp40);
-        temp_fv0_2 = *(f32 *)0x216854;
-        sp20[0] = temp_fv0_2;
-        sp20[2] = temp_fv0_2;
+        temp_fv0 = *(f32 *)0x216854;
+        sp20[0] = temp_fv0;
+        sp20[2] = temp_fv0;
         sp20[1] = 0;
         func_8029C7DC(arg0 + 0x54, &D_80036B1C, sp30, &D_80036B1C, &D_80036B1C, sp20, *(f32 *)0x216858);
     }

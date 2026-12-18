@@ -39,7 +39,7 @@ typedef struct {
     s32 sound;
 } MotionSound;
 
-extern MotionSound D_00203008[];
+extern MotionSound D_8002DC64[];
 extern s32 D_80052768;
 extern s32 D_80052770[];
 extern f32 D_80074BC0;
@@ -72,8 +72,8 @@ void func_8024D44C(MotionEvent *event)
             s32 id, entryId, soundId;
 
             i = 0;
-            if (D_00203008[0].id != -1) {
-                table = D_00203008;
+            if (D_8002DC64[0].id != -1) {
+                table = D_8002DC64;
                 id = event->id;
                 sound = table;
                 entryId = sound->id;

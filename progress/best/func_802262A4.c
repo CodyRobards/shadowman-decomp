@@ -179,7 +179,7 @@ Vtx *func_802262A4(Gfx *gfx, Vtx *vtx, Model *model, s16 index) {
         D_80059200[index] = -1;
         index = D_8002C1B0[index].next;
         do {
-            Face *face = &model->faces[tri];
+            face = &model->faces[tri];
 
             if (count + face->num > 32) {
                 if (vtxCmd != NULL) {

@@ -69,7 +69,7 @@ void func_8028C94C(void) {
             }
         }
         D_8007AFF8->unk96 = D_8007AFF8->unkA0;
-        n = D_8007AFF8->table[D_8007AFF8->unk94][D_8007AFF8->unkA0];
+        n = ((s16 *)D_8007AFF8->table + D_8007AFF8->unkA0)[D_8007AFF8->unk94 * 4];
         D_8007AFF8->pos.x = D_80036944[n].pos.x;
         D_8007AFF8->pos.y = D_80036944[n].pos.y;
         D_8007AFF8->pos.z = D_80036944[n].pos.z;
@@ -131,6 +131,4 @@ void func_8028C94C(void) {
         break;
     }
     return;
-
-
 }

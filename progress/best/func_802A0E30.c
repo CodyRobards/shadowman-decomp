@@ -75,9 +75,11 @@ f32 __repair_phase_t;
 a0 = a0 | 0x80000000;
             }
             if (B(arg0, 0x72) & 2) {
-                a0 &= 0xFF; a0 = (a0 - 0x100);
+                s32 alpha = a0 & 0xFF;
+                a0 = alpha - 0x100;
             } else {
-                a0 = (a0 & 0xFF) * 0x01010101;
+                u32 alpha = a0 & 0xFF;
+                a0 = (alpha << 24) + (alpha << 16) + (alpha << 8) + alpha;
             }
             e = (u8 *)(s2 * 0x10 + D_8002C1B0); }
             H(p, 6) = 0;

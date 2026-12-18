@@ -137,9 +137,10 @@ end [ 0 ] . color = 0xFFFFFF80 ;
 if ( texture_2 != NULL ) {
 func_8021E81C ( vertex , 0 , 0 , 4 , 0 , texture_2 -> image ) ;
 }
+count -- ;
 vertex += 4 ;
 }
-while ( -- count > 0 ) ;
+while ( count > 0 ) ;
 }
 while ( -- part >= 0 ) ;
 }

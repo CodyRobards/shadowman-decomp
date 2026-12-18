@@ -79,7 +79,8 @@ f32 __repair_phase_dz;
   {
     f32 ey = obj->y - (y = s->y);
     ez_1 = obj->z - (z = s->z);
-    dy = ((ez_1 * ez_1)) + (((dx * dx) + (ey * ey)));
+    ez_1 = (((dx * dx) + (ey * ey))) + (ez_1 * ez_1);
+    dy = ez_1;
   }
   if (dy < (dz + k_2))
   {

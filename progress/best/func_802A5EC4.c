@@ -129,7 +129,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     }
     else
     {
- do { ( void ) & count ; count = info -> count ; i = 0; if (count != 0) { entry = info->entries; do { if (entry->id == id) { node->index = i; goto found; } i++; entry++; } while (i < count); } node->index = 0; } while (0);
+ do { ( void ) & count ; count = info -> count ; i = 0; if (count > i) { do { if (((SpawnEntry *) (info->entries) + i * 1)->id == id) { node->index = i; goto found; } i++; } while (i < count); } node->index = 0; } while (0);
       found:
       ;
 

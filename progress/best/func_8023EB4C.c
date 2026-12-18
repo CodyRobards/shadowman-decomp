@@ -35,14 +35,14 @@ void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
         j = 0;
         if (j < n) {
             u8 *matrix = child;
-            do {
+            loop_0: {
                 j++;
                 n2 = *(s16 *)(child - 6);
                 v = *(s16 *)(child - 4);
                 child += 0x3C;
                 func_8023EA30(&dst[v], matrix, n2, &obj->src[v]);
                 matrix = child;
-            } while (j < n);
+            } if (j < n) { goto loop_0; }
         }
     }
 }

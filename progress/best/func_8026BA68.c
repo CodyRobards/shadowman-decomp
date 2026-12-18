@@ -60,7 +60,7 @@ extern u8 D_80031211;
 extern s32 D_8005E9CC;
 extern s32 D_80030C74;
 extern u8 D_80075568[];
-extern s16 D_216C56;
+#define D_216C56 (*(s16 *)0x216C56)
 
 void *func_8029BF00();
 s32 func_80113AD0();
@@ -254,8 +254,8 @@ void func_8026BA68(s32 arg0) {
                 break;
             }
             i = 0;
-            two32 = *(f64 *)0x20E428;
             half = F32(0x20E430);
+            two32 = *(f64 *)0x20E428;
             for (;;) {
                 f32 a;
                 f64 d = i;

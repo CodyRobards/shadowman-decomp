@@ -49,7 +49,7 @@ E2BCB58 *__repair_phase_e;
     if ((&D_80075518.ents[i])->f2C != 0.0f)
     {
       (&D_80075518.ents[i])->f2C = (&D_80075518.ents[i])->f2C - ((&D_80075518.ents[i])->f2C * (*((f32 *) 0x218084)));
-      __repair_phase_e = &D_80075518.ents[i];
+      __repair_phase_e = (E2BCB58 *)((u32)i * 0x30 + (u32)D_80075518.ents);
       if (__builtin_fabsf(__repair_phase_e->f2C) < (*((f32 *) 0x218088)))
       {
         __repair_phase_e->f2C = 0.0f;

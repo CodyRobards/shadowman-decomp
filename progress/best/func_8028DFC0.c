@@ -20,7 +20,7 @@ void func_8028DFC0(void)
   f32 var_fv1f;
   f32 temp_fv1;
   P *__base_D_80075568;
-  int __repair_literal;
+  s16 __repair_literal;
   {
     var_a1 = D_8007AFF8->list;
     D_8007AFF8->unk96 = 0;

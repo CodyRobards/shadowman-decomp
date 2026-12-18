@@ -204,8 +204,8 @@ void func_802A2E54(void *arg0)
           sp50[2] = temp_f3;
           sp50[2] = temp_f3 + var_f6;
           sp60[2] = temp_f3 - var_f6;
-          var_t0 = 0;
-          if (((*((u32 *) (((s8 *) temp_s0) + 4))) - 1) > var_t0)
+          var_t0 = ((*((u32 *) (((s8 *) temp_s0) + 4))) - 1);
+          if (var_t0 != 0)
           {
             var_a0_2 = temp_v0_9;
             var_a1 = temp_v1;

@@ -120,15 +120,17 @@ void func_8028D6A0(void) {
     case 20: {
         f32 fbc;
         f32 c4;
+        void *oth;
         PF32(0xC4) = K(0x2154B8);
         func_8028DFC0();
+        oth = D_8006A4FC;
         fbc = K(0x2154BC);
-        PU16(0x92) = 0;
+        do { PU16(0x92) = 0;
         PF32(0xD0) = fbc;
         PF32(0x70) = PF32(0xB0);
         PF32(0x74) = PF32(0xB4);
         PF32(0x78) = PF32(0xB8);
-        D_8007B254 = func_802701A4(PF32(0xB0), PF32(0xB4), PF32(0xB8), OF32(0x24), OF32(0x28), OF32(0x2C), K(0x2154C0));
+        D_8007B254 = func_802701A4(PF32(0xB0), PF32(0xB4), PF32(0xB8), *(f32 *)((s8 *)oth + 0x24), *(f32 *)((s8 *)oth + 0x28), *(f32 *)((s8 *)oth + 0x2C), K(0x2154C0));
         c4 = K(0x2154C4);
         if (D_8007B254 != c4) {
             PW32(0xD0) = 0;
@@ -173,7 +175,7 @@ void func_8028D6A0(void) {
             PU16(0x9E) = 1;
             PW32(0x44) &= ~0x40;
             func_802776D8(PU8(0x3B));
-        }
+        } } while (0);
         PW32(0x44) = (PW32(0x44) & ~0x10000) | 0x8000000;
         func_80270090(2);
         break;

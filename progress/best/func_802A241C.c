@@ -136,7 +136,11 @@ void func_802A241C(void)
           velocity.x = zero;
           offset.z = z;
           velocity.y = func_8022EC3C(*((f32 *) 0x216050)) + (*((f32 *) 0x216054));
-          particle = func_802978E4(&origin, &velocity, D_8005E6E8[0]);
+          do
+          {
+            particle = func_802978E4(&origin, &velocity, D_8005E6E8[0]);
+          }
+          while (0);
           ++i;
           if (particle != NULL)
           {

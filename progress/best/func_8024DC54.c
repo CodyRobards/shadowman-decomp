@@ -97,7 +97,7 @@ void func_8024DC54(MotionEvent *event)
       dz = s * radius;
       motion->originX = coordinates->x - dx;
       zReach = s * (*((f32 *) 0x203064));
-      xReach = coordinates->z + dz;
+      xReach = *(f32 *)((u8 *)actor + 0x2C) + dz;
       motion->radiusX = dx;
       motion->radiusZ = zReach;
       motion->originZ = xReach;
@@ -244,4 +244,3 @@ void func_8024DC54(MotionEvent *event)
     }
   }
 }
-

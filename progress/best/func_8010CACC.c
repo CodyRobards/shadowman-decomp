@@ -32,8 +32,8 @@ extern Row D_212078[];
 extern s32 D_80052774;
 void func_8023988C(void *);
 void func_80234CDC();
-void func_80234CE8(V3 *, s32);
-void func_8023641C(V3 *, s32);
+void func_80234CE8(V3 *, f32);
+void func_8023641C(V3 *, f32);
 void func_8023567C(Trace *,f32);
 
 typedef union {
@@ -48,13 +48,13 @@ s32 func_8010CACC(s32 unused, Act *arg1, V3 *arg2) {
     V3 old;
     V3 step;
     V3 end;
-    U32F32 dist;
+    f32 dist;
 
     old = D_8006A4FC->pos;
     func_8023988C(mtx);
     step.x = arg2->x * *(f32 *)0x101FE8;
     step.y = arg2->y * *(f32 *)0x101FE8;
-    step.z = *(f32 *)0x101FE8 * arg2->z;
+    step.z = arg2->z * *(f32 *)0x101FE8;
     end.x = D_8006A4FC->pos.x + step.x;
     end.y = D_8006A4FC->pos.y + step.y;
     end.z = D_8006A4FC->pos.z + step.z;
@@ -69,20 +69,20 @@ s32 func_8010CACC(s32 unused, Act *arg1, V3 *arg2) {
     tr.vel.y = arg2->y * (f32)D_80052774;
     tr.vel.z = arg2->z * (f32)D_80052774;
     
+    pm.unk4 = 0;
     tr.list = D_8006A4FC->list;
     tr.unk28 = 1;
-    tr.hit = 0;
     pm.unk0 = 1;
-    pm.unk4 = 0;
     pm.unk8 = *(f32 *)0x101FEC;
-    pm.unkC = 0;
     pm.unk14 = 4;
-    pm.unk10 = D_212078[D_8007AFF8->type].radius;
     tr.params = &pm;
-    dist.f = __builtin_sqrt((f64)(step.x * step.x + step.y * step.y + step.z * step.z)) + *(f64 *)0x101FF0;
-    func_80234CDC(tr.list);
-    func_80234CE8(&end, dist.i);
-    func_8023641C(&end, dist.i);
+    tr.hit = 0;
+    pm.unkC = 0;
+    pm.unk10 = D_212078[D_8007AFF8->type].radius;
+    dist = __builtin_fabs((f64)(step.x * step.x + step.y * step.y + step.z * step.z)) + *(f64 *)0x101FF0;
+    func_80234CDC();
+    func_80234CE8(&end, dist);
+    func_8023641C(&end, dist);
     func_8023567C(&tr,1.0f);
     if (tr.hit == 0) {
         D_8006A4FC->pos.x += arg2->x;
@@ -103,4 +103,3 @@ s32 func_8010CACC(s32 unused, Act *arg1, V3 *arg2) {
     }
     return 0;
 }
-

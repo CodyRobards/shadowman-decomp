@@ -19,6 +19,7 @@ typedef struct { f32 v[3]; } TrailVector;
 
 void func_80298AF4(void *arg0)
 {
+    s32 size;
     void *p8002C1B0;
 
   f32 sp30[3];
@@ -46,7 +47,6 @@ void func_80298AF4(void *arg0)
   s32 var_a1;
   s32 var_s3;
   
-  s32 var_s3_4;
   u32 temp_v0_2;
   u32 var_s3_3;
   void *temp_a0;
@@ -218,8 +218,8 @@ void func_80298AF4(void *arg0)
               var_a2 += 0x40;
             } if (var_s3_3 < ((u32) (*((u32 *) inline_fn((s8 *) temp_s5, 4))))) { goto loop_2; }
           }
-          var_s3_4 = 0;
-          if (var_s3_4 < var_a1)
+          var_s3 = 0;
+          if (var_s3 < var_a1)
           {
             var_a2_2 = temp_v0_4;
             loop_3: {
@@ -227,10 +227,11 @@ void func_80298AF4(void *arg0)
               *((volatile s16 *) inline_fn((s8 *) var_a2_2, 6)) = 0;
               *((volatile s16 *) inline_fn((s8 *) var_a2_2, 8)) = 0;
               *((s16 *) inline_fn((s8 *) var_a2_2, 0xA)) = 0;
-              *((s32 *) inline_fn((s8 *) var_a2_2, 0xC)) = 0xE39693FF;
+              do { size = 0xE39693FF; } while (0);
+              *((s32 *) inline_fn((s8 *) var_a2_2, 0xC)) = size;
               *((volatile s16 *) inline_fn((s8 *) temp_v1_4, 6)) = 0;
               *((volatile s16 *) inline_fn((s8 *) temp_v1_4, 0xA)) = 0;
-              *((s32 *) inline_fn((s8 *) temp_v1_4, 0xC)) = 0xE39693FF;
+              *((s32 *) inline_fn((s8 *) temp_v1_4, 0xC)) = size;
               do {
                   p8002C1B0 = D_8002C1B0;
                   *((s16 *) inline_fn((s8 *) temp_v1_4, 8)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 4))))) << 6);
@@ -240,17 +241,17 @@ void func_80298AF4(void *arg0)
               temp_a0 = inline_fn(var_a2_2, 0x30);
               p8002C1B0 = D_8002C1B0;
               *((s16 *) inline_fn((s8 *) temp_v1_5, 8)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 4))))) << 6);
-              var_s3_4 += 4;
-              *((s32 *) inline_fn((s8 *) temp_v1_5, 0xC)) = 0xE39693FF;
+              var_s3 += 4;
+              *((s32 *) inline_fn((s8 *) temp_v1_5, 0xC)) = size;
               p8002C1B0 = D_8002C1B0;
               *((s16 *) inline_fn((s8 *) temp_v1_5, 0xA)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 5))))) << 6);
               *((s16 *) inline_fn((s8 *) temp_a0, 6)) = 0;
               *((s16 *) inline_fn((s8 *) temp_a0, 8)) = 0;
-              *((s32 *) inline_fn((s8 *) temp_a0, 0xC)) = 0xE39693FF;
+              *((s32 *) inline_fn((s8 *) temp_a0, 0xC)) = size;
               p8002C1B0 = D_8002C1B0;
               *((s16 *) inline_fn((s8 *) temp_a0, 0xA)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 5))))) << 6);
               var_a2_2 += 0x40;
-            } if (var_s3_4 < var_a1) { goto loop_3; }
+            } if (var_s3 < var_a1) { goto loop_3; }
           }
           func_80222D10(temp_v0_4, var_a1, 4, D_8002C1B0, 0);
         }

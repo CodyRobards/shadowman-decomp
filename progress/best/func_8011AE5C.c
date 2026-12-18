@@ -63,11 +63,14 @@ void func_8011AE5C(s16 *out, u8 *in)
     }
     do { do { do { do { gain = *(f32 *)0x102878; } while (0); } while (0); } while (0); } while (0);
     func_8011ABB4(buf, (s16 *)(in + 0x18));
-    q_1 = tmp;
-    for (i_b = 0; i_b < 0x80; i_b++) {
-        q_1[0] = buf[i_b * 2];
-        q_1[1] = buf[0xFF - i_b * 2];
-        q_1 += 2;
+    {
+        f32 *dst = tmp;
+        f32 *src = buf;
+        for (i_b = 0; i_b < 0x80; i_b++) {
+            dst[0] = src[i_b * 2];
+            dst[1] = src[0xFF - i_b * 2];
+            dst += 2;
+        }
     }
     for (i_c = 0; i_c < 0x80; i_c++) {
         q_2 = (f32 *) ((i_c * 2) * 4 + (s32) tmp);
@@ -106,4 +109,3 @@ void func_8011AE5C(s16 *out, u8 *in)
         out[0xFF - i * 2] = clip_8011AE5C(gain * w, bias, hi, lo);
     }
 }
-

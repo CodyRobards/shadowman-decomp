@@ -334,6 +334,7 @@ block_19:
                     var_v0_2 = var_s3 & 0xFF;
                     if (var_v0_2 != 0) {
                         *(s16 *)((s8 *)((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88 + 0x16) = 0x10;
+                        *(s16 *)((s8 *)((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88 + 0x16) = 0x10;
                     }
                     var_v0 = (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88);
                     /* Duplicate return node #46. Try simplifying control flow for better match */

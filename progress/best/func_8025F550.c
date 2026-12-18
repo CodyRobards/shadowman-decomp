@@ -54,8 +54,9 @@ void func_8025F550(void)
     if (D_800309F0[D_80074C39].enabled)
     {
       f32 scale;
+      u8 lang = *(volatile u8 *)&D_8007DC06;
       scale = *((f32 *) 0x20b3c8);
-      func_80221CE8(D_100F80, D_800309F0[D_80074C39].labels[D_8007DC06], 160, 194, 2, color, scale, scale);
+      func_80221CE8(D_100F80, D_800309F0[D_80074C39].labels[lang], 160, 194, 2, color, scale, scale);
       func_801186D0(buf, D_20B32C, D_80030610[D_800309F0[D_80074C39].statsIndex][1]);
       func_80221CE8(D_100F80, buf, 207, 188, 2, color, scale, scale);
       func_801186D0(buf, D_20B32C, D_80030610[D_800309F0[D_80074C39].statsIndex][0]);

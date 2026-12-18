@@ -141,9 +141,9 @@ s32 __repair_result_mode;
         f32 cooldown;
         f32 zero;
         do { do { do { do { cooldown = D_8007AFF8->cooldown; } while (0); } while (0); } while (0); } while (0);
-        do { zero = 0.0f; } while (0);
-
         D_8007AFF8->cooldown = cooldown - *(f32 *)0x2149F8;
+
+        zero = 0.0f;
         if (cooldown <= zero)
             func_80270090(2);
         func_80270E0C(*(f32 *)0x2149FC);
@@ -159,14 +159,12 @@ s32 __repair_result_mode;
             func_80270090(2);
         break;
     case 5:
-        actor_3 = D_8007AFF8;
-        M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += (f32)actor_3->turn;
-        if (actor_3->turnTicks-- <= 0) {
+        M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += (f32)D_8007AFF8->turn;
+        if (D_8007AFF8->turnTicks-- <= 0) {
             s32 ticks;
             ticks = func_80113AD0() % 25;
-            actor_4 = D_8007AFF8;
-            actor_4->movementScale = 0.0f;
-            actor_4->pauseTicks = ticks + 25;
+            D_8007AFF8->movementScale = 0.0f;
+            D_8007AFF8->pauseTicks = ticks + 25;
             func_80270090(2);
         }
         break;
@@ -175,7 +173,7 @@ s32 __repair_result_mode;
         func_80270E0C((f32)D_8007AFF8->turn);
         actor_5 = D_8007AFF8;
         if (actor_5->turnTicks-- <= 0) {
-            actor_5->turn = -actor_5->turn;
+            actor_5->turn = actor_5->turn - actor_5->turn * 2;
             D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;
             func_80270090(0x15);
         }
@@ -186,7 +184,7 @@ s32 __repair_result_mode;
         func_80270E0C((f32)D_8007AFF8->turn);
         actor_6 = D_8007AFF8;
         if (actor_6->turnTicks-- <= 0) {
-            actor_6->turn = -actor_6->turn;
+            actor_6->turn = actor_6->turn - actor_6->turn * 2;
             D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;
             func_80270090(2);
         }
@@ -205,7 +203,7 @@ s32 __repair_result_mode;
         func_80270E0C(speed);
     }
         func_80271F88(1, 0);
-        D_8007AFF8->turn = func_80113AD0() % 12 - 12;
+        D_8007AFF8->turn = func_80113AD0() % 24 - 12;
         mode_1 = (func_80113AD0() & 0xF) + 15;
         actor_7 = D_8007AFF8;
         actor_7->turnTicks = mode_1;

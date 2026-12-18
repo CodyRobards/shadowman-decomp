@@ -45,31 +45,35 @@ s32 func_8010C35C(R_C35C *r) {
                 if (other == cur) {
                     return 1;
                 }
-                r->m28 = r->m2A;
+                *(volatile s16 *)&r->m28 = r->m2A;
                 func_8010C170(r, cur);
             }
             d.x = r->m30 - *(f32 *)(D_8006A4FC + 0x24);
             d.y = 0.0f;
             d.z = r->m38 - *(f32 *)(D_8006A4FC + 0x2C);
-            d2 = d.x * d.x + d.z * d.z;
+            d2 = d.x * d.x;
+            d2 += d.z * d.z;
             if (d2 != 0.0f) {
                 V3_C35C n;
                 V3_C35C zero;
                 f32 inv, dot, v, t, lim, k;
+                f32 c90;
 
                 n.y = 0.0f;
-                inv = C1F88 / sqrt((f64)d2);
+                { f64 dd = (f64)d2; inv = C1F88 / sqrt(dd); }
                 n.x = d.x * inv;
                 n.z = d.z * inv;
                 { dot = r->m4 * n.x + r->mC * n.z; }
-                v = 2.0f * (C1F98 - (dot + C1F90) * C1F94);
+                c90 = C1F90;
+                v = C1F98 - (dot + c90) * C1F94;
+                v = v + v;
                 if (v > C1F98) {
                     v = C1F98;
                 }
                 if (!(v < C1F90) && v < C1F94) {
                     v = C1F94;
                 }
-                lim = C1F90 * C1F9C;
+                lim = c90 * C1F9C;
                 r->m20 = (dot + C1FA0) * lim;
                 lim = C1FA4;
                 if (r->m20 > lim) {

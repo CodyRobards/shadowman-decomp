@@ -28,7 +28,7 @@ extern s32 func_80116D80(void *, s32 *, s32);
 extern u32 func_802D9EC4(s32);
 extern s32 func_802295C0(s32, s32);
 extern void *memcpy(void *, const void *, unsigned int);
-typedef struct
+typedef struct 
 {
   s32 command;
   u8 pad04[2];
@@ -39,10 +39,10 @@ typedef struct
   u8 *buffer;
 } SaveRequest;
 extern SaveRequest D_8007DC10;
-typedef union
+typedef union 
 {
   u8 bytes[7];
-  struct
+  struct 
   {
     u32 : 16;
     u32 enabledA : 1;
@@ -59,6 +59,11 @@ inline static u32 save_byte_from_float(f32 value, f32 limit)
   return ((s32) (value - limit)) | 0x80000000U;
 }
 
+inline static u32 inline_fn(u32 arg0)
+{
+  return arg0;
+}
+
 void func_802D85E8(s32 arg0)
 {
   SaveHeader header;
@@ -69,6 +74,7 @@ void func_802D85E8(s32 arg0)
   u32 j;
   s32 i;
   s32 result;
+  u32 byte;
   D_80075F20[0] = D_80074BB3;
   buffer = func_8021E320(0x4900);
   out = buffer + 4;
@@ -80,8 +86,10 @@ void func_802D85E8(s32 arg0)
     header.bits.enabledA = settings[0xC] != 0;
     header.bits.enabledB = settings[0xD] != 0;
   }
-  header.bytes[3] = save_byte_from_float(D_8004DF10[0] * (*((f32 *) 0x2D6DA0)), *((f32 *) 0x2D6DA4));
-  header.bytes[4] = save_byte_from_float(D_8004DF10[1] * (*((f32 *) 0x2D6DA8)), *((f32 *) 0x2D6DAC));
+  byte = inline_fn(save_byte_from_float(D_8004DF10[0] * (*((f32 *) 0x2D6DA0)), *((f32 *) 0x2D6DA4)));
+  header.bytes[3] = byte;
+  byte = save_byte_from_float(D_8004DF10[1] * (*((f32 *) 0x2D6DA8)), *((f32 *) 0x2D6DAC));
+  header.bytes[4] = byte;
   header.bytes[5] = D_8000031C[7];
   header.bytes[6] = D_8000031C[0xA];
   memcpy(out, header.bytes, 7);
@@ -117,7 +125,7 @@ void func_802D85E8(s32 arg0)
       i++;
       out++;
     }
-    while ((u32)i < 0x10);
+    while (((u32) i) < 0x10);
   }
   memcpy(out, D_80075F20, 0x34);
   out += 0x34;
@@ -126,7 +134,7 @@ void func_802D85E8(s32 arg0)
   i = 0;
   do
   {
-    memcpy(out, ((char *) (D_80075F80) + i * 10), 9);
+    memcpy(out, ((char *) D_80075F80) + (i * 10), 9);
     out = out + 9;
     i++;
   }

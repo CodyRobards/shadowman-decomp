@@ -192,11 +192,11 @@ void func_802BD70C(s32 arg0, s32 arg1) {
     void *temp_v0_5;
     void *temp_v1_2;
 
-    temp_v0 = D_8007559C;
     var_s5 = 0;
-    temp_s6 = temp_v0 - 0x34;
     for (; var_s5 < 15; var_s5++) {
         if (*(s32 *)(((0) + var_s5 * 88) + (char *)D_800453D8.entries) != 0) {
+            temp_v0 = D_8007559C;
+            temp_s6 = temp_v0 - 0x34;
             temp_s0 = (void *)(sp18); temp_s0 = (void *)((char *)temp_s0 + (s32)(((0) + var_s5 * 12)));
             func_8023A0DC((D_80044EB0 + var_s5)->x, (D_80044EB0 + var_s5)->y, (D_80044EB0 + var_s5)->z, temp_s0, temp_v0);
             (((Rec_func_802BD70C_temp_s0 *) temp_s0)->m0) = (f32) ((((Rec_func_802BD70C_temp_s0 *) temp_s0)->m0) + (((Rec_func_802BD70C_temp_s6 *) temp_s6)->m24));
@@ -209,7 +209,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
     }
     objectIndex = 0;
     if (D_8006196C > 0) {
-        sp138 = flagsOut;
+        do { sp138 = flagsOut; } while (0);
         var_s2_2_index = 0;
         do {
             __repair_entry_temp_s1 = temp_s1;

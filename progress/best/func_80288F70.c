@@ -129,11 +129,14 @@ void func_80288F70(void) {
         return;
     case 3: {
         ActorState *actor = D_8007AFF8;
+        s32 arg1 = 7;
+        union { s32 i; f32 f; } arg2;
 
         tab1 = D_00212078;
         tuning = tab1 + (actor->unk40);
+        arg2.i = *(s32 *)&tuning->unk10;
         actor->unk44 &= ~0x8000;
-        if ((u8)func_80272354(7, tuning->unk10) == 1 ||
+        if ((u8)func_80272354(arg1, arg2.f) == 1 ||
             (u8)func_802725CC(6) == 1) {
             break;
         }

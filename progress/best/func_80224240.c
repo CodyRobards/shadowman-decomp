@@ -46,9 +46,11 @@ void func_80224240(void *arg0, s32 arg1)
     }
     if (*(u16 *)(rec + 0x40) != 0)
     {
-        dl = func_8021E344(*(u16 *)(rec + 0x40));
-        g = dl;
-        if (dl == NULL)
+        Gfx224 *g_a1;
+        Gfx224 *dl_a1;
+        dl_a1 = func_8021E344(*(u16 *)(rec + 0x40));
+        g_a1 = dl_a1;
+        if (dl_a1 == NULL)
         {
             return;
         }
@@ -57,14 +59,14 @@ void func_80224240(void *arg0, s32 arg1)
         {
             Gfx224 *_g = p++;
             _g->w0 = 0xDE000000;
-            _g->w1 = (u32)dl;
+            _g->w1 = (u32)dl_a1;
         }
         {
-            Gfx224 *_g = g++;
+            Gfx224 *_g = g_a1++;
             _g->w0 = 0xDA380002;
             _g->w1 = (u32)&D_800591A0;
         }
-        s2 = func_802234F4(dl + 1, s2, rec, s3, *(u16 *)(rec + 0x46), 0, 0);
+        s2 = func_802234F4(dl_a1 + 1, s2, rec, s3, *(u16 *)(rec + 0x46), 0, 0);
         D_8005387C = p;
         s3 += *(u16 *)(rec + 0x46) * 0x12;
     } } while (0);

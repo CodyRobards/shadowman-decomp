@@ -118,7 +118,7 @@ void func_8026D250(void)
                 frame.b.word = (s32)blue;
                 frame.points[0] = edge->point;
                 frame.points[1] = ((RibbonEdge *)((u8 *)edge + 0x1E0))->point;
-                next = (RibbonEdge *)((u8 *)D_80075B48 + nextOffset);
+                next = (RibbonEdge *)((u8 *)D_80075B48 + nextOffset); do { } while (0);
                 nextTex = tex + du;
                 frame.points[2] = next[30].point;
                 frame.points[3] = next->point;

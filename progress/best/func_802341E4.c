@@ -70,8 +70,9 @@ void func_802341E4(void *a0)
         arg0->pos[1] = D_80075568.pos.y + sp20[1];
         arg0->pos[2] = D_80075568.pos.z + sp20[2];
         func_80236A18(arg0->pos, &D_80075568.pos.x, sp20);
+        ad = sp20[0];
         k = *(f32 *)0x202304;
-        sp20[0] = k - sp20[0];
+        sp20[0] = k - ad;
         sp20[1] = k - sp20[1];
         arg0->tgt[0] = sp20[0];
         arg0->tgt[1] = sp20[1];
@@ -99,8 +100,9 @@ void func_802341E4(void *a0)
             }
         }
 
+        v = arg0->tgt[1];
         cur = arg0->rot[1];
-        d = arg0->tgt[1] - cur;
+        d = v - cur;
         ad = fabs(d);
         if (d >= 0) {
             if (*(f32 *)0x202314 < ad) {

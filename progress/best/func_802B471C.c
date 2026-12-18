@@ -46,10 +46,10 @@ void func_802B471C(void *arg0)
     Frame f;
     u32 var_s2;
     u32 step;
+    u32 raw_4B47;
     f32 temp_f0;
     f32 temp_f7;
     f32 k;
-f32 __repair_phase_k;
     if (a->b51 == 0) {
         f.sp34 = a->v54;
         f.sp28 = a->v84;
@@ -71,18 +71,18 @@ f32 __repair_phase_k;
             step = var_s2 / 5;
             f.spB0.z = a->v84.z - (2.0f * a->v90.z);
             {
-                u8 __repair_i;
-                for (__repair_i = 0; __repair_i < 3; __repair_i++) {
+                u8 i;
+                for (i = 0; i < 3; i++) {
                     f.spA0.x = f.spA0.x - (2.0f * a->v6C.x);
                     f.spA0.y = f.spA0.y - (2.0f * a->v6C.y);
                     f.spA0.z = f.spA0.z - (2.0f * a->v6C.z);
                     f.spB0.x = f.spB0.x - (2.0f * a->v90.x);
                     f.spB0.y = f.spB0.y - (2.0f * a->v90.y);
-                    var_s2 = var_s2 - step;
                     f.spB0.z = f.spB0.z - (2.0f * a->v90.z);
                     f.sp34 = f.spA0;
                     f.sp28 = f.spB0;
-                    f.sp80 = var_s2;
+                    f.sp80 = (u8) (var_s2 - step);
+                    var_s2 = var_s2 - step;
                     func_8025DD7C(f.sp10, 2, 6, -1);
                 }
             }
@@ -91,11 +91,11 @@ f32 __repair_phase_k;
         temp_f0 = (a->f30 / a->f2C) * *(f32 *)0x216A84;
         temp_f7 = *(f32 *)0x216A88;
         if (!(temp_f7 <= temp_f0)) {
-            var_s2 = (s32) temp_f0;
+            raw_4B47 = (s32) temp_f0;
         } else {
-            var_s2 = ((s32) (temp_f0 - temp_f7)) | 0x80000000;
+            raw_4B47 = ((s32) (temp_f0 - temp_f7)); raw_4B47 = raw_4B47 | 0x80000000;
         }
-        var_s2 = var_s2 & 0xFF;
+        var_s2 = raw_4B47 & 0xFF;
         if (var_s2 != 0) {
             f.sp34 = a->v54;
             f.sp28 = a->v84;

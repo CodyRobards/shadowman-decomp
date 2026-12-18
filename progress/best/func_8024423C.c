@@ -123,8 +123,8 @@ s32 func_8024423C(EventState *event)
         }
         break;
     case 2:
+        if (75 < D_8006A9D0 + D_80052774) {
         D_8006A9D0 += D_80052774;
-        if (75 < D_8006A9D0) {
         if (D_8006A9C4 == 255) {
             func_80293208(event);
             event->ticks -= D_80052774;

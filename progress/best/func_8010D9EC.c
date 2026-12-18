@@ -330,14 +330,14 @@ s32 __repair_phase_t;
             break;
         }
         c = s->cur;
-        do { do { if (c->type != 0x11 && s->f40 != 0.0f) {
+        do { do { do { if (c->type != 0x11 && s->f40 != 0.0f) {
             f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
             f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
             if (__builtin_fabsf(dx * dx + dz * dz) < s->f40 * s->f40) {
                 s->flag = 1;
                 s->f40 = 0.0f;
             }
-        } } while (0); } while (0);
+        } } while (0); } while (0); } while (0);
         c = s->cur;
         if (s->timer >= c->dur * 10 || s->flag == 1 || c->dur == 0xFE) {
             s->flag = 0;

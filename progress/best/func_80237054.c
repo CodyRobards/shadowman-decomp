@@ -133,7 +133,15 @@ void func_80237054(Light *light)
     {
       continue;
     }
-    poly = &D_80061A10->polys[D_80061A10->areas[grp->area].firstPoly];
+    {
+        LitWorld *world;
+        u16 areaIndex;
+        LitArea *areaPtr;
+        world = D_80061A10;
+        areaIndex = grp->area;
+        areaPtr = &world->areas[areaIndex];
+        poly = &world->polys[areaPtr->firstPoly];
+    }
     for (j = 0; j < grp->polyCount; j++, poly++)
     {
       v = &D_80061A10->verts[poly->vtx * 3];

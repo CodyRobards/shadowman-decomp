@@ -48,11 +48,9 @@ f32 func_8011BA50(f32 x, f32 y)
   else
   {
     f32 old2;
-    z = inline_fn();
-    if (1)
-    {
-    }
-    while (((old2 = y, y += *((const f32 *) 0x102A18), old2)) != 0.0f)
+    f32 step = *((const f32 *) 0x102A18);
+    z = step;
+    while (((old2 = y, y += step, old2)) != 0.0f)
     {
       z /= x;
     }

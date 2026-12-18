@@ -102,13 +102,12 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     func_80104458(arg0->m10, arg0->m14);
     r = func_80104C50(arg0->m10, arg0->m14);
     tag = func_802364D0(r);
-    switch (tag) {
-    case 0x454D7063:
+    if (tag == 0x454D7063) {
         func_8023A208(arg0, r);
         return;
-    case 0x454D616E:
+    }
+    if (tag < 0x454D7063 && tag == 0x454D616E) {
         flag = 1;
-        break;
     }
     switch (flag) {
     case 0:
@@ -195,7 +194,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
             obj->parts->count = cnt;
             obj->parts->n1 = func_8023648C(r);
             obj->parts->p4 = func_80103878(obj->parts->n1, 2, 0);
-            ptr = func_80103878(obj->parts->count * (6 * obj->m32), 2, 0);
+            ptr = func_80103878((6 * obj->m32) * obj->parts->count, 2, 0);
         } else {
             cnt = func_8023648C(r);
             obj->parts = func_801043F8(cnt * 12, 2, 0);

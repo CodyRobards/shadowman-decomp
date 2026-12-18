@@ -43,8 +43,8 @@ void func_802BCE2C(void) {
     f32 radius, x0, x1, x2, y;
     s32 count, moved, untouched, i, index;
 
-    radius = D_8004543C * __builtin_sqrtf(D_80045440) * D_80074BC0;
-    radius = D_80045440 + radius;
+    radius = D_8004543C * __builtin_fabsf(D_80045440) * D_80074BC0;
+    do { do { radius = D_80045440 + radius; } while (0); } while (0);
     D_80045440 = radius;
 
     camera = D_8005EA2C;

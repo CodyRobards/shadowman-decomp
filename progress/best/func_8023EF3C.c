@@ -52,7 +52,7 @@ void func_8023EF3C(void *arg0, void *arg1) {
     f32 var_fv1f;
     s32 var_v1;
 
-    var_ft4f = M2C_FIELD(arg0, f32 *, 0);
+    do { var_ft4f = M2C_FIELD(arg0, f32 *, 0); } while (0);
     var_ft4 = M2C_FIELD(arg0, f32 *, 0xC);
     var_fa1f = M2C_FIELD(arg0, f32 *, 0x18);
     var_fa1 = M2C_FIELD(arg0, f32 *, 4);

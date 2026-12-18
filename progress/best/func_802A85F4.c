@@ -27,7 +27,6 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
   f32 sp68[12];
   Vec3 sp98;
   f32 temp_f0;
-  f32 temp_f0_2;
   f32 temp_f0_3;
   f32 temp_f0_4;
   f32 temp_f12;
@@ -90,7 +89,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     temp_s0_2 = (void *)((*(s32 *)((char *)(*(void **)((char *)arg2 + 0)) + 0x1C)) + ((*(u16 *)((char *)(*(void **)((char *)arg2 + 4)) + 8)) * 0x10));
     temp_f12 = *(f32 *)((char *)temp_s0_2 + 0);
     temp_f0 = *(f32 *)((char *)temp_s0_2 + 8);
-    sp18.x = sqrtf(__builtin_fabsf((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -*(f32 *)((char *)temp_s0_2 + 4));
+    sp18.x = sqrtf(((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -*(f32 *)((char *)temp_s0_2 + 4));
     sp18.y = sqrtf(-*(f32 *)((char *)temp_s0_2 + 0), -*(f32 *)((char *)temp_s0_2 + 8));
     sp18.z = 0;
     func_8025DAB8(&sp18.x, (f32 (*)[3])sp68);
@@ -112,14 +111,14 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp48.x = temp_f1;
     sp48.y = temp_f2;
     sp48.z = temp_f9;
-    temp_f0_2 = *(f32 *)((char *)temp_s0_2 + 0);
-    sp58.f[0] = temp_f0_2;
+    temp_f0 = *(f32 *)((char *)temp_s0_2 + 0);
+    sp58.f[0] = temp_f0;
     temp_f0_3 = *(f32 *)((char *)temp_s0_2 + 4);
     sp58.f[1] = temp_f0_3;
     temp_f0_4 = *(f32 *)((char *)temp_s0_2 + 8);
     sp58.f[2] = temp_f0_4;
     temp_f2_2 = *(f32 *)((char *)temp_s0_2 + 0xC);
-    temp_f1_2 = (((temp_f1 * temp_f0_2) + (temp_f2 * temp_f0_3)) + (temp_f9 * temp_f0_4) + temp_f2_2) * (*(f32 *)0x216378);
+    temp_f1_2 = (((temp_f1 * temp_f0) + (temp_f2 * temp_f0_3)) + (temp_f9 * temp_f0_4) + temp_f2_2) * (*(f32 *)0x216378);
     sp58.f[3] = temp_f2_2;
     sp28.x = d0 - (*(f32 *)((char *)temp_s0_2 + 0) * temp_f1_2);
     sp28.y = d1 - (*(f32 *)((char *)temp_s0_2 + 4) * temp_f1_2);

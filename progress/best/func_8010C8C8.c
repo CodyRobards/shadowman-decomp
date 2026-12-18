@@ -22,11 +22,11 @@ s16 func_8010C8C8(f32 *pos, f32 radius)
     if (D_80036944 != 0) {
         radius *= radius;
         p = &heap[1];
+        first = p;
+        end = &heap[75];
         count = func_8029224C();
         i = count;
         obj = &D_80036944[count - 1];
-        first = p;
-        end = &heap[75];
         if (i != 0) {
             f32 c1 = *(f32 *)0x101FD8;
             f32 c2 = *(f32 *)0x101FDC;

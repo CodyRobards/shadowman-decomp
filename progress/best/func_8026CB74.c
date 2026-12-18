@@ -84,7 +84,7 @@ void func_8026CB74(void *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
             ((Rec_temp_v1 *) temp_v1)->m2 = (s16) (s32) temp_fs1f;
             if ((*(f32 *)0x20E4E0 < temp_fs3) && (temp_fs3 < *(f32 *)0x20E4E4)) {
 do {
-                temp_v1_2 = (temp_s0 * 8) + temp_s1;
+                temp_v1_2 = (temp_s0 + (temp_s0 * 7)) + temp_s1;
                 ((Rec_temp_v1_2 *) temp_v1_2)->m7 = arg1;
                 ((Rec_temp_v1_2 *) temp_v1_2)->m4 = 0xFF;
                 ((Rec_temp_v1_2 *) temp_v1_2)->m5 = 0xFF;

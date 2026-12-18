@@ -80,10 +80,10 @@ void func_802BBD98(void)
     player = &D_80075568;
     slot = (ActorSlot *)((u8 *)&D_80044EB0 + 0x370);
     do {
-        if (!slot->active) {
+        if (!slot[i].active) {
             return;
         }
-        actor = slot->actor;
+        actor = slot[i].actor;
         if (actor != NULL && (*(u16 *)((u8 *)*(void **)((u8 *)actor->model + 0xC) + 0x18) & 2)) {
             originalMotion = player->savedMotion;
             player->savedMotion.x = 0;
@@ -188,6 +188,5 @@ player->yaw = angle;
             return;
         }
         i++;
-        slot++;
     } while (i < 5);
 }

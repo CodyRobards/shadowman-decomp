@@ -170,7 +170,7 @@ void func_802A9D24(void *arg0)
   s32 temp_a3;
   s32 var_a0;
   s32 var_a0_3;
-  s32 var_a0_4;
+  
   s32 var_a1;
   u32 var_a2;
   s32 var_a3;
@@ -198,13 +198,9 @@ void func_802A9D24(void *arg0)
   void *var_a2_2;
   float temp;
   int late_zero;
-  volatile s32 clampTemp;
+
   s32 __repair_narrow_var_t8;
-  do
-  {
-    temp_v0 = func_80296738(D_8002C7A4);
-  }
-  while (0);
+  temp_v0 = func_80296738(D_8002C7A4);
   draw.displayList = temp_v0;
   if (temp_v0 != 0)
   {
@@ -334,12 +330,12 @@ void func_802A9D24(void *arg0)
             if (!(temp_f7_4 <= temp_f0_8))
             {
               var_a2 = (s32) temp_f0_8;
-              var_a0_4 = var_t4 & 0xFF;
+              var_a0_3 = var_t4 & 0xFF;
             }
             else
             {
               var_a2 = (s32) (temp_f0_8 - temp_f7_4); var_a2 = var_a2 | 0x80000000;
-              var_a0_4 = var_t4 & 0xFF;
+              var_a0_3 = var_t4 & 0xFF;
             }
             var_t2 = var_a2;
             var_t6 = var_t4;
@@ -347,10 +343,10 @@ void func_802A9D24(void *arg0)
             var_t9 = 0;
             var_t8 = 0;
             var_a2 = 0;
-            spDF = (u8) (var_a0_4 / temp_a3);
-            spD7 = (u8) (((s32) (var_t3 & 0xFF)) / temp_a3);
+            spDF = (u8) ((u32) var_a0_3 / (u32) temp_a3);
+            spD7 = (u8) (((u32) (var_t3 & 0xFF)) / (u32) temp_a3);
             var_t7 = var_t3;
-            spCF = (u8) (((s32) (var_t2 & 0xFF)) / temp_a3);
+            spCF = (u8) (((u32) (var_t2 & 0xFF)) / (u32) temp_a3);
             if (var_a2 < var_s1)
             {
               var_a2_2 = temp_v0_2;

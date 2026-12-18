@@ -101,10 +101,12 @@ void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
     if (state->rowCount != 0) {
         scale = *(f64 *)0x102198;
         do {
+            u16 temp2;
             row = &state->rows[(u16)i];
             row->start = words[(u16)index].word;
             row->end = words[(u16)(next = index + 1)].word;
-            row->field08 = words[(u16)(next + 2)].halves.lo;
+            temp2 = (u16)(next + 2);
+            row->field08 = words[temp2].halves.lo;
             row->field0A = words[(u16)(next + 1)].halves.lo;
             row->field0C = words[(u16)(next + 3)].halves.lo;
             rateIndex = next + 4; __repair_rateIndex_u16 = rateIndex;

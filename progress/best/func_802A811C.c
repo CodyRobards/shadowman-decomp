@@ -1,7 +1,7 @@
-f32 sqrtf(f32, f32);
+f32 func_8011B7E0(f32, f32);
 f32 func_8022EBE8(f32);
 f32 func_8022EC3C(f32);
-s32 func_8025DAB8(f32 *, s32 *);
+void func_8025DAB8(f32 *, f32 (*)[3]);
 s32 func_80299D50(s32, f32 *, s32 *, f32, f32, s32);
 s32 func_8029CFA0(f32 *, s32 *, f32, f32);
 s32 func_802A6588(void *, void *);
@@ -87,8 +87,9 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     temp_s0_2 = (*((s32 *) (((char *) (*((s32 **) (((char *) arg2) + 0)))) + 0x1C))) + ((*((u16 *) (((char *) (*((s32 **) (((char *) arg2) + 4)))) + 8))) * 0x10);
     temp_f12 = *((f32 *) (((char *) temp_s0_2) + 0));
     temp_f0 = *((f32 *) (((char *) temp_s0_2) + 8));
-    sp18[0] = sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0), -(*((f32 *) (((char *) temp_s0_2) + 4))));
-    sp18[1] = sqrtf(-(*((f32 *) (((char *) temp_s0_2) + 0))), -(*((f32 *) (((char *) temp_s0_2) + 8))));
+    temp_f12 = __builtin_sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0));
+    sp18[0] = func_8011B7E0(temp_f12, -(*((f32 *) (((char *) temp_s0_2) + 4))));
+    sp18[1] = func_8011B7E0(-(*((f32 *) (((char *) temp_s0_2) + 0))), -(*((f32 *) (((char *) temp_s0_2) + 8))));
     sp18[2] = 0;
     func_8025DAB8(sp18, sp58);
     temp_f9 = (*((f32 *) (inline_fn() + 0x80))) - (*((f32 *) (((char *) (&D_8005EA30)) + 0)));

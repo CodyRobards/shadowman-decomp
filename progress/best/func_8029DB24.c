@@ -4,7 +4,24 @@ extern s32 *D_8002C1B0;
 extern s32 D_80036B9C;
 extern s32 *D_8007BB24;
 #define sp18 (*(s32 *)(sp + 0x18))
-#define unksp1B (*(s32 *)(sp + 0x1B))
+#define unksp1B (*(u8 *)(sp + 0x1B))
+typedef struct {
+    s16 m0;
+    s16 m2;
+    s16 m4;
+    s16 m6;
+    s16 m8;
+    s16 mA;
+    s32 mC;
+    s16 m10;
+    char pad12[0xE];
+    s16 m20;
+    char pad22[0xE];
+    s16 m30;
+    char pad32[0x26];
+    f32 m58;
+} Rec_func_8029DB24;
+
 void func_8029DB24(void *arg0) {
     s32 *p8007BB24;
     s32 *__repair_phase_p8007BB24;
@@ -22,6 +39,7 @@ void func_8029DB24(void *arg0) {
     f32 temp_fv1;
     f32 temp_fv1_2;
     f32 temp_fv1f;
+    f32 c215CFC;
     f32 var_ft0;
     f32 var_ft0f;
     f32 var_ft1;
@@ -50,14 +68,15 @@ void func_8029DB24(void *arg0) {
 
     if (D_8007BB24 != NULL) {
         temp_fv0 = (*(const f32 *)((s8 *)arg0 + 0x58));
-        temp_fv0f = *(f32 *)0x215D00;
+        c215CFC = *(f32 *)0x215CFC;
         do {
             p8007BB24 = D_8007BB24;
             temp_a2 = (void *)(p8007BB24); temp_a2 = (void *)((char *)temp_a2 + (s32)((((*(const s8 *)((s8 *)arg0 + 0x73)) * 0x1E04) + 8)));
         } while (0);
-        (*(f32 *)((s8 *)arg0 + 0x58)) = (f32) (temp_fv0 + *(f32 *)0x215CFC);
+        (((Rec_func_8029DB24 *) arg0)->m58) = (f32) (temp_fv0 + c215CFC);
+        temp_fv0f = *(f32 *)0x215D00;
         if (temp_fv0f <= temp_fv0) {
-            (*(f32 *)((s8 *)arg0 + 0x58)) = temp_fv0f;
+            (((Rec_func_8029DB24 *) arg0)->m58) = temp_fv0f;
         }
         temp_fv0_2 = (*(const f32 *)((s8 *)arg0 + 0x58));
         temp_fv0f_2 = *(f32 *)0x215D04;
@@ -118,13 +137,13 @@ block_13:
                             __repair_rows: {
                                 var_t0 += 0xC;
                                 var_t1 += 1;
-                                (*(s16 *)((s8 *)var_a2 + 0)) = (s16) (s32) var_fv0f;
-                                (*(s16 *)((s8 *)var_a2 + 2)) = (s16) (s32) var_fv1_2;
-                                (*(s16 *)((s8 *)var_a2 + 4)) = (s16) (s32) var_fv0_2;
+                                (((Rec_func_8029DB24 *) var_a2)->m0) = (s16) (s32) var_fv0f;
+                                (((Rec_func_8029DB24 *) var_a2)->m2) = (s16) (s32) var_fv1_2;
+                                (((Rec_func_8029DB24 *) var_a2)->m4) = (s16) (s32) var_fv0_2;
                                 temp_a3 = var_a2 + 0x10;
-                                (*(s16 *)((s8 *)var_a2 + 0x10)) = (s16) (s32) var_ft1;
-                                (*(s16 *)((s8 *)temp_a3 + 2)) = (s16) (s32) var_ft0f;
-                                (*(s16 *)((s8 *)temp_a3 + 4)) = (s16) (s32) var_ft0;
+                                (((Rec_func_8029DB24 *) var_a2)->m10) = (s16) (s32) var_ft1;
+                                (((Rec_func_8029DB24 *) temp_a3)->m2) = (s16) (s32) var_ft0f;
+                                (((Rec_func_8029DB24 *) temp_a3)->m4) = (s16) (s32) var_ft0;
                                 if (var_t1 == 0x1E) {
                                     var_t0 = var_s1;
                                     var_t1 = 0;
@@ -143,29 +162,29 @@ block_13:
                                 temp_v1_2 = var_a2 + 0x30;
                                 var_ft0 = temp_fv0_3 - var_fv1f;
                                 var_ft0f = temp_fv1_2 - var_fv1f;
-                                (*(s16 *)((s8 *)var_a2 + 0x20)) = (s16) (s32) var_ft1;
-                                (*(s16 *)((s8 *)temp_a0 + 2)) = (s16) (s32) var_ft0f;
-                                (*(s16 *)((s8 *)temp_a0 + 4)) = (s16) (s32) var_ft0;
-                                (*(s16 *)((s8 *)var_a2 + 0x30)) = (s16) (s32) var_fv0f;
-                                (*(s16 *)((s8 *)temp_v1_2 + 2)) = (s16) (s32) var_fv1_2;
-                                (*(s16 *)((s8 *)temp_v1_2 + 4)) = (s16) (s32) var_fv0_2;
-                                (*(s16 *)((s8 *)var_a2 + 6)) = 0;
-                                (*(s16 *)((s8 *)var_a2 + 0xA)) = 0;
-                                (*(s16 *)((s8 *)var_a2 + 8)) = 0;
-                                (*(s32 *)((s8 *)var_a2 + 0xC)) = temp_s0;
+                                (((Rec_func_8029DB24 *) var_a2)->m20) = (s16) (s32) var_ft1;
+                                (((Rec_func_8029DB24 *) temp_a0)->m2) = (s16) (s32) var_ft0f;
+                                (((Rec_func_8029DB24 *) temp_a0)->m4) = (s16) (s32) var_ft0;
+                                (((Rec_func_8029DB24 *) var_a2)->m30) = (s16) (s32) var_fv0f;
+                                (((Rec_func_8029DB24 *) temp_v1_2)->m2) = (s16) (s32) var_fv1_2;
+                                (((Rec_func_8029DB24 *) temp_v1_2)->m4) = (s16) (s32) var_fv0_2;
+                                (((Rec_func_8029DB24 *) var_a2)->m6) = 0;
+                                (((Rec_func_8029DB24 *) var_a2)->mA) = 0;
+                                (((Rec_func_8029DB24 *) var_a2)->m8) = 0;
+                                (((Rec_func_8029DB24 *) var_a2)->mC) = temp_s0;
                                 var_a2 += 0x40;
-                                (*(s16 *)((s8 *)temp_a3 + 6)) = 0;
-                                (*(s16 *)((s8 *)temp_a3 + 0xA)) = 0;
-                                (*(s16 *)((s8 *)temp_a3 + 8)) = 0;
-                                (*(s32 *)((s8 *)temp_a3 + 0xC)) = temp_s0;
-                                (*(s16 *)((s8 *)temp_a0 + 6)) = 0;
-                                (*(s16 *)((s8 *)temp_a0 + 0xA)) = 0;
-                                (*(s16 *)((s8 *)temp_a0 + 8)) = 0;
-                                (*(s32 *)((s8 *)temp_a0 + 0xC)) = temp_s0;
-                                (*(s16 *)((s8 *)temp_v1_2 + 6)) = 0;
-                                (*(s16 *)((s8 *)temp_v1_2 + 0xA)) = 0;
-                                (*(s16 *)((s8 *)temp_v1_2 + 8)) = 0;
-                                (*(s32 *)((s8 *)temp_v1_2 + 0xC)) = temp_s0;
+                                (((Rec_func_8029DB24 *) temp_a3)->m6) = 0;
+                                (((Rec_func_8029DB24 *) temp_a3)->mA) = 0;
+                                (((Rec_func_8029DB24 *) temp_a3)->m8) = 0;
+                                (((Rec_func_8029DB24 *) temp_a3)->mC) = temp_s0;
+                                (((Rec_func_8029DB24 *) temp_a0)->m6) = 0;
+                                (((Rec_func_8029DB24 *) temp_a0)->mA) = 0;
+                                (((Rec_func_8029DB24 *) temp_a0)->m8) = 0;
+                                (((Rec_func_8029DB24 *) temp_a0)->mC) = temp_s0;
+                                (((Rec_func_8029DB24 *) temp_v1_2)->m6) = 0;
+                                (((Rec_func_8029DB24 *) temp_v1_2)->mA) = 0;
+                                (((Rec_func_8029DB24 *) temp_v1_2)->m8) = 0;
+                                (((Rec_func_8029DB24 *) temp_v1_2)->mC) = temp_s0;
                             }
                     if (var_t2 < var_s2) goto __repair_rows;
                         }

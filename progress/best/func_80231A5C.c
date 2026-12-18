@@ -37,7 +37,7 @@ typedef struct
   f32 fd0;
 } Camera;
 void func_8023A0DC(f32, f32, f32, Vec3f *, f32 *);
-extern Camera *D_8005EA2C;
+extern Camera *D_8005EA2C[];
 inline static void xform(Vec3f *out, Mtx34 *m, Vec3s *in)
 {
   f32 x = in->x;
@@ -56,6 +56,8 @@ inline static Vec3s *inline_fn(Vec3s *arg0)
 
 s32 func_80231A5C(Obj *obj)
 {
+  u16 temp;
+  Camera * *D_8005EA2C_base;
   Vec3f world;
   Vec3f view;
   ObjInfo *info = obj->info;
@@ -64,9 +66,11 @@ s32 func_80231A5C(Obj *obj)
   f32 ry;
   f32 ax;
   f32 ay;
-  r = info->radius;
+  temp = info->radius;
   xform(&world, &obj->mtx, inline_fn(&info->pos));
-  func_8023A0DC(world.x - D_8005EA2C->pos.x, world.y - D_8005EA2C->pos.y, world.z - D_8005EA2C->pos.z, &view, D_8005EA2C->rot);
+  r = temp;
+  D_8005EA2C_base = D_8005EA2C;
+  func_8023A0DC(world.x - D_8005EA2C_base[0]->pos.x, world.y - D_8005EA2C_base[0]->pos.y, world.z - D_8005EA2C_base[0]->pos.z, &view, D_8005EA2C_base[0]->rot);
   if ((view.z + r) <= 0.0f)
   {
     return 1;
@@ -77,7 +81,7 @@ s32 func_80231A5C(Obj *obj)
   {
     return 1;
   }
-  ry = rx * (D_8005EA2C->fcc / D_8005EA2C->fd0);
+  ry = rx * (D_8005EA2C[0]->fcc / D_8005EA2C[0]->fd0);
   ay = fabsf(view.y);
   if (view.z < (ay - ry))
   {

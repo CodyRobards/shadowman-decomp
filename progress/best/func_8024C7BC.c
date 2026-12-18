@@ -76,12 +76,14 @@ void func_8024C7BC(Transition *transition)
   s32 timer;
   TransitionVector *reference;
   f32 angle;
+  s32 on;
   data = transition->data;
   if (transition->state == 0x10)
   {
     return;
   }
-  if (D_8007DB98 == 1)
+  on = 1;
+  if (D_8007DB98 == on)
   {
     return;
   }
@@ -214,7 +216,7 @@ void func_8024C7BC(Transition *transition)
     func_8026E4CC(data, 0);
     if (D_8007335C != 0)
     {
-      D_8001FDF2 = 1;
+      D_8001FDF2 = on;
       D_8007335C = 0;
     }
   }
@@ -231,7 +233,7 @@ void func_8024C7BC(Transition *transition)
     D_80075510->state = 2;
     if (D_8007335C != 0)
     {
-      D_8001FDF2 = 1;
+      D_8001FDF2 = on;
       D_8007335C = 0;
     }
     func_8026E4CC(data, 0);
@@ -240,8 +242,7 @@ void func_8024C7BC(Transition *transition)
   if (transition->type != 0x13)
   {
     func_8025F15C(transition->type);
-    D_8002C1BC = 1;
-    D_80052778 = inline_fn();
+    D_8002C1BC = on;
+    D_80052778 = &D_25EB34;
   }
 }
-

@@ -24,8 +24,8 @@ typedef struct {
     s16 unkAA;
     s16 unkAC;
     u8 padAE[0x1A];
-    s32 unkC8;
-    s32 unkCC;
+    f32 unkC8;
+    f32 unkCC;
     s32 unkD0;
     f32 unkD4;
 } Obj8028;
@@ -37,21 +37,21 @@ typedef struct {
     f32 unk1C;
     u8 pad20[4];
     s32 unk24;
-    s32 unk28;
-    s32 unk2C;
+    f32 unk28;
+    f32 unk2C;
 } Cam8028;
 
-#define gObj (*(Obj8028 **)0x8007AFF8)
-#define gCam (*(Cam8028 **)0x8006A4FC)
+#define gObj (*(Obj8028 **)(objBase - 0x5008))
+#define gCam (*(Cam8028 **)(camBase - 0x5B04))
 #define gPos (*(S_D_80075568_Layout *)0x80075568)
 s32 func_80109318(s16, s32, s32);
 u32 func_80113AD0(void);
 void func_80270090(u8);
-f32 func_802701A4(s32, s32, s32, s32, s32, s32, f32);
+f32 func_802701A4(f32, f32, s32, s32, f32, f32, f32);
 void func_80270E0C(f32);
 void func_80270E5C(void);
-u8 func_80272144(f32, u8);
-void func_802745C4(s32, s32, s32, s32);
+s32 func_80272144(f32, u8);
+s32 func_802745C4(s32, s32, s32, s32);
 void func_802776D8(s32);
 u8 func_8029001C(void);
 void func_80290098(f32);
@@ -60,41 +60,39 @@ void func_8029045C(void);
 
 void func_8028FAC0(void)
 {
-    Obj8028 *p;
-    Obj8028 *p_1____;
-    Obj8028 *p_1___;
-    Obj8028 *p_1__;
-    Obj8028 *p_1_;
-    Obj8028 *p_1;
+    u8 *objBase;
+    u8 *camBase;
     f32 d;
     f32 a;
     s16 t;
 
-    p = gObj;
+    camBase = (u8 *)0x80070000;
+    objBase = (u8 *)0x80080000;
     gCam->unk10 = 0.0f;
-    p->unkD4 -= *(const f32 *)0x215610;
-    if (p->unkD4 <= 0.0f) {
-        if (p->unk38 == 1) {
+    gObj->unkD4 -= *(const f32 *)0x215610;
+    if (gObj->unkD4 <= 0.0f) {
+        if (gObj->unk38 == 1) {
             gObj->unkD4 = (s32)func_80113AD0() % 63 + 63;
         }
-        p = gObj;
         d = *(const f32 *)0x215614;
-        if (d < p->unkD4 || p->unk38 == 1) {
-            func_80109318(d < p->unkD4 ? 0xB1 : (s32)func_80113AD0() % 3 + 0x8E, (s32)&gCam->unk24, 0);
+        if (d < gObj->unkD4 || gObj->unk38 == 1) {
+            if (d < gObj->unkD4) {
+                func_80109318(0xB1, (s32)&gCam->unk24, 0);
+            } else {
+                func_80109318((s32)func_80113AD0() % 3 + 0x8E, (s32)&gCam->unk24, 0);
+            }
         }
     }
-    p_1____ = gObj;
-    if (p_1____->unk98 != 0) {
-        p_1____->unk98--;
+    if (gObj->unk98 != 0) {
+        gObj->unk98--;
     }
     func_80270E5C();
-    p_1___ = gObj;
-    switch (p_1___->unk3B) {
+    switch (gObj->unk3B) {
     case 0:
         func_802745C4(-1, -1, -1, 0);
         break;
     case 1:
-        if (p_1___->unk38 == 1) {
+        if (gObj->unk38 == 1) {
             if (func_80272144(*(const f32 *)0x215618, 1) && !func_8029001C()) {
                 func_80270090(0x14);
             }
@@ -103,54 +101,49 @@ void func_8028FAC0(void)
         }
         break;
     case 0x14:
-        p_1___->unk70 = gPos.pos.x;
-        a = p_1___->unk84 + *(const f32 *)0x21561C;
-        p_1___->unk74 = gPos.pos.y;
-        p_1___->unk78 = gPos.pos.z;
+        gObj->unk70 = gPos.pos.x;
+        a = gObj->unk84 + *(const f32 *)0x21561C;
+        gObj->unk74 = gPos.pos.y;
+        gObj->unk78 = gPos.pos.z;
         if (a < 0.0f) {
             a += *(const f32 *)0x215620;
         }
         if (*(const f32 *)0x215624 < a) {
             a -= *(const f32 *)0x215624;
         }
-        gCam->unk1C = a;
-        func_802776D8(p_1___->unk3B);
-        p_1__ = gObj;
-        p_1__->unkAC = 0x32;
-        p_1__->unkAA = 0xFA;
-        p_1__->unkA0 = 0xC8;
+        do { gCam->unk1C = a; } while (0);
+        func_802776D8(gObj->unk3B);
+        gObj->unkAC = 0x32;
+        gObj->unkAA = 0xFA;
+        gObj->unkA0 = 0xC8;
         gObj->unkD4 = (s32)(func_80113AD0() & 0xF);
         func_80270090(2);
         break;
     case 2:
-        if (p_1___->unkAC != 0) {
-            p_1___->unkAC--;
-            func_80270E0C(((s8 *)&p_1___->unk9C)[1]);
+        if (gObj->unkAC != 0) {
+            gObj->unkAC--;
+            func_80270E0C(((s8 *)&gObj->unk9C)[1]);
         }
-        p_1 = gObj;
-        if (p_1->unkA4 != 0) {
-            p_1->unkA4--;
+        if (gObj->unkA4 != 0) {
+            gObj->unkA4--;
             gCam->unk10 = *(const f32 *)0x215628;
         } else {
             gCam->unk10 = 0.0f;
-            if (p_1->unkA6 != 0) {
-                if (--p_1->unkA8 < 0) {
-                    p_1->unkA6--;
+            if (gObj->unkA6 != 0) {
+                if (--gObj->unkA8 < 0) {
+                    gObj->unkA6--;
                     gCam->unk10 = *(const f32 *)0x21562C;
                 }
             }
         }
         if (*(s32 *)&gObj->unkA4 == 0) {
-            p = gObj;
             t = (func_80113AD0() & 0xF) + 0xF;
-            p->unkA4 = t;
-            p->unkA6 = t;
+            gObj->unkA6 = gObj->unkA4 = t;
             gObj->unkA8 = func_80113AD0() & 0x1E;
         }
-        p_1_ = gObj;
-        p_1_->unkA0--;
-        if (p_1_->unkAA != 0) {
-            if (--p_1_->unkAA <= 0) {
+        gObj->unkA0--;
+        if (gObj->unkAA != 0) {
+            if (--gObj->unkAA <= 0) {
                 gObj->unkAA = func_80113AD0() & 0x16;
                 gObj->unkAC = func_80113AD0() & 0x16;
                 if ((s32)func_80113AD0() % 100 > 50) {

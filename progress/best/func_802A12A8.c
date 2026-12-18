@@ -168,7 +168,7 @@ void func_802A12A8(void *arg0)
         *((s16 *) (((char *) temp_v0_2) + 0x36)) = 0;
         *((s16 *) (inline_fn(temp_v0_2) + 0x3A)) = 0;
         *((s16 *) (inline_fn(temp_v0_2) + 0x38)) = 0;
-        *((s32 *) (((char *) temp_v0_2) + 0x3C)) = temp_v1;
+        do { *((s32 *) (((char *) temp_v0_2) + 0x3C)) = temp_v1; } while (0);
         *((s16 *) (inline_fn(temp_v0_2) + 0x2A)) = (s16) ((*((u8 *) (((char *) temp_a2) + 5))) << 6);
         func_8022E6D0(temp_v0_2, var_a3, 6, arg0);
       }
