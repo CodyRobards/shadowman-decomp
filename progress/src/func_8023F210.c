@@ -37,8 +37,11 @@ void func_8023F210(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_f4 * temp_f9);
     } else {
         M2C_FIELD(arg0, f32 *, 4) = 0.0f;
+        {
+        f32 fallback = *(f32 *)0x20265C;
         M2C_FIELD(arg0, f32 *, 8) = 0.0f;
         M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0) = *(f32 *)(f32 *)0x20265C;
+        M2C_FIELD(arg0, f32 *, 0) = fallback;
+        }
     }
 }
