@@ -15,7 +15,7 @@ inline static u32 f2u(f32 f, f32 lim)
   }
   else
   {
-    r = ((s32) (f - lim)) | 0x80000000;
+    r = (s32)(f - lim); r = r | 0x80000000;
   }
   return r;
 }
@@ -28,8 +28,10 @@ GfxWords *func_80220028(GfxWords *gdl, u8 siz, u8 fmt, void *img, s16 width, s16
   u32 a_1;
   u32 a_2;
   u32 a_3;
-  u32 a_4;
-  u32 b;
+  
+u32 __repair_phase_b;
+  u32 b2;
+u32 __repair_phase_b2;
   gdl = func_8021E3F0(gdl, siz, fmt, img, width, (s16) height);
   if (x0 < 0.0f)
   {
@@ -53,26 +55,27 @@ GfxWords *func_80220028(GfxWords *gdl, u8 siz, u8 fmt, void *img, s16 width, s16
   }
   {
     GfxWords *_g = gdl++;
-    b = (f2u(x1 * (*((f32 *) 0x2000B4)), *((f32 *) 0x2000B8)) & 0xFFF); a_1 = b << 12;
-    b = f2u(y1 * (*((f32 *) 0x2000BC)), *((f32 *) 0x2000C0)) & 0xFFF;
-    _g->w0 = a_1 | ((~b & 0xE4000000) | b);
-    a_2 = (f2u(x0 * (*((f32 *) 0x2000C4)), *((f32 *) 0x2000C8)) & 0xFFF) << 12;
-    b = f2u(y0 * (*((f32 *) 0x2000CC)), *((f32 *) 0x2000D0));
-    _g->w1 = a_2 | (b & 0xFFF);
+    b2 = (f2u(x1 * (*((f32 *) 0x2000B4)), *((f32 *) 0x2000B8)) & 0xFFF); a_1 = b2 << 12;
+    __repair_phase_b2 = f2u(y1 * (*((f32 *) 0x2000BC)), *((f32 *) 0x2000C0)) & 0xFFF;
+    __repair_phase_b2 |= 0xE4000000;
+    _g->w0 = a_1 | __repair_phase_b2;
+    b2 = (f2u(x0 * (*((f32 *) 0x2000C4)), *((f32 *) 0x2000C8)) & 0xFFF); a_2 = b2 << 12;
+    b2 = f2u(y0 * (*((f32 *) 0x2000CC)), *((f32 *) 0x2000D0));
+    _g->w1 = a_2 | (b2 & 0xFFF);
   }
   {
     GfxWords *_g = gdl++;
     _g->w0 = 0xE1000000;
     a_3 = f2u(s * (*((f32 *) 0x2000D4)), *((f32 *) 0x2000D8)) << 16;
-    b = f2u(t * (*((f32 *) 0x2000DC)), *((f32 *) 0x2000E0));
-    _g->w1 = (b & 0xFFFF) | a_3;
+    b2 = f2u(t * (*((f32 *) 0x2000DC)), *((f32 *) 0x2000E0));
+    _g->w1 = a_3 | (b2 & 0xFFFF);
   }
   {
     GfxWords *_g = gdl++;
     _g->w0 = 0xF1000000;
-    a_4 = f2u(dsdx * (*((f32 *) 0x2000E4)), *((f32 *) 0x2000E8)) << 16;
-    b = f2u(dtdy * (*((f32 *) 0x2000EC)), *((f32 *) 0x2000F0)) & 0xFFFF;
-    _g->w1 = a_4 | b;
+    a_3 = f2u(dsdx * (*((f32 *) 0x2000E4)), *((f32 *) 0x2000E8)) << 16;
+    __repair_phase_b = f2u(dtdy * (*((f32 *) 0x2000EC)), *((f32 *) 0x2000F0)) & 0xFFFF;
+    _g->w1 = a_3 | __repair_phase_b;
   }
   {
     GfxWords *_g = gdl++;
@@ -81,4 +84,5 @@ GfxWords *func_80220028(GfxWords *gdl, u8 siz, u8 fmt, void *img, s16 width, s16
   }
   return gdl;
 }
+
 

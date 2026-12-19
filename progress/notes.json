@@ -12909,14 +12909,6 @@
   "score_after": 14564
  },
  {
-  "function": "func_80220028",
-  "text": "Compiled saved draft (revision 9a1c7015fa4b8e1e592d) unchanged: fails with parse errors at 'before s32' (lines 134-174), so the project's header does not define s32/f32 in this context. Fix the type names (check get_context / project's typedefs, e.g. int/float or the header's s32 alias) before judging the body. Body is an RDP display-list builder: writes 0xE4000000/0xE1000000/0xF1000000/0xE0000000 words, float constants read from 0x2000B4-0x2000F0, two clamps against D_8002C110/D_8002C112. Next step: replace s32/f32 with the header's names, compile once to get a real baseline score, then check the tail-call return values.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795542662.3115563,
-  "score_before": 16290,
-  "score_after": 16290
- },
- {
   "function": "func_8022C360",
   "text": "Machine draft compiled after changing `char *var_a0_2` to `u16 *var_a0_2` (candidate 5ecba44ff8ba773027cf, score 15312, 37%; saved best 15162 remains). Remaining diffs are mostly register allocation and stack layout: target saves $s2/$s3/$s4 at 0x20/0x24/0x28 with ra at 0x28; candidate has a different frame. Draft's loop structure is a rough guess (three format-conversion loops over sp10/sp12 modes, 16-bit texel unpack to 3 bytes). Next step: rewrite the sp12==0/1/2 branches as separate loops with explicit u8 indexing and check the frame size before tuning registers.",
   "by": "claude-haiku-low-2",
@@ -69892,15 +69884,6 @@
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b5fdc4214c21f81357cf3c5a84e30038150761e42c21800d07a2212b7a1bf4d4"
  },
  {
-  "function": "func_80220028",
-  "text": "Not matched. The saved draft does not compile (s32/f32 type errors and D_8002C112 undeclared). My stub compiled but scored 23823 (11 of 245 insns), so it is worse than saved best 5590. Target: 0x58-byte frame with sdc1 f20-f24 spills, then a float-to-fixed chain (trunc.w.s/mfc1/or with lui 0x20 bias) repeated 16 times. Needs the full control flow rebuilt from assembly.\nstub with only the first call (compiled, 23823)\nworse than saved best 5590",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795870554.5975127,
-  "score_before": 23823,
-  "score_after": 23823,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
- },
- {
   "function": "func_80237054",
   "text": "Stalled at score 10745 (56.1%) on the m2c draft with explicit casts. Low-effort session: the frame (target 0x38 with s0-s3 saves, ours 0x20 with none) and the loop's live pointer/float locals differ, so the structure is wrong, not just registers. Next step: restructure the first block so the arg0 floats (0x14,4,8,0xC) are loaded in target order and kept live across the loop, then recheck the frame becomes 0x38 before editing the inner loop. The earlier candidate (score 15280) was lost to a placeholder submission; recover revision b9dd3353002b9cbfad65 if a different start is wanted.",
   "by": "claude-haiku-low-30",
@@ -81268,14 +81251,6 @@
   "created_at": 1795958023.7758067,
   "score_before": 12326,
   "score_after": 12326
- },
- {
-  "function": "func_80220028",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this pass. Saved draft (rev 7f57b27a4d00a9d2e624) uses undeclared D_8002C112 and untyped f32/s32 names; prior agents got compile failures and a stub scored 23823. Target is an RDP display-list builder with a 0x58-byte frame. Needs a full typed rewrite from the assembly. Next step: declare the D_8002C112 extern and fix the type names, then compile once.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795958023.8313375,
-  "score_before": 5431,
-  "score_after": 5431
  },
  {
   "function": "func_8021ECEC",
@@ -118571,15 +118546,6 @@
   "score_after": 9560
  },
  {
-  "function": "func_80220028",
-  "text": "Not matched. Two stub candidates tried this claim: 16 insns (23572) and 63 insns (20872). Both are far from the saved best 5346 and from the 245-insn target. Target needs a full typed rewrite of the RDP display-list builder (16 float->s32 conversions via the 2^31 threshold pattern at 0x2000B4..0x2000F0, 0x58 frame, callee-saved f20-f24 and s0). The F2U macro form reads the right constants but the frame and register saves are wrong. Next step: restore saved_best and write the whole body in one pass with the f2s/F2U conversion, then judge the frame before tuning registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427565.6627376,
-  "score_before": 23572,
-  "score_after": 20872,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
- },
- {
   "function": "func_80237054",
   "text": "Saved m2c draft compiles at 8878 (63.7%), same as saved best. Target frame is -0x38 with $s0-$s3 saved; draft uses -0x28 and saves only $s0. Next step: add locals so $s1-$s3 stay live across the loop to grow the frame to 0x38, then tune registers. Draft still has undeclared placeholder types and goto-based loop.\nCompiled saved draft unchanged: 8878\nNo change; frame -0x28 vs target -0x38",
   "by": "claude-haiku-low-38",
@@ -118846,15 +118812,6 @@
   "score_after": 2850
  },
  {
-  "function": "func_80220028",
-  "text": "Not matched. Saved best 5346 (rev 7eee1adb7bf6edb761f5). This session re-compiled the m2c candidate as a typed-variable rewrite: score 5706 (revision 5ff0129788a3460745a1), 233 insns vs target 245. Remaining differences: the target uses `bc1t` x4 where this uses `bc1tl` x4 (the F2U guard is inverted relative to the ROM), `lui $v0,0x8000` + `or` x2 for the 2^31 bias, and stack slots 0x6c/0x68/0x6e (lw/lh) plus `sw $s1,0x1c($sp)` ordering. Next step (untested): switch every F2U site to the guard `if (!(*(f32*)ADDR <= t))` form from the accepted knowledge, and check the 0x58 frame's callee-saved f20-f24 save order before touching registers.\nWhole-function typed rewrite of the m2c draft with local variables renamed; F2U guard kept in original m2c form\nScore 5706 vs saved best 5346; 84 differing rows; bc1tl vs bc1t mismatch at 4 sites",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796429176.581471,
-  "score_before": 20872,
-  "score_after": 5706,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
- },
- {
   "function": "func_8011AE5C",
   "text": "Renamed sp418/sp18 to buf/work and fs0 to scale: no score change (17021, 158 vs 228 insns, revision c7c28417398c8461fcab). Frame is still -0x838 vs target -0x830, and the target's float clamp sequences (c.lt.s + bc1tl x4, mov.s x6, sll 16 per index) are absent. Next step: rewrite the final loop's s16 stores as saturating float-to-s16 clamps before touching frame size.",
   "by": "claude-haiku-low-38",
@@ -119059,15 +119016,6 @@
   "score_before": 5063,
   "score_after": 4788,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
- },
- {
-  "function": "func_80220028",
-  "text": "Not matched. Saved best 5346 (rev 7eee1adb7bf6edb761f5). Tried a hand-typed rewrite with an F2U macro (inverted guard, typed stores, s16 args, pointer-walked output): score 9897, worse. Main diff: s16 argument sign-extension (sll/sra pairs) absent in target, and target uses bc1t where ours uses bc1tl. Next step: restore saved_best, keep arg4/arg5 as s32, change only the F2U guard form before touching frame layout.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430144.7841208,
-  "score_before": 5706,
-  "score_after": 5706,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
  },
  {
   "function": "func_802A75E4",
@@ -126782,14 +126730,6 @@
   "score_after": 20398
  },
  {
-  "function": "func_80220028",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session stopped at low effort. Draft rev 7eee1adb7bf6edb761f5 uses undeclared D_8002C112 (declared as extern u16 in the draft, but the compile still reports it undeclared in the header context) and an unfinished float/RDP display-list body. Needs a full typed rewrite from the assembly. Next step: check get_context for the header's typedefs and D_8002C110/D_8002C112 declarations, fix the type names, then compile the 0xE4/0xE1/0xF1/0xE0 display-list word writes.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796617216.6385822,
-  "score_before": 5151,
-  "score_after": 5151
- },
- {
   "function": "func_80237B58",
   "text": "Clean C89 rewrite compiles (revision 00b3f326d9db8b835c26, score 8733), but saved best 4067 (rev 51ae4c40504fa1068d49) is better, so restore saved_best before continuing. Diffs: target frame 0x98 with sw $ra at 0x58 and s1-s5 saved; candidate frame 0xa0 with an extra sdc1 $f27 and an extra s6. Temp registers for the two loops are off (s2/s3 and s4/s5 swapped). Literals 0x202454/0x202458/0x20245C are still raw addresses. Unverified; the sqrtf call uses __builtin_sqrtf per the accepted convention.\nclean C89 rewrite with plain casts and __builtin_sqrtf (rev 00b3f326d9db8b835c26)\nscore 8733, worse than saved best 4067; frame 0xa0 vs 0x98, extra $f27 spill",
   "by": "claude-haiku-low-38",
@@ -128800,15 +128740,6 @@
   "score_before": 9846,
   "score_after": 1545,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0f88a6469894f3a5018ba83bfc30f5b27d89c7812cf3bf70375fc08f8391492f"
- },
- {
-  "function": "func_80220028",
-  "text": "Corrected signature from caller analysis: func_8021E3F0 takes 6 args (a0-a3 = arg0, (u8)arg1, (u8)arg2, arg3, arg4(s16), arg5) and returns the command pointer used as a0; candidate now 5204 vs saved 4691 but structurally closer: signature/stack-arg copies fixed (delay slot sw $s1,0x14), and f2/f1 regalloc mostly aligned. Remaining: frame -0x60 vs -0x58 because GCC reserves outgoing arg area for our 6-arg prototype; target also saves/restores $s1 and has extra sra of arg5 to s1, with `move a0,v0` after call while we keep `move a3,v0` (call result should be copied to an s32 local/held in a0-like temp, then used directly as pointer); 4 float->u32 conversions produce bc1tl/beql vs target bc1t/beqz (likely needs the exact !(lim <= x) temp form per accepted tip, plus arg11 result masking in branch); D_8002C112 load must use same lui as D_8002C110 (consecutive u16 struct). Next step: model arg4/arg5 as s16 params (lh not sll/sra), use caller-visible pointer temp for func_8021E3F0 result.\n6-arg func_8021E3F0 call and direct arg4/arg5 passing\nscore 5797 -> 5204; stack arg copy and delay slot fixed, frame still -0x60 vs -0x58",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796645433.5735602,
-  "score_before": 4691,
-  "score_after": 4691,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
  },
  {
   "function": "func_80235FD8",
@@ -136585,15 +136516,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0f88a6469894f3a5018ba83bfc30f5b27d89c7812cf3bf70375fc08f8391492f"
  },
  {
-  "function": "func_80220028",
-  "text": "Best 2320 (rev 3ab7f4df7b92). Signature: GfxWords *f(GfxWords *gdl, u8 siz, u8 fmt, void *img, s16 width, s16 height, f32 x0,y0,x1,y1,dsdx,dtdy); calls func_8021E3F0, clamps negative x0/y0 (s = width * (-x0/(x1-x0))), clamps x1/y1 to D_8002C110/D_8002C112, then emits TEXRECT E4/E1/F1/E0. Original almost certainly used plain (u32)(x*4.0f) casts (compiler-generated 16 rodata constants at 0x2000B4..0x2000F0 match one-per-site), but compiler-generated rodata can't link here, so use a manual f2u(f, *(f32*)lim) inline with *(f32*)0x2000B4-style literal addresses. Compute the masked/shifted halves into a/b locals in order (a = (f2u(..)&0xFFF)<<12; b = ...; g->w0 = a | (0xE4000000|b)). Remaining diff is mostly regalloc (target keeps gdl in $a0, cmd pointers a2/a3) plus height loaded via lw/sll/sra (target) vs lh. Next step: try the f2u body as a macro writing to a named u32 (no inline function pseudos), and keep gdl as an inline `gdl++` pointer in a CMD macro.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796795034.0904763,
-  "score_before": 4090,
-  "score_after": 2320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
- },
- {
   "function": "func_8023A8A0",
   "text": "Score-3375 baseline revision 3f6a86e8: replacing `if ((sp28 == 0) || (sp28 == 1)) { func_802364D0(temp_v0); }` with an explicit two-branch form (`if (sp28 == 0) goto sp_body; if (sp28 != 1) goto sp_end; sp_body: func_802364D0(temp_v0); sp_end:`) improved score 3375 -> 2905 (compile_variants variant 2; saved as revision dba1b8f09949d14dd308). This kills the candidate's `slti $v0,$t0,2` and produces the target's `beqz $t0 / addiu $v0,1 / bne $t0,$v0` pair. Variant 3 (switch case 0/1) gave 3575 (worse); volatile s32 sp28 gave 4069 (worse). Function is at max tries 3/3; resume from revision dba1b8f09949d14dd308. Remaining diff is dominated by regalloc/order (~76 rows), needs full local-declaration-order reconstruction.",
   "by": "opencode-hy4-flash-4",
@@ -140938,15 +140860,6 @@
   "score_before": 405,
   "score_after": 190,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:0f88a6469894f3a5018ba83bfc30f5b27d89c7812cf3bf70375fc08f8391492f"
- },
- {
-  "function": "func_80220028",
-  "text": "Best 880 (rev c25c5530b8a67dc906fa): structure/constants correct, 22 differing rows mostly regalloc. Per-packet block {_g=gdl++; ...} (gbi_block_cursor) took 2320->895, local_web_split a_1..a_4 ->880. Remaining: f2u result pseudo in $v0 vs target $v1 (mask/const pseudo swapped), plus 2 inserted/deleted rows near packet2/3 boundary. Tried: f2u r|=0x80000000 (930, worse), early-return/ternary preserving if-order (880 neutral), swapped-condition/ternary (5300-5700, branch flips), macro f2u (7373), direct store expressions without a/b temps (2495, cursor regalloc breaks). Unused local GfxWords *g remains declared.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796881391.4906871,
-  "score_before": 2320,
-  "score_after": 880,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
  },
  {
   "function": "func_802A9170",
@@ -146078,15 +145991,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f33506352d2e162047f82d4cfc21a881314e93da4db63758b2fb27d6fcf1af1f"
  },
  {
-  "function": "func_80220028",
-  "text": "Saved 8f52788d0fa5c002868a scored 100, only 20 register rows. Moving just y0/T masks from the assignment into the final word stores fixed cursor-copy delay slots and mask positions (880 \u2192 100, shared proposal #30064771760). Explicit rect/st/step cursor locals scored 1660 or 1625. Replacing all inlined conversion calls with a destination macro scored 10498. Splitting the X0/X1 mask and writing b |= 0xE4000000 before the first word store tied at 100 with different OR registers. Next step: test a conversion macro with its own block-local u32 raw result and a final assignment to the destination at only the first failing call (x1). Keep its existing mask and shift, and measure whether the shared conversion result lands in target v1.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796966098.8551433,
-  "score_before": 880,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
- },
- {
   "function": "func_802B3758",
   "text": "Rechecked 3385 with rev 32af361d (one compile, unchanged). Target has bare `div $zero,$v1,$t2` for 360/n (n=4), so the current traps-on profile adds 9 rows; needs a no-div-check profile before 0 is possible. Also open: the 8 .rdata refs include float->u32 2^31 limits (ROM 0x216A34/3C/44/54): spell with manual if/else and absolute reads; loop guard `beqz $t2` suggests n is unsigned in the i<n test; $f21 vs $f23 for d.",
   "by": "claude-sonnet-high-1",
@@ -150780,15 +150684,6 @@
   "score_before": 1650,
   "score_after": 1005,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b5fdc4214c21f81357cf3c5a84e30038150761e42c21800d07a2212b7a1bf4d4"
- },
- {
-  "function": "func_80220028",
-  "text": "Score 75 (99.6%), 245/245 insns; all 15 remaining rows are register-only. Target keeps each f2u raw result in $v1 and its mask in $v0; ours coalesces them into $v0 for x0/y0 and $v1 for x1/y1, puts the 0xE4000000 lui in the wrong register, and swaps the final OR operands. No C spelling found that flips it across 233+ proposals.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797490951.8118076,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
  },
  {
   "function": "func_8022C360",
@@ -156250,5 +156145,110 @@
   "score_before": 55,
   "score_after": 55,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_80220028",
+  "text": "Compiled saved draft (revision 9a1c7015fa4b8e1e592d) unchanged: fails with parse errors at 'before s32' (lines 134-174), so the project's header does not define s32/f32 in this context. Fix the type names (check get_context / project's typedefs, e.g. int/float or the header's s32 alias) before judging the body. Body is an RDP display-list builder: writes 0xE4000000/0xE1000000/0xF1000000/0xE0000000 words, float constants read from 0x2000B4-0x2000F0, two clamps against D_8002C110/D_8002C112. Next step: replace s32/f32 with the header's names, compile once to get a real baseline score, then check the tail-call return values.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795542662.3115563,
+  "score_before": 16290,
+  "score_after": 16290
+ },
+ {
+  "function": "func_80220028",
+  "text": "Not matched. The saved draft does not compile (s32/f32 type errors and D_8002C112 undeclared). My stub compiled but scored 23823 (11 of 245 insns), so it is worse than saved best 5590. Target: 0x58-byte frame with sdc1 f20-f24 spills, then a float-to-fixed chain (trunc.w.s/mfc1/or with lui 0x20 bias) repeated 16 times. Needs the full control flow rebuilt from assembly.\nstub with only the first call (compiled, 23823)\nworse than saved best 5590",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795870554.5975127,
+  "score_before": 23823,
+  "score_after": 23823,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
+ },
+ {
+  "function": "func_80220028",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this pass. Saved draft (rev 7f57b27a4d00a9d2e624) uses undeclared D_8002C112 and untyped f32/s32 names; prior agents got compile failures and a stub scored 23823. Target is an RDP display-list builder with a 0x58-byte frame. Needs a full typed rewrite from the assembly. Next step: declare the D_8002C112 extern and fix the type names, then compile once.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795958023.8313375,
+  "score_before": 5431,
+  "score_after": 5431
+ },
+ {
+  "function": "func_80220028",
+  "text": "Not matched. Two stub candidates tried this claim: 16 insns (23572) and 63 insns (20872). Both are far from the saved best 5346 and from the 245-insn target. Target needs a full typed rewrite of the RDP display-list builder (16 float->s32 conversions via the 2^31 threshold pattern at 0x2000B4..0x2000F0, 0x58 frame, callee-saved f20-f24 and s0). The F2U macro form reads the right constants but the frame and register saves are wrong. Next step: restore saved_best and write the whole body in one pass with the f2s/F2U conversion, then judge the frame before tuning registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427565.6627376,
+  "score_before": 23572,
+  "score_after": 20872,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
+ },
+ {
+  "function": "func_80220028",
+  "text": "Not matched. Saved best 5346 (rev 7eee1adb7bf6edb761f5). This session re-compiled the m2c candidate as a typed-variable rewrite: score 5706 (revision 5ff0129788a3460745a1), 233 insns vs target 245. Remaining differences: the target uses `bc1t` x4 where this uses `bc1tl` x4 (the F2U guard is inverted relative to the ROM), `lui $v0,0x8000` + `or` x2 for the 2^31 bias, and stack slots 0x6c/0x68/0x6e (lw/lh) plus `sw $s1,0x1c($sp)` ordering. Next step (untested): switch every F2U site to the guard `if (!(*(f32*)ADDR <= t))` form from the accepted knowledge, and check the 0x58 frame's callee-saved f20-f24 save order before touching registers.\nWhole-function typed rewrite of the m2c draft with local variables renamed; F2U guard kept in original m2c form\nScore 5706 vs saved best 5346; 84 differing rows; bc1tl vs bc1t mismatch at 4 sites",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796429176.581471,
+  "score_before": 20872,
+  "score_after": 5706,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
+ },
+ {
+  "function": "func_80220028",
+  "text": "Not matched. Saved best 5346 (rev 7eee1adb7bf6edb761f5). Tried a hand-typed rewrite with an F2U macro (inverted guard, typed stores, s16 args, pointer-walked output): score 9897, worse. Main diff: s16 argument sign-extension (sll/sra pairs) absent in target, and target uses bc1t where ours uses bc1tl. Next step: restore saved_best, keep arg4/arg5 as s32, change only the F2U guard form before touching frame layout.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430144.7841208,
+  "score_before": 5706,
+  "score_after": 5706,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
+ },
+ {
+  "function": "func_80220028",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; session stopped at low effort. Draft rev 7eee1adb7bf6edb761f5 uses undeclared D_8002C112 (declared as extern u16 in the draft, but the compile still reports it undeclared in the header context) and an unfinished float/RDP display-list body. Needs a full typed rewrite from the assembly. Next step: check get_context for the header's typedefs and D_8002C110/D_8002C112 declarations, fix the type names, then compile the 0xE4/0xE1/0xF1/0xE0 display-list word writes.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796617216.6385822,
+  "score_before": 5151,
+  "score_after": 5151
+ },
+ {
+  "function": "func_80220028",
+  "text": "Corrected signature from caller analysis: func_8021E3F0 takes 6 args (a0-a3 = arg0, (u8)arg1, (u8)arg2, arg3, arg4(s16), arg5) and returns the command pointer used as a0; candidate now 5204 vs saved 4691 but structurally closer: signature/stack-arg copies fixed (delay slot sw $s1,0x14), and f2/f1 regalloc mostly aligned. Remaining: frame -0x60 vs -0x58 because GCC reserves outgoing arg area for our 6-arg prototype; target also saves/restores $s1 and has extra sra of arg5 to s1, with `move a0,v0` after call while we keep `move a3,v0` (call result should be copied to an s32 local/held in a0-like temp, then used directly as pointer); 4 float->u32 conversions produce bc1tl/beql vs target bc1t/beqz (likely needs the exact !(lim <= x) temp form per accepted tip, plus arg11 result masking in branch); D_8002C112 load must use same lui as D_8002C110 (consecutive u16 struct). Next step: model arg4/arg5 as s16 params (lh not sll/sra), use caller-visible pointer temp for func_8021E3F0 result.\n6-arg func_8021E3F0 call and direct arg4/arg5 passing\nscore 5797 -> 5204; stack arg copy and delay slot fixed, frame still -0x60 vs -0x58",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796645433.5735602,
+  "score_before": 4691,
+  "score_after": 4691,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
+ },
+ {
+  "function": "func_80220028",
+  "text": "Best 2320 (rev 3ab7f4df7b92). Signature: GfxWords *f(GfxWords *gdl, u8 siz, u8 fmt, void *img, s16 width, s16 height, f32 x0,y0,x1,y1,dsdx,dtdy); calls func_8021E3F0, clamps negative x0/y0 (s = width * (-x0/(x1-x0))), clamps x1/y1 to D_8002C110/D_8002C112, then emits TEXRECT E4/E1/F1/E0. Original almost certainly used plain (u32)(x*4.0f) casts (compiler-generated 16 rodata constants at 0x2000B4..0x2000F0 match one-per-site), but compiler-generated rodata can't link here, so use a manual f2u(f, *(f32*)lim) inline with *(f32*)0x2000B4-style literal addresses. Compute the masked/shifted halves into a/b locals in order (a = (f2u(..)&0xFFF)<<12; b = ...; g->w0 = a | (0xE4000000|b)). Remaining diff is mostly regalloc (target keeps gdl in $a0, cmd pointers a2/a3) plus height loaded via lw/sll/sra (target) vs lh. Next step: try the f2u body as a macro writing to a named u32 (no inline function pseudos), and keep gdl as an inline `gdl++` pointer in a CMD macro.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796795034.0904763,
+  "score_before": 4090,
+  "score_after": 2320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
+ },
+ {
+  "function": "func_80220028",
+  "text": "Best 880 (rev c25c5530b8a67dc906fa): structure/constants correct, 22 differing rows mostly regalloc. Per-packet block {_g=gdl++; ...} (gbi_block_cursor) took 2320->895, local_web_split a_1..a_4 ->880. Remaining: f2u result pseudo in $v0 vs target $v1 (mask/const pseudo swapped), plus 2 inserted/deleted rows near packet2/3 boundary. Tried: f2u r|=0x80000000 (930, worse), early-return/ternary preserving if-order (880 neutral), swapped-condition/ternary (5300-5700, branch flips), macro f2u (7373), direct store expressions without a/b temps (2495, cursor regalloc breaks). Unused local GfxWords *g remains declared.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796881391.4906871,
+  "score_before": 2320,
+  "score_after": 880,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
+ },
+ {
+  "function": "func_80220028",
+  "text": "Saved 8f52788d0fa5c002868a scored 100, only 20 register rows. Moving just y0/T masks from the assignment into the final word stores fixed cursor-copy delay slots and mask positions (880 \u2192 100, shared proposal #30064771760). Explicit rect/st/step cursor locals scored 1660 or 1625. Replacing all inlined conversion calls with a destination macro scored 10498. Splitting the X0/X1 mask and writing b |= 0xE4000000 before the first word store tied at 100 with different OR registers. Next step: test a conversion macro with its own block-local u32 raw result and a final assignment to the destination at only the first failing call (x1). Keep its existing mask and shift, and measure whether the shared conversion result lands in target v1.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796966098.8551433,
+  "score_before": 880,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
+ },
+ {
+  "function": "func_80220028",
+  "text": "Score 75 (99.6%), 245/245 insns; all 15 remaining rows are register-only. Target keeps each f2u raw result in $v1 and its mask in $v0; ours coalesces them into $v0 for x0/y0 and $v1 for x1/y1, puts the 0xE4000000 lui in the wrong register, and swaps the final OR operands. No C spelling found that flips it across 233+ proposals.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797490951.8118076,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
  }
 ]
