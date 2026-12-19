@@ -15,6 +15,7 @@ void func_8023EF3C(f32 *m, f32 *q)
   f32 l2;
   f32 c640;
   f32 c648;
+  f32 c64c;
   f32 w;
   f32 x;
   f32 y;
@@ -27,6 +28,9 @@ void func_8023EF3C(f32 *m, f32 *q)
   f32 t2;
   f32 t3;
   s32 i;
+  f32 r0;
+  f32 r1;
+  f32 r2;
   m0 = m[0]; m3 = m[3]; m6 = m[6];
   m4 = m[4]; m1 = m[1]; m7 = m[7];
   m2 = m[2]; m5 = m[5]; m8 = m[8];
@@ -43,23 +47,26 @@ void func_8023EF3C(f32 *m, f32 *q)
     c648 = *((f32 *) 0x202648);
     if (c648 < l0)
     {
-      d0 = c640 / ((f32) sqrt((f64) l0));
+      do { r0 = sqrt((f64) l0); } while (0);
+      d0 = c640 / r0;
       m0 *= d0; m3 *= d0; m6 *= d0;
     }
     if (c648 < l1)
     {
-      d1 = c640 / ((f32) sqrt((f64) l1));
+      do { do { r1 = sqrt((f64) l1); } while (0); } while (0);
+      d1 = c640 / r1;
       m1 *= d1; m4 *= d1; m7 *= d1;
     }
     if (c648 < l2)
     {
-      d2 = c640 / ((f32) sqrt((f64) l2));
+      do { do { do { r2 = sqrt((f64) l2); } while (0); } while (0); } while (0);
+      d2 = c640 / r2;
       m2 *= d2; m5 *= d2; m8 *= d2;
     }
   }
-  c648 = *((f32 *) 0x20264C);
-  p = m0 + c648;
-  qq = c648 - m0;
+  c64c = *((f32 *) 0x20264C);
+  p = m0 + c64c;
+  qq = c64c - m0;
   best = (p + m4) + m8;
   t1 = (p - m4) - m8;
   t2 = (qq + m4) - m8;
@@ -82,7 +89,7 @@ void func_8023EF3C(f32 *m, f32 *q)
   }
   if (best < (*((f32 *) 0x202650)))
   {
-    q[0] = c648;
+    q[0] = c64c;
     q[1] = 0.0f;
     q[2] = 0.0f;
     q[3] = 0.0f;
