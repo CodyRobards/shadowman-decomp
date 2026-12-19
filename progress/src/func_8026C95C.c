@@ -27,7 +27,7 @@ typedef struct
   s32 prev;
   u8 pad6C[0xC];
 } Work;
-void func_8011BA20(s32, void *, s32, s32);
+s8 *func_8011BA20(s8 *, s8, s32);
 s32 func_80296738(s32);
 s32 func_802968C0(s32, f32);
 void func_8026CB74(Handle *, u8, s32, s32, f32);
@@ -41,14 +41,14 @@ void func_8023981C(void *);
 extern s32 D_8002C1B0;
 extern u8 *D_8005EA2C;
 extern u8 *D_80075558;
-void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5, f32 *arg6, unsigned char arg7, s32 arg8, s32 arg9, s32 arg10, f32 arg11)
+void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5, f32 *arg6, unsigned char arg7, s32 arg8, volatile s32 arg9, volatile s32 arg10, volatile f32 arg11)
 {
   Handle handle;
   Work work;
   Mtx34 tmp;
   Mtx34 scale;
   u8 *p;
-  func_8011BA20(arg0, &scale, 0, 0x30);
+  func_8011BA20((s8 *)&scale, 0, 0x30);
   work.pos = *arg5;
   work.rot.x = 0;
   work.rot.y = 0;
@@ -71,9 +71,9 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
     {
         goto loop_goto_1;
     }
-    work.anim = func_802968C0(arg0, (f32) d);
+    arg8 = func_802968C0(arg0, (f32) d);
   }
-  func_8026CB74(&handle, arg7, arg9, arg10, arg11);
+  { s32 a = arg9; s32 b = arg10; f32 f = arg11; work.anim = arg8; func_8026CB74(&handle, arg7, a, b, f); }
   func_8026CB44(&handle, arg3);
   scale.m[0][0] = arg6[0];
   scale.m[1][1] = arg6[1];
@@ -92,4 +92,5 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
   func_802244AC(&handle, 1);
   func_8023981C(D_8005EA2C + 0x3C);
 }
+
 

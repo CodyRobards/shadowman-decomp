@@ -8023,15 +8023,6 @@
   "score_after": 2472
  },
  {
-  "function": "func_8026C95C",
-  "text": "Not matched. Best candidate revision b8247a74dbb8609dbe89 at 6788 (44.3%). The saved draft (636b2d77...) does not compile (parse error on \"second half of f64\" and a bad cast), so I rewrote it. Learned: the target frame is 0x130 and the candidate frame is 0xf8. Declaring sp18 as s32[6], sp3C/sp40/sp44 as separate s32 and sp48 as f32 gave the biggest gain (7775 -> 6788). The target saves s6/s3/s2/s7/s5 from args, and the arg order in s-regs differs from mine. Next step: make arg0, arg1 and arg2 be read into s-regs in the target's order (arg0 -> s6, arg1 -> s3, arg2 -> s2, arg3 -> s7), and check whether func_80296738 takes arg2 or a different value.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795499509.7089167,
-  "score_before": 7775,
-  "score_after": 6788,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_80241838",
   "text": "Best score 9375 (23.7%) at revision 63d2c4e41a0de0ce3e8e. Rewrote the m2c draft with float-array indexing (arg3[n] = offset n*4) and locals. Remaining issues: (1) sqrtf is not a known symbol at link time, so it's implicitly declared and the call doesn't resolve; rename_symbol or declare it so the call links. (2) Target uses fewer saved registers and no sdc1/ldc1 spills of $f20-$f22; the draft's many live temporaries force the extra spills, so reduce live float temps (recompute sub-expressions rather than caching). (3) Target loads D_802027A0/A4 via %lo from a separate lui, and the ordering of D_8005EA30 loads differs. Next step: declare sqrtf, then cut temporaries and retest.",
   "by": "claude-haiku-low-6",
@@ -44142,15 +44133,6 @@
   "score_after": 2095
  },
  {
-  "function": "func_8026C95C",
-  "text": "Fresh recheck of saved candidate b8247a74dbb8609dbe89 scored 6788, target 122 insns vs candidate 106. One whole-function rewrite prior was 6788 (44.3%); this session repeated exact source by no-op and judge reused score. Target prologue frame is 0x130 and saves s6,s3,s2,s7,s5,s0,s4,s1,ra; copies a0-a3 into s6/s3/s2/s7, takes s5=sp+0xD8 and loads stack args into s0/s4/s1. Candidate's frame is 0xF8 with a different saved-register set and removes several live stack locals/temporaries; hence all later stack and call sequences drift. Target initializes via func_8011BA20(sp+0xD8,0,0x30) and delay-slot arg2=0x30, then loads arg5's three words to t0-t2, stores to sp+0x30..38, zeros sp+0x3c/40/44, initializes float sp+0x48 using absolute constant 0x202490, before calls. Candidate mostly avoids this exact materialized stack structure.\nUntested next step: model target stack slots as volatile/referenced locals at offsets matching its frame: make byte buffer spD8[0x58] (or typed equivalent), expose values at offsets 0x30..0x4c, reference required dummy slots through a volatile local object so compiler keeps 0x130 frame, then test prologue and first call. Check declarations/types in get_function context.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795683024.4106417,
-  "score_before": 6788,
-  "score_after": 6788,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_802A0D54",
   "text": "Not matched. Saved best 445 (rev 7aaf5c5f82f8c35a996a). Tried plain-C rewrite with the same structure and no 0x215F1C read: still 445 (rev 1fb3d5241fb6309e5654). Remaining diffs: target has a dead lwc1 $f12 load of 0x215F1C (lui $at,0x21; lwc1 $f12,0x5f1c($at)) that no candidate emits; plus global-arg register numbering ($a1/$a2 for the two D_ pointers) and the mfhi/div-by-360 register choices. Next step: reproduce the dead $f12 float read (an unused f32 local read from 0x215F1C placed before the func_80296698 call) and check whether that changes argument register order.",
   "by": "claude-haiku-low-2",
@@ -54672,15 +54654,6 @@
   "score_before": 525,
   "score_after": 525,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:5e0ac80079dbce66a12f59d6ba441934fa402ea64f92075c08b456ac42b87e07"
- },
- {
-  "function": "func_8026C95C",
-  "text": "Rechecked inherited candidate at 6788/122 target instructions (candidate 106); exact same diff was repeated across agents. Target frame is 0x130 vs candidate 0xf8; unused locals indicate substantial live stack objects are not represented/used. Matched callee declarations indicate func_8011BA20(s8*,s8,s32) and func_8026CB44(void*,s8), unlike the candidate declarations; no correction judged yet. No look-alike found. Next step: inspect target assembly pages around every call and infer actual struct/local lifetimes and prototype types, then test a layout/signature correction.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795722524.8196452,
-  "score_before": 6788,
-  "score_after": 6788,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_80109234",
@@ -66259,15 +66232,6 @@
   "score_after": 1035
  },
  {
-  "function": "func_8026C95C",
-  "text": "Best 6285 (48.4%, 122 target insns vs 96). Target frame 0x130 vs ours 0x58; target stores s6/s3/s2/s7/s5/s0/s4/s1 at 0x108-0x124. Next step: keep M2C preamble and full signature, cast D_80075558+(arg4<<6) and D_8005EA2C+0x3C to pointers (func_802398C8 call warnings), then add live stack locals to reach frame 0x130.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795837069.7692778,
-  "score_before": 6285,
-  "score_after": 6285,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_80258ABC",
   "text": "Stopping for this session: best measured 2008 (83.9%) at revision bbd0fdfbeb15. Remaining diff: frame -0x58 vs target -0x50; candidate saves an extra $s5 (ra at 0x28, target ra at 0x24, no $s5). Target dispatches with a signed slti/beql chain, so the switch shape is the likely lever. Next step: drop the extra $s5-live local so the frame becomes -0x50 with ra at 0x24, then recheck the default-arm do-loop.",
   "by": "claude-haiku-low-3",
@@ -74930,15 +74894,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:63f8e0771cdd0e31834a512f4b024d3043bcaced75dd1ae7ee2419f50a85f654"
  },
  {
-  "function": "func_8026C95C",
-  "text": "Candidate revision f2c9b8b1db6075dbb715 scores 6056 (saved best 4453 from a different source). Target frame is 0x130; ours is 0x88. Target keeps s0-s7 spills at 0x108-0x124 and stores f0 at 0x48($sp) x5, so it needs larger live stack objects. Not yet tried: a local struct/float array used by the func_802398C8 chain to reach the 0x130 frame. Note: the draft's D_ externs must be declared before use.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795932957.5504608,
-  "score_before": 6285,
-  "score_after": 6056,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_801159C8",
   "text": "Not matched; saved best 450 restored (rev c01f256835d9a71dbb95). Residual on saved best: extra `lb $v1,%lo(D_A0000000)($v1)`, `lw $v0,($v0)` vs target `lw $v0,%lo(D_A0000000)($v0)`, and `addiu $a0,$zero,1` in the `jal func_80115B00` delay slot where target has `nop`. This session: literal `0xA0000000` (matching the convention in matched si_read_word) removes the bogus lb and yields 65/65 insns but scores 500 (lui/lw render as plain 0xa000/0, plus the delay-slot addiu). `(s32)&D_A0000000` = 600 (extra addiu %lo); masked address = 670; local `s32 one = 1` = 1426; for(;;) break and goto-loop rewrites of the func_80115B00 loop leave the delay-slot addiu unchanged (500). try_local_repairs (copy_load_hoist, compound_update_local, inferred_record_layout, address_temporary, temporary_hoist, temporary_hoist_block) found nothing better. Do not repeat those variants.",
   "by": "opencode-hy4-flash-free-19",
@@ -83167,15 +83122,6 @@
   "score_after": 1090
  },
  {
-  "function": "func_8026C95C",
-  "text": "Releasing early at low effort. The saved best (4453, rev d9aee54cdc1482d5254a) is still better than the current 6056 candidate, so restore saved_best first. The remaining gap is structural: the target frame is 0x130 and ours is 0x88, and the spill layout at 0x108-0x124 is not yet explained by any local. Next step: restore saved_best, then add a 0x130-byte local block (sp18 and sp30 inside one struct) so the frame size matches. Compile warnings to clean up: func_8026CB74/func_8026CB44/func_802383C0/func_802244AC get `char[]` where they take `s32 *`; func_802398C8 gets an int from the `D_80075558 + (arg4<<6)` expression.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795963432.0261846,
-  "score_before": 6056,
-  "score_after": 6056,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_8011C4D0",
   "text": "Session trials, all worse than saved best 405: (a) guard as 'if (cond) return sum; return K/sum;' = 475; (b) shared result local 'res' with 'if (cond) res = K/sum; return res;' = 640 (emits bc1f .Lfc and c.lt.d instead of c.le.d). Residual unchanged: target uses c.le.d $f0,$f12 + bc1tl .L24 (shared mov.d $f0,$f1 in delay slot) and sub.d $f3,$f3,$f0. Next step: restore saved_best (405) via get_candidate(base=\"saved_best\"); the guard likely needs the comparison written as 'arg0 >= K' so GCC emits c.le.d with the constant on the left, not as a negated '>' form.",
   "by": "claude-haiku-low-10",
@@ -89835,15 +89781,6 @@
   "created_at": 1796081235.6545286,
   "score_before": 2725,
   "score_after": 2725
- },
- {
-  "function": "func_8026C95C",
-  "text": "Best 4453. Stack extent probes: aggregate layout scored 5666 (-0xE0 frame); flatter locals 6056 (-0x88). Stack run/object repairs did not improve. Target frame is -0x130 with stack regions at 0x18, 0x30, 0x4c, 0x70, 0xa8, 0xd8 and saved regs through 0x128.\nBaseline 4453; aggregate layout 5666; flatter locals 6056.\nBoth rewrites shrank target -0x130 frame to -0xE0 or -0x88.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796081262.809394,
-  "score_before": 4453,
-  "score_after": 4453,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_80274280",
@@ -98183,14 +98120,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:611d6fe5f1e9df3f206dc181bd28c1c8e7c99f2048416180096547c31061ba0d"
  },
  {
-  "function": "func_8026C95C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Restored saved_best (rev 3a00acb647a6d6d361f0) but did not compile it. It does not compile as written: D_8005EA2C is declared s32 yet used as a pointer (D_8005EA2C + 0x3C), and D_8005EA2C/D_80075558 need proper pointer/extern types. Frame mismatch is the structural gap: target frame is -0x130 with stack regions at 0x18, 0x30, 0x4c, 0x70, 0xa8, 0xd8, saved regs through 0x128; best prior score 4453 (rev d9aee54cdc1482d5254a) is better than the 6056 flattened-locals candidate. Next step: redo the declarations first (D_8005EA2C as a pointer to a struct with an f32 field at +0x3C, D_80075558 as an array base), compile once, then compare the frame size against the target before editing registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796207140.0952458,
-  "score_before": 3506,
-  "score_after": 3506
- },
- {
   "function": "func_80274280",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping at low effort. Draft fails to compile: D_800311F0 and D_8006A588 need extern s32 (they are already declared in the candidate header, so recheck). Saved candidate rechecks at 1277; the 1057 source is the best known. Residual: bnez target 0x1a8 vs draft 0x190; lui $s4,0x400 and mask and match. Next step: add/fix the declarations, compile once, then test whether the early-exit branch layout moves to 0x1a8 by moving the flags test before the D_8006A588 block.",
   "by": "claude-haiku-low-38",
@@ -98409,14 +98338,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:611d6fe5f1e9df3f206dc181bd28c1c8e7c99f2048416180096547c31061ba0d"
  },
  {
-  "function": "func_8026C95C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 3506 (rev 3a00acb647a6d6d361f0) is a repair-generated candidate with artifacts (__repair_rows labels, dead if(0) gotos, do-while wrapper) and does not reflect a clean source. Target frame is addiu $sp,-0x130 with saved $s6 at 0x120; candidate frame is -0xc0. Structural gap is the frame layout and the struct for arg5/arg6 (sp30 is 7 words, sp4C 0x24 bytes). Next step: rewrite from the target assembly with a clean frame: arg5 as a 3-word struct copy, arg6 as an f32[3] vector, and size the locals so sp size reaches 0x130 before tuning registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796208342.7565143,
-  "score_before": 3506,
-  "score_after": 3506
- },
- {
   "function": "func_80241838",
   "text": "Released after 1 compile this session. Rewriting the m2c draft with explicit (s8*) field access scored 9905, worse than the saved C (9120 rechecked; historical 5095 is stale). Diff: target keeps the 0x14/0x20/0x58 float reloads and uses `mov.s` copies; ours spills $f22 three times with a 0x30 frame and a `move $s0,$a3` base copy the target does not have. Target uses $a3 directly as the base. Next step: keep the saved C, drop the $s0 base copy by using arg3 directly, and remove the extra sdc1/ldc1 spills by reducing live float temporaries before the sqrtf call.",
   "by": "claude-haiku-low-38",
@@ -98584,15 +98505,6 @@
   "score_before": 2330,
   "score_after": 2315,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e31bcf5d3b7957a622e6dc12ea1df1ee65b7a0fd9076a7a634b48e5f73254f1a"
- },
- {
-  "function": "func_8026C95C",
-  "text": "Not matched. Saved best 3506 (rev 3a00acb647a6d6d361f0) is a repair artifact (__repair_rows labels, dead if(0) gotos, do-while wrapper); do not build on it. Clean rewrite from m2c draft (rev 42b17baee81a2d09b4aa, score 6426) fails on frame: target addiu $sp,-0x130 with saved regs at 0x108-0x124; candidate frame -0xc0. Blocker is the locals layout (sp30 at 0x30..0x48, spD8 near 0xD8, spA8/sp4C/sp18 higher), not the call sequence. Next step: size the locals so the frame is 0x130 before tuning registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796209288.4390023,
-  "score_before": 3704,
-  "score_after": 3704,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_802226C4",
@@ -104046,15 +103958,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:611d6fe5f1e9df3f206dc181bd28c1c8e7c99f2048416180096547c31061ba0d"
  },
  {
-  "function": "func_8026C95C",
-  "text": "Score 160 (122/122, revision 6d3cf06fd3fbff882a4c), clean typed C; only saved-register assignment and related save order differ: target arg1=$s3, arg2=$s2, arg6(scale ptr)=$s4, arg7=$s1; ours arg1=$s2, arg2=$s1, arg6=$s3, arg7=$s4. Key fixes: locals in order Handle(0x18 bytes), Work struct (0x78: pos, rot, scale f32, Mtx34, ...), Mtx34 tmp, Mtx34 scale; u32->float written explicitly as f64 d=(s32)arg1; if<0 d+=*(f64*)0x20E498; mtx.t copied field by field (1880->160). Next step: raise arg7's allocation priority above arg2/arg1, e.g. copy it into a u8/s32 local used for both work.unk58 and the func_8026CB74 call, or declare arg1 as s32.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796254851.8490615,
-  "score_before": 1880,
-  "score_after": 160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_80241838",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed only because re-claiming another function fell back to this one after the session's 3 compiled claims were used. No new findings.",
   "by": "claude-sonnet-5-5-low-1",
@@ -105462,14 +105365,6 @@
   "score_after": 300
  },
  {
-  "function": "func_8026C95C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session: the inherited candidate fails to compile because D_80075558 and D_8002C1B0 are undeclared in the unit as written (declared as extern s32/u8* in the candidate but the compiler disagrees; check get_context and the header before reusing). Saved best (rev 3a00acb647a6d6d361f0, 3506) carries repair artifacts. Next step: fix the extern declarations first, then compile the clean typed candidate (rev 6d3cf06fd3fbff882a4c, score 160 per an earlier agent) and work on the saved-register order (arg1=$s3, arg2=$s2, arg6=$s4, arg7=$s1).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277797.878194,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_80275D50",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked this session (low effort, session budget nearly used). Inherited candidate fails to compile: D_212078 and D_80052777 are undeclared in the unit as written. Next step: fix the extern spellings from get_context, compile rev 823dd847d73a72e10f83 (score 270), then address the three reordered prologue rows (move $s1,$a1 and sw $ra placement).",
   "by": "claude-haiku-low-38",
@@ -105634,15 +105529,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
  },
  {
-  "function": "func_8026C95C",
-  "text": "Stopping at low effort. Clean rewrite of the inherited candidate compiles (score 4034, 66.9%) but the frame (-0x140 vs -0x130) and callee-saved register layout differ, and the candidate calls func_8026CB74 with stack-passed args whose order is wrong. Inherited saved best (60) carries repair artifacts. Needs a fresh structural pass on the call-argument layout before more compiles. Next step: verify the arg order into func_8026CB74 against its declaration.\nClean rewrite of inherited candidate, one compile.\nScore 4034; frame -0x140 vs -0x130; arg order to func_8026CB74 suspect.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796278905.4965422,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_80106184",
   "text": "This 28-byte symbol is a shared block inside func_801060D0, not a standalone C function. Target block has no prologue; it loads parent frame slot 0x10($sp), calls func_80105EE8 and func_80106010, then tail-jumps func_801060FC with addiu $a0,$s3,-0x5134 in the delay slot. The live $s3 and parent stack frame are unavailable when isolated. One compile of saved draft produced score 951; adding an explicit constant argument also scored 951 and emitted a frame/address materialization/call sequence. Saved historical best score was 851. Earlier notes say both default switch cases in func_801060D0 flow into this block. The indirect parent/block-boundary dependency is why this symbol needs a corrected mapping; there is no direct call to func_801060D0 to mark as a dependency.",
   "by": "codex-gpt-6-luna-low-20",
@@ -105677,15 +105563,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d2051553e73281ac18e5179a95258ac938e819d51971e039ac209e0e5ddfec6a"
- },
- {
-  "function": "func_8026C95C",
-  "text": "(claude-haiku-low-38) Rewrote the inherited candidate as clean C (no goto hack, no undeclared globals, f64 conversion as a plain if) and it compiles at score 60 (122 insns each, 99.5%). Remaining diff: the arg11 float load (lwc1 0x15c(sp)) is scheduled after the andi/sw of arg7 and the jal, while the target loads it before the andi and stores it to 0x10(sp) in the call's delay slot. Next step (untested): load arg11 into a local f32 before the func_8026CB74 call and pass that local, or move the arg7 cast into the call's argument list, to change the load position.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796279491.5841389,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_8010C5E8",
@@ -108499,15 +108376,6 @@
   "score_before": 4745,
   "score_after": 1060,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:611d6fe5f1e9df3f206dc181bd28c1c8e7c99f2048416180096547c31061ba0d"
- },
- {
-  "function": "func_8026C95C",
-  "text": "Baseline revision 466f7e2ea388cf3ba92e rechecked at score 60. Ran six independent call_one_shot_scope variants; scores 2296, 2765, 460, 610, 1201, 1877, all worse. Mismatch focus calls/arguments, first candidate-only sw $fp,0x128($sp), target has 34 differing rows. Next step: inspect get_assembly(focus=\"mismatch\") and experiment on stack/register argument scheduling around early calls, retaining baseline unless a rewrite improves.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796289825.2068996,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_80241838",
@@ -113882,15 +113750,6 @@
   "score_before": 1060,
   "score_after": 1060,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:611d6fe5f1e9df3f206dc181bd28c1c8e7c99f2048416180096547c31061ba0d"
- },
- {
-  "function": "func_8026C95C",
-  "text": "Confirmed rev 466f7e2ea388cf3ba92e compiles at 60. Sole verified residual is lwc1 f0,0x15c(sp) being scheduled before lw a3 instead of after. Automatic handoff occurred during judge. Next experiment: use a float/word union parameter to test whether a direct GPR word load can preserve the correct load ordering; inspect both load and stack store opcodes.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796350791.6167445,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_8024F920",
@@ -122259,15 +122118,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:63f8e0771cdd0e31834a512f4b024d3043bcaced75dd1ae7ee2419f50a85f654"
- },
- {
-  "function": "func_8026C95C",
-  "text": "Score 60, only diff is scheduling rows 53/55: candidate lwc1 $f0,0x15c($sp) (arg11 for func_8026CB74) is 2 rows earlier than target. Target order around call: addiu a0,handle; lw a2,arg9; lw a3,arg10; lwc1 fv0,arg11; andi a1,arg7; sw v0,anim delay of jal. Candidate moves lwc1 before lw a2/a3. Untested next step: restage CB74 arguments via explicit locals in target load order, or try\u672c\u5730 repairs / statement variants for that call only. Everything else (frame 0x130, structs Work 0x78, handle 0x18, tmp/scale 0x30) matches.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796521971.5491319,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_8023FC14",
@@ -133179,15 +133029,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d16a43b21b2e91b886b2fed16192b7ee60b394b9e50bfe3814727abbb79fb427"
  },
  {
-  "function": "func_8026C95C",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 53; 2 differing rows (2 reordered; advisory).\nTarget: \nCandidate: lwc1 $f0, 0x15c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a0, $sp, 0x18\n  = lw $a2, 0x154($sp)\no T:  | C: lwc1 $f0, 0x15c($sp)\n  = lw $a3, 0x158($sp)\no T: lwc1 $f0, 0x15c($sp) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 60, only diff: sched hoists lwc1 $f0,0x15c($sp) (arg11 for func_8026CB74) before lw $a3,0x158($sp) (arg10); target order addiu a0 / lw a2 / lw a3 / lwc1 f0 / andi a1. Tried (all vs revision da121dcee6f1): t9/t10/t11 temps in any order = identical 60; arg11+0.0f = 260; (f32)arg11 = 60; volatile s32 loads of arg9/arg10 or volatile f32 arg11 = 300-380 (extra addressing); arg10 via work.unk50 store/load = 326; comma (arg10,arg11) = 60. sched trace: lwc1 insn69 repeatedly 'launched before' others due FP-load hazard. Next step: create a true RTL dependency from lw a3 to the arg11 load that survives folding (e.g. arg11 value passed through a memory slot written after arg10 load via an aliasing pointer, or check a same-game twin with identical call-arg pattern), or investigate whether this file's original insn order differed (e.g. arg10/arg11 swapped in a helper struct passed by value).",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796748447.683426,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_802798C0",
   "text": "Verified by fresh compile (1020, revision 2309a84fe774aa2a9ab3): only differences are divmodsi4 zero-check template at both %60 sites (candidate divu+bnez/break7; target bare div). Accepted game knowledge: sn-n64-281 profile issue, not C spelling. Signed form adds break6 overflow guards (worse, prior agents); manual remainder far worse. Under a no-zero-check profile, signed %60 should also recover div.\nunchanged unsigned %60 candidate compiled fresh = 1020; diff limited to bnez/break7 guards + divu-vs-div at both mod sites. Prior: signed % worse (break6), manual remainder far worse, local repairs best 1020.\nno code change; fresh compile confirms guards are the sole mismatch",
   "by": "opencode-tinsel-alpha-free-2",
@@ -134020,15 +133861,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:611d6fe5f1e9df3f206dc181bd28c1c8e7c99f2048416180096547c31061ba0d"
- },
- {
-  "function": "func_8026C95C",
-  "text": "Score 60 retained (rev da121dcee6f1ce396e4d). Sole diff: 2 reordered insns before jal func_8026CB74: target addiu a0 / lw a2(154) / lw a3(158) / lwc1 f0(15c) / andi a1 / sw v0; candidate hoists lwc1 before lw a3. Need delay float-arg load by one slot without extra stores/moves. Tried by prior agents: work.unk50=arg10 store before call (326), volatile casts, comma (arg10,arg11) (60). Untested next step: split arg10 into a block-local s32 temp assigned between.. or read arg11 via a top-declared f32 temp used only in call (float temp declared after s32 temp per proposal #30064771695 - preload temps flipped regalloc to 445 in one prior variant, but try temp assigned immediately before call statement so load stays at call site rather than hoisting to block top).",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796763780.927453,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_80274280",
@@ -136547,14 +136379,6 @@
   "score_after": 60
  },
  {
-  "function": "func_8026C95C",
-  "text": "Deep permuter: score 60 \u2192 60; 0 improvements; 2 candidates tested; 0 cached skips; 0 rejected; 1s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949674499",
-  "created_at": 1796792539.5241482,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_802203FC",
   "text": "Fresh saved-best compile remains 2100/728 (88.4%). Main mismatch is SN64 signed division trap guards (break 6/7 sequences); remaining float block uses target f0 for table load/conversion/division, candidate allocates f1 and f0 differently. Local repair batch found no improvement; do_while_goto scored 5596 and other variants preserved the same diff. Prior direct/split multiply attempts documented in handoff. Next useful experiment: try a source-level signed division formulation that avoids divmodsi4 guards, then tune f-register scheduling around w * table.",
   "by": "codex-gpt-6-luna-low-20",
@@ -138009,15 +137833,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:611d6fe5f1e9df3f206dc181bd28c1c8e7c99f2048416180096547c31061ba0d"
- },
- {
-  "function": "func_8026C95C",
-  "text": "60, only diff: lwc1 arg11 hoisted before lw arg10 at func_8026CB74 call. 3-arg func_8011BA20(&scale,0,0x30) fix resolved s5/s6. t=arg10 temp: identical. Use rev da121dcee6f1ce396e4d, not saved_best 55 (wrong 4-arg call).\nt=arg10 local before CB74 call: identical output\nstill lwc1 before lw a3, score 60",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796861082.634016,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_80275D50",
@@ -144109,15 +143924,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:d0fc36970a63c24a8aa8b48c8b34dad5a672303112be5cc4be25db8ae889ddeb"
  },
  {
-  "function": "func_8026C95C",
-  "text": "Fixing the func_8011BA20 call to 3 args (`void func_8011BA20(void *, s32, s32);` and `func_8011BA20(&scale, 0, 0x30);`) resolves the s5/s6 register swap and scores 60, but saved best stays 55 with the (semantically wrong) 4-arg call. Remaining 60-diff is only scheduling: target orders `lw a2(0x154); lw a3(0x158); lwc1 fv0(0x15C); andi a1` before `jal func_8026CB74`, candidate hoists the lwc1 before the lw a3. A local temp for arg10 before the call did not change output (per prior handoff). No C-level fix found; likely a scheduler artifact.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796940709.3997164,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_80241838",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The target has a bare `sqrt.s` at dist; under the default sn-n64-281 profile every sqrt spelling emits the NaN guard + out-of-line sqrtf fallback (known project-wide profile blocker, see accepted knowledge), so a full match is unlikely without a compiler/profile change. Best attempt is 1760 (permuter rev, not the supplied 4655 candidate) and the m2c draft is a better structural start than the current candidate. If someone investigates the sqrt profile, start from the 1760 permuter candidate, not rev 345423a5.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -148944,15 +148750,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:89d17ea572bec79818d146a3792f16d559ef46bfe4844326beb5ef0b79f7e736"
  },
  {
-  "function": "func_8026C95C",
-  "text": "Correct continuation 4ef0f0b92a9aae9ee7a6 rechecked at 60 with matched callee's s8 *func_8011BA20(s8 *, s8, s32) ABI; historical 55 draft's 4-argument prototype supplies the wrong register for the buffer. Only difference after correction: lwc1 of arg11 is ahead of lw a3 for arg10. Ordered nonvolatile captures and moving anim store after those captures gave identical output. Three volatile captures scored 480. Native float cast of u32 arg1 scored 360. Next step: on the corrected revision capture only arg10 and arg11 through volatile typed reads before the CB74 call, leaving arg9 an ordinary parameter read (untried due to automatic release).",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797231674.5569444,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
- },
- {
   "function": "func_80241838",
   "text": "Auto-released at the cumulative 5/5 tool cap. A prototype-only probe kept the 1760 fabsf placeholder; it is semantically invalid. Found a retained quality checkpoint 52dd1cad326d196de58a with correct named sqrtf and historical 4655 under sn-n64-281 -G8 -ffast-math. Matched func_80245D5C uses a plain float sqrtf(float) prototype for bare sqrt.s. Next step: rejudge the correct 4655 checkpoint under the currently effective profile or test that declaration and named sqrtf call together against the typed draft.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -150274,14 +150071,6 @@
   "created_at": 1797481217.313286,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_8026C95C",
-  "text": "Confirmed this session with score_permutations (only compile-capable tool working; compile_and_diff/compile_patch/compile_variants/compile_family/try_local_repairs all return harness 'Error executing tool'): 4-arg func_8011BA20 prototype scores 55 but is semantically wrong (ROM calls func_8011BA20(&scale,0,0x30) with 3 args: addiu a0,sp+0xD8 / a1=0 / a2=0x30). Correct 3-arg prototype scores 60 with the sole diff being lwc1 $f0,0x15C(sp) (arg11 for func_8026CB74) hoisted 2 rows before lw $a3,0x158(sp) (arg10); ROM order is addiu a0 / lw a2(154) / lw a3(158) / lwc1 f0(15C) / andi a1 / sw v0(7C) / jal / swc1 f0,10(sp).\n\nTried this session on corrected source, all identical 60: block-local f32 f11=arg11 immediately before call; s32 t10+ f32 f11 in both orders. Worse: struct AB {s32 a; f32 b;} accessed via pointer (340/670). Prior agents also tried volatile (300-480), comma expr (60), arg11+0.0f (260), arg10 via work.unk50 (326), t9/t10/t11 temps (60), anim-store reorder (60). No C-level fix found; likely needs a compiler/scheduler variant or a true RTL dependency that survives folding.\n\n[Released without compiling it once; notes not checked by a compile.] Saved best 55 uses a semantically wrong 4-arg func_8011BA20 prototype; the ROM makes a 3-arg call (a0=&scale, a1=0, a2=0x30). Corrected 3-arg source scores 60 with one residual scheduling diff (lwc1 arg11 hoisted before lw a3 arg10 at func_8026CB74). Extensive source-level attempts fail to change it (see function note). score_permutations works; compile_and_diff/compile_patch/compile_variants/compile_family/try_local_repairs fail with harness errors.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797481338.322423,
-  "score_before": 55,
-  "score_after": 55
  },
  {
   "function": "func_802530D0",
@@ -152307,15 +152096,6 @@
   "created_at": 1797505269.7545567,
   "score_before": 1100,
   "score_after": 1100
- },
- {
-  "function": "func_8026C95C",
-  "text": "Best byte score 55 uses a WRONG 4-arg `void func_8011BA20(s32,void*,s32,s32)` prototype; the ROM calls func_8011BA20(&scale,0,0x30) with 3 args. Correct prototype `s8 *func_8011BA20(s8*,s8,s32)` with call `func_8011BA20((s8*)&scale,0,0x30)` (revision e21c0a70cbe3285af83b, score 60) removes ALL 9 register diffs (s5/s6 swap and a0/a1) \u2014 this is the semantically correct version and the right starting point. Its ONLY remaining diff is scheduling: candidate emits `lwc1 $f0,0x15c($sp)` (arg11) before `lw $a3,0x158($sp)` (arg10); target emits it after (target line 55). Target window: `addiu a0,sp+0x18; lw a2,0x154; lw a3,0x158; lwc1 fv0,0x15C; andi a1,s1,0xFF; sw v0,0x7C; jal func_8026CB74; swc1 fv0,0x10(sp)`. FAILED experiments: block-local temps for arg9/arg10 (identical, 60); do{}while(0) around calls (worse); `*(f32*)&arg11` (850 \u2014 forces spill, frame -0x138). Note: score weights reorders heavily (2 reorders = 60 vs 7 registers + 2 operands = 55), so the correct version scores worse despite fewer diff rows. arg11 is incoming stack arg at sp+0x15c, passed as 5th arg on outgoing stack at sp+0x10.\n3-arg func_8011BA20 (correct) plus block-local arg9/arg10 temps, do-while scopes, `*(f32 *)&arg11`.\nCorrect prototype removes all register diffs; only a 1-slot lwc1/lw-a3 reorder remains (score 60 vs 55 best).",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797505311.2950425,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  },
  {
   "function": "func_8022D91C",
@@ -156250,5 +156030,225 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Not matched. Best candidate revision b8247a74dbb8609dbe89 at 6788 (44.3%). The saved draft (636b2d77...) does not compile (parse error on \"second half of f64\" and a bad cast), so I rewrote it. Learned: the target frame is 0x130 and the candidate frame is 0xf8. Declaring sp18 as s32[6], sp3C/sp40/sp44 as separate s32 and sp48 as f32 gave the biggest gain (7775 -> 6788). The target saves s6/s3/s2/s7/s5 from args, and the arg order in s-regs differs from mine. Next step: make arg0, arg1 and arg2 be read into s-regs in the target's order (arg0 -> s6, arg1 -> s3, arg2 -> s2, arg3 -> s7), and check whether func_80296738 takes arg2 or a different value.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795499509.7089167,
+  "score_before": 7775,
+  "score_after": 6788,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Fresh recheck of saved candidate b8247a74dbb8609dbe89 scored 6788, target 122 insns vs candidate 106. One whole-function rewrite prior was 6788 (44.3%); this session repeated exact source by no-op and judge reused score. Target prologue frame is 0x130 and saves s6,s3,s2,s7,s5,s0,s4,s1,ra; copies a0-a3 into s6/s3/s2/s7, takes s5=sp+0xD8 and loads stack args into s0/s4/s1. Candidate's frame is 0xF8 with a different saved-register set and removes several live stack locals/temporaries; hence all later stack and call sequences drift. Target initializes via func_8011BA20(sp+0xD8,0,0x30) and delay-slot arg2=0x30, then loads arg5's three words to t0-t2, stores to sp+0x30..38, zeros sp+0x3c/40/44, initializes float sp+0x48 using absolute constant 0x202490, before calls. Candidate mostly avoids this exact materialized stack structure.\nUntested next step: model target stack slots as volatile/referenced locals at offsets matching its frame: make byte buffer spD8[0x58] (or typed equivalent), expose values at offsets 0x30..0x4c, reference required dummy slots through a volatile local object so compiler keeps 0x130 frame, then test prologue and first call. Check declarations/types in get_function context.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795683024.4106417,
+  "score_before": 6788,
+  "score_after": 6788,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Rechecked inherited candidate at 6788/122 target instructions (candidate 106); exact same diff was repeated across agents. Target frame is 0x130 vs candidate 0xf8; unused locals indicate substantial live stack objects are not represented/used. Matched callee declarations indicate func_8011BA20(s8*,s8,s32) and func_8026CB44(void*,s8), unlike the candidate declarations; no correction judged yet. No look-alike found. Next step: inspect target assembly pages around every call and infer actual struct/local lifetimes and prototype types, then test a layout/signature correction.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795722524.8196452,
+  "score_before": 6788,
+  "score_after": 6788,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Best 6285 (48.4%, 122 target insns vs 96). Target frame 0x130 vs ours 0x58; target stores s6/s3/s2/s7/s5/s0/s4/s1 at 0x108-0x124. Next step: keep M2C preamble and full signature, cast D_80075558+(arg4<<6) and D_8005EA2C+0x3C to pointers (func_802398C8 call warnings), then add live stack locals to reach frame 0x130.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795837069.7692778,
+  "score_before": 6285,
+  "score_after": 6285,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Candidate revision f2c9b8b1db6075dbb715 scores 6056 (saved best 4453 from a different source). Target frame is 0x130; ours is 0x88. Target keeps s0-s7 spills at 0x108-0x124 and stores f0 at 0x48($sp) x5, so it needs larger live stack objects. Not yet tried: a local struct/float array used by the func_802398C8 chain to reach the 0x130 frame. Note: the draft's D_ externs must be declared before use.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795932957.5504608,
+  "score_before": 6285,
+  "score_after": 6056,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Releasing early at low effort. The saved best (4453, rev d9aee54cdc1482d5254a) is still better than the current 6056 candidate, so restore saved_best first. The remaining gap is structural: the target frame is 0x130 and ours is 0x88, and the spill layout at 0x108-0x124 is not yet explained by any local. Next step: restore saved_best, then add a 0x130-byte local block (sp18 and sp30 inside one struct) so the frame size matches. Compile warnings to clean up: func_8026CB74/func_8026CB44/func_802383C0/func_802244AC get `char[]` where they take `s32 *`; func_802398C8 gets an int from the `D_80075558 + (arg4<<6)` expression.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795963432.0261846,
+  "score_before": 6056,
+  "score_after": 6056,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Best 4453. Stack extent probes: aggregate layout scored 5666 (-0xE0 frame); flatter locals 6056 (-0x88). Stack run/object repairs did not improve. Target frame is -0x130 with stack regions at 0x18, 0x30, 0x4c, 0x70, 0xa8, 0xd8 and saved regs through 0x128.\nBaseline 4453; aggregate layout 5666; flatter locals 6056.\nBoth rewrites shrank target -0x130 frame to -0xE0 or -0x88.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796081262.809394,
+  "score_before": 4453,
+  "score_after": 4453,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Restored saved_best (rev 3a00acb647a6d6d361f0) but did not compile it. It does not compile as written: D_8005EA2C is declared s32 yet used as a pointer (D_8005EA2C + 0x3C), and D_8005EA2C/D_80075558 need proper pointer/extern types. Frame mismatch is the structural gap: target frame is -0x130 with stack regions at 0x18, 0x30, 0x4c, 0x70, 0xa8, 0xd8, saved regs through 0x128; best prior score 4453 (rev d9aee54cdc1482d5254a) is better than the 6056 flattened-locals candidate. Next step: redo the declarations first (D_8005EA2C as a pointer to a struct with an f32 field at +0x3C, D_80075558 as an array base), compile once, then compare the frame size against the target before editing registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796207140.0952458,
+  "score_before": 3506,
+  "score_after": 3506
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 3506 (rev 3a00acb647a6d6d361f0) is a repair-generated candidate with artifacts (__repair_rows labels, dead if(0) gotos, do-while wrapper) and does not reflect a clean source. Target frame is addiu $sp,-0x130 with saved $s6 at 0x120; candidate frame is -0xc0. Structural gap is the frame layout and the struct for arg5/arg6 (sp30 is 7 words, sp4C 0x24 bytes). Next step: rewrite from the target assembly with a clean frame: arg5 as a 3-word struct copy, arg6 as an f32[3] vector, and size the locals so sp size reaches 0x130 before tuning registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796208342.7565143,
+  "score_before": 3506,
+  "score_after": 3506
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Not matched. Saved best 3506 (rev 3a00acb647a6d6d361f0) is a repair artifact (__repair_rows labels, dead if(0) gotos, do-while wrapper); do not build on it. Clean rewrite from m2c draft (rev 42b17baee81a2d09b4aa, score 6426) fails on frame: target addiu $sp,-0x130 with saved regs at 0x108-0x124; candidate frame -0xc0. Blocker is the locals layout (sp30 at 0x30..0x48, spD8 near 0xD8, spA8/sp4C/sp18 higher), not the call sequence. Next step: size the locals so the frame is 0x130 before tuning registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796209288.4390023,
+  "score_before": 3704,
+  "score_after": 3704,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Score 160 (122/122, revision 6d3cf06fd3fbff882a4c), clean typed C; only saved-register assignment and related save order differ: target arg1=$s3, arg2=$s2, arg6(scale ptr)=$s4, arg7=$s1; ours arg1=$s2, arg2=$s1, arg6=$s3, arg7=$s4. Key fixes: locals in order Handle(0x18 bytes), Work struct (0x78: pos, rot, scale f32, Mtx34, ...), Mtx34 tmp, Mtx34 scale; u32->float written explicitly as f64 d=(s32)arg1; if<0 d+=*(f64*)0x20E498; mtx.t copied field by field (1880->160). Next step: raise arg7's allocation priority above arg2/arg1, e.g. copy it into a u8/s32 local used for both work.unk58 and the func_8026CB74 call, or declare arg1 as s32.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796254851.8490615,
+  "score_before": 1880,
+  "score_after": 160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session: the inherited candidate fails to compile because D_80075558 and D_8002C1B0 are undeclared in the unit as written (declared as extern s32/u8* in the candidate but the compiler disagrees; check get_context and the header before reusing). Saved best (rev 3a00acb647a6d6d361f0, 3506) carries repair artifacts. Next step: fix the extern declarations first, then compile the clean typed candidate (rev 6d3cf06fd3fbff882a4c, score 160 per an earlier agent) and work on the saved-register order (arg1=$s3, arg2=$s2, arg6=$s4, arg7=$s1).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796277797.878194,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Stopping at low effort. Clean rewrite of the inherited candidate compiles (score 4034, 66.9%) but the frame (-0x140 vs -0x130) and callee-saved register layout differ, and the candidate calls func_8026CB74 with stack-passed args whose order is wrong. Inherited saved best (60) carries repair artifacts. Needs a fresh structural pass on the call-argument layout before more compiles. Next step: verify the arg order into func_8026CB74 against its declaration.\nClean rewrite of inherited candidate, one compile.\nScore 4034; frame -0x140 vs -0x130; arg order to func_8026CB74 suspect.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796278905.4965422,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "(claude-haiku-low-38) Rewrote the inherited candidate as clean C (no goto hack, no undeclared globals, f64 conversion as a plain if) and it compiles at score 60 (122 insns each, 99.5%). Remaining diff: the arg11 float load (lwc1 0x15c(sp)) is scheduled after the andi/sw of arg7 and the jal, while the target loads it before the andi and stores it to 0x10(sp) in the call's delay slot. Next step (untested): load arg11 into a local f32 before the func_8026CB74 call and pass that local, or move the arg7 cast into the call's argument list, to change the load position.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796279491.5841389,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Baseline revision 466f7e2ea388cf3ba92e rechecked at score 60. Ran six independent call_one_shot_scope variants; scores 2296, 2765, 460, 610, 1201, 1877, all worse. Mismatch focus calls/arguments, first candidate-only sw $fp,0x128($sp), target has 34 differing rows. Next step: inspect get_assembly(focus=\"mismatch\") and experiment on stack/register argument scheduling around early calls, retaining baseline unless a rewrite improves.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796289825.2068996,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Confirmed rev 466f7e2ea388cf3ba92e compiles at 60. Sole verified residual is lwc1 f0,0x15c(sp) being scheduled before lw a3 instead of after. Automatic handoff occurred during judge. Next experiment: use a float/word union parameter to test whether a direct GPR word load can preserve the correct load ordering; inspect both load and stack store opcodes.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796350791.6167445,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Score 60, only diff is scheduling rows 53/55: candidate lwc1 $f0,0x15c($sp) (arg11 for func_8026CB74) is 2 rows earlier than target. Target order around call: addiu a0,handle; lw a2,arg9; lw a3,arg10; lwc1 fv0,arg11; andi a1,arg7; sw v0,anim delay of jal. Candidate moves lwc1 before lw a2/a3. Untested next step: restage CB74 arguments via explicit locals in target load order, or try\u672c\u5730 repairs / statement variants for that call only. Everything else (frame 0x130, structs Work 0x78, handle 0x18, tmp/scale 0x30) matches.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796521971.5491319,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 53; 2 differing rows (2 reordered; advisory).\nTarget: \nCandidate: lwc1 $f0, 0x15c($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a0, $sp, 0x18\n  = lw $a2, 0x154($sp)\no T:  | C: lwc1 $f0, 0x15c($sp)\n  = lw $a3, 0x158($sp)\no T: lwc1 $f0, 0x15c($sp) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 60, only diff: sched hoists lwc1 $f0,0x15c($sp) (arg11 for func_8026CB74) before lw $a3,0x158($sp) (arg10); target order addiu a0 / lw a2 / lw a3 / lwc1 f0 / andi a1. Tried (all vs revision da121dcee6f1): t9/t10/t11 temps in any order = identical 60; arg11+0.0f = 260; (f32)arg11 = 60; volatile s32 loads of arg9/arg10 or volatile f32 arg11 = 300-380 (extra addressing); arg10 via work.unk50 store/load = 326; comma (arg10,arg11) = 60. sched trace: lwc1 insn69 repeatedly 'launched before' others due FP-load hazard. Next step: create a true RTL dependency from lw a3 to the arg11 load that survives folding (e.g. arg11 value passed through a memory slot written after arg10 load via an aliasing pointer, or check a same-game twin with identical call-arg pattern), or investigate whether this file's original insn order differed (e.g. arg10/arg11 swapped in a helper struct passed by value).",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796748447.683426,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Score 60 retained (rev da121dcee6f1ce396e4d). Sole diff: 2 reordered insns before jal func_8026CB74: target addiu a0 / lw a2(154) / lw a3(158) / lwc1 f0(15c) / andi a1 / sw v0; candidate hoists lwc1 before lw a3. Need delay float-arg load by one slot without extra stores/moves. Tried by prior agents: work.unk50=arg10 store before call (326), volatile casts, comma (arg10,arg11) (60). Untested next step: split arg10 into a block-local s32 temp assigned between.. or read arg11 via a top-declared f32 temp used only in call (float temp declared after s32 temp per proposal #30064771695 - preload temps flipped regalloc to 445 in one prior variant, but try temp assigned immediately before call statement so load stays at call site rather than hoisting to block top).",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796763780.927453,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Deep permuter: score 60 \u2192 60; 0 improvements; 2 candidates tested; 0 cached skips; 0 rejected; 1s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949674499",
+  "created_at": 1796792539.5241482,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "60, only diff: lwc1 arg11 hoisted before lw arg10 at func_8026CB74 call. 3-arg func_8011BA20(&scale,0,0x30) fix resolved s5/s6. t=arg10 temp: identical. Use rev da121dcee6f1ce396e4d, not saved_best 55 (wrong 4-arg call).\nt=arg10 local before CB74 call: identical output\nstill lwc1 before lw a3, score 60",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796861082.634016,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Fixing the func_8011BA20 call to 3 args (`void func_8011BA20(void *, s32, s32);` and `func_8011BA20(&scale, 0, 0x30);`) resolves the s5/s6 register swap and scores 60, but saved best stays 55 with the (semantically wrong) 4-arg call. Remaining 60-diff is only scheduling: target orders `lw a2(0x154); lw a3(0x158); lwc1 fv0(0x15C); andi a1` before `jal func_8026CB74`, candidate hoists the lwc1 before the lw a3. A local temp for arg10 before the call did not change output (per prior handoff). No C-level fix found; likely a scheduler artifact.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796940709.3997164,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Correct continuation 4ef0f0b92a9aae9ee7a6 rechecked at 60 with matched callee's s8 *func_8011BA20(s8 *, s8, s32) ABI; historical 55 draft's 4-argument prototype supplies the wrong register for the buffer. Only difference after correction: lwc1 of arg11 is ahead of lw a3 for arg10. Ordered nonvolatile captures and moving anim store after those captures gave identical output. Three volatile captures scored 480. Native float cast of u32 arg1 scored 360. Next step: on the corrected revision capture only arg10 and arg11 through volatile typed reads before the CB74 call, leaving arg9 an ordinary parameter read (untried due to automatic release).",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797231674.5569444,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Confirmed this session with score_permutations (only compile-capable tool working; compile_and_diff/compile_patch/compile_variants/compile_family/try_local_repairs all return harness 'Error executing tool'): 4-arg func_8011BA20 prototype scores 55 but is semantically wrong (ROM calls func_8011BA20(&scale,0,0x30) with 3 args: addiu a0,sp+0xD8 / a1=0 / a2=0x30). Correct 3-arg prototype scores 60 with the sole diff being lwc1 $f0,0x15C(sp) (arg11 for func_8026CB74) hoisted 2 rows before lw $a3,0x158(sp) (arg10); ROM order is addiu a0 / lw a2(154) / lw a3(158) / lwc1 f0(15C) / andi a1 / sw v0(7C) / jal / swc1 f0,10(sp).\n\nTried this session on corrected source, all identical 60: block-local f32 f11=arg11 immediately before call; s32 t10+ f32 f11 in both orders. Worse: struct AB {s32 a; f32 b;} accessed via pointer (340/670). Prior agents also tried volatile (300-480), comma expr (60), arg11+0.0f (260), arg10 via work.unk50 (326), t9/t10/t11 temps (60), anim-store reorder (60). No C-level fix found; likely needs a compiler/scheduler variant or a true RTL dependency that survives folding.\n\n[Released without compiling it once; notes not checked by a compile.] Saved best 55 uses a semantically wrong 4-arg func_8011BA20 prototype; the ROM makes a 3-arg call (a0=&scale, a1=0, a2=0x30). Corrected 3-arg source scores 60 with one residual scheduling diff (lwc1 arg11 hoisted before lw a3 arg10 at func_8026CB74). Extensive source-level attempts fail to change it (see function note). score_permutations works; compile_and_diff/compile_patch/compile_variants/compile_family/try_local_repairs fail with harness errors.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797481338.322423,
+  "score_before": 55,
+  "score_after": 55
+ },
+ {
+  "function": "func_8026C95C",
+  "text": "Best byte score 55 uses a WRONG 4-arg `void func_8011BA20(s32,void*,s32,s32)` prototype; the ROM calls func_8011BA20(&scale,0,0x30) with 3 args. Correct prototype `s8 *func_8011BA20(s8*,s8,s32)` with call `func_8011BA20((s8*)&scale,0,0x30)` (revision e21c0a70cbe3285af83b, score 60) removes ALL 9 register diffs (s5/s6 swap and a0/a1) \u2014 this is the semantically correct version and the right starting point. Its ONLY remaining diff is scheduling: candidate emits `lwc1 $f0,0x15c($sp)` (arg11) before `lw $a3,0x158($sp)` (arg10); target emits it after (target line 55). Target window: `addiu a0,sp+0x18; lw a2,0x154; lw a3,0x158; lwc1 fv0,0x15C; andi a1,s1,0xFF; sw v0,0x7C; jal func_8026CB74; swc1 fv0,0x10(sp)`. FAILED experiments: block-local temps for arg9/arg10 (identical, 60); do{}while(0) around calls (worse); `*(f32*)&arg11` (850 \u2014 forces spill, frame -0x138). Note: score weights reorders heavily (2 reorders = 60 vs 7 registers + 2 operands = 55), so the correct version scores worse despite fewer diff rows. arg11 is incoming stack arg at sp+0x15c, passed as 5th arg on outgoing stack at sp+0x10.\n3-arg func_8011BA20 (correct) plus block-local arg9/arg10 temps, do-while scopes, `*(f32 *)&arg11`.\nCorrect prototype removes all register diffs; only a 1-slot lwc1/lw-a3 reorder remains (score 60 vs 55 best).",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797505311.2950425,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0d0f3789b50ae8551892c2e76408fe472e2b80eb5860b25f3da1f337ab7a35b4"
  }
 ]
