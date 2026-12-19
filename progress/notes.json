@@ -9047,15 +9047,6 @@
   "score_after": 3350
  },
  {
-  "function": "func_802228F0",
-  "text": "Tried a flat rewrite (f32 copies from arg0 to arg1 with scale from D_8005EA2C+0x104, range checks against absolute constants at 0x200184/0x200188/0x20018C): score 2420, worse than saved best 700. Target loads the scale (lwc1 0x104($v0)) three times rather than once and places the 0x30/0x34 copies before the constant loads; the bool return uses bc1t, not a goto chain. Next step: reorder to re-load the scale per multiply and write the field copies in the target order, then retry the final compare as a single &&/|| expression.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795505202.8522904,
-  "score_before": 2420,
-  "score_after": 2420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_80231C20",
   "text": "Not matched. Best 2260 (69%) with a loop over 4 records of stride 0x28 from D_8005E910, a mask of bits from arg1 (signed, srav), two early-out tests on dot products using pointer fields at +0x10..+0x24. Target sets a3=mask=0, a2=i=0 first, then loads D_8005E910 (lui/addiu into v1), and the record loop is rotated with beql skipping to the increment. My version hoists the array address into a3 and offsets by 0x24, so the field loads get -0x10 style offsets; the loads themselves are the same. Tried: u8* record pointer (2460), s32 arg1 (2260).\ns32 arg1 plus u8* record walk with rec+=0x28, globals assigned from arg0[0..5].\n2260 (from 2460); address hoisting still differs.",
   "by": "claude-haiku-low-1",
@@ -49043,15 +49034,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:6afe3e1c014d3b2c1ace4e077d7d55e01b95e7d1ce9f115ee8ead74086712ea0"
  },
  {
-  "function": "func_802228F0",
-  "text": "Saved best remains 700/292 bytes. Rechecked at start. One relocation of 0x200184 before arg1+0x30 scored 2070; swapping the temp read before constant read scored 700, but was already judged. Local-repair variants for record layout, address temporary, temporary hoist, allocation lever, and goto scope all stayed 700; wrapping the straight-line prefix in do/while(0) scored 755. Final trial moved arg1+0x38 store after the 0x200188 store; scored 885 and shifted branch distances. Restore saved best. Main mismatch is final coordinate and bounds scheduling/register allocation: target evaluates multiply for arg0+0x28 and loads 0x200184, then reads arg1+0x30, stores +0x34, loads arg0+0x2C, loads 0x200188 and compares; it delays arg1+0x38 reload until later. Candidate differs in FPR assignment and control-flow layout. Further trials should separate volatile scale loads and structure the final bounds tests to retain early return branch.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795698925.6474113,
-  "score_before": 2070,
-  "score_after": 700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_802B0488",
   "text": "Not matched. Tried a cleaned rewrite (3 s32 loads into q[], a u8 buf[0x2C] passed to func_802A5D00, early return on func_80296738==0): scored 2141, worse than saved best 864. Main gap is the frame: target is addiu $sp,-0xb0 with s0/ra at 0xa0/0xa4, sdc1 $f20 at 0xa8, and a float array at 0x28-0x40 region. Candidate frame is 0x58. Next step: first get the frame size right with an f64 local plus an f32 array (a[7]-style) sized to reach 0xb0, then re-check register order. Also target does mtc1 $zero,$f20 then mfc1 $a1 (a 0.0 double passed as an int arg), so a u32 or s32 arg fed from 0.0f may be needed.",
   "by": "claude-haiku-low-9",
@@ -58581,15 +58563,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
  },
  {
-  "function": "func_802228F0",
-  "text": "Verified saved baseline score 700/292 bytes. Target reloads arg1+0x30 into fv1 before range tests; candidate reuses the earlier value and omits the lwc1. Relocating 0x200184 earlier worsened to 2070; statement group order and float temp merge left score unchanged.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795738030.200066,
-  "score_before": 700,
-  "score_after": 700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_80231C20",
   "text": "[Released without compiling it once; notes not checked by a compile.] Current saved candidate f80d107a8f0db2305955 rechecked score 265. Prior experiments and repairs in handoff did not improve; latest local repairs report no untried applicable variants. Target uses rotated loop with bit-clear beql and a2 increment delay slot; enabled body computes dot products via coefficient pointers. Remaining mismatch appears scheduling/codegen around loop and dot products. Older alternate score 2260 materially worse.",
   "by": "codex-gpt-6-luna-low-7",
@@ -65067,15 +65040,6 @@
   "created_at": 1795827645.9845128,
   "score_before": 265,
   "score_after": 265
- },
- {
-  "function": "func_802228F0",
-  "text": "Not matched. Best kept at saved 700. My clean rewrite (branches with lo/hi float temps, early return 0) scored 1140: the target does `lwc1 $f2,0x30($a1)` before the constant-sized stores and uses `bc1t`, while mine emits `move $v0,$zero` twice and `bc1f`. Next step: start from the saved 700 candidate and try to reproduce the reload of arg1+0x30 into $f2 before the range tests, keeping the `bc1t` branch form.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795827817.0904784,
-  "score_before": 1140,
-  "score_after": 1140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
  },
  {
   "function": "func_8021F064",
@@ -77745,15 +77709,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9bc03688773b23d9f19d0ea092c0df79318b2dae1ad1770da628a0def1c47a0a"
  },
  {
-  "function": "func_802228F0",
-  "text": "Best 345. Improvements: move s32 zero-stores at +0x1C/+0x2C after the float stores (700\u2192580); force arg1+0x30 reload via volatile (580\u2192345). Remaining: max in f2 not f3, val in f3 not f2; +0x38 store too early. Tried: decl swap, assignment swap, compare rewrite, inline bounds (760), typed reload (580).\nzero-store order; volatile reload; decl/assignment swaps; compare rewrite; inline bounds; typed reload\n700\u2192580\u2192345; later variants neutral or worse",
-  "by": "opencode-hy4-flash-free-19",
-  "created_at": 1795944640.4433842,
-  "score_before": 1140,
-  "score_after": 345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_802DCAF0",
   "text": "Session attempt (haiku-low): rewrite with sp[288] and structured returns scored 7025, worse than saved best 3876. Frame stayed at -0x150 (target -0x158), so a plain buffer-size bump does not fix it. The rewrite's arg2+0xE copy loop is a placeholder and is wrong. Next step: restore saved best via get_candidate(base=\"saved_best\"), then find which local makes the frame 0x158 (the 0x110 struct and the sp+0x114/0x116/0x117 fields) instead of bumping the buffer.\nEnlarged local buffer u8 sp[280] -> sp[288] and rewrote control flow as structured returns.\nScored 7025, worse than saved best 3876. Frame unchanged at -0x150 (target -0x158). Placeholder copy loop is wrong.",
   "by": "claude-haiku-low-30",
@@ -80293,15 +80248,6 @@
   "created_at": 1795954074.5316663,
   "score_before": 6244,
   "score_after": 6244
- },
- {
-  "function": "func_802228F0",
-  "text": "Stalled at 345 (73 target vs 74 ours insns). Tried this session: saved best recompiled (345), and moving the 0x200184 load after the volatile arg1+0x30 reload (still 345, same diff). Target wants 0x184 constant in $f3 and the arg1+0x30 reload in $f2; ours is the reverse. Earlier agents tried zero-store ordering, decl/assignment swaps, compare rewrites, and inline bounds without gain. Next step (untested): hoist the 0x2c read into a named local before the 0x28 multiply so the f0/f1 assignment changes, or try a float-typed bounds local instead of a direct 0x200184 deref.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795954135.5030963,
-  "score_before": 345,
-  "score_after": 345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
  },
  {
   "function": "func_80239480",
@@ -83829,14 +83775,6 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1a1a7f7f807f11aae6edf03d49cd21bffb1d22d7937a2e5ac06784995c6688a6"
- },
- {
-  "function": "func_802228F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session; no new compile. Saved best (345) is unverified in this session. Last compile of the candidate reported `D_8005EA2C` undeclared (the `extern void *D_8005EA2C;` line is present in the candidate, so the failure may be the compiler context rather than the source). Next step: compile saved_best once to confirm the current score and whether the undeclared error is real, then continue the zero-store / volatile reload ordering that the previous agent found.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795964345.7992263,
-  "score_before": 345,
-  "score_after": 345
  },
  {
   "function": "func_8022117C",
@@ -92229,15 +92167,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
-  "function": "func_802228F0",
-  "text": "Saved best remains 75. My clean f32* version scores 465 (74 vs 73 insns): p=D_8005EA2C hoisted, arg1[i] indexing, `hi=*(f32*)0x200184; x=*(volatile f32*)&arg1[12]` before arg1[14]/[15] stores, direct *(f32*)0x20018C in compares. Remaining: only fp reg swap (target hi in $f3, x in $f2; ours reversed), one extra insn, and the 0x3c/0x38 store order. Swapping hi/x load statement order made no difference. Next step: restore the 75 candidate and see whether it differs from my version in how arg1[13]/[14] are re-read.",
-  "by": "claude-sonnet-5-5-4",
-  "created_at": 1796166155.0384774,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_80234DC8",
   "text": "A clean rewrite scored 2905 against the saved best of 520, so restore saved_best. The rewrite used `f32 D_8005EA70[]`, an R1/R2 struct pointer and a local `base = arg0*0x22`. The target keeps arg0 in $a1 (`move $a1,$a0` before the bgez) and loads the D_8005EA70 address after the D_80061978 load. It also loads a float constant from 0x20 23A0 via `lui $at`, which my rewrite dropped. Next step: restore saved_best and add the float constant as an extern f32 or literal, which should restore the mul.s and lwc1 rows.",
   "by": "claude-sonnet-5-5-5",
@@ -98904,15 +98833,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1575853870782efa624cfa3a25a7612e6f941a7f9848ba20d458c8763ef91afc"
  },
  {
-  "function": "func_802228F0",
-  "text": "Releasing without a match: this session's remaining effort budget is too low to rebuild the 73-instruction body. My only compile was a 15-instruction stub (score 7040), which says nothing about the real residual. The saved best of 75 stands. Next step: rebuild the full body from the target assembly, starting from the saved 75 draft, and compile it once before judging register swaps. The first residual is c.lt.s operand order ($f0 vs $f2).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796209140.045558,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_802470A0",
   "text": "Not matched. Saved best remains 1225 (revision 9a04dfef3e70397a27ea). My clean rewrite (single p = D_203A10 + arg0*0x2C before the branch, flattened do/while scaffolding) compiles but scores 2970, worse. Target computes rec = D_8002DBD0 + arg1*16 via sll/addu and has a sllv $v0,$s1,$v0 shift by arg1 that is missing from the rewrite. Next step: restore saved_best and try rec = (Rec *)((u8 *)D_8002DBD0 + arg1 * 16) on the saved draft.",
   "by": "claude-haiku-low-38",
@@ -99217,14 +99137,6 @@
   "created_at": 1796210046.0909128,
   "score_before": 6317,
   "score_after": 6317
- },
- {
-  "function": "func_802228F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by this agent: the session's effort budget was too low to rebuild the 73-insn body. The saved best (75) stands. Next step: rebuild from the target assembly, starting from the saved draft, and compile once before judging register swaps. The first residual is `c.lt.s $f0,$f1` vs ours `c.lt.s $f2,$f1`.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796210050.6655638,
-  "score_before": 75,
-  "score_after": 75
  },
  {
   "function": "func_80221CE8",
@@ -115046,15 +114958,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:dbe062c02a82893b03fb8ccd426a4a8c979cefb405f4fd7ecd9b5ade900923ec"
  },
  {
-  "function": "func_802228F0",
-  "text": "Verified score 10, revision f67e73f43233783bdecd. Staging first third-column load before the zero store fixed order. Reusing its temporary for the 0x30 check fixed the later FP register swap, but first load/store now use f2 instead of f0. Next step: also assign the initial arg0+0 copy through xCheck to probe earlier temporary allocation while keeping the two existing xCheck assignments.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796352762.3585896,
-  "score_before": 75,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_80119C48",
   "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-low-38: Did not compile. The handed-off candidate is a raw m2c draft with odd `do {} while(0)` wrappers and a `__repair_loop_weight` marker; the last compile failed on pointer-from-integer warnings. Not attempted further this session. Next step: compile a cleaned version of the saved candidate (rev 0774d1834295862f0685, score 4315) and restore the lui $s6,%hi(D_800286A0) hoist, keeping D_800286A0 live across the loop.",
   "by": "claude-haiku-low-38",
@@ -123735,15 +123638,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
-  "function": "func_802228F0",
-  "text": "Score 10 baseline (rev d840b512): only diff is early xCheck load/store at arg0+0x18 -> arg1+8 in $f2 vs target $f0. Direct early store (no xCheck temp) fixes that row but swaps later max(0x200184)/$f2-x(dst30)/$f3 (score 90). Recipe used: dst rows of 4 floats (copy, src*global104, copy, 0), then dst3C=*(0x200188); bounds: if dst30>max184 || dst30<min18C return0; same for dst34, dst38 else return1. Next step: direct early store combined with making later x pseudo encountered before max (e.g. source-order x volatile-load before max load, or separate early temp + swapped later load order) so allocator keeps x=$f2, max=$f3, min=$f1 while early copy uses transient $f0. try_local_repairs variants were worse/equal (475/475/10).",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796529467.6872234,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_8023B104",
   "text": "Saved best 255: goto-loop1 + pointer store (*globalResult=t, globalResult=&D_8002C1B0 before loop) matches everything except lui $v0+addiu $s4,%lo (extra insn) vs target lui $s4,%hi / sw %lo($s4). Direct D=t in goto loop: 601 (lui reloaded in $v1 each iter, no $s4). KEY: do-while loop1 + direct D=t DOES hoist lui into a callee-saved reg (lui $s5,%hi in that attempt, score 1443) - confirms original is direct assignment + natural loop, hoisted hi-part. That attempt broke because removing globalResult decl + do-while shifted allocation (i->$s4, row->$s1, frame 0x30). Next step: do-while loop1 + direct D=t but keep declaration order (retain s32 *globalResult declaration, unused) to restore pseudo numbering s0=row,s1=i,s4=hi, frame 0x28; loop2 goto form matched perfectly, keep it.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -126171,14 +126065,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5cbc7de55d0d22a7e23e6a1ccdcde5133361ced21723eacbe801dc8618c7c244"
- },
- {
-  "function": "func_802228F0",
-  "text": "Tried local repairs on residual two-register diff (xCheck at $f0 target vs $f2 candidate): loop/goto/comma/symbol/volatile variants did not improve; comma_temporary_inline, symbol_base_unwrap and volatile_cast_unpin likely did not run before try budget exhausted. Next step: try those three families directly against rev f67e73f43233783bdecd, or use compiler_passes register allocation priority for the xCheck pseudo and merge its temp with a nearby $f0-resident value without changing the two-store order.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796563574.9170768,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_802203FC",
@@ -135049,15 +134935,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
-  "function": "func_802228F0",
-  "text": "Baseline score 10: ONLY diff is first xCheck load/store $f2 vs target $f0 (rows 8/10). Tried this session: try_local_repairs comma_temporary_inline=10 equal, symbol_base_unwrap=70, volatile_cast_unpin=260 (all worse/no-op). KEY FINDING: inlining the first copy as direct store (arg1+8 = arg0+0x18, score 90) FIXES rows 8/10 to $f0 but (a) scheduler emits sw zero and swc1 in wrong relative order in BOTH statement orders tried (target: load, sw zero 0xC, swc1 8) and (b) swaps later temp_fv1f/xCheck registers ($f3/$f2 -> $f2/$f3, comparisons rows 36-64). Next step (untested): from baseline, assign first copy to temp_fv0_2 instead of xCheck (temp_fv0_2 = arg0+0x18; zero-store; arg1+8=temp_fv0_2) - temp_fv0_2 later holds check values in $f0 in target, so its pseudo may allocate $f0 while keeping load/store separated for scheduling; if the $f2/$f3 swap also appears, try swapping declaration order of temp_fv1f and xCheck.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796765191.164362,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_80230AA8",
   "text": "Baseline rev 3caacc6f8845bd9df609 score 245 rechecked (83/83 insns). Diff: 19 rows, head allocation - target: move $a2,$a0; addiu $v0,$a2,0xff; srl $t3,$v0,8 (size pseudo in $a2, count in $t3), ori $t4 at row24 (second-loop setup), i in $a0 throughout inner indexes (addu $v0,$a0,$v1); candidate: addiu/srl on $a0, ori $t4 early row9, __repair_entry_i pseudo in $a2 used for inner indexes, fill j in $a2. TRIED this session (all worse, do not repeat): (1) sz=size copy + direct count expr + const moved before 2nd loop = 1210; (2) const assignment moved before 2nd loop ALONE = 710 and drops an insn (82 vs 83) - the top-of-function const statement placement is load-bearing for the 245 score; (3) removing __repair_entry_i, using i+j and j for fill = 465 (82 insns, count/const regs shift to $t2/$t3). Next step (untested): isolate a dedicated tmp variable for size+0xFF (tmp=size+0xFF; count=tmp>>8) while KEEPING `const_0xffff=0xFFFF` attached to that same top statement exactly as baseline, and declare tmp FIRST among locals - target's move $a2,$a0 suggests size's pseudo allocated $a2 because a dedicated size-derived pseudo exists before i's pseudo is created.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136437,14 +136314,6 @@
   "created_at": 1796781331.1427448,
   "score_before": 845,
   "score_after": 845
- },
- {
-  "function": "func_802228F0",
-  "text": "Deep permuter: score 10 \u2192 10; 0 improvements; 1470 candidates tested; 0 cached skips; 0 rejected; 683s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673565",
-  "created_at": 1796781406.9373605,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_802748D4",
@@ -139084,15 +138953,6 @@
   "score_before": 1140,
   "score_after": 1140,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:36d7d417b000b554ac52e08533d902e99e1ef3c32013374b1964e83ff67151b9"
- },
- {
-  "function": "func_802228F0",
-  "text": "Baseline 10 restored. Key new finding: replacing first `xCheck = load; zero; store xCheck` with a block-local temp `f32 t = load; zero; store t;` fixes the $f2->$f0 diff at rows 8/10 but flips later parity (rows 35-63: temp_fv1f/xCheck $f2/$f3 swapped vs target), net 30. The two diffs are coupled through pseudo numbering: xCheck's first assignment anchors its allocation. Next step is in next_experiment (untested).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796862458.8167417,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
  },
  {
   "function": "func_80230AA8",
@@ -145409,15 +145269,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
  },
  {
-  "function": "func_802228F0",
-  "text": "Tried the handoff's 3 suggested local-repair families against rev f67e73f4 (budget 3): comma_temporary_inline (drop temp_fv0f, inline *(f32*)0x20018C) = score 10 unchanged (0 diff rows changed, 2 mismatch rows); symbol_base_unwrap (direct D_8005EA2C instead of &D_8005EA2C) = 70 worse; volatile_cast_unpin (drop volatile on the arg1+0x30 reload) = 260 worse. Baseline retained at 10. Remaining mismatch window: target `lwc1 $f0,0x24($a0); swc1 $f0,0x30($a1)` vs candidate `$f2` (the value copied into arg1->f30 / later reloaded as xCheck), plus 2 more rows. The volatile on that reload is load-bearing for the current allocation.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796943472.5857024,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
   "function": "func_80230AA8",
   "text": "Verified saved best (3cbdaa03) at 160: 23 diff rows, 20 register. Key rows: target prologue `move $a2,$a0` (size kept in a2; count computed into $t3), then $t4=0xFFFF, $t2=count&0xFFFF; candidate has count in $t4, 0xFFFF in $t2, mask16 in $t3, and its `move $a2,$a0` happens later (from `__repair_entry_i = i`), with `addu $v0,$a2,$v1` where target has `$a0`. Tried this claim: a clean rewrite with no __repair_entry_i and `i + j` indexing = 800 (worse; lost a2/t3 structure); reordering declarations `u16 count; u16 const_0xffff;` = 160 unchanged (0 rows). Budget exhausted. Untested: move `const_0xffff = 0xFFFF;` after `count = i >> 8;`, and drop `__repair_entry_i` in the check loop only (keep everything else from 3cbdaa03) to remove the late a2 copy.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -148624,14 +148475,6 @@
   "score_after": 1495
  },
  {
-  "function": "func_802228F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1330 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1655 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797046242.7614038,
-  "score_before": 10,
-  "score_after": 1330
- },
- {
   "function": "func_802B33D8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3455 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3955 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -151415,14 +151258,6 @@
   "created_at": 1797483343.9419315,
   "score_before": 160,
   "score_after": 160
- },
- {
-  "function": "func_802228F0",
-  "text": "Handwritten-looking register-allocation residue after ~705 trials; source-submission compile tools errored all session so no fresh compile could be recorded to satisfy release. Score 10: only the 0x18(a0)->8(a1) copy uses $f2 versus target $f0; volatile 0x30 reload is load-bearing.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797483394.8447917,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_8023E7C4",
@@ -156248,6 +156083,171 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Backend down: compile_and_diff x2 failed with tool.execution errors; no source/score/revision changed. This is a near-match at score 10: ONLY remaining diff is the 5th call argument's reload, target `lw $t0,0x24($sp)` + `sw $t0,0x10($sp)` vs candidate using `$v0`; everything else byte-matches. Baseline revision 65a28d92fd7d8bdd8a0c rechecks at 10. Previous deep permuter tried 1614 candidates with zero improvements; loop_weight_scope local repairs scored 355 (worse). sp20 layout: unk_00@0x20, unk_02@0x22, unk_04@0x24; the 5th arg is sp20.unk_04 (u32). Next: try a separately-declared u32 temp for the argument loaded from sp20.unk_04 inside the loop, or a typed pointer read, and use compiler_passes(greg) to compare pseudo priorities before editing.",
   "by": "opencode-hy4-flash-14",
   "created_at": 1797482880.7024302,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Tried a flat rewrite (f32 copies from arg0 to arg1 with scale from D_8005EA2C+0x104, range checks against absolute constants at 0x200184/0x200188/0x20018C): score 2420, worse than saved best 700. Target loads the scale (lwc1 0x104($v0)) three times rather than once and places the 0x30/0x34 copies before the constant loads; the bool return uses bc1t, not a goto chain. Next step: reorder to re-load the scale per multiply and write the field copies in the target order, then retry the final compare as a single &&/|| expression.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795505202.8522904,
+  "score_before": 2420,
+  "score_after": 2420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Saved best remains 700/292 bytes. Rechecked at start. One relocation of 0x200184 before arg1+0x30 scored 2070; swapping the temp read before constant read scored 700, but was already judged. Local-repair variants for record layout, address temporary, temporary hoist, allocation lever, and goto scope all stayed 700; wrapping the straight-line prefix in do/while(0) scored 755. Final trial moved arg1+0x38 store after the 0x200188 store; scored 885 and shifted branch distances. Restore saved best. Main mismatch is final coordinate and bounds scheduling/register allocation: target evaluates multiply for arg0+0x28 and loads 0x200184, then reads arg1+0x30, stores +0x34, loads arg0+0x2C, loads 0x200188 and compares; it delays arg1+0x38 reload until later. Candidate differs in FPR assignment and control-flow layout. Further trials should separate volatile scale loads and structure the final bounds tests to retain early return branch.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795698925.6474113,
+  "score_before": 2070,
+  "score_after": 700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Verified saved baseline score 700/292 bytes. Target reloads arg1+0x30 into fv1 before range tests; candidate reuses the earlier value and omits the lwc1. Relocating 0x200184 earlier worsened to 2070; statement group order and float temp merge left score unchanged.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795738030.200066,
+  "score_before": 700,
+  "score_after": 700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Not matched. Best kept at saved 700. My clean rewrite (branches with lo/hi float temps, early return 0) scored 1140: the target does `lwc1 $f2,0x30($a1)` before the constant-sized stores and uses `bc1t`, while mine emits `move $v0,$zero` twice and `bc1f`. Next step: start from the saved 700 candidate and try to reproduce the reload of arg1+0x30 into $f2 before the range tests, keeping the `bc1t` branch form.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795827817.0904784,
+  "score_before": 1140,
+  "score_after": 1140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Best 345. Improvements: move s32 zero-stores at +0x1C/+0x2C after the float stores (700\u2192580); force arg1+0x30 reload via volatile (580\u2192345). Remaining: max in f2 not f3, val in f3 not f2; +0x38 store too early. Tried: decl swap, assignment swap, compare rewrite, inline bounds (760), typed reload (580).\nzero-store order; volatile reload; decl/assignment swaps; compare rewrite; inline bounds; typed reload\n700\u2192580\u2192345; later variants neutral or worse",
+  "by": "opencode-hy4-flash-free-19",
+  "created_at": 1795944640.4433842,
+  "score_before": 1140,
+  "score_after": 345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Stalled at 345 (73 target vs 74 ours insns). Tried this session: saved best recompiled (345), and moving the 0x200184 load after the volatile arg1+0x30 reload (still 345, same diff). Target wants 0x184 constant in $f3 and the arg1+0x30 reload in $f2; ours is the reverse. Earlier agents tried zero-store ordering, decl/assignment swaps, compare rewrites, and inline bounds without gain. Next step (untested): hoist the 0x2c read into a named local before the 0x28 multiply so the f0/f1 assignment changes, or try a float-typed bounds local instead of a direct 0x200184 deref.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795954135.5030963,
+  "score_before": 345,
+  "score_after": 345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Low-effort session; no new compile. Saved best (345) is unverified in this session. Last compile of the candidate reported `D_8005EA2C` undeclared (the `extern void *D_8005EA2C;` line is present in the candidate, so the failure may be the compiler context rather than the source). Next step: compile saved_best once to confirm the current score and whether the undeclared error is real, then continue the zero-store / volatile reload ordering that the previous agent found.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795964345.7992263,
+  "score_before": 345,
+  "score_after": 345
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Saved best remains 75. My clean f32* version scores 465 (74 vs 73 insns): p=D_8005EA2C hoisted, arg1[i] indexing, `hi=*(f32*)0x200184; x=*(volatile f32*)&arg1[12]` before arg1[14]/[15] stores, direct *(f32*)0x20018C in compares. Remaining: only fp reg swap (target hi in $f3, x in $f2; ours reversed), one extra insn, and the 0x3c/0x38 store order. Swapping hi/x load statement order made no difference. Next step: restore the 75 candidate and see whether it differs from my version in how arg1[13]/[14] are re-read.",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796166155.0384774,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Releasing without a match: this session's remaining effort budget is too low to rebuild the 73-instruction body. My only compile was a 15-instruction stub (score 7040), which says nothing about the real residual. The saved best of 75 stands. Next step: rebuild the full body from the target assembly, starting from the saved 75 draft, and compile it once before judging register swaps. The first residual is c.lt.s operand order ($f0 vs $f2).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796209140.045558,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by this agent: the session's effort budget was too low to rebuild the 73-insn body. The saved best (75) stands. Next step: rebuild from the target assembly, starting from the saved draft, and compile once before judging register swaps. The first residual is `c.lt.s $f0,$f1` vs ours `c.lt.s $f2,$f1`.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796210050.6655638,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Verified score 10, revision f67e73f43233783bdecd. Staging first third-column load before the zero store fixed order. Reusing its temporary for the 0x30 check fixed the later FP register swap, but first load/store now use f2 instead of f0. Next step: also assign the initial arg0+0 copy through xCheck to probe earlier temporary allocation while keeping the two existing xCheck assignments.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796352762.3585896,
+  "score_before": 75,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Score 10 baseline (rev d840b512): only diff is early xCheck load/store at arg0+0x18 -> arg1+8 in $f2 vs target $f0. Direct early store (no xCheck temp) fixes that row but swaps later max(0x200184)/$f2-x(dst30)/$f3 (score 90). Recipe used: dst rows of 4 floats (copy, src*global104, copy, 0), then dst3C=*(0x200188); bounds: if dst30>max184 || dst30<min18C return0; same for dst34, dst38 else return1. Next step: direct early store combined with making later x pseudo encountered before max (e.g. source-order x volatile-load before max load, or separate early temp + swapped later load order) so allocator keeps x=$f2, max=$f3, min=$f1 while early copy uses transient $f0. try_local_repairs variants were worse/equal (475/475/10).",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796529467.6872234,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Tried local repairs on residual two-register diff (xCheck at $f0 target vs $f2 candidate): loop/goto/comma/symbol/volatile variants did not improve; comma_temporary_inline, symbol_base_unwrap and volatile_cast_unpin likely did not run before try budget exhausted. Next step: try those three families directly against rev f67e73f43233783bdecd, or use compiler_passes register allocation priority for the xCheck pseudo and merge its temp with a nearby $f0-resident value without changing the two-store order.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796563574.9170768,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Baseline score 10: ONLY diff is first xCheck load/store $f2 vs target $f0 (rows 8/10). Tried this session: try_local_repairs comma_temporary_inline=10 equal, symbol_base_unwrap=70, volatile_cast_unpin=260 (all worse/no-op). KEY FINDING: inlining the first copy as direct store (arg1+8 = arg0+0x18, score 90) FIXES rows 8/10 to $f0 but (a) scheduler emits sw zero and swc1 in wrong relative order in BOTH statement orders tried (target: load, sw zero 0xC, swc1 8) and (b) swaps later temp_fv1f/xCheck registers ($f3/$f2 -> $f2/$f3, comparisons rows 36-64). Next step (untested): from baseline, assign first copy to temp_fv0_2 instead of xCheck (temp_fv0_2 = arg0+0x18; zero-store; arg1+8=temp_fv0_2) - temp_fv0_2 later holds check values in $f0 in target, so its pseudo may allocate $f0 while keeping load/store separated for scheduling; if the $f2/$f3 swap also appears, try swapping declaration order of temp_fv1f and xCheck.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796765191.164362,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Deep permuter: score 10 \u2192 10; 0 improvements; 1470 candidates tested; 0 cached skips; 0 rejected; 683s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673565",
+  "created_at": 1796781406.9373605,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Baseline 10 restored. Key new finding: replacing first `xCheck = load; zero; store xCheck` with a block-local temp `f32 t = load; zero; store t;` fixes the $f2->$f0 diff at rows 8/10 but flips later parity (rows 35-63: temp_fv1f/xCheck $f2/$f3 swapped vs target), net 30. The two diffs are coupled through pseudo numbering: xCheck's first assignment anchors its allocation. Next step is in next_experiment (untested).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796862458.8167417,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Tried the handoff's 3 suggested local-repair families against rev f67e73f4 (budget 3): comma_temporary_inline (drop temp_fv0f, inline *(f32*)0x20018C) = score 10 unchanged (0 diff rows changed, 2 mismatch rows); symbol_base_unwrap (direct D_8005EA2C instead of &D_8005EA2C) = 70 worse; volatile_cast_unpin (drop volatile on the arg1+0x30 reload) = 260 worse. Baseline retained at 10. Remaining mismatch window: target `lwc1 $f0,0x24($a0); swc1 $f0,0x30($a1)` vs candidate `$f2` (the value copied into arg1->f30 / later reloaded as xCheck), plus 2 more rows. The volatile on that reload is load-bearing for the current allocation.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796943472.5857024,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1330 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 1655 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797046242.7614038,
+  "score_before": 10,
+  "score_after": 1330
+ },
+ {
+  "function": "func_802228F0",
+  "text": "Handwritten-looking register-allocation residue after ~705 trials; source-submission compile tools errored all session so no fresh compile could be recorded to satisfy release. Score 10: only the 0x18(a0)->8(a1) copy uses $f2 versus target $f0; volatile 0x30 reload is load-bearing.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797483394.8447917,
   "score_before": 10,
   "score_after": 10
  }
