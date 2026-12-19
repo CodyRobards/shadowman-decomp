@@ -16,7 +16,7 @@ extern u16 D_80059880;
 void func_8022F430(void) {
     u32 i;
     s16 *list;
-    s16 *p;
+    s32 j;
 
     func_8022F60C();
     if (D_80000318 > 0x400000) {
@@ -39,11 +39,11 @@ void func_8022F430(void) {
     }
     list = (D_80000318 > 0x400000) ? D_2021A0 : D_2021F4;
     if (*list != -1) {
-        p = list;
+        j = 0;
         do {
         s32 anim;
         s32 found;
-        anim = D_8003A4F4[*p++].anim;
+        anim = D_8003A4F4[list[j++]].anim;
         found = 0;
 
         for (i = 0; i < 0x76C; i++) {
@@ -62,6 +62,6 @@ void func_8022F430(void) {
                 }
             }
         } } while (0); } while (0); } while (0);
-        } while (*p != -1);
+        } while (list[j] != -1);
     }
 }
