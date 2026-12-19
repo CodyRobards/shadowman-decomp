@@ -14072,14 +14072,6 @@
   "score_after": null
  },
  {
-  "function": "func_80288780",
-  "text": "No C draft or table data can be generated in the current project: jtbl_2150D0 at 0x002150D0 is not loaded, and read_data/resolve_addresses confirm the address is unknown. Target is a 427-instruction large switch dispatch (lbu state 0x3B; sltiu <0x16; indirect jump), bodies appear in table order through the assembly. No valid compile candidate available. Existing startup failure explicitly states imported game data has no bytes at the jump table address and it must be added to the project (memory_regions.json for overlay) or hand reconstructed.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795546225.053529,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80294F10",
   "text": "Released unmatched. Measured: the m2c draft's control flow is invalid C, and my stub compile scores 39142 (11 of 397 instructions emitted). The saved best is 20673; restore it with get_candidate(base=\"saved_best\") before continuing. The target has a 0xd8-byte frame with s0-s5/fp saved at 0xb0\u20130xd4 and an outer loop over arg3 with 12-byte rows (0xC stride). Next step: rebuild the outer row loop and the arg0->0x2010 branch from the target assembly, using a single f32 local array for the frame instead of the union, and compile only the first branch.",
   "by": "claude-haiku-low-4",
@@ -53561,15 +53553,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:229ef709332bb19d5aa9e907d13bddb0762e62d28d1ccc19d070328eca72af3a"
  },
  {
-  "function": "func_80288780",
-  "text": "The project lacks the jump-table bytes at 0x002150D0, so the generated C omits the 22-case switch body. Correcting the candidate's byte-offset cast makes it compile, but it emits 75/427 instructions (15.8%, score 35939). The target assembly confirms `lbu state+0x3B`, bounds check `< 0x16`, then indirect dispatch.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795718491.8727329,
-  "score_before": 35939,
-  "score_after": 35939,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
- },
- {
   "function": "func_80255FC0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: a low-effort run that only reviewed the saved best (revision 3489fe021d38a71edb8e, rechecked 1865). Handoff from prior agents still applies: the target uses signed /10 and %10 of a u16 cast to s16 (magic 0x66666667), and its table index is (q-1)*3+rem scaled by 4 from D_8002DF48. Next step: compile the saved best once with try_local_repairs(compare=true) to find the largest remaining row group before trying new rewrites.",
   "by": "claude-haiku-low-1",
@@ -71215,15 +71198,6 @@
   "score_before": 39144,
   "score_after": 39144,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:36d7d417b000b554ac52e08533d902e99e1ef3c32013374b1964e83ff67151b9"
- },
- {
-  "function": "func_80288780",
-  "text": "Blocked on data: jump-table bytes at 0x002150D0 (22 entries, switch on state+0x3B, bounds check <0x16) are not in the project. Compiled the saved candidate: 75/427 instructions, score 35939 (stub without switch bodies). Next step: import the table bytes via memory_regions.json for the overlay, regenerate the m2c draft, then write the 22 case bodies in table order.\nCompiled the saved candidate with the byte-offset cast; it emits only the prologue, the state load, and the bounds check, with no case bodies.\nScore 35939, 75 of 427 instructions. Differences are the missing jal/branch structure and the frame size (-0x28 target vs -0x20 candidate).",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795878558.9959662,
-  "score_before": 35939,
-  "score_after": 35939,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
  },
  {
   "function": "func_802A2E54",
@@ -118047,15 +118021,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:36d7d417b000b554ac52e08533d902e99e1ef3c32013374b1964e83ff67151b9"
  },
  {
-  "function": "func_80288780",
-  "text": "Auto-release at 5/5. Saved rev a14347e588974fa7422e, score 1180, 427/427 instructions. Assembled all 19 distinct switch case bodies, including case 9's shared second/third argument. The 22 entry ROM table at D_002150D0 is needed to map provisional labels and link/verify the generated .rdata; the data readers are unavailable. Explicit calls in the action and pointer if/else arms and a separate damagedActor plus signed remaining local resolved those diff blocks. Isolating the case 4 flags load/AND/store in a u32 local produced byte-identical output to the 1180 baseline. Next step: keep this revision and try assigning the case 4 tuning table base to tuning first, then advancing it by a separately read actor->unk40 before func_80274000. The target loads the base in $a0 before scaling; current C loads it later in $v1.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796417479.7708395,
-  "score_before": 2680,
-  "score_after": 1180,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
- },
- {
   "function": "func_80278900",
   "text": "Cannot get closer under the current profile. Best 1050 (rev ef0076eba369d8f95ec5). The `r = func_80113AD0() % total` lowers to divu + bnez/break 7 guards, but the target uses bare signed `div` with no guard. This is the accepted SN64 toolchain blocker (no C shape reproduces a bare signed div under sn-n64-281 + asn64). The remaining branch-target mismatch follows from the guard expansion. Next step: decide whether the SN64 profile can accept a bare signed div; if so, recheck the switch/else-chain layout.",
   "by": "claude-haiku-low-38",
@@ -137896,15 +137861,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
  },
  {
-  "function": "func_80288780",
-  "text": "Best verified candidate remains score 770. Tried changing the case-4 flag mask to `actor->unk44 &= ~0x8000` and equivalent explicit assignment; first scored 775 and second produced identical diff. Original best has only the unresolved dispatch-table address plus small register/order issues. The target loads jtbl_2150D0 at 0x002150D0; candidate uses D_8007AFF8 because table data is unknown/unloaded. Do not spend further attempts on equivalent mask spelling until table data is available.\nCurrent revision includes equivalent explicit mask assignment; no assembly change from prior 775 candidate, score 775. Previous best 770 is the unmodified inherited switch source.\nNo improvement. Case-4 mask alternative did not alter assembly; restoring saved_best gives 770. Address dispatch table remains the primary mismatch.",
-  "by": "opencode-gpt-6-luna-low-1",
-  "created_at": 1796848962.5095985,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
- },
- {
   "function": "func_80283BE0",
   "text": "Best rechecked candidate score 750, 373 instructions. Main function logic and switches reconstructed, but remaining layout discrepancy around actor fields: target state byte is offset 0x3B and candidate emits offset 0x3C for switch; same mismatch for an inner state check. Correcting field order by moving state earlier regressed score to 1200 because it shifted several other fields (0x40 etc), then restoring original layout returns score 750. Only measured meaningful edit: keep mode at 0x38, state should likely be distinct actor byte at 0x3B without disrupting offsets; assess struct padding/field names carefully. Target additionally accesses display/data pointer at 0x214D00 while candidate materializes global Actor* address; likely jump table relocation/data declaration interaction. Last compile did not improve and hit 3/4 move-on. Next step: model actor layout with explicit fields/padding based on matched helpers, and correct global jump table declaration/data mapping before attempting full rewrite.",
   "by": "opencode-gpt-6-luna-low-1",
@@ -138881,15 +138837,6 @@
   "created_at": 1796860344.0867968,
   "score_before": 500,
   "score_after": 500
- },
- {
-  "function": "func_80288780",
-  "text": "Saved best 770 (98.1%) = brace-mask revision ca5d3cb5f7c3b3d54bf0. Two residual issues: (1) switch jump table: target dispatch references D_002150D0 (jtbl at 0x002150D0, data not loaded in project); candidate generates its own 88-byte .rdata table and the lui/addiu %hi/%lo rows count as operand mismatches \u2014 needs the table data symbol resolved, not a C change. (2) case 4 register mirror: target `lui $v1,0xffff; lw $v0,0x44($a0); ori $v1; and $v0,$v0,$v1` (value in v0, mask in v1), candidate mirrors (mask v0/value v1). Tried every mask spelling (x &= ~0x8000; x = x & 0xFFFF7FFF; 0xFFFF7FFF & x; named value temp; named mask temp) \u2014 ALL produce byte-identical instructions; the mirror is not a spelling issue. Next step: look at what differs in the register environment before case 4 (actor base caching in $s2, switch state in $v1) \u2014 e.g. how earlier cases keep D_8007AFF8 loaded, since that decides which v-reg is free.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796860345.0276532,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
  },
  {
   "function": "func_8024BF14",
@@ -142960,15 +142907,6 @@
   "created_at": 1796886803.3627436,
   "score_before": 6346,
   "score_after": 6346
- },
- {
-  "function": "func_80288780",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 128; 5 differing rows (5 register; advisory).\nTarget: lui $v1, 0xffff\nCandidate: lui $v0, 0xffff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $s2, 0x8008\n  = lw $a0, -0x5008($s2)\nr T: lui $v1, 0xffff | C: lui $v0, 0xffff\nr T: lw $v0, 0x44($a0) | C: lw $v1, 0x44($a0)\nr T: ori $v1, $v1, 0x7fff | C: ori $v0, $v0, 0x7fff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved best 470 (rev 93bc956eb3812c6f3a44): only 4 regalloc rows differ, all in case 4 mask `actor->unk44 & ~0x8000` (target insns 128-131: mask const in $v1, field lw in $v0, and $v0,$v0,$v1; candidate: mask in $v0, field in $v1, and $v0,$v1,$v0). Tried 6 spellings (plain &=, hex 0xFFFF7FFF, temp-first, temp-field-first, u32 temp) \u2014 all scored 475, worse. Jump table already fixed via manual computed goto through extern jtbl_2150D0 + static keepAlive &&label array + u8 state local (see share_knowledge proposal). Next step: try declaration_order / temporaries local repairs on the mask temp (e.g. declare the mask temp among function-top locals in a different position), or try_local_repairs(compare=true) anchored at the mask line.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796886817.2926564,
-  "score_before": 770,
-  "score_after": 470,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
  },
  {
   "function": "func_80288F70",
@@ -153147,15 +153085,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f9a1bdf4f57930bb7ccf13d2c1ee36a84fa6386b91d56d5e18d428ed5c03cb37"
  },
  {
-  "function": "func_80288780",
-  "text": "Best 470 (98.8%), 427 insns both sides, 4 register-only diffs never resolved. All 4 are at target instructions 128-131 in Lcase4:\nTARGET: lui $v1,0xffff; lw $v0,0x44($a0); ori $v1,$v1,0x7fff; and $v0,$v0,$v1; jal func_80275244; sw $v0,0x44($a0) [delay slot]; andi $s0,$v0,0xFF\nOURS:   lui $v0,0xffff; lw $v1,0x44($a0); ori $v0,$v0,0x7fff; and $v0,$v1,$v0\ni.e. the 0xFFFF7FFF mask must be in $v1 and the actor->unk44 load/AND result in $v0.\nTried: swapping C AND operand order (no effect; commutative canonicalization); six split-local variants (all 475 with 5 diffs \u2014 mask still $v0, result moved to $v1, `sw $v1`); try_local_repairs on pointer_integer_phase_union/paired_integer_lifetimes/split_integer_lifetime (no untried applicable repairs); prove_chain (hit 200-judge cap, no improvement). Target's `lui $v0,0x8008` vs ours `%hi(D_8007AFF8)` is relocation rendering only. Worse candidate 8702c671 (475) explored; saved_best 93bc956e restored.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797499556.5877585,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
- },
- {
   "function": "func_802BD70C",
   "text": "Best 3577. All D_800453D8/D_8007559C/D_80044EB0 prologue loads now match. Remaining first mismatch: target `sw $zero,0x134($sp)` (objectIndex in blez delay slot) + `sw $t1,0x138($sp)` (sp138=flagsOut at sp+0xD0); ours `sw $zero,0x130($sp)` and no sp138 spill. Target has `bc1f .L5e4` with `swc1 $f1,0x130($sp)` in its delay slot (a dead-looking float store of the plane-distance value); ours has `bc1fl` with `addiu $s7,$s7,0x58` in the slot and no 0x130 store. Forcing that store with `volatile f32 planeDistance` or reading planeDistance in the if did NOT change assembly. Suspect the original declares a 4th/5th float array element at 0x130 (e.g. sp120[4]) rather than a scalar planeDistance. Target prologue order: D_800453D8, D_8007559C, D_80044EB0, D_8006196C, D_8005EA80, D_8007BE68. 93 register diffs remain, plus operand swaps at rows 184/186 (target D_8005EA50 vs ours 0x218150 and vice versa). fabsf is an implicit builtin (warning only, compiles fine).\ncolliderBase early-reference cast (worse, 4192); moving D_8007559C/D_80075568 computation into the first if-block (win: 3847->3577); swapping D_8005EA80 vs D_8007BE68 statement order (no assembly change); using planeDistance in the if (no change); volatile f32 planeDistance (worse, 3760)\nPrologue address order now matches target (D_800453D8 first). First mismatch moved from row 3 to row 63. Best 3577 (91.1%), 412 vs 405 insns. Move-on 3/4.",
   "by": "opencode-hy4-flash-13",
@@ -156250,5 +156179,76 @@
   "score_before": 3140,
   "score_after": 3140,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:21241f30158e7cd07bd6506f1490b54946956feb7951c625c2b4cf0eb0d9c45a"
+ },
+ {
+  "function": "func_80288780",
+  "text": "No C draft or table data can be generated in the current project: jtbl_2150D0 at 0x002150D0 is not loaded, and read_data/resolve_addresses confirm the address is unknown. Target is a 427-instruction large switch dispatch (lbu state 0x3B; sltiu <0x16; indirect jump), bodies appear in table order through the assembly. No valid compile candidate available. Existing startup failure explicitly states imported game data has no bytes at the jump table address and it must be added to the project (memory_regions.json for overlay) or hand reconstructed.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795546225.053529,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80288780",
+  "text": "The project lacks the jump-table bytes at 0x002150D0, so the generated C omits the 22-case switch body. Correcting the candidate's byte-offset cast makes it compile, but it emits 75/427 instructions (15.8%, score 35939). The target assembly confirms `lbu state+0x3B`, bounds check `< 0x16`, then indirect dispatch.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795718491.8727329,
+  "score_before": 35939,
+  "score_after": 35939,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
+ },
+ {
+  "function": "func_80288780",
+  "text": "Blocked on data: jump-table bytes at 0x002150D0 (22 entries, switch on state+0x3B, bounds check <0x16) are not in the project. Compiled the saved candidate: 75/427 instructions, score 35939 (stub without switch bodies). Next step: import the table bytes via memory_regions.json for the overlay, regenerate the m2c draft, then write the 22 case bodies in table order.\nCompiled the saved candidate with the byte-offset cast; it emits only the prologue, the state load, and the bounds check, with no case bodies.\nScore 35939, 75 of 427 instructions. Differences are the missing jal/branch structure and the frame size (-0x28 target vs -0x20 candidate).",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795878558.9959662,
+  "score_before": 35939,
+  "score_after": 35939,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
+ },
+ {
+  "function": "func_80288780",
+  "text": "Auto-release at 5/5. Saved rev a14347e588974fa7422e, score 1180, 427/427 instructions. Assembled all 19 distinct switch case bodies, including case 9's shared second/third argument. The 22 entry ROM table at D_002150D0 is needed to map provisional labels and link/verify the generated .rdata; the data readers are unavailable. Explicit calls in the action and pointer if/else arms and a separate damagedActor plus signed remaining local resolved those diff blocks. Isolating the case 4 flags load/AND/store in a u32 local produced byte-identical output to the 1180 baseline. Next step: keep this revision and try assigning the case 4 tuning table base to tuning first, then advancing it by a separately read actor->unk40 before func_80274000. The target loads the base in $a0 before scaling; current C loads it later in $v1.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796417479.7708395,
+  "score_before": 2680,
+  "score_after": 1180,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
+ },
+ {
+  "function": "func_80288780",
+  "text": "Best verified candidate remains score 770. Tried changing the case-4 flag mask to `actor->unk44 &= ~0x8000` and equivalent explicit assignment; first scored 775 and second produced identical diff. Original best has only the unresolved dispatch-table address plus small register/order issues. The target loads jtbl_2150D0 at 0x002150D0; candidate uses D_8007AFF8 because table data is unknown/unloaded. Do not spend further attempts on equivalent mask spelling until table data is available.\nCurrent revision includes equivalent explicit mask assignment; no assembly change from prior 775 candidate, score 775. Previous best 770 is the unmodified inherited switch source.\nNo improvement. Case-4 mask alternative did not alter assembly; restoring saved_best gives 770. Address dispatch table remains the primary mismatch.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796848962.5095985,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
+ },
+ {
+  "function": "func_80288780",
+  "text": "Saved best 770 (98.1%) = brace-mask revision ca5d3cb5f7c3b3d54bf0. Two residual issues: (1) switch jump table: target dispatch references D_002150D0 (jtbl at 0x002150D0, data not loaded in project); candidate generates its own 88-byte .rdata table and the lui/addiu %hi/%lo rows count as operand mismatches \u2014 needs the table data symbol resolved, not a C change. (2) case 4 register mirror: target `lui $v1,0xffff; lw $v0,0x44($a0); ori $v1; and $v0,$v0,$v1` (value in v0, mask in v1), candidate mirrors (mask v0/value v1). Tried every mask spelling (x &= ~0x8000; x = x & 0xFFFF7FFF; 0xFFFF7FFF & x; named value temp; named mask temp) \u2014 ALL produce byte-identical instructions; the mirror is not a spelling issue. Next step: look at what differs in the register environment before case 4 (actor base caching in $s2, switch state in $v1) \u2014 e.g. how earlier cases keep D_8007AFF8 loaded, since that decides which v-reg is free.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796860345.0276532,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
+ },
+ {
+  "function": "func_80288780",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 128; 5 differing rows (5 register; advisory).\nTarget: lui $v1, 0xffff\nCandidate: lui $v0, 0xffff\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $s2, 0x8008\n  = lw $a0, -0x5008($s2)\nr T: lui $v1, 0xffff | C: lui $v0, 0xffff\nr T: lw $v0, 0x44($a0) | C: lw $v1, 0x44($a0)\nr T: ori $v1, $v1, 0x7fff | C: ori $v0, $v0, 0x7fff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved best 470 (rev 93bc956eb3812c6f3a44): only 4 regalloc rows differ, all in case 4 mask `actor->unk44 & ~0x8000` (target insns 128-131: mask const in $v1, field lw in $v0, and $v0,$v0,$v1; candidate: mask in $v0, field in $v1, and $v0,$v1,$v0). Tried 6 spellings (plain &=, hex 0xFFFF7FFF, temp-first, temp-field-first, u32 temp) \u2014 all scored 475, worse. Jump table already fixed via manual computed goto through extern jtbl_2150D0 + static keepAlive &&label array + u8 state local (see share_knowledge proposal). Next step: try declaration_order / temporaries local repairs on the mask temp (e.g. declare the mask temp among function-top locals in a different position), or try_local_repairs(compare=true) anchored at the mask line.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796886817.2926564,
+  "score_before": 770,
+  "score_after": 470,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
+ },
+ {
+  "function": "func_80288780",
+  "text": "Best 470 (98.8%), 427 insns both sides, 4 register-only diffs never resolved. All 4 are at target instructions 128-131 in Lcase4:\nTARGET: lui $v1,0xffff; lw $v0,0x44($a0); ori $v1,$v1,0x7fff; and $v0,$v0,$v1; jal func_80275244; sw $v0,0x44($a0) [delay slot]; andi $s0,$v0,0xFF\nOURS:   lui $v0,0xffff; lw $v1,0x44($a0); ori $v0,$v0,0x7fff; and $v0,$v1,$v0\ni.e. the 0xFFFF7FFF mask must be in $v1 and the actor->unk44 load/AND result in $v0.\nTried: swapping C AND operand order (no effect; commutative canonicalization); six split-local variants (all 475 with 5 diffs \u2014 mask still $v0, result moved to $v1, `sw $v1`); try_local_repairs on pointer_integer_phase_union/paired_integer_lifetimes/split_integer_lifetime (no untried applicable repairs); prove_chain (hit 200-judge cap, no improvement). Target's `lui $v0,0x8008` vs ours `%hi(D_8007AFF8)` is relocation rendering only. Worse candidate 8702c671 (475) explored; saved_best 93bc956e restored.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797499556.5877585,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
  }
 ]

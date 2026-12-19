@@ -101,6 +101,8 @@ void func_80288780(void) {
     ActorTuning *tuning;
     u8 ready;
     s32 remaining;
+  s32 remaining_web;
+    s32 sep_remaining_web;
     u8 updated;
     f32 speed;
     u8 state;
@@ -162,16 +164,17 @@ Lcase3:
     goto Ldone;
 Lcase4:
     actor = D_8007AFF8;
-    { s32 andMask = ~0x8000; andMask &= actor->unk44; actor->unk44 = andMask; }
+    { 
+ remaining_web = ~0x8000; sep_remaining_web = (actor->unk44) & remaining_web; remaining_web = sep_remaining_web; actor->unk44 = remaining_web; }
     ready = func_80275244(actor);
-    if (ready == 1) {
+    do { if (ready == 1) {
         updated = func_80270430(4);
         if (updated == ready && (u8)func_80275468(D_8007AFF8->unk16) == updated) {
             func_80270090(0x15);
         }
     } else {
         func_80270430(4);
-    }
+    } } while (0);
     actor = D_8007AFF8;
     if (actor->unk3C == 3) {
         if (actor->unk10 == 0) {
