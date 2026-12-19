@@ -78,6 +78,7 @@ void func_8024D0B0(Obj *arg0)
   f32 dy;
   f32 dz;
   f32(*m)[3];
+  Cam *cam;
   if ((s->state == 0) || (s->state == 7))
   {
     dx = a->pos.x - D_80075568.pos.x;
@@ -122,7 +123,7 @@ void func_8024D0B0(Obj *arg0)
             func_8023DF7C(&D_80075568, &D_80075518, 0x50, 10, 0, 2);
             do
             {
- do { D_80075568.rotY = a->rotY - RO(0x202FF4); } while (0);
+ do { (cam = &D_80075568)->rotY = a->rotY - RO(0x202FF4); } while (0);
               speed = RO(0x202FF8);
             }
             while (0);
@@ -140,7 +141,7 @@ void func_8024D0B0(Obj *arg0)
             while (0);
             do
             {
-              D_80075568.rotY = a->rotY;
+              (cam = &D_80075568)->rotY = a->rotY;
             }
             while (0);
             speed = RO(0x203004);
@@ -160,11 +161,18 @@ void func_8024D0B0(Obj *arg0)
           out.z = m[2][2] * v.z;
           out.x += a->pos.x;
           out.y += a->pos.y;
-          out.z += a->pos.z;
-          D_8007BE08.x = out.x - D_80075568.pos.x;
-          D_8007BE08.y = out.y - D_80075568.pos.y;
-          D_8007BE08.z = out.z - D_80075568.pos.z;
-          D_80075568.pos = out;
+          {
+            f32 z = out.z + a->pos.z;
+            f32 xDiff = out.x - cam->pos.x;
+            f32 yDiff = out.y - cam->pos.y;
+            f32 zDiff;
+            D_8007BE08.x = xDiff;
+            zDiff = z - cam->pos.z;
+            D_8007BE08.y = yDiff;
+            out.z = z;
+            cam->pos = out;
+            D_8007BE08.z = zDiff;
+          }
         }
       }
     }
