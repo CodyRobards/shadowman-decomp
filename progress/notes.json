@@ -11507,15 +11507,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:8662e4a68b7de81a0073023acf2d37cdd1d11ab1d542739087b692f65ae5f724"
  },
  {
-  "function": "func_80103660",
-  "text": "Restored saved historical C and recompiled; historical 5535 became 8136. A structured Node with offset/size/pointers and correcting global head/prev fields improved to 7967 but still 139 instructions and major control-flow/prologue differences. Sentinels target D_8004AD88=0 then D_8004AD84=0 in first branch; success path stores newnode to D_8004AD88 and current node to D_8004AD84. Proposed next step: start from saved_best, declare arg3 as stack-preserved byte-width? Target explicitly stores a3 at sp+0x44 and reloads it near sb, preserve exact stack arg use while fixing control flow. Need establish prototypes/types of funcs 80103848 and 80103BD8; their returns are used (first branch returns s3, success path returns s1->offset).\nUsed struct Node {next,prev,offset,size} and direct globals; score 7967, down 169 from prior current attempt but still worse than historical 5535.\nCorrected sentinel address assignments / global layout, but prologue frame remained 0x30 vs target 0x38 and loops/control flow differ; 139 candidate instructions vs target 134.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795538147.4803367,
-  "score_before": 8136,
-  "score_after": 7967,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
- },
- {
   "function": "func_8025F250",
   "text": "Best 2405 (87.4%) at revision 9fd18e113db0b8fe7089. Table access via typedef struct {u8 pad[2]; u8 flag; u8 rest[25];} Ent indexed ((Ent*)&D_800309F0)[idx].flag helped (2855->2405). Worse: u32 idx local (2970); ((s32*)&D_8002DBD0)[1]/[5] (2415).\nEnt struct for table flag; s32 index loads for D_8002DBD0 (worse)\n2405 best; remaining diffs: a2 copy of a0, D_8002DBD0 load/store order, D_8007DB78 sb offsets",
   "by": "claude-haiku-low-2",
@@ -68595,14 +68586,6 @@
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fa00706577e62dde2ee5dbbe3bfb7a9b8a369de8a27fed8f97fb23caaf1841e4"
  },
  {
-  "function": "func_80103660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The current candidate is a raw m2c draft that fails to build: D_8004AD84 and D_8004AD88 are undeclared, and there is a pointer-from-integer assignment. The saved best (7967, 139 insns) is far from matching. Prologue and control flow still differ. Next step: declare D_8004AD84/D_8004AD88 as void* globals, strip the __repair_field_4 casts and duplicate-return noise, then rebuild from the saved best (7967) before trying structural changes.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795856603.8503919,
-  "score_before": 5535,
-  "score_after": 5535
- },
- {
   "function": "func_8010C8C8",
   "text": "Stopping on the low effort budget: the frame and stack layout are still off (0x58 and 0x2A0 vs target 0x2A8), and the saved best 5578 is still better than both attempts. Next step: make the frame exactly 0x2A8 by adjusting the buf size by 2 words, then check that sw $s1 sits at 0x284 and sdc1 $f20 at 0x2A0.",
   "by": "claude-haiku-low-1",
@@ -78443,14 +78426,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53ae5d74ff32e3a0dce2dc60c89e7c29d175eb478959c2365d998277ee86c449"
  },
  {
-  "function": "func_80103660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent. The m2c draft does not build: D_8004AD84 and D_8004AD88 are undeclared in its context, and there is a pointer-from-integer assignment. Saved best is 7967 (139 insns, from the codex-gpt-6-luna-low-1 handoff), with the prologue and control flow still differing. Next step: declare D_8004AD84/D_8004AD88 as void* globals, strip the __repair_* scaffolding, then compile the cleaned draft and check the sentinel stores against the first branch.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795947463.5686226,
-  "score_before": 4950,
-  "score_after": 4950
- },
- {
   "function": "func_8010C8C8",
   "text": "Low effort budget; released after 1 compile. Best 3864 (70% match), no improvement. Target frame -0x2a8 matches. Remaining diff: stack slot assignment for saved s-registers (target sw $s1 at 0x284, sw $s3 at 0x28c; ours uses $s0/$s4 at 0x288/0x298) and register allocation for D_80036944 base (target $s1, ours $s0). Also a missing mul.s $f20,$f20,$f20 in target and a sra/sll sequence around the halfword load (ours has extra sra $s0 x2 and sll/sra for the s16 return). Next step: try declaring the 0x248 buffer and the f32 temporaries as one struct so the saved-register spill order changes, then check the mul.s with a squared temporary.\none full compile of saved candidate\nunchanged score 3864, stack and register diffs remain",
   "by": "claude-haiku-low-2",
@@ -84482,15 +84457,6 @@
   "score_before": 300,
   "score_after": 180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b21c7bcb5b7efff30b2d43bac5295d55e3e09264cfd8631c1b76e1be05f0d6e"
- },
- {
-  "function": "func_80103660",
-  "text": "Saved best verified at 4950. Tried whole-function source with the reported globals declared; malformed syntax failed compile, then restored saved best. Local-repair batch on the saved revision measured explicit_loop_backedge 4965, inferred_record_layout 5410, cfg_integer_lifetimes 4955, all worse; no change retained. Focused diff remains prologue/register allocation (target spills s6 at 0x28, computes sllv into s6, saves incoming a3 at 0x44; candidate spills s4 at 0x20, computes into s4, repurposes fp for a3 and omits ra save). Next experiment: make a targeted source declaration/lifetime edit that causes s6 allocation and preserves a3 stack save, then judge; avoid these three local repair patterns.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795966611.6607645,
-  "score_before": 5732,
-  "score_after": 4955,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_802A7D38",
@@ -94166,15 +94132,6 @@
   "score_before": 2526,
   "score_after": 2526,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
- },
- {
-  "function": "func_80103660",
-  "text": "Compiled once this session. My clean rewrite scored 10392 (57 of 134 target insns), worse than saved best 4225, so I did not keep it. Its control flow is a stub: the target's prologue saves $s0-$s7, $fp, $ra and spills $a3 to 0x44($sp) (frame 0x38), and the arg3 & 8 branch and the second loop are missing. The candidate that was in the claim does not build (D_8004AD84/D_8004AD88 declared as `extern void *` but used as pointers, plus repair temporaries). Next step: start from get_candidate(base=\"saved_best\") and fix the frame and prologue first, using get_assembly from line 52 onward for the arg3 & 8 path, then compile once.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796192848.0244918,
-  "score_before": 6443,
-  "score_after": 6443,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_801064BC",
@@ -108403,15 +108360,6 @@
   "score_after": 1155
  },
  {
-  "function": "func_80103660",
-  "text": "Rewrote func_80103660 from the assembly as plain C: two paths on arg3 & 8 (first-fit list walk, and allocate/split walk using func_80103E10, func_8010400C, func_80103FA8). Compiles; score 4390 (67% match), worse than saved best 3566. Remaining mismatch is prologue and register allocation: target keeps arg3 in a saved reg and stores it at 0x44(sp), keeps the 0xFFFFFF mask in $s4, and spills $s5 at 0x24. Mine spills $fp and $s2 instead. Next step: start from saved_best and keep arg3 as a live s32 across the calls so GCC saves $a3 at 0x44(sp).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796288778.995816,
-  "score_before": 4390,
-  "score_after": 4390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
- },
- {
   "function": "func_8024953C",
   "text": "Restored saved draft and reshaped malformed goto into a compiling do/while. Recompiled candidate scored 1057 (worse than saved historical 740); attempt to keep a pointer-to-global alias across loop failed due incompatible call argument, and volatile f64 frame pad scored 1066 by enlarging frame to 0x68. Best remains saved historical 740, not freshly verified. Residuals from handoff: target keeps %hi(D_8006A4FC) in s0 from before calls through loop; goto reloads it. For-form historically 841 and kept s0 but hoisted constant 1 into s2. Prior clean typed C at 760 had same base-lifetime issue. Move on at 4/6 with a precise pointer lifetime/frame handoff.\nRewrote malformed goto to do/while; scored 1057. Tried pointer alias use through call but hit incompatible parameter type; tried volatile f64 frame pad, scored 1066 and frame grew to 0x68.\nNo improvement. Target frame is 0x60; best known saved source 740, previous clean typed source 760.",
   "by": "codex-gpt-6-luna-low-20",
@@ -109803,14 +109751,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:035df54910d40dd0f7508aa10e61d4832dfdf9d9fb866822a818c01a7c21d9c9"
  },
  {
-  "function": "func_80103660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Did not compile in this session; I released after reviewing the brief. Saved best (3566, rev 15e4ceed07da763597d9) has a residual prologue/register mismatch: target spills $s5/$s6/$s7/$fp/$ra with frame 0x38 and keeps arg3 in a saved reg stored at 0x44(sp); the draft uses frame 0x40. The m2c draft has an undeclared D_8004AD84/D_8004AD88 issue and fails to compile as-is. Next step: rewrite from get_assembly as a clean two-path C (arg3&8 path first-fit walk; else allocate/split walk) with arg3 kept in a local across calls, and check the frame size before judging the register allocation.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796296559.5965853,
-  "score_before": 3566,
-  "score_after": 3566
- },
- {
   "function": "func_80115120",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-claimed at the end of the previous session and released without any compile. No work done here. Next step: compile the candidate once, then check whether the unaligned lwl/lwr copy and the frame size (-0x58) are the first mismatch.",
   "by": "claude-haiku-low-38",
@@ -110113,15 +110053,6 @@
   "score_before": 407,
   "score_after": 407,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
- },
- {
-  "function": "func_80103660",
-  "text": "Not matched. Saved best 3566 (rev 15e4ceed07da763597d9) is still the best. I wrote a clean C rewrite from the full 146-line target assembly (rev c29f19bb3ff631bbaabd, score 7515). Its logic matches the target's control flow: flag-8 path returns s3 with D_8004AD84/88 cleared, and the second path calls func_80103E10, walks the list, and returns n->size. Remaining gap is register allocation and frame layout. The target spills arg3 to 0x44(sp) and reloads it as t0 at the hdr update, and it uses a 0x38 frame with s0-s7/fp/ra saved. Mine uses a 0x40 frame and keeps arg3 in fp. Also, arg2 is unused in the target.\nclean C rewrite from full assembly, with arg3 as a parameter and mask/align as locals\nscore 7515, worse than saved 3566; 133 insns vs 134; prologue saves fp/s7 where target saves s5/s6/s7/fp/ra",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796297578.1756353,
-  "score_before": 4390,
-  "score_after": 4390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_80286870",
@@ -112362,15 +112293,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:035df54910d40dd0f7508aa10e61d4832dfdf9d9fb866822a818c01a7c21d9c9"
  },
  {
-  "function": "func_80103660",
-  "text": "Current rechecked best 3566 revision 15e4ceed07da763597d9. Target prologue is 0x38 frame; saves s5/a0, s6, a3 home at 0x44(sp), then ra/fp/s7/s4/s3/s2/s1 and s0 in branch delay. Candidate frame 0x40 and fp=a0. Six local repairs all failed to improve (nested goto 4615, arg home slot 4134, store scope 4101, temp merge 3681, goto call tail 3726, symbol unwrap tied). Limit reached at 6/6. Next step: return to properly structured typed Node and globals, using s32 arg2 perhaps omit as unused, to see if smaller/accurate live ranges get target s5 and 0x38 frame. Preserve saved baseline otherwise.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796309889.0430796,
-  "score_before": 4390,
-  "score_after": 3566,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
- },
- {
   "function": "func_80115120",
   "text": "Current baseline revision 1c6870ec1d18e8454c29 rechecked at 8019 (historical 5275 did not reproduce). Six local repairs: explicit_loop_backedge improved to 7614; disjoint_local_merge worsened to 8224; shared_store_constant to 8570; call_weight_ladder and local_read_fence tied at 8019. Current mismatch begins with frame size target -0x58 vs candidate -0x50, then saved-register mismatch; focus calls/arguments. Next step: retrieve the 7614 variant if retained (local repair option), inspect its diff, then experiment with parameter widths/call prototypes to explain target frame and $s4 save.",
   "by": "codex-gpt-6-luna-low-20",
@@ -114472,14 +114394,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:035df54910d40dd0f7508aa10e61d4832dfdf9d9fb866822a818c01a7c21d9c9"
  },
  {
-  "function": "func_80103660",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 3181 (rev 3b5b71cfc49992a7d373, permuter-derived, contains repair_* placeholder names and a stray `do {...} while(0)` with a manually-inlined store). Target frame/prologue saves $s0-$s6, $fp, $ra; the candidate's register use diverges. Next step: start from a clean rewrite with two loops (flag&8 path using D_8004AD78 list and inline D_8004AD84/88 clears; else path calling func_80103E10 first) and fix the frame size to match the target prologue before register allocation.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796351814.4900951,
-  "score_before": 3181,
-  "score_after": 3181
- },
- {
   "function": "func_80278900",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Carrying the known signed-divide guard blocker (func_80113AD0() % total); see prior handoffs. Released unchanged so it doesn't sit claimed.",
   "by": "claude-haiku-low-38",
@@ -114767,15 +114681,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80103660",
-  "text": "Not matched. Compiled the saved draft (score 3181 rechecked). A from-scratch stub I wrote (score 10087) emits only 45 of 134 target insns, so it is not a usable base. Target has a 0x38 frame saving $s0-$s6, $fp, $ra and a[3] at 0x44($sp); the draft uses 0x40. Next step: start from the saved 3181 candidate and rebuild the control flow for the arg3&8 path (loop over list nodes at D_8004AD78) before tuning registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796352801.944806,
-  "score_before": 10087,
-  "score_after": 10087,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
- },
- {
   "function": "func_80115120",
   "text": "Compiled the handoff candidate as a rewritten draft (score 8329); the saved best is 5275, so my version is worse. Target frame is 0x58 with $s0-$s5 and $ra saved; my draft uses 0x50 and assigns the saved regs in a different order. Next step: restore saved_best (5275) and fix the frame size and save order (s4 at 0x48, s1 at 0x3c, s2 at 0x40) before touching the lwl/lwr copy.",
   "by": "claude-haiku-low-38",
@@ -114946,15 +114851,6 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bee5c7c462ff69fb3d685917e1f2723c744d70631a1fb05e42329cce5c88f5aa"
- },
- {
-  "function": "func_80103660",
-  "text": "Not matched; released at saved score 3181 (rechecked). Compiled once this session: a cast on the sllv operand (`(s32) 1 << arg1`) left the score at 3181, so the change is neutral. Target frame is 0x38 with $s0-$s7, $fp, $ra saved and a3 at 0x44($sp); the draft uses a 0x40 frame and saves $fp where the target saves $s5, which shifts every stack slot. Target prologue: sw $s5,0x24; move $s5,$a0; sllv $s6 = 1<<a1; sw a3,0x44; andi a3,8 selects the D_8004AD78 list walk. The draft's D_8004AD84/88 handling and the func_80103848/BD8/FA8 call sites are unverified against the target.\ncast on the sllv shift operand\nscore unchanged at 3181; prologue frame still 0x40",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796353798.4263377,
-  "score_before": 10087,
-  "score_after": 3181,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_80115120",
@@ -120836,15 +120732,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:035df54910d40dd0f7508aa10e61d4832dfdf9d9fb866822a818c01a7c21d9c9"
  },
  {
-  "function": "func_80103660",
-  "text": "Saved best 825 (rev 17778a33c9f6f29e06d6, was 3181): clean allocator rewrite with Blk{next,unk04,addr,flags:8,size:24}, List{head,used} at D_8004AD78, arg3 flags, returns u32. 825 source uses `(block->addr + align - 1) & -align` and `if (used == NULL) used = node; else func_8010400C(node, used);`. Left there: addiu/addu order of the align expression (x2) and beql a1 vs bnez+j. Tried: `(addr - 1 + align)` gives the right addiu/addu order but shifts registers (flags stays in $fp instead of spilling to 0x44(sp); 1515 with ==NULL, 1115 with `!= NULL` form first, which also gives target's branch with 133/134 insns). s32 align, u32 flags, declaration order, `addr + (align - 1)`: no change. Next step: from the `- 1 + align` + `!= NULL` version (1115), find what hoists `size & 0xFFFFFF` into $fp (e.g. assign node->size via a separate u32 local or inline helper taking size/flags) so flags spills.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796504501.7173355,
-  "score_before": 10267,
-  "score_after": 825,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
- },
- {
   "function": "func_802398C8",
   "text": "Session 2026-12-05 15:00. Two compiles. Baseline saved_best (rev 4b5cd827391ac399be8c) rechecked at current score 65 (43/43 insns, 13 FP-register rows): target row coeffs f4/f5/f6 + scratch f3; ours f3/f4/f5 + scratch f2. Variant A (rev 34c6b80d382fec438dc1): inner dot product written twin-style as a0*arg1[j] + a1*arg1[j+3] + a2*arg1[j+6] with single function-scope f32 b used only in the tail (b = arg1[11]) scored 90. IMPORTANT: variant A FIXES all inner-loop register rows (5-13 identical); all 18 remaining differences are tail-only (target: lwc1 f0,0x24(a1); mul f0,f4,f0; lwc1 f1,0x28; mul f2,f5,f1; lwc1 f3,0x2c; mul f1,f6,f3; add f0,f0,f2; add f0,f0,f1; lwc1 f1,0x24(t2); ours: f1/f2/f0 products with coeffs f3/f4/f5). Higher 90 just means more differing rows; structurally it is the better starting point. Release forced by move-on budget (7/4 compiles).\nVariant A inner-loop twin-style rewrite with b only in the tail (score 90, inner loop matches). Saved_best baseline (score 65, 13 rows). Historical tail b=a1*arg1[10] attempt scored 70 under older headers.\nOnly the tail expression: introduce a second function-scope f32 c = arg1[11] (or the historical b = a1*arg1[10]) and order the tail so the 0x28 product lands in f2 and the 0x2c product in f1, preserving add(f0,f2) then add(f0,f1). Keep the inner loop and src/dst pointers exactly as in variant A.",
   "by": "manual-6e7539c919624e01",
@@ -125449,15 +125336,6 @@
   "score_before": 2430,
   "score_after": 2225,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:035df54910d40dd0f7508aa10e61d4832dfdf9d9fb866822a818c01a7c21d9c9"
- },
- {
-  "function": "func_80103660",
-  "text": "Score 425 baseline; only diffs are align expression order in both loops: target `lw v1,addr; addiu v0,v1,-1; addu v0,v0,s6(align); and s3,v0,a2(-align)`. Parenthesized ((addr-1)+align)&-align reassociates to addr+(align-1), hoists align-1 into $a3, swaps s5/s6 -> 490 worse. Variant `aligned = block->addr - 1; aligned += align; aligned &= -align;` on FIRST loop only improved 425->355 (chosen revision efd7656c6312a077596e). Next step: apply same 3-statement split to second loop occurrence, then check remaining regalloc (lui a1/a2 mask regs in first loop setup). Tried also: ((addr-1)+align); aligned&=-align in one expr =540; ((addr-1)+align)&~(align-1)=655.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796553802.7763767,
-  "score_before": 425,
-  "score_after": 355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_80116920",
@@ -131202,15 +131080,6 @@
   "score_before": 7902,
   "score_after": 2361,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a44e9ed18a767a92b8095ffece2223383ff15f61b21b69214cbf8705fe03287c"
- },
- {
-  "function": "func_80103660",
-  "text": "Score 50 baseline (rev 78cfa985). Target computes aligned in both loops as addiu v0,addr,-1; addu v0,v0,align; and s3 (same reg s3 in both loops). Tried: loop1 single expression (addr-1+align)&-align -> 350; loop2 three-statement form -> 175 (worse). Next step: try a single shared `aligned` variable for both loops (drop aligned_c), keeping loop1's three-statement form, or reorder declarations so aligned is declared after need.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796706876.8964014,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_80116920",
@@ -139551,15 +139420,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:035df54910d40dd0f7508aa10e61d4832dfdf9d9fb866822a818c01a7c21d9c9"
  },
  {
-  "function": "func_80103660",
-  "text": "Score 45/134 insns, 9 register-only rows; 20+ compiles without improvement (single-expr, temp, decl-order, type, operand-order, clean-unify, local repairs, prove_chain all worse or equal). Cannot get closer by tested C spellings; allocation of unmasked sum to $v0 vs $s3 needs a new lifetime hypothesis (see next_experiment). Releasing per move-on rule.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796867978.2716541,
-  "score_before": 50,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
- },
- {
   "function": "func_8010E590",
   "text": "Best 2006 (rev e140b6f7d8986f9dcfec): swapped pointer-add order in rot call to ((bone<<6)+(s32)mtx) fixed addu $v0,$v0,$v1. Remaining 35 rows: rot scheduling/register allocation. Target loads x-row matrix elements (idx0,1,2) and computes ix*idx0 before storing axis.y, interleaves z-row terms, delays axis.z/axis.x stores (swc1 $f2,0x30($sp) just before normalize call); iy in $f4/iz in $f5 vs ours swapped. Tried: rot assignment permutations yxz=2020 (improves region, rev 1500ee06cb4a38aa74b6), xyz=2051, xzy=2037; inline block spelling 2396; no-ix-locals 2730; row temps ry/rz/rx 3128; flat f32* indices equal; removing temp4/temp3 assignments worse/equal. Also later: axis.x-derived float->u32 conversion wants trunc.w.s $f8/mfc1 $v1 (ours $f6/swc1) and missing add.s rows in dot product accumulation \u2014 tied to same FP allocation cascade.\npointer-add swap (2036->2006); rot permutations yxz 2020/xyz 2051/xzy 2037; inline block 2396; direct in-> fields 2730; row temps 3128; flat indices equal; temp removals equal/worse\nbest retained 2006; yxz regional variant (1500ee06cb4a38aa74b6) improves rotation region but scores 2020 overall",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -142831,15 +142691,6 @@
   "score_before": 1855,
   "score_after": 1680,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:035df54910d40dd0f7508aa10e61d4832dfdf9d9fb866822a818c01a7c21d9c9"
- },
- {
-  "function": "func_80103660",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 1; 27 differing rows (24 register, 3 operand; advisory).\nTarget: sw $s5, 0x24($sp)\nCandidate: sw $s4, 0x20($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x38\ni T: sw $s5, 0x24($sp) | C: sw $s4, 0x20($sp)\nr T: move $s5, $a0 | C: move $s4, $a0\n  = addiu $v0, $zero, 1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved best 45 (rev 13d49d). ONLY 9 regalloc rows: target computes aligned intermediate in $v0 then result $s3 in BOTH branches; candidate first branch keeps intermediate in $s3 (split stmts on aligned), else branch aligned_c in $v1. Progress this session: first-branch via named tmp (`tmp=addr-1; tmp+=align; aligned=tmp&-align;`) gave correct $v0 intermediate but rotated size/align/aligned to s4/s5/s6 (score 150). Then `aligned=tmp; aligned&=-align;` instead -> score 85 (17 rows). Untested next step: from that 85 source, apply same tmp+split pattern in else branch (tmp=addr-1+align; aligned=tmp; aligned&=-align; need=size+(aligned-addr)) and/or decl-order rotation of tmp/aligned. Failed: single-expr aligned=(addr-1+align)&-align in first branch only (365), both branches unified on aligned + removing aligned_c decl (1115, flags goes to $fp instead of stack spill), else operand-order swap (900), decl-order alone neutral.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796890037.7390559,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_8010E590",
@@ -147995,15 +147846,6 @@
   "score_before": 455,
   "score_after": 455,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
- },
- {
-  "function": "func_80103660",
-  "text": "Max tries auto-released after improving to 25, revision 651e3a905a65a86799e0. The earlier 40 candidate has an uninitialized aligned read in the else branch; the 25 candidate defines aligned on both paths. Keeping a shared aligned, with three staged assignments per loop, scored 95; copy-then-mask in either loop scored 135. Reusing dead shift for the first loop's intermediate fixed the entire first loop. The second loop still interchanges $v0/$v1 across five instructions at rows 75\u201381. Next step: apply the same shift-carrier substitution to the second loop's unique remaining `tmp = block->addr - 1; tmp += align; aligned = tmp & -align;`.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797040805.5673645,
-  "score_before": 40,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_8025D2AC",
@@ -153923,15 +153765,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
  },
  {
-  "function": "func_80103660",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 29; 30 differing rows (30 register; advisory).\nTarget: addiu $v0, $v1, -1\nCandidate: addiu $s1, $v1, -1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lw $v1, 8($s0)\nr T: addiu $v0, $v1, -1 | C: addiu $s1, $v1, -1\nr T: addu $v0, $v0, $s6 | C: addu $s1, $s1, $s6\nr T: and $s3, $v0, $a2 | C: and $s3, $s1, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHandoff (score-25 residual, register-only): target first loop uses `lw $v1,8($s0)` (block->addr in v1, scratch in v0); candidate uses v0 for addr and v1 for scratch. The second loop is identical math and MATCHES (also uses v1 for addr), so only the first loop's register allocation differs. Tried with no improvement: swapping first-loop temp to arg2 (95), flags as temp (966), need as temp (150), splitting aligned into aligned2/tmp (40), dropping temp via `(addr-1+align)` expression (230/295), paired_integer_lifetime phase locals for aligned/need (25, unchanged output), declaration order swap (25), expression forms `-1+addr`, `(shift+align)`, explicit s32 casts, all identical output at 25. Need-expression reorder `need = aligned - block->addr + size;` gave 30 (one row changed); `size - addr + aligned` gave 35; `size + aligned - addr` gave 230. Untested next: fresh block-local `s32 tmp` as first-loop temp (not a parameter pseudo); inspect compiler_passes greg/lreg pseudo priorities; or start from the score-30 `need = aligned - block->addr + size;` root.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797517801.519684,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
- },
- {
   "function": "func_80271370",
   "text": "Best 3821 (rev 758f534a0970f8ba1fb8). Frame 0x70 vs target 0x68; saved slots all +8. greg spills 1 GPR + 1 FPU at insn 353. Target reuses flags|1 and uses inline abs.d; isolated edits regress via regalloc. Next: try compile_family declaration_order on scalar locals to drop the spills.",
   "by": "opencode-hy4-flash-15",
@@ -154069,15 +153902,6 @@
   "score_before": 1545,
   "score_after": 1545,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
- },
- {
-  "function": "func_80103660",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 75; 5 differing rows (5 register; advisory).\nTarget: lw $v1, 8($s0)\nCandidate: lw $v0, 8($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bnez $v0, 0x1d0\n  = nop\nr T: lw $v1, 8($s0) | C: lw $v0, 8($s0)\nr T: addiu $v0, $v1, -1 | C: addiu $v1, $v0, -1\nr T: addu $v0, $v0, $s6 | C: addu $v1, $v1, $s6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match handoff (best score 25; best revision 651e3a905a65a86799e0). Only 5 differing rows remain, ALL in the SECOND (else / !(flags&8)) branch: target `lw $v1,8($s0); addiu $v0,$v1,-1; addu $v0,$v0,$s6; and $s3,$v0,$a1; subu $v0,$s3,$v1`; candidate has load in $v0 and compute in $v1. The first (flags&8) branch already matches \u2014 do not disturb it.\nTried, all neutral at score 25: second-branch compute temp renamed to `shift`, `arg2`, fresh block-local s32/u32; first-branch `shift` -> fresh block-local u32; declaration-order moves of tmp/need; greg+loop priority inspection; try_local_repairs families (paired_integer_lifetimes, split_integer_lifetime, scratch_role_reuse, etc.); prove_chain with 400 judged variants; compile_variants(combine=true) of the neutral edits.\nWorse: sharing one `tmp` across BOTH branches -> 95 (first branch breaks); do-while(0) around the second-branch compute -> 95 (global $s5/$s6 swap); naming the loaded address with reassociated `(a-1+align)` -> 295.\nNext step: try compile_variants(combine=true) with do-while(0) scoping in BOTH branches (to cancel the $s5/$s6 shuffle) plus a second-branch priority tweak, or use score_permutations to reorder the four statements around the second-branch alignment/need group.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797519613.7066293,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_802AB484",
@@ -154267,15 +154091,6 @@
   "score_before": 6630,
   "score_after": 6630,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
- },
- {
-  "function": "func_80103660",
-  "text": "134 insns, score 25, 5 register rows in loop2 (75-79). Loop1 matches. greg: shift wins $v0 (10 refs/3 live). Loop2 needs addr in $v1, intermediate $v0; every variable identity gives the reverse. Loop2 context (node $s1, call, list in $a2) decides it. Birth-order tie: addr born first. 38 attempts, 5 agents. Next: compiler_source(global.c find_reg/qty_compare) or a plain-copy preference for $v0.\ntmp/arg2/shift, do-while, for-while, decl/signedness families, prove_chain 400\nAll 25, same 5 reg rows, or worse: shift-both 95, do-while 95, while 125.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797521267.787784,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  },
  {
   "function": "func_8025F550",
@@ -156250,5 +156065,190 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Restored saved historical C and recompiled; historical 5535 became 8136. A structured Node with offset/size/pointers and correcting global head/prev fields improved to 7967 but still 139 instructions and major control-flow/prologue differences. Sentinels target D_8004AD88=0 then D_8004AD84=0 in first branch; success path stores newnode to D_8004AD88 and current node to D_8004AD84. Proposed next step: start from saved_best, declare arg3 as stack-preserved byte-width? Target explicitly stores a3 at sp+0x44 and reloads it near sb, preserve exact stack arg use while fixing control flow. Need establish prototypes/types of funcs 80103848 and 80103BD8; their returns are used (first branch returns s3, success path returns s1->offset).\nUsed struct Node {next,prev,offset,size} and direct globals; score 7967, down 169 from prior current attempt but still worse than historical 5535.\nCorrected sentinel address assignments / global layout, but prologue frame remained 0x30 vs target 0x38 and loops/control flow differ; 139 candidate instructions vs target 134.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795538147.4803367,
+  "score_before": 8136,
+  "score_after": 7967,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The current candidate is a raw m2c draft that fails to build: D_8004AD84 and D_8004AD88 are undeclared, and there is a pointer-from-integer assignment. The saved best (7967, 139 insns) is far from matching. Prologue and control flow still differ. Next step: declare D_8004AD84/D_8004AD88 as void* globals, strip the __repair_field_4 casts and duplicate-return noise, then rebuild from the saved best (7967) before trying structural changes.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795856603.8503919,
+  "score_before": 5535,
+  "score_after": 5535
+ },
+ {
+  "function": "func_80103660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this agent. The m2c draft does not build: D_8004AD84 and D_8004AD88 are undeclared in its context, and there is a pointer-from-integer assignment. Saved best is 7967 (139 insns, from the codex-gpt-6-luna-low-1 handoff), with the prologue and control flow still differing. Next step: declare D_8004AD84/D_8004AD88 as void* globals, strip the __repair_* scaffolding, then compile the cleaned draft and check the sentinel stores against the first branch.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795947463.5686226,
+  "score_before": 4950,
+  "score_after": 4950
+ },
+ {
+  "function": "func_80103660",
+  "text": "Saved best verified at 4950. Tried whole-function source with the reported globals declared; malformed syntax failed compile, then restored saved best. Local-repair batch on the saved revision measured explicit_loop_backedge 4965, inferred_record_layout 5410, cfg_integer_lifetimes 4955, all worse; no change retained. Focused diff remains prologue/register allocation (target spills s6 at 0x28, computes sllv into s6, saves incoming a3 at 0x44; candidate spills s4 at 0x20, computes into s4, repurposes fp for a3 and omits ra save). Next experiment: make a targeted source declaration/lifetime edit that causes s6 allocation and preserves a3 stack save, then judge; avoid these three local repair patterns.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795966611.6607645,
+  "score_before": 5732,
+  "score_after": 4955,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Compiled once this session. My clean rewrite scored 10392 (57 of 134 target insns), worse than saved best 4225, so I did not keep it. Its control flow is a stub: the target's prologue saves $s0-$s7, $fp, $ra and spills $a3 to 0x44($sp) (frame 0x38), and the arg3 & 8 branch and the second loop are missing. The candidate that was in the claim does not build (D_8004AD84/D_8004AD88 declared as `extern void *` but used as pointers, plus repair temporaries). Next step: start from get_candidate(base=\"saved_best\") and fix the frame and prologue first, using get_assembly from line 52 onward for the arg3 & 8 path, then compile once.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796192848.0244918,
+  "score_before": 6443,
+  "score_after": 6443,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Rewrote func_80103660 from the assembly as plain C: two paths on arg3 & 8 (first-fit list walk, and allocate/split walk using func_80103E10, func_8010400C, func_80103FA8). Compiles; score 4390 (67% match), worse than saved best 3566. Remaining mismatch is prologue and register allocation: target keeps arg3 in a saved reg and stores it at 0x44(sp), keeps the 0xFFFFFF mask in $s4, and spills $s5 at 0x24. Mine spills $fp and $s2 instead. Next step: start from saved_best and keep arg3 as a live s32 across the calls so GCC saves $a3 at 0x44(sp).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796288778.995816,
+  "score_before": 4390,
+  "score_after": 4390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Did not compile in this session; I released after reviewing the brief. Saved best (3566, rev 15e4ceed07da763597d9) has a residual prologue/register mismatch: target spills $s5/$s6/$s7/$fp/$ra with frame 0x38 and keeps arg3 in a saved reg stored at 0x44(sp); the draft uses frame 0x40. The m2c draft has an undeclared D_8004AD84/D_8004AD88 issue and fails to compile as-is. Next step: rewrite from get_assembly as a clean two-path C (arg3&8 path first-fit walk; else allocate/split walk) with arg3 kept in a local across calls, and check the frame size before judging the register allocation.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796296559.5965853,
+  "score_before": 3566,
+  "score_after": 3566
+ },
+ {
+  "function": "func_80103660",
+  "text": "Not matched. Saved best 3566 (rev 15e4ceed07da763597d9) is still the best. I wrote a clean C rewrite from the full 146-line target assembly (rev c29f19bb3ff631bbaabd, score 7515). Its logic matches the target's control flow: flag-8 path returns s3 with D_8004AD84/88 cleared, and the second path calls func_80103E10, walks the list, and returns n->size. Remaining gap is register allocation and frame layout. The target spills arg3 to 0x44(sp) and reloads it as t0 at the hdr update, and it uses a 0x38 frame with s0-s7/fp/ra saved. Mine uses a 0x40 frame and keeps arg3 in fp. Also, arg2 is unused in the target.\nclean C rewrite from full assembly, with arg3 as a parameter and mask/align as locals\nscore 7515, worse than saved 3566; 133 insns vs 134; prologue saves fp/s7 where target saves s5/s6/s7/fp/ra",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796297578.1756353,
+  "score_before": 4390,
+  "score_after": 4390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Current rechecked best 3566 revision 15e4ceed07da763597d9. Target prologue is 0x38 frame; saves s5/a0, s6, a3 home at 0x44(sp), then ra/fp/s7/s4/s3/s2/s1 and s0 in branch delay. Candidate frame 0x40 and fp=a0. Six local repairs all failed to improve (nested goto 4615, arg home slot 4134, store scope 4101, temp merge 3681, goto call tail 3726, symbol unwrap tied). Limit reached at 6/6. Next step: return to properly structured typed Node and globals, using s32 arg2 perhaps omit as unused, to see if smaller/accurate live ranges get target s5 and 0x38 frame. Preserve saved baseline otherwise.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796309889.0430796,
+  "score_before": 4390,
+  "score_after": 3566,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 3181 (rev 3b5b71cfc49992a7d373, permuter-derived, contains repair_* placeholder names and a stray `do {...} while(0)` with a manually-inlined store). Target frame/prologue saves $s0-$s6, $fp, $ra; the candidate's register use diverges. Next step: start from a clean rewrite with two loops (flag&8 path using D_8004AD78 list and inline D_8004AD84/88 clears; else path calling func_80103E10 first) and fix the frame size to match the target prologue before register allocation.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796351814.4900951,
+  "score_before": 3181,
+  "score_after": 3181
+ },
+ {
+  "function": "func_80103660",
+  "text": "Not matched. Compiled the saved draft (score 3181 rechecked). A from-scratch stub I wrote (score 10087) emits only 45 of 134 target insns, so it is not a usable base. Target has a 0x38 frame saving $s0-$s6, $fp, $ra and a[3] at 0x44($sp); the draft uses 0x40. Next step: start from the saved 3181 candidate and rebuild the control flow for the arg3&8 path (loop over list nodes at D_8004AD78) before tuning registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796352801.944806,
+  "score_before": 10087,
+  "score_after": 10087,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Not matched; released at saved score 3181 (rechecked). Compiled once this session: a cast on the sllv operand (`(s32) 1 << arg1`) left the score at 3181, so the change is neutral. Target frame is 0x38 with $s0-$s7, $fp, $ra saved and a3 at 0x44($sp); the draft uses a 0x40 frame and saves $fp where the target saves $s5, which shifts every stack slot. Target prologue: sw $s5,0x24; move $s5,$a0; sllv $s6 = 1<<a1; sw a3,0x44; andi a3,8 selects the D_8004AD78 list walk. The draft's D_8004AD84/88 handling and the func_80103848/BD8/FA8 call sites are unverified against the target.\ncast on the sllv shift operand\nscore unchanged at 3181; prologue frame still 0x40",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796353798.4263377,
+  "score_before": 10087,
+  "score_after": 3181,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Saved best 825 (rev 17778a33c9f6f29e06d6, was 3181): clean allocator rewrite with Blk{next,unk04,addr,flags:8,size:24}, List{head,used} at D_8004AD78, arg3 flags, returns u32. 825 source uses `(block->addr + align - 1) & -align` and `if (used == NULL) used = node; else func_8010400C(node, used);`. Left there: addiu/addu order of the align expression (x2) and beql a1 vs bnez+j. Tried: `(addr - 1 + align)` gives the right addiu/addu order but shifts registers (flags stays in $fp instead of spilling to 0x44(sp); 1515 with ==NULL, 1115 with `!= NULL` form first, which also gives target's branch with 133/134 insns). s32 align, u32 flags, declaration order, `addr + (align - 1)`: no change. Next step: from the `- 1 + align` + `!= NULL` version (1115), find what hoists `size & 0xFFFFFF` into $fp (e.g. assign node->size via a separate u32 local or inline helper taking size/flags) so flags spills.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796504501.7173355,
+  "score_before": 10267,
+  "score_after": 825,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Score 425 baseline; only diffs are align expression order in both loops: target `lw v1,addr; addiu v0,v1,-1; addu v0,v0,s6(align); and s3,v0,a2(-align)`. Parenthesized ((addr-1)+align)&-align reassociates to addr+(align-1), hoists align-1 into $a3, swaps s5/s6 -> 490 worse. Variant `aligned = block->addr - 1; aligned += align; aligned &= -align;` on FIRST loop only improved 425->355 (chosen revision efd7656c6312a077596e). Next step: apply same 3-statement split to second loop occurrence, then check remaining regalloc (lui a1/a2 mask regs in first loop setup). Tried also: ((addr-1)+align); aligned&=-align in one expr =540; ((addr-1)+align)&~(align-1)=655.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796553802.7763767,
+  "score_before": 425,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Score 50 baseline (rev 78cfa985). Target computes aligned in both loops as addiu v0,addr,-1; addu v0,v0,align; and s3 (same reg s3 in both loops). Tried: loop1 single expression (addr-1+align)&-align -> 350; loop2 three-statement form -> 175 (worse). Next step: try a single shared `aligned` variable for both loops (drop aligned_c), keeping loop1's three-statement form, or reorder declarations so aligned is declared after need.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796706876.8964014,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Score 45/134 insns, 9 register-only rows; 20+ compiles without improvement (single-expr, temp, decl-order, type, operand-order, clean-unify, local repairs, prove_chain all worse or equal). Cannot get closer by tested C spellings; allocation of unmasked sum to $v0 vs $s3 needs a new lifetime hypothesis (see next_experiment). Releasing per move-on rule.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796867978.2716541,
+  "score_before": 50,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 1; 27 differing rows (24 register, 3 operand; advisory).\nTarget: sw $s5, 0x24($sp)\nCandidate: sw $s4, 0x20($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x38\ni T: sw $s5, 0x24($sp) | C: sw $s4, 0x20($sp)\nr T: move $s5, $a0 | C: move $s4, $a0\n  = addiu $v0, $zero, 1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved best 45 (rev 13d49d). ONLY 9 regalloc rows: target computes aligned intermediate in $v0 then result $s3 in BOTH branches; candidate first branch keeps intermediate in $s3 (split stmts on aligned), else branch aligned_c in $v1. Progress this session: first-branch via named tmp (`tmp=addr-1; tmp+=align; aligned=tmp&-align;`) gave correct $v0 intermediate but rotated size/align/aligned to s4/s5/s6 (score 150). Then `aligned=tmp; aligned&=-align;` instead -> score 85 (17 rows). Untested next step: from that 85 source, apply same tmp+split pattern in else branch (tmp=addr-1+align; aligned=tmp; aligned&=-align; need=size+(aligned-addr)) and/or decl-order rotation of tmp/aligned. Failed: single-expr aligned=(addr-1+align)&-align in first branch only (365), both branches unified on aligned + removing aligned_c decl (1115, flags goes to $fp instead of stack spill), else operand-order swap (900), decl-order alone neutral.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796890037.7390559,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Max tries auto-released after improving to 25, revision 651e3a905a65a86799e0. The earlier 40 candidate has an uninitialized aligned read in the else branch; the 25 candidate defines aligned on both paths. Keeping a shared aligned, with three staged assignments per loop, scored 95; copy-then-mask in either loop scored 135. Reusing dead shift for the first loop's intermediate fixed the entire first loop. The second loop still interchanges $v0/$v1 across five instructions at rows 75\u201381. Next step: apply the same shift-carrier substitution to the second loop's unique remaining `tmp = block->addr - 1; tmp += align; aligned = tmp & -align;`.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797040805.5673645,
+  "score_before": 40,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 29; 30 differing rows (30 register; advisory).\nTarget: addiu $v0, $v1, -1\nCandidate: addiu $s1, $v1, -1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lw $v1, 8($s0)\nr T: addiu $v0, $v1, -1 | C: addiu $s1, $v1, -1\nr T: addu $v0, $v0, $s6 | C: addu $s1, $s1, $s6\nr T: and $s3, $v0, $a2 | C: and $s3, $s1, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHandoff (score-25 residual, register-only): target first loop uses `lw $v1,8($s0)` (block->addr in v1, scratch in v0); candidate uses v0 for addr and v1 for scratch. The second loop is identical math and MATCHES (also uses v1 for addr), so only the first loop's register allocation differs. Tried with no improvement: swapping first-loop temp to arg2 (95), flags as temp (966), need as temp (150), splitting aligned into aligned2/tmp (40), dropping temp via `(addr-1+align)` expression (230/295), paired_integer_lifetime phase locals for aligned/need (25, unchanged output), declaration order swap (25), expression forms `-1+addr`, `(shift+align)`, explicit s32 casts, all identical output at 25. Need-expression reorder `need = aligned - block->addr + size;` gave 30 (one row changed); `size - addr + aligned` gave 35; `size + aligned - addr` gave 230. Untested next: fresh block-local `s32 tmp` as first-loop temp (not a parameter pseudo); inspect compiler_passes greg/lreg pseudo priorities; or start from the score-30 `need = aligned - block->addr + size;` root.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797517801.519684,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 75; 5 differing rows (5 register; advisory).\nTarget: lw $v1, 8($s0)\nCandidate: lw $v0, 8($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bnez $v0, 0x1d0\n  = nop\nr T: lw $v1, 8($s0) | C: lw $v0, 8($s0)\nr T: addiu $v0, $v1, -1 | C: addiu $v1, $v0, -1\nr T: addu $v0, $v0, $s6 | C: addu $v1, $v1, $s6\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match handoff (best score 25; best revision 651e3a905a65a86799e0). Only 5 differing rows remain, ALL in the SECOND (else / !(flags&8)) branch: target `lw $v1,8($s0); addiu $v0,$v1,-1; addu $v0,$v0,$s6; and $s3,$v0,$a1; subu $v0,$s3,$v1`; candidate has load in $v0 and compute in $v1. The first (flags&8) branch already matches \u2014 do not disturb it.\nTried, all neutral at score 25: second-branch compute temp renamed to `shift`, `arg2`, fresh block-local s32/u32; first-branch `shift` -> fresh block-local u32; declaration-order moves of tmp/need; greg+loop priority inspection; try_local_repairs families (paired_integer_lifetimes, split_integer_lifetime, scratch_role_reuse, etc.); prove_chain with 400 judged variants; compile_variants(combine=true) of the neutral edits.\nWorse: sharing one `tmp` across BOTH branches -> 95 (first branch breaks); do-while(0) around the second-branch compute -> 95 (global $s5/$s6 swap); naming the loaded address with reassociated `(a-1+align)` -> 295.\nNext step: try compile_variants(combine=true) with do-while(0) scoping in BOTH branches (to cancel the $s5/$s6 shuffle) plus a second-branch priority tweak, or use score_permutations to reorder the four statements around the second-branch alignment/need group.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797519613.7066293,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
+ },
+ {
+  "function": "func_80103660",
+  "text": "134 insns, score 25, 5 register rows in loop2 (75-79). Loop1 matches. greg: shift wins $v0 (10 refs/3 live). Loop2 needs addr in $v1, intermediate $v0; every variable identity gives the reverse. Loop2 context (node $s1, call, list in $a2) decides it. Birth-order tie: addr born first. 38 attempts, 5 agents. Next: compiler_source(global.c find_reg/qty_compare) or a plain-copy preference for $v0.\ntmp/arg2/shift, do-while, for-while, decl/signedness families, prove_chain 400\nAll 25, same 5 reg rows, or worse: shift-both 95, do-while 95, while 125.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797521267.787784,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
  }
 ]
