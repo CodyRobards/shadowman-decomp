@@ -70,6 +70,9 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     s32 size3;
     s32 size4;
     s32 lim;
+    s32 width, words, dxt;
+    u32 high, result;
+    Gfx *packet;
     u32 x;
     u32 align8;
     u16 off;
@@ -181,44 +184,46 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
                 GFX_PUT(cursor, 0xF5000100, 0x06000000);
                 GFX_PUT(cursor, 0xFD100000, tex->unkC);
                 GFX_PUT(cursor, 0xE6000000, 0);
-                {
-                    Gfx *packet = (Gfx *)cursor;
-                    s32 width, words, dxt;
-                    cursor += 8;
-                    packet->w0 = 0xF3000000;
-                    width = tex->size.bytes[0];
-                    words = (u32)width >> 4;
-                    dxt = words != 0 ? words + 0x7FF : 0x800;
-                    lim = (((width * tex->size.bytes[1]) + 3) >> 2) - 1;
-                    if (lim >= 0x800) {
-                        lim = 0x7FF;
-                    }
-                    packet->w1 = (((lim & 0xFFF) << 12) | 0x07000000) |
-                        (words != 0 ? dxt / words : dxt);
+                packet = (Gfx *)cursor; do { } while (0);
+                cursor += 8;
+                packet->w0 = 0xF3000000;
+                width = tex->size.bytes[0];
+                words = (u32)width >> 4;
+                dxt = words != 0 ? words + 0x7FF : 0x800;
+                lim = (((width * tex->size.bytes[1]) + 3) >> 2) - 1;
+                if (lim >= 0x800) {
+                    lim = 0x7FF;
                 }
-                GFX_PUT(cursor, 0xE7000000, 0);
-                GFX_PUT(cursor, 0xFD100000, tex->unk8);
-                GFX_PUT(cursor, 0xE6000000, 0);
-                GFX_PUT(cursor, 0xF0000000, 0x0603C000);
-                break;
+                high = ((lim & 0xFFF) << 12) | 0x07000000;
+                if (words != 0) {
+                    goto divide_1;
+                }
+                result = high | dxt;
+                goto store_1;
             case 7:
                 GFX_PUT(cursor, 0xFD100000, tex->unkC);
                 GFX_PUT(cursor, 0xE6000000, 0);
-                {
-                    Gfx *packet = (Gfx *)cursor;
-                    s32 width, words, dxt;
-                    cursor += 8;
-                    packet->w0 = 0xF3000000;
-                    width = tex->size.bytes[0];
-                    words = (u32)width >> 4;
-                    dxt = words != 0 ? words + 0x7FF : 0x800;
-                    lim = (((width * tex->size.bytes[1]) + 3) >> 2) - 1;
-                    if (lim >= 0x800) {
-                        lim = 0x7FF;
-                    }
-                    packet->w1 = (((lim & 0xFFF) << 12) | 0x07000000) |
-                        (words != 0 ? dxt / words : dxt);
+                packet = (Gfx *)cursor;
+                cursor += 8;
+                packet->w0 = 0xF3000000;
+                width = tex->size.bytes[0];
+                words = (u32)width >> 4;
+                dxt = words != 0 ? words + 0x7FF : 0x800;
+                lim = (((width * tex->size.bytes[1]) + 3) >> 2) - 1;
+                if (lim >= 0x800) {
+                    lim = 0x7FF;
                 }
+                high = ((lim & 0xFFF) << 12) | 0x07000000;
+                if (!(words != 0)) {
+                    goto no_div_1;
+                }
+ divide_1:
+                result = high | (dxt / words);
+                goto store_1;
+ no_div_1:
+                result = high | dxt;
+ store_1:
+                packet->w1 = result;
                 GFX_PUT(cursor, 0xE7000000, 0);
                 GFX_PUT(cursor, 0xFD100000, tex->unk8);
                 GFX_PUT(cursor, 0xE6000000, 0);
@@ -230,4 +235,5 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     arg0->result = pkg;
     func_80104DE0(handle);
 }
+
 

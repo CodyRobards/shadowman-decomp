@@ -170,7 +170,7 @@ void func_802A9D24(void *arg0)
   s32 temp_a3;
   s32 var_a0;
   s32 var_a0_3;
-  s32 var_a0_4;
+  
   s32 var_a1;
   u32 var_a2;
   s32 var_a3;
@@ -259,7 +259,7 @@ void func_802A9D24(void *arg0)
             if (temp_a3 != 0)
             {
               var_a0_2 = temp_v0_2;
-              var_a1 = 0;
+              var_a1 = var_t0;
               loop_0:
               {
                 var_a0_2[0].x = (s16) ((s32) spA8[0]);
@@ -331,12 +331,12 @@ void func_802A9D24(void *arg0)
             if (!(temp_f7_4 <= temp_f0_8))
             {
               var_a2 = (s32) temp_f0_8;
-              var_a0_4 = var_t4 & 0xFF;
+              var_a0_3 = var_t4 & 0xFF;
             }
             else
             {
               var_a2 = (s32) (temp_f0_8 - temp_f7_4); var_a2 = var_a2 | 0x80000000;
-              var_a0_4 = var_t4 & 0xFF;
+              var_a0_3 = var_t4 & 0xFF;
             }
             var_t2 = var_a2;
             var_t6 = var_t4;
@@ -344,7 +344,7 @@ void func_802A9D24(void *arg0)
             var_t9 = 0;
             var_t8 = 0;
             var_a2 = 0;
-            spDF = (u8) (var_a0_4 / temp_a3);
+            spDF = (u8) (var_a0_3 / temp_a3);
             spD7 = (u8) (((s32) (var_t3 & 0xFF)) / temp_a3);
             var_t7 = var_t3;
             spCF = (u8) (((s32) (var_t2 & 0xFF)) / temp_a3);
@@ -353,6 +353,7 @@ void func_802A9D24(void *arg0)
               var_a2_2 = temp_v0_2;
               loop_1:
               {
+                f32 textureOffset;
                 if (var_a2 == 1)
                 {
                   var_t9 = var_t3;
@@ -362,22 +363,22 @@ void func_802A9D24(void *arg0)
                 ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->m6 = 0;
                 ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->m8 = 0;
                 temp_v1_4 = var_a2_2 + 0x10;
-                temp = (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35));
+                textureOffset = (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35));
                 ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mC = 0;
                 __repair_narrow_var_t8 = (s8) var_t8;
                 ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mD = __repair_narrow_var_t8;
                 ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mE = (s8) var_t9;
                 ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mF = (s8) var_a3;
-                ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mA = (s16) ((s32) temp << 6);
+                ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mA = (s16) ((s32) textureOffset << 6);
 
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->m6 = 0;
                 (*((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)).m8 = (s16) (((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m34 << 6);
-                temp = (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35));
+                textureOffset = (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35));
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->mC = 0;
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->mD = (s8) var_t8;
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->mE = (s8) var_t9;
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->mF = (s8) var_a3;
-                ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->mA = (s16) ((s32) temp << 6);
+                ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->mA = (s16) ((s32) textureOffset << 6);
 
                 var_f3 += step;
                 if (var_a2 == (((Rec_func_802A9D24_temp_t1 *) temp_t1)->m0 - 2))
@@ -395,21 +396,21 @@ void func_802A9D24(void *arg0)
  if (1) { } if (1) { } if (1) { } if (1) { } if (1) { }
                 ((Rec_func_802A9D24_temp_v1_5 *) temp_v1_5)->m8 = (s16) (((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m34 << 6);
                 var_t3 -= spD7;
-                temp = (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35));
+                textureOffset = (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35));
                 ((Rec_func_802A9D24_temp_v1_5 *) temp_v1_5)->mC = 0;
                 ((Rec_func_802A9D24_temp_v1_5 *) temp_v1_5)->mD = (s8) var_t6;
                 ((Rec_func_802A9D24_temp_v1_5 *) temp_v1_5)->mE = (s8) var_t7;
                 ((Rec_func_802A9D24_temp_v1_5 *) temp_v1_5)->mF = (s8) var_a3;
-                ((Rec_func_802A9D24_temp_v1_5 *) temp_v1_5)->mA = (s16) ((s32) temp << 6);
+                ((Rec_func_802A9D24_temp_v1_5 *) temp_v1_5)->mA = (s16) ((s32) textureOffset << 6);
 
                 ((Rec_func_802A9D24_temp_a0 *) temp_a0)->m6 = 0;
                 ((Rec_func_802A9D24_temp_a0 *) temp_a0)->m8 = 0;
-                temp = (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35));
+                textureOffset = (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35));
                 ((Rec_func_802A9D24_temp_a0 *) temp_a0)->mC = 0;
                 ((Rec_func_802A9D24_temp_a0 *) temp_a0)->mD = (s8) var_t6;
                 ((Rec_func_802A9D24_temp_a0 *) temp_a0)->mE = (s8) var_t7;
                 ((Rec_func_802A9D24_temp_a0 *) temp_a0)->mF = (s8) var_a3;
-                ((Rec_func_802A9D24_temp_a0 *) temp_a0)->mA = (s16) ((s32) temp << 6);
+                ((Rec_func_802A9D24_temp_a0 *) temp_a0)->mA = (s16) ((s32) textureOffset << 6);
 
                 var_t2 -= spCF;
               }
@@ -426,5 +427,3 @@ void func_802A9D24(void *arg0)
     }
   }
 }
-
-

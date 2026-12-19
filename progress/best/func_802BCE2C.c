@@ -54,11 +54,11 @@ void func_802BCE2C(void) {
     y = D_8007BEA8[0] * matrix->m[1][0] +
         D_8007BEA8[1] * matrix->m[1][1] +
         D_8007BEA8[2] * matrix->m[1][2] + matrix->t[1];
-    x1 = matrix->m[0][1];
-    x1 *= (D_8007BEA8[1]);
+    x1 = (D_8007BEA8[1]);
+    x1 *= matrix->m[0][1];
     count = D_800755CC->count;
-    center.y = y;
     x2 = matrix->m[0][2];
+    center.y = y;
     tx = matrix->t[0];
     center.z = D_8007BEA8[0] * matrix->m[2][0] +
         D_8007BEA8[1] * matrix->m[2][1] +

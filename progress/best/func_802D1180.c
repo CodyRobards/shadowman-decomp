@@ -41,13 +41,14 @@ typedef struct E
 } E;
 void func_802D1180(E *arg0, s32 arg1, volatile s32 arg2, unsigned long arg3)
 {
+  u16 __repair_c_u16;
   u32 i;
   u32 k;
   u16 off;
   s32 n;
   s32 cnt;
   s32 cnt_b1;
-  s32 c;
+  u8 c;
   f32 half;
   n = func_8023648C(D_8005E9FC);
   func_8023648C(D_8005E9FC);
@@ -103,20 +104,20 @@ void func_802D1180(E *arg0, s32 arg1, volatile s32 arg2, unsigned long arg3)
     }
     if (arg0[i].type == 5)
     {
-      c = func_8023646C(D_8005E9FC) & 0xFF;
+      c = func_8023646C(D_8005E9FC); __repair_c_u16 = c;
       arg0[i].str = (u8 *) ((*(&arg2)) + off);
-      off += ((u16) c) + 1;
+      off += (__repair_c_u16) + 1;
       while (off & 3)
       {
         off++;
       }
 
-      for (k = 0; k < ((u32) ((u16) c)); k++)
+      for (k = 0; k < ((u32) (__repair_c_u16)); k++)
       {
         arg0[i].str[k] = func_8023646C(D_8005E9FC);
       }
 
-      arg0[i].str[(u16) c] = 0;
+      arg0[i].str[__repair_c_u16] = 0;
     }
   }
 

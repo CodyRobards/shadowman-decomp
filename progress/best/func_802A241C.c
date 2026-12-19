@@ -127,7 +127,7 @@ void func_802A241C(void)
       {
         if (speed < func_8022EC3C(*((f32 *) 0x21604C)))
         {
-          func_8023E724(D_80075518, i, D_80036B1C, &origin);
+          do { func_8023E724(D_80075518, i, D_80036B1C, &origin);
           offset = origin;
           offset.x += func_8022EBE8(radius);
           offset.y += func_8022EBE8(radius);
@@ -136,11 +136,9 @@ void func_802A241C(void)
           velocity.x = zero;
           offset.z = z;
           velocity.y = func_8022EC3C(*((f32 *) 0x216050)) + (*((f32 *) 0x216054));
-          do
           {
             particle = func_802978E4(&origin, &velocity, D_8005E6E8[0]);
-          }
-          while (0);
+          } } while (0);
           ++i;
           if (particle != NULL)
           {

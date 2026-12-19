@@ -71,7 +71,7 @@ extern s32 D_8004E060;
 extern s32 D_8004E064;
 extern AMInfo D_8004E070[];
 extern char D_8004E0CC[];
-extern volatile u8 D_8004E120;
+extern volatile u8 D_8004E120[];
 extern AMDMABuffer D_8004E130[];
 extern char D_8004E5E0[];
 extern char D_8004E608[];
@@ -83,10 +83,9 @@ void func_8010AB90(ALSynConfigT *c, s32 pri, amConfigT *amc)
 {
   s32 i;
   f32 fsize;
-  D_8004E120 = 0;
+  D_8004E120[0] = 0;
   c->dmaproc = D_10B31C;
-  do
-  {
+  __repair_rows: {
     c->outputRate = func_80113D80(amc->outputRate);
     {
       s32 fpf = amc->framesPerField;
@@ -118,8 +117,8 @@ void func_8010AB90(ALSynConfigT *c, s32 pri, amConfigT *amc)
     }
 
   }
-  while (0);
- do { D_8004E130[i].ptr = func_8010EED0(0, 0, c->heap, 1, 0x300); for (i = 0; i < 2; i++) { D_8004E070[0].acmd[i] = func_8010EED0(0, 0, c->heap, 1, amc->maxACMDSize * 8); } D_8004E064 = amc->maxACMDSize; for (i = 0; i < 3; i++) { D_8004E070[i].data = func_8010EED0(0, 0, c->heap, 1, D_8004E060 * 4); D_8004E070[i].mq = D_8004EB10; D_8004E070[i].unk14 = 0; D_8004E070[i].task = func_8010EED0(0, 0, c->heap, 1, 0x40); D_8004E070[i].task->type = 2; D_8004E070[i].task->ucode_boot = D_80046560; D_8004E070[i].task->ucode_boot_size = ((u32) ((char *) D_80049970 - 0x3340)) - ((u32) D_80046560); D_8004E070[i].task->flags = 0; D_8004E070[i].task->ucode = D_80046630; D_8004E070[i].task->ucode_size = 0x1000; D_8004E070[i].task->ucode_data = D_80049970; D_8004E070[i].task->ucode_data_size = 0x800; D_8004E070[i].task->yield_data_ptr = 0; D_8004E070[i].task->yield_data_size = 0; D_8004E070[i].task->dram_stack = 0; D_8004E070[i].task->dram_stack_size = 0; D_8004E070[i].task->output_buff = 0; D_8004E070[i].task->output_buff_size = 0; } osCreateMesgQueue(D_8004EAF8, D_8004E5E0, 0xA); } while (0);
+if (0) goto __repair_rows;
+  D_8004E130[i].ptr = func_8010EED0(0, 0, c->heap, 1, 0x300); for (i = 0; i < 2; i++) { D_8004E070[0].acmd[i] = func_8010EED0(0, 0, c->heap, 1, amc->maxACMDSize * 8); } D_8004E064 = amc->maxACMDSize; for (i = 0; i < 3; i++) { D_8004E070[i].data = func_8010EED0(0, 0, c->heap, 1, D_8004E060 * 4); D_8004E070[i].mq = D_8004EB10; D_8004E070[i].unk14 = 0; D_8004E070[i].task = func_8010EED0(0, 0, c->heap, 1, 0x40); D_8004E070[i].task->type = 2; D_8004E070[i].task->ucode_boot = D_80046560; D_8004E070[i].task->ucode_boot_size = ((u32) ((char *) D_80049970 - 0x3340)) - ((u32) D_80046560); D_8004E070[i].task->flags = 0; D_8004E070[i].task->ucode = D_80046630; D_8004E070[i].task->ucode_size = 0x1000; D_8004E070[i].task->ucode_data = D_80049970; D_8004E070[i].task->ucode_data_size = 0x800; D_8004E070[i].task->yield_data_ptr = 0; D_8004E070[i].task->yield_data_size = 0; D_8004E070[i].task->dram_stack = 0; D_8004E070[i].task->dram_stack_size = 0; D_8004E070[i].task->output_buff = 0; D_8004E070[i].task->output_buff_size = 0; } osCreateMesgQueue(D_8004EAF8, D_8004E5E0, 0xA); 
   osCreateMesgQueue(D_8004EB10, D_8004E608, 0xA);
   osCreateMesgQueue(D_8004E630, D_8004EB28, 0x3C);
   func_801069C0(D_10AF18, 0x200, 0x7A, 0xA);

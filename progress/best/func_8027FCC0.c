@@ -59,6 +59,7 @@ extern UpdateActor *D_8007AFF8;
 extern void *D_8007B120;
 
 void *func_8027FCC0(void) {
+    UpdateActor *p8007AFF8;
     UpdateActor *actor;
     UpdateActor *actor_1;
     UpdateActor *actor_2;
@@ -78,18 +79,22 @@ s32 __repair_result_mode;
     func_80270E5C();
     D_8007B120 = func_802737A4();
     if (D_8007B120 == NULL && D_8007AFF8->scanTicks-- <= 0) {
-        D_8007AFF8->scanTicks = 20;
+        p8007AFF8 = D_8007AFF8;
+        p8007AFF8->scanTicks = 20;
         player_1 = D_8006A4FC;
         func_8023204C(M2C_FIELD(player_1, f32 *, 0x24), M2C_FIELD(player_1, f32 *, 0x28),
                       M2C_FIELD(player_1, f32 *, 0x2C));
-        D_8007AFF8->ceiling = D_8005E9E0[0] - *(f32 *)0x214980;
+        p8007AFF8 = D_8007AFF8;
+        p8007AFF8->ceiling = D_8005E9E0[0] - *(f32 *)0x214980;
         return D_8007AFF8;
     }
     player = D_8006A4FC;
-    actor = D_8007AFF8;
+    p8007AFF8 = D_8007AFF8;
+    actor = p8007AFF8;
     if (M2C_FIELD(player, f32 *, 0x28) > actor->ceiling)
         M2C_FIELD(player, f32 *, 0x28) = actor->ceiling;
-    mode = D_8007AFF8->mode;
+    p8007AFF8 = D_8007AFF8;
+    mode = p8007AFF8->mode;
     switch (mode) {
     case 0:
         return (void *)func_802745C4(-1, -1, -1, 0);

@@ -10,27 +10,6 @@ extern s32 D_8006989C;
 extern Light *D_800698A0;
 void func_80239FCC(Vec *, LightOut *, u8 *);
 
-static inline void transform(Vec *out, SVec *in, f32 (*m)[3]) {
-    f32 x = in->x;
-    f32 y = in->y;
-    f32 z = in->z;
-    f32 x0 = x * m[0][0];
-    f32 x1 = x * m[1][0];
-    f32 y0 = y * m[0][1];
-    f32 y1 = y * m[1][1];
-    f32 z1 = z * m[1][2];
-    f32 oy = x1 + y1 + z1 + m[3][1];
-    f32 z0 = z * m[0][2];
-    f32 tx = m[3][0];
-    f32 x2, y2, z2;
-    out->y = oy;
-    x2 = x * m[2][0];
-    y2 = y * m[2][1];
-    z2 = z * m[2][2];
-    out->x = x0 + y0 + z0 + tx;
-    out->z = x2 + y2 + z2 + m[3][2];
-}
-
 void func_80238548(Obj *obj) {
     Vec diff;
     Vec pos;
@@ -38,10 +17,34 @@ void func_80238548(Obj *obj) {
     LightOut *out;
     u32 i;
 
-    do { do { transform(&pos, (SVec *)(obj->data + 0xC), obj->mtx); } while (0); } while (0);
+    u8 *data = obj->data;
+    SVec *in = (SVec *)(data + 0xC);
+    f32 (*m)[3] = obj->mtx;
+    f32 x = *(s16 *)(data + 0xC);
+    f32 x0 = x * obj->mtx[0][0];
+    f32 x1 = x * m[1][0];
+    f32 y = in->y;
+    f32 y0 = y * m[0][1];
+    f32 y1 = y * m[1][1];
+    f32 z = in->z;
+    f32 z1 = z * m[1][2];
+    f32 oy = m[3][1] + (x1 + y1 + z1);
+    f32 z0 = z * m[0][2];
+    f32 tx = m[3][0];
+    f32 x2, y2, z2;
+    f32 ox, oz;
+
+    pos.y = oy;
+    x2 = x * m[2][0];
+    y2 = y * m[2][1];
+    z2 = z * m[2][2];
+    ox = x0 + y0 + z0 + tx;
     out = D_80069758;
     light = D_800698A0;
+    oz = x2 + y2 + z2 + m[3][2];
     i = 0;
+    pos.x = ox;
+    pos.z = oz;
     if (i < D_8006973C) {
         f32 one = *(const f32 *)0x202470;
         for (; i < D_8006973C; i++) {
@@ -78,4 +81,5 @@ void func_80238548(Obj *obj) {
         }
     }
 }
+
 

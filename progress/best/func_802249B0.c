@@ -10,6 +10,7 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   void *base;
   f32 *var_t1;
+  f32 *var_t1_entry;
   f32 *temp_v0;
   f32 temp_fa1;
   f32 temp_fa1f;
@@ -19,7 +20,9 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
   f32 temp_ft0;
   f32 temp_ft0f;
   f32 temp_ft1;
-  f32 temp_ft1f;
+  f32 temp_ft1_1;
+  f32 temp_ft1f_1;
+  f32 temp_ft1f_2;
   f32 temp_ft2;
   f32 temp_ft2f;
   f32 temp_ft3;
@@ -37,14 +40,22 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
   f32 temp_fv0_1;
   f32 temp_fv0_2;
   f32 temp_fv0_3;
-  f32 temp_fv0_4;
-  f32 temp_fv0f;
+  f32 temp_fv0f_1;
+  f32 temp_fv0f_2;
+  f32 temp_fv0f_3;
+  f32 temp_fv0f_4;
   f32 temp_fv1;
+  f32 temp_fv1_entry;
+f32 __repair_temp_fv1_1;
   f32 temp_fv1_2;
   f32 temp_fv1f;
   f32 var_ft0f;
   f32 temp_fv1f_2;
-  f32 temp_fv1_3;
+  f32 temp_fv1_3_1;
+  f32 temp_fv1_3_2;
+  f32 temp_fv1_3_3;
+  f32 temp_fv1_3_4;
+  f32 temp_fv1_3_5;
   s16 *var_t0;
   s16 *var_t2;
   s16 *var_v1;
@@ -53,12 +64,11 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
   f32 *var_a0;
   f32 *var_a0_2;
   s32 temp_a2;
-  s32 temp_a2_2;
   s32 var_t3;
   s32 var_t4;
   s32 var_v0;
   s32 var_v0_2;
-  var_t1 = D_800619D8;
+  var_t1_entry = D_800619D8;
   base = D_8005EA2C;
   temp_v0 = (f32 *) (((u8 *) base) + 0x3C);
   var_v1 = (*((s16 **) (((u8 *) arg0) + 0x18))) + ((arg1 & 0xFFFF) * 3);
@@ -90,24 +100,28 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     {
       temp_ft2 = *((f32 *) 0x2001A0);
       var_t0 = var_t2 + 2;
-      var_a0 = var_t1 + 3;
+      var_a0 = var_t1_entry + 3;
       var_a1 = var_v1 + 2;
       loop_0:
       {
         temp_ft2f = (f32) (*var_v1);
         temp_ft1 = (f32) var_a1[-1];
-        temp_ft1f = (f32) var_a1[0];
-        temp_fv0f = temp_ft2f * temp_fa0f;
+        temp_ft1f_1 = (f32) var_a1[0];
+        temp_fv0f_1 = temp_ft2f * temp_fa0f;
         temp_fv0_1 = temp_ft2f * temp_fs0f;
         temp_ft0f = temp_ft1 * temp_fa0;
+        temp_fv1_entry = temp_ft1f_1 * temp_ft3f;
+        temp_ft0 = temp_ft1f_1 * temp_ft5f;
+        temp_fv0f_1 = inline_fn(temp_fv0f_1, temp_ft0f);
         temp_fv1f = temp_ft1 * temp_fs0;
-        temp_fv1 = temp_ft1f * temp_ft3f;
-        temp_ft0 = temp_ft1f * temp_ft5f;
-        temp_fv0f = inline_fn(temp_fv0f, temp_ft0f);
         temp_fv0_1 = temp_fv0_1 + temp_fv1f;
-        temp_fv0f = inline_fn(temp_fv0f, temp_fv1);
-        temp_fv0_1 = inline_fn(temp_fv0_1, temp_ft0);
-        temp_ft0f = inline_fn(temp_fv0f, temp_ft3);
+        temp_fv0f_1 = inline_fn(temp_fv0f_1, temp_fv1_entry);
+        do
+        {
+          temp_fv0_1 = inline_fn(temp_fv0_1, temp_ft0);
+        }
+        while (0);
+        temp_ft0f = inline_fn(temp_fv0f_1, temp_ft3);
         temp_fv1f = temp_fv0_1 + temp_ft5;
         var_v0_2 = 0;
         if (temp_ft0f < temp_fv1f)
@@ -120,10 +134,10 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
           var_v0_2 |= 2;
         }
         temp_fv0_2 = temp_ft2f * temp_ft4f;
-        temp_fv0f = temp_ft1 * temp_ft4;
-        temp_fv1 = temp_ft1f * temp_fa1f;
-        temp_fv0_2 = temp_fv0_2 + temp_fv0f;
-        temp_fv0_2 = inline_fn(temp_fv0_2, temp_fv1);
+        temp_fv0f_2 = temp_ft1 * temp_ft4;
+        __repair_temp_fv1_1 = temp_ft1f_1 * temp_fa1f;
+        temp_fv0_2 = temp_fv0_2 + temp_fv0f_2;
+        temp_fv0_2 = inline_fn(temp_fv0_2, __repair_temp_fv1_1);
         temp_fv1 = temp_fv0_2 + temp_fa1;
         if (temp_ft0f < temp_fv1)
         {
@@ -136,7 +150,7 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
         temp_fv1 = temp_fv1 * temp_fs1;
         var_t3 &= var_v0_2;
         var_t4 |= var_v0_2;
-        *var_t1 = temp_fv1f;
+        *var_t1_entry = temp_fv1f;
         var_a0[-1] = temp_ft0f;
         *((s32 *) var_a0) = var_v0_2;
         var_a0[-2] = temp_fv1;
@@ -152,15 +166,15 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
         var_a1 += 3;
         var_v1 += 3;
         var_a0 += 4;
-        var_t1 += 4;
+        var_t1_entry += 4;
         temp_fv0_3 = temp_fv1f * temp_fs3;
-        temp_fv0f = temp_fv1 * temp_fs2f;
+        temp_fv0f_3 = temp_fv1 * temp_fs2f;
         temp_fv0_3 = temp_fv0_3 * temp_ft0f;
-        temp_fv0f = temp_fv0f * temp_ft0f;
+        temp_fv0f_3 = temp_fv0f_3 * temp_ft0f;
         temp_fv0_3 = inline_fn(temp_fv0_3, temp_fs2);
-        temp_fv0f = temp_fv0f + temp_fs1f;
+        temp_fv0f_3 = temp_fv0f_3 + temp_fs1f;
         *var_t2 = (s16) ((s32) temp_fv0_3);
-        var_t0[-1] = (s16) ((s32) temp_fv0f);
+        var_t0[-1] = (s16) ((s32) temp_fv0f_3);
         var_t0[0] = (s16) ((s32) temp_ft0f);
         var_t0 += 3;
         var_t2 += 3;
@@ -182,22 +196,22 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     }
     return var_v0;
   }
-  temp_a2_2 = arg2 & 0xFFFF;
+  arg2 &= 0xFFFF;
   arg3 = 0;
-  if (temp_a2_2 != 0)
+  if (arg2 != 0)
   {
-    var_a0_2 = var_t1 + 3;
+    var_a0_2 = var_t1_entry + 3;
     do
     {
       var_a1_2 = var_v1 + 2;
       loop_1:
       {
-        temp_ft2f = (f32) (*var_v1); temp_ft1 = (f32) var_a1_2[-1]; temp_ft1f = (f32) var_a1_2[0]; temp_fv1f_2 = temp_ft2f * temp_fs0f; temp_fv1_3 = temp_ft2f * temp_ft4f; temp_fv0f = temp_ft2f * temp_fa0f; temp_fv1 = temp_ft1 * temp_fs0; temp_fv0_4 = temp_ft1 * temp_ft4; temp_ft1 = temp_ft1 * temp_fa0; temp_fv1f = temp_ft1f * temp_ft5f; temp_ft0f = temp_ft1f * temp_fa1f; temp_ft1f = temp_ft1f * temp_ft3f; temp_fv1f_2 = inline_fn(temp_fv1f_2, temp_fv1); temp_fv1_3 = temp_fv1_3 + temp_fv0_4; temp_fv0f = inline_fn(temp_fv0f, temp_ft1); temp_fv1f_2 = inline_fn(temp_fv1f_2, temp_fv1f); temp_fv1_3 = temp_fv1_3 + temp_ft0f; temp_fv0f = temp_fv0f + temp_ft1f; temp_fv1f_2 = temp_fv1f_2 + temp_ft5; temp_fv1_3 = inline_fn(temp_fv1_3, temp_fa1); arg3 += 1; var_v1 += 3; temp_ft0f = inline_fn(temp_fv0f, temp_ft3); var_a1_2 += 3; temp_fv1_3 = temp_fv1_3 * temp_fs1;
+        temp_ft2f = (f32) (*var_v1); temp_ft1 = (f32) var_a1_2[-1]; temp_ft1f_2 = (f32) var_a1_2[0]; temp_fv1f_2 = temp_ft2f * temp_fs0f; temp_fv1_3_1 = temp_ft2f * temp_ft4f; temp_fv0f_4 = temp_ft2f * temp_fa0f; temp_fv1 = temp_ft1 * temp_fs0; temp_ft2f = temp_ft1 * temp_ft4; temp_ft1_1 = temp_ft1 * temp_fa0; temp_fv1f = temp_ft1f_2 * temp_ft5f; temp_ft0f = temp_ft1f_2 * temp_fa1f; temp_ft1f_2 = temp_ft1f_2 * temp_ft3f; temp_fv1f_2 = inline_fn(temp_fv1f_2, temp_fv1); temp_fv1_3_2 = temp_fv1_3_1 + temp_ft2f; temp_fv0f_4 = inline_fn(temp_fv0f_4, temp_ft1_1); temp_fv1f_2 = inline_fn(temp_fv1f_2, temp_fv1f); temp_fv1_3_3 = temp_fv1_3_2 + temp_ft0f; temp_fv0f_4 = temp_fv0f_4 + temp_ft1f_2; temp_fv1f_2 = temp_fv1f_2 + temp_ft5; temp_fv1_3_4 = inline_fn(temp_fv1_3_3, temp_fa1); arg3 += 1; var_v1 += 3; temp_ft0f = inline_fn(temp_fv0f_4, temp_ft3); var_a1_2 += 3; temp_fv1_3_5 = temp_fv1_3_4 * temp_fs1;
         *var_t1 = temp_fv1f_2; var_t1 += 4; var_a0_2[-1] = temp_ft0f;
-        *((s32 *) var_a0_2) = 0; var_a0_2[-2] = temp_fv1_3; var_a0_2 += 4;
+        *((s32 *) var_a0_2) = 0; var_a0_2[-2] = temp_fv1_3_5; var_a0_2 += 4;
       }
 
-      if (arg3 < temp_a2_2)
+      if (arg3 < arg2)
       {
         goto loop_1;
       }

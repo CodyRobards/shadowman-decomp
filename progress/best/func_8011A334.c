@@ -1,3 +1,4 @@
+static __inline__ u16 __repair_inline(u16 a) { return a; }
 typedef struct {
     u16 child[2];
 } DecodeNode;
@@ -36,6 +37,7 @@ extern u16 D_8002882C;
 
 s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s32 stream)
 {
+  DecodeSequence *__repair_entry_sequence;
     u16 *__base_D_8002882A;
     s16 node;
     s16 segment;
@@ -43,7 +45,8 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
     DecodeTable *table;
     DecodeNode *nodes;
     u16 temp;
-    u16 *sample;
+    u16 *sample_1;
+    u16 *sample_2;
     segment = 0;
     node = 0;
     written = 0;
@@ -62,19 +65,19 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
             if (temp != 0) {
                 u16 token;
                 s32 kind;
-                token = *buffer;
+                token = __repair_inline(*buffer);
                 *remaining -= 1;
                 *buffer = token << 1;
                 if (token & 0x8000) {
-                    node = nodes[node].child[1];
+                    do { node = nodes[node].child[1]; } while (0);
                 } else {
-                    node = nodes[node].child[0];
+                    do { do { node = nodes[node].child[0]; } while (0); } while (0);
                 }
                 if (nodes[node].child[0] != 0x800) {
                     continue;
                 }
 
-                token = nodes[node].child[1];
+                do { do { token = nodes[node].child[1]; } while (0); } while (0);
                 kind = token & 0xF00;
                 node = 0;
                 if (kind == 0 || kind == 0xF00) {
@@ -87,25 +90,26 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
                     if (!func_8011A160(buffer, table->extraBits, 1, 0, stream)) {
                         return -1;
                     }
-                    sample = &out[written];
+                    sample_1 = (u16 *) (written * 2 + (s32) out); do { } while (0);
                     written++;
                     count = D_8002882C;
                     token = token | (*buffer >> count);
                     *buffer <<= 16 - count;
-                    *sample = token;
+                    *sample_1 = token;
                 } else if (kind == 0xA00) {
                     s16 i;
                     DecodeSequence *sequence;
                     i = 0;
-                    do { do { sequence = &table->sequences[token & 0xFF]; } while (0); } while (0);
-                    sample = &out[written];
-                    if (sequence->count > 0) {
-                        do {
-                            sample[i] = sequence->samples[i].sample;
+                    do { do { do { sequence = &table->sequences[token & 0xFF]; } while (0); } while (0); } while (0);
+                    sample_2 = (u16 *) (written * 2 + (s32) out);
+                    __repair_entry_sequence = sequence;
+                    do { if (__repair_entry_sequence->count > 0) {
+                        loop_0: {
+                            sample_2[i] = __repair_entry_sequence->samples[i].sample;
                             i++;
-                        } while (i < sequence->count);
+                        } if (i < __repair_entry_sequence->count) { goto loop_0; }
                     }
-                    written += i;
+                    written += i; } while (0);
                 } else if (kind == 0xB00) {
                     while (written < length) {
                       out[written++] = 0;

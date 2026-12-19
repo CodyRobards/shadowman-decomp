@@ -51,6 +51,7 @@ u8 func_802B6E08(void);
 
 void func_802AB484(EffectAB484 *effect)
 {
+  int __repair_record_index___arm;
     int record_index__;
     int unused_choice__;
     int record_index_;
@@ -224,6 +225,7 @@ save_alpha:
         a1 = 0xFF;
         step = intensity / (f32)countAsDouble;
         i = 0; if (n != 0) {
+__repair_record_index___arm = record_index__;
             out = verts;
             loop_2: {
                 out[0].r = red;
@@ -233,13 +235,13 @@ save_alpha:
                 out[0].flag = 0;
                 out[0].t = 0;
                 out[0].s = 0;
-                out[record_index__].flag = 0;
-                out[record_index__].s = D_8002C1B0[4] << 6;
-                out[record_index__].t = 0;
-                out[record_index__].r = red;
-                out[record_index__].g = green;
-                out[record_index__].b = blue;
-                out[record_index__].a = a0;
+                out[__repair_record_index___arm].flag = 0;
+                out[__repair_record_index___arm].s = D_8002C1B0[4] << 6;
+                out[__repair_record_index___arm].t = 0;
+                out[__repair_record_index___arm].r = red;
+                out[__repair_record_index___arm].g = green;
+                out[__repair_record_index___arm].b = blue;
+                out[__repair_record_index___arm].a = a0;
                 out[record_index].flag = 0;
                 out[record_index].s = D_8002C1B0[4] << 6;
                 out[record_index].t = D_8002C1B0[5] << 6;

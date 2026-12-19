@@ -55,13 +55,15 @@ void func_8026CB74(void *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
             temp_s0 = ((Rec_var_s2 *) var_s2)->m2;
             temp_s5 = ((Rec_var_s2 *) var_s2)->m0;
             temp_fs3 = -sqrtf((temp_fs2f * temp_fs2f) + (temp_fs3f * temp_fs3f));
+            {
+            Rec_temp_v1_2 *color = &((Rec_temp_v1_2 *)temp_s1)[temp_s0];
             do { if (!(temp_fs4 <= temp_fs4f)) {
                 raw = (s32)temp_fs4f;
             } else {
                 raw = (s32)(temp_fs4f - temp_fs4);
                 raw |= highBit;
             }
-            *(s8 *)(temp_s0 * 8 + temp_s1 + 4) = raw;
+            color->m4 = raw;
             temp_fv0 = (arg4 * *(f32 *)0x20E4B0) + *(f32 *)0x20E4B4;
             if (temp_fs4 <= temp_fv0) {
                 var_v1_2 = (s32) (temp_fv0 - temp_fs4);
@@ -70,15 +72,14 @@ void func_8026CB74(void *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
                 var_v1_2 = (s32) temp_fv0;
             }
             temp_fv0_2 = arg4 * *(f32 *)0x20E4B8;
-            (*(s8 *)((s8 *)((temp_s0 * 8) + temp_s1) + 5)) = (s8) var_v1_2;
-            if (temp_fs4 <= temp_fv0_2) {
-                var_v1_3 = (s32) (temp_fv0_2 - temp_fs4) | highBit;
-            } else {
-                var_v1_3 = (s32) temp_fv0_2;
-            }
+
+            color->m5 = (s8) var_v1_2;
+            var_v1_3 = (temp_fs4 > temp_fv0_2) ? (s32) temp_fv0_2 : (s32) (temp_fv0_2 - temp_fs4) | highBit;
             temp_fs1f = (arg3 + arg2) * *(f32 *)0x20E4BC;
-            (*(s8 *)((s8 *)((temp_s0 * 8) + temp_s1) + 6)) = (s8) var_v1_3;
+
+            color->m6 = (s8) var_v1_3;
             temp_fs0f = arg4 + *(f32 *)0x20E4C0; } while (0);
+            }
             temp_fs0 = func_80113BE0(temp_fs1f) * temp_fs5f;
             temp_fs2 = *(f32 *)0x20E4C4 - arg4;
             temp_fs0 = temp_fs0f * (temp_fs0 * temp_fs2 + *(f32 *)0x20E4C8) * *(f32 *)0x20E4CC;
@@ -107,14 +108,20 @@ do {
                 temp_fv0_3 = temp_fv0f_2;
                 temp_fv0_3 -= (-temp_fs3 * temp_fv0f_2 * *(f32 *)0x20E4E8);
                 temp_v0_3 = (temp_s0 * 8) + temp_s1;
-                if (!(temp_fs4 <= temp_fv0_3)) {
-                    ((Rec_temp_v0_3 *) temp_v0_3)->m7 = (s8) (s32) temp_fv0_3;
-                } else {
-                    ((Rec_temp_v0_3 *) temp_v0_3)->m7 = (s8) ((s32) (temp_fv0_3 - temp_fs4) | highBit);
+                {
+                    u32 alpha;
+                    if (!(temp_fs4 <= temp_fv0_3)) {
+                        alpha = (s32)temp_fv0_3;
+                    } else {
+                        alpha = (s32)(temp_fv0_3 - temp_fs4);
+                        alpha |= highBit;
+                    }
+                    ((Rec_temp_v0_3 *)temp_v0_3)->m7 = alpha;
                 }
             }
             var_s2 += 6;
-        } do { var_s4 += 1; var_s3 += 6; if (var_s4 < temp_fp) { goto loop_0; } } while (0);
+        } { var_s4 += 1; var_s3 += 6; if (var_s4 < temp_fp) { goto loop_0; } }
     }
 }
+
 

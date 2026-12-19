@@ -99,7 +99,7 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
       {
         do
         {
-          temp_v1_2 = __repair_phase_temp_a1 + ((1 + var_s3) << 5);
+          temp_v1 = ((1 + var_s3) << 5); temp_v1_2 = __repair_phase_temp_a1 + temp_v1;
           __repair_phase_temp_a1 += var_s1 * 2;
           temp_s6 = temp_v1_2 & (~0x1F);
           var_s3 = *((u32 *) (((char *) arg0) + 0x24));

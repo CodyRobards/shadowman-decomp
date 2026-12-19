@@ -134,6 +134,7 @@ void func_80258170(void *arg0)
       s32 sentinel = 3;
       f32 threshold = *(f32 *)0x20380C;
       f32 gain = *(f32 *)0x203810;
+      f32 zero = 0.0f;
       temp_ft0f = *(f32 *)0x203814;
       temp_ft0 = *(f32 *)0x203818;
       temp_fv1f = *(f32 *)0x20381C;
@@ -144,17 +145,17 @@ void func_80258170(void *arg0)
         temp_fv0f = temp_fv1 - ((__repair_record_temp_s0 *) temp_s0)->field_10;
         if (threshold < fabsf(temp_fv0f))
         {
-          var_fv0f = temp_fv0f * gain;
-          if (var_fv0f < 0.0f)
+          temp_fv0f = temp_fv0f * gain;
+          if (temp_fv0f < zero)
           {
-            if (var_fv0f < temp_ft0f)
+            if (temp_fv0f < temp_ft0f)
             {
-              var_fv0f = temp_ft0f;
+              temp_fv0f = temp_ft0f;
             }
             temp_fv0_2_ = ((__repair_record_temp_s0 *) temp_s0)->field_14;
-            if (!(var_fv0f < temp_fv0_2_))
+            if (!(temp_fv0f < temp_fv0_2_))
             {
-              ((__repair_record_temp_s0 *) temp_s0)->field_14 = var_fv0f;
+              ((__repair_record_temp_s0 *) temp_s0)->field_14 = temp_fv0f;
             }
             else
             {
@@ -163,18 +164,18 @@ void func_80258170(void *arg0)
           }
           else
           {
-            if (temp_fv1f < var_fv0f)
+            if (temp_fv1f < temp_fv0f)
             {
-              var_fv0f = temp_fv1f;
+              temp_fv0f = temp_fv1f;
             }
             temp_fv0_2 = ((__repair_record_temp_s0 *) temp_s0)->field_14;
-            if (temp_fv0_2 < var_fv0f)
+            if (temp_fv0_2 < temp_fv0f)
             {
               ((__repair_record_temp_s0 *) temp_s0)->field_14 = (f32) (temp_fv0_2 + temp_ft0);
             }
             else
             {
-              ((__repair_record_temp_s0 *) temp_s0)->field_14 = var_fv0f;
+              ((__repair_record_temp_s0 *) temp_s0)->field_14 = temp_fv0f;
             }
           }
           ((__repair_record_temp_s0 *) temp_s0)->field_10 += ((__repair_record_temp_s0 *) temp_s0)->field_14;

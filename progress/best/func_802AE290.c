@@ -38,7 +38,7 @@ void func_8025DAB8(f32 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 
-void func_802AE290(Obj_AE290 *arg0)
+void func_802AE290(register Obj_AE290 *arg0)
 {
   Draw_AE290 draw;
   Path_AE290 *path;
@@ -48,6 +48,7 @@ void func_802AE290(Obj_AE290 *arg0)
   f64 d;
   f32 f;
   u32 c;
+  u8 color;
 
   do { path = arg0->path; } while (0);
   D_8002C1B0 = func_80296738(0x26);
@@ -106,8 +107,9 @@ void func_802AE290(Obj_AE290 *arg0)
     } else {
       c = (s32)(f - *(f32 *)0x216710); c = c | 0x80000000;
     }
-    func_8025DCDC(draw.unk70, c, c, c);
-    c &= 0xFF;
+    color = c;
+    func_8025DCDC(draw.unk70, color, color, color);
     func_8025DD7C(&draw, 6, 0x46, -1);
   }
 }
+

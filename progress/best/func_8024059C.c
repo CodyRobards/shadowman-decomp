@@ -8,8 +8,8 @@ typedef struct {
     f32 m14;
     f32 m18;
     f32 m1C;
-    f32 m20;
-    f32 m24;
+    volatile f32 m20;
+    volatile f32 m24;
     f32 m28;
     f32 m2C;
     f32 m30;
@@ -72,13 +72,13 @@ void func_8024059C(Rec_func_8024059C_arg0 *arg0, Rec_func_8024059C_arg1 *arg1, f
     arg3->m84 = temp_f0_2;
     arg3->m10 = temp_f0_2;
     temp_f6 = arg1->m8;
-    temp_f2 = arg3->mC - arg3->m0;
     arg3->m18 = arg2;
     arg3->m14 = temp_f6;
     arg3->m88 = temp_f6;
+    temp_f2 = arg3->mC - arg3->m0;
     arg3->m1C = temp_f2;
-    arg3->m20 = (f32) (arg3->m10 - arg3->m4);
-    arg3->m24 = (f32) (temp_f6 - arg3->m8);
+    arg3->m20 = arg3->m10 - arg3->m4;
+    arg3->m24 = arg3->m14 - arg3->m8;
     arg3->m28 = (f32) (arg0->m0 - arg2);
     arg3->m34 = (f32) (arg0->m0 + arg2);
     arg3->m2C = (f32) (arg0->m4 - arg2);
@@ -86,13 +86,13 @@ void func_8024059C(Rec_func_8024059C_arg0 *arg0, Rec_func_8024059C_arg1 *arg1, f
     arg3->m30 = (f32) (arg0->m8 - arg2);
     temp_f4 = arg3->m20;
     temp_f2_2 = arg3->m24;
+    temp_f9 = (temp_f2 * temp_f2) + (temp_f4 * temp_f4) + (temp_f2_2 * temp_f2_2);
     temp_f7 = *(f32 *)0x202790;
     productX = arg3->m1C * temp_f7;
     arg3->m3C = (f32) (arg0->m8 + arg2);
     arg3->m40 = (f32) (arg1->m0 - arg2);
     productY = arg3->m20 * temp_f7;
     arg3->m4C = (f32) (arg1->m0 + arg2);
-    temp_f9 = (temp_f2 * temp_f2) + (temp_f4 * temp_f4) + (temp_f2_2 * temp_f2_2);
     arg3->m44 = (f32) (arg1->m4 - arg2);
     arg3->m50 = (f32) (arg1->m4 + arg2);
     arg3->m48 = (f32) (arg1->m8 - arg2);
@@ -113,4 +113,5 @@ void func_8024059C(Rec_func_8024059C_arg0 *arg0, Rec_func_8024059C_arg1 *arg1, f
     arg3->m98 = 0;
     D_8006A5B0 = 0;
 }
+
 

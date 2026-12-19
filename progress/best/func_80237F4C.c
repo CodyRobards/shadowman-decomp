@@ -30,7 +30,6 @@ void func_80237F4C(TargetLight *arg0) {
     f32 temp_ft0f;
     f32 temp_ft0f_2;
     f32 temp_ft1;
-    f32 temp_ft1_2;
     f32 temp_ft1f;
     f32 temp_ft1f_2;
     f32 temp_ft2;
@@ -114,19 +113,19 @@ loop_4:
                             sp30[1] = temp_ft0f_2;
                             temp_ft0f_2 = sp30[1];
                             temp_ft0_3 = (f32) (*(s16 *)((s8 *)var_a0 + 0)) - sp20[2];
-                            temp_ft1_2 = (sp10[0] * temp_ft1f_2) + (sp10[1] * temp_ft0f_2) + (sp10[2] * temp_ft0_3);
+                            temp_ft1 = (sp10[0] * temp_ft1f_2) + (sp10[1] * temp_ft0f_2) + (sp10[2] * temp_ft0_3);
                             var_v0 = 0;
                             sp30[2] = temp_ft0_3;
                             temp_ft0_3 = sp30[2];
-                            if ((temp_ft1_2 > (__repair_pin_0 = 0.0f)) && (temp_ft1_2 < temp_fv1f)) {
-                                var_fv1 = ((temp_ft1f_2 * temp_ft1f_2) + (temp_ft0f_2 * temp_ft0f_2) + (temp_ft0_3 * temp_ft0_3)) - (temp_ft1_2 * temp_ft1_2);
+                            if ((temp_ft1 > (__repair_pin_0 = 0.0f)) && (temp_ft1 < temp_fv1f)) {
+                                var_fv1 = ((temp_ft1f_2 * temp_ft1f_2) + (temp_ft0f_2 * temp_ft0f_2) + (temp_ft0_3 * temp_ft0_3)) - (temp_ft1 * temp_ft1);
                                 if (var_fv1 < (__repair_pin_0 = 0.0f)) {
                                     var_fv1 = 0.0f;
                                 }
-                                temp_fv0f_2 = temp_ft0 + (temp_ft1_2 * slope);
+                                temp_fv0f_2 = temp_ft0 + (temp_ft1 * slope);
                                 if (var_fv1 < (temp_fv0f_2 * temp_fv0f_2)) {
                                     temp_fv0 = temp_fv0f - (sqrtf(var_fv1) / temp_fv0f_2);
-                                    var_v0 = (s32) (temp_fv0 * temp_fv0 * (temp_fv0f - (temp_ft1_2 * invLength)) * intensity);
+                                    var_v0 = (s32) (temp_fv0 * temp_fv0 * (temp_fv0f - (temp_ft1 * invLength)) * intensity);
                                     if (var_v0 != 0) {
                                         var_t0 += 1;
                                     }
@@ -149,13 +148,15 @@ loop_4:
                             entryCount = D_80069720;
                             if (entryCount < 0xFA0U) {
                                 if ((*(u8 *)((s8 *)temp_a1 + 3)) == 0) {
+do {
                                     temp_v0 = (entryCount * 8) + undoBase;
                                     (*(s32 **)((s8 *)temp_v0 + 0)) = temp_a1;
                                     oldColor = *(s32 *)((s8 *)temp_a1 + 4);
                                     D_80069720 = entryCount + 1;
                                     (*(s32 *)((s8 *)temp_v0 + 4)) = oldColor;
                                     (*(u8 *)((s8 *)temp_a1 + 3)) = 1U;
-                                }
+} while (0);
+}
                                 var_v1_2 = (*(u8 *)((s8 *)temp_a1 + 4)) + temp_t1;
                                 if (var_v1_2 >= 0x100) {
                                     var_v1_2 = 0xFF;

@@ -67,16 +67,18 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
       temp_s5 = *((u16 *) (((s8 *) var_s2) + 0));
       temp_s1 = *((u16 *) (((s8 *) var_s2) + 2));
       temp_fs0f = -__builtin_sqrtf((temp_fs0 * temp_fs0) + (temp_fs1 * temp_fs1));
-      temp_v1 = (temp_s1 * 8) + temp_s6;
+      temp_v1 = (temp_s1 * 8) + temp_s6; do { } while (0);
       temp_fa0 = (temp_fs5 + temp_fs0f) * temp_fs3;
       temp_a0_2 = *((s16 *) (((s8 *) temp_a0) + 2));
       temp_fs1f = (f32) temp_a0_2;
       *((s8 *) (((s8 *) temp_v1) + 4)) = 0x14;
       temp_fv0_2 = (((func_80113BE0(temp_fa0) * temp_fs3f) + temp_fs3f) * ((f32) (*((f32 *) 0x20E504)))) + ((f32) (*((f32 *) 0x20E504)));
       if (!(temp_fs2f <= temp_fv0_2)) {
+do {
           var_v1 = (s32) temp_fv0_2;
           var_v0 = arg2 & 0xFF;
-      } else {
+} while (0);
+} else {
           temp_fv0_2 -= temp_fs2f;
           var_v1 = (s32) temp_fv0_2;
           var_v1 |= 0x80000000;

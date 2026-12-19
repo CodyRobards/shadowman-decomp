@@ -39,7 +39,6 @@ void func_80237B58(void *arg0, void *arg1) {
     f32 temp_fs2f;
     f32 temp_fs3;
     f32 temp_ft0;
-    f32 temp_ft0_2;
     f32 temp_ft0_3;
     f32 temp_ft0f;
     f32 temp_ft0f_2;
@@ -90,26 +89,34 @@ void func_80237B58(void *arg0, void *arg1) {
         temp_ft1f = M2C_FIELD(arg1, f32 *, 0xC);
         temp_fv0 = (f32) M2C_FIELD(temp_s2, u16 *, 0x12);
         temp_fs0 = temp_fv0 + temp_ft1f;
-        temp_ft0_2 = (temp_ft0 * temp_fv1f) + (temp_ft1 * temp_fv1) + (temp_ft0f * temp_fv0f);
-        if ((temp_fs0 * temp_fs0) < ((temp_fv1f * temp_fv1f) + (temp_fv1 * temp_fv1) + (temp_fv0f * temp_fv0f))) return;
+        temp_ft0 *= temp_fv1f;
+        temp_ft1 *= temp_fv1;
+        temp_ft0f *= temp_fv0f;
+        temp_ft0 += temp_ft1;
+        temp_ft0 += temp_ft0f;
+        temp_fs0 *= temp_fs0;
+        if (temp_fs0 < ((temp_fv1f * temp_fv1f) + (temp_fv1 * temp_fv1) + (temp_fv0f * temp_fv0f))) return;
         zero = 0.0f;
-        if (temp_ft0_2 < zero) {
-            f32 dotSquared = temp_ft0_2 * temp_ft0_2;
-            f32 radiusSquared = temp_fv0 * temp_fv0;
-            if (radiusSquared < dotSquared) return;
+        if (temp_ft0 < zero) {
+            f32 dotSquared = temp_ft0 * temp_ft0;
+            temp_fs0 = temp_fv0 * temp_fv0;
+            if (temp_fs0 < dotSquared) return;
+            temp_fs0 = temp_ft1f;
+        } else {
+            temp_fs0 = temp_ft1f;
         }
         {
             f32 outerRadius = M2C_FIELD(arg1, f32 *, 0x10);
             f32 innerRadius = M2C_FIELD(arg1, f32 *, 0x14);
             temp_a0 = arg0 + 0x34;
-            temp_fs3 = (outerRadius - innerRadius) / temp_ft1f;
+            temp_fs3 = (outerRadius - innerRadius) / temp_fs0;
             temp_fs2 = M2C_FIELD(arg1, f32 *, 0x18) * *(f32 *)0x202454;
             
             temp_fs2f = innerRadius;
             func_80239FCC(sp10, sp10, temp_a0);
             *(struct Position { f32 x, y, z; } *)sp20 = *(struct Position *)arg1;
             temp_fs0f = *(f32 *)0x202458;
-            inverseLength = temp_fs0f / temp_ft1f;
+            inverseLength = temp_fs0f / temp_fs0;
             func_8023A048(sp20, sp20, temp_a0);
             var_a1 = M2C_FIELD(temp_s2, char **, 0x18);
             var_a0 = M2C_FIELD(temp_s2, u16 *, 0x32);
@@ -124,12 +131,9 @@ void func_80237B58(void *arg0, void *arg1) {
                     temp_ft0f_2 = (f32) M2C_FIELD(endComponents, s16 *, 0) - sp20[2];
                     temp_ft0_3 = (sp10[0] * temp_ft1f_2) + (sp10[1] * temp_ft1_2) + (sp10[2] * temp_ft0f_2);
                     var_v0 = 0;
-                    if (!(minProjection < temp_ft0_3)) {
-                        sp30[2] = temp_ft0f_2;
-                    } else {
-                        sp30[2] = temp_ft0f_2;
-                    }
-                    if ((minProjection < temp_ft0_3) && (temp_ft0_3 < temp_ft1f)) {
+                    sp30[2] = temp_ft0f_2;
+                    do { do { if (!(minProjection < temp_ft0_3)) goto storeIntensity; } while (0); } while (0);
+                    if (temp_ft0_3 < temp_fs0) {
                         var_fv1 = ((temp_ft1f_2 * temp_ft1f_2) + (temp_ft1_2 * temp_ft1_2) + (temp_ft0f_2 * temp_ft0f_2)) - (temp_ft0_3 * temp_ft0_3);
                         if (var_fv1 < zero) {
                             var_fv1 = zero;
@@ -143,6 +147,7 @@ void func_80237B58(void *arg0, void *arg1) {
                             }
                         }
                     }
+                storeIntensity:
                     *(u8 *)var_s3 = (u8) var_v0;
                     var_s3 += 1;
                     endComponents += 6;
@@ -182,4 +187,5 @@ void func_80237B58(void *arg0, void *arg1) {
         }
     }
 }
+
 

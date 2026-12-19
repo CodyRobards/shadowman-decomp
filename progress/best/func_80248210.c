@@ -50,7 +50,6 @@ typedef struct {
 } Rec_func_80248210_arg0;
 
 void func_80248210(void *arg0) {
-  s32 sentinel_const0 = 1;
     Vec48210 sp18;
     f32 sp28[3];
     s32 sp38;
@@ -182,14 +181,13 @@ after_sound:
                     var_s4 = 0;
                     temp_fs1 = *(f32 *)0x202CA0;
                     temp_fs0f = *(f32 *)0x202CA4;
-                    do {
-                        var_s4 += 1;
+                    for (; var_s4 < 8; var_s4++) {
                         sp18.x = M2C_FIELD(temp_s3, f32 *, 0) + func_8022EBE8((f32) M2C_FIELD(M2C_FIELD(temp_s3, s32 **, 0x64), u16 *, 0x12));
                         sp18.y = M2C_FIELD(temp_s3, f32 *, 4) + func_8022EBE8((f32) M2C_FIELD(M2C_FIELD(temp_s3, s32 **, 0x64), u16 *, 0x12));
                         sp18.z = M2C_FIELD(temp_s3, f32 *, 8) + func_8022EBE8((f32) M2C_FIELD(M2C_FIELD(temp_s3, s32 **, 0x64), u16 *, 0x12));
                         temp_fs0 = func_8022EC3C(*(f32 *)0x202CA8) + temp_fs1;
                         func_80299D50(0xF, &sp18.x, sp28, temp_fs0, func_8022EC3C(temp_fs0f) + temp_fs0f, 1);
-                    } while (var_s4 < 8);
+                    }
                     D_8002DC44 = 2;
                 } else {
                     D_8002DC44 = 0x19;
@@ -198,8 +196,8 @@ after_sound:
             var_s4 = 0;
             temp_fs0_2 = func_8022EC3C(*(f32 *)0x202CAC) + *(f32 *)0x202CB0;
             func_80299D50(3, (f32 *)temp_s3, sp28, temp_fs0_2, func_8022EC3C(*(f32 *)0x202CB4) + *(f32 *)0x202CB8, 1);
-            temp_v1_3 = M2C_FIELD(temp_s3, s32 **, 0x64);
-            var_s5_2 = M2C_FIELD(temp_v1_3, u8 **, 0x14);
+            temp_v0_3 = M2C_FIELD(temp_s3, s32 **, 0x64);
+            var_s5_2 = M2C_FIELD(temp_v0_3, u8 **, 0x14);
             while (var_s4 < ((M2C_FIELD(M2C_FIELD(temp_s3, s32 **, 0x64), u16 *, 0x30) < 0x80U) ? (s32) M2C_FIELD(M2C_FIELD(temp_s3, s32 **, 0x64), u16 *, 0x30) : 0x80)) {
                 var_a2 = 0;
                 *(Copy18 *)var_s7 = *(Copy18 *)var_s5_2;
@@ -254,8 +252,8 @@ after_sound:
             temp_v1_5 = M2C_FIELD(temp_s3, s32 **, 0x64);
             temp_v0_7 = M2C_FIELD(temp_s3, u16 *, 0x7E) & 0xFFFA;
             M2C_FIELD(temp_s3, volatile u16 *, 0x7E) = temp_v0_7;
-            do { M2C_FIELD(temp_s3, u16 *, 0x7E) = (u16) (temp_v0_7 | 0x400);
-            M2C_FIELD(output, Copy16 *, 0x40) = M2C_FIELD(temp_v1_5, Copy16 *, 0x40); } while (0);
+            { M2C_FIELD(temp_s3, u16 *, 0x7E) = (u16) (temp_v0_7 | 0x400);
+            M2C_FIELD(output, Copy16 *, 0x40) = M2C_FIELD(temp_v1_5, Copy16 *, 0x40); }
             M2C_FIELD(temp_s3, s16 *, 0x72) = 0;
             M2C_FIELD(temp_s3, s32 **, 0x64) = output;
             }
@@ -266,13 +264,13 @@ after_sound:
             switch (temp_v0_sw) {
             case 0:
                 if (func_80268AF8(3) > 0) {
-                    if (D_209890[D_80074BB0].unk8 == sentinel_const0) {
+                    if (D_209890[D_80074BB0].unk8 == 1) {
                         func_8029D29C(&sp18);
                     }
                 }
                 break;
             case 1:
-                if (D_209890[D_80074BB0].unk8 == sentinel_const0) {
+                if (D_209890[D_80074BB0].unk8 == 1) {
                     func_8029E4BC(&sp18, 10.0f);
                 } else {
                     sp44 = func_8025BA08(temp_s3 + 9, temp_s3 + 6, 0xF, 0, 0, D_203CA4);

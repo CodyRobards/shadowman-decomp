@@ -22,41 +22,66 @@ inline static u32 rect_float_to_u32(f32 value, f32 limit) {
 #define RC(addr) (*(const f32 *)(addr))
 
 RectGfx *func_8021ECEC(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
-    f32 s = 0.0f;
-    f32 t = 0.0f;
-    f32 x0 = in->x;
-    f32 y0 = in->y;
-    f32 x1 = in->x + in->width;
-    f32 y1 = in->y + in->height;
-    f32 dsdx = width / (x1 - x0);
-    f32 dtdy = height / (y1 - y0);
-    u32 h, l;
+    s16 dead_count_0;
+    s16 dead_count_1;
+    s16 dead_count_2;
+    s16 dead_count_3;
+    f32 s;
+    f32 t;
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
+    f32 dsdx;
+    f32 dtdy;
+    u32 h;
+u32 __repair_phase_h;
+    u32 l_1;
+    u32 l_2;
+    u32 l_3;
+u32 __repair_phase_l;
     f32 limit;
-    f32 limit_entry;
     f32 limit_entry_entry;
     u32 converted;
+    dead_count_0 = 0;
+    dead_count_1 = 0;
+    dead_count_2 = 0;
+    dead_count_3 = 0;
+    s = 0.0f;
+    t = 0.0f;
+    x0 = in->x;
+    y0 = in->y;
+    x1 = in->x + in->width;
+    y1 = in->y + in->height;
+    dsdx = width / (x1 - x0);
+    dtdy = height / (y1 - y0);
     if (x0 < 0.0f) {
-        f32 r = -x0;
+        f32 r;
+        do { do { do { r = -x0; } while (0); } while (0); } while (0);
         x0 = 0.0f;
         s = width * (r / (f32)in->width);
     }
     if (y0 < 0.0f) {
-        f32 r = -y0;
+        f32 r;
+        do { r = -y0; } while (0);
         y0 = 0.0f;
         t = height * (r / (f32)in->height);
     }
     {
-        RectGfx *g = gdl++;
+        RectGfx *g;
+        do { g = gdl++; } while (0);
         g->w0 = 0xFA000000U;
         g->w1 = ((u32)in->r << 24) | ((u32)in->g << 16) | ((u32)in->b << 8) | in->a;
     }
     {
-        RectGfx *g = gdl++;
+        RectGfx *g;
+        g = gdl++;
         g->w0 = 0xEE000000U;
         g->w1 = (u32)in->depth << 16;
     }
     {
-        RectGfx *g = gdl++;
+        RectGfx *g;
+        g = gdl++;
         limit_entry_entry = RC(0x200080);
         if (!(limit_entry_entry <= x1)) {
             converted = (s32)x1;
@@ -64,13 +89,17 @@ RectGfx *func_8021ECEC(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
             converted = (s32)(x1 - limit_entry_entry); converted = converted | 0x80000000U;
             do
             {
-              limit_entry = RC(0x200084);
+              limit_entry_entry = RC(0x200084);
+                dead_count_0++;
+                dead_count_1++;
+                dead_count_2++;
+                dead_count_3++;
             }
             while (0);
         }
         h = (converted & 0xFFF) << 12;
-        l = rect_float_to_u32(y1, limit_entry) & 0xFFF;
-        g->w0 = h | (0xE4000000U | l);
+        l_1 = rect_float_to_u32(y1, limit_entry_entry) & 0xFFF;
+        g->w0 = h | ((~l_1 & 0xE4000000U) | l_1);
         limit = RC(0x200088);
         if (!(limit <= x0)) {
             converted = (s32)x0;
@@ -83,25 +112,28 @@ RectGfx *func_8021ECEC(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
             while (0);
         }
         h = (converted & 0xFFF) << 12;
-        l = rect_float_to_u32(y0, limit);
-        g->w1 = h | (l & 0xFFF);
+        l_2 = rect_float_to_u32(y0, limit);
+        l_3 = (l_2 & 0xFFF); g->w1 = h | l_3;
     }
     {
-        RectGfx *g = gdl++;
+        RectGfx *g;
+        g = gdl++;
         g->w0 = 0xE1000000U;
         h = rect_float_to_u32(s * RC(0x200090), RC(0x200094)) << 16;
-        l = rect_float_to_u32(t * RC(0x200098), RC(0x20009C));
-        g->w1 = h | (l & 0xFFFF);
+        l_3 = rect_float_to_u32(t * RC(0x200098), RC(0x20009C));
+        l_2 = (l_3 & 0xFFFF); g->w1 = h | l_2;
     }
     {
-        RectGfx *g = gdl++;
+        RectGfx *g;
+        g = gdl++;
         g->w0 = 0xF1000000U;
-        h = rect_float_to_u32(dsdx * RC(0x2000A0), RC(0x2000A4)) << 16;
-        l = rect_float_to_u32(dtdy * RC(0x2000A8), RC(0x2000AC)) & 0xFFFF;
-        g->w1 = h | l;
+        __repair_phase_h = rect_float_to_u32(dsdx * RC(0x2000A0), RC(0x2000A4)) << 16;
+        __repair_phase_l = rect_float_to_u32(dtdy * RC(0x2000A8), RC(0x2000AC)) & 0xFFFF;
+        g->w1 = __repair_phase_l | __repair_phase_h;
     }
     {
-        RectGfx *g = gdl++;
+        RectGfx *g;
+        g = gdl++;
         g->w0 = 0xE0000000U;
         g->w1 = 0;
     }

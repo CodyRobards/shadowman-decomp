@@ -118,7 +118,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
   SpawnDefinition *tab1;
   
   
-  SpawnDefinition *tab6;
+  
   SpawnObject *obj;
   SpawnDefinition *def;
   s32 resourceIndex = type;
@@ -255,8 +255,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
 
     case 16:
       resourceIndex = -1;
-      tab6 = D_00203A10;
-      def = tab6 + type;
+      tab1 = D_00203A10;
+      def = tab1 + type;
       SLOT_WORDS->mode = 8;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;

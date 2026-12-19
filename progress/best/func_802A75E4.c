@@ -101,7 +101,7 @@ void func_802A75E4(void *arg0, void *arg1)
       z1 = z * cosA;
       sinB = D_8005EA48;
       y1 = y * sinB;
-      temp_fv0f_3 = z0 + z1;
+      temp_fv0f_3 = z1 + z0;
       temp_fv0 = -sinB;
       z2 = temp_fv0f_3 * temp_fv0;
       z3 = temp_fv0f_3 * cosB;
@@ -114,12 +114,11 @@ void func_802A75E4(void *arg0, void *arg1)
       temp_fa0 = temp_fv1_2 * cosB + temp_fv1f * sinB;
     }
     ((__repair_record_arg0 *) arg0)->field_58 += (temp_fa0 * temp_fs0f_2) * temp_fs1;
-
     ((__repair_record_arg0 *) arg0)->field_70 = (f32) ((temp_fa0 * temp_fs0) * temp_fs1);
-    ((__repair_record_arg0 *) arg0)->field_6C = (f32) ((temp_fv0f_4 * temp_fs0) * temp_fs1);
-    ((__repair_record_arg0 *) arg0)->field_74 = (f32) ((temp_fv0 * temp_fs0) * temp_fs1);
     ((__repair_record_arg0 *) arg0)->field_54 += (temp_fv0f_4 * (temp_fs0 - temp_fs0f)) * temp_fs1;
+    ((__repair_record_arg0 *) arg0)->field_6C = (f32) ((temp_fv0f_4 * temp_fs0) * temp_fs1);
     ((__repair_record_arg0 *) arg0)->field_5C += (temp_fv0 * (temp_fs0 - temp_fs0f)) * temp_fs1;
+    ((__repair_record_arg0 *) arg0)->field_74 = (f32) ((temp_fv0 * temp_fs0) * temp_fs1);
     if ((((__repair_record_arg0 *) arg0)->field_50 & 4) == 0)
     {
       func_802A64B0(arg0, 3);

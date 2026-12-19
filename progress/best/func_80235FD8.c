@@ -43,13 +43,16 @@ s32 func_80235FD8(void *arg0, void *arg1, f32 arg2, u16 arg3)
   sp46 = arg3;
   for (var_s3 = 0; var_s3 < D_8006196C; var_s3++)
   {
+    volatile u16 *flags = &D_8005EA5C;
+    u16 entry_flags;
     var_s4 = ((char *) (&D_8005EA80)) + (var_s3 * 0xC);
     temp_s2 = *((s32 **) (var_s4 + 8));
     temp_a1 = *((s32 **) (var_s4 + 0));
-    temp_s0 = *((s32 **) (var_s4 + 4));
+    entry_flags = *flags;
+    temp_s0 = *((s32 *volatile *) (var_s4 + 4));
     temp_s1 = (void *) ((*((s32 *) (((s8 *) temp_a1) + 0x1C))) + ((*((u16 *) (((s8 *) temp_s2) + 8))) * 0x10));
     D_80061A10 = temp_a1;
-    if (((!(D_8005EA5C & 0x10)) || ((*((u8 *) (((s8 *) temp_s2) + 1))) & 0x22)) && ((!(D_8005EA5C & 0x20)) || ((*((u8 *) (((s8 *) temp_s2) + 1))) & 0x10)))
+    if (((!(entry_flags & 0x10)) || ((*((u8 *) (((s8 *) temp_s2) + 1))) & 0x22)) && ((!(entry_flags & 0x20)) || ((*((u8 *) (((s8 *) temp_s2) + 1))) & 0x10)))
     {
       if ((*((u16 *) (((s8 *) temp_a1) + 0x3C))) & 2)
       {

@@ -50,13 +50,13 @@ void func_80241838(Vec3 *arg0, Vec3 *arg1, f32 arg2, State *arg3) {
     arg3->len2 = arg3->diff.x * arg3->diff.x + arg3->diff.y * arg3->diff.y + arg3->diff.z * arg3->diff.z;
     dist = __builtin_sqrtf(arg3->len2);
     arg3->dist = dist;
-    arg3->mid.x = arg3->a.x + *(volatile f32 *)&arg3->diff.x * *(f32 *)0x2027A0;
+    arg3->mid.x = *(volatile f32 *)&arg3->diff.x * *(f32 *)0x2027A0 + arg3->a.x;
     arg3->mid.y = arg3->a.y + *(volatile f32 *)&arg3->diff.y * *(f32 *)0x2027A0;
     arg3->mid.z = arg3->a.z + dz * *(f32 *)0x2027A0;
     arg3->f60 = *(f32 *)0x2027A4 / *(volatile f32 *)&arg3->len2;
     arg3->f74 = dist + dist;
-    arg3->f78 = 0;
     arg3->f98 = 0;
+    arg3->f78 = 0;
     D_8006A5B0 = 0;
     extent = *(volatile f32 *)&arg3->dist + arg2;
     arg3->f7C = extent;

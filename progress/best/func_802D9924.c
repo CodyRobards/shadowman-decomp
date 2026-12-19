@@ -188,9 +188,9 @@ cancel:
                     const char *fmt;
 unnamed:
                     fmt = D_2D6E10;
-                    do { func_801186D0(item->text[D_8007DB78[0x8E]], fmt, rowNumber, rowArg,
+                    do { { u8 *__fence_rowArg; do { __fence_rowArg = rowArg; } while (0); func_801186D0(item->text[D_8007DB78[0x8E]], fmt, rowNumber, __fence_rowArg,
                                   *(s16 *)(row + 0x58),
-                                  *(s16 *)(row + 0x58) == 1 ? D_2D6E28 : defaultLabel); } while (0);
+                                  *(s16 *)(row + 0x58) == 1 ? D_2D6E28 : defaultLabel); } } while (0);
                 }
                 item = item->previous;
                 row += 0x3C;

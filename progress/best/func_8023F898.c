@@ -18,7 +18,7 @@ void func_8023F898(f32 *v, f32 *q) {
             return;
         }
         q[1] = 0.0f;
-        q[0] = *(f32 *)0x2026BC;
+        q[0] = 1.0f;
         q[2] = 0.0f;
         q[3] = 0.0f;
         return;

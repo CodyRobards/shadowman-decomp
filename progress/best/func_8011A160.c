@@ -14,12 +14,14 @@ inline static int inline_fn2(u16 *arg0, s32 arg1, u16 arg2, s32 sh, u16 *arg3, u
 
 s32 func_8011A160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4)
 {
+int __repair_constant = 0x10;
+
   u16 *__base_D_800506A0;
   u16 *__base_D_80028828;
   u16 *__base_D_800286C0;
   u16 *__base_D_800286E4;
   s16 *temp_a3_2;
-  s16 temp_a0_3;
+  s32 temp_a0_3;
   s16 temp_v0_2;
   s16 var_t1;
   u16 temp_a0;
@@ -43,7 +45,7 @@ s32 func_8011A160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4)
   {
     temp_v0 = *((u16 **) (((char *) arg4) + 0x14));
     *((u16 **) (((char *) arg4) + 0x14)) = (u16 *) (((u16 *) temp_v0) + 1);
-    *__base_D_80028828 = 0x10;
+    *__base_D_80028828 = __repair_constant;
     {
       __base_D_800506A0 = &D_800506A0;
     }
@@ -53,13 +55,12 @@ s32 func_8011A160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4)
   var_t1 = 0;
   if (var_v0 != 0)
   {
-    sh = 0x10;
+    sh = __repair_constant;
     temp = inline_fn(arg3, sh) >> sh;
     temp_t7 = temp;
     do { temp_t5 = arg1 & 0xFFFF; __base_D_800286E4 = D_800286E4; } while (0);
-    temp_t6 = __base_D_800286E4;
-    temp_t6 += temp_t5;
-    __base_D_800286C0 = D_800286C0;
+    temp_t6 = __base_D_800286E4 + temp_t5;
+    do { __base_D_800286C0 = D_800286C0; } while (0);
     temp_t4 = __base_D_800286C0 + temp_t5;
     do
     {
@@ -109,10 +110,10 @@ s32 func_8011A160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4)
         u16 var_v0_2_a2;
         temp_a0_3 = (((s32) (*__base_D_800506A0)) >> ((*__base_D_80028828) - temp_t5)) & (*temp_t4);
         temp_a3_2 = (((var_t1 << 0x10) >> 0xF)) + arg0;
-        *temp_a3_2 = temp_a0_3;
-        do { if ((temp_t7 != 0) && (temp_a0_3 & (*temp_t6)))
+        *temp_a3_2 = ((s16) temp_a0_3);
+        do { if ((temp_t7 != 0) && (((s16) temp_a0_3) & (*temp_t6)))
         {
-          *temp_a3_2 = temp_a0_3 | (~(*temp_t4));
+          *temp_a3_2 = ((s16) temp_a0_3) | (~(*temp_t4));
         } } while (0);
         do
         {

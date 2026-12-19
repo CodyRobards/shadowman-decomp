@@ -61,16 +61,15 @@ inline static void scale(Vec3 *v, f32 amount)
   v->z *= amount;
 }
 
-inline static u8 inline_fn(EffectColor *arg0)
-{
-  return arg0->r;
-}
 
 s32 func_802622BC(EffectInput *input, u32 kind)
 {
+  EffectColor *tab1;
   Vec3 pos;
   Vec3 angles;
   Effect *effect;
+  u32 index;
+  EffectColor *color;
   func_802D0B28(D_8005EA14, input->id, 1);
   pos.x = input->pos.x;
   pos.y = input->pos.y;
@@ -107,7 +106,6 @@ s32 func_802622BC(EffectInput *input, u32 kind)
 
     case 5:
     {
-      u32 index;
       index = input->color % 10;
       if (index >= D_80074CF0)
       {
@@ -115,13 +113,11 @@ s32 func_802622BC(EffectInput *input, u32 kind)
       }
       else
       {
-        EffectColor *color;
-        color = &D_80074E18[index];
-        do
+        tab1 = D_80074E18;
+        color = tab1 + index;
         {
-          effect = func_8029F644(&pos, color->size, inline_fn(color), color->g, color->b, 0);
+          effect = func_8029F644(&pos, color->size, ((u8) (((EffectColor *) (color))->r)), color->g, color->b, 0);
         }
-        while (0);
       }
       break;
     }
@@ -205,7 +201,7 @@ s32 func_802622BC(EffectInput *input, u32 kind)
     effect->id = input->id;
   }
   __shared_return_1:
-  return 1;
+    return 1;
 
 }
 

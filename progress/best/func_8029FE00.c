@@ -32,7 +32,7 @@ void func_8029FE00(void *arg0)
   f32 temp_f20_2;
   f32 temp_f20_3;
   f32 temp_f21;
-  f32 temp_f21_2;
+  f32 temp_f21_2_1;
   f32 temp_f22;
   f32 temp_f23;
   f32 temp_f24;
@@ -66,7 +66,8 @@ void func_8029FE00(void *arg0)
     temp_f0_2 = *((f32 *) 0x215E40);
     if (temp_f0_2 < temp_f5)
     {
-      var_f0 = (*((f32 *) 0x215E48)) - ((temp_f5 - temp_f0_2) * (*((f32 *) 0x215E44)));
+      temp_f5 = temp_f5 - temp_f0_2;
+      var_f0 = (*((f32 *) 0x215E48)) - (temp_f5 * (*((f32 *) 0x215E44)));
       temp_f5_2 = *((f32 *) 0x215E4C);
       if (temp_f5_2 > var_f0)
       {
@@ -98,15 +99,15 @@ void func_8029FE00(void *arg0)
     temp_f20_2 = ((*((f32 *) (((char *) arg0) + 0x54))) / (*((f32 *) (((char *) arg0) + 0x50)))) * (*((f32 *) 0x215E5C));
     temp_f22 = func_80113BE0(((f32) (D_8005276C * 4)) * temp_f21) * temp_f20_2;
     temp_f22 = (*((f32 *) (((char *) arg0) + 0))) - temp_f22;
-    temp_f21_2 = func_801132A0(((f32) (2 * (2 * D_8005276C))) * temp_f21) * temp_f20_2;
-    temp_f21_2 = (*((f32 *) (((char *) arg0) + 4))) + temp_f21_2;
+    temp_f21_2_1 = func_801132A0(((f32) (2 * (2 * D_8005276C))) * temp_f21) * temp_f20_2;
+    temp_f21 = (*((f32 *) (((char *) arg0) + 4))) + temp_f21_2_1;
     p = D_8002C1B0;
     temp_a0 = p->b4;
     temp_a1 = p->b5;
     ;
     temp_f23 = D_8002D200 + ((f32) (0xA0 / ((s32) temp_a0)));
     temp_f24 = D_8002D204 + ((f32) (0xA0 / ((s32) temp_a1)));
-    func_8021F8CC(temp_f22 - ((f32) ((s32) (temp_a0 >> 1))), temp_f21_2 - ((f32) ((s32) (temp_a1 >> 1))), temp_f22, temp_f21_2, temp_f23, temp_f24, (s32) p->b4, (s32) p->b5, p->wC, 0, 0, 3, 0xFF, 0xFF, 0xFF, var_s1 & 0xFF);
+    func_8021F8CC(temp_f22 - ((f32) ((s32) (temp_a0 >> 1))), temp_f21 - ((f32) ((s32) (temp_a1 >> 1))), temp_f22, temp_f21, temp_f23, temp_f24, (s32) p->b4, (s32) p->b5, p->wC, 0, 0, 3, 0xFF, 0xFF, 0xFF, var_s1 & 0xFF);
     if ((*((f32 *) (((char *) arg0) + 0x54))) < (*((f32 *) 0x215E60)))
     {
       temp_f20_3 = func_8022EC3C(*((f32 *) 0x215E64));
@@ -119,8 +120,9 @@ void func_8029FE00(void *arg0)
     var_f5 = temp_f23 + temp_f20_3;
     temp_f24 += var_f0_3;
     p2 = D_8002C1B0;
-    func_8021F8CC(temp_f22 - ((f32) ((s32) (p2->b4 >> 1))), temp_f21_2 - ((f32) ((s32) (p2->b5 >> 1))), temp_f22, temp_f21_2, var_f5, temp_f24, (s32) p2->b4, (s32) p2->b5, p2->wC, 0, 0, 3, 0xFF, 0xFF, 0xFF, 0x14);
+    func_8021F8CC(temp_f22 - ((f32) ((s32) (p2->b4 >> 1))), temp_f21 - ((f32) ((s32) (p2->b5 >> 1))), temp_f22, temp_f21, var_f5, temp_f24, (s32) p2->b4, (s32) p2->b5, p2->wC, 0, 0, 3, 0xFF, 0xFF, 0xFF, 0x14);
   }
 }
+
 
 

@@ -43,12 +43,14 @@ extern u8 D_8007DC06;
 
 void func_8025E214(void)
 {
+    s32 total;
     MenuEntry *tab1;
     MenuEntry *tab2;
     Color color;
     char text[256];
     u16 frame;
-    s32 x;
+    
+s32 __repair_phase_x;
     s32 y;
     u8 flags;
     MenuEntry *entry;
@@ -62,9 +64,10 @@ void func_8025E214(void)
     }
 
     frame = (D_80074C33 >> 2) + 26;
-    x = D_80074C34 * 31 + 86;
-    y = D_80074C35 * 27; y += 26;
-    flags = D_80030630[D_80074C36].flags;
+    __repair_phase_x = D_80074C34 * 31 + 86;
+    do {
+  u8 temp; temp = D_80030630[D_80074C36].flags; y = D_80074C35 * 27; y += 26;
+    flags = temp;
     if ((flags & 8) && (flags & D_80074C32)) {
         color.b = 255;
         color.g = 255;
@@ -74,12 +77,12 @@ void func_8025E214(void)
         color.b = 0;
         color.g = 0;
     }
-    func_8021F8CC(x, y, zero, zero, D_8002D200, D_8002D204, 32, 24,
+    func_8021F8CC(__repair_phase_x, y, zero, zero, D_8002D200, D_8002D204, 32, 24,
                   D_80074C20[frame] + 32, D_80074C20[frame], 0, 0, color.r, color.g, color.b, 255);
 
     tab1 = D_80030630;
     entry = tab1 + D_80074C36;
-    flags = entry->flags;
+    flags = entry->flags; } while (0);
     if ((flags & 8) && (flags & D_80074C32)) {
         const void *font;
         s32 textY = 0;
@@ -90,9 +93,12 @@ void func_8025E214(void)
         color.g = 255;
         color.r = 255;
         if (D_800590B0 == 0 && entry->detailType != 2) {
-            s32 total = D_80074C40 + D_80052774;
-            f64 time = (f64)total;
-            f32 period = *(f32 *)0x20B298;
+            
+            f64 time;
+            f32 period;
+            total = D_80074C40 + D_80052774;
+            time = (f64)total;
+            period = *(f32 *)0x20B298;
 
             D_80074C40 = total;
             if (total < 0) {
@@ -157,9 +163,9 @@ void func_8025E214(void)
     i = 0;
     rowY = 0;
     for (row = 0; row < 6; row++, rowY += 27) {
-        columnX = 0;
+        do { columnX = 0;
         tab2 = D_80030630;
-        entry = tab2 + i;
+        entry = tab2 + i; } while (0);
         for (column = 0; column < 5; column++, entry++, i++) {
             if (i >= 30) {
                 return;
@@ -168,16 +174,16 @@ void func_8025E214(void)
                 flags = entry->flags;
                 if (flags & 0x38) {
                     if (flags & 0x10) {
-                        x = 40;
+                        total = 40;
                         y = 95;
                         goto bright;
                     }
                     if (flags & 0x20) {
-                        x = 257;
+                        total = 257;
                         y = 95;
                         goto bright;
                     }
-                    x = columnX + 86;
+                    total = columnX + 86;
                     y = rowY + 26;
                     if (flags & D_80074C32) {
 do {
@@ -193,7 +199,7 @@ bright:
                         color.r = 150;
                         color.a = 128;
                     }
-                    func_8021F8CC(x, y, zero, zero, D_8002D200, D_8002D204, 32, 24,
+                    func_8021F8CC(total, y, zero, zero, D_8002D200, D_8002D204, 32, 24,
                                   D_80074C20[entry->icon] + 32, D_80074C20[entry->icon],
                                   0, 0, color.r, color.g, color.b, color.a);
                 }

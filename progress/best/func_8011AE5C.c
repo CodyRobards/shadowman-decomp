@@ -98,13 +98,13 @@ void func_8011AE5C(s16 *out, u8 *in)
     hi = *(f32 *)0x102880;
     lo = *(f32 *)0x102884;
     for (i = 0; i < 0x80; i++) {
-        a = D_80050ED0[i];
+        do { do { a = D_80050ED0[i]; } while (0);
         b = D_800506D0[i];
         y = tmp[i * 2 + 1];
         c = D_800508D0[i];
         v = gain * (a * b + y * c);
         w = a * c - y * b;
-        do { D_80050ED0[i] = tmp[i * 2]; } while (0);
+        { D_80050ED0[i] = tmp[i * 2]; } } while (0);
         out[i * 2] = ({ clip_8011AE5C(v, bias, hi, lo); });
         out[0xFF - i * 2] = clip_8011AE5C(gain * w, bias, hi, lo);
     }

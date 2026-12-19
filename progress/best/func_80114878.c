@@ -43,6 +43,7 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
   MotorPacket *pkt;
   MotorPacket *pkt_1;
   s32 ret;
+  s32 lit_80;
   s32 lit_FE;
   s32 i;
   u8 *bytes;
@@ -88,11 +89,12 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
   {
     return 11;
   }
-  bytes = &probe[31];
+  lit_80 = 0x80;
   i = 31;
+  bytes = &probe[31];
   do
   {
-    *bytes = 0x80;
+    *bytes = lit_80;
     --i;
     --bytes;
   }

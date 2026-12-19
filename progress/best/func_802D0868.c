@@ -63,43 +63,36 @@ s32 func_802D0868(void)
 
   if (D_80075568.unk71 != (-1))
   {
-    do
+    s32 i_arm;
     {
-      do
       {
-        do
         {
-          do
           {
-            for (i = 0; i <= D_8005E9D4; i++)
+            for (i_arm = 0; i_arm <= D_8005E9D4; i_arm++)
             {
-              if (((D_8007BEF0[i].a != 0) && ((-1) != D_8007BEF0[i].unk1C)) && (D_80075568.unk71 != i))
+              if (((D_8007BEF0[i_arm].a != 0) && ((-1) != D_8007BEF0[i_arm].unk1C)) && (D_80075568.unk71 != i_arm))
               {
-                s32 v = (unsigned char) D_8007BEF0[i].unk1C;
-                D_8007BEF0[i].a->unk18 = 0;
-                D_8007BEF0[i].a->unk14 = 0;
-                D_8007BEF0[i].a->unk1C = 0;
-                D_8007BEF0[i].a->unk20 = 0;
-                D_8007BEF0[i].a->unk24 = 0;
-                D_8007BEF0[i].a->unk28 = 0;
-                D_8007BEF0[i].b->unk10 = 0;
-                D_8007BEF0[i].b->unk1C = 0;
+                s32 v = (unsigned char) D_8007BEF0[i_arm].unk1C;
+                D_8007BEF0[i_arm].a->unk18 = 0;
+                D_8007BEF0[i_arm].a->unk14 = 0;
+                D_8007BEF0[i_arm].a->unk1C = 0;
+                D_8007BEF0[i_arm].a->unk20 = 0;
+                D_8007BEF0[i_arm].a->unk24 = 0;
+                D_8007BEF0[i_arm].a->unk28 = 0;
+                D_8007BEF0[i_arm].b->unk10 = 0;
+                D_8007BEF0[i_arm].b->unk1C = 0;
                 D_800458D4 = v;
-                D_8007BEF0[i].a->unk3E = 0;
-                D_8007BEF0[i].unk1C = -1;
+                D_8007BEF0[i_arm].a->unk3E = 0;
+                D_8007BEF0[i_arm].unk1C = -1;
                 D_800458D0 = D_800458D4;
                 return D_800458D4;
               }
             }
 
           }
-          while (0);
         }
-        while (0);
       }
-      while (0);
     }
-    while (0);
   }
   else
   {

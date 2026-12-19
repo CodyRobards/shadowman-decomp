@@ -83,9 +83,9 @@ void func_802BBD98(void)
         if (!((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.active) {
             return;
         }
-        if (((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.actor != NULL &&
-            (*(u16 *)((u8 *)*(void **)((u8 *)((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.actor->model + 0xC) + 0x18) & 2)) {
-            actor = ((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.actor;
+        actor = ((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.actor;
+        if (actor != NULL &&
+            (*(u16 *)((u8 *)*(void **)((u8 *)actor->model + 0xC) + 0x18) & 2)) {
             originalMotion = player->savedMotion;
             player->savedMotion.x = 0;
             player->savedMotion.y = 0;
@@ -176,9 +176,10 @@ player->yaw = angle;
                 return;
             }
             testPosition = D_8007558C;
+            testPosition.y += F32(0x21800C);
             testPosition.x += F32(0x218010);
             testPosition.z += F32(0x218010);
-            testPosition.y = testPosition.y + F32(0x21800C) + F32(0x218014);
+            testPosition.y += F32(0x218014);
             func_802403D4(&D_8007558C, &testPosition, 5.0f);
             if (S32(D_8006A510, 0x78) == 0 ||
                 *(void **)(D_8006A510 + 0x98) != D_8007BE7C->model) {

@@ -83,8 +83,9 @@ void func_802B1F74(Obj802B *arg0)
     f32 k;
     f32 f;
     f32 step;
-    u8 r, g, b;
-    u32 dr, dg;
+    u8 r, g;
+    s32 b;
+    s32 dr, dg;
     f32 zero;
 
     s32 intensity;
@@ -113,12 +114,13 @@ void func_802B1F74(Obj802B *arg0)
             idx = trail->start;
             top[0] = bot[0] = trail->pts[idx].x - arg0->pos.f.x;
             top[1] = bot[1] = trail->pts[idx].y - arg0->pos.f.y;
+            (void)&k;
             k = *(f32 *)0x2169B4;
             top[2] = bot[2] = trail->pts[idx].z - arg0->pos.f.z;
             top[1] += k;
             bot[1] -= k;
             nv = 0;
-            for (i = 0; i < trail->count - 1; i++) {
+            for (i = 0; i < trail->count - 1;) {
                 verts[nv + 0].ob[0] = top[0] - D_8005EA2C->x;
                 verts[nv + 0].ob[1] = top[1] - D_8005EA2C->y;
                 verts[nv + 0].ob[2] = top[2] - D_8005EA2C->z;
@@ -140,12 +142,13 @@ void func_802B1F74(Obj802B *arg0)
                 verts[nv + 3].ob[0] = top[0] - D_8005EA2C->x;
                 verts[nv + 3].ob[1] = top[1] - D_8005EA2C->y;
                 verts[nv + 3].ob[2] = top[2] - D_8005EA2C->z;
+                i++;
                 nv += 4;
             }
             {
                 f32 x;
                 f32 lim;
-                u32 t;
+                u32 t, tg, tb;
                 x = arg0->m30 / arg0->m2C * *(f32 *)0x2169B8;
                 f = 0.0f;
                 lim = *(f32 *)0x2169BC;
@@ -160,24 +163,31 @@ void func_802B1F74(Obj802B *arg0)
                 x = arg0->m30 / arg0->m2C * *(f32 *)0x2169C4;
                 lim = *(f32 *)0x2169C8;
                 if (!(lim <= x)) {
-                    t = (s32)x;
+                    tg = (s32)x;
                 } else {
-                    t = (s32)(x - lim);
-                    t |= 0x80000000;
+                    tg = (s32)(x - lim);
+                    tg |= 0x80000000;
                 }
-                g = t;
+                g = tg;
                 x = arg0->m30 / arg0->m2C * *(f32 *)0x2169CC;
                 lim = *(f32 *)0x2169D0;
                 if (!(lim <= x)) {
-                    t = (s32)x;
+                    tb = (s32)x;
                 } else {
-                    t = (s32)(x - lim);
-                    t |= 0x80000000;
+                    tb = (s32)(x - lim);
+                    tb |= 0x80000000;
                 }
-                b = t;
+                b = tb;
             }
-            dr = r / (trail->count - 1);
-            dg = g / (trail->count - 1);
+            {
+                u32 denom = trail->count - 1;
+                u32 rq = r / denom;
+                u32 gq = g / denom;
+                dr = rq;
+                dg = gq;
+            }
+            {
+            Vtx802B *second = verts + 1;
             for (i = 0; i < nv; i += 4) {
                 if (i == 0) {
                     verts[0].flag = 0;
@@ -187,13 +197,13 @@ void func_802B1F74(Obj802B *arg0)
                     verts[0].cn[1] = 0;
                     verts[0].cn[2] = 0;
                     verts[0].cn[3] = b;
-                    verts[1].flag = 0;
-                    verts[1].tc[0] = D_8002C1B0->m34 << 6;
-                    verts[1].tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
-                    verts[1].cn[0] = 0;
-                    verts[1].cn[1] = 0;
-                    verts[1].cn[2] = 0;
-                    verts[1].cn[3] = b;
+                    second->flag = 0;
+                    second->tc[0] = D_8002C1B0->m34 << 6;
+                    second->tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
+                    second->cn[0] = 0;
+                    second->cn[1] = 0;
+                    second->cn[2] = 0;
+                    second->cn[3] = b;
                 } else {
                     verts[i].flag = 0;
                     verts[i].tc[0] = 0;
@@ -245,7 +255,9 @@ void func_802B1F74(Obj802B *arg0)
                 g -= dg;
                 f += step;
             }
+            }
             func_80222D10(verts, nv, 4, D_8002C1B0, &arg0->pos);
         }
     }
 }
+

@@ -75,10 +75,8 @@ inline static float inline_fn(f32 arg0, f32 arg1)
   return 2.0f * (arg0 / arg1);
 }
 
-void func_8029931C(void *arg0, void *arg1)
+void func_8029931C(Particle *p, Particle *parent)
 {
-  Particle *p = arg0;
-  Particle *parent = arg1;
   ParticleColor colors[4];
   ParticleVec position;
   ParticleVec direction;
@@ -96,7 +94,8 @@ void func_8029931C(void *arg0, void *arg1)
   volatile long long pad;
   TrailVertex *v;
   ParticleTrail *point;
-  s32 index;
+  s32 index_1;
+  s32 index_2;
   u32 i;
   u32 i_b;
   u32 vertexCount;
@@ -111,6 +110,7 @@ void func_8029931C(void *arg0, void *arg1)
   f32 accel_1_1;
   f32 accel_1_2;
   f32 jitter;
+  f32 temp2;
   switch (parent->state)
   {
     case 0:
@@ -137,7 +137,8 @@ void func_8029931C(void *arg0, void *arg1)
         p->position.x += parent->position.x;
         p->position.y += parent->position.y;
         p->position.z += parent->position.z;
-        accel_0 = *((f32 *) 0x215A18);
+        temp2 = *((f32 *) 0x215A18);
+        accel_0 = temp2;
         p->velocity.x = (p->position.x - parent->position.x) * accel_0;
         p->velocity.y = (p->position.y - parent->position.y) * accel_0;
         p->velocity.z = (p->position.z - parent->position.z) * accel_0;
@@ -229,6 +230,8 @@ void func_8029931C(void *arg0, void *arg1)
   {
     f32 mul = *((f32 *) 0x215A48);
     f32 lim = *((f32 *) 0x215A4C);
+    u8 *alphaPtr = (u8 *)&alpha;
+    ParticleColor *end = colors + 4;
     loop_0: {
       f32 f = (p->remaining / p->lifetime) * mul;
       u32 t;
@@ -237,14 +240,14 @@ void func_8029931C(void *arg0, void *arg1)
       else
         t = ((s32) (f - lim)) | 0x80000000;
       color->r = (color->g = (color->b = t));
-      color->a = ((u8 *) (&alpha))[3];
+      color->a = alphaPtr[3];
       color++;
-    } if (color < (colors + ARRAY_COUNT(colors))) { goto loop_0; }
+    } if (color < end) { goto loop_0; }
   }
-  D_8002C1B0 = (texture = func_80296738(0x17));
-  if (texture != NULL)
+  D_8002C1B0 = func_80296738(0x17);
+  if (D_8002C1B0 != NULL)
   {
-    func_8021E990(position.x, position.y, position.z, scale, scale, *((f32 *) 0x215A50), colors[0].r, colors[0].g, colors[0].b, colors[0].a, texture);
+    func_8021E990(position.x, position.y, position.z, scale, scale, *((f32 *) 0x215A50), colors[0].r, colors[0].g, colors[0].b, colors[0].a, D_8002C1B0);
   }
   if ((trail != NULL) && (trail->count >= 2))
   {
@@ -268,8 +271,8 @@ void func_8029931C(void *arg0, void *arg1)
           alphaResult = ((s32) (f - lim)) | 0x80000000;
       }
       alpha = alphaResult;
-      index = trail->index;
-      point = (ParticleTrail *) (((u8 *) trail) + (index * (sizeof(ParticleVec))));
+      index_1 = trail->index;
+      point = (ParticleTrail *) (((u8 *) trail) + (index_1 * (sizeof(ParticleVec))));
       upper.x = (lower.x = point->points[0].x - p->position.x);
       upper.y = (lower.y = point->points[0].y - p->position.y);
       upper.z = (lower.z = point->points[0].z - p->position.z);
@@ -283,81 +286,76 @@ void func_8029931C(void *arg0, void *arg1)
       if (D_8002C1B0 != NULL)
       {
         vertexCount = 0;
-        v = vertices;
-        for (i_b = 0; i_b < (trail->count - 1); v += 4, i_b++)
+        for (i_b = 0; i_b < (trail->count - 1); i_b++)
         {
-          v[0].x = (s16) upper.x;
-          v[0].y = (s16) upper.y;
-          v[0].z = (s16) upper.z;
-          v[1].x = (s16) lower.x;
-          v[1].y = (s16) lower.y;
-          v[1].z = (s16) lower.z;
-          point = (ParticleTrail *) (((u8 *) point) + (sizeof(ParticleVec)));
-          index++;
-          if (index == 15)
+          vertices[vertexCount].x = (s16) upper.x;
+          vertices[vertexCount].y = (s16) upper.y;
+          vertices[vertexCount].z = (s16) upper.z;
+          vertices[vertexCount + 1].x = (s16) lower.x;
+          vertices[vertexCount + 1].y = (s16) lower.y;
+          vertices[vertexCount + 1].z = (s16) lower.z;
+          index_1++;
+          if (index_1 == 15)
           {
-            do
-            {
-              point = trail;
-              index = 0;
-            }
-            while (0);
+            index_1 = 0;
           }
           spread += spreadStep;
-          lower.x = (upper.x = point->points[0].x - p->position.x);
-          lower.y = (upper.y = point->points[0].y - p->position.y);
-          lower.z = (upper.z = point->points[0].z - p->position.z);
+          lower.x = (upper.x = trail->points[index_1].x - p->position.x);
+          lower.y = (upper.y = trail->points[index_1].y - p->position.y);
+          lower.z = (upper.z = trail->points[index_1].z - p->position.z);
           lower.x -= spread;
           upper.x += spread;
-          upper.y += spread;
-          upper.z += spread;
           lower.y -= spread;
+          upper.y += spread;
           lower.z -= spread;
-          v[2].x = (s16) lower.x;
-          v[2].y = (s16) lower.y;
-          v[2].z = (s16) lower.z;
-          v[3].x = (s16) upper.x;
-          v[3].y = (s16) upper.y;
-          v[3].z = (s16) upper.z;
+          upper.z += spread;
+          vertices[vertexCount + 2].x = (s16) lower.x;
+          vertices[vertexCount + 2].y = (s16) lower.y;
+          vertices[vertexCount + 2].z = (s16) lower.z;
+          vertices[vertexCount + 3].x = (s16) upper.x;
+          vertices[vertexCount + 3].y = (s16) upper.y;
+          vertices[vertexCount + 3].z = (s16) upper.z;
           vertexCount += 4;
         }
 
         {
-          u32 quotient = alpha / trail->count;
-          f64 stepValue = (s32) quotient;
-          f64 fadeValue = (s32) alpha;
+          u32 quotient;
+          f64 stepValue;
+          f64 fadeValue;
+          quotient = alpha / trail->count;
+          stepValue = (s32) quotient;
           if ((s32) quotient < 0)
             stepValue += *(f64 *) 0x215A68;
+          fadeStep = (f32) stepValue;
+          fadeValue = (s32) alpha;
           if ((s32) alpha < 0)
             fadeValue += *(f64 *) 0x215A70;
-          fadeStep = (f32) stepValue;
           fade = (f32) fadeValue;
         }
-        index = 0;
-        v = vertices;
-        for (i = 0; i < vertexCount; v += 4, i += 4)
+        index_2 = 0;
+        for (i_b = 0; i_b < vertexCount; i_b += 4)
         {
-          u32 rgba = (index & 0xFF) + 0xE3969300u;
-          v[0].flag = 0;
-          v[0].s = 0;
-          v[0].t = 0;
-          v[0].rgba = rgba;
-          v[1].flag = 0;
-          v[1].s = D_8002C1B0->width << 6;
-          v[1].t = 0;
-          v[1].rgba = rgba;
-          v[2].flag = 0;
-          v[2].s = D_8002C1B0->width << 6;
-          v[2].t = D_8002C1B0->height << 6;
-          v[2].rgba = rgba;
-          v[3].flag = 0;
-          v[3].s = 0;
-          v[3].t = D_8002C1B0->height << 6;
-          v[3].rgba = rgba;
+          u32 rgba = (index_2 & 0xFF) + 0xE3969300u;
+          vertices[i_b].flag = 0;
+          vertices[i_b].s = 0;
+          vertices[i_b].t = 0;
+          vertices[i_b].rgba = rgba;
+          vertices[i_b + 1].flag = 0;
+          vertices[i_b + 1].s = D_8002C1B0->width << 6;
+          vertices[i_b + 1].t = 0;
+          vertices[i_b + 1].rgba = rgba;
+          vertices[i_b + 2].flag = 0;
+          vertices[i_b + 2].s = D_8002C1B0->width << 6;
+          vertices[i_b + 2].t = D_8002C1B0->height << 6;
+          vertices[i_b + 2].rgba = rgba;
+          vertices[i_b + 3].flag = 0;
+          vertices[i_b + 3].s = 0;
+          vertices[i_b + 3].t = D_8002C1B0->height << 6;
+          vertices[i_b + 3].rgba = rgba;
           if (!(*(f32 *) 0x215A78 <= fade))
-            index = (s32) fade;
+            index_2 = (s32) fade;
           else
-            index = ((s32) (fade - *(f32 *) 0x215A78)) | 0x80000000;
+            index_2 = ((s32) (fade - *(f32 *) 0x215A78)) | 0x80000000;
           fade -= fadeStep;
         }
 

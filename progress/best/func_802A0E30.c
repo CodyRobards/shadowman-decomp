@@ -30,12 +30,12 @@ f32 __repair_phase_t;
     u8 *e;
 
     __base_D_8007DB78 = D_8007DB78;
-    F(arg0, 0) = F(arg0, 0) + F(arg0, 0x18) * ((S_func_8011393C_arg0*)__base_D_8007DB78)->unk_14;
+    do { do { F(arg0, 0) = F(arg0, 0) + F(arg0, 0x18) * ((S_func_8011393C_arg0*)__base_D_8007DB78)->unk_14;
     F(arg0, 4) = F(arg0, 4) + F(arg0, 0x1C) * ((S_func_8011393C_arg0*)__base_D_8007DB78)->unk_14;
     { t = F(arg0, 0x20) * ((S_func_8011393C_arg0*)__base_D_8007DB78)->unk_14; }
-    F(arg0, 0x1C) = F(arg0, 0x1C) * *(f32 *)0x215F2C;
+    do { F(arg0, 0x1C) = F(arg0, 0x1C) * *(f32 *)0x215F2C; } while (0);
     F(arg0, 0x4C) = (F(arg0, 0x58) / F(arg0, 0x50)) * F(arg0, 0xC) + *(f32 *)0x215F30;
-    F(arg0, 0x2C) = F(arg0, 0x2C) + F(arg0, 0x38);
+    F(arg0, 0x2C) = F(arg0, 0x2C) + F(arg0, 0x38); } while (0); } while (0);
     { { { F(arg0, 8) = F(arg0, 8) + t; } } }
     { __repair_phase_t = F(arg0, 0x58) + F(arg0, 0x5C) * ((S_func_8011393C_arg0*)__base_D_8007DB78)->unk_14; }
     t2 = (f32)(s32)(F(arg0, 0x50) - *(f32 *)0x215F34);

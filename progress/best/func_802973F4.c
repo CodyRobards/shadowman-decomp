@@ -65,6 +65,7 @@ s32 func_802973F4(void *arg0, f32 arg1)
   f32 temp_fv0f_2;
   f32 temp_t1_1;
   f32 temp_t1_2;
+  f32 coeff;
   f32 rot;
   s32 var_s3;
   var_s3 = 1;
@@ -110,9 +111,10 @@ s32 func_802973F4(void *arg0, f32 arg1)
       temp_ft3 = inline_fn(v.sp30.x, rot);
       temp_ft2f = -D_8005EA4C;
       temp_fa0 = inline_fn(v.sp30.z, temp_ft2f);
-      temp_ft2 = inline_fn(D_8005EA40, v.sp30.y);
-      temp_t1_1 = inline_fn(v.sp30.z, rot);
-      temp_t1_1 = temp_t1_1 + (v.sp30.x * D_8005EA4C);
+      coeff = D_8005EA40;
+      temp_ft2 = inline_fn(v.sp30.y, coeff);
+      temp_t1_1 = inline_fn(v.sp30.x, D_8005EA4C);
+      temp_t1_1 = temp_t1_1 + (v.sp30.z * rot);
       temp_fv0f = -D_8005EA48;
       temp_ft2 += inline_fn(temp_t1_1, temp_fv0f);
       temp_ft3 = temp_ft3 + temp_fa0;
@@ -151,4 +153,3 @@ s32 func_802973F4(void *arg0, f32 arg1)
   }
   goto __shared_return_0;
 }
-

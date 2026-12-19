@@ -28,9 +28,11 @@ void func_802A2E54(void *arg0)
   f32 temp_f0_2;
   f32 temp_f0_3;
   f32 temp_f10;
+  f32 temp_f10_1;
   f32 temp_f10_2;
   f32 temp_f10_3;
-  f32 temp_f10_4;
+  f32 temp_f10_4_1;
+  f32 temp_f10_4_2;
   f32 temp_f10_5;
   f32 temp_f2;
   f32 temp_f2_2;
@@ -78,7 +80,9 @@ void func_802A2E54(void *arg0)
   void *var_a2_2;
   f32 temp;
   f64 temp2;
-  func_8023E724(D_80075518, *((s32 *) (((s8 *) arg0) + 0x6C)), D_80036B1C, sp30);
+  s32 *temp3;
+  temp3 = (s32 *) (((s8 *) arg0) + 0x6C);
+  func_8023E724(D_80075518, *temp3, D_80036B1C, sp30);
   temp = *((f32 *) 0x21608C);
   temp_f2 = temp;
   *((f32 *) (((s8 *) arg0) + 0x18)) += ((sp30[0] - (*((f32 *) (((s8 *) arg0) + 0)))) * temp_f2) * D_8007DB78.delta;
@@ -149,12 +153,12 @@ void func_802A2E54(void *arg0)
           var_f0 = (*((f32 *) (((s8 *) arg0) + 0x54))) * (*((f32 *) 0x2160A8));
           if (temp_f2_3 != 0.0f)
           {
-            temp_f10 = *((f32 *) 0x2160AC);
+            temp_f10_1 = *((f32 *) 0x2160AC);
             var_f0 /= temp_f2_3;
-            if (temp_f10 <= var_f0)
+            if (temp_f10_1 <= var_f0)
             {
               f32 var_f0_2_a1;
-              var_f0_2_a1 = var_f0 - temp_f10;
+              var_f0_2_a1 = var_f0 - temp_f10_1;
               var_a0 = ((s32) var_f0_2_a1) | 0x80000000;
               goto block_21;
             }
@@ -236,21 +240,21 @@ void func_802A2E54(void *arg0)
               }
               sp60[0] = temp_f3_2;
               sp50[0] = temp_f3_2;
-              temp_f10_4 = (*((f32 *) (((s8 *) var_a1) + 0xC))) - (*((f32 *) (((s8 *) arg0) + 4)));
-              sp60[1] = temp_f10_4;
-              sp50[1] = temp_f10_4;
+              temp_f10_4_1 = (*((f32 *) (((s8 *) var_a1) + 0xC))) - (*((f32 *) (((s8 *) arg0) + 4)));
+              sp60[1] = temp_f10_4_1;
+              sp50[1] = temp_f10_4_1;
               temp_f2_5 = (*((f32 *) (((s8 *) var_a1) + 0x10))) - (*((f32 *) (((s8 *) arg0) + 8)));
               temp_f0_3 = temp_f3_2 + var_f6;
               temp_f3_3 = temp_f3_2 - var_f6;
-              sp50[1] = temp_f10_4 + var_f6;
-              sp60[1] = temp_f10_4 - var_f6;
+              sp50[1] = temp_f10_4_1 + var_f6;
+              sp60[1] = temp_f10_4_1 - var_f6;
               sp50[0] = temp_f0_3;
-              temp_f10_4 = temp_f2_5 - var_f6;
+              temp_f10_4_2 = temp_f2_5 - var_f6;
               sp60[0] = temp_f3_3;
               sp60[2] = temp_f2_5;
               sp50[2] = temp_f2_5;
               sp50[2] = temp_f2_5 + var_f6;
-              sp60[2] = temp_f10_4;
+              sp60[2] = temp_f10_4_2;
               *((s16 *) (((s8 *) var_a0_2) + 0x20)) = (s16) ((s32) temp_f3_3);
               temp_v1_3 = var_a0_2 + 0x20;
               *((s16 *) (((s8 *) temp_v1_3) + 2)) = (s16) ((s32) sp60[1]);
@@ -329,14 +333,13 @@ void func_802A2E54(void *arg0)
               if (!(temp_f10_5 <= var_f16_2))
               {
                 var_a3 = (s32) var_f16_2;
-                var_t0_2 += 1;
               }
               else
               {
                 var_a3 = (s32) (var_f16_2 - temp_f10_5);
                 var_a3 |= temp_lo;
-                var_t0_2 += 1;
               }
+              var_t0_2 += 1;
               var_a2_2 += 0x40;
               var_a1_2 += 4;
             }

@@ -61,7 +61,7 @@ void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6
   {
     return;
   }
-  wc = (((D_80058E20[0][3] * x) + (D_80058E20[1][3] * y)) + (D_80058E20[2][3] * z)) + D_80058E20[3][3];
+  wc = (D_80058E20[3][3]) + ((((D_80058E20[0][3] * x) + (D_80058E20[1][3] * y)) + (D_80058E20[2][3] * z)));
   if (wc == 0.0f)
   {
     return;
@@ -71,9 +71,9 @@ void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6
   syNum = (((D_80058E20[0][1] * x) + (D_80058E20[1][1] * y)) + (D_80058E20[2][1] * z)) + D_80058E20[3][1];
   sx = (((sxNum / wc) * cam->scaleX) + cam->offX) * (*((f32 *) 0x200074));
   sy = (cam->offY + ((syNum / wc) * cam->scaleY)) * (*((f32 *) 0x200074));
-  inv = (*((f32 *) 0x200078)) / zc;
-  w = (((sizeX * cam->scaleX) * inv) * scale) * (*((f32 *) 0x200074));
-  h = ((inv * (sizeY * cam->scaleXAlt)) * scale) * (*((f32 *) 0x200074));
+  zc = (*((f32 *) 0x200078)) / zc;
+  w = (((sizeX * cam->scaleX) * zc) * scale) * (*((f32 *) 0x200074));
+  h = (((sizeY * cam->scaleXAlt) * zc) * scale) * (*((f32 *) 0x200074));
   if (w < 4)
   {
     return;

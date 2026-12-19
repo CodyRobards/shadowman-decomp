@@ -115,7 +115,7 @@ void func_802A9950(void *arg0) {
     }
     func_802A5D00(arg0 + 0x6C, sp28);
     temp_fa1 = M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[0];
-    sp10 = ((M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[1]) + temp_fa1) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[2]);
+    sp10 = (temp_fa1 + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[1])) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[2]);
     M2C_FIELD(&sp10, f32 *, 4) = (f32) ((M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[3]) + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[4]) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[5]));
     { M2C_FIELD(&sp10, f32 *, 8) = (f32) ((M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[6]) + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[7]) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[8])); }
     sp1C[1] = ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m0) * sp28[0]) + ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m4) * sp28[1]) + ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m8) * sp28[2]);

@@ -265,11 +265,11 @@ void func_8026BA68(s32 arg0) {
                 if (!((f32)d < D_8007DB78.e[arg0].f6C * F32(0x20E434))) {
                     break;
                 }
-                v18.x = v18.z = 0.0f;
+                do { v18.x = v18.z = 0.0f;
                 v18.y = func_8022EC3C(half) + F32(0x20E438);
                 a = D_8007DB78.e[arg0].f6C * F32(0x20E440) + func_8022EC3C(F32(0x20E43C));
                 func_80299D50(0x2C, &v28, &v18, a, func_8022EC3C(half) + F32(0x20E444), 1);
-                i++;
+                i++; } while (0);
             }
             if (D_8007DB78.e[arg0].f6C < F32(0x20E448)) {
                 D_8007DB78.e[arg0].f6C += D_8007DB78.unk14 * F32(0x20E44C);

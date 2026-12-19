@@ -129,7 +129,7 @@ s16 *__repair_phase_src;
         for (; count != -1; count--) {
             if (!(rec->flags & 1)) {
                 CollPlane *p = &planes[rec->planeIndex];
-                if (__builtin_fabsf(((p->nx * lx + p->ny * ly) + p->nz * lz) + p->d) < rad) {
+                if (__builtin_fabsf(p->d + ((p->nx * lx + p->ny * ly) + p->nz * lz)) < rad) {
                     dx = lx - rec->x;
                     dy = ly - rec->y;
                     __repair_phase_dz = lz - rec->z;

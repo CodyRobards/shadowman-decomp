@@ -64,11 +64,12 @@ s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
             i0 = (*(tri + 0)).idx;
             tri++;
             i1 = tri[0].idx;
-            i2 = tri[1].idx;
+            do { i2 = tri[1].idx; } while (0);
             p0 = points + i0;
             p1 = points + i1;
             {
-              f32 x0 = (f32) p0->x;
+              f32 x0;
+              x0 = (f32) p0->x;
               p1 = points + i1;
               p2 = points + i2;
               d1 = inline_fn(p1) - x0;
@@ -93,13 +94,12 @@ s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
               n = ((u8 *) arg1)[0];
               if (n != 0)
               {
-                do
-                {
+                __repair_rows: {
                   mask &= *((s32 *) (((char *) D_800619D8) + (((*((u16 *) tri)) << 4) + 0xC)));
                   i++;
                   tri++;
                 }
-                while (i < n);
+if (i < n) goto __repair_rows;
               }
               if (mask != 0)
               {
@@ -141,9 +141,9 @@ s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
           s32 i0;
           s32 i1;
           s32 i2;
- do { tri = arg0->tris + (*((u16 *) fp6)); points = (Vert6 *) D_800619D4; i0 = tri[0].idx; tri++; i1 = tri[0].idx; i2 = tri[1].idx; } while (0);
-          p2 = points + i2;
+ do { tri = arg0->tris + (*((u16 *) fp6)); points = (Vert6 *) D_800619D4; i0 = tri[0].idx; tri++; i1 = tri[0].idx; do { do { do { i2 = tri[1].idx; } while (0); } while (0); } while (0); } while (0);
           p1 = points + i1;
+          p2 = points + i2;
           p0 = points + i0;
           d1 = ((f32) p1->x) - inline_fn(p0);
           d2 = ((f32) p2->y) - ((f32) p1->y);
@@ -162,8 +162,8 @@ s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
           }
         }
         arg2--;
-        arg1++;
         fp6 += 0x12;
+        arg1++;
       }
       while (arg2 != 0);
     }
@@ -182,7 +182,7 @@ s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
           s32 mask;
           s32 i;
           s32 n;
-          tri = arg0->tris + (*((u16 *) fp6));
+          { u8 *__fence_fp6; do { __fence_fp6 = fp6; } while (0); tri = arg0->tris + (*((u16 *) __fence_fp6)); }
           mask = 0xFF;
           i = 0;
           n = ((u8 *) arg1)[0];
@@ -207,8 +207,8 @@ s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
           }
         }
         arg2--;
-        arg1++;
         fp6 += 0x12;
+        arg1++;
       }
       while (arg2 != 0);
     }
