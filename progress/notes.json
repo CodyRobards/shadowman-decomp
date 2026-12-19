@@ -11075,15 +11075,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:53cc6276b85a09806a455da34dcb8604cd607d53352d608603e4dfd5defc6d55"
  },
  {
-  "function": "func_80251958",
-  "text": "Hand rewrites in switch form (3420) and if-chain form (4445); a third switch rewrite with corrected call args reproduced 3420.\nNo rewrite beat the m2c draft (saved best 980). Remaining diffs: target uses sltiu bounds check on state, lui/ori-built float constant addresses (0x329c/0x32a0/0x32a8) with bc1f, and func_80109918 args a1=0x7F, a2=0x192 in a different order.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795507670.8721375,
-  "score_before": 3420,
-  "score_after": 3420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
- },
- {
   "function": "func_80243B08",
   "text": "Blocked: the machine draft needs the jump table for the jr at func_80243B08.s line 19, and the imported game data has no bytes at that address. The only compile was an empty placeholder stub (13605, 1.4%), not a real attempt, so ignore that score. Next step: add the jump table bytes (memory_regions.json or the input .s) for the table address, then redraft and build the switch from the target assembly.",
   "by": "claude-haiku-low-6",
@@ -60136,15 +60127,6 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
-  "function": "func_80251958",
-  "text": "Current rechecked best is score 480 (96.4%); target dispatch compares state==2 in a1, then sltiu state<3, with state-0 init falling through into state-2 logic. Candidate source switch compiled same score but register allocations differ. Tested an if-chain rewrite twice, both failed to compile due to leaving subsequent case labels/break outside switch; no valid improvement. Find the cleanest structure likely to elicit dispatch sequence. Historical 3420 notes stale; current best 480.\nSwitch draft and local repairs measured at 480; complete if-chain edits failed compilation.\nNo improvement; target switch dispatch has state 2 constant allocated in a1 and range-check sltiu.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795806460.358922,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
- },
- {
   "function": "func_80246928",
   "text": "[Released without compiling it once; notes not checked by a compile.] No match possible at this extent without a live-in float. Target 0x80246928-0x802469F8 begins `addiu sp,-0x20; sdc1 $f20,0x18(sp); mov.s $f20,$f12; c.le.s $f0,$f20` but nothing inside the extent writes $f0; the float constant is loaded by the three words immediately before the entry (0x8024691C `jal func_8953DAC4`, 0x80246920 `lui $at,0x20` delay slot, 0x80246924 `lwc1 $f0,0x2A50($at)`). GCC emits the prologue before such a load, so standalone C at this entry cannot create it. propose_change(join_previous) was refused: no unique adjacent preceding piece in this source unit. The body is otherwise understood: `(k <= arg0)` selects sign-bit/trunc oddness, sets bits 2 at D_80030630[0x1A3]/[0x263] or clears them with 0xFD, calls func_802C0C1C(0) when `*(s16*)(D_00209890 + D_80074BB0*0x34 + 8) == 1`, returns arg0. Prior agents: uninitialized-k best scores 220; valid `k=0.0f` rewrite scores 1011; local repair families (perm_inline/perm_ins_block/perm_cast_simple) gave no improvement. Next step needs a boundary decision by a person, not more C tuning.",
   "by": "opencode-hy4-flash-free-17",
@@ -68047,15 +68029,6 @@
   "created_at": 1795853147.5287468,
   "score_before": 2885,
   "score_after": 2885
- },
- {
-  "function": "func_80251958",
-  "text": "Session ending at low effort. My hand rewrite (switch with memcpy-style pointer math, score 1445) is worse than the saved best 480. Next step: restore saved_best (480, switch form from codex-gpt-6-luna-low-1) and address the float constant loads: the target builds 0x3298/0x329C/0x32A0/0x32A8 via `lui $at,0x20` then one `lwc1` each, and the post-add clamp uses `bc1f` rather than `bc1tl`; keep the three float constants as separate locals in their own blocks to match load order.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795853350.799631,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
  },
  {
   "function": "func_8024F344",
@@ -77722,15 +77695,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:97a26db8ea6fec50c8f67dc0580669a8344790bf55637a4bbdec325234bf06f3"
  },
  {
-  "function": "func_80251958",
-  "text": "Tried a hand rewrite with direct struct-offset accesses (no switch-local pointers, no M2C wrappers): score 3145, worse than saved best 480. Its first mismatch is the float constant loads: the target does `lui $at,0x20` then one `lwc1` per constant (0x3298, 0x329C, 0x32A0, 0x32A8), while my version reloads them from absolute addresses per use, and the post-add clamp uses `bc1f` in the target versus `bc1tl` in mine. Next step: restore saved_best (480, the switch form from codex-gpt-6-luna-low-1) and hoist each float constant into a local f32 read once, in the order the target loads them, before changing anything else.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795946179.5176206,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
- },
- {
   "function": "func_8026F078",
   "text": "Best still the saved m2c-derived candidate, score 7465 (rechecked). Local repairs (6 families, 1 variant completed before the batch budget ran out) did not improve it; variant 1 scored 9070. Prologue and stack layout mismatch: target stores s2 at 0x28($sp) and uses lui $s2,%hi(D_8007AFF8), while the candidate uses s1 at 0x24($sp). Draft control flow (the if/else chain around D_8007B010 and the goto block_6/block_7 arms) and struct field offsets also need a rebuild from target assembly.",
   "by": "claude-haiku-low-6",
@@ -82676,15 +82640,6 @@
   "score_before": 2570,
   "score_after": 2570,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0368b10e193ceb28d3836ee6d3a4c4a7f8fc6dde8c3b9d00e142daf774837040"
- },
- {
-  "function": "func_80251958",
-  "text": "Selected and freshly compiled saved best at score 480 (96.4%), 137 target/candidate instructions. Trial setting state field to temp_v1 instead of 2 kept score 480 and moved it into v0, so it does not reproduce target a1 allocation; do not retain. Residual diagnostics: target early discriminator `addiu a1,2; beq v1,a1` vs candidate a0; branch eq state2. Target then beqz v1 delay `addiu a0,s0,0x24`; candidate setup differs in argument registers and ordering. Handoff notes show constants target loaded as a group from `lui at,0x20` with one lwc1 each at 0x3298/29c/2a0/2a8; prior direct rewrite 3145 due reloads, and bc1f target vs bc1tl draft. Need recover one divergent block without altering float constants or changing logic.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795962853.2815096,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
  },
  {
   "function": "func_8025C2B0",
@@ -106718,15 +106673,6 @@
   "score_after": 225
  },
  {
-  "function": "func_80251958",
-  "text": "Stalled at 480. Local repairs (branch_orientation, field_width, staged_narrow_store) gave no improvement: best stayed at 480; others 800 and 880. Remaining diff: register choice for the constant 2 (target $a1, candidate $a0) and instruction order around the case 2/case 3 blocks.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796285077.2950358,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
- },
- {
   "function": "func_80297174",
   "text": "Saved candidate rechecked at 120. Moving f32 scale declaration after x/y/z/blend and i declarations compiled but produced identical instruction output; judge noted this diff had already been reached 8 times. Making ScaleVector *vec volatile regressed to score 3700 and exhausted claim budget; saved best remains 120. Target first 20: move $a2,$a0 follows mult, before load of 0x2158FC; source-level reordering alone did not affect it. Further investigation should change a different dependency hypothesis; do not repeat the two edits.",
   "by": "codex-gpt-6-luna-low-20",
@@ -107010,15 +106956,6 @@
   "score_before": 15060,
   "score_after": 15060,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d20e80c98d1af7e41f9831c3140bc13cbfbb261528cdbe68da5c1800f18ac4a"
- },
- {
-  "function": "func_80251958",
-  "text": "Stalled at saved best 480 (revision d9d549e504c0cea4a7d4). Tried a typed State-struct rewrite (state/timer/flag8/flag9/handle via s1 block; ctx+0x1C/0x7A via u8* ctx): scored 3100 (revision 194aff3267ccdf3a6ed3), worse. Target uses bc1f compare-and-branch float wraparound with $at-based reloads of the 0x329c/0x32a0/0x32a8 constants, which the typed version does not reproduce; case 0 also orders the 0x7A clear before the flag store. Next step: start from saved_best (480) and only change the case 3 float-constant loads to match the target's $at-based lwc1 order; do not restructure the switch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796286029.1448822,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
  },
  {
   "function": "func_80260888",
@@ -107314,14 +107251,6 @@
   "score_before": 27,
   "score_after": 27,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e9f48545fa676d41357e9025366e87227ea0339568ab269f0b7cfbe92bf00b8b"
- },
- {
-  "function": "func_80251958",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at saved best 480 (revision d9d549e504c0cea4a7d4). Target uses lui/lwc1 %lo loads of constants 0x203298/0x20329C/0x2032A0/0x2032A4/0x2032A8/0x2032AC via $at, and bc1-style compare-and-branch float wraparound; the m2c draft's direct *(f32*)0x... literals and typed State rewrites (3100) do not reproduce the register/case-order layout. Next step: test case 0 block ordering with the if-chain inverted.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796287080.453186,
-  "score_before": 480,
-  "score_after": 480
  },
  {
   "function": "func_802759FC",
@@ -111009,15 +110938,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4ee0b93fa7e5f1e14f506fa93736d5c512ed0a79ffa47cae4305bcdace42aea1"
  },
  {
-  "function": "func_80251958",
-  "text": "Saved-best revision d9d549e504c0cea4a7d4 freshly recompiled at 480 (137 insns). The !=0 flag patch scored 915 and was worse; restored/recompiled saved best. A direct switch-expression reread also produced the same 480 diff; automatic repair tried variants and retained 480. Main residual: case-2 immediate/branch uses $a0 where target uses $a1; target schedules addiu $a0,$s0,0x24 in beqz delay slot. Candidate and target both use 137 instructions. Verified saved candidate stable. No game-wide knowledge inferred.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796304927.9260943,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
- },
- {
   "function": "func_80260888",
   "text": "Verified saved baseline c6eedf9d429d523854b2 at score 2270, 135 candidate vs 137 target instructions. Main first mismatch is prologue register allocation: target saves arg0 in $s4 at 0x28(sp), candidate uses $s0 at 0x18(sp). The candidate's global table address setup and loop differ downstream. Tried register-qualified arg0; score and diff unchanged. Best candidate preserved.\nRecompiled saved baseline; tried register s32 arg0 parameter qualifier.\nVerified score 2270; register qualifier had no effect. Candidate is two instructions shorter and target keeps arg0 in $s4 across calls.",
   "by": "codex-gpt-6-luna-low-20",
@@ -112647,15 +112567,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
  },
  {
-  "function": "func_80251958",
-  "text": "Best now 335 (revision e27533bca0b2657e623d), 137/137 insns, typed-struct rewrite (Spin{u32 state;f32 speed;u8 active;u8 dir;...;void *sound}, plain switch with case 0 fallthrough into 2, local f32 min=*(f32*)0x2032A8 used by both case-3 compares, angle/full locals). Only order/register diffs left, mostly case 0: target keeps constant 2 in $a1 and fills the beqz delay slot with addiu $a0,$s0,0x24 (mine: $a0 and $a1=0x7F). Tried: removing both do{}while(0) around trigger=0/state=2 -> 360 (fewer mismatch rows, 20); removing only the state one -> 455; removing only trigger one -> 335 same; u16 third param prototype for func_80109918 -> 335 same. Next step: start from the no-do-while variant and reorder case-0 stores (e.g. spin->active=1 before speed, or &obj->pos typed as the first arg via s32 cast / local).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796320103.3262675,
-  "score_before": 480,
-  "score_after": 335,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
- },
- {
   "function": "func_802721D8",
   "text": "Best verified 610 (revision 92e3e72e0ea9758ac37d, source `volatile short func_80113AD0(); return ((u32)func_80113AD0()) % ((u16)arg0);`). Target needs SIGNED div: `sll/sra $s0,$s0,16` (sign-extend s16 arg0), `div $zero,$v0,$s0`, `mfhi $v0`, then sll/sra to s16; no zero/overflow traps. Declaring the callee as s32/u32 and writing `(s16)(func_80113AD0() % arg0)` gives byte-identical arithmetic but sn-n64-281 emits bnez/break 6/break 7 division guards (score 900). The volatile-short declaration avoids overflow checks but forces a zero-extended u16 divisor and sign-extends the dividend (divu, score 610). This looks like an IDO-compiled SDK helper or a different divide-check profile, not reachable by C type edits. No compiler_experiments/try_compiler tool in this session. Next agent: recheck with a compiler/profile experiment if available; otherwise propose a compiler-profile change.\nsigned s32 dividend+divisor with s32/u32 callee declaration ((s16)(callee() % arg0)); volatile-short callee with (u32)/(u16) casts\nsigned form produced bnez $s0 + break 6/break 7 + lui 0x8000 guards (900); volatile-short form produced andi $s0,0xffff + divu + bnez/break 7 (610); neither matches the target's bare div",
   "by": "opencode-hy4-flash-free-38",
@@ -113354,14 +113265,6 @@
   "score_after": 501
  },
  {
-  "function": "func_80251958",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by the agent that received this claim; released unchanged so it does not sit open until expiry. Candidate revision 1a7b029f448a594e992a (saved best 335) is the starting point for the next agent.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796350562.9413395,
-  "score_before": 275,
-  "score_after": 275
- },
- {
   "function": "func_80106A90",
   "text": "Session 2026-12-03: saved best 490 (rev f743c234b43f730f0e35) rechecked at 490. Measured this session: (1) single shared var_s0 counter for both loops fixes the `addu $s0,$zero,$zero` jal-delay-slot reset, removes the extra nop, and moves the loop counter from $a2 to $s0, but scores 515 (worse) \u2014 the surviving store/jalr-register rows cost more bytes than the fixed rows gain; (2) array-index store `extern s32 D_80300000[]; D_80300000[var_s0]=temp; var_s0++;` scores 755 and swaps $a0/$a1 (bad); (3) compile_variants on rev f743c234b43f730f0e35: `var_v1[0]=temp_v0`, direct `((void(*)(void))0x80300000)();`, and `var_v1=(s32*)((u8*)&D_80300000)` each produce BYTE-IDENTICAL code to baseline (490, 0 diff rows changed). Untested: unsigned D_80300000 / volatile u32 poll / `<= 0x3FFF` compare (variant budget exhausted). Residual unchanged: target `lui $v1,%hi(D_80300000); sw $v0,%lo(D_80300000)($v1); addiu $v1,$v1,%lo(D_80300004)` vs ours full-address `lui $v0; addiu $v1,$v0,%lo; sw ($v1); addiu 4`, plus `lui $a0/jalr $a0/nop/nop` vs `lui $at/jalr $at/nop`.",
   "by": "opencode-hy4-flash-free-38",
@@ -113604,14 +113507,6 @@
   "created_at": 1796351482.2217488,
   "score_before": 501,
   "score_after": 501
- },
- {
-  "function": "func_80251958",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of this session to avoid an open claim expiring. Candidate revision 1a7b029f448a594e992a (saved best 335) is the starting point. Next step: compile the saved candidate once, then fix the case-0 constant-2 register (target keeps 2 in $a1) per the earlier residual.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796351488.6532521,
-  "score_before": 275,
-  "score_after": 275
  },
  {
   "function": "func_80113BE0",
@@ -138236,15 +138131,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:42009f647e14454c2e364e00ff36aba2739e427dce033ee1801a9041e9550e18"
  },
  {
-  "function": "func_80251958",
-  "text": "Verified 275. Only case-0 block differs (rows 7-33). Target: constant 2 in $a1 (beq $v1,$a1 and later sw $a1,0($s1) reuses it for spin->state=2); pos arg computed early in beqz delay (addiu $a0,$s0,0x24); in case0: addiu $a2,0x192 first, then lh trigger, lui/lwc1 speed const early, sb dir, addiu $v0,1, sh trigger=0, sw state, addiu $a1,0x7F (reuses $a1 after state store), swc1 speed, jal with sb active=1 in delay. Candidate: constant 2 in $a0, $a1=0x7F prepared early, pos addiu late (operand diff at that row), speed const load + addiu $v0,1 + addiu $a2 late. Tried: plain unwrap of do{}while(0) fences = 300 (regional improvement flagged; inspect regional_alternative); speed store first = 415; pos+0x24-0x24 = identical 275; void*pos temp = identical; sound call before active=1 = 535. Next step: try_local_repairs on regional_alternative (plain unwrap) or rewrite switch dispatch so constant 2 lands in $a1 \u2014 e.g. compute obj->pos address into a local before the switch, or make func_80109918's 0x7F argument a named temp assigned after state store. Deep Permuter exhausted ladder/interleave/hoist variants at 275.\nplain unwrap; speed-first; pos arithmetic identity; pos temp; call-before-active\n300 (regional improvement), 415, 275-identical x2, 535 vs 275 baseline",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796867130.0306318,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
- },
- {
   "function": "func_80243B08",
   "text": "Verified 120. Sole mismatch rows 99-104 in case 2: target lui $v0,D_800755D9; lb $v1; addiu $v0,3; sw $v0,8($s2) [state=3]; lui $v0,D_8002D2B4; j; sw $v1 (delay). Candidate emits addiu/sw state=3 immediately after sh $v0,0x16($v1), before the D_800755D9 load. Tried: swapping source order (D_8002D2B4=D_800755D9 before state=3) = 690, 137 insns, branch target changed (cross-jumping perturbation) \u2014 do not use plain swap. do{state=3;}while(0) fence = 270: state store position fixed but lui D_8002D2B4 hoisted before lb and registers swapped ($v1 addr/$v0 value). Next step: from saved_best, make state store depend on the loaded byte without moving D_8002D2B4 store \u2014 e.g. declare s8 t at function top, `t = D_800755D9; arg0->state = 3; D_8002D2B4 = t;` or comma expression `D_8002D2B4 = D_800755D9, arg0->state = 3;` reversed back as single statement after a temp load. Deep Permuter ladder/hoist exhausted at 120.\nswap D_8002D2B4/state source order; do-while fence around state=3\n690 (137 insns) and 270 resp. vs 120 baseline",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -141472,15 +141358,6 @@
   "score_before": 1021,
   "score_after": 1021,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:6a7bfd3fb27c1f8ec75a681d174433781b3d92d658d31537f4a7cce88d31a7c2"
- },
- {
-  "function": "func_80251958",
-  "text": "275 best rev 1a7b029f. All 13 diff rows in switch dispatch/case0: target const 2 in $a1 (reused for state=2 store), pos addr $a0 and $a2=0x192 computed early in dispatch delay slots. Candidate: 2 in $a0. KEY FINDING: pre-switch temp 'u8 *pos; pos=obj->pos;' used as call arg0 makes const 2 land in $a1 (matches), but pos addiu then sits in wrong delay slot (score 470). In-case assignment loses the $a1 allocation.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796889292.3545613,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
  },
  {
   "function": "func_80243B08",
@@ -146626,15 +146503,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e832c528d090aa61c9717ed686d04bb7c31622f670d359411fb1963d511d2c8f"
- },
- {
-  "function": "func_80251958",
-  "text": "Rechecked revision 1a7b029f448a594e992a at 275. All remaining differences are in switch dispatch and case 0 setup. Capturing obj->pos before the switch changed the comparison register to target $a1 but moved the li ahead of the state lw and scored 470. Capturing initial speed before/after the trigger read with that change, including an explicit sound-ID local, all scored 560. The claim automatically expired its attempt budget. Next step: hoist obj->pos only after explicitly capturing spin->state, switch on that captured state, and test the argument and literal ordering separately from the state dispatch.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797040283.0053267,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
  },
  {
   "function": "func_802A5A30",
@@ -156250,5 +156118,137 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_80251958",
+  "text": "Hand rewrites in switch form (3420) and if-chain form (4445); a third switch rewrite with corrected call args reproduced 3420.\nNo rewrite beat the m2c draft (saved best 980). Remaining diffs: target uses sltiu bounds check on state, lui/ori-built float constant addresses (0x329c/0x32a0/0x32a8) with bc1f, and func_80109918 args a1=0x7F, a2=0x192 in a different order.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795507670.8721375,
+  "score_before": 3420,
+  "score_after": 3420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "Current rechecked best is score 480 (96.4%); target dispatch compares state==2 in a1, then sltiu state<3, with state-0 init falling through into state-2 logic. Candidate source switch compiled same score but register allocations differ. Tested an if-chain rewrite twice, both failed to compile due to leaving subsequent case labels/break outside switch; no valid improvement. Find the cleanest structure likely to elicit dispatch sequence. Historical 3420 notes stale; current best 480.\nSwitch draft and local repairs measured at 480; complete if-chain edits failed compilation.\nNo improvement; target switch dispatch has state 2 constant allocated in a1 and range-check sltiu.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795806460.358922,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "Session ending at low effort. My hand rewrite (switch with memcpy-style pointer math, score 1445) is worse than the saved best 480. Next step: restore saved_best (480, switch form from codex-gpt-6-luna-low-1) and address the float constant loads: the target builds 0x3298/0x329C/0x32A0/0x32A8 via `lui $at,0x20` then one `lwc1` each, and the post-add clamp uses `bc1f` rather than `bc1tl`; keep the three float constants as separate locals in their own blocks to match load order.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795853350.799631,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "Tried a hand rewrite with direct struct-offset accesses (no switch-local pointers, no M2C wrappers): score 3145, worse than saved best 480. Its first mismatch is the float constant loads: the target does `lui $at,0x20` then one `lwc1` per constant (0x3298, 0x329C, 0x32A0, 0x32A8), while my version reloads them from absolute addresses per use, and the post-add clamp uses `bc1f` in the target versus `bc1tl` in mine. Next step: restore saved_best (480, the switch form from codex-gpt-6-luna-low-1) and hoist each float constant into a local f32 read once, in the order the target loads them, before changing anything else.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795946179.5176206,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "Selected and freshly compiled saved best at score 480 (96.4%), 137 target/candidate instructions. Trial setting state field to temp_v1 instead of 2 kept score 480 and moved it into v0, so it does not reproduce target a1 allocation; do not retain. Residual diagnostics: target early discriminator `addiu a1,2; beq v1,a1` vs candidate a0; branch eq state2. Target then beqz v1 delay `addiu a0,s0,0x24`; candidate setup differs in argument registers and ordering. Handoff notes show constants target loaded as a group from `lui at,0x20` with one lwc1 each at 0x3298/29c/2a0/2a8; prior direct rewrite 3145 due reloads, and bc1f target vs bc1tl draft. Need recover one divergent block without altering float constants or changing logic.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795962853.2815096,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "Stalled at 480. Local repairs (branch_orientation, field_width, staged_narrow_store) gave no improvement: best stayed at 480; others 800 and 880. Remaining diff: register choice for the constant 2 (target $a1, candidate $a0) and instruction order around the case 2/case 3 blocks.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796285077.2950358,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "Stalled at saved best 480 (revision d9d549e504c0cea4a7d4). Tried a typed State-struct rewrite (state/timer/flag8/flag9/handle via s1 block; ctx+0x1C/0x7A via u8* ctx): scored 3100 (revision 194aff3267ccdf3a6ed3), worse. Target uses bc1f compare-and-branch float wraparound with $at-based reloads of the 0x329c/0x32a0/0x32a8 constants, which the typed version does not reproduce; case 0 also orders the 0x7A clear before the flag store. Next step: start from saved_best (480) and only change the case 3 float-constant loads to match the target's $at-based lwc1 order; do not restructure the switch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796286029.1448822,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at saved best 480 (revision d9d549e504c0cea4a7d4). Target uses lui/lwc1 %lo loads of constants 0x203298/0x20329C/0x2032A0/0x2032A4/0x2032A8/0x2032AC via $at, and bc1-style compare-and-branch float wraparound; the m2c draft's direct *(f32*)0x... literals and typed State rewrites (3100) do not reproduce the register/case-order layout. Next step: test case 0 block ordering with the if-chain inverted.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796287080.453186,
+  "score_before": 480,
+  "score_after": 480
+ },
+ {
+  "function": "func_80251958",
+  "text": "Saved-best revision d9d549e504c0cea4a7d4 freshly recompiled at 480 (137 insns). The !=0 flag patch scored 915 and was worse; restored/recompiled saved best. A direct switch-expression reread also produced the same 480 diff; automatic repair tried variants and retained 480. Main residual: case-2 immediate/branch uses $a0 where target uses $a1; target schedules addiu $a0,$s0,0x24 in beqz delay slot. Candidate and target both use 137 instructions. Verified saved candidate stable. No game-wide knowledge inferred.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796304927.9260943,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "Best now 335 (revision e27533bca0b2657e623d), 137/137 insns, typed-struct rewrite (Spin{u32 state;f32 speed;u8 active;u8 dir;...;void *sound}, plain switch with case 0 fallthrough into 2, local f32 min=*(f32*)0x2032A8 used by both case-3 compares, angle/full locals). Only order/register diffs left, mostly case 0: target keeps constant 2 in $a1 and fills the beqz delay slot with addiu $a0,$s0,0x24 (mine: $a0 and $a1=0x7F). Tried: removing both do{}while(0) around trigger=0/state=2 -> 360 (fewer mismatch rows, 20); removing only the state one -> 455; removing only trigger one -> 335 same; u16 third param prototype for func_80109918 -> 335 same. Next step: start from the no-do-while variant and reorder case-0 stores (e.g. spin->active=1 before speed, or &obj->pos typed as the first arg via s32 cast / local).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796320103.3262675,
+  "score_before": 480,
+  "score_after": 335,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by the agent that received this claim; released unchanged so it does not sit open until expiry. Candidate revision 1a7b029f448a594e992a (saved best 335) is the starting point for the next agent.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796350562.9413395,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "func_80251958",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of this session to avoid an open claim expiring. Candidate revision 1a7b029f448a594e992a (saved best 335) is the starting point. Next step: compile the saved candidate once, then fix the case-0 constant-2 register (target keeps 2 in $a1) per the earlier residual.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796351488.6532521,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "func_80251958",
+  "text": "Verified 275. Only case-0 block differs (rows 7-33). Target: constant 2 in $a1 (beq $v1,$a1 and later sw $a1,0($s1) reuses it for spin->state=2); pos arg computed early in beqz delay (addiu $a0,$s0,0x24); in case0: addiu $a2,0x192 first, then lh trigger, lui/lwc1 speed const early, sb dir, addiu $v0,1, sh trigger=0, sw state, addiu $a1,0x7F (reuses $a1 after state store), swc1 speed, jal with sb active=1 in delay. Candidate: constant 2 in $a0, $a1=0x7F prepared early, pos addiu late (operand diff at that row), speed const load + addiu $v0,1 + addiu $a2 late. Tried: plain unwrap of do{}while(0) fences = 300 (regional improvement flagged; inspect regional_alternative); speed store first = 415; pos+0x24-0x24 = identical 275; void*pos temp = identical; sound call before active=1 = 535. Next step: try_local_repairs on regional_alternative (plain unwrap) or rewrite switch dispatch so constant 2 lands in $a1 \u2014 e.g. compute obj->pos address into a local before the switch, or make func_80109918's 0x7F argument a named temp assigned after state store. Deep Permuter exhausted ladder/interleave/hoist variants at 275.\nplain unwrap; speed-first; pos arithmetic identity; pos temp; call-before-active\n300 (regional improvement), 415, 275-identical x2, 535 vs 275 baseline",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796867130.0306318,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "275 best rev 1a7b029f. All 13 diff rows in switch dispatch/case0: target const 2 in $a1 (reused for state=2 store), pos addr $a0 and $a2=0x192 computed early in dispatch delay slots. Candidate: 2 in $a0. KEY FINDING: pre-switch temp 'u8 *pos; pos=obj->pos;' used as call arg0 makes const 2 land in $a1 (matches), but pos addiu then sits in wrong delay slot (score 470). In-case assignment loses the $a1 allocation.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796889292.3545613,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
+ },
+ {
+  "function": "func_80251958",
+  "text": "Rechecked revision 1a7b029f448a594e992a at 275. All remaining differences are in switch dispatch and case 0 setup. Capturing obj->pos before the switch changed the comparison register to target $a1 but moved the li ahead of the state lw and scored 470. Capturing initial speed before/after the trigger read with that change, including an explicit sound-ID local, all scored 560. The claim automatically expired its attempt budget. Next step: hoist obj->pos only after explicitly capturing spin->state, switch on that captured state, and test the argument and literal ordering separately from the state dispatch.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797040283.0053267,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3aca2c6d7db60419ffd5f6acf04fae964a7f98ee209cfabdee60be3583e129b2"
  }
 ]

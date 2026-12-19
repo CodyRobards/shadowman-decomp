@@ -20,12 +20,13 @@ f32 __repair_phase_full;
     case 0:
         {
           __typeof__((obj->trigger == 1) + 0) callArg = obj->trigger == 1;
-          spin->speed = *(f32 *)0x203298;
+          f32 initialSpeed = *(f32 *)0x203298;
           spin->dir = callArg;
+          obj->trigger = 0;
+          spin->state = 2;
+          spin->speed = initialSpeed;
+          spin->active = 1;
         }
-        obj->trigger = 0;
-        spin->state = 2;
-        spin->active = 1;
         spin->sound = func_80109918(obj->pos, 0x7F, 0x192);
     case 2:
         if (spin->dir) {
