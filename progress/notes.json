@@ -9083,15 +9083,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:20788649ffbf4a38584adb12ba20499c08d3bd005896d69005fc2929380343e2"
  },
  {
-  "function": "func_802212C0",
-  "text": "Best 2337 (67%), no match. Recompiled the saved candidate (rev a89fcc55706e7b3edd1d): unchanged score. Target frame is 0x50 (addiu $sp,-0x50, sw $s4 at 0x38($sp)); candidate frame is 0x48. Target loads arg4 from 0x62($sp) via lhu and moves $a0 into $s4 early. Next step: add a local or padding so the frame grows to 0x50 first, then fix the spill slots and the arg0/arg1 register order.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795505255.7981746,
-  "score_before": 2337,
-  "score_after": 2337,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
   "function": "func_802226C4",
   "text": "Best score 2805 (62.6%), down from saved 3668. Structure now right: switch on (arg0&0xFF) with cases 1 and 2. Case 2 does a 64-bit subtract (s1=lo-D4, s0=hi-D0-(lo<D4)), calls func_8011E050(s0,s1,0,0), then func_8011E0A0 with either (s0,s1) or shifted (s0>>1,(s1>>1)|(s0<<31)), doubled in the else arm. Then compares with 0x200170/0x200174 and calls func_802227F0(0x200178) if D_8002C270 is set. Remaining diff: the u64 return handling creates extra moves (move $a2,$v0 etc.) and the shift artifacts; the target's doubling uses mov.s/add.s. Tried: separate hi/lo temporaries in case 1 (no change), if/else vs switch (switch better). Next step: avoid the u64 return by splitting hi/lo through a two-word struct or union, and try f = f + f vs 2.0f * placement.",
   "by": "claude-haiku-low-6",
@@ -48910,15 +48901,6 @@
   "score_after": 105
  },
  {
-  "function": "func_802212C0",
-  "text": "Saved best 2220 (revision 428a785405f7883c0a7f) rechecked; includes u8 pad[8] to achieve target frame 0x50 and explicit (unsigned char)(c - 0x20), which improved score 2315\u21922220. Keep this. Widening pad to 16 regressed and moved frame to 0x58 (2337); removed pad also 2337. Narrowing arg3 to s16 was ineffective; declaration order, signed pointer, branch orientation, unused local had no gain. Remaining target uses $fp for arg1 limit, $s2 as string pointer, $s0 for mutable arg3; candidate allocates different registers and spills/reloads arg1 at 0x54(sp). Target saves incoming arg3 with sh $a3,0x20(sp), then lhu $s0,0x20(sp); candidate misses these and forms a different control-flow/string-load pattern. Try an explicit local for mutable coordinate with source structure forcing halfword spill/reload, and possibly equivalent while loop shaped around target blez/branch labels. Best candidate revision 428a785405f7883c0a7f.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795698430.6981344,
-  "score_before": 2315,
-  "score_after": 2220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
   "function": "func_80269604",
   "text": "Saved best remains score 2715 (revision 45e884f3a310c6dc539d). Inferred record layout improved 3005 to 2715; subsequent automatic local repair batches did not improve. Target prologue allocates 0x70-byte frame, candidate allocates 0x78, and target loads 0x80808000 into a1 while candidate uses v0. A final no-op compile probe scored 8150 but did not replace saved best.\nInferred record layout variant improved score 3005 to 2715. Tried address_temporary, allocation_lever, volatile_state_unwrap and narrowed_call_argument repair proposals; no improvement.\nTarget starts with sp -= 0x70 and loads 0x80808000 into a1. Candidate starts with sp -= 0x78 and loads constant into v0. Best source was restored and retained after no-op probe.",
   "by": "codex-gpt-6-luna-low-7",
@@ -58464,15 +58446,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:a134a5cd56f9d79ded18f26d3e2a9ce2f659721e3928e8d379b6cdeedf1c8c16"
  },
  {
-  "function": "func_802212C0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 11; 19 differing rows (7 register, 2 stack, 3 operand, 2 reordered, 1 inserted, 4 deleted; advisory).\nTarget: sw $s2, 0x30($sp)\nCandidate: sw $s3, 0x34($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lbu $a0, 0x6f($sp)\n  = lbu $a1, 0x73($sp)\ni T: sw $s2, 0x30($sp) | C: sw $s3, 0x34($sp)\nr T: move $s2, $a2 | C: move $s3, $a3\ni T: sw $s0, 0x28($sp) | C: sw $s2, 0x30($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score reached 722 by removing unused `u8 pad[8]` from the guarded for-loop candidate (score 751 -> 722). Further local repairs did not improve: direct condition assignment, no character local, read fence, address-taken local and pointer initialization scope unchanged/worse; signed 32-bit counter and conditional-arm swap worsened. Main mismatch now begins at register/stack allocation: target saves s1 at 0x2c and loads u16 arg3 into s1; candidate assigns s0/0x28. Next step: test parameter signedness/widths (especially arg3 and arg4) to alter live value/register assignment while preserving s16 loop counter and guarded for-loop.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795737505.9392464,
-  "score_before": 2220,
-  "score_after": 722,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
   "function": "func_802213DC",
   "text": "Matched neighbor func_802214F8 has the same byte-string iteration pattern. This candidate targets the control flow and remained 1195 with five repeated runs. Trying the alternate SN64 2.8.1 profile scored 1160 (slight improvement). Main unresolved difference is prologue register allocation/order. A rewrite modeled on neighbor's linear do-while loop scored 3016; restore the saved 1195 candidate. Next step: keep the saved guarded loop and use declaration/order changes to make args saved in target order s4=arg0, s3=arg1, s1=arg2, s2=arg3.",
   "by": "codex-gpt-6-luna-low-7",
@@ -65042,15 +65015,6 @@
   "score_before": 1202,
   "score_after": 1202,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9721ab0072304c27af1922ebd96820b194cd4ed58fdc06cee236aed9c9d48fd5"
- },
- {
-  "function": "func_802212C0",
-  "text": "Stalled. Current C scores 722; saved best 692 is better, so restore it with get_candidate(base=\"saved_best\") before any new attempt. Remaining diff is register allocation and stack layout: the target stores $s1 at 0x2c($sp) and loads 0x62($sp) into $s1, and its loop keeps the char pointer in $s2 from $a2. Target also has `sh $a3, 0x20($sp)` before the loop and `lhu $s0, 0x20($sp)` later, which the candidate does not reproduce.\ncompile_and_diff of the simple for-loop rewrite (no repair label, no goto)\nscore 722, first mismatch at row 5 (sw $s1,0x2c vs sw $s0,0x28); no better than the saved best 692",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795827370.6149457,
-  "score_before": 722,
-  "score_after": 722,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
  },
  {
   "function": "func_801096B0",
@@ -77834,15 +77798,6 @@
   "score_after": 3474
  },
  {
-  "function": "func_802212C0",
-  "text": "Best verified 100 (98.5%, 71 insns both). Remaining 8 rows: prologue emits s0=arg3 / s2=arg2 stores in the opposite order from target; target's `blez $fp` sits 3 instructions earlier with `sh $a3,0x20($sp)` in its delay slot (ours uses `sw $v0,0x24($sp)` there); call setup reloads slot 0x24 into $t0 in target but $v0 in ours. Key breakthrough: target's stack copy of arg3 at 0x20 and masked arg5 at 0x24 are fields of one local struct { u16 unk_00; u16 unk_02; u32 unk_04; }; reading `arg3 = sp20.unk_00` in the 0xA branch and passing `sp20.unk_04` reproduces both slots (432 -> 100). Tried and worse this session: clean loop with hoisted temp (487), direct arg2 instead of p (537), v3/v4 locals (487), saved3/v3 self-assignment (1055), u16 sp20 + arg3=sp20 (1030), volatile u16 sp20 (1485), volatile u16 parameter (2973), early return for arg1<=0 (765), swapped struct stores (240), `sp20.unk_04 & 0xFF` (295), s32 field type (100, same diff), swapping declaration order (100, same diff), sn-n64-272-0004 compiler (592 diagnostic). `addiu a3,a3,-0x20` in the bne delay slot already matches; do not hoist temp.",
-  "by": "opencode-hy4-flash-free-20",
-  "created_at": 1795944819.2065797,
-  "score_before": 722,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
   "function": "func_802CA6E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked. Saved best 2781 (154/158 insns) is the baseline, and its source does not compile as written: D_8006A5B4 is undeclared and the nested do/if block is malformed. Main residual: frame 0x78 vs target 0x70, extra sdc1/ldc1 f22/f23, and s1 should point at sp+0x10 (candidate uses sp+0x30). Next step: fix the declarations first so the saved best compiles, then address the frame size.",
   "by": "claude-haiku-low-4",
@@ -80347,15 +80302,6 @@
   "score_before": 345,
   "score_after": 345,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:124ee8c0915ff119b3aaff28bd823404e7d28ed9ec00854f17a96629ed1bdefe"
- },
- {
-  "function": "func_802212C0",
-  "text": "Saved best (score 100, 71 insns) re-verified; swapping p=arg2 before the sp20 stores (revision e2f3597811ecba154ded) gave the same 100 with identical diff rows. Earlier attempts (scalar stack copies, volatile, declaration reordering, early return, compiler profiles) per the prior handoff also left 100 or worse.\nNo improvement after 1 extra compile; the remaining diff is the prologue store order of s0/s2 and the blez/0x24 reload placement, which statement reordering did not move.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795954135.9871058,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
  },
  {
   "function": "func_80239480",
@@ -83856,15 +83802,6 @@
   "score_before": 1155,
   "score_after": 1155,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0f645d49aef15912f039807a51d1ffd870dd5c3076a232eb058011738991ad91"
- },
- {
-  "function": "func_802212C0",
-  "text": "Verified this session: saved candidate (revision a436b202e80fdf706fc0) scores 100 (71 vs 71 insns). Remaining diff: prologue store order (target `sw $s2,0x30($sp)` / `move $s2,$a2` before `sw $s0,0x28($sp)` / `move $s0,$a3`; ours is reversed), `blez $fp` placed one slot earlier in target, and `lw $t0,0x24($sp)` vs our `lw $v0` (plus matching sw $t0 at 0x10). Already tried by earlier agents: scalar stack-copy locals, volatile, declaration reordering, early return, compiler profiles, arg2/arg3 swap. One automatic local-repair pass this session gave no improvement. Next step: try declaring the p/i/c locals in a different order to swap the s0/s2 prologue stores, or force the 0x24 reload into $t0 via a temporary that is used only in the sh/call setup.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795964272.7499437,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
  },
  {
   "function": "func_8026AF1C",
@@ -92113,15 +92050,6 @@
   "score_before": 265,
   "score_after": 265,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2bc945a2811fb16c7d73fae8e153616cedc816de2ca5e0ad34282321f5fe337b"
- },
- {
-  "function": "func_802212C0",
-  "text": "Saved best stays 70. Tried two variants this session: dropping the masks and temp (335), and plain locals x0/col with no sp20 struct (973, much worse because the struct forces the stack layout). Residual is unchanged: blez $fp one slot earlier, addiu $a3,-0x20 vs sll order, lw $t0 vs $v0. Keep the sp20 struct. Not closer after many permuter families.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796153156.4463096,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
  },
  {
   "function": "func_801064BC",
@@ -115074,15 +115002,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f0236540bd78bedb8ab03980500251c94f660a2c3d1f6413da612402a7f28538"
  },
  {
-  "function": "func_802212C0",
-  "text": "Best revision 65a28d92fd7d8bdd8a0c verifies at 10. Explicit goto to the start of do-while after split struct stores fixes every difference except lw/sw of sp20.unk_04 using $v0 instead of $t0. Next step: stage the saved arg5 stack reload into an explicit per-call temporary while keeping the current guarded goto and matched store order.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796352609.0153222,
-  "score_before": 70,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
   "function": "func_8022ECC0",
   "text": "Not matched. Reproduced score 3290 (74.4%, target 129 insns, candidate 130) with the M2C macro preamble and declarations added (rev 4f46e310058e688e3a39). Remaining diffs are register allocation for the lui pairs (target uses $t5/$t7/$t8 for D_8005387C/D_80056998/D_800569A4; candidate uses $t8/$t9/$t4), the lui $v0,%hi(D_8002D204) ordering, and the lhu of D_8002C110 that the candidate folds into a plain u16 read. Earlier attempts to flatten sources were worse. Next step: try writing the D_8002C110 read as a separate local loaded just before the mul.s to force the lhu into the target's position.",
   "by": "claude-haiku-low-38",
@@ -123816,15 +123735,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
-  "function": "func_802212C0",
-  "text": "Score 10, sole diff lw $t0,0x24($sp) vs lw $v0 (and matching sw). Tried explicit per-call temp for sp20.unk_04 three ways (declared in else block, assigned after temp / before temp / initializer): all output-identical score 10 \u2014 GCC coalesces the temp into the same $v0 pseudo. Next step: change something earlier that shifts pseudo allocation order globally (e.g. declaration order of existing locals temp/c/sp20, or how temp=(c-0x20) is spelled \u2014 target does addiu a3,a3,-0x20 directly on loaded c in a3, ours matches that already), or spell the stack-arg reload as a struct assignment temporary. Do not repeat plain temp staging.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796529102.5977604,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
   "function": "func_802228F0",
   "text": "Score 10 baseline (rev d840b512): only diff is early xCheck load/store at arg0+0x18 -> arg1+8 in $f2 vs target $f0. Direct early store (no xCheck temp) fixes that row but swaps later max(0x200184)/$f2-x(dst30)/$f3 (score 90). Recipe used: dst rows of 4 floats (copy, src*global104, copy, 0), then dst3C=*(0x200188); bounds: if dst30>max184 || dst30<min18C return0; same for dst34, dst38 else return1. Next step: direct early store combined with making later x pseudo encountered before max (e.g. source-order x volatile-load before max load, or separate early temp + swapped later load order) so allocator keeps x=$f2, max=$f3, min=$f1 while early copy uses transient $f0. try_local_repairs variants were worse/equal (475/475/10).",
   "by": "opencode-tinsel-alpha-free-1",
@@ -131176,15 +131086,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:59ae8254853cc48ef52164891bf788ccef134d0745677cd92f9a50a825de09bc"
  },
  {
-  "function": "func_802212C0",
-  "text": "The stack slots 0x20/0x24 are reload spill slots, not a struct. Natural C (for loop, `u16 x = arg3;` saved copy, passing arg5..arg8 directly as u8, `arg4 += arg0[0] & 0x7F;`, call arg `(u8)(c - 0x20)`) scores 265, and the lw/sw $t0 for 0x24 now MATCHES. The only remaining diff is that the target puts `addiu $a3,$a3,-0x20` in the delay slot of `bne $v0,$t0` (before the 0xA test), while ours computes it in the else block. Next step: declare `u8 temp;` and compute `temp = c - 0x20;` before `if (c == 0xA)` (untested: the variant failed because temp was undeclared), or try `s32 c` / `u32 c`.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796684739.305499,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
   "function": "func_80230AA8",
   "text": "Clean C (u16 count; `i = size+0xFF; count = i>>8;` scored 675 vs 800 for `count=(size+0xFF)>>8`). Remaining: target keeps size in $a2 (move a2,a0), loads D_8005989C into v0 then `move v1,v0` before the empty first loop; candidate loads straight into v1 and uses one fewer temp reg (t3 vs t4 for 0xFFFF). Tried with no change (675): local `n = D_8005989C` for first loop, s32 size, unused s32 local, while-loop form. Next step: try the saved-best 245 shape (const_0xffff local assigned at the top on the same line as size+0xFF) combined with u16 id parameter, or make the first loop body non-empty with a dead-after-flow expression.",
   "by": "claude-opus-5-5-high-1",
@@ -135148,15 +135049,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
-  "function": "func_802212C0",
-  "text": "Baseline rev 65a28d92fd7d8bdd8a0c rechecked score 10: sole diff lw/sw $v0 vs target $t0 for sp20.unk_04 reload (rows 44/50), 71/71 insns. This session: (s32) cast on sp20.unk_04 in call = identical 10 (coalesced). Inlining (u8)(c-0x20) replacing temp variable = 275 (breaks addiu delay-slot placement, like natural C's 265) - do NOT inline temp. Two variants were prepared but NOT submitted (max-tries hit during batch): (1) inline+cast combo, (2) swapping declaration order of temp/c. Next step: submit decl-order swap alone first, then try_local_repairs on baseline, or inspect compiler_passes(greg) to see why reload pseudo prefers $v0 and what conflicts $t0 in original (e.g. a pseudo live across the reload in original source that scaffold lacks).",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796765163.8144808,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
   "function": "func_802228F0",
   "text": "Baseline score 10: ONLY diff is first xCheck load/store $f2 vs target $f0 (rows 8/10). Tried this session: try_local_repairs comma_temporary_inline=10 equal, symbol_base_unwrap=70, volatile_cast_unpin=260 (all worse/no-op). KEY FINDING: inlining the first copy as direct store (arg1+8 = arg0+0x18, score 90) FIXES rows 8/10 to $f0 but (a) scheduler emits sw zero and swc1 in wrong relative order in BOTH statement orders tried (target: load, sw zero 0xC, swc1 8) and (b) swaps later temp_fv1f/xCheck registers ($f3/$f2 -> $f2/$f3, comparisons rows 36-64). Next step (untested): from baseline, assign first copy to temp_fv0_2 instead of xCheck (temp_fv0_2 = arg0+0x18; zero-store; arg1+8=temp_fv0_2) - temp_fv0_2 later holds check values in $f0 in target, so its pseudo may allocate $f0 while keeping load/store separated for scheduling; if the $f2/$f3 swap also appears, try swapping declaration order of temp_fv1f and xCheck.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136521,14 +136413,6 @@
   "created_at": 1796780514.1885314,
   "score_before": 585,
   "score_after": 449
- },
- {
-  "function": "func_802212C0",
-  "text": "Deep permuter: score 10 \u2192 10; 0 improvements; 1614 candidates tested; 0 cached skips; 0 rejected; 886s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673537",
-  "created_at": 1796780750.3809724,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_8024BF14",
@@ -139166,15 +139050,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
-  "function": "func_802212C0",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 10 plateau: only lw/sw $v0 vs target $t0 for sp20.unk_04 reload (rows 44/50). New tries this session, all identical output or worse: staging sp20.unk_04 into named u32 t04 before call (identical 10), plain local t04 initialized from arg5 (783, frame/regalloc wreckage), declaring u32 *p04 + assigning &sp20.unk_04 (identical 10; call-site *p04 use not reached before auto-release). Next step: use *p04 in the func_80221614 call in place of sp20.unk_04, or try declaring sp20 before temp to renumber pseudos.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796862385.7546198,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
  },
  {
   "function": "func_802798C0",
@@ -145525,15 +145400,6 @@
   "score_after": 2100
  },
  {
-  "function": "func_802212C0",
-  "text": "Score 10 plateau: only remaining diff is the 5th-arg temp `sp20.unk_04` reload: target `lw $t0,0x24($sp)`/`sw $t0,0x10($sp)` vs candidate `$v0`. Everything else byte-matches. The 3-compile claim budget was spent (loop_weight_scope local repairs scored 355, worse; baseline revision 65a28d92fd7d8bdd8a0c rechecks at 10). Untested variants: drop `& 0xFF` in the field store, `volatile u32` field, stage `u32 a5 = sp20.unk_04;` before the call, hoist the load to loop top, `s32` field, `(s32)sp20.unk_04` cast. $t0 and $v0 are both free after the `bne`; target picks $t0, so suspect $v0 is kept occupied in the original (e.g. the promoted `c & 0xFF` pseudo living longer) or a different 5th-arg expression shape.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796943380.8653743,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
   "function": "func_8011BA50",
   "text": "Tried the handoff's untested next step: separate named locals `f32 step = *((const f32*)0x102A14/0x102A18)` used for the pre-loop decrement, the while condition and (negative loop) `z = step`. Judged score 130 vs saved best 100 (target 90 insns, candidate 89): the positive loop then loads step once into a long-lived reg (good), but the negative loop lost the `mov.s $f4, $f1` copy and the following rows shifted ($f2 instead of $f4/$f0), with a different bc1f target. So the named-local unification fixes the positive-loop duplicate copy but breaks the negative-loop f1/f4 split. Next idea: name the step local ONLY in the positive loop, keep `z = inline_fn()` and the inline 0x102A18 expression in the negative loop. Best remains revision ecc98ca3 at 100.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -151535,14 +151401,6 @@
   "score_after": 180
  },
  {
-  "function": "func_802212C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Backend down: compile_and_diff x2 failed with tool.execution errors; no source/score/revision changed. This is a near-match at score 10: ONLY remaining diff is the 5th call argument's reload, target `lw $t0,0x24($sp)` + `sw $t0,0x10($sp)` vs candidate using `$v0`; everything else byte-matches. Baseline revision 65a28d92fd7d8bdd8a0c rechecks at 10. Previous deep permuter tried 1614 candidates with zero improvements; loop_weight_scope local repairs scored 355 (worse). sp20 layout: unk_00@0x20, unk_02@0x22, unk_04@0x24; the 5th arg is sp20.unk_04 (u32). Next: try a separately-declared u32 temp for the argument loaded from sp20.unk_04 inside the loop, or a typed pointer read, and use compiler_passes(greg) to compare pseudo priorities before editing.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797482880.7024302,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_8011C350",
   "text": "Near-match stuck at score 20: only 5 pure regalloc rows remain, all in the zc<y loop. Target copies zc into the branch-delay-slot register ($f4) and x/base into the loop-entry register ($f1); our C does the reverse (base into $f4, zc into $f1). The other 93 rows match exactly. DO NOT restructure the loops: replacing the `do { step_a1=...; } while(0)` / `do { while((t1=y, y-=step_a1, t1!=zc)) { x*=base; } } while(0)` wrappers with a literal target-shaped early-return + do-while scored 475-990, and reordering the comma expressions in either while condition scored 965-1790. Removing `(void)&zc;` and moving base/zc between function and block scope each left score 20 with the same diff (score_permutations 4-patch combo, 15 candidates). prove_chain with 400 judged variants found nothing better. Tools compile_and_diff/compile_patch/compile_variants/try_local_repairs returned generic 'Error executing tool' this whole session; score_permutations, prove_chain and compiler_passes worked. greg table: $f1 (hard 33) pseudos 86/117/96 have priority 1.85/1.14/1.00; $f4 (hard 36) pseudos 85/118 have 0.67/0.375. Loop pass: insn 211 regno 120 hoisted; biv reg 83 (y) with const reg 118.\n\n[Released without compiling it once; notes not checked by a compile.] 485 recorded attempts / 20 agents, best 20. Only 5 pure regalloc rows remain: target puts zc-copy in the branch-delay-slot register ($f4) and x/base in the loop-entry register ($f1); our C reverses them. Structural loop rewrites and comma reordering are strongly counterproductive (scores 475-1790). Use score_permutations with patches for edits this session: compile_and_diff/compile_patch/compile_variants/try_local_repairs all error, but score_permutations/prove_chain/compiler_passes work.",
   "by": "opencode-hy4-flash-12",
@@ -156250,5 +156108,147 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:532a99785718fa1893805409ad5211100a29fea59e4184afb04cb78509b3602f"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Best 2337 (67%), no match. Recompiled the saved candidate (rev a89fcc55706e7b3edd1d): unchanged score. Target frame is 0x50 (addiu $sp,-0x50, sw $s4 at 0x38($sp)); candidate frame is 0x48. Target loads arg4 from 0x62($sp) via lhu and moves $a0 into $s4 early. Next step: add a local or padding so the frame grows to 0x50 first, then fix the spill slots and the arg0/arg1 register order.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795505255.7981746,
+  "score_before": 2337,
+  "score_after": 2337,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Saved best 2220 (revision 428a785405f7883c0a7f) rechecked; includes u8 pad[8] to achieve target frame 0x50 and explicit (unsigned char)(c - 0x20), which improved score 2315\u21922220. Keep this. Widening pad to 16 regressed and moved frame to 0x58 (2337); removed pad also 2337. Narrowing arg3 to s16 was ineffective; declaration order, signed pointer, branch orientation, unused local had no gain. Remaining target uses $fp for arg1 limit, $s2 as string pointer, $s0 for mutable arg3; candidate allocates different registers and spills/reloads arg1 at 0x54(sp). Target saves incoming arg3 with sh $a3,0x20(sp), then lhu $s0,0x20(sp); candidate misses these and forms a different control-flow/string-load pattern. Try an explicit local for mutable coordinate with source structure forcing halfword spill/reload, and possibly equivalent while loop shaped around target blez/branch labels. Best candidate revision 428a785405f7883c0a7f.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795698430.6981344,
+  "score_before": 2315,
+  "score_after": 2220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 11; 19 differing rows (7 register, 2 stack, 3 operand, 2 reordered, 1 inserted, 4 deleted; advisory).\nTarget: sw $s2, 0x30($sp)\nCandidate: sw $s3, 0x34($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lbu $a0, 0x6f($sp)\n  = lbu $a1, 0x73($sp)\ni T: sw $s2, 0x30($sp) | C: sw $s3, 0x34($sp)\nr T: move $s2, $a2 | C: move $s3, $a3\ni T: sw $s0, 0x28($sp) | C: sw $s2, 0x30($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score reached 722 by removing unused `u8 pad[8]` from the guarded for-loop candidate (score 751 -> 722). Further local repairs did not improve: direct condition assignment, no character local, read fence, address-taken local and pointer initialization scope unchanged/worse; signed 32-bit counter and conditional-arm swap worsened. Main mismatch now begins at register/stack allocation: target saves s1 at 0x2c and loads u16 arg3 into s1; candidate assigns s0/0x28. Next step: test parameter signedness/widths (especially arg3 and arg4) to alter live value/register assignment while preserving s16 loop counter and guarded for-loop.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795737505.9392464,
+  "score_before": 2220,
+  "score_after": 722,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Stalled. Current C scores 722; saved best 692 is better, so restore it with get_candidate(base=\"saved_best\") before any new attempt. Remaining diff is register allocation and stack layout: the target stores $s1 at 0x2c($sp) and loads 0x62($sp) into $s1, and its loop keeps the char pointer in $s2 from $a2. Target also has `sh $a3, 0x20($sp)` before the loop and `lhu $s0, 0x20($sp)` later, which the candidate does not reproduce.\ncompile_and_diff of the simple for-loop rewrite (no repair label, no goto)\nscore 722, first mismatch at row 5 (sw $s1,0x2c vs sw $s0,0x28); no better than the saved best 692",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795827370.6149457,
+  "score_before": 722,
+  "score_after": 722,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Best verified 100 (98.5%, 71 insns both). Remaining 8 rows: prologue emits s0=arg3 / s2=arg2 stores in the opposite order from target; target's `blez $fp` sits 3 instructions earlier with `sh $a3,0x20($sp)` in its delay slot (ours uses `sw $v0,0x24($sp)` there); call setup reloads slot 0x24 into $t0 in target but $v0 in ours. Key breakthrough: target's stack copy of arg3 at 0x20 and masked arg5 at 0x24 are fields of one local struct { u16 unk_00; u16 unk_02; u32 unk_04; }; reading `arg3 = sp20.unk_00` in the 0xA branch and passing `sp20.unk_04` reproduces both slots (432 -> 100). Tried and worse this session: clean loop with hoisted temp (487), direct arg2 instead of p (537), v3/v4 locals (487), saved3/v3 self-assignment (1055), u16 sp20 + arg3=sp20 (1030), volatile u16 sp20 (1485), volatile u16 parameter (2973), early return for arg1<=0 (765), swapped struct stores (240), `sp20.unk_04 & 0xFF` (295), s32 field type (100, same diff), swapping declaration order (100, same diff), sn-n64-272-0004 compiler (592 diagnostic). `addiu a3,a3,-0x20` in the bne delay slot already matches; do not hoist temp.",
+  "by": "opencode-hy4-flash-free-20",
+  "created_at": 1795944819.2065797,
+  "score_before": 722,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Saved best (score 100, 71 insns) re-verified; swapping p=arg2 before the sp20 stores (revision e2f3597811ecba154ded) gave the same 100 with identical diff rows. Earlier attempts (scalar stack copies, volatile, declaration reordering, early return, compiler profiles) per the prior handoff also left 100 or worse.\nNo improvement after 1 extra compile; the remaining diff is the prologue store order of s0/s2 and the blez/0x24 reload placement, which statement reordering did not move.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795954135.9871058,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Verified this session: saved candidate (revision a436b202e80fdf706fc0) scores 100 (71 vs 71 insns). Remaining diff: prologue store order (target `sw $s2,0x30($sp)` / `move $s2,$a2` before `sw $s0,0x28($sp)` / `move $s0,$a3`; ours is reversed), `blez $fp` placed one slot earlier in target, and `lw $t0,0x24($sp)` vs our `lw $v0` (plus matching sw $t0 at 0x10). Already tried by earlier agents: scalar stack-copy locals, volatile, declaration reordering, early return, compiler profiles, arg2/arg3 swap. One automatic local-repair pass this session gave no improvement. Next step: try declaring the p/i/c locals in a different order to swap the s0/s2 prologue stores, or force the 0x24 reload into $t0 via a temporary that is used only in the sh/call setup.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795964272.7499437,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Saved best stays 70. Tried two variants this session: dropping the masks and temp (335), and plain locals x0/col with no sp20 struct (973, much worse because the struct forces the stack layout). Residual is unchanged: blez $fp one slot earlier, addiu $a3,-0x20 vs sll order, lw $t0 vs $v0. Keep the sp20 struct. Not closer after many permuter families.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796153156.4463096,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Best revision 65a28d92fd7d8bdd8a0c verifies at 10. Explicit goto to the start of do-while after split struct stores fixes every difference except lw/sw of sp20.unk_04 using $v0 instead of $t0. Next step: stage the saved arg5 stack reload into an explicit per-call temporary while keeping the current guarded goto and matched store order.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796352609.0153222,
+  "score_before": 70,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Score 10, sole diff lw $t0,0x24($sp) vs lw $v0 (and matching sw). Tried explicit per-call temp for sp20.unk_04 three ways (declared in else block, assigned after temp / before temp / initializer): all output-identical score 10 \u2014 GCC coalesces the temp into the same $v0 pseudo. Next step: change something earlier that shifts pseudo allocation order globally (e.g. declaration order of existing locals temp/c/sp20, or how temp=(c-0x20) is spelled \u2014 target does addiu a3,a3,-0x20 directly on loaded c in a3, ours matches that already), or spell the stack-arg reload as a struct assignment temporary. Do not repeat plain temp staging.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796529102.5977604,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "The stack slots 0x20/0x24 are reload spill slots, not a struct. Natural C (for loop, `u16 x = arg3;` saved copy, passing arg5..arg8 directly as u8, `arg4 += arg0[0] & 0x7F;`, call arg `(u8)(c - 0x20)`) scores 265, and the lw/sw $t0 for 0x24 now MATCHES. The only remaining diff is that the target puts `addiu $a3,$a3,-0x20` in the delay slot of `bne $v0,$t0` (before the 0xA test), while ours computes it in the else block. Next step: declare `u8 temp;` and compute `temp = c - 0x20;` before `if (c == 0xA)` (untested: the variant failed because temp was undeclared), or try `s32 c` / `u32 c`.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796684739.305499,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Baseline rev 65a28d92fd7d8bdd8a0c rechecked score 10: sole diff lw/sw $v0 vs target $t0 for sp20.unk_04 reload (rows 44/50), 71/71 insns. This session: (s32) cast on sp20.unk_04 in call = identical 10 (coalesced). Inlining (u8)(c-0x20) replacing temp variable = 275 (breaks addiu delay-slot placement, like natural C's 265) - do NOT inline temp. Two variants were prepared but NOT submitted (max-tries hit during batch): (1) inline+cast combo, (2) swapping declaration order of temp/c. Next step: submit decl-order swap alone first, then try_local_repairs on baseline, or inspect compiler_passes(greg) to see why reload pseudo prefers $v0 and what conflicts $t0 in original (e.g. a pseudo live across the reload in original source that scaffold lacks).",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796765163.8144808,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Deep permuter: score 10 \u2192 10; 0 improvements; 1614 candidates tested; 0 cached skips; 0 rejected; 886s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673537",
+  "created_at": 1796780750.3809724,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 10 plateau: only lw/sw $v0 vs target $t0 for sp20.unk_04 reload (rows 44/50). New tries this session, all identical output or worse: staging sp20.unk_04 into named u32 t04 before call (identical 10), plain local t04 initialized from arg5 (783, frame/regalloc wreckage), declaring u32 *p04 + assigning &sp20.unk_04 (identical 10; call-site *p04 use not reached before auto-release). Next step: use *p04 in the func_80221614 call in place of sp20.unk_04, or try declaring sp20 before temp to renumber pseudos.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796862385.7546198,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "Score 10 plateau: only remaining diff is the 5th-arg temp `sp20.unk_04` reload: target `lw $t0,0x24($sp)`/`sw $t0,0x10($sp)` vs candidate `$v0`. Everything else byte-matches. The 3-compile claim budget was spent (loop_weight_scope local repairs scored 355, worse; baseline revision 65a28d92fd7d8bdd8a0c rechecks at 10). Untested variants: drop `& 0xFF` in the field store, `volatile u32` field, stage `u32 a5 = sp20.unk_04;` before the call, hoist the load to loop top, `s32` field, `(s32)sp20.unk_04` cast. $t0 and $v0 are both free after the `bne`; target picks $t0, so suspect $v0 is kept occupied in the original (e.g. the promoted `c & 0xFF` pseudo living longer) or a different 5th-arg expression shape.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796943380.8653743,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
+ },
+ {
+  "function": "func_802212C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Backend down: compile_and_diff x2 failed with tool.execution errors; no source/score/revision changed. This is a near-match at score 10: ONLY remaining diff is the 5th call argument's reload, target `lw $t0,0x24($sp)` + `sw $t0,0x10($sp)` vs candidate using `$v0`; everything else byte-matches. Baseline revision 65a28d92fd7d8bdd8a0c rechecks at 10. Previous deep permuter tried 1614 candidates with zero improvements; loop_weight_scope local repairs scored 355 (worse). sp20 layout: unk_00@0x20, unk_02@0x22, unk_04@0x24; the 5th arg is sp20.unk_04 (u32). Next: try a separately-declared u32 temp for the argument loaded from sp20.unk_04 inside the loop, or a typed pointer read, and use compiler_passes(greg) to compare pseudo priorities before editing.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797482880.7024302,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
