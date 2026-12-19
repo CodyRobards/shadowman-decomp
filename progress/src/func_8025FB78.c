@@ -34,7 +34,7 @@ void func_8025FB78(void)
   s8 *var_s1;
   u32 var_s4;
   s32 one;
-  s8 *var_v1;
+  struct Entry { u8 prefix[3]; u8 key; u8 rest[24]; } *entries;
   func_8022B090();
   func_8022B588(&D_8007DC30);
   D_8002C1BC = 1;
@@ -86,17 +86,16 @@ void func_8025FB78(void)
   {
     D_80074C39 = 0;
   }
-  var_v1 = (s8 *) (&D_800309F0);
+  entries = (struct Entry *) &D_800309F0;
   var_s4 = 0;
   while (1)
   {
-    if (((u8) var_v1[3]) == D_80074C39)
+    if (entries[var_s4].key == D_80074C39)
     {
       D_80074C39 = var_s4;
       break;
     }
     var_s4++;
-    var_v1 += 0x1C;
     if (var_s4 >= 0x11U)
     {
       break;
@@ -106,4 +105,5 @@ void func_8025FB78(void)
   D_80074C37 = inline_fn(D_80074C39) & 3;
   D_80074C38 = (s8) (((u8) D_80074C39) >> 2);
 }
+
 
