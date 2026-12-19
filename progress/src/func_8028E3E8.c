@@ -1,4 +1,4 @@
-typedef struct { f32 y, x, z; } Vec3_8028E3E8;
+typedef struct { f32 x, y, z; } Vec3_8028E3E8;
 typedef struct {
     u8 pad00[0xC];
     f32 vx, vy, vz;
@@ -27,11 +27,10 @@ void func_8028E3E8(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     func_8023A0DC(arg0, arg1, arg2, &accel, D_8006A4FC->mtx);
     sumZ = sumX = sumY = 0.0f;
     frames = D_80052774;
-    for (i = 0.0f; i < frames; i += *(f32 *)0x215524) {
-        temp = accel.y * *(f32 *)0x215520;
+    for (i = 0.0f; i < frames; i += 1.0f) {
         vx += accel.x * *(f32 *)0x215520;
         vx *= arg3;
-        vy += temp;
+        vy += accel.y * *(f32 *)0x215520;
         vz += accel.z * *(f32 *)0x215520;
         vz *= arg3;
         vy *= arg3;

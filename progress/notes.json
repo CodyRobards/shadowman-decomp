@@ -9899,15 +9899,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:4e5eda5f59549417633b2c0651ede30db12df338e0c1273b4a38795b8c5f6aa8"
  },
  {
-  "function": "func_8028E3E8",
-  "text": "Best candidate 8a091e68708ccbdfdb40 scores 415 (94.8%), same as saved best. Tried: local frame[4] and f64 pad. Remaining diffs: extra trunc.w.s/mfc1 before func_80276EC0 (0x60 arg probably not a plain int literal here), and loop-body multiply/add order and register choice. Target frame is 0x68 with $f22..$f26 saved. Next step: remove the trunc.w.s before func_80276EC0 and reorder the loop so each accumulator multiplies by the 0x215520 constant once; then compile_and_diff.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795506198.5551653,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
   "function": "func_802B2798",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The m2c draft has a stray __repair_hoisted temp and an inline ternary-like NULL branch that should be cleaned up. Start from the assembly: it writes 0xB4/0xFF/0 bytes at +0x49/+0x4A/+0x48, sets bit 1 of +0x50 then bit 2, and calls func_80103878(0x330, 2, 0) with a NULL check.",
   "by": "claude-haiku-low-6",
@@ -52946,15 +52937,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a237ca7ebbc96b7214b76aa86b4f00de5b306292ce121798e292fc82090e7011"
  },
  {
-  "function": "func_8028E3E8",
-  "text": "Best score 415 (94.8%), 80 target instructions vs 81 candidate. First compile under SN64 reproduced the inherited best. Core facts retained: args 0/1 are f32, arg2 reaches func_8023A0DC as raw bits, inputs/outputs use D_8006A4FC offsets 0xC/0x10/0x14 and stack vector values at 0x18/0x1C/0x20, count comes from D_80052770+4 converted to float. The exact-matched callee func_80276EC0 takes (f32,f32,f32,s32); its entry does mtc1 $a2,$fs0f, confirming third argument bits are read as float. Best C has the matching prototype and direct f32 third argument. Remaining mismatch: candidate emits extra trunc.w.s/mfc1 before the helper call where target does mfc1 $a2,$fv1 directly; loop body FPR register allocation/order also differs. Tried changing the helper's third type to s32 with pointer pun, union pun, and memcpy; these regressed to 1470/750 and enlarged the frame. Explicit precomputed vector products inside the `if` improved a trial to 495 but did not beat saved best; variable declaration reorder returned to 415 without changing its diff.\nRechecked the inherited candidate under SN64, then tried integer/union/memcpy bit-punning for the third helper arg and explicit precomputed vector products in the loop.\nBest is 415 with one extra trunc.w.s/mfc1 before func_80276EC0 and 11 FPR register substitutions plus two reordered instructions. The callee's matched prototype is f32,f32,f32,s32; its entry moves $a2 bits into a float register.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795716228.1673067,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
   "function": "func_8024E1F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unworked to keep the run bounded. Saved best 2890 (revision 3ac0e9f95a3eee293ba9) per prior notes. Next step: compile the saved best with the +0x24/+0x28/+0x2C raw u32 snapshot copies and check the float call setup (func_8023204C argument registers) with try_local_repairs.",
   "by": "claude-haiku-low-4",
@@ -67147,15 +67129,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f13b16f40132a75d48ccb7004cd09467965d47e0e6e1f787bf467d852fb018a4"
  },
  {
-  "function": "func_8028E3E8",
-  "text": "Not matched; stays at best 415 (94.8%). Tried this session: casting the 0x60 argument to (s32) gives the same score, so the cast is not the cause. The remaining extra op is `trunc.w.s $f8,$f22` / `mfc1 $a2,$f8` before the call to func_80276EC0, which the target does not have; the 0x60 argument is likely loaded differently, or the 4th arg comes from a float-to-int of $f22. Next step: check whether $f22 is the arg3-scaled accumulator and remove the trunc by passing the value through an int-typed local, then fix the loop multiply order (mul.s $f6 before $f5).",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795843245.6669316,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
   "function": "func_80285594",
   "text": "Not matched. Best is revision 1a4cb2ac1489513a6332 at 1135 (86%). With the extern declarations added, it compiles and the diff is register-only plus two ordering differences. The target loads the D_8007AFF8 base into $s0 and reuses it for the `sb $v0,0x3b` and `sh $zero,0x90` stores. Ours loads it into $s1 and reloads it. This exact source has already been tried 7 times by 3 agents, so repeating it is pointless. Next step (untested): hoist `D_8007AFF8` into a local `char *base` at the top, before func_8027003C, and write the stores through it, to get one base register. Do not keep the base live across the first call (that scored 1650).",
   "by": "claude-haiku-low-3",
@@ -80403,14 +80376,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4e5eda5f59549417633b2c0651ede30db12df338e0c1273b4a38795b8c5f6aa8"
  },
  {
-  "function": "func_8028E3E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on: ending the session on low effort budget. Starting point is the inherited best 415 (94.8%, 80 target vs 81 candidate insns). Residual: mul.s operand/register order for the two loop multiplies and the 0x5524 constant load register. Next step: try swapping the order of the two multiplies in the loop body (var_fs2 then var_fs1f) to see if the f6/f5 assignment flips.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795954795.3800955,
-  "score_before": 410,
-  "score_after": 410
- },
- {
   "function": "func_802AD1D4",
   "text": "Best stays 65 (99.1%, 79 vs 79 insns). Tried: moving the x/y float reads and their sp+0x20/0x34 stores after the Vec3 copy of `a` -> 1370 (worse: the `lui $at,0x21` float loads are emitted in the wrong slot, 16 new mismatch sites). Discard that layout. Earlier residual with the 65 draft: target sets `addiu $a0,$sp,0x20` and `lui $v0,%hi(D_8006A5B4)` / `lui $a2,0x4180` before `addiu $s0,$zero,1`; ours has `$s0=1` and `$a2` first; the second lwc1/add.s pair uses $f3 in target. Next step (untested): keep the 65 draft and try only a block-scoped temp for the 0x41800000 argument so `lui $a2` is emitted after the D_8006A5B4 store.",
   "by": "claude-haiku-low-10",
@@ -84393,15 +84358,6 @@
   "score_before": 65,
   "score_after": 65,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:afe55c26b04ee8fe63727be2a393e50227458ba7980fdf6694431c7cb2671c08"
- },
- {
-  "function": "func_8028E3E8",
-  "text": "Not matched; best stays 410 (saved_best, revision 0a5fb043cec6). This session compiled only the m2c draft (1535), which is worse and does not test the multiply swap. Frame is 0x70 vs target 0x68, and the target uses lwc1 0x18($sp) pairs. Next step: restore saved_best with get_candidate, then compile the loop multiply swap on that source alone and check whether the 0x68 frame changes.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795966342.0106084,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
  },
  {
   "function": "func_8010D28C",
@@ -92276,15 +92232,6 @@
   "score_before": 780,
   "score_after": 765,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
-  "function": "func_8028E3E8",
-  "text": "Best 55, 11 float-register diffs. try_local_repairs this session: call arity 500, scratch padding 109, forwarded args 275, all worse. Target loads x into $f23 and z into $f25; ours swaps them ($f25/$f23). Next step: restore the saved-55 source and swap the x/z load order or declaration order of the three position locals.",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796170150.5326262,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
  },
  {
   "function": "func_8028DFC0",
@@ -100163,15 +100110,6 @@
   "score_after": 25
  },
  {
-  "function": "func_8028E3E8",
-  "text": "Not matched; saved best remains 55 (11 float-register diffs). Tried this session: (a) z loaded before x/y in initial loads: 85; (b) loop statement order z,x,y with saved loads: 73. Both worse than saved 55. Next step: from saved 55 revision, swap only the declaration order of the three position locals (x/y/z) without changing load order, and check whether the stack spill slots (0x18/0x1c/0x20 $sp) follow the temporary v[] ordering.\nLoad z before x/y; loop statement reorder z,x,y\nScores 85 and 73, both worse than saved 55",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796214437.5267138,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
   "function": "func_8022F430",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session beyond reading the saved best (rev c8a59aa5f46c682b63ed, historical 1925-2035). That draft is a machine-repair form with __repair_* temporaries and does not compile cleanly as-is (undeclared D_8003A4F4/D_8004AE48 in an earlier draft). Clean rewrite scores 5750+. Next step: start from a fresh clean C for the D_80059870 record search, using the target's moving-pointer loops and no row*0x20 address math.",
   "by": "claude-haiku-low-38",
@@ -100458,15 +100396,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f13b16f40132a75d48ccb7004cd09467965d47e0e6e1f787bf467d852fb018a4"
  },
  {
-  "function": "func_8028E3E8",
-  "text": "Recompiled the saved draft (76109dcc1d16c1411121): score 55, unchanged from saved best, 11 float-register rows differ. This exact source was already judged 6 times by other agents. No new change tried this session, so no progress. Next step: untested, write the x/y/z multiply-add chain with the accumulator on the right, `x = arg3 * (x + v[0] * k)`, so the mul.s operands are reordered before the add.s chain.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796215442.5006552,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
   "function": "func_80280E18",
   "text": "Ending this session early (turn/context allowance nearly used). Saved best 265 unchanged. Tried: %100 remainder into a separate temp (temp_s0) before the compare: worse at 355 (adds move $s0,$a2). Residual: missing mov.s $f2,$f0, FP register allocation for 0x4ac8/0x4ad0/0x2c loads, mfhi $a2 vs $a3. Next step: from the saved 265 revision, try reordering the FP compares so the 0x4ad0 load precedes the 0x2c load.",
   "by": "claude-haiku-low-38",
@@ -100613,15 +100542,6 @@
   "created_at": 1796216884.9745855,
   "score_before": 65,
   "score_after": 65
- },
- {
-  "function": "func_8028E3E8",
-  "text": "Saved best 55 (11 float-register diffs) remains. Tried: x/y/z declared after ax/ay/az (decl-order swap): 85, worse. Earlier: z-first load order 85; loop order z,x,y 73. Next step: from saved 55 revision, reorder only the mul.s operands, x = arg3 * (x + v[0] * k), keeping load order unchanged.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796216919.9591506,
-  "score_before": 55,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
  },
  {
   "function": "func_80280E18",
@@ -116092,15 +116012,6 @@
   "score_after": 10491
  },
  {
-  "function": "func_8028E3E8",
-  "text": "Saved revision c54cc7dabf9b6e6c145d scored 27, down from 55, by retargeting the sibling's typed vector/for-loop candidate. Five register and two stack rows remain. Explicit dx/dy/dz product locals with x,z,y updates fixed the load order but regressed to 65 (13 register rows). Next step: from the saved 27, move the start of vx update ahead of the temp = accel.y assignment while preserving the interleaved vy/vz updates. The batch hit the app's try cap before this variant ran.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796357927.9408395,
-  "score_before": 55,
-  "score_after": 27,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
   "function": "func_802925D8",
   "text": "Saved best (revision 1e5a5c3732fa4b9ce633) rechecks at 1435 (90.4%), 148 vs 150 insns. Remaining diffs: target keeps the post-call value in $s1 and tests it with beqz before `move $v0,$zero`; target uses $s2 for the D_80036920 base (candidate uses $s5). The beqz/beql pair and the 0x1c0 branch differ. The earlier 5110 rewrite dropped the bit-update loop; do not reuse it. Next step: restructure the early-return branch so the D_80036920 base lives in $s2, then recheck.",
   "by": "claude-haiku-low-38",
@@ -126070,15 +125981,6 @@
   "score_after": 500
  },
  {
-  "function": "func_8028E3E8",
-  "text": "Saved best 25: struct accel must be {f32 y,x,z} to swap stack slots 0x18/0x1c; plain 0x215520 temporary assignment order only preserves best, and body permutations no better than 32. Remaining registers are allocation-only; next: compiler_passes/greg with saved revision 1d976deb15598cc39779, not more literal-order guesses.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796568253.0163863,
-  "score_before": 27,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
   "function": "func_8029297C",
   "text": "Score 300, 84/87 target instructions aligned. Only extra is the GCC divmodsi4 zero-check around `divu` (`bnez $v1,0x100; nop; break 7`) before mfhi. This matches accepted compiler-profile divmodsi4 issue, not a C spelling issue. Keep current unsigned modulo expression.\nVerified rechecked candidate; residual is only divmodsi4 zero-division guard.\nNo other target/candidate differences; C structure and register allocation match.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -130932,15 +130834,6 @@
   "score_after": 500
  },
  {
-  "function": "func_8028E3E8",
-  "text": "Saved 25 rechecked. Target semantics: stack 0x18=x accel (added to vx@0xC), 0x1c=y, 0x20=z; loop order vx, vz, vy then sums. Only hoisted invariant regs differ (target x*K=f6, y*K=f5, step=f7; ours f7/f6/f5). Tried (all worse): natural {x,y,z} struct (27), swapped temp x/y (27), vx,vz,vy without temp (37), grouped adds then muls (45), combined (v+a*K)*arg3 (55). Next step: hoist products into explicit locals before the loop (ax=accel.x*K etc.) or make step K a local.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796686072.0841067,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
   "function": "func_80280E18",
   "text": "Clean rewrite (typed Vec3 structs at D_80075568+0x24 / D_8007AFF8->+0x70, u32 r = func_80113AD0()%100, f32 t/lim) scores 235 with all instructions identical; only FP regs differ: target keeps t in $f2 (mov.s right after call) and lim/K2/K3 in $f0. Reordering lim load, decl order, ternary arg: no change. lim=K2 reuse: 240. Whole-struct copy: 1400. Next step: try making t the last-declared or a register-pressure trick (e.g. t used via separate var after copies), or start from saved 110 (do-while dst ptr form).",
   "by": "claude-opus-5-5-high-1",
@@ -134978,15 +134871,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c9b30e98e97cf4bac75b05601b43c6d81aee925ac23508d35b01f01cc0f5b345"
  },
  {
-  "function": "func_8028E3E8",
-  "text": "Score 25, 5 regalloc rows only. Target hoisted: P18(0x18*K)=$f6, P1C(0x1C*K)=$f5, step(0x215524)=$f7, P20=$f0 in-place. Candidate (Vec3{y,x,z}, temp=accel.y*K first in loop): P18=$f7, P1C=$f6, step=$f5, P20=$f0. Tried this session: try_local_repairs moved temp assignment later in body = 32 (worse). Untried: explicit pre-loop named locals for the three products and/or a named step variable (f32 step = *(f32*)0x215524 used in for-update) to change pseudo numbering so step allocates $f7; also declaration-order permutations of vx/vy/vz/sums; compiler_passes greg on rev 5152b2a3d6485cee08b2 to see pseudo priorities. Sibling func_8027AAB0 has identical target shape (best 27) - same fix likely applies to both.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796766023.778569,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
   "function": "func_802B2798",
   "text": "Best 755 (rev 174187506248e2ddedea, also matched by rev aee48e9abfede235e76e = saved best + `*(void **)a = b;` instead of `*(void **)((u8 *)g + 0x28) = b;`). Head 53 insns identical. ALL tail diffs stem from two coupled issues:\n1) Layout: target `beql $a0,$zero,end` + delay-slot `sw $zero,0xc($s0)`, body fallthrough. Every C form tried gives `bnel body` + `j end` + then-block (if/else, goto, saved-best a/b/c form) or `beqz` + pre-store-before-branch (pre-store NULL + if(g!=NULL) forms, 1195). Untried: ternary assign `arg0->unkC = (temp!=NULL)? temp : NULL;` before `if (temp!=NULL){body}` (branch merging), or two sequential ifs on same temp.\n2) Reg swap: target $v0=g (all bases: sw 0x20($v0), lw 0x20($v0), sw zero 4/0($v0)), $a0=ONE chain pseudo (copy, branch, +0x28, +8, +0x180 in place). Ours: $a0=g-copy (bases), $v0=sum pseudos. Single-temp forms (void*/u8*, `temp+=const`, `temp=temp+const`, even with extra `temp+=8` mutation) ALL still split into sum pseudo in $v0 because GCC CSE rematerializes sums from the copy pseudo (attempts scored 1475/1195). Saved-best a/b/c form gets `move $v1,$v0` right shape but wrong regs; its c-reload is CSE-forwarded (no lw) whereas target reloads `lw $v1,0x20($v0)` - force reload by using a volatile-ish/struct-field read or a=b-style alias GCC cannot forward... note target last-store value is (g+0x30)+0x180 (chain+8 already applied), NOT c+0x180 (saved best spells c+0x180; changing to b+0x180 flipped layout and scored 1095 - do that change only together with the reg fix).\nAlso tail row ~77: target `lui $v0` for 0x216C1A vs ours `lui $a2` (saved best too) - may follow pseudo numbering once tail pseudos change.\nNext step: try to defeat CSE rematerialization so chain stays in copy pseudo: e.g. make temp a struct-pointer and store through temp->field (struct Sub2798 *temp; temp->unk0 = (s32)...), or assign temp through a memory round-trip, or pass temp to a no-op-like call... check compiler_passes greg/lreg priorities for copy pseudo (86->a0 in saved best) vs sum pseudos before more blind compiles. Do NOT recompile saved best unchanged (burns tries).",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136262,14 +136146,6 @@
   "created_at": 1796782702.049137,
   "score_before": 65,
   "score_after": 65
- },
- {
-  "function": "func_8028E3E8",
-  "text": "Deep permuter: score 25 \u2192 25; 0 improvements; 2385 candidates tested; 0 cached skips; 0 rejected; 1218s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949674807",
-  "created_at": 1796783348.871164,
-  "score_before": 25,
-  "score_after": 25
  },
  {
   "function": "func_8027AAB0",
@@ -138959,15 +138835,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f13b16f40132a75d48ccb7004cd09467965d47e0e6e1f787bf467d852fb018a4"
- },
- {
-  "function": "func_8028E3E8",
-  "text": "Best 25, 5 reg rows (py/px/step rotation). Named locals at body top, decl/assign orders, manual if+do-while: all identical 25. Step assigned before loop gets $f7 correct but load before guard =340; all three before loop=1360.\nNamed py/px/st in body/pre-loop/manual rotation; orders identical or worse.\nStill 25; step=$f7 only when pre-loop, but load misplaced.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796863516.952076,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
  },
  {
   "function": "func_80280E18",
@@ -145261,15 +145128,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:f13b16f40132a75d48ccb7004cd09467965d47e0e6e1f787bf467d852fb018a4"
- },
- {
-  "function": "func_8028E3E8",
-  "text": "Score 25 = 5 fp register rows only, in the loop preheader/body: target has step (`lwc1 0x215524`) in $f7 and the accel products in $f6/$f5; candidate has step in $f5 and products in $f7/$f6 (a rotation). Prior agents: decl/assign orders and manual if+do-while all identical 25. Pre-loading step before the loop fixes $f7 but puts the load before the guard -> 340. Local repair \"move temp=accel.y*C after the vx block\" gave 32 (8 rows, stack layout shifted: target lwc1 0x18($sp) vs 0x1c($sp)); call_arity truncation 958. Next untested: reorder the loop body to vx, vz, vy (target loop order) or reorder the pre-loop product computations (z before y) so allocation priority rotates the other way, keeping step loaded inside the increment.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796944769.2002008,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
  },
  {
   "function": "func_8010C5E8",
@@ -156250,5 +156108,147 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Best candidate 8a091e68708ccbdfdb40 scores 415 (94.8%), same as saved best. Tried: local frame[4] and f64 pad. Remaining diffs: extra trunc.w.s/mfc1 before func_80276EC0 (0x60 arg probably not a plain int literal here), and loop-body multiply/add order and register choice. Target frame is 0x68 with $f22..$f26 saved. Next step: remove the trunc.w.s before func_80276EC0 and reorder the loop so each accumulator multiplies by the 0x215520 constant once; then compile_and_diff.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795506198.5551653,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Best score 415 (94.8%), 80 target instructions vs 81 candidate. First compile under SN64 reproduced the inherited best. Core facts retained: args 0/1 are f32, arg2 reaches func_8023A0DC as raw bits, inputs/outputs use D_8006A4FC offsets 0xC/0x10/0x14 and stack vector values at 0x18/0x1C/0x20, count comes from D_80052770+4 converted to float. The exact-matched callee func_80276EC0 takes (f32,f32,f32,s32); its entry does mtc1 $a2,$fs0f, confirming third argument bits are read as float. Best C has the matching prototype and direct f32 third argument. Remaining mismatch: candidate emits extra trunc.w.s/mfc1 before the helper call where target does mfc1 $a2,$fv1 directly; loop body FPR register allocation/order also differs. Tried changing the helper's third type to s32 with pointer pun, union pun, and memcpy; these regressed to 1470/750 and enlarged the frame. Explicit precomputed vector products inside the `if` improved a trial to 495 but did not beat saved best; variable declaration reorder returned to 415 without changing its diff.\nRechecked the inherited candidate under SN64, then tried integer/union/memcpy bit-punning for the third helper arg and explicit precomputed vector products in the loop.\nBest is 415 with one extra trunc.w.s/mfc1 before func_80276EC0 and 11 FPR register substitutions plus two reordered instructions. The callee's matched prototype is f32,f32,f32,s32; its entry moves $a2 bits into a float register.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795716228.1673067,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Not matched; stays at best 415 (94.8%). Tried this session: casting the 0x60 argument to (s32) gives the same score, so the cast is not the cause. The remaining extra op is `trunc.w.s $f8,$f22` / `mfc1 $a2,$f8` before the call to func_80276EC0, which the target does not have; the 0x60 argument is likely loaded differently, or the 4th arg comes from a float-to-int of $f22. Next step: check whether $f22 is the arg3-scaled accumulator and remove the trunc by passing the value through an int-typed local, then fix the loop multiply order (mul.s $f6 before $f5).",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795843245.6669316,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on: ending the session on low effort budget. Starting point is the inherited best 415 (94.8%, 80 target vs 81 candidate insns). Residual: mul.s operand/register order for the two loop multiplies and the 0x5524 constant load register. Next step: try swapping the order of the two multiplies in the loop body (var_fs2 then var_fs1f) to see if the f6/f5 assignment flips.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795954795.3800955,
+  "score_before": 410,
+  "score_after": 410
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Not matched; best stays 410 (saved_best, revision 0a5fb043cec6). This session compiled only the m2c draft (1535), which is worse and does not test the multiply swap. Frame is 0x70 vs target 0x68, and the target uses lwc1 0x18($sp) pairs. Next step: restore saved_best with get_candidate, then compile the loop multiply swap on that source alone and check whether the 0x68 frame changes.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795966342.0106084,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Best 55, 11 float-register diffs. try_local_repairs this session: call arity 500, scratch padding 109, forwarded args 275, all worse. Target loads x into $f23 and z into $f25; ours swaps them ($f25/$f23). Next step: restore the saved-55 source and swap the x/z load order or declaration order of the three position locals.",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796170150.5326262,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Not matched; saved best remains 55 (11 float-register diffs). Tried this session: (a) z loaded before x/y in initial loads: 85; (b) loop statement order z,x,y with saved loads: 73. Both worse than saved 55. Next step: from saved 55 revision, swap only the declaration order of the three position locals (x/y/z) without changing load order, and check whether the stack spill slots (0x18/0x1c/0x20 $sp) follow the temporary v[] ordering.\nLoad z before x/y; loop statement reorder z,x,y\nScores 85 and 73, both worse than saved 55",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796214437.5267138,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Recompiled the saved draft (76109dcc1d16c1411121): score 55, unchanged from saved best, 11 float-register rows differ. This exact source was already judged 6 times by other agents. No new change tried this session, so no progress. Next step: untested, write the x/y/z multiply-add chain with the accumulator on the right, `x = arg3 * (x + v[0] * k)`, so the mul.s operands are reordered before the add.s chain.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796215442.5006552,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Saved best 55 (11 float-register diffs) remains. Tried: x/y/z declared after ax/ay/az (decl-order swap): 85, worse. Earlier: z-first load order 85; loop order z,x,y 73. Next step: from saved 55 revision, reorder only the mul.s operands, x = arg3 * (x + v[0] * k), keeping load order unchanged.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796216919.9591506,
+  "score_before": 55,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Saved revision c54cc7dabf9b6e6c145d scored 27, down from 55, by retargeting the sibling's typed vector/for-loop candidate. Five register and two stack rows remain. Explicit dx/dy/dz product locals with x,z,y updates fixed the load order but regressed to 65 (13 register rows). Next step: from the saved 27, move the start of vx update ahead of the temp = accel.y assignment while preserving the interleaved vy/vz updates. The batch hit the app's try cap before this variant ran.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796357927.9408395,
+  "score_before": 55,
+  "score_after": 27,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Saved best 25: struct accel must be {f32 y,x,z} to swap stack slots 0x18/0x1c; plain 0x215520 temporary assignment order only preserves best, and body permutations no better than 32. Remaining registers are allocation-only; next: compiler_passes/greg with saved revision 1d976deb15598cc39779, not more literal-order guesses.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796568253.0163863,
+  "score_before": 27,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Saved 25 rechecked. Target semantics: stack 0x18=x accel (added to vx@0xC), 0x1c=y, 0x20=z; loop order vx, vz, vy then sums. Only hoisted invariant regs differ (target x*K=f6, y*K=f5, step=f7; ours f7/f6/f5). Tried (all worse): natural {x,y,z} struct (27), swapped temp x/y (27), vx,vz,vy without temp (37), grouped adds then muls (45), combined (v+a*K)*arg3 (55). Next step: hoist products into explicit locals before the loop (ax=accel.x*K etc.) or make step K a local.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796686072.0841067,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Score 25, 5 regalloc rows only. Target hoisted: P18(0x18*K)=$f6, P1C(0x1C*K)=$f5, step(0x215524)=$f7, P20=$f0 in-place. Candidate (Vec3{y,x,z}, temp=accel.y*K first in loop): P18=$f7, P1C=$f6, step=$f5, P20=$f0. Tried this session: try_local_repairs moved temp assignment later in body = 32 (worse). Untried: explicit pre-loop named locals for the three products and/or a named step variable (f32 step = *(f32*)0x215524 used in for-update) to change pseudo numbering so step allocates $f7; also declaration-order permutations of vx/vy/vz/sums; compiler_passes greg on rev 5152b2a3d6485cee08b2 to see pseudo priorities. Sibling func_8027AAB0 has identical target shape (best 27) - same fix likely applies to both.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796766023.778569,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Deep permuter: score 25 \u2192 25; 0 improvements; 2385 candidates tested; 0 cached skips; 0 rejected; 1218s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949674807",
+  "created_at": 1796783348.871164,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Best 25, 5 reg rows (py/px/step rotation). Named locals at body top, decl/assign orders, manual if+do-while: all identical 25. Step assigned before loop gets $f7 correct but load before guard =340; all three before loop=1360.\nNamed py/px/st in body/pre-loop/manual rotation; orders identical or worse.\nStill 25; step=$f7 only when pre-loop, but load misplaced.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796863516.952076,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
+ },
+ {
+  "function": "func_8028E3E8",
+  "text": "Score 25 = 5 fp register rows only, in the loop preheader/body: target has step (`lwc1 0x215524`) in $f7 and the accel products in $f6/$f5; candidate has step in $f5 and products in $f7/$f6 (a rotation). Prior agents: decl/assign orders and manual if+do-while all identical 25. Pre-loading step before the loop fixes $f7 but puts the load before the guard -> 340. Local repair \"move temp=accel.y*C after the vx block\" gave 32 (8 rows, stack layout shifted: target lwc1 0x18($sp) vs 0x1c($sp)); call_arity truncation 958. Next untested: reorder the loop body to vx, vz, vy (target loop order) or reorder the pre-loop product computations (z before y) so allocation priority rotates the other way, keeping step loaded inside the increment.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796944769.2002008,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
  }
 ]
