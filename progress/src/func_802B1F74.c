@@ -172,12 +172,11 @@ void func_802B1F74(Obj802B *arg0)
                 x = arg0->m30 / arg0->m2C * *(f32 *)0x2169CC;
                 lim = *(f32 *)0x2169D0;
                 if (!(lim <= x)) {
-                    tb = (s32)x;
+                    b = (s32)x;
                 } else {
-                    tb = (s32)(x - lim);
-                    tb |= 0x80000000;
+                    b = (s32)(x - lim);
+                    b |= 0x80000000;
                 }
-                b = tb;
             }
             {
                 u32 denom = trail->count - 1;
@@ -187,7 +186,6 @@ void func_802B1F74(Obj802B *arg0)
                 dg = gq;
             }
             {
-            Vtx802B *second = verts + 1;
             for (i = 0; i < nv; i += 4) {
                 if (i == 0) {
                     verts[0].flag = 0;
@@ -197,6 +195,8 @@ void func_802B1F74(Obj802B *arg0)
                     verts[0].cn[1] = 0;
                     verts[0].cn[2] = 0;
                     verts[0].cn[3] = b;
+                    {
+                    Vtx802B *second = verts + 1;
                     second->flag = 0;
                     second->tc[0] = D_8002C1B0->m34 << 6;
                     second->tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
@@ -204,6 +204,7 @@ void func_802B1F74(Obj802B *arg0)
                     second->cn[1] = 0;
                     second->cn[2] = 0;
                     second->cn[3] = b;
+                    }
                 } else {
                     verts[i].flag = 0;
                     verts[i].tc[0] = 0;
