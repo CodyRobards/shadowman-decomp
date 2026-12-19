@@ -59,33 +59,41 @@ void func_80277528(s32 arg0)
     {
       if (D_8007AFF8->unk40 != 0x21)
       {
-        D_8007AFF8->unk22 = -1;
-        D_8007AFF8->unk16 = -1;
-        D_8007AFF8->unk1A = -1;
-        D_8007AFF8->unk18 = -1;
-        D_8007AFF8->unk6C = *((f32 *) 0x2142C0);
+        S277528 *obj = D_8007AFF8;
+        s32 t = obj->flags;
+        f32 speed = *((f32 *) 0x2142C0);
+        obj->unk22 = -1;
+        obj->unk16 = -1;
+        obj->unk1A = -1;
+        obj->unk18 = -1;
+        obj->unk4F = 0;
+        t &= ~0x800;
+        t &= ~0x400;
+        do
         {
-          s32 t = D_8007AFF8->flags;
-          t &= ~0x800; t &= ~0x400;
           do
           {
-            do
-            {
-              D_8007AFF8->flags = t;
-            }
-            while (0);
+            obj->flags = t;
           }
           while (0);
         }
-        D_8007AFF8->unk4F = 0;
+        while (0);
+        obj->unk6C = speed;
         func_80273FB8();
         return;
       }
       D_8007AFF8->unk22 = (D_8007AFF8->unk18 = D_8007AFF8->unk24);
       D_8007AFF8->unk4F = 6;
     }
- do { D_8007AFF8->unk3C = 3; } while (0);
-    D_8007AFF8->unk6C = *((f32 *) 0x2142C4);
+    {
+      f32 speed;
+      do {
+        S277528 *obj = D_8007AFF8;
+        speed = *((f32 *) 0x2142C4);
+        obj->unk3C = 3;
+      } while (0);
+      D_8007AFF8->unk6C = speed;
+    }
     temp = D_8007AFF8->flags & (~0x800);
     temp &= ~0x400;
     *(volatile s32 *) &D_8007AFF8->flags = temp;
@@ -102,3 +110,4 @@ void func_80277528(s32 arg0)
     func_80273FB8();
   }
 }
+
