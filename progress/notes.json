@@ -11690,15 +11690,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:e832c528d090aa61c9717ed686d04bb7c31622f670d359411fb1963d511d2c8f"
  },
  {
-  "function": "func_8022ECC0",
-  "text": "Pointer arithmetic in the inherited best C used void* + 8 and did not compile. Rewriting globals as char* (while retaining raw offset stores through a field macro) compiles, but score was 7657 versus the historical saved best 5377; significant register and control-flow layout differences remain. Next step: inspect matched display-list emitters for the idiomatic Gfx pointer updates, then adapt their typed pointer increments to this function.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795538695.2097204,
-  "score_before": 10197,
-  "score_after": 7657,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
   "function": "func_8021FDEC",
   "text": "Reworked source scored 4738 but still has oversized stack frame (-0x88 vs target -0x50) and extra stack buffer. The draft\u2019s stack slots at +0x16/+0x1e/+0x20 were represented by an 80-byte array, inflating frame and changing accesses. Next step: remove fake `sp` array and model actual locals/parameters so compiler materializes only target stack slots; inspect assembly for intended incoming stack args.",
   "by": "codex-gpt-6-luna-low-4",
@@ -68710,15 +68701,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f0236540bd78bedb8ab03980500251c94f660a2c3d1f6413da612402a7f28538"
  },
  {
-  "function": "func_8022ECC0",
-  "text": "Compiled once: repaired draft (repair pointer moved to top, char* arithmetic, s16 stores via ((s16*)p)[i]) scores 8025 (37.7%), worse than saved best 5067. Target has the three display-list pointer loads hoisted first (lui $t5/$t7/$t8 then lw \u00d73), then the mul.s/float conversions; the candidate interleaves them. Remaining differences are mostly register and order follow-on. Next step: start from saved_best (get_candidate base=\"saved_best\"), keep its C, and fix only the global-pointer load order: load D_8005387C, D_80056998, D_800569A4 into temps before any float work.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795858412.3187659,
-  "score_before": 8025,
-  "score_after": 8025,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
   "function": "func_8022A984",
   "text": "Compiled once: score 4505 (65.0%), matching the saved best (rev 52ae356dcc99). Target 129 insns vs ours 110. The main mismatch is the frame: target is addiu $sp,-0x70 with saved regs at 0x40..0x58 and sdc1 at 0x60/0x68. Ours is -0x68 with spills 8 bytes lower. The target also uses swl/swr/lwl/lwr for the 0x20-field copy (sp28 as an unaligned s32), which the current M2C_UNALIGNED32 form does not produce. Next step: add a 0x8-byte stack local to reach the -0x70 frame, then rewrite the sp28 copy as explicit byte stores at 0x28..0x2b to try to elicit the swl/swr pattern.",
   "by": "claude-haiku-low-2",
@@ -78570,15 +78552,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
  },
  {
-  "function": "func_8022ECC0",
-  "text": "Clean rewrite with externs in source, pointer locals, early-return branch and s16 table fill. Two compiles only, judged in this session.\nBest this session 12360 (4.1%), worse than saved best 3290. Target loads D_8005387C/D_80056998/D_800569A4 with lui/lw at the top, then the arg0/arg1 sll/sra and float math. Mine orders these differently, and the table base came out as 0x8002C100 instead of 0x80059820.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795948123.7662437,
-  "score_before": 3585,
-  "score_after": 3585,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
   "function": "func_80226BCC",
   "text": "claude-haiku-low, no match this session. (1) A flattened rewrite (nested if/else, no goto blocks, a single 0x40 sp10 local) compiled to 62 of 134 target insns, score 9163. It drops the control flow the target needs, so don't use that structure. (2) The saved best (rev 0af00490f8a1e4f9aaaf, historical 995) is the m2c goto-block draft. I did not re-verify it this session. Target frame is 0x68 (sw $s3 at 0x5c, ra at 0x60); the draft's frame is 0x60, so the frame and s-register layout is the main gap. Next step: start from saved_best, add one more 8-byte temp so the frame reaches 0x68, and keep D_8005EA2C in a register that matches the target's $s3 use.",
   "by": "claude-haiku-low-2",
@@ -85031,15 +85004,6 @@
   "score_before": 540,
   "score_after": 540,
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
- },
- {
-  "function": "func_8022ECC0",
-  "text": "Restored saved best revision 0c5a5747782c7bd8a7f9 (historical score 3290); current profile/build recheck scored 3290. Tested independent local repairs (symbol_address_local variants): two 3445, one unchanged 3290; keep saved best. Main residual is entry register allocation for three pointer loads (target t5/t7/t8 vs candidate t8/t9/t4) and target global cursor pointer loads; prior source-only experiments with five families were measured same or worse. Profile context discrepancy: source header says gcc-2.7.2-kmc but current tool build invokes SN64-281; avoid comparing historical values without confirming profile.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795968339.9399564,
-  "score_before": 3585,
-  "score_after": 3290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
   "function": "func_802BA118",
@@ -109843,15 +109807,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:eefc44a93ec6cb069d87c42f947f3183f89e9e4abc01d2014a9fec6bfc90aaca"
  },
  {
-  "function": "func_8022ECC0",
-  "text": "Not matched. Saved best is 3290 (rev 0c5a5747782c7bd8a7f9, permuter version). The m2c draft fails to compile: D_8002C240 and D_80059820 need extern declarations (the permuter version has them). My one attempt (rev a0a5c51445d3c79477d3, score 7220) was worse: the three global pointer loads came out in the wrong order and the D_8002D204 scale load was not hoisted. Next step: restore saved_best, then reorder so the target's lui $t5/$t7/$t8 order and the D_8002D204 scale load come before the first arg conversion. Keep the 0xDC080008 stores grouped as in the target.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796297206.1559138,
-  "score_before": 7220,
-  "score_after": 7220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
   "function": "func_802668BC",
   "text": "Not matched. Best 4925 (rev 15fdf751d457108bc039, handoff candidate with the missing externs D_8006A510 and D_21794C declared). Remaining diff: the target branches on arg0 with beqz $s1 / beq $s1,$v0 and copies D_80075598-based matrix terms in a different order; the candidate uses bnez/bne and loads D_800752D0 earlier. Target also does lwc1 $f4,8($v1) (sp18 index) before the mul. Next step: restructure the else-branch so the matrix row loads follow the target's lwc1 order (f1 from sp18+4 first, then D_80075598+8), and try nesting the arg0 test as if (arg0 != 0) {...}.",
   "by": "claude-haiku-low-38",
@@ -110113,15 +110068,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:35b64590e0984d472b6d78876bd82adcf0eb8904172c643b17228f0eaaede4e6"
- },
- {
-  "function": "func_8022ECC0",
-  "text": "Not matched. Saved best 3290 (rev 0c5a5747782c7bd8a7f9) is still the best; my rewrite (rev 577095fd9b67f5035f5f, score 7745) was worse. The rewrite reordered the three global base loads and the D_8002D204 scale load, and the target keeps the per-field stores grouped by base register. Next step: restore saved_best and try hoisting the three `lw` base loads ahead of the scale load so they match the target's lui order (t5/t7/t8 for D_8005387C/D_80056998/D_800569A4).\nfull C rewrite with explicit base pointers and flat s16 stores\nscore 7745, worse than saved 3290; global load order and scale-load placement differ",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796298188.5347216,
-  "score_before": 7220,
-  "score_after": 7220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
   "function": "func_8028E528",
@@ -110401,14 +110347,6 @@
   "created_at": 1796299124.3550878,
   "score_before": 5019,
   "score_after": 5019
- },
- {
-  "function": "func_8022ECC0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Stopped to keep the session within its allowance. The saved best (permuter version, rev 0c5a5747782c7bd8a7f9, score 3290) is still the baseline. The m2c draft fails to compile on undeclared D_8002C240 and D_80059820, so use the permuter version's extern declarations. Next step: restore saved_best, add the three global base loads (D_8005387C, D_80056998, D_800569A4) ahead of the D_8002D204 scale load, and compile once to check the score.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796299129.8337402,
-  "score_before": 3290,
-  "score_after": 3290
  },
  {
   "function": "func_802896E0",
@@ -112339,15 +112277,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
  },
  {
-  "function": "func_8022ECC0",
-  "text": "Verified current best 3290. The exact source with direct D_8002D204 was best; changing arg0 multiplier to *(f32 *)(D_8002D200+4) scored 3880. Changing D_8002C112 to u16 did not change score/assembly. Target assembly starts with base symbol address lui loads then data-pointer lw loads, uses u16 lhu fields, and performs D_80059820 index <<4. Candidate still repeats pointer loads, uses many M2C_FIELD expressions, and mismatches pointer caching/registers. Existing prior permuter tried numerous interleaves; test a new pointer caching/typed field hypothesis.\nRechecked saved best at 3290. Changed scale access to D_8002D200+4; score worsened to 3880. Changed D_8002C112 signedness to u16; score unchanged at 3880.\nNo improvement; saved best 3290 retained. Target's 16-bit dimensions are loaded with lhu. Target scale symbol is D_8002D200+4; direct D_8002D204 declaration in saved source yielded the better output.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796311580.1093335,
-  "score_before": 7220,
-  "score_after": 3290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
   "function": "func_80227B4C",
   "text": "Saved best remains score 1735 (historical/rechecked); four unique compiles did not improve it. Explicit if (value <= ceiling) {} else value=ceiling kept the best score; direct > worsened to 2195. Pointer assignment typo trial worsened to 1930; restored pointer form. Reversing final threshold test worsened to 2330. Main residual is control flow at both floating comparisons (target c.le.s and bc1tl), plus register allocation, stack offsets, and output stores.\nExplicit empty true arm for upper clamp restored score 1735; direct > scored 2195; inverted final comparison scored 2330.\nNo verified improvement; best remains 1735.",
   "by": "codex-gpt-6-luna-low-20",
@@ -112801,15 +112730,6 @@
   "score_before": 3877,
   "score_after": 3877,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:eefc44a93ec6cb069d87c42f947f3183f89e9e4abc01d2014a9fec6bfc90aaca"
- },
- {
-  "function": "func_8022ECC0",
-  "text": "Claim work ended at saved score 3290 (74.4%), target 129 instructions vs candidate 130; best saved revision 0c5a5747782c7bd8a7f9. Added missing declarations D_8002C240 and D_80059820 and compiled to same score. A later probe changed temp_fv1 from absolute 0x20214C to D_8002D200+4; this worsened score to 3790 (likely target constant is indeed 0x20214C, distinct from D_8002D204 scaling factor). Main mismatch: target preloads global pointer bases into $t5/$t7/$t8, pointer values $t1/$t2/$t3, then stores command words at base; candidate uses shifted pointers and stores at offset 8/wrong base. Target uses $a3 as D_8005387C base; preserve three parallel display list pointers and increments. Initial target assembly confirms D_8002D200+4 used for arg multipliers; separate 0x20214C loaded for geometry factor. Existing best remains unchanged. Claim auto-ended at compiled limit.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796314562.4177818,
-  "score_before": 3290,
-  "score_after": 3290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
   "function": "func_80227B4C",
@@ -114504,15 +114424,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f0236540bd78bedb8ab03980500251c94f660a2c3d1f6413da612402a7f28538"
  },
  {
-  "function": "func_8022ECC0",
-  "text": "Not matched. Reproduced score 3290 (74.4%, target 129 insns, candidate 130) with the M2C macro preamble and declarations added (rev 4f46e310058e688e3a39). Remaining diffs are register allocation for the lui pairs (target uses $t5/$t7/$t8 for D_8005387C/D_80056998/D_800569A4; candidate uses $t8/$t9/$t4), the lui $v0,%hi(D_8002D204) ordering, and the lhu of D_8002C110 that the candidate folds into a plain u16 read. Earlier attempts to flatten sources were worse. Next step: try writing the D_8002C110 read as a separate local loaded just before the mul.s to force the lhu into the target's position.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796352618.891394,
-  "score_before": 3290,
-  "score_after": 3290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
   "function": "func_80227B4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to stop within the session allowance. The inherited draft does not compile: D_80000324 is undeclared (it is used as a u16 global, and the target reads it as a literal address). Next step: compile the draft once with an extern u16 D_80000324 and the M2C_FIELD preamble, then fix the 256-iteration loop structure against the target assembly.",
   "by": "claude-haiku-low-38",
@@ -114770,15 +114681,6 @@
   "score_before": 265,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ec1c107a19d6dd7b9401a534bfa2e98cdc704cff99fd7542c338a9a1125237b0"
- },
- {
-  "function": "func_8022ECC0",
-  "text": "Not matched. Saved best remains rev 0c5a5747782c7bd8a7f9 (score 3290). A clean rewrite (typed s32 pointers for the three D_ table pointers, two packed words w0/w1 stored to all three buffers) scored 8455, so it is worse. The target has 7 stores of $s0 to the stack and 6 `sw $t1, %lo(D_8005387C)` updates, which the rewrite lacks; the struct-pointer and lui/%lo ordering appears to matter. Next step: start from the saved revision, not from a rewrite, and try keeping the three `lui` pairs and their `%lo` loads before the scale `lwc1` from 0x20214C.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796353926.5669558,
-  "score_before": 3290,
-  "score_after": 3290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
   "function": "func_80227B4C",
@@ -120802,15 +120704,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d736405855b02efc3113f9c505bb890a57bb74cf4b8e29f139ec4ddfea0083d2"
  },
  {
-  "function": "func_8022ECC0",
-  "text": "Rev b6d89b6754f94309d0eb scores 2792 (from 3290). Clean Gfx-macro form: a=D_8005387C++, b=D_80056998++, c=D_800569A4++; w0/w1 computed once, stored to a,b,c; s16 x,y = arg*D_8002D204; s16 top=x-y, bottom=D_8002C112-(x+y); 4.0 is *(f32*)0x20214C; if (x==0) three viewport cmds to D_8002C100 else fill D_80059820[D_8002C240] (s16 vscale[4], vtrans[4]). An unused local GfxCmd gave the target's sw $s0 but makes frame 0x10 not 8. Moving top/bottom after the pointer increments with cmd removed: 2910 (frame 8 right, order differs). Reading C110/C112 into locals was worse (4895-5390). Next step: from the 2910 shape, compute bottom before the pointer increments, or try a gDPSetScissor-style macro with all four coords (ulx=0).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796505493.0570529,
-  "score_before": 4420,
-  "score_after": 2792,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
   "function": "func_80227B4C",
   "text": "Score 375 (rev f3e81af80868ae668137, from 1735): all instructions right; only f24/f25 swap plus EC8 load order. Structure: static inline utof(u32, f64 two32) / ftou(f32, f32 two31); ROM constants read into locals in ROM order (EA0, ptr, EA8, u16 level, EB0, EB4, EB8, EBC, EC0, then slope = EC4 - level*k); for (i;i<256;i++,p++), u8 *dst=p in each branch; first branch f32 a = slope*scale; v = a*utof(i)*max. Next step (untested): in else branch drop local e and write slope * *(f32*)0x200EC8 directly as the 2nd arg of both func_8011BA50 calls (target loads EC8 after the int->double bgez); that may also flip slope/scale to f24/f25.",
   "by": "claude-sonnet-5-5-low-1",
@@ -125354,15 +125247,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
  },
  {
-  "function": "func_8022ECC0",
-  "text": "Variants on rev 6e062c5 (2602): cmd as u32 / removed / GfxCmd* / s16 all scored 2580 (frame -8 fixed by any smaller/no cmd; s0 save retained without cmd). Remaining first diff: lui $t5 target vs $t6 candidate for D_8005387C hi; width takes t5 in candidate. Full rewrite with s32 x/y + width/height locals scored 4555 (no cmd) and 3002 (with GfxCmd cmd + do-while); height local loads too early (lhu next to width, target loads C112 after top mul into t9) and viewport (height-y)*2 factored vs target height*2 reused minus y*2. Next step: from saved-best structure, capture height*2/y*2 in temps in else branch only (avoid early height local), and swap pseudo birth order so D_8005387C hi gets t5 before width pseudo.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796557287.2950065,
-  "score_before": 2602,
-  "score_after": 2580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
   "function": "func_80227B4C",
   "text": "Best remains 370 (rev 28b6fd95). Remaining diffs only: (1) f24/f25 swap: target slope=$f24 slot 0x48, scale=$f25 slot 0x50; candidate reverse. (2) else-branch e=slope*0x200EC8 mul hoisted before utof bgez; target computes it after add.d at join block. Tried: slope declared first + i moved up + e inlined into args = 2349 (frame 0x68->0x60, regs shift, EC8 hoisted into $s3) - do not inline e (it is saved pseudo $fs0 live across two calls). Assignment-order swap only (decl order same: scale/slope plain decls, slope assigned before scale after level*k) = 650, EA0 load displaced from top. try_local_repairs families branch_orientation/block_local_share/counter_product_cast all worse (3290/compile-error/4440). Next step: read compiler_passes greg allocation priorities for scale vs slope pseudos and adjust uses/live-length (e.g. an extra slope use in the i<5 arm or computing a=scale*slope into a temp before loop with a use), or swap declaration order only (slope first, all assignments in candidate order, i declared in top block). For e hoist: compute f32 utof-result temp statement before e assignment in else arm, keep e as named saved temp, test arms assigned via ternary as now.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -126986,15 +126870,6 @@
   "score_before": 7174,
   "score_after": 7174,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f1240ea4a1583a65d21bff61f47e02912d712d892151bf981d136d78266f2fb8"
- },
- {
-  "function": "func_8022ECC0",
-  "text": "Explored s32 x/y (score 2755) vs saved s16 x/y (best 2580). s32 x/y removes extra low-half masking and recovers target sll/sra sequences, but leaves an s16-looking bottom/width ordering mismatch. A full rewrite with separate s32 width/height locals regressed to 3130. Next step: from the s32-x/y variant (revision 2725f2d010d8b2cfcb32 or saved 0e603fc9862166ba5d9f), preload width=D_8002C110 before the a/b/c pointer increments, assign top=x-y before bottom, and only read D_8002C112 in the bottom expression after the top conversion; target order is D_8002C110 lhu, then a/b/c loads, then D_8002C112 lhu after x/y truncation. Preserve cmd, since it makes the target frame/save prologue.\ns32 x/y plus early width/height locals; prior best was s16 x/y.\ns32 x/y improved 3130->2755 but not below 2580; rewriting widths as named locals made 3130.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796616775.00111,
-  "score_before": 2755,
-  "score_after": 2755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
   "function": "func_802249B0",
@@ -131013,15 +130888,6 @@
   "score_before": 370,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
-  "function": "func_8022ECC0",
-  "text": "Score 120 remains: only register swaps t5<->t6 (target: %hi(D_8005387C) in t5, width lhu in t6) and t8<->t9 (%hi(D_800569A4) in t8, height lhu in t9). Neutral (still 120): moving a/b/c increments before width/height loads; swapping width/height decl order; moving s32 width,height decls before s16 x,y; swapping w0/w1 decl order; reversing a/b/c increment order. Next step: try using D_8002C110/D_8002C112 directly (no width/height locals) in the w1 computation and viewport block, or u16 width/height types.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796707355.208734,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
   "function": "func_80235470",
@@ -139339,15 +139205,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
  },
  {
-  "function": "func_8022ECC0",
-  "text": "Asking again to release at 40: cannot get closer with faithful spellings found. The $t5/$t6 swap is a GCC global-alloc priority tie (width 0.075 vs hi(D_8005387C) 0.070, greg table on rev d36717ac01b41186df16). Every lever that moves the priority by enough (width load before x/y: 145; a-load after w0/w1: 105; width*2 spelling: 1045) breaks a different row by more than it gains; levers that preserve all other rows (w2 temp, cursor pattern, statement perms, prove_chain) leave the diff byte-identical at 40. Detailed priority analysis and tried list are in the previous note on this function. Best saved remains d36717ac at 40.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796868464.4878716,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
   "function": "func_80227B4C",
   "text": "Only scale/slope FP regs swapped at score 45. do{}while(0) around only e=slope*const plus a=slope*scale fixed allocation (rev ea13d5d953210479b156, score 160); remaining: cvt.s.d hoisted before EC8 lui, extra nop. Wrapping whole if or fi+e failed (115-210).\ndo-while around e only + a=slope*scale\nregs fixed, score 160, cvt order diff remained",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -142584,15 +142441,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:eefc44a93ec6cb069d87c42f947f3183f89e9e4abc01d2014a9fec6bfc90aaca"
- },
- {
-  "function": "func_8022ECC0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 3; 23 differing rows (11 register, 1 operand, 4 reordered, 4 inserted, 3 deleted; advisory).\nTarget: lui $t8, %hi(D_800569A4)\nCandidate: lui $t9, %hi(D_800569A4)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t5, %hi(D_8005387C)\n  = lui $t7, %hi(D_80056998)\nr T: lui $t8, %hi(D_800569A4) | C: lui $t9, %hi(D_800569A4)\n  = sll $a0, $a0, 0x10\n  = sra $a0, $a0, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHandoff (claim auto-expired at move-on): revision 42fab6d8de93638e2349 scores 60 and FIXES the $t5/$t6 swap vs saved-best 40. Change: reorder else-branch stores to vscale[2]=0x3FF; vtrans[3]=0; vtrans[2]=0; vscale[1]=height*2; vscale[3]=0; vscale[0]=width*2; vtrans[0]=width*2; vtrans[1] last. This lengthens width pseudo live range, dropping greg priority (3 refs/40 live=0.075) below hi(D_8005387C) (5/142=0.070). Remaining: analogous $t8/$t9 swap \u2014 hi(D_800569A4) in $t9, height in $t8 (target hi $t8, height $t9), 12 reg rows. Greg: height 3 refs/50 live=0.060 vs hi569A4 5/162=0.062. Tried on 42fab (all worse): vtrans[1] before vscale[1]=1115; vtrans[1] reading vp->vscale[1]=405; height load moved before width/top=985; no-op self-assign neutral 60. Next step (untested): reduce height refs via else-branch temp s32 h2=height*2 used for both vscale[1] and vtrans[1] (drops height refs 3->2, priority ~0.04), watching that h2 (short live, disjoint from height) takes $t9; or extend height live range slightly later among independent stores without changing final store order.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796890491.601868,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
   "function": "func_80227B4C",
@@ -148478,15 +148326,6 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
- },
- {
-  "function": "func_8022ECC0",
-  "text": "Baseline d36717ac01b41186df16 rechecked 40, 8 register rows: $t5/$t6 swap between width and %hi(D_8005387C). Explicit pointer-to-global scored 40; widening arg0 240; one-shot command scope 3700. Moving width load directly before w1 scored 40; before w0 scored 825. Auto-released at 5-build cap. Next step: test `u16 width; s32 height;` in place of `s32 width, height;` at the saved revision to change the width pseudo's widening and lifetime.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797095633.8120954,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
   "function": "func_8028702C",
@@ -156250,5 +156089,166 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4135df670efae66cae49c1c0f6f65010ac34cd840d5da5bb72cf2ed49cfbdad3"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Pointer arithmetic in the inherited best C used void* + 8 and did not compile. Rewriting globals as char* (while retaining raw offset stores through a field macro) compiles, but score was 7657 versus the historical saved best 5377; significant register and control-flow layout differences remain. Next step: inspect matched display-list emitters for the idiomatic Gfx pointer updates, then adapt their typed pointer increments to this function.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795538695.2097204,
+  "score_before": 10197,
+  "score_after": 7657,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Compiled once: repaired draft (repair pointer moved to top, char* arithmetic, s16 stores via ((s16*)p)[i]) scores 8025 (37.7%), worse than saved best 5067. Target has the three display-list pointer loads hoisted first (lui $t5/$t7/$t8 then lw \u00d73), then the mul.s/float conversions; the candidate interleaves them. Remaining differences are mostly register and order follow-on. Next step: start from saved_best (get_candidate base=\"saved_best\"), keep its C, and fix only the global-pointer load order: load D_8005387C, D_80056998, D_800569A4 into temps before any float work.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795858412.3187659,
+  "score_before": 8025,
+  "score_after": 8025,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Clean rewrite with externs in source, pointer locals, early-return branch and s16 table fill. Two compiles only, judged in this session.\nBest this session 12360 (4.1%), worse than saved best 3290. Target loads D_8005387C/D_80056998/D_800569A4 with lui/lw at the top, then the arg0/arg1 sll/sra and float math. Mine orders these differently, and the table base came out as 0x8002C100 instead of 0x80059820.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795948123.7662437,
+  "score_before": 3585,
+  "score_after": 3585,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Restored saved best revision 0c5a5747782c7bd8a7f9 (historical score 3290); current profile/build recheck scored 3290. Tested independent local repairs (symbol_address_local variants): two 3445, one unchanged 3290; keep saved best. Main residual is entry register allocation for three pointer loads (target t5/t7/t8 vs candidate t8/t9/t4) and target global cursor pointer loads; prior source-only experiments with five families were measured same or worse. Profile context discrepancy: source header says gcc-2.7.2-kmc but current tool build invokes SN64-281; avoid comparing historical values without confirming profile.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795968339.9399564,
+  "score_before": 3585,
+  "score_after": 3290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Not matched. Saved best is 3290 (rev 0c5a5747782c7bd8a7f9, permuter version). The m2c draft fails to compile: D_8002C240 and D_80059820 need extern declarations (the permuter version has them). My one attempt (rev a0a5c51445d3c79477d3, score 7220) was worse: the three global pointer loads came out in the wrong order and the D_8002D204 scale load was not hoisted. Next step: restore saved_best, then reorder so the target's lui $t5/$t7/$t8 order and the D_8002D204 scale load come before the first arg conversion. Keep the 0xDC080008 stores grouped as in the target.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796297206.1559138,
+  "score_before": 7220,
+  "score_after": 7220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Not matched. Saved best 3290 (rev 0c5a5747782c7bd8a7f9) is still the best; my rewrite (rev 577095fd9b67f5035f5f, score 7745) was worse. The rewrite reordered the three global base loads and the D_8002D204 scale load, and the target keeps the per-field stores grouped by base register. Next step: restore saved_best and try hoisting the three `lw` base loads ahead of the scale load so they match the target's lui order (t5/t7/t8 for D_8005387C/D_80056998/D_800569A4).\nfull C rewrite with explicit base pointers and flat s16 stores\nscore 7745, worse than saved 3290; global load order and scale-load placement differ",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796298188.5347216,
+  "score_before": 7220,
+  "score_after": 7220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Stopped to keep the session within its allowance. The saved best (permuter version, rev 0c5a5747782c7bd8a7f9, score 3290) is still the baseline. The m2c draft fails to compile on undeclared D_8002C240 and D_80059820, so use the permuter version's extern declarations. Next step: restore saved_best, add the three global base loads (D_8005387C, D_80056998, D_800569A4) ahead of the D_8002D204 scale load, and compile once to check the score.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796299129.8337402,
+  "score_before": 3290,
+  "score_after": 3290
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Verified current best 3290. The exact source with direct D_8002D204 was best; changing arg0 multiplier to *(f32 *)(D_8002D200+4) scored 3880. Changing D_8002C112 to u16 did not change score/assembly. Target assembly starts with base symbol address lui loads then data-pointer lw loads, uses u16 lhu fields, and performs D_80059820 index <<4. Candidate still repeats pointer loads, uses many M2C_FIELD expressions, and mismatches pointer caching/registers. Existing prior permuter tried numerous interleaves; test a new pointer caching/typed field hypothesis.\nRechecked saved best at 3290. Changed scale access to D_8002D200+4; score worsened to 3880. Changed D_8002C112 signedness to u16; score unchanged at 3880.\nNo improvement; saved best 3290 retained. Target's 16-bit dimensions are loaded with lhu. Target scale symbol is D_8002D200+4; direct D_8002D204 declaration in saved source yielded the better output.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796311580.1093335,
+  "score_before": 7220,
+  "score_after": 3290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Claim work ended at saved score 3290 (74.4%), target 129 instructions vs candidate 130; best saved revision 0c5a5747782c7bd8a7f9. Added missing declarations D_8002C240 and D_80059820 and compiled to same score. A later probe changed temp_fv1 from absolute 0x20214C to D_8002D200+4; this worsened score to 3790 (likely target constant is indeed 0x20214C, distinct from D_8002D204 scaling factor). Main mismatch: target preloads global pointer bases into $t5/$t7/$t8, pointer values $t1/$t2/$t3, then stores command words at base; candidate uses shifted pointers and stores at offset 8/wrong base. Target uses $a3 as D_8005387C base; preserve three parallel display list pointers and increments. Initial target assembly confirms D_8002D200+4 used for arg multipliers; separate 0x20214C loaded for geometry factor. Existing best remains unchanged. Claim auto-ended at compiled limit.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796314562.4177818,
+  "score_before": 3290,
+  "score_after": 3290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Not matched. Reproduced score 3290 (74.4%, target 129 insns, candidate 130) with the M2C macro preamble and declarations added (rev 4f46e310058e688e3a39). Remaining diffs are register allocation for the lui pairs (target uses $t5/$t7/$t8 for D_8005387C/D_80056998/D_800569A4; candidate uses $t8/$t9/$t4), the lui $v0,%hi(D_8002D204) ordering, and the lhu of D_8002C110 that the candidate folds into a plain u16 read. Earlier attempts to flatten sources were worse. Next step: try writing the D_8002C110 read as a separate local loaded just before the mul.s to force the lhu into the target's position.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796352618.891394,
+  "score_before": 3290,
+  "score_after": 3290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Not matched. Saved best remains rev 0c5a5747782c7bd8a7f9 (score 3290). A clean rewrite (typed s32 pointers for the three D_ table pointers, two packed words w0/w1 stored to all three buffers) scored 8455, so it is worse. The target has 7 stores of $s0 to the stack and 6 `sw $t1, %lo(D_8005387C)` updates, which the rewrite lacks; the struct-pointer and lui/%lo ordering appears to matter. Next step: start from the saved revision, not from a rewrite, and try keeping the three `lui` pairs and their `%lo` loads before the scale `lwc1` from 0x20214C.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796353926.5669558,
+  "score_before": 3290,
+  "score_after": 3290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Rev b6d89b6754f94309d0eb scores 2792 (from 3290). Clean Gfx-macro form: a=D_8005387C++, b=D_80056998++, c=D_800569A4++; w0/w1 computed once, stored to a,b,c; s16 x,y = arg*D_8002D204; s16 top=x-y, bottom=D_8002C112-(x+y); 4.0 is *(f32*)0x20214C; if (x==0) three viewport cmds to D_8002C100 else fill D_80059820[D_8002C240] (s16 vscale[4], vtrans[4]). An unused local GfxCmd gave the target's sw $s0 but makes frame 0x10 not 8. Moving top/bottom after the pointer increments with cmd removed: 2910 (frame 8 right, order differs). Reading C110/C112 into locals was worse (4895-5390). Next step: from the 2910 shape, compute bottom before the pointer increments, or try a gDPSetScissor-style macro with all four coords (ulx=0).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796505493.0570529,
+  "score_before": 4420,
+  "score_after": 2792,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Variants on rev 6e062c5 (2602): cmd as u32 / removed / GfxCmd* / s16 all scored 2580 (frame -8 fixed by any smaller/no cmd; s0 save retained without cmd). Remaining first diff: lui $t5 target vs $t6 candidate for D_8005387C hi; width takes t5 in candidate. Full rewrite with s32 x/y + width/height locals scored 4555 (no cmd) and 3002 (with GfxCmd cmd + do-while); height local loads too early (lhu next to width, target loads C112 after top mul into t9) and viewport (height-y)*2 factored vs target height*2 reused minus y*2. Next step: from saved-best structure, capture height*2/y*2 in temps in else branch only (avoid early height local), and swap pseudo birth order so D_8005387C hi gets t5 before width pseudo.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796557287.2950065,
+  "score_before": 2602,
+  "score_after": 2580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Explored s32 x/y (score 2755) vs saved s16 x/y (best 2580). s32 x/y removes extra low-half masking and recovers target sll/sra sequences, but leaves an s16-looking bottom/width ordering mismatch. A full rewrite with separate s32 width/height locals regressed to 3130. Next step: from the s32-x/y variant (revision 2725f2d010d8b2cfcb32 or saved 0e603fc9862166ba5d9f), preload width=D_8002C110 before the a/b/c pointer increments, assign top=x-y before bottom, and only read D_8002C112 in the bottom expression after the top conversion; target order is D_8002C110 lhu, then a/b/c loads, then D_8002C112 lhu after x/y truncation. Preserve cmd, since it makes the target frame/save prologue.\ns32 x/y plus early width/height locals; prior best was s16 x/y.\ns32 x/y improved 3130->2755 but not below 2580; rewriting widths as named locals made 3130.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796616775.00111,
+  "score_before": 2755,
+  "score_after": 2755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Score 120 remains: only register swaps t5<->t6 (target: %hi(D_8005387C) in t5, width lhu in t6) and t8<->t9 (%hi(D_800569A4) in t8, height lhu in t9). Neutral (still 120): moving a/b/c increments before width/height loads; swapping width/height decl order; moving s32 width,height decls before s16 x,y; swapping w0/w1 decl order; reversing a/b/c increment order. Next step: try using D_8002C110/D_8002C112 directly (no width/height locals) in the w1 computation and viewport block, or u16 width/height types.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796707355.208734,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Asking again to release at 40: cannot get closer with faithful spellings found. The $t5/$t6 swap is a GCC global-alloc priority tie (width 0.075 vs hi(D_8005387C) 0.070, greg table on rev d36717ac01b41186df16). Every lever that moves the priority by enough (width load before x/y: 145; a-load after w0/w1: 105; width*2 spelling: 1045) breaks a different row by more than it gains; levers that preserve all other rows (w2 temp, cursor pattern, statement perms, prove_chain) leave the diff byte-identical at 40. Detailed priority analysis and tried list are in the previous note on this function. Best saved remains d36717ac at 40.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796868464.4878716,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 3; 23 differing rows (11 register, 1 operand, 4 reordered, 4 inserted, 3 deleted; advisory).\nTarget: lui $t8, %hi(D_800569A4)\nCandidate: lui $t9, %hi(D_800569A4)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t5, %hi(D_8005387C)\n  = lui $t7, %hi(D_80056998)\nr T: lui $t8, %hi(D_800569A4) | C: lui $t9, %hi(D_800569A4)\n  = sll $a0, $a0, 0x10\n  = sra $a0, $a0, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHandoff (claim auto-expired at move-on): revision 42fab6d8de93638e2349 scores 60 and FIXES the $t5/$t6 swap vs saved-best 40. Change: reorder else-branch stores to vscale[2]=0x3FF; vtrans[3]=0; vtrans[2]=0; vscale[1]=height*2; vscale[3]=0; vscale[0]=width*2; vtrans[0]=width*2; vtrans[1] last. This lengthens width pseudo live range, dropping greg priority (3 refs/40 live=0.075) below hi(D_8005387C) (5/142=0.070). Remaining: analogous $t8/$t9 swap \u2014 hi(D_800569A4) in $t9, height in $t8 (target hi $t8, height $t9), 12 reg rows. Greg: height 3 refs/50 live=0.060 vs hi569A4 5/162=0.062. Tried on 42fab (all worse): vtrans[1] before vscale[1]=1115; vtrans[1] reading vp->vscale[1]=405; height load moved before width/top=985; no-op self-assign neutral 60. Next step (untested): reduce height refs via else-branch temp s32 h2=height*2 used for both vscale[1] and vtrans[1] (drops height refs 3->2, priority ~0.04), watching that h2 (short live, disjoint from height) takes $t9; or extend height live range slightly later among independent stores without changing final store order.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796890491.601868,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
+ },
+ {
+  "function": "func_8022ECC0",
+  "text": "Baseline d36717ac01b41186df16 rechecked 40, 8 register rows: $t5/$t6 swap between width and %hi(D_8005387C). Explicit pointer-to-global scored 40; widening arg0 240; one-shot command scope 3700. Moving width load directly before w1 scored 40; before w0 scored 825. Auto-released at 5-build cap. Next step: test `u16 width; s32 height;` in place of `s32 width, height;` at the saved revision to change the width pseudo's widening and lifetime.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797095633.8120954,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  }
 ]
