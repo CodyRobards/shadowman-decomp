@@ -100,9 +100,7 @@ void func_802341E4(void *a0)
             }
         }
 
-        v = arg0->tgt[1];
-        cur = arg0->rot[1];
-        d = v - cur;
+        { f32 delta = arg0->tgt[1]; cur = arg0->rot[1]; delta -= cur; d = delta; }
         ad = fabs(d);
         if (d >= 0) {
             if (*(f32 *)0x202314 < ad) {
@@ -156,3 +154,4 @@ void func_802341E4(void *a0)
         arg0->rot[2] += (arg0->tgt[2] - arg0->rot[2]) / D_8002D2E0[D_8002D310];
     }
 }
+
