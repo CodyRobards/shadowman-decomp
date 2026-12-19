@@ -12659,15 +12659,6 @@
   "score_after": null
  },
  {
-  "function": "func_80263DFC",
-  "text": "Baseline 8451. Hoisting global base address D_80075568 reduced to 7422; reducing pad array from 80 to 48 yielded best 7412 and target stack frame -0x50. Further local repairs on call weight, float copy, field width, record layout, branch orientation were worse or neutral. Tried pointer expression &sp[0x10] for initial memset; same diff and score. Main surviving mismatch is initial memset argument target $sp+0x10 vs candidate $sp+0x20, despite sp10 macro mapping; inspect local sp array placement and other stack accesses; preserve hoisted base and 48-byte frame.\nhoisted D_80075568 and 48-byte local buffer; tried changing memset pointer to &sp[0x10] (neutral)\nbest score 7412, target stack frame now exact; first mismatch remains addiu a0,sp,0x10 vs candidate 0x20",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795541268.3339827,
-  "score_before": 9629,
-  "score_after": 7412,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
- },
- {
   "function": "func_8024C440",
   "text": "Current candidate rechecks at 5107/75.5%, same as saved baseline; compact rewrite without full original declarations failed C compilation. Key mismatch remains frame size target 0x48 vs candidate 0x30; target spills scalar/vector locals at sp+0x10/+0x14/+0x18 and saves fs0 at sp+0x40. Changing D_8002D390 declaration from scalar M2C_UNK to f32[] had no effect. Prior s32/u32 sp14 variants likewise no improvement. Need add/retain meaningful live stack locals or identify helper output layout to produce target frame; verify address 0x202EDC (compile claimed candidate used 0x202ED8 at raw diff row 26).\nSaved candidate and typed D_8002D390 as f32[]; result unchanged 5107, same diff. Earlier sp14 signedness edits also failed to improve.\nTarget frame is 0x48 while candidate frame is 0x30. Target uses stack offsets 0x10, 0x14, 0x18 for helper vector, with saved fs0 at 0x40; candidate omits/allocates fewer stack slots.",
   "by": "codex-gpt-6-luna-low-1",
@@ -69818,14 +69809,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:14f27cbfad9441bd3fd78a57e8219024342b0c14d51839507a43de42b20f7eb9"
  },
  {
-  "function": "func_80263DFC",
-  "text": "Not matched. The inherited m2c draft uses literal ROM addresses as float loads (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and literal 0x80060000, so it does not compile. Those must become named f32 constants or locals. Saved best is 7412 from an earlier agent. This session compiled only a stub that failed (D_80075518 undeclared), so there is no measured diff for the full body yet. Next step: declare D_80075518 and D_80075568 via get_function(section=\"declarations\"), rebuild the body from the assembly with a 0x30-byte frame (sp[48]), and first match the D_80059098/D_80059099 clamp-and-select block, then the D_8002D424 & 0x8000 tail.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795868325.3840797,
-  "score_before": 7073,
-  "score_after": 7073
- },
- {
   "function": "func_8024249C",
   "text": "Cannot get closer this session: the draft's display-list path (D_8007DB98 branch, about 150 of the 211 target instructions) needs a full rebuild that is beyond this low-effort run. Saved best 9573 remains the start. Next step: restore saved_best, then rebuild the `D_8007DB98==0` block with the D_8005387C display-list stores and set the frame to 0x20 (saved $ra/$s2/$s1/$s0 at 0x1c..0x10).",
   "by": "claude-haiku-low-6",
@@ -81253,15 +81236,6 @@
   "score_before": 2065,
   "score_after": 2065,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
- },
- {
-  "function": "func_80263DFC",
-  "text": "Stopped at low effort with no match. The inherited m2c draft does not compile: it uses literal ROM addresses (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and 0x80060000, which need named f32 constants or locals. My compile was a stub (14 of 208 target insns, 19611). Saved best is 7073/7412. Next step: restore saved_best and rebuild the full body from the target assembly: the function starts with a 0x30 frame and a memset-like call (func_8011BA20) on sp+0x10 with 0xC bytes, then the D_80059098/D_80059099 clamp ladders at 0xA, the float constants, the D_80075568 hoist, and the sp34 f64 store.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795957301.265981,
-  "score_before": 11744,
-  "score_after": 11744,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
  },
  {
   "function": "func_80277BF0",
@@ -118666,15 +118640,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e823c266b504ee8cbb651085619fa04e0ae0f95dc77592d514a1715115a3a9a3"
  },
  {
-  "function": "func_80263DFC",
-  "text": "Not matched. The saved best is 3945 from an earlier agent; the inherited m2c draft does not compile because it uses literal ROM float addresses (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and 0x80060000. My compile this session was a stub (score 20067; 9 of 208 target insns; frame 0x50 vs my 0x48) and gave no usable diff. Next step: restore saved_best, replace the literal float loads with named f32 locals or file-scope constants, and make the frame 0x50 with s0/s1/s2 and ra saves. Then compile the full body and read the first mismatch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425326.6140482,
-  "score_before": 20067,
-  "score_after": 20067,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
- },
- {
   "function": "func_8024C440",
   "text": "Best remains revision 9a05618b452a72a5d789 at score 220 (98.9%, 209 target vs 208 insns). Tried swapping the 0x24/0x28 stores in the second block: worse (565, revision 80d74bb59ce3ebb6809b), do not repeat. Residual: target has an extra `lwc1 $f1, 0x24($sp)` (reload of sp20[1]) that we don't emit, plus reordered swc1 $f0,4($s0) and sh $zero,0x7a($s1). Next step: try keeping sp20[1] in a named local across func_80239A3C so GCC reloads it from the stack slot.",
   "by": "claude-haiku-low-38",
@@ -118897,14 +118862,6 @@
   "created_at": 1796426504.2205813,
   "score_before": 19520,
   "score_after": 19520
- },
- {
-  "function": "func_80263DFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no measured diff yet. The m2c draft (saved best 3945 from an earlier agent) uses literal ROM addresses as float loads (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and 0x80060000, so it does not compile. Next step: replace those literals with named f32 constants (or read them from the ROM pool) and declare D_80075518-style externs, then compile once to get the first real diff. Frame is 0x50 in the draft vs 0x48-ish in the target; check the sp offsets (sp10..sp38) against the target.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796426511.498088,
-  "score_before": 3945,
-  "score_after": 3945
  },
  {
   "function": "func_8024C440",
@@ -119208,14 +119165,6 @@
   "created_at": 1796427415.7083845,
   "score_before": 19520,
   "score_after": 19520
- },
- {
-  "function": "func_80263DFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The inherited draft uses literal ROM float addresses (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and 0x80060000, so it does not compile. Next step: replace those literals with named f32 constants read from the ROM pool, then compile once and read the first diff.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427417.4746785,
-  "score_before": 3945,
-  "score_after": 3945
  },
  {
   "function": "func_80235FD8",
@@ -124438,15 +124387,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7799eaad90c0450449957051d2ac881039b447a3e33dd2937e5e383241924a0a"
  },
  {
-  "function": "func_80263DFC",
-  "text": "Compiled only a stub (20660); the saved best is 3945 from the m2c draft. The draft uses literal ROM float addresses (0x20DDCC..0x20DDE0) and 0x80060000 and doesn't compile. Next step: restore saved_best, replace the literals with extern f32 constants, and replace sp[48] with a local struct.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796540598.4895518,
-  "score_before": 20067,
-  "score_after": 20067,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
- },
- {
   "function": "func_8024C440",
   "text": "Not matched. Best is score 220 (98.9%), 208 insns against 209 in the target. Still differing: the target has an extra `lwc1 $f1,0x24($sp)`, and swc1 $f0,4($s0) and sh $zero,0x7a($s1) are in a different order. Tried: sp10[1]=0.0f, which left the score at 220, and try_local_repairs, which hit its time budget and tried no variants. Next step: in the first block, store sp20[1] to the stack before the `+= temp_fv0f` on field 0x28, so the stack value is reloaded. Alternatively, drop the temp_fv0f and read sp20[1] directly.",
   "by": "claude-sonnet-5-5-low-1",
@@ -127080,15 +127020,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e823c266b504ee8cbb651085619fa04e0ae0f95dc77592d514a1715115a3a9a3"
  },
  {
-  "function": "func_80263DFC",
-  "text": "Released from this session's low effort budget, not because the function is exhausted. Compiles now (score 5270, saved best 3945 is still better). Main diff: the lb of D_80059099 needs a direct %lo address, and the clamp arms should use the $v0 register for the -0xa/+0xa temporaries. Next step: get_candidate(base=saved_best), then make the byte load address D_80059099 directly and rejudge.\nNamed-literal cleanup of the m2c draft, then one compile.\nScore 5270, worse than saved best 3945; mismatch is in byte-load addressing and clamp-arm register choice.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796612080.9430275,
-  "score_before": 8029,
-  "score_after": 5270,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
- },
- {
   "function": "func_8028C4B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked on project data: the 15-case switch jumps through jtbl_215358 (0x215358) and the table bytes are not in the project, so the cases cannot be drafted. Saved best 6304 is a draft with the switch cut out. Next step: import the jump table bytes for the overlay at code_8026C95C (memory_regions.json), regenerate the switch cases, then compile.",
   "by": "claude-haiku-low-38",
@@ -127198,15 +127129,6 @@
   "score_after": 19520
  },
  {
-  "function": "func_80263DFC",
-  "text": "Compiled saved best this session: score 3945 (81% match), 203 vs 208 insns. Still uses literal ROM float addresses (*(f32 *)0x20DDCC/0x20DDD0/0x20DDD4/0x20DDD8/0x20DDDC/0x20DDE0) and 0x80060000 pointer; these need named f32 externs bound to those ROM addresses. Remaining diffs: target loads D_8002D390 fields in a different order (lwc1 4($v1), 8($v1) before the mul.s), and the byte load of D_80059099 should use direct %lo addressing. Next step: bind the float literals to named externs, then fix the D_8002D390 load order before register work.\ncompiled saved best source\nscore 3945 unchanged; 203 vs 208 insns",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796613673.7934139,
-  "score_before": 5270,
-  "score_after": 3945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
- },
- {
   "function": "func_802CCD90",
   "text": "[Released without compiling it once; notes not checked by a compile.] Function is 264 target lines with many float constants at 0x2187xx and a 0x80040000 pointer. The inherited draft is not link-clean; start from the assembly, not the draft. Nothing matched this session.",
   "by": "claude-haiku-low-38",
@@ -127307,14 +127229,6 @@
   "score_before": 14884,
   "score_after": 11783,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:80454e88fd56d7ebef35c769a946106623745a437f3023f452701557fc032233"
- },
- {
-  "function": "func_80263DFC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and released unworked. Not compiled this session. Saved best 3945 (81%) is still the start. Remaining diffs per the earlier handoff: literal ROM float addresses (0x20DDCC..0x20DDE0) need named f32 externs; the D_8002D390 field load order differs; the byte load of D_80059099 needs a direct %lo address. Next step: bind the ROM float addresses to named externs, then rejudge the saved best.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796614604.689694,
-  "score_before": 3945,
-  "score_after": 3945
  },
  {
   "function": "func_801198C4",
@@ -129485,15 +129399,6 @@
   "score_before": 19520,
   "score_after": 0,
   "handoff_inputs": "85421052198d73c68dd5e47b13cfac7a48f21556db9cc9dc2eb5ddc9c7e59022:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e823c266b504ee8cbb651085619fa04e0ae0f95dc77592d514a1715115a3a9a3"
- },
- {
-  "function": "func_80263DFC",
-  "text": "Saved best remains 3945 (rev cf97cb2d8f97cc58dc2e); all rewrites scored worse. Established that D_8002D390 is a matrix of f32 with relevant fields at +4,+8,+0x10,+0x14,+0x1C,+0x20, and the target builds three separate f32 results (not an f64 pair). Best rewrite structure: sp_vec=(f32*)(sp+0x10), sp34 and sp38 as separate f32 stack values, matrix/base pointers named. Next step: take the original saved source and apply only the matrix field/offset and f32-stack fixes, preserving all of its original temporary layout and stores. Register/prologue/scheduling diffs should follow.\nFull rewrites with typed structs and separate f32 sp34/sp38; best rewrite 5533, baseline 3945.\nCorrected matrix offsets and removed the f64 sdc1/ldc1 pair, but altered temp lifetimes and scheduling; frame became 0x58 in the best rewrite.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796638942.9024553,
-  "score_before": 3945,
-  "score_after": 3945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
  },
  {
   "function": "func_8024249C",
@@ -140284,15 +140189,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:a5f5efe93471b24e86289834304d76dcf498bcfd93cbe1de4757779996fb7767"
  },
  {
-  "function": "func_80263DFC",
-  "text": "Best 870 at rev da668604133e99a4cb26 (3795->2675 literal-address macros for ROM f32 constants 0x20DDCC..E0 giving lui $at loads; ->1820 hybrid dir direct stores + d pointer loads for matrix; ->870 hi/lo locals reused across both clamp pairs). Remaining at 870: (1) rows ~44-52 scheduling: lui $v0,hi(D_8007DB85) placed one slot early and swc1 unk28 in bne delay slot vs target nop delay + fallthrough store; (2) rows ~146-162: f0/f1 swap on unk1C/unk24 loads and bc1tl vs bc1f for unk24<lo clamp, lo load hoisted earlier than target. Tried: swapping cam->unk28-=dy after the D_8007DB85 if/else scored 1400 (worse, regressed windows 2-4); direct-only dir loads 2760 worse than pointer loads.\nhi/lo block locals loaded together before clamps; unk28 statement moved after DB85 branch (1400, worse)\n870 baseline; lo ($f5) load hoisted into slot before bc1tl vs target loading lo after the unk24-hi bc1f store",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796869915.7959726,
-  "score_before": 3795,
-  "score_after": 870,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
- },
- {
   "function": "func_8026CB74",
   "text": "Baseline 6355 at rev 208536a31816ab34a577 retained as saved best. Tried hoisted sign-bit local sbits=(s32)0x80000000 replacing 4 literal sites: 7016 worse, frame 0xa0->0xa8 (extra callee-saved, sqrtf fell out of line to jal) \u2014 do NOT add a live sbits local in this spelling. Target still hoists lui $s6,0x8000 in its own allocation, so the saving likely comes from a different temp lifetime/declaration order in a clean rewrite. Remaining at 6355: regalloc (count $fp vs $s6, cols $s1 vs $s2) + scheduling. Next step: clean rewrite from opus semantics (model=obj+0x64; idx stride6 at +0x20; verts stride6 +0x18; uv stride4 +0x24; cols stride8 +0x28 bytes4-7 r,g,b,a; count u16 +0x36; per item d=-sqrt(x*x+z*z), F2U(t*K) manual conversions) with locals declared in target-live order, no sbits local.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -147528,15 +147424,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f1240ea4a1583a65d21bff61f47e02912d712d892151bf981d136d78266f2fb8"
  },
  {
-  "function": "func_80263DFC",
-  "text": "Auto-released at max tries. Saved fd8fbb0ed6afc8bf3133 scored 400: defer lo until after the first clamp (870\u2192490), then load angle = cam->unk24 before lo (490\u2192400). Remaining: D_8007DB85 LUI is one instruction early, cam->unk28 store occupies target NOP delay slot, and f0/f1 are swapped around unk1C update/upper clamp. Earlier deadzone goto (900), unk24 shared store (1555), and reordered matrix products (2975) regressed. Next step: try a single volatile load of D_8007DB85 only if its other users support that qualification, or test a local capture of cam->unk1C to repair the last f0/f1 swap first.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796968575.2482212,
-  "score_before": 870,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
- },
- {
   "function": "func_802DB324",
   "text": "Saved 1300 source reads w uninitialized; target initializes $s6 from first call's a2=100. Source issue recorded, with a compiling corrected alternative. First-call assignment (w=0x64) and an initialized width feeding the first call plus explicit do/while both scored 1735. Absolute D_100F80 byte loads plus literal first-call arg scored 2440. s32 y accumulator with explicit call-site narrowing and initialized width scored 3235. Next step: measure the 1735 first-call-assignment form with the final call pair in a new block and a new local initialized to 100 so its register lifetime can start after the loop.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -151808,15 +151695,6 @@
   "score_before": 440,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0f4e9d500faf53cb27a46629a11797c8d1789fd992e01d7dfbb9608576076598"
- },
- {
-  "function": "func_80263DFC",
-  "text": "Score 180; only 6 register rows differ: a $f0/$f1 swap at unk1C/unk24 (target lwc1 $f0,0x1c; lwc1 $f1,0x24; swc1 $f0,0x1c). greg on 504fb5fe: pseudos 215 and 83 both take hard reg 33 and do not conflict; target needs them split. Cosmetic %hi vs 0x8006 is not a byte diff.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797488836.100824,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
  },
  {
   "function": "func_8025BF90",
@@ -156521,5 +156399,127 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Baseline 8451. Hoisting global base address D_80075568 reduced to 7422; reducing pad array from 80 to 48 yielded best 7412 and target stack frame -0x50. Further local repairs on call weight, float copy, field width, record layout, branch orientation were worse or neutral. Tried pointer expression &sp[0x10] for initial memset; same diff and score. Main surviving mismatch is initial memset argument target $sp+0x10 vs candidate $sp+0x20, despite sp10 macro mapping; inspect local sp array placement and other stack accesses; preserve hoisted base and 48-byte frame.\nhoisted D_80075568 and 48-byte local buffer; tried changing memset pointer to &sp[0x10] (neutral)\nbest score 7412, target stack frame now exact; first mismatch remains addiu a0,sp,0x10 vs candidate 0x20",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795541268.3339827,
+  "score_before": 9629,
+  "score_after": 7412,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Not matched. The inherited m2c draft uses literal ROM addresses as float loads (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and literal 0x80060000, so it does not compile. Those must become named f32 constants or locals. Saved best is 7412 from an earlier agent. This session compiled only a stub that failed (D_80075518 undeclared), so there is no measured diff for the full body yet. Next step: declare D_80075518 and D_80075568 via get_function(section=\"declarations\"), rebuild the body from the assembly with a 0x30-byte frame (sp[48]), and first match the D_80059098/D_80059099 clamp-and-select block, then the D_8002D424 & 0x8000 tail.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795868325.3840797,
+  "score_before": 7073,
+  "score_after": 7073
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Stopped at low effort with no match. The inherited m2c draft does not compile: it uses literal ROM addresses (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and 0x80060000, which need named f32 constants or locals. My compile was a stub (14 of 208 target insns, 19611). Saved best is 7073/7412. Next step: restore saved_best and rebuild the full body from the target assembly: the function starts with a 0x30 frame and a memset-like call (func_8011BA20) on sp+0x10 with 0xC bytes, then the D_80059098/D_80059099 clamp ladders at 0xA, the float constants, the D_80075568 hoist, and the sp34 f64 store.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795957301.265981,
+  "score_before": 11744,
+  "score_after": 11744,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Not matched. The saved best is 3945 from an earlier agent; the inherited m2c draft does not compile because it uses literal ROM float addresses (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and 0x80060000. My compile this session was a stub (score 20067; 9 of 208 target insns; frame 0x50 vs my 0x48) and gave no usable diff. Next step: restore saved_best, replace the literal float loads with named f32 locals or file-scope constants, and make the frame 0x50 with s0/s1/s2 and ra saves. Then compile the full body and read the first mismatch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425326.6140482,
+  "score_before": 20067,
+  "score_after": 20067,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no measured diff yet. The m2c draft (saved best 3945 from an earlier agent) uses literal ROM addresses as float loads (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and 0x80060000, so it does not compile. Next step: replace those literals with named f32 constants (or read them from the ROM pool) and declare D_80075518-style externs, then compile once to get the first real diff. Frame is 0x50 in the draft vs 0x48-ish in the target; check the sp offsets (sp10..sp38) against the target.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796426511.498088,
+  "score_before": 3945,
+  "score_after": 3945
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The inherited draft uses literal ROM float addresses (*(f32*)0x20DDCC, 0x20DDD0, 0x20DDD4, 0x20DDD8, 0x20DDDC, 0x20DDE0) and 0x80060000, so it does not compile. Next step: replace those literals with named f32 constants read from the ROM pool, then compile once and read the first diff.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427417.4746785,
+  "score_before": 3945,
+  "score_after": 3945
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Compiled only a stub (20660); the saved best is 3945 from the m2c draft. The draft uses literal ROM float addresses (0x20DDCC..0x20DDE0) and 0x80060000 and doesn't compile. Next step: restore saved_best, replace the literals with extern f32 constants, and replace sp[48] with a local struct.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796540598.4895518,
+  "score_before": 20067,
+  "score_after": 20067,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Released from this session's low effort budget, not because the function is exhausted. Compiles now (score 5270, saved best 3945 is still better). Main diff: the lb of D_80059099 needs a direct %lo address, and the clamp arms should use the $v0 register for the -0xa/+0xa temporaries. Next step: get_candidate(base=saved_best), then make the byte load address D_80059099 directly and rejudge.\nNamed-literal cleanup of the m2c draft, then one compile.\nScore 5270, worse than saved best 3945; mismatch is in byte-load addressing and clamp-arm register choice.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796612080.9430275,
+  "score_before": 8029,
+  "score_after": 5270,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Compiled saved best this session: score 3945 (81% match), 203 vs 208 insns. Still uses literal ROM float addresses (*(f32 *)0x20DDCC/0x20DDD0/0x20DDD4/0x20DDD8/0x20DDDC/0x20DDE0) and 0x80060000 pointer; these need named f32 externs bound to those ROM addresses. Remaining diffs: target loads D_8002D390 fields in a different order (lwc1 4($v1), 8($v1) before the mul.s), and the byte load of D_80059099 should use direct %lo addressing. Next step: bind the float literals to named externs, then fix the D_8002D390 load order before register work.\ncompiled saved best source\nscore 3945 unchanged; 203 vs 208 insns",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796613673.7934139,
+  "score_before": 5270,
+  "score_after": 3945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and released unworked. Not compiled this session. Saved best 3945 (81%) is still the start. Remaining diffs per the earlier handoff: literal ROM float addresses (0x20DDCC..0x20DDE0) need named f32 externs; the D_8002D390 field load order differs; the byte load of D_80059099 needs a direct %lo address. Next step: bind the ROM float addresses to named externs, then rejudge the saved best.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796614604.689694,
+  "score_before": 3945,
+  "score_after": 3945
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Saved best remains 3945 (rev cf97cb2d8f97cc58dc2e); all rewrites scored worse. Established that D_8002D390 is a matrix of f32 with relevant fields at +4,+8,+0x10,+0x14,+0x1C,+0x20, and the target builds three separate f32 results (not an f64 pair). Best rewrite structure: sp_vec=(f32*)(sp+0x10), sp34 and sp38 as separate f32 stack values, matrix/base pointers named. Next step: take the original saved source and apply only the matrix field/offset and f32-stack fixes, preserving all of its original temporary layout and stores. Register/prologue/scheduling diffs should follow.\nFull rewrites with typed structs and separate f32 sp34/sp38; best rewrite 5533, baseline 3945.\nCorrected matrix offsets and removed the f64 sdc1/ldc1 pair, but altered temp lifetimes and scheduling; frame became 0x58 in the best rewrite.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796638942.9024553,
+  "score_before": 3945,
+  "score_after": 3945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Best 870 at rev da668604133e99a4cb26 (3795->2675 literal-address macros for ROM f32 constants 0x20DDCC..E0 giving lui $at loads; ->1820 hybrid dir direct stores + d pointer loads for matrix; ->870 hi/lo locals reused across both clamp pairs). Remaining at 870: (1) rows ~44-52 scheduling: lui $v0,hi(D_8007DB85) placed one slot early and swc1 unk28 in bne delay slot vs target nop delay + fallthrough store; (2) rows ~146-162: f0/f1 swap on unk1C/unk24 loads and bc1tl vs bc1f for unk24<lo clamp, lo load hoisted earlier than target. Tried: swapping cam->unk28-=dy after the D_8007DB85 if/else scored 1400 (worse, regressed windows 2-4); direct-only dir loads 2760 worse than pointer loads.\nhi/lo block locals loaded together before clamps; unk28 statement moved after DB85 branch (1400, worse)\n870 baseline; lo ($f5) load hoisted into slot before bc1tl vs target loading lo after the unk24-hi bc1f store",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796869915.7959726,
+  "score_before": 3795,
+  "score_after": 870,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Auto-released at max tries. Saved fd8fbb0ed6afc8bf3133 scored 400: defer lo until after the first clamp (870\u2192490), then load angle = cam->unk24 before lo (490\u2192400). Remaining: D_8007DB85 LUI is one instruction early, cam->unk28 store occupies target NOP delay slot, and f0/f1 are swapped around unk1C update/upper clamp. Earlier deadzone goto (900), unk24 shared store (1555), and reordered matrix products (2975) regressed. Next step: try a single volatile load of D_8007DB85 only if its other users support that qualification, or test a local capture of cam->unk1C to repair the last f0/f1 swap first.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796968575.2482212,
+  "score_before": 870,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
+ },
+ {
+  "function": "func_80263DFC",
+  "text": "Score 180; only 6 register rows differ: a $f0/$f1 swap at unk1C/unk24 (target lwc1 $f0,0x1c; lwc1 $f1,0x24; swc1 $f0,0x1c). greg on 504fb5fe: pseudos 215 and 83 both take hard reg 33 and do not conflict; target needs them split. Cosmetic %hi vs 0x8006 is not a byte diff.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797488836.100824,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
  }
 ]

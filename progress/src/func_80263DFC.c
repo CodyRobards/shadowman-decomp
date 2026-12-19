@@ -86,11 +86,12 @@ void func_80263DFC(CamState *cam) {
     cam->pos.y += cam->at.y - cam->pos.y;
     cam->pos.z += cam->at.z - cam->pos.z;
     cam->unk18 += cam->unk24 - cam->unk18;
-    cam->unk1C += cam->unk28 - cam->unk1C;
     {
-        f32 hi = D_20DDDC;
-        f32 lo, angle;
-        if (hi < cam->unk24) {
+        f32 upperAngle = cam->unk24;
+        f32 hi, lo, angle;
+        cam->unk1C += cam->unk28 - cam->unk1C;
+        hi = D_20DDDC;
+        if (hi < upperAngle) {
             cam->unk24 = hi;
         }
         angle = cam->unk24;
