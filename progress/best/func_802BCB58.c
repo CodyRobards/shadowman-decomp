@@ -53,7 +53,7 @@ void func_802BCB58(void)
     if (e->f2C != 0.0f)
     {
       e->f2C = e->f2C - (e->f2C * (*((f32 *) 0x218084)));
-      e = &D_80075518.ents[i];
+      e = inline_fn(&D_80075518.ents[i]);
       if (__builtin_fabsf(e->f2C) < (*((f32 *) 0x218088)))
       {
         e->f2C = 0.0f;

@@ -89,7 +89,7 @@ f32 __repair_phase_t;
       v = &arg2->a->verts[arg2->b->idx * 4];
       __repair_phase_t = *((f32 *) 0x216734);
       s = *((f32 *) 0x216730);
-      obj->unk_84 = ((Atan2Fn) sqrtf)(__builtin_fabsf((v[0] * v[0]) + (v[2] * v[2])), -v[1]);
+      obj->unk_84 = ((Atan2Fn) sqrtf)(__builtin_sqrtf((v[0] * v[0]) + (v[2] * v[2])), -v[1]);
       obj->unk_88 = ((Atan2Fn) sqrtf)(-v[0], -v[2]);
       u = *((f32 *) 0x216738);
       obj->unk_8C = 0;
@@ -107,3 +107,4 @@ f32 __repair_phase_t;
     }
   } } while (0);
 }
+

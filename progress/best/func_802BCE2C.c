@@ -40,33 +40,37 @@ void func_802BCE2C(void) {
     TransitionCamera *camera;
     TransitionMatrix *matrix;
     TransitionPoint *point;
-    f32 radius, x0, x1, x2, y;
+    f32 radius, x0, x1, x2, y, tx;
     s32 count, moved, untouched, i, index;
 
-    radius = D_8004543C * __builtin_fabsf(D_80045440) * D_80074BC0;
+    radius = __builtin_sqrtf(D_80045440) * D_8004543C * D_80074BC0;
     do { do { radius = D_80045440 + radius; } while (0); } while (0);
     D_80045440 = radius;
 
+    x0 = D_8007BEA8[0];
     camera = D_8005EA2C;
-    x0 = D_8007BEA8[0] * camera->matrix.m[0][0];
+    x0 *= camera->matrix.m[0][0];
     matrix = &camera->matrix;
     y = D_8007BEA8[0] * matrix->m[1][0] +
         D_8007BEA8[1] * matrix->m[1][1] +
         D_8007BEA8[2] * matrix->m[1][2] + matrix->t[1];
     x1 = matrix->m[0][1];
     x1 *= (D_8007BEA8[1]);
-    center.y = y;
     count = D_800755CC->count;
+    center.y = y;
+    x2 = matrix->m[0][2];
+    tx = matrix->t[0];
     center.z = D_8007BEA8[0] * matrix->m[2][0] +
         D_8007BEA8[1] * matrix->m[2][1] +
         D_8007BEA8[2] * matrix->m[2][2] + matrix->t[2];
-    x2 = D_8007BEA8[2] * matrix->m[0][2];
+    x2 = D_8007BEA8[2] * x2;
+    y *= camera->scale;
     moved = 0;
     untouched = moved;
     point = D_800619D8;
     i = moved;
-    center.x = x0 + x1 + x2 + matrix->t[0];
-    center.y *= camera->scale;
+    center.x = x0 + x1 + x2 + tx;
+    center.y = y;
 
     if (count != 0) {
         f32 limit = radius;
@@ -118,8 +122,8 @@ void func_802BCE2C(void) {
         if ((u8)func_8022DEA0() == 0) {
             s32 mode, value;
             TransitionEntry *entry;
-            index = D_8007BE00;
             mode = D_80074BB0;
+            index = D_8007BE00;
             if (mode == 2 || mode == 0x12) {
                 index += 7;
             }
@@ -148,3 +152,4 @@ void func_802BCE2C(void) {
         }
     }
 }
+

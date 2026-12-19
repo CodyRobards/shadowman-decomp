@@ -86,6 +86,7 @@ void func_8029931C(void *arg0, void *arg1)
   ParticleVec lower;
   ParticleVec matrix[3];
   u32 alpha;
+  u32 alphaResult;
   ParticleTrail *trail = p->trail;
   f32 scale;
   f32 alphaValue;
@@ -219,10 +220,11 @@ void func_8029931C(void *arg0, void *arg1)
   {
     f32 lim = *((f32 *) 0x215A44);
     if (!(lim <= alphaValue))
-      alpha = (s32) alphaValue;
+      alphaResult = (s32) alphaValue;
     else
-      alpha = ((s32) (alphaValue - lim)) | 0x80000000;
+      alphaResult = ((s32) (alphaValue - lim)) | 0x80000000;
   }
+  alpha = alphaResult;
   color = colors;
   {
     f32 mul = *((f32 *) 0x215A48);
@@ -261,20 +263,21 @@ void func_8029931C(void *arg0, void *arg1)
         spreadStep = inline_fn(spread, (f32) d);
         lim = *((f32 *) 0x215A64);
         if (!(lim <= f))
-          alpha = (s32) f;
+          alphaResult = (s32) f;
         else
-          alpha = ((s32) (f - lim)) | 0x80000000;
+          alphaResult = ((s32) (f - lim)) | 0x80000000;
       }
+      alpha = alphaResult;
       index = trail->index;
       point = (ParticleTrail *) (((u8 *) trail) + (index * (sizeof(ParticleVec))));
-      lower.x = (upper.x = point->points[0].x - p->position.x);
-      lower.y = (upper.y = point->points[0].y - p->position.y);
-      lower.z = (upper.z = point->points[0].z - p->position.z);
-      lower.x -= spread;
+      upper.x = (lower.x = point->points[0].x - p->position.x);
+      upper.y = (lower.y = point->points[0].y - p->position.y);
+      upper.z = (lower.z = point->points[0].z - p->position.z);
       upper.x += spread;
+      lower.x -= spread;
       upper.y += spread;
-      upper.z += spread;
       lower.y -= spread;
+      upper.z += spread;
       lower.z -= spread;
       D_8002C1B0 = func_80296738(0x18);
       if (D_8002C1B0 != NULL)
@@ -301,9 +304,9 @@ void func_8029931C(void *arg0, void *arg1)
             while (0);
           }
           spread += spreadStep;
-          upper.x = (lower.x = point->points[0].x - p->position.x);
-          upper.y = (lower.y = point->points[0].y - p->position.y);
-          upper.z = (lower.z = point->points[0].z - p->position.z);
+          lower.x = (upper.x = point->points[0].x - p->position.x);
+          lower.y = (upper.y = point->points[0].y - p->position.y);
+          lower.z = (upper.z = point->points[0].z - p->position.z);
           lower.x -= spread;
           upper.x += spread;
           upper.y += spread;
@@ -319,8 +322,17 @@ void func_8029931C(void *arg0, void *arg1)
           vertexCount += 4;
         }
 
-        fadeStep = (f32) (alpha / trail->count);
-        fade = (f32) alpha;
+        {
+          u32 quotient = alpha / trail->count;
+          f64 stepValue = (s32) quotient;
+          f64 fadeValue = (s32) alpha;
+          if ((s32) quotient < 0)
+            stepValue += *(f64 *) 0x215A68;
+          if ((s32) alpha < 0)
+            fadeValue += *(f64 *) 0x215A70;
+          fadeStep = (f32) stepValue;
+          fade = (f32) fadeValue;
+        }
         index = 0;
         v = vertices;
         for (i = 0; i < vertexCount; v += 4, i += 4)
@@ -342,7 +354,10 @@ void func_8029931C(void *arg0, void *arg1)
           v[3].s = 0;
           v[3].t = D_8002C1B0->height << 6;
           v[3].rgba = rgba;
-          index = (u32) fade;
+          if (!(*(f32 *) 0x215A78 <= fade))
+            index = (s32) fade;
+          else
+            index = ((s32) (fade - *(f32 *) 0x215A78)) | 0x80000000;
           fade -= fadeStep;
         }
 
@@ -351,4 +366,5 @@ void func_8029931C(void *arg0, void *arg1)
     }
   }
 }
+
 

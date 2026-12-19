@@ -78,6 +78,10 @@ void func_802B2A48(void *arg0) {
     u8 *p8002C1B0;
     RibbonDraw draw;
     s32 spB0;
+    f32 *drawMatrix;
+    volatile u64 framePadBefore;
+    s32 passes;
+    f32 angleStep;
     f32 spC0[3];
     f32 spD0[3];
     f32 spE0[3];
@@ -129,6 +133,7 @@ void func_802B2A48(void *arg0) {
     s32 temp;
     float temp2;
 
+
     temp_v0 = func_80296738(D_8002C844);
     draw.material = temp_v0;
     if (temp_v0 != 0) {
@@ -137,9 +142,9 @@ void func_802B2A48(void *arg0) {
         draw.mesh = func_802968C0(0x20, temp2);
         draw.rotation.x = temp2;
         draw.rotation.y = *(f32 *)0x2169FC;
+        draw.rotation.z = (((Rec_func_802B2A48_arg0 *) arg0)->m8C);
         draw.field6C = 0;
         draw.field68 = 0;
-        draw.rotation.z = (((Rec_func_802B2A48_arg0 *) arg0)->m8C);
         temp_f2 = *(f32 *)0x216A04;
         temp_f0 = ((((Rec_func_802B2A48_arg0 *) arg0)->m30) * *(f32 *)0x216A00) / (((Rec_func_802B2A48_arg0 *) arg0)->m2C);
         if (!(temp_f2 <= temp_f0)) {
@@ -149,17 +154,20 @@ void func_802B2A48(void *arg0) {
         }
         draw.alpha = (u8) var_v1;
         draw.scale = func_802A65D0(arg0, 0.5f, 0.95f);
+        drawMatrix = draw.matrix;
         temp_s1 = arg0 + 0x6C;
-        { func_802A5D00(temp_s1, draw.matrix); }
+        { func_802A5D00(temp_s1, drawMatrix); }
         { func_8025DD7C(&draw, 2, 6, -1); }
         draw.rotation.z = 0.0f;
-        func_802A5D00(temp_s1, draw.matrix);
+        func_802A5D00(temp_s1, drawMatrix);
     }
     if (!((((Rec_func_802B2A48_arg0 *) arg0)->m30) <= 0.0f)) {
         *(F32x3 *)&sp100[6] = D_2169F0;
         temp_fp = (((Rec_func_802B2A48_arg0 *) arg0)->mC);
         D_8002C1B0 = D_80036B9C;
         if (((Rec_func_802B2A48_temp_fp *)temp_fp)->m0 >= 3U) {
+            passes = 2;
+            angleStep = (f32)(360 / passes);
             temp_t5 = (((Rec_func_802B2A48_temp_fp *) temp_fp)->m0) / 3;
             temp_f1 = *(f32 *)0x216A08;
             sp13C = 0xA0;
@@ -189,6 +197,7 @@ for (;;)
                     sp100[6] = 0.0f;
                     if ((sp150_3 - 1) > 0) {
                         sp150_5 = 0xC;
+                        sp150_6 = 0;
                         
                         sp150_4 = sp138;
                         do {
@@ -214,14 +223,14 @@ for (;;)
                             rotateRibbon((F32x3 *)sp128, (F32x3 *)&sp100[6], D_8002D3C0);
                             { func_802A5D00((u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), void **, 4) + sp150_5, draw.matrix); }
                             temp_f2_3 = (sp128[0] * draw.matrix[0]) + (sp128[1] * draw.matrix[1]) + (sp128[2] * draw.matrix[2]);
-                            temp_f4_2 = (sp128[0] * draw.matrix[6]) + (sp128[1] * draw.matrix[7]) + (sp128[2] * draw.matrix[8]);
                             temp_f15_2 = (sp128[0] * draw.matrix[3]) + (sp128[1] * draw.matrix[4]) + (sp128[2] * draw.matrix[5]);
+                            temp_f4_2 = (sp128[0] * draw.matrix[6]) + (sp128[1] * draw.matrix[7]) + (sp128[2] * draw.matrix[8]);
                             sp100[3] = temp_f2_3;
                             sp100[4] = temp_f15_2;
                             sp100[5] = temp_f4_2;
-                            sp100[3] = temp_f2_3 + (M2C_FIELD((sp150_0 * 0xC + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0xC) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.x));
-                            sp100[4] = temp_f15_2 + (M2C_FIELD((sp150_0 * 0xC + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0x10) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.y));
-                            sp100[5] = temp_f4_2 + (M2C_FIELD((sp150_0 * 0xC + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0x14) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.z));
+                            sp100[3] = temp_f2_3 + (M2C_FIELD((sp150_6 + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0xC) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.x));
+                            sp100[4] = temp_f15_2 + (M2C_FIELD((sp150_6 + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0x10) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.y));
+                            sp100[5] = temp_f4_2 + (M2C_FIELD((sp150_6 + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0x14) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.z));
                             *(F32x3 *)&spD0[0] = *(F32x3 *)&sp100[0];
                             *(F32x3 *)&spC0[0] = *(F32x3 *)&spD0[0];
                             spC0[1] += temp_f23;
@@ -253,6 +262,7 @@ for (;;)
                             *(F32x3 *)&spE0[0] = *(F32x3 *)&spF0[0];
                             var_f20 += temp_f25;
                             sp150_5 += 0xC;
+                            sp150_6 += 0xC;
                             temp_f0_3 = spF0[1] - temp_f23;
                             
                             sp150_0 += 1;
@@ -272,8 +282,8 @@ for (;;)
                     }
                     temp_t0 = sp150_2 + 1;
                     sp150_2 = temp_t0;
-                    var_f22 += (f32) (0x168 / 2);
-                    if (temp_t0 < 2) {
+                    var_f22 += angleStep;
+                    if (temp_t0 < passes) {
                         continue;
                     }
                 }
@@ -283,3 +293,4 @@ break;
         }
     }
 }
+

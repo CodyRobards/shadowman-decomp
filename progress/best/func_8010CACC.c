@@ -36,6 +36,8 @@ void func_80234CE8(V3 *, f32);
 void func_8023641C(V3 *, f32);
 void func_8023567C(Trace *,f32);
 
+extern double sqrt(double);
+
 typedef union {
     s32 i;
     f32 f;
@@ -79,7 +81,7 @@ s32 func_8010CACC(s32 unused, Act *arg1, V3 *arg2) {
     tr.hit = 0;
     pm.unkC = 0;
     pm.unk10 = D_212078[D_8007AFF8->type].radius;
-    dist = __builtin_fabs((f64)(step.x * step.x + step.y * step.y + step.z * step.z)) + *(f64 *)0x101FF0;
+    dist = sqrt((f64)(step.x * step.x + step.y * step.y + step.z * step.z)) + *(f64 *)0x101FF0;
     func_80234CDC();
     func_80234CE8(&end, dist);
     func_8023641C(&end, dist);

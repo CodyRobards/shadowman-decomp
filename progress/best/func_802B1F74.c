@@ -82,13 +82,17 @@ void func_802B1F74(Obj802B *arg0)
     s32 idx;
     f32 k;
     f32 f;
+    f32 step;
     u8 r, g, b;
     u32 dr, dg;
     f32 zero;
 
-    zero = 0.0f;
-    fx.unk80 = func_80296738(D_8002C804) + (s32)arg0->m60 * 16;
+    s32 intensity;
+
+    intensity = (s32)arg0->m60 * 16;
+    fx.unk80 = func_80296738(D_8002C804) + intensity;
     if (fx.unk80 != 0) {
+        zero = 0.0f;
         fx.unk24 = arg0->pos.i;
         fx.unk64 = func_802968C0(0x1C, zero);
         fx.unk20 = zero;
@@ -109,8 +113,8 @@ void func_802B1F74(Obj802B *arg0)
             idx = trail->start;
             top[0] = bot[0] = trail->pts[idx].x - arg0->pos.f.x;
             top[1] = bot[1] = trail->pts[idx].y - arg0->pos.f.y;
-            top[2] = bot[2] = trail->pts[idx].z - arg0->pos.f.z;
             k = *(f32 *)0x2169B4;
+            top[2] = bot[2] = trail->pts[idx].z - arg0->pos.f.z;
             top[1] += k;
             bot[1] -= k;
             nv = 0;
@@ -125,11 +129,11 @@ void func_802B1F74(Obj802B *arg0)
                 if (idx == 12) {
                     idx = 0;
                 }
-                bot[0] = top[0] = trail->pts[idx].x - arg0->pos.f.x;
-                bot[1] = top[1] = trail->pts[idx].y - arg0->pos.f.y;
+                top[0] = bot[0] = trail->pts[idx].x - arg0->pos.f.x;
+                top[1] = bot[1] = trail->pts[idx].y - arg0->pos.f.y;
+                top[2] = bot[2] = trail->pts[idx].z - arg0->pos.f.z;
                 top[1] += k;
                 bot[1] -= k;
-                bot[2] = top[2] = trail->pts[idx].z - arg0->pos.f.z;
                 verts[nv + 2].ob[0] = bot[0] - D_8005EA2C->x;
                 verts[nv + 2].ob[1] = bot[1] - D_8005EA2C->y;
                 verts[nv + 2].ob[2] = bot[2] - D_8005EA2C->z;
@@ -143,21 +147,37 @@ void func_802B1F74(Obj802B *arg0)
                 f32 lim;
                 u32 t;
                 x = arg0->m30 / arg0->m2C * *(f32 *)0x2169B8;
+                f = 0.0f;
                 lim = *(f32 *)0x2169BC;
-                if (!(lim <= x)) t = (s32)x; else t = (s32)(x - lim) | 0x80000000;
+                step = *(f32 *)0x2169C0;
+                if (!(lim <= x)) {
+                    t = (s32)x;
+                } else {
+                    t = (s32)(x - lim);
+                    t |= 0x80000000;
+                }
                 r = t;
                 x = arg0->m30 / arg0->m2C * *(f32 *)0x2169C4;
                 lim = *(f32 *)0x2169C8;
-                if (!(lim <= x)) t = (s32)x; else t = (s32)(x - lim) | 0x80000000;
+                if (!(lim <= x)) {
+                    t = (s32)x;
+                } else {
+                    t = (s32)(x - lim);
+                    t |= 0x80000000;
+                }
                 g = t;
                 x = arg0->m30 / arg0->m2C * *(f32 *)0x2169CC;
                 lim = *(f32 *)0x2169D0;
-                if (!(lim <= x)) t = (s32)x; else t = (s32)(x - lim) | 0x80000000;
+                if (!(lim <= x)) {
+                    t = (s32)x;
+                } else {
+                    t = (s32)(x - lim);
+                    t |= 0x80000000;
+                }
                 b = t;
             }
             dr = r / (trail->count - 1);
             dg = g / (trail->count - 1);
-            f = 0.0f;
             for (i = 0; i < nv; i += 4) {
                 if (i == 0) {
                     verts[0].flag = 0;
@@ -223,7 +243,7 @@ void func_802B1F74(Obj802B *arg0)
                 }
                 r -= dr;
                 g -= dg;
-                f += *(f32 *)0x2169C0;
+                f += step;
             }
             func_80222D10(verts, nv, 4, D_8002C1B0, &arg0->pos);
         }

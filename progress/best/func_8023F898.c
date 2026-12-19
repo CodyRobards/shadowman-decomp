@@ -15,12 +15,13 @@ void func_8023F898(f32 *v, f32 *q) {
             q[0] = 0.0f;
             q[1] = 0.0f;
             q[3] = 0.0f;
-        } else {
-            q[0] = *(f32 *)0x2026BC;
-            q[2] = 0.0f;
-            q[3] = 0.0f;
-            q[1] = 0.0f;
+            return;
         }
+        q[1] = 0.0f;
+        q[0] = *(f32 *)0x2026BC;
+        q[2] = 0.0f;
+        q[3] = 0.0f;
+        return;
     } else if (yy == len2) {
         s = *(f32 *)0x2026C0;
         t = s;
@@ -36,7 +37,7 @@ void func_8023F898(f32 *v, f32 *q) {
         len = sqrtf(len2);
         a = len + z;
         xy = x * y;
-        d = zz + xx;
+        d = xx + zz;
         k = sqrtf(d) * a + z * len + d;
         s = a * k;
         t = -y * k + xy * x;

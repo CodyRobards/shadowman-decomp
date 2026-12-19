@@ -43,7 +43,6 @@ void func_8029FE00(void *arg0)
   f32 var_f0_2;
   f32 var_f0_3;
   f32 var_f5;
-  s32 *var_s0;
   u32 var_s1;
   u32 temp_a0_2;
   u32 temp_a1_2;
@@ -89,18 +88,18 @@ void func_8029FE00(void *arg0)
     block_9:
     var_s1 = (s32) var_f0;
 
-    var_s0 = (s32 *) 0x80050000;
     goto block_11;
     block_10:
-    var_s0 = (s32 *) (((((((0x80050000 & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF);
 
     var_s1 = inline_fn(var_f0_2, 0x80000000);
     block_11:
     temp_f21 = *((f32 *) 0x215E58);
 
     temp_f20_2 = ((*((f32 *) (((char *) arg0) + 0x54))) / (*((f32 *) (((char *) arg0) + 0x50)))) * (*((f32 *) 0x215E5C));
-    temp_f22 = (*((f32 *) (((char *) arg0) + 0))) - (func_80113BE0(((f32) ((*((s32 *) (((char *) var_s0) + 0x276C))) * 4)) * temp_f21) * temp_f20_2);
-    temp_f21_2 = (*((f32 *) (((char *) arg0) + 4))) + (func_801132A0(((f32) (2 * (2 * (*((s32 *) (((char *) var_s0) + 0x276C)))))) * temp_f21) * temp_f20_2);
+    temp_f22 = func_80113BE0(((f32) (D_8005276C * 4)) * temp_f21) * temp_f20_2;
+    temp_f22 = (*((f32 *) (((char *) arg0) + 0))) - temp_f22;
+    temp_f21_2 = func_801132A0(((f32) (2 * (2 * D_8005276C))) * temp_f21) * temp_f20_2;
+    temp_f21_2 = (*((f32 *) (((char *) arg0) + 4))) + temp_f21_2;
     p = D_8002C1B0;
     temp_a0 = p->b4;
     temp_a1 = p->b5;
@@ -112,16 +111,16 @@ void func_8029FE00(void *arg0)
     {
       temp_f20_3 = func_8022EC3C(*((f32 *) 0x215E64));
       var_f0_3 = func_8022EC3C(*((f32 *) 0x215E68));
-      var_f5 = temp_f23 + temp_f20_3;
     }
     else
     {
-      var_f5 = 0.0f;
-      var_f5 += temp_f23;
-      var_f0_3 = 0.0f;
+      temp_f20_3 = var_f0_3 = 0.0f;
     }
+    var_f5 = temp_f23 + temp_f20_3;
+    temp_f24 += var_f0_3;
     p2 = D_8002C1B0;
-    func_8021F8CC(temp_f22 - ((f32) ((s32) (p2->b4 >> 1))), temp_f21_2 - ((f32) ((s32) (p2->b5 >> 1))), temp_f22, temp_f21_2, var_f5, temp_f24 + var_f0_3, (s32) p2->b4, (s32) p2->b5, p2->wC, 0, 0, 3, 0xFF, 0xFF, 0xFF, 0x14);
+    func_8021F8CC(temp_f22 - ((f32) ((s32) (p2->b4 >> 1))), temp_f21_2 - ((f32) ((s32) (p2->b5 >> 1))), temp_f22, temp_f21_2, var_f5, temp_f24, (s32) p2->b4, (s32) p2->b5, p2->wC, 0, 0, 3, 0xFF, 0xFF, 0xFF, 0x14);
   }
 }
+
 

@@ -108,7 +108,7 @@ void func_80258170(void *arg0)
         temp_fv0f_c = *((f32 *) (((char *) temp_s4) + 0x10));
         ((__repair_record_temp_s0 *) temp_s0)->field_10 = temp_fv0f_c;
         *((f32 *) (((char *) temp_s1) + 0x28)) = (f32) (((__repair_record_temp_s0 *) temp_s0)->field_4 + temp_fv0f_c);
-        *((f32 *) (((char *) ((__repair_record_temp_s0 *) temp_s0)->field_C) + 0x10)) = (f32) (((__repair_record_temp_s0 *) temp_s0)->field_8 + ((__repair_record_temp_s0 *) temp_s0)->field_10);
+        { f32 base = ((__repair_record_temp_s0 *) temp_s0)->field_8; f32 offset = ((__repair_record_temp_s0 *) temp_s0)->field_10; *((f32 *) (((char *) ((__repair_record_temp_s0 *) temp_s0)->field_C) + 0x10)) = offset + base; }
         ((__repair_record_temp_s0 *) temp_s0)->field_0 = 3;
       }
       while (0);
@@ -204,3 +204,4 @@ void func_80258170(void *arg0)
   }
 
 }
+

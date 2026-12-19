@@ -14,7 +14,7 @@ void func_80235F38(void *);
 extern s32 D_80061A10;
 extern s8 D_8007BD5C;
 extern void *D_8007BD70;
-extern char D_8007DB88[];
+extern f32 D_8007DB8C;
 typedef struct 
 {
   unsigned char pad_0[68];
@@ -40,7 +40,7 @@ inline static float inline_fn2(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
   return (arg0 * arg1) + (arg2 * arg3);
 }
 
-volatile int func_802A75E4(void *arg0, void *arg1)
+void func_802A75E4(void *arg0, void *arg1)
 {
   F32x3 sp10;
   F32x3 sp20;
@@ -61,8 +61,8 @@ volatile int func_802A75E4(void *arg0, void *arg1)
   f32 temp_fv1f;
   f32 temp_fa0;
   f32 temp_fv0f_4;
-  var_v0 = (f32 *) (D_8007DB88 + 4);
-  if (((*((u8 *) (((s8 *) ((((__repair_record_arg0 *) arg0)->field_44 * 0x50) + (*((s32 *) (((s8 *) D_8007BD70) + 8))))) + 0x33))) & 2) || ((*((F32x3 *) (((s8 *) arg0) + 0x54)) = *((F32x3 *) (((s8 *) arg1) + 0xC)), *((F32x3 *) (((s8 *) arg0) + 0x6C)) = D_80036B1C, var_v0 = (f32 *) (D_8007DB88 + 4), ((*((u8 *) (((s8 *) ((((__repair_record_arg0 *) arg0)->field_44 * 0x50) + (*((s32 *) (((s8 *) D_8007BD70) + 8))))) + 0x33))) & 2) != 0)))
+  var_v0 = &D_8007DB8C;
+  if (((*((u8 *) (((s8 *) ((((__repair_record_arg0 *) arg0)->field_44 * 0x50) + (*((s32 *) (((s8 *) D_8007BD70) + 8))))) + 0x33))) & 2) || ((*((F32x3 *) (((s8 *) arg0) + 0x54)) = *((F32x3 *) (((s8 *) arg1) + 0xC)), *((F32x3 *) (((s8 *) arg0) + 0x6C)) = D_80036B1C, var_v0 = &D_8007DB8C, ((*((u8 *) (((s8 *) ((((__repair_record_arg0 *) arg0)->field_44 * 0x50) + (*((s32 *) (((s8 *) D_8007BD70) + 8))))) + 0x33))) & 2) != 0)))
   {
     sp20 = *((F32x3 *) (((s8 *) arg0) + 0x54));
     sp10 = sp20;
@@ -84,17 +84,37 @@ volatile int func_802A75E4(void *arg0, void *arg1)
     D_80061A10 = *((s32 *) (((s8 *) arg1) + 4));
     temp_fs0f_2 = temp_fs0 - temp_fs0f;
     func_80235F38((void *) (*((s32 *) (((s8 *) arg1) + 8))));
-    temp_fv0f_3 = inline_fn2(sp30.z, D_8005EA44, sp30.x, inline_fn());
-    temp_ft3 = -inline_fn();
-    temp_fv0 = -D_8005EA48;
-    temp_fv1_2 = -inline_fn2(sp30.y, D_8005EA40, temp_fv0f_3, temp_fv0);
-    temp_ft2 = (sp30.x * D_8005EA44) + (sp30.z * temp_ft3);
-    temp_fv1f = (temp_fv0f_3 * D_8005EA40) + (sp30.y * D_8005EA48);
-    temp_fa0 = (temp_fv1_2 * D_8005EA40) + (temp_fv1f * D_8005EA48);
-    temp_fv0 = inline_fn2(temp_fv1_2, temp_fv0, temp_fv1f, D_8005EA40);
-    temp_fv0 = (temp_ft2 * temp_ft3) + (temp_fv0 * D_8005EA44);
-    temp_fv0f_4 = inline_fn2(temp_ft2, D_8005EA44, temp_fv0, inline_fn());
+    {
+      f32 cosA, sinA, cosB, sinB, x, y, z;
+      f32 x0, x1, y0, y1, z0, z1, z2, z3;
+      x = sp30.x;
+      cosA = D_8005EA44;
+      x0 = x * cosA;
+      sinA = D_8005EA4C;
+      z = sp30.z;
+      temp_ft3 = -sinA;
+      x1 = z * temp_ft3;
+      y = sp30.y;
+      cosB = D_8005EA40;
+      y0 = y * cosB;
+      z0 = x * sinA;
+      z1 = z * cosA;
+      sinB = D_8005EA48;
+      y1 = y * sinB;
+      temp_fv0f_3 = z0 + z1;
+      temp_fv0 = -sinB;
+      z2 = temp_fv0f_3 * temp_fv0;
+      z3 = temp_fv0f_3 * cosB;
+      temp_ft2 = x0 + x1;
+      temp_fv1_2 = -(y0 + z2);
+      temp_fv1f = y1 + z3;
+      temp_fv0 = temp_fv1_2 * temp_fv0 + temp_fv1f * cosB;
+      temp_fv0f_4 = temp_ft2 * cosA + temp_fv0 * sinA;
+      temp_fv0 = temp_ft2 * temp_ft3 + temp_fv0 * cosA;
+      temp_fa0 = temp_fv1_2 * cosB + temp_fv1f * sinB;
+    }
     ((__repair_record_arg0 *) arg0)->field_58 += (temp_fa0 * temp_fs0f_2) * temp_fs1;
+
     ((__repair_record_arg0 *) arg0)->field_70 = (f32) ((temp_fa0 * temp_fs0) * temp_fs1);
     ((__repair_record_arg0 *) arg0)->field_6C = (f32) ((temp_fv0f_4 * temp_fs0) * temp_fs1);
     ((__repair_record_arg0 *) arg0)->field_74 = (f32) ((temp_fv0 * temp_fs0) * temp_fs1);
@@ -107,4 +127,6 @@ volatile int func_802A75E4(void *arg0, void *arg1)
     D_8007BD5C = 1;
   }
 }
+
+
 

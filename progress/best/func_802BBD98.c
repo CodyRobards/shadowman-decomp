@@ -53,7 +53,7 @@ void func_802BBD98(void)
     Vec3 originalPosition;
     Vec3 testPosition;
     Vec3 originalMotion;
-    ActorSlot *slot;
+    struct SlotCursor { u8 pad[0x20]; ActorSlot slot; } *slot;
     Actor *actor;
     Actor *player;
     u8 *anim;
@@ -65,7 +65,7 @@ void func_802BBD98(void)
     f32 angle;
     f32 radius;
     f32 originalDistance;
-    f32 dx, dy, dz;
+
 
     if (!D_80044EB0.enabled || !D_80044EB0.count || D_80044E90) {
         return;
@@ -78,32 +78,36 @@ void func_802BBD98(void)
     turn = F32(0x217FF4);
     anim = D_80075518;
     player = &D_80075568;
-    slot = (ActorSlot *)((u8 *)&D_80044EB0 + 0x370);
+    slot = (struct SlotCursor *)((u8 *)&D_80044EB0 + 0x370);
     do {
-        if (!slot[i].active) {
+        if (!((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.active) {
             return;
         }
-        actor = slot[i].actor;
-        if (actor != NULL && (*(u16 *)((u8 *)*(void **)((u8 *)actor->model + 0xC) + 0x18) & 2)) {
+        if (((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.actor != NULL &&
+            (*(u16 *)((u8 *)*(void **)((u8 *)((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.actor->model + 0xC) + 0x18) & 2)) {
+            actor = ((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.actor;
             originalMotion = player->savedMotion;
             player->savedMotion.x = 0;
             player->savedMotion.y = 0;
             player->savedMotion.z = 0;
             if (mode[2] == 0) {
                 if (mode[6] == 0) {
-                    func_8023DF7C(player, anim, 0x53, 0xA, duration, flags);
+                    func_8023DF7C(player, D_80075518, 0x53, 0xA, duration, flags);
                 } else {
-                    func_8023DF7C(player, anim, 0x55, 0xA, duration, flags);
+                    func_8023DF7C(player, D_80075518, 0x55, 0xA, duration, flags);
                 }
             } else if (mode[6] == 0) {
-                func_8023DF7C(player, anim, 0x54, 0xA, duration, flags);
+                func_8023DF7C(player, D_80075518, 0x54, 0xA, duration, flags);
             }
 
+            {
+            f32 dx, dy, dz;
             dx = player->position.x - actor->position.x;
             dy = player->position.y - actor->position.y;
             dz = player->position.z - actor->position.z;
             angle = player->yaw - actor->yaw;
-            radius = (f32)__builtin_sqrtd((f64)(dx * dx + dy * dy + dz * dz));
+            radius = (f32)sqrt((f64)(dx * dx + dy * dy + dz * dz));
+            }
             while (angle < 0.0f) {
                 angle += turn;
             }
@@ -127,33 +131,32 @@ player->yaw = angle;
             D_8007BE7C = actor;
             originalPosition = player->position;
             func_802C8DBC();
+            {
+            f32 dx, dz;
             dx = player->position.x - originalPosition.x;
             dz = player->position.z - originalPosition.z;
-            dy = player->position.y - originalPosition.y;
             D_8007BE08.x = dx;
             originalDistance = dx * dx + dz * dz;
             D_8007BE08.z = dz;
-            D_8007BE08.y = dy;
+            D_8007BE08.y = player->position.y - originalPosition.y;
+            }
             if (F32(0x218004) < originalDistance) {
+                f32 dx, dz;
                 D_8007BD94 = -radius;
                 D_8007BE7C = actor;
                 func_802C8DBC();
                 dx = player->position.x - originalPosition.x;
                 dz = player->position.z - originalPosition.z;
-                dy = player->position.y - originalPosition.y;
                 D_8007BE08.x = dx;
                 D_8007BE08.z = dz;
-                D_8007BE08.y = dy;
+                D_8007BE08.y = player->position.y - originalPosition.y;
                 if (originalDistance < dx * dx + dz * dz) {
                     D_8007BD94 = radius;
                     D_8007BE7C = actor;
                     func_802C8DBC();
-                    dx = player->position.x - originalPosition.x;
-                    dy = player->position.y - originalPosition.y;
-                    dz = player->position.z - originalPosition.z;
-                    D_8007BE08.x = dx;
-                    D_8007BE08.y = dy;
-                    D_8007BE08.z = dz;
+                    D_8007BE08.x = player->position.x - originalPosition.x;
+                    D_8007BE08.y = player->position.y - originalPosition.y;
+                    D_8007BE08.z = player->position.z - originalPosition.z;
                 }
                 if (F32(0x218008) < D_8007BE08.x * D_8007BE08.x + D_8007BE08.z * D_8007BE08.z) {
                     D_8007BE7C = NULL;
@@ -173,10 +176,9 @@ player->yaw = angle;
                 return;
             }
             testPosition = D_8007558C;
-            testPosition.y += F32(0x21800C);
             testPosition.x += F32(0x218010);
             testPosition.z += F32(0x218010);
-            testPosition.y += F32(0x218014);
+            testPosition.y = testPosition.y + F32(0x21800C) + F32(0x218014);
             func_802403D4(&D_8007558C, &testPosition, 5.0f);
             if (S32(D_8006A510, 0x78) == 0 ||
                 *(void **)(D_8006A510 + 0x98) != D_8007BE7C->model) {

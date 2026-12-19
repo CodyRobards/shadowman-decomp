@@ -47,6 +47,8 @@ extern CollEntry D_8005EA80[1000];
 extern s32 D_8006196C;
 extern void *D_80061A10;
 
+extern float sqrtf(float);
+
 void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_80239FCC(void *, void *, void *);
 
@@ -54,7 +56,8 @@ void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
 {
     f32 sa[4];
     f32 sb[4];
-    f32 rel[3];
+    f32 rel[4];
+    f32 *relPtr = rel;
     f32 loc[3];
     f32 dx;
     f32 dy;
@@ -62,6 +65,8 @@ void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
 f32 __repair_phase_dz;
     f32 rr;
     f32 scale;
+    f32 rad;
+    f32 broadX, broadY, broadZ, broadRadius;
     CollisionData *cd;
     s16 *src;
 s16 *__repair_phase_src;
@@ -82,26 +87,40 @@ s16 *__repair_phase_src;
     sb[2] = __repair_phase_src[2];
     sb[3] = (u16)__repair_phase_src[3];
 
-    sa[3] += __builtin_fabsf(a->velX * a->velX + a->velY * a->velY + a->velZ * a->velZ);
-    func_8023A0DC(sa[0], sa[1], sa[2], rel, a->mtx);
+    rad = sqrtf(a->velX * a->velX + a->velY * a->velY + a->velZ * a->velZ);
+    sa[3] += rad;
+    func_8023A0DC(sa[0], sa[1], sa[2], relPtr, a->mtx);
     rel[0] = (rel[0] + a->posX) - b->posX;
     rel[1] = (rel[1] + a->posY) - b->posY;
     rel[2] = (rel[2] + a->posZ) - b->posZ;
-    func_80239FCC(rel, loc, b->mtx);
+    func_80239FCC(relPtr, loc, b->mtx);
 
-    rr = sb[3] * sb[3];
-    dx = sb[0] - loc[0];
-    dy = sb[1] - loc[1];
-    dz = sb[2] - loc[2];
-    scale = sa[3] * sa[3] * *(f32 *)0x2023A8;
+    {
+        f32 tmp = sb[3];
+        f32 arad = sa[3];
+        f32 ax, ay, az;
+        broadRadius = tmp * tmp;
+        scale = arad * arad;
+        ax = loc[0];
+        tmp = sb[0] - ax;
+        broadX = tmp * tmp;
+        ay = loc[1];
+        tmp = sb[1] - ay;
+        broadY = tmp * tmp;
+        az = loc[2];
+        tmp = sb[2] - az;
+        broadZ = tmp * tmp;
+        tmp = *(f32 *)0x2023A8;
+        scale = scale * tmp;
+    }
     count--;
-    if (dx * dx + dy * dy + dz * dz < rr + scale) {
+    if (broadX + broadY + broadZ < broadRadius + scale) {
         CollRecord *rec;
         CollPlane *planes;
-        f32 rad = sa[3];
         f32 lx = loc[0];
         f32 ly = loc[1];
         f32 lz = loc[2];
+        rad = sa[3];
         cd = b->coll;
         D_80061A10 = cd;
         rec = (CollRecord *)cd->records;
@@ -110,12 +129,12 @@ s16 *__repair_phase_src;
         for (; count != -1; count--) {
             if (!(rec->flags & 1)) {
                 CollPlane *p = &planes[rec->planeIndex];
-                if (__builtin_fabsf(p->d + (p->nx * lx + p->ny * ly + p->nz * lz)) < rad) {
-                    rr = rec->radius;
-                    rr = rr * rr;
+                if (__builtin_fabsf(((p->nx * lx + p->ny * ly) + p->nz * lz) + p->d) < rad) {
                     dx = lx - rec->x;
                     dy = ly - rec->y;
                     __repair_phase_dz = lz - rec->z;
+                    rr = rec->radius;
+                    rr *= rr;
                     if (dx * dx + dy * dy + __repair_phase_dz * __repair_phase_dz < rr + scale) {
                         if (D_8006196C >= 1000) {
                             return;
@@ -131,3 +150,4 @@ s16 *__repair_phase_src;
         }
     }
 }
+

@@ -66,7 +66,7 @@ s32 func_8022E848(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8
       f32 f1;
       f32 f0;
       k = *((f32 *) 0x20213C);
-      inv = k / __builtin_fabsf((dx * dx) + (dy * dy));
+      inv = k / __builtin_sqrtf((dx * dx) + (dy * dy));
       color = arg4 & 0xFF;
       dx = (dx * inv) * arg2;
       dy = dy * inv;

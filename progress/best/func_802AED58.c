@@ -45,7 +45,7 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
     }
     if (arg1 == 0) {
         f32 *n = arg2->unk0->unk1C[arg2->unk4->unk8];
-        ang[0] = func_8011B7E0(__builtin_fabsf(n[0] * n[0] + n[2] * n[2]), -n[1]);
+        ang[0] = func_8011B7E0(__builtin_sqrtf(n[0] * n[0] + n[2] * n[2]), -n[1]);
         ang[1] = func_8011B7E0(-n[0], -n[2]);
         ang[2] = 0.0f;
         func_8025DAB8(ang, mtx);

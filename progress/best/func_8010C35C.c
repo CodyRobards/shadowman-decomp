@@ -6,10 +6,10 @@ typedef struct {
 extern f64 sqrt(f64);
 extern void func_8010B470(f32);
 s32 func_8010C170(void *, s32);
-s16 func_8010C8C8(s32 *, f32);
+s16 func_8010C8C8(f32 *, f32);
 extern char *D_80036944;
 extern char *D_8006A4FC;
-extern s32 D_8007558C;
+extern f32 D_8007558C[3];
 extern s16 D_8007B0A2;
 #define C1F80 (*(f32 *)0x101F80)
 #define C1F88 (*(f64 *)0x101F88)
@@ -24,7 +24,7 @@ extern s16 D_8007B0A2;
 
 s32 func_8010C35C(R_C35C *r) {
     if (r->m2C == -2) {
-        D_8007B0A2 = func_8010C8C8(&D_8007558C, 2000.0f);
+        D_8007B0A2 = func_8010C8C8(D_8007558C, 2000.0f);
         r->m2C = D_8007B0A2;
     }
     if (r->m2C >= 0) {
@@ -73,7 +73,8 @@ s32 func_8010C35C(R_C35C *r) {
                 if (!(v < C1F90) && v < C1F94) {
                     v = C1F94;
                 }
-                lim = c90 * C1F9C;
+                lim = C1F9C;
+                lim = c90 * lim;
                 r->m20 = (dot + C1FA0) * lim;
                 lim = C1FA4;
                 if (r->m20 > lim) {

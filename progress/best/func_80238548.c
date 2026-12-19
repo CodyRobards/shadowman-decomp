@@ -14,11 +14,21 @@ static inline void transform(Vec *out, SVec *in, f32 (*m)[3]) {
     f32 x = in->x;
     f32 y = in->y;
     f32 z = in->z;
-    f32 ox = x * m[0][0] + y * m[0][1] + z * m[0][2] + m[3][0];
-    f32 oy = x * m[1][0] + y * m[1][1] + z * m[1][2] + m[3][1];
-    out->x = ox;
+    f32 x0 = x * m[0][0];
+    f32 x1 = x * m[1][0];
+    f32 y0 = y * m[0][1];
+    f32 y1 = y * m[1][1];
+    f32 z1 = z * m[1][2];
+    f32 oy = x1 + y1 + z1 + m[3][1];
+    f32 z0 = z * m[0][2];
+    f32 tx = m[3][0];
+    f32 x2, y2, z2;
     out->y = oy;
-    out->z = x * m[2][0] + y * m[2][1] + z * m[2][2] + m[3][2];
+    x2 = x * m[2][0];
+    y2 = y * m[2][1];
+    z2 = z * m[2][2];
+    out->x = x0 + y0 + z0 + tx;
+    out->z = x2 + y2 + z2 + m[3][2];
 }
 
 void func_80238548(Obj *obj) {
@@ -68,3 +78,4 @@ void func_80238548(Obj *obj) {
         }
     }
 }
+

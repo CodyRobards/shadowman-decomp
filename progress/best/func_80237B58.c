@@ -26,7 +26,13 @@ s32 func_8023A048();
 void func_80237B58(void *arg0, void *arg1) {
     f32 sp10[3];
     f32 sp20[3];
-    f32 sp30[3];
+    volatile f32 sp30[3];
+    f32 inverseLength;
+    f32 minProjection;
+    f32 zero;
+    s32 intensity;
+    s8 *colors;
+    s8 *endComponents;
     f32 temp_fs0;
     f32 temp_fs0f;
     f32 temp_fs2;
@@ -55,15 +61,14 @@ void func_80237B58(void *arg0, void *arg1) {
     s32 var_s4;
     s32 var_v0;
     u8 *temp_v0;
-    char *var_s3;
+    u8 *var_s3;
     void *temp_a0;
     
     void *temp_s2;
     void *var_a3;
-    void *var_v1;
-    void *var_v1_2;
-    void *var_v1_3;
-    void *var_v1_4;
+    s32 var_v1_2;
+    s32 var_v1_3;
+    s32 var_v1_4;
 
     temp_s2 = M2C_FIELD(arg0, s32 **, 0x64);
     var_s4 = 0;
@@ -86,39 +91,53 @@ void func_80237B58(void *arg0, void *arg1) {
         temp_fv0 = (f32) M2C_FIELD(temp_s2, u16 *, 0x12);
         temp_fs0 = temp_fv0 + temp_ft1f;
         temp_ft0_2 = (temp_ft0 * temp_fv1f) + (temp_ft1 * temp_fv1) + (temp_ft0f * temp_fv0f);
-        if (!((temp_fs0 * temp_fs0) < ((temp_fv1f * temp_fv1f) + (temp_fv1 * temp_fv1) + (temp_fv0f * temp_fv0f))) && (!(temp_ft0_2 < 0.0f) || !((temp_fv0 * temp_fv0) < (temp_ft0_2 * temp_ft0_2)))) {
-            temp_fs2f = M2C_FIELD(arg1, f32 *, 0x14);
+        if ((temp_fs0 * temp_fs0) < ((temp_fv1f * temp_fv1f) + (temp_fv1 * temp_fv1) + (temp_fv0f * temp_fv0f))) return;
+        zero = 0.0f;
+        if (temp_ft0_2 < zero) {
+            f32 dotSquared = temp_ft0_2 * temp_ft0_2;
+            f32 radiusSquared = temp_fv0 * temp_fv0;
+            if (radiusSquared < dotSquared) return;
+        }
+        {
+            f32 outerRadius = M2C_FIELD(arg1, f32 *, 0x10);
+            f32 innerRadius = M2C_FIELD(arg1, f32 *, 0x14);
             temp_a0 = arg0 + 0x34;
-            temp_fs3 = (M2C_FIELD(arg1, f32 *, 0x10) - temp_fs2f) / temp_ft1f;
+            temp_fs3 = (outerRadius - innerRadius) / temp_ft1f;
             temp_fs2 = M2C_FIELD(arg1, f32 *, 0x18) * *(f32 *)0x202454;
             
+            temp_fs2f = innerRadius;
             func_80239FCC(sp10, sp10, temp_a0);
-            sp20[0] = M2C_FIELD(arg1, f32 *, 0);
-            sp20[1] = M2C_FIELD(arg1, f32 *, 4);
-            sp20[2] = M2C_FIELD(arg1, f32 *, 8);
-            func_8023A048(sp20, sp20, temp_a0);
-            var_a1 = M2C_FIELD(temp_s2, s16 **, 0x18);
+            *(struct Position { f32 x, y, z; } *)sp20 = *(struct Position *)arg1;
             temp_fs0f = *(f32 *)0x202458;
-            var_a0 = M2C_FIELD(temp_s2, u16 *, 0x32) - 1;
-             if (var_a0 != -1) {
+            inverseLength = temp_fs0f / temp_ft1f;
+            func_8023A048(sp20, sp20, temp_a0);
+            var_a1 = M2C_FIELD(temp_s2, char **, 0x18);
+            var_a0 = M2C_FIELD(temp_s2, u16 *, 0x32);
+            if (--var_a0 != -1) {
+                minProjection = *(f32 *)0x20245C;
+                endComponents = (s8 *)var_a1 + 4;
                 do {
                     temp_ft1f_2 = (f32) *(s16 *)var_a1 - sp20[0];
                     sp30[0] = temp_ft1f_2;
-                    temp_ft1_2 = (f32) M2C_FIELD(((void *) (var_a1 + 4)), s16 *, -2) - sp20[1];
+                    temp_ft1_2 = (f32) M2C_FIELD(endComponents, s16 *, -2) - sp20[1];
                     sp30[1] = temp_ft1_2;
-                    temp_ft0f_2 = (f32) M2C_FIELD(((void *) (var_a1 + 4)), s16 *, 0) - sp20[2];
+                    temp_ft0f_2 = (f32) M2C_FIELD(endComponents, s16 *, 0) - sp20[2];
                     temp_ft0_3 = (sp10[0] * temp_ft1f_2) + (sp10[1] * temp_ft1_2) + (sp10[2] * temp_ft0f_2);
                     var_v0 = 0;
-                    sp30[2] = temp_ft0f_2;
-                    if ((*(f32 *)0x20245C < temp_ft0_3) && (temp_ft0_3 < temp_ft1f)) {
+                    if (!(minProjection < temp_ft0_3)) {
+                        sp30[2] = temp_ft0f_2;
+                    } else {
+                        sp30[2] = temp_ft0f_2;
+                    }
+                    if ((minProjection < temp_ft0_3) && (temp_ft0_3 < temp_ft1f)) {
                         var_fv1 = ((temp_ft1f_2 * temp_ft1f_2) + (temp_ft1_2 * temp_ft1_2) + (temp_ft0f_2 * temp_ft0f_2)) - (temp_ft0_3 * temp_ft0_3);
-                        if (var_fv1 < 0.0f) {
-                            var_fv1 = 0.0f;
+                        if (var_fv1 < zero) {
+                            var_fv1 = zero;
                         }
                         temp_fv0f_2 = temp_fs2f + (temp_ft0_3 * temp_fs3);
                         if (var_fv1 < (temp_fv0f_2 * temp_fv0f_2)) {
                             temp_fv1f_2 = temp_fs0f - (sqrtf(var_fv1) / temp_fv0f_2);
-                            var_v0 = (s32) (temp_fv1f_2 * temp_fv1f_2 * (temp_fs0f - (temp_ft0_3 * (temp_fs0f / temp_ft1f))) * temp_fs2);
+                            var_v0 = (s32) (temp_fv1f_2 * temp_fv1f_2 * (temp_fs0f - (temp_ft0_3 * inverseLength)) * temp_fs2);
                             if (var_v0 != 0) {
                                 var_s4 += 1;
                             }
@@ -126,40 +145,41 @@ void func_80237B58(void *arg0, void *arg1) {
                     }
                     *(u8 *)var_s3 = (u8) var_v0;
                     var_s3 += 1;
+                    endComponents += 6;
                     var_a1 += 6;
-                    var_a0 -= 1;
-                } while (var_a0 != -1);
+                } while (--var_a0 != -1);
             }
             if (var_s4 != 0) {
-                var_a3 = M2C_FIELD(temp_s2, s32 **, 0x20);
-                var_a2 = M2C_FIELD(temp_s2, u16 *, 0x36) - 1;
-                if (var_a2 != -1) {
+                var_a3 = M2C_FIELD(temp_s2, s8 **, 0x20);
+                colors = M2C_FIELD(temp_s2, s8 **, 0x28);
+                var_a2 = M2C_FIELD(temp_s2, u16 *, 0x36);
+                if (--var_a2 != -1) {
                     do {
-                        var_a1 = (s16 *) temp_v0[M2C_FIELD(var_a3, u16 *, 0)];
-                        if (var_a1 != NULL) {
-                            temp_a0 = M2C_FIELD(temp_s2, s32 *, 0x28) + (M2C_FIELD(var_a3, u16 *, 4) * 8);
-                            var_v1_2 = M2C_FIELD(temp_a0, u8 *, 4) + var_a1;
+                        intensity = temp_v0[M2C_FIELD(var_a3, u16 *, 0)];
+                        if (intensity != 0) {
+                            s8 *color = colors + (M2C_FIELD(var_a3, u16 *, 4) * 8);
+                            var_v1_2 = M2C_FIELD(color, u8 *, 4) + intensity;
                             if ((s32) var_v1_2 >= 0x100) {
-                                var_v1_2 = (void *)0xFF;
+                                var_v1_2 = 0xFF;
                             }
-                            M2C_FIELD(temp_a0, u8 *, 4) = (u8) var_v1_2;
-                            var_v1_3 = M2C_FIELD(temp_a0, u8 *, 5) + var_a1;
+                            M2C_FIELD(color, u8 *, 4) = (u8) var_v1_2;
+                            var_v1_3 = M2C_FIELD(color, u8 *, 5) + intensity;
                             if ((s32) var_v1_3 >= 0x100) {
-                                var_v1_3 = (void *)0xFF;
+                                var_v1_3 = 0xFF;
                             }
-                            M2C_FIELD(temp_a0, u8 *, 5) = (u8) var_v1_3;
-                            var_v1_4 = M2C_FIELD(temp_a0, u8 *, 6) + var_a1;
+                            M2C_FIELD(color, u8 *, 5) = (u8) var_v1_3;
+                            var_v1_4 = M2C_FIELD(color, u8 *, 6) + intensity;
                             if ((s32) var_v1_4 >= 0x100) {
-                                var_v1_4 = (void *)0xFF;
+                                var_v1_4 = 0xFF;
                             }
-                            M2C_FIELD(temp_a0, u8 *, 6) = (u8) var_v1_4;
+                            M2C_FIELD(color, u8 *, 6) = (u8) var_v1_4;
                         }
                         var_a3 += 6;
-                        var_a2 -= 1;
-                    } while (var_a2 != -1);
+                    } while (--var_a2 != -1);
                 }
-                func_8021E3BC(temp_v0, (u8) var_a1, var_a2, var_a3);
+                func_8021E3BC(temp_v0);
             }
         }
     }
 }
+

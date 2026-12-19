@@ -9,6 +9,7 @@ s32 func_802203FC(s32 dl, Rec *rec)
 {
   f32 f;
   s16 count;
+  s16 rows;
   s16 rowH;
   s16 step;
   s16 i;
@@ -21,15 +22,15 @@ s32 func_802203FC(s32 dl, Rec *rec)
     f = rec->w;
     f *= D_800569E0[rec->type];
     numerator = *(f32 *)0x2000F4;
-    f = numerator / f;
+    rows = (s16)(numerator / f);
   } else {
     f32 numerator;
     f = rec->w;
     f *= D_800569E0[rec->type];
     numerator = *(f32 *)0x2000F8;
-    f = numerator / f;
+    rows = (s16)(numerator / f);
   } } while (0);
-  count = (s16)rec->h / (s16)f;
+  count = (s16)rec->h / rows;
   rowH = (s16)rec->h / count;
   y = rec->y;
   data = rec->data;
@@ -54,4 +55,5 @@ s32 func_802203FC(s32 dl, Rec *rec)
   }
   return dl;
 }
+
 
