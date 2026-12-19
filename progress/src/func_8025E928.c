@@ -76,10 +76,13 @@ void func_8025E928(void)
     }
   }
   __base_D_80074C3C = &D_80074C3C;
-  do { (*__base_D_80074C3C) = -1; D_80075F58.unk8 = -1;
+  do { Unk75F58 *reset;
+  (*__base_D_80074C3C) = -1;
+  reset = &D_80075F58;
   __base_D_209890 = D_209890;
   mode = (__base_D_209890 + D_80074BB0)->unk8;
-  D_80075F58.unkA = -1;
+  reset->unk8 = -1;
+  reset->unkA = -1;
   if (mode == 0)
   {
     if (D_80030630[D_80074C3A[0]].unk0 == 7)
