@@ -57,9 +57,10 @@ void func_802B4218(Obj *arg0)
   arg0->f94 = (f32) (func_8022EC3C(temp_fs0) + temp_fs0);
   temp_fv0 = func_8022EC3C(temp_fs0) + temp_fs0;
   arg0->f50 |= 2;
-  pitch = *((s16 *) 0x216C1C);
+  { extern s16 D_00216C1C; pitch = D_00216C1C; }
   arg0->f51 = 0;
   arg0->f98 = temp_fv0;
   arg0->f1C = func_80109918(arg0->f54, 0x7F, pitch);
 }
+
 
