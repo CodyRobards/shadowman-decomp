@@ -13310,15 +13310,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:3c93e43fcd40725ba922eeee47db5ff7ccbd992858bfb5f79ba9961d9b010c5f"
  },
  {
-  "function": "func_802662B4",
-  "text": "Releasing now, not at the 10-compile limit: this session cannot get closer to a match. The machine draft is not usable C (bogus literal-address globals such as *(f32*)0x20DEE4 and 0x216C08, and a 144-byte union frame), and the target's 0xC0-byte frame with about 18 mul.s/f20 transform blocks needs a full rewrite from get_assembly. My 2 compiles were a stub (131 of 268 insns) and one compile error. Saved best (23040) is untouched.\nNext step: get_candidate(base=\"saved_best\"), then rebuild the full control flow from get_assembly. Start with the arg0 split, the D_80075568 transform block and the D_8006A510 goto block. Check the frame layout before tuning registers.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795543850.4138901,
-  "score_before": 24507,
-  "score_after": 24507,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
- },
- {
   "function": "func_80267600",
   "text": "Reconstructed and improved the saved draft from 7132 to 6279. A pad buffer `u8 sp[48]` yields target 0x50 frame. Typing `sp24`/`sp28` as f32 removed integer-to-float conversions and reduced score to 6379. Casting `D_80075568 + 0x24` to byte pointer improved score to 6279; second occurrence gave same score, with 8 mismatch sites removed and one introduced. Volatile D_800754F0 store had no impact. `u8 sp[64]` produced 0x60 frame; `sp[32]` produced 0x40 and was worse. Changing D_80075568 declaration to incomplete u8 array failed compile. Current candidate includes both byte-pointer casts and is at 6279.\nType-corrected float stack aliases, adjusted frame pad, and byte-pointer casts for both +0x24 call arguments.\nScore best 6279 (down from 7132); second cast kept score equal but removed 8 target mismatches and introduced one; frame experiment sp[32] was worse and was not retained.",
   "by": "codex-gpt-6-luna-low-4",
@@ -70499,15 +70490,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:930e23a7ddb1a1cab8f217e5618e42eeecc2bbecb4064a92bbf49fa44c00f24c"
  },
  {
-  "function": "func_802662B4",
-  "text": "Session result: try_local_repairs on ed26dabad555 gave a new best, 7654 (variant 6, loop_address_hoist: hoist &D_8006A510 into a local before the 0x78/0x80/0x84/0x88 reads). Candidate to inherit: revision a66bc9f27a289157368c. Still open: frame is 0x98 in the candidate versus 0xC0 in the target (save slots and sp18/sp28/sp38/sp48/sp58/sp98 layout are wrong), and the first-block ordering differs. Variants 4/5 (0x3F800000 to 1.0f in func_802401D0/func_8022B114 args) were neutral. Next step: enlarge the stack frame to 0xC0 by adding the missing local arrays (sp48/sp58 are 0xC-byte copies; the target has 0x48 and 0x58 offsets), then recompile from a66bc9f27a289157368c.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795874208.5840058,
-  "score_before": 8759,
-  "score_after": 7654,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
- },
- {
   "function": "func_80258470",
   "text": "Compiled once this session. My stub (revision f50add8117b6a42c889a, 25 insns, score 28645) is worse than the saved best (3120), so the saved best is the starting point; do not build on the stub. The target is 295 insns with a 0x28 frame, a multi-way state switch on the byte at arg0+0x8 -> +0x6C -> +0 (cases 0-4 with fallthrough), and a loop over the object list at D_800698A0. Next step: get_candidate(base=\"saved_best\") and rebuild the state switch from the target's branch layout, compiling once after the switch skeleton before fixing registers.",
   "by": "claude-haiku-low-2",
@@ -81950,15 +81932,6 @@
   "score_before": 8079,
   "score_after": 5142,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cdfe80be73ff5fc0a48718378795c8002abb1a9e6278134a10b275be743cc1d4"
- },
- {
-  "function": "func_802662B4",
-  "text": "Not matched. Target frame is 0xC0 (sw $s1,0xac; sw $ra,0xb0; sdc1 $f20,0xb8) with about 268 instructions. The saved draft (score 5747 best) emits a 0x68 frame in my stub compile, and the draft's literal-address globals (*(f32*)0x20DEE4, 0x20DEE8, 0x216C08) are not real symbols yet. A stub with only the two func_8011BA20 calls scores 25515, so it is not a usable base. Next step: restore saved_best, then fix the frame size to 0xC0 and the callee-saved set ($s0,$s1,$ra,$f20) before tuning the switch on arg0 (cases 0/1 call func_8023E724 with D_80075518) and the transform blocks using mul.s with $f20.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795959265.8627472,
-  "score_before": 5882,
-  "score_after": 5882,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
  },
  {
   "function": "func_80280478",
@@ -95872,15 +95845,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2dabae0aa16d4278a8940dfc7235f442de2880d18dfd7e66dc81154eb807bf50"
- },
- {
-  "function": "func_802662B4",
-  "text": "Latest claim diagnostic: baseline candidate revision 58cffab34d03b130abf7 rechecked 5562. Two try_local_repairs batches did not improve (equal/regressed), and the claim got auto-released after 4 variants. Target frame is 0xC0 (s1 0xAC, s0 0xA8, ra 0xB0, fs0 0xB8), candidate frame 0x98 (s1 0x84). First 90 target assembly lines show live stack vectors at offsets 0x18, 0x28, 0x38 and input scratch at 0x48/0x58; likely draft array/spill layout is undersized. Target copies three words from sp+0x48 or +0x58 into sp+0x18 before func_8023E724, then copies result to sp+0x28; later results at sp+0x38. Preserve candidate for future use but prioritize matching stack lifetime/layout by tying frame extent to exact stack locals/save regs.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796197677.288792,
-  "score_before": 12193,
-  "score_after": 5562,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
  },
  {
   "function": "func_8024DC54",
@@ -126772,15 +126736,6 @@
   "score_after": 2065
  },
  {
-  "function": "func_802662B4",
-  "text": "Revision 2c4c5af253d2bd47921d scored 825, 268 instructions and exact 0xC0 frame. The full 4x3 output is required because the exact callee writes the last three floats. Repeated if-arm calls reproduce direct $a0 loading. Named y/z plus one-shot scopes on the first two direct stores fix the output base and store scheduling. Residuals: static matrix base is $v0 instead of $s0, dir base is $v1 instead of $v0, and the z load precedes the first multiply; tail effect table scales arg0 too early and the s16 load uses $a2 as its base. Next step: share a single function-scope transform pointer for both matrix arms so the call-spanning stack-matrix arm may allocate the static-matrix arm to $s0 too. Keep the 4x3 frame.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796604682.2909694,
-  "score_before": 12193,
-  "score_after": 825,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
- },
- {
   "function": "func_8024ACE0",
   "text": "Not worked this session (low effort, session ended without a compile). Saved best 4388 (rev 274205e5407f21ef14e5) uses invalid *(f32*)0x202E3C ROM-literal casts and a volatile long long return type. Next step: replace them with f32 literals/externs for D_80074BC0 scaling constants, make it void, and fix the prologue so $s3=arg0 is saved first.",
   "by": "claude-sonnet-5-5-low-1",
@@ -140733,15 +140688,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:1f3151d50d6143ed07d0220b1b1b94e941e82e4d4c7757c2b6050b812a3aa5db"
  },
  {
-  "function": "func_802662B4",
-  "text": "Revision 4714234e67e4681020a (score 395, 98.5%, 9 rows) \u2014 one shared `f32 (*m)[3];` at function top assigned in BOTH matrix branches, and per-branch `Vec662B4 *in = &dir;` (arg0 lands in $s1, m in $s0, in in $v0 \u2014 target shape). Remaining 3 diffs, each with a known fix: (1) target hoists `addiu $a0,$sp,0x98` (&origin) into the bnez delay slot before `addiu $s0,$sp,0x68` (m=matrix) inside the else branch \u2014 try reordering origin/m assignments or a one-shot scope; (2) `effect = &D_80075508[arg0]` \u2014 target emits `lui/addiu v0 (D_80075508); sll v1,$s1,2; addu s0,v1,v0` (index operand first); mine emits sll before lui and addu s0,v0,v1 \u2014 try `effect = D_80075508 + arg0;` spelling; (3) `*(s16 *)0x216C08` as 3rd call arg coalesces lui into $a2 \u2014 target loads address into $v0 first: declare `extern s16 D_216C08;` and pass the symbol (matches accepted proposal #30064771713 pattern). Frame target 0xC0 (s0 0xA8, s1 0xAC, ra 0xB0, fs0 0xB8).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796872695.8707147,
-  "score_before": 470,
-  "score_after": 395,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
- },
- {
   "function": "func_8028D6A0",
   "text": "Best e23e6ce4cc94625506b7=4470. Fixes in: goto tail for both PU16(0x92)==0 arms, gp[9..11] for D_80075568, deleted duplicate 0x78 stores, if(fa<cmp), (s32,f32) prototype passing f6c. Remaining regalloc/order only. Avoid: inlining consts (6505), union f6c (6335).",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -142202,15 +142148,6 @@
   "score_before": 2870,
   "score_after": 2870,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5717b0654e85fe2982c7d13b02e3a92d9c1d0164b7a80cb3bfbe56974cd0684c"
- },
- {
-  "function": "func_802662B4",
-  "text": "240->220: hoisted op=&origin before D_800755F8 test fixed rows 99/135. Remaining 4 rows: sll $v1,$s1,2 scheduled in beqz delay slot (target after lui/addiu D_80075508), and lui/lh for 0x216C08 in $a2 (target lui $v0, lh $a2,0x6c08($v0)).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796882900.87214,
-  "score_before": 240,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
  },
  {
   "function": "func_802A85F4",
@@ -152267,15 +152204,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5717b0654e85fe2982c7d13b02e3a92d9c1d0164b7a80cb3bfbe56974cd0684c"
  },
  {
-  "function": "func_802662B4",
-  "text": "Near match 160, only 2 register rows differ. Target reuses $v0 (dead result of func_802A5EC4, copied to $s0) as lui scratch; candidate uses $a2. Matched donor func_80265F64 (77% similar) available. Earlier handoffs claimed 220/395 under different headers.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797493606.436053,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
- },
- {
   "function": "func_802BC4F0",
   "text": "Best: saved_best rev 43d9b96dfac9fd1a2071 = 200 (one opcode only: target sqrt.s vs our abs.s from fabs macro). Real sqrt (__builtin_sqrtf/sqrtf) = 965, double sqrt 1000, +0.0f 365, dz-after-sqrt 930: GCC schedules sqrt.s high-latency and reschedules 19 rows. Local repairs/families/pragma tried, all worse or rejected. Do not repeat.",
   "by": "opencode-hy4-flash-13",
@@ -156521,5 +156449,77 @@
   "score_before": 120,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:556db1e988aa347ee30af742a56cfc3c68450b9314d31712ff47bfd46d65c556"
+ },
+ {
+  "function": "func_802662B4",
+  "text": "Releasing now, not at the 10-compile limit: this session cannot get closer to a match. The machine draft is not usable C (bogus literal-address globals such as *(f32*)0x20DEE4 and 0x216C08, and a 144-byte union frame), and the target's 0xC0-byte frame with about 18 mul.s/f20 transform blocks needs a full rewrite from get_assembly. My 2 compiles were a stub (131 of 268 insns) and one compile error. Saved best (23040) is untouched.\nNext step: get_candidate(base=\"saved_best\"), then rebuild the full control flow from get_assembly. Start with the arg0 split, the D_80075568 transform block and the D_8006A510 goto block. Check the frame layout before tuning registers.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795543850.4138901,
+  "score_before": 24507,
+  "score_after": 24507,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
+ },
+ {
+  "function": "func_802662B4",
+  "text": "Session result: try_local_repairs on ed26dabad555 gave a new best, 7654 (variant 6, loop_address_hoist: hoist &D_8006A510 into a local before the 0x78/0x80/0x84/0x88 reads). Candidate to inherit: revision a66bc9f27a289157368c. Still open: frame is 0x98 in the candidate versus 0xC0 in the target (save slots and sp18/sp28/sp38/sp48/sp58/sp98 layout are wrong), and the first-block ordering differs. Variants 4/5 (0x3F800000 to 1.0f in func_802401D0/func_8022B114 args) were neutral. Next step: enlarge the stack frame to 0xC0 by adding the missing local arrays (sp48/sp58 are 0xC-byte copies; the target has 0x48 and 0x58 offsets), then recompile from a66bc9f27a289157368c.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795874208.5840058,
+  "score_before": 8759,
+  "score_after": 7654,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
+ },
+ {
+  "function": "func_802662B4",
+  "text": "Not matched. Target frame is 0xC0 (sw $s1,0xac; sw $ra,0xb0; sdc1 $f20,0xb8) with about 268 instructions. The saved draft (score 5747 best) emits a 0x68 frame in my stub compile, and the draft's literal-address globals (*(f32*)0x20DEE4, 0x20DEE8, 0x216C08) are not real symbols yet. A stub with only the two func_8011BA20 calls scores 25515, so it is not a usable base. Next step: restore saved_best, then fix the frame size to 0xC0 and the callee-saved set ($s0,$s1,$ra,$f20) before tuning the switch on arg0 (cases 0/1 call func_8023E724 with D_80075518) and the transform blocks using mul.s with $f20.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795959265.8627472,
+  "score_before": 5882,
+  "score_after": 5882,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
+ },
+ {
+  "function": "func_802662B4",
+  "text": "Latest claim diagnostic: baseline candidate revision 58cffab34d03b130abf7 rechecked 5562. Two try_local_repairs batches did not improve (equal/regressed), and the claim got auto-released after 4 variants. Target frame is 0xC0 (s1 0xAC, s0 0xA8, ra 0xB0, fs0 0xB8), candidate frame 0x98 (s1 0x84). First 90 target assembly lines show live stack vectors at offsets 0x18, 0x28, 0x38 and input scratch at 0x48/0x58; likely draft array/spill layout is undersized. Target copies three words from sp+0x48 or +0x58 into sp+0x18 before func_8023E724, then copies result to sp+0x28; later results at sp+0x38. Preserve candidate for future use but prioritize matching stack lifetime/layout by tying frame extent to exact stack locals/save regs.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796197677.288792,
+  "score_before": 12193,
+  "score_after": 5562,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
+ },
+ {
+  "function": "func_802662B4",
+  "text": "Revision 2c4c5af253d2bd47921d scored 825, 268 instructions and exact 0xC0 frame. The full 4x3 output is required because the exact callee writes the last three floats. Repeated if-arm calls reproduce direct $a0 loading. Named y/z plus one-shot scopes on the first two direct stores fix the output base and store scheduling. Residuals: static matrix base is $v0 instead of $s0, dir base is $v1 instead of $v0, and the z load precedes the first multiply; tail effect table scales arg0 too early and the s16 load uses $a2 as its base. Next step: share a single function-scope transform pointer for both matrix arms so the call-spanning stack-matrix arm may allocate the static-matrix arm to $s0 too. Keep the 4x3 frame.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796604682.2909694,
+  "score_before": 12193,
+  "score_after": 825,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
+ },
+ {
+  "function": "func_802662B4",
+  "text": "Revision 4714234e67e4681020a (score 395, 98.5%, 9 rows) \u2014 one shared `f32 (*m)[3];` at function top assigned in BOTH matrix branches, and per-branch `Vec662B4 *in = &dir;` (arg0 lands in $s1, m in $s0, in in $v0 \u2014 target shape). Remaining 3 diffs, each with a known fix: (1) target hoists `addiu $a0,$sp,0x98` (&origin) into the bnez delay slot before `addiu $s0,$sp,0x68` (m=matrix) inside the else branch \u2014 try reordering origin/m assignments or a one-shot scope; (2) `effect = &D_80075508[arg0]` \u2014 target emits `lui/addiu v0 (D_80075508); sll v1,$s1,2; addu s0,v1,v0` (index operand first); mine emits sll before lui and addu s0,v0,v1 \u2014 try `effect = D_80075508 + arg0;` spelling; (3) `*(s16 *)0x216C08` as 3rd call arg coalesces lui into $a2 \u2014 target loads address into $v0 first: declare `extern s16 D_216C08;` and pass the symbol (matches accepted proposal #30064771713 pattern). Frame target 0xC0 (s0 0xA8, s1 0xAC, ra 0xB0, fs0 0xB8).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796872695.8707147,
+  "score_before": 470,
+  "score_after": 395,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
+ },
+ {
+  "function": "func_802662B4",
+  "text": "240->220: hoisted op=&origin before D_800755F8 test fixed rows 99/135. Remaining 4 rows: sll $v1,$s1,2 scheduled in beqz delay slot (target after lui/addiu D_80075508), and lui/lh for 0x216C08 in $a2 (target lui $v0, lh $a2,0x6c08($v0)).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796882900.87214,
+  "score_before": 240,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
+ },
+ {
+  "function": "func_802662B4",
+  "text": "Near match 160, only 2 register rows differ. Target reuses $v0 (dead result of func_802A5EC4, copied to $s0) as lui scratch; candidate uses $a2. Matched donor func_80265F64 (77% similar) available. Earlier handoffs claimed 220/395 under different headers.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797493606.436053,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
  }
 ]
