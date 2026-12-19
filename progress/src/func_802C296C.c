@@ -45,13 +45,16 @@ void func_802C296C(void) {
         D_8007BDE8.cur = D_8007BDE8.b;
         return;
     }
-    D_8004588C = 2;
+     { f32 value = *(f32 *)0x218380;
+    ent = ((volatile Sel296C *)&D_8007BDE8)->cur;
+    *(volatile s32 *)&D_8004588C = 2;
     D_8007BE70.unk4 = 0;
-    D_8007BEB4 = *(f32 *)0x218380;
-    D_80044E9C = *(f32 *)0x218384;
-    ent = D_8007BDE8.cur;
+    D_8007BEB4 = value;
+    value = *(f32 *)0x218384;
+    D_80044E9C = value; }
     if (ent != NULL) {
-        obj = ent->unk88;
+        ent = (Ent296C *)ent->unk88;
+        obj = (Obj296C *)ent;
         D_8007BDE8.cur = NULL;
         if (obj->unk16 != 0x10) {
             func_802C1EB4(obj, obj->unk8);
@@ -60,3 +63,4 @@ void func_802C296C(void) {
     func_8023959C(&D_002C1E7C);
     func_80239480(&D_002C1E7C);
 }
+
