@@ -71,7 +71,7 @@ void func_802B471C(void *arg0)
             step = var_s2 / 5;
             f.spB0.z = a->v84.z - (2.0f * a->v90.z);
             {
-                u8 i;
+                u8 i; u8 level = var_s2;
                 for (i = 0; i < 3; i++) {
                     f.spA0.x = f.spA0.x - (2.0f * a->v6C.x);
                     f.spA0.y = f.spA0.y - (2.0f * a->v6C.y);
@@ -81,8 +81,8 @@ void func_802B471C(void *arg0)
                     f.spB0.z = f.spB0.z - (2.0f * a->v90.z);
                     f.sp34 = f.spA0;
                     f.sp28 = f.spB0;
-                    f.sp80 = (u8) (var_s2 - step);
-                    var_s2 = var_s2 - step;
+                    f.sp80 = (u8) (level - step);
+                    level = level - step;
                     func_8025DD7C(f.sp10, 2, 6, -1);
                 }
             }
