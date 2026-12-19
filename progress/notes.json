@@ -8161,15 +8161,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:496d27d5c0ac516470b166de8520a29dea428200b83cc36dd4291f6189ec747d"
  },
  {
-  "function": "func_802530D0",
-  "text": "Best saved score 400 (96.8%, 130 vs 128 insns). Remaining diff is control flow at the start of case 2 / the first `if` in case 0: target has `bnel $v0,$v1` into the 0x203354 path, mine has `beq`+`j`. Swapping the if/else arms (== 0xBE first) regressed to 420 and was reverted. Untested next step: keep the saved 400 source and try reshaping the 0xBE test as an early-return or a ternary-free two-store form so the 0x203354 load is the fallthrough.\nswap if/else arms for H(arg0,0x14)==0xBE (regressed to 420)\nscore 400 -> 420, lwc1 offsets swapped; reverted",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795504065.3027277,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_8011B910",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The m2c draft has unresolved \"second half of f64\" placeholders, so it does not compile. It looks like the same reduced-range sin/cos pattern as func_801132A0 (double constants at 0x1029A8-0x102A08). Next step: read the assembly, then write the f64 constant loads by address and match the parity sign as in func_801132A0.",
   "by": "claude-haiku-low-3",
@@ -44905,15 +44896,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:bb5e5e0ffc2569f2ab85ebfec27ad2c51c173e1aa9feeedf643e011dc4c5f9f1"
  },
  {
-  "function": "func_802530D0",
-  "text": "Baseline 400 rechecked. Tried six independent local repairs: branch orientation worsened to 800, split scalar lifetime 672, switch_layout 2070; signedness, declaration order, temporary hoist were equal at 400. First relevant issue is target branch-likely `bnel` at state 0; C currently emits `beq` + nop. Next step: rewrite state 0 condition with `if (H(arg0,0x14) == 0xBE) ...` arranged so the `!=` branch takes the addition as branch-delay instruction, then judge.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795685689.331824,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_80106190",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Saved candidate (score 850) stands; prior agents found the target's delay-slot read of $s3 forces the wrong frame in every C form they tried. Next step: test whether a typed call through a function pointer or a volatile-free global alias for the second call keeps the tail-jump shape.",
   "by": "claude-haiku-low-30",
@@ -55203,15 +55185,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:fe4931f17e9dc5f607b61c2c515788c09cc06084d0a9ace1ebf453850e98a556"
  },
  {
-  "function": "func_802530D0",
-  "text": "Best score 400 (130 vs target 128). Baseline C restored. State 0 target uses `bnel $v0,$v1` with `add.s` in delay slot; C if/else emits `beq` plus jump. Reversing condition swapped constants and scored 420. Need source structure that keeps original constant order while generating branch-likely scheduling.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795724424.3604126,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_80296A28",
   "text": "Best current score 2085 (revision 287762198955e30510de), established from rechecked 2170 baseline via pointer_walk_to_index. Explicit variants (counted do-while, pointer initialization, alternate field expression) did not improve; counted do-while worsened to 2930. Target loop initializes a1=0, a0=0x74, a2=result; candidate currently maps a1/a2 roles oppositely. Remaining mismatch broadly register/order, with later global writes and byte loops. Tried local repairs 15 and explicit variants; threshold reached.\nRechecked saved baseline (2170), improved with pointer_walk_to_index variant to 2085. Additional local repairs and explicit variants on allocation-loop form produced no improvement; a counted do-while worsened to 2930, initializing pointer ahead worsened to 2290; local repairs reached move-on threshold.\nBest remains score 2085 with loop pointer expressed as index offsets; persistent target prologue allocation-loop role: a1 zero index, a2 returned base. Trial count threshold reached. Variant 1 produced regional alternative 2930 but was discarded.",
   "by": "codex-gpt-6-luna-low-1",
@@ -56042,15 +56015,6 @@
   "score_before": 9375,
   "score_after": 9375,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:edae47239f0bba3e88cc24a8e7e75367d573627c5a135368747113a4083707cf"
- },
- {
-  "function": "func_802530D0",
-  "text": "Session attempt (haiku-low-10): recompiled the saved candidate with the header's fabs call replaced by a direct float compare: score 1000 (worse than saved best 400). The ROM uses abs.d + c.lt.d (double compare), so keep the fabs((f64)...) < *(f64*)0x203370 form from the saved best. Remaining diff is the state-0 bnel $v0,$v1 branch-likely, already noted by earlier agents. Untested next step: keep the saved best's double compare and try a volatile/split condition only for state 0.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795727824.149083,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  },
  {
   "function": "func_802757B4",
@@ -66119,15 +66083,6 @@
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:496d27d5c0ac516470b166de8520a29dea428200b83cc36dd4291f6189ec747d"
  },
  {
-  "function": "func_802530D0",
-  "text": "Still 400 (130 vs 128 insns); 27 prior attempts at the same source. Diff: target state-0 branch is `bnel $v0,$v1` with add.s in delay slot; ours is `beq` + `j`. Next step: restructure the state-0 if/else so GCC emits bnel with the add.s in the delay slot, keeping the original constant order.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795836956.9415555,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_80241838",
   "text": "Best this session: 6860 (44%), 119 vs 123 insns; not matched. Main blocker is sqrt: target uses inline sqrt.s $fv1f,$fv1f, while __builtin_sqrtf/sqrtf links to an external symbol. Also the target loads D_8005EA30 via $v1 then addiu $v0,$v1 (the candidate order is reversed), and the target does sub.s $f2,$f2,$f7 where the candidate uses add.s with $f4. Next step: resolve the sqrt.s lowering (try a C form that SN -O2 lowers to sqrt.s), then fix the address register order.",
   "by": "claude-haiku-low-4",
@@ -76042,15 +75997,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
-  "function": "func_802530D0",
-  "text": "Recompiled the saved best source as-is (haiku-low-12); no edit applied.\nScore 400, unchanged. Remaining diff: target uses bnel $v0,$v1 with add.s in the delay slot at row 26; ours uses beq + nop + j.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795939769.5387075,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_8011B910",
   "text": "Recompiled the saved candidate unchanged (1015). Tried a conditional-expression sign select `return (n & 1) ? -t : t;` (1565, worse). Its output has beqz plus neg.d where the target has bnez with add.d in the delay slot.\nUnchanged candidate stays at 1015. The sign-select variant regressed to 1565.",
   "by": "claude-haiku-low-2",
@@ -85406,15 +85352,6 @@
   "score_before": 2008,
   "score_after": 2008,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6c88ce7d6128b9d132ff4659b661d246c967f03cd3001e211847ee8fded25bd4"
- },
- {
-  "function": "func_802530D0",
-  "text": "Session (haiku-low-13): the saved draft fails to compile here as written (fabs implicit decl; func_8026E2F4 arg count). I replaced fabs with a manual negate and compiled: 2095, worse than saved best 400 (saved best kept). Target differs at the state-0 branch: target uses bnel $v0,$v1 with add.s in the delay slot; my variant emits beq+nop+j. Next step: keep the saved 400 source, restructure only the state-0 if/else so GCC emits bnel with add.s in the delay slot, and check the fabs/compile issue first.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795969640.5284698,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  },
  {
   "function": "func_802244AC",
@@ -103807,15 +103744,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7032bc2b4d1bf71d7b42a1804b2c90226e975d9168978aaf495bb86231d187d1"
  },
  {
-  "function": "func_802530D0",
-  "text": "Saved best 400 (not matched). Only gap is the state-0 offset select: target loads 0x203354 into f0 before `bnel v0,0xBE` (add.s in delay), falls through to load 0x203358. Judged: `base + (kind != 0xBE ? K354 : K358)` = 400 (extra beq+nop, 3 rows); `base + (kind == 0xBE ? K358 : K354)` = 420; if/else into a local f32 = 545; `off=K354; if (kind==0xBE) off=K358;` = 776 (gets the bnel but CSE then keeps constant 1 in s2 across the call, bigger frame). Next step: keep the `off=K354; if` form and stop the s2 CSE, e.g. invert to `if (func_8026E2F4(0x2D)==0) {W(s0,0)=1; return;}` or use a switch for the 0xBE test (untested).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796255326.0306845,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_8022F9D8",
   "text": "Saved best 497 (revision e6dec44a99d522e48f1c, was 1150). Clean C: do{...; if (D_8005987C){ if (count<0x32) f(0); else f(1); count++; ...}} while (D_8005987C). Reusing `a = (D_80059880<<8) - f(0); b = f(1)>>10; a = (a>>10) - b;` fixed the arithmetic registers. Only real gap: GCC hoists %hi(D_80052764) into an extra saved reg (s6/s5); target hoists only D_80059870 and D_8005987C. No effect at all: mid-loop `if(!D) break;`, volatile D_80052764, `*(s32 *)&D_80052764`. Next step (untested): change the type/shape of the D_80052764 access, e.g. declare it as a member of a struct at a lower symbol, or try for(;;) with both exits as breaks.",
   "by": "claude-sonnet-5-5-low-1",
@@ -108191,15 +108119,6 @@
   "score_before": 755,
   "score_after": 755,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
-  "function": "func_802530D0",
-  "text": "Recompiled saved baseline under current inputs at score 400. Three branch_orientation variants were worse (800,1300,420). An experiment replacing the f64 fabs threshold check with a sign comparison compiled at 820 and caused .rdata+0 linker diagnostic, so discarded. Remaining residual: state-0 target emits bnel with add.s in delay slot, candidate control flow inserts beq/nop; this scheduling seems tied to condition/select shape. Reversing condition yielded 420. No improvement.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796290273.1683788,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  },
  {
   "function": "func_80258170",
@@ -113624,15 +113543,6 @@
   "created_at": 1796351289.4346168,
   "score_before": 5980,
   "score_after": 5980
- },
- {
-  "function": "func_802530D0",
-  "text": "Current inputs reverified ea1311c44a8a08928b01 at 400. Default-offset load hoisted with nonvolatile conditional override scored 846; volatile variants 975/965; indexed lookup 1496; do-while preload 791. Max tries released the claim automatically. Next step: test compiler-pool float literals for state 0 if the original constant bytes become available, so GCC can treat the loads as nontrapping.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796351294.484471,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  },
  {
   "function": "func_80265858",
@@ -121629,15 +121539,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:82f6d65d884a86d8e504c10493593f863cfedf9439925edc1e0137d8ef01c6b1"
  },
  {
-  "function": "func_802530D0",
-  "text": "Session 2026-12-05 19:00. Baseline rechecked 400 (rev 60bfbe9fd16935df2e48; target 128 insns, ours 130) \u2014 only 3 rows: target rows 22/23 absent, `bnel $v0,$v1,0x74` at row 26 with add.s in delay slot; candidate has `beq $v0,$v1,0x70; nop` at 22/23 and `j func+0x7c` at 26. Tried conditional override `d = base + *(f32*)0x203354; if (H(arg0,0x14)==0xBE) d = base + *(f32*)0x203358; F(s0,4)=d;` -> 786, introduced $s2 frame save, lh/lwc1 swap and register cascade. Historical: default-offset hoist 846, volatile variants 975/965, indexed lookup 1496, do-while preload 791, branch_orientation 800/1300/420; 29 local repairs best 400. Next step: keep the original if/else and use a scheduler-only repair/profile that births the halfword compare after both constant loads so `bnel` gets the add.s delay slot; do not retry conditional-override source.\nbaseline 400; conditional override 786; historical hoist 846 / volatile 975 / indexed 1496 / do-while 791 / branch flips best 420\nnothing; scheduler blocker",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796519098.944854,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_802C880C",
   "text": "Session 2026-12-05 19:00. Baseline rechecked 260 (rev 00a573bc7e3f91379d12; 129/129 insns). Residual: target sqrt.s $f14,$f14 at row 109 vs candidate abs.s $f5,$f5 from SQRT(v)=__builtin_fabsf, plus 12 FP/GPR register rows (target mtc1 zero,$f12 / mov.s f14,f12 / f5,f12; candidate uses f5 for zero and swaps f12/f14). Tried: __builtin_sqrtf in SQRT macro 2402 \u2014 out-of-line call, frame 0x38->0x48, sdc1 spills, branch targets shifted. Historical: 12 attempts at 260, 3 local repairs best 260, 3 patches best 260. Next step: only with the -ffast-math/inline-sqrt.s profile used by matched neighbour func_80234B70; do not retry sqrtf builtins under current profile.\nbaseline 260; __builtin_sqrtf 2402; historical 12 attempts at 260\nnothing; profile blocker",
   "by": "manual-6e7539c919624e01",
@@ -121869,15 +121770,6 @@
   "score_before": 585,
   "score_after": 585,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
-  "function": "func_802530D0",
-  "text": "Best 400 (rev ea1311c44a8a08928b01), only case-0 branch rows 22/23/26 differ. Target: lh, lwc1 base, lui/lwc1 A(0x203354), bnel $v0,$v1,join with add.s base+A in delay slot, fallthrough lui/lwc1 B(0x203358)+add, single store at join. Ours: beq to B block, nop, A load, j join (add in delay), B block, store. Tried d-local in both arms (!=): 415, 6 rows, worse. Historical: override form 786, volatile 965/975, indexed 1496, do-while preload 791. Next step: compiler_passes(dbr/reorg) on best rev to see why delay-slot stealing/bnel-to-join transform does not fire; try single-statement (no braces) arms, goto-join form, or a named local for the s16 condition; find_similar for a matched bnel-with-add-in-delay twin.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796522645.280352,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  },
  {
   "function": "func_80292ACC",
@@ -128843,15 +128735,6 @@
   "score_after": 1000
  },
  {
-  "function": "func_802530D0",
-  "text": "Target case 0 reading: the add.s in bnel delay slot is reorg copying the join's add.s, i.e. source shape `off = A; if (h == 0xBE) off = B; F(s0,4) = base + off;`. Tried exactly that with d as the temp (d is also used in case 2): 776, much worse (prologue regs changed). Untested: same shape with a fresh block-local f32 temp, or the ternary `base + (h != 0xBE ? A : B)`, or `if (h != 0xBE) d=A; else d=B; F=base+d;`.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796653160.6491263,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_8011B910",
   "text": "Rechecked 185. Remaining diff: target keeps t (arg0*K) in $f1 and loads s (0x1029B0) into $f0 after c.le.d (reusing the A8 reg); ours holds t in $f2, s in $f1 and schedules c.le after the B0 load. Tried (all worse or equal): ternary s (520), if/else s (520), negated if/else (500), `t += s; n=(s32)t` (185 equal), dropping t var (575). Next step: try declaring s before t / computing t after the s selection, or try_local_repairs on register order.",
   "by": "claude-opus-5-5-high-1",
@@ -132800,15 +132683,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
  },
  {
-  "function": "func_802530D0",
-  "text": "400 unchanged, 3 rows at case0 (22/23/26): target loads A(0x203354) before bnel->join with add.s in delay, B(0x203358) fallthrough, single store; ours beq->B block/nop/A load/j. Tried: fresh block-local off temp (776), cur off temp (846), result-in-base (445), ternaries (420; != ternary byte-identical 400), result-temp cur/d before branch (856/786), inverted if/else (420), full-expr ternary (420).",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796748867.544749,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_802ADA4C",
   "text": "Score 50 (rev 48a50447): only $f20/$f21 swap (angle vs k) + loop label 8 bytes off: target hoists `lwc1 $f21,0x2166A8` BEFORE loop label (after beq guard), ours keeps it inside loop. Tried: k declared before loop & assigned before for \u2192 505 (load scheduled before guard beq, worse). Declaring k in outer block (shadow) or using raw *(f32*)0x2166A8 = no change. Next step: try a while/do-while loop with guard `if (i < 5 - D_8007BD68) { k = ...; do {...} while (...); }` so the load lands after the guard.",
   "by": "claude-opus-5-5-high-1",
@@ -133533,15 +133407,6 @@
   "score_before": 585,
   "score_after": 585,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e26629f159d65e2987ba9f5241f792a5be195af25dc90a15fcc26e452cec2c75"
- },
- {
-  "function": "func_802530D0",
-  "text": "Score 400 retained. Only case-0 rows differ: target loads lh, base, lui/lwc1 A(0x203354), then bnel->join with add.s in delay, fallthrough lui/lwc1 B(0x203358)+add.s, single swc1 at join. Baseline if(!=){F=base+A}else{F=base+B} gives beq->Bblock, nop, lui/lwc1 A, j join (add.s delay), B block, shared store. This session tried: goto-to-join with cur temp (846), d temp (776), if(==)cur temp (846), inverted goto (1031), polarity swap if(==)B else A with direct stores (420, only 3 diff rows changed vs baseline \u2014 closest alternative), block-local {f32 off;} goto (776, cascade: extra saved reg s2, +132 diff rows). Store-then-overwrite and base-as-temp+reload variants were queued but not submitted (max tries). Next step: check polarity-swap 420 diff first \u2014 it may be one layout tweak (e.g. add/operand order base+A vs A+base) away; any named f32 temp in case 0 cascades FP allocation, so avoid temps or find why (prologue gains sw $s2). Variants 3-5 above were not actually compiled.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796764086.0776422,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  },
  {
   "function": "func_8011B910",
@@ -138114,15 +137979,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:edae47239f0bba3e88cc24a8e7e75367d573627c5a135368747113a4083707cf"
  },
  {
-  "function": "func_802530D0",
-  "text": "400 baseline. Validated goto patch (load A into cur, goto join) scored 846: frame $s2 cascade. Inverted == arms scored 420 with only branch-layout rows differing (bne+nop+j vs target bnel with add.s delay slot); auto local pass restored != form at 400.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796865777.2749758,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_8010635C",
   "text": "Verified 2100. Sole structural diff: 6x target break 1,2 vs jal __builtin_trap (+nop/cascade). Likely SDK assert macro emitting raw break; pure-C __builtin_trap does not inline under sn-n64-281. Needs compiler/profile or approved asm/assert-macro decision.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -141483,15 +141339,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
  },
  {
-  "function": "func_802530D0",
-  "text": "Baseline 400 (rev ea1311c4/60bfbe9f): only case0 rows differ; target lh,lwc1 base,lui/lwc1 A,bnel join with add.s delay,lui/lwc1 B,add.s,shared swc1. This session: `cur=base+A; if(H==0xBE) cur=base+B; F=cur` scored 856 and base-reuse variant 881 \u2014 both trigger $s2 cascade (s2=1 for case1, frame 0x1c vs 0x18) and bne not bnel, lh reordered after branch. Prior agents: goto-join 846, inverted == arms 420. Next step: try a case0-block-scoped separate temp (not shared `cur` used in case2) for the A-then-if-B selection, or ternary `F(s0,4)= H==0xBE ? base+B : base+A`, from saved_best; goal is bnel+add.s delay without extending a live range into the switch dispatch.\ncur=base+A; if(H==0xBE) cur=base+B; F(s0,4)=cur scored 856; base-reuse variant 881; both $s2/frame cascade\nscore worse, bne instead of bnel, lh moved after branch",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796888592.8493237,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
- },
- {
   "function": "func_802C880C",
   "text": "Baseline 245 (rev 0b99453f) with SQRT=__builtin_fabsf: 129/129 insns, only abs.s vs target sqrt.s plus f5/f14 bx/max allocation swap (10 rows). This session re-verified: __builtin_sqrtf(max) and sqrtf(max) both score 2397 (NaN-guard fallback, frame 0x48 vs 0x38, sdc1 f20/f21 saves) \u2014 bare sqrt.s is not reachable under ordinary sn-n64-281 profile; decl-order swaps (max-first, bz-first) gave 245/260 no fix. Next step: compiler/profile investigation (try_compiler/search_flags with -ffast-math style profile, or a spelling that suppresses the NaN guard) \u2014 if a profile emits bare sqrt.s, also retest bx/max decl order to fix f5/f14 swap. Note sqrtf in header is declared 1-arg but target calls it 2-arg (hypot-like); candidate casts to 2-arg fn ptr and that part matches.\n__builtin_sqrtf and sqrtf(max) both 2397 NaN-guard; fabsf baseline 245; decl swaps 245/260\nsqrt.s reachable via builtin but guard fallback enlarges frame and changes allocation",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -143513,15 +143360,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
- },
- {
-  "function": "func_802530D0",
-  "text": "UNFINISHED LEAD (hit 3-claim limit before testing): case 0 needs the bnel form. Target is `bnel $v0,$v1,join; add.s $f=f base+A; lwc1 B; add.s base+B; join: swc1`. Writing the ternary as `F(s0,4) = base + (H(arg0,0x14) != 0xBE ? A : B);` scored 400 but emitted `beq; nop; j` instead of `bnel`. The target's bnel (branch-if-not-equal with the A add in the annulled delay slot) corresponds to the INVERTED ternary `F(s0,4) = base + (H(arg0,0x14) == 0xBE ? B : A);` (A=0x203354, B=0x203358) - not yet tested. Baseline 400, rev ea1311c4.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796940775.8757093,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  },
  {
   "function": "func_8011B910",
@@ -149585,14 +149423,6 @@
   "score_after": 80
  },
  {
-  "function": "func_802530D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Near-match at score 60; the ONLY remaining diff is a 2-instruction swap in case 0 (target: lh $v0,0x14($a0) then lwc1 $f1,0x1c($s1); candidate: reverse). Target order then: lui/lwc1 a(0x203354), bnel $v0,$v1 join, add.s base+a delay, lui/lwc1 0x203358, add.s, shared swc1. Note earlier agents' 'case 0 needs bnel / ternary scored 400' leads were from an older header; current header rechecks at 60, so start from the current source, not those. Prior tried list: local repairs 29 trials and explicit patches 27 trials all best 400 (older inputs). This session no compile succeeded \u2014 verify the patch as soon as the backend recovers; it is expected to be score 0 if the two loads swap as intended.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797481453.0458615,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_8011BDB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] f64 math routine (trig-like: argument reduction via n=(s32)(arg0*half + const), then polynomial Horner in r^2, sign flip on n&1). At score 60 the ONLY remaining diff is the 2-row swap above; the mul.d must be scheduled before the 0x102A70 load. Earlier handoffs (175 with cmp hazard nop, 605/805/835 variants) came from older inputs; current header rechecks at 60, so start from the current source. Verify the patch the moment the compile backend recovers \u2014 expected score 0 if the multiply moves ahead of the base load.",
   "by": "opencode-hy4-flash-14",
@@ -151539,15 +151369,6 @@
   "score_before": 1760,
   "score_after": 1470,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:27f6791ade2223cd38bebe6029f225d41b88f13ef1048ba8930bbca91f18eb26"
- },
- {
-  "function": "func_802530D0",
-  "text": "Near-match at score 60 (target 128 insns, ours 128). The single remaining difference is a 2-row swap in case 0: target emits `lh $v0,0x14($a0)` then `lwc1 $f1,0x1c($s1)`; ours emits lwc1 then lh. Everything else byte-identical. Tried this session (all rechecked against saved 60): (1) validated patch reading H(arg0,0x14) into a case-local s16 before base load, C89-fixed declarations \u2014 no change, 60; (2) volatile s16 pointer for h \u2014 forces lh-first but emits lhu + sll/sra instead of lh, score 400; (3) volatile f32 for base \u2014 no change, 60; (4) duplicate F(s1,0x1C) into both if/else arms \u2014 branch flips to beq/nop/j with 3 loads, score 565; (5) case-local b0 temp \u2014 no change, 60. The bnel with add.s in its delay slot is already correct. Saved best is revision 1bd6ddaecb220cf5c674 (clean original source; current d492f... is equivalent). Shared compiler finding #30064771880.\nC source read order, volatile s16, volatile f32, duplicated load in both arms, case-local temp\nAll either no change (60) or worse (400/565); the 2-row swap persists",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797505086.3058069,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  },
  {
   "function": "func_8010C5E8",
@@ -156250,5 +156071,184 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b33aa7575c18905e2719924ee59f04dec2f501835553dad930385fd5077243cb"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Best saved score 400 (96.8%, 130 vs 128 insns). Remaining diff is control flow at the start of case 2 / the first `if` in case 0: target has `bnel $v0,$v1` into the 0x203354 path, mine has `beq`+`j`. Swapping the if/else arms (== 0xBE first) regressed to 420 and was reverted. Untested next step: keep the saved 400 source and try reshaping the 0xBE test as an early-return or a ternary-free two-store form so the 0x203354 load is the fallthrough.\nswap if/else arms for H(arg0,0x14)==0xBE (regressed to 420)\nscore 400 -> 420, lwc1 offsets swapped; reverted",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795504065.3027277,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Baseline 400 rechecked. Tried six independent local repairs: branch orientation worsened to 800, split scalar lifetime 672, switch_layout 2070; signedness, declaration order, temporary hoist were equal at 400. First relevant issue is target branch-likely `bnel` at state 0; C currently emits `beq` + nop. Next step: rewrite state 0 condition with `if (H(arg0,0x14) == 0xBE) ...` arranged so the `!=` branch takes the addition as branch-delay instruction, then judge.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795685689.331824,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Best score 400 (130 vs target 128). Baseline C restored. State 0 target uses `bnel $v0,$v1` with `add.s` in delay slot; C if/else emits `beq` plus jump. Reversing condition swapped constants and scored 420. Need source structure that keeps original constant order while generating branch-likely scheduling.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795724424.3604126,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Session attempt (haiku-low-10): recompiled the saved candidate with the header's fabs call replaced by a direct float compare: score 1000 (worse than saved best 400). The ROM uses abs.d + c.lt.d (double compare), so keep the fabs((f64)...) < *(f64*)0x203370 form from the saved best. Remaining diff is the state-0 bnel $v0,$v1 branch-likely, already noted by earlier agents. Untested next step: keep the saved best's double compare and try a volatile/split condition only for state 0.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795727824.149083,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Still 400 (130 vs 128 insns); 27 prior attempts at the same source. Diff: target state-0 branch is `bnel $v0,$v1` with add.s in delay slot; ours is `beq` + `j`. Next step: restructure the state-0 if/else so GCC emits bnel with the add.s in the delay slot, keeping the original constant order.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795836956.9415555,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Recompiled the saved best source as-is (haiku-low-12); no edit applied.\nScore 400, unchanged. Remaining diff: target uses bnel $v0,$v1 with add.s in the delay slot at row 26; ours uses beq + nop + j.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795939769.5387075,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Session (haiku-low-13): the saved draft fails to compile here as written (fabs implicit decl; func_8026E2F4 arg count). I replaced fabs with a manual negate and compiled: 2095, worse than saved best 400 (saved best kept). Target differs at the state-0 branch: target uses bnel $v0,$v1 with add.s in the delay slot; my variant emits beq+nop+j. Next step: keep the saved 400 source, restructure only the state-0 if/else so GCC emits bnel with add.s in the delay slot, and check the fabs/compile issue first.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795969640.5284698,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Saved best 400 (not matched). Only gap is the state-0 offset select: target loads 0x203354 into f0 before `bnel v0,0xBE` (add.s in delay), falls through to load 0x203358. Judged: `base + (kind != 0xBE ? K354 : K358)` = 400 (extra beq+nop, 3 rows); `base + (kind == 0xBE ? K358 : K354)` = 420; if/else into a local f32 = 545; `off=K354; if (kind==0xBE) off=K358;` = 776 (gets the bnel but CSE then keeps constant 1 in s2 across the call, bigger frame). Next step: keep the `off=K354; if` form and stop the s2 CSE, e.g. invert to `if (func_8026E2F4(0x2D)==0) {W(s0,0)=1; return;}` or use a switch for the 0xBE test (untested).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796255326.0306845,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Recompiled saved baseline under current inputs at score 400. Three branch_orientation variants were worse (800,1300,420). An experiment replacing the f64 fabs threshold check with a sign comparison compiled at 820 and caused .rdata+0 linker diagnostic, so discarded. Remaining residual: state-0 target emits bnel with add.s in delay slot, candidate control flow inserts beq/nop; this scheduling seems tied to condition/select shape. Reversing condition yielded 420. No improvement.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796290273.1683788,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Current inputs reverified ea1311c44a8a08928b01 at 400. Default-offset load hoisted with nonvolatile conditional override scored 846; volatile variants 975/965; indexed lookup 1496; do-while preload 791. Max tries released the claim automatically. Next step: test compiler-pool float literals for state 0 if the original constant bytes become available, so GCC can treat the loads as nontrapping.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796351294.484471,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Session 2026-12-05 19:00. Baseline rechecked 400 (rev 60bfbe9fd16935df2e48; target 128 insns, ours 130) \u2014 only 3 rows: target rows 22/23 absent, `bnel $v0,$v1,0x74` at row 26 with add.s in delay slot; candidate has `beq $v0,$v1,0x70; nop` at 22/23 and `j func+0x7c` at 26. Tried conditional override `d = base + *(f32*)0x203354; if (H(arg0,0x14)==0xBE) d = base + *(f32*)0x203358; F(s0,4)=d;` -> 786, introduced $s2 frame save, lh/lwc1 swap and register cascade. Historical: default-offset hoist 846, volatile variants 975/965, indexed lookup 1496, do-while preload 791, branch_orientation 800/1300/420; 29 local repairs best 400. Next step: keep the original if/else and use a scheduler-only repair/profile that births the halfword compare after both constant loads so `bnel` gets the add.s delay slot; do not retry conditional-override source.\nbaseline 400; conditional override 786; historical hoist 846 / volatile 975 / indexed 1496 / do-while 791 / branch flips best 420\nnothing; scheduler blocker",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796519098.944854,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Best 400 (rev ea1311c44a8a08928b01), only case-0 branch rows 22/23/26 differ. Target: lh, lwc1 base, lui/lwc1 A(0x203354), bnel $v0,$v1,join with add.s base+A in delay slot, fallthrough lui/lwc1 B(0x203358)+add, single store at join. Ours: beq to B block, nop, A load, j join (add in delay), B block, store. Tried d-local in both arms (!=): 415, 6 rows, worse. Historical: override form 786, volatile 965/975, indexed 1496, do-while preload 791. Next step: compiler_passes(dbr/reorg) on best rev to see why delay-slot stealing/bnel-to-join transform does not fire; try single-statement (no braces) arms, goto-join form, or a named local for the s16 condition; find_similar for a matched bnel-with-add-in-delay twin.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796522645.280352,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Target case 0 reading: the add.s in bnel delay slot is reorg copying the join's add.s, i.e. source shape `off = A; if (h == 0xBE) off = B; F(s0,4) = base + off;`. Tried exactly that with d as the temp (d is also used in case 2): 776, much worse (prologue regs changed). Untested: same shape with a fresh block-local f32 temp, or the ternary `base + (h != 0xBE ? A : B)`, or `if (h != 0xBE) d=A; else d=B; F=base+d;`.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796653160.6491263,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "400 unchanged, 3 rows at case0 (22/23/26): target loads A(0x203354) before bnel->join with add.s in delay, B(0x203358) fallthrough, single store; ours beq->B block/nop/A load/j. Tried: fresh block-local off temp (776), cur off temp (846), result-in-base (445), ternaries (420; != ternary byte-identical 400), result-temp cur/d before branch (856/786), inverted if/else (420), full-expr ternary (420).",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796748867.544749,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Score 400 retained. Only case-0 rows differ: target loads lh, base, lui/lwc1 A(0x203354), then bnel->join with add.s in delay, fallthrough lui/lwc1 B(0x203358)+add.s, single swc1 at join. Baseline if(!=){F=base+A}else{F=base+B} gives beq->Bblock, nop, lui/lwc1 A, j join (add.s delay), B block, shared store. This session tried: goto-to-join with cur temp (846), d temp (776), if(==)cur temp (846), inverted goto (1031), polarity swap if(==)B else A with direct stores (420, only 3 diff rows changed vs baseline \u2014 closest alternative), block-local {f32 off;} goto (776, cascade: extra saved reg s2, +132 diff rows). Store-then-overwrite and base-as-temp+reload variants were queued but not submitted (max tries). Next step: check polarity-swap 420 diff first \u2014 it may be one layout tweak (e.g. add/operand order base+A vs A+base) away; any named f32 temp in case 0 cascades FP allocation, so avoid temps or find why (prologue gains sw $s2). Variants 3-5 above were not actually compiled.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796764086.0776422,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "400 baseline. Validated goto patch (load A into cur, goto join) scored 846: frame $s2 cascade. Inverted == arms scored 420 with only branch-layout rows differing (bne+nop+j vs target bnel with add.s delay slot); auto local pass restored != form at 400.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796865777.2749758,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Baseline 400 (rev ea1311c4/60bfbe9f): only case0 rows differ; target lh,lwc1 base,lui/lwc1 A,bnel join with add.s delay,lui/lwc1 B,add.s,shared swc1. This session: `cur=base+A; if(H==0xBE) cur=base+B; F=cur` scored 856 and base-reuse variant 881 \u2014 both trigger $s2 cascade (s2=1 for case1, frame 0x1c vs 0x18) and bne not bnel, lh reordered after branch. Prior agents: goto-join 846, inverted == arms 420. Next step: try a case0-block-scoped separate temp (not shared `cur` used in case2) for the A-then-if-B selection, or ternary `F(s0,4)= H==0xBE ? base+B : base+A`, from saved_best; goal is bnel+add.s delay without extending a live range into the switch dispatch.\ncur=base+A; if(H==0xBE) cur=base+B; F(s0,4)=cur scored 856; base-reuse variant 881; both $s2/frame cascade\nscore worse, bne instead of bnel, lh moved after branch",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796888592.8493237,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "UNFINISHED LEAD (hit 3-claim limit before testing): case 0 needs the bnel form. Target is `bnel $v0,$v1,join; add.s $f=f base+A; lwc1 B; add.s base+B; join: swc1`. Writing the ternary as `F(s0,4) = base + (H(arg0,0x14) != 0xBE ? A : B);` scored 400 but emitted `beq; nop; j` instead of `bnel`. The target's bnel (branch-if-not-equal with the A add in the annulled delay slot) corresponds to the INVERTED ternary `F(s0,4) = base + (H(arg0,0x14) == 0xBE ? B : A);` (A=0x203354, B=0x203358) - not yet tested. Baseline 400, rev ea1311c4.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796940775.8757093,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
+ },
+ {
+  "function": "func_802530D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Near-match at score 60; the ONLY remaining diff is a 2-instruction swap in case 0 (target: lh $v0,0x14($a0) then lwc1 $f1,0x1c($s1); candidate: reverse). Target order then: lui/lwc1 a(0x203354), bnel $v0,$v1 join, add.s base+a delay, lui/lwc1 0x203358, add.s, shared swc1. Note earlier agents' 'case 0 needs bnel / ternary scored 400' leads were from an older header; current header rechecks at 60, so start from the current source, not those. Prior tried list: local repairs 29 trials and explicit patches 27 trials all best 400 (older inputs). This session no compile succeeded \u2014 verify the patch as soon as the backend recovers; it is expected to be score 0 if the two loads swap as intended.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797481453.0458615,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_802530D0",
+  "text": "Near-match at score 60 (target 128 insns, ours 128). The single remaining difference is a 2-row swap in case 0: target emits `lh $v0,0x14($a0)` then `lwc1 $f1,0x1c($s1)`; ours emits lwc1 then lh. Everything else byte-identical. Tried this session (all rechecked against saved 60): (1) validated patch reading H(arg0,0x14) into a case-local s16 before base load, C89-fixed declarations \u2014 no change, 60; (2) volatile s16 pointer for h \u2014 forces lh-first but emits lhu + sll/sra instead of lh, score 400; (3) volatile f32 for base \u2014 no change, 60; (4) duplicate F(s1,0x1C) into both if/else arms \u2014 branch flips to beq/nop/j with 3 loads, score 565; (5) case-local b0 temp \u2014 no change, 60. The bnel with add.s in its delay slot is already correct. Saved best is revision 1bd6ddaecb220cf5c674 (clean original source; current d492f... is equivalent). Shared compiler finding #30064771880.\nC source read order, volatile s16, volatile f32, duplicated load in both arms, case-local temp\nAll either no change (60) or worse (400/565); the 2-row swap persists",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797505086.3058069,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:945cc4ef6059102cf5c6d03897a1272b2b940e64c210eb13ddf4e34a4e68e393"
  }
 ]
