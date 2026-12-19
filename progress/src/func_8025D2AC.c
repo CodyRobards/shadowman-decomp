@@ -48,17 +48,11 @@ void func_8025D2AC(void) {
         func_80232310(func_80233CD8(D_8005EA14, D_8002D2B4));
     }
     if (!(D_8002C0F0 & 0x8000)) {
-        u32 w0;
-        u32 w1;
-        if (D_8002C1BD != 0) {
-            w0 = 0xE200001C;
-            w1 = 0xC8110000;
+        if (D_8002C1BD) {
+            GFX(0xE200001C, 0xC8112078);
         } else {
-            w0 = 0xE200001C;
-            w1 = 0x550000;
+            GFX(0xE200001C, 0x552078);
         }
-        w1 |= 0x2078;
-        GFX(w0, w1);
     }
     func_80273634();
     func_802B7760();
@@ -85,3 +79,4 @@ void func_8025D2AC(void) {
     }
     func_8025D540();
 }
+
