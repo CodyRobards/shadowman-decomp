@@ -13610,15 +13610,6 @@
   "score_after": 16680
  },
  {
-  "function": "func_802BAF28",
-  "text": "The supplied m2c candidate contains invalid pseudo-C (`fabs(second half of f64)`) and malformed closing control flow. Initial compile failed before build; a fresh redraft retained the untranslatable `second half of f64` placeholder. A stub compiled but emitted only 2/312 target instructions (score 31060), so no valid logic has been judged. Target uses `func_802BAAF8` with arguments (&sp10,&sp20, float in a2) and compares returned f0 to 0.0; exact-matched body at same symbol is void(void) that sets D_8006A5B4 and calls func_802401D0, incompatible evidence. Next step: derive intended f64 magnitude test from target around 0x802BB0F0; candidate path converts `sp44` (second transformed coordinate) to double and compares abs against *(double*)0x217F68, then rebuild full source/control flow with proper structs and investigate callee/caller mismatch jointly.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795544927.7640705,
-  "score_before": 31060,
-  "score_after": 31060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
- },
- {
   "function": "func_8029F170",
   "text": "The malformed draft was repaired enough to compile and scored 15861 (48.6%, 238 differing rows), but the judge then rejected unresolved sqrtf at link time. Tried rename_symbol sqrtf -> func_8025D960; tool rejected because func_8025D960 is generated and not a naming improvement, so no source/link change was made. Renaming sqrtf directly to the generated helper is also semantically doubtful: the assembly's magnitude helper appears to be func_8025D960, while sqrtf may instead be a compiler/library operation with an unresolved symbol mapping. Frame is 0x140 vs target 0xf8 due to u8 sp[248] plus extra temporaries, and offset pattern cascades. Target begins loading D_8005EA2C into v0 before saving regs; C uses D_8005EA2C + 0x3C causing address/value mismatch. Next step: inspect symbol/address evidence for the square-root call and fix that call/type; then use a real typed stack struct to reduce the 0x140 frame toward target 0xf8.",
   "by": "codex-gpt-6-luna-low-4",
@@ -82253,15 +82244,6 @@
   "handoff_inputs": "848b41df0412a5ce4a49c396eda1b592acceaf50f7a19b1aa8d0da9063301e16:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1643156a1e9c34ac227ff63a7fc014cedbafd5e24321fd562802b3bb9393ecfc"
  },
  {
-  "function": "func_802BAF28",
-  "text": "Not matched. The inherited candidate is an empty stub, and the m2c draft has invalid pseudo-C (\"second half of f64\") and malformed control flow. Next step: write the whole body from get_assembly, starting with the D_80045404 load/branch at the top (lui $v0 / lw $a1 / beqz), then the func_80234B70 and func_802BAC20 calls. Compile once the control flow is in place.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795960731.1914215,
-  "score_before": 30632,
-  "score_after": 30632,
-  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
- },
- {
   "function": "func_802B9B60",
   "text": "Best candidate now freshly compiled at 2362 (86.2%, target 172 / candidate 173 instructions). One bounded correction added `u8 pad[8]`, moving frame from 0x78 to target 0x80 and improving score from 2378 to 2362. Candidate remains the saved best. Earlier local-repair batch's only executed candidate was poor 4932; other variants were not run. Target assembly confirms arg2 is `$s1` and target copies D_217EB8 as integer words via `lw`, not float loads. Remaining main mismatch: vector locals need to be at sp+0x40 (candidate calls use sp+0x48); candidate uses move a1, zero where target passes address of vector for second helper, and fails to integer-copy D_217EB8. Target also has loop increment `addiu $s0,$s0,1` in branch-likely delay slot. Do not reuse declaration-only trial: adding extern D_217EB8 previously scored worse (2812).",
   "by": "codex-gpt-6-luna-low-1",
@@ -121847,15 +121829,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0684501abf7a103c7787c1347965be108b1b6f180e01f02286347b3d27a6724d"
  },
  {
-  "function": "func_802BAF28",
-  "text": "Auto-released at 5 compiles. Saved a77767b14e201324b0ee (2490, inherited 4054): typed layout and cursor rooted at group base recover entry offsets and bottom branch. Confirmed func_80234B70 takes one vector pointer. Raw 0x217F70 load address gets hoisted to a register, while target uses a fresh lui $at/lwc1 in the inner body. Using extern D_00217F70 plus max-height variable retiming scored 2786 and instead hoisted the value, changed save set, and regressed. Next step: use a target-backed literal value at 0x217F70 once data is available, or test a bounded local-load spelling that preserves the fresh lui/lwc1. Separately test first-argument lifetime change without changing that address: on the earlier source it improved 3145\u21922725.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796513823.9936917,
-  "score_before": 3145,
-  "score_after": 2490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
- },
- {
   "function": "func_8022C110",
   "text": "Clean rewrite 1175 (alloc totally different). Garbled+fixes (arg3 s32, entry arg1=((u32)arg1_in&FF)>>1, direct temp_t1, row=var_t2) =420/46 insns: entry+col_base a1+j a2+col a3+i t2 correct; half t0 (tgt t1), row t1 (tgt t3), base t3 (tgt t4), row_copy+pre-loop col addu missing. Adding declared var_t0 row_copy =525: base t4 fixed but i/row swapped to t3/t2 and addu still folded to move a3,a1.\n420 form + declared var_t0 row_copy + col=j+temp_a1: 525, i/row swapped, addu folded\ninsn count 47 restored and base t4 fixed, but i=t3,row=t2,row_copy=t1,half=t0",
   "by": "opencode-tinsel-alpha-free-1",
@@ -127966,15 +127939,6 @@
   "score_before": 17939,
   "score_after": 5319,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
- },
- {
-  "function": "func_802BAF28",
-  "text": "Stalled at 2490 (= saved best, revision c18bbc3487d1b087398f, same source as two earlier attempts). First mismatch: the target loads the 0x217F60 float into $f6 at the top and keeps the cursor/owner loop in a different register order. The candidate instead loads it into $f14 and inlines the lui/ori address for 0x217F70 much earlier. Also the target has `move $t4,$zero` and sets up D_80044EB0 before D_80045068 in the other order. Next step: hoist `base` into a named f32 read after the first `group` branch, and try swapping the owner selection so the 0x20-stride pointer (`addiu $t0,$t1,0x20`) matches the target's `lw $v0,0x20($t1)` form.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796624007.8898103,
-  "score_before": 9421,
-  "score_after": 2490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
  },
  {
   "function": "func_802C3274",
@@ -137450,15 +137414,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b25dabe56e9ca0e7be1e85cd635e73b13a78e5678ee0489297fafa2dbc1a77de"
  },
  {
-  "function": "func_802BAF28",
-  "text": "Baseline rev 5ec148d9f08d932eacc5 scores 1325 (42 mismatch rows, mostly regalloc; target 312 insns). Root pattern: target keeps the entry cursor in $t1 = $t2 with direct loads lw 0x1c/0x24/0x20($t1) and increment addiu $t1,$t1,0xC; candidate folds to t0=$t2+0x20 with -4/4/0 loads and increments t0 by 0xC. Untested full edit (only a broken partial was tried: decl changed but increment still advanced by sizeof(S_D_80044EB0)=0x420, giving 1470 \u2014 invalid): declare `S_D_80044EB0 *cursor = owner;`, access cursor->entries[0].mesh/region/object directly, increment `cursor = (S_D_80044EB0 *)((u8 *)cursor + 0xC);`. Also: target loads 0x217F60 into caller-saved $f6 and keeps it there (base const used in loop, no calls before use); candidate uses callee-saved $f14 \u2014 try to keep the C so gcc picks a temp (e.g. no early decl of base, or reordering the guard). Everything else in mode0/height/damp sections is order-only.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796857922.9048228,
-  "score_before": 1325,
-  "score_after": 1325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
- },
- {
   "function": "func_8011B670",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 27; 13 differing rows (13 register; advisory).\nTarget: ldc1 $f3, 0x28f0($at)\nCandidate: ldc1 $f2, 0x28f0($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lui $at, 0x10\nr T: ldc1 $f3, 0x28f0($at) | C: ldc1 $f2, 0x28f0($at)\n  = abs.d $f0, $f4\nr T: c.le.d $f0, $f3 | C: c.le.d $f0, $f2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 25 residual (5 reg rows): reciprocal div divisor target $f2 (x) vs ours $f4 (q) \u2014 CSE copy-propagates x=q into div operand despite mov $f2,$f4 being emitted; plus const 0x1028F8 load/sum $f0/$f1 swap. Tried this claim: x-primary/q-copy swap (identical), recompute arg0/arg1 later (435), inline identity helper for divisor (identical 25), staging const 0x1028F8 into named var c used in res+compare (identical 25), res add operand swap c+acc (25, 1 row changed), loop denominator swap (30), block temp y=x in reciprocal arm (identical), fabs polarity *(f64*)<fabs (425), divisor q explicit (identical), numerator reassoc (330), do-break reciprocal (65), if/else x=q arms (identical), goto reciprocal (identical), fabs(x) (identical), x=q*1.0 (identical, folded), x=q+0.0 (920). prove_chain: no improving child in 40. Combo goto-main-loop + res add swap: 65 \u2014 swaps x/acc $f2/$f3 globally, worse. greg: q=pseudo82 $f4 prio0.414, x pseudos 83/85 already $f2, acc84 $f3 \u2014 allocation of x/q already correct; only CSE operand choice differs. Next step: find a faithful spelling that blocks global copy-prop of x=q into the reciprocal divisor (e.g. x assigned in both arms with divisor via the arm's own copy, combined with res add swap), or test whether this file's compiler profile differs (CSE copy-prop strength). Saved best rev 946756922858162a431e (score 25).",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -141644,15 +141599,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:c95e4db67f4229a99c397f1bdd7a0caa41e5f482773b35e9d35c5a5998277afc"
- },
- {
-  "function": "func_802BAF28",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 10; 42 differing rows (33 register, 4 operand, 4 reordered, 1 deleted; advisory).\nTarget: lwc1 $f6, 0x7f60($at)\nCandidate: lwc1 $f14, 0x7f60($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v0, 0x16($a1)\n  = lui $at, 0x21\nr T: lwc1 $f6, 0x7f60($at) | C: lwc1 $f14, 0x7f60($at)\n  = beqz $v0, 0x4c0\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 405 (rev eb1cda98/22624f78): key fix was replacing u8* cursor + ((S*)cursor)->entries[0] accesses with owner->entries[i] and removing cursor increment \u2014 this killed the +0x20 fold (1325->405). Remaining purely regalloc: target cursor-walk in t1 (candidate t0), region in a3 throughout heights loop (candidate t1 then count a2; target has extra move a3,v1), base float f6 (candidate f14), faces ptr t0 (candidate a2/a3). Next: try declaration/use-order changes for mesh/region/object/vertex block locals and base float to rotate allocation; split decl/init of base was neutral.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796884959.5352807,
-  "score_before": 1325,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
  },
  {
   "function": "func_802D8C10",
@@ -151649,15 +151595,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:11cb364424182c1645933c12e54972b9ec37daca8741b8a96b17a27c2a596f51"
  },
  {
-  "function": "func_802BAF28",
-  "text": "Verified 2026-12-17. Fresh baseline compile of claimed source scores 325 (rev a9fd9f41e9b8324aa51b, 17 diff rows) \u2014 better than the historical 405 note. Target keeps the entry cursor in $t1 (move $t1,$t2) with direct lw 0x1c/0x24/0x20($t1); candidate uses $t0 (move $t0,$t2). Target has two extra `addu $t0,$a0,$zero` (heights) and `addu $a3,$v1,$zero` (count) copies at the loop entry; candidate allocates heights/count straight into $t0/$a3 and omits them. Tried explicit `int count` inside a nested block plus `heightsLoop`/`countLoop` copies inside the loop \u2192 395, and it shifted the cursor to $t0 in yet another way (do not repeat). Local repairs on 325: inverse `relative +=` branch polarity \u2192 545, prototype `func_80234B70()` with extra arg \u2192 325 neutral, collapse of relative += block \u2192 1075. Remaining also: `lw $v0,0x20($t1)` target vs `$v1` candidate; `lwc1 $f2,4($a0); cvt.d.s $f0,$f2` target vs in-place `$f0` candidate. Untested: change `u8 *cursor` to a typed Entry* so GCC keeps it in $t1; or reorder the `object`/`region`/`mesh` declarations.\n\nBest rechecked 325 (17 diff rows). Target keeps entry cursor in $t1; candidate uses $t0. Target has two extra loop-entry moves (`addu $t0,$a0,$zero` for heights, `addu $a3,$v1,$zero` for count) that candidate omits. Also target uses $v0 for object->type load and loads pos.y into $f2 before cvt.d.s into $f0. Details recorded with add_note.\nExplicit countLoop/heightsLoop copies in a nested block (395); branch polarity on relative += (545); prototype change (325 neutral); local repair collapsing relative += (1075).\nNo improvement over rechecked best 325. Move-on reached (4/4). Explicit copies shifted the cursor register differently instead of adding the two target moves.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797497045.390715,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
- },
- {
   "function": "func_802D8C10",
   "text": "Best 255 (99.2%, 346 insns). Blocker: `(((short)header[2]) >> 6)` makes GCC emit a second `lbu $v1,0x12($sp)` and swap v0/v1 around the settings stores; target loads header[2] once. Removing the cast fixes those 7 sites but moves `lbu $v0,0x10($sp)` early, `lui $a2,%hi(D_8006A4D0)` late, and the scale `lui $at,0x2d/lwc1 $f2,0x6db0($at)` late \u2192 score 330. Moving the scale statement earlier, an `u8 h2` local in a one-shot scope, and swapping the memcpyDest/settings assignments all produced identical assembly at 330 (scheduler decides). Judge suggested narrow_load_subtraction, one_shot_scope, debug_statement_boundary. Next: find a spelling that keeps ONE header[2] load yet preserves the target's load order \u2014 try a typed struct/union view of `header` or `(u16)header[2]`, or compiler_passes(sched1,sched2) on revision 59a10f9127af235d68fe.\nremove (short) cast; move scale= earlier; u8 h2 local in one-shot scope; swap memcpyDest/settings assignments\n255 -> 330 on cast removal (7 sites fixed, 3 scheduling sites introduced); the other three edits produced byte-identical output at 330",
   "by": "opencode-hy4-flash-13",
@@ -156740,5 +156677,68 @@
   "score_before": 190,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:36d7d417b000b554ac52e08533d902e99e1ef3c32013374b1964e83ff67151b9"
+ },
+ {
+  "function": "func_802BAF28",
+  "text": "The supplied m2c candidate contains invalid pseudo-C (`fabs(second half of f64)`) and malformed closing control flow. Initial compile failed before build; a fresh redraft retained the untranslatable `second half of f64` placeholder. A stub compiled but emitted only 2/312 target instructions (score 31060), so no valid logic has been judged. Target uses `func_802BAAF8` with arguments (&sp10,&sp20, float in a2) and compares returned f0 to 0.0; exact-matched body at same symbol is void(void) that sets D_8006A5B4 and calls func_802401D0, incompatible evidence. Next step: derive intended f64 magnitude test from target around 0x802BB0F0; candidate path converts `sp44` (second transformed coordinate) to double and compares abs against *(double*)0x217F68, then rebuild full source/control flow with proper structs and investigate callee/caller mismatch jointly.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795544927.7640705,
+  "score_before": 31060,
+  "score_after": 31060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
+ },
+ {
+  "function": "func_802BAF28",
+  "text": "Not matched. The inherited candidate is an empty stub, and the m2c draft has invalid pseudo-C (\"second half of f64\") and malformed control flow. Next step: write the whole body from get_assembly, starting with the D_80045404 load/branch at the top (lui $v0 / lw $a1 / beqz), then the func_80234B70 and func_802BAC20 calls. Compile once the control flow is in place.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795960731.1914215,
+  "score_before": 30632,
+  "score_after": 30632,
+  "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
+ },
+ {
+  "function": "func_802BAF28",
+  "text": "Auto-released at 5 compiles. Saved a77767b14e201324b0ee (2490, inherited 4054): typed layout and cursor rooted at group base recover entry offsets and bottom branch. Confirmed func_80234B70 takes one vector pointer. Raw 0x217F70 load address gets hoisted to a register, while target uses a fresh lui $at/lwc1 in the inner body. Using extern D_00217F70 plus max-height variable retiming scored 2786 and instead hoisted the value, changed save set, and regressed. Next step: use a target-backed literal value at 0x217F70 once data is available, or test a bounded local-load spelling that preserves the fresh lui/lwc1. Separately test first-argument lifetime change without changing that address: on the earlier source it improved 3145\u21922725.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796513823.9936917,
+  "score_before": 3145,
+  "score_after": 2490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
+ },
+ {
+  "function": "func_802BAF28",
+  "text": "Stalled at 2490 (= saved best, revision c18bbc3487d1b087398f, same source as two earlier attempts). First mismatch: the target loads the 0x217F60 float into $f6 at the top and keeps the cursor/owner loop in a different register order. The candidate instead loads it into $f14 and inlines the lui/ori address for 0x217F70 much earlier. Also the target has `move $t4,$zero` and sets up D_80044EB0 before D_80045068 in the other order. Next step: hoist `base` into a named f32 read after the first `group` branch, and try swapping the owner selection so the 0x20-stride pointer (`addiu $t0,$t1,0x20`) matches the target's `lw $v0,0x20($t1)` form.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796624007.8898103,
+  "score_before": 9421,
+  "score_after": 2490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
+ },
+ {
+  "function": "func_802BAF28",
+  "text": "Baseline rev 5ec148d9f08d932eacc5 scores 1325 (42 mismatch rows, mostly regalloc; target 312 insns). Root pattern: target keeps the entry cursor in $t1 = $t2 with direct loads lw 0x1c/0x24/0x20($t1) and increment addiu $t1,$t1,0xC; candidate folds to t0=$t2+0x20 with -4/4/0 loads and increments t0 by 0xC. Untested full edit (only a broken partial was tried: decl changed but increment still advanced by sizeof(S_D_80044EB0)=0x420, giving 1470 \u2014 invalid): declare `S_D_80044EB0 *cursor = owner;`, access cursor->entries[0].mesh/region/object directly, increment `cursor = (S_D_80044EB0 *)((u8 *)cursor + 0xC);`. Also: target loads 0x217F60 into caller-saved $f6 and keeps it there (base const used in loop, no calls before use); candidate uses callee-saved $f14 \u2014 try to keep the C so gcc picks a temp (e.g. no early decl of base, or reordering the guard). Everything else in mode0/height/damp sections is order-only.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796857922.9048228,
+  "score_before": 1325,
+  "score_after": 1325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
+ },
+ {
+  "function": "func_802BAF28",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 10; 42 differing rows (33 register, 4 operand, 4 reordered, 1 deleted; advisory).\nTarget: lwc1 $f6, 0x7f60($at)\nCandidate: lwc1 $f14, 0x7f60($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v0, 0x16($a1)\n  = lui $at, 0x21\nr T: lwc1 $f6, 0x7f60($at) | C: lwc1 $f14, 0x7f60($at)\n  = beqz $v0, 0x4c0\n  = nop\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 405 (rev eb1cda98/22624f78): key fix was replacing u8* cursor + ((S*)cursor)->entries[0] accesses with owner->entries[i] and removing cursor increment \u2014 this killed the +0x20 fold (1325->405). Remaining purely regalloc: target cursor-walk in t1 (candidate t0), region in a3 throughout heights loop (candidate t1 then count a2; target has extra move a3,v1), base float f6 (candidate f14), faces ptr t0 (candidate a2/a3). Next: try declaration/use-order changes for mesh/region/object/vertex block locals and base float to rotate allocation; split decl/init of base was neutral.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796884959.5352807,
+  "score_before": 1325,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
+ },
+ {
+  "function": "func_802BAF28",
+  "text": "Verified 2026-12-17. Fresh baseline compile of claimed source scores 325 (rev a9fd9f41e9b8324aa51b, 17 diff rows) \u2014 better than the historical 405 note. Target keeps the entry cursor in $t1 (move $t1,$t2) with direct lw 0x1c/0x24/0x20($t1); candidate uses $t0 (move $t0,$t2). Target has two extra `addu $t0,$a0,$zero` (heights) and `addu $a3,$v1,$zero` (count) copies at the loop entry; candidate allocates heights/count straight into $t0/$a3 and omits them. Tried explicit `int count` inside a nested block plus `heightsLoop`/`countLoop` copies inside the loop \u2192 395, and it shifted the cursor to $t0 in yet another way (do not repeat). Local repairs on 325: inverse `relative +=` branch polarity \u2192 545, prototype `func_80234B70()` with extra arg \u2192 325 neutral, collapse of relative += block \u2192 1075. Remaining also: `lw $v0,0x20($t1)` target vs `$v1` candidate; `lwc1 $f2,4($a0); cvt.d.s $f0,$f2` target vs in-place `$f0` candidate. Untested: change `u8 *cursor` to a typed Entry* so GCC keeps it in $t1; or reorder the `object`/`region`/`mesh` declarations.\n\nBest rechecked 325 (17 diff rows). Target keeps entry cursor in $t1; candidate uses $t0. Target has two extra loop-entry moves (`addu $t0,$a0,$zero` for heights, `addu $a3,$v1,$zero` for count) that candidate omits. Also target uses $v0 for object->type load and loads pos.y into $f2 before cvt.d.s into $f0. Details recorded with add_note.\nExplicit countLoop/heightsLoop copies in a nested block (395); branch polarity on relative += (545); prototype change (325 neutral); local repair collapsing relative += (1075).\nNo improvement over rechecked best 325. Move-on reached (4/4). Explicit copies shifted the cursor register differently instead of adding the two target moves.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797497045.390715,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
  }
 ]

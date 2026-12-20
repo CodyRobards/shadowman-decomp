@@ -148,7 +148,8 @@ void func_802BAF28(void)
       Region *region;
       Vertex *vertex;
       Object *object;
-      f64 height;
+      void *value;
+      f32 height;
       FaceIndex *faces;
       FaceIndex *heights;
       s32 j;
@@ -175,18 +176,19 @@ void func_802BAF28(void)
       {
         goto next_entry;
       }
-      object = owner->entries[i].object;
-      if (object == NULL)
+      value = owner->entries[i].object;
+      if (value == NULL)
       {
         goto next_entry;
       }
-      if (object->type == NULL)
+      value = ((Object *)value)->type;
+      if (value == NULL)
       {
         height = vertex->pos.y;
       }
       else
       {
-        if (object->type->type == 5)
+        if (((ObjectType *)value)->type == 5)
         {
           goto next_entry;
         }
@@ -211,12 +213,14 @@ void func_802BAF28(void)
       count = region->count;
       if (j < count)
       {
+        FaceIndex *loopHeights = heights;
+        int loopCount = count;
         FaceIndex *face = faces + 1;
         do
         {
           do
           {
-            f32 next = heights[face->index].height;
+            f32 next = loopHeights[face->index].height;
             if (top < next)
             {
               top = next;
@@ -224,7 +228,7 @@ void func_802BAF28(void)
             j++;
             face++;
           }
-          while (j < count);
+          while (j < loopCount);
         }
         while (0);
       }
@@ -273,9 +277,10 @@ void func_802BAF28(void)
   end = D_80075568.direction;
   func_80234B70(&end);
   {
+    f32 x = *(volatile f32 *)&end.x;
     f32 scale = F32_AT(0x217F94);
     f32 distance = F32_AT(0x217F98);
-    end.x = end.x * scale;
+    end.x = x * scale;
     end.y *= scale;
     end.z *= scale;
     end.x += pos.x;
@@ -291,4 +296,6 @@ void func_802BAF28(void)
   func_802BAC20(first, second);
 
 }
+
+
 
