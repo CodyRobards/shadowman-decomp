@@ -83,7 +83,7 @@ void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_8025D960(void *);
 void func_802A64B0(void *, s32);
 s32 func_802A6650(SpawnDef *);
-SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 flags, s32 find, s32 id)
+SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 flags, s32 find_in, s32 id_in)
 {
   SpawnVec * dir;
   SpawnDef * def;
@@ -99,6 +99,8 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
   SpawnVec offset;
   u8 *matrix;
   u16 subtype;
+  s32 find = find_in;
+  s32 id = id_in;
   def = def_in;
   dir = dir_in;
   info = def;
@@ -152,13 +154,13 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
     }
     if (dir != NULL)
     {
-      node->dir = *dir; node->flags = flags;
+      node->dir = *dir;
     }
     else
     {
-      node->dir = D_80036B1C; node->flags = flags;
+      node->dir = D_80036B1C;
     }
-    node->def = def; node->unk4E = 0; node->unk51 = 0; node->unk18 = 0; node->flags = ((u8) flags) & 0xFB;
+    node->flags = flags; node->def = def; node->unk4E = 0; node->unk51 = 0; node->unk18 = 0; node->flags = node->flags & 0xFB;
     if (info->entries[node->index].flags & 1)
     {
       func_8025D960(&node->dir);
@@ -218,3 +220,4 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
   D_8007BD64 = node;
   return node;
 }
+

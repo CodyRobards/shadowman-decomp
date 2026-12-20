@@ -65,10 +65,9 @@ f32 __repair_phase_t;
       r = *((f32 *) 0x216714);
       s = *((f32 *) 0x216718);
       func_802BA1E4(p[0x6C / 4], p, obj);
-  func_802A6508(obj, 6); pos[0] = obj->x; 
+  func_802A6508(obj, 6); t = obj->x; pos[0] = t; 
       t = *((f32 *) 0x21671C);
-      pos[1] = obj->y;
-      pos[2] = obj->z;
+      u = obj->y; pos[1] = u; u = obj->z; pos[2] = u;
       func_80299D50(0x29, pos, &D_80036B1C, 8.0f, func_8022EC3C(t) + t, msg);
       __repair_entry_t = t;
       for (i = 0; i < 6; i++)
@@ -107,4 +106,5 @@ f32 __repair_phase_t;
     }
   } } while (0);
 }
+
 

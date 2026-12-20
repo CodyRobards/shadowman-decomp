@@ -192,15 +192,14 @@ void func_8024CC4C(Object *obj)
       }
       while (0);
     }
-    do
     {
       if ((diff < FLOAT_AT(0x202FB4)) && (FLOAT_AT(0x202FB8) < diff))
       {
-        state->mode = 2;
+        Camera *localCam; state->mode = 2;
         state->origin = actor->anchor;
-        cam = &D_80075568;
-        func_8023DF7C(cam, &D_80075518, 0x50, 0xA, 0, 2);
-        cam->yaw = actor->yaw - FLOAT_AT(0x202FBC);
+        localCam = &D_80075568;
+        func_8023DF7C(localCam, &D_80075518, 0x50, 0xA, 0, 2);
+        cam = localCam; localCam->yaw = actor->yaw - FLOAT_AT(0x202FBC);
         do
         {
           step = FLOAT_AT(0x202FC0);
@@ -211,7 +210,7 @@ void func_8024CC4C(Object *obj)
       else
         if ((diff < FLOAT_AT(0x202FC4)) || (FLOAT_AT(0x202FC8) < diff))
       {
- do { state->mode = 2; state->origin = actor->anchor; cam = &D_80075568; func_8023DF7C(cam, &D_80075518, 0x50, 0xA, 0, 2); direction = -1; cam->yaw = actor->yaw; } while (0);
+ do { Camera *localCam; state->mode = 2; state->origin = actor->anchor; localCam = &D_80075568; func_8023DF7C(localCam, &D_80075518, 0x50, 0xA, 0, 2); direction = -1; cam = localCam; localCam->yaw = actor->yaw; } while (0);
         step = FLOAT_AT(0x202FCC);
       }
       else
@@ -225,7 +224,6 @@ void func_8024CC4C(Object *obj)
       }
       basis = actor->basis; result.x = (oy * basis[0][1]) + (oz * basis[0][2]); result.y = (oy * basis[1][1]) + (oz * basis[1][2]); result.z = (oy * basis[2][1]) + (oz * basis[2][2]); result.x += actor->pos.x; result.y += actor->pos.y; result.z += actor->pos.z;
     }
-    while (0);
     newX = result.x - cam->pos.x;
     newY = result.y - cam->pos.y;
     delta = &D_8007BE08;
@@ -247,3 +245,4 @@ void func_8024CC4C(Object *obj)
     }
   }
 }
+

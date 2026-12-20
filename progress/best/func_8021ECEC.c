@@ -23,6 +23,7 @@ inline static u32 rect_float_to_u32(f32 value, f32 limit) {
 #define RC(addr) (*(const f32 *)(addr))
 
 RectGfx *func_8021ECEC(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
+    u32 red,green,blue; RectGfx *p, *q, *z;
     s16 dead_count_0;
     s16 dead_count_1;
     s16 dead_count_2;
@@ -70,20 +71,20 @@ u32 __repair_phase_l;
     }
     {
         RectGfx *g;
-        do { g = gdl++; } while (0);
-        g->w0 = 0xFA000000U;
-        g->w1 = ((u32)in->r << 24) | ((u32)in->g << 16) | ((u32)in->b << 8) | in->a;
+        p = gdl++; q = gdl++; z = gdl++; g = p;
+        do { g->w0 = 0xFA000000U;
+        red=in->r; green=in->g; blue=in->b; } while(0); limit_entry_entry = RC(0x200080); g->w1 = red<<24 | green<<16 | blue<<8 | in->a;
     }
     {
         RectGfx *g;
-        g = gdl++;
+        g = q;
         g->w0 = 0xEE000000U;
         g->w1 = (u32)in->depth << 16;
     }
     {
         RectGfx *g;
-        g = gdl++;
-        limit_entry_entry = RC(0x200080);
+        g = z;
+        
         if (!(limit_entry_entry <= x1)) {
             converted = (s32)x1;
         } else {
@@ -140,3 +141,4 @@ u32 __repair_phase_l;
     }
     return gdl;
 }
+

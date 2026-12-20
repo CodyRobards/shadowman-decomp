@@ -69,7 +69,7 @@ void func_802AC6AC(O2AC6AC *arg0)
     if (((((n[0] * arg0->pos.x) + (n[1] * arg0->pos.y)) + (n[2] * arg0->pos.z)) + arg0->dist) > 0.0f)
     {
  do { v = arg0->pos; } while (0);
-      point = &p;
+      i = 0;
       v.x -= 2.0f * arg0->vel.x;
       a = *(f32 *) 0x216608;
       v.y -= 2.0f * arg0->vel.y;
@@ -81,7 +81,8 @@ void func_802AC6AC(O2AC6AC *arg0)
         func_80299D50(0x29, &v, &D_80036B1C, 8.0f, random + factor, 1);
         c = factor;
       }
-      for (i = 0; i < 3; i++)
+      point = &p;
+      for (; i < 3; i++)
       {
         p = v;
         p.x += func_8022EBE8(a);
@@ -104,3 +105,4 @@ void func_802AC6AC(O2AC6AC *arg0)
     func_802A6448(arg0);
   }
 }
+

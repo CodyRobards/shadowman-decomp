@@ -23,6 +23,7 @@ void func_802C1EB4(void *arg0, void *arg1)
   f32 __repair_pin_0;
   f32 sp10[2];
   f32 temp_fv0;
+  f32 edge;
   f32 temp_fv0_2;
   f32 temp_fv0_3;
   f32 temp_fv0_4;
@@ -105,16 +106,14 @@ void func_802C1EB4(void *arg0, void *arg1)
         func_80236A18(&D_8007558C, arg1, sp10);
 
         var_fs0 = sp10[1] - (*((f32 *) (((s8 *) (&D_8007558C)) + (-8))));
-        if (var_fs0 < 0.0f)
         {
-          __repair_rows:
+          f32 zero = 0.0f;
+          if (var_fs0 < zero)
           {
-            var_fs0 += *((f32 *) 0x2182B0);
-          }
-
-          if (var_fs0 < (__repair_pin_0 = 0.0f))
-          {
-            goto __repair_rows;
+            __repair_pin_0 = *((f32 *) 0x2182B0);
+            do {
+              var_fs0 += __repair_pin_0;
+            } while (var_fs0 < zero);
           }
         }
         temp_fv0_3 = *((f32 *) 0x2182B4);
@@ -126,8 +125,9 @@ void func_802C1EB4(void *arg0, void *arg1)
           }
           while (temp_fv0_3 < var_fs0);
         }
+        edge = D_80044E9C;
         temp_fv1f_2 = *((f32 *) 0x2182B8);
-        if (((temp_fv1f_2 - D_80044E9C) < var_fs0) || (var_fs0 < D_80044E9C))
+        if (((temp_fv1f_2 - edge) < var_fs0) || (var_fs0 < edge))
         {
           if (D_800752D0 == 0)
           {
@@ -135,12 +135,13 @@ void func_802C1EB4(void *arg0, void *arg1)
             sp10[0] = temp_fv0_4;
             if (temp_fv0_4 < 0.0f)
             {
+              __repair_pin_0 = temp_fv1f_2;
               do
               {
-                temp_fv0_5 = sp10[0] + temp_fv1f_2;
+                temp_fv0_5 = sp10[0] + __repair_pin_0;
                 sp10[0] = temp_fv0_5;
               }
-              while (temp_fv0_5 < (__repair_pin_0 = 0.0f));
+              while (temp_fv0_5 < 0.0f);
             }
             var_fv0 = sp10[0];
             temp_fv0f_2 = *((f32 *) 0x2182BC);
@@ -159,12 +160,13 @@ void func_802C1EB4(void *arg0, void *arg1)
               sp10[0] = temp_fv0_6;
               if (temp_fv0_6 < 0.0f)
               {
+                __repair_pin_0 = *((f32 *) 0x2182C4);
                 do
                 {
-                  temp_fv0_7 = sp10[0] + (*((f32 *) 0x2182C4));
+                  temp_fv0_7 = sp10[0] + __repair_pin_0;
                   sp10[0] = temp_fv0_7;
                 }
-                while (temp_fv0_7 < (__repair_pin_0 = 0.0f));
+                while (temp_fv0_7 < 0.0f);
               }
               var_fv0_2 = sp10[0];
               temp_fv0f_3 = *((f32 *) 0x2182C8);
@@ -231,7 +233,11 @@ void func_802C1EB4(void *arg0, void *arg1)
                 var_fs0 -= *((f32 *) 0x2182EC);
               }
               var_fs0 = fabsf(var_fs0);
-              var_fs0f = ((*((f32 *) 0x2182F8)) - (var_fs0f / D_8007BEB4)) * (var_fs1 * ((*((f32 *) 0x2182F4)) * (fabsf((D_80044E9C - var_fs0) / D_80044E9C) + (*((f32 *) 0x2182F0)))));
+              var_fs0 = fabsf((D_80044E9C - var_fs0) / D_80044E9C) + (*((f32 *) 0x2182F0));
+              var_fs0 *= *((f32 *) 0x2182F4);
+              var_fs1 *= var_fs0;
+              var_fs0f = *((f32 *) 0x2182F8) - var_fs0f / D_8007BEB4;
+              var_fs0f *= var_fs1;
               if ((arg1 == D_8007BDE8[0]) || (arg1 == D_8007BDE8[1]))
               {
                 var_fs0f *= *((f32 *) 0x2182FC);
@@ -273,4 +279,5 @@ void func_802C1EB4(void *arg0, void *arg1)
 
   }
 }
+
 

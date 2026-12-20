@@ -45,11 +45,12 @@ void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
                 j++;
                 n2 = *(s16 *)(child - 6);
                 v = *(s16 *)(child - 4);
-                child += 0x3C;
+                child = matrix + 0x3C;
                 func_8023EA30((s8 *)&dst[v], (f32 *)matrix, n2, (s8 *)&obj->src[v]);
                 matrix = child;
             } while (j < limit);
         }
     }
 }
+
 

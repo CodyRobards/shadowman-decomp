@@ -111,8 +111,11 @@ void func_8029A778(void *arg0)
         *((f32 *) (((char *) temp_v0) + 0x24)) = zero;
         *((f32 *) (((char *) temp_v0) + 0x1C)) = threshold; temp_v0_2 = func_80113AD0();
         ;
-        *((f32 *) (((char *) temp_v0) + 0x4C)) = *((f32 *) ((f32 *) 0x215AF0));
-        *((u8 *) (((char *) temp_v0) + 0x72)) = (u8) ((*((u8 *) (((char *) temp_v0) + 0x72))) | 8);
+        {
+          f32 scale = *((f32 *) 0x215AF0);
+          *((u8 *) (((char *) temp_v0) + 0x72)) |= 8;
+          *((f32 *) (((char *) temp_v0) + 0x4C)) = scale;
+        }
         *((f32 *) (((char *) temp_v0) + 0x28)) = (f32) (temp_v0_2 % 360);
       } } while (0); } while (0); } while (0);
       var_s2 += 1;
@@ -137,10 +140,17 @@ void func_8029A778(void *arg0)
     *((f32 *) (((char *) temp_v0_3) + 0x2C)) = temp_f20_3;
     *((f32 *) (((char *) temp_v0_3) + 0x24)) = temp_f20_3;
     temp_v0_4 = func_80113AD0();
+    {
+      u8 flags;
+      f32 scale;
+      temp_v0_4 %= 360;
+      flags = *((u8 *) (((char *) temp_v0_3) + 0x72));
+      scale = *((f32 *) 0x215B00);
     *((f32 *) (((char *) temp_v0_3) + 0x34)) = temp_f20_3;
-    *((u8 *) (((char *) temp_v0_3) + 0x72)) = (u8) ((*((u8 *) (((char *) temp_v0_3) + 0x72))) | 8);
-    *((f32 *) (((char *) temp_v0_3) + 0x4C)) = *((f32 *) ((f32 *) 0x215B00));
-    *((f32 *) (((char *) temp_v0_3) + 0x28)) = (f32) (temp_v0_4 % 360);
+    *((u8 *) (((char *) temp_v0_3) + 0x72)) = flags | 8;
+    *((f32 *) (((char *) temp_v0_3) + 0x4C)) = scale;
+    *((f32 *) (((char *) temp_v0_3) + 0x28)) = (f32) temp_v0_4;
+    }
   }
   var_f7_2 = *((f32 *) (((char *) arg0) + 0x54));
   *((f32 *) (((char *) arg0) + 0x28)) = (f32) ((*((f32 *) (((char *) arg0) + 0x28))) + (*((f32 *) 0x215B04)));
@@ -171,3 +181,4 @@ void func_8029A778(void *arg0)
     }
   }
 }
+

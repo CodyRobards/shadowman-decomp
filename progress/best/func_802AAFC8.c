@@ -93,13 +93,13 @@ void func_802AAFC8(TrailObject *object)
         TrailVec *src;
         TrailVec *dst;
         src = (TrailVec *) (base + ((((next << 1) + next) << 2) + row));
-        i = next;
         dst = (TrailVec *) (base + ((dstIndex * 4) + row));
         dst[1].x = src[1].x + noise;
         noise = func_8022EBE8(jitter);
         dst[1].y = src[1].y + noise;
         noise = func_8022EBE8(jitter);
         dst[1].z = src[1].z + noise;
+        i = next;
       }
       while (i != 0);
       *((TrailVec *) (first + 0xC)) = object->position;
@@ -197,5 +197,6 @@ void func_802AAFC8(TrailObject *object)
     definition->onExpire(object);
   }
 }
+
 
 

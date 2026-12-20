@@ -189,7 +189,8 @@ cmd_2_a1 = dl++; do {
         __repair_phase_cmd2->w0 = 0xE7000000;
         __repair_phase_cmd2->w1 = 0;
     }
-    dl->w0 = 0xDF000000;
-    dl->w1 = 0;
+    { DisplayCommand20B14 *end = dl++;
+    end->w0 = 0xDF000000;
+    end->w1 = 0; }
 }
 
