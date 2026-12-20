@@ -55,7 +55,7 @@ void func_80270090(u8);
 s32 func_80271F88(s32, s32);
 s32 func_8027206C(s32, s32);
 s32 func_8026FDD8(f32, s32);
-s32 func_80272354(s32, f32);
+s32 func_80272354(s32, s32);
 s32 func_802725CC(s32);
 s32 func_80275C34(s32, s32);
 void func_80270430(s32);
@@ -98,7 +98,6 @@ void func_80288F70(void) {
     speed = D_8007AFF8->unk6C;
     func_80275B84(0x12, speed);
 
-    /* Provisional labels in ROM body order until the original jump table is available. */
     switch (D_8007AFF8->unk3B) {
     case 0:
         func_802745C4(0x18, 0x1A, 0x19, 0x4B);
@@ -118,8 +117,6 @@ void func_80288F70(void) {
                 func_8027206C(6, 0x4B);
             }
         }
-        /* fall through */
-    case 2:
         if ((u8)func_8026FDD8(D_00212078[D_8007AFF8->unk40].unk2C, 0x12) == 1 &&
             D_8007AFF8->unk38) {
             func_8027206C(0x12, 0x64);
@@ -127,16 +124,19 @@ void func_80288F70(void) {
             func_80270090(0x10);
         }
         return;
-    case 3: {
+    case 2: {
         ActorState *actor = D_8007AFF8;
         s32 arg1 = 7;
-        union { s32 i; f32 f; } arg2;
+        s32 arg2;
+        u32 flags;
+        ActorTuning *first;
 
         tab1 = D_00212078;
-        tuning = tab1 + (actor->unk40);
-        arg2.i = *(s32 *)&tuning->unk10;
-        actor->unk44 &= ~0x8000;
-        if ((u8)func_80272354(arg1, arg2.f) == 1 ||
+        first = tab1 + actor->unk40;
+        flags = actor->unk44;
+        arg2 = *(s32 *)&first->unk10;
+        actor->unk44 = flags & ~0x8000;
+        if ((u8)func_80272354(arg1, arg2) == 1 ||
             (u8)func_802725CC(6) == 1) {
             break;
         }
@@ -163,20 +163,20 @@ void func_80288F70(void) {
     case 4:
         func_802705B8(5);
         break;
-    case 5:
+    case 11:
         func_80277528(5);
         return;
-    case 6:
+    case 12:
         func_80274A90(2, D_80035400, 2);
         break;
-    case 7:
+    case 5:
         func_80275B40(4, 0x13, 0x13, 0x4B);
         func_80277400(2);
         if (D_8007AFF8->unk3C == 3) {
             return;
         }
         break;
-    case 8:
+    case 7:
         func_802747B0(D_80035408, 4);
         break;
     case 9:
@@ -185,10 +185,10 @@ void func_80288F70(void) {
         }
         func_80272100(7);
         break;
-    case 10:
+    case 18:
         func_80275274(0x12, 0x4B, 2);
         break;
-    case 11:
+    case 16:
         D_8007AFF8->unk54 = 0x1E;
         func_80271F88(9, 0x64);
         if ((u8)func_802757B4(6, speed) == 1) {
@@ -203,10 +203,10 @@ void func_80288F70(void) {
             func_8027206C(0x13, 0x7D);
         }
         break;
-    case 12:
+    case 3:
         func_80271370();
         return;
-    case 13:
+    case 15:
         func_80271F88(5, 0x64);
         func_80277400(2);
         return;
@@ -218,18 +218,18 @@ void func_80288F70(void) {
         func_80271F04(0x1E, 0x1C, 0xA);
         func_80272100(0xD);
         break;
-    case 15:
+    case 13:
         func_80271F88(0x1B, 0x4B);
         func_80274204(2);
         break;
-    case 16:
+    case 21:
         func_80277400(0x13);
         break;
-    case 17:
+    case 6:
         func_80275B40(4, 0x13, 0x13, 0x4B);
         func_80277400(0xA);
         break;
-    case 18:
+    case 10:
         D_8007AFF8->unk54 = 0xA;
         func_8026F288(2, speed);
         func_80271F88(0xD, 0x64);
@@ -244,7 +244,7 @@ void func_80288F70(void) {
             (u8)func_802725CC(6) == 1) {
             break;
         }
-        func_80272354(7, D_00212078[D_8007AFF8->unk40].unk10);
+        ((s32 (*)(s32, f32))func_80272354)(7, D_00212078[D_8007AFF8->unk40].unk10);
         func_80271F88(0x13, 0x7D);
         func_802754B0();
         break;
@@ -267,3 +267,6 @@ change_action:
     }
     func_80273E28();
 }
+
+
+
