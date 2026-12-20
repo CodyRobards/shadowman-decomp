@@ -24,9 +24,10 @@ void func_8023F898(f32 *v, f32 *q) {
         return;
     } else if (yy == len2) {
         s = *(f32 *)0x2026C0;
-        t = s;
-        if (!(y < 0.0f)) {
-            t = -t;
+        if (y < 0.0f) {
+            t = s;
+        } else {
+            t = -s;
         }
         q[0] = s;
         q[1] = t;
