@@ -105,22 +105,15 @@ void func_8024C7BC(Transition *transition)
     D_80073368 = (s16) (*((volatile u16 *) (&D_8004DF18)));
     switch (D_80074BB0)
     {
-      case 1:
-
-      case 4:
-
-      case 8:
+      case 1: case 17:
         func_80107D8C(0x14, 0xA, 1, 0x7F);
         break;
 
-      case 12:
-
-      case 15:
-
-      case 18:
+      case 6: case 7: case 8: case 10: case 11: case 13: case 15:
         func_80107D8C(0x14, 0x3D, 1, 0x7F);
         break;
 
+      case 2: case 18: goto skipSound;
       default:
         func_80107D8C(0x14, 0x1A, 1, 0x7F);
         break;
@@ -128,6 +121,7 @@ void func_8024C7BC(Transition *transition)
     }
 
     D_8007335C = 1;
+  skipSound:
     do
     {
       func_8022B588(D_8007DC30);
@@ -154,34 +148,35 @@ void func_8024C7BC(Transition *transition)
     D_8002DC60 = -0x1CC;
     switch ((s16) (transition->type - 0xC))
     {
-      case 0:
+      case 7:
         func_8026E26C(0x43);
         func_802BF468(0);
         goto defaultAction;
 
-      case 1:
+      case 14:
         func_80268E6C(6, 0xC);
         goto defaultAction;
 
-      case 2:
+      case 18:
         func_80268E6C(7, 0x14);
         break;
 
-      case 3:
+      case 0: case 1:
         func_80268E6C(9, 0x28);
         goto defaultAction;
 
-      case 4:
+      case 10:
         func_80108AAC(0x35, 0x3F, 0x7FFF);
         break;
 
+      case 11: break;
       default:
         defaultAction:
       func_80109DB4(4);
 
         break;
 
-      case 18:
+      case 8:
         func_80109DB4(4);
         if (D_80074BB0 == 0x12)
       {
@@ -246,3 +241,4 @@ void func_8024C7BC(Transition *transition)
     D_80052778 = &D_25EB34;
   }
 }
+
