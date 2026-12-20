@@ -45,7 +45,7 @@ s32 func_802D0868(void)
     if ((D_8007BEF0[i].a != 0) && (D_8007BEF0[i].a->unk3E == 1))
     {
       s32 v = D_8007BEF0[i].unk1C;
-      D_8007BEF0[i].a->unk18 = 0;
+      (*(A *volatile *)&D_8007BEF0[i].a)->unk18 = 0;
       D_8007BEF0[i].a->unk14 = 0;
       D_8007BEF0[i].a->unk1C = 0;
       D_8007BEF0[i].a->unk20 = 0;
@@ -72,8 +72,8 @@ s32 func_802D0868(void)
             {
               if (((D_8007BEF0[i_arm].a != 0) && ((-1) != D_8007BEF0[i_arm].unk1C)) && (D_80075568.unk71 != i_arm))
               {
-                s32 v = (unsigned char) D_8007BEF0[i_arm].unk1C;
-                D_8007BEF0[i_arm].a->unk18 = 0;
+                s32 v = D_8007BEF0[i_arm].unk1C;
+                (*(A *volatile *)&D_8007BEF0[i_arm].a)->unk18 = 0;
                 D_8007BEF0[i_arm].a->unk14 = 0;
                 D_8007BEF0[i_arm].a->unk1C = 0;
                 D_8007BEF0[i_arm].a->unk20 = 0;
