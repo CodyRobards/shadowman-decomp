@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   s32 w0;
@@ -125,4 +125,3 @@ short func_80225778(s32 arg0)
     }
   }
 }
-

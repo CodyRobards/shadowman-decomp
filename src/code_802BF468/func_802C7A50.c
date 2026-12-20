@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_7212b763604ae5cd68cb.h"
-#line 1 "func.c"
+#include "common_room_verified_42949675359.h"
+
 extern int D_80030E54;
 extern char D_80044FB8[];
 
@@ -14,4 +14,3 @@ int func_802C7A50(void) {
     }
     return 1;
 }
-

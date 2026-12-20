@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 r, g, b, a; } Color221A50;
 s16 func_80221990(s32, u8 *, u8 *, s16 *);
 u8 *func_8011BFB0(u8 *, u8 *);
@@ -63,4 +63,3 @@ void func_80221A50(u8 *font, u8 *text, s16 x, s16 y, u16 flags, Color221A50 colo
         }
     }
 }
-

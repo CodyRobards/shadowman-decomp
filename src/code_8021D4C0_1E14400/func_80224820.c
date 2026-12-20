@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s16 x, y, z;
 } V3s;
@@ -85,4 +85,3 @@ s32 func_80224820(Model *model, u16 start, u16 count) {
     }
     return 2;
 }
-

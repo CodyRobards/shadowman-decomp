@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 anim; s16 blend; } Link;
 typedef struct { u8 p0[8]; Link *link; u8 p1[0x1C]; void (*fn)(void); s16 seq; s16 mode; u8 p2[8]; } Anim;
 typedef struct { u8 p0[8]; s16 *len; } Seq;
@@ -77,4 +77,3 @@ void func_8023DD00(u8 *arg0, Obj *obj) {
         }
     }
 }
-

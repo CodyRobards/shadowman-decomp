@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct AudLink {
     struct AudLink *next;
     struct AudLink *prev;
@@ -57,4 +57,3 @@ void func_8010B354(void) {
     D_8001FE08 = 0;
     D_8001FE00++;
 }
-

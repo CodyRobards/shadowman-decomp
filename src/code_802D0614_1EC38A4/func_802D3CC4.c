@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 time; u8 unk2; u8 value; } Entry_3CC4;
 
 extern Entry_3CC4 D_21AB8C[];
@@ -29,4 +29,3 @@ void func_802D3CC4(void) {
         }
     }
 }
-

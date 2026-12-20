@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80226F54(s32 arg0) {
     if (arg0 == 0x20) return 0x20;
     if (arg0 == 0xC) return 0xC;

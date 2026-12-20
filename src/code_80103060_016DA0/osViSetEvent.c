@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osViSetEvent in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetEvent in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
@@ -29,4 +29,3 @@ void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
     M2C_FIELD(D_80027784, s16 *, 2) = retraceCount;
     __osRestoreInt(saved);
 }
-

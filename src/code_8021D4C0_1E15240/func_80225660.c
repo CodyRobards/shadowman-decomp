@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u32 D_80056998;
 extern u32 D_800591E0;
 
@@ -28,4 +28,3 @@ void func_80225660(s32 arg0) {
         }
     }
 }
-

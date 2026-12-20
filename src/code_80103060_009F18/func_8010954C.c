@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 static __inline__ u16 __repair_inline(u16 a) { return a; }
 extern s32 func_80113AD0(u16);
 extern void func_80109318(s16, s32, s32);
@@ -30,4 +30,3 @@ void func_8010954C(void *arg0) {
         }
     }
 }
-

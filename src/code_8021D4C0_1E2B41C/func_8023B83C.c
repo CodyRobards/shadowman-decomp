@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8023B83C(u8 *arg0) {
     u8 *temp_a0;
     u8 *temp_a1;
@@ -22,4 +22,3 @@ void func_8023B83C(u8 *arg0) {
         }
     }
 }
-

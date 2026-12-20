@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_room_verified_42949673309.h"
+
 extern void func_8011412C(void);
 extern void func_80115764(void);
 extern void func_801157D0(void);
@@ -24,4 +24,3 @@ s32 func_80114000(s32 arg0) {
     func_801157D0();
     return temp_v0;
 }
-

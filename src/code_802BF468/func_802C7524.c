@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_code_802BF468.h"
+
 extern int D_8002D420;
 extern int D_80044EB0;
 extern short D_80044EB0_16[];

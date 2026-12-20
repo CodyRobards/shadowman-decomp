@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_802B9794.h"
+
 typedef struct { f32 x, y, z; } V2F4;
 typedef struct { u8 pad0[0x20]; V2F4 col; f32 alpha; } E2F4;
 typedef struct { u8 pad0[0x1C]; u16 flags; u8 pad1E[0x26]; E2F4 *entries; } G2F4;
@@ -35,4 +35,3 @@ void func_802BC2F4(void) {
         ((E2F4 *)D_8007555C)[idx].col = ((E2F4 *)D_8007555C)[5].col;
     }
 }
-

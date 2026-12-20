@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8010A958 in Shadowman (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,4 +22,3 @@ s16 func_8010A920(s16 arg0) {
     if ((func_80113AD0() & 31) == 0) return arg0;
     return -1;
 }
-

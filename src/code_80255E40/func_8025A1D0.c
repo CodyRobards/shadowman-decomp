@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 extern int func_8026E2F4(int);
 extern void func_802D2B40(int);
 extern int D_80052774;
@@ -59,4 +59,3 @@ void func_8025A1D0(void *arg0) {
         return;
     }
 }
-

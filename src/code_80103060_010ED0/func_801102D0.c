@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
-#line 1 "func.c"
+#include "common_room_verified_42949673241.h"
+
 void *__allocParam();
 s32 func_80110A10(void *, s32);
 
@@ -30,4 +30,3 @@ void func_801102D0(Synth *synth, Voice *v, s16 volume, s32 t)
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Node9BF8 { u8 unk0[8]; s32 unk8; u8 unkC[8]; u8 unk14; } Node9BF8;
 typedef struct { Node9BF8 *stack[10]; Node9BF8 *cur; u8 unk2C[4]; Node9BF8 *next; s16 sp; u16 flags; s16 alpha; } Obj9BF8;
 void func_80229B08(Obj9BF8 *, Node9BF8 *);
@@ -87,4 +87,3 @@ Node9BF8 *func_80229BF8(Obj9BF8 *o) {
     }
     return node;
 }
-

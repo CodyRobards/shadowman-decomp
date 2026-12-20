@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_801046A0();
 s32 func_801048A4();
 u32 func_80104A14(s32);
@@ -52,4 +52,3 @@ u8 func_80104F44(Stream44 *arg0) {
     arg0->unk4++;
     return arg0->unk20[offset];
 }
-

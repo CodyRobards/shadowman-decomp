@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_801133B0(f32 *arg0, f32 *arg1, f32 *arg2)
 {
   u8 sp[64];
@@ -44,4 +44,3 @@ void func_801133B0(f32 *arg0, f32 *arg1, f32 *arg2)
   }
   while (var_t3 < 4);
 }
-

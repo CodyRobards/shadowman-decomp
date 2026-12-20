@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_800755F8;
 
 s32 func_8010A898(void) {
@@ -8,4 +8,3 @@ s32 func_8010A898(void) {
     }
     return 0x1DB;
 }
-

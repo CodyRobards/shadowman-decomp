@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern int D_80036B1C;
 extern int D_80036B20;
 extern int D_80036B24;
@@ -39,4 +39,3 @@ void *func_80297AF4(s32 arg0) {
     }
     return result;
 }
-

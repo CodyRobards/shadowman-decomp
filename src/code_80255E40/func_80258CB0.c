@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct N_58CB0 { struct N_58CB0 *next; struct O_58CB0 *unk4; struct O_58CB0 *obj8; u8 padC[8]; s16 type; } N_58CB0;
 typedef struct { s32 state; N_58CB0 *target; f32 unk8; s32 unkC; f32 vel; } St_58CB0;
 typedef struct O_58CB0 { u8 pad0[0x18]; f32 pos; u8 pad1C[8]; f32 unk24[4]; f32 unk34[14]; St_58CB0 *st; u8 pad70; s8 idx; u8 pad72[8]; s16 unk7A; } O_58CB0;
@@ -85,4 +85,3 @@ void func_80258CB0(A_58CB0 *arg0) {
         break;
     }
 }
-

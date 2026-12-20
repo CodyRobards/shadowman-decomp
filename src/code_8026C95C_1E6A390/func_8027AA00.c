@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   unsigned char pad_0[68];
@@ -34,4 +34,3 @@ void func_8027AA00(void)
  do { p->flags = fl; (*((Rec *) p)).flags = fl | 0x4000; } while (0);
   func_8027006C();
 }
-

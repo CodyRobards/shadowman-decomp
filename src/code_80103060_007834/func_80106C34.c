@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 pad0[0xB]; u8 unkB; u8 padC[4]; } Slot6C34;
 typedef struct { s32 unk0; u32 src; s32 size; s16 type; s16 page; void *slot; void *thread; u8 *entry; } Msg6C34;
 typedef struct { u8 pad0[4]; u16 first; u8 pad6[2]; s32 compressed; u32 base; u8 *table; u32 offs[1]; } Ent6C34;
@@ -87,4 +87,3 @@ void func_80106C34(void) {
     }
     func_80106B30(t);
 }
-

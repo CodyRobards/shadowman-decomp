@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80296698(s32);
 void *func_80296BC0(s32, s32, s32 *);
 extern s32 D_80036C78;
@@ -17,4 +17,3 @@ void *func_80299D50(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5)
   }
   return temp_v0;
 }
-

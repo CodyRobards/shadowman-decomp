@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_801043F8(s32, s32, s32);
 extern s32 D_800569B0;
 
@@ -17,4 +17,3 @@ void func_8021E280(void) {
         var_a0 += 0x22000;
     } while (temp_v0 < 2);
 }
-

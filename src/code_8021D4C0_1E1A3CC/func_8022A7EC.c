@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   u8 pad0[6];
@@ -68,5 +68,3 @@ void func_8022A7EC(s32 arg0, SprNode *node, short fade)
     while (node != NULL);
   }
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_7212b763604ae5cd68cb.h"
-#line 1 "func.c"
+#include "common_room_verified_42949673454.h"
+
 s16 func_8011B3F4(f32 arg0) {
     f32 x;
 
@@ -16,4 +16,3 @@ s16 func_8011B3F4(f32 arg0) {
     }
     return (s16)(s32)x;
 }
-

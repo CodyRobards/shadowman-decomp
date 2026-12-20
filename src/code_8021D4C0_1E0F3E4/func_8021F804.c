@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { unsigned char pad_0[4]; short field_4; unsigned short field_6; } Rec;
 extern void *func_8021E320(s32);
 extern void *D_800569C0;
@@ -37,4 +37,3 @@ void *func_8021F804(void) {
     }
     return var_a1;
 }
-

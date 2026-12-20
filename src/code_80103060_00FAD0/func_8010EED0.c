@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,4 +28,3 @@ u32 func_8010EED0(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     }
     return var_a3;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_802B9794.h"
+
 extern void func_8011BA20(void *, int, int);
 extern void func_8023E724(int, int, void *, void *);
 extern void func_802BA2B0(int, int, int);
@@ -22,4 +22,3 @@ void func_802B98A8(void *arg0, void *arg1) {
         func_802BA2B0(4, *(int *)((char *)arg0 + 0), *(int *)((char *)arg0 + 8));
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_6e329e652910151cd5c3.h"
-#line 1 "func.c"
+#include "common_room_verified_42949673615.h"
+
 s32 func_80268F50(s16);
 extern s16 D_00209890[];
 extern s32 D_80074BB0;
@@ -25,4 +25,3 @@ void func_80227D60(s32 arg0) {
     func_80268F50(D_00209890[D_80074BB0 * 26 + 4]);
     *(s32 *)(p + 0x68) = temp_s1 & 0xFF;
 }
-

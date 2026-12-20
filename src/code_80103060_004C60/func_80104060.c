@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 *D_8004AD78;
 extern s32 *D_8004AD7C;
 void func_80104060(void)
@@ -15,5 +15,3 @@ void func_80104060(void)
     if ((x ^ (s32)p) != (s32)last) p = last;
   }
 }
-
-

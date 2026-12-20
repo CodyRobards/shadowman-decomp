@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V802AE960;
 typedef struct { u32 count; s32 unk4; V802AE960 pts[12]; } T802AE960;
 typedef struct E802AE960 E802AE960;
@@ -61,4 +61,3 @@ void func_802AE960(E802AE960 *arg0) {
         }
     }
 }
-

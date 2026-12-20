@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { short a,b,c; } R;
 s16 func_8023648C(s32);
 extern s32 D_8005E9FC;
@@ -16,4 +16,3 @@ void func_8023301C(R *arg0, s32 arg1) {
         p++; } while (0);
     } while (n != 0);
 }
-

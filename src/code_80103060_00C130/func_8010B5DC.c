@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x,y,z; } Vec3;
 typedef struct { u8 pad[0x30]; f32 f30; f32 f34; f32 f38; u8 pad2[0x6C-0x3C]; } Ent;
 extern Ent D_212078[];
@@ -33,4 +33,3 @@ s32 func_8010B5DC(void) {
  }
  return 0;
 }
-

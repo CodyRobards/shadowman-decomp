@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_802BF468.h"
+
 typedef struct { f32 x, y, z; } Vec3_30D8;
 typedef struct { u8 pad0[0x10]; f32 unk10; u8 pad14[0x10]; Vec3_30D8 pos; } Rec68_30D8;
 typedef struct { u8 pad0[0x40C]; s32 unk40C; s32 unk410; } Sub_30D8;
@@ -40,4 +40,3 @@ void func_802C30D8(void) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   u8 unk0[0x14];
@@ -77,5 +77,3 @@ void func_802D5990(s32 arg0)
   }
   while (0);
 }
-
-

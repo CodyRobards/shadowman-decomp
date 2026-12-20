@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 w[3]; } Words3;
 void *func_80296BC0(s32, s32, void *);
 extern char D_80036C60[];
@@ -20,4 +20,3 @@ void *func_8029ACC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Words3 *arg4, Words3
   }
   return temp_v0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct B2 { int pad[8]; int f20; } B2;
 typedef struct P { int pad0[2]; int f8; int pad1; B2 *f10; } P;
 typedef struct Q { int f0; int pad[9]; int f28; int f2C; int f30; } Q;

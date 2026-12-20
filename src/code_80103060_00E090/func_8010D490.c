@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V;
 typedef struct { s32 unk0; V pos; char pad[0x24]; } E;
 extern E *D_80036944;
@@ -41,4 +41,3 @@ s16 func_8010D490(V *arg0, s16 *list, s16 count_in) {
     }
     return result;
 }
-

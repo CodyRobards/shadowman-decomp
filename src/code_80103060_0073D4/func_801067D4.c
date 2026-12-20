@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80103B98(s32);
 s32 func_80116D80(s32 *, s32 *, s32);
 s32 func_80116EB0(s32 *, void *, s32);
@@ -18,5 +18,3 @@ void func_801067D4(s32 arg0)
   func_80116D80(sp10, &sp38[1], 1);
   func_80103B98(sp38[1]);
 }
-
-

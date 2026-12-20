@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osInsertTimer in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osInsertTimer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef u64 OSTime;
@@ -38,4 +38,3 @@ OSTime __osInsertTimer(OSTimer* t) {
     func_80118350(savedMask);
     return tim;
 }
-

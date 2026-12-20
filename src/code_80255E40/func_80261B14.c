@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 #define F(e, t, o) (*(t *)((u8 *)(e) + (o)))
 s32 func_80239398();
 void *func_8023C3E0();
@@ -34,4 +34,3 @@ s32 func_80261B14(void *arg0, s32 arg1) {
     func_8023C43C(s0);
     return 0;
 }
-

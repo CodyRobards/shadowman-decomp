@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_80103060_008154.h"
+
 typedef struct 
 {
   u8 pad0[0xA];
@@ -90,5 +90,3 @@ void func_80107554(s32 arg0_in, Obj7554 *arg1, s32 arg2, u8 *arg3)
   *arg3 = arg1->unkA;
   func_801079E0(idx, 0, D_8004B420.slot[idx].unk0 << 12, (D_8004B420.slot[idx].unk2 != 0xFF) ? ((((u32) D_80080000) & 0x3FFFFFF) + (D_8004B420.slot[idx].unk2 << 12)) : (-1), (D_8004B420.slot[idx].unk3 != 0xFF) ? ((((u32) D_80080000) & 0x3FFFFFF) + (D_8004B420.slot[idx].unk3 << 12)) : (-1), 7);
 }
-
-

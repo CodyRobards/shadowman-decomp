@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 a, b, c, d; } Words4;
 extern s32 D_20289C;
 extern s32 D_8002D4A8;
@@ -61,4 +61,3 @@ s32 func_80243F34(void *arg0) {
     }
     return 1;
 }
-

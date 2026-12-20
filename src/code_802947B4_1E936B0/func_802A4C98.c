@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void *D_80036B0C;
 extern s32 D_80036CA8;
 extern s32 D_80075568;
@@ -35,4 +35,3 @@ case2:
   if (*((s8 *)D_80036B0C + 0x73) >= 2) return;
   *((s8 *)D_80036B0C + 0x73) = arg0;
 }
-

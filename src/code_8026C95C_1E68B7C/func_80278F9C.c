@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 x, y, z; } V3;
 s32 func_8010E8F0(V3 *, void *, float);
 s32 func_8023E724(s32, s32, s32 *, V3 *);
@@ -21,4 +21,3 @@ void func_80278F9C(void) {
     }
     *(V3 *)(D_8007B0C0 + 0x15C) = sp20;
 }
-

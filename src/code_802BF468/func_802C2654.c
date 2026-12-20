@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_802BF468.h"
+
 extern s32 D_80045894;
 extern s32 D_80045890;
 extern s32 D_800752D0;
@@ -93,4 +93,3 @@ void func_802C2654(void) {
         ((s32 *)temp_v1_2)[0x48 / 4] |= 1;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef union { struct { u8 bank; u8 page; } b; u16 ipage; } PageCAF0;
 typedef struct { PageCAF0 page[128]; } InodeCAF0;
 typedef struct { u32 game_code; u16 company_code; PageCAF0 start_page; u8 status; s8 reserved; u16 data_sum; u8 ext_name[4]; u8 game_name[16]; } DirCAF0;
@@ -81,4 +81,3 @@ s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
     }
     return 0;
 }
-

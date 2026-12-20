@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_800458F0;
 extern s32 D_8007C8FC;
 extern s32 D_8007C2F8;

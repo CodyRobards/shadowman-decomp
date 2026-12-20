@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_802B9794.h"
+
 typedef struct { s32 id; u8 *obj; u8 *data; } Slot802BE2D0;
 typedef struct { s32 unk0; char pad4[0x12]; s16 unk16; s32 unk18; Slot802BE2D0 slots[5]; } S802BE2D0;
 typedef struct { char pad0[0x14]; s32 unk14; } S802BE2D0Flags;
@@ -34,4 +34,3 @@ void func_802BE2D0(void) {
         }
     }
 }
-

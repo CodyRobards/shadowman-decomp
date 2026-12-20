@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -76,4 +76,3 @@ state2:
 state3:
     M2C_FIELD(temp_s0, __repair_words3 *, 0x24) = *(__repair_words3 *) ((s8 *) temp_s1 + 0x4);
 }
-

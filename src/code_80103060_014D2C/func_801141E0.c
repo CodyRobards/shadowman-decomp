@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_80103060_014D2C.h"
+
 typedef u64 OSTime;
 typedef void *OSMesg;
 typedef struct { void *a; void *b; s32 c; s32 d; s32 e; OSMesg *f; } OSMesgQueue;
@@ -52,4 +52,3 @@ s32 func_801141E0(OSMesgQueue *mq, u8 *bitpattern, void *data) {
     osCreateMesgQueue(&D_8004EDD0, &D_8004EDE8, 1);
     return ret;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern f32 D_00102A20;
 
 f32 func_8011BBC0(f32 x)
@@ -41,4 +41,3 @@ f32 func_8011BBC0(f32 x)
     }
     return *(f32 *)0x102A38 / sum;
 }
-

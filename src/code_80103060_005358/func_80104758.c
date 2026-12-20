@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
-#line 1 "func.c"
+#include "common_room_verified_42949672998.h"
+
 s32 func_801046A0(s32, s32, s32, s32);
 s32 func_801048A4(s32, s32);
 u32 func_80104A14(s32);
@@ -36,4 +36,3 @@ void func_80104758(s32 arg0, s32 arg1) {
         }
     } while (v0 != 0x454E4421);
 }
-

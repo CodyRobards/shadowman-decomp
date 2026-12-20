@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 a; s32 b; s32 c; } Triple;
 typedef struct {
     u8 p0[0xC]; s32 unkC; u8 p10[0x14]; Triple unk24; u8 p30[0x1C]; f32 unk4C; f32 unk50; f32 unk54;
@@ -41,4 +41,3 @@ Obj *func_8029DEF4(s32 arg0, f32 arg1, s32 arg2) {
     func_8029DA00(s, s->unk4C);
     return s;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 first; u16 count; u16 min; u16 range; s16 total; u8 padA[0x1E]; } Node28;
 typedef struct { u8 n; u8 pad1[5]; u16 idx; u8 pad8[10]; } Ent12;
 typedef struct { u16 v; u16 pad[2]; } Ent6;
@@ -62,4 +62,3 @@ void func_80233B0C(s32 arg0)
         func_80233B0C(D_8005E9F0->trees[arg0].right);
     }
 }
-

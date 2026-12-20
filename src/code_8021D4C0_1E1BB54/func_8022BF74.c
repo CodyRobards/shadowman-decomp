@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_8005979C;
 void func_80103480(s32 *, s32, s32, s32);
 void func_8022BF74(unsigned char *arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -36,4 +36,3 @@ void func_8022BF74(unsigned char *arg0, s32 arg1, s32 arg2, s32 arg3)
   }
   func_80103480(*((s32 **) (arg0 + 0xC)), D_8005979C, total * 4, a3);
 }
-

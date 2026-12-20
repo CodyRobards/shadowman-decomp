@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 hi, lo; } W2_DE330;
 typedef struct {
     u32 repaired;
@@ -112,4 +112,3 @@ s32 func_802DE330(Pfs_DE330 *pfs, Id_DE330 *badid, Id_DE330 *newid) {
     }
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_room_verified_42949673547.h"
+
 extern void *func_80104BF0(void *, s16);
 extern char D_8004ADF8;
 u8 *func_80221E98(s16 arg0)
@@ -27,4 +27,3 @@ u8 *func_80221E98(s16 arg0)
   }
   return base;
 }
-

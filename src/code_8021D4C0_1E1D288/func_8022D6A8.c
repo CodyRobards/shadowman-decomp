@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 time; s16 unk2; s8 v[6]; } Key6A8;
 typedef struct { s16 unk0[5]; s16 a, b, c, d, e, f; } Out6A8;
 extern Out6A8 D_800597B0;
@@ -43,4 +43,3 @@ void func_8022D6A8(Key6A8 *keys, s32 t)
     D_800597B0.e = (keys[lo].v[4] + 8) + frac * (keys[hi].v[4] - keys[lo].v[4]);
     D_800597B0.f = (keys[lo].v[5] + 8) + frac * (keys[hi].v[5] - keys[lo].v[5]);
 }
-

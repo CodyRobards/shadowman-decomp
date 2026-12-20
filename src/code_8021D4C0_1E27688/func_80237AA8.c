@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_8021D4C0_1E27688.h"
+
 typedef struct { s16 a; s16 b; u8 pad4[0x28]; s32 c; u8 pad30[4]; s32 d; u8 pad38[0x24]; } Ent5C;
 extern u32 D_8006973C;
 extern Ent5C *D_800698A0;
@@ -35,4 +35,3 @@ void func_80237AA8(void) {
         p = next;
     }
 }
-

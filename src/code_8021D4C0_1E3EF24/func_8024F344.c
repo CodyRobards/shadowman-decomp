@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 state; f32 base; s32 dir; s32 angle; } S0_4F;
 typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[4]; f32 pos[3]; u8 pad30[0x3C]; S0_4F *unk6C; } S1_4F;
 typedef struct { u8 pad0[0x14]; f32 unk14; u8 pad18[0x10]; u8 unk28; } A1_4F;
@@ -76,4 +76,3 @@ void func_8024F344(Arg_4F *arg0) {
         }
     }
 }
-

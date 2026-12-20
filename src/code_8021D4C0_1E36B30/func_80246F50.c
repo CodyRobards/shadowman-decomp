@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80230A3C();
 s32 func_802470A0();
 s32 func_8025BF10();
@@ -61,4 +61,3 @@ void func_80246F50(s32 arg0, s32 arg1)
   *((s32 *) (((char *) inline_fn(arg1, 4, __base_D_8007DB78)) + 0x30)) = arg0;
   *((s8 *) (((char *) (arg1 + __base_D_8007DB78)) + 0x2C)) = 0;
 }
-

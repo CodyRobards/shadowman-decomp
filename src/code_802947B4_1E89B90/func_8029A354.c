@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } Vec3_8029A354;
 typedef struct {
     Vec3_8029A354 pos;
@@ -76,4 +76,3 @@ void func_8029A354(Obj_8029A354 *obj)
         }
     }
 }
-

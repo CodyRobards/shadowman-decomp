@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_802B9794.h"
+
 s32 func_80109318();
 s32 func_8026E26C();
 s32 func_8026E2F4();
@@ -64,4 +64,3 @@ void func_802BDD60(void)
     goto __repair_rows;
   }
 }
-

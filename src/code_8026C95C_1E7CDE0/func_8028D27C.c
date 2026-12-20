@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V8028D;
 typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[4]; V8028D pos; u8 pad30[4]; u8 mtx[4]; } O8028D;
 typedef struct { u8 pad0[0xC]; V8028D vel; u8 pad18[0xC]; V8028D pos; } G8028D;
@@ -41,5 +41,3 @@ void func_8028D27C(void) {
         func_802A5EC4(&p, &d, D_217C4C, 0, 1, D_8007AFF8->unk40);
     }
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 void func_80230048(s32 arg0, void *arg1) {
@@ -43,4 +43,3 @@ void func_80230048(s32 arg0, void *arg1) {
         *temp_v1_3 = temp_v0_3 + temp_a3;
     }
 }
-

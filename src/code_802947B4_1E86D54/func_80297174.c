@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 pad[0x18]; f32 x, y, z; } ScaleVector;
 extern s32 D_8007DB88;
 
@@ -25,4 +25,3 @@ void func_80297174(ScaleVector *vec, f32 factor) {
     vec->y -= vec->y * blend;
     vec->z -= vec->z * blend;
 }
-

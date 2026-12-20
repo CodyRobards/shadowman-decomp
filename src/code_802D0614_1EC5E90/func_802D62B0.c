@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 struct P { int a; int b; };
 struct Q { int x; int i; int j; int y; int z; };
 extern int D_80045EE0[];
@@ -24,4 +24,3 @@ void func_802D62B0(struct Q *arg0) {
         do { D_8007DA70[k] = p->a; } while (0);
     }
 }
-

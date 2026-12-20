@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef union { s32 i; f32 f; } __bits_u;
 void *func_80296BC0(s32, s32, void *);
 f32 func_8022EBE8(f32);
@@ -30,4 +30,3 @@ void *func_8029B4A0(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
     }
     return p;
 }
-

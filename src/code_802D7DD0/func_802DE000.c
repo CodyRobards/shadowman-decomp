@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u32 repaired;
     u32 random;
@@ -94,4 +94,3 @@ s32 func_802DE000(Pfs_802DE000 *pfs) {
     }
     return 0;
 }
-

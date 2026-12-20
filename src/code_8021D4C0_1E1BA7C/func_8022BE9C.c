@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80103480();
 extern s32 *D_8005979C;
 typedef struct { u8 pad[4]; u8 w; u8 h; u8 pad2[6]; s32 *data; } M;
@@ -19,4 +19,3 @@ void func_8022BE9C(M *m) {
     }
     func_80103480(m->data, D_8005979C, m->w * m->h * 4);
 }
-

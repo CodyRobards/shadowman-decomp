@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80103480();
 extern s32 D_8005979C;
 void func_8022BD18(u8 *arg0)
@@ -31,5 +31,3 @@ void func_8022BD18(u8 *arg0)
     while (i < n);
   }
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
-#line 1 "func.c"
+#include "common_room_verified_42949675193.h"
+
 typedef struct Rec {
     s32 f00;
     s32 pad04;
@@ -109,4 +109,3 @@ void func_802B7760(void) {
     }
     func_802BA2DC();
 }
-

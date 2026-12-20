@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u32 game_code;
     u16 company_code;
@@ -65,4 +65,3 @@ s32 func_802DE1B0(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
     *file_no = -1;
     return 5;
 }
-

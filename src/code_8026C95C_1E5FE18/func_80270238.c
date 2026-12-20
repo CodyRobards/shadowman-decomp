@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8010C7A4 (matched), with its names changed by decompdecomp */
 typedef struct { f32 key; s32 val; } HeapItem;
 

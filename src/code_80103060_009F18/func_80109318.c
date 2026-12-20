@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s16 (*Cb80109318)(s16);
 typedef struct { s32 unk0; Cb80109318 cb1; Cb80109318 cb2; } E80109318;
 s32 func_80108908(s16, s8, s8, s16, f32, u8);
@@ -34,4 +34,3 @@ ok:
     }
     return func_80108908(arg0, 0, 0x3F, len, *(f32 *)0x10068C, arg2);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct N
 {
   struct N *next;
@@ -48,4 +48,3 @@ unsigned short func_8010BABC(unsigned short arg0)
   }
   return 0xFFFF;
 }
-

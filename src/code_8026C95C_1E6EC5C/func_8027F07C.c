@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3L;
 typedef struct { u8 pad0[0x24]; V3L pos; } ObjL;
 typedef struct { u8 pad0[4]; s16 unk4; } SubL;
@@ -42,4 +42,3 @@ void func_8027F07C(void) {
         }
     }
 }
-

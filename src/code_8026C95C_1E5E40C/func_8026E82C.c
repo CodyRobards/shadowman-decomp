@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { char pad0[0x24]; f32 x, y, z; } T8026E;
 typedef struct { s16 x, y, z; u8 type; s8 arg; u8 tex; u8 pad; } R8026E;
 T8026E *func_80233CD8(s32, u8);
@@ -37,4 +37,3 @@ void func_8026E82C(f32 *pos, s32 value) {
     }
     func_8026E4E8(pos, value);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_8005E9FC;
 u16 func_8023648C(s32);
 u8 func_8023646C(s32);
@@ -39,4 +39,3 @@ void func_8023343C(Rec8023343C *p, s32 n)
     p++;
   } while (--n);
 }
-

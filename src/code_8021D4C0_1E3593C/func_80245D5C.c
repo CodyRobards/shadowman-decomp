@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 float sqrtf(float);
 void func_80245D5C(float *a, float *b) {
     float h = *(float *)0x202968;

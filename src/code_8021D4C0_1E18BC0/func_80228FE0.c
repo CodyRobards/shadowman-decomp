@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 struct Entry { s32 key; s16 value; s16 pad; };
 extern s32 func_8026D7D0(void *);
 extern void func_8011BFE0(void);
@@ -25,4 +25,3 @@ s16 func_80228FE0(char *name, struct Entry *table)
     }
     return -1;
 }
-

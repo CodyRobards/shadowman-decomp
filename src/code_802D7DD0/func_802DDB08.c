@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
-#line 1 "func.c"
+#include "common_room_verified_42949675674.h"
+
 typedef struct {
     u8 dummy;
     u8 txsize;
@@ -44,4 +44,3 @@ void func_802DDB08(u8 *pattern, OSContStatus *data)
     }
     *pattern = bits;
 }
-

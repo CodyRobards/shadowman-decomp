@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Node
 {
   struct Node *next;
@@ -55,5 +55,3 @@ void func_80108BB4(s32 arg0, s32 arg1)
   memcpy(((u8 *) freeNode) + 0x10, arg0, arg1);
   func_801176C0(((u8 *) freeNode) + 0x10);
 }
-
-

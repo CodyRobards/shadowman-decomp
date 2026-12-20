@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   f32 x;
@@ -70,4 +70,3 @@ void func_802A2A78(void)
     func_8022EF10(w, h, scale2, scale, (D_80036B18) ? (2) : (1), 0x46, D_8007BAD8);
   }
 }
-

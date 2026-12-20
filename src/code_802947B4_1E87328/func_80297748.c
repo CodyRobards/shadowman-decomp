@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern f64 func_8011BDB0(f64);
 extern f32 func_8022EC3C(f32);
 extern s32 D_8005276C;
@@ -32,4 +32,3 @@ void func_80297748(f32 *arg0, f32 arg1)
         arg0[2] = y + w;
     }
 }
-

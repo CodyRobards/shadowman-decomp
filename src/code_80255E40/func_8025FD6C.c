@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct {
     s32 unk0;
     char *names[6];
@@ -21,4 +21,3 @@ char *func_8025FD6C(u32 arg0) {
     }
     return name;
 }
-

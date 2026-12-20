@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -40,4 +40,3 @@ s32 func_801084D0(s32 arg0, void *arg1, s32 arg2) {
     }
     return arg2;
 }
-

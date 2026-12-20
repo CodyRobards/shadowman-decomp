@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern float D_8007DB88[2];
 #define D_8007DB8C D_8007DB88[1]
 s32 func_80239C38();
@@ -49,4 +49,3 @@ void func_802A1BBC(void *arg0) {
         func_8025DD7C(&sp10, 2, 6, 0);
     }
 }
-

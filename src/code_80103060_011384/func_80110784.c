@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_room_verified_42949673246.h"
+
 typedef struct Filt {
     struct Filt *src;
     void *(*handler)(struct Filt *, s16 *, s32, s32, void *);
@@ -72,4 +72,3 @@ Cmd *func_80110784(Cmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
     }
     return cmdlEnd;
 }
-

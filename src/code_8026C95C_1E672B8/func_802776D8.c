@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 f32 func_80236880(); void func_80270090(u8); extern char D_212078[]; extern void *D_8006A4FC; extern void *D_8007AFF8;
 void func_802776D8(s32 arg0) {
 char *__base_D_212078; f32 sp10[3]; f32 temp_fv0,temp_fv1,var_fv1f; u8 var_a0; void *temp_v1;
@@ -13,4 +13,3 @@ var_a0=*(u8 *)((char *)temp_v1+0xd); if(*(s32 *)((char *)D_8007AFF8+0x44)&0x40)v
 *(u8 *)((char *)D_8007AFF8+0x5c)=var_a0; if(temp_fv1<var_fv1f)*(u8 *)((char *)D_8007AFF8+0x5c)=-(s32)var_a0;
 func_80270090((u8)arg0); *(u8 *)((char *)D_8007AFF8+0x54)=*(u8 *)((char *)((*(u8 *)((char *)D_8007AFF8+0x40)*0x6c+__base_D_212078))+0x44);
 }
-

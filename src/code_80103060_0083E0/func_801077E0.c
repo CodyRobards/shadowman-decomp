@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void osUnmapTLB(s32);
 s32 func_80107900(s32, s32, s32, s32, s32);
 s32 func_801079E0(s32, s32, s32, s32, s32, s32);
@@ -46,4 +46,3 @@ void func_801077E0(u8 *arg0) {
     }
     arg0[0xB] = 0xFF;
 }
-

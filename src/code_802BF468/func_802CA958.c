@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_802BF468.h"
+
 typedef struct { f32 x, y, z; } Vec3;
 
 typedef struct {
@@ -115,4 +115,3 @@ void func_802CA958(void)
         func_8023DF7C(D_80075568, D_80075518, 0x12, 0xA, 0x28, 2);
     }
 }
-

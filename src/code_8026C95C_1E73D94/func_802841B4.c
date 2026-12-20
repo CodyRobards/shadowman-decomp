@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8023E724(s32, s32, s32 *, s32 *, f32, f32, s32);
 void func_80267F78(f32, s32, s32, s32);
 void func_80298994(s32 *, s32 *);
@@ -28,4 +28,3 @@ void func_802841B4(void)
   D_8007AFF8[0x41] = (unsigned short) ((u8) (D_8007AFF8[0x41] + (((s32) temp_fv0f) / 100)));
   func_80267F78(temp_fa0, D_8006A4FC + 0x24, 4, -1);
 }
-

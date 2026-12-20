@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_fe0aa1772bb8f0f70446.h"
-#line 1 "func.c"
+#include "common_room_verified_42949673851.h"
+
 f32 func_802368F0(f32 *arg0, f32 *arg1) {
     f32 dx;
     f32 dz;
@@ -13,4 +13,3 @@ f32 func_802368F0(f32 *arg0, f32 *arg1) {
     }
     return angle;
 }
-

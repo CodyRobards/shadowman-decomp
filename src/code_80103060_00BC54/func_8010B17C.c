@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct AMDMABuffer {
     struct AMDMABuffer *next;
     struct AMDMABuffer *prev;
@@ -85,4 +85,3 @@ s32 func_8010B17C(s32 addr, s32 len) {
 
     return func_801176C0(foundBuffer) + delta;
 }
-

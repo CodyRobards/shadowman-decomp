@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 pad[0x3E]; u8 state; } Inner;
 typedef struct { u8 pad[0x20]; Inner *p; u8 pad2[4]; } Ent;
 extern void func_8022265C(void);
@@ -16,4 +16,3 @@ void func_802D1834(void) {
         }
     }
 }
-

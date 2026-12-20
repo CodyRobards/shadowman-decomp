@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -52,4 +52,3 @@ Obj8029A6B8 *func_8029A6B8(void) {
     }
     return obj;
 }
-

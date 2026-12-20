@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80103480();
 extern s32 D_80059794;
 void func_8022B954(void *arg0) {
@@ -32,4 +32,3 @@ void func_8022B954(void *arg0) {
         } while (var_a3 < temp_lo);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Obj {
     s32 id;
     s16 sub;
@@ -57,4 +57,3 @@ Slot *func_8022F630(Obj *obj) {
     }
     return 0;
 }
-

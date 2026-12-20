@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 time; s16 sound; void (*fn)(void); s32 pad; } Ent;
 typedef struct { s16 count; s16 pad; Ent *ents; } Tbl;
 typedef struct { Tbl *tbl; u8 pad[0x34]; } Anim;
@@ -36,4 +36,3 @@ void func_80246720(Obj *obj, u8 *arg1) {
     }
   }
 }
-

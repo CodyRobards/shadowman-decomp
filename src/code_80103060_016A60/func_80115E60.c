@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80039B10 in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to func_80039AD0 (matched), with its names changed by decompdecomp */
 s32 __osDisableInt(void);
@@ -15,4 +15,3 @@ s32 func_80115E60(void) {
     __osRestoreInt(temp_v0);
     return temp_s0;
 }
-

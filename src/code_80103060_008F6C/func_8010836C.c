@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 active;
     s16 id;
@@ -64,4 +64,3 @@ s32 func_8010836C(void *sndp, SndInfo *info, s32 index, s8 arg3) {
     }
     return index;
 }
-

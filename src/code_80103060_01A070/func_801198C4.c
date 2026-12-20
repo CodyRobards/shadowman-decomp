@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0a5aa8fa8a3c3aac8e97.h"
-#line 1 "func.c"
+#include "common_exact_header_0a5aa8fa8a3c3aac.h"
+
 Acmd19 *func_801198C4(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd19 *p)
 {
     Acmd19 *ptr = p;
@@ -99,4 +99,3 @@ Acmd19 *func_801198C4(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, A
 
     return ptr;
 }
-

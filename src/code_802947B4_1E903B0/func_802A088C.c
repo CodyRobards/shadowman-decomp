@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern float D_8007DB8C;
 s32 func_80109318();
 s32 func_80113AD0();
@@ -71,5 +71,3 @@ void func_802A088C(void *arg0)
     *((f32 *) (((s8 *) arg0) + 0x10)) -= D_8007DB8C;
   }
 }
-
-

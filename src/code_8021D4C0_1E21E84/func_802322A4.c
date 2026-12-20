@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_802322A4(f32 *arg0)
 {
     f32 temp_fv0;
@@ -28,4 +28,3 @@ void func_802322A4(f32 *arg0)
         arg0[5] = temp_fv0_3f;
     }
 }
-

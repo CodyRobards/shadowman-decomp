@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80109318(s32, void *, s32);
 f32 func_8022EC3C(f32);
 s32 func_80232BD8(void *, f32, s32);
@@ -32,4 +32,3 @@ void func_802A05C8(TimerActor *actor) {
         actor->timer = timer - step;
     }
 }
-

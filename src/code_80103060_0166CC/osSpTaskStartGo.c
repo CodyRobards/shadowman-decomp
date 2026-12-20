@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osSpTaskStartGo in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 func_80115B00(void);
@@ -12,4 +12,3 @@ void osSpTaskStartGo(void) {
     } while (func_80115B00() != 0);
     func_80115C50(0x125);
 }
-

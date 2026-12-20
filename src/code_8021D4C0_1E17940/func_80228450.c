@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void *D_80059648;
 extern s32 D_8007E038[];
 extern u8 D_8007DC30[];
@@ -40,4 +40,3 @@ void func_80228450(void) {
     q[0x3EF] = 5;
     func_802D9E20(d, temp_a1);
 }
-

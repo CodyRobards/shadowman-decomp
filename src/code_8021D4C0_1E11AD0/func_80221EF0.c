@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 type; u8 status; u8 errnum; } ContStat;
 typedef struct { u16 button; s8 stick_x; s8 stick_y; u8 errnum; } ContPad;
 typedef struct { ContStat status[4]; ContPad pad[4]; } ContData;
@@ -46,4 +46,3 @@ void func_80221EF0(void) {
     func_80116EB0(D_8005901C, D_80058EF0, 1);
     func_80116EB0(D_8005901C, D_80058EF0 + 0xC, 1);
 }
-

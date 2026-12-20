@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_8002D2B4;
 extern s32 *D_80030C54;
 extern void **D_80030C5C;
@@ -35,4 +35,3 @@ void func_80239480(void (*arg0)(void *, void *)) {
         }
     }
 }
-

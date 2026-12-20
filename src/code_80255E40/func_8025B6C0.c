@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct {
     u8 pad00[0xC];
     s16 v[3];
@@ -134,4 +134,3 @@ void func_8025B6C0(Actor *actor) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 f32 func_802712B0(f32, f32);                        /* extern */
@@ -26,4 +26,3 @@ void func_8027BF80(void) {
         (*(f32 *)((char *)(D_8006A4FC) + 0x1C)) = (f32) (*(u16 *)((char *)((*__base_D_8007AFF8)) + 0x2C));
     }
 }
-

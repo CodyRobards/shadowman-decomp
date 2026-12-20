@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 M2C_UNK;
 s32 func_802295C0(void *, s32);
 s32 func_80229AAC(void *);
@@ -52,4 +52,3 @@ void func_802D9400(void *arg0) {
         return;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* current candidate baseline */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 typedef s32 M2C_UNK;
@@ -96,4 +96,3 @@ block_19:
         M2C_FIELD(dst_row, s16 *, 0x38) = 0;
     }
 }
-

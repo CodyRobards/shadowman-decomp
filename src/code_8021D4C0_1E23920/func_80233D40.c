@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 func_8023646C(s32);
 s32 func_80233D40(s32 arg0)
 {
@@ -17,4 +17,3 @@ s32 func_80233D40(s32 arg0)
     x &= 0xFFFF00FF;
     return x | ((t & 0xFF) << 8);
 }
-

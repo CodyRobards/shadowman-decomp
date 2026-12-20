@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80113AD0();
 s32 func_802A7CD4();
 typedef struct { s32 w[3]; } __repair_words3;
@@ -21,4 +21,3 @@ void func_802B5BD4(void *arg0) {
     (((__repair_record_arg0*)arg0)->field_78) = *(f32 *)0x216AFC;
     (((__repair_record_arg0*)arg0)->field_7C) = 0;
 }
-

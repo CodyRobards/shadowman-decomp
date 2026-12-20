@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_80221614(s32, s16, s32, s32, s32, s32, s32, s32); /* extern */
@@ -27,4 +27,3 @@ void func_802214F8(s32 arg0, u8 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 a
         } while (*(arg1 + temp_v1_2) != 0);
     }
 }
-

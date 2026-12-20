@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8011BF70();
 struct E { int a; int b; };
 extern struct E D_80045C80[];
@@ -13,4 +13,3 @@ u32 func_802D590C(s32 arg0) {
     }
     return r;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in __osPfsDeclearPage in FIFA 99 (matched), with its names changed by decompdecomp */
 /* identical to func_802DC3F4 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802DC3F4 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -74,4 +74,3 @@ s32 func_802DC3F4(u8 *arg0, u16 *arg1, s32 arg2, s32 *arg3, u8 arg4, s32 *arg5, 
     *arg6 = 0;
     return ret;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -78,4 +78,3 @@ void func_802315A0(void *arg0, void *arg1) {
     M2C_FIELD(arg1, s16 *, 6) = (s16) (s32) var_ft0f;
     M2C_FIELD(arg1, s16 *, 0xA) = (s16) (s32) var_fv1f;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_room_verified_42949672966.h"
+
 void func_801069C0(void *, int, int, int);
 void func_80117040(int, int);
 extern int D_103210;
@@ -10,4 +10,3 @@ void func_80103298(void) {
     while (1) {
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 func_8010ECEC(void *arg0, void *arg1, f32 arg2);
 
@@ -21,4 +21,3 @@ s32 func_8010ED48(void *arg0, void *arg1, f32 arg2) {
     total_3 = total_2 + func_8010ECEC((u8 *)arg0 + 0x44, arg1, arg2);
     return (s8)total_3 == 3;
 }
-

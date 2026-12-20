@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { unsigned char pad_0[8]; void *obj; } Rec0;
 typedef struct { unsigned char pad_0[12]; f32 f_C; f32 f_10; f32 f_14; unsigned char pad_18[98]; s16 s_7A; s16 s_7C; } Obj;
 
@@ -50,4 +50,3 @@ void func_80229320(Rec0 *arg0) {
         }
     }
 }
-

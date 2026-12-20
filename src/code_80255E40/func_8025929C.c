@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct { s32 w[3]; } Words3;
 void func_8025929C(void *arg0) {
     f32 temp_fs0;
@@ -47,4 +47,3 @@ void func_8025929C(void *arg0) {
         return;
     }
 }
-

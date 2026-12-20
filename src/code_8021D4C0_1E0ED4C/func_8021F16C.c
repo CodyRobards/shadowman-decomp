@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 inline static int __repair_inline(s32 a, s32 b)
 {
   return a > b;
@@ -42,5 +42,3 @@ void func_8021F16C(s32 arg0)
     while (var_a1 < key);
   }
 }
-
-

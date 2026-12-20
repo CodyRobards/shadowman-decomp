@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_8004B44C;
 s32 func_80116D80(s32 *, void **, s32);
 s32 func_80116EB0(s32 *, s16 *, s32);
@@ -44,4 +44,3 @@ s32 func_80106874(s32 arg0) {
     func_80116D80(queue, &resp2, 1);
     return (s32)resp2;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V73;
 typedef struct { u8 pad0[0x44]; s32 id; u8 pad48[0xC]; V73 pos; u8 pad60[0xC]; V73 vel; } A73;
 typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0x24]; u8 flags; u8 pad31[0x1F]; } I73;
@@ -68,4 +68,3 @@ void func_802A73A8(A73 *arg0) {
         }
     }
 }
-

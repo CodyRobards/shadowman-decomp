@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   u8 pad0[0x24];
@@ -94,4 +94,3 @@ void func_802918A0(void)
     while (D_8007AFF8->count >= i);
   }
 }
-

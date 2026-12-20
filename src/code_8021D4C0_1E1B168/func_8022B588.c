@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_room_verified_42949673685.h"
+
 extern s32 func_80116D80(s32, s32 *, s32);
 extern s32 func_80116EB0(s32 *, s32 *, s32);
 extern s32 D_8002D1A8[];
@@ -16,4 +16,3 @@ s32 func_8022B588(s32 arg0) {
     p[1] = 0;
     return sp10 == 0;
 }
-

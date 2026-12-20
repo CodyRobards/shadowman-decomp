@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 void alLink(void *, void *);
 void alUnlink(void *);
 void func_8010FBE0(s32, void *, s32);
@@ -29,4 +29,3 @@ void func_8010F9A4(s32 *arg0, s32 arg1, s32 arg2) {
   } while(link!=0);
   func_80118570(oldmask);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80230698(s32 index, s32 data);
 s32 func_80230D28(void *entry, s32 value);
 extern s32 D_80052764;
@@ -22,5 +22,3 @@ void func_80230834(s16 index, s32 value)
   *((s32 *) (entry + 4)) = D_80052764;
   func_80230D28(entry, value);
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in alSynAllocVoice in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* identical to func_8010FE60 in V-RALLY (matched), with its names changed by decompdecomp */
  
@@ -8173,4 +8173,3 @@ s32 func_8010FF90(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
     return (pvoice != 0);
 }
-

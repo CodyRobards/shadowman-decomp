@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_17da41269ef6e8244a10.h"
-#line 1 "func.c"
+#include "common_room_verified_42949674932.h"
+
 extern char D_80036D70[];
 void *func_80296BC0(s32, s32, void *);
 
@@ -23,4 +23,3 @@ void func_8029D29C(s32 arg0) {
         *(f32 *)(rec + 0x24) = zero;
     }
 }
-

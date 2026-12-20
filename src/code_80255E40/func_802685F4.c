@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 struct O { char p[0x7E]; u16 f; char q[8]; s32 w; };
 struct E { s32 id; struct O *obj; s32 c; };
 struct L { char pad[0x1C]; struct E ent[5]; };
@@ -17,4 +17,3 @@ void func_802685F4(void) {
         }
     }
 }
-

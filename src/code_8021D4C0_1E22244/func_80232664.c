@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern float D_8005E9B0;
 s32 func_80225E2C();
 s32 func_80232D34();
@@ -45,4 +45,3 @@ void func_80232664(s32 arg0_in) {
         }
     }
 }
-

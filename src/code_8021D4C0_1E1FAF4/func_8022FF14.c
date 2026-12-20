@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_80059874;
 extern u16 D_80059880;
 
@@ -38,4 +38,3 @@ s32 func_8022FF14(s32 arg0) {
 done:
     return var_a1 << 8;
 }
-

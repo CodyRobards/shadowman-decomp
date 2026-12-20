@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_room_verified_42949675672.h"
+
 typedef struct 
 {
   u16 type;
@@ -67,5 +67,3 @@ s32 func_802DD8F0(s32 queue, u8 *pattern)
   *pattern = cntrlrs;
   return ret;
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_8002C1B0;
 extern u8 D_800619F0[];
 extern s32 func_80296738(s32);
@@ -23,4 +23,3 @@ void func_802AFE30(void *arg0, void *arg1) {
                       temp + idx * 16);
     }
 }
-
