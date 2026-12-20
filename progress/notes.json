@@ -14105,14 +14105,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:874d14d394cc75cb60930394f1f7020ce72cc6ac14112a95e3f132a47b0cbfa3"
  },
  {
-  "function": "func_802947B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Machine draft (m2c) does not compile: it uses raw literal addresses (*(f32 *)0x215850, 0x215854, 0x215858, 0x21585C) and a u8 sp[216] array with M2C_FIELD casts, which trips \"invalid type argument of unary *\" at func.sn.i:138. Not attempted for a match. Next step: rewrite from get_assembly with real float constants as named data (look up their values in the ROM), take the frame as sp-relative locals (0xa0-0xd4 saved regs, f32 temps at 0x30-0x70, args 0x74-0x90 are a 4x4 float matrix), and keep the three-group structure: 2 loops of func_80296738 + func_8023E724 header, then a 3-iteration loop with func_80239AEC and 16-bit stores at var_s0 offsets.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795546497.6086733,
-  "score_before": 30663,
-  "score_after": 30663
- },
- {
   "function": "func_8025E214",
   "text": "Held generated draft rechecked 31245. Local repair batches: stack object char[0x100] improved 31247\u219231245; field width s16 worse; symbol/call signature and call scope variants worse; layout/scalar variants equal. Pointer arithmetic errors remain near later loop; initial mismatch is call argument lowering, target uses address of D_8002C11C in a0 and loads its value via lw. Next step: rewrite initial func_8021F8CC call with exact argument types/prototype and inspect mismatch window after recompile.",
   "by": "codex-gpt-6-luna-low-4",
@@ -71188,15 +71180,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f1d4c4af961258af43acfb2307ecc6461dc614159877de5f53587536dda58510"
  },
  {
-  "function": "func_802947B4",
-  "text": "Compiled only an empty stub to get a measurement. The inherited m2c draft does not compile (invalid type argument of unary * at func.sn.i:235) and was not measured as a body.\nNo meaningful score; the draft needs a full rewrite, not a tweak. Target is 471 instructions, 0xd8 frame, saves f20-f21 and s0-s7/fp.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795879504.155503,
-  "score_before": 46960,
-  "score_after": 46960,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
- },
- {
   "function": "func_8025676C",
   "text": "No real attempt this session. I compiled a 10-instruction stub (score 57030), which is worse than the saved best (47498, the recorded attempt 30064832969). Restore the saved best with get_candidate(base=\"saved_best\") before continuing. The m2c draft fails at the indirect jr because jtbl_2036B0 is absent from project data. Next step: import the jump table bytes (memory_regions for this overlay), regenerate the draft, then write the switch on (u32)state with cases in ROM layout order.",
   "by": "claude-haiku-low-2",
@@ -102708,15 +102691,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2b75e8f47c94264376908141cb4284f1498d7df1d522fb27a3ba644929c60298"
  },
  {
-  "function": "func_802947B4",
-  "text": "Current saved_best rechecked 22920. Objective was frame/stack access. Candidate frame is 0x150 vs target 0xd8; diff begins with extra f22 save + zero init and broader register/spill changes. try_local_repairs(compare=true), families copy_back_set, staged_narrow_store, loop_test_snapshot: all 3 options remained 22920 with no changed diff. Earlier history has 949 trials; don't repeat unchanged candidates. Typed stack-local and callee-prototype cleanup remains a possible structural approach, but not tested here.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796233812.7015316,
-  "score_before": 22920,
-  "score_after": 22920,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
- },
- {
   "function": "func_8011C4D0",
   "text": "Measured saved best 400 (93.9%, 66 vs 68 insns) this session. Only diff is the final return: target uses `bc1tl .L24` to a shared `jr $ra`; candidate emits `bc1f` + `nop` + `jr $ra`. Same diff reached 3 times already; shared-exit variant (r = 0x102BB0/sum, then if (x >= 0x102BA8) r = sum) was worse (815). Next step (untested): restructure the final compare so the x-branch falls into a shared return, e.g. `if (x < *(f64 *)0x102BA8) sum = *(f64 *)0x102BB0 / sum; return sum;`, keeping the ldc1 of 0x102BA0 before the loop.\nshared-exit variant with if-assign before return; reordered final compare\nscore 400 unchanged on the saved form; shared-exit variant worse (815)",
   "by": "claude-haiku-low-38",
@@ -117282,15 +117256,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:d2051553e73281ac18e5179a95258ac938e819d51971e039ac209e0e5ddfec6a"
- },
- {
-  "function": "func_802947B4",
-  "text": "Auto-released at the 5-try cap. Saved d98c2a10c580dfc472ad scored 5201 (from 5716) by moving count = 2 after func_8023E724. Independent variants from 5f6c5aa16f0f4150b7e3: 4x3 matrix 5690; angles.x = angles.y = zero (f32 local) 5218; move count = 3 after null check 5671. Next step: on saved d98c2a10c580dfc472ad replace `f32 matrix[3][3];` with `f32 matrix[4][3];` and check frame 0xd8 vs current 0xd0. Target vertex induction base is vertex+0x3c (fourth color word); candidate uses +0x3a.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796415279.5598068,
-  "score_before": 5716,
-  "score_after": 5201,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
  },
  {
   "function": "func_80115764",
@@ -137088,15 +137053,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
  },
  {
-  "function": "func_802947B4",
-  "text": "Compiled current candidate revision 0bfbb7870364492be656: score 1322 (97.1%), 474 vs target 471 instructions. Target frame is -0xd8; candidate -0xd0. First mismatch is frame/register-save layout; target locals/callee output buffer include sp+0x40. Target saves f21/f20 at d0/c8 and s4/s6 at b0/b8; candidate shifts save slots down 8. Later control-flow branches also differ by three instruction positions. Tried structured_backedge local repair; no untried applicable repairs. Candidate has unused `f32 zero`, plus `float temp` for zeroing angles.x/y; do not introduce dummy uses. Next step: compare target and candidate stack accesses around the matrix and vector locals, then test one source-structure change to their lifetimes (e.g. split the early particle loop's locals from the matrix/vertex phase) and compile against the current revision; avoid literal frame padding.",
-  "by": "opencode-gpt-6-luna-low-1",
-  "created_at": 1796849128.6969635,
-  "score_before": 1322,
-  "score_after": 1322,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
- },
- {
   "function": "func_802D85E8",
   "text": "Inherited best rechecked at 1305. One edit removing volatile from headerByte0 worsened score to 1686 and altered register/stack allocation; restored saved_best. Local repair probes on matched_integer_prototype, loop_counter_fresh, and switch_range scored 1505, 1320, and 3175 respectively, so baseline retained. Major blocker is candidate frame 0x38 vs target 0x30; raw 0x2D6DA0 float literals and default 0x8007E060 address also differ materially. Need derive source aggregate/temporary lifetimes and exact address representation before register tuning.",
   "by": "opencode-gpt-6-luna-low-1",
@@ -138541,15 +138497,6 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47fdc193b73e5bd6f363297a7fbfbde3108729ae4527c61a2fdc676bc20e03c4"
- },
- {
-  "function": "func_802947B4",
-  "text": "Best now 1296 (rev c0250af88a6ec031c500, 97.2%, compiles clean; frame 0xd8 fixed by the unused `volatile f32 framePad;` \u2014 keep it). Rotation block evidence from target (rows ~175-215): point.x/y/z live in a local struct accessed through pointer $s1 (lwc1 0x4($s1)=y, 0x8($s1)=z; x reloaded as 0x30(sp)); matrix[3][3] is a local at sp+0x70..0x90; mul order is (px*m00),(py*m01),(pz*m02),(px*m10),(py*m11),(pz*m12),(px*m20),(py*m21),(pz*m22) then the three accumulators add in x/y/z interleaved order; px loaded once into f2 and CSE'd across rows. Next step: make the rotate block read the point through a pointer variable (e.g. EffectVector947 *p = &point; helper takes p) and compute x,y,z into three separate temps before any store, matching that mul/add order; then re-run regalloc. Vertex loop writes end[-3..0] fields with color 0xFFFFFF80, s/t = width/height<<6, flag=0 \u2014 order per candidate already.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796863004.7431016,
-  "score_before": 1322,
-  "score_after": 1296,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
  },
  {
   "function": "func_8022F430",
@@ -142090,15 +142037,6 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:47fdc193b73e5bd6f363297a7fbfbde3108729ae4527c61a2fdc676bc20e03c4"
- },
- {
-  "function": "func_802947B4",
-  "text": "Best rev cad624e0 score 1296 (97.2%, 474 vs 471 insns, 121 mostly-register diff rows concentrated rows176+ rotation block). Target: px->f2, m00->f10, px*m00->f3; candidate px->f3, m00->f2, product->f2 (f2/f3 swap). Target rotate1 loads py/pz via 4($s1)/8($s1) but rotate2+ loads 0x34/0x38($sp) direct, and stores rotated.x (0x60) then +=origin.x then stores again (interleaved). Tried: local repairs (member_store_order 1446, call_table_base 1923, float_literal_chain neutral); matrix param f32(*)[3] neutral; helper y-before-x 1844 worse; explicit pp=&point for all rotates+mods 2975 worse (emits swc1 via s1 where target uses sp). Keep volatile f32 framePad (frame 0xd8). Prefer rev cad624e0 source over current 4b8a6229.\nLocal repairs; matrix ptr param; helper stmt order; pp=&point everywhere\nAll neutral or worse; best remains 1296",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796887246.6781828,
-  "score_before": 1296,
-  "score_after": 1296,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
  },
  {
   "function": "func_802C5D04",
@@ -152179,15 +152117,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:47fdc193b73e5bd6f363297a7fbfbde3108729ae4527c61a2fdc676bc20e03c4"
  },
  {
-  "function": "func_802947B4",
-  "text": "Best 140 (99.7%, 471 insns) at 458cbbb. Fixed rows 451/452 by replacing `while(--count>0)` with explicit `count--;` before `vertex+=4;` plus `while(count>0)`. Remaining 5 diff rows: 176/177 target loads lwc1 f2,0x30(sp) before f10,0x70(sp), candidate swaps; 412/418/427 target hoists lw D_8002C1B0 before lbu width. px temp and texture_2 hoist had no effect; float_argument_prototype 997, break variants equal.\npx temp, texture_2 hoist, local repairs, count-- order\ncount-- before vertex+=4 improved 160 to 140; other trials no change",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797501306.8866901,
-  "score_before": 160,
-  "score_after": 140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
- },
- {
   "function": "func_8010A05C",
   "text": "Score 1 (all 480 instructions match). Two distinct score-1 sources: (A) switch-based, rev a8a3c8565fde547b45d7: adding `case 1: break;` to case 3's inner switch recovered `slti v0,v1,3; bnez` (720 -> 300 -> 1); only jtbl data differs at 0x100730. (B) computed-goto, rev 9f457aeb738a1f8b9189: explicit `static void *const jtbl_100730[20]` with literal PHYSICAL addresses 0x0010XXXX makes the jump table bytes match ROM exactly; case bodies kept with `static void *const keep[] = {&&case0,...}` (10 entries), but that keep array lands at 0x100780 and now mismatches ROM float data there. ROM table (physical) at ROM 0x1330: 0010a5cc 0010a3c0 0010a1c0 0010a160 0010a4e4 0010a6a0 0010a544 0010a544 0010a5d8 0010a76c 0010a794 0010a5d8 0010a62c 0010a5d8 0010a62c 0010a5d8 0010a5cc 0010a3c0 0010a1c0 0010a160. ROM bytes after it at 0x1380: 4b1c4000 4b3aeb90 4b1c4000 53a50000 41f00000 00000000 3c888889. Prior notes saying jtbl_100730 is absent are wrong.\n\nBest score 1. All instructions match in both revisions; only data differs. ROM jump table recovered at ROM 0x1330 with physical addresses (see add_note). Switch version a8a3c8565fde547b45d7: case2 music `if (music != 8) { if (music == 0xC) ... } else ...` and case3 inner switch with added `case 1: break;` produced exact instructions. Computed-goto version 9f457aeb738a1f8b9189: explicit physical-address table fixes jtbl bytes; blocker is the keep array's own data at 0x100780. Consider GCC label attributes, a keep array whose bytes match ROM floats at 0x1380, or defining the jump table as a data unit rather than a static array.\nComputed-goto dispatch with explicit physical-address jtbl_100730[20] and `static void *const keep[] = {&&case0,...&&case19}`; all 480 instructions match and jtbl bytes at 0x100730 now match ROM, but keep's 40 bytes at 0x100780 mismatch ROM float data (score 1).\nJump-table data mismatch moved from 0x100730 (switch version, a8a3c8565fde547b45d7) to 0x100780-0x1007A8 (keep array).",
   "by": "opencode-hy4-flash-14",
@@ -156714,5 +156643,76 @@
   "created_at": 1796945419.1641006,
   "score_before": 120,
   "score_after": 120
+ },
+ {
+  "function": "func_802947B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Machine draft (m2c) does not compile: it uses raw literal addresses (*(f32 *)0x215850, 0x215854, 0x215858, 0x21585C) and a u8 sp[216] array with M2C_FIELD casts, which trips \"invalid type argument of unary *\" at func.sn.i:138. Not attempted for a match. Next step: rewrite from get_assembly with real float constants as named data (look up their values in the ROM), take the frame as sp-relative locals (0xa0-0xd4 saved regs, f32 temps at 0x30-0x70, args 0x74-0x90 are a 4x4 float matrix), and keep the three-group structure: 2 loops of func_80296738 + func_8023E724 header, then a 3-iteration loop with func_80239AEC and 16-bit stores at var_s0 offsets.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795546497.6086733,
+  "score_before": 30663,
+  "score_after": 30663
+ },
+ {
+  "function": "func_802947B4",
+  "text": "Compiled only an empty stub to get a measurement. The inherited m2c draft does not compile (invalid type argument of unary * at func.sn.i:235) and was not measured as a body.\nNo meaningful score; the draft needs a full rewrite, not a tweak. Target is 471 instructions, 0xd8 frame, saves f20-f21 and s0-s7/fp.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795879504.155503,
+  "score_before": 46960,
+  "score_after": 46960,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
+ },
+ {
+  "function": "func_802947B4",
+  "text": "Current saved_best rechecked 22920. Objective was frame/stack access. Candidate frame is 0x150 vs target 0xd8; diff begins with extra f22 save + zero init and broader register/spill changes. try_local_repairs(compare=true), families copy_back_set, staged_narrow_store, loop_test_snapshot: all 3 options remained 22920 with no changed diff. Earlier history has 949 trials; don't repeat unchanged candidates. Typed stack-local and callee-prototype cleanup remains a possible structural approach, but not tested here.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796233812.7015316,
+  "score_before": 22920,
+  "score_after": 22920,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
+ },
+ {
+  "function": "func_802947B4",
+  "text": "Auto-released at the 5-try cap. Saved d98c2a10c580dfc472ad scored 5201 (from 5716) by moving count = 2 after func_8023E724. Independent variants from 5f6c5aa16f0f4150b7e3: 4x3 matrix 5690; angles.x = angles.y = zero (f32 local) 5218; move count = 3 after null check 5671. Next step: on saved d98c2a10c580dfc472ad replace `f32 matrix[3][3];` with `f32 matrix[4][3];` and check frame 0xd8 vs current 0xd0. Target vertex induction base is vertex+0x3c (fourth color word); candidate uses +0x3a.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796415279.5598068,
+  "score_before": 5716,
+  "score_after": 5201,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
+ },
+ {
+  "function": "func_802947B4",
+  "text": "Compiled current candidate revision 0bfbb7870364492be656: score 1322 (97.1%), 474 vs target 471 instructions. Target frame is -0xd8; candidate -0xd0. First mismatch is frame/register-save layout; target locals/callee output buffer include sp+0x40. Target saves f21/f20 at d0/c8 and s4/s6 at b0/b8; candidate shifts save slots down 8. Later control-flow branches also differ by three instruction positions. Tried structured_backedge local repair; no untried applicable repairs. Candidate has unused `f32 zero`, plus `float temp` for zeroing angles.x/y; do not introduce dummy uses. Next step: compare target and candidate stack accesses around the matrix and vector locals, then test one source-structure change to their lifetimes (e.g. split the early particle loop's locals from the matrix/vertex phase) and compile against the current revision; avoid literal frame padding.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796849128.6969635,
+  "score_before": 1322,
+  "score_after": 1322,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
+ },
+ {
+  "function": "func_802947B4",
+  "text": "Best now 1296 (rev c0250af88a6ec031c500, 97.2%, compiles clean; frame 0xd8 fixed by the unused `volatile f32 framePad;` \u2014 keep it). Rotation block evidence from target (rows ~175-215): point.x/y/z live in a local struct accessed through pointer $s1 (lwc1 0x4($s1)=y, 0x8($s1)=z; x reloaded as 0x30(sp)); matrix[3][3] is a local at sp+0x70..0x90; mul order is (px*m00),(py*m01),(pz*m02),(px*m10),(py*m11),(pz*m12),(px*m20),(py*m21),(pz*m22) then the three accumulators add in x/y/z interleaved order; px loaded once into f2 and CSE'd across rows. Next step: make the rotate block read the point through a pointer variable (e.g. EffectVector947 *p = &point; helper takes p) and compute x,y,z into three separate temps before any store, matching that mul/add order; then re-run regalloc. Vertex loop writes end[-3..0] fields with color 0xFFFFFF80, s/t = width/height<<6, flag=0 \u2014 order per candidate already.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796863004.7431016,
+  "score_before": 1322,
+  "score_after": 1296,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
+ },
+ {
+  "function": "func_802947B4",
+  "text": "Best rev cad624e0 score 1296 (97.2%, 474 vs 471 insns, 121 mostly-register diff rows concentrated rows176+ rotation block). Target: px->f2, m00->f10, px*m00->f3; candidate px->f3, m00->f2, product->f2 (f2/f3 swap). Target rotate1 loads py/pz via 4($s1)/8($s1) but rotate2+ loads 0x34/0x38($sp) direct, and stores rotated.x (0x60) then +=origin.x then stores again (interleaved). Tried: local repairs (member_store_order 1446, call_table_base 1923, float_literal_chain neutral); matrix param f32(*)[3] neutral; helper y-before-x 1844 worse; explicit pp=&point for all rotates+mods 2975 worse (emits swc1 via s1 where target uses sp). Keep volatile f32 framePad (frame 0xd8). Prefer rev cad624e0 source over current 4b8a6229.\nLocal repairs; matrix ptr param; helper stmt order; pp=&point everywhere\nAll neutral or worse; best remains 1296",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796887246.6781828,
+  "score_before": 1296,
+  "score_after": 1296,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
+ },
+ {
+  "function": "func_802947B4",
+  "text": "Best 140 (99.7%, 471 insns) at 458cbbb. Fixed rows 451/452 by replacing `while(--count>0)` with explicit `count--;` before `vertex+=4;` plus `while(count>0)`. Remaining 5 diff rows: 176/177 target loads lwc1 f2,0x30(sp) before f10,0x70(sp), candidate swaps; 412/418/427 target hoists lw D_8002C1B0 before lbu width. px temp and texture_2 hoist had no effect; float_argument_prototype 997, break variants equal.\npx temp, texture_2 hoist, local repairs, count-- order\ncount-- before vertex+=4 improved 160 to 140; other trials no change",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797501306.8866901,
+  "score_before": 160,
+  "score_after": 140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
  }
 ]
