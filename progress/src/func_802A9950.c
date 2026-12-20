@@ -129,9 +129,7 @@ void func_802A9950(void *arg0) {
             do {
                 var_a0 -= 1;
                 temp_v0 = (void *)(var_v1 + *(s32 *)(((0) + var_t0 * 4) + (((Rec_func_802A9950_temp_s4 *) temp_s4)->m20))); do { } while (0);
-                M2C_FIELD(temp_v0, s32 *, 0) = M2C_FIELD(temp_v0, s32 *, -0xC);
-                M2C_FIELD(temp_v0, s32 *, 4) = M2C_FIELD(temp_v0, s32 *, -8);
-                M2C_FIELD(temp_v0, s32 *, 8) = M2C_FIELD(temp_v0, s32 *, -4);
+                *(F32x3 *)temp_v0 = ((F32x3 *)temp_v0)[-1];
                 do { var_v1 -= 0xC; } while (0);
             } while (var_a0 != 0);
             M2C_FIELD(*(s32 *)(((0) + var_t0 * 4) + (((Rec_func_802A9950_temp_s4 *) temp_s4)->m20)), f32 *, 0) = M2C_FIELD(var_a2, f32 *, var_t0 * 0xC) + (((Rec_func_802A9950_arg0 *) arg0)->m54);
@@ -153,3 +151,4 @@ void func_802A9950(void *arg0) {
         func_802AA3E0(arg0);
     }
 }
+
