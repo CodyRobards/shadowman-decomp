@@ -15,7 +15,8 @@ inline static u32 rect_float_to_u32(f32 value, f32 limit) {
     if (!(limit <= value)) {
         packed = (s32)value;
     } else {
-        packed = (s32)(value - limit) | 0x80000000U;
+        packed = (s32)(value - limit);
+        packed = packed | 0x80000000U;
     }
     return packed;
 }

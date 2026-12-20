@@ -102,18 +102,20 @@ void func_802673F0(Obj_673F0 *obj)
   func_80239A3C(D_80075568.unk1C);
   func_802398C8(D_8002D390, D_8002D360, mtx);
   {
+    f32 sx, sy, sz;
     func_8023A0DC(row->unkC, row->unk10, row->unk14, &dir, mtx);
     s = weight673F0(row->unk24, decay);
-    x *= decay;
-    y *= decay;
-    z *= decay;
+    sx = x * decay;
+    sy = y * decay;
+    sz = z * decay;
     dx = s * dir.x;
     do { do { dy = (temp = s * dir.y); } while (0); dz = s * dir.z; } while (0);
+    D_80030E40.value = 0;
+
+    obj->vel.x = (x = sx + dx);
+    obj->vel.y = (y = sy + dy);
+    obj->vel.z = (z = sz + dz);
   }
-  D_80030E40.value = 0;
-  obj->vel.x = x + dx;
-  obj->vel.y = y + dy;
-  obj->vel.z = z + dz;
   D_800453D8.unk1C.x = obj->vel.x * D_80074BC0;
   D_800453D8.unk1C.y = obj->vel.y * D_80074BC0;
   D_800453D8.unk1C.z = obj->vel.z * D_80074BC0;

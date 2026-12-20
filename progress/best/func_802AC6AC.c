@@ -44,6 +44,7 @@ void func_802AC6AC(O2AC6AC *arg0)
 {
   V2AC6AC p;
   V2AC6AC v;
+  V2AC6AC *point;
   R2AC6AC *r;
   f32 *n;
   f32 a;
@@ -68,13 +69,18 @@ void func_802AC6AC(O2AC6AC *arg0)
     if (((((n[0] * arg0->pos.x) + (n[1] * arg0->pos.y)) + (n[2] * arg0->pos.z)) + arg0->dist) > 0.0f)
     {
  do { v = arg0->pos; } while (0);
+      point = &p;
       v.x -= 2.0f * arg0->vel.x;
-      b = *((f32 *) 0x21660C);
+      a = *(f32 *) 0x216608;
       v.y -= 2.0f * arg0->vel.y;
+      b = *(f32 *) 0x21660C;
       v.z -= 2.0f * arg0->vel.z;
-      a = *((f32 *) 0x216608);
-      c = *((f32 *) 0x216610);
-      func_80299D50(0x29, &v, &D_80036B1C, 8.0f, func_8022EC3C(c) + c, 1);
+      {
+        f32 factor = *(const f32 *) 0x216610;
+        f32 random = func_8022EC3C(factor);
+        func_80299D50(0x29, &v, &D_80036B1C, 8.0f, random + factor, 1);
+        c = factor;
+      }
       for (i = 0; i < 3; i++)
       {
         p = v;
@@ -82,7 +88,7 @@ void func_802AC6AC(O2AC6AC *arg0)
         p.y += func_8022EBE8(a);
         p.z += func_8022EBE8(a);
         s = func_8022EC3C(*((f32 *) 0x216614)) + b;
-        func_80299D50(0x29, &p, &D_80036B1C, s, func_8022EC3C(*((f32 *) 0x216618)) + c, 1);
+        func_80299D50(0x29, point, &D_80036B1C, s, func_8022EC3C(*((f32 *) 0x216618)) + c, 1);
       }
 
       if (!(arg0->flags & 4))

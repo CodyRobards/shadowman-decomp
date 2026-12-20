@@ -70,12 +70,12 @@ void func_802BB6C4(void *arg0)
       do
       {
         u8 *target = D_8006A4FC;
-        *((f32 *) (((s8 *) temp_s1) + 0x80)) = temp_fv0f; temp_fv1_2 = (*((f32 *) (base_D_80075568 + 0x24))) - (*((f32 *) (target + 0x0))); temp_fv1_2 = temp_fv1_2 * temp_fv1_2; temp_fv0 = (*((f32 *) (base_D_80075568 + 0x2C))) - (*((f32 *) (target + 0x8))); temp_fv0 *= temp_fv0; temp_v1 = ((u8 *) __base_D_212078) + (18 * ((*((u8 *) (((s8 *) temp_s1) + 0x40))) * 6)); temp_fv0_2 = (*((f32 *) (base_D_80075568 + 0x28))) - ((*((f32 *) (target + 0x28))) + (*((f32 *) (((s8 *) temp_v1) + 0x38))));
+        *((f32 *) (((s8 *) temp_s1) + 0x80)) = temp_fv0f; temp_fv1_2 = (*((f32 *) (base_D_80075568 + 0x24))) - (*((f32 *) (target + 0x0))); temp_fv1_2 = temp_fv1_2 * temp_fv1_2; temp = (*((f32 *) (base_D_80075568 + 0x2C))) - (*((f32 *) (target + 0x8))); temp *= temp; temp_v1 = ((u8 *) __base_D_212078) + (18 * ((*((u8 *) (((s8 *) temp_s1) + 0x40))) * 6)); temp_fv1 = (*((f32 *) (base_D_80075568 + 0x28))) - ((*((f32 *) (target + 0x28))) + (*((f32 *) (((s8 *) temp_v1) + 0x38))));
       }
       while (0);
-      temp_fv0_2 *= temp_fv0_2;
+      temp_fv1 *= temp_fv1;
       temp_fv0_3 = *((f32 *) (((s8 *) temp_v1) + 0x28));
-      temp_fv0f = (temp_fv1_2 + temp_fv0) + temp_fv0_2;
+      temp_fv0f = (temp_fv1_2 + temp) + temp_fv1;
       if ((temp_fv0f < (temp_fv0_3 * temp_fv0_3)) && ((temp_a0 = *((s32 *) (((s8 *) temp_s1) + 0x44)), (temp_a0 & 2) != 0)))
       {
         temp_fv0_2 = inline_fn2(temp_v1);
@@ -87,7 +87,9 @@ void func_802BB6C4(void *arg0)
         {
           if (D_8002D420 & 2)
           {
-            temp_fv1_2 = (((*((f32 *) (base_D_80075568 + 0x1C))) + ((f32) (*((f32 *) 0x217FA8)))) - sp1C) + ((f32) (*((f32 *) 0x217FA8)));
+            temp_fv1_2 = (*((f32 *) (base_D_80075568 + 0x1C))) + (*((f32 *) 0x217FA8));
+            temp_fv1_2 -= sp1C;
+            temp_fv1_2 += *((f32 *) 0x217FA8);
             if (temp_fv1_2 < 0.0f)
             {
               temp_fv1_2 = temp_fv1_2 + (*((f32 *) 0x217FAC));
@@ -110,7 +112,8 @@ void func_802BB6C4(void *arg0)
           {
             do
             {
-              temp_fv1_2 = ((*((f32 *) (base_D_80075568 + 0x1C))) - sp1C) + (*((f32 *) 0x217FC0));
+              temp_fv1_2 = (*((f32 *) (base_D_80075568 + 0x1C))) - sp1C;
+              temp_fv1_2 += *((f32 *) 0x217FC0);
               if (temp_fv1_2 < 0.0f)
               {
                 temp_fv1_2 += *((f32 *) 0x217FC4);

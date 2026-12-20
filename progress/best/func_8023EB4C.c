@@ -13,7 +13,7 @@ typedef struct {
 } Obj8023EB4C;
 typedef struct { char pad0[0x28]; Elem8023EB4C *dst; } Dest8023EB4C;
 
-void func_8023EA30(void *, void *, s32, void *);
+void func_8023EA30(s8 *, f32 *, s16, s8 *);
 
 void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
 {
@@ -25,24 +25,31 @@ void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
 
     for (i = 0; i < obj->numRows; i++, mtx++, row++) {
         u8 *child;
+        Child8023EB4C *base;
+        u16 first;
         s32 j;
         s32 n;
         s32 n2, v;
 
-        func_8023EA30(&dst[row->vtx], mtx, row->unk4, &obj->src[row->vtx]);
-        child = (u8 *)&model->children[row->first] + 0xC;
-        n = row->count;
+        func_8023EA30((s8 *)&dst[row->vtx], (f32 *)mtx, row->unk4, (s8 *)&obj->src[row->vtx]);
         j = 0;
+        first = row->first;
+        n = row->count;
+        base = &model->children[first];
         if (j < n) {
-            u8 *matrix = child;
-            loop_0: {
+            s32 limit = row->count;
+            u8 *matrix;
+            child = base->mtx;
+            matrix = child;
+            do {
                 j++;
                 n2 = *(s16 *)(child - 6);
                 v = *(s16 *)(child - 4);
                 child += 0x3C;
-                func_8023EA30(&dst[v], matrix, n2, &obj->src[v]);
+                func_8023EA30((s8 *)&dst[v], (f32 *)matrix, n2, (s8 *)&obj->src[v]);
                 matrix = child;
-            } if (j < n) { goto loop_0; }
+            } while (j < limit);
         }
     }
 }
+

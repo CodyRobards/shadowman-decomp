@@ -90,7 +90,7 @@ func_80239AEC ( & angles . x , & matrix [ 0 ] [ 0 ] ) ;
 point . x = ( f32 ) ( func_80113AD0 ( ) % 32 - 24 ) ;
 point . y = ( f32 ) ( func_80113AD0 ( ) % 32 - 16 ) ;
 point . z = ( f32 ) ( func_80113AD0 ( ) % 32 - 24 ) ;
-m00 = matrix [ 0 ] [ 0 ] ;
+m00 = *(volatile f32 *)&matrix [ 0 ] [ 0 ] ;
 rotate_effect_point ( & rotated , & point , matrix , m00 ) ;
 camera = D_8005EA2C ;
 translate_effect_point ( & rotated , & origin ) ;
@@ -107,9 +107,20 @@ set_effect_vertex ( end - 1 , & rotated , camera ) ;
 point . y -= span ;
 rotate_effect_point ( & rotated , & point , matrix , m00 ) ;
 translate_effect_point ( & rotated , & origin ) ;
-set_effect_vertex ( end , & rotated , camera ) ;
-end [ - 3 ] . flag = 0 ;
+{
+f32 z ;
+f32 camera_z ;
+end -> x = ( s32 ) ( rotated . x - camera -> x ) ;
+end -> y = ( s32 ) ( rotated . y - camera -> y ) ;
+z = rotated . z ;
+camera_z = camera -> z ;
 texture_2 = D_8002C1B0 [ 0 ] ;
+z -= camera_z ;
+end -> z = ( s32 ) z ;
+}
+end [ - 3 ] . flag = 0 ;
+{
+s32 width = texture_2 -> width ;
 end [ - 3 ] . t = 0 ;
 end [ - 3 ] . color = 0xFFFFFF80 ;
 do {
@@ -124,7 +135,8 @@ end [ - 1 ] . flag = 0 ;
 end [ - 1 ] . s = 0 ;
 }
 while ( 0 ) ;
-end [ - 3 ] . s = texture_2 -> width << 6 ;
+end [ - 3 ] . s = width << 6 ;
+}
 end [ - 1 ] . t = texture_2 -> height << 6 ;
 end [ - 1 ] . color = 0xFFFFFF80 ;
 do {

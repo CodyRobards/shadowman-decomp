@@ -89,10 +89,11 @@ void func_802AAFC8(TrailObject *object)
       {
         f32 noise = func_8022EBE8(jitter);
         s32 dstIndex = i * 3;
+        s32 next = i - 1;
         TrailVec *src;
         TrailVec *dst;
-        src = (TrailVec *) (base + inline_fn(i, 1, i, row));
-        --i;
+        src = (TrailVec *) (base + ((((next << 1) + next) << 2) + row));
+        i = next;
         dst = (TrailVec *) (base + ((dstIndex * 4) + row));
         dst[1].x = src[1].x + noise;
         noise = func_8022EBE8(jitter);
@@ -196,4 +197,5 @@ void func_802AAFC8(TrailObject *object)
     definition->onExpire(object);
   }
 }
+
 

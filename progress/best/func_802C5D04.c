@@ -48,9 +48,9 @@ static inline void swingRotatePoint(SwingVec *out, SwingVec *in, f32 m[3][3]) {
     f32 x = in->x;
     f32 y = ((volatile SwingVec *)in)->y;
     f32 z = ((volatile SwingVec *)in)->z;
-    out->x = m[0][0] * x + y * m[0][1] + z * m[0][2];
-    out->y = m[1][0] * x + y * m[1][1] + z * m[1][2];
-    out->z = m[2][0] * x + y * m[2][1] + z * m[2][2];
+    out->x = x * m[0][0] + y * m[0][1] + z * m[0][2];
+    out->y = x * m[1][0] + y * m[1][1] + z * m[1][2];
+    out->z = x * m[2][0] + y * m[2][1] + z * m[2][2];
 }
 
 static inline void swingOffset(SwingVec *out, SwingActor *actor) {

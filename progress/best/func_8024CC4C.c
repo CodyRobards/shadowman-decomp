@@ -211,8 +211,8 @@ void func_8024CC4C(Object *obj)
       else
         if ((diff < FLOAT_AT(0x202FC4)) || (FLOAT_AT(0x202FC8) < diff))
       {
- do { state->mode = 2; state->origin = actor->anchor; cam = &D_80075568; func_8023DF7C(cam, &D_80075518, 0x50, 0xA, 0, 2); cam->yaw = actor->yaw; } while (0);
-        step = FLOAT_AT(0x202FCC); direction = -1;
+ do { state->mode = 2; state->origin = actor->anchor; cam = &D_80075568; func_8023DF7C(cam, &D_80075518, 0x50, 0xA, 0, 2); direction = -1; cam->yaw = actor->yaw; } while (0);
+        step = FLOAT_AT(0x202FCC);
       }
       else
       {

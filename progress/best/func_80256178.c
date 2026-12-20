@@ -90,8 +90,9 @@ void func_80256178(void *arg0) {
         var_f4 = func_8011B5E0((f64) ((*(f32 *)0x203620 - temp_f22) * *(f32 *)0x203624)) * *(f64 *)0x203628;
     }
     temp_f22 = *(f32 *)0x203630 - temp_f22;
+    temp_f2 = temp_f22 * temp_f22;
     M2C_FIELD(temp_s0_2, f32 *, 0x18) = (f32) var_f4;
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x20), f32 *, 0x28) = (f32) ((M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), f32 *, 0x28) + temp_f23) - (f32) sqrt((f64) (*(f32 *)0x203634 - (temp_f22 * temp_f22))));
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x20), f32 *, 0x28) = (f32) ((M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x1C), f32 *, 0x28) + temp_f23) - (f32) sqrt((f64) (*(f32 *)0x203634 - temp_f2)));
     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x14), f32 *, 0x28) = (f32) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x20), f32 *, 0x28) - *(f32 *)0x203638);
     sp40 = D_2035C8;
     temp_v1 = func_80113AD0();
@@ -157,3 +158,4 @@ sp30[0] = var_f4_2;
         func_80109318(0x1A3, (f32 *)((u8 *)M2C_FIELD(arg0, void **, 0x20) + 0x24), 0);
     }
 }
+

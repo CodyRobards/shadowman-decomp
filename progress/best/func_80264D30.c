@@ -121,7 +121,8 @@ void func_80264D30(s32 mode)
   }
   else
   {
-    transform_effect_direction(&direction, &localDirection, D_8007559C);
+    f32 (*matrix)[3] = D_8007559C;
+    transform_effect_direction(&direction, &localDirection, matrix);
   }
   if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20))
   {

@@ -1,9 +1,9 @@
 void func_80109318(s32, void *, s32);
 f32 func_801132A0(f32);
 s32 func_80113AD0(void);
-f32 func_80113BE0(void);
+f32 func_80113BE0(f32);
 s32 func_8026E2F4(s32);
-void func_802A1140(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void func_802A1140(void *, void *, f32, s32, f32, s32, f32, s32, s32, s32, s32);
 void func_802D2240(f32);
 typedef struct { s32 v[7]; } T8025AAE4;
 extern T8025AAE4 D_203964;
@@ -65,9 +65,9 @@ void func_8025AAE4(A8025AAE4 *arg0) {
                         obj->pos.y = floor;
                         for (i = 10; i != 0; i--) {
                             angle = (f32)(func_80113AD0() % 360) * *(f32 *)0x20399C;
-                            vel.x = func_80113BE0() * speed;
+                            vel.x = func_80113BE0(angle) * speed;
                             vel.z = func_801132A0(angle) * speed;
-                            func_802A1140(&obj->pos, &vel, 0.9f, 48.0f, *(f32 *)0x2039A0, 0x1C, (f32)(func_80113AD0() % 3), 0xC4, 0x9E, 0x80, 0);
+                            func_802A1140(&obj->pos, &vel, 0.9f, 0x42400000, *(f32 *)0x2039A0, 0x1C, (f32)(func_80113AD0() % 3), 0xC4, 0x9E, 0x80, 0);
                         }
                         data->state = 3;
                         func_802D2240(*(f32 *)0x2039A4);

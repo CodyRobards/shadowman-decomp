@@ -33,11 +33,14 @@ s32 func_8026F078(s8 arg0) {
             D_8007AFF8->unk44 &= 0x7FFFFFFF;
             func_802776D8(arg0 & 0xFF);
             a = D_8007AFF8;
-            a->unk3C = 2;
-            a->unk6C = *(f32 *)0x213EC0;
-            { s32 andMask = ~0x400; andMask &= a->unk44; a->unk44 = andMask; }
-            a_b1 = D_8007AFF8;
-            D_8007AFF8->unk54 = 0xA;
+            *(volatile u8 *)&a->unk3C = 2;
+            {
+                s32 flags = *(volatile s32 *)&a->unk44;
+                a_b1 = D_8007AFF8;
+                a->unk6C = *(f32 *)0x213EC0;
+                a->unk44 = flags & ~0x400;
+            }
+            a_b1->unk54 = 0xA;
             return 1;
         }
         D_8007AFD0.x = D_80075568[3].x;

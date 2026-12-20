@@ -216,5 +216,5 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
   }
   node->prev = NULL;
   D_8007BD64 = node;
-  return (SpawnNode *) info;
+  return node;
 }

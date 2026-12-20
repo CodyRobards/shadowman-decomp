@@ -43,7 +43,7 @@ DisplayCommand20B14 *__repair_phase_cmd2;
     s32 usePalette;
     s32 i;
     u32 temp;
-    u32 w_e300;
+    u32 w_e200;
 
     if (!D_800569C0) {
         return;
@@ -53,7 +53,7 @@ DisplayCommand20B14 *__repair_phase_cmd2;
         return;
     }
     {
-        u32 w_e200;
+        u32 w_e300;
         u32 w_5042;
         do { w_e200 = 0xE200001C; } while (0);
         w_5042 = 0x504240;
@@ -69,9 +69,9 @@ DisplayCommand20B14 *__repair_phase_cmd2;
         cmd2 = dl++;
         cmd1->w0 = 0xE7000000;
         cmd1->w1 = 0;
-        cmd_2_entry->w0 = w_e300;
+        cmd_2_entry->w0 = w_e200;
         cmd_2_entry->w1 = w_5042;
-        cmd2->w0 = w_e200;
+        cmd2->w0 = w_e300;
         cmd2->w1 = 0;
     }
     while (list) {
@@ -107,7 +107,7 @@ cmd_2_a1 = dl++; do {
                     w_f5 = 0xF5000100;
                     load = dl++;
                     lut = dl++;
-                    w_e300 = 0x0703C000;
+                    w_e200 = 0x0703C000;
                 } else {
                     cmd1 = dl++;
                     cmd_2 = dl++;
@@ -115,19 +115,19 @@ cmd_2_a1 = dl++; do {
                     w_f5 = 0xF5000100;
                     load = dl++;
                     lut = dl++;
-                    w_e300 = 0x073FC000;
+                    w_e200 = 0x073FC000;
                 }
                 sync = dl++;
-                cmd_2->w0 = 0xFD100000;
-                cmd_2->w1 = sprite->palette;
-                cmd1->w0 = 0xE8000000;
-                cmd1->w1 = 0;
+                cmd1->w0 = 0xFD100000;
+                cmd1->w1 = sprite->palette;
+                cmd_2->w0 = 0xE8000000;
+                cmd_2->w1 = 0;
                 tile->w1 = 0x07000000;
                 tile->w0 = w_f5;
                 load->w0 = 0xE6000000;
                 load->w1 = 0;
                 lut->w0 = 0xF0000000;
-                lut->w1 = w_e300;
+                lut->w1 = w_e200;
                 sync->w0 = 0xE7000000;
                 sync->w1 = 0;
             } else if (usePalette) {
@@ -192,3 +192,4 @@ cmd_2_a1 = dl++; do {
     dl->w0 = 0xDF000000;
     dl->w1 = 0;
 }
+
