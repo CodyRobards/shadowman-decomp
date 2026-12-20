@@ -13937,15 +13937,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9cc3b9917b54819f635eed59004e1f1ab1bae88e3f683664f258a01761d46026"
  },
  {
-  "function": "func_80264D30",
-  "text": "Baseline had historical best 17830; rechecked compile on the altered candidate scored 18210/53.3%, 302 vs 390 target instructions. Tried changing sp70/sp74 from M2C_UNK32 to f32; no improvement. Target is large frame -0xD8 and extensive saved regs; candidate -0x90. Assembly shows two vec3 struct copies: target loads floats from D_80030E74/80 and stores sp+70/74/78 and sp+80/84/88. Candidate stack/call frame structure differs drastically; callee func_8023E724 writes 12 bytes through a3 buffer. Raw addr mismatches include D_8007559C/5A0 vs candidate 755A8/5AC, D_80075518 vs candidate 7551C, 0x20DE68 vs candidate 0x20DE70. The f32 change did not help and warnings show incompatible pointer to func_8011BA20.\nChanged sp70/sp74 local types to f32.\nScore worsened 17830 saved best\u219218210; no improvement.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795545978.6429052,
-  "score_before": 18210,
-  "score_after": 18210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
- },
- {
   "function": "func_802D472C",
   "text": "Not started. The stub compiled at 38305 (2 of 385 insns). The machine draft failed: the `jr` at func_802D472C.s line 15 needs a jump table that is not in the imported data. Next step: add the jump table to memory_regions.json (or the overlay's data), then redraft and read the switch by hand. The function is 1540 bytes and calls func_802BFA9C about 51 times.",
   "by": "claude-haiku-low-3",
@@ -71183,15 +71174,6 @@
   "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4ef2ea0a504ef9270027b50b7d6ef8853300b9cd278626ff0a371b9bdfd2e4c3"
  },
  {
-  "function": "func_80264D30",
-  "text": "Session attempt (no match). Saved best 13076 (rev b9076904affe). Changing sp70/sp80 to f32 arrays (my attempt, rev c28523f1a12b, score 14455) made it worse: the target loads D_80030E80's first two words as s32 (lw) and D_80030E74 as lwc1 in a different order, so the f32 typing is wrong for sp80. Diff still starts with the sp70/sp80 init block. Next step: restore saved_best, keep sp80 as s32[3] with the first two words as s32 and the third as f32, and fix only the init block order before touching the later FP calls.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795878467.3504782,
-  "score_before": 13076,
-  "score_after": 13076,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
- },
- {
   "function": "func_80294F10",
   "text": "Unmatched. This session's compiles were only stubs (score 39322, 7 of 397 instructions), so nothing was learned beyond the earlier handoffs. The m2c draft is still not valid C: it jumps into a loop with goto and keeps a leftover __repair_home3. Target frame is 0xd8 (ra/fp/s0-s5 saved at 0xa0-0xd4, gap at 0xc8). Next step: restore the saved best with get_candidate(base=\"saved_best\") (score 18286), then rewrite the three loops (the 0x2010 scale loop, the 0xC1 variant, and the 0x2014 transform loop) as plain while/do-while C with the sp* locals as f32 temporaries, and only then tune the frame.",
   "by": "claude-haiku-low-2",
@@ -122044,15 +122026,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
  },
  {
-  "function": "func_80264D30",
-  "text": "Tool auto-released at candidate c4ad0ee4151d4305aa67, score 1455, 390/390 instructions and exact frame. Vec3f assignments and corrected signed remainder recovered major gaps (7694\u21922920), then both mode switches recovered branch layout (2920\u21921455). Remaining mostly loop allocation, with shared spread/bias leading first loop to inherit second loop's FP regs, and color 0x50 sharing CSE with the stack position +0x50. Next step: split first/second spread and bias into distinct locals, and give each loop a distinct counter if needed. After that inspect color placement and matrix base scheduling. Target entry's six loads for D_80030E74/80 are all lwc1; struct copies from stack use lw/sw, both already recovered.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796510156.1205132,
-  "score_before": 2920,
-  "score_after": 1455,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
- },
- {
   "function": "func_80113EA0",
   "text": "Best 530 (saved): raw (u8*)0x800276E0 flag, address=result-var form; diffs only: (1) flag addr lui/ori vs target lui/addiu %hi/%lo(D_800276E0) with 0($v1) accesses, (2) target extra move $a0,$v0 before sw $a0,%lo(D_A4500000)($v1) with MMIO ptr in $a1 (35 vs 34 insns). Tried: flag=&D_800276E0 = 1120 (CSE folds to %lo($v1) accesses, prologue reorders, 33 insns \u2014 do not repeat plain form); arg0=func176C0(address) assignment = 535 (no a0 copy emitted, stores $v0 direct, breaks addiu $s0,$s0 row); no-address-var arg0-direct form = 565 (s0/s1 swap, addu uses $s0). Untried next step: get lui/addiu full-address flag reg without %lo folding (e.g. flag pointer through a struct field or a second variable/cast that stops constprop while keeping 0-offset accesses), which may also shift tail allocation enough to materialize the $a0 result copy and $a1 MMIO pointer.\nflag=&D_800276E0 (1120, folds), arg0=result assignment (535), arg0-direct no address var (565)\n530 best retained; all three alternatives worse",
   "by": "opencode-tinsel-alpha-free-1",
@@ -130616,15 +130589,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9493b3825d5490c6faae27cb106f60a6abca5246265ac6b6806fd89ce89f70b6"
  },
  {
-  "function": "func_80264D30",
-  "text": "Current best is variant with direct func_802401D0 calls in the D_800458F0 if/else arms (call_into_arms), score 400; reordered Vec3f locals to localDirection, position, direction, velocity gave 420 first. Max 6 trials reached. Next step: recover saved_best and inspect remaining 12-row diff; likely transform_effect_direction scheduling/one-register issue. Do not repeat loop counter splits or D_80030E80 typing; both worsened.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796666842.8728454,
-  "score_before": 447,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
- },
- {
   "function": "func_802C8128",
   "text": "Saved best revision e1d0376abeecab66dccf score 1600. Remaining diff is tail call optimization: target has three `j func_802C8128+0x6c4` to a common func_8023DF7C(&D_80075568,&D_80075518,arg2,arg3,0x28,2) epilogue at +0x6c4, while C emits direct `jal func_8023DF7C` plus separate stores at each of the three branch sites. Best next untested step: rewrite those three branches to load args and jump via a shared tail-call block/switch structure so SN64 -O2 emits the j tail call; inspect target +0x6c4 epilogue first. Local declaration-order/nested-if variants were neutral, branch inversion worse.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -138255,15 +138219,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0a579c96727463f8b17892b24007e33330716b2844884b163597d65c3c911cd7"
  },
  {
-  "function": "func_80264D30",
-  "text": "Handoff: score progression this session 3975 \u2192 1360 \u2192 1210 \u2192 1060 (candidate revision 77002c7895618b16de34, target 390 insns, ~97.2%). The two killers were (a) `static` helper functions: SN64 gcc does NOT inline plain static helpers \u2014 they become unresolved out-of-line `jal ?.text` and fail the link; declaring them `inline static` fixes it (transform_effect_direction then inlines). (b) inline_fn: replace ALL `inline_fn(x)` with direct `func_8022EC3C(x)` calls \u2014 target has jal func_8022EC3C directly (the helper must vanish). velocity.x in loop1 already converted; remaining unconverted sites (4): loop1 `x = inline_fn(*(f32*)0x20DE78) + ...`, loop2 `r = inline_fn(spread);`, loop2 `x = inline_fn(*(f32*)0x20DE94) + ...`, loop2 `y = inline_fn(*(f32*)0x20DE9C) + ...`. Remaining known diffs after that (from the 1060 diff): around insn 115-118 the inline of transform_effect_direction orders addiu $v1,$sp,0x30 (out ptr) before the matrix lui/addiu %lo(D_8007559C) differently than target (target: lui/addiu matrix first, then addiu v1); and regalloc around `lui $v0, 0x8007` vs %hi(D_800752D0). Next step: convert the 4 inline_fn sites, then look at the 115-118 arg-evaluation order (try reordering the inline helper's argument use: compute out first vs matrix first).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796854398.9460185,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
- },
- {
   "function": "func_80264698",
   "text": "Best saved revision df0eca62f1fa2b6a4030, score 14750 (was 16030). Key wins: (1) base of D_80030E5C materialized FIRST via a temp local (`temp = (u8*)&D_80030E5C; p = (Vec64698*)(temp + arg0*12)`) so GCC emits lui/addiu base into $v1 then computes arg0*12 into $v0 \u2014 the plain `base + arg0*12` spelling computes the index first and mismatches. (2) `u8 *t = (u8*)&D_80075568` local pointer keeps offsets 0x18/0x24 un-folded (target uses 0x18($a2) forms). Remaining: first differing row is the arg0 dispatch branch shape (target: beqz $s1 case0 with beq $s1,$v0,1 case1; candidate: bnez $s1 with bne), plus 150 advisory rows (swc1 $f1,0x38($sp) x9 vs sw $t0,0x28($sp) x9 blocks \u2014 likely the copied[12] loop should be a struct-copy shape, and D_209890+8 / D_8007551C / 0x20DE38-44 folded-address spots).",
   "by": "opencode-glm-5.3-flash-low-1",
@@ -142952,15 +142907,6 @@
   "score_before": 3265,
   "score_after": 3205,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
- },
- {
-  "function": "func_80264D30",
-  "text": "Best 400 rev 77002c7895618b16de34. 11 diff rows: (1) insn 115 order: target lui+addiu %lo(D_8007559C) then addiu $v1,$sp,0x30; cand reverse. (2) FP regs: target spread=$f23,bias=$f22; cand $f24/$f23 (8 rows). Decl swap no change; bias-first assignment 410; drift decl move no change; helper temps for matrix elems 460 worse.\nspread/bias decl swap (400 same), bias assignment first (410), drift move (400), matrix-element temps in transform helper (460)\nNo improvement over 400",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796886284.060669,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
  },
  {
   "function": "func_80248D18",
@@ -153129,15 +153075,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4fd94efd79c346bf5f363fc7f3b44273a590d37c917d15def4b72a995df85a8a"
  },
  {
-  "function": "func_80264D30",
-  "text": "Best score 400; only 11 differing rows. (a) 1 cosmetic relocation rendering (`lui $v0,0x8007` vs `%hi(D_800752D0)`) \u2014 tool says exact-byte verdict unchanged. (b) 1 scheduling swap in transform_effect_direction: target `lui $v0,%hi(D_8007559C); addiu $v0,$v0,%lo(...)` BEFORE `addiu $v1,$sp,0x30`; ours swaps them. (c) 8 FP-regalloc rows ONLY in the first effect loop: target spread(-0x2198)=$f23, bias(-0x2194)=$f22; ours spread=$f24, bias=$f23. Second loop already matches exactly. greg dump: pseudo226=spread 14 refs/134 live prio .313->f24; pseudo227=bias 14/131 prio .321->f23; pseudo228=drift 8/69 prio .348->f22. Target needs drift allocated last: lower prio below .313 requires drift live >= 77 insns (or refs <= 7). Do NOT add dummy uses. Search-brief forbids them and previous agents hit this wall (12 trials, 7 agents).\n6 declaration-order permutations of spread/bias/drift; 5 reorders of the second-loop init block (drift first, loads before i/color, bias first, color after loads); try_local_repairs families loop_counter_fresh / reused_counter_split_scope / arm_constants_to_head\nDeclaration permutations: score 400, 0 diff rows changed (no effect at all). Assignment reorders: 400/400 neutral, 420/420/430 worse. Local repairs: 400 neutral / 460 worse / compile error. Baseline stays 400 (390/390 insns).",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797498925.0164971,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
- },
- {
   "function": "func_802D85E8",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 50; 5 differing rows (5 register; advisory).\nTarget: mfc1 $v1, $f2\nCandidate: mfc1 $a3, $f2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $a0, 0x10($sp)\n  = trunc.w.s $f2, $f0\nr T: mfc1 $v1, $f2 | C: mfc1 $a3, $f2\n  = j func_802D85E8+0xec\n  = lui $v0, 0x8005\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest revision ef8509b70c5e91ee9173, score 625 (5 register-only rows remain; 4 relocation-rendering rows are byte-identical). KEY WIN: declare one `u32 byte;` at function top and assign BOTH float conversions to it, storing header.bytes[3] and [4] from it (two sets, two uses). This moved the second conversion result to $a3 and the D_80030630 flagsRecord pointer to $t0, matching the target: 635 -> 625. Baseline without the temp had first=$v1 (correct), second=$t0 (wrong), flagsRecord=$a3 (wrong). REMAINING: first conversion result is now $a3; target wants $v1 (rows: mfc1 $v1/$a3, or $v1/$a3, sb $v1/$a3 at 0x13($sp)). Tried and FAILED (no improvement or worse): two separate u32 temps byte3/byte4 (635, reverts both), reversed declaration order (635), u8 copy byte3 (625 unchanged), s32 cast on first with shared temp (regional alternative f62f0cdf, 635), block-local byte3 (635), explicit two-arm conversion (identical), removing u32 j (no change), removing volatile from checksum (630 worse) or message (no change), removing both volatile (no change), direct global D_80030630 indexing (1360 worse). Next step: find a source shape that keeps the second conversion's shared-temp allocation to $a3 while giving the FIRST conversion its own pseudo in $v1; the s32-cast variant may fix the first row while breaking the second, so try combining the s32 cast on the first conversion WITH the two-set shared temp retained for the second, and check the diff rather than the score alone.",
   "by": "opencode-hy4-flash-16",
@@ -156484,15 +156421,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a139e269c2f9cd68411c8e29ae5312a18a385edc9f6f6411fa9acaf50ff5982a"
  },
  {
-  "function": "func_80264D30",
-  "text": "Verified improvement: 400 -> 190 (2 independent compiles, revisions f9124264f957f2eb28e5 and 16aebc991d0ca5f262d9, both same 8-row diff). Required change vs the 400 draft: inside the `else` branch of the direction selection, bind the matrix to a block-local pointer `f32 (*matrix)[3] = D_8007559C;` and pass `matrix` to transform_effect_direction(&direction, &localDirection, matrix). Passing the global array expression directly gives 400. Using `Vec3f *in = &localDirection` (variant 1) stays 400; inlining the transform body (variant 3) is 590. Leftover 8 rows are pure FP regalloc in the FIRST particle loop: target keeps loop-1 spread/bias in f23/f22, draft in f24/f23 (mov.s $f12, add.s rows shift by one). Tried with no effect: swapping `f32 spread; f32 bias;` declaration order; `volatile f32 spread/bias` (3386, much worse); wrapping loop 1 in a block with an unused f32 pad. Untried leads: something that frees one FP temp before the loop-1 prologue (e.g. changing how effectDirection's switch temp is formed, or the 0x20DE70/0x20DE74 argument temps of the func_802A1A98 call which are loaded right before loop 1). Do not re-run local_weight_ladder/run_weight_scope/call_weight_ladder \u2014 all were already done at 0 improvements.",
-  "by": "opencode-deepseek-v4.1-flash-40",
-  "created_at": 1797731435.6402586,
-  "score_before": 400,
-  "score_after": 190,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
- },
- {
   "function": "func_8024C7BC",
   "text": "Reached score 450 (292/292 instructions identical in the normalized listing) from opencode-deepseek-v4.1-flash-47. Evidence that the residual 450 is jump-table data, not code: (1) the judge reports \"No instruction differences remain in this normalized listing\" with only 3 relocation-rendering rows (lui $a0,0x8007 vs %hi(D_80075568)); (2) the only remaining judged differences are the linker's data comparison for D_00202EF8 (first switch, 18 entries at 0x202EF8) and D_00202F50 (second switch, 19 entries at 0x202F50), both .bss/unnamed in the ROM image; (3) the \"ROM\" table values it compares against cannot be real jump targets for this build: e.g. first-table entry for value 2 is reported as 0x8024C8F8 but that address is the middle of the `lui $a0,%hi(D_8007DC30)` instruction right after the default block's `sb $v0,D_8007335C` at 0x8024C8F4 \u2014 no jump table can branch there, and the rows alternate with a zeroed high byte (00 24 c8 f8, 00 24 c8 d8 ...) versus 80 24 for the neighbors, i.e. the comparison blob is misaligned/partial. Both switches are already structurally verified against the ROM: first switch is `D_80074BB0` minus 1 with sltiu 0x12, values 1/4/8 -> func_80107D8C(0x14,0xA,1,0x7F) block at 0x8024C8C0, 12/15/18 -> (0x14,0x3D) block at 0x8024C8CC, default -> 0x8024C8D8; second switch is type-0xC with sltiu 0x13 and the case block order 0x43/0xBF468, 6/0xC, 7/0x14, 9/0x28, 0x35/0x3F/0x7FFF, default func_80109DB4(4), case 18 = func_80109DB4(4)+D_80074BB0==0x12/0x11/0x13 -> func_8026E26C(0x82/0x81/0x80). Tried: casting the func_8023DF7C first arg to a fixed address ((u8*)0x80075568) drops the lui-relocation rendering but regresses to 500 (ori instead of addiu) \u2014 reverted, saved best stays 450. Do not spend more compiles reordering the switch groups; the instruction stream already matches.",
   "by": "opencode-deepseek-v4.1-flash-47",
@@ -156680,5 +156608,77 @@
   "score_before": 286,
   "score_after": 286,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:fe0f1af70d62bbbc21912bc225e600cb75a883b64d13d0c7df2e60880e87de4f"
+ },
+ {
+  "function": "func_80264D30",
+  "text": "Baseline had historical best 17830; rechecked compile on the altered candidate scored 18210/53.3%, 302 vs 390 target instructions. Tried changing sp70/sp74 from M2C_UNK32 to f32; no improvement. Target is large frame -0xD8 and extensive saved regs; candidate -0x90. Assembly shows two vec3 struct copies: target loads floats from D_80030E74/80 and stores sp+70/74/78 and sp+80/84/88. Candidate stack/call frame structure differs drastically; callee func_8023E724 writes 12 bytes through a3 buffer. Raw addr mismatches include D_8007559C/5A0 vs candidate 755A8/5AC, D_80075518 vs candidate 7551C, 0x20DE68 vs candidate 0x20DE70. The f32 change did not help and warnings show incompatible pointer to func_8011BA20.\nChanged sp70/sp74 local types to f32.\nScore worsened 17830 saved best\u219218210; no improvement.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795545978.6429052,
+  "score_before": 18210,
+  "score_after": 18210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
+ },
+ {
+  "function": "func_80264D30",
+  "text": "Session attempt (no match). Saved best 13076 (rev b9076904affe). Changing sp70/sp80 to f32 arrays (my attempt, rev c28523f1a12b, score 14455) made it worse: the target loads D_80030E80's first two words as s32 (lw) and D_80030E74 as lwc1 in a different order, so the f32 typing is wrong for sp80. Diff still starts with the sp70/sp80 init block. Next step: restore saved_best, keep sp80 as s32[3] with the first two words as s32 and the third as f32, and fix only the init block order before touching the later FP calls.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795878467.3504782,
+  "score_before": 13076,
+  "score_after": 13076,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
+ },
+ {
+  "function": "func_80264D30",
+  "text": "Tool auto-released at candidate c4ad0ee4151d4305aa67, score 1455, 390/390 instructions and exact frame. Vec3f assignments and corrected signed remainder recovered major gaps (7694\u21922920), then both mode switches recovered branch layout (2920\u21921455). Remaining mostly loop allocation, with shared spread/bias leading first loop to inherit second loop's FP regs, and color 0x50 sharing CSE with the stack position +0x50. Next step: split first/second spread and bias into distinct locals, and give each loop a distinct counter if needed. After that inspect color placement and matrix base scheduling. Target entry's six loads for D_80030E74/80 are all lwc1; struct copies from stack use lw/sw, both already recovered.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796510156.1205132,
+  "score_before": 2920,
+  "score_after": 1455,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
+ },
+ {
+  "function": "func_80264D30",
+  "text": "Current best is variant with direct func_802401D0 calls in the D_800458F0 if/else arms (call_into_arms), score 400; reordered Vec3f locals to localDirection, position, direction, velocity gave 420 first. Max 6 trials reached. Next step: recover saved_best and inspect remaining 12-row diff; likely transform_effect_direction scheduling/one-register issue. Do not repeat loop counter splits or D_80030E80 typing; both worsened.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796666842.8728454,
+  "score_before": 447,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
+ },
+ {
+  "function": "func_80264D30",
+  "text": "Handoff: score progression this session 3975 \u2192 1360 \u2192 1210 \u2192 1060 (candidate revision 77002c7895618b16de34, target 390 insns, ~97.2%). The two killers were (a) `static` helper functions: SN64 gcc does NOT inline plain static helpers \u2014 they become unresolved out-of-line `jal ?.text` and fail the link; declaring them `inline static` fixes it (transform_effect_direction then inlines). (b) inline_fn: replace ALL `inline_fn(x)` with direct `func_8022EC3C(x)` calls \u2014 target has jal func_8022EC3C directly (the helper must vanish). velocity.x in loop1 already converted; remaining unconverted sites (4): loop1 `x = inline_fn(*(f32*)0x20DE78) + ...`, loop2 `r = inline_fn(spread);`, loop2 `x = inline_fn(*(f32*)0x20DE94) + ...`, loop2 `y = inline_fn(*(f32*)0x20DE9C) + ...`. Remaining known diffs after that (from the 1060 diff): around insn 115-118 the inline of transform_effect_direction orders addiu $v1,$sp,0x30 (out ptr) before the matrix lui/addiu %lo(D_8007559C) differently than target (target: lui/addiu matrix first, then addiu v1); and regalloc around `lui $v0, 0x8007` vs %hi(D_800752D0). Next step: convert the 4 inline_fn sites, then look at the 115-118 arg-evaluation order (try reordering the inline helper's argument use: compute out first vs matrix first).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796854398.9460185,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
+ },
+ {
+  "function": "func_80264D30",
+  "text": "Best 400 rev 77002c7895618b16de34. 11 diff rows: (1) insn 115 order: target lui+addiu %lo(D_8007559C) then addiu $v1,$sp,0x30; cand reverse. (2) FP regs: target spread=$f23,bias=$f22; cand $f24/$f23 (8 rows). Decl swap no change; bias-first assignment 410; drift decl move no change; helper temps for matrix elems 460 worse.\nspread/bias decl swap (400 same), bias assignment first (410), drift move (400), matrix-element temps in transform helper (460)\nNo improvement over 400",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796886284.060669,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
+ },
+ {
+  "function": "func_80264D30",
+  "text": "Best score 400; only 11 differing rows. (a) 1 cosmetic relocation rendering (`lui $v0,0x8007` vs `%hi(D_800752D0)`) \u2014 tool says exact-byte verdict unchanged. (b) 1 scheduling swap in transform_effect_direction: target `lui $v0,%hi(D_8007559C); addiu $v0,$v0,%lo(...)` BEFORE `addiu $v1,$sp,0x30`; ours swaps them. (c) 8 FP-regalloc rows ONLY in the first effect loop: target spread(-0x2198)=$f23, bias(-0x2194)=$f22; ours spread=$f24, bias=$f23. Second loop already matches exactly. greg dump: pseudo226=spread 14 refs/134 live prio .313->f24; pseudo227=bias 14/131 prio .321->f23; pseudo228=drift 8/69 prio .348->f22. Target needs drift allocated last: lower prio below .313 requires drift live >= 77 insns (or refs <= 7). Do NOT add dummy uses. Search-brief forbids them and previous agents hit this wall (12 trials, 7 agents).\n6 declaration-order permutations of spread/bias/drift; 5 reorders of the second-loop init block (drift first, loads before i/color, bias first, color after loads); try_local_repairs families loop_counter_fresh / reused_counter_split_scope / arm_constants_to_head\nDeclaration permutations: score 400, 0 diff rows changed (no effect at all). Assignment reorders: 400/400 neutral, 420/420/430 worse. Local repairs: 400 neutral / 460 worse / compile error. Baseline stays 400 (390/390 insns).",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797498925.0164971,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
+ },
+ {
+  "function": "func_80264D30",
+  "text": "Verified improvement: 400 -> 190 (2 independent compiles, revisions f9124264f957f2eb28e5 and 16aebc991d0ca5f262d9, both same 8-row diff). Required change vs the 400 draft: inside the `else` branch of the direction selection, bind the matrix to a block-local pointer `f32 (*matrix)[3] = D_8007559C;` and pass `matrix` to transform_effect_direction(&direction, &localDirection, matrix). Passing the global array expression directly gives 400. Using `Vec3f *in = &localDirection` (variant 1) stays 400; inlining the transform body (variant 3) is 590. Leftover 8 rows are pure FP regalloc in the FIRST particle loop: target keeps loop-1 spread/bias in f23/f22, draft in f24/f23 (mov.s $f12, add.s rows shift by one). Tried with no effect: swapping `f32 spread; f32 bias;` declaration order; `volatile f32 spread/bias` (3386, much worse); wrapping loop 1 in a block with an unused f32 pad. Untried leads: something that frees one FP temp before the loop-1 prologue (e.g. changing how effectDirection's switch temp is formed, or the 0x20DE70/0x20DE74 argument temps of the func_802A1A98 call which are loaded right before loop 1). Do not re-run local_weight_ladder/run_weight_scope/call_weight_ladder \u2014 all were already done at 0 improvements.",
+  "by": "opencode-deepseek-v4.1-flash-40",
+  "created_at": 1797731435.6402586,
+  "score_before": 400,
+  "score_after": 190,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
  }
 ]

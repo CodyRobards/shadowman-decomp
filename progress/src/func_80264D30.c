@@ -192,29 +192,28 @@ void func_80264D30(s32 mode)
     while (i < 4U);
     i = 0;
     color = 0xB4;
-    spread = *((f32 *) 0x20DE88);
-    drift = *((f32 *) 0x20DE8C);
-    bias = *((f32 *) 0x20DE90);
+    drift = *((f32 *) 0x20DE88);
+    bias = *((f32 *) 0x20DE8C);
+    spread = *((f32 *) 0x20DE90);
     do
     {
       f32 r;
       f32 offset;
-      r = inline_fn(spread);
-      offset = func_8022EBE8(drift);
-      velocity.x = (direction.x * (r + bias)) + offset;
-      r = func_8022EBE8(spread);
-      offset = func_8022EBE8(drift);
-      velocity.y = (direction.y * (r + bias)) + offset;
-      r = inline_fn(spread);
-      offset = func_8022EBE8(drift);
-      velocity.z = (direction.z * (r + bias)) + offset;
+      r = inline_fn(drift);
+      offset = func_8022EBE8(bias);
+      velocity.x = (direction.x * (r + spread)) + offset;
+      r = func_8022EBE8(drift);
+      offset = func_8022EBE8(bias);
+      velocity.y = (direction.y * (r + spread)) + offset;
+      r = inline_fn(drift);
+      offset = func_8022EBE8(bias);
+      velocity.z = (direction.z * (r + spread)) + offset;
       x = inline_fn(*((f32 *) 0x20DE94)) + (*((f32 *) 0x20DE98));
       y = inline_fn(*((f32 *) 0x20DE9C)) + (*((f32 *) 0x20DEA0));
       i++;
       func_802A1140(&position, &velocity, 0.94f, x, y, 0x1C, (f32) (func_80113AD0() % 3), color, color, color, 0);
     }
     while (i < 0x14U);
-    func_8022B114(3, drift, drift, 0.0f);
+    func_8022B114(3, bias, bias, 0.0f);
   }
 }
-
