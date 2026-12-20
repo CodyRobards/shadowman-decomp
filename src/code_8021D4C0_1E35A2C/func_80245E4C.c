@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct {
     s32 flags;
     u8 pad4[0x2C];
@@ -127,3 +127,4 @@ void func_80245E4C(Arg0 *arg0) {
         arg0->recs = D_8006A9D8;
     }
 }
+

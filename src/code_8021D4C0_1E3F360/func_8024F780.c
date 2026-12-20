@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern int func_8026E2F4(int);
 extern unsigned char func_8024F654(void *);
 

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 f64 func_8011C5E0(f64 x) {
     f64 sum;
     f64 old;
@@ -46,3 +46,4 @@ f64 func_8011C5E0(f64 x) {
     }
     return ret;
 }
+

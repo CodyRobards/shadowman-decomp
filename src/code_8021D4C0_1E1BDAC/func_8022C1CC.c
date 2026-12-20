@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_80103480();
 extern u8 *D_80059794;
 
@@ -27,3 +27,4 @@ void func_8022C1CC(Ring8022C1CC *arg0, u8 arg1) {
     }
     func_80103480(arg0->data, D_80059794, half * arg0->count);
 }
+

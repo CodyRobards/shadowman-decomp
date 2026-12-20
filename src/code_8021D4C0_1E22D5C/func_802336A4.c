@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 u8 func_8023646C(s32);
 s16 func_8023648C(s32);
 f32 func_80236544(s32);
@@ -23,3 +23,4 @@ void func_802336A4(Row *arg0, s32 arg1) {
         do { p++; } while (0);
     } while (n != 0);
 }
+

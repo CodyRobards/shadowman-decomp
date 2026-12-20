@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C_UNK32;
 extern void func_802A7CD4(void *);
 extern u32 func_80113AD0(void);
@@ -51,3 +51,4 @@ f32 __repair_phase_x;
  (((Rec_func_802AA604_arg0 *) arg0)->m40)=0x27; (((Rec_func_802AA604_arg0 *) arg0)->m98)=__repair_phase_x;
  (((Rec_func_802AA604_arg0 *) arg0)->m52)=0x13;
 }
+

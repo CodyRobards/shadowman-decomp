@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct Inner {
     s32 state;
     s32 pad4[3];

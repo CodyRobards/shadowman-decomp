@@ -1,5 +1,5 @@
-#include "common_code_802B9794.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 void func_8023A0DC(f32, f32, f32, void *, void *);
 extern void *D_80075558;
 extern u8 D_80075598[];
@@ -26,3 +26,4 @@ void func_802BA3A8(f32 arg0, f32 arg1, f32 arg2) {
     g[0x3A / 2] = g[0x3A / 2] - arg1;
     g[0x3C / 2] = g[0x3C / 2] - arg2;
 }
+

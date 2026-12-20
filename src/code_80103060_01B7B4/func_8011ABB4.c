@@ -1,5 +1,5 @@
-#include "common_room_verified_42949673446.h"
-
+#include "decompdecomp_sync_fe0aa1772bb8f0f70446.h"
+#line 1 "func.c"
 extern u16 D_80028708[];
 extern f32 D_80028728[];
 
@@ -35,3 +35,4 @@ s32 func_8011ABB4(f32 *out, s16 *arg1) {
     }
     return 1;
 }
+

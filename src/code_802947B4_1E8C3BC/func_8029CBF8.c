@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern f32 D_8007DB78[];
 
 void func_8029CBF8(f32 *arg0) {
@@ -22,3 +22,4 @@ void func_8029CBF8(f32 *arg0) {
         temp_v0(arg0);
     }
 }
+

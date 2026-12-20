@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec80250C2C;
 typedef struct {
     s32 active;
@@ -62,3 +62,4 @@ void func_80250C2C(Actor80250C2C *self, Out80250C2C *out) {
     out->deltas[i].y = found->pos.y - self->pos.y;
     out->deltas[i].z = found->pos.z - self->pos.z;
 }
+

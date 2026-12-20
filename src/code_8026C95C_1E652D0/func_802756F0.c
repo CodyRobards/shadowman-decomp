@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { char pad[0x40]; f32 f40; char pad2[0x28]; } Ent;
 extern Ent D_00212078[];
 extern char *D_8007AFF8;
@@ -17,3 +17,4 @@ u8 func_802756F0(u8 arg0, f32 arg1) {
     }
     return 0;
 }
+

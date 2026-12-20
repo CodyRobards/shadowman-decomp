@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct Node80296A28 {
     u8 pad_00[0x3C];
     struct Node80296A28 *next;
@@ -74,3 +74,4 @@ void func_80296A28(void) {
         D_8007BB00[i].g = 0xFF;
     }
 }
+

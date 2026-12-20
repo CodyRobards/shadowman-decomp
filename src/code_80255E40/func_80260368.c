@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct {
     s16 unk0;
     u8 unk2;
@@ -44,3 +44,4 @@ s32 func_80260368(s32 arg0) {
     }
     return count;
 }
+

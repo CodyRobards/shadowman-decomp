@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern char D_80034B78[];
 extern s32 D_80075568[];
 s32 func_8010E590();
@@ -11,3 +11,4 @@ void func_802876D4(void) {
     frame.vec.y += *(f32 *)0x214FFC;
     func_8010E590(D_80034B78, &frame);
 }
+

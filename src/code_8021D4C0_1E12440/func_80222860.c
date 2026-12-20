@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern void *D_8005EA2C;
 
 void func_80222860(void *arg0, void *arg1) {
@@ -29,3 +29,4 @@ void func_80222860(void *arg0, void *arg1) {
     *(f32 *)(b + 0x3C) = c;
     *(f32 *)(b + 0x28) = t;
 }
+

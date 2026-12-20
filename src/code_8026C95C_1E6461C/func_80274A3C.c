@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 void func_80274A3C(s32 *arg0) {
     u32 t = arg0[0x44/4]; t &= 0xEFFFFFFF; t &= 0xFFFEFFFF; arg0[0x44/4] = t;
     arg0[0x48/4] = (arg0[0x48/4] & ~0x80) | 0x100;

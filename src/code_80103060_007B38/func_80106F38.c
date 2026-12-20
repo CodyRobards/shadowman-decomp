@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_80116EB0(s32, s32, s32);
 s32 func_8011BA20(void *, s32, s32);
 extern s32 D_8004CA1C[];
@@ -50,3 +50,4 @@ void func_80106F38(void *arg0) {
     func_8011BA20(*(void **)(temp_t0 + 0x10), 0xFF, temp_a2);
     func_80116EB0(*(s32 *)((s8 *)arg0 + 0xC), var_s0 << 12, 1);
 }
+

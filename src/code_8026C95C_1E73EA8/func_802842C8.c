@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x94];
     u16 unk94;
@@ -48,3 +48,4 @@ void func_802842C8(s32 arg0) {
     mtxMul802842C8(D_80033A04, D_8006A4FC->mtx, D_8007B1B0);
     func_802A1CA4(D_8007B1C0, D_8007B1B0, D_80033A10, 0x1B, D_8007AFF8->unk94, D_8007AFF8->unkB4, ({ d = arg0; if (arg0 < 0) { d += *(f64 *)0x214D98; } (f32)d; }), D_8007AFF8->unkB0, 0);
 }
+

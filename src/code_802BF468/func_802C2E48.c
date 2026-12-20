@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { int a; unsigned short b; } SA;
 typedef struct { int pad[4]; int x10; int pad2; float x18; } SB;
 extern int D_800755F8;
@@ -32,3 +32,4 @@ void func_802C2E48(void) {
         func_802A241C();
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x2A];
     s16 unk2A;
@@ -42,3 +42,4 @@ void func_802CD8A8(void) {
         func_8023DF7C(D_80075568, &D_80075518, 0xD4, 0xA, 0x96, 0);
     }
 }
+

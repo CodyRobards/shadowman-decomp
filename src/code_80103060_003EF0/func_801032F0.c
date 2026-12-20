@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_801186D0();
 s32 func_8011BF20();
 extern char D_100530[];
@@ -64,3 +64,5 @@ char *func_801032F0(f32 value, s16 digits_in)
   }
   while (0);
 }
+
+

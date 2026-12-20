@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern char D_80058F08[];
 extern char D_80058F34[];
 s32 func_80113F50();
@@ -72,3 +72,4 @@ break;
     func_80116EB0(temp_a0, var_s0, 0);
     goto loop_4;
 }
+

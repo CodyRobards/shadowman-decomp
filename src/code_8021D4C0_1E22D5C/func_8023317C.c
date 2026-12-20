@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -33,3 +33,4 @@ void func_8023317C(Row *arg0, s32 arg1) {
         do { p++; } while (0);
     } while (n != 0);
 }
+

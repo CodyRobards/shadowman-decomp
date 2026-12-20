@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern struct { char pad[0x8C]; int x; } D_80075AA8;
 extern int D_80075B08;
 int func_8026A1A4(int a) {

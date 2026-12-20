@@ -1,3 +1,4 @@
-#include "common_code_802D0614_1EC2A84.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 unsigned int func_802D33CC(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + (1); }
+

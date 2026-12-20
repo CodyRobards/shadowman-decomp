@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 void func_80268AC0(int a, int b);
 extern s32 D_80075AA4;
 extern s32 D_80075B3C;
@@ -19,3 +19,4 @@ void func_80269CE4(void) {
     D_80075B3C = 0;
     D_80075AA4 = 0;
 }
+

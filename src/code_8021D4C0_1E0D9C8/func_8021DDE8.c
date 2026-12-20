@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxCmd;
 typedef struct { GfxCmd main[0x200]; GfxCmd second[0x80]; GfxCmd third[0x80]; u8 pad[0x88]; } FrameLists;
 extern FrameLists D_80053910[];
@@ -48,3 +48,4 @@ void func_8021DDE8(void)
     GCMD(D_800569A4++, 0xE7000000, 0);
     RMODE(D_800569A4++, 0x553078, 0x553048);
 }
+

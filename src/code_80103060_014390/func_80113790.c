@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 void func_8011360C(f32 (*)[4]);
@@ -51,3 +51,4 @@ void func_80113790(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 nearZ, f32
     }
     func_8011365C(mf, m);
 }
+

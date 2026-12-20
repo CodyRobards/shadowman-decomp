@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x2FC]; f32 f2FC, f300, f304; u8 pad2[0xC]; f32 f314, f318, f31C; u8 pad3[0xC]; f32 f32C, f330, f334, f338; u8 pad4[0x4C]; u8 f388; } G;
 extern G D_8007BF58;
 extern f32 D_8007C878[3];
@@ -27,3 +27,4 @@ void *func_802D4E84(void *arg0) {
     g->f334 = (z - g->f304) / w;
     return a + 5;
 }
+

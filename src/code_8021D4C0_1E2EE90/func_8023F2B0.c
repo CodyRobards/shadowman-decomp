@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 f32 func_8023F2B0(f32 x, f32 y)
 {
   f32 y2 = y * y;
@@ -19,3 +19,5 @@ f32 func_8023F2B0(f32 x, f32 y)
   t = x2 * y;
   return s + t;
 }
+
+

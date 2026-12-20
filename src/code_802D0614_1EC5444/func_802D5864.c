@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_802D5D18();
 struct E { int a; int b; int c; int d; };
 extern struct E D_8007C8B0[];
@@ -16,3 +16,4 @@ void func_802D5864(s32 arg0, s32 arg1) {
     D_8007C8B0[D_8007C8F8].c = 0;
     D_8007C8B0[D_8007C8F8].d = func_802D5D18(&D_8007C8B0[D_8007C8F8], arg1, old);
 }
+

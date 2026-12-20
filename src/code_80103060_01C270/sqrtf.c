@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern f32 D_102930[];
 extern f32 D_102950[];
 
@@ -44,3 +44,4 @@ f32 sqrtf(f32 y, f32 x) {
         return r;
     }
 }
+

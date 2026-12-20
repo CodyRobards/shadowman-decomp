@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern s32 D_8002D420;
 extern s32 D_8003AE38;
 extern char D_80075518[];
@@ -31,3 +31,4 @@ void func_802CC9D8(void) {
     }
     func_802CC388(0x10);
 }
+

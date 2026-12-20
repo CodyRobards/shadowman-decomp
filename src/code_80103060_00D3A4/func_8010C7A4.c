@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { f32 key; s32 val; } HeapItem;
 
 void func_8010C7A4(u32 n, HeapItem *ra) {

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern char D_8004AEB8[];
 extern void *D_8004AEC0;
 
@@ -24,3 +24,4 @@ void func_80105EE8(void *arg0) {
         base[3] = arg0;
     }
 }
+

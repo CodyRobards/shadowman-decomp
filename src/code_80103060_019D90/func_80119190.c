@@ -1,5 +1,5 @@
-#include "common_room_verified_42949673433.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 extern u8 D_80028670[];
 extern u8 D_80028684[];
 u64 func_8011DB50(u64, u64);
@@ -57,3 +57,4 @@ void func_80119190(S_func_80118D24_arg0 *px, u8 code)
         }
     }
 }
+

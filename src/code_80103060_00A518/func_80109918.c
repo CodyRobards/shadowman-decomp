@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct {
     s32 obj;
     u32 a : 8;
@@ -38,3 +38,4 @@ Node9918 *func_80109918(s32 arg0, s32 arg1, u16 arg2) {
     data->c = D_8005EA0F;
     return node;
 }
+

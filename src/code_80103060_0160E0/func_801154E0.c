@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_801154E0(u32 arg0) {
     s32 temp_v0;
     s32 var_a1;
@@ -25,3 +25,4 @@ s32 func_801154E0(u32 arg0) {
     } while (0 <= var_a3);
     return temp_v0 & 0x1F;
 }
+

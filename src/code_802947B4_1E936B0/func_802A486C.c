@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 void *func_80296BC0(s32 *, s32, s32 *);
 extern void *D_80036B08; extern s32 D_80036D20; extern s32 D_80075568;
 typedef struct { unsigned char pad_0[80]; float field_50; float field_54; unsigned char pad_58[27]; signed char field_73; } __repair_record_p;
@@ -12,3 +12,4 @@ void func_802A486C(s32 arg0) {
  case 2: if(D_80036B08 && *(s8*)((s8*)D_80036B08+0x73)<2) *(s8*)((s8*)D_80036B08+0x73)=arg0; break;
  }
 }
+

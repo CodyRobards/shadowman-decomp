@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { char pad[0x14]; s16 id; char pad2[2]; void *p; } Obj;
 typedef struct { char pad[0x18]; char v18[0x24-0x18]; char v24[0x7A-0x24]; s16 k; s16 m; u16 flags; } Sub;
 typedef struct { char pad[4]; s16 a; s16 b; } Tab;
@@ -25,3 +25,4 @@ void func_802C8A48(void) {
         s->flags |= 0x1000;
     }
 }
+

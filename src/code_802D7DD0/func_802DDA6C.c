@@ -1,5 +1,5 @@
-#include "common_room_verified_42949675673.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 typedef struct { u8 b[8]; } Ent;
 extern u8 D_8004EDEC[];
 #define D_8004EDEC D_8004EDEC[0]
@@ -26,3 +26,4 @@ void func_802DDA6C(u8 arg0) {
     }
     p->b[0] = 0xFE;
 }
+

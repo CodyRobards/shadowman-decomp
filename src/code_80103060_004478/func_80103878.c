@@ -1,5 +1,5 @@
-#include "common_room_verified_42949672973.h"
-
+#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,3 +25,4 @@ s32 func_80103878(s32 arg0, s32 arg1, s32 arg2) {
     func_8011BA20(r, 0, arg0);
     return r;
 }
+

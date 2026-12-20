@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_801043F8(s32, s32, s32);
 s32 func_8021DD0C(s32, s16);
 s32 func_80230EC0(s32, s32);
@@ -73,3 +73,4 @@ Inst *func_8023B104(Src *arg0)
     inst->src = arg0;
     return inst;
 }
+

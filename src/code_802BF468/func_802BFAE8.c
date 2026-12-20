@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern s32 D_80072C18;
 extern void *D_80075560;
 extern void *D_800755CC;
@@ -49,3 +49,4 @@ void func_802BFAE8(f32 arg0_in)
  do { do { var_v1 = var_a0 + 4; } while (0); __repair_rows: { *((s16 *) var_a0) = (s16) ((s32) (((f32) (*((s16 *) var_a0))) * arg0)); var_a2 += 1; var_a0 += 6; *((s16 *) (((char *) var_v1) + (-2))) = (s16) ((s32) (((f32) (*((s16 *) (((char *) var_v1) + (-2))))) * arg0)); *((s16 *) (((char *) var_v1) + 0)) = (s16) ((s32) (((f32) (*((s16 *) (((char *) var_v1) + 0)))) * arg0)); var_v1 += 6; } if (var_a2 < ((s32) (*((u16 *) (((char *) temp_a3) + 4))))) { goto __repair_rows; } } while (0);
   }
 }
+

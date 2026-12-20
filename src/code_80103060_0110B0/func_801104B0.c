@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 /* adapted from similar verified C in alSynNew in FIFA 99 (matched), with its names changed by decompdecomp */
 /* identical to func_801104B0 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80006930 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
@@ -4345,3 +4345,4 @@ void func_801104B0(ALSynth *drvr, ALSynConfig *c)
 
     drvr->heap = hp;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct {
     u32 state;
     f32 timer;
@@ -65,3 +65,4 @@ void func_8025B2F0(Arg8025B2F0 *arg0) {
         break;
     }
 }
+

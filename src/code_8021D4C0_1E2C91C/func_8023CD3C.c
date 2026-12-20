@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 u16 *func_80103878();
 s32 func_80103B98();
 s32 memcpy();
@@ -100,3 +100,6 @@ void func_8023CD3C(void *arg0, void *arg1)
     *((s16 *) (((s8 *) arg1) + 0x3C)) = 0xB;
   }
 }
+
+
+

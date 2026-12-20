@@ -1,5 +1,5 @@
-#include "common_room_verified_42949673265.h"
-
+#include "decompdecomp_sync_42031133da4a8f38defe.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Awords;
 typedef union { Awords words; long long int force_union_align; } Acmd;
 typedef struct ALFilter_s {
@@ -75,3 +75,4 @@ Acmd *func_801119BC(ALEnvMixer *e, s16 *inp, s16 *outp, s32 outCount, s32 sample
     mixer->delta += outCount;
     return ptr;
 }
+

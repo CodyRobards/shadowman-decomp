@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_8011E050(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {
     if (arg0 < arg2) {
         return 0;
@@ -15,3 +15,4 @@ s32 func_8011E050(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {
     }
     return 1;
 }
+

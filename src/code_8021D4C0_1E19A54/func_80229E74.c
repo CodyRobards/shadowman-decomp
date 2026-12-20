@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern u8 D_8005E6C0;
 void *func_80229E74(void *arg0) {
     s8 i = *(s8 *)((u8 *)arg0 + 0x15);
@@ -15,3 +15,4 @@ void *func_80229E74(void *arg0) {
 done:
     return 0;
 }
+

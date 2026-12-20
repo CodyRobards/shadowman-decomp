@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[4]; u16 flags; u8 pad6[0x32]; } EntE094;
 typedef struct { u8 pad0[4]; s16 index; u8 pad6[0x2A]; EntE094 *list; } MgrE094;
 typedef struct { u8 pad0[0x1C]; void *type; } InfoE094;
@@ -29,3 +29,4 @@ void func_8024E094(ArgE094 *arg0) {
         func_80267F78((f32)(n * 100), obj->pos, 0, -1);
     }
 }
+

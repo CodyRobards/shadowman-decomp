@@ -1,5 +1,5 @@
-#include "common_code_80103060_014C94.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct {
     u8 dummy;
     u8 txsize;
@@ -35,3 +35,4 @@ void func_80114094(ContPad *data)
         }
     }
 }
+

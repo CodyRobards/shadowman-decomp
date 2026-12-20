@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -55,3 +55,4 @@ void func_80288E2C(s8 *arg0) {
     (((Rec_func_80288E2C_D_8007AFF8 *) D_8007AFF8)->m48) = (s32) ((((Rec_func_80288E2C_D_8007AFF8 *) D_8007AFF8)->m48) | 0x10);
     func_8027006C();
 }
+

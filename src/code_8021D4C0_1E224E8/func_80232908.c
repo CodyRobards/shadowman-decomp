@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct {
     f32 x, y, z;
 } Vec_80232908;
@@ -58,3 +58,4 @@ s32 func_80232908(Vec_80232908 *point) {
     } while (index >= 0);
     return ~index;
 }
+

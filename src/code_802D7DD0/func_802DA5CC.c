@@ -1,5 +1,5 @@
-#include "common_room_verified_42949675636.h"
-
+#include "decompdecomp_sync_7212b763604ae5cd68cb.h"
+#line 1 "func.c"
 s32 func_80116EB0(void *, s32, s32);
 extern u8 D_8004638C;
 extern u8 D_8005901C[];
@@ -32,3 +32,4 @@ u8 *__repair_phase_p;
     *(s16 *)(__repair_phase_p + 0x3FC) = 0;
     *(s16 *)(__repair_phase_p + 0x3FA) = 0;
 }
+

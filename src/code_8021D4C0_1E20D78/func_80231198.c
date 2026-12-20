@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec31198;
 typedef struct { u16 time; Vec31198 pos; Vec31198 a; Vec31198 b; Vec31198 c; Vec31198 d; } Key31198;
 typedef struct { u16 count; Key31198 **keys; } Track31198;
@@ -39,3 +39,4 @@ void func_80231198(Track31198 *track, f32 time, Vec31198 *out) {
     out->y = d.y + c.y * t + b.y * t * t + a.y * t * t * t;
     out->z = d.z + c.z * t + b.z * t * t + a.z * t * t * t;
 }
+

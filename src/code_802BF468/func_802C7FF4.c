@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad0[0x24]; Vec3 pos; } Obj;
 extern char D_80075598[];
@@ -39,3 +39,4 @@ s32 func_802C7FF4(void) {
     }
     return 0;
 }
+

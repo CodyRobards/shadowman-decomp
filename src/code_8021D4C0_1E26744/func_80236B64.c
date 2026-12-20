@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[3];
     u8 saved;
@@ -80,3 +80,4 @@ void func_80236B64(Light_80236B64 *light) {
         }
     }
 }
+

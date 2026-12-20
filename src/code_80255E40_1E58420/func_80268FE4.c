@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { char pad[4]; char *q; } Q;
 typedef struct { f32 x, y; char pad[8]; Q *q; char pad2[0x54]; s32 n; } S;
 extern S D_80075AA8;
@@ -18,3 +18,4 @@ s32 func_80268FE4(void) {
         (u8)({ u32 a; if (!(*(f32 *)0x20E1F4 <= D_80075AA8.n * *(f32 *)0x20E1F0)) a = (s32)(D_80075AA8.n * *(f32 *)0x20E1F0); else a = (s32)(D_80075AA8.n * *(f32 *)0x20E1F0 - *(f32 *)0x20E1F4) | 0x80000000; a; }));
     return 1;
 }
+

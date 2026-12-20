@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { f32 v[6]; } S462A;
 typedef struct { f32 v[4]; } S462B;
 typedef struct {
@@ -56,3 +56,4 @@ void func_802462B0(void *arg0) {
     }
     *(S462Dst **)((s8 *)arg0 + 8) = result;
 }
+

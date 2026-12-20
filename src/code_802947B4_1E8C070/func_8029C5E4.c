@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x14]; f32 dt; } Timer_8029C5E4;
 typedef struct {
     f32 x, y, z;
@@ -60,3 +60,4 @@ void func_8029C5E4(Obj_8029C5E4 *obj) {
                       }) * 16);
     }
 }
+

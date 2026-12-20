@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 void func_80296A28(void);
 void func_802A5E30(void);
 void func_802B7270(void);
@@ -39,3 +39,4 @@ void func_80292DC0(void)
     p_3[2] = 0xD2;
   }
 }
+

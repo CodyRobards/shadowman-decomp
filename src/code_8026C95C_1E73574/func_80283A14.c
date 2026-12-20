@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { s32 x; f32 y; s32 z; } Vec;
 typedef struct { u8 pad[0x1c]; f32 distance; u8 gap[4]; Vec pos; u8 gap30[0x41]; s8 id; } Actor;
 extern Actor *volatile D_8006A4FC;
@@ -22,3 +22,4 @@ void func_80283A14(void)
             func_8010E590(&D_800337BC, &pos);
     }
 }
+

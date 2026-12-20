@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 /* identical to func_80295544 (matched), with its names changed by decompdecomp */
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct {
@@ -60,3 +60,4 @@ void func_80295DBC(void) {
         }
     }
 }
+

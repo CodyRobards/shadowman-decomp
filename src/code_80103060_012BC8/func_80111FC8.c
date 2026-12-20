@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 f32 func_80111FC8(f32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 base;
     f32 result;
@@ -20,3 +20,4 @@ f32 func_80111FC8(f32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     } while (i < 0x20);
     return arg0 * result;
 }
+

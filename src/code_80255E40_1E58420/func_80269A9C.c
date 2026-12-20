@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern u16 D_80030F14;
 extern u16 D_80030F16;
 extern u16 D_80030F18;
@@ -21,3 +21,4 @@ void func_80269A9C(void) {
         func_8026A714(D_80030F34, 10.0f, (f32)*(s32 *)((char *)p + 0x78), 10000.0f, 0);
     }
 }
+

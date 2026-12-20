@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_8023B228(void);
 s32 func_8024763C(s32);
 extern s32 D_8007BDF4;
@@ -37,3 +37,4 @@ volatile unsigned int func_8023AFD0(void *arg0)
     }
   }
 }
+

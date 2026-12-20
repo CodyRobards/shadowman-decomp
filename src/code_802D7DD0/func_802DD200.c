@@ -1,5 +1,5 @@
-#include "common_exact_header_c59c85b6ffc885a5.h"
-
+#include "decompdecomp_sync_c59c85b6ffc885a58d6b.h"
+#line 1 "func.c"
 s32 func_802DD200(OSPfs* pfs) {
     int j;
     s32 ret;
@@ -167,3 +167,4 @@ s32 func_802DD200(OSPfs* pfs) {
 
     return 0;
 }
+

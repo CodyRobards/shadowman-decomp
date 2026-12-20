@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec668BC;
 typedef struct { u8 p0[4]; u16 flags; u8 p6[0x32]; } Ent668BC;
 typedef struct { u8 p0[4]; s16 idx; u8 p6[0x2A]; Ent668BC *table; } Hdr668BC;
@@ -89,3 +89,4 @@ void func_802668BC(s32 arg0) {
     }
     func_8026B618(arg0, 1);
 }
+

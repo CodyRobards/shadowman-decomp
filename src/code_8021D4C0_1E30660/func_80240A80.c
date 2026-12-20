@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_80240918(void *);
 u16 func_80240BC4(u16, u16);
 extern void *D_8005E9F0;
@@ -37,3 +37,4 @@ char __repair_stack_padding[8];
         }
     }
 }
+

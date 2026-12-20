@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 s32 func_8022DEA0();
 extern char D_228A8C[];
 extern char D_25EB34[];
@@ -61,3 +61,4 @@ void func_8025D540(void)
     ;
   }
 }
+

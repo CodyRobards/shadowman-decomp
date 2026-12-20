@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 /* identical to __osSetTimerIntr in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in __osSetTimerIntr in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef u64 OSTime;
@@ -23,3 +23,4 @@ void __osSetTimerIntr(OSTime tim)
     __osSetCompare(newCompare);
     __osRestoreInt(savedMask);
 }
+

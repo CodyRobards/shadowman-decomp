@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern s32 D_80074BF4;
 extern s32 D_80075F20;
 extern s32 D_8002C2A0;
@@ -38,3 +38,4 @@ joined:
         }
     }
 }
+

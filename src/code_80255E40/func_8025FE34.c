@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { s16 id; u8 pad[1]; u8 flags; u8 rest[0x1C]; } Ent;
 extern Ent D_80030630[];
 extern u8 D_80074C32;

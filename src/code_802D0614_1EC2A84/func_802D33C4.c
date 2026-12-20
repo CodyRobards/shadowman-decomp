@@ -1,3 +1,4 @@
-#include "common_code_802D0614_1EC2A84.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 void func_802D33C4(void) {}
+

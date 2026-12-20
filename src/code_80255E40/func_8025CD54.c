@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct E { int a; int b; int c; int d; int e; } E;
 extern void func_802D0850(void *);
 extern void func_80239030(void);

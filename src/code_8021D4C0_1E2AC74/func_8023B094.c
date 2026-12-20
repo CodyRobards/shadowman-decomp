@@ -1,5 +1,5 @@
-#include "common_room_verified_42949673926.h"
-
+#include "decompdecomp_sync_b52d68c5d57102331259.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,3 +27,4 @@ void func_8023B094(void *arg0) {
         (*(f32 *)((s8 *)arg0 + 0x54)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x54)) * ((*(f32 *)((s8 *)arg0 + 0x30))));
     }
 }
+

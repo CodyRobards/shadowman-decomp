@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } V3_8025C8FC;
 typedef struct { u8 pad0[0x24]; V3_8025C8FC unk24; u8 pad30[0x41]; u8 unk71; } S_80075568_t;
 extern S_80075568_t D_80075568;
@@ -42,3 +42,4 @@ void func_8025C8FC(void) {
     D_8002D2B4 = D_800755D9;
     func_802D0B28(D_8005EA14, D_800755D9, 1);
 }
+

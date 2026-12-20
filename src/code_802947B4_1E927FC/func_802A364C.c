@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -32,3 +32,4 @@ void func_802A364C(void *arg0) {
     M2C_FIELD(arg0,f32 *,0x54)=temp_fv0;
     if(temp_fv0<=0.0f) M2C_FIELD(arg0,f32 *,0x54)=__repair_fzero;
 }
+

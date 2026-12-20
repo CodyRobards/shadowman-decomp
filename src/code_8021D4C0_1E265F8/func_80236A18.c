@@ -1,5 +1,5 @@
-#include "common_room_verified_42949673854.h"
-
+#include "decompdecomp_sync_fe0aa1772bb8f0f70446.h"
+#line 1 "func.c"
 f32 func_8011B7E0(f32, f32);
 
 void func_80236A18(f32 *arg0, f32 *arg1, f32 *arg2) {
@@ -29,3 +29,4 @@ void func_80236A18(f32 *arg0, f32 *arg1, f32 *arg2) {
     }
     arg2[0] = angle;
 }
+

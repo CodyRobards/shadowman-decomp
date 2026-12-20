@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0xA]; u8 id; u8 padB[5]; } Mgr_Node;
 typedef struct { u16 a; u8 b; u8 c; } Mgr_Slot;
 typedef struct { u8 pad[0x1C]; } Mgr_Entry;
@@ -82,3 +82,4 @@ void func_801064BC(void) {
     }
     func_80107120();
 }
+

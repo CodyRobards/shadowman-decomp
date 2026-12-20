@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern s32 D_80036B1C;
 extern s32 D_80036B20;
 extern s32 D_80036B24;
@@ -46,3 +46,5 @@ void *func_802A16D4(void *arg0, s32 arg1, f32 arg2) {
     }
     return s0;
 }
+
+

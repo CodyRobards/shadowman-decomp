@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { char pad[0x24]; f32 x, y, z; } S;
 extern S D_80075568;
 extern s32 D_800755F8;

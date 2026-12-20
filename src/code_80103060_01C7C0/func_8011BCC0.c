@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 f32 func_8011BCC0(f32 arg0) {
     f32 temp_f0;
     f32 temp_f1;
@@ -47,3 +47,4 @@ f32 func_8011BCC0(f32 arg0) {
     }
     return var_f0;
 }
+

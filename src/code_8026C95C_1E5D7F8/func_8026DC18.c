@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 void *func_8026DC18(s16 arg0, char *arg1, s16 arg2, int *arg3) {
     s32 i = 0;
     while (*arg3 != 0) {

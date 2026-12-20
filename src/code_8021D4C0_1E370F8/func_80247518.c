@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern int D_8002DBD0[];
 extern char D_8002D390[];
 extern char D_80031C50[];
@@ -42,3 +42,4 @@ body:
         do { func_80237F4C(q - 7, *(int *)&sp10[0], *(int *)&sp10[1], *(int *)&sp10[2]); } while (0);
     }
 }
+

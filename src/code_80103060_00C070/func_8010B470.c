@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern s32 D_80052770;
 extern void *D_8006A4FC;
 
@@ -19,3 +19,4 @@ void func_8010B470(f32 arg0) {
     }
     ((f32 *)D_8006A4FC)[7] = field;
 }
+

@@ -1,5 +1,5 @@
-#include "common_room_verified_42949673567.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 typedef struct {
   short field_0; short field_2; short field_4; short field_6;
   short field_8; short field_A;
@@ -19,3 +19,4 @@ void func_80222BA8(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, f32 arg5,
     r->field_E = (s8)arg9;
     r->field_F = (s8)arg10;
 }
+

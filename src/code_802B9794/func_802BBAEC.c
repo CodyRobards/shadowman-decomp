@@ -1,5 +1,5 @@
-#include "common_code_802B9794.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3_BAEC;
 typedef struct {
     u8 pad0[0x10];
@@ -88,3 +88,4 @@ void func_802BBAEC(void) {
         D_8007553A = 0x4A;
     }
 }
+

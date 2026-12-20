@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern char D_8007DB78[];
 extern f32 D_80030F70;
 
@@ -36,3 +36,4 @@ void func_8026B75C(s32 idx, char *p, s32 flag) {
         }
     }
 }
+

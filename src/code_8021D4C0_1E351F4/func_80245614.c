@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 struct B { s32 p0; s32 x; };
 struct S { s32 p0; s32 flags; s32 state; s32 c; struct B *b; };
 struct T { char pad[0x16]; s16 h; };
@@ -22,3 +22,4 @@ void func_80245614(struct S *a) {
         a->c = 0;
     }
 }
+

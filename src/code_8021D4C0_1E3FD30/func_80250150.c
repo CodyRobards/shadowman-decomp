@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec_80250150;
 typedef struct { Vec_80250150 pos; f32 unkC; f32 unk10; s32 unk14; } Emit_80250150;
 typedef struct { u8 pad0[0x18]; Vec_80250150 rot; Vec_80250150 pos; } Obj_80250150;
@@ -63,3 +63,4 @@ void func_80250150(Task_80250150 *task) {
         D_80075568.unkC.z = 0.0f;
     }
 }
+

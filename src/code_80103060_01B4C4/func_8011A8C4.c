@@ -1,5 +1,5 @@
-#include "common_code_80103060_01B4C4.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 extern f32 D_800506D0[];
@@ -48,3 +48,4 @@ void func_8011A8C4(void) {
         p4[i] = b - a;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct Ent { u8 pad0[4]; u16 flags; u8 pad1[0x38 - 6]; } Ent;
 typedef struct Ctl { s16 sel0; s16 sel1; s16 cur; u8 pad[0x2A]; Ent *ents; } Ctl;
 
@@ -38,3 +38,4 @@ void func_802C4418(void) {
     func_802C3274();
     func_802CC190();
 }
+

@@ -1,5 +1,5 @@
-#include "common_room_verified_42949674118.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 extern s32 D_80052770[];
 extern void func_80109318(s32, void *, s32);
 typedef struct { s32 unk_00; s32 unk_04; } State;
@@ -80,3 +80,4 @@ case_5:
         func_80109318(0xE0, (u8 *)obj + 0x24, 0);
     }
 }
+

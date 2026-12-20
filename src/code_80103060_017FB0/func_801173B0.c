@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef u64 OSTime;
 typedef struct OSTimer_s OSTimer;
 typedef struct OSMesgQueue_s OSMesgQueue;
@@ -47,3 +47,4 @@ loop:
     }
     goto loop;
 }
+

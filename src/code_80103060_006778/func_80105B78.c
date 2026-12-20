@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_80118570();
 extern char D_8004AEB8[];
 void func_80105B78(void *arg0, s32 arg1, s32 arg2) {
@@ -21,3 +21,4 @@ void func_80105B78(void *arg0, s32 arg1, s32 arg2) {
     *(void **)(g + 0x10) = arg0;
     func_80118570(temp_v0);
 }
+

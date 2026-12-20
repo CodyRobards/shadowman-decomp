@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct Block {
     struct Block *next;
     struct Block *prev;
@@ -66,3 +66,4 @@ void func_80103BD8(void) {
         }
     }
 }
+

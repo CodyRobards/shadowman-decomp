@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec58F60;
 typedef struct { s32 state; Vec58F60 pos; f32 angle; s32 sound; } Data58F60;
 typedef struct { u8 pad0[0x24]; Vec58F60 pos; u8 pad30[4]; u8 unk34[0x38]; Data58F60 *data; u8 pad70[0xA]; s16 flag; } Obj58F60;
@@ -67,3 +67,4 @@ void func_80258F60(Arg58F60 *arg0) {
         break;
     }
 }
+

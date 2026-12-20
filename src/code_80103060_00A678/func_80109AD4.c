@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { u8 state; u8 flag5pad; s16 id; u8 b4; u8 b5; s16 h6; s16 h8; s16 hA; char box[1]; } S;
 typedef struct { char pad[8]; S *p; } Obj;
 typedef struct { f32 x, y, z; } P;
@@ -48,3 +48,4 @@ Lend:
         }
     }
 }
+

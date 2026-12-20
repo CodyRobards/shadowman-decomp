@@ -1,5 +1,5 @@
-#include "common_code_802B9794.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Words3;
 extern Words3 D_8007BEA8;
 extern f32 D_8004543C;
@@ -11,3 +11,4 @@ void func_802BAB1C(void *arg0) {
         D_8004543C = *(f32 *)0x217F50;
     }
 }
+

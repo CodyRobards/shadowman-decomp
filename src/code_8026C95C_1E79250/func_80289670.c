@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80288710 in Shadowman (matched), with its names changed by decompdecomp */
 extern char D_212078[];
 extern s32 D_8006A4FC;
@@ -14,3 +14,4 @@ void func_80289670(void) {
         func_80109318(67, D_8006A4FC + 0x24, 0);
     }
 }
+

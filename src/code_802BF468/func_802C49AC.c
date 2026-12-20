@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3_C49AC;
 typedef struct { u8 pad[0x18]; s32 unk18; } Sub_C49AC;
 typedef struct { V3_C49AC pos; u8 pad[0x7C]; Sub_C49AC *unk88; } Obj_C49AC;
@@ -82,3 +82,4 @@ void func_802C49AC(void) {
     }
     D_80075584 = angle;
 }
+

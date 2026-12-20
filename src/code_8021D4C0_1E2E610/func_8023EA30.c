@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 void func_8023EA30(s8 *out, f32 *m, s16 n, s8 *in) {
     f32 v[3];
     f32 a, b, c;
@@ -25,3 +25,4 @@ void func_8023EA30(s8 *out, f32 *m, s16 n, s8 *in) {
         out += 8;
     }
 }
+

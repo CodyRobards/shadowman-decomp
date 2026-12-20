@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_80107D8C(s32, s32, s32, s32); /* extern */
@@ -34,3 +34,4 @@ void func_80253024(void *arg0) {
         (*(void **)((char *)(temp_s1) + 0x10)) = NULL;
     }
 }
+

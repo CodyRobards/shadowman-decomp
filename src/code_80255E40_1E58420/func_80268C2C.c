@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,3 +24,4 @@ void func_80268C2C(void) {
  if(D_80030F22>=0x78){f=D_80030F22-M2C_FIELD(&D_80052770,s32*,4)*3;D_80030F22=f;if(f<0x77)D_80030F22=0x77;}
  if(D_80030F24>=3){g=D_80030F24-M2C_FIELD(&D_80052770,s32*,4)*3;D_80030F24=g;if(g<2)D_80030F24=2;}
 }
+

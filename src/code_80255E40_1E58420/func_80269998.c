@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 /* identical to func_80269894 (matched), with its names changed by decompdecomp */
 extern u8 D_80030F28[];
 extern u16 D_80030F08, D_80030F0A, D_80030F0C;

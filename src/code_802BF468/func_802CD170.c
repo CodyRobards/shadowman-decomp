@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern s32 D_8002D420;
 extern s32 D_8002DBD0[];
 extern f32 D_8003AD20;
@@ -41,3 +41,4 @@ void func_802CD170(void) {
     if (func_802654E8() == 0)
         func_8023DF7C(&D_80075568, &D_80075518, 0x31, 0xA, 0x28, 2);
 }
+

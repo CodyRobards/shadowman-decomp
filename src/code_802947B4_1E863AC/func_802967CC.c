@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_80230698(s16, void *);
 extern char D_8002C2A0[];
 void func_802967CC(s32 arg0)
@@ -22,3 +22,4 @@ void func_802967CC(s32 arg0)
     p[1] = 0;
   }
 }
+

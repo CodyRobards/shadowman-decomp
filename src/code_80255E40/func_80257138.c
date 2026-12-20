@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct N { struct N *next; struct N *prev; char *obj; char pad[8]; short idx; } N;
 typedef struct E { char pad[0x18]; u16 flags; char pad2[0x2C-0x1A]; } E;
 extern E D_203A10[];

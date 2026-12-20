@@ -1,5 +1,5 @@
-#include "common_code_802D0614_1EC2A84.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { u8 b[0x2F]; } Str47;
 typedef struct { u8 pad[0x10]; s32 m10; } Row20;
 typedef struct { s32 f0; s32 f4; u8 b8; u8 b9; u8 pad[2]; } Ent12;
@@ -68,3 +68,4 @@ s32 func_802D33E4(void)
     D_8007C32A = func_80228FE0(D_8007C340, D_219FE0);
     return 0;
 }
+

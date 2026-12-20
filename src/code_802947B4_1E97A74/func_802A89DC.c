@@ -1,5 +1,5 @@
-#include "common_code_802947B4_1E97A74.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 s32 func_802A6508();
 s32 func_802A7CD4();
 
@@ -22,3 +22,4 @@ void func_802A89DC(void *arg0) {
     ((__repair_record_arg0*)arg0)->field_50 = f | 1;
     ((__repair_record_arg0*)arg0)->field_38 = v;
 }
+

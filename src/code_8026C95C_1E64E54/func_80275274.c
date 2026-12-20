@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern u32 func_80113AD0(void);
 extern void func_80270090(u8);
 extern void func_80109318(s32, s32, s32);
@@ -82,3 +82,4 @@ fail:
     D_8007AFF8->unk44 |= 0x40;
     return 1;
 }
+

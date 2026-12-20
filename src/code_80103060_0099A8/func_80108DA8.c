@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_80239A3C(f32);
 s32 func_80239FCC(f32 *, void *, s32 *);
 extern s32 D_8002D390;
@@ -31,3 +31,4 @@ void func_80108DA8(Vec3 *arg0, Vec3 *arg1) {
         *arg0 = *arg1;
     }
 }
+

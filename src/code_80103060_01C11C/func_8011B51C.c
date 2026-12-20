@@ -1,5 +1,5 @@
-#include "common_room_verified_42949673456.h"
-
+#include "decompdecomp_sync_0303a0e6f48158b33765.h"
+#line 1 "func.c"
 s32 func_8011A738(s32 *);
 s32 func_8011AE5C(void *, s32 *);
 extern u16 D_80028832;
@@ -24,3 +24,4 @@ void *func_8011B51C(void) {
     p[4] = p[4] - 1;
     return var_v0;
 }
+

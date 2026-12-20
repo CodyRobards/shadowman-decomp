@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern s32 func_8021E81C();
 
 typedef struct {
@@ -68,3 +68,5 @@ void func_8022E6D0(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
         func_8021E81C(vtx, 0, D_80058E68, 4, 2, D_8002C1B0 + arg1 * 16);
     }
 }
+
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 void func_8011BA20(void *, u32, u32);
 void osCreateMesgQueue(void *, void *, s32);
 void func_801069C0(void *, s32, s32, s32);
@@ -24,3 +24,4 @@ void func_80222404(void) {
     func_80116EB0(s0, s2 + 0xC, 1);
     *(s8 *)(D_80058F08 + 0x17D) = 1;
 }
+

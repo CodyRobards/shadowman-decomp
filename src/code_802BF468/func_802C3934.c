@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 #define FLD(p, o) (*(f32 *)((u8 *)(p) + (o)))
 
 typedef struct {
@@ -64,3 +64,4 @@ void func_802C3934(f32 arg0) {
         FLD(D_80075518.obj, 0x108) += (-FLD(D_80075518.obj, 0x108)) * k;
     }
 }
+

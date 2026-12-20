@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 void func_8026E26C(s32);
 s32 func_8026E2F4(s32);
 s32 func_80109318(s16, s32, s32);
@@ -74,3 +74,4 @@ void func_80257DCC(void *arg0) {
         break;
     }
 }
+

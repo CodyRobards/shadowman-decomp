@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct
 {
       u8 dummy;
@@ -48,3 +48,4 @@ void func_80114438(u8 *pattern, OSContStatus *data)
     }
     *pattern = bits;
 }
+

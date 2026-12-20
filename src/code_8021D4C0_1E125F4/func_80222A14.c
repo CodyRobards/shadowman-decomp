@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gwords;
 typedef union { Gwords words; long long force; } Gfx;
 extern u16 D_8002C110;
@@ -28,3 +28,4 @@ void func_80222A14(void)
     }
     gCmd(D_8005387C++, 0xE7000000, 0);
 }
+

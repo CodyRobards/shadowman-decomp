@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern f32 D_8005EA40;
 extern f32 D_8005EA44;
 extern f32 D_8005EA48;
@@ -34,3 +34,4 @@ void func_80235F38(void *arg0) {
     D_8005EA44 = nz;
     D_8005EA50 = y;
 }
+

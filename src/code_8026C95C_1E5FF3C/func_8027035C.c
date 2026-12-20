@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern int D_8007558C;
 extern unsigned short D_8007AFFE;
 extern unsigned short D_8007B0A2;
@@ -14,3 +14,4 @@ int func_8027035C(void) {
     }
     return 1;
 }
+

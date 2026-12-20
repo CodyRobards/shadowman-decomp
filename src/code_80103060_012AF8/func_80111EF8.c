@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_80111EF8(char *arg0, s32 arg1, s32 *arg2) {
  char *temp_v1=arg0; s32 *temp_a0; s32 *temp_v0; s32 (*var_v0)(s32*,s32);
  switch(arg1) {
@@ -11,3 +11,4 @@ s32 func_80111EF8(char *arg0, s32 arg1, s32 *arg2) {
  }
  return 0;
 }
+

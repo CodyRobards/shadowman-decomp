@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 f32 func_80236880(f32 *, void *);
 f32 func_802712B0(f32, f32);
 extern u8 D_212078[];
@@ -41,3 +41,4 @@ void func_8027A520(void)
     *((u8 *) (D_8007AFF8 + 0x5C)) = -D_212078[((*((u8 *) (D_8007AFF8 + 0x40))) * 0x6C) + 0xD];
   }
 }
+

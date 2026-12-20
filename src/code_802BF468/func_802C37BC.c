@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern int func_8023DF7C(void *, void *, int, int, int, int);
 extern int func_802C43C0();
 extern int D_8002D420;

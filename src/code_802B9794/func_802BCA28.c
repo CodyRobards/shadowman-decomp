@@ -1,5 +1,5 @@
-#include "common_code_802B9794.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct 
 {
   s32 x;
@@ -63,3 +63,5 @@ void func_802BCA28(void)
     D_8007555C[idx].pos = D_8007555C[5].pos;
   }
 }
+
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern u8 D_8007DB78[];
 extern s8 D_8007DC29;
 extern s32 D_8007E014;
@@ -28,3 +28,4 @@ __repair_addr = (char *)((u8 *)p + D_8007DB78[0x8E] * 4);
     D_8007DC29 = 0;
     D_8007E014 = 3;
 }
+

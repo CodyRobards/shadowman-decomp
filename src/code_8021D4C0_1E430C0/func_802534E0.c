@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_802534E0(void *arg0, void *arg1)
 {
@@ -63,3 +63,4 @@ void func_802534E0(void *arg0, void *arg1)
   *((f32 *) (((char *) arg1) + 0x10)) = var_fs1f + *((f32 *) (((char *) temp_s0) + 0x60));
   *((f32 *) (((char *) arg1) + 0x14)) = var_fs2f + *((f32 *) (((char *) temp_s0) + 0x60));
 }
+

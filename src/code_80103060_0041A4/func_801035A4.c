@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK; typedef s16 M2C_UNK16;
 M2C_UNK func_8011BA20(M2C_UNK *, M2C_UNK, M2C_UNK);
 extern M2C_UNK D_8004A5A0; extern M2C_UNK *D_8004AD70; extern s32 D_8004AD80;
@@ -20,3 +20,4 @@ void func_801035A4(void) {
  } while(temp_v0<0x64);
  *((s8 *)D_8004AD70+0xC)=2; D_8004AD80=*(s32 *)((s8 *)D_8004AD70+0x10);
 }
+

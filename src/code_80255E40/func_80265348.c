@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { s32 a, b, c; } Words3;
 extern void func_80267600();
 void func_8025368C(s32);
@@ -33,3 +33,4 @@ void func_80265348(void) {
         D_8007BEB8[1] = D_8005E6E8 - (p[-3] + sp20[1]);
     }
 }
+

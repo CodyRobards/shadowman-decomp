@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { u8 pad0[0x12]; u16 h12; } Info;
 typedef struct { s32 state; s32 step; s32 count; } Data;
@@ -78,3 +78,4 @@ void func_8024E8D0(Actor *arg0) {
     obj->old.y = obj->pos.y;
     obj->old.z = obj->pos.z;
 }
+

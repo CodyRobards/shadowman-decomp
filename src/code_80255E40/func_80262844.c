@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } V2844;
 typedef struct { s32 f0; f32 f4, f8, fC; s32 f10, f14, f18, f1C, f20; s16 f24; } O2844;
 typedef struct { V2844 pos; s32 fC; s32 f10; s32 f14; s32 f18; } M2844;
@@ -50,3 +50,4 @@ s32 func_80262844(O2844 *obj, s32 msg) {
     }
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern u16 D_8007551C;
 extern s32 D_800753E4;
 extern u8 D_8007DB78[];

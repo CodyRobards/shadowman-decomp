@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -37,3 +37,4 @@ void func_80269BA0(void) {
         func_8026A714(&D_80030F40, 10.0f, (f32) (*(s32 *)((s8 *)(&D_80075AA8) + (0x78))), 10000.0f, 0);
     }
 }
+

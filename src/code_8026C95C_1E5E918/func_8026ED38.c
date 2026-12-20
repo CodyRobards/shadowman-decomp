@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 s32 func_801043F8();
 s32 func_80104C50();
 s32 func_80104DE0();
@@ -61,3 +61,4 @@ Entry8026ED38 *func_8026ED38(s32 arg0, s16 arg1) {
         return buf;
     }
 }
+

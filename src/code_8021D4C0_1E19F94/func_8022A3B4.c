@@ -1,5 +1,5 @@
-#include "common_code_8021D4C0_1E19F94.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct {
     u8 r, g, b, a;
 } TextColor;
@@ -146,3 +146,4 @@ void func_8022A3B4(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected,
         } while (line != NULL);
     }
 }
+

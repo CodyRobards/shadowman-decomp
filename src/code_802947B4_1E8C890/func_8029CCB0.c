@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 f32 func_8022EC3C ( f32 ) ;
 void * func_80296BC0 ( s32 , s32 , char * ) ;
 extern char D_80036C90 [ ] ;
@@ -51,3 +51,4 @@ while ( 0 ) ;
 }
 return p ;
 }
+

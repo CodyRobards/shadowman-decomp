@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct {
     void *next;
     void *clientData;
@@ -69,3 +69,4 @@ void func_8010F160(SndPlayer *sndp, SndConfig *c) {
     func_8010F9A4(sndp->evtq, &evt, sndp->frameTime);
     sndp->nextDelta = alEvtqNextEvent(sndp->evtq, &sndp->nextEvent);
 }
+

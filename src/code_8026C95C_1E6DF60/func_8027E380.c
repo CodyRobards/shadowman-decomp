@@ -1,5 +1,5 @@
-#include "common_room_verified_42949675691.h"
-
+#include "decompdecomp_sync_fe0aa1772bb8f0f70446.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ void func_8027E380(s8 *arg0) {
     func_8027206C(0x12, 0);
     func_8027006C();
 }
+

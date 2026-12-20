@@ -1,5 +1,5 @@
-#include "common_code_802B9794.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 s32 func_802BA2B0(s32, s32, s32);
 extern void *D_8007BD88;
 inline static f32 inline_fn(f32 arg0)
@@ -43,3 +43,4 @@ s32 func_802BA2E4(s32 arg0, u32 arg1)
 
   return var_v0;
 }
+

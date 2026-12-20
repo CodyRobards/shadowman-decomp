@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { s16 pad0; s16 pad2; char pad[0x2C]; struct { char p[4]; u16 flags; char q[0x32]; } *tab; } S518;
 extern S518 D_80075518;
 extern char D_80075568[];
@@ -25,3 +25,4 @@ void func_802C4700(void) {
     func_802C3274();
     func_802CC190();
 }
+

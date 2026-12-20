@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct Timer_80117110 {
     struct Timer_80117110 *next;
     struct Timer_80117110 *prev;
@@ -31,3 +31,4 @@ s32 osSetTimer(Timer_80117110 *t, u64 countdown, u64 interval, void *mq, void *m
     }
     return 0;
 }
+

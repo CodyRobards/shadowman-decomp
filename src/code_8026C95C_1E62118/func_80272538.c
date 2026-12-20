@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 f32 func_802701A4(f32, f32, s32, s32, f32, f32, f32);
 s32 func_8029224C(void);
 extern s32 D_80036944;
@@ -22,3 +22,4 @@ s32 func_80272538(s32 arg0) {
     return func_802701A4(*(f32 *)(t + 4), *(f32 *)(t + 8), *(s32 *)(t + 0xC), *(s32 *)(state + 0x24), y, *(f32 *)(state + 0x2C), w) != 0.0f;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_802D0614_1EC2A84.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern u8 D_8007DB78[];
 extern s32 D_800305B8, D_80045C08, D_21A15C[], D_218F8C[];
 extern f32 D_219B90[];
@@ -28,3 +28,4 @@ void func_802D2EA4(u8 *arg0) {
     *(f32 *)(arg0+0x24)=a; *(f32 *)(arg0+0x28)=b; *(f32 *)(arg0+0x2c)=c;
     *(f32 *)(arg0+0x18)=d; *(f32 *)(arg0+0x1c)=e; *(f32 *)(arg0+0x20)=f;
 }
+

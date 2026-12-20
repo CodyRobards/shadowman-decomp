@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern s32 D_8002DBD0[];
 extern s16 D_80030630[][16];
 extern char D_80075518[];
@@ -22,3 +22,4 @@ void func_802600F8(s32 arg0) {
         }
     }
 }
+

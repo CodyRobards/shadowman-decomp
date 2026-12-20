@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { char pad[0x24]; f32 x; f32 y; f32 z; } S1;
 typedef struct { f32 x; f32 y; f32 z; } V;
 extern S1 D_80075568;
@@ -19,3 +19,4 @@ void func_8024F2DC(void *arg0) {
     D_8007BE68.x = D_8007BE68.x + a * c;
     D_8007BE68.z = D_8007BE68.z + b * c;
 }
+

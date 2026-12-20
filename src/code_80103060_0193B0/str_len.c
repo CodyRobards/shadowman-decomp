@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 /* identical to str_len in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Returns length of a null‑terminated string */
 s32 str_len(u8 *str) {
@@ -11,3 +11,4 @@ s32 str_len(u8 *str) {
     }
     return p - str;
 }
+

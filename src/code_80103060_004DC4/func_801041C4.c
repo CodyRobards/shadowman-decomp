@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct {
     u16 cnt0;
     u16 cnt1;
@@ -37,3 +37,4 @@ void func_801041C4(void) {
     }
     memcpy(D_8004A510.buf, &D_8004A5A0, D_8004A510.cnt2 * 0x14);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 #define n ((u16) size)
 typedef struct 
 {
@@ -88,3 +88,5 @@ s32 func_8022FCBC(u32 size, u16 id)
   }
   return 0;
 }
+
+

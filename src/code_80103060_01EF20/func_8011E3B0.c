@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 u64 func_8011E150(f32 a);
 
 s64 func_8011E3B0(f32 a) {
@@ -9,3 +9,4 @@ s64 func_8011E3B0(f32 a) {
     }
     return func_8011E150(a);
 }
+

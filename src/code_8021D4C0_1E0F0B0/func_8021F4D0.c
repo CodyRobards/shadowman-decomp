@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 #define GCMD(pkt, a, b) { GfxF1FC *_g = (GfxF1FC *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 typedef struct 
 {
@@ -111,3 +111,5 @@ void func_8021F4D0(void)
   GCMD(gdl++, 0xD8380002, 0x40);
   GCMD(gdl++, 0xDF000000, 0);
 }
+
+

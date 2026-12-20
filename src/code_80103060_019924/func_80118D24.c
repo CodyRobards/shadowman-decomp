@@ -1,5 +1,5 @@
-#include "common_room_verified_42949673432.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 #define VA4(ap) ({ s32 _a = (*(ap) + 3) & ~3; *(ap) = _a + 4; _a; })
 #define VA8(ap) ({ s32 _a = (*(ap) + 7) & ~7; *(ap) = _a + 8; _a; })
 #define LL(p) (*(s64 *)&(p)->unk_00)
@@ -104,3 +104,4 @@ void func_80118D24(S_func_80118D24_arg0 *px, s32 *pap, u8 code, u8 *ac)
     case_default:
         ac[px->unk_0C++] = code;
 }
+

@@ -1,5 +1,5 @@
-#include "common_room_verified_42949675647.h"
-
+#include "decompdecomp_sync_0303a0e6f48158b33765.h"
+#line 1 "func.c"
 extern s32 func_8022B588(void *);
 extern s32 func_80116EB0(void *, void *, s32);
 extern s32 func_80116D80(void *, void *, s32);
@@ -25,3 +25,4 @@ void func_802DAE88(void) {
     func_80116EB0(D_80059738, &msg, 1);
     func_80116D80(D_8007DC30, sp28, 1);
 }
+

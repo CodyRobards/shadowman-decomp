@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 extern int D_80075AA8[];
 void func_80268E9C(void) {
     D_80075AA8[0x6C/4] = 0x1388;

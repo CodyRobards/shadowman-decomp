@@ -1,5 +1,5 @@
-#include "common_code_8021D4C0_1E1B9C0.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 s32 func_80103480(s32, s32, u32);
 extern s32 D_8005979C;
 
@@ -19,3 +19,4 @@ void func_8022BDE0(u8 *a)
         func_80103480(p + (i << 2), (D_8005979C + (off << 2)) - (i << 2), stride);
     }
 }
+

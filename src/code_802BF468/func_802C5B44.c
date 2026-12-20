@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3_5B44;
 typedef struct {
     u8 pad0[0xC];
@@ -73,3 +73,5 @@ normal:
 angle:
     rec->unk1C = func_802C880C(obj);
 }
+
+

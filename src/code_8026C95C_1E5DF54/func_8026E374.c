@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { s32 a; s32 b; } T;
 extern s32 D_80031114;
 extern T D_80031118[];
@@ -39,3 +39,4 @@ void func_8026E374(s32 arg0)
         }
     }
 }
+

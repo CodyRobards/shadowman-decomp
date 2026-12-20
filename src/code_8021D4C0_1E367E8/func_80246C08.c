@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { u8 data[0x28]; } Entry80246C08;
 typedef struct { s32 count; s32 unk4; Entry80246C08 *entries; } List80246C08;
 typedef struct { u8 pad[0xC]; s16 cur; u16 flags; } Menu80246C08;
@@ -38,3 +38,4 @@ void func_80246C08(void) {
         func_80246D38();
     }
 }
+

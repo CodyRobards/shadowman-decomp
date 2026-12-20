@@ -1,5 +1,5 @@
-#include "common_code_802BF468.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z, w; } TestPoint;
 typedef struct { u8 pad[0x1C]; TestPoint *points; } TestModel;
 typedef struct { u8 pad[8]; u16 index; } TestIndex;
@@ -57,3 +57,4 @@ s32 func_802C54E4(void)
     }
     return 0;
 }
+

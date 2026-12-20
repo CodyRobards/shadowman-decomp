@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 void func_802D0B28(void *, void *, s32);
 void func_802341E4(void *);
 void func_802630C8(void *);
@@ -78,3 +78,4 @@ Lskip:
   }
   func_8021F064();
 }
+

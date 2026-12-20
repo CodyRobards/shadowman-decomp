@@ -1,5 +1,5 @@
-#include "common_code_8021D4C0_1E11308.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 s16 func_80221728(u8 *widths, u8 *str)
 {
   s16 i = 0;
@@ -9,3 +9,4 @@ s16 func_80221728(u8 *widths, u8 *str)
   }
   return w;
 }
+

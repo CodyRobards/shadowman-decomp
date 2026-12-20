@@ -1,5 +1,5 @@
-#include "common_room_verified_42949674270.h"
-
+#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void func_80109318(s32, void *, s32);
 void func_8023A0DC(f32, f32, f32, f32 *, void *);
@@ -56,3 +56,4 @@ void func_8025B49C(void *arg0) {
         break;
     }
 }
+

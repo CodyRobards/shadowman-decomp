@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 f64 func_8011C350(f64, f64);
 extern u8 D_8002BF81[];
 extern const f64 D_00102AD0, D_00102AF8, D_00102B00, D_00102B08, D_00102B10, D_00102B28;
@@ -110,3 +110,4 @@ f64 func_8011C0B0(u8 *arg0, u8 **arg1)
   }
   return value;
 }
+

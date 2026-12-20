@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 typedef struct { u8 pad00[0x1C]; f32 angle; } Obj0700;
 typedef struct {
     u8 pad00[0x38];
@@ -61,3 +61,4 @@ void func_80280700(void) {
     }
     func_8027006C();
 }
+

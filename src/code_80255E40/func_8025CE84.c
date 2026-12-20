@@ -1,5 +1,5 @@
-#include "common_code_80255E40.h"
-
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
 s32 func_80232908(void *);
 void func_8025CF70(void *, void *);
 void func_802D0B28(s32, s32, s32);
@@ -41,3 +41,5 @@ void func_8025CE84(void)
     D_8002D2B0 = *((s32 *) (p + 0x20));
   }
 }
+
+

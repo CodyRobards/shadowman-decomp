@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern char D_800458FC[];
 extern char D_80045930[];
 
@@ -37,3 +37,4 @@ u32 func_802D20C0(s32 arg0, void *arg1) {
     }
     return var_t1;
 }
+

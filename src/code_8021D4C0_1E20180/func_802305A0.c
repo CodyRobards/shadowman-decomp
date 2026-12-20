@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
 extern u32 D_80000318;
 extern void *D_80059890;
 extern void *D_80059894;
@@ -41,3 +41,4 @@ void func_802305A0(void) {
 if (i < count) goto __repair_rows;
     }
 }
+
