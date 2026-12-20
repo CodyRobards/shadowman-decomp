@@ -96,7 +96,8 @@ f32 __repair_phase_dz;
         if (!(face->flags & 1))
         {
           p = &planes[face->plane];
-          if (__builtin_fabsf(p->d + (((p->a * x) + (p->b * y)) + (p->c * z))) < radius)
+          dy = ((p->a * x + p->b * y) + p->c * z) + p->d;
+          if (__builtin_fabsf(dy) < radius)
           {
             f32 fr;
             fr = face->r;
