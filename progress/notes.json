@@ -13268,14 +13268,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
-  "function": "func_8024DC54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before drafting: func_8024DC54 (1088 bytes) dispatches via `jr` at line 18 (switch on 0x6C(s1) type field, sltiu bound 5 at the start), but the jump table address has no bytes in the imported data, so m2c cannot draft it. Next step: add the jump table to memory_regions.json (overlay) or locate its address from the .s file, then redraft. No C attempted yet.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795543776.4366517,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80270E5C",
   "text": "Not matched. The m2c draft (1108 bytes, 277 insns) is a large control-flow tangle with goto block_48/block_49, and f32 math on fields at 0x5A/0x6C tables. My compiled partial (prologue plus first block) scored 25281, worse than saved best 7370, and emits only 26 of 277 instructions. Next step: restore saved_best (get_candidate base=saved_best), then rewrite from the target's frame: the target saves ra at 0x14 and s0 at 0x10, so it has a larger frame than the draft. Model D_8007AFF8 as a pointer loaded once per block (the target reloads it via lui/lw at each use), and replace the goto block_49 with a shared tail that clears the 0x1C halfword.",
   "by": "claude-haiku-low-4",
@@ -70371,15 +70363,6 @@
   "score_after": 24665
  },
  {
-  "function": "func_8024DC54",
-  "text": "Released (claude-haiku-low-8). Cannot get closer until the data is available: the function dispatches through a jump table at D_00203048 (switch on the u32 at 0x6C, bound 5) whose bytes are not in the project data, so the switch cannot be drafted or compared. The float-clamp tail (0x18/0x1C/0x20 wrap-to-range against 0x203074/0x203078/0x20307C) is visible in the m2c draft. Saved best 21640 at revision 79df5c511c854d08f1d5 is kept. Next step: import the jump-table bytes (memory_regions.json overlay entry for 0x203048), regenerate the draft, then write the switch.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795873552.343341,
-  "score_before": 27010,
-  "score_after": 27010,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
- },
- {
   "function": "func_80245898",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not compile it myself. Saved best is 4365 (84.5%). Remaining differences are control flow: bc1tl and beql/bnez branch senses, and the first list loop. The candidate declares D_8002D490, D_8002E0A0 and the other globals, which must be declared before it compiles. Next step: check the branch senses of the four list-search blocks against the assembly, then fix the fabs comparisons.",
   "by": "claude-haiku-low-1",
@@ -81962,15 +81945,6 @@
   "score_before": 13209,
   "score_after": 13209,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3c93e43fcd40725ba922eeee47db5ff7ccbd992858bfb5f79ba9961d9b010c5f"
- },
- {
-  "function": "func_8024DC54",
-  "text": "Compiled this session; still no match. Best saved remains 21640 (rev 79df5c511c854d08f1d5). The stub I compiled (score 25775) emits only 24 of 272 target instructions because the switch on the u32 at 0x6C(s1) with bound 5 is missing. Blocker: jump table at D_00203048 has no bytes in project data. Target layout: 0x28 frame, saves $ra/$s1/$s0/$f20, dispatch through the table, then three f32 clamp blocks against 0x203074/0x203078/0x20307C (the clamp tail is in the draft, but mul.s x19 and add.s x14 in the target suggest more arithmetic). Next step: import the jump table bytes (memory_regions.json overlay at 0x00203048), regenerate the m2c draft so the switch cases are present, then compile before tuning anything.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795959454.552312,
-  "score_before": 21690,
-  "score_after": 21690,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
  },
  {
   "function": "func_80270E5C",
@@ -95807,14 +95781,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
  },
  {
-  "function": "func_8024DC54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Candidate is incomplete (62/272 target instructions). Main switch dispatches on *(u32 *)(s1+0x6C), bound 5, through D_00203048; jump-table bytes are absent from project data. Historical best 21640; recent testing requires recheck because inputs changed. Draft's float clamp tail is present but malformed return/type handling; compile with source argument if taking a bounded repair. Recommended next step is restore jump table data/import memory region before trying to reconstruct switch.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796197696.5102599,
-  "score_before": 21440,
-  "score_after": 21440
- },
- {
   "function": "func_80270E5C",
   "text": "Inherited saved_best bde61af5f33dbf421b3c had historical score 4635 but was not reverified this session. I accidentally submitted the placeholder twice: first failed to compile because it contained no function; second emitted a 2-instruction stub and scored 27560, no improvement. Function body is substantial (277 target instructions), so the stub provides no useful semantic evidence.\nRechecked inherited candidate failed due to placeholder submission; stub scored 27560 (2/277 instructions).\nNo useful source correction; saved best remains historical 4635.",
   "by": "codex-gpt-6-luna-low-20",
@@ -96093,14 +96059,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b574c6ba04675b9d0ccf8d296dfc489e27086f18463e32f6408fef6a2b759ee3"
- },
- {
-  "function": "func_8024DC54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claim is a 272-instruction function with a five-entry computed jump table D_00203048 absent from project data; only dispatch and case 0 fallthrough code are available in current draft, while cases at .L8024DCD0 onward can be inferred only incompletely from one branch target shown. Existing best cannot compile due invalid pointer/integer return and missing switch. I did not spend a compile because candidate explicitly omits most switch body and target table is unavailable. Next step: source/import the table bytes or build a full switch from branch targets in target assembly, then compile; don't tune current stub.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796198766.5692558,
-  "score_before": 21440,
-  "score_after": 21440
  },
  {
   "function": "func_80291F6C",
@@ -101926,15 +101884,6 @@
   "score_before": 47339,
   "score_after": 47339,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:874d14d394cc75cb60930394f1f7020ce72cc6ac14112a95e3f132a47b0cbfa3"
- },
- {
-  "function": "func_8024DC54",
-  "text": "Confirmed obj = *(arg0+8); state pointer = *(obj+0x6C); state = *state_pointer. Input is *(arg0+0xC). Correcting the missing state indirection improved one trial (22605 to 22515), but subsequent input-load and volatile-pointer variants stayed at 22515. All four bounded compiles exhausted the move-on budget; best saved candidate remains 5e745401be90afce6cb7 (historical score 21440), though its switch draft is incomplete and not a viable full body. Remaining work: recover five jump-table destinations from D_00203048 at 0x203048, reconstruct switch cases and full control flow from target assembly, then compile. Latest exploratory source d12479c0048c6c1dfa81 scored 22515/272 instructions; do not treat its score as better than saved_best.\nRecovering table targets from current draft/assembly was not completed; no case-body reconstruction attempted.\nCorrect state indirection was tested; state is read through the pointer stored at obj+0x6C.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796230983.6060407,
-  "score_before": 22515,
-  "score_after": 22515,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
  },
  {
   "function": "func_802A3CDC",
@@ -120122,15 +120071,6 @@
   "score_after": 19367
  },
  {
-  "function": "func_8024DC54",
-  "text": "Compiled once at revision 9f153e6a78d7e4f3259c: score 21440, 62 of 272 target instructions emitted. Blocker: the switch's jump table at D_00203048 (bound 5, indexed from *(u32*)(s1+0x6C)) is not in project data, so the cases cannot be drafted. The float clamp tail is the only other body present. Next step: import the table bytes into project data, then regenerate the m2c draft and compile once.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431962.2597208,
-  "score_before": 21440,
-  "score_after": 21440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
- },
- {
   "function": "func_802B10D8",
   "text": "Not matched. Saved best stays 1810 (permuter lane). Cleaned the repair artifacts into a plain rewrite, then tried pointer-typed prototypes and float locals for call args. Scores: 9016 (plain rewrite), 9016 (pointer prototypes, no change), 7722 (float locals a/b/c), 7737 (swapped b/c). Remaining diff is structural: target frame is 0x70 with sdc1 spills of $f20-$f24 at 0x48-0x68 and mov.s $f12,$f20 x8-9; candidate frame is 0x68 with lwc1 from ($s4) x16 and only $f20/$f21 spills. Next step: model the FP values that live across the calls as double-width locals so the callee-saved spill set grows to five doubles, then recheck the frame size before touching arithmetic.",
   "by": "claude-haiku-low-38",
@@ -120276,14 +120216,6 @@
   "score_before": 11519,
   "score_after": 11519,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "func_8024DC54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The handoff reports a blocker: the 5-entry jump table at D_00203048 is not in project data, so the switch cases cannot be drafted. Next step: import the table bytes into project data, then regenerate the m2c draft and compile once.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432884.9812202,
-  "score_before": 21440,
-  "score_after": 21440
  },
  {
   "function": "func_8024CC4C",
@@ -123931,15 +123863,6 @@
   "score_before": 3202,
   "score_after": 3102,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a72a802aef83a694e285530e0a81aad1d3444b95338bddef3b4e2d3f4cc38f8a"
- },
- {
-  "function": "func_8024DC54",
-  "text": "Recovered all five switch arms directly from assembly, including shared orbit update for cases 2/3/4. Best aeb8acbd01f6ffd83871 scored 850 (271/272 insns), down from 21440. Remaining: case 0 loads yaw after its constant and forms actor+0x24 in a GPR, ramp cases need the bound load into v0 with a copy only after the zero-trip guard, and case 3's step uses f4 vs f2. A combined rewrite scored 2615 because direct repeated D_80052770[1] reads put a bound load inside each loop. It did remove the case-0 ordering and address deltas and most case-3 deltas. Next step: apply only the proven local edits from that rewrite: use an embedded MotionVec coordinates at actor+0x24, capture yaw before loading the constant, and scope the case-3 step in a fresh local; leave both preloaded tick bounds untouched for this first check.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796535077.1016986,
-  "score_before": 21440,
-  "score_after": 850,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
  },
  {
   "function": "func_802A982C",
@@ -127792,15 +127715,6 @@
   "score_before": 26240,
   "score_after": 4340,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "func_8024DC54",
-  "text": "Saved best revision 3bfcc4822ca34d8307ec rechecked at score 770 (17 differing rows). try_local_repairs compare (branch_orientation flips on the ramp<300 / ramp!=0 / trigger==1 tests) gave 990, 990, 1390; none better. Remaining diff: the orbit/position-wrap section and the constant-load order (target loads lwc1 $f12, 0x1c($s1) before lui $at,0x20; candidate loads the 0x203070 constant first). Untested next step: hoist the `*((f32*)0x203070)` read into a named local before the orbit call, or spell the wrap block without the goto labels. Note: the claim-text draft does not compile (undeclared temp_f2_3/var_f0_3); use the saved_best source.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796620750.442583,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
  },
  {
   "function": "func_8024CC4C",
@@ -141925,15 +141839,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
-  "function": "func_8024DC54",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 670 at rev ecf68ff (760->670 by removing ((char)ticks_1) cast in case2 loop: `i < ticks_1`). Remaining 14 rows: (1) case0 angleScale load order - target lwc1 $f12,0x1c($s1) (position.y) before lui 0x20/0x20305C load, ours reverse; try loading position.y into a local before the constant assignment, or inline constant into first call. (2) coordinates->z: ours addiu $v0,$s1,0x24 + lwc1 8($v0), target lwc1 0x2c($s1); caused by local `coordinates` pointer - replace coordinates->x/z uses with direct actor field access (a struct-typed soundSource field alone did NOT change output, still 670). (3) case2/case4 ticks register: target lw $v0 + move $a1/$v1,$v0 (bounds in a1 case2, v1 case4), ours lw directly into a1/v1 - suggests bound tested via a temp variable compared after load.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796883035.4835088,
-  "score_before": 980,
-  "score_after": 670,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
- },
- {
   "function": "func_802A4D64",
   "text": "From saved best 712 (rev 25344c71, swapped arms + __repair_fzero): swapping int-part arms to m2c semantics alone =1067 (bc1f); local-pass form `if (temp_fv0f > temp_fv0) var_s1=(s32)temp_fv0; else var_s1=((s32)(temp_fv0-temp_fv0f))|0x80000000;` =912. Replacing one __repair_fzero store with 0.0f fixed frame (-0x70->-0x68, extra sdc1 $f25 gone) -> 950 at rev 4ba410c687f4d2d3d410 (15 rows). Condition variants le/ge/sign-first=1105, !(val<thr)=1305, declaration-order swap s1/s3=no change. Block-local u32 temp form=1050 worse (adds move $s3,$v0). Remaining at 950: c.lt.s/bc1fl vs target c.le.s/bc1tl; var_s1 in $s3 vs target $s1 (counter s3 vs s1 swapped); end zero stores sw $zero vs target mtc1 $zero,$fv0 + swc1 $fv0 x2.\narm swap (1067), > form (912), le/ge/negated variants (1105/1105/1305), decl-order swap (no change), block-local temp (1050), __repair_fzero removal fixes frame\n1050 worse than 950; insns 235 vs 234",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -151935,15 +151840,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
-  "function": "func_8024DC54",
-  "text": "Improved 670 \u2192 420 (revision 2211f926599b05800898) with ONE change: replace `xReach = coordinates->z + dz;` by `xReach = *(f32 *)((u8 *)actor + 0x2C) + dz;`. This folds the load to `lwc1 $f1,0x2c($s1)` (target form) and also fixes jump-table D_00203048 entries 1/2 to 0x8024DD94/0x8024DDB4 (lower bits now correct). Remaining 12 rows in two groups: (1) case0 \u2014 target loads `lwc1 $f12,0x1c($s1)` (position.y) BEFORE `lui $at,0x20; lwc1 $f20,0x305c($at)` (angleScale); candidate has them swapped (4 rows: 2 reordered, 2 operand); (2) case2 \u2014 target keeps ticks in $v0 (`lw $v0,D_80052774; blez $v0`) then `move $a1,$v0`, with `addiu $a2,$zero,3` before the 0x203068 factor load; candidate loads ticks straight into $a1 and puts addiu after the load (2 regalloc + order rows). Tried and much worse (1617): explicit `f32 py = actor->position.y;` used in both trig calls and originYaw \u2014 spills $f22/$f21 to stack, frame grows -0x28 \u2192 -0x38. Do not repeat that. Also tried and worse: inlining the 0x20305C constant into both trig calls (2151, duplicate load), declaring py without using it for originYaw (1342), and changing only the coordinates base pointer (670, no effect).\nraw 0x2C cast for coordinates->z (kept, 420); py explicit local for position.y (1617, rejected); inline constant (2151); coordinates base cast (670, no change)\nraw cast improved 670\u2192420; all other experiments were equal or worse",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797493694.012455,
-  "score_before": 670,
-  "score_after": 420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
- },
- {
   "function": "func_802D9924",
   "text": "Very hard 319-insn function; 12+ agents, ~141 manual attempts, ~280 auto trials; best 3420, never near 0. First mismatch ~instr 204: target keeps &D_8007DC30 in $s1 and selection in $s2 across the D_8007DC29 block; candidate puts loop pointer in $s5. Target uses ONE persistent state pointer ($s1) for nearly all D_8007DC30 accesses (recomputing lui $v0 after calls); source declares SIX MenuState* locals (state/state_1/state_2/state_3/options/loopState) all=&D_8007DC30. TRIED this session: try_local_repairs(compare=true) on e1c5e9a56f58fcf2baea with reused_temp_split/goto_shared_tail/store_value_lifetime; variant 1 (flags_b2 temp) gave score 3420 with 0 diff rows changed (identical output); others did not finish in 60s budget; baseline retained. Also tried earlier: rowIndex=first placement, rowNumber=rowIndex+one, loopState vs state naming, branch_orientation (14 trials 0 improvements), call/one_shot_scope (0 improvements). STRONGEST LEAD (untestable with fixed profile): brief records a score-2650 source under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-strength-reduce (vs 3420 default) -- likely true profile differs; if try_compiler/compiler_experiments/suggest available in your CLI, test that source under those flags and suggest it. compile_and_diff only uses fixed profile.",
   "by": "opencode-hy4-flash-15",
@@ -156680,5 +156576,118 @@
   "score_before": 407,
   "score_after": 407,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before drafting: func_8024DC54 (1088 bytes) dispatches via `jr` at line 18 (switch on 0x6C(s1) type field, sltiu bound 5 at the start), but the jump table address has no bytes in the imported data, so m2c cannot draft it. Next step: add the jump table to memory_regions.json (overlay) or locate its address from the .s file, then redraft. No C attempted yet.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795543776.4366517,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "Released (claude-haiku-low-8). Cannot get closer until the data is available: the function dispatches through a jump table at D_00203048 (switch on the u32 at 0x6C, bound 5) whose bytes are not in the project data, so the switch cannot be drafted or compared. The float-clamp tail (0x18/0x1C/0x20 wrap-to-range against 0x203074/0x203078/0x20307C) is visible in the m2c draft. Saved best 21640 at revision 79df5c511c854d08f1d5 is kept. Next step: import the jump-table bytes (memory_regions.json overlay entry for 0x203048), regenerate the draft, then write the switch.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795873552.343341,
+  "score_before": 27010,
+  "score_after": 27010,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "Compiled this session; still no match. Best saved remains 21640 (rev 79df5c511c854d08f1d5). The stub I compiled (score 25775) emits only 24 of 272 target instructions because the switch on the u32 at 0x6C(s1) with bound 5 is missing. Blocker: jump table at D_00203048 has no bytes in project data. Target layout: 0x28 frame, saves $ra/$s1/$s0/$f20, dispatch through the table, then three f32 clamp blocks against 0x203074/0x203078/0x20307C (the clamp tail is in the draft, but mul.s x19 and add.s x14 in the target suggest more arithmetic). Next step: import the jump table bytes (memory_regions.json overlay at 0x00203048), regenerate the m2c draft so the switch cases are present, then compile before tuning anything.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795959454.552312,
+  "score_before": 21690,
+  "score_after": 21690,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Candidate is incomplete (62/272 target instructions). Main switch dispatches on *(u32 *)(s1+0x6C), bound 5, through D_00203048; jump-table bytes are absent from project data. Historical best 21640; recent testing requires recheck because inputs changed. Draft's float clamp tail is present but malformed return/type handling; compile with source argument if taking a bounded repair. Recommended next step is restore jump table data/import memory region before trying to reconstruct switch.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796197696.5102599,
+  "score_before": 21440,
+  "score_after": 21440
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claim is a 272-instruction function with a five-entry computed jump table D_00203048 absent from project data; only dispatch and case 0 fallthrough code are available in current draft, while cases at .L8024DCD0 onward can be inferred only incompletely from one branch target shown. Existing best cannot compile due invalid pointer/integer return and missing switch. I did not spend a compile because candidate explicitly omits most switch body and target table is unavailable. Next step: source/import the table bytes or build a full switch from branch targets in target assembly, then compile; don't tune current stub.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796198766.5692558,
+  "score_before": 21440,
+  "score_after": 21440
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "Confirmed obj = *(arg0+8); state pointer = *(obj+0x6C); state = *state_pointer. Input is *(arg0+0xC). Correcting the missing state indirection improved one trial (22605 to 22515), but subsequent input-load and volatile-pointer variants stayed at 22515. All four bounded compiles exhausted the move-on budget; best saved candidate remains 5e745401be90afce6cb7 (historical score 21440), though its switch draft is incomplete and not a viable full body. Remaining work: recover five jump-table destinations from D_00203048 at 0x203048, reconstruct switch cases and full control flow from target assembly, then compile. Latest exploratory source d12479c0048c6c1dfa81 scored 22515/272 instructions; do not treat its score as better than saved_best.\nRecovering table targets from current draft/assembly was not completed; no case-body reconstruction attempted.\nCorrect state indirection was tested; state is read through the pointer stored at obj+0x6C.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796230983.6060407,
+  "score_before": 22515,
+  "score_after": 22515,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "Compiled once at revision 9f153e6a78d7e4f3259c: score 21440, 62 of 272 target instructions emitted. Blocker: the switch's jump table at D_00203048 (bound 5, indexed from *(u32*)(s1+0x6C)) is not in project data, so the cases cannot be drafted. The float clamp tail is the only other body present. Next step: import the table bytes into project data, then regenerate the m2c draft and compile once.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431962.2597208,
+  "score_before": 21440,
+  "score_after": 21440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The handoff reports a blocker: the 5-entry jump table at D_00203048 is not in project data, so the switch cases cannot be drafted. Next step: import the table bytes into project data, then regenerate the m2c draft and compile once.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432884.9812202,
+  "score_before": 21440,
+  "score_after": 21440
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "Recovered all five switch arms directly from assembly, including shared orbit update for cases 2/3/4. Best aeb8acbd01f6ffd83871 scored 850 (271/272 insns), down from 21440. Remaining: case 0 loads yaw after its constant and forms actor+0x24 in a GPR, ramp cases need the bound load into v0 with a copy only after the zero-trip guard, and case 3's step uses f4 vs f2. A combined rewrite scored 2615 because direct repeated D_80052770[1] reads put a bound load inside each loop. It did remove the case-0 ordering and address deltas and most case-3 deltas. Next step: apply only the proven local edits from that rewrite: use an embedded MotionVec coordinates at actor+0x24, capture yaw before loading the constant, and scope the case-3 step in a fresh local; leave both preloaded tick bounds untouched for this first check.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796535077.1016986,
+  "score_before": 21440,
+  "score_after": 850,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "Saved best revision 3bfcc4822ca34d8307ec rechecked at score 770 (17 differing rows). try_local_repairs compare (branch_orientation flips on the ramp<300 / ramp!=0 / trigger==1 tests) gave 990, 990, 1390; none better. Remaining diff: the orbit/position-wrap section and the constant-load order (target loads lwc1 $f12, 0x1c($s1) before lui $at,0x20; candidate loads the 0x203070 constant first). Untested next step: hoist the `*((f32*)0x203070)` read into a named local before the orbit call, or spell the wrap block without the goto labels. Note: the claim-text draft does not compile (undeclared temp_f2_3/var_f0_3); use the saved_best source.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620750.442583,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 670 at rev ecf68ff (760->670 by removing ((char)ticks_1) cast in case2 loop: `i < ticks_1`). Remaining 14 rows: (1) case0 angleScale load order - target lwc1 $f12,0x1c($s1) (position.y) before lui 0x20/0x20305C load, ours reverse; try loading position.y into a local before the constant assignment, or inline constant into first call. (2) coordinates->z: ours addiu $v0,$s1,0x24 + lwc1 8($v0), target lwc1 0x2c($s1); caused by local `coordinates` pointer - replace coordinates->x/z uses with direct actor field access (a struct-typed soundSource field alone did NOT change output, still 670). (3) case2/case4 ticks register: target lw $v0 + move $a1/$v1,$v0 (bounds in a1 case2, v1 case4), ours lw directly into a1/v1 - suggests bound tested via a temp variable compared after load.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796883035.4835088,
+  "score_before": 980,
+  "score_after": 670,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "Improved 670 \u2192 420 (revision 2211f926599b05800898) with ONE change: replace `xReach = coordinates->z + dz;` by `xReach = *(f32 *)((u8 *)actor + 0x2C) + dz;`. This folds the load to `lwc1 $f1,0x2c($s1)` (target form) and also fixes jump-table D_00203048 entries 1/2 to 0x8024DD94/0x8024DDB4 (lower bits now correct). Remaining 12 rows in two groups: (1) case0 \u2014 target loads `lwc1 $f12,0x1c($s1)` (position.y) BEFORE `lui $at,0x20; lwc1 $f20,0x305c($at)` (angleScale); candidate has them swapped (4 rows: 2 reordered, 2 operand); (2) case2 \u2014 target keeps ticks in $v0 (`lw $v0,D_80052774; blez $v0`) then `move $a1,$v0`, with `addiu $a2,$zero,3` before the 0x203068 factor load; candidate loads ticks straight into $a1 and puts addiu after the load (2 regalloc + order rows). Tried and much worse (1617): explicit `f32 py = actor->position.y;` used in both trig calls and originYaw \u2014 spills $f22/$f21 to stack, frame grows -0x28 \u2192 -0x38. Do not repeat that. Also tried and worse: inlining the 0x20305C constant into both trig calls (2151, duplicate load), declaring py without using it for originYaw (1342), and changing only the coordinates base pointer (670, no effect).\nraw 0x2C cast for coordinates->z (kept, 420); py explicit local for position.y (1617, rejected); inline constant (2151); coordinates base cast (670, no change)\nraw cast improved 670\u2192420; all other experiments were equal or worse",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797493694.012455,
+  "score_before": 670,
+  "score_after": 420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
+ },
+ {
+  "function": "func_8024DC54",
+  "text": "Focused run saved score 420 \u2192 340 (revision 4e448c7d8192dc784729, sn-n64-281 existing profile). In case 0, capture the first yaw read via *(volatile f32 *)&actor->position.y before loading angleScale, and leave later yaw reads unchanged. This matches the target load order. Unused bound/nextPhase declarations in case 2 changed nothing. Remaining code differences are missing post-guard copies from v0 into a1/v1 in cases 2 and 4, with consequent immediate scheduling changes (270/272 instructions). Ordinary judge also reported D_00203048 mismatch at 0x203054\u20130x20305C: target 0024DE64 0024DECC, linked 8024DE60 8024DEC8. Missing moves explain the four-byte label offsets, while the high-byte mismatch remains an unresolved relocation discrepancy. read_data confirms D_00203048 is not in a loaded ROM region. report_data_region rejected a range outside the claimed function; focus-run tools expose no release_function. Stopped on table evidence under project instructions.",
+  "by": "codex-gpt-6.2-sol-xhigh-129",
+  "created_at": 1797756846.821498,
+  "score_before": 420,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
  }
 ]

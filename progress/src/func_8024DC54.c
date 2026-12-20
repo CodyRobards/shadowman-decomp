@@ -89,8 +89,11 @@ void func_8024DC54(MotionEvent *event)
       MotionVec *coordinates = (MotionVec *) actor->soundSource;
       f32 xReach;
       f32 zReach;
-      angleScale = *((f32 *) 0x20305C);
-      c = func_801132A0(actor->position.y * angleScale);
+      {
+        f32 yaw = *(volatile f32 *)&actor->position.y;
+        angleScale = *((f32 *) 0x20305C);
+        c = func_801132A0(yaw * angleScale);
+      }
       s = func_80113BE0(actor->position.y * angleScale);
       radius = *((f32 *) 0x203060);
       dx = c * radius;
@@ -119,7 +122,10 @@ void func_8024DC54(MotionEvent *event)
       i = 0;
       if (ticks_1 > 0)
     {
+      s32 bound;
+      s32 nextPhase = 3;
       factor = *((f32 *) 0x203068);
+      bound = ticks_1;
       do
       {
         if (motion->ramp < 300)
@@ -128,7 +134,7 @@ void func_8024DC54(MotionEvent *event)
         }
         else
         {
-          motion->phase = 3;
+          motion->phase = nextPhase;
         }
         x = ((f32) motion->ramp) * factor;
         motion->velocity.x = motion->fullVelocity.x * x;
@@ -137,9 +143,8 @@ void func_8024DC54(MotionEvent *event)
         actor->position.x += motion->velocity.x;
         actor->position.y += motion->velocity.y;
         actor->position.z += motion->velocity.z;
-        i++;
       }
-      while (i < ticks_1);
+      while (++i < bound);
     }
       goto orbit;
 
@@ -161,7 +166,10 @@ void func_8024DC54(MotionEvent *event)
       i = 0;
       if (ticks > 0)
     {
+      s32 bound;
+      s32 nextPhase = 1;
       factor_4 = *((f32 *) 0x20306C);
+      bound = ticks;
       do
       {
         if (motion->ramp != 0)
@@ -170,7 +178,7 @@ void func_8024DC54(MotionEvent *event)
         }
         else
         {
-          motion->phase = 1;
+          motion->phase = nextPhase;
         }
         x = ((f32) motion->ramp) * factor_4;
         motion->velocity.x = motion->fullVelocity.x * x;
@@ -179,9 +187,8 @@ void func_8024DC54(MotionEvent *event)
         actor->position.x += motion->velocity.x;
         actor->position.y += motion->velocity.y;
         actor->position.z += motion->velocity.z;
-        i++;
       }
-      while (i < ticks);
+      while (++i < bound);
     }
       orbit:
     c = func_801132A0((actor->position.y - motion->originYaw) * (*((f32 *) 0x203070)));
