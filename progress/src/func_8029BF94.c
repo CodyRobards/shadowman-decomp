@@ -28,6 +28,7 @@ extern EmitterStateBF94 D_8007DB78;
 extern u8 D_80036AF0;
 extern void *D_80036B10[];
 extern s32 D_800752D0;
+extern s16 D_216BDC[];
 
 void *func_80109918(EmitterBF94 *, s32, s16);
 void func_80109A1C(void *);
@@ -74,8 +75,7 @@ modeZero:
             D_80036AF0 = 1;
             sounds = D_80036B10;
             if (sounds[emitter->index] == NULL) {
-                s32 soundId = *(s16 *)0x216BDC;
-                sounds[emitter->index] = func_80109918(emitter, 127, soundId);
+                sounds[emitter->index] = func_80109918(emitter, 127, D_216BDC[0]);
             }
             emitter->timer = *(f32 *)0x215BE8;
         } else {
