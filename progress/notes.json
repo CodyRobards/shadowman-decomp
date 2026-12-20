@@ -10183,15 +10183,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:8449986f3adf2b4bc59d154a2af4672bbe35301d1b7d9a2b875b6f5bd9d6a841"
  },
  {
-  "function": "func_802A1140",
-  "text": "Best score 3066 (65.9%). The project lacks the M2C_FIELD macro, so use *(type *)(ptr + off) writes. Target frame is 0x40 with sw $s1 and sw $s2 spills and lw $s2 0x5c($sp) x3; mine is 0x38 with only $s1. Float spills in the target are at 0x38/0x30/0x28 with lwc1 $f20 at 0x50; mine are at 0x30/0x28/0x20 and 0x48. Tried: a second pointer local (temp_s2 = arg1) for the field loads, which changed nothing. Next step: find what needs a second callee-saved register across the calls (probably a float or pointer kept across func_8011B7E0 and func_8022EC3C) and make it live so the frame grows to 0x40.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795506499.6724484,
-  "score_before": 3066,
-  "score_after": 3066,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
- },
- {
   "function": "func_802B28E4",
   "text": "Call-argument variants: constant in a local before func_802A7D38(arg0, k); local-variable repairs (store_run_move, explicit_loop_backedge, inferred_record_layout); operand swap in the copy-loop pointer add (off + Q).\nBest 130 (98.5%). Remaining: target emits jal func_802A6808; nop; lui/ori $a1; jal func_802A7D38 with move $a0,$s1 in the delay slot; ours schedules move $a0,$s1 before the lui/ori. Operand swap gave no change.",
   "by": "claude-haiku-low-4",
@@ -54577,15 +54568,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:2175c9bf15c051ac0e7c176449ab7a1a5bff65a947d5384de210dec2d0e72962"
  },
  {
-  "function": "func_802A1140",
-  "text": "Initial compilable rewrite score 6311 vs inherited saved best 3066; target frame 0x40, candidate 0x38 and lacks s2 load from caller stack (0x5c). Inlined sqrt via squared components was wrong: target uses hardware sqrt likely single intrinsic call instruction; my source called func_8022EC3C multiple times and expanded code. Next step: recover saved best source and fix builtin sqrt declaration/use to one-argument `__builtin_sqrtf(x*x+y*y)` or appropriate hardware sqrt intrinsic, then add the stack-passed arg via existing arg5/arg6 signature to recover frame.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795722068.1667852,
-  "score_before": 3066,
-  "score_after": 3066,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
- },
- {
   "function": "func_801060D0",
   "text": "Tried this session: (1) plain call func_80116D80(&D_8004AECC, &sp10, 1) + switch on sp10 -> 3280 (same as inherited). (2) Same with a `s32 *base = &D_8004AECC;` local and four dead zeroed locals -> 3280, no change. Target has a 0x30 frame with s0-s3 live across calls and `sw $s3,0x24($sp)` x4; candidates get a 0x20 frame and jal func_80106184 twice. Saved best 2670 (earlier agent, switch version) is still the best; restore it with get_candidate(base=\"saved_best\") before continuing. Next step: start from saved_best, not the current candidate, and try keeping the D_8004AECC base live in $s3 across the switch (e.g. read through the base pointer after each call) to force the 0x30 frame.",
   "by": "claude-haiku-low-11",
@@ -67416,14 +67398,6 @@
   "created_at": 1795844767.9400535,
   "score_before": 1785,
   "score_after": 1785
- },
- {
-  "function": "func_802A1140",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to keep the claim clean. The saved draft does not compile as-is (sqrtf is called with two args; the draft also has a `*(f32 *)(f32 *)0x215F48` cast). Earlier best is 3066 with a 0x38 frame vs the target's 0x40 and a missing lw $s2 0x5c($sp). Next step: replace the sqrtf call with a single-argument call that GCC emits as one sqrt instruction, then match the frame size first.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795844866.0697637,
-  "score_before": 3066,
-  "score_after": 3066
  },
  {
   "function": "func_8029798C",
@@ -84641,15 +84615,6 @@
   "score_after": 1311
  },
  {
-  "function": "func_802A1140",
-  "text": "Releasing for a session stop: this claim cannot get closer at low effort. The saved best (591) is the only usable baseline; the compile-fixed draft scores 3842 (frame 0x38 vs target 0x40, missing s2 save and 0x5c reload, missing bc1tl/neg.s branch shape). Next step: get_candidate(base=\"saved_best\"), then add the s2 save/reload to reach a 0x40 frame before touching anything else.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795966677.3301234,
-  "score_before": 3632,
-  "score_after": 3632,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
- },
- {
   "function": "func_802AAE58",
   "text": "Releasing for session stop: the low-effort budget is spent, and the untested next step below needs more compiles than this session has. Rechecked saved-best C (same as current candidate) compiles at 935 today, not the historical 525. Remaining diff: target does `move $a1,$v0; beqz $a1` and stores $v0 to arg0+0xC, then copies $a1 into $v1 for the zeroing loop; ours uses $a2 for all of these. Target's zero-path tail is laid out after the body (`j +0x68`, then `mtc1 $zero,$f0; swc1 $f0,0x2c` at the end). Next step: try a block-scoped `s32 *p = temp_v0` declared right before the NULL test so the allocator uses $a1 for it, keeping the if/else shape.",
   "by": "claude-haiku-low-9",
@@ -92444,15 +92409,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:63ab3ebd8b3101e358a7ed2047ac7c651d73f8b9b7d3877ca56aabcfbd162365"
- },
- {
-  "function": "func_802A1140",
-  "text": "Best stays 551 (rev dd86b90c2b63e1f716e8, 90 insns = target). The m2c draft compiles when sqrtf is declared with named params `f32 sqrtf(f32 a, f32 b);` (the unnamed-param prototype is what failed to match the builtin; K&R `sqrtf()` adds cvt.d.s promotions -> 851; one-arg x*x+z*z -> 1471; implicit extern -> 1201). Residual: stack-arg saves/reloads use s4/s2/s3 in ours vs target s2/s3/s4 with 0x5c/0x60/0x64 reloads, plus lui $at,0x21 / lwc1 0x5f48 ordering; the stack-arg locals need to be assigned in a different order (try copying arg7/arg8/arg9 into locals at the top).\nsqrtf prototype variants (1-arg, K&R, implicit, named 2-arg)\ncopy arg7/arg8/arg9/arg10 into locals in order before first use",
-  "by": "claude-sonnet-5-5-4",
-  "created_at": 1796170312.5461822,
-  "score_before": 551,
-  "score_after": 551,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
   "function": "func_802AAE58",
@@ -100887,14 +100843,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2175c9bf15c051ac0e7c176449ab7a1a5bff65a947d5384de210dec2d0e72962"
  },
  {
-  "function": "func_802A1140",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session ended for low effort/context budget). Saved best 551 (rev dd86b90c2b63e1f716e8) per earlier handoff; sqrtf needs a named-param prototype `f32 sqrtf(f32 a, f32 b);`. Next step: compile the saved best with that prototype and fix the s2/s3/s4 stack-arg reloads at 0x5c/0x60/0x64.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796217442.6758633,
-  "score_before": 407,
-  "score_after": 407
- },
- {
   "function": "func_802ADCB4",
   "text": "Session result: saved candidate recompiles at 1635 (81.8%). Tried adding s32 pad[6] local: 1902 (worse), frame still differs and spill/arg slots shift (sw $a2 at 0x40, addiu $a0,$sp,0x40). Stack frame is the blocker: target frame is -0x68 with s0/s1/s2/ra and f20/f21 saves at 0x48-0x60 and a 4x sw $s2/$t1 block at 0x28-0x50; candidate frame is -0x50. Next step: restore saved_best (1635) and try a local f32/s32 struct of 0x18 bytes whose address is passed to func_80240418 instead of the sp28/sp38 pair, so the sw block lands at 0x28-0x50.",
   "by": "claude-haiku-low-38",
@@ -101137,15 +101085,6 @@
   "score_before": 2163,
   "score_after": 1281,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2175c9bf15c051ac0e7c176449ab7a1a5bff65a947d5384de210dec2d0e72962"
- },
- {
-  "function": "func_802A1140",
-  "text": "Named-param sqrtf prototype (`f32 sqrtf(f32 a, f32 b);`) reproduces score 407 at revision f5293744cf6a7eba45d1. Residual: frame 0x40 vs ours 0x48; the f20/f21/f22 double saves are at 0x28/0x30/0x38 in the target (ours 0x30/0x38/0x40), and the stack-arg reloads sit at 0x50/0x58 vs ours 0x58/0x5c... with s2/s3 swapped. Next step: shrink the outgoing/local area by one 8-byte slot (drop the volatile pad local) and re-check the s2/s3 swap for the stack args.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796218380.4192033,
-  "score_before": 407,
-  "score_after": 407,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
   "function": "func_802ADCB4",
@@ -101452,15 +101391,6 @@
   "score_before": 7423,
   "score_after": 7423,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cef33d450744c879497be3ce02706adcb0c820fca5d71c7dae9eee58a5743a5d"
- },
- {
-  "function": "func_802A1140",
-  "text": "Saved best 407 (rev 19d5cdb1a52a58f64dca) is still the best. Two follow-up compiles were both far worse: dropping the pad local gave 2427, and adding a second volatile pad local gave 2419 (its frame is 0x40-ish but the stack slots land at 0x1c/0x20/0x24 and the $s1/$s2 saves are missing). Next step: restart from saved best 407, leave pad alone, and fix only the $s1/$s2 stack-arg saves (target `sw $s1,0x14($sp)` x3 and `lw $s2,0x5c($sp)` x3) by introducing a second pointer-sized local whose lifetime spans the sqrtf call.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796219351.744047,
-  "score_before": 407,
-  "score_after": 407,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
   "function": "func_802ADCB4",
@@ -106218,14 +106148,6 @@
   "score_after": 1400
  },
  {
-  "function": "func_802A1140",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and released without compiling. Saved draft does not compile as-is (sqrtf called with two args). Next step (untested): replace the sqrtf call with a single-argument prototype, compile the saved best, then look at the stack-arg reloads.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796280331.7237694,
-  "score_before": 407,
-  "score_after": 407
- },
- {
   "function": "func_801060D0",
   "text": "Saved best 2670 rechecked unchanged. Target call to func_80116D80 has the same void 3-argument usage as matched callers; this was not the mismatch. Tested switch rewrite (2670), ordered ifs with merged tail (3980), and branch forms with early/shared returns (4170-4790); none beat saved. Target needs 0x30 frame, saved constants 1/2/3, `beq v1,s2; slti v0,v1,2; beqz v0` branch topology and tail jumps (including explicit `j func_80106184`).\nRechecked saved switch candidate at 2670. Tested control-flow rewrites in three forms; scores 4790, 4480, 3980, 4170, all worse. Callee func_80116D80 has consistent void prototype and callers drop result.\nNo improvement; best remains revision 9fa17779fcd99270f25c score 2670. Target uses 0x30 frame and saved selector constants, with a specific multi-branch CFG and tail jumps.",
   "by": "codex-gpt-6-luna-low-20",
@@ -106660,14 +106582,6 @@
   "score_after": 1400
  },
  {
-  "function": "func_802A1140",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session ended). Next step (untested): compile the saved best with the sqrtf prototype `f32 sqrtf(f32 a, f32 b);` and fix the s2/s3/s4 stack-arg reloads at 0x5c/0x60/0x64.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796281304.3028433,
-  "score_before": 407,
-  "score_after": 407
- },
- {
   "function": "func_801158E0",
   "text": "Current candidate scores 910. Earlier draft scored 693 with conflicting memcpy prototype. Typed record and standard memcpy scored 1457. Redundant if (base || arg0) around offset 0x28 improved that to 910. Historical 505 candidate is unavailable: saved_best still returns broken inherited e732 revision.\nRetained if (base || arg0) for field 0x28; score 910.\nTarget prologue passes arg0 in a1 and global base in s0. Candidate saves arg0 in s1 first, then resolves base through v0 and swaps memcpy arguments. Target also uses move s1,s0 in first branch delay slot.",
   "by": "codex-gpt-6-luna-low-20",
@@ -106840,15 +106754,6 @@
   "score_before": 1400,
   "score_after": 1400,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7f1a5820c334b0e19bb1f67aced8deba01f23374b43d5c1e8b84e2721ae0c922"
- },
- {
-  "function": "func_802A1140",
-  "text": "Tried the handoff's fix: one-arg sqrtf prototype (f32 sqrtf(f32)) plus a flattened rewrite of the do-while/goto structure. Compiles, but scores 3629, worse than saved best 407. Target uses a 0x48-byte frame with sdc1 f20-f22 saves and s1-s4 stack args (sw s1/s2/s3/s4 at 0x14-0x20, reloads of 0x5c/0x60/0x64). Mine uses sqrt.s and c.eq.s, which the target doesn't. The sqrt call looks wrong: the target has no sqrt.s, so sqrtf may be a fake-sqrt helper or a different call. Next step (untested): restart from the saved best (407), keep its structure, and change only the sqrtf call form to match the target's real call.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796282548.0953343,
-  "score_before": 407,
-  "score_after": 407,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
   "function": "func_802B4218",
@@ -110347,15 +110252,6 @@
   "created_at": 1796297508.802429,
   "score_before": 4225,
   "score_after": 4225
- },
- {
-  "function": "func_802A1140",
-  "text": "Saved candidate recheck exceeded historical baseline; tried three bounded rewrites for stack arguments and frame shape. Scores 2749, 2414, 2005 versus historical 407; none improved saved best. Extra named stack args cause loads at 0x5c/0x60/0x64; removing them moved frame from 0x48 to 0x40 and reduced mismatch. More rewrites not justified; preserve saved best.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796297541.684241,
-  "score_before": 407,
-  "score_after": 407,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
   "function": "func_80103660",
@@ -116607,15 +116503,6 @@
   "score_before": 6005,
   "score_after": 6005,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
- },
- {
-  "function": "func_802A1140",
-  "text": "Two-argument sqrtf declaration compiles (warning) and target passes two float registers. Removing unused volatile pad yields 0x40 frame but scores 532. Making arg8 nonvolatile and hoisting byte casts scores 551. Volatile arg5 and arg10 reduce the frame to 0x38 and score 2238. Saved best 407. Next step: try volatile only on arg5 while preserving the saved best's other parameter types.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796358852.2622402,
-  "score_before": 407,
-  "score_after": 407,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
   "function": "func_80286870",
@@ -124284,15 +124171,6 @@
   "created_at": 1796538843.8872359,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_802A1140",
-  "text": "#A1140 trials (all vs 90-insn target): saved_best (pad volatile + arg8 volatile long + orig wrappers) = 407, frame 0x48, arg7->s3/arg9->s4/arg10->s2-ish. (1) Remove pad + arg8->s32: 551, frame 0x40 correct, store order correct, but allocation saves arg5/arg9/arg10 (s4/s2/s3), arg7/arg8 reload via $v0; const 0x215F48 load at use vs target early (after arg6 load). (2) Swap do{}while(0) wrappers (arg7/8/9 wrapped, arg5/arg10 plain): 776, allocation correct (arg7/8/9->s2/s3/s4) but arg5/const/arg10 loads sink to just-before-use, order rows differ. (3) Wrap all: 1197, saves 4 args (s6), frame 0x48. (4) Swap-wrappers + temp_i/temp_fv0f-reuse assignments at target load spots: 981, loads still misplaced and temp_fv0f reuse disturbed tail regalloc (mtc1 $zero row). Next step: keep (1)'s fences/order but boost arg7/arg8/arg9 allocation priority by a non-fence means (e.g. param types s8, or extra plain refs), and pull const load early via a dedicated float local assigned before arg6 store (not temp_fv0f reuse).",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796538891.1001918,
-  "score_before": 407,
-  "score_after": 407,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
   "function": "func_8010EFB0",
@@ -135260,15 +135138,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0f9c110da2f6b349a777bf4ccdc49f5575d9b59177c4af1f159ba8a5d6a2b45b"
  },
  {
-  "function": "func_802A1140",
-  "text": "Best 407 = saved draft (volatile pad + volatile long arg8). Removing pad alone: 532, frame correct 0x40 but s-regs hold arg5/arg9/arg10 (target: arg7/arg8/arg9 in s2/s3/s4; arg5/arg10 reloaded). Removing volatile from arg8 too: 551 (s4=arg5,s3=arg10,s2=arg9). Moving arg7/8/9 stores after arg10 store: 1016, allocation unchanged (arg5 still wins) + store order broke. Clean struct rewrite: 3353/2853 (no s2-s4 at all, frame 0x38) \u2014 the draft's s8 casts/unprototyped callee/volatile are what force s-reg preservation. sqrtf is the 2-arg (y,x) function (matched def f32 sqrtf(f32 y,f32 x)); draft's `f32 sqrtf(f32,f32);` redeclaration compiles despite context.h 1-arg decl (warning only), or cast ((f32(*)(f32,f32))sqrtf). Next step (untested): keep draft minus pad, try arg7/arg8/arg9 declared u8/s8 params (watch prologue lw vs lbu/lb) or add a pre-call use of arg7-9; also const-load scheduling at 0x215F48 may follow once allocation matches.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796766507.0271878,
-  "score_before": 407,
-  "score_after": 407,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
- },
- {
   "function": "func_80286870",
   "text": "Cannot get closer under current profile: verified 1240 (rev fe90d2579d9e8a976315). Residual is divu vs bare div x2 plus bnez/break7 guard inserts \u2014 the accepted SN64 divmodsi4 trap-profile blocker; no C spelling (unsigned var 1240, signed var 2040 INT_MIN guard, literal magic worse, local repairs 1660/2040/error this session) removes guards. Remaining lui $a2 scheduling rows likely cascade from guard blocks. Next step: rejudge identical C under no-divide-check compiler profile.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136645,14 +136514,6 @@
   "created_at": 1796785957.2371495,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_802A1140",
-  "text": "Deep permuter: score 407 \u2192 407; 0 improvements; 1338 candidates tested; 0 cached skips; 0 rejected; 520s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949674966",
-  "created_at": 1796785947.0439267,
-  "score_before": 407,
-  "score_after": 407
  },
  {
   "function": "func_8011BA50",
@@ -139275,15 +139136,6 @@
   "score_before": 90,
   "score_after": 90,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
- },
- {
-  "function": "func_802A1140",
-  "text": "Best 407 baseline (volatile pad+volatile arg8, frame 0x48). Target frame 0x40, s2/s3/s4=arg7/arg8/arg9 loaded at entry, arg5/arg6/arg10 reloaded after call. Tried: locals v7/v8/v9=arg7/8/9 before call + drop volatiles/pad ->551 frame OK but s2=arg9,s3=arg10,s4=arg5; volatile arg7/8/9 params ->1093 (88 insns).\nlocal copies before call 551; volatile arg7/8/9 1093\nallocator still picks arg5/arg9/arg10 for s2-s4",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796864108.1276817,
-  "score_before": 407,
-  "score_after": 407,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
   "function": "func_802A290C",
@@ -145720,15 +145572,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
- },
- {
-  "function": "func_802A1140",
-  "text": "Worked from saved best (rev 19d5cdb1): recompiled after replacing the conflicting `f32 sqrtf(f32,f32);` declaration with a call cast `((f32(*)(f32,f32))sqrtf)(y,x)` (context.h declares sqrtf(f32)). Result 407, frame 0x48 vs target 0x40 (90/90 insns). Removing the `volatile unsigned long pad;` local gives 532 (frame shrinks but arg7/arg8/arg9 saved-register assignment changes: target s2=arg7(0x5c), s3=arg8(0x60), s4=arg9(0x64)). So pad is load-bearing for the saved-reg allocation, not just frame. Next step: keep pad and instead reorder the arg7/arg8/arg9 stores (0x68/0x69/0x6A) or their declaration order so s2/s3/s4 get arg7/arg8/arg9 in that order, then fix the remaining 8-byte frame excess another way (e.g. make pad a 4-byte non-volatile or an f32).",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796945726.7937016,
-  "score_before": 407,
-  "score_after": 407,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  },
  {
   "function": "func_8023F898",
@@ -156680,5 +156523,162 @@
   "score_before": 2085,
   "score_after": 2085,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:77f45ab4069b1b3851a155ed0b82bb2fec9ee4f3f68416a0d8a28216dd29447a"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Best score 3066 (65.9%). The project lacks the M2C_FIELD macro, so use *(type *)(ptr + off) writes. Target frame is 0x40 with sw $s1 and sw $s2 spills and lw $s2 0x5c($sp) x3; mine is 0x38 with only $s1. Float spills in the target are at 0x38/0x30/0x28 with lwc1 $f20 at 0x50; mine are at 0x30/0x28/0x20 and 0x48. Tried: a second pointer local (temp_s2 = arg1) for the field loads, which changed nothing. Next step: find what needs a second callee-saved register across the calls (probably a float or pointer kept across func_8011B7E0 and func_8022EC3C) and make it live so the frame grows to 0x40.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795506499.6724484,
+  "score_before": 3066,
+  "score_after": 3066,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Initial compilable rewrite score 6311 vs inherited saved best 3066; target frame 0x40, candidate 0x38 and lacks s2 load from caller stack (0x5c). Inlined sqrt via squared components was wrong: target uses hardware sqrt likely single intrinsic call instruction; my source called func_8022EC3C multiple times and expanded code. Next step: recover saved best source and fix builtin sqrt declaration/use to one-argument `__builtin_sqrtf(x*x+y*y)` or appropriate hardware sqrt intrinsic, then add the stack-passed arg via existing arg5/arg6 signature to recover frame.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795722068.1667852,
+  "score_before": 3066,
+  "score_after": 3066,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to keep the claim clean. The saved draft does not compile as-is (sqrtf is called with two args; the draft also has a `*(f32 *)(f32 *)0x215F48` cast). Earlier best is 3066 with a 0x38 frame vs the target's 0x40 and a missing lw $s2 0x5c($sp). Next step: replace the sqrtf call with a single-argument call that GCC emits as one sqrt instruction, then match the frame size first.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795844866.0697637,
+  "score_before": 3066,
+  "score_after": 3066
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Releasing for a session stop: this claim cannot get closer at low effort. The saved best (591) is the only usable baseline; the compile-fixed draft scores 3842 (frame 0x38 vs target 0x40, missing s2 save and 0x5c reload, missing bc1tl/neg.s branch shape). Next step: get_candidate(base=\"saved_best\"), then add the s2 save/reload to reach a 0x40 frame before touching anything else.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795966677.3301234,
+  "score_before": 3632,
+  "score_after": 3632,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Best stays 551 (rev dd86b90c2b63e1f716e8, 90 insns = target). The m2c draft compiles when sqrtf is declared with named params `f32 sqrtf(f32 a, f32 b);` (the unnamed-param prototype is what failed to match the builtin; K&R `sqrtf()` adds cvt.d.s promotions -> 851; one-arg x*x+z*z -> 1471; implicit extern -> 1201). Residual: stack-arg saves/reloads use s4/s2/s3 in ours vs target s2/s3/s4 with 0x5c/0x60/0x64 reloads, plus lui $at,0x21 / lwc1 0x5f48 ordering; the stack-arg locals need to be assigned in a different order (try copying arg7/arg8/arg9 into locals at the top).\nsqrtf prototype variants (1-arg, K&R, implicit, named 2-arg)\ncopy arg7/arg8/arg9/arg10 into locals in order before first use",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796170312.5461822,
+  "score_before": 551,
+  "score_after": 551,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (session ended for low effort/context budget). Saved best 551 (rev dd86b90c2b63e1f716e8) per earlier handoff; sqrtf needs a named-param prototype `f32 sqrtf(f32 a, f32 b);`. Next step: compile the saved best with that prototype and fix the s2/s3/s4 stack-arg reloads at 0x5c/0x60/0x64.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796217442.6758633,
+  "score_before": 407,
+  "score_after": 407
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Named-param sqrtf prototype (`f32 sqrtf(f32 a, f32 b);`) reproduces score 407 at revision f5293744cf6a7eba45d1. Residual: frame 0x40 vs ours 0x48; the f20/f21/f22 double saves are at 0x28/0x30/0x38 in the target (ours 0x30/0x38/0x40), and the stack-arg reloads sit at 0x50/0x58 vs ours 0x58/0x5c... with s2/s3 swapped. Next step: shrink the outgoing/local area by one 8-byte slot (drop the volatile pad local) and re-check the s2/s3 swap for the stack args.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796218380.4192033,
+  "score_before": 407,
+  "score_after": 407,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Saved best 407 (rev 19d5cdb1a52a58f64dca) is still the best. Two follow-up compiles were both far worse: dropping the pad local gave 2427, and adding a second volatile pad local gave 2419 (its frame is 0x40-ish but the stack slots land at 0x1c/0x20/0x24 and the $s1/$s2 saves are missing). Next step: restart from saved best 407, leave pad alone, and fix only the $s1/$s2 stack-arg saves (target `sw $s1,0x14($sp)` x3 and `lw $s2,0x5c($sp)` x3) by introducing a second pointer-sized local whose lifetime spans the sqrtf call.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796219351.744047,
+  "score_before": 407,
+  "score_after": 407,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end and released without compiling. Saved draft does not compile as-is (sqrtf called with two args). Next step (untested): replace the sqrtf call with a single-argument prototype, compile the saved best, then look at the stack-arg reloads.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796280331.7237694,
+  "score_before": 407,
+  "score_after": 407
+ },
+ {
+  "function": "func_802A1140",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (session ended). Next step (untested): compile the saved best with the sqrtf prototype `f32 sqrtf(f32 a, f32 b);` and fix the s2/s3/s4 stack-arg reloads at 0x5c/0x60/0x64.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796281304.3028433,
+  "score_before": 407,
+  "score_after": 407
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Tried the handoff's fix: one-arg sqrtf prototype (f32 sqrtf(f32)) plus a flattened rewrite of the do-while/goto structure. Compiles, but scores 3629, worse than saved best 407. Target uses a 0x48-byte frame with sdc1 f20-f22 saves and s1-s4 stack args (sw s1/s2/s3/s4 at 0x14-0x20, reloads of 0x5c/0x60/0x64). Mine uses sqrt.s and c.eq.s, which the target doesn't. The sqrt call looks wrong: the target has no sqrt.s, so sqrtf may be a fake-sqrt helper or a different call. Next step (untested): restart from the saved best (407), keep its structure, and change only the sqrtf call form to match the target's real call.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796282548.0953343,
+  "score_before": 407,
+  "score_after": 407,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Saved candidate recheck exceeded historical baseline; tried three bounded rewrites for stack arguments and frame shape. Scores 2749, 2414, 2005 versus historical 407; none improved saved best. Extra named stack args cause loads at 0x5c/0x60/0x64; removing them moved frame from 0x48 to 0x40 and reduced mismatch. More rewrites not justified; preserve saved best.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796297541.684241,
+  "score_before": 407,
+  "score_after": 407,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Two-argument sqrtf declaration compiles (warning) and target passes two float registers. Removing unused volatile pad yields 0x40 frame but scores 532. Making arg8 nonvolatile and hoisting byte casts scores 551. Volatile arg5 and arg10 reduce the frame to 0x38 and score 2238. Saved best 407. Next step: try volatile only on arg5 while preserving the saved best's other parameter types.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796358852.2622402,
+  "score_before": 407,
+  "score_after": 407,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "#A1140 trials (all vs 90-insn target): saved_best (pad volatile + arg8 volatile long + orig wrappers) = 407, frame 0x48, arg7->s3/arg9->s4/arg10->s2-ish. (1) Remove pad + arg8->s32: 551, frame 0x40 correct, store order correct, but allocation saves arg5/arg9/arg10 (s4/s2/s3), arg7/arg8 reload via $v0; const 0x215F48 load at use vs target early (after arg6 load). (2) Swap do{}while(0) wrappers (arg7/8/9 wrapped, arg5/arg10 plain): 776, allocation correct (arg7/8/9->s2/s3/s4) but arg5/const/arg10 loads sink to just-before-use, order rows differ. (3) Wrap all: 1197, saves 4 args (s6), frame 0x48. (4) Swap-wrappers + temp_i/temp_fv0f-reuse assignments at target load spots: 981, loads still misplaced and temp_fv0f reuse disturbed tail regalloc (mtc1 $zero row). Next step: keep (1)'s fences/order but boost arg7/arg8/arg9 allocation priority by a non-fence means (e.g. param types s8, or extra plain refs), and pull const load early via a dedicated float local assigned before arg6 store (not temp_fv0f reuse).",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796538891.1001918,
+  "score_before": 407,
+  "score_after": 407,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Best 407 = saved draft (volatile pad + volatile long arg8). Removing pad alone: 532, frame correct 0x40 but s-regs hold arg5/arg9/arg10 (target: arg7/arg8/arg9 in s2/s3/s4; arg5/arg10 reloaded). Removing volatile from arg8 too: 551 (s4=arg5,s3=arg10,s2=arg9). Moving arg7/8/9 stores after arg10 store: 1016, allocation unchanged (arg5 still wins) + store order broke. Clean struct rewrite: 3353/2853 (no s2-s4 at all, frame 0x38) \u2014 the draft's s8 casts/unprototyped callee/volatile are what force s-reg preservation. sqrtf is the 2-arg (y,x) function (matched def f32 sqrtf(f32 y,f32 x)); draft's `f32 sqrtf(f32,f32);` redeclaration compiles despite context.h 1-arg decl (warning only), or cast ((f32(*)(f32,f32))sqrtf). Next step (untested): keep draft minus pad, try arg7/arg8/arg9 declared u8/s8 params (watch prologue lw vs lbu/lb) or add a pre-call use of arg7-9; also const-load scheduling at 0x215F48 may follow once allocation matches.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796766507.0271878,
+  "score_before": 407,
+  "score_after": 407,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Deep permuter: score 407 \u2192 407; 0 improvements; 1338 candidates tested; 0 cached skips; 0 rejected; 520s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949674966",
+  "created_at": 1796785947.0439267,
+  "score_before": 407,
+  "score_after": 407
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Best 407 baseline (volatile pad+volatile arg8, frame 0x48). Target frame 0x40, s2/s3/s4=arg7/arg8/arg9 loaded at entry, arg5/arg6/arg10 reloaded after call. Tried: locals v7/v8/v9=arg7/8/9 before call + drop volatiles/pad ->551 frame OK but s2=arg9,s3=arg10,s4=arg5; volatile arg7/8/9 params ->1093 (88 insns).\nlocal copies before call 551; volatile arg7/8/9 1093\nallocator still picks arg5/arg9/arg10 for s2-s4",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796864108.1276817,
+  "score_before": 407,
+  "score_after": 407,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
+ },
+ {
+  "function": "func_802A1140",
+  "text": "Worked from saved best (rev 19d5cdb1): recompiled after replacing the conflicting `f32 sqrtf(f32,f32);` declaration with a call cast `((f32(*)(f32,f32))sqrtf)(y,x)` (context.h declares sqrtf(f32)). Result 407, frame 0x48 vs target 0x40 (90/90 insns). Removing the `volatile unsigned long pad;` local gives 532 (frame shrinks but arg7/arg8/arg9 saved-register assignment changes: target s2=arg7(0x5c), s3=arg8(0x60), s4=arg9(0x64)). So pad is load-bearing for the saved-reg allocation, not just frame. Next step: keep pad and instead reorder the arg7/arg8/arg9 stores (0x68/0x69/0x6A) or their declaration order so s2/s3/s4 get arg7/arg8/arg9 in that order, then fix the remaining 8-byte frame excess another way (e.g. make pad a 4-byte non-volatile or an f32).",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796945726.7937016,
+  "score_before": 407,
+  "score_after": 407,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:f4d4bc37fb3a1bb4da446fbd111f571254a0e643565f90abe9a52d9682f593f3"
  }
 ]
