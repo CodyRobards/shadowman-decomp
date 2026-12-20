@@ -38,15 +38,15 @@ typedef struct
 } Camera;
 void func_8023A0DC(f32, f32, f32, Vec3f *, f32 *);
 extern Camera *D_8005EA2C[];
-inline static void xform(Vec3f *out, Mtx34 *m, Vec3s *in)
+inline static void xform(Vec3f *out, Mtx34 *m, Vec3s *in, f32 *outX)
 {
   f32 x = in->x;
   f32 y = in->y;
   f32 z = in->z;
   f32 rx = (((x * m->m[0][0]) + (y * m->m[0][1])) + (z * m->m[0][2])) + m->t[0];
   out->y = (((x * m->m[1][0]) + (y * m->m[1][1])) + (z * m->m[1][2])) + m->t[1];
+  *outX = rx;
   out->z = (((x * m->m[2][0]) + (y * m->m[2][1])) + (z * m->m[2][2])) + m->t[2];
-  out->x = rx;
 }
 
 inline static Vec3s *inline_fn(Vec3s *arg0)
@@ -56,7 +56,7 @@ inline static Vec3s *inline_fn(Vec3s *arg0)
 
 s32 func_80231A5C(Obj *obj)
 {
-  u16 temp;
+  s32 temp;
   Camera * *D_8005EA2C_base;
   Vec3f world;
   Vec3f view;
@@ -67,7 +67,7 @@ s32 func_80231A5C(Obj *obj)
   f32 ax;
   f32 ay;
   temp = info->radius;
-  xform(&world, &obj->mtx, inline_fn(&info->pos));
+  xform(&world, &obj->mtx, inline_fn(&info->pos), &world.x);
   r = temp;
   D_8005EA2C_base = D_8005EA2C;
   func_8023A0DC(world.x - D_8005EA2C_base[0]->pos.x, world.y - D_8005EA2C_base[0]->pos.y, world.z - D_8005EA2C_base[0]->pos.z, &view, D_8005EA2C_base[0]->rot);
