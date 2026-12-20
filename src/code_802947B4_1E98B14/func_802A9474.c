@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 struct W3 { s32 a, b, c; };
 extern s32 D_8002C794;
 s32 func_80296738(s32 arg0);
@@ -52,3 +52,4 @@ void func_802A9474(void *arg0) {
         }
     }
 }
+
