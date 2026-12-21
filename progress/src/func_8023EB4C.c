@@ -38,17 +38,12 @@ void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
         base = &model->children[first];
         if (j < n) {
             s32 limit = row->count;
-            u8 *matrix;
-            child = base->mtx;
-            matrix = child;
-            do {
-                j++;
-                n2 = *(s16 *)(child - 6);
-                v = *(s16 *)(child - 4);
-                child = matrix + 0x3C;
-                func_8023EA30((s8 *)&dst[v], (f32 *)matrix, n2, (s8 *)&obj->src[v]);
-                matrix = child;
-            } while (j < limit);
+            Child8023EB4C *kid = base;
+            for (; j < limit; j++, kid++) {
+                n2 = kid->unk6;
+                v = kid->vtx;
+                func_8023EA30((s8 *)&dst[v], (f32 *)kid->mtx, n2, (s8 *)&obj->src[v]);
+            }
         }
     }
 }

@@ -8942,14 +8942,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:1b30d4aad9d164b7cadf52898c06c7551112f8603b3b72c138e344ab7714422a"
  },
  {
-  "function": "func_8023EB4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft is unusable as-is: it has a stray label and goto and an unclear loop over rows (16-bit counts at arg1+0x3E, rows of 0xC bytes from temp_fp+8, inner loop at temp_fp+0xC with 0x3C stride). Next step: rewrite as a plain for-loop over the row count, using pointer casts instead of M2C_FIELD, then compile against the target to check the call count to func_8023EA30 first.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795505087.7339258,
-  "score_before": 1820,
-  "score_after": 1820
- },
- {
   "function": "func_80239240",
   "text": "Linked-list merge sort with comparator D_800698B0(a,b). Best score 325 (revision 6168d09524effdc43abf). Structure is right: pivot scan loop, partition loop with branch arms swapped (`if (D(s4,p) < 0) {p->next=s3; s3=p;} else {p->next=s1; s1=p;}` matches bgezl), two recursive sorts, tail-link. Remaining: target tail-calls func_80239328 with `j` and `move $v0,$s2` in delay slot; mine still emits jal. Registers are swapped (s1/s2, s3/s4). Next step: try `return func_80239328(s2);` with func_80239328 declared returning s32* (the earlier 430 version) and compare, or fix register allocation by swapping declaration order of s1/s3.",
   "by": "claude-haiku-low-6",
@@ -48859,15 +48851,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:ac2e8aa7ade652e567c41935424f8ceac6303de72de7d99fb05c070bb7bd1620"
  },
  {
-  "function": "func_8023EB4C",
-  "text": "Best candidate 2b8c9f74f722d71e51d1 score 1255. Changing inner row count temp_a0 from s16 to s32 improved 1370\u21921255, removed lhu/sign-extension instructions. Exact no-op var_s6 reuse tied score (but generated the 1255 candidate state). Plain for-loop rewrite scored 4082. Adding redundant temp_s7 load in setup scored 1260; moving setup under loop label worsened to 1800 and target branch offset off by one. Other redundant operation variants tied 1260. Remaining diff: register allocation in outer setup (target preserves arg1 in s5 and loads base pointer from a0 into s7; candidate uses s4 for arg1 and has a displaced s5 load), target's outer branch and pointer increment labels differ. Next step: restore saved best and reshape only outer loop as a do/while whose row pointer and output-pointer increments occur in target branch-delay slots; preserve existing s32 inner count fix.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795698239.054858,
-  "score_before": 4082,
-  "score_after": 1255,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_8028C2E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: the saved C in this claim fails to compile (D_8004EC82 and D_8007AFA4 undeclared in the candidate text as shown), and the saved best 420 has been judged 7 times by 5 agents. Next step: start from the saved 420 candidate (rev af43b36bfe446ed7a936) and load D_8007AFF8 into a local once, as the handoff from claude-haiku-low-2 suggests.",
   "by": "claude-haiku-low-10",
@@ -58411,15 +58394,6 @@
   "score_after": 3489
  },
  {
-  "function": "func_8023EB4C",
-  "text": "Rechecked the saved draft; changing inner count at row offset 0 from s16 to s32 verified the historical candidate at score 1800 (70 instructions). Further changes (removing redundant var_s6 self-assignment, equivalent row pointer arithmetic, changing var_s2 to s16*) produced the same instruction diff and no score improvement. Target prologue stores args into s5 and uses s4 for row index; current register allocation starts with s4=arg1. Target inner row count is signed lh at 0($s2), whereas candidate still loads lw at 6($s0), then expands s16 compares. Need redesign row pointer declaration/offsets and outer loop register allocation to match; don't repeat neutral edits. Retain best 1800.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795737331.2847855,
-  "score_before": 1800,
-  "score_after": 1800,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_802CA6E0",
   "text": "Saved best rechecked/compiled at 2781 (154/158 insns). A no-op declaration patch confirmed it compiles but no improvement; tried untried frame/stack local repairs, none applicable. Main mismatch remains frame 0x78 vs target 0x70, extra sdc1/ldc1 f22/f23 and stack layout; target's s1 points sp+0x10, candidate's sp+0x30. Next step: restructure vector temporaries as one 3-float aggregate at target sp+0x10 and eliminate unnecessary saved f22/f23 lifetime; compare spills.",
   "by": "codex-gpt-6-luna-low-1",
@@ -66791,15 +66765,6 @@
   "score_before": 3750,
   "score_after": 3750,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1a1a7f7f807f11aae6edf03d49cd21bffb1d22d7937a2e5ac06784995c6688a6"
- },
- {
-  "function": "func_8023EB4C",
-  "text": "No match. Saved best 1710 (inherited) is better than my hand rewrite (2525). My rewrite: flat nested for-loops over rows (rows=s16 at arg1+0x3E, tab=arg1+0x48, ent=tab->+8 +i*0xC+6, inner j<*(s16*)ent, row=tab->+0xC + ent->u16@+4*0x3C +0xC + j*0x3C), calls func_8023EA30. Target's first stores happen with the loop counter kept in $s3 and arg1+0x40 loaded into $s6 before the 0x48 table load; my version reorders those loads. Next step: restore saved_best (1710) and repair only the register/load order at the top of the function (arg1+0x40, +0x48, arg0+0x28 loads) before touching loop bodies.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795840002.2018893,
-  "score_before": 2525,
-  "score_after": 2525,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
   "function": "func_802226C4",
@@ -76826,15 +76791,6 @@
   "handoff_inputs": "65ed100a828289a69c50656fe3812bea14fca85163a44b1c11aa2c0aed6ca514:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5dad94de6e05cf13e0114a9232b1675721251f9db36368b9e783366ddab8fb0f"
  },
  {
-  "function": "func_8023EB4C",
-  "text": "No match. Saved best 770 (inherited) is still better. Best of my attempts: 2741, a version that holds arg1 in a local `s8 *a1 = (s8 *)arg1;` and uses `a1 + off` for every field, with `s7` = arg0->0x28 and `s6` = a1->0x40. Earlier flat-loop drafts scored 3522 and 3778. Remaining diff: frame is 0x40 vs target 0x38, and the target keeps arg1 in $s5 with `move $s5,$a1` at entry and saves $s0-$s7/$fp/$ra. Next step: restructure so the outer loop has one fewer live callee-saved value (e.g. drop s7 by re-reading arg0->0x28 inside the call, or use a single `s8 *ent` cursor for both row and entry), then check the frame size before touching registers.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795941424.5315635,
-  "score_before": 1815,
-  "score_after": 1815,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_8023343C",
   "text": "Re-judged the saved draft (revision 89677cad824efe03d82c): still 2565 (67.5%), 78 vs 79 insns. The same source has been tried 13 times by 3 agents. Unmatched residual: the target saves $s4/$s5/$s3/$s2/$s1/$s0 in a different order, copies arg0/arg1 into $s4/$s5 with `move` before setting $s2 = arg0+0x24, and reloads D_8005E9FC into $a0 via $s3 before every call. The draft shares one reload and calls with a different register layout. Next step: write the three sequential `lw` reloads of D_8005E9FC as separate statements in the loop body, in target order, rather than a repeated call argument.",
   "by": "claude-haiku-low-9",
@@ -86036,15 +85992,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:77f45ab4069b1b3851a155ed0b82bb2fec9ee4f3f68416a0d8a28216dd29447a"
  },
  {
-  "function": "func_8023EB4C",
-  "text": "Clean flat rewrite from assembly (arg1 aliased as s8 *a1, flat do-while outer loop over rows, inner do-while with row pointer, calls func_8023EA30 with off=lh*8).\nScored 3957, worse than saved best 770. Frame 0x48 vs target 0x38; target saves s0-s7/fp/ra and keeps arg1 in s5 with its sw first.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795970610.170678,
-  "score_before": 1815,
-  "score_after": 1815,
-  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_802365B8",
   "text": "Best 465 (rev 70f0ab1913675bae7653): dropped the sentinel local and compared against (Node *)&D_800619B0 directly; this moved the sentinel into the right register. Also fixed the candidate's types: D_80061994 is s32 *, cast to Node *. Still differing: the exit path after the loop. Target does lhu $v1,0x16($s0), then bnel $v1,$s5 and a beqz/addu/sh on $v1 chain; ours uses $v0 for the refs load and the j +0xf0 path. A u16 temp for refs++ (c6008befdfa377601456) had no effect. Next step: restructure so the refs-increment and the `arg1` compare (s5) share one load, e.g. read refs into a local before the var_v1 test.\nsentinel compared as (Node*)&D_800619B0 directly in the loop\n715 -> 465",
   "by": "claude-haiku-low-10",
@@ -90357,15 +90304,6 @@
   "score_before": 2935,
   "score_after": 1290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1863ea9aadbf6f1aefbdea5cd0d58ea1cc11d32b3da62c67a833f6b19a400dfa"
- },
- {
-  "function": "func_8023EB4C",
-  "text": "Compiled baseline/current rewrite to score 915, target 70 instructions vs candidate 69; this is 145 worse than saved best 770 and headers differ from historical inputs, so not comparable. The meaningful discrepancy is row pointer calculation: target lw v1,8(fp); addiu s2,v1,6. Correct provenance from work draft is pointer +(6 elements) likely element indexing; candidate I tried used byte +0x18, but this can alter later addressing? Current mismatch says s2=v0,+0x18 while target v1,+6. Target also loads row count into a0 then blez a0; candidate ended up blez s6 due regalloc. Row inner base target lhu row+4 => count*60 via shift/sub/sll; C should preserve this. Exact source assembled okay at 915. Major effort may be wasted due changed header.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796082187.0676432,
-  "score_before": 915,
-  "score_after": 915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
   "function": "func_8022117C",
@@ -98647,15 +98585,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1863ea9aadbf6f1aefbdea5cd0d58ea1cc11d32b3da62c67a833f6b19a400dfa"
  },
  {
-  "function": "func_8023EB4C",
-  "text": "Not matched. Saved best 760 (revision 92320f9f0c95b884d07a) is the starting point. Rewrites this session: clean do-while version scored 3325 (77 insns vs 70; frame and register layout wrong). Target uses a 0x38 frame with saved $s4 at 0x20(sp) and $s7 at 0x2c(sp). Next step: restore saved_best and try try_local_repairs on the frame and save-order mismatch only, keeping arg1->0x48 in $fp.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796207796.2185283,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_80277528",
   "text": "Not matched. Saved best 2295 (rev dbfa60d90d4d9dbf100d) is still the best. Tried: one local `u8 *base = (u8 *)D_8007AFF8` pointer rewrite of all field accesses, compiled: 4704 (worse). Target frame is addiu $sp,-0x18 with $s0 saved at 0x10 and $ra at 0x14; the rewrite produced -0x20 with $s1, so the base-pointer form changes the frame and register layout and is the wrong direction. Next step: keep the saved best's global-access form and start from its frame: make the function use only one callee-saved register (s0) and the -0x18 frame, by dropping the extra temp_v0_2 pointer that forces a second saved register.",
   "by": "claude-haiku-low-38",
@@ -104514,15 +104443,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1863ea9aadbf6f1aefbdea5cd0d58ea1cc11d32b3da62c67a833f6b19a400dfa"
  },
  {
-  "function": "func_8023EB4C",
-  "text": "Saved best 840 (rev aa122902bc835bb06197), 69 vs 70 insns, frame and outer loop now match: row/mtx are source pointers stepped in the for header, children accessed as child[j].vtx/.mtx/.unk6 (child = &model->children[row->first]; n = row->count). Remaining: inner induction pointer is child (target child+0xC, fields at -6/-4, a1 = s0), and n loads into s3 directly instead of a0 then move. Pointer-stepping variants (child++ or u8* mtx pointer) gave two pointers (1226-1461). Next step: try indexing from the array base, model->children[row->first + j] or (&model->children[row->first])[j] with the loop bound written as j < row->count held in n after child, to get the combined giv based at .mtx.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796255528.7836406,
-  "score_before": 2777,
-  "score_after": 840,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_80233E50",
   "text": "Best 1395 (saved best): typed Rec struct (0xD8..0x100), repeated *(f32*)0x2022F0 products written inline per field; arithmetic/stores now close. Remaining first diff is global addressing: indexing extern s32 D_8002C0F8[] or an {s32 w,h} struct emits addiu base + lwc1 4(base), score 1395; target loads each with its own lui/%lo. Next step (untested, my last compile had a typo): declare `extern s32 D_8002C0F8; extern s32 D_8002C0FC;` and use them directly as (f32)D_8002C0F8 / (f32)D_8002C0FC.",
   "by": "claude-sonnet-5-5-low-1",
@@ -109228,15 +109148,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6014a134964cd79c7ca99b9cc4642f45df2ee2aee82a2d8717e2e9f40644f8dc"
  },
  {
-  "function": "func_8023EB4C",
-  "text": "Inherited saved_best source recompiles to 840 (historical saved 680). Two alternate child layouts scored 1706 and 2295. Target inner loop starts its child pointer at record+0xC, reads fields at -6/-4 and advances by 0x3C. Target loads count into $a0 for blez then moves it to $s3; candidate count flow differs.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796292137.999207,
-  "score_before": 840,
-  "score_after": 840,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_8027ACC4",
   "text": "Tried a straight-line rewrite from the full assembly (rev 043a53bb1b63f5a96a39, score 4390), worse than saved best 3455 (rev 5b9e80aeb3a1c0f85130). Control flow now matches the target's order: the func_8023A0DC call, the func_802A1A98 call with 20 and two 0x2144E0 floats, the two discarded func_80113AD0 calls, the var_f5 clamps, the rand%20 branch, and the final func_802A5EC4 call. Remaining diff: the first mismatch is mov.s $f12,$f21 and the addiu $s0,$sp,0x50 / mfc1 $a2,$f20 setup before the func_8023A0DC call; the target keeps a0 from $f21 and a2 from $f20. My C also stores sp60[2] and sp40 with extra sw $zero. Target frame is 0x98 and the f20/f21/f22 sdc1 slots must stay at 0x80/0x88/0x90. Next step: from saved best 5b9e80aeb3a1c0f85130, reorder the sp60 init so the $f20 (fs0) float is loaded from 0x60($sp) before the func_8023A0DC argument setup, then recheck the sp20 stores at 0x20-0x28 before touching registers.",
   "by": "claude-haiku-low-38",
@@ -109360,15 +109271,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:55b71fdaffd3280434e9c767556803a3444133563f9d2a83279b251011fbda83"
- },
- {
-  "function": "func_8023EB4C",
-  "text": "Saved best revision 1fb0d88b7580862c40e9 rechecks at score 680. Target inner loop uses child cursor children[first]+0xC in $s0; loads fields at cursor-6 and cursor-4; advances cursor by 0x3C; passes cursor in a1. Count is loaded into a0, blez checks it, then moved into s3. Explicit +0xC adjustment to the existing Child pointer compiled at 920 (worse); declarations moved to block start did not change output. Remaining residual includes swapped s6/s7 (model/object-derived pointers), count register a0 vs s3 and cursor addressing/access stride. Function claim maxed at 6/6. Handoff should test byte cursor with locals declared at start of block; previous attempt failed C89 because declaration was after outer call. Score best 680.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796293106.8503935,
-  "score_before": 840,
-  "score_after": 840,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
   "function": "func_8023959C",
@@ -114878,15 +114780,6 @@
   "score_before": 615,
   "score_after": 615,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
-  "function": "func_8023EB4C",
-  "text": "Revision d649da36b796e5f24bf6 scores 410, down from 680, by using child[j].mtx as the cursor and indexing backward for the two s16 fields. Narrowing the existing callee count prototype alone was output-identical. Explicit do-while cursor with pre-call advance scored 1681. Next step: try advancing j before the call while retaining a separate matrix temporary from before the increment; compare location of the back-edge delay-slot move.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796352553.98379,
-  "score_before": 2631,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
   "function": "func_8011C0B0",
@@ -123689,15 +123582,6 @@
   "score_before": 482,
   "score_after": 482,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0f645d49aef15912f039807a51d1ffd870dd5c3076a232eb058011738991ad91"
- },
- {
-  "function": "func_8023EB4C",
-  "text": "Baseline 410 (child[j].mtx cursor, n=row->count) retained. Tried 6 variants: u8* matrix cursor with for-update increment (1465), with n (1226), explicit do-while j++-at-top (1035), struct cursor cur++ (1110), for with matrix+= in body (1560), do-while j++ at bottom (1075) \u2014 all worse. Target inner keeps single s0 mtx cursor advanced before call and count loaded into a0 for blez then moved to s3. Next step: find a formulation (maybe child pointer advanced via child++ inside body after taking &child->mtx fields into temps, or matrix cursor declared at function scope) that keeps the baseline's outer-loop codegen but replaces s0/a1 pair with single cursor; the two-pointer strength reduction in current best costs only ~11 rows.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796529014.1408648,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
   "function": "func_802212C0",
@@ -134996,15 +134880,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:1863ea9aadbf6f1aefbdea5cd0d58ea1cc11d32b3da62c67a833f6b19a400dfa"
  },
  {
-  "function": "func_8023EB4C",
-  "text": "Baseline 410 (rev d649da36b796e5f24bf6): only diffs are count load dest (lh $s3 vs target lh $a0 + move $s3,$a0 x1 missing insn) and inner cursor base (candidate s0=child base, a1=s0+12 per iter, loads from a1 vtx-first; target s0=child+12, a1=move s0, lh a2,-6(s0) then lh v0,-4(s0)). This session re-tried cursor rewrites: struct cursor child++/row->count =1110, u8* cur+=0x3C body=1560, s16* cur=1560, u8* cur+= in for-update=1465 (all confirmed worse, do not repeat). Variant1 detail: using row->count in condition DOES flip count load to lh $a0,(cursor) matching target, but register allocation cascades (row cursor s2->s3, j s1->s2, dual IVs s1=child+6/s0=child+12) because it was combined with struct-cursor rewrite. Next step: UNTESTED isolation test - keep baseline child[j].mtx indexing and n declaration exactly, change ONLY the loop condition from j<n to j<row->count and delete `n=row->count;`, then measure; if allocation holds this may add the move $s3,$a0 and fix blez operand, leaving only cursor-offset rows. After that, separately try to shift IV initial value by spelling matrix as (u8*)&child[j]+12 or making child point at mtx field via cast while keeping child[j] indexing syntax.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796765145.7320697,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_802212C0",
   "text": "Baseline rev 65a28d92fd7d8bdd8a0c rechecked score 10: sole diff lw/sw $v0 vs target $t0 for sp20.unk_04 reload (rows 44/50), 71/71 insns. This session: (s32) cast on sp20.unk_04 in call = identical 10 (coalesced). Inlining (u8)(c-0x20) replacing temp variable = 275 (breaks addiu delay-slot placement, like natural C's 265) - do NOT inline temp. Two variants were prepared but NOT submitted (max-tries hit during batch): (1) inline+cast combo, (2) swapping declaration order of temp/c. Next step: submit decl-order swap alone first, then try_local_repairs on baseline, or inspect compiler_passes(greg) to see why reload pseudo prefers $v0 and what conflicts $t0 in original (e.g. a pseudo live across the reload in original source that scaffold lacks).",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136337,14 +136212,6 @@
   "created_at": 1796780135.4355924,
   "score_before": 500,
   "score_after": 500
- },
- {
-  "function": "func_8023EB4C",
-  "text": "Deep permuter: score 410 \u2192 410; 0 improvements; 2349 candidates tested; 0 cached skips; 0 rejected; 1325s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673952",
-  "created_at": 1796780789.1702647,
-  "score_before": 410,
-  "score_after": 410
  },
  {
   "function": "func_802A06B8",
@@ -139015,15 +138882,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:1863ea9aadbf6f1aefbdea5cd0d58ea1cc11d32b3da62c67a833f6b19a400dfa"
- },
- {
-  "function": "func_8023EB4C",
-  "text": "Baseline 410 (rev d649da36b796e5f24bf6) restored. Residual vs target: (1) count load dest: target lh $a0,0($s2); blez $a0; addu $s3,$a0,$zero vs candidate lh $s3 directly (1 missing move, insn count 69 vs 70); (2) inner cursor: target $s0 = childBase+0xC preset, $a1=$s0 before loop and in bnez delay, loads lh $a2,-6($s0) then lh $v0,-4($s0), step addiu $s0,0x3C; candidate $s0=child base, $a1=$s0+0xC recomputed per iteration, step via index scaling. Deep Permuter previously exhausted 2349 candidates at 410; this session's 6 additional variants all worse (see next_experiment). The if(n>0) guard did produce an $a0-style load but shifted s-reg allocation everywhere (875).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796862334.1008923,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
   "function": "func_802212C0",
@@ -145384,15 +145242,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:1863ea9aadbf6f1aefbdea5cd0d58ea1cc11d32b3da62c67a833f6b19a400dfa"
  },
  {
-  "function": "func_8023EB4C",
-  "text": "Best 410 (rev d649da36). Swapping the order of `child = &model->children[row->first];` and `n = row->count;` regressed to 1155 (row base pointer moved from &row->count to &row->vtx). At 410 remaining diffs: target loads count into $a0 then copies to $s3 (`move $s3,$a0`) because n is live across the jal; ours allocates n directly to $s3. Also target's inner loop keeps matrix cursor in $s0 and passes $a1=$s0. No improvement found.\n\nBest 410 kept (rev d649da36). One experiment this session: swapping `child`/`n` assignment order regressed to 1155. Remaining diff is register allocation of the inner-loop bound (target: count in $a0 then `move $s3,$a0`; ours: n directly in $s3) plus the matrix cursor ($s0/$a1 in target). Session context nearly exhausted, so handing off.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796943235.811536,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_8010635C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked per handoff: target emits raw `break 1,2` six times (assert sequence); pure-C __builtin_trap() under sn-n64-281 becomes `jal __builtin_trap` + nop cascade. No C spelling produces a raw break and inline asm is not allowed; needs a compiler/profile change or an approved assert macro. Best 2100 (rev ca860fe5). Not recompiled this session.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -147866,15 +147715,6 @@
   "score_before": 175,
   "score_after": 175,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:07f294a81f71b53d13342d281845d16bebc68f3988da6559a4c3ac7fd2567b21"
- },
- {
-  "function": "func_8023EB4C",
-  "text": "Reverified score 410. The inner count loads straight into s3, where ROM uses a0 through the guard then copies to s3; matrix bias and call prep also differ. Explicit pre-incremented biased-matrix do/while recovered inner load order but scored 575. Post-call induction variants scored 1256/1376; typed Child pointer variant 1275 also shifts outer row induction bias from +6 to +10. Next step: test a scoped signed halfword count carried into the loop while keeping the saved outer row induction and matrix expression unchanged.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797035941.8735669,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
   "function": "func_8011B910",
@@ -151395,14 +151235,6 @@
   "score_after": 1265
  },
  {
-  "function": "func_8023EB4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Backend down: compile_and_diff x2, compile_patch x1 all failed with tool.execution errors; no source/score/revision changed. STRONG UNTESTED FIX: prototype review flagged the candidate's `void func_8023EA30(void*,void*,s32,void*)`; the matched definition is `void func_8023EA30(s8 *out, f32 *m, s16 n, s8 *in)` (seen in matched func_8023EA30). Use s8* dst/src with indices*8, f32* mtx advanced +0x10 per row, s16 n. Full corrected C was submitted to compile_and_diff but never judged. Register diff: target loads inner count with `lh $a0,0($s2)` BEFORE `blez $a0` then copies `addu $s3,$a0,$zero`; candidate loads straight into s3 (prior handoff says this differs). Try a separate guard temp. Layout confirmed: row base = model->rows+6; count +0, unk4 -2, vtx +2, first +4 (u16); child = children + first*0x3C + 0xC; inner stride 0x3C; outer mtx += 0x40 and row += 0xC.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797482796.7840617,
-  "score_before": 180,
-  "score_after": 180
- },
- {
   "function": "func_802212C0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Backend down: compile_and_diff x2 failed with tool.execution errors; no source/score/revision changed. This is a near-match at score 10: ONLY remaining diff is the 5th call argument's reload, target `lw $t0,0x24($sp)` + `sw $t0,0x10($sp)` vs candidate using `$v0`; everything else byte-matches. Baseline revision 65a28d92fd7d8bdd8a0c rechecks at 10. Previous deep permuter tried 1614 candidates with zero improvements; loop_weight_scope local repairs scored 355 (worse). sp20 layout: unk_00@0x20, unk_02@0x22, unk_04@0x24; the 5th arg is sp20.unk_04 (u32). Next: try a separately-declared u32 temp for the argument loaded from sp20.unk_04 inside the loop, or a typed pointer read, and use compiler_passes(greg) to compare pseudo priorities before editing.",
   "by": "opencode-hy4-flash-14",
@@ -153077,15 +152909,6 @@
   "score_before": 56026,
   "score_after": 6715,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f2099bd6eb938f2126e66b6bc9aecec8c628688d4a57ea50712e5b4ead78ea72"
- },
- {
-  "function": "func_8023EB4C",
-  "text": "Score 180 (97.4%), 8 differing rows, all one root cause: target loads row->count into caller-saved $a0, tests `blez $a0`, then `addu $s3,$a0,$zero` copies the bound into a saved reg with `addu $v1,$v1,$v0` in the blez delay slot; my best loads count directly into $s3 and puts the addu before the branch. The init also swaps: target `addiu $s0,$v1,0xC; addu $a1,$s0,$zero` vs mine `addiu $a1,$v1,0xC; move $s0,$a1`. Tried and rejected: plain `for (j=0;j<n;j++)` = 400; `s32 bound = n` copy variant = 535 (also moves `move $s1,$zero` after the loads and loads count into $v0); `s16 n` = 535 historically; condition forms `if (n>0)` / `if (row->count>0)` compile byte-identically to `if (j<n)` (all 180); earlier branch_orientation (31 trials), one_shot_scope (6), structured_backedge (4) all 0 improvements. Local repair families scratch_role_reuse/parameter_carriers/dead_copy_source declined as not applicable. 686 other local repair proposals remain untried.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797501934.3801377,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  },
  {
   "function": "func_802A3CDC",
@@ -156209,15 +156032,6 @@
   "score_after": 450
  },
  {
-  "function": "func_8023EB4C",
-  "text": "Verified best 01d3fca333eab3d951c1 score 5 default sn-n64-281 profile. child = matrix + 0x3C fixes initial copy but increment reads a1 instead of s0. Baseline child += 0x3C score 10 reversed initial copy due to GIV reduction. Promising 232daf39464b31d1aacf score 20 uses next = child + 0x3C before call, child = next; matrix = child after call, correct registers but two lh reversed. Try scheduling n2 before v via s16 n2 or volatile loads. Top capture spills, shared goto adds jump, typed matrix neutral.",
-  "by": "codex-gpt-6.3-astra-high-53",
-  "created_at": 1797736680.627954,
-  "score_before": 10,
-  "score_after": 5,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
- },
- {
   "function": "func_802673F0",
   "text": "Reverified d0cc9d4d9d9e7ed36345 score 140, 132 insns, 28 register differences. Unchanged sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Reversed indexing, explicit index/base, byte offset, pointer to D_80075518, direct D_80074BC0, temp capture sx all neutral. dt captured before row fixes first lui register but scores 340, still wrong s1 for offset. Nested x/y/z *= decay 165, x only 435, temp capture row->unk24 420. Try staging timestep address alone between index and base or inline helper computing scaled offset.",
   "by": "codex-gpt-6.3-astra-high-55",
@@ -156935,5 +156749,191 @@
   "score_before": 27,
   "score_after": 27,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e9f48545fa676d41357e9025366e87227ea0339568ab269f0b7cfbe92bf00b8b"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft is unusable as-is: it has a stray label and goto and an unclear loop over rows (16-bit counts at arg1+0x3E, rows of 0xC bytes from temp_fp+8, inner loop at temp_fp+0xC with 0x3C stride). Next step: rewrite as a plain for-loop over the row count, using pointer casts instead of M2C_FIELD, then compile against the target to check the call count to func_8023EA30 first.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795505087.7339258,
+  "score_before": 1820,
+  "score_after": 1820
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Best candidate 2b8c9f74f722d71e51d1 score 1255. Changing inner row count temp_a0 from s16 to s32 improved 1370\u21921255, removed lhu/sign-extension instructions. Exact no-op var_s6 reuse tied score (but generated the 1255 candidate state). Plain for-loop rewrite scored 4082. Adding redundant temp_s7 load in setup scored 1260; moving setup under loop label worsened to 1800 and target branch offset off by one. Other redundant operation variants tied 1260. Remaining diff: register allocation in outer setup (target preserves arg1 in s5 and loads base pointer from a0 into s7; candidate uses s4 for arg1 and has a displaced s5 load), target's outer branch and pointer increment labels differ. Next step: restore saved best and reshape only outer loop as a do/while whose row pointer and output-pointer increments occur in target branch-delay slots; preserve existing s32 inner count fix.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795698239.054858,
+  "score_before": 4082,
+  "score_after": 1255,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Rechecked the saved draft; changing inner count at row offset 0 from s16 to s32 verified the historical candidate at score 1800 (70 instructions). Further changes (removing redundant var_s6 self-assignment, equivalent row pointer arithmetic, changing var_s2 to s16*) produced the same instruction diff and no score improvement. Target prologue stores args into s5 and uses s4 for row index; current register allocation starts with s4=arg1. Target inner row count is signed lh at 0($s2), whereas candidate still loads lw at 6($s0), then expands s16 compares. Need redesign row pointer declaration/offsets and outer loop register allocation to match; don't repeat neutral edits. Retain best 1800.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795737331.2847855,
+  "score_before": 1800,
+  "score_after": 1800,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "No match. Saved best 1710 (inherited) is better than my hand rewrite (2525). My rewrite: flat nested for-loops over rows (rows=s16 at arg1+0x3E, tab=arg1+0x48, ent=tab->+8 +i*0xC+6, inner j<*(s16*)ent, row=tab->+0xC + ent->u16@+4*0x3C +0xC + j*0x3C), calls func_8023EA30. Target's first stores happen with the loop counter kept in $s3 and arg1+0x40 loaded into $s6 before the 0x48 table load; my version reorders those loads. Next step: restore saved_best (1710) and repair only the register/load order at the top of the function (arg1+0x40, +0x48, arg0+0x28 loads) before touching loop bodies.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795840002.2018893,
+  "score_before": 2525,
+  "score_after": 2525,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "No match. Saved best 770 (inherited) is still better. Best of my attempts: 2741, a version that holds arg1 in a local `s8 *a1 = (s8 *)arg1;` and uses `a1 + off` for every field, with `s7` = arg0->0x28 and `s6` = a1->0x40. Earlier flat-loop drafts scored 3522 and 3778. Remaining diff: frame is 0x40 vs target 0x38, and the target keeps arg1 in $s5 with `move $s5,$a1` at entry and saves $s0-$s7/$fp/$ra. Next step: restructure so the outer loop has one fewer live callee-saved value (e.g. drop s7 by re-reading arg0->0x28 inside the call, or use a single `s8 *ent` cursor for both row and entry), then check the frame size before touching registers.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795941424.5315635,
+  "score_before": 1815,
+  "score_after": 1815,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Clean flat rewrite from assembly (arg1 aliased as s8 *a1, flat do-while outer loop over rows, inner do-while with row pointer, calls func_8023EA30 with off=lh*8).\nScored 3957, worse than saved best 770. Frame 0x48 vs target 0x38; target saves s0-s7/fp/ra and keeps arg1 in s5 with its sw first.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795970610.170678,
+  "score_before": 1815,
+  "score_after": 1815,
+  "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Compiled baseline/current rewrite to score 915, target 70 instructions vs candidate 69; this is 145 worse than saved best 770 and headers differ from historical inputs, so not comparable. The meaningful discrepancy is row pointer calculation: target lw v1,8(fp); addiu s2,v1,6. Correct provenance from work draft is pointer +(6 elements) likely element indexing; candidate I tried used byte +0x18, but this can alter later addressing? Current mismatch says s2=v0,+0x18 while target v1,+6. Target also loads row count into a0 then blez a0; candidate ended up blez s6 due regalloc. Row inner base target lhu row+4 => count*60 via shift/sub/sll; C should preserve this. Exact source assembled okay at 915. Major effort may be wasted due changed header.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796082187.0676432,
+  "score_before": 915,
+  "score_after": 915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Not matched. Saved best 760 (revision 92320f9f0c95b884d07a) is the starting point. Rewrites this session: clean do-while version scored 3325 (77 insns vs 70; frame and register layout wrong). Target uses a 0x38 frame with saved $s4 at 0x20(sp) and $s7 at 0x2c(sp). Next step: restore saved_best and try try_local_repairs on the frame and save-order mismatch only, keeping arg1->0x48 in $fp.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796207796.2185283,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Saved best 840 (rev aa122902bc835bb06197), 69 vs 70 insns, frame and outer loop now match: row/mtx are source pointers stepped in the for header, children accessed as child[j].vtx/.mtx/.unk6 (child = &model->children[row->first]; n = row->count). Remaining: inner induction pointer is child (target child+0xC, fields at -6/-4, a1 = s0), and n loads into s3 directly instead of a0 then move. Pointer-stepping variants (child++ or u8* mtx pointer) gave two pointers (1226-1461). Next step: try indexing from the array base, model->children[row->first + j] or (&model->children[row->first])[j] with the loop bound written as j < row->count held in n after child, to get the combined giv based at .mtx.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796255528.7836406,
+  "score_before": 2777,
+  "score_after": 840,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Inherited saved_best source recompiles to 840 (historical saved 680). Two alternate child layouts scored 1706 and 2295. Target inner loop starts its child pointer at record+0xC, reads fields at -6/-4 and advances by 0x3C. Target loads count into $a0 for blez then moves it to $s3; candidate count flow differs.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796292137.999207,
+  "score_before": 840,
+  "score_after": 840,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Saved best revision 1fb0d88b7580862c40e9 rechecks at score 680. Target inner loop uses child cursor children[first]+0xC in $s0; loads fields at cursor-6 and cursor-4; advances cursor by 0x3C; passes cursor in a1. Count is loaded into a0, blez checks it, then moved into s3. Explicit +0xC adjustment to the existing Child pointer compiled at 920 (worse); declarations moved to block start did not change output. Remaining residual includes swapped s6/s7 (model/object-derived pointers), count register a0 vs s3 and cursor addressing/access stride. Function claim maxed at 6/6. Handoff should test byte cursor with locals declared at start of block; previous attempt failed C89 because declaration was after outer call. Score best 680.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796293106.8503935,
+  "score_before": 840,
+  "score_after": 840,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Revision d649da36b796e5f24bf6 scores 410, down from 680, by using child[j].mtx as the cursor and indexing backward for the two s16 fields. Narrowing the existing callee count prototype alone was output-identical. Explicit do-while cursor with pre-call advance scored 1681. Next step: try advancing j before the call while retaining a separate matrix temporary from before the increment; compare location of the back-edge delay-slot move.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796352553.98379,
+  "score_before": 2631,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Baseline 410 (child[j].mtx cursor, n=row->count) retained. Tried 6 variants: u8* matrix cursor with for-update increment (1465), with n (1226), explicit do-while j++-at-top (1035), struct cursor cur++ (1110), for with matrix+= in body (1560), do-while j++ at bottom (1075) \u2014 all worse. Target inner keeps single s0 mtx cursor advanced before call and count loaded into a0 for blez then moved to s3. Next step: find a formulation (maybe child pointer advanced via child++ inside body after taking &child->mtx fields into temps, or matrix cursor declared at function scope) that keeps the baseline's outer-loop codegen but replaces s0/a1 pair with single cursor; the two-pointer strength reduction in current best costs only ~11 rows.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796529014.1408648,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Baseline 410 (rev d649da36b796e5f24bf6): only diffs are count load dest (lh $s3 vs target lh $a0 + move $s3,$a0 x1 missing insn) and inner cursor base (candidate s0=child base, a1=s0+12 per iter, loads from a1 vtx-first; target s0=child+12, a1=move s0, lh a2,-6(s0) then lh v0,-4(s0)). This session re-tried cursor rewrites: struct cursor child++/row->count =1110, u8* cur+=0x3C body=1560, s16* cur=1560, u8* cur+= in for-update=1465 (all confirmed worse, do not repeat). Variant1 detail: using row->count in condition DOES flip count load to lh $a0,(cursor) matching target, but register allocation cascades (row cursor s2->s3, j s1->s2, dual IVs s1=child+6/s0=child+12) because it was combined with struct-cursor rewrite. Next step: UNTESTED isolation test - keep baseline child[j].mtx indexing and n declaration exactly, change ONLY the loop condition from j<n to j<row->count and delete `n=row->count;`, then measure; if allocation holds this may add the move $s3,$a0 and fix blez operand, leaving only cursor-offset rows. After that, separately try to shift IV initial value by spelling matrix as (u8*)&child[j]+12 or making child point at mtx field via cast while keeping child[j] indexing syntax.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796765145.7320697,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Deep permuter: score 410 \u2192 410; 0 improvements; 2349 candidates tested; 0 cached skips; 0 rejected; 1325s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673952",
+  "created_at": 1796780789.1702647,
+  "score_before": 410,
+  "score_after": 410
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Baseline 410 (rev d649da36b796e5f24bf6) restored. Residual vs target: (1) count load dest: target lh $a0,0($s2); blez $a0; addu $s3,$a0,$zero vs candidate lh $s3 directly (1 missing move, insn count 69 vs 70); (2) inner cursor: target $s0 = childBase+0xC preset, $a1=$s0 before loop and in bnez delay, loads lh $a2,-6($s0) then lh $v0,-4($s0), step addiu $s0,0x3C; candidate $s0=child base, $a1=$s0+0xC recomputed per iteration, step via index scaling. Deep Permuter previously exhausted 2349 candidates at 410; this session's 6 additional variants all worse (see next_experiment). The if(n>0) guard did produce an $a0-style load but shifted s-reg allocation everywhere (875).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796862334.1008923,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Best 410 (rev d649da36). Swapping the order of `child = &model->children[row->first];` and `n = row->count;` regressed to 1155 (row base pointer moved from &row->count to &row->vtx). At 410 remaining diffs: target loads count into $a0 then copies to $s3 (`move $s3,$a0`) because n is live across the jal; ours allocates n directly to $s3. Also target's inner loop keeps matrix cursor in $s0 and passes $a1=$s0. No improvement found.\n\nBest 410 kept (rev d649da36). One experiment this session: swapping `child`/`n` assignment order regressed to 1155. Remaining diff is register allocation of the inner-loop bound (target: count in $a0 then `move $s3,$a0`; ours: n directly in $s3) plus the matrix cursor ($s0/$a1 in target). Session context nearly exhausted, so handing off.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796943235.811536,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Reverified score 410. The inner count loads straight into s3, where ROM uses a0 through the guard then copies to s3; matrix bias and call prep also differ. Explicit pre-incremented biased-matrix do/while recovered inner load order but scored 575. Post-call induction variants scored 1256/1376; typed Child pointer variant 1275 also shifts outer row induction bias from +6 to +10. Next step: test a scoped signed halfword count carried into the loop while keeping the saved outer row induction and matrix expression unchanged.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797035941.8735669,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Backend down: compile_and_diff x2, compile_patch x1 all failed with tool.execution errors; no source/score/revision changed. STRONG UNTESTED FIX: prototype review flagged the candidate's `void func_8023EA30(void*,void*,s32,void*)`; the matched definition is `void func_8023EA30(s8 *out, f32 *m, s16 n, s8 *in)` (seen in matched func_8023EA30). Use s8* dst/src with indices*8, f32* mtx advanced +0x10 per row, s16 n. Full corrected C was submitted to compile_and_diff but never judged. Register diff: target loads inner count with `lh $a0,0($s2)` BEFORE `blez $a0` then copies `addu $s3,$a0,$zero`; candidate loads straight into s3 (prior handoff says this differs). Try a separate guard temp. Layout confirmed: row base = model->rows+6; count +0, unk4 -2, vtx +2, first +4 (u16); child = children + first*0x3C + 0xC; inner stride 0x3C; outer mtx += 0x40 and row += 0xC.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797482796.7840617,
+  "score_before": 180,
+  "score_after": 180
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Score 180 (97.4%), 8 differing rows, all one root cause: target loads row->count into caller-saved $a0, tests `blez $a0`, then `addu $s3,$a0,$zero` copies the bound into a saved reg with `addu $v1,$v1,$v0` in the blez delay slot; my best loads count directly into $s3 and puts the addu before the branch. The init also swaps: target `addiu $s0,$v1,0xC; addu $a1,$s0,$zero` vs mine `addiu $a1,$v1,0xC; move $s0,$a1`. Tried and rejected: plain `for (j=0;j<n;j++)` = 400; `s32 bound = n` copy variant = 535 (also moves `move $s1,$zero` after the loads and loads count into $v0); `s16 n` = 535 historically; condition forms `if (n>0)` / `if (row->count>0)` compile byte-identically to `if (j<n)` (all 180); earlier branch_orientation (31 trials), one_shot_scope (6), structured_backedge (4) all 0 improvements. Local repair families scratch_role_reuse/parameter_carriers/dead_copy_source declined as not applicable. 686 other local repair proposals remain untried.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797501934.3801377,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_8023EB4C",
+  "text": "Verified best 01d3fca333eab3d951c1 score 5 default sn-n64-281 profile. child = matrix + 0x3C fixes initial copy but increment reads a1 instead of s0. Baseline child += 0x3C score 10 reversed initial copy due to GIV reduction. Promising 232daf39464b31d1aacf score 20 uses next = child + 0x3C before call, child = next; matrix = child after call, correct registers but two lh reversed. Try scheduling n2 before v via s16 n2 or volatile loads. Top capture spills, shared goto adds jump, typed matrix neutral.",
+  "by": "codex-gpt-6.3-astra-high-53",
+  "created_at": 1797736680.627954,
+  "score_before": 10,
+  "score_after": 5,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
  }
 ]
