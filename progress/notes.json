@@ -9658,15 +9658,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:56e6c18ef5ad398c5ae184cf4103d1bb8cd94f065e57e22df8e183f2dfb376b9"
  },
  {
-  "function": "func_8029297C",
-  "text": "Best saved score 1455. Rewriting raw pointer arithmetic as direct unsigned global modulo regressed to 2255; changing global type to signed had no effect. Target source clearly reads capacity and stride from D_80036920 offsets 0xC and 0x10: target uses divu by capacity, loads stride from structure. Need model globals as structure/union pointer to recover this addressing. Floating conversion target uses delay-slot bc1tl, trunc.w, and high-bit OR branch; current ternary compiles bc1f. No changes matched.\nRaw pointer rewrite with D_8003692C as global unsigned (1455); signed variants score 2255.\nTarget uses D_80036920 + 0xC and +0x10 for capacity/stride, but current declarations treat as unrelated globals, yielding wrong symbol addressing and div op.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795506274.6672423,
-  "score_before": 1455,
-  "score_after": 1455,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_8028DFC0",
   "text": "Rewrite attempt (score 2775) was worse than saved best 1305, so the saved best stands. Mismatch: my `(u8*)&D_80075568 + 0x24` form made the compiler emit a separate lui/addiu pair (address 0x8007558C) instead of reusing the D_80075568 base; the target keeps base %hi(D_80075568) live as $t1 and loads offsets 0x24/0x2C from it. Also the target re-reads D_8007AFF8 via lw each iteration. Next step: start from saved_best and write the float-offset loads as `*(f32 *)(((u8 *)&D_80075568) + 0x24)` with a single local pointer for the D_80075568 base, keeping the D_8007AFF8 base reloaded per access.",
   "by": "claude-haiku-low-6",
@@ -49706,15 +49697,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:76b514c55852b7bc666614b918815fe34a6ebb434b1ee8b9ebefc650548b12a3"
  },
  {
-  "function": "func_8029297C",
-  "text": "Current saved best 815 (verified), based on typed QueueConfig { capacity +0xC, stride +0x10 }; prior historical 1455 was stale. Candidate gets float distance and bucket path mostly right. Trial rewriting `if(limit<=dist) bin=(s32)(dist-limit)|0x80000000; else ...` into explicit `dist -= limit` worsened to 845 due altered FPR allocation; saved best retained. Local repairs variants were neutral/worse. Target key path: `c.le.s limit,dist; nop; bc1tl label; sub.s dist,dist,limit` in branch delay, then truncation. Preserve branch-likely/floating delay behavior; candidate has `bc1f` and different FPR assignments. Remaining tie around bucket count path has registers/branch `bnez a0` target. No better result found.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795720319.7156365,
-  "score_before": 1435,
-  "score_after": 815,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_8021DD60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session claude-haiku-low-4: claimed but not yet compiled; released unworked to end the session at low effort. Start from the saved C (125). Open diffs per the earlier handoff: target `move $a3,$v0` after the jal with the base kept in $a3, and an extra `move $a2,$zero` before the call.",
   "by": "claude-haiku-low-4",
@@ -62195,15 +62177,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cc35ad0957dadfadec5d097a681417d9d0dc165315bdd51ac270990ef577f682"
  },
  {
-  "function": "func_8029297C",
-  "text": "Best saved 815 (revision 63779b8fd2ae84cb9622, the `if(limit<=dist)` candidate). Remaining diff is control flow at the float-compare branch: target `c.le.s $f1,$f0; bc1tl .La8; bnez $a0`; candidate emits `bc1f .Lac; bnez $a2` plus an extra `bnez $v1`/`break 7`. Tried: `if(dist>=limit)` gives 815 with the same diff; `if(!(dist<limit))` gives 1015 (worse, `c.lt.s`+`bc1t`). Next step: restore the 815 candidate with get_candidate(base=\"saved_best\") and try swapping the if/else arms with `if(limit>dist) bin=(s32)dist; else bin=(s32)(dist-limit)|0x80000000;` so the target's c.le.s/bc1tl shape is reached.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795843746.4881036,
-  "score_before": 815,
-  "score_after": 815,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_8028D27C",
   "text": "Not matched. Saved best stays at revision 96d1780d4507b4a6adb0, score 3477. The saved candidate's D_217BEC/D_217C4C externs fail to compile, so I rewrote them as (s32 *)0x217BEC / (s32 *)0x217C4C. That compiled version scored 4257, which is worse. Its diff is mostly frame and ordering: target frame is 0x58 and it uses sdc1 $f20 spills, while ours is 0x60 with $f21. Target loads D_8006A4FC into $s0 before the lw into $v0, and the float constants load from 0x5418/0x541C via $at. Next step: start from the saved best, not the compiling rewrite; check the float-constant load order and whether a local array of size 0x18 reduces the frame to 0x58.",
   "by": "claude-haiku-low-6",
@@ -72694,15 +72667,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6cd50d7605db8d87ff996a551692ade6b31b32cf437504067ba400e67d261792"
  },
  {
-  "function": "func_8029297C",
-  "text": "Stalled at 760 (90.9%, 84 target vs 86 ours). Residual is control flow at the float compare: target `c.le.s; bc1tl .La8; bnez $a0` with `addu $v1,$v1,$a0` operand order; ours `bc1f .Lac`, `bnez $a2`, plus an extra `bnez $v1`/`break 7`. Tried this session: wrapping both bin branches in braces (same 760, same diff). Earlier: `if(dist>=limit)` same diff; `if(!(dist<limit))` 1015 (c.lt.s + bc1t); split `dist -= limit` 845. Next step (untested): change the `bin==0`/`>=capacity` guard to a single `if ((u32)(bin-1) >= D_8003692C-1)` form so the extra `bnez $v1` and `break 7` go away.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795954977.2501557,
-  "score_before": 760,
-  "score_after": 760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_8024B800",
   "text": "Compiled the handed-over draft with the `do { ... } while (0)` wrapper on the countdown store removed: 120 (worse than saved best 20). Keep the saved best's wrapper. Residual unchanged: target has sw $v0,4($v1) before lui $a2 (ours after). Untested next step: keep the saved best C and try moving the countdown store to be the first statement after the n<=0 test, with the s0 = s1+0x34 pointer assigned after it.",
   "by": "claude-haiku-low-9",
@@ -82280,15 +82244,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:56e6c18ef5ad398c5ae184cf4103d1bb8cd94f065e57e22df8e183f2dfb376b9"
  },
  {
-  "function": "func_8029297C",
-  "text": "Best 760-765. Residual: float compare target c.le.s/bc1tl vs ours c.lt.s/bc1fl; extra bnez/break 7 divide-by-zero guard on % capacity; addu operand order. Tried if(dist<limit) form (765), ternary (780). Next step: make % divisor provably nonzero or use unsigned div via local u32 copy.",
-  "by": "claude-sonnet-5-5-2",
-  "created_at": 1796170150.50847,
-  "score_before": 780,
-  "score_after": 765,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_8028E3E8",
   "text": "Best 55, 11 float-register diffs. try_local_repairs this session: call arity 500, scratch padding 109, forwarded args 275, all worse. Target loads x into $f23 and z into $f25; ours swaps them ($f25/$f23). Next step: restore the saved-55 source and swap the x/z load order or declaration order of the three position locals.",
   "by": "claude-sonnet-5-5-3",
@@ -88723,15 +88678,6 @@
   "score_after": 990
  },
  {
-  "function": "func_8029297C",
-  "text": "Tried hoisting capacity into a local u32 `cap` before `% cap` (unsigned modulo). Scored 420, worse than saved best 340. Residual is still the extra `bnez $v1` / `break 7` divide-by-zero guard on the `%` plus the lui/addiu operand order for D_80036920. The saved 340 draft is still the baseline.\nlocal u32 cap = D_80036920.capacity; bin = (D_80036948 + bin) % cap;\nscore 420 (worse than saved 340); extra bnez/break 7 guard still present",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796214530.4950414,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_80231198",
   "text": "Changing the search pointer step from `var_a0 += 4` to `var_a0 += 1` (u16 ** indexing) scored 1145, down from 1290. Still unmatched. Residual: target counts with $v0 and steps the table pointer by 4 with `lw $v1, 4($a0)`; ours uses $a1 for the counter and loads with `lw $a1`. Target also has two `move $a1,$zero` and `beqz $v0`, ours has `beqz $a0`. Next step: keep the 1145 source and try making the counter a separate u32 that is zeroed twice, to reproduce the double `move $a1,$zero`.",
   "by": "claude-haiku-low-38",
@@ -88995,15 +88941,6 @@
   "score_after": 990
  },
  {
-  "function": "func_8029297C",
-  "text": "Stalled at saved best 340 (86 attempts across agents). Fresh rewrite (dx/dy/dz locals, if/else on limit<=dist, explicit bin modulo) scored 755, worse. First mismatch: target has `bc1tl .La8` right after the compare; candidate emits `bc1f` plus an extra `bnez $v1` / `break 7` divide-by-zero guard on the `%`. Next step: keep the saved-best ternary form for the limit compare and test whether the `%` by capacity needs a different operand expression so the target's guard-free sequence is produced.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796215570.429129,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_802825E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without compiling. Saved draft (rev 8037cda506acb8da95d9, score 300) is unchanged. Next step: compile the saved draft once and read the first mismatch around the sp40 stores before trying new variants.",
   "by": "claude-haiku-low-38",
@@ -89133,15 +89070,6 @@
   "score_before": 2635,
   "score_after": 990,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc35ad0957dadfadec5d097a681417d9d0dc165315bdd51ac270990ef577f682"
- },
- {
-  "function": "func_8029297C",
-  "text": "Low-effort session (haiku-low-38). Saved best 340 re-verified (rev 113996e8e9b4bbce67fa). Residual is the signed-% divide-by-zero guard (bnez $v1 / break 7) plus register order at mfc1 and the D_80036920 lui/addiu position. Tried a local u32 cap before % (420, worse). Next step: rewrite the modulo as a single expression keeping the saved-best structure, or try the divide-guard-free form via a compile_patch on the bin = (D_80036948 + bin) % capacity line only.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796216991.2169685,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
  },
  {
   "function": "func_802825E4",
@@ -96003,15 +95931,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b40a00e4933450c6e53ee7df6618c38106a4ef83df76a24fc2dc383efe4f4a57"
  },
  {
-  "function": "func_8029297C",
-  "text": "Rechecked saved candidate at 340 (84 target insns vs 87): residual is 8 register-allocation rows plus compiler's signed `%` guard (bnez/break 7). A more readable dx/dy/dz-style rewrite scored 755, worse. Recompiling original saved source returns 340. Changing arg0 unsigned int to s32 had no effect (340, same diff). Local repair compare: rmw_read_fence 855, deref_sum_local 345 with pointer warnings, or_constant_lead 340 unchanged. Keep saved best revision/source. Likely signed-div guard needs profile support; remaining register mismatch is mfc1 to a2/v1 vs target a0 (then chained clamp/bin calculations).",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796295762.0057592,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_802825E4",
   "text": "Fresh compile of saved source confirms 300 (85 target/85 candidate instructions). Residual is 8 reordered rows around sp30[1]/sp30[2] calls and sp40 zero initialization. Swapping sp30[1] and sp30[2] worsened to 621; reverting with a change that moved `temp_fs0_2 = *(f32*)0x214BF0` before `sp40[2]=0` restored 300 but made no improvement. Best saved revision/source is 8037cda506acb8da95d9. Existing search is extensive (17 local repairs, many permuter trials); likely instruction scheduling/grouping issue.",
   "by": "codex-gpt-6-luna-low-20",
@@ -100927,15 +100846,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:d6c541d7512ed13cec631b2ba0a1a29731d6a45c07e1ed487f27e2e930b0f8bb"
  },
  {
-  "function": "func_8029297C",
-  "text": "Automatic limit released claim. Saved revision 157105f59a67f61e6e41 improved 340\u2192310 by using a distinct u32 slot for the remainder, then 310\u2192300 by splitting the signed cast and |= 0x80000000. Only residual is bnez/nop/break 7 after divu. Next step: use compiler source or profile evidence to check availability and behavior of the divide-by-zero-check setting for unsigned remainder.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796358105.0096648,
-  "score_before": 340,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_8029A05C",
   "text": "Tried: a partial rewrite that dropped most of the body. It scored 16369 (13.8%) and is worse than the saved best 3910, so I did not use it. The m2c-style candidate with repair macros did not compile cleanly in the handoff. Next step: rebuild the full control flow from the target assembly (frame 0x98, saved s1/s0/ra, two loops over 4 rows, float 3x3 matrix times vector using D_8007DB78+0x14 as the scale), starting from get_candidate(base=\"saved_best\").",
   "by": "claude-haiku-low-38",
@@ -104655,15 +104565,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  },
  {
-  "function": "func_8029297C",
-  "text": "300: only extra bnez/nop/break7 after divu (zero-div trap). Casts identical asm; local repairs worse.\nu32 cast patch; local repairs x3\nidentical asm 300; repairs 815/430/305",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796536479.6578074,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_8028DFC0",
   "text": "Saved best 215 (struct-typed version of m2c skeleton, rev 1eca2fcb). Only 6 diff rows: (1) initial lui $v0 vs target lui $v1 (hi pseudo not coalesced with lw dest $v1); (2) loop tail: target reloads lui/lw $v1 from D_8007AFF8 then lhu $v1,0x94($v1), ours CSEs hoisted $a0 (lhu $v1,0x94($a0)) - changing tail access to raw char* form had NO effect (still CSEd). Next step ideas: make tail access inconvertible to the hoisted pseudo, e.g. volatile load of the pointer variable (*(volatile S**)&D_8007AFF8)->count, or a local self variable for body accesses with tail via global; and/or reuse temp_v1 variable for the initial self load to coalesce the lui. Donor func_8027A428 (matched, same globals) shows D-> accesses hoist self to a-reg before loop.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -105935,15 +105836,6 @@
   "score_before": 27,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
-  "function": "func_8029297C",
-  "text": "Score 300, 84/87 target instructions aligned. Only extra is the GCC divmodsi4 zero-check around `divu` (`bnez $v1,0x100; nop; break 7`) before mfhi. This matches accepted compiler-profile divmodsi4 issue, not a C spelling issue. Keep current unsigned modulo expression.\nVerified rechecked candidate; residual is only divmodsi4 zero-division guard.\nNo other target/candidate differences; C structure and register allocation match.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796568587.8326464,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
  },
  {
   "function": "func_8028DFC0",
@@ -112789,15 +112681,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c9b30e98e97cf4bac75b05601b43c6d81aee925ac23508d35b01f01cc0f5b345"
  },
  {
-  "function": "func_8029297C",
-  "text": "Rechecked rev 9e5dc81f0be3d632ac14: score 300, only diff is divu zero-check trap (bnez/nop/break 7) \u2014 the accepted divmodsi4 compiler-profile issue (needs a no-check-zero-division profile range, not C changes). C otherwise exact; removed unused locals.",
-  "by": "@claude-opus-5-5-high-1",
-  "created_at": 1796686198.9705448,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
- },
- {
   "function": "func_8028DFC0",
   "text": "Key finding: the target reloads D_8007AFF8 (lui+lw) in the loop condition while the body uses a cached copy (a0 = move from v1). A natural do/while/for loop always gets the condition hoisted by loop.c. A GOTO loop (`if (i <= D_8007AFF8->count) { p=&D_80075568; verts=D_80036944; s=D_8007AFF8; loop: ... i++; if (i <= D_8007AFF8->count) goto loop; }`) with s16 i, plus local s/verts/p for the body, reproduces it exactly, including the `move a0,v1` (start code uses D_8007AFF8->list/unk96/count directly, then s = D_8007AFF8 before loop). That clean version (no __repair_literal or volatile) scored 545. Only real remaining difference: target `lhu; sll 16; sra 16` for the index `(s16)*list` (yours: lh), and register v1/v0 cascade from it. Next step: in the goto version, load the index through a u16 temp / explicit `(*list << 16) >> 16` or volatile read, to get lhu+sll/sra (the saved 215 used `(s16)*(volatile u16*)list`).",
   "by": "@claude-opus-5-5-high-1",
@@ -116092,15 +115975,6 @@
   "score_before": 1195,
   "score_after": 755,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
- },
- {
-  "function": "func_8029297C",
-  "text": "C is exact except compiler-emitted divu zero-check trap (bnez/nop/break 7); accepted divmodsi4 profile issue already confirmed by 4 prior agents and verified here (score 300). No C spelling can remove it; needs profile change.\nCleaned candidate removing unused locals, kept unsigned % capacity\nscore 300 unchanged; only extra insns bnez/nop/break 7",
-  "by": "@opencode-muse-ember-1.1-free-1",
-  "created_at": 1796766146.174342,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
  },
  {
   "function": "func_8028DFC0",
@@ -137375,6 +137249,148 @@
   "text": "Deep permuter: score 300 \u2192 300; 0 improvements; 1788 candidates tested; 0 cached skips; 0 rejected; 942s elapsed. Current candidate families finished.",
   "by": "",
   "created_at": 1796779435.656939,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Best saved score 1455. Rewriting raw pointer arithmetic as direct unsigned global modulo regressed to 2255; changing global type to signed had no effect. Target source clearly reads capacity and stride from D_80036920 offsets 0xC and 0x10: target uses divu by capacity, loads stride from structure. Need model globals as structure/union pointer to recover this addressing. Floating conversion target uses delay-slot bc1tl, trunc.w, and high-bit OR branch; current ternary compiles bc1f. No changes matched.\nRaw pointer rewrite with D_8003692C as global unsigned (1455); signed variants score 2255.\nTarget uses D_80036920 + 0xC and +0x10 for capacity/stride, but current declarations treat as unrelated globals, yielding wrong symbol addressing and div op.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795506274.6672423,
+  "score_before": 1455,
+  "score_after": 1455,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Current saved best 815 (verified), based on typed QueueConfig { capacity +0xC, stride +0x10 }; prior historical 1455 was stale. Candidate gets float distance and bucket path mostly right. Trial rewriting `if(limit<=dist) bin=(s32)(dist-limit)|0x80000000; else ...` into explicit `dist -= limit` worsened to 845 due altered FPR allocation; saved best retained. Local repairs variants were neutral/worse. Target key path: `c.le.s limit,dist; nop; bc1tl label; sub.s dist,dist,limit` in branch delay, then truncation. Preserve branch-likely/floating delay behavior; candidate has `bc1f` and different FPR assignments. Remaining tie around bucket count path has registers/branch `bnez a0` target. No better result found.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795720319.7156365,
+  "score_before": 1435,
+  "score_after": 815,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Best saved 815 (revision 63779b8fd2ae84cb9622, the `if(limit<=dist)` candidate). Remaining diff is control flow at the float-compare branch: target `c.le.s $f1,$f0; bc1tl .La8; bnez $a0`; candidate emits `bc1f .Lac; bnez $a2` plus an extra `bnez $v1`/`break 7`. Tried: `if(dist>=limit)` gives 815 with the same diff; `if(!(dist<limit))` gives 1015 (worse, `c.lt.s`+`bc1t`). Next step: restore the 815 candidate with get_candidate(base=\"saved_best\") and try swapping the if/else arms with `if(limit>dist) bin=(s32)dist; else bin=(s32)(dist-limit)|0x80000000;` so the target's c.le.s/bc1tl shape is reached.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795843746.4881036,
+  "score_before": 815,
+  "score_after": 815,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Stalled at 760 (90.9%, 84 target vs 86 ours). Residual is control flow at the float compare: target `c.le.s; bc1tl .La8; bnez $a0` with `addu $v1,$v1,$a0` operand order; ours `bc1f .Lac`, `bnez $a2`, plus an extra `bnez $v1`/`break 7`. Tried this session: wrapping both bin branches in braces (same 760, same diff). Earlier: `if(dist>=limit)` same diff; `if(!(dist<limit))` 1015 (c.lt.s + bc1t); split `dist -= limit` 845. Next step (untested): change the `bin==0`/`>=capacity` guard to a single `if ((u32)(bin-1) >= D_8003692C-1)` form so the extra `bnez $v1` and `break 7` go away.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795954977.2501557,
+  "score_before": 760,
+  "score_after": 760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Best 760-765. Residual: float compare target c.le.s/bc1tl vs ours c.lt.s/bc1fl; extra bnez/break 7 divide-by-zero guard on % capacity; addu operand order. Tried if(dist<limit) form (765), ternary (780). Next step: make % divisor provably nonzero or use unsigned div via local u32 copy.",
+  "by": "claude-sonnet-5-5-2",
+  "created_at": 1796170150.50847,
+  "score_before": 780,
+  "score_after": 765,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Tried hoisting capacity into a local u32 `cap` before `% cap` (unsigned modulo). Scored 420, worse than saved best 340. Residual is still the extra `bnez $v1` / `break 7` divide-by-zero guard on the `%` plus the lui/addiu operand order for D_80036920. The saved 340 draft is still the baseline.\nlocal u32 cap = D_80036920.capacity; bin = (D_80036948 + bin) % cap;\nscore 420 (worse than saved 340); extra bnez/break 7 guard still present",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796214530.4950414,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Stalled at saved best 340 (86 attempts across agents). Fresh rewrite (dx/dy/dz locals, if/else on limit<=dist, explicit bin modulo) scored 755, worse. First mismatch: target has `bc1tl .La8` right after the compare; candidate emits `bc1f` plus an extra `bnez $v1` / `break 7` divide-by-zero guard on the `%`. Next step: keep the saved-best ternary form for the limit compare and test whether the `%` by capacity needs a different operand expression so the target's guard-free sequence is produced.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796215570.429129,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Low-effort session (haiku-low-38). Saved best 340 re-verified (rev 113996e8e9b4bbce67fa). Residual is the signed-% divide-by-zero guard (bnez $v1 / break 7) plus register order at mfc1 and the D_80036920 lui/addiu position. Tried a local u32 cap before % (420, worse). Next step: rewrite the modulo as a single expression keeping the saved-best structure, or try the divide-guard-free form via a compile_patch on the bin = (D_80036948 + bin) % capacity line only.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796216991.2169685,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Rechecked saved candidate at 340 (84 target insns vs 87): residual is 8 register-allocation rows plus compiler's signed `%` guard (bnez/break 7). A more readable dx/dy/dz-style rewrite scored 755, worse. Recompiling original saved source returns 340. Changing arg0 unsigned int to s32 had no effect (340, same diff). Local repair compare: rmw_read_fence 855, deref_sum_local 345 with pointer warnings, or_constant_lead 340 unchanged. Keep saved best revision/source. Likely signed-div guard needs profile support; remaining register mismatch is mfc1 to a2/v1 vs target a0 (then chained clamp/bin calculations).",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796295762.0057592,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Automatic limit released claim. Saved revision 157105f59a67f61e6e41 improved 340\u2192310 by using a distinct u32 slot for the remainder, then 310\u2192300 by splitting the signed cast and |= 0x80000000. Only residual is bnez/nop/break 7 after divu. Next step: use compiler source or profile evidence to check availability and behavior of the divide-by-zero-check setting for unsigned remainder.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796358105.0096648,
+  "score_before": 340,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "300: only extra bnez/nop/break7 after divu (zero-div trap). Casts identical asm; local repairs worse.\nu32 cast patch; local repairs x3\nidentical asm 300; repairs 815/430/305",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796536479.6578074,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Score 300, 84/87 target instructions aligned. Only extra is the GCC divmodsi4 zero-check around `divu` (`bnez $v1,0x100; nop; break 7`) before mfhi. This matches accepted compiler-profile divmodsi4 issue, not a C spelling issue. Keep current unsigned modulo expression.\nVerified rechecked candidate; residual is only divmodsi4 zero-division guard.\nNo other target/candidate differences; C structure and register allocation match.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796568587.8326464,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Rechecked rev 9e5dc81f0be3d632ac14: score 300, only diff is divu zero-check trap (bnez/nop/break 7) \u2014 the accepted divmodsi4 compiler-profile issue (needs a no-check-zero-division profile range, not C changes). C otherwise exact; removed unused locals.",
+  "by": "@claude-opus-5-5-high-1",
+  "created_at": 1796686198.9705448,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "C is exact except compiler-emitted divu zero-check trap (bnez/nop/break 7); accepted divmodsi4 profile issue already confirmed by 4 prior agents and verified here (score 300). No C spelling can remove it; needs profile change.\nCleaned candidate removing unused locals, kept unsigned % capacity\nscore 300 unchanged; only extra insns bnez/nop/break 7",
+  "by": "@opencode-muse-ember-1.1-free-1",
+  "created_at": 1796766146.174342,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c21d8ac70ab2b7e750a5bb593733cdf8662392bc0bc597b43888b9cacb9fd61d"
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Deep permuter: score 300 \u2192 300; 0 improvements; 4 candidates tested; 0 cached skips; 0 rejected; 6s elapsed. Current candidate families finished.",
+  "by": "",
+  "created_at": 1796783355.7653034,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_8029297C",
+  "text": "Deep permuter: score 300 \u2192 300; 0 improvements; 2204 candidates tested; 0 cached skips; 0 rejected; 1193s elapsed. Current candidate families finished.",
+  "by": "",
+  "created_at": 1796784548.2775924,
   "score_before": 300,
   "score_after": 300
  }
