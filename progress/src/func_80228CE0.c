@@ -50,13 +50,20 @@ void func_80228CE0(void)
     }
     do {
         font = 0;
-        if (str[0] == '/') {
-            if (str[1] == 'f') {
-                font = 3;
-                str += 2;
+        {
+            u8 *out;
+            if (str[0] == '/') {
+                out = buf;
+                if (str[1] == 'f') {
+                    font = 3;
+                    str += 2;
+                }
+                goto parse_line;
             }
+            out = &buf[0];
+parse_line:
+            str = func_80228CA0(out, str);
         }
-        str = func_80228CA0(buf, str);
         func_802214F8((s32)D_8002D180[font], buf, (s16)(s32)y, 0xFF, 0xFF, 0xFF, 0xFF);
         y += (f32)(D_8002D180[font]->h & 0x7F);
         if (y <= 0.0f) {

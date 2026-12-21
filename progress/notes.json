@@ -9571,15 +9571,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:1098fd5d953f34416e7d502cdcb5840a5757b453a38ad3e04a80ca1e3300d1b6"
  },
  {
-  "function": "func_80228CE0",
-  "text": "Best 2915 (76.4%) is the m2c-style draft using D_80059670 as an s32 global with M2C_FIELD-style byte-offset access. Target stack frame is 0x140 with saves of $s0,$s1,$ra,$s2-$s4 (no $s5-$s7); both candidates use 0x148/0x150 frames. Tried: declaring D_80059670 as u8[] with array indexing (4235, worse). Target loads &D_80059670 once into $s0 via lui/addiu, so the struct should be a pointer based at that address.\nNext step: restore saved_best, then reduce live locals so the frame is 0x140 with only four s-saves (drop the var_s0/temp_s0 lifetime across the loop), and try the `if (var_s1[0]==0x2F && var_s1[1]==0x66)` branch as a separate block.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795505769.7230072,
-  "score_before": 2915,
-  "score_after": 2915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
- },
- {
   "function": "func_802B6E54",
   "text": "Blocked: the jr at line 43 dispatches through jtbl_216B50 (sltiu 0x12, so 18 cases on kind-1), and the project has no bytes for that table, so m2c can't draft it. The current candidate is an empty stub (score 6405). Next step: import the jump table bytes for jtbl_216B50 (memory_regions or imported data), then redraft from the brief and work the switch.",
   "by": "claude-haiku-low-3",
@@ -51327,15 +51318,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:0fa5e220a5f7ebb35fad218043907e1e39b6761946c2241b5b438a16b56a5b89"
  },
  {
-  "function": "func_80228CE0",
-  "text": "Rechecked saved baseline at 2915 (76.4%). Fixed missing D_8002C112 extern; exact same score. Tried local repair families (field width, loop backedge, record layout, branch orientation, signedness, address temporary): equal-score variants except explicit backedge (3315) and branch orientation (4015), all discarded. Tested D_8002D180 as u32[] (3065; correct base scale is byte pointer) and D_80059670 as s8[] (4130; relocation becomes base+4), both regressed. Best retained is revision 5d12473d1cb12d161756 / 2915. Mismatches center on ABI/frame (target frame 0x140 saves s0-s4, ra, fs0; draft frame 0x148/150 and extra saved regs) and global base expression (target materializes &D_80059670, loads offsets from it). Target loop has three-element rendering table index scaling sll s0,2 and D_8002C112 u16 termination; stay with D_8002D180 byte array since u32 changes index shift to 4. No exact match. Threshold exceeded (8 no-improvement compiles).",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795708471.9870813,
-  "score_before": 2915,
-  "score_after": 2915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
- },
- {
   "function": "func_802DE1B0",
   "text": "Plateau: saved best 3420 (rev 7b3e8ba96dba0e66f1bb) still the best. Frame differs: target 0x58 with saved s2,s3,s5,s7,ra; ours 0x50. Target keeps arg2 in $s7, arg3 in $s4, arg0 in $s2 across the loop. Tried this session: hoisting the loop bound into a local `n = arg0->unk_50` -> 4185 (worse, reordered compares and branch-target rows). Untested next step: hoist arg2/arg3 into locals before the loop so the compiler assigns them to saved registers, then recompile from the saved best.",
   "by": "claude-haiku-low-2",
@@ -63972,15 +63954,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
  },
  {
-  "function": "func_80228CE0",
-  "text": "Saved best rechecked at 2915. Candidate frame is 0x148 versus target 0x140, saves s0-s4 and ra shifted +8 relative to target; target also saves s1..s4 and ra exact offsets listed in assembly. Tested sp20 extent 0xF8 (2920) and restored 0x100 (2915). Header global address-table variants did not improve; prior history reports extensive failed global/frame/local repairs. No look-alikes found. Remaining score limited by frame/local allocation and control-flow/register divergence.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795821547.2420516,
-  "score_before": 2915,
-  "score_after": 2915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
- },
- {
   "function": "func_8022D538",
   "text": "104-byte loop writing two s32 values to D_8002C114 with a D_800597B0 addend, then D_8002C11C = D_800597B4. Saved best (score 300, 88%) is the do/while with inline_fn. Rewriting as a plain unrolled body with direct D_8002C110*D_8002C112 product scored 705, worse. Remaining diff: target does `move $a2,$zero` and keeps the counter in a2, loads D_8002C110/D_8002C112 once up front, and uses `bnez $v0,0x28`; saved best has `bnez` at 0x18. Next step: try_local_repairs on saved best for the counter register and load hoisting; keep the loop structure.",
   "by": "claude-haiku-low-1",
@@ -64201,15 +64174,6 @@
   "score_before": 2124,
   "score_after": 2124,
   "handoff_inputs": "52c8f0f39b3e6a27b1cbbb8d3dd71e9c7dc689d742149aa1658bb953ecdcd89f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6a7714b28af5b6e5ec5c5c36899a1052377346d487206ccb1831d7573c5d0d44"
- },
- {
-  "function": "func_80228CE0",
-  "text": "Not matched. Best stays 2915 (76.4%, 124 vs 125 insns). Tried this session: loop variable changed to u8* (rev 0d683b33da3758c0e900): still 2915, same diff. Key remaining diff: target computes the global base as a pointer, `lui $v0,%hi(D_80074BC0)` then `addiu $s0,$v0,%lo(D_80059670)` with $s0 kept as the base for the lwc1/lw field accesses at 8/4/0xc; ours loads `lw $v1,%lo(D_80059670)($s0)` and reads fields through $v1. Frame 0x140 target vs 0x148 ours, and ours spills s5 at 0x134 where target spills ra there. Next step: untested, make D_80059670 a local pointer `u8 *base = (u8*)D_80059670` used for all field reads/writes (the target's addiu base), and check whether it changes the frame to 0x140 before tuning registers.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795822811.5054233,
-  "score_before": 2915,
-  "score_after": 2915,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
   "function": "func_8028C0E8",
@@ -75265,15 +75229,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8b7f8174de88a524db5962b55203af131b911241643d3c7a54f91dfefdc03510"
  },
  {
-  "function": "func_80228CE0",
-  "text": "Still 2300 (81.4%). Compiled the handoff step (base pointer local, reordered decls) at revision 8337c2908736: no change in score. Remaining diff: target spills s0 at 0x120($sp) and saves ra at 0x134; candidate uses s2 at 0x130 and has no ra save, plus D_8002D180 loaded via lui/lbu twice. Next step: try saving the func_802214F8 result pointer into a separate local instead of re-dereferencing temp_s0, to force the s0 base live across the call.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795937199.8618417,
-  "score_before": 2300,
-  "score_after": 2300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
- },
- {
   "function": "func_8025AAE4",
   "text": "Current best revision 01baebb0ce4bafd777c5 rechecked at score 1787 (90.4%, target 188 insns, candidate 186); this improves on saved candidate 1805. Restored saved_best, verified s32 sp30[8] score 1805; expanding to s32 sp30[9] improved to 1787. Explicit sp30[7]=0 was worse (1915). Target starts addiu sp,-0x90 then lui D_203964 before saves; target copies seven words from D_203964 into stack words at sp+0x30..0x48. `read_data(0x203960,0x50)` failed: address is not in loaded ROM part. Residual has 19 target sites removed, 2 introduced, 49 remaining; target stores generated trig results at sp+0x50 whereas candidate uses sp+0x58. Next try recovering frame/stack mapping and direct-data reference from function-specific evidence; inspect assembly around rows 15-20 and stack scratch use, preserving revision 01baebb0ce4bafd777c5.",
   "by": "codex-gpt-6-luna-low-1",
@@ -84020,15 +83975,6 @@
   "score_before": 2431,
   "score_after": 2431,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5c748adf381425100fc24a464e0635c38332652cb7ae124220a03d27d75c09bb"
- },
- {
-  "function": "func_80228CE0",
-  "text": "claude-haiku-low-9: Declaring D_8002D180 and D_8002C112 at file scope and using a do/while loop compiles (revision 262448e5facfeae89976) but scores 2482, worse than saved best 2300. Frame is 0x150 vs target 0x140, and the s-register spill offsets are shifted by 8, so the frame size is the main residual. Next step: start from saved_best, change only the sp20 array length to shrink the frame to 0x140, and leave the loop shape alone.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795965968.317051,
-  "score_before": 2300,
-  "score_after": 2300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
   "function": "func_8022F17C",
@@ -99093,14 +99039,6 @@
   "score_after": 1650
  },
  {
-  "function": "func_80228CE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked to end the session. Saved best 2300 (see earlier handoffs). Next step: fix the frame size (0x150 vs target 0x140) before the s-register spill offsets.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796210775.0562255,
-  "score_before": 2235,
-  "score_after": 2235
- },
- {
   "function": "func_80222A14",
   "text": "Low-effort session, not solved. Rewrites with a local pointer and array stores score 9595-9810, far worse than saved_best 1480. Target re-reads global D_8005387C (lw/sw %lo(D_8005387C)) around each group of stores and reloads D_800591E0 before each andi test. Keep the saved m2c draft (revision 6f6247b0) as the base; it still has a stray `temp_t0_2 = 0;` and an odd do{}while(0), which are the likely first cleanup. Next step: restore saved_best and edit only the D_8005387C store groups so each one does p = D_8005387C; ...; D_8005387C = p + N.",
   "by": "claude-haiku-low-38",
@@ -99494,15 +99432,6 @@
   "score_after": 3525
  },
  {
-  "function": "func_80228CE0",
-  "text": "Saved best is 2235 (revision e1430d4fc6cca531c2ea); restore it with get_candidate(base=\"saved_best\") before continuing. Tried this session: sp20[0xF8] instead of [0x108] gave 2250, worse. The frame came out 0x130 vs target 0x140. The target saves s0-s4, ra and f20 (sdc1 at 0x138), but the candidate uses only s0-s2, so the frame mismatch comes from missing live values across calls, not the buffer size. Next step: restructure the loop so about five values stay live across calls (index, ptr, base, and two temporaries) before changing sp20 again.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796212105.8925245,
-  "score_before": 3880,
-  "score_after": 2250,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
- },
- {
   "function": "func_8023FA1C",
   "text": "No match. Saved best source reproduces at 7295 (revision 0b1b3e00f19ba0ef8bf3 after compile). A flattened variant scored 8545 and is worse. The main remaining gap is the callee-saved float frame: the target has 6 jr $ra exits, while the candidate spills f26/f24/f20-f22 through sdc1/ldc1 and saves s1/s2 plus ra. Stopped on the session effort budget.\nRecompiled the saved best source (do-while wrapper kept, switch in the temp_f9<0 branch).\nConfirmed 7295 with no regression. Target blocks 115 and 95 improved but still differ.",
   "by": "claude-haiku-low-38",
@@ -99657,15 +99586,6 @@
   "score_before": 1290,
   "score_after": 1290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ac54d6c4d07f638f4198b7558946dc370e222bd45d7c7a804d424bce369b291d"
- },
- {
-  "function": "func_80228CE0",
-  "text": "Session attempts (claude-haiku-low-38): saved_best e1430d4 rechecked at 2235. Tried: (1) sp20[0x150]-style frame change on saved_best, from a fresh source copy: 2482, worse, frame 0x150 vs target 0x140 and extra s-saves; (2) sp20[0x118] on saved_best: 2255, worse. Observed: target frame is 0x140 with s0-s4, ra, f20 saved; candidate saves only s0-s2 so the mismatch is missing live values across calls. Also the do-while rewrite of the goto loop (compiled once, not in the table as a success) did not improve. Next step: restore saved_best and vary which values are live across func_802214F8 (e.g. keep var_s1 and base pointer in separate locals) before touching the buffer size.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796213672.0672324,
-  "score_before": 2250,
-  "score_after": 2250,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
   "function": "func_8028D3D0",
@@ -104263,15 +104183,6 @@
   "score_before": 4190,
   "score_after": 1255,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1993db21d289cff0a1f498990a69aefeb3770993338b254398901c994f2b7226"
- },
- {
-  "function": "func_80228CE0",
-  "text": "Best 1350 (use saved_best; was 1998): typed Rec670 {s32 f0; u8 *f4; f32 f8; f32 fC; u8 f10;} as D_80059670, u8 buf[0x100], Font *D_8002D180[] indexed D_8002D180[font]->h&0x7F, do-while loop, func_8022DEA0(void). Only real residual: GCC hoists loop constants 0x2F/0x66 into s5/s6 (causes frame 0x148 vs 0x140); the target keeps them inline but hoists 0xFF and D_8002D180. No effect: bitfield h:7, inline fontHeight, switch on str[1]. Worse: for(;y<limit||1;), inline helpers taking &str/&font (address-taken locals). Next step: enlarge the loop's RTL (insn_count) without changing output, e.g. a value-returning static inline for the '/f' prefix parse that does not take addresses, or write the font height read as a macro with extra casts, so loop.c's threshold rejects the single-use constants.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796257105.3311207,
-  "score_before": 1350,
-  "score_after": 1350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
   "function": "func_8023FA1C",
@@ -109025,15 +108936,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1993db21d289cff0a1f498990a69aefeb3770993338b254398901c994f2b7226"
  },
  {
-  "function": "func_80228CE0",
-  "text": "Current saved_best revision afe55bb2a500e56de8d4 does not compile on fresh inputs (undeclared D_8002D180, D_8002C112 in historical check), despite historical score 100. Compiling candidate with declarations fixed gave score 1350, frame 0x148 vs target 0x140; constant hoists add saved regs. Tried combining slash checks: no impact (1350). Added height temp: regressed to 3316 and frame 0x150. Next step: test a declaration/layout adjustment or rearranged locals that suppresses loop constant hoisting while preserving saved C; first recheck current candidate after changing only loop representation.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796294105.4764178,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
- },
- {
   "function": "func_8023FA1C",
   "text": "Rechecked saved candidate: score 1015/126 instructions. Candidate source uses #define sqrtf(v) __builtin_fabsf(v), so target sqrt.s vs candidate abs.s is primary opcode residual; register/order differences cascade. try_local_repairs tried all six applicable families; no improvement (best 1015, several worse). Claim was released by repair tool.",
   "by": "codex-gpt-6-luna-low-20",
@@ -109239,15 +109141,6 @@
   "score_before": 205,
   "score_after": 205,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6cd50d7605db8d87ff996a551692ade6b31b32cf437504067ba400e67d261792"
- },
- {
-  "function": "func_80228CE0",
-  "text": "Rechecked current candidate with declarations fixed: score 100, target 124 insns vs candidate 123. Only residuals: target has `j func_80228CE0+0x11c` at row 68 (candidate lacks it), causing final loop `bc1t` displacement to differ by one instruction. Baseline source is already 99.1% match; explicit else around '/f' parser produced same diff and score 100. Prior saved-best at 100 matches current inputs; stale 1350/100 historical narratives are superseded by current verified 100. Preserve revision afe55bb2a500e56de8d4.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796295052.6514754,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
   "function": "func_802B2798",
@@ -115341,15 +115234,6 @@
   "score_before": 280,
   "score_after": 180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:1993db21d289cff0a1f498990a69aefeb3770993338b254398901c994f2b7226"
- },
- {
-  "function": "func_80228CE0",
-  "text": "Auto-released at 5/5. Revision afe55bb2a500e56de8d4 rechecked at 100, missing only jump into parser call and resulting loop displacement. Duplicating the parser call in the outer branch or adding a shared goto scored 100 unchanged. Duplicating the call with str+2 scored 165, and triple calls with inverted guards scored 855. Next step: compare branch-placement compiler options on the baseline if supported, since the successful /f path currently falls through a redundant buffer address setup.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796357138.7360594,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
   "function": "func_802ADA4C",
@@ -123262,15 +123146,6 @@
   "score_before": 3460,
   "score_after": 2566,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
- },
- {
-  "function": "func_80228CE0",
-  "text": "Baseline 100 (rev 58dda030/a955...): missing `j draw` after /f handling, bc1t off by one. Restructuring parser call into outer else (`if(str[0]=='/'){ if(str[1]=='f'){font=3;str+=2;} } else { str=func_80228CA0(buf,str); }`) gives 165: j exists, 124 insns both, but bne/j targets 0x12c vs target 0x11c and bne delay slot addiu $a1,sp,0x20 vs target addiu $a0,sp,0x20. Goto-over-fallthrough-parser variant produced identical 165 assembly. Next step: find which 4-insn block candidate places before draw (draw lands 0x10 late) - try inverted outer condition `if(str[0]!='/') parser else if(str[1]=='f'){...}` or try_local_repairs block-order families on rev b93c13dc74c747f3c46c; target delay slot has parser arg a0=buf, suggesting scheduler filled delay from fallthrough parser setup.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796532859.6206827,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
   "function": "func_80295904",
@@ -134326,15 +134201,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:1993db21d289cff0a1f498990a69aefeb3770993338b254398901c994f2b7226"
  },
  {
-  "function": "func_80228CE0",
-  "text": "Score 100 verified (123 vs 124 insns): ONLY diffs are missing `j` over DF8 addiu block (row 68) + bc1t loop-back offset off by one. Tried this session, all identical output 100: duplicated parser call in both branches (cross-jumps back), goto-parse from /f block (optimized away), do-while(0) scope around whole / check, do-while(0) scope in else branch only, plain block scope in else. Earlier measured: parser-only-in-else restructure = 165 (j exists but targets +0x10 off). Next step: compiler_passes(jump) on baseline to see why DF8 block merges as fallthrough; try making else-path call setup non-identical (e.g. buf address via a temp pointer local in else only) so cross-jumping cannot merge DF8 into shared jal block, forcing font block to jump over it.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796765618.4969714,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
- },
- {
   "function": "func_8023FA1C",
   "text": "Saved best 1015 retained (rev 1972a6dd2c778398420f; historical 285/320 under older headers). Candidate macro maps sqrtf->__builtin_fabsf (inline fabs.s, wrong opcode vs target sqrt.s x3, leaf no frame). Tested __builtin_sqrtf: ordinary profile emits out-of-line sqrtf call + 0x48 frame + saved regs = 8710 (166 vs 126 insns) \u2014 accepted Shadowman sqrt-inlining profile blocker (-ffast-math class), not C spelling. Keep fabsf stand-in or sqrtf spelling as root for a trap-free/fast-math rejudge; do not submit sqrtf-call version.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -138337,15 +138203,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:1993db21d289cff0a1f498990a69aefeb3770993338b254398901c994f2b7226"
- },
- {
-  "function": "func_80228CE0",
-  "text": "Score 100 (123 vs 124 insns): only diffs are missing `j .LDFC` at target insn 68 (after addiu s0,3 on /f match path, delay addiu s1,2) and consequent bc1t loop-back offset. All else identical incl. delay-slot font=0 and a0=buf setups. This session tried: goto parse from /f block (optimized away, identical 100), else-if form `if(str[0]!='/'){ }else if(str[1]=='f')` (identical 100). Earlier agents: duplicated parse call in both branches, goto-from-/f, do-while(0) scopes - all identical 100. Target layout: non-/ path jumps to DF8 addiu a0,sp,20 then falls into DFC jal; /f-match path has a0 already set in bne-f delay slot and jumps over DF8 to DFC.\ngoto parse (100 identical), else-if restructure (100 identical), prior: duplicated call both branches, do-while(0) scopes, plain block - all 100 identical\noutput unchanged at score 100 in both new trials",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796863177.6753109,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
   "function": "func_8023FA1C",
@@ -148443,15 +148300,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
  },
  {
-  "function": "func_80228CE0",
-  "text": "Rechecked afe55bb2a500e56de8d4 at 100. Switch over str[0] scored 940, a branch-local input pointer and duplicate parser calls scored 300, and three calls in inverted cases scored 855. Combined /f guard and call with `str += 2` as input scored 165 and restored the missing jump, but moved increment destination to $a1, added a separate $a1 setup and left a nop in jal delay slot. Auto-released at attempt limit. Next step: try a pointer-to-pointer inline helper that updates `str` before dispatch while keeping two syntactically distinct parser paths. Preserve the 100 baseline unless the measured result improves.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797096390.9376843,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
- },
- {
   "function": "func_80275D50",
   "text": "Saved 823dd847d73a72e10f83 rechecks 270 with only prologue arg1/ra move scheduling and jump-delay global LUI representation differences. Session consumed tool's 5-try cap automatically. Tested int args (1470), old-style u8 args (270 same diff), explicit index/mode temporaries (290), reversed equality operands (270 same diff), volatile table index (280, trades prologue differences for new rows). Next step: compare RTL sched2/dbr for saved candidate versus volatile-index variant to identify ordering dependencies before trying a scoped volatile halfword read at the mode field.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -150497,15 +150345,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:48b7cfa90db968e30f3b96e8cc5dfe68335917defbe3bd2e9e60251f8c5709c4"
- },
- {
-  "function": "func_80228CE0",
-  "text": "Score 100 (99.1%), only 2 differing rows. Target has one extra instruction at insn 68: `j func_80228CE0+0x11c` with delay slot `addiu $s1,$s1,2` (str += 2). Here 0x11c = 0x80228DFC = the `jal func_80228CA0` (parser) instruction. Because that instruction is missing, the later `bc1t` at the loop bottom has offset ffc9 in target vs ffca in candidate. Everything else matches byte-for-byte.\nThe target `/f` block is: `bne $v1,$v0,func_80228DFC` (str[1]!='f' -> parser call) with delay `addiu $a0,$sp,0x20`; `addiu $s0,3`; `j func_80228DFC`; delay `addiu $s1,$s1,2`; `.L80228DF8: addiu $a0,$sp,0x20`; `jal func_80228CA0`. So BOTH the str[1]!='f' path and the str[1]=='f' path jump to the parser call \u2014 the parser is still called in all cases.\nTried and judged: moving `str = func_80228CA0(buf,str)` into an `else` of `if (str[0]=='/')` (rev 2140b97a91ff9890a88e) DID restore the missing `j` but scored 165: both branches then target 0x12c (4 insns too late, the func_802214F8 setup) and the delay slot became `addiu $a1,$sp,0x20` because the parser was skipped. Explicit `goto parse;` before the parser (rev eceb0e63d799f7dc51ec) and an empty `else {}` both scored 100 \u2014 GCC removes the redundant jump. `switch (str[0])` with break/default scored 165. Inverting `if (D_80059670.f10)` scored 780; volatile D_8007BF58 scored 210; s16 prototype for func_802214F8 arg2 scored 100. Prior agents report duplicate parser calls = 300, three inverted calls = 855, switch over str[0] = 940.\nelse-wrapped parser (165, wrong target/register), goto label (100, optimized away), empty else (100), switch+break (165), duplicate parser calls (historical 300)\nOnly an `else` containing the parser call produced the missing `j`, but it moved the jump target to 0x12c and put buf in $a1; every source that keeps the parser unconditional makes GCC fall through with no `j`.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797484706.4961712,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
   "function": "func_802BD2B0",
@@ -156943,5 +156782,166 @@
   "created_at": 1797480763.748913,
   "score_before": 100,
   "score_after": 100
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Best 2915 (76.4%) is the m2c-style draft using D_80059670 as an s32 global with M2C_FIELD-style byte-offset access. Target stack frame is 0x140 with saves of $s0,$s1,$ra,$s2-$s4 (no $s5-$s7); both candidates use 0x148/0x150 frames. Tried: declaring D_80059670 as u8[] with array indexing (4235, worse). Target loads &D_80059670 once into $s0 via lui/addiu, so the struct should be a pointer based at that address.\nNext step: restore saved_best, then reduce live locals so the frame is 0x140 with only four s-saves (drop the var_s0/temp_s0 lifetime across the loop), and try the `if (var_s1[0]==0x2F && var_s1[1]==0x66)` branch as a separate block.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795505769.7230072,
+  "score_before": 2915,
+  "score_after": 2915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Rechecked saved baseline at 2915 (76.4%). Fixed missing D_8002C112 extern; exact same score. Tried local repair families (field width, loop backedge, record layout, branch orientation, signedness, address temporary): equal-score variants except explicit backedge (3315) and branch orientation (4015), all discarded. Tested D_8002D180 as u32[] (3065; correct base scale is byte pointer) and D_80059670 as s8[] (4130; relocation becomes base+4), both regressed. Best retained is revision 5d12473d1cb12d161756 / 2915. Mismatches center on ABI/frame (target frame 0x140 saves s0-s4, ra, fs0; draft frame 0x148/150 and extra saved regs) and global base expression (target materializes &D_80059670, loads offsets from it). Target loop has three-element rendering table index scaling sll s0,2 and D_8002C112 u16 termination; stay with D_8002D180 byte array since u32 changes index shift to 4. No exact match. Threshold exceeded (8 no-improvement compiles).",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795708471.9870813,
+  "score_before": 2915,
+  "score_after": 2915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Saved best rechecked at 2915. Candidate frame is 0x148 versus target 0x140, saves s0-s4 and ra shifted +8 relative to target; target also saves s1..s4 and ra exact offsets listed in assembly. Tested sp20 extent 0xF8 (2920) and restored 0x100 (2915). Header global address-table variants did not improve; prior history reports extensive failed global/frame/local repairs. No look-alikes found. Remaining score limited by frame/local allocation and control-flow/register divergence.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795821547.2420516,
+  "score_before": 2915,
+  "score_after": 2915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Not matched. Best stays 2915 (76.4%, 124 vs 125 insns). Tried this session: loop variable changed to u8* (rev 0d683b33da3758c0e900): still 2915, same diff. Key remaining diff: target computes the global base as a pointer, `lui $v0,%hi(D_80074BC0)` then `addiu $s0,$v0,%lo(D_80059670)` with $s0 kept as the base for the lwc1/lw field accesses at 8/4/0xc; ours loads `lw $v1,%lo(D_80059670)($s0)` and reads fields through $v1. Frame 0x140 target vs 0x148 ours, and ours spills s5 at 0x134 where target spills ra there. Next step: untested, make D_80059670 a local pointer `u8 *base = (u8*)D_80059670` used for all field reads/writes (the target's addiu base), and check whether it changes the frame to 0x140 before tuning registers.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795822811.5054233,
+  "score_before": 2915,
+  "score_after": 2915,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Still 2300 (81.4%). Compiled the handoff step (base pointer local, reordered decls) at revision 8337c2908736: no change in score. Remaining diff: target spills s0 at 0x120($sp) and saves ra at 0x134; candidate uses s2 at 0x130 and has no ra save, plus D_8002D180 loaded via lui/lbu twice. Next step: try saving the func_802214F8 result pointer into a separate local instead of re-dereferencing temp_s0, to force the s0 base live across the call.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795937199.8618417,
+  "score_before": 2300,
+  "score_after": 2300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "claude-haiku-low-9: Declaring D_8002D180 and D_8002C112 at file scope and using a do/while loop compiles (revision 262448e5facfeae89976) but scores 2482, worse than saved best 2300. Frame is 0x150 vs target 0x140, and the s-register spill offsets are shifted by 8, so the frame size is the main residual. Next step: start from saved_best, change only the sp20 array length to shrink the frame to 0x140, and leave the loop shape alone.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795965968.317051,
+  "score_before": 2300,
+  "score_after": 2300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released unworked to end the session. Saved best 2300 (see earlier handoffs). Next step: fix the frame size (0x150 vs target 0x140) before the s-register spill offsets.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796210775.0562255,
+  "score_before": 2235,
+  "score_after": 2235
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Saved best is 2235 (revision e1430d4fc6cca531c2ea); restore it with get_candidate(base=\"saved_best\") before continuing. Tried this session: sp20[0xF8] instead of [0x108] gave 2250, worse. The frame came out 0x130 vs target 0x140. The target saves s0-s4, ra and f20 (sdc1 at 0x138), but the candidate uses only s0-s2, so the frame mismatch comes from missing live values across calls, not the buffer size. Next step: restructure the loop so about five values stay live across calls (index, ptr, base, and two temporaries) before changing sp20 again.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796212105.8925245,
+  "score_before": 3880,
+  "score_after": 2250,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Session attempts (claude-haiku-low-38): saved_best e1430d4 rechecked at 2235. Tried: (1) sp20[0x150]-style frame change on saved_best, from a fresh source copy: 2482, worse, frame 0x150 vs target 0x140 and extra s-saves; (2) sp20[0x118] on saved_best: 2255, worse. Observed: target frame is 0x140 with s0-s4, ra, f20 saved; candidate saves only s0-s2 so the mismatch is missing live values across calls. Also the do-while rewrite of the goto loop (compiled once, not in the table as a success) did not improve. Next step: restore saved_best and vary which values are live across func_802214F8 (e.g. keep var_s1 and base pointer in separate locals) before touching the buffer size.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796213672.0672324,
+  "score_before": 2250,
+  "score_after": 2250,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Best 1350 (use saved_best; was 1998): typed Rec670 {s32 f0; u8 *f4; f32 f8; f32 fC; u8 f10;} as D_80059670, u8 buf[0x100], Font *D_8002D180[] indexed D_8002D180[font]->h&0x7F, do-while loop, func_8022DEA0(void). Only real residual: GCC hoists loop constants 0x2F/0x66 into s5/s6 (causes frame 0x148 vs 0x140); the target keeps them inline but hoists 0xFF and D_8002D180. No effect: bitfield h:7, inline fontHeight, switch on str[1]. Worse: for(;y<limit||1;), inline helpers taking &str/&font (address-taken locals). Next step: enlarge the loop's RTL (insn_count) without changing output, e.g. a value-returning static inline for the '/f' prefix parse that does not take addresses, or write the font height read as a macro with extra casts, so loop.c's threshold rejects the single-use constants.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796257105.3311207,
+  "score_before": 1350,
+  "score_after": 1350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Current saved_best revision afe55bb2a500e56de8d4 does not compile on fresh inputs (undeclared D_8002D180, D_8002C112 in historical check), despite historical score 100. Compiling candidate with declarations fixed gave score 1350, frame 0x148 vs target 0x140; constant hoists add saved regs. Tried combining slash checks: no impact (1350). Added height temp: regressed to 3316 and frame 0x150. Next step: test a declaration/layout adjustment or rearranged locals that suppresses loop constant hoisting while preserving saved C; first recheck current candidate after changing only loop representation.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796294105.4764178,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Rechecked current candidate with declarations fixed: score 100, target 124 insns vs candidate 123. Only residuals: target has `j func_80228CE0+0x11c` at row 68 (candidate lacks it), causing final loop `bc1t` displacement to differ by one instruction. Baseline source is already 99.1% match; explicit else around '/f' parser produced same diff and score 100. Prior saved-best at 100 matches current inputs; stale 1350/100 historical narratives are superseded by current verified 100. Preserve revision afe55bb2a500e56de8d4.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796295052.6514754,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Auto-released at 5/5. Revision afe55bb2a500e56de8d4 rechecked at 100, missing only jump into parser call and resulting loop displacement. Duplicating the parser call in the outer branch or adding a shared goto scored 100 unchanged. Duplicating the call with str+2 scored 165, and triple calls with inverted guards scored 855. Next step: compare branch-placement compiler options on the baseline if supported, since the successful /f path currently falls through a redundant buffer address setup.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796357138.7360594,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Baseline 100 (rev 58dda030/a955...): missing `j draw` after /f handling, bc1t off by one. Restructuring parser call into outer else (`if(str[0]=='/'){ if(str[1]=='f'){font=3;str+=2;} } else { str=func_80228CA0(buf,str); }`) gives 165: j exists, 124 insns both, but bne/j targets 0x12c vs target 0x11c and bne delay slot addiu $a1,sp,0x20 vs target addiu $a0,sp,0x20. Goto-over-fallthrough-parser variant produced identical 165 assembly. Next step: find which 4-insn block candidate places before draw (draw lands 0x10 late) - try inverted outer condition `if(str[0]!='/') parser else if(str[1]=='f'){...}` or try_local_repairs block-order families on rev b93c13dc74c747f3c46c; target delay slot has parser arg a0=buf, suggesting scheduler filled delay from fallthrough parser setup.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796532859.6206827,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Score 100 verified (123 vs 124 insns): ONLY diffs are missing `j` over DF8 addiu block (row 68) + bc1t loop-back offset off by one. Tried this session, all identical output 100: duplicated parser call in both branches (cross-jumps back), goto-parse from /f block (optimized away), do-while(0) scope around whole / check, do-while(0) scope in else branch only, plain block scope in else. Earlier measured: parser-only-in-else restructure = 165 (j exists but targets +0x10 off). Next step: compiler_passes(jump) on baseline to see why DF8 block merges as fallthrough; try making else-path call setup non-identical (e.g. buf address via a temp pointer local in else only) so cross-jumping cannot merge DF8 into shared jal block, forcing font block to jump over it.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796765618.4969714,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Score 100 (123 vs 124 insns): only diffs are missing `j .LDFC` at target insn 68 (after addiu s0,3 on /f match path, delay addiu s1,2) and consequent bc1t loop-back offset. All else identical incl. delay-slot font=0 and a0=buf setups. This session tried: goto parse from /f block (optimized away, identical 100), else-if form `if(str[0]!='/'){ }else if(str[1]=='f')` (identical 100). Earlier agents: duplicated parse call in both branches, goto-from-/f, do-while(0) scopes - all identical 100. Target layout: non-/ path jumps to DF8 addiu a0,sp,20 then falls into DFC jal; /f-match path has a0 already set in bne-f delay slot and jumps over DF8 to DFC.\ngoto parse (100 identical), else-if restructure (100 identical), prior: duplicated call both branches, do-while(0) scopes, plain block - all 100 identical\noutput unchanged at score 100 in both new trials",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796863177.6753109,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Rechecked afe55bb2a500e56de8d4 at 100. Switch over str[0] scored 940, a branch-local input pointer and duplicate parser calls scored 300, and three calls in inverted cases scored 855. Combined /f guard and call with `str += 2` as input scored 165 and restored the missing jump, but moved increment destination to $a1, added a separate $a1 setup and left a nop in jal delay slot. Auto-released at attempt limit. Next step: try a pointer-to-pointer inline helper that updates `str` before dispatch while keeping two syntactically distinct parser paths. Preserve the 100 baseline unless the measured result improves.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797096390.9376843,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_80228CE0",
+  "text": "Score 100 (99.1%), only 2 differing rows. Target has one extra instruction at insn 68: `j func_80228CE0+0x11c` with delay slot `addiu $s1,$s1,2` (str += 2). Here 0x11c = 0x80228DFC = the `jal func_80228CA0` (parser) instruction. Because that instruction is missing, the later `bc1t` at the loop bottom has offset ffc9 in target vs ffca in candidate. Everything else matches byte-for-byte.\nThe target `/f` block is: `bne $v1,$v0,func_80228DFC` (str[1]!='f' -> parser call) with delay `addiu $a0,$sp,0x20`; `addiu $s0,3`; `j func_80228DFC`; delay `addiu $s1,$s1,2`; `.L80228DF8: addiu $a0,$sp,0x20`; `jal func_80228CA0`. So BOTH the str[1]!='f' path and the str[1]=='f' path jump to the parser call \u2014 the parser is still called in all cases.\nTried and judged: moving `str = func_80228CA0(buf,str)` into an `else` of `if (str[0]=='/')` (rev 2140b97a91ff9890a88e) DID restore the missing `j` but scored 165: both branches then target 0x12c (4 insns too late, the func_802214F8 setup) and the delay slot became `addiu $a1,$sp,0x20` because the parser was skipped. Explicit `goto parse;` before the parser (rev eceb0e63d799f7dc51ec) and an empty `else {}` both scored 100 \u2014 GCC removes the redundant jump. `switch (str[0])` with break/default scored 165. Inverting `if (D_80059670.f10)` scored 780; volatile D_8007BF58 scored 210; s16 prototype for func_802214F8 arg2 scored 100. Prior agents report duplicate parser calls = 300, three inverted calls = 855, switch over str[0] = 940.\nelse-wrapped parser (165, wrong target/register), goto label (100, optimized away), empty else (100), switch+break (165), duplicate parser calls (historical 300)\nOnly an `else` containing the parser call produced the missing `j`, but it moved the jump target to 0x12c and put buf in $a1; every source that keeps the parser unconditional makes GCC fall through with no `j`.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797484706.4961712,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  }
 ]
