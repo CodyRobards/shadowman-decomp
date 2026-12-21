@@ -8419,15 +8419,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4ad55205c15e71fca07dbbd53ec5e6c36958758bcdf2f4c050ee86ff14ac0575"
  },
  {
-  "function": "func_8011C8B0",
-  "text": "Clean strtoul-style rewrite (skip ws via D_8002BF81 & 0x20, optional +/- handling, base 0/8/10/16 detection, digit loop with D_8002C0C0 lookup via func_80118778, endptr store) scores 2260 (77.8%), 92 of 102 insns. Remaining diffs: argument save order (target saves s0 before s5, moves a1->s5 and a0->s0 earlier), loop block layout (target uses bnel/j into a shared tail at +0xd8 with addiu s0,-1 for the back-step, mine uses a plain p-- break), and the sign-check position (target's '-' test is after the digit-table lookup, not before). Next step: restructure the digit loop to back up with p-- in the else-branch of a shared tail, then retest the save order.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795504644.766039,
-  "score_before": 2260,
-  "score_after": 2260,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
- },
- {
   "function": "func_8010B17C",
   "text": "Saved best 6935 (from the m2c-derived draft). I then tried a hand-written stub (8752, 34 of 104 insns) which is worse and not kept as best. Target structure: prologue saves s0-s3 and ra; s3 = arg0 + D_8004AEA8; if (s3 & 0xF0000000)==0x80000000 tail-calls func_801176C0 then func_8010B300; otherwise walks the list at D_8004E124 via next pointer at +0 with end at +8 and window 0x300; falls to block at D_8004E120 that unlinks via alUnlink and calls alLink/func_8010B28C or func_8010B288. Next step: rebuild the full control flow from the assembly (the loop, the two tail calls, the alUnlink/alLink pair) on top of the saved best, not the stub.",
   "by": "claude-haiku-low-2",
@@ -43671,15 +43662,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:e2b0d9ba49775a9761cde2dcea1945adcd14729e8a03fcd6cb42245a14336f89"
  },
  {
-  "function": "func_8011C8B0",
-  "text": "Baseline rechecked 1800. Correcting digit loop ordering, pointer advancement after lookup, and explicit overflow digit check improved score to 1795 (best saved). Target allocates base/charset pointers in s4/s3, keeps arg2 in s2 and digit accumulator s1; remaining main mismatch is register/control-flow layout around base detection and digit loop, with target bnel/j structure and overflow branch. One typed clean rewrite scored 2520; retain 1795 candidate. extern for D_8002C0C0 was added. No match.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795693367.4461968,
-  "score_before": 1800,
-  "score_after": 1795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
- },
- {
   "function": "func_8010B17C",
   "text": "Fresh get_candidate baseline 4940, matching saved best; repeated identical extern patch had no effect. Target has frame 0x38; s0 initialized zero before any other work and represents prior block/list node; s1 is current list cursor loaded from D_8004E124; s3 = arg0 + D_8004AEA8. Target range test uses sltu s3 < start then signed slt (start+0x300)<arg0+arg1, recording previous cursor in s0. Current draft emits 104 target vs 101 C insns but heavily differs because registers/branches diverge; fix live ranges/structured control flow first. Candidate type errors previously reported for D_8004E630/E648 appear stale; current baseline compiles.",
   "by": "codex-gpt-6-luna-low-1",
@@ -52668,15 +52650,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:59ae8254853cc48ef52164891bf788ccef134d0745677cd92f9a50a825de09bc"
  },
  {
-  "function": "func_8011C8B0",
-  "text": "Not matched. Saved best (score 1755, revision bcf22ace69f35b5d07e7 after recheck) is the strtoul-style candidate with __repair_val_1 accumulator. Rechecked this session: 1755. A rewrite using a plain `val` accumulator scored 2025, so it was discarded. Remaining diffs are control flow in the base-prefix block: target uses `bnel $v1,$v0` for the 'x'/'X' check and a `j` to the digit loop at 0x168/0x174, while the candidate uses `bne` and jumps to 0xd0/0x14c. Next step: restructure only the '0'-prefix branch (the else arm with 'x'/'X' and arg2=8) so the 'x' test is the bnel form before the octal fallback; leave registers for last.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795730614.0328913,
-  "score_before": 1755,
-  "score_after": 1755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
- },
- {
   "function": "func_8011C350",
   "text": "Best measured candidate revision 5e66c3b7631f6cd11fc3 scores 2760 (70.3%; 87/93 instructions) versus starting 4905. Improvements came from correcting early return to `arg0 != *(f64*)0x102B40 && arg1 == *(f64*)0x102B40`, converting arg1 to s32 before those comparisons, preserving distinct branches around the 0x102B50 constant (arg0 < constant && arg1 != integer returns constant; arg0 >= constant && arg1 != integer calls func_8011C5E0 then recursive func_8011C4D0), and reconstructing the 0x102B58/0x102B60/0x102B68 reduction/addition loops. These are score-improving compiled hypotheses, not an exact/verified repair; do not report_repair. try_local_repairs found no untried applicable variants. Main residual mismatch is arg dataflow/register allocation: target saves $fa1 to $fs0, candidate saves $fa0; then conversions, comparisons, and loop values are shifted. Target's early conversion is trunc.w.d $fs0, followed by compares of $fa0 and $fs0. Next derive the source parameter roles/control structure that make arg1 persist in $fs0, then resolve remaining compare/reduction branch offsets and the raw 0x102B68 tail use. Best candidate is kept for continuation.",
   "by": "codex-gpt-6-luna-low-7",
@@ -59223,15 +59196,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7d8b355f7db855b086a1482674deb0cc29c90cca7e5ce170e87aa936f51d0892"
- },
- {
-  "function": "func_8011C8B0",
-  "text": "Still 1755 (82.7%). Local repairs (loop_top_label, condition_value_reuse, element_index_first) all unchanged. First mismatch row 38: target `bnel $v1,$v0,0xd8`, candidate `bne $v1,$v0,0xd0`. Next step: rewrite the 0x/X base-detection block so GCC emits the likely-branch to the digit-loop entry (try a do/while-style digit loop entered after base setup), then re-diff.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795819916.5788178,
-  "score_before": 1755,
-  "score_after": 1755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
  },
  {
   "function": "func_80115528",
@@ -68532,15 +68496,6 @@
   "score_after": 3670
  },
  {
-  "function": "func_8011C8B0",
-  "text": "Clean rewrite of the plain C (no do-while repair wrappers) of the same logic, compiled as bf951f07f5dc9c02fb1a-equivalent source: scored 2080, no change.\nNo improvement. Saved best 1695 (0b4a3314a8f6) is an auto-repair output with dead do{}while(0) wrappers; the clean form is 2080.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795936529.347732,
-  "score_before": 1755,
-  "score_after": 1755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
- },
- {
   "function": "func_80107BC0",
   "text": "Best 1772 (saved_best, s32 pad[14]). Frame size is already right (0x78) with pad[14]; pad[18] gives 0x88 and pad[30] gives 0xb8, both worse (1785). Remaining diff: ra/s2/s1/s0 spill order and the 0x26c/0xb4 base-pointer arithmetic on D_8004DAE0 (target uses D_8004DAE0 base plus offsets; candidate uses D_8004DB94/D_8004DD4C). Machine-draft compile also failed on undeclared D_8004DA80/D_8004DAD4 in the draft source.\npad[30] and pad[18] frame variants\npad[30] -> 1785 (frame 0xb8); pad[18] -> 1785 (frame 0x88). Neither improves.",
   "by": "claude-haiku-low-9",
@@ -74900,15 +74855,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dccfaa58686281dd6c07c312452b275a237e8ae134b69bdb682a2cbca4a5c17b"
  },
  {
-  "function": "func_8011C8B0",
-  "text": "Tried a clean strtoul-style rewrite (whitespace skip, +/- sign handling, base detection 0x/0 when arg2==0, digit loop with func_80118778 lookup and range check). Scored 2945, worse than saved best 1695. Mismatch is control flow: target sign handling uses a beqz/beql chain with the '-' test reached through a second '0' test, and the digit loop is entered with s2 (base) set before the loop. Next step: keep the saved best 1695 and rewrite only the sign/base block so the '+' test is a separate branch before the '-' test (target: beq $v1,$v0 on 0x2D, then branch on $s2 for base), then re-diff.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795964023.2698705,
-  "score_before": 1755,
-  "score_after": 1755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
- },
- {
   "function": "func_80113790",
   "text": "Not matched, best 25 (99.7%, 5 register rows, rev 5effba847dca74736ce4). Only the mfc1 target is $v1 vs ours $v0 at row 80 (trunc.w.s result), with the 0xFFFF/1 select in $v0. This source was already compiled 14 times by other agents with no improvement. Next step: change the variable that holds the trunc result (e.g. declare var_v1_2 as u32 or cast through a separate s32 temp before the `|0x80000000` or-arm) so the conversion lands in $v1 and the select stays in $v0.",
   "by": "claude-haiku-low-9",
@@ -80706,15 +80652,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6014a134964cd79c7ca99b9cc4642f45df2ee2aee82a2d8717e2e9f40644f8dc"
  },
  {
-  "function": "func_8011C8B0",
-  "text": "Need to move on after a bounded exploration with no improvement. Current candidate has score 1700, worse than retained saved best revision 0b4a3314a8f6bd819b07, historically 1695; baseline was rechecked at 1695. Corrected func_80118778 prototype to u8* but that yielded no score change. A clean rewrite with typed pointer subtraction and range check compiled at 1700. Target assembly independently confirms skip whitespace, optional plus, reject minus, base detection, and lookup-based digit loop. Next investigate shared backtrack tail and register layout (base s2, accumulator s1), while preserving saved-best wrappers.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796081854.4453552,
-  "score_before": 1695,
-  "score_after": 1695,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
- },
- {
   "function": "func_801122B0",
   "text": "Saved best rechecked at 1507. Local repairs: no-op temp load retained 1507; loop_goto_form 1602; wrapped indirect call 1567. Remaining lead is stack/register allocation at prologue: target saves s3@2c and s0@20; candidate s4@30 and s3@2c. Next step: inspect target prologue and force source local liveness/declaration order to match saved register roles.",
   "by": "codex-gpt-6-luna-low-9",
@@ -85780,15 +85717,6 @@
   "score_before": 10248,
   "score_after": 5762,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4ad55205c15e71fca07dbbd53ec5e6c36958758bcdf2f4c050ee86ff14ac0575"
- },
- {
-  "function": "func_8011C8B0",
-  "text": "Simplified strtoul-style rewrite compiled: score 2220, worse than saved best 1430. Remaining diffs are control flow: the target's sign and base-detection branches use beql/beqz chains with the '-' test reached via a second '0' test, and the base register ($s2 vs $s1) assignment is swapped. Next step: restructure the '+'/'-' and base-0 branches to match the target's beql chain with the 0x10 base set on the 'x' path, keeping the saved best as baseline.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796199932.3669195,
-  "score_before": 1695,
-  "score_after": 1695,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
  },
  {
   "function": "func_801141E0",
@@ -91960,15 +91888,6 @@
   "score_after": 100
  },
  {
-  "function": "func_8011C8B0",
-  "text": "Saved best 365 (was 1090): clean strtoul rewrite, func_80118778 returns u8*, `d = *s++`. Left: our divu gets `bnez/break 7` check (3 extra insns), target has bare divu; s1/s2 swap (result/base) probably follows from the extra base use in that check (inference). This claim's toolset had no flag/compiler trial tool.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796237940.1310124,
-  "score_before": 455,
-  "score_after": 365,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
- },
- {
   "function": "func_80109AD4",
   "text": "Revision 3d8355125a46fea72da0 scores 380 (was 3876/4265); instructions are essentially right. Keys: `extern volatile s16 D_8004DF18` for the lhu+sll/sra reloads; a switch with `case 0: case 2: case 4:` (store D_8004DF40) / `case 6: case 8: case 0x12:` (func_80108B80 test, fallthrough to default) makes GCC emit the 19-entry jump table (contiguous merged case ranges give a decision tree instead). The case numbers are placeholders: the real table at 0x1006A0 isn't imported, so the .rdata reloc can't resolve. Remaining otherwise: a1/a2/a3 load order before func_80107D8C (target lh a1, lbu a2, lh a3; candidate lbu, lh a3, lh a1); a float-result local and callee prototype changes had no effect. Next step: get the jump table bytes at 0x1006A0 imported (user action), set the real case numbers, then recheck argument order.",
   "by": "claude-sonnet-5-5-low-1",
@@ -96033,15 +95952,6 @@
   "score_before": 930,
   "score_after": 710,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6966d65ea38a99b118d01776479f63b8d9ae1a9e5b6526c7d2f5c0622de5718a"
- },
- {
-  "function": "func_8011C8B0",
-  "text": "Current best 300, rechecked. Cast experiment `(u32)(~d)/ (u32)base` had same score; `(u32)(~d)/base` also same. Local repair variants loop_top_test_scope 300 identical, early_return_guard_block 1380, else_into_default 810. Residual is only ~5 instructions: target bare `divu zero,v0,s2; mflo; sltu v0,v0,s1; mult s1,s2; bnez v0, overflow; ...`; candidate inserts `bnez $s2; nop; break 7` before mflo and shifts two branches. Remaining branch offsets differ due the 3 extra instructions. No improvement; claim still held at saved baseline.\n\nVerified current score 300 and limited improvement. Cast variants yielded unchanged 300; local repair sweep yielded 300/1380/810. Main remaining extra sequence is compiler-generated division guard bnez $s2; nop; break 7 before mflo. Target has raw divu/mflo and branch offsets 3 instructions shorter. Candidate source baseline retained.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796291231.2008355,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
  },
  {
   "function": "func_80109AD4",
@@ -100319,15 +100229,6 @@
   "created_at": 1796351720.9645078,
   "score_before": 2735,
   "score_after": 2735
- },
- {
-  "function": "func_8011C8B0",
-  "text": "The saved candidate scored 300. Explicit base != 0 guard scored 895 and denominator fallback (base ? base : 1) scored 1435. Both still emit the compiler's divide guard.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796351761.7001357,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
  },
  {
   "function": "func_80103660",
@@ -104977,15 +104878,6 @@
   "score_before": 1455,
   "score_after": 660,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6966d65ea38a99b118d01776479f63b8d9ae1a9e5b6526c7d2f5c0622de5718a"
- },
- {
-  "function": "func_8011C8B0",
-  "text": "Rechecked rev c34d26a1 (saved-best source) at score 300: candidate is byte-identical to target except asn64 inserts `bnez $s2,.L; nop; break 7` after `divu $zero,$v0,$s2` (3 extra insns, knock-on branch offsets at the overflow and loop-exit branches). No other rows differ. This is the documented project-wide sn-n64-281+asn64 divide-guard blocker: RTL is guard-free, assembler inserts the trap guard after divu and no C spelling removes it (inherited trials on this function: cast variants same 300, explicit base!=0 guard 895, (base?base:1) fallback 1435; siblings func_80105730/func_80292884 same wall, signed spellings worse). This is libc strtoul code (ctype table D_8002BF81, digit string D_8002C0C0 via func_80118778). Next step (untested): try_compiler with gcc-2.8.1-pm-sn-as - the profile same-unit neighbour func_8011B51C matched under - or a no-divide-trap sn profile; if unavailable, consider set_aside_sdk via propose_change.\n\nCannot get closer in C under sn-n64-281: sole diff is asn64 divide guard (bnez/nop/break 7 after divu), assembler-stage, no C spelling removes it (sibling functions same wall). Needs alternate compiler profile, unavailable here.\nbaseline recheck 300; casts/guard/fallback worse\n300 unchanged; only guard insns differ",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796526229.7780256,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
  },
  {
   "function": "func_8028C4B0",
@@ -113503,15 +113395,6 @@
   "score_before": 660,
   "score_after": 660,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6966d65ea38a99b118d01776479f63b8d9ae1a9e5b6526c7d2f5c0622de5718a"
- },
- {
-  "function": "func_8011C8B0",
-  "text": "Cannot get closer in C: the only diff is GCC's div_trap (bnez/nop/break 7), which the sn-n64-281 profile emits for every non-constant divisor; prior agents tried base!=0 guard (895), base?base:1 (1435), signed/unsigned/cast variants (no change or worse). Code is otherwise byte-identical (libc strtoul). set_aside_sdk proposal filed; a profile without zero-division checks would match the saved candidate as-is.",
-  "by": "@claude-opus-5-5-high-1",
-  "created_at": 1796683898.8137364,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
  },
  {
   "function": "func_80109AD4",
@@ -137327,6 +137210,139 @@
   "text": "Deep permuter: score 300 \u2192 300; 0 improvements; 1194 candidates tested; 0 cached skips; 0 rejected; 700s elapsed. Current candidate families finished.",
   "by": "",
   "created_at": 1796778767.8149822,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Clean strtoul-style rewrite (skip ws via D_8002BF81 & 0x20, optional +/- handling, base 0/8/10/16 detection, digit loop with D_8002C0C0 lookup via func_80118778, endptr store) scores 2260 (77.8%), 92 of 102 insns. Remaining diffs: argument save order (target saves s0 before s5, moves a1->s5 and a0->s0 earlier), loop block layout (target uses bnel/j into a shared tail at +0xd8 with addiu s0,-1 for the back-step, mine uses a plain p-- break), and the sign-check position (target's '-' test is after the digit-table lookup, not before). Next step: restructure the digit loop to back up with p-- in the else-branch of a shared tail, then retest the save order.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795504644.766039,
+  "score_before": 2260,
+  "score_after": 2260,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Baseline rechecked 1800. Correcting digit loop ordering, pointer advancement after lookup, and explicit overflow digit check improved score to 1795 (best saved). Target allocates base/charset pointers in s4/s3, keeps arg2 in s2 and digit accumulator s1; remaining main mismatch is register/control-flow layout around base detection and digit loop, with target bnel/j structure and overflow branch. One typed clean rewrite scored 2520; retain 1795 candidate. extern for D_8002C0C0 was added. No match.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795693367.4461968,
+  "score_before": 1800,
+  "score_after": 1795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Not matched. Saved best (score 1755, revision bcf22ace69f35b5d07e7 after recheck) is the strtoul-style candidate with __repair_val_1 accumulator. Rechecked this session: 1755. A rewrite using a plain `val` accumulator scored 2025, so it was discarded. Remaining diffs are control flow in the base-prefix block: target uses `bnel $v1,$v0` for the 'x'/'X' check and a `j` to the digit loop at 0x168/0x174, while the candidate uses `bne` and jumps to 0xd0/0x14c. Next step: restructure only the '0'-prefix branch (the else arm with 'x'/'X' and arg2=8) so the 'x' test is the bnel form before the octal fallback; leave registers for last.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795730614.0328913,
+  "score_before": 1755,
+  "score_after": 1755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Still 1755 (82.7%). Local repairs (loop_top_label, condition_value_reuse, element_index_first) all unchanged. First mismatch row 38: target `bnel $v1,$v0,0xd8`, candidate `bne $v1,$v0,0xd0`. Next step: rewrite the 0x/X base-detection block so GCC emits the likely-branch to the digit-loop entry (try a do/while-style digit loop entered after base setup), then re-diff.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795819916.5788178,
+  "score_before": 1755,
+  "score_after": 1755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Clean rewrite of the plain C (no do-while repair wrappers) of the same logic, compiled as bf951f07f5dc9c02fb1a-equivalent source: scored 2080, no change.\nNo improvement. Saved best 1695 (0b4a3314a8f6) is an auto-repair output with dead do{}while(0) wrappers; the clean form is 2080.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795936529.347732,
+  "score_before": 1755,
+  "score_after": 1755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Tried a clean strtoul-style rewrite (whitespace skip, +/- sign handling, base detection 0x/0 when arg2==0, digit loop with func_80118778 lookup and range check). Scored 2945, worse than saved best 1695. Mismatch is control flow: target sign handling uses a beqz/beql chain with the '-' test reached through a second '0' test, and the digit loop is entered with s2 (base) set before the loop. Next step: keep the saved best 1695 and rewrite only the sign/base block so the '+' test is a separate branch before the '-' test (target: beq $v1,$v0 on 0x2D, then branch on $s2 for base), then re-diff.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795964023.2698705,
+  "score_before": 1755,
+  "score_after": 1755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Need to move on after a bounded exploration with no improvement. Current candidate has score 1700, worse than retained saved best revision 0b4a3314a8f6bd819b07, historically 1695; baseline was rechecked at 1695. Corrected func_80118778 prototype to u8* but that yielded no score change. A clean rewrite with typed pointer subtraction and range check compiled at 1700. Target assembly independently confirms skip whitespace, optional plus, reject minus, base detection, and lookup-based digit loop. Next investigate shared backtrack tail and register layout (base s2, accumulator s1), while preserving saved-best wrappers.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796081854.4453552,
+  "score_before": 1695,
+  "score_after": 1695,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Simplified strtoul-style rewrite compiled: score 2220, worse than saved best 1430. Remaining diffs are control flow: the target's sign and base-detection branches use beql/beqz chains with the '-' test reached via a second '0' test, and the base register ($s2 vs $s1) assignment is swapped. Next step: restructure the '+'/'-' and base-0 branches to match the target's beql chain with the 0x10 base set on the 'x' path, keeping the saved best as baseline.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796199932.3669195,
+  "score_before": 1695,
+  "score_after": 1695,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Saved best 365 (was 1090): clean strtoul rewrite, func_80118778 returns u8*, `d = *s++`. Left: our divu gets `bnez/break 7` check (3 extra insns), target has bare divu; s1/s2 swap (result/base) probably follows from the extra base use in that check (inference). This claim's toolset had no flag/compiler trial tool.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796237940.1310124,
+  "score_before": 455,
+  "score_after": 365,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Current best 300, rechecked. Cast experiment `(u32)(~d)/ (u32)base` had same score; `(u32)(~d)/base` also same. Local repair variants loop_top_test_scope 300 identical, early_return_guard_block 1380, else_into_default 810. Residual is only ~5 instructions: target bare `divu zero,v0,s2; mflo; sltu v0,v0,s1; mult s1,s2; bnez v0, overflow; ...`; candidate inserts `bnez $s2; nop; break 7` before mflo and shifts two branches. Remaining branch offsets differ due the 3 extra instructions. No improvement; claim still held at saved baseline.\n\nVerified current score 300 and limited improvement. Cast variants yielded unchanged 300; local repair sweep yielded 300/1380/810. Main remaining extra sequence is compiler-generated division guard bnez $s2; nop; break 7 before mflo. Target has raw divu/mflo and branch offsets 3 instructions shorter. Candidate source baseline retained.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796291231.2008355,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "The saved candidate scored 300. Explicit base != 0 guard scored 895 and denominator fallback (base ? base : 1) scored 1435. Both still emit the compiler's divide guard.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796351761.7001357,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Rechecked rev c34d26a1 (saved-best source) at score 300: candidate is byte-identical to target except asn64 inserts `bnez $s2,.L; nop; break 7` after `divu $zero,$v0,$s2` (3 extra insns, knock-on branch offsets at the overflow and loop-exit branches). No other rows differ. This is the documented project-wide sn-n64-281+asn64 divide-guard blocker: RTL is guard-free, assembler inserts the trap guard after divu and no C spelling removes it (inherited trials on this function: cast variants same 300, explicit base!=0 guard 895, (base?base:1) fallback 1435; siblings func_80105730/func_80292884 same wall, signed spellings worse). This is libc strtoul code (ctype table D_8002BF81, digit string D_8002C0C0 via func_80118778). Next step (untested): try_compiler with gcc-2.8.1-pm-sn-as - the profile same-unit neighbour func_8011B51C matched under - or a no-divide-trap sn profile; if unavailable, consider set_aside_sdk via propose_change.\n\nCannot get closer in C under sn-n64-281: sole diff is asn64 divide guard (bnez/nop/break 7 after divu), assembler-stage, no C spelling removes it (sibling functions same wall). Needs alternate compiler profile, unavailable here.\nbaseline recheck 300; casts/guard/fallback worse\n300 unchanged; only guard insns differ",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796526229.7780256,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Cannot get closer in C: the only diff is GCC's div_trap (bnez/nop/break 7), which the sn-n64-281 profile emits for every non-constant divisor; prior agents tried base!=0 guard (895), base?base:1 (1435), signed/unsigned/cast variants (no change or worse). Code is otherwise byte-identical (libc strtoul). set_aside_sdk proposal filed; a profile without zero-division checks would match the saved candidate as-is.",
+  "by": "@claude-opus-5-5-high-1",
+  "created_at": 1796683898.8137364,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5d2f1f4a7b55527d2d103bb579f47befe58c04fb9aa3881c91a685ff2af0e2b0"
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Deep permuter: score 300 \u2192 300; 0 improvements; 2 candidates tested; 0 cached skips; 0 rejected; 1s elapsed. Current candidate families finished.",
+  "by": "",
+  "created_at": 1796788133.1194112,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_8011C8B0",
+  "text": "Deep permuter: score 300 \u2192 300; 0 improvements; 2409 candidates tested; 0 cached skips; 0 rejected; 917s elapsed. Current candidate families finished.",
+  "by": "",
+  "created_at": 1796789048.4369226,
   "score_before": 300,
   "score_after": 300
  }
