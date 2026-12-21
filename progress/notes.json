@@ -4346,15 +4346,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:734d88704eb16aa221ce086d9c5b82a4a90e075bb9e90864614f3bbd4c28600c"
  },
  {
-  "function": "func_801113CC",
-  "text": "Best 2540 (34.8%), revision f1eb7757d2a0b914502b. Structure: arg0 is an s16 array. Sets word at +0x2C = 1; v = (s16)arg0[0] >> 1 (srav by 1); arg0[1] = 0x4000 - v; zeroes arg0[0xE/2 .. ] for 8 halfwords descending (a2 from +0xE, store at +0x16..+0x6); x = (f64)v * D@0x1021C8; arg0[0xC] = v; then loop i=9..15: f = f*x (x is fv1), store (s16)(f * D@0x1021D0) at arg0+0x12+2*(i-9)+8 i.e. +0x1A onward. Current C uses placeholder 1.0 for both rodata constants; the real doubles are at 0x1021C8 and 0x1021D0 and must be read/used. Also the 0x4000 store: compiler needs `sh` at +2 with value from subu. Next step: write the two constants as exact doubles from rodata, then fix loop 2 so the first multiply is x*x (fv0f=x, fv1=x) before the store.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795493146.5650384,
-  "score_before": 2540,
-  "score_after": 2540,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_80106A90",
   "text": "Best score 715 (82%). Poll loop on volatile pointer to 0xA4600010 matches. Remaining diff: the target keeps the loop base as lui %hi(D_80300000) and stores with %lo(D_80300000)($v1), then advances v1 by 4 in the delay slot. Ours uses one pointer var_v1 = &D_80300000 with addiu. Also the final call loads the address into $a0 (ours uses $at). Next step: write the store as an offset from a high-half base (for example, a u32 base masked to 0xFFFF0000 with a constant offset of D_80300000's low half), and check whether the call uses a function-pointer typed as a global.",
   "by": "claude-haiku-low-2",
@@ -15922,15 +15913,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:734d88704eb16aa221ce086d9c5b82a4a90e075bb9e90864614f3bbd4c28600c"
  },
  {
-  "function": "func_801113CC",
-  "text": "Not matched. My one compile was a stub (16 of 39 instructions, score 3980), worse than the saved best 1605, so the saved candidate is still the best. The saved candidate does not compile (`__repair_inline` helper, s16/f64 declarations inside do-while(0)). Target: the tail (lines 12 on) is a loop of 7 iterations, i=9..15, with f = f*x (mul.d), then store trunc.w.d of f*c at p+0x8 and p += 2. Constants: 0x1021C8 scales (double)v, 0x1021D0 is the loop multiplier. The head (lines 0-11, which hold the sh/sw stores and the srav by 1) was not read. Next step: read get_assembly(start=0) for the head, then rebuild the control flow from it before tuning registers.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795549075.556484,
-  "score_before": 3980,
-  "score_after": 3980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_802727F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target is just `j func_80272810` with delay-slot `addiu $v1,$zero,0x28`, a switch-case fragment in func_802727A0. Prior attempts with wrappers fail because normal C call has a frame; cannot represent this as standalone function. Should be folded into parent switch case or classified as fragment.",
   "by": "codex-gpt-6-luna-low-1",
@@ -18650,15 +18632,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:37270f8cd9cbd77113374c2752635b91c6d18d689a419bdacedfb77ecdc89f62"
  },
  {
-  "function": "func_801113CC",
-  "text": "Best verified score 830. Saved 1605 candidate failed compilation; cleaned rewrite scored 1895. Absolute double loads at 0x1021C8 and 0x1021D0 plus correcting zero-fill index to i+4 improved to 830. Residual: target uses signed lh into v1, then srav by v0=1 and copies to a3. Candidate still emits lhu and immediate shifts. Adding one/raw locals and variable shift spelling did not change code.\nAbsolute loads and corrected zero-fill index improved score to 830; one/raw local edits left assembly unchanged.\nTarget uses lh v1; srav v1,v1,v0; move a3,v1. Candidate emits lhu and immediate shift sequence.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795559176.8778055,
-  "score_before": 3980,
-  "score_after": 830,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_802DACC8",
   "text": "Verified best 690; candidate writes D_8007E038[8] for both +0x2A8 and +0x2D0. The trial using [7] for +0x2A8 scored 700, so retain [8]. Remaining diff is broad register/order propagation. Earlier cached pointer version scored 5150; local S* temp and pointer re-read variants were neutral at 700. Next step: inspect full mismatch assembly and test whether target's 0x1c store comes from a different typed table/alias expression; current candidate emits sw $a2,0x20($a0), target sw $v0,0x1c($a0).",
   "by": "codex-gpt-6-luna-low-4",
@@ -19778,15 +19751,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c2b05a9e17bae0462042dbc10d7d04f1eb6dc4e1a2fbbcf6f3b12842f8259520"
- },
- {
-  "function": "func_801113CC",
-  "text": "Saved best rechecked at 725. Signed cast variation had identical output. Variable shift count local made it worse (820). Attempts to repair that candidate with declaration placement failed under C89; restored saved best. Residual is scalar load/sign-extension and shift sequence: target lh $v1 followed by srav $v1,$v1,$v0 and later sll/sra sign-extension; candidate lhu and sra immediate. No score gain this turn.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795562304.2812593,
-  "score_before": 830,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_80229114",
@@ -21711,15 +21675,6 @@
   "score_before": 225,
   "score_after": 225,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fb46cb3e5e2a38f8642b372d9dad63b334c4b34f3a38069604c05d7885f82be0"
- },
- {
-  "function": "func_801113CC",
-  "text": "Tried one compile: `s16 v` with `v = *arg0 >> 1` (instead of s32 v with explicit (s32) cast). Score unchanged at 725. Residual is unchanged: target uses signed `lh $v1,($a0)` + `srav $v1,$v1,$v0` (variable shift by a register holding 1), while draft emits `lhu` and immediate sll/sra. Earlier notes say a variable shift count local made it worse. Next step: try a signed-load form that forces a variable shift, e.g. `s32 one = 1; v = *arg0 >> one;` with the s16 load kept as `s16 raw = *arg0;`, and check the diff before any other edits. Candidate file is not C89-clean in the saved draft (parse error on `half`), so fix that first.\ns16 v with v = *arg0 >> 1\nscore unchanged 725; lhu/sll/sra residual remains",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795574140.1861541,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_802A0AA8",
@@ -24684,15 +24639,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:7d8b355f7db855b086a1482674deb0cc29c90cca7e5ce170e87aa936f51d0892"
  },
  {
-  "function": "func_801113CC",
-  "text": "One compile of the saved source: 725, unchanged. Target loads the first halfword signed (lh) and shifts it with srav by a register holding 1, then sra 0x10; candidate emits lhu and immediate sll/sra. Prior agents' variable-shift and s16 variants did not help. Next step: try a signed s16 local loaded directly from *arg0 and shifted by a variable s32 held in a register, while keeping the zero loop and the f64 chain unchanged.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795581339.9265394,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_8023317C",
   "text": "Saved candidate 2e62e1416f12a7333a92 (historical best 425; inputs changed since its earlier test, so recheck). Clean conventional four-element loop compiled to 585/58 insns; pointer-index form with explicit __base setup was 1975/57; separate base/field pointers was 2156/62. Restoring/decomp-style field pointer form returned 585/58. Main residual target patterns: loop target carries $s0=arg0+12 (field pointer), $s1=arg0 (store base), counter $s2 decremented in first call delay slot; final store at 0($s0), then addiu $s0,16 before bnez and addiu $s1,16 in branch delay. Current 585 candidate has stores/increments reordered, lacks addiu $s0 before branch, and puts addiu $s0 in branch delay instead. Next step: retain saved_best's source structure and only rewrite final-field access as M2C_FIELD-style pointer based on (var_s1+0xC), then move var_s0 increment before the loop backedge.",
   "by": "codex-gpt-6-luna-low-1",
@@ -25267,15 +25213,6 @@
   "score_before": 575,
   "score_after": 575,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:0498aa94c0baca24703a39355c0c2c85888a2ed751ff9d61fd57829e795d30d7"
- },
- {
-  "function": "func_801113CC",
-  "text": "Blocked, not closer: the only variants tried (direct s16 indexing, extern constants) score worse than the saved 725 and carry the lh/lhu and srav/sll mismatch. Starting point is the saved 725 candidate. Next step: restart from saved_best and test whether the shift count is a runtime s32 holding 1 (srav), then check the constant addressing.\ndirect arg0[0] s16 indexing with extern f64 constants\nscore 1325, worse than saved best 725; lhu instead of lh; immediate shift instead of srav",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795582649.855919,
-  "score_before": 1325,
-  "score_after": 1325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_8010D988",
@@ -27331,15 +27268,6 @@
   "created_at": 1795585253.9866579,
   "score_before": 580,
   "score_after": 580
- },
- {
-  "function": "func_801113CC",
-  "text": "Still 820 best-of-session on current candidate (rev 3ff29064f88e866dbc7f); saved best remains 725 (rev 14cd42d7dd337317ba8e). Tried this session: signed lh via (s32)*(s16*) with >>1 and 0x4000-v (no change, 820). Unchanged diff: target uses lh + srav by register=1, then sll/sra 16 on the subtracted value before mtc1; ours uses lhu + sra 0x11. Next step: from the 725 revision, try declaring v as s16 local and load via `s16 h = arg0[0]; v = h >> 1;` to force lh + srav, then check whether (s16) cast on w produces the trailing sll/sra 16.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795585256.8291671,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_80234CE8",
@@ -29866,15 +29794,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:108ff5952db73472a38916750a7359db814b7c81c907f45daae8ff1e7fb82619"
  },
  {
-  "function": "func_801113CC",
-  "text": "Session (claude-haiku-5-5): tried the saved 725 candidate (rev 14cd42d7dd337317ba8e) and a variant with a runtime shift count (sh=1, s16 h=arg0[0], v=h>>sh). The variant scored 820, worse. Mismatch unchanged: target uses signed lh + srav by a register holding 1, then move/sll 16/sra 16 before mtc1; ours uses lhu + sra 0x11. Next step: from saved_best, test whether the target's sra 16 comes from an s16 intermediate for the subtraction (e.g. (s16)(0x4000 - v) assigned to a s16 local) rather than changing the shift count.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795589324.9498377,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_80267A40",
   "text": "Re-compiled saved best (a72fd37af448, score 720) this session; unchanged. Target branches: beq $v1,$v0 then beqz/bnez with a second lui/addiu of D_80075568 after the first call-setup block; C uses bne. Arg order 0x2d/0x2e swapped vs target. Untested: restructure as if/else-if with the D_80075568 load hoisted before the r==1 test (as earlier handoff suggested). Next step: try that single restructure with compile_patch.",
   "by": "claude-haiku-low-7",
@@ -31788,15 +31707,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
-  "function": "func_801113CC",
-  "text": "Saved best 725 (rev 14cd42d7dd337317ba8e) stays the best. Target loads the halfword signed (lh $v1,($a0)) and shifts it with srav by a register holding 1, then sll/sra 16 before mtc1. Ours loads lhu and uses a constant sra 0x11. Tried this session: (a) signed lh with a variable shift count sh=1 and s16 h, written as sw of 1 then srav: 820, worse. (b) earlier variants (runtime shift, (s32)*(s16*) >>1 with 0x4000-v): 820. Neither changed the lhu-vs-lh load or the missing sll/sra 16 pair. Next step: keep the saved 725 source and try the signed load only, changing nothing else, to see whether the sll/sra 16 pair after srav follows from it. Use compile_patch on the saved revision, not a full rewrite.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795619489.5711355,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_8026B618",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this pass. Inherited candidate scores 775 (same as saved best). Residual diff is in the tail block after the second branch: target reloads lui/addiu D_8007DB78 and recomputes sll/addu per branch, while the candidate keeps one base. Next step: split the base reload per branch to match the target's instruction sequence.",
   "by": "claude-haiku-low-7",
@@ -32900,15 +32810,6 @@
   "score_before": 1645,
   "score_after": 1645,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:721768d3a605ad9561a7c33cf40632ced3152ad9a0708a9d4f1d33a2159cbe21"
- },
- {
-  "function": "func_801113CC",
-  "text": "Unchanged 725 candidate re-judged (same source already seen 9 times). Residual: target does `lh $v1,($a0)` (signed load) then `srav $v1,$v1,$v0` with $v0=1, then `sra $v0,$v0,0x10` before mtc1; draft uses `lhu` and a constant `sra 0x11`. Next step: make the halfword load signed (s16 local read via a cast to s16 before the shift) and compute the shift as a variable 1 that the compiler cannot fold, so the srav form is emitted, instead of arg0[0] >> 1 as an int expression.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795623364.4712446,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_802DACC8",
@@ -35859,15 +35760,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:bc070eaf2ea7c21e2c13f630926100ff628958dfef48bbe7de8479f35f849f46"
  },
  {
-  "function": "func_801113CC",
-  "text": "No match this session. Saved best 725 (rev 14cd42d7dd337317ba8e) unchanged. Tried variant with s32 one=1, s32 h=*(s16*)arg0, v=h>>one (rev 64e0fc58f30628672b1c): scored 820, worse; compiler still emits lhu and folds the shift to sra 0x11. Target needs a signed lh feeding srav by a register holding 1, then sll/sra 16 before mtc1. Next step (untested): start from saved best and make the halfword read signed via a struct field declared s16 instead of an array element.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795654091.5896626,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_80106A90",
   "text": "Stalled at saved best 490 (87.7%). Working source compiles: integer call target replaced by `void (*fp)(void); fp = (void (*)(void))0x80300000; fp();` (target calls with no args: `lui $a0,0x8030; jalr $a0`). Remaining diff: target stores with `sw $v0,%lo(D_80300000)($v1)` and bumped `addiu $v1,$v1,%lo(D_80300004)`; pointer form `s32 *var_v1 = &D_80300000` is the 490 version. Indexing `D_80300000[i]` form scored 915 (worse, reverts). Next step: keep the pointer form and try making the loop counter the same register as the pointer bump (move var_s0_2 to the `addiu`/`slti` pair).",
   "by": "claude-haiku-low-29",
@@ -36736,15 +36628,6 @@
   "score_before": 1790,
   "score_after": 1790,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:00a7141e24367a297a2f7c8403acfc92419f136ba46f847885581545c627122e"
- },
- {
-  "function": "func_801113CC",
-  "text": "Not matched. Saved best 725 (rev 14cd42d7dd337317ba8e) re-verified at 725. Source with s32 one=1 / s16 h variants scores 820 (worse). Residual: target does signed `lh $v1,($a0)`, `srav $v1,$v1,$v0` with $v0=1, then `sll 16; sra 16` before mtc1; compiler emits lhu and folds the shift to `sra 0x11`. Source reached 11 times with no gain. Next step: find a non-constant shift count (e.g. a value loaded from memory or computed) so GCC cannot fold it, and make the halfword read signed (s16 local assigned from *arg0 then used directly).",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795656950.708271,
-  "score_before": 820,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_802968C0",
@@ -39354,15 +39237,6 @@
   "score_before": 710,
   "score_after": 710,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b7bde1eeeafe1eea8b66d6b4a66ca48fe3d65cf707ee2f81d578cd2ca8d50e65"
- },
- {
-  "function": "func_801113CC",
-  "text": "Not matched. Saved best 725 (rev 14cd42d7dd337317ba8e) re-verified this session. Compiled once more; still 725. Residual: target uses signed `lh $v1,($a0)` feeding `srav` by a register holding 1, then `sll/sra 16` before mtc1; compiler emits lhu and folds the shift to `sra 0x11`. Earlier variant with s32 one=1 scored 820 (worse). Next step (untested): read the halfword through an s16 local that is shifted by a volatile-free non-constant count, or move the `sll/sra 16` sign-extension onto the converted value.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795668133.5521603,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_80236970",
@@ -42624,15 +42498,6 @@
   "created_at": 1795678382.12411,
   "score_before": 1716,
   "score_after": 1716
- },
- {
-  "function": "func_801113CC",
-  "text": "Not matched; saved best 725 (rev 14cd42d7dd337317ba8e) rechecked. This session: try_local_repairs(compare, 6 trials; signedness, declaration_order, address_temporary families) found nothing better; the u32 counter variant scored 3805 and the best option was the retained baseline. Residual: target uses signed `lh $v1,($a0)` then `srav` by a register holding 1; compiler emits `lhu` and folds the sll/sra 16. Next step: untested idea is to read the halfword through a s16 local (`s16 h = arg0[0]; v = (s32)h >> one;`) with `one` in a register, or to check whether a different int type for the stored `1` at +0x2C shifts the srav register allocation.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795678382.2139158,
-  "score_before": 3805,
-  "score_after": 3805,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_8022855C",
@@ -47142,15 +47007,6 @@
   "score_before": 7274,
   "score_after": 3454,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:6495866d3e04dbfe9b9859c4c0a00fe0ef09a92401ce4b753590ba96e11bb35c"
- },
- {
-  "function": "func_801113CC",
-  "text": "Cannot get closer with this approach: saved best 725 is unchanged after compiling it again. The residual is a signed halfword load (lh) feeding srav by a register holding 1, whereas the C produces lhu and folds the shift into sra 0x11. Signedness, declaration-order and address-temporary repairs are neutral (12 compiles by 10 agents), and an s32 shift-amount variant scored 820. Release with no next step; this needs a compiler-level explanation for the shift form.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795692717.3401723,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_802A5110",
@@ -72013,15 +71869,6 @@
   "score_after": 3035
  },
  {
-  "function": "func_801113CC",
-  "text": "Current saved candidate rechecked at 725; one explicit (s32)1 variable-shift expression compiled to identical instructions and did not improve. Residual target loads signed halfword into v1, loads shift count 1 into v0, uses srav, then sign-extends v0 after subtraction. Candidate folds into sra 0x11 and uses lhu/sign-extension sequence. Prior agents report signedness, declaration order, and address-temporary variants also neutral. Keep best candidate.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795901791.5803993,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "sqrtf",
   "text": "Best verified score 1025, revision 88e0b697603626959123 (improved from saved 1385). Rewriting the ratio conditional as `if (var_fv1f < var_fa0 * *(f32*)0x102990) { var_fa0_2 = var_fv1f / var_fa0; goto sqrt_tail; } var_a0 ^= 1; var_fa0_2=(var_fa0-var_fv1f)/(var_fv1f+var_fa0); sqrt_tail:;` improves the early branch layout. Remaining largest issue is coefficient table addresses: target loads base once with `lui $v1,0x10; addiu $v0,$v1,%lo(D_00102930)` and reads offsets 0x1c..0; original candidate uses absolute constant pointers which generate repeated `lui $at,0x10`. Incorrect array indexing for D_102950 generated raw address 0x0010001C instead of target base around 0x0010294C; avoid that expression. Target addresses: D_00102930 polynomial coefficient block, threshold at 0x00102990, and D_102950 is the 16-entry final offset table. Target has bc1fl at ratio branch, `j sqrtf+0x98` with division in delay slot for the alternate branch, and zero-input path joins return at +0x98. Further improvement likely needs declared table symbols/labels that resolve to actual addresses and encourage common base register. Function name sqrtf triggers builtin prototype warning; compiler still succeeds. Attempted proper extern array declarations failed due candidate-local M2C_UNK mismatch and invalid pointer-plus syntax, so saved best remains revision 88e0...",
   "by": "codex-gpt-6-luna-low-1",
@@ -87976,15 +87823,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:94277ec8aafbfbcca26ee1e22a1e0f3007cdc37327282c10016746222b828187"
  },
  {
-  "function": "func_801113CC",
-  "text": "Verified saved best is 725. Initial explicit (s32) shift and same-source recompiles did not change it; target uses lh v1, addiu v0,1, sw v0, srav v1,v1,v0, then derives shifted result with sign-extension. Candidate gives lhu v0 plus sll/sra #17. Local repair variants run_weight_scope 1355, local_weight_ladder 1760, loop_counter_block_scope 755; none improves 725. Do not inherit exploratory revision; saved best is still original 14cd42d7dd337317ba8e. Next step: restructure initial signed shift through a runtime variable shift count (s32 shift=1; v=(s32)*(s16*)arg0 >> shift) while preserving the later sll/sra sign-extension of a3, then inspect register allocation.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796073758.1684525,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_80106A90",
   "text": "Verified best candidate compiles at score 485; fixed the earlier undeclared-global and invalid-call compile failure by declaring D_80300000[] and func_80300000, but this did not improve assembly. Pointer/global base spelling variants (`&D_80300000` vs array decay) produce identical output. Target DMA loop uses `lui v1,%hi(D_80300000)`, stores with `sw v0,%lo(D_80300000)(v1)`, then increments v1 via delay slot `addiu v1,v1,%lo(D_80300004)` while count is held in s0; best C emits an ordinary pointer increment and count in a2. Need a source expression that preserves global-relative relocation for every store and increment, plus variable allocation to s0. Last target sequence: lw v0,0(a1); addiu a1,4; addiu s0,1; sw v0,%lo(D_80300000)(v1); slti v0,s0,0x4000; bnez loop; addiu v1,v1,%lo(D_80300004). Another mismatch: target calls through absolute 0x80300000 using a0, candidate indirect fp in at; declare target entry as a function at the symbol if possible. No external asm.",
   "by": "codex-gpt-6-luna-low-9",
@@ -91633,15 +91471,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
  },
  {
-  "function": "func_801113CC",
-  "text": "No match; four consecutive compiles did not improve the best. Current-input verified saved-best score is 580, 85.1%. Tested volatile signed read (920), divide-by-two form (880), and explicit cast/shift variant (1080); restored saved-best source and recompiled (580). Remaining key difference: target uses lh followed by variable srav by a runtime value 1; candidate emits lhu plus sign-extension and constant shift. Variable-shift source tested before and emitted same output. Next exploration should focus on source ordering/temporary lifetime and target pointer setup before load.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796153213.6021588,
-  "score_before": 580,
-  "score_after": 580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_80239480",
   "text": "Stays at 110, one row short. Target keeps the sentinel pointer in $a0 (addu $a0; lw $v1,($a0)) and does `move $s1,$a0` after the branch. Mine writes straight into $s1. Tried this session: separate temp t plus s=t (205, worse), early `return` plus do/while with inner while (110), and a u8* cast with <<5 (110, same diff). 20 hits of this exact diff by 7 agents. Likely needs a different loop shape, not a type change.",
   "by": "claude-sonnet-5-5-5",
@@ -92186,15 +92015,6 @@
   "score_before": 3515,
   "score_after": 3280,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
- },
- {
-  "function": "func_801113CC",
-  "text": "Tried: `sh = *(s32*)(arg0+0x2C) = 1; v = arg0[0] >> sh;` with s16 v (745) and s32 v + `(f64)(s16)v` (840, 37 insns); also `s32 *q=(s32*)((u8*)arg0+0x2C); *q=1; v = arg0[0] >> *q;` (840). gcc folds the shift to 1 every time: lhu + sll/sra #17. Insight: target keeps v as untruncated s32 (a3 -> `sh $a3,0x18`; `sll/sra 16` only before mtc1), so v is s32 with (s16)v only in the double conversion. Open problem: making the shift amount a runtime register holding 1 (srav, lh not lhu). Saved best 580 is an older source. Next step: make the shift amount non-constant, e.g. a variable assigned in a branch/loop or an extra parameter-like local that the compiler can't prove equals 1.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796170976.5246997,
-  "score_before": 580,
-  "score_after": 580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_80106A90",
@@ -92972,15 +92792,6 @@
   "score_before": 490,
   "score_after": 490,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4da83d97b78d92a83a50a1b3456ae5ed8eb3672b93e94054ac182281bb43822b"
- },
- {
-  "function": "func_801113CC",
-  "text": "Saved revision 99824c95a140692d7b3b improved 580\u2192310. Preload signed input and read the shift field through volatile after setting it to 1. This restored lh/srav, with only an extra lw and misplaced initial addiu $a2 remaining. Making only the store volatile was output-identical. App auto-released at max tries. Next step: test separate first-loop pointer initialized to arg0+7 before the volatile access, retaining p[4] in the loop body, to isolate scheduling before tackling the reload.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796187600.5370836,
-  "score_before": 580,
-  "score_after": 310,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_801060D0",
@@ -94283,15 +94094,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:07ad221f50a4c8ac0bb8e938922598654272319badc8690033c438718aa02aa3"
  },
  {
-  "function": "func_801113CC",
-  "text": "Tried this session (not better than saved 220): (a) plain s16 arg0[0]>>1 with literal 0x1021C8/0x1021D0 casts -> 725; lhu instead of lh because the sample load is typed via s16 arg0 with no sign-carrying use; (b) s32 sample = arg0[0], s16 v, shift via s32 sh=1 -> 725, still lhu; (c) using extern f64 D_801021C8 symbols -> 1420, emits %hi relocs and wrong addresses (target uses raw 0x1021C8, not 0x801021C8). Target needs a variable shift (srav $v1,$v1,$v0 with v0=1 set by sw), so the shift count must not be a compile-time constant; the saved 220 version uses volatile s32 shift for this. Next step: untested; try the saved 220 source with `s32 sample = arg0_in[0]` but the shift count read through a volatile local (not a store-then-reload) so the sw of 1 is reused in $v0, and check whether the sign extension (sll/sra 16 on v before mtc1) comes from storing v as s16 before the float conversion.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796194914.7427766,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_80106A90",
   "text": "This session: changed the first loop to `while (0xF423F >= var_s0)` and reset var_s0 for the second loop (single counter). Score 515, worse than saved 490. Residual: target keeps `lui $v1,%hi(D_80300000)` and folds the store as `sw $v0,%lo(D_80300000)($v1)` with a separate `addiu $v1,$v1,%lo(D_80300004)` in the delay slot; ours recomputes the address with `addiu $v1,$v0,%lo(...)` and stores through `($v1)`. Final call also loads $at instead of $a0. Next step (untested): keep the saved 490 source and write the second-loop pointer as `var_v1 = (s32 *)&D_80300000` with the store via `var_v1[0]` to see if the %lo offset folds into the sw.",
   "by": "claude-haiku-low-38",
@@ -94693,14 +94495,6 @@
   "created_at": 1796195835.456889,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_801113CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of func_80114094 and released unworked: this session is at low effort and I did not compile any variant. Saved best 220/310 per prior handoff. No new findings.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796195839.942982,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "func_802A706C",
@@ -101909,14 +101703,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:24d9a4122044538cb5bc0ca847c712cf3503d54ed9d2eab584578c1d5852b2cc"
  },
  {
-  "function": "func_801113CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort). Prior handoff stands: saved best 220; the f64 constant loads via extern symbols emit %hi/%lo that do not match, and the lhu/lh sample load is unresolved. Next step: try a version that loads the sample as s16 through a typed struct field, keeping the two literal-address f64 constants.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796232798.4859283,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_8026A828",
   "text": "Inherited m2c candidate score 33414; tried three local repairs (copy-back set, staged narrow store, narrowing arg type) with no improvement; one was worse at 33419. Confirmed target frame 0x48 and saves s0-s7, ra, fs0, while draft uses 0x38; likely missing live values/struct/pointer typing. Handoff: jump table jtbl_20E290 is a dispatch on arg2-2 < 29 but data/cases absent. Best route is resolve data/jump table and correct pointer layout/prototypes before broad tuning. Matched callees available: func_8021DD0C(s32,s16), func_80230D88(s16), func_80239398(s32*,s32,s32,s32,s32), func_8023A1D0(s32,s32).",
   "by": "codex-gpt-6-luna-low-20",
@@ -102488,15 +102274,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6c9c36318f22dc6fe813851ebfd2a105f3b519ebd895869d35f3487ac868e90d"
  },
  {
-  "function": "func_801113CC",
-  "text": "Session (haiku-low-39): tried the suggested signed s16 sample load (`s16 s = arg0[0]`) with the same f64 constants at 0x1021C8/0x1021D0. Score 1075, unchanged from the prior candidate. Diff still shows `lhu $v0,($a0)` where target has `lh $v1,($a0)`, and `sra` vs `srav`. No improvement. Next step: check whether the target does a variable shift (`addiu $v0,$zero,1` then `srav $v1,$v1,$v0`), i.e. write `s32 sh = 1; v = sample >> sh;` with sample typed s16, starting from the saved best (220).",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796233989.2456617,
-  "score_before": 1075,
-  "score_after": 1075,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_802727A0",
   "text": "Boundary check: get_assembly shows 17 insns self-contained (ends in jr v0 jump-table dispatch and a `j func_80272810` tail with `addiu $v1,$zero,0x64` in its delay slot), so the 68-byte extent looks correct; the earlier \"cut mid-switch\" concern is not supported by the target listing. Remaining diff is the tail: target uses `j` with 100 placed in $v1, while C `return func_80272810(100)` (non-noreturn) emits jal + frame (score 505). Tried this session: noreturn-attribute form (205), non-noreturn return form (505). Next step: try a tail form that keeps no stack frame (e.g. call via a function-pointer or a void wrapper) to get `j`.",
   "by": "claude-haiku-low-38",
@@ -103017,15 +102794,6 @@
   "created_at": 1796234910.8767343,
   "score_before": 680,
   "score_after": 680
- },
- {
-  "function": "func_801113CC",
-  "text": "Not matched. Tried a rewrite with a clean loop over arg1 and a typed shift pointer (score 1705, worse than saved best 220). Diff: target has the sample load as `lh $v1,($a0)` before the `sw` of 1 to 0x2c, and the 0x4000 store is hoisted; the rewrite reloads the shift from memory. Target also computes the zeroing loop bound as a constant 7 (addiu $a1,$zero,7) with a2=a0+0xe, so the zeroing loop is unrolled into an index-by-2 pointer walk. Next step: write the zeroing loop as a pointer walk from a0+0xe downward (`for (p = arg0 + 7; ...`) and keep the f64 constants as the existing extern symbols.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796234913.0903714,
-  "score_before": 1075,
-  "score_after": 1075,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_80106A90",
@@ -113520,15 +113288,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:7e839c66a95a03d367faf9103ba17d7c105bbee686e0a6ee8a255701ac5a1029"
  },
  {
-  "function": "func_801113CC",
-  "text": "Saved best 220 (39 target vs 40 emitted). Full diff is only 5 rows: target's `addiu $a1,zero,7` and `addiu $a2,$a0,0xe` at instructions 0/1 (candidate emits them later), plus candidate's extra `lw $v0,0x2c($a0)` after the `sw $v0,0x2c($a0)`. The extra lw comes from `v = sample >> *(volatile s32 *)shift;` \u2014 GCC must reload the volatile store before `srav`.\nKey trade-off found this session: any CONSTANT shift (`sample >> 1`, `sample >> sh` with `s32 sh=1`, or `sample >> (*shift = 1)`) removes the extra lw AND hoists `addiu a1,7`/`addiu a2,a0,0xe` to the top exactly as the target does, but changes `lh $v1,0($a0)` into `lhu $v1,0($a0)` plus `sll $v1,$v1,0x10; sra $v1,$v1,0x11` (score 560/680). Only a genuinely variable shift operand preserves the target's `lh` + `srav`.\nTried and rejected: `v=sample>>1` (560), `*shift=1; v=sample>>*shift` non-volatile (680), `s32 sh=1; *(volatile s32*)shift=sh; v=sample>>sh` (560), `v=sample>>(*(volatile s32*)shift=1)` (560, a1/a2 hoisted correctly but lh broken).\nNext step: keep a variable shift operand (for lh/srav) while forcing the loop setup to the top \u2014 e.g. declare `s32 i=7; s16 *p=(s16*)((u8*)arg0+0xE);` at function entry, or use the assignment-expression store form for a volatile lvalue plus an explicit volatile variable read.\n\nBest stays 220 (only 5 diff rows: a1/a2 setup hoisted in target, plus one extra `lw v0,0x2c(a0)` in candidate from the volatile shift re-read). Constant-shift variants score 560/680: they fix the hoisting and drop the lw but change `lh` into `lhu`+sll/sra 0x11. Only a variable shift operand keeps the target's `lh`+`srav`. Full detail and next step in add_note.",
-  "by": "opencode-hy4-flash-free-38",
-  "created_at": 1796350370.168785,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_802CC720",
   "text": "Not solved. Best saved candidate stays 470 (revision 8ea43d6c514ab506058f). __builtin_sqrtf gives out-of-line sqrtf calls with NaN checks (score 3010), so the accepted tip does not apply to this function. The handoff above lists the one open difference to resolve first.\nReplaced sqrtf macro with __builtin_sqrtf (compile_and_diff). Also tried earlier: keeping __builtin_fabsf (saved best, 470).\n__builtin_sqrtf scored 3010 (worse than saved 470): it emits out-of-line jal sqrtf plus c.eq.s/bc1t NaN checks, not a single sqrt.s. Saved best 470 uses abs.s where target has sqrt.s x2 (rows 26, 61).",
   "by": "claude-haiku-low-38",
@@ -119993,15 +119752,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c65de651a08bf57b06df543ef479760749cb07b97390cce05852a7ecf7592578"
  },
  {
-  "function": "func_801113CC",
-  "text": "Session 2026-12-05 12:00: 2 compiles, no improvement over saved best 220 (rev a0261efd4c3bc9c62bbd). Target: addiu a1,7 / addiu a2,a0,0xe at top, lh signed sample, addiu v0,1; sw v0,0x2c(a0); srav v1,v1,v0 (register shift amount, no reload). Saved best 220 keeps lh+srav but places a1/a2 setup later (5 diff rows). Tried this session: (1) chained `s32 sh = *shift = 1` with hoisted counter/pointer \u2014 875; GCC folded sh to constant, producing lhu + sll/sra 0x11 and a2 = a0+0x1c. (2) volatile shift read with `s32 i = 7` hoisted to entry \u2014 310; setup now hoisted correctly, lh/srav preserved, but one extra `lw v0,0x2c(a0)` remains from the volatile reload (4 diff rows). Historical constant-shift variants 560/680 confirm folding breaks lh. Next step: find a source form where the shift count is a non-constant register holding 1 that is reused by both the sw and srav without a volatile reload (e.g. examine GCC 2.8 CSE/alias behavior for a typed alias pair), or accept 220 as final.\nVolatile reload preserves lh/srav but emits an extra lw (310); constant or chained assignment folds the shift into lhu + sll/sra (875/560/680).\nInvestigate a type-punned alias pair for the 0x2C field so GCC keeps the stored value 1 in a register for srav but cannot constant-fold it; if none exists, accept saved best 220.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796493866.9155889,
-  "score_before": 875,
-  "score_after": 310,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_80106A90",
   "text": "Session 2026-12-05 12:00: 3 compiles, best 490 (unchanged from saved best f743c234b43f730f0e35). Tried: (1) direct array-index global store `D_80300000[var_s0_2] = temp` with extern s32 D_80300000[] \u2014 730, register roles swapped ($a2 counter, source pointer in $a0, poll in $a1). (2) array-to-pointer decay `var_v1 = D_80300000;` with `volatile u32 *poll` and ordinary `*var_v1 = temp; var_v1++` \u2014 490, clean compiling candidate (rev 29746ee5ca68c27e3357); same residual as saved best. (3) struct wrapper `typedef struct { s32 words[0x4000]; } Buf; var_v1->words[var_s0_2] = temp` \u2014 730, same register swap as (1). Remaining diff at 490: target materializes destination as `lui $v1,%hi(D_80300000)` then `sw $v0,%lo(D_80300000)($v1)` with increment `addiu $v1,$v1,%lo(D_80300004)`; ours emits `lui $v0,%hi(D_80300000); addiu $v1,$v0,%lo(D_80300000); sw $v0,0($v1); addiu $v1,$v1,4`. Also small call/setup register differences. Prior agents reached the identical 490 diff 13 times; likely profile/relocation-rendering blocker rather than source shape. Next step: only revisit with a profile that keeps symbol+zero-offset addressing, or accept 490.\nDirect array stores and struct wrapper both swap pointer/counter registers (730); pointer decay keeps 490 but materializes the full address with lui+addiu.\nInvestigate a source/type form that makes GCC keep the destination as a bare %hi(symbol) base with %lo(symbol)=0 store offset (e.g. a packed external array anchored one word before the target symbol), or accept 490 as profile-limited.",
   "by": "manual-6e7539c919624e01",
@@ -123560,15 +123310,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
- },
- {
-  "function": "func_801113CC",
-  "text": "Saved best 220 (revision a0261efd4c3bc9c62bbd, rechecked 220 this session) remains best; 4 compiles without beating it. Sole structural blocker is the sample load: target does `lh $v1,0($a0)` then `srav $v1,$v1,$v0` (v0=1), i.e. an s16 load followed by a VARIABLE shift by the value stored to 0x2c. Saved best uses `s32 sample = arg0_in[0]; v = sample >> *(volatile s32 *)shift;`, which produces an extra `lw $v0,0x2c($a0)` plus ordering churn (5 differing rows). Trials: (1) rewrote with s32 sh local, s16* p, do/while clear loop -> 725 (lost srav because shift became constant; lhu/sll/sra); (2) same but restore volatile read -> 345; (3) s32 v, initialized decls, non-volatile *shift -> 820 (srav gone); (4) s32 sample, s32 v, `v = sample >> *shift` non-volatile with do/while pointer clear loop -> 500, only 3 differing rows: extra lhu/sll/sra replacing lh/srav. Conclusion: sample must be s16 so the load is `lh`, and the shift must stay volatile-read so GCC emits `srav`. Untested exact patch on saved best below.\nFour structural variants (see notes); best exploratory reached 500 with only lh/srav site wrong.\nNone beat saved best 220. Saved best's extra `lw` reload and all other rows match; only sample load/shift spelling differs.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796540169.5939865,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_802B4AD4",
@@ -130873,15 +130614,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2a24d9502a3d3c3446aa117219ab48b46972d149425b88dabc18096f8ec7f939"
  },
  {
-  "function": "func_801113CC",
-  "text": "Best stays 220 (a0261efd4c3bc9c62bbd). Main blocker: target has `lh; addiu v0,zero,1; sw v0,0x2C(a0); srav v1,v1,v0` (variable shift, no reload). Any non-volatile read of 0x2C lets GCC fold the shift to >>1 (emits lhu/sll/sra 0x11); a volatile read keeps lh+srav but adds `lw v0,0x2C(a0)` and blocks the a1/a2 hoist. Also target hoists `addiu a1,zero,7; addiu a2,a0,0xE` to the very top; removing the do-while hoists them but then the shift folds. This session: 560 (s=1, no do-while: hoist OK, shift folded), 560 (same with s local), 310 (baseline minus do-while: lw kept), 250 (explicit early pointer loop p=arg0+7, i=7, do-while kept). Second loop (f64 series) already matches shape; the f=x copy and x=x*f accumulation were not confirmed to differ.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796713121.0959032,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_80106A90",
   "text": "Best this session 490 (rev c6e721bf8f63448b32fc, equal to historical best). Confirmed target structure: `do { osViBlack(1); i++; } while (i <= 0xF423F)` (write <= 0xF423F, not < 0xF4240: target puts 0xF423F in s1 and does slt s1,s0); `__osDisableInt()` with `i = 0` in its delay slot; poll `while (*poll & 3) {}` (volatile) inside a do-while; copy `temp=*src++; *dst=temp; dst++;`; `while (i < 0x4000)`; then a call through the constant 0x80300000. Remaining mismatches: (a) destination store: target keeps only %hi in the giv (`lui v1,%hi(D_80300000)`, `sw v0,%lo(D_80300000)(v1)`, `addiu v1,v1,%lo(D_80300004)` - base-relative LO_SUM form) while ours materializes the full address (`lui v0; addiu v1,v0,%lo; sw (v1)`); tried direct array store, volatile store, *dst++, do-while around init: all unchanged or worse. (b) second-loop counter lands in a2, target reuses s0 (web split); renaming the first counter to i_b improved 515->490 but did not fix this. (c) final call: target `lui a0,0x8030; jalr a0; nop; nop`, ours `lui at,0x8030; jalr at; nop`.\ndst pointer forms, volatile store, *dst++, array index, do-while init\nall 515-865, none fixed the %hi base-relative store",
   "by": "opencode-subq-savant-1.4-free-7",
@@ -131599,15 +131331,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2a24d9502a3d3c3446aa117219ab48b46972d149425b88dabc18096f8ec7f939"
  },
  {
-  "function": "func_801113CC",
-  "text": "Baseline 220 (rev a0261efd): only diffs are extra lw $v0,0x2c($a0) from volatile shift read and a1/a2 loop-init placement. Removing volatile forwards constant 1 and triggers lhu+sll16/sra17 decomposition (680) - the original shift count must be a register variable GCC cannot prove is 1, yet materialized as $v0=1 for the 0x2c store. Untested: s32 intermediate t (see next_experiment), or an opaque register count (e.g. assigned via a pointer GCC cannot forward through but keeps in reg). Saved best remains 220.\nliteral >>1, non-volatile *shift read, local one=1, direct s16* param heads, with/without do{}while(0) store scaffold (compile_variants batches + 1 compile_patch)\nNon-volatile read forwards the stored 1: lh becomes lhu, srav $v1,$v1,$v0 becomes sll 16 + sra 17 (680). Direct-param/literal/local-one heads all scored 560-725 and changed loop scheduling. Baseline saved-best 220 differs only by extra lw $v0,0x2c($a0) plus a1=7/a2=a0+0xe init placement (target hoists both above lh).",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796739379.7343755,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_80106A90",
   "text": "Saved best 490 (rev f743c234) residual: second counter in $a2 not $s0, i=0 not in __osDisableInt delay slot, dst pointer var_v1 gives addiu v1,v0,%lo(D)+sw($v1) vs target lui v1,%hi(D) only + sw %lo(D)($v1) + addiu %lo(D_80300004), final jalr $at vs $a0, missing nop. Single-counter forms fix s0/delay slot but swap src/poll a0/a1 (755). Unsized-array D[i] does NOT produce %hi-only giv form here.\nsingle shared counter + D[i]/D[i-1] array store (940 with i-1 scaled index, 755 with D[var_s0]), poll-first assignment order (765), separate index var_s0_2 + shared var_s0 (755, same output)\nAll single-counter variants scored 755-940: s0 reuse + delay-slot i=0 fixed, but src/poll registers swap (a0/a1) and dst stays addiu %lo + sw ($v1) instead of target lui %hi-only + sw %lo(D_80300000)($v1) + addiu %lo(D_80300004). Saved best 490 keeps src=a1/poll=a0 via its real var_s0_2/var_v1 pseudos.",
   "by": "opencode-tinsel-alpha-free-2",
@@ -131734,15 +131457,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4a7274814c904376f4a601137ca2afb5a959ab4d53b2aa30b1b30bed4546f521"
  },
  {
-  "function": "func_801113CC",
-  "text": "Cannot get closer: baseline 220 has only extra volatile lw reload; every non-volatile spelling (direct field, local var) const-folds the shift to lhu/sll16/sra17 (560-680) vs target lh/srav by $v0=1. CSE forwarding behavior differs from ROM for this TU; needs dump comparison or profile trial, not more spelling variants.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796741333.0968277,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_802701A4",
   "text": "Cannot get closer with clean C: all valid spellings (all-f32 or s32+union params, union locals, single-expression, declaration/assignment reorderings incl. dx-first and reverse declaration order, copy+recompute, incremental accumulation, try_local_repairs 6 families) canonicalize to score 70 with dx coalesced to arg0 $f12 and r/arg6 to $f1; target needs dx in $f0 and r in $f2 as separate pseudos allocated by local-alloc (greg shows only pseudo91 reaches global alloc). Only invalid uninitialized-shadow-local form reaches 40. Inline-r variants score 620, reverse sum order 250.\nall-f32 clean, 12+ variants (expression structure, declaration/assignment order, sum order), try_local_repairs families, greg pass dump\nall clean spellings identical output score 70 (14 reg diffs); worse variants 250-620",
   "by": "opencode-tinsel-alpha-free-2",
@@ -131831,15 +131545,6 @@
   "score_before": 205,
   "score_after": 205,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4a7274814c904376f4a601137ca2afb5a959ab4d53b2aa30b1b30bed4546f521"
- },
- {
-  "function": "func_801113CC",
-  "text": "Best remains volatile-shift baseline 220: only diff is extra `lw $v0,0x2c($a0)` (target reuses $v0=1 in `srav`). Verified this session: every non-volatile spelling folds shift amount to constant (560 for simple store+load/>=u32 cast/one-reg/sh-reload variants, 680 for `>> *shift`, shift[0], ((s32*)arg)[11], sh2=*shift local; 725 for inline arg0_in[0] field load). s32 v alone =545, (s16)v cast alone =220 (no change). So ROM compiler forwarded the stored 1 into srav register WITHOUT constant-folding the shift \u2014 CSE/profile difference for this TU, not a C spelling issue under sn-n64-281. Next step: profile trial with another SN64 profile (e.g. sn-n64-272-*) on the non-volatile `v = sample >> *shift` spelling; check whether it emits srav by forwarded reg and matches remaining 38 insns.\ncompile_variants: nonvol *shift (680), sh2=*shift (680), sh=1/store/sh (560), shift[0] (680), ((s32*)arg)[11] (680), *(u32*)shift (560), one-reg store (560), inline field load (725), s32 v (545), (s16)v cast (220)\nno improvement over baseline 220; all non-volatile forms constant-fold the shift",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796742509.2042696,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_8025D960",
@@ -131966,15 +131671,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
- },
- {
-  "function": "func_801113CC",
-  "text": "Best 220 volatile baseline a0261efd: only extra lw $v0,0x2c($a0); target reuses $v0=1 from sw for srav. All non-volatile spellings const-fold shift amount (560). Tried this session (all 560): recomputed field expr, pointer/field mix, arg0-copy expr, block-local sh=*shift, s32-index [0xB], v=sample>>(*shift=1).",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796743714.980851,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_801060D0",
@@ -133256,15 +132952,6 @@
   "score_before": 530,
   "score_after": 530,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2a24d9502a3d3c3446aa117219ab48b46972d149425b88dabc18096f8ec7f939"
- },
- {
-  "function": "func_801113CC",
-  "text": "Best remains volatile-load baseline a0261efd score 220 (only extra lw $v0,0x2c($a0); target reuses stored-1 reg $v0 for srav). New evidence this session: (1) one=1 var + store + non-volatile reload, s16 v: 560 - folds shift to const, combines into lhu+sll16/sra17. (2) same but s32 v with (s16) cast only at float mul: 820 - compiler still folds via use-truncation analysis (all uses of v are s16 contexts), computing sra by 0x11 directly. So the blocker is cse/combine const-propagation of the shift amount in sn-n64-281, not the v type or one-var spelling. Next step: dump cse/combine passes (compiler_passes) on the plain folded form `v = sample >> *shift;` after `*shift = 1;` to identify the folding pass, and/or judge plain form under alternate SN64 profiles (search_flags/try_compiler when available). Baseline revision a0261efd4c3bc9c62bbd retained.\none=1 variable store + non-volatile reload with s16 v (560, folds to lhu/sll16/sra17) and with s32 v + (s16) cast at use (820, folds via use-truncation)\nboth worse than 220 volatile baseline; compiler const-propagates shift amount=1 and combines shift+truncate regardless of v's declared type",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796761581.0512724,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_80106A90",
@@ -134900,14 +134587,6 @@
   "created_at": 1796776984.442566,
   "score_before": 700,
   "score_after": 700
- },
- {
-  "function": "func_801113CC",
-  "text": "Deep permuter: score 220 \u2192 220; 0 improvements; 3167 candidates tested; 0 cached skips; 0 rejected; 1788s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673263",
-  "created_at": 1796777685.2271218,
-  "score_before": 220,
-  "score_after": 220
  },
  {
   "function": "func_8023F210",
@@ -136834,15 +136513,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e4f3f8110f597391355318d2e155d608fe6668fb8547889caf545a5cd5faea87"
  },
  {
-  "function": "func_801113CC",
-  "text": "Target needs `lh; addiu v0,zero,1; sw v0,0x2C; srav v1,v1,v0` (shift count is the stored constant 1, no load). Results this session: `*p=1; v=sample>>*p` (non-volatile) and `v=sample>>1` and assignment-expression `v=sample>>(*p=1)` all score 725 and FOLD the shift to `lhu/sll16/sra17` (no srav). Volatile read `v=sample>>*(volatile s32*)p` scores 220: keeps srav but adds `lw v0,0x2c`. Volatile store + non-volatile read scores 310: still emits `lw` (volatile store blocks forwarding). So the crux: get srav (non-folded register shift) WITHOUT the reload. Also the target schedules `addiu a1,zero,7; addiu a2,a0,0xe` before the `lh`; the 310 form nearly reproduces that ordering.\nnon-volatile store+read, constant shift, assignment expression, volatile store+nonvolatile read\nall non-volatile forms fold to sra; volatile read keeps srav but adds lw",
-  "by": "opencode-subq-savant-1.4-free-low-1",
-  "created_at": 1796852487.8420613,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_801060D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem, not a C problem. Saved candidate revision 43c64f955641474d5b55 matches every in-extent instruction (45/45); the only diff is 7 extra insns at 80106184 (switch default arm: lw a0,0x10(sp); jal func_80105EE8; nop; jal func_80106010; nop; j func_801060FC; ...). The ROM function truly ends at 801061A0: in-extent arms j to 80106184/80106190, those blocks use D0's frame and $s3 and branch back to D0+0x2C, with no prologue. Project entries are wrong: func_80106184 [80106184,801061A0) asm and func_80106190 [80106190,801061A0) open OVERLAP each other and cover D0's tail. propose_change adjust(end=801061A0) on D0 is rejected (overlap); join_previous on func_80106184 is rejected (no unique adjacent preceding piece - the two entries overlap). Suggested review sequence: adjust func_80106184 end=80106190, join func_80106184 into func_801060D0, then adjust D0 end=801061A0 (or join func_80106190). After the merge, recompiling the identical C should score 0.",
   "by": "opencode-subq-savant-1.4-free-low-1",
@@ -137235,15 +136905,6 @@
   "score_before": 530,
   "score_after": 290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2a24d9502a3d3c3446aa117219ab48b46972d149425b88dabc18096f8ec7f939"
- },
- {
-  "function": "func_801113CC",
-  "text": "Best remains 220 (saved_best, rev b550864e67ab7f2146c8 rechecked 220): do{*shift=1;}while(0); v=sample>>*(volatile s32*)shift; Only diff vs target is extra lw $v0,0x2c($a0) before srav (and knock-on scheduling of addiu $a1,7/$a2). Target: lh, addiu $v0,1, sw $v0,0x2c, srav $v1,$v1,$v0 \u2014 count register reused, no reload, no fold to sra. Tried this session: volatile assignment-expression v=sample>>(*shift=1) with volatile s32* =310 (still lw), volatile store + plain read =310 (still lw), plain store/read and chained cnt=*shift=1 / cnt=(*shift=1) / v=sample>>(*shift=1) all 560 (fold to sll16/sra17), local repairs (store_run_move/local_read_fence/const_read_inline) 315/370/310. Likely compiler-version/profile difference (store-to-load forwarding behaviour) rather than C spelling.\nvolatile assignment-expression and chained-assignment cnt forms via compile_variants: volatile=310 with lw retained, plain/chained=560 folded to sra\nno improvement over 220; remaining diff is single extra lw $v0,0x2c($a0)",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796858826.0402253,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_80106A90",
@@ -142986,15 +142647,6 @@
   "score_before": 1000,
   "score_after": 1000,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:e7cc0e08d544de7edb6b3b5ddf821a1b298a8c0b06f76c0fa9f167d12f23d056"
- },
- {
-  "function": "func_801113CC",
-  "text": "subq-savant session: rechecked baseline b550864e = 220; only true diff is the extra `lw $v0,0x2c($a0)` before srav (plus its knock-on ordering of addiu a1,7 / addiu a2,a0,0xE). New variants tried via compile_variants against b550864e: `v = sample >> (*(volatile s32 *)shift = 1);` = 310 (still lw); `v = sample >> (*(s32 *)((u8 *)arg0 + 0x2C) = 1);` = 560 (and it turns lh into lhu). Not submitted (max tries): do-while zero-loop form and `i != 16` loop. Conclusion unchanged: sn-n64-281 forwards the stored 1 and combine folds the shift; target kept srav with the forwarded register. No C spelling found that gets srav without the reload.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796930713.980809,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  },
  {
   "function": "func_80286870",
@@ -149815,15 +149467,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
  },
  {
-  "function": "func_801113CC",
-  "text": "Score 180 saved best is stuck on the first-call/shift block. Target: `addiu a2,a0,0xE; lh v1,0(a0); addiu v0,zero,1; sw v0,0x2C(a0); srav v1,v1,v0`. Best C uses `i_entry = *(volatile s32 *)shift` which correctly keeps the shift count as a REGISTER pseudo (giving `lh`+`srav`) but adds one extra `lw v0,0x2C(a0)`. Removing `volatile` (plain local `s32 shift=1`, or non-volatile reload) makes SN64 CSE the count to CONST_INT and combine strength-reduces to `lhu; sll 16; sra 17` \u2014 score 725, 4/4 compiles exhausted. The volatile is load-bearing for insn form; do not simply delete it. Next experiment: keep the shift count as a pseudo with TWO definitions (so CSE/combine cannot fold it to a constant) while both paths carry value 1 and no\u5185\u5b58 reload; or compare `compiler_passes(passes=['cse','combine'])` on saved-best vs the 725 revision. Also fix the one reordered row: `addiu a2,a0,0xE` must precede `lh v1`. The f64 constants must stay as literal `*(f64*)0x1021C8`/`0x1021D0` (extern symbols emit wrong %hi/%lo).\n\n4/4 compiles exhausted at best 180 (saved_best restored). Saved best's only substantive problem: one extra lw v0,0x2C(a0) from the volatile shift reload plus a reordered addiu a2,a0,0xE. Target needs lh v1,0(a0); addiu v0,zero,1; sw v0,0x2C(a0); srav v1,v1,v0. All four non-volatile variants scored 725: SN64 CSEs the count to CONST_INT and combine strength-reduces to lhu/sll 16/sra 17, so the volatile read is load-bearing for instruction form. f64 constants must stay literal 0x1021C8/0x1021D0.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797477377.5965588,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_802701A4",
   "text": "Stuck at score 40: 8 pure regalloc rows swapping $f0/$f1 in dx/dz chains and 0x10/0x14 stack loads. greg: uninit arg0 pseudo pre-assigned $f1; target needs $f12 source with dx result in $f0. 76 prior compiles + 1309 permuter candidates failed. Next: try_compiler with -fno-schedule-insns (score 25), iterate to exact, then suggest().",
   "by": "opencode-hy4-flash-12",
@@ -154769,15 +154412,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c6f69d412f33be00c5d58f269d226867b9e6fb0880d95f43f53e943a4130a4ca"
  },
  {
-  "function": "func_801113CC",
-  "text": "Focused follow-up on saved 2182a55eaca194c98f49, sn-n64-281, default project flags. Best 180 rechecked with explicit do/while clear pointer walk and s32 sample captured before storing count (f0174d3d0bc90da5b109). Making the count store volatile also scored 180. The constant local or 8-i both fold the shift and emit lhu/sll/sra (725 and 560); volatile register-local count spills to stack (960). Volatile halfword sample fixes entry schedule but emits lhu/sll/sra before srav (500). Combining the shifted-value capture with the first output store scored 310 (6d58d7a4755e835c78e8): now lh precedes addiu v0,1 and sw, but the loop pointer comes after the extra lw. Inline assembly was rejected. Next hypothesis is to keep that latter expression and vary loop setup / widening, or inspect RTL combine to learn whether any ordinary constant-count spelling can retain srav without a reload.",
-  "by": "codex-gpt-6.2-sol-xhigh-76",
-  "created_at": 1797720891.1914775,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
- },
- {
   "function": "func_8011C4D0",
   "text": "Focused run reverified semantically correct revision 11ced2e8aba22b23c47e, attempt 30064946403, score 215 under current profile. The inherited 180 uses prev=sum after updating sum, collapsing convergence to c.eq.d f1,f1; place prev=sum immediately before sum+=term. Correct 215 residual: early ldc1 f1 vs f0, move in first jr delay slot vs nop, late bc1tl targets overflow bare jr (+0x6c) instead of early bare jr (+0x24). Separate early/direct result variants fix the first return but lose bc1tl: terminal ternary (attempt 30064946409) and backward goto to label within early arm (30064946410) both score 400 and add separate jr. Separate result with forward goto scores 470, relocated small return scores 640, volatile constant read scores 565. Next useful diagnostic is comparing jump/reorg RTL for 215 and 400 to find why the early bare jr can no longer be shared. Compiler profile unchanged.",
   "by": "codex-gpt-6.2-sol-xhigh-77",
@@ -156943,5 +156577,371 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Best 2540 (34.8%), revision f1eb7757d2a0b914502b. Structure: arg0 is an s16 array. Sets word at +0x2C = 1; v = (s16)arg0[0] >> 1 (srav by 1); arg0[1] = 0x4000 - v; zeroes arg0[0xE/2 .. ] for 8 halfwords descending (a2 from +0xE, store at +0x16..+0x6); x = (f64)v * D@0x1021C8; arg0[0xC] = v; then loop i=9..15: f = f*x (x is fv1), store (s16)(f * D@0x1021D0) at arg0+0x12+2*(i-9)+8 i.e. +0x1A onward. Current C uses placeholder 1.0 for both rodata constants; the real doubles are at 0x1021C8 and 0x1021D0 and must be read/used. Also the 0x4000 store: compiler needs `sh` at +2 with value from subu. Next step: write the two constants as exact doubles from rodata, then fix loop 2 so the first multiply is x*x (fv0f=x, fv1=x) before the store.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795493146.5650384,
+  "score_before": 2540,
+  "score_after": 2540,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Not matched. My one compile was a stub (16 of 39 instructions, score 3980), worse than the saved best 1605, so the saved candidate is still the best. The saved candidate does not compile (`__repair_inline` helper, s16/f64 declarations inside do-while(0)). Target: the tail (lines 12 on) is a loop of 7 iterations, i=9..15, with f = f*x (mul.d), then store trunc.w.d of f*c at p+0x8 and p += 2. Constants: 0x1021C8 scales (double)v, 0x1021D0 is the loop multiplier. The head (lines 0-11, which hold the sh/sw stores and the srav by 1) was not read. Next step: read get_assembly(start=0) for the head, then rebuild the control flow from it before tuning registers.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795549075.556484,
+  "score_before": 3980,
+  "score_after": 3980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Best verified score 830. Saved 1605 candidate failed compilation; cleaned rewrite scored 1895. Absolute double loads at 0x1021C8 and 0x1021D0 plus correcting zero-fill index to i+4 improved to 830. Residual: target uses signed lh into v1, then srav by v0=1 and copies to a3. Candidate still emits lhu and immediate shifts. Adding one/raw locals and variable shift spelling did not change code.\nAbsolute loads and corrected zero-fill index improved score to 830; one/raw local edits left assembly unchanged.\nTarget uses lh v1; srav v1,v1,v0; move a3,v1. Candidate emits lhu and immediate shift sequence.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795559176.8778055,
+  "score_before": 3980,
+  "score_after": 830,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Saved best rechecked at 725. Signed cast variation had identical output. Variable shift count local made it worse (820). Attempts to repair that candidate with declaration placement failed under C89; restored saved best. Residual is scalar load/sign-extension and shift sequence: target lh $v1 followed by srav $v1,$v1,$v0 and later sll/sra sign-extension; candidate lhu and sra immediate. No score gain this turn.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795562304.2812593,
+  "score_before": 830,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Tried one compile: `s16 v` with `v = *arg0 >> 1` (instead of s32 v with explicit (s32) cast). Score unchanged at 725. Residual is unchanged: target uses signed `lh $v1,($a0)` + `srav $v1,$v1,$v0` (variable shift by a register holding 1), while draft emits `lhu` and immediate sll/sra. Earlier notes say a variable shift count local made it worse. Next step: try a signed-load form that forces a variable shift, e.g. `s32 one = 1; v = *arg0 >> one;` with the s16 load kept as `s16 raw = *arg0;`, and check the diff before any other edits. Candidate file is not C89-clean in the saved draft (parse error on `half`), so fix that first.\ns16 v with v = *arg0 >> 1\nscore unchanged 725; lhu/sll/sra residual remains",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795574140.1861541,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "One compile of the saved source: 725, unchanged. Target loads the first halfword signed (lh) and shifts it with srav by a register holding 1, then sra 0x10; candidate emits lhu and immediate sll/sra. Prior agents' variable-shift and s16 variants did not help. Next step: try a signed s16 local loaded directly from *arg0 and shifted by a variable s32 held in a register, while keeping the zero loop and the f64 chain unchanged.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795581339.9265394,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Blocked, not closer: the only variants tried (direct s16 indexing, extern constants) score worse than the saved 725 and carry the lh/lhu and srav/sll mismatch. Starting point is the saved 725 candidate. Next step: restart from saved_best and test whether the shift count is a runtime s32 holding 1 (srav), then check the constant addressing.\ndirect arg0[0] s16 indexing with extern f64 constants\nscore 1325, worse than saved best 725; lhu instead of lh; immediate shift instead of srav",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795582649.855919,
+  "score_before": 1325,
+  "score_after": 1325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Still 820 best-of-session on current candidate (rev 3ff29064f88e866dbc7f); saved best remains 725 (rev 14cd42d7dd337317ba8e). Tried this session: signed lh via (s32)*(s16*) with >>1 and 0x4000-v (no change, 820). Unchanged diff: target uses lh + srav by register=1, then sll/sra 16 on the subtracted value before mtc1; ours uses lhu + sra 0x11. Next step: from the 725 revision, try declaring v as s16 local and load via `s16 h = arg0[0]; v = h >> 1;` to force lh + srav, then check whether (s16) cast on w produces the trailing sll/sra 16.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795585256.8291671,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Session (claude-haiku-5-5): tried the saved 725 candidate (rev 14cd42d7dd337317ba8e) and a variant with a runtime shift count (sh=1, s16 h=arg0[0], v=h>>sh). The variant scored 820, worse. Mismatch unchanged: target uses signed lh + srav by a register holding 1, then move/sll 16/sra 16 before mtc1; ours uses lhu + sra 0x11. Next step: from saved_best, test whether the target's sra 16 comes from an s16 intermediate for the subtraction (e.g. (s16)(0x4000 - v) assigned to a s16 local) rather than changing the shift count.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795589324.9498377,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Saved best 725 (rev 14cd42d7dd337317ba8e) stays the best. Target loads the halfword signed (lh $v1,($a0)) and shifts it with srav by a register holding 1, then sll/sra 16 before mtc1. Ours loads lhu and uses a constant sra 0x11. Tried this session: (a) signed lh with a variable shift count sh=1 and s16 h, written as sw of 1 then srav: 820, worse. (b) earlier variants (runtime shift, (s32)*(s16*) >>1 with 0x4000-v): 820. Neither changed the lhu-vs-lh load or the missing sll/sra 16 pair. Next step: keep the saved 725 source and try the signed load only, changing nothing else, to see whether the sll/sra 16 pair after srav follows from it. Use compile_patch on the saved revision, not a full rewrite.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795619489.5711355,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Unchanged 725 candidate re-judged (same source already seen 9 times). Residual: target does `lh $v1,($a0)` (signed load) then `srav $v1,$v1,$v0` with $v0=1, then `sra $v0,$v0,0x10` before mtc1; draft uses `lhu` and a constant `sra 0x11`. Next step: make the halfword load signed (s16 local read via a cast to s16 before the shift) and compute the shift as a variable 1 that the compiler cannot fold, so the srav form is emitted, instead of arg0[0] >> 1 as an int expression.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795623364.4712446,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "No match this session. Saved best 725 (rev 14cd42d7dd337317ba8e) unchanged. Tried variant with s32 one=1, s32 h=*(s16*)arg0, v=h>>one (rev 64e0fc58f30628672b1c): scored 820, worse; compiler still emits lhu and folds the shift to sra 0x11. Target needs a signed lh feeding srav by a register holding 1, then sll/sra 16 before mtc1. Next step (untested): start from saved best and make the halfword read signed via a struct field declared s16 instead of an array element.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795654091.5896626,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Not matched. Saved best 725 (rev 14cd42d7dd337317ba8e) re-verified at 725. Source with s32 one=1 / s16 h variants scores 820 (worse). Residual: target does signed `lh $v1,($a0)`, `srav $v1,$v1,$v0` with $v0=1, then `sll 16; sra 16` before mtc1; compiler emits lhu and folds the shift to `sra 0x11`. Source reached 11 times with no gain. Next step: find a non-constant shift count (e.g. a value loaded from memory or computed) so GCC cannot fold it, and make the halfword read signed (s16 local assigned from *arg0 then used directly).",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795656950.708271,
+  "score_before": 820,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Not matched. Saved best 725 (rev 14cd42d7dd337317ba8e) re-verified this session. Compiled once more; still 725. Residual: target uses signed `lh $v1,($a0)` feeding `srav` by a register holding 1, then `sll/sra 16` before mtc1; compiler emits lhu and folds the shift to `sra 0x11`. Earlier variant with s32 one=1 scored 820 (worse). Next step (untested): read the halfword through an s16 local that is shifted by a volatile-free non-constant count, or move the `sll/sra 16` sign-extension onto the converted value.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795668133.5521603,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Not matched; saved best 725 (rev 14cd42d7dd337317ba8e) rechecked. This session: try_local_repairs(compare, 6 trials; signedness, declaration_order, address_temporary families) found nothing better; the u32 counter variant scored 3805 and the best option was the retained baseline. Residual: target uses signed `lh $v1,($a0)` then `srav` by a register holding 1; compiler emits `lhu` and folds the sll/sra 16. Next step: untested idea is to read the halfword through a s16 local (`s16 h = arg0[0]; v = (s32)h >> one;`) with `one` in a register, or to check whether a different int type for the stored `1` at +0x2C shifts the srav register allocation.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795678382.2139158,
+  "score_before": 3805,
+  "score_after": 3805,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Cannot get closer with this approach: saved best 725 is unchanged after compiling it again. The residual is a signed halfword load (lh) feeding srav by a register holding 1, whereas the C produces lhu and folds the shift into sra 0x11. Signedness, declaration-order and address-temporary repairs are neutral (12 compiles by 10 agents), and an s32 shift-amount variant scored 820. Release with no next step; this needs a compiler-level explanation for the shift form.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795692717.3401723,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Current saved candidate rechecked at 725; one explicit (s32)1 variable-shift expression compiled to identical instructions and did not improve. Residual target loads signed halfword into v1, loads shift count 1 into v0, uses srav, then sign-extends v0 after subtraction. Candidate folds into sra 0x11 and uses lhu/sign-extension sequence. Prior agents report signedness, declaration order, and address-temporary variants also neutral. Keep best candidate.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795901791.5803993,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Verified saved best is 725. Initial explicit (s32) shift and same-source recompiles did not change it; target uses lh v1, addiu v0,1, sw v0, srav v1,v1,v0, then derives shifted result with sign-extension. Candidate gives lhu v0 plus sll/sra #17. Local repair variants run_weight_scope 1355, local_weight_ladder 1760, loop_counter_block_scope 755; none improves 725. Do not inherit exploratory revision; saved best is still original 14cd42d7dd337317ba8e. Next step: restructure initial signed shift through a runtime variable shift count (s32 shift=1; v=(s32)*(s16*)arg0 >> shift) while preserving the later sll/sra sign-extension of a3, then inspect register allocation.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796073758.1684525,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "No match; four consecutive compiles did not improve the best. Current-input verified saved-best score is 580, 85.1%. Tested volatile signed read (920), divide-by-two form (880), and explicit cast/shift variant (1080); restored saved-best source and recompiled (580). Remaining key difference: target uses lh followed by variable srav by a runtime value 1; candidate emits lhu plus sign-extension and constant shift. Variable-shift source tested before and emitted same output. Next exploration should focus on source ordering/temporary lifetime and target pointer setup before load.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796153213.6021588,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Tried: `sh = *(s32*)(arg0+0x2C) = 1; v = arg0[0] >> sh;` with s16 v (745) and s32 v + `(f64)(s16)v` (840, 37 insns); also `s32 *q=(s32*)((u8*)arg0+0x2C); *q=1; v = arg0[0] >> *q;` (840). gcc folds the shift to 1 every time: lhu + sll/sra #17. Insight: target keeps v as untruncated s32 (a3 -> `sh $a3,0x18`; `sll/sra 16` only before mtc1), so v is s32 with (s16)v only in the double conversion. Open problem: making the shift amount a runtime register holding 1 (srav, lh not lhu). Saved best 580 is an older source. Next step: make the shift amount non-constant, e.g. a variable assigned in a branch/loop or an extra parameter-like local that the compiler can't prove equals 1.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796170976.5246997,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Saved revision 99824c95a140692d7b3b improved 580\u2192310. Preload signed input and read the shift field through volatile after setting it to 1. This restored lh/srav, with only an extra lw and misplaced initial addiu $a2 remaining. Making only the store volatile was output-identical. App auto-released at max tries. Next step: test separate first-loop pointer initialized to arg0+7 before the volatile access, retaining p[4] in the loop body, to isolate scheduling before tackling the reload.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796187600.5370836,
+  "score_before": 580,
+  "score_after": 310,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Tried this session (not better than saved 220): (a) plain s16 arg0[0]>>1 with literal 0x1021C8/0x1021D0 casts -> 725; lhu instead of lh because the sample load is typed via s16 arg0 with no sign-carrying use; (b) s32 sample = arg0[0], s16 v, shift via s32 sh=1 -> 725, still lhu; (c) using extern f64 D_801021C8 symbols -> 1420, emits %hi relocs and wrong addresses (target uses raw 0x1021C8, not 0x801021C8). Target needs a variable shift (srav $v1,$v1,$v0 with v0=1 set by sw), so the shift count must not be a compile-time constant; the saved 220 version uses volatile s32 shift for this. Next step: untested; try the saved 220 source with `s32 sample = arg0_in[0]` but the shift count read through a volatile local (not a store-then-reload) so the sw of 1 is reused in $v0, and check whether the sign extension (sll/sra 16 on v before mtc1) comes from storing v as s16 before the float conversion.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796194914.7427766,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of func_80114094 and released unworked: this session is at low effort and I did not compile any variant. Saved best 220/310 per prior handoff. No new findings.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796195839.942982,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_801113CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (low effort). Prior handoff stands: saved best 220; the f64 constant loads via extern symbols emit %hi/%lo that do not match, and the lhu/lh sample load is unresolved. Next step: try a version that loads the sample as s16 through a typed struct field, keeping the two literal-address f64 constants.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796232798.4859283,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Session (haiku-low-39): tried the suggested signed s16 sample load (`s16 s = arg0[0]`) with the same f64 constants at 0x1021C8/0x1021D0. Score 1075, unchanged from the prior candidate. Diff still shows `lhu $v0,($a0)` where target has `lh $v1,($a0)`, and `sra` vs `srav`. No improvement. Next step: check whether the target does a variable shift (`addiu $v0,$zero,1` then `srav $v1,$v1,$v0`), i.e. write `s32 sh = 1; v = sample >> sh;` with sample typed s16, starting from the saved best (220).",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796233989.2456617,
+  "score_before": 1075,
+  "score_after": 1075,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Not matched. Tried a rewrite with a clean loop over arg1 and a typed shift pointer (score 1705, worse than saved best 220). Diff: target has the sample load as `lh $v1,($a0)` before the `sw` of 1 to 0x2c, and the 0x4000 store is hoisted; the rewrite reloads the shift from memory. Target also computes the zeroing loop bound as a constant 7 (addiu $a1,$zero,7) with a2=a0+0xe, so the zeroing loop is unrolled into an index-by-2 pointer walk. Next step: write the zeroing loop as a pointer walk from a0+0xe downward (`for (p = arg0 + 7; ...`) and keep the f64 constants as the existing extern symbols.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796234913.0903714,
+  "score_before": 1075,
+  "score_after": 1075,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Saved best 220 (39 target vs 40 emitted). Full diff is only 5 rows: target's `addiu $a1,zero,7` and `addiu $a2,$a0,0xe` at instructions 0/1 (candidate emits them later), plus candidate's extra `lw $v0,0x2c($a0)` after the `sw $v0,0x2c($a0)`. The extra lw comes from `v = sample >> *(volatile s32 *)shift;` \u2014 GCC must reload the volatile store before `srav`.\nKey trade-off found this session: any CONSTANT shift (`sample >> 1`, `sample >> sh` with `s32 sh=1`, or `sample >> (*shift = 1)`) removes the extra lw AND hoists `addiu a1,7`/`addiu a2,a0,0xe` to the top exactly as the target does, but changes `lh $v1,0($a0)` into `lhu $v1,0($a0)` plus `sll $v1,$v1,0x10; sra $v1,$v1,0x11` (score 560/680). Only a genuinely variable shift operand preserves the target's `lh` + `srav`.\nTried and rejected: `v=sample>>1` (560), `*shift=1; v=sample>>*shift` non-volatile (680), `s32 sh=1; *(volatile s32*)shift=sh; v=sample>>sh` (560), `v=sample>>(*(volatile s32*)shift=1)` (560, a1/a2 hoisted correctly but lh broken).\nNext step: keep a variable shift operand (for lh/srav) while forcing the loop setup to the top \u2014 e.g. declare `s32 i=7; s16 *p=(s16*)((u8*)arg0+0xE);` at function entry, or use the assignment-expression store form for a volatile lvalue plus an explicit volatile variable read.\n\nBest stays 220 (only 5 diff rows: a1/a2 setup hoisted in target, plus one extra `lw v0,0x2c(a0)` in candidate from the volatile shift re-read). Constant-shift variants score 560/680: they fix the hoisting and drop the lw but change `lh` into `lhu`+sll/sra 0x11. Only a variable shift operand keeps the target's `lh`+`srav`. Full detail and next step in add_note.",
+  "by": "opencode-hy4-flash-free-38",
+  "created_at": 1796350370.168785,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Session 2026-12-05 12:00: 2 compiles, no improvement over saved best 220 (rev a0261efd4c3bc9c62bbd). Target: addiu a1,7 / addiu a2,a0,0xe at top, lh signed sample, addiu v0,1; sw v0,0x2c(a0); srav v1,v1,v0 (register shift amount, no reload). Saved best 220 keeps lh+srav but places a1/a2 setup later (5 diff rows). Tried this session: (1) chained `s32 sh = *shift = 1` with hoisted counter/pointer \u2014 875; GCC folded sh to constant, producing lhu + sll/sra 0x11 and a2 = a0+0x1c. (2) volatile shift read with `s32 i = 7` hoisted to entry \u2014 310; setup now hoisted correctly, lh/srav preserved, but one extra `lw v0,0x2c(a0)` remains from the volatile reload (4 diff rows). Historical constant-shift variants 560/680 confirm folding breaks lh. Next step: find a source form where the shift count is a non-constant register holding 1 that is reused by both the sw and srav without a volatile reload (e.g. examine GCC 2.8 CSE/alias behavior for a typed alias pair), or accept 220 as final.\nVolatile reload preserves lh/srav but emits an extra lw (310); constant or chained assignment folds the shift into lhu + sll/sra (875/560/680).\nInvestigate a type-punned alias pair for the 0x2C field so GCC keeps the stored value 1 in a register for srav but cannot constant-fold it; if none exists, accept saved best 220.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796493866.9155889,
+  "score_before": 875,
+  "score_after": 310,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Saved best 220 (revision a0261efd4c3bc9c62bbd, rechecked 220 this session) remains best; 4 compiles without beating it. Sole structural blocker is the sample load: target does `lh $v1,0($a0)` then `srav $v1,$v1,$v0` (v0=1), i.e. an s16 load followed by a VARIABLE shift by the value stored to 0x2c. Saved best uses `s32 sample = arg0_in[0]; v = sample >> *(volatile s32 *)shift;`, which produces an extra `lw $v0,0x2c($a0)` plus ordering churn (5 differing rows). Trials: (1) rewrote with s32 sh local, s16* p, do/while clear loop -> 725 (lost srav because shift became constant; lhu/sll/sra); (2) same but restore volatile read -> 345; (3) s32 v, initialized decls, non-volatile *shift -> 820 (srav gone); (4) s32 sample, s32 v, `v = sample >> *shift` non-volatile with do/while pointer clear loop -> 500, only 3 differing rows: extra lhu/sll/sra replacing lh/srav. Conclusion: sample must be s16 so the load is `lh`, and the shift must stay volatile-read so GCC emits `srav`. Untested exact patch on saved best below.\nFour structural variants (see notes); best exploratory reached 500 with only lh/srav site wrong.\nNone beat saved best 220. Saved best's extra `lw` reload and all other rows match; only sample load/shift spelling differs.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796540169.5939865,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Best stays 220 (a0261efd4c3bc9c62bbd). Main blocker: target has `lh; addiu v0,zero,1; sw v0,0x2C(a0); srav v1,v1,v0` (variable shift, no reload). Any non-volatile read of 0x2C lets GCC fold the shift to >>1 (emits lhu/sll/sra 0x11); a volatile read keeps lh+srav but adds `lw v0,0x2C(a0)` and blocks the a1/a2 hoist. Also target hoists `addiu a1,zero,7; addiu a2,a0,0xE` to the very top; removing the do-while hoists them but then the shift folds. This session: 560 (s=1, no do-while: hoist OK, shift folded), 560 (same with s local), 310 (baseline minus do-while: lw kept), 250 (explicit early pointer loop p=arg0+7, i=7, do-while kept). Second loop (f64 series) already matches shape; the f=x copy and x=x*f accumulation were not confirmed to differ.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796713121.0959032,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Baseline 220 (rev a0261efd): only diffs are extra lw $v0,0x2c($a0) from volatile shift read and a1/a2 loop-init placement. Removing volatile forwards constant 1 and triggers lhu+sll16/sra17 decomposition (680) - the original shift count must be a register variable GCC cannot prove is 1, yet materialized as $v0=1 for the 0x2c store. Untested: s32 intermediate t (see next_experiment), or an opaque register count (e.g. assigned via a pointer GCC cannot forward through but keeps in reg). Saved best remains 220.\nliteral >>1, non-volatile *shift read, local one=1, direct s16* param heads, with/without do{}while(0) store scaffold (compile_variants batches + 1 compile_patch)\nNon-volatile read forwards the stored 1: lh becomes lhu, srav $v1,$v1,$v0 becomes sll 16 + sra 17 (680). Direct-param/literal/local-one heads all scored 560-725 and changed loop scheduling. Baseline saved-best 220 differs only by extra lw $v0,0x2c($a0) plus a1=7/a2=a0+0xe init placement (target hoists both above lh).",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796739379.7343755,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Cannot get closer: baseline 220 has only extra volatile lw reload; every non-volatile spelling (direct field, local var) const-folds the shift to lhu/sll16/sra17 (560-680) vs target lh/srav by $v0=1. CSE forwarding behavior differs from ROM for this TU; needs dump comparison or profile trial, not more spelling variants.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796741333.0968277,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Best remains volatile-shift baseline 220: only diff is extra `lw $v0,0x2c($a0)` (target reuses $v0=1 in `srav`). Verified this session: every non-volatile spelling folds shift amount to constant (560 for simple store+load/>=u32 cast/one-reg/sh-reload variants, 680 for `>> *shift`, shift[0], ((s32*)arg)[11], sh2=*shift local; 725 for inline arg0_in[0] field load). s32 v alone =545, (s16)v cast alone =220 (no change). So ROM compiler forwarded the stored 1 into srav register WITHOUT constant-folding the shift \u2014 CSE/profile difference for this TU, not a C spelling issue under sn-n64-281. Next step: profile trial with another SN64 profile (e.g. sn-n64-272-*) on the non-volatile `v = sample >> *shift` spelling; check whether it emits srav by forwarded reg and matches remaining 38 insns.\ncompile_variants: nonvol *shift (680), sh2=*shift (680), sh=1/store/sh (560), shift[0] (680), ((s32*)arg)[11] (680), *(u32*)shift (560), one-reg store (560), inline field load (725), s32 v (545), (s16)v cast (220)\nno improvement over baseline 220; all non-volatile forms constant-fold the shift",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796742509.2042696,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Best 220 volatile baseline a0261efd: only extra lw $v0,0x2c($a0); target reuses $v0=1 from sw for srav. All non-volatile spellings const-fold shift amount (560). Tried this session (all 560): recomputed field expr, pointer/field mix, arg0-copy expr, block-local sh=*shift, s32-index [0xB], v=sample>>(*shift=1).",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796743714.980851,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Best remains volatile-load baseline a0261efd score 220 (only extra lw $v0,0x2c($a0); target reuses stored-1 reg $v0 for srav). New evidence this session: (1) one=1 var + store + non-volatile reload, s16 v: 560 - folds shift to const, combines into lhu+sll16/sra17. (2) same but s32 v with (s16) cast only at float mul: 820 - compiler still folds via use-truncation analysis (all uses of v are s16 contexts), computing sra by 0x11 directly. So the blocker is cse/combine const-propagation of the shift amount in sn-n64-281, not the v type or one-var spelling. Next step: dump cse/combine passes (compiler_passes) on the plain folded form `v = sample >> *shift;` after `*shift = 1;` to identify the folding pass, and/or judge plain form under alternate SN64 profiles (search_flags/try_compiler when available). Baseline revision a0261efd4c3bc9c62bbd retained.\none=1 variable store + non-volatile reload with s16 v (560, folds to lhu/sll16/sra17) and with s32 v + (s16) cast at use (820, folds via use-truncation)\nboth worse than 220 volatile baseline; compiler const-propagates shift amount=1 and combines shift+truncate regardless of v's declared type",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796761581.0512724,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Deep permuter: score 220 \u2192 220; 0 improvements; 3167 candidates tested; 0 cached skips; 0 rejected; 1788s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673263",
+  "created_at": 1796777685.2271218,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Target needs `lh; addiu v0,zero,1; sw v0,0x2C; srav v1,v1,v0` (shift count is the stored constant 1, no load). Results this session: `*p=1; v=sample>>*p` (non-volatile) and `v=sample>>1` and assignment-expression `v=sample>>(*p=1)` all score 725 and FOLD the shift to `lhu/sll16/sra17` (no srav). Volatile read `v=sample>>*(volatile s32*)p` scores 220: keeps srav but adds `lw v0,0x2c`. Volatile store + non-volatile read scores 310: still emits `lw` (volatile store blocks forwarding). So the crux: get srav (non-folded register shift) WITHOUT the reload. Also the target schedules `addiu a1,zero,7; addiu a2,a0,0xe` before the `lh`; the 310 form nearly reproduces that ordering.\nnon-volatile store+read, constant shift, assignment expression, volatile store+nonvolatile read\nall non-volatile forms fold to sra; volatile read keeps srav but adds lw",
+  "by": "opencode-subq-savant-1.4-free-low-1",
+  "created_at": 1796852487.8420613,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Best remains 220 (saved_best, rev b550864e67ab7f2146c8 rechecked 220): do{*shift=1;}while(0); v=sample>>*(volatile s32*)shift; Only diff vs target is extra lw $v0,0x2c($a0) before srav (and knock-on scheduling of addiu $a1,7/$a2). Target: lh, addiu $v0,1, sw $v0,0x2c, srav $v1,$v1,$v0 \u2014 count register reused, no reload, no fold to sra. Tried this session: volatile assignment-expression v=sample>>(*shift=1) with volatile s32* =310 (still lw), volatile store + plain read =310 (still lw), plain store/read and chained cnt=*shift=1 / cnt=(*shift=1) / v=sample>>(*shift=1) all 560 (fold to sll16/sra17), local repairs (store_run_move/local_read_fence/const_read_inline) 315/370/310. Likely compiler-version/profile difference (store-to-load forwarding behaviour) rather than C spelling.\nvolatile assignment-expression and chained-assignment cnt forms via compile_variants: volatile=310 with lw retained, plain/chained=560 folded to sra\nno improvement over 220; remaining diff is single extra lw $v0,0x2c($a0)",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796858826.0402253,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "subq-savant session: rechecked baseline b550864e = 220; only true diff is the extra `lw $v0,0x2c($a0)` before srav (plus its knock-on ordering of addiu a1,7 / addiu a2,a0,0xE). New variants tried via compile_variants against b550864e: `v = sample >> (*(volatile s32 *)shift = 1);` = 310 (still lw); `v = sample >> (*(s32 *)((u8 *)arg0 + 0x2C) = 1);` = 560 (and it turns lh into lhu). Not submitted (max tries): do-while zero-loop form and `i != 16` loop. Conclusion unchanged: sn-n64-281 forwards the stored 1 and combine folds the shift; target kept srav with the forwarded register. No C spelling found that gets srav without the reload.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796930713.980809,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Score 180 saved best is stuck on the first-call/shift block. Target: `addiu a2,a0,0xE; lh v1,0(a0); addiu v0,zero,1; sw v0,0x2C(a0); srav v1,v1,v0`. Best C uses `i_entry = *(volatile s32 *)shift` which correctly keeps the shift count as a REGISTER pseudo (giving `lh`+`srav`) but adds one extra `lw v0,0x2C(a0)`. Removing `volatile` (plain local `s32 shift=1`, or non-volatile reload) makes SN64 CSE the count to CONST_INT and combine strength-reduces to `lhu; sll 16; sra 17` \u2014 score 725, 4/4 compiles exhausted. The volatile is load-bearing for insn form; do not simply delete it. Next experiment: keep the shift count as a pseudo with TWO definitions (so CSE/combine cannot fold it to a constant) while both paths carry value 1 and no\u5185\u5b58 reload; or compare `compiler_passes(passes=['cse','combine'])` on saved-best vs the 725 revision. Also fix the one reordered row: `addiu a2,a0,0xE` must precede `lh v1`. The f64 constants must stay as literal `*(f64*)0x1021C8`/`0x1021D0` (extern symbols emit wrong %hi/%lo).\n\n4/4 compiles exhausted at best 180 (saved_best restored). Saved best's only substantive problem: one extra lw v0,0x2C(a0) from the volatile shift reload plus a reordered addiu a2,a0,0xE. Target needs lh v1,0(a0); addiu v0,zero,1; sw v0,0x2C(a0); srav v1,v1,v0. All four non-volatile variants scored 725: SN64 CSEs the count to CONST_INT and combine strength-reduces to lhu/sll 16/sra 17, so the volatile read is load-bearing for instruction form. f64 constants must stay literal 0x1021C8/0x1021D0.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797477377.5965588,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
+ },
+ {
+  "function": "func_801113CC",
+  "text": "Focused follow-up on saved 2182a55eaca194c98f49, sn-n64-281, default project flags. Best 180 rechecked with explicit do/while clear pointer walk and s32 sample captured before storing count (f0174d3d0bc90da5b109). Making the count store volatile also scored 180. The constant local or 8-i both fold the shift and emit lhu/sll/sra (725 and 560); volatile register-local count spills to stack (960). Volatile halfword sample fixes entry schedule but emits lhu/sll/sra before srav (500). Combining the shifted-value capture with the first output store scored 310 (6d58d7a4755e835c78e8): now lh precedes addiu v0,1 and sw, but the loop pointer comes after the extra lw. Inline assembly was rejected. Next hypothesis is to keep that latter expression and vary loop setup / widening, or inspect RTL combine to learn whether any ordinary constant-count spelling can retain srav without a reload.",
+  "by": "codex-gpt-6.2-sol-xhigh-76",
+  "created_at": 1797720891.1914775,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:47d5b4131f09e1bbfe657c4aa2b437404760e5bafa92ec72a16cfc8db4b94bdc"
  }
 ]
