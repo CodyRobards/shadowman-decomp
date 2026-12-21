@@ -11024,14 +11024,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:28e82d19be57bf7e145d07d23fa44bb97354e0aa922c9b10c1dea773929c7e3e"
  },
  {
-  "function": "func_802761B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. The m2c draft does not build: float constants are raw absolute addresses (0x214294, 0x214298, 0x21429C, 0x2142A0), which give \"invalid type argument of unary *\". The control flow is goto-heavy and the 'sp268 >= var_s0' check looks like a stack-bounds guard. The loop walks 0x34-byte records from D_80036944 starting at index (n*0x34 - 0x34)+0xC, and writes 8-byte (f32, s16) pairs into a local array at &sp18. Next step: replace raw float addresses with named f32 externs (D_80214294, etc.), rewrite the two loops as plain for/while loops, then compile once to measure.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795507510.5392005,
-  "score_before": 7831,
-  "score_after": 7831
- },
- {
   "function": "func_802CA1E4",
   "text": "Saved best 3489 rechecked; source unchanged. Local repairs: store_run_move no-op, call_weight_ladder 6485, local_weight_ladder 3504; branch orientation on exploratory draft 9577. Focus remains frame size (-0x50 vs -0x70); target saves $s0-$s6 and $fs0/$fs0f, with target swc1 $f20,0x34($sp) repeated eight times, absent from candidate. No local lifetime rewrite improved it.",
   "by": "codex-gpt-6-luna-low-4",
@@ -59036,15 +59028,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8efef6884156a13a1834095aca09b166febb834286e3d25b2bdef938f147109f"
  },
  {
-  "function": "func_802761B0",
-  "text": "Recompiled saved machine draft: score 7108. A clean rewrite using a 100-element IDs array and structured scan scored 10253; restored saved_best. Local repair batch join_tail_arm_split scored 7732, masked_value_reuse 7123, operand_temporary unchanged 7108. Target frame is 0x2A8; draft's frame collapses to 0x50 when compiler accepts it, reflecting omitted large temporary candidate array. Target stack uses sp+0x18 onward for 8-byte key/index pairs, with limit at sp+0x268 and vec3 at sp+0x270. Target scales arg1 once into fs0 (mul.s fs0,fs0,fs0) before scan; scan collects key and index records, then func_80270238 sorts them. Its matched type is void func_80270238(u32, HeapItem*) where HeapItem={f32 key;s32 val}; current draft passes M2C_UNK* and wrong count signedness. Main next experiment: use local array HeapItem hits[0x50] (0x280 bytes) plus result/local vars to recreate 0x2A8 frame; proper helper prototype and float constants as extern symbols, then compile. No exact match established.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795740337.2773438,
-  "score_before": 10253,
-  "score_after": 7108,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
- },
- {
   "function": "func_8026ED38",
   "text": "Best 795 (rev f66bd46af4b8226d8ede). Tried moving n-- to the end of the loop body with do/while(n!=0): still 795, no change. Remaining diff: target keeps counter in $s2 and does move $v1,$s2 x3 + addiu $s2,-1 + sw $v0,-0x2c($s0) + bnez $v0; candidate uses addu $v1,$v0,$s4 and sw $v1,8($v0). Next step: fold i+0x8 into the store offset by indexing with a separate pointer (e.g. s32 *q = (s32*)(i+8); q[k]=...) instead of the k*4 arithmetic.",
   "by": "claude-haiku-low-10",
@@ -68205,14 +68188,6 @@
   "created_at": 1795852664.0163498,
   "score_before": 6048,
   "score_after": 6048
- },
- {
-  "function": "func_802761B0",
-  "text": "Session attempt: compile of a stub declaration set failed (u32 redeclared by the shared header; the header already defines it). Not a real measurement. The m2c draft (score 7108) uses absolute addresses for float constants 0x214294, 0x214298, 0x21429C, 0x2142A0. Those need real f32 literals or extern data, and the goto-heavy scan loop needs restructuring. Next step: drop the local typedef u32 and redeclare only the externs and prototypes from get_context, then compile the draft with the float constants replaced by extern f32 names.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795852675.5032709,
-  "score_before": 5478,
-  "score_after": 5478
  },
  {
   "function": "func_8026F078",
@@ -77903,14 +77878,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:724fd1c3a47005f7d4cbd6b5143ab195a24ae1b0b2beed3f5961de0999d7fc4a"
  },
  {
-  "function": "func_802761B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The saved m2c draft (best 4855/7108, earlier agents) fails to build: float constants are raw absolute addresses (0x214294, 0x214298, 0x21429C, 0x2142A0) and the scan loop is goto-heavy. Next step: replace the four absolute float reads with extern f32 constants, rewrite the loop_3/block_8/block_9 gotos as a single for-loop over 0x34-byte records from D_80036944, then compile once.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795945716.6727157,
-  "score_before": 4855,
-  "score_after": 4855
- },
- {
   "function": "func_80108630",
   "text": "Both jump table data regions jtbl_1005A0 and jtbl_1005C0 are missing; m2c says cases were not drafted. Candidate score 14372 due to omitted case bodies. local_read_fence trial worsened to 14432. Moving to another function.\nlocal_read_fence repair scored 14432 vs baseline 14372, worse. Original candidate baseline 14372.\nTarget assembly has 180 lines with two indirect jump tables: first at 0x80108684 branches into 7 cases; second after func_80116D80 branches into another 7 cases. Existing draft omits case bodies, causing about 127 deleted instruction rows. Local repair worsened score.",
   "by": "codex-gpt-6-luna-low-1",
@@ -82722,14 +82689,6 @@
   "created_at": 1795961980.4486845,
   "score_before": 8267,
   "score_after": 8267
- },
- {
-  "function": "func_802761B0",
-  "text": "Saved best 4855 is unverified. Tried to replace first raw absolute float pointer dereference with a symbolic name, but compile failed because D_214294 undeclared. Context declarations only support D_80036944 and D_8006A510; do not invent float symbols. Thus no fresh valid score. Baseline m2c has float constants at 0x214294/298/29C/2A0 and scan across 0x34-byte records from D_80036944; staging candidate arrays are distance+record index. Target assembly likely provides literal rodata labels via the function's context/assembly page. Next: retrieve function brief/assembly and ground constants via supported context, or use valid address casts; compile corrected source, then move-on.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795961994.9958186,
-  "score_before": 4855,
-  "score_after": 4855
  },
  {
   "function": "func_802D1990",
@@ -106967,15 +106926,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ebdf59c509efc596858d48115288fbf94c83bf01f939d2715464dcf6e1bc0105"
  },
  {
-  "function": "func_802761B0",
-  "text": "Not matched. Saved best 3811 (rev 50b67028d7e0a02d0c6f) is still the best starting point. Two clean structured rewrites from the 139-line assembly scored worse: 6845 (rev eb706fb4f12c9faa3eca, locals for float constants, frame 0x2c0) and 6163 (rev 5dfda1e682b2c33e2bbb, inline float constants, frame 0x2a0). Target frame is 0x2a8, which fits a 0x250-byte hit array (74 x 8-byte {f32 d; s16 idx; pad}) at sp+0x18 with the limit at sp+0x268 and f32 sp270[3] plus sp10. Structure I read from the asm: if D_80036944==0 return -1; n=func_8029224C(); do-while over cnt=n-1..0, element base+cnt*52, dy=(arg0.y-e.f8)+C_214294 in (C_214298, C_21429C), dist=dx*dx+dy*dy+dz*dz < arg1^2 with room check, store {dist,cnt}; then count=(p-hits)&0xFFFF, func_80270238(count-1,&sp10), second loop over entries calling func_80240418(arg0,sp270,10.0f,3) with sp270={e.f4, e.f8+C_2142A0, e.fC}, exits on D_8006A510+0x78 == 0 returning idx (or -1 if n<idx). Next step: keep the saved 3811 source, and fix the frame size and the stack-slot order (sp10 vs hit array placement) before changing control flow.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796283875.5097797,
-  "score_before": 3931,
-  "score_after": 3931,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
- },
- {
   "function": "func_80296F90",
   "text": "Current best retained at score 640 (d5a15ef37bdc2984e1da) after a saved candidate compiled at 640; historical 815 did recheck better, but was actually improved by adding extern f32 __builtin_sqrt(f32). Remaining key blocker: generated jal ?__builtin_sqrt is unresolved (not a known symbol); target has jal sqrtf with sqrt.s in delay slot. Replacing with sqrtf or __builtin_sqrtf produced worse 815/1195. Avoid those. Stack frame and global load ordering mostly match. Saved candidate should retain the declaration and exact source from d5a15e.",
   "by": "codex-gpt-6-luna-low-20",
@@ -107239,14 +107189,6 @@
   "score_before": 1035,
   "score_after": 1035,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c6e86376c718edcb8625f307a819360fcdcd9ee745c4d68262f36e9d5faccb0e"
- },
- {
-  "function": "func_802761B0",
-  "text": "Not matched. Saved best 3811 (rev 50b67028d7e0a02d0c6f) is still the best; I did not improve it. This session I tried to transcribe the saved candidate back into a compiled form and it failed to build: the candidate has goto/label structure (block_8, block_9, block_16, loop_3) that GCC rejects when pasted as-is, and `var_v1 = sp18 + 0xC` assigns an s32 to a pointer. Next step: rebuild from the 139-line assembly as a plain loop over a typed Hit array {f32 d; s16 idx; pad} (74 entries, frame 0x2a8) with a plain for loop, rather than repairing the goto version.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796284834.6226995,
-  "score_before": 3811,
-  "score_after": 3811
  },
  {
   "function": "func_8025D2AC",
@@ -111531,15 +111473,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:724fd1c3a47005f7d4cbd6b5143ab195a24ae1b0b2beed3f5961de0999d7fc4a"
  },
  {
-  "function": "func_802761B0",
-  "text": "Verified saved score 3811; local repair variant `crossing_scope_unwrap` improved to 3696 (current best), specifically removed redundant do/while(0) around the loop's goto; preserve that form. Target frame 0x2a8 and hit array at sp+0x18..0x267 (0x250 bytes), upper bound sp+0x268; saved candidate models s32 sp268 plus var_s0=&sp18 and computes bound but compiles frame only 0x58. Replacing sp268 scalar with f32[0x94] or unsigned char[0x250] did not change score/instructions (candidate frame inferred changed only when a distinct extra array was added, which shifted all locals incorrectly). Adding unsigned char sp_end[0x40] moved frame to 0x2e0 and made layout worse. Earlier note's clean rewrites were worse. Next experiment: use a single `f32 hits[74][2]` or struct {f32 d; s16 idx; s16 pad;} hits[74] and explicit cursor `&hits[0]`, upper bound `hits+74`, rather than unrelated scalar sp268 plus pointer arithmetic; target emits 8-byte entries and 0x250-byte array, stack frame 0x2a8. Also preserve existing chosen variant.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796304230.9949844,
-  "score_before": 3931,
-  "score_after": 3696,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
- },
- {
   "function": "func_8024F344",
   "text": "Saved best remains score 80. Diff: prologue saves $s2 before move $s2,$a0 and $ra; candidate swaps save order/move later. Also target bnez $v0 branch displacement differs by one instruction (target 0x1f0 bytes 1440006e, candidate 0x1f0 bytes 1440006f), with remaining register/order consequences. Tried branch_orientation local repairs and cast/lifetime no-ops; no score improvement. Next step: use actual parameter as a typed persistent local early (e.g. explicit local struct pointer) to make GCC allocate $s2 and move it before the save.",
   "by": "codex-gpt-6-luna-low-20",
@@ -113203,15 +113136,6 @@
   "score_before": 890,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:724fd1c3a47005f7d4cbd6b5143ab195a24ae1b0b2beed3f5961de0999d7fc4a"
- },
- {
-  "function": "func_802761B0",
-  "text": "Clean rewrite took this from 3696 to 1335 (best, rev 03ab9fd4d3dc42473ceb). Layout that gives the right frame/structure: Item{f32 key; s16 val;} items[76] at sp+0x10 (func_80270238(count-1, items), entries start at items[1]), Vec3 target, D_80036944 as Rec* (0x34 bytes, pos at +4), arg1 *= arg1, u16 count=(u32)((u8*)p-(u8*)first)/8, while(i!=0){i--;...; if(p>&items[75]) break;...}, do{...}while(--count), return s32. Float constants 0x214294/298/29C/2A0: with plain float literals (1385) the loop shape and `lui $at` hoisting match exactly, only .rdata linker errors + `limit` in $a1 not $s1 + one extra `move $s1,v0` remain. With raw *(f32*)0x21429C casts (1360, also const) the 3rd constant is hoisted as an address in a2 instead of an FPR. An explicit if(i!=0){k1,k2,k3 locals; do-while} (1335) loads them but disturbs loop layout (extra j). extern const f32 D_ symbols give lui $v0 not $at. Next step: use the literal-version loop and find a spelling of the raw-address loads that hoists all three (e.g. static inline returning *(f32*)addr, or a struct-member access at a constant address like ((struct{f32 a,b,c;}*)0x214294)->c).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796319589.0773635,
-  "score_before": 1360,
-  "score_after": 1335,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
  },
  {
   "function": "func_8025E928",
@@ -125065,15 +124989,6 @@
   "score_after": 850
  },
  {
-  "function": "func_802761B0",
-  "text": "Score 90 (rev e3d5c48fb79dbe421960), 129/129 insns, only regalloc+order differ. Fixes applied from 460: store p->key before p->val; hoist k4=*(f32*)0x2142A0 into nested-block local after sort call and use k4 in loop; restructure 2nd loop to count-- before unk78 check with while(count!=0). Remaining: (1) last=&items[75] allocated $a1, target $s1 (addiu/sltu rows) - try declaration_order family / move last declaration+assignment position; (2) order target lui $s6,%hi(D_80036944) before lui $at/lwc1 $f20(k4), candidate emits k4 load first - try declaring k4 at top of if(count) block before sort call, or touch D_80036944 before k4 init. Next step: try_local_repairs(families=[declaration_order]) on rev e3d5c48f.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796550066.24816,
-  "score_before": 460,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
- },
- {
   "function": "func_802673F0",
   "text": "Baseline rev 43e03d3f rechecked 415, 132/132 insns. Register-only diffs: v0/v1 swap for D_80075518/D_80074BC0 lui, f21/f23 vel load order, weight t/s regs f2/f3 vs target f3/ft1, downstream FP regalloc, D_80030E40 store scheduled late. Tested via compile_variants (all worse, baseline retained): (1) inline m2c weight if!= + direct obj->vel.x=x*decay+s*dir.x etc =3785; (2) inline weight + x=x*decay+s*dir.x reassignment then obj stores =785; (3) helper weight + direct obj =3650; (4) inline if==else + direct obj =3650; (5) inline weight + dir.x*s operand order =3785. Do not repeat direct-obj form. Next step: keep rotated az/dx/dy/dz/dz block and do-while(0) from baseline; try declaration-order/lifetime tweak for early v0/v1 and s pseudo (e.g. declare row/decay/s before x/y/z, or weight as local computed via a temp loaded const assigned before comparison using a separate t local) via try_local_repairs on rev 43e03d3f.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -135153,15 +135068,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:28e82d19be57bf7e145d07d23fa44bb97354e0aa922c9b10c1dea773929c7e3e"
  },
  {
-  "function": "func_802761B0",
-  "text": "Baseline candidate e3d5c48f rechecks at 90 (129 insns exact multiset, 6 diff rows): (1) `last` bound: target addiu $s1,$sp,0x268 / sltu $v0,$s1,$s0 vs candidate $a1 (rows 28,64). (2) rows79-82: target lui $s6,%hi(D_80036944) BEFORE lui $at/lwc1 k4 (0x2142A0); candidate k4 load first, lui $s6 after. Trial: moving `last=&items[75]` before `n=func_8029224C()` flips $a1->$s1 (good) but addiu $s1 then schedules 2 rows early (before addu $s4,$s0/first copy; target places it after) -> score 140, worse. Auto local pass reverted. Next step: try `register Item761 *last;` declaration without moving assignment, to get callee-saved allocation at the original post-call position; then for rows79-82 move k4 load inside second loop after rec assignment (LICM hoist) or precompute rec before k4.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796768038.1730506,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
- },
- {
   "function": "func_802B9B60",
   "text": "Saved best (short temp_ret, rev a276d28c, 445) and s32 temp version (477) differ from target only in loop 1: the constant 1 (6th arg of func_80299D50) is hoisted by loop opt into $s3 (extra $s3 save, frame 0x88 vs 0x80); target materializes addiu $v0,1 inside the loop (0x66666667 IS hoisted to $s2 in loop 1, nothing hoisted in loop 2). Tried: 6th param typed s16 / u8, passing (var_s0>=0), signed loop compare -> all unchanged. Next step: change loop-1 RTL size/lifetime so move_movables skips the 1 (e.g. for-loop form, or inline helper doing the 80299D50 call).",
   "by": "claude-opus-5-5-high-1",
@@ -139240,15 +139146,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:28e82d19be57bf7e145d07d23fa44bb97354e0aa922c9b10c1dea773929c7e3e"
  },
  {
-  "function": "func_802761B0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 80; 6 differing rows (1 register, 1 operand, 2 inserted, 2 deleted; advisory).\nTarget: lui $at, 0x21\nCandidate: lui $v0, %hi(D_8006A510)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a1, $sp, 0x10\n  = lui $s6, %hi(D_80036944)\ni T: lui $at, 0x21 | C: lui $v0, %hi(D_8006A510)\n< T: lwc1 $f20, 0x42a0($at) | C: \n< T: lui $v0, %hi(D_8006A510) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 80, only diff: after jal func_80270238, target is lui $s6,%hi(D_80036944); lui $at,0x21; lwc1 $f20,0x42a0($at) \u2014 candidate swaps lui $s6 after the lwc1. Tried: moving k4 load inside loop after rec=&D_80036944[p->val] (415, reloads per iter); inlining constant while leaving k4 decl (430); moving k4 before p=first (80 unchanged). Tried caching base=D_80036944 in a local and using &base[p->val]: 801 \u2014 compiler caches the word in $s4, drops the $s6 save, frame -2 insns; target reloads lw via $s6 each iteration, so do NOT cache the global value. Next step: remove k4 declaration entirely and inline *(f32*)0x2142A0 directly in target.y = rec->pos.y + ... expression (previous inline trial left k4 declared/unused, giving 430; fully removing the decl is untested).\nbase=D_80036944 local used as &base[p->val] with k4 assigned after it\nscore 801 (from 80): $s6 save dropped, word cached in $s4 via lw, lui $s5 for D_8006A510 hoisted early; target reloads the word via lui $s6 + lw each iteration",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796866879.4468985,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
- },
- {
   "function": "func_8025E928",
   "text": "Score 180 (reverified). Only mismatch is one reordered group at rows 74-91: target after lui $a3/addiu $a2,-1 does lui $a1,%hi(D_80075F58) then the D_209890/D_80074BB0 mode-load sequence, and only after lh $v0,8($v0) does addiu $a1; sw $a2->D_80074C3C; sh $a2,8($a1), with sh $a2,0xa($a1) in the bnez delay slot. Candidate emits sw/addiu/sh immediately after addiu $a2. Tried moving mode load before the three stores in 5 orderings but all failed to compile (parse error before while) because the replacement kept the trailing `} } while (0);` without the opening do{. Variant with do{ retained but stores before subsequent code scored 700. Next step: replace the whole block from `D_80074C3C = -1;` through `} } while (0);` (including closing the else braces correctly, no do-while wrapper) with: __base=D_209890; mode=(__base+D_80074BB0)->unk8; D_80074C3C=-1; D_80075F58.unk8=-1; D_80075F58.unkA=-1; then the if/else unchanged. Also try unk8 before C3C ordering second.\nmode load moved before D_80074C3C/unk8/unkA stores (5 orderings, invalid: dangling while)\ncompile error parse error before while at line 255; do{-retained variant scored 700 vs 180 baseline",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -142548,15 +142445,6 @@
   "score_before": 1595,
   "score_after": 1595,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:28e82d19be57bf7e145d07d23fa44bb97354e0aa922c9b10c1dea773929c7e3e"
- },
- {
-  "function": "func_802761B0",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 80, only 4 rows differ at row79: target schedules lui $s6,%hi(D_80036944) BEFORE lui $at,0x21/lwc1 $f20,k4; candidate schedules k4 load first. Tried: swapping k4 assignment after p=first (k4 predeclared at top), rec=D_80036944 dummy before k4, base pointer local used in loop (801), inline k4 in target.y after rec (430, 8 rows), target.y before target.x (282). Scheduler keeps independent loads in k4-first order regardless of source order. Next step: make the D_80036944 base load's first RTL use precede k4 in the same block (e.g. rec computed in the loop-entry statement before k4 assignment, without reloading k4 each iteration) or try score_permutations on the setup statements.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796888995.68991,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
  },
  {
   "function": "func_8025E928",
@@ -148728,15 +148616,6 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6fc679cc19dfdcf83227cc5565794ddafc4a011564e2ec3d1f295abe59bcbbd5"
- },
- {
-  "function": "func_802761B0",
-  "text": "Current verified saved revision 448f3473e6858a36772c, score 80. Only the preheader after func_80270238 differs: target puts lui $s6,%hi(D_80036944) before the 0x2142A0 float load pair. A local Rec761 **base = &D_80036944 used directly in the indexed expression scored 255; moving p = first before the separated k4 assignment scored 80 with identical output. Tool reached max tries and dropped the claim. Next step: keep the baseline and test sinking the k4 load into the loop after computing rec, to see whether SN64 hoists it behind the global base.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797095806.585694,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
  },
  {
   "function": "func_80296D8C",
@@ -156943,5 +156822,126 @@
   "score_before": 90,
   "score_after": 90,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a8cfaacc4e0e7a2774d92a6d3c248f2965c17d2cc17de984b76d269ef88527fe"
+ },
+ {
+  "function": "func_802761B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. The m2c draft does not build: float constants are raw absolute addresses (0x214294, 0x214298, 0x21429C, 0x2142A0), which give \"invalid type argument of unary *\". The control flow is goto-heavy and the 'sp268 >= var_s0' check looks like a stack-bounds guard. The loop walks 0x34-byte records from D_80036944 starting at index (n*0x34 - 0x34)+0xC, and writes 8-byte (f32, s16) pairs into a local array at &sp18. Next step: replace raw float addresses with named f32 externs (D_80214294, etc.), rewrite the two loops as plain for/while loops, then compile once to measure.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795507510.5392005,
+  "score_before": 7831,
+  "score_after": 7831
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Recompiled saved machine draft: score 7108. A clean rewrite using a 100-element IDs array and structured scan scored 10253; restored saved_best. Local repair batch join_tail_arm_split scored 7732, masked_value_reuse 7123, operand_temporary unchanged 7108. Target frame is 0x2A8; draft's frame collapses to 0x50 when compiler accepts it, reflecting omitted large temporary candidate array. Target stack uses sp+0x18 onward for 8-byte key/index pairs, with limit at sp+0x268 and vec3 at sp+0x270. Target scales arg1 once into fs0 (mul.s fs0,fs0,fs0) before scan; scan collects key and index records, then func_80270238 sorts them. Its matched type is void func_80270238(u32, HeapItem*) where HeapItem={f32 key;s32 val}; current draft passes M2C_UNK* and wrong count signedness. Main next experiment: use local array HeapItem hits[0x50] (0x280 bytes) plus result/local vars to recreate 0x2A8 frame; proper helper prototype and float constants as extern symbols, then compile. No exact match established.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795740337.2773438,
+  "score_before": 10253,
+  "score_after": 7108,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Session attempt: compile of a stub declaration set failed (u32 redeclared by the shared header; the header already defines it). Not a real measurement. The m2c draft (score 7108) uses absolute addresses for float constants 0x214294, 0x214298, 0x21429C, 0x2142A0. Those need real f32 literals or extern data, and the goto-heavy scan loop needs restructuring. Next step: drop the local typedef u32 and redeclare only the externs and prototypes from get_context, then compile the draft with the float constants replaced by extern f32 names.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795852675.5032709,
+  "score_before": 5478,
+  "score_after": 5478
+ },
+ {
+  "function": "func_802761B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The saved m2c draft (best 4855/7108, earlier agents) fails to build: float constants are raw absolute addresses (0x214294, 0x214298, 0x21429C, 0x2142A0) and the scan loop is goto-heavy. Next step: replace the four absolute float reads with extern f32 constants, rewrite the loop_3/block_8/block_9 gotos as a single for-loop over 0x34-byte records from D_80036944, then compile once.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795945716.6727157,
+  "score_before": 4855,
+  "score_after": 4855
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Saved best 4855 is unverified. Tried to replace first raw absolute float pointer dereference with a symbolic name, but compile failed because D_214294 undeclared. Context declarations only support D_80036944 and D_8006A510; do not invent float symbols. Thus no fresh valid score. Baseline m2c has float constants at 0x214294/298/29C/2A0 and scan across 0x34-byte records from D_80036944; staging candidate arrays are distance+record index. Target assembly likely provides literal rodata labels via the function's context/assembly page. Next: retrieve function brief/assembly and ground constants via supported context, or use valid address casts; compile corrected source, then move-on.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795961994.9958186,
+  "score_before": 4855,
+  "score_after": 4855
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Not matched. Saved best 3811 (rev 50b67028d7e0a02d0c6f) is still the best starting point. Two clean structured rewrites from the 139-line assembly scored worse: 6845 (rev eb706fb4f12c9faa3eca, locals for float constants, frame 0x2c0) and 6163 (rev 5dfda1e682b2c33e2bbb, inline float constants, frame 0x2a0). Target frame is 0x2a8, which fits a 0x250-byte hit array (74 x 8-byte {f32 d; s16 idx; pad}) at sp+0x18 with the limit at sp+0x268 and f32 sp270[3] plus sp10. Structure I read from the asm: if D_80036944==0 return -1; n=func_8029224C(); do-while over cnt=n-1..0, element base+cnt*52, dy=(arg0.y-e.f8)+C_214294 in (C_214298, C_21429C), dist=dx*dx+dy*dy+dz*dz < arg1^2 with room check, store {dist,cnt}; then count=(p-hits)&0xFFFF, func_80270238(count-1,&sp10), second loop over entries calling func_80240418(arg0,sp270,10.0f,3) with sp270={e.f4, e.f8+C_2142A0, e.fC}, exits on D_8006A510+0x78 == 0 returning idx (or -1 if n<idx). Next step: keep the saved 3811 source, and fix the frame size and the stack-slot order (sp10 vs hit array placement) before changing control flow.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796283875.5097797,
+  "score_before": 3931,
+  "score_after": 3931,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Not matched. Saved best 3811 (rev 50b67028d7e0a02d0c6f) is still the best; I did not improve it. This session I tried to transcribe the saved candidate back into a compiled form and it failed to build: the candidate has goto/label structure (block_8, block_9, block_16, loop_3) that GCC rejects when pasted as-is, and `var_v1 = sp18 + 0xC` assigns an s32 to a pointer. Next step: rebuild from the 139-line assembly as a plain loop over a typed Hit array {f32 d; s16 idx; pad} (74 entries, frame 0x2a8) with a plain for loop, rather than repairing the goto version.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796284834.6226995,
+  "score_before": 3811,
+  "score_after": 3811
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Verified saved score 3811; local repair variant `crossing_scope_unwrap` improved to 3696 (current best), specifically removed redundant do/while(0) around the loop's goto; preserve that form. Target frame 0x2a8 and hit array at sp+0x18..0x267 (0x250 bytes), upper bound sp+0x268; saved candidate models s32 sp268 plus var_s0=&sp18 and computes bound but compiles frame only 0x58. Replacing sp268 scalar with f32[0x94] or unsigned char[0x250] did not change score/instructions (candidate frame inferred changed only when a distinct extra array was added, which shifted all locals incorrectly). Adding unsigned char sp_end[0x40] moved frame to 0x2e0 and made layout worse. Earlier note's clean rewrites were worse. Next experiment: use a single `f32 hits[74][2]` or struct {f32 d; s16 idx; s16 pad;} hits[74] and explicit cursor `&hits[0]`, upper bound `hits+74`, rather than unrelated scalar sp268 plus pointer arithmetic; target emits 8-byte entries and 0x250-byte array, stack frame 0x2a8. Also preserve existing chosen variant.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796304230.9949844,
+  "score_before": 3931,
+  "score_after": 3696,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Clean rewrite took this from 3696 to 1335 (best, rev 03ab9fd4d3dc42473ceb). Layout that gives the right frame/structure: Item{f32 key; s16 val;} items[76] at sp+0x10 (func_80270238(count-1, items), entries start at items[1]), Vec3 target, D_80036944 as Rec* (0x34 bytes, pos at +4), arg1 *= arg1, u16 count=(u32)((u8*)p-(u8*)first)/8, while(i!=0){i--;...; if(p>&items[75]) break;...}, do{...}while(--count), return s32. Float constants 0x214294/298/29C/2A0: with plain float literals (1385) the loop shape and `lui $at` hoisting match exactly, only .rdata linker errors + `limit` in $a1 not $s1 + one extra `move $s1,v0` remain. With raw *(f32*)0x21429C casts (1360, also const) the 3rd constant is hoisted as an address in a2 instead of an FPR. An explicit if(i!=0){k1,k2,k3 locals; do-while} (1335) loads them but disturbs loop layout (extra j). extern const f32 D_ symbols give lui $v0 not $at. Next step: use the literal-version loop and find a spelling of the raw-address loads that hoists all three (e.g. static inline returning *(f32*)addr, or a struct-member access at a constant address like ((struct{f32 a,b,c;}*)0x214294)->c).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796319589.0773635,
+  "score_before": 1360,
+  "score_after": 1335,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Score 90 (rev e3d5c48fb79dbe421960), 129/129 insns, only regalloc+order differ. Fixes applied from 460: store p->key before p->val; hoist k4=*(f32*)0x2142A0 into nested-block local after sort call and use k4 in loop; restructure 2nd loop to count-- before unk78 check with while(count!=0). Remaining: (1) last=&items[75] allocated $a1, target $s1 (addiu/sltu rows) - try declaration_order family / move last declaration+assignment position; (2) order target lui $s6,%hi(D_80036944) before lui $at/lwc1 $f20(k4), candidate emits k4 load first - try declaring k4 at top of if(count) block before sort call, or touch D_80036944 before k4 init. Next step: try_local_repairs(families=[declaration_order]) on rev e3d5c48f.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796550066.24816,
+  "score_before": 460,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Baseline candidate e3d5c48f rechecks at 90 (129 insns exact multiset, 6 diff rows): (1) `last` bound: target addiu $s1,$sp,0x268 / sltu $v0,$s1,$s0 vs candidate $a1 (rows 28,64). (2) rows79-82: target lui $s6,%hi(D_80036944) BEFORE lui $at/lwc1 k4 (0x2142A0); candidate k4 load first, lui $s6 after. Trial: moving `last=&items[75]` before `n=func_8029224C()` flips $a1->$s1 (good) but addiu $s1 then schedules 2 rows early (before addu $s4,$s0/first copy; target places it after) -> score 140, worse. Auto local pass reverted. Next step: try `register Item761 *last;` declaration without moving assignment, to get callee-saved allocation at the original post-call position; then for rows79-82 move k4 load inside second loop after rec assignment (LICM hoist) or precompute rec before k4.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796768038.1730506,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 80; 6 differing rows (1 register, 1 operand, 2 inserted, 2 deleted; advisory).\nTarget: lui $at, 0x21\nCandidate: lui $v0, %hi(D_8006A510)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a1, $sp, 0x10\n  = lui $s6, %hi(D_80036944)\ni T: lui $at, 0x21 | C: lui $v0, %hi(D_8006A510)\n< T: lwc1 $f20, 0x42a0($at) | C: \n< T: lui $v0, %hi(D_8006A510) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 80, only diff: after jal func_80270238, target is lui $s6,%hi(D_80036944); lui $at,0x21; lwc1 $f20,0x42a0($at) \u2014 candidate swaps lui $s6 after the lwc1. Tried: moving k4 load inside loop after rec=&D_80036944[p->val] (415, reloads per iter); inlining constant while leaving k4 decl (430); moving k4 before p=first (80 unchanged). Tried caching base=D_80036944 in a local and using &base[p->val]: 801 \u2014 compiler caches the word in $s4, drops the $s6 save, frame -2 insns; target reloads lw via $s6 each iteration, so do NOT cache the global value. Next step: remove k4 declaration entirely and inline *(f32*)0x2142A0 directly in target.y = rec->pos.y + ... expression (previous inline trial left k4 declared/unused, giving 430; fully removing the decl is untested).\nbase=D_80036944 local used as &base[p->val] with k4 assigned after it\nscore 801 (from 80): $s6 save dropped, word cached in $s4 via lw, lui $s5 for D_8006A510 hoisted early; target reloads the word via lui $s6 + lw each iteration",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796866879.4468985,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 80, only 4 rows differ at row79: target schedules lui $s6,%hi(D_80036944) BEFORE lui $at,0x21/lwc1 $f20,k4; candidate schedules k4 load first. Tried: swapping k4 assignment after p=first (k4 predeclared at top), rec=D_80036944 dummy before k4, base pointer local used in loop (801), inline k4 in target.y after rec (430, 8 rows), target.y before target.x (282). Scheduler keeps independent loads in k4-first order regardless of source order. Next step: make the D_80036944 base load's first RTL use precede k4 in the same block (e.g. rec computed in the loop-entry statement before k4 assignment, without reloading k4 each iteration) or try score_permutations on the setup statements.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796888995.68991,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
+ },
+ {
+  "function": "func_802761B0",
+  "text": "Current verified saved revision 448f3473e6858a36772c, score 80. Only the preheader after func_80270238 differs: target puts lui $s6,%hi(D_80036944) before the 0x2142A0 float load pair. A local Rec761 **base = &D_80036944 used directly in the indexed expression scored 255; moving p = first before the separated k4 assignment scored 80 with identical output. Tool reached max tries and dropped the claim. Next step: keep the baseline and test sinking the k4 load into the loop after computing rec, to see whether SN64 hoists it behind the global base.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797095806.585694,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2145ed7d03f2464f09b1873da0f5b53ed1ea5145287146fa2efa68090b23168f"
  }
 ]

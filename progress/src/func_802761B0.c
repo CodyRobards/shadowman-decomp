@@ -59,12 +59,11 @@ s32 func_802761B0(Vec761 *arg0, f32 arg1) {
         if (count != 0) {
             func_80270238(count - 1, items);
             {
-                f32 k4 = *(f32 *)0x2142A0;
                 p = first;
                 do {
                     rec = &D_80036944[p->val];
                     target.x = rec->pos.x;
-                    target.y = rec->pos.y + k4;
+                    target.y = rec->pos.y + 100.0f;
                     target.z = rec->pos.z;
                     func_80240418(arg0, &target, 10.0f, 3);
                     count--;
@@ -79,3 +78,4 @@ s32 func_802761B0(Vec761 *arg0, f32 arg1) {
     }
     return -1;
 }
+
