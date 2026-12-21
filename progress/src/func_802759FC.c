@@ -20,9 +20,11 @@ void func_802759FC(O_759FC *arg0, s32 arg1, s16 arg2) {
         if (!(D_8007AFF8->f48 & 0x800) && D_8007AFF8->a20 == -1) {
             if (arg2 != 0) {
                 E_759FC *e;
+                E_759FC *base;
                 D_8007AFF8->f48 |= 0x80000;
                 D_8007AFF8->b69 = 0x64;
-                e = (E_759FC *)(arg2 * sizeof(E_759FC) + (s32)D_80036944);
+                base = D_80036944;
+                e = (E_759FC *)(arg2 * sizeof(E_759FC) + (s32)base);
                 D_8007AFF8->a16 = arg2;
                 D_8007AFF8->a1A = arg2;
                 D_8007AFF8->a20 = arg2;
