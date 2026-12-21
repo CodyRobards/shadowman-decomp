@@ -41,27 +41,29 @@ void func_802B9940(A9B99 *arg0, B9B99 *arg1)
                 if (m->count < n) {
                     n = m->count;
                 }
-                one = 1;
+                i = 0;
+                if (i < n) {
                 spread = *(f32 *)0x217E9C;
                 base1 = *(f32 *)0x217EA0;
                 base2 = *(f32 *)0x217EA4;
-                for (i = 0; i < n; i++) {
+                for (; i < n; ++i) {
                     vel.x = func_8022EBE8(spread);
                     vel.y = func_8022EC3C(spread);
                     vel.z = func_8022EBE8(spread);
                     func_8023E724(m, i, &pos, mtx);
-                    if (arg0->kind == one) {
+                    if (arg0->kind == 1) {
                         func_80299D50(0x4B, mtx, &vel, func_8022EC3C(*(f32 *)0x217EA8) + base1,
-                                      func_8022EC3C(*(f32 *)0x217EAC) + base2, one);
+                                      func_8022EC3C(*(f32 *)0x217EAC) + base2, 1);
                     } else if (arg0->kind == 0) {
                         continue;
                     } else if (arg0->kind < 4) {
                         func_80299D50(3, mtx, &vel, func_8022EC3C(*(f32 *)0x217EB0) + base1,
-                                      func_8022EC3C(*(f32 *)0x217EB4) + base2, one);
+                                      func_8022EC3C(*(f32 *)0x217EB4) + base2, 1);
                     } else {
                         continue;
                     }
                 }
+            }
             }
             t->time -= D_8007DB88.step;
         }
@@ -69,3 +71,4 @@ void func_802B9940(A9B99 *arg0, B9B99 *arg1)
         func_802BA2B0(4, arg0->a, arg0->b);
     }
 }
+

@@ -11999,14 +11999,6 @@
   "score_after": 9231
  },
  {
-  "function": "func_802B9940",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without a compile. The m2c draft has a switch with a goto label (block_14) and calls several float helpers (func_8022EBE8, func_8022EC3C) whose results are stored in stack slots. Next step: compile the draft with the goto replaced by a shared helper, then check the callee-saved frame (saves at 0x48-0x84, gap at 0x68) before the switch.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795539493.2346075,
-  "score_before": 3487,
-  "score_after": 3487
- },
- {
   "function": "func_8029D2F8",
   "text": "Target frame is 0xB8 and stores scalar temporaries around sp+0xA0, argument records sp+0x28..30, and stack object passed by address sp+0x10. Current candidate only allocates 0x20 because many target local slot declarations are optimized/deleted or folded; preserve necessary values/objects and exact address-taking to force frame. Target computes squared coordinate deltas in fv0/fv1 order; current arithmetic reversed and lacks stack stores. Ratio fix uses float fields 0x54 and 0x50, per target loads. Saved best current revision 8460cc3b518d9b0bb701.",
   "by": "codex-gpt-6-luna-low-4",
@@ -69007,15 +68999,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d9078b83ae8af62a3a097cac9f3c57d193185bce6d1dfdcc9b101bc712a47f9"
  },
  {
-  "function": "func_802B9940",
-  "text": "Best 1242 (90.8%), 135 vs 136 insns. Frame is 0x80, target 0x88, and the saved-register slots are shifted 8 bytes low. Untested next step: add an 8-byte pad or an extra local to make the frame 0x88 and re-check the stack-slot rows before touching registers. The float-helper calls and the switch structure already match in count.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795862583.8162107,
-  "score_before": 1242,
-  "score_after": 1242,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
- },
- {
   "function": "func_802A3AD0",
   "text": "Best candidate revision 297088c39197d551eb91, score 4192 (68%), 131 target vs 133 insns. Clean C with struct offsets (r->m44, r->m72, r->m73, m98 via (u8*)p+0x98), literal-address float loads 0x2160F8/FC/100/104/108/10C/110, D_80036B1C copied as three u32 words to 0x18..0x20. Remaining diffs: frame is 0x28 in target vs 0x30 in mine (an extra saved $f20/$f21 pair is needed; target saves $f20,$f21 at 0x18/0x20, mine saves $f20-$f22), so the float temporaries live in too many registers. Target uses $f21 as the zero (mtc1 $zero,$f21) and keeps $f20 for the 0x2160FC constant. Next step: give the zero float a single local f32 z0 = 0.0f used by both 0x24/0x2C stores, and hold the 0x2160FC value in a local so it occupies $f20 across the stores. Also the target orders the D_80036B1C copy before the sb/sw zero stores (block layout in the 0x2C/0x24 stores is after the copy in the target's lui/addiu sequence). Unknown: the true meaning of D_8007DB88 (declared as u32, read at +4 as f32).",
   "by": "claude-haiku-low-6",
@@ -78851,14 +78834,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
  },
  {
-  "function": "func_802B9940",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched; not compiled this session. The saved candidate does not build: D_8007DB88 is used but the extern is declared as u32 array and the `temp_v1 = temp_v0 < 4U` line is a bad assignment. Next step: fix those two lines so it builds, then check the frame: the saved best (1242, 135 vs 136 insns) has frame 0x80 against the target's 0x88, with saved-register slots 8 bytes low. Try adding an 8-byte pad to reach 0x88 before touching registers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795949653.558991,
-  "score_before": 750,
-  "score_after": 750
- },
- {
   "function": "func_802823C4",
   "text": "Not matched. This session did one quick rewrite (revision a6d1b5ff1973) that failed to compile: it used D_8006A4FC/D_80075568/D_217B6C/D_8007AFF8 without declarations, and it dropped the second func_8023A0DC call path, so it is not a valid baseline. The saved draft (bf0920ff9a02) is still the candidate to start from. Next step: first check get_function(section=\"declarations\") for the four globals, then rebuild the branch from the assembly around the sdc1 f20-f23 saves and the 0x90 frame, rather than from the m2c draft.",
   "by": "claude-haiku-low-10",
@@ -80416,15 +80391,6 @@
   "created_at": 1795955564.4573317,
   "score_before": 2840,
   "score_after": 2840
- },
- {
-  "function": "func_802B9940",
-  "text": "Four measured compile trials without improving score; best candidate remains revision 24573207ccb83853fc39, score 750/136 (94.4%). Strong evidenced repair: declaring extern f32 D_8007DB88[] instead of u32[] generates the target's %hi(D_8007DB88+4) address and repaired prior score 810 to 750. Target residuals are loop controls: at target lines ~87-89, `beql $v0,$zero,...` then increment `$s0` in delay slot, then `sltiu $v0,$v0,4`; candidate combined condition currently emits `beqz`, missing delay increment, and a shifted backedge. Splitting into separate `else if (temp_v0==0) { var_s0++; } else if (temp_v0<4U)` worsened to 810 and added instructions, so avoid that form. Also residual at tail: target `lui $v0,%hi(D_8007DB8C)` and direct `lwc1 %lo(...)($v0)`; candidate uses `$s1` addiu address. One-shot no-op and empty-branch syntax changes kept same 750 output. Try a source layout that lets compiler fold temp_v0==0 and unsigned <4 branches to likely delay slot, separately address direct global load.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795955586.1739745,
-  "score_before": 1242,
-  "score_after": 750,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
  },
  {
   "function": "func_802AE960",
@@ -114914,14 +114880,6 @@
   "score_after": 16442
  },
  {
-  "function": "func_802B9940",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; releasing to stop at the session's effort budget. The saved draft does not build: D_8007DB88 is used but declared as u32 array, and the line `temp_v1 = temp_v0 < 4U` is a bad assignment (temp_v1 is s16). Next step: fix those lines so it compiles, then check the frame size against the target (0x88).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796355539.8221457,
-  "score_before": 715,
-  "score_after": 715
- },
- {
   "function": "func_8029D2F8",
   "text": "Compiled recorded candidate 47a5a0f9001310ee8e15 once: score 2363 (no improvement from my own rewrite; it is the recorded best). Remaining diffs: target loads the D_8007DB78 base (lui/addiu) and uses 0x14($v0) for the lwc1 triple, while the draft uses ($v1) directly; target also stores $v0 to 0x90($sp) seven times and copies the 3-word block at (arg0) to 0x34/0x38 via lw/sw. Frame is 0xB8 in target; draft uses different locals. Next step: model the 0x14 offset as a typed struct member off a D_8007DB78 base in the first branch, then retest.",
   "by": "claude-haiku-low-38",
@@ -115113,15 +115071,6 @@
   "score_after": 16442
  },
  {
-  "function": "func_802B9940",
-  "text": "Fixed the saved draft so it builds (declared the D_8007DB88 use correctly, replaced the bad `temp_v1 = temp_v0 < 4U` assignment with `temp_v0 != 0 && temp_v0 < 4U`, sp28 as s32[4]). Result: score 1310, worse than saved best 715, so the saved draft stays the best candidate. Remaining diff: target builds the D_8007DB8C address with lui/lwc1 %lo (no extra addiu), while the candidate uses an index-adjusted pointer (addiu -1, sltiu 3). Next step: write the table access as D_8007DB88[1] / direct array indexing with the bound at 4U so the compiler emits lui + lwc1 %lo(D_8007DB8C)($v0) directly.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796356508.567237,
-  "score_before": 715,
-  "score_after": 715,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
- },
- {
   "function": "func_8029D2F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on: released at the low effort budget. The saved draft does not build: D_8007DB78, D_8002C6C4 and D_8007DB8C are used without matching extern declarations, and the `char frame_extent[0x78]` / `sp74` layout is unverified. Target frame is 0xB8. Next step: declare the globals with the right types (D_8007DB8C as f32, D_8007DB78 as char array), make the draft compile, then compare the frame size before trying layout changes.",
   "by": "claude-haiku-low-38",
@@ -115303,15 +115252,6 @@
   "score_before": 3662,
   "score_after": 3532,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2d2e5590794af6cb75edd8ad33fc8c52fa5a7f1881dd666df15d474622f5c3f4"
- },
- {
-  "function": "func_802B9940",
-  "text": "claude-haiku-low-38: Compiled the prior handoff candidate (builds now). Score 1210, worse than saved best 750, so the saved draft stays best. Remaining diff: target folds D_8007DB8C into the lwc1 %lo with one lui and no addiu; ours uses lui plus two addiu and a -1 index adjustment. Target also has a nop at row 33 that we lack. Next step: restore saved_best, then index D_8007DB88 through a direct f32 pointer (`f32 *p = (f32 *)D_8007DB88 + 1;`) without the -1, and check for the lui/lwc1 %lo pattern.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357455.9374025,
-  "score_before": 715,
-  "score_after": 715,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
  },
  {
   "function": "func_802A06B8",
@@ -115715,15 +115655,6 @@
   "score_before": 7599,
   "score_after": 7599,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:07ad221f50a4c8ac0bb8e938922598654272319badc8690033c438718aa02aa3"
- },
- {
-  "function": "func_802B9940",
-  "text": "Best now 700 (94.8%), revision cc5094690cbe408fb76e: moved i++ into the while condition (`while (++var_s0 < var_s1)`) and used D_8007DB8C directly in the final subtract (both helped; 750 -> 700). Remaining diffs: (1) target has a nop before the `addiu a0,zero,0x4b` where we have `addiu v0,v0,-1`; (2) target's loop tail is `beql v0,zero` with `addiu s0,s0,1` in its delay slot, ours has no equivalent; (3) the second-branch test is `sltiu v0,v0,4`, ours `sltiu ...,3`, so the `temp_v0 < 4U` bound should be rewritten (e.g. `temp_v0 - 1 < 3U` form) and the (temp_v0 != 0) guard reconsidered. Next step (untested): keep the while(++var_s0) form, change the else-if to `(temp_v0 - 2U) < 2U`-style or `temp_v0 < 4U && temp_v0 != 0` ordering so the constant becomes 4 and drop the extra -1 from v0.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796358395.992338,
-  "score_before": 715,
-  "score_after": 700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
  },
  {
   "function": "func_802A9474",
@@ -122249,15 +122180,6 @@
   "score_before": 925,
   "score_after": 925,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7179f41aeda378f9066759096be4d5d68f1779875d83b4230ec49ea5199f8c5b"
- },
- {
-  "function": "func_802B9940",
-  "text": "Rev f30f30582bee5a87dc81, score 300 (typed clean C; frame and registers match). Fixed 700->300 by nesting `else if (kind != 0) { if (kind < 4) }` (a && form folds to kind-1<3). Only remaining: target `beql v0,zero` with the loop i++ in the delay slot for the kind!=0 test; ours is beqz with sltiu in the slot. Tried: `while (++i < n)` (300, unchanged); `for` loop (1400, worse). A continue/goto-style variant also scored 300; switch(kind){case 0: break; default:} , `kind == 1U` and `while (i++, i < n)` were queued but not run. Next step: try the switch form.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796523103.4129038,
-  "score_before": 436,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
  },
  {
   "function": "func_8011C4D0",
@@ -133043,15 +132965,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:82f6d65d884a86d8e504c10493593f863cfedf9439925edc1e0137d8ef01c6b1"
  },
  {
-  "function": "func_802B9940",
-  "text": "Rev 66e3d36f is at 300. Only remaining diff: the target's `kind==0` test is `beql $v0,$zero,looptest` with i++ in the delay slot. Ours is `beqz` to the shared i++ after the call. These all score the same 300: `else if(kind==0){} else if(kind<4)`, a `continue` with i++, and switch{case 1; case 2,3}. `else if (kind!=0 && kind<4)` scores 700. Untested: switch{case 0: break; case 1; default: if(kind<4)}, a for-loop instead of do-while, and a goto-based skip label before i++.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796748491.317658,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
- },
- {
   "function": "func_8027ED5C",
   "text": "Cannot get closer in C under ordinary sn-n64-281 profile (accepted game knowledge, proposal-confirmed by multiple prior agents): fresh compile 1000, sole diff is divmodsi4 bnez/break7 zero-check guards + divu vs bare div at both %60 sites. No C spelling (% signed/unsigned, manual remainder) reproduces bare div here; only a -mno-check-zero-division profile for this unit can match. Releasing to avoid burning compiles on a proven profile blocker.",
   "by": "opencode-tinsel-alpha-free-2",
@@ -140063,15 +139976,6 @@
   "score_before": 14652,
   "score_after": 3356,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:2e516a3e2b1835748b702097d7aad347adbba4a54cfbee24e84ae4976b702649"
- },
- {
-  "function": "func_802B9940",
-  "text": "Best 300 (97.7%, 135 vs 136 insns) rev 24f00699 (nested-if do-while) and equally 320da119 (kind==0: i++;continue; spelling) \u2014 identical remaining diff: target beql $v0,$zero,cond with addiu i++ in delay slot vs candidate beqz to shared i++ tail. Flattened && condition regressed to 700 (kind-1<3 unsigned trick). For-loop version scored 410: correct insn count but $s3/$s4 swapped and entry blez moved. All other rows match including frame 0x88.\nfor-loop conversion of do-while (i=0;i<n;i++)\n410 vs best 300; instruction count matches (136) but $s3/$s4 allocation swapped (m in $s4 vs target $s3; constant 1 in $s3 vs $s4) and blez entry guard moved",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796875489.3681228,
-  "score_before": 600,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
  },
  {
   "function": "func_80238548",
@@ -147399,15 +147303,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:dbe062c02a82893b03fb8ccd426a4a8c979cefb405f4fd7ecd9b5ade900923ec"
  },
  {
-  "function": "func_802B9940",
-  "text": "Rechecked baseline score 300. Two independent forward guards to an increment label and explicit `continue` with `while (++i < n)` both emitted the identical 3-row diff. `for (; i < n; i++)` scored 490, and guarded `while (i < n)` scored 790 (register allocation and loop entry changed). Auto-release retained f30f30582bee5a87dc81. Next step: test `for (;;) { ... if (++i >= n) break; }` under the existing `if (n > 0)` guard; it was queued but not compiled before the limit.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797040678.7483418,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
- },
- {
   "function": "func_80297F98",
   "text": "Auto-released at 4/4. Inherited 3bf41aa90e0674fd452d rechecked at 455: the only extra operations are two sign-extension pairs around the signed remainder. With a 32-bit random result SN64 emits the correct remainder arithmetic but hoists the magic constant to $s4, renumbers the data-base register and expands the frame from 0x58 to 0x60 (697). Spelling r - (r / 360) * 360 or using the matched u32 callee prototype left the 697 diff unchanged, and explicit s64 multiply-high scored 1357. Next step: use compiler_passes on a 32-bit remainder continuation to identify the first pass hoisting 0xB60B60B7, then test whether the translation unit's loop optimization setting explains the hoist.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -150515,15 +150410,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
- },
- {
-  "function": "func_802B9940",
-  "text": "Best score 300 (97.7%), 3 remaining diff rows: target `beql $v0,$zero,0x1b4` + `addiu $s0,$s0,1` in delay slot at rows 87-88, and final `bnez` displacement off by one word (1440ffcd vs 1440ffce) because target has that extra insn. Everything else is byte-identical. Root cause: our `beqz $v0,0x1ac` has `sltiu` in its delay slot; the target sunk `i++` into a branch-LIKELY delay slot and branched straight to loop check 0x1b4. Tested with no gain: (a) `i++; continue;` in kind==0 / kind>=4 arms \u2014 identical diff (compiler cross-jumps the i++ back to a common tail); (b) bare `continue` arms with `while (++i < n)` \u2014 identical diff; (c) explicit i++ in all four arms, no common increment \u2014 score 760, does move the branch target to 0x1b4 and puts addiu in the 2nd delay slot, but adds `j`/`slt` and puts an addiu in a call delay slot where target has nop; (d) `for (; i<n; i++)` with continue \u2014 score 490, swaps s3/s4 (constant 1) and adds a top-of-loop `beqz`; (e) inverted outer if / swapped arm order / branch-orientation repairs \u2014 no change or worse. Compiler appears unable to form `beql` from these C shapes under this profile.\ncontinue arms; explicit per-arm i++; for-loop increment; branch-orientation and structured_backedge local repairs\nall converge to the same 3-row diff (score 300) except explicit-per-arm i++ (760) and for-loop (490)",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797486903.2481828,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
  },
  {
   "function": "func_802A95CC",
@@ -156943,5 +156829,119 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without a compile. The m2c draft has a switch with a goto label (block_14) and calls several float helpers (func_8022EBE8, func_8022EC3C) whose results are stored in stack slots. Next step: compile the draft with the goto replaced by a shared helper, then check the callee-saved frame (saves at 0x48-0x84, gap at 0x68) before the switch.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795539493.2346075,
+  "score_before": 3487,
+  "score_after": 3487
+ },
+ {
+  "function": "func_802B9940",
+  "text": "Best 1242 (90.8%), 135 vs 136 insns. Frame is 0x80, target 0x88, and the saved-register slots are shifted 8 bytes low. Untested next step: add an 8-byte pad or an extra local to make the frame 0x88 and re-check the stack-slot rows before touching registers. The float-helper calls and the switch structure already match in count.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795862583.8162107,
+  "score_before": 1242,
+  "score_after": 1242,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched; not compiled this session. The saved candidate does not build: D_8007DB88 is used but the extern is declared as u32 array and the `temp_v1 = temp_v0 < 4U` line is a bad assignment. Next step: fix those two lines so it builds, then check the frame: the saved best (1242, 135 vs 136 insns) has frame 0x80 against the target's 0x88, with saved-register slots 8 bytes low. Try adding an 8-byte pad to reach 0x88 before touching registers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795949653.558991,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_802B9940",
+  "text": "Four measured compile trials without improving score; best candidate remains revision 24573207ccb83853fc39, score 750/136 (94.4%). Strong evidenced repair: declaring extern f32 D_8007DB88[] instead of u32[] generates the target's %hi(D_8007DB88+4) address and repaired prior score 810 to 750. Target residuals are loop controls: at target lines ~87-89, `beql $v0,$zero,...` then increment `$s0` in delay slot, then `sltiu $v0,$v0,4`; candidate combined condition currently emits `beqz`, missing delay increment, and a shifted backedge. Splitting into separate `else if (temp_v0==0) { var_s0++; } else if (temp_v0<4U)` worsened to 810 and added instructions, so avoid that form. Also residual at tail: target `lui $v0,%hi(D_8007DB8C)` and direct `lwc1 %lo(...)($v0)`; candidate uses `$s1` addiu address. One-shot no-op and empty-branch syntax changes kept same 750 output. Try a source layout that lets compiler fold temp_v0==0 and unsigned <4 branches to likely delay slot, separately address direct global load.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795955586.1739745,
+  "score_before": 1242,
+  "score_after": 750,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not examined this session; releasing to stop at the session's effort budget. The saved draft does not build: D_8007DB88 is used but declared as u32 array, and the line `temp_v1 = temp_v0 < 4U` is a bad assignment (temp_v1 is s16). Next step: fix those lines so it compiles, then check the frame size against the target (0x88).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796355539.8221457,
+  "score_before": 715,
+  "score_after": 715
+ },
+ {
+  "function": "func_802B9940",
+  "text": "Fixed the saved draft so it builds (declared the D_8007DB88 use correctly, replaced the bad `temp_v1 = temp_v0 < 4U` assignment with `temp_v0 != 0 && temp_v0 < 4U`, sp28 as s32[4]). Result: score 1310, worse than saved best 715, so the saved draft stays the best candidate. Remaining diff: target builds the D_8007DB8C address with lui/lwc1 %lo (no extra addiu), while the candidate uses an index-adjusted pointer (addiu -1, sltiu 3). Next step: write the table access as D_8007DB88[1] / direct array indexing with the bound at 4U so the compiler emits lui + lwc1 %lo(D_8007DB8C)($v0) directly.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796356508.567237,
+  "score_before": 715,
+  "score_after": 715,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "claude-haiku-low-38: Compiled the prior handoff candidate (builds now). Score 1210, worse than saved best 750, so the saved draft stays best. Remaining diff: target folds D_8007DB8C into the lwc1 %lo with one lui and no addiu; ours uses lui plus two addiu and a -1 index adjustment. Target also has a nop at row 33 that we lack. Next step: restore saved_best, then index D_8007DB88 through a direct f32 pointer (`f32 *p = (f32 *)D_8007DB88 + 1;`) without the -1, and check for the lui/lwc1 %lo pattern.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357455.9374025,
+  "score_before": 715,
+  "score_after": 715,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "Best now 700 (94.8%), revision cc5094690cbe408fb76e: moved i++ into the while condition (`while (++var_s0 < var_s1)`) and used D_8007DB8C directly in the final subtract (both helped; 750 -> 700). Remaining diffs: (1) target has a nop before the `addiu a0,zero,0x4b` where we have `addiu v0,v0,-1`; (2) target's loop tail is `beql v0,zero` with `addiu s0,s0,1` in its delay slot, ours has no equivalent; (3) the second-branch test is `sltiu v0,v0,4`, ours `sltiu ...,3`, so the `temp_v0 < 4U` bound should be rewritten (e.g. `temp_v0 - 1 < 3U` form) and the (temp_v0 != 0) guard reconsidered. Next step (untested): keep the while(++var_s0) form, change the else-if to `(temp_v0 - 2U) < 2U`-style or `temp_v0 < 4U && temp_v0 != 0` ordering so the constant becomes 4 and drop the extra -1 from v0.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796358395.992338,
+  "score_before": 715,
+  "score_after": 700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "Rev f30f30582bee5a87dc81, score 300 (typed clean C; frame and registers match). Fixed 700->300 by nesting `else if (kind != 0) { if (kind < 4) }` (a && form folds to kind-1<3). Only remaining: target `beql v0,zero` with the loop i++ in the delay slot for the kind!=0 test; ours is beqz with sltiu in the slot. Tried: `while (++i < n)` (300, unchanged); `for` loop (1400, worse). A continue/goto-style variant also scored 300; switch(kind){case 0: break; default:} , `kind == 1U` and `while (i++, i < n)` were queued but not run. Next step: try the switch form.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796523103.4129038,
+  "score_before": 436,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "Rev 66e3d36f is at 300. Only remaining diff: the target's `kind==0` test is `beql $v0,$zero,looptest` with i++ in the delay slot. Ours is `beqz` to the shared i++ after the call. These all score the same 300: `else if(kind==0){} else if(kind<4)`, a `continue` with i++, and switch{case 1; case 2,3}. `else if (kind!=0 && kind<4)` scores 700. Untested: switch{case 0: break; case 1; default: if(kind<4)}, a for-loop instead of do-while, and a goto-based skip label before i++.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796748491.317658,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "Best 300 (97.7%, 135 vs 136 insns) rev 24f00699 (nested-if do-while) and equally 320da119 (kind==0: i++;continue; spelling) \u2014 identical remaining diff: target beql $v0,$zero,cond with addiu i++ in delay slot vs candidate beqz to shared i++ tail. Flattened && condition regressed to 700 (kind-1<3 unsigned trick). For-loop version scored 410: correct insn count but $s3/$s4 swapped and entry blez moved. All other rows match including frame 0x88.\nfor-loop conversion of do-while (i=0;i<n;i++)\n410 vs best 300; instruction count matches (136) but $s3/$s4 allocation swapped (m in $s4 vs target $s3; constant 1 in $s3 vs $s4) and blez entry guard moved",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796875489.3681228,
+  "score_before": 600,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "Rechecked baseline score 300. Two independent forward guards to an increment label and explicit `continue` with `while (++i < n)` both emitted the identical 3-row diff. `for (; i < n; i++)` scored 490, and guarded `while (i < n)` scored 790 (register allocation and loop entry changed). Auto-release retained f30f30582bee5a87dc81. Next step: test `for (;;) { ... if (++i >= n) break; }` under the existing `if (n > 0)` guard; it was queued but not compiled before the limit.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797040678.7483418,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
+ },
+ {
+  "function": "func_802B9940",
+  "text": "Best score 300 (97.7%), 3 remaining diff rows: target `beql $v0,$zero,0x1b4` + `addiu $s0,$s0,1` in delay slot at rows 87-88, and final `bnez` displacement off by one word (1440ffcd vs 1440ffce) because target has that extra insn. Everything else is byte-identical. Root cause: our `beqz $v0,0x1ac` has `sltiu` in its delay slot; the target sunk `i++` into a branch-LIKELY delay slot and branched straight to loop check 0x1b4. Tested with no gain: (a) `i++; continue;` in kind==0 / kind>=4 arms \u2014 identical diff (compiler cross-jumps the i++ back to a common tail); (b) bare `continue` arms with `while (++i < n)` \u2014 identical diff; (c) explicit i++ in all four arms, no common increment \u2014 score 760, does move the branch target to 0x1b4 and puts addiu in the 2nd delay slot, but adds `j`/`slt` and puts an addiu in a call delay slot where target has nop; (d) `for (; i<n; i++)` with continue \u2014 score 490, swaps s3/s4 (constant 1) and adds a top-of-loop `beqz`; (e) inverted outer if / swapped arm order / branch-orientation repairs \u2014 no change or worse. Compiler appears unable to form `beql` from these C shapes under this profile.\ncontinue arms; explicit per-arm i++; for-loop increment; branch-orientation and structured_backedge local repairs\nall converge to the same 3-row diff (score 300) except explicit-per-arm i++ (760) and for-loop (490)",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797486903.2481828,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
  }
 ]
