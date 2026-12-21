@@ -11641,14 +11641,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:f0236540bd78bedb8ab03980500251c94f660a2c3d1f6413da612402a7f28538"
  },
  {
-  "function": "func_80227B4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Machine draft is not compilable: it uses literal addresses (*(f32 *)0x200EA0), placeholder text (\"second half of f64\", unksp38 = ...), and goto block_21. Needs a from-scratch rewrite. Not attempted yet; the function is a 256-iteration loop filling D_80059540 with values from float constants at 0x200EA0-0x200EC8 and calls to func_8011BA50.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795538480.564355,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80235470",
   "text": "[Released without compiling it once; notes not checked by a compile.] The saved draft is not usable as-is. It contains repair artifacts (`__repair_rows` label, `if (0)` goto, `loop_3` label, `block_8`, an empty `if` branch), so it will not compile cleanly. It also uses raw `0x2023AC` and a 0x12-stride loop over a 12-byte array (D_8005EA80, count D_8006196C capped at 0x3E8). Next step: rewrite the loop as a plain for/while over a struct with the 0x12-byte entries, check that the 16-byte `m2c_initial_frame` union matches the stack layout in the target, and then run compile_and_diff. Not attempted in this session.",
   "by": "claude-haiku-low-2",
@@ -68851,15 +68843,6 @@
   "score_after": 7654
  },
  {
-  "function": "func_80227B4C",
-  "text": "Clean from-scratch rewrite of the m2c draft: named float locals, u32 loop over 0x100 with p++, literal-address constants, single if/else for the i<5 branch. Compiles, no goto.\nScore 7617 (worse than saved best 2777). Target has frame 0x68 vs 0x58 here, and FP constant regs ($f25/$f23/$f21/$f22/$f27) differ from mine. Loop shape looks close, but the i<5 and else arms are reordered.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795858972.4900692,
-  "score_before": 7617,
-  "score_after": 7617,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
   "function": "func_8023F364",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session. The machine draft does not compile: func_8023F2B0 is declared (f32,f32) in the draft but call-site types disagree (sn-n64-281 error \"incompatible type for argument 2\"). Target is 138 insns with a 0x78 frame and f20..f30 saves, so the draft's -0x30 frame and f21/f22-only saves are wrong. Next step: fix the func_8023F2B0 prototype from its matched callee, then rebuild the frame and the 4-component dot-product block before tuning registers.",
   "by": "claude-haiku-low-1",
@@ -78520,15 +78503,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:450b4eb70c350b810f570a503c669b3b1290cfb73c2091b5f6d6c0a2cafc7b41"
  },
  {
-  "function": "func_80227B4C",
-  "text": "Saved best is the rechecked 1740 candidate 88cf9f83d915d2ded82e. Trial to inject dummy 0x100 loop before actual loop scored 2705. Changed D_80000324 declaration from u16 to s16 scored 1940 (not better), and explicit cast to s32 preserved 1940; restored saved best. Target\u2019s apparent loop setup involves `addu $s0,$zero,$zero; sw $s3,0x1c($sp); mtc1 $v0; cvt.s.w; mul.s;` followed by load 0x200EC4, `lui $s3,0x80000000`, stores; then actual 0x100 loop. Candidate combines setup into one expression and loop, so next attempt should model setup arithmetic as separate ordered statements rather than add dummy loops. Need fix literal addresses with global declarations ideally.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795947558.0106814,
-  "score_before": 4454,
-  "score_after": 1940,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
   "function": "func_80119C48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattended at low effort after reading the handoff. Saved best 5120 (the draft's prologue saves arg3 and reassigns arg0/arg2 to different s-registers). Earlier agents tested many lifetime and type variants without improvement (see Deep Permuter list). Next step: try a prologue-only change, declaring arg3 as a live local used in the first block, and check whether arg0 lands in s4 and arg2 in s5 before touching the loop body.",
   "by": "claude-haiku-low-2",
@@ -78831,15 +78805,6 @@
   "created_at": 1795948558.1735425,
   "score_before": 3890,
   "score_after": 3890
- },
- {
-  "function": "func_80227B4C",
-  "text": "Recompiled saved candidate 8f12fad7c1e9bf817378 (with plain s32/u32 types for temps; machine-draft typedefs removed): 1740 (86.7%), 131 target vs 124 mine. Remaining diff: target keeps the loop counter in $s0 and the table pointer in $s1 with sw $s0 at 0x10(sp); mine swaps them ($s1 counter, $s2 pointer). Stack slots and FP reg assignment (f25 vs f24 for temp_f25) also differ. Target's loop-control branch is bgez/c.le.s chain; mine uses bltzl on the counter. Not attempted: the machine draft's goto block_21 form is not the target's control flow.\nRecompiled the saved candidate with cleaned-up local types (no structural edit).\nScore 1740 unchanged; counter/pointer register swap remains.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795948580.0998898,
-  "score_before": 1940,
-  "score_after": 1740,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
   "function": "func_8023E4F8",
@@ -85287,14 +85252,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
-  "function": "func_80227B4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved candidate rechecked at score 1740. Applied local loop-counter/pointer repair families (loop_counter_share, loop_counter_copy_reuse, loop_pointer_to_index, loop_counter_init_hoist); none applicable. Remaining diff already characterized: target keeps unsigned loop count in $s0, output table pointer in $s1 and stores counter at 0x10(sp); candidate allocates counter $s1 and pointer $s2. Also target uses f25/temp f25 spill at 0x50 while candidate f24/0x48. Prior 14 variants involving narrow/volatile spill tweaks gave same output; don't repeat.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795968386.465957,
-  "score_before": 1740,
-  "score_after": 1740
- },
- {
   "function": "func_802BA730",
   "text": "Not matched. Saved best 265 (90%). This session: clean rewrite scored 280; `s32 k = 0x28` local variant also 280 (no effect). Target loads D_8002D420 via $v0 (lui $v0; lw $v1,%lo($v0)) and keeps 0x28 in $t0 across the call; candidate picks $v1 and $a0. Untested next step: restore saved_best and try a pointer-based load of D_8002D420 so GCC takes $v0 as the base register.",
   "by": "claude-haiku-low-10",
@@ -85320,15 +85277,6 @@
   "score_before": 530,
   "score_after": 530,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
-  "function": "func_80227B4C",
-  "text": "Recompiled saved best source: verified score 1740, identical to best. Residual: target saved float f25 at sp+0x50, f25 loads; target output table pointer in $s1 saved sp+0x14 and loop counter $s0 saved sp+0x10. Candidate uses f24/sp+0x48 and allocates table pointer $s2, counter $s1. Local repair options for loop counter families had no applicability. Prior dummy-loop approach was worse; avoid.\nRecompiled saved best at 1740; no source improvements.\nNo effective variation.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795968427.7393136,
-  "score_before": 1740,
-  "score_after": 1740,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
   "function": "func_8029CCB0",
@@ -110130,14 +110078,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:fa00706577e62dde2ee5dbbe3bfb7a9b8a369de8a27fed8f97fb23caaf1841e4"
  },
  {
-  "function": "func_80227B4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unworked: released at the end of this low-effort session without a compile. The inherited draft does not compile (undeclared D_80000324 and the literal-address placeholders). Next step: rewrite the 256-iteration loop from the target asm, using the float constants at 0x200EA0-0x200EC8 as typed f32/f64 locals and a plain global s8 pointer for D_80059540.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796297233.9333115,
-  "score_before": 1735,
-  "score_after": 1735
- },
- {
   "function": "func_8028F77C",
   "text": "Current candidate verified at score 1400; C type cleanup to matched u32 RNG and void* vector helper prototypes did not change output. Remaining mismatch is solely SN64 compiler divide-by-zero/overflow guard sequence around two modulo-60 operations: target bare div, candidate guard branches/breaks; second also divu vs div. Source variants historically stalled. Handoff should preserve saved best bab64205e454d4107c98. This needs a compiler profile experiment with divide checks disabled; compiler_experiments is not available in this session's tool list, so no further source hypothesis is supported.",
   "by": "codex-gpt-6-luna-low-20",
@@ -110409,15 +110349,6 @@
   "score_before": 1400,
   "score_after": 1400,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e7cc0e08d544de7edb6b3b5ddf821a1b298a8c0b06f76c0fa9f167d12f23d056"
- },
- {
-  "function": "func_80227B4C",
-  "text": "Clean single-loop rewrite from asm (256-iteration loop, typed f32/f64 locals from 0x200EA0..0x200EC8, byte store via s8 pointer, func_8011BA50 call) scored 6183, worse than saved best 1735. Mismatch is mainly register allocation and stack layout: target frame is -0x68 with f24/f25/f27 holding the constants; my version uses -0x58. Next step: restore the saved best (get_candidate base=saved_best), then fix the constant register assignment and the bltzl/bc1fl branch shape.\nclean single-loop rewrite from asm, one compile\nscore 6183 (worse than saved best 1735); frame -0x58 vs target -0x68; constant registers differ",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796298240.27558,
-  "score_before": 6183,
-  "score_after": 6183,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
   "function": "func_8028F77C",
@@ -110696,15 +110627,6 @@
   "score_before": 1015,
   "score_after": 1015,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2f23089bca2f78ba89db4b2f71a93f8c14ddb711001f90555a319768e3b54f25"
- },
- {
-  "function": "func_80227B4C",
-  "text": "Saved C rechecked at score 1735 (86.7%); compile of the saved draft gave no improvement. Residual: second-loop branch compares (target uses c.le.s/bc1tl, draft uses c.lt.s/bc1fl) and saved-register allocation ($s0/$s1/$s2 order, sdc1 $f25 vs $f24). Next step: rewrite only the >=5 branch condition as the inverted compare `if (!(temp_f0 < temp_f22))` (or swap arms) and recompile before touching register allocation.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796299169.2972972,
-  "score_before": 6183,
-  "score_after": 1735,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
   "function": "func_80233F78",
@@ -112652,15 +112574,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
-  "function": "func_80227B4C",
-  "text": "Saved best remains score 1735 (historical/rechecked); four unique compiles did not improve it. Explicit if (value <= ceiling) {} else value=ceiling kept the best score; direct > worsened to 2195. Pointer assignment typo trial worsened to 1930; restored pointer form. Reversing final threshold test worsened to 2330. Main residual is control flow at both floating comparisons (target c.le.s and bc1tl), plus register allocation, stack offsets, and output stores.\nExplicit empty true arm for upper clamp restored score 1735; direct > scored 2195; inverted final comparison scored 2330.\nNo verified improvement; best remains 1735.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796311698.1710284,
-  "score_before": 1735,
-  "score_after": 1735,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
   "function": "func_80235470",
   "text": "Restored saved historical best (1540) and tried the reconstructed candidate; fresh score was 1580, no instruction diff change from prior 1580. Candidate stays worse than saved best. Mismatch starts at loading arg2+0x64: target keeps it in $a0 while candidate uses $t2; later control flow also differs (target beq $a2,$v0 vs candidate beqz).\nRestored historical saved_best and compiled a source reconstruction, score 1580; first lw uses $t2 instead of target $a0, control-flow differences persist.\nWorse than saved 1540; no assembly novelty at 1580.",
   "by": "codex-gpt-6-luna-low-20",
@@ -113114,14 +113027,6 @@
   "score_before": 3290,
   "score_after": 3290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
-  "function": "func_80227B4C",
-  "text": "New claim was released at 6/6 before a valid source compiled. Attempted concise from-scratch reconstruction but redundantly typedef'd existing types, compile failed at duplicate u8/s8/u16/s16/s32/u32/f32/f64. Inherited machine candidate remains noncompilable with literal addresses and placeholder artifacts; saved score 1735 only historical. Target is a 256-byte output table, loop index 0..255; constants at 0x200EA0, EA8 (f64), EB0, EB4, EB8, EBC, EC0, EC4, EC8. Target loop begins at .L80227BB8, resetting s0=0 before each iteration; preserve this unusual inner computation from D_80000324-derived scale. Need restore saved candidate, remove bogus typedefs if retrying, declare globals using context types; use direct function structure to model target branchless/likely delay-slot paths.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796314589.2377772,
-  "score_before": 1735,
-  "score_after": 1735
  },
  {
   "function": "func_80235470",
@@ -114826,14 +114731,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
-  "function": "func_80227B4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to stop within the session allowance. The inherited draft does not compile: D_80000324 is undeclared (it is used as a u16 global, and the target reads it as a literal address). Next step: compile the draft once with an extern u16 D_80000324 and the M2C_FIELD preamble, then fix the 256-iteration loop structure against the target assembly.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796352624.6870606,
-  "score_before": 1735,
-  "score_after": 1735
- },
- {
   "function": "func_8010C8C8",
   "text": "Compiles now (revision 417be4da335d6d3e6e02, score 2735, 78.7%). Target 129 insns, ours 133. The draft's loop/stack structure is wrong: target saves $s3 at 0x28c and uses $s5/$s4 differently; target has a mul.s $f20,$f20,$f20 and an `addiu $s1,$sp,0x268` that ours lacks; ours has extra sra/srl pointer-size math (sp18 buffer 0x240 vs. the 8-byte-entry array). Tried: 4 compiles without improvement. Next step: rewrite the candidate-collection loop as a plain array-of-{f32,s16} fill with a bound check against sp+0x268, compile once, then fix register order.",
   "by": "claude-haiku-low-38",
@@ -115121,15 +115018,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
-  "function": "func_80227B4C",
-  "text": "Compiled the saved draft once with extern u16 D_80000324: compiles, score 1735 (86.7%), same as saved best. Target 131 insns, mine 124. Main diff: target loop body uses bgez/c.le.s/bc1tl layout with s0 as the loop counter; mine uses bltzl/c.lt.s/bc1fl with the counter in s1 (register-allocation drift). Stack-save order (sw s1 at 0x14 before s0 at 0x10) and sdc1 f25 vs f24 also differ. Next step (untested): make the loop counter the first callee-saved register by declaring it before the pointer, and keep the if (!(f <= C)) form at the 0x200EB0 clamp.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796353960.8433933,
-  "score_before": 1735,
-  "score_after": 1735,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
   "function": "func_8022B5F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: saved candidate (rev dfb2b320fed382b82f63, score 2991) re-verified as the baseline; no new compiles. Released unworked to keep the claim from sitting held. Residual is the $s1 base register (lui $s1 / sw $s1,0x3c($sp)) versus the draft's $v0 base, as the previous handoff describes. Next step (untested): introduce a separate local for the D_80059738 base so the first callee-saved register holds it.",
   "by": "claude-haiku-low-38",
@@ -115366,15 +115254,6 @@
   "created_at": 1796354860.4014232,
   "score_before": 13483,
   "score_after": 13483
- },
- {
-  "function": "func_80227B4C",
-  "text": "Not matched; best 1735 (86.7%), unchanged. The draft compiles once `extern u16 D_80000324` is declared (the saved draft's undeclared-identifier error is fixed). Tried: one compile of the saved draft, no score change. Remaining diff: target uses bgez/c.le.s/bc1tl with $s0 as the loop counter; ours uses bltzl/c.lt.s/bc1fl with the counter in $s1. Stack save order and sdc1 $f25 vs $f24 also differ. Next step (untested): rewrite the `if (var_f0_2 <= temp_f21)` clamp as `if (!(var_f0_2 <= temp_f21))` already present, so instead try a `var_s0` loop with the 0x100 bound as `while (var_s0 != 0x100)` to get the bgez loop shape, then retest the c.le.s/bc1tl branch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796354872.1519475,
-  "score_before": 1735,
-  "score_after": 1735,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
   "function": "func_8022B5F0",
@@ -121230,15 +121109,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
-  "function": "func_80227B4C",
-  "text": "Score 375 (rev f3e81af80868ae668137, from 1735): all instructions right; only f24/f25 swap plus EC8 load order. Structure: static inline utof(u32, f64 two32) / ftou(f32, f32 two31); ROM constants read into locals in ROM order (EA0, ptr, EA8, u16 level, EB0, EB4, EB8, EBC, EC0, then slope = EC4 - level*k); for (i;i<256;i++,p++), u8 *dst=p in each branch; first branch f32 a = slope*scale; v = a*utof(i)*max. Next step (untested): in else branch drop local e and write slope * *(f32*)0x200EC8 directly as the 2nd arg of both func_8011BA50 calls (target loads EC8 after the int->double bgez); that may also flip slope/scale to f24/f25.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796505584.9026203,
-  "score_before": 1735,
-  "score_after": 375,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
   "function": "func_8029BF00",
   "text": "Session 15:18: 4 compiles, best remains 60 (37/37 insns, only 2 reordered rows). Target order: andi a0,s1,0xff; sb s1,0x72(s0); move a1,s0; float loads. Ours emits move a1 immediately after andi. Tried: second pointer assigned after the byte store and used only for the call 60 (identical diff); matched-definition callee prototype with Vec3_706C* cast 60 (identical). Prior 24 patches/14 local repairs best 60. Forced release at 4/4.\nsaved 60; call_arg local 60; typed callee 60. Prior 67 compiles best 60.\nKeep saved source; make the second call argument depend on the 0x72 store by computing it from the stored node (e.g. pass `(void *)((u8 *)temp_v0 + *(u8 *)((u8 *)temp_v0 + 0x72) * 0)`) so the move cannot be hoisted above sb, then verify semantics are unchanged.",
   "by": "manual-6e7539c919624e01",
@@ -125809,15 +125679,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
-  "function": "func_80227B4C",
-  "text": "Best remains 370 (rev 28b6fd95). Remaining diffs only: (1) f24/f25 swap: target slope=$f24 slot 0x48, scale=$f25 slot 0x50; candidate reverse. (2) else-branch e=slope*0x200EC8 mul hoisted before utof bgez; target computes it after add.d at join block. Tried: slope declared first + i moved up + e inlined into args = 2349 (frame 0x68->0x60, regs shift, EC8 hoisted into $s3) - do not inline e (it is saved pseudo $fs0 live across two calls). Assignment-order swap only (decl order same: scale/slope plain decls, slope assigned before scale after level*k) = 650, EA0 load displaced from top. try_local_repairs families branch_orientation/block_local_share/counter_product_cast all worse (3290/compile-error/4440). Next step: read compiler_passes greg allocation priorities for scale vs slope pseudos and adjust uses/live-length (e.g. an extra slope use in the i<5 arm or computing a=scale*slope into a temp before loop with a use), or swap declaration order only (slope first, all assignments in candidate order, i declared in top block). For e hoist: compute f32 utof-result temp statement before e assignment in else arm, keep e as named saved temp, test arms assigned via ternary as now.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796557433.027453,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
   "function": "func_8011C4D0",
   "text": "Strict-order Horner: fma2's body matched at score 260, remainder is compiler evaluation scheduling of the fma1 dependent chain (attempted both statement orders), not C-level. Score 255 tail variant kept since its form fits target's bc1tl epilogue, but untested early-return patch hit max tries before compile.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -127494,15 +127355,6 @@
   "score_before": 8845,
   "score_after": 7835,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0670b1d904ff2a5dce1ea2191d96f3bc36224dad8eb1328588ff8e68c6061af2"
- },
- {
-  "function": "func_80227B4C",
-  "text": "Rev 28b6fd9552e499eb95ab score 370. Remaining key mismatch at row ~48: candidate hoists lwc1 0x200EC8 and mul.s f20,f25,f0 above bgez; target loads 0x200EC8 in/after bgez delay slot and has no f20=f25*f0 there. Likely target keeps e = slope * const local inside else and reuses the direct multiply at the call; test removing mul f20 temp/keeping computations. Current candidate else calls func_8011BA50 twice in source, yet target likely once (ternary draft artifact). First recheck full diff/assembly after reclaim.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796617034.235047,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
   "function": "func_8022E848",
@@ -131520,15 +131372,6 @@
   "created_at": 1796707252.4559977,
   "score_before": 1050,
   "score_after": 1050
- },
- {
-  "function": "func_80227B4C",
-  "text": "Score 370 -> 45 (rev e12c3c259ef48ddfa323): in the else arm, compute `f32 fi = utof(i, two32);` BEFORE `f32 e = slope * *(f32*)0x200EC8;` and call func_8011BA50(fi * scale, e). Inlining slope*K directly into both calls regressed to 2349. Remaining: only f24/f25 swap (target scale in f25 saved at 0x50, slope in f24 at 0x48). Moving scale/slope assignments after declarations (scale = ...; slope = ... together) scored 440 (worse). Next step: try declaring slope before scale, or making `a = scale*slope` hoisted outside the loop as a local.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796707352.41878,
-  "score_before": 370,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
   "function": "func_8022ECC0",
@@ -139935,15 +139778,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
-  "function": "func_80227B4C",
-  "text": "Only scale/slope FP regs swapped at score 45. do{}while(0) around only e=slope*const plus a=slope*scale fixed allocation (rev ea13d5d953210479b156, score 160); remaining: cvt.s.d hoisted before EC8 lui, extra nop. Wrapping whole if or fi+e failed (115-210).\ndo-while around e only + a=slope*scale\nregs fixed, score 160, cvt order diff remained",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796868651.3827538,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
   "function": "func_80235470",
   "text": "Best remains 115 (f53faaeea). Tried: dz+(dx+dy) association both sums -> main dest reg correct but operands swapped (120); self=obj inside loop -> obj reads via $t1 copy everywhere, worse (135); plane accumulator dist+=... -> identical output (120). Remaining at 115: main/loop distance sum dest reg, plane a/c term regs swapped, move $t1,$a0 before beq vs target after.\nreversed distance association dz+(dx+dy)\nmain sum dest became $f0 correct but add operands reversed; score 120 vs 115",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -143252,15 +143086,6 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
- },
- {
-  "function": "func_80227B4C",
-  "text": "45 restored (b9bbeb46). Only diff: scale $f24/slope $f25, target reversed. Target if-mul is slope-first; a=slope*scale scores 50 only due to reg swap. Tried neutral/worse: decl swap, register slope, sc copy (CSE'd), slope*C recompute (2349), fi/e swap (370), i=0 restructure (neutral).\ndecl swap, register, copy, slope*C recompute, fi/e swap, i=0 restructure, slope*scale spelling\nNo variant flipped $f24/$f25 while preserving order; best remains 45.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796890616.4508169,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
   "function": "func_802A9950",
@@ -149136,15 +148961,6 @@
   "score_before": 5957,
   "score_after": 884,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:035df54910d40dd0f7508aa10e61d4832dfdf9d9fb866822a818c01a7c21d9c9"
- },
- {
-  "function": "func_80227B4C",
-  "text": "Auto-released after 5 trials; e12c3c259ef48ddfa323 retains verified score 45. Remaining bytes are scale/slope $f24/$f25 exchanged. Commuting scale*slope scored 50 (one extra row) without changing allocation; do it only after obtaining the desired swap. lreg/greg under 6ea0d90494363fcad992 gives scale pseudo 80 (7 refs/75 live, hard 56) and slope pseudo 99 (5 refs/63 live, hard 57). Next experiment: try a scoped first-return value for the pow call comparison to change weighted references/lifetime of the slope while preserving both calls. Check lreg then trial the commuted scale*slope if allocation swaps.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797094866.8681607,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
   "function": "func_80235470",
@@ -155837,15 +155653,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
  },
  {
-  "function": "func_80227B4C",
-  "text": "Baseline e12c3c259ef48ddfa323 verified 45 unchanged profile. do { e = slope * *(f32 *)0x200EC8; } while (0); after fi gets desired f25 scale/f24 slope but scores 165 incl reversed product. Grouping fi and e in that do with slope * scale scores 110 (131 insns, two32 moves to f21). Try isolating slope use in single-pass scope without affecting conversion. Counted loops, alias splits, late scale and compound slope were worse.",
-  "by": "codex-gpt-6.3-astra-high-37",
-  "created_at": 1797705060.2194436,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
   "function": "func_802ADA4C",
   "text": "48a50447efc28e7b31f1 rechecked 50, unchanged profile. Backedge must skip k load. const pointer/member and const inline getter unchanged 50. extern const D_2166A8 585. Diagnostic placeholder float literal (actual value unavailable via read_data) gets correct FPRs and backedge but .rdata relocation/load too early, 400. Guarded loop explicit src/dst/mat 2409, volatile load 545, increment-clause angle 295. Investigate true constant pool mapping and scheduling.",
   "by": "codex-gpt-6.3-astra-high-39",
@@ -156935,5 +156742,206 @@
   "score_before": 10,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2f963a0afb8773fe38b09180fd3436e569ae6ad2ea72d58365230ffb5cee7608"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Machine draft is not compilable: it uses literal addresses (*(f32 *)0x200EA0), placeholder text (\"second half of f64\", unksp38 = ...), and goto block_21. Needs a from-scratch rewrite. Not attempted yet; the function is a 256-iteration loop filling D_80059540 with values from float constants at 0x200EA0-0x200EC8 and calls to func_8011BA50.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795538480.564355,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Clean from-scratch rewrite of the m2c draft: named float locals, u32 loop over 0x100 with p++, literal-address constants, single if/else for the i<5 branch. Compiles, no goto.\nScore 7617 (worse than saved best 2777). Target has frame 0x68 vs 0x58 here, and FP constant regs ($f25/$f23/$f21/$f22/$f27) differ from mine. Loop shape looks close, but the i<5 and else arms are reordered.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795858972.4900692,
+  "score_before": 7617,
+  "score_after": 7617,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Saved best is the rechecked 1740 candidate 88cf9f83d915d2ded82e. Trial to inject dummy 0x100 loop before actual loop scored 2705. Changed D_80000324 declaration from u16 to s16 scored 1940 (not better), and explicit cast to s32 preserved 1940; restored saved best. Target\u2019s apparent loop setup involves `addu $s0,$zero,$zero; sw $s3,0x1c($sp); mtc1 $v0; cvt.s.w; mul.s;` followed by load 0x200EC4, `lui $s3,0x80000000`, stores; then actual 0x100 loop. Candidate combines setup into one expression and loop, so next attempt should model setup arithmetic as separate ordered statements rather than add dummy loops. Need fix literal addresses with global declarations ideally.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795947558.0106814,
+  "score_before": 4454,
+  "score_after": 1940,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Recompiled saved candidate 8f12fad7c1e9bf817378 (with plain s32/u32 types for temps; machine-draft typedefs removed): 1740 (86.7%), 131 target vs 124 mine. Remaining diff: target keeps the loop counter in $s0 and the table pointer in $s1 with sw $s0 at 0x10(sp); mine swaps them ($s1 counter, $s2 pointer). Stack slots and FP reg assignment (f25 vs f24 for temp_f25) also differ. Target's loop-control branch is bgez/c.le.s chain; mine uses bltzl on the counter. Not attempted: the machine draft's goto block_21 form is not the target's control flow.\nRecompiled the saved candidate with cleaned-up local types (no structural edit).\nScore 1740 unchanged; counter/pointer register swap remains.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795948580.0998898,
+  "score_before": 1940,
+  "score_after": 1740,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved candidate rechecked at score 1740. Applied local loop-counter/pointer repair families (loop_counter_share, loop_counter_copy_reuse, loop_pointer_to_index, loop_counter_init_hoist); none applicable. Remaining diff already characterized: target keeps unsigned loop count in $s0, output table pointer in $s1 and stores counter at 0x10(sp); candidate allocates counter $s1 and pointer $s2. Also target uses f25/temp f25 spill at 0x50 while candidate f24/0x48. Prior 14 variants involving narrow/volatile spill tweaks gave same output; don't repeat.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795968386.465957,
+  "score_before": 1740,
+  "score_after": 1740
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Recompiled saved best source: verified score 1740, identical to best. Residual: target saved float f25 at sp+0x50, f25 loads; target output table pointer in $s1 saved sp+0x14 and loop counter $s0 saved sp+0x10. Candidate uses f24/sp+0x48 and allocates table pointer $s2, counter $s1. Local repair options for loop counter families had no applicability. Prior dummy-loop approach was worse; avoid.\nRecompiled saved best at 1740; no source improvements.\nNo effective variation.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795968427.7393136,
+  "score_before": 1740,
+  "score_after": 1740,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unworked: released at the end of this low-effort session without a compile. The inherited draft does not compile (undeclared D_80000324 and the literal-address placeholders). Next step: rewrite the 256-iteration loop from the target asm, using the float constants at 0x200EA0-0x200EC8 as typed f32/f64 locals and a plain global s8 pointer for D_80059540.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796297233.9333115,
+  "score_before": 1735,
+  "score_after": 1735
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Clean single-loop rewrite from asm (256-iteration loop, typed f32/f64 locals from 0x200EA0..0x200EC8, byte store via s8 pointer, func_8011BA50 call) scored 6183, worse than saved best 1735. Mismatch is mainly register allocation and stack layout: target frame is -0x68 with f24/f25/f27 holding the constants; my version uses -0x58. Next step: restore the saved best (get_candidate base=saved_best), then fix the constant register assignment and the bltzl/bc1fl branch shape.\nclean single-loop rewrite from asm, one compile\nscore 6183 (worse than saved best 1735); frame -0x58 vs target -0x68; constant registers differ",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796298240.27558,
+  "score_before": 6183,
+  "score_after": 6183,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Saved C rechecked at score 1735 (86.7%); compile of the saved draft gave no improvement. Residual: second-loop branch compares (target uses c.le.s/bc1tl, draft uses c.lt.s/bc1fl) and saved-register allocation ($s0/$s1/$s2 order, sdc1 $f25 vs $f24). Next step: rewrite only the >=5 branch condition as the inverted compare `if (!(temp_f0 < temp_f22))` (or swap arms) and recompile before touching register allocation.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796299169.2972972,
+  "score_before": 6183,
+  "score_after": 1735,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Saved best remains score 1735 (historical/rechecked); four unique compiles did not improve it. Explicit if (value <= ceiling) {} else value=ceiling kept the best score; direct > worsened to 2195. Pointer assignment typo trial worsened to 1930; restored pointer form. Reversing final threshold test worsened to 2330. Main residual is control flow at both floating comparisons (target c.le.s and bc1tl), plus register allocation, stack offsets, and output stores.\nExplicit empty true arm for upper clamp restored score 1735; direct > scored 2195; inverted final comparison scored 2330.\nNo verified improvement; best remains 1735.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796311698.1710284,
+  "score_before": 1735,
+  "score_after": 1735,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "New claim was released at 6/6 before a valid source compiled. Attempted concise from-scratch reconstruction but redundantly typedef'd existing types, compile failed at duplicate u8/s8/u16/s16/s32/u32/f32/f64. Inherited machine candidate remains noncompilable with literal addresses and placeholder artifacts; saved score 1735 only historical. Target is a 256-byte output table, loop index 0..255; constants at 0x200EA0, EA8 (f64), EB0, EB4, EB8, EBC, EC0, EC4, EC8. Target loop begins at .L80227BB8, resetting s0=0 before each iteration; preserve this unusual inner computation from D_80000324-derived scale. Need restore saved candidate, remove bogus typedefs if retrying, declare globals using context types; use direct function structure to model target branchless/likely delay-slot paths.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796314589.2377772,
+  "score_before": 1735,
+  "score_after": 1735
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to stop within the session allowance. The inherited draft does not compile: D_80000324 is undeclared (it is used as a u16 global, and the target reads it as a literal address). Next step: compile the draft once with an extern u16 D_80000324 and the M2C_FIELD preamble, then fix the 256-iteration loop structure against the target assembly.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796352624.6870606,
+  "score_before": 1735,
+  "score_after": 1735
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Compiled the saved draft once with extern u16 D_80000324: compiles, score 1735 (86.7%), same as saved best. Target 131 insns, mine 124. Main diff: target loop body uses bgez/c.le.s/bc1tl layout with s0 as the loop counter; mine uses bltzl/c.lt.s/bc1fl with the counter in s1 (register-allocation drift). Stack-save order (sw s1 at 0x14 before s0 at 0x10) and sdc1 f25 vs f24 also differ. Next step (untested): make the loop counter the first callee-saved register by declaring it before the pointer, and keep the if (!(f <= C)) form at the 0x200EB0 clamp.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796353960.8433933,
+  "score_before": 1735,
+  "score_after": 1735,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Not matched; best 1735 (86.7%), unchanged. The draft compiles once `extern u16 D_80000324` is declared (the saved draft's undeclared-identifier error is fixed). Tried: one compile of the saved draft, no score change. Remaining diff: target uses bgez/c.le.s/bc1tl with $s0 as the loop counter; ours uses bltzl/c.lt.s/bc1fl with the counter in $s1. Stack save order and sdc1 $f25 vs $f24 also differ. Next step (untested): rewrite the `if (var_f0_2 <= temp_f21)` clamp as `if (!(var_f0_2 <= temp_f21))` already present, so instead try a `var_s0` loop with the 0x100 bound as `while (var_s0 != 0x100)` to get the bgez loop shape, then retest the c.le.s/bc1tl branch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796354872.1519475,
+  "score_before": 1735,
+  "score_after": 1735,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Score 375 (rev f3e81af80868ae668137, from 1735): all instructions right; only f24/f25 swap plus EC8 load order. Structure: static inline utof(u32, f64 two32) / ftou(f32, f32 two31); ROM constants read into locals in ROM order (EA0, ptr, EA8, u16 level, EB0, EB4, EB8, EBC, EC0, then slope = EC4 - level*k); for (i;i<256;i++,p++), u8 *dst=p in each branch; first branch f32 a = slope*scale; v = a*utof(i)*max. Next step (untested): in else branch drop local e and write slope * *(f32*)0x200EC8 directly as the 2nd arg of both func_8011BA50 calls (target loads EC8 after the int->double bgez); that may also flip slope/scale to f24/f25.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796505584.9026203,
+  "score_before": 1735,
+  "score_after": 375,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Best remains 370 (rev 28b6fd95). Remaining diffs only: (1) f24/f25 swap: target slope=$f24 slot 0x48, scale=$f25 slot 0x50; candidate reverse. (2) else-branch e=slope*0x200EC8 mul hoisted before utof bgez; target computes it after add.d at join block. Tried: slope declared first + i moved up + e inlined into args = 2349 (frame 0x68->0x60, regs shift, EC8 hoisted into $s3) - do not inline e (it is saved pseudo $fs0 live across two calls). Assignment-order swap only (decl order same: scale/slope plain decls, slope assigned before scale after level*k) = 650, EA0 load displaced from top. try_local_repairs families branch_orientation/block_local_share/counter_product_cast all worse (3290/compile-error/4440). Next step: read compiler_passes greg allocation priorities for scale vs slope pseudos and adjust uses/live-length (e.g. an extra slope use in the i<5 arm or computing a=scale*slope into a temp before loop with a use), or swap declaration order only (slope first, all assignments in candidate order, i declared in top block). For e hoist: compute f32 utof-result temp statement before e assignment in else arm, keep e as named saved temp, test arms assigned via ternary as now.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796557433.027453,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Rev 28b6fd9552e499eb95ab score 370. Remaining key mismatch at row ~48: candidate hoists lwc1 0x200EC8 and mul.s f20,f25,f0 above bgez; target loads 0x200EC8 in/after bgez delay slot and has no f20=f25*f0 there. Likely target keeps e = slope * const local inside else and reuses the direct multiply at the call; test removing mul f20 temp/keeping computations. Current candidate else calls func_8011BA50 twice in source, yet target likely once (ternary draft artifact). First recheck full diff/assembly after reclaim.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796617034.235047,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Score 370 -> 45 (rev e12c3c259ef48ddfa323): in the else arm, compute `f32 fi = utof(i, two32);` BEFORE `f32 e = slope * *(f32*)0x200EC8;` and call func_8011BA50(fi * scale, e). Inlining slope*K directly into both calls regressed to 2349. Remaining: only f24/f25 swap (target scale in f25 saved at 0x50, slope in f24 at 0x48). Moving scale/slope assignments after declarations (scale = ...; slope = ... together) scored 440 (worse). Next step: try declaring slope before scale, or making `a = scale*slope` hoisted outside the loop as a local.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796707352.41878,
+  "score_before": 370,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Only scale/slope FP regs swapped at score 45. do{}while(0) around only e=slope*const plus a=slope*scale fixed allocation (rev ea13d5d953210479b156, score 160); remaining: cvt.s.d hoisted before EC8 lui, extra nop. Wrapping whole if or fi+e failed (115-210).\ndo-while around e only + a=slope*scale\nregs fixed, score 160, cvt order diff remained",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796868651.3827538,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "45 restored (b9bbeb46). Only diff: scale $f24/slope $f25, target reversed. Target if-mul is slope-first; a=slope*scale scores 50 only due to reg swap. Tried neutral/worse: decl swap, register slope, sc copy (CSE'd), slope*C recompute (2349), fi/e swap (370), i=0 restructure (neutral).\ndecl swap, register, copy, slope*C recompute, fi/e swap, i=0 restructure, slope*scale spelling\nNo variant flipped $f24/$f25 while preserving order; best remains 45.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796890616.4508169,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Auto-released after 5 trials; e12c3c259ef48ddfa323 retains verified score 45. Remaining bytes are scale/slope $f24/$f25 exchanged. Commuting scale*slope scored 50 (one extra row) without changing allocation; do it only after obtaining the desired swap. lreg/greg under 6ea0d90494363fcad992 gives scale pseudo 80 (7 refs/75 live, hard 56) and slope pseudo 99 (5 refs/63 live, hard 57). Next experiment: try a scoped first-return value for the pow call comparison to change weighted references/lifetime of the slope while preserving both calls. Check lreg then trial the commuted scale*slope if allocation swaps.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797094866.8681607,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Baseline e12c3c259ef48ddfa323 verified 45 unchanged profile. do { e = slope * *(f32 *)0x200EC8; } while (0); after fi gets desired f25 scale/f24 slope but scores 165 incl reversed product. Grouping fi and e in that do with slope * scale scores 110 (131 insns, two32 moves to f21). Try isolating slope use in single-pass scope without affecting conversion. Counted loops, alias splits, late scale and compound slope were worse.",
+  "by": "codex-gpt-6.3-astra-high-37",
+  "created_at": 1797705060.2194436,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
+ },
+ {
+  "function": "func_80227B4C",
+  "text": "Tested C-keyed experiments for the residual $f24/$f25 swap (scale vs slope). None improved score 45 (baseline draft e12c3c259ef48ddfa323):\n- a=slope*scale (commute): 50 (one extra row)\n- a=scale*slope with slope used as loop variant: 280/110\n- e = *(f32*)0x200EC8 * slope (commute): 45 unchanged, prologue unchanged\n- extra locals a/e near slope / scale: 45\n- const on slope or scale: 45\n- declaration order swap of scale/p: 45\n- moving scale after slope: compile error\nno in-function temp or ref-count trick that swapped f24/f25 without disturbing body worked. Releasing as stalled.",
+  "by": "opencode-deepseek-v4.1-flash-60",
+  "created_at": 1797797610.951554,
+  "score_before": 45,
+  "score_after": 45
  }
 ]

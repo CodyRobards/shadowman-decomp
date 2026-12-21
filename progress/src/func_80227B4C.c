@@ -36,7 +36,7 @@ void func_80227B4C(void) {
     for (i = 0; i < 256; i++, p++) {
         if (i < 5) {
             u8 *dst = p;
-            f32 a = scale * slope;
+            f32 a = slope * scale;
             f32 v = a * utof(i, two32) * max;
             if (!(v <= max)) {
                 v = max;
@@ -44,11 +44,18 @@ void func_80227B4C(void) {
             *dst = ftou(v, two31);
         } else {
             u8 *dst = p;
-            f32 fi = utof(i, two32);
-            f32 e = slope * *(f32 *)0x200EC8;
-            *dst = ((func_8011BA50(fi * scale, e) * mul - sub) * max < max)
+            f64 fi = (s32)i;
+            f32 e;
+            if ((s32)i < 0) {
+                fi += two32;
+            }
+            do {
+                e = slope * *(f32 *)0x200EC8;
+            } while (0);
+            *dst = ((func_8011BA50((f32)fi * scale, e) * mul - sub) * max < max)
                 ? ftou((func_8011BA50(utof(i, two32) * scale, e) * mul - sub) * max, two31)
                 : 0xFF;
         }
     }
 }
+
