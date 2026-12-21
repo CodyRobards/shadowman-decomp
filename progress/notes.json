@@ -13645,15 +13645,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:5d207e76ddf3426177cefa538a8d4597a63f65f638f5674fcf4c1b01f4a14f49"
  },
  {
-  "function": "func_80256178",
-  "text": "Claim receipt supplied malformed m2c source with multiple untranslatable `second half of f64` placeholders and compiler parser errors. I accidentally compiled a stub (score 33060; 2/332 instructions) and then selected saved_best, which is now also the stub. No candidate logic was verified. Target prologue allocates 0x98 and saves s0/s1/ra; body relies on f64 returns from func_8011BDB0/B910/B5E0 and calls func_802A1140 and func_80109318. The original malformed source existed in claim packet but is not safely recoverable via candidate now.\nNo semantic repair; original malformed m2c did not compile; stub was compiled accidentally.\nSaved candidate now is a stub, score 33060. Need a new source draft before meaningful comparisons.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795545066.5089018,
-  "score_before": 33060,
-  "score_after": 33060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
- },
- {
   "function": "func_8025ADD4",
   "text": "Tried saved-best baseline and local repair variants. float_record_copy changed two sets of three f32 field transfers into __repair_vec3 aggregate assignments, improving 12783 to 10303. Removing the two extra arguments from func_8026E2F4 improved to 9948. Further local repairs report no applicable variants. Remaining mismatch is broad (146 rows); prologue target loads four D_2039A8 words into stack locals while current source emits a different global access pattern. Next step: model D_2039A8 as a four-word struct copied into a local, then compile and compare prologue.",
   "by": "codex-gpt-6-luna-low-4",
@@ -70460,14 +70451,6 @@
   "handoff_inputs": "3062e0dfceba8bba5044ef315953b1c070130bc48baa2ec29e25797617c524a1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
  },
  {
-  "function": "func_80256178",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read only; no compile run. The saved candidate is a stub (`void func_80256178(void *arg0) {}`) and the machine draft fails to compile (`Unacceptable operand of '+'` on `((Rec_func_80256178_arg0 *) arg0)->m20) + 0x24`). A proper draft is needed before scoring. Next step: redraft with a struct for arg0, then compile.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795876847.324313,
-  "score_before": 32970,
-  "score_after": 32970
- },
- {
   "function": "func_802D8C10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved m2c draft does not compile: M2C_UNALIGNED32 is emitted as an unresolved call; D_8007E068 and D_80072CAC are undeclared; sp11/sp12/sp13 are read uninitialised. Earlier patching of stores to M2C_FIELD did not fix the link. Next step: replace M2C_UNALIGNED32 with a plain unaligned-safe u32 read helper, declare all data symbols, initialise sp11/sp12/sp13 from the struct, then compile the full definition once.",
   "by": "claude-haiku-low-8",
@@ -94188,14 +94171,6 @@
   "created_at": 1796195146.9921463,
   "score_before": 50,
   "score_after": 50
- },
- {
-  "function": "func_80256178",
-  "text": "Compiled machine draft with D_80074BC0 declared extern f32 and the M2C_FIELD macro cut down to a void-pointer cast.\nCompile error, not a score: M2C_FIELD(expr, type, off) dereferences its second argument, so element types like f32 must be pointer types (f32 *, s32 *, void *). Every M2C_FIELD call with a plain f32/s32 fails with 'invalid type argument of unary *' or 'void value not ignored'.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796195155.5570202,
-  "score_before": 6283,
-  "score_after": 6283
  },
  {
   "function": "func_80251EAC",
@@ -121141,15 +121116,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:183a4db1bfa7b6be3426ab3178fa73990d87e43337f4b49e74101a89d3923071"
  },
  {
-  "function": "func_80256178",
-  "text": "Auto-released at the attempt cap. Saved revision 1bcbe9878038e97fb88d, score 3796 (was 8023). The 0x40 stack copy is a three-float struct assignment, the 0x20 child offset is +0x24 bytes, both branch constants for the vector are f32, and the random modulo uses a signed result. Computing the single-precision angle before the height store improved 3916 \u2192 3796. Declared sqrt(f64) got closer than __builtin_sqrt or __builtin_sqrtd (4146), but emits an errno fallback absent from both bare sqrt.d sites in the ROM. Compiler flag trials were unavailable. Next step: try declared sqrt with the SN64 -ffast-math profile as a scoped experiment. Once verified, test direct sp40.z stores in both mode arms to recover the branch-likely delay-slot store.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796512971.483451,
-  "score_before": 4146,
-  "score_after": 3796,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
- },
- {
   "function": "func_80230BF4",
   "text": "Progress this session: variant 3 (rev 4bd3e61e3b07d6249aef, score 345, 13 rows) = natural for loop, no volatile hack, if(e->key!=arg0) continue;, REUSE i as inner counter (i=0 inside guard). That fixed bnel->bne and index scaling (sll/addu restored). Remaining: (1) a2/a3 swap - target base lw in $a3, count-copy move $a2,$v1; ours base $a2, count $a3. Greg priorities ours: id pseudo93 0.833->a0, base91 0.667->a2, count96 0.522->a3. (2) target inner reloads count into $a0 (lw after lui) and id via andi $a2,$v0,0xffff; ours CSEs count-copy as inner bound (sltu $a1,$a3) and id in $a0 via lhu. Missing rows exactly: andi a2, lui v0 count, lw a0 count. tried try_local_repairs compare: only loop_bound variants, worse 1430. Next step: introduce explicit inner bound local assigned from D_8005989C inside guard (force reload into $a0) and tune declaration/birth order or do-while(0) wrapper weight to swap base/count priorities so base->a3, count->a2, id->a2.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -127475,15 +127441,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
  },
  {
-  "function": "func_80256178",
-  "text": "Saved best 2925 (revision b5e0027d9bb8b10db6b6, from permuter adjacent_array_store_order). Local repairs (4 variants: join_tail_arm_split, nested_and_if, compound_operand_split, source_variable_reuse): variants 1-3 stayed at 2925 with 85 mismatch rows; variant 4 was worse at 3337. Mismatch starts at row 18: the target loads 0x35e0 into $f20 for the first mul.s, while the candidate uses $f1 (register choice). Also the draft calls `sqrt` in one site and `__builtin_sqrt` in another; the linker reports `sqrt` as an unknown symbol, so the sqrt spelling must match the other site. Next step: use __builtin_sqrt consistently (or the same spelling at both sites) and recompile before touching the temporaries.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796624420.1253626,
-  "score_before": 8663,
-  "score_after": 2925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
- },
- {
   "function": "func_80220B14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass beyond reading the handoff. Saved best 3345 (revision 0a1efc81784374161fcc). Next step as in the previous handoff: read get_assembly for the 0xF5000100 tile block and the two `move $s3,$zero` sites, then restructure the tile/LUT setup once and compile with compile_and_diff.",
   "by": "claude-haiku-low-38",
@@ -129125,15 +129082,6 @@
   "score_before": 1975,
   "score_after": 1975,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6a67fadc4069979e69f8f84bd31d79b5ee5d2b43b3ca9cc5c6fd3b175d457eb0"
- },
- {
-  "function": "func_80256178",
-  "text": "Rechecked saved C is 2925 (historical 1760 used older inputs). Target begins by keeping the f32 angle in callee-saved $f20; candidate uses $f1 because the angle is wrapped in a block-local and stored between multiply and conversion. Flattening that block (c7fc909c8aad6c516710) worsened to 3045: it added an extra cvt.s.d and moved the swc1 before the mul.s, so restore b5e0027d9bb8b10db6b6. Persistent structural issue is sqrt: target has inline sqrt.d, candidate links unresolved sqrt/__builtin_sqrt; current header/declaration interaction needs checking before more permutations. Prior sqrt declaration swaps scored 2925/3155.\nRemoved the block-local angle temporary and folded the f32 multiply directly into the f64 conversion to encourage callee-saved $f20.\nScore worsened 2925 -> 3045; added cvt.s.d and hoisted swc1, while $f1 remained instead of $f20.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796664132.7663949,
-  "score_before": 2925,
-  "score_after": 2925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
  },
  {
   "function": "func_8027F2E0",
@@ -136916,15 +136864,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80256178",
-  "text": "Saved best 1760 (different source than current 2925; current saved C rechecks 2925). Dominant diff: 51 register rows \u2014 target keeps float temps in callee-saved $f20-$f31 (loads 0x2035E0 into $f20, mul.s $f20), candidate uses volatile $f1/f2; also candidate emits jal ?sqrt x2 where target inlines sqrt.d (known SN64 double-sqrt profile issue, accepted knowledge). Hoisting block-scoped `angle` to function scope had no score effect. Next step: resolve sqrt inlining via compiler experiments, then rework float locals for callee-saved lifetimes.\nno effect on score; callee-saved regalloc gap remains",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796858969.4475758,
-  "score_before": 2925,
-  "score_after": 2925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
- },
- {
   "function": "func_80118230",
   "text": "Rev 20659b37037c47ba5f9c, 970, correct flow (saved_best 770 skipped unlink via goto). 9 rows left: entry lui $s0 vs $v0 for D_800285E0; target materializes &D_800285DC in $v1 (lui/addiu %lo, 0($v1) accesses), ours folds %lo. Block-local T** pp gave 970; early pp 1007; local repairs equal/worse. Likely SN64 version w/o LO_SUM folding for pointer vars.\nBlock-local pp=&D_800285DC (970); early pp (1007); assign-late pp (970 identical); try_local_repairs (1770/970).\n970, 9 rows: lui $s0/$v0 entry regalloc + missing addiu %lo into $v1.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -141047,15 +140986,6 @@
   "score_before": 1620,
   "score_after": 1620,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:d2ecf7931a7676dd0feab211b4607295ba81c6bbfc592277c57874bc860b9076"
- },
- {
-  "function": "func_80256178",
-  "text": "Rechecked draft scores 3175 (historical saved best 1760 not reproduced; header/profile may differ). Clean struct rewrite (Arg56178/Node56178, PF32/PF64 absolute literals, s32 func_80113AD0, __builtin_sqrt both sites) scored 3375: same sqrt blocker plus f-register rotation (target angle in $f20 pair, sin in $f22, cos in $f23; candidates rotate). Target has inline cvt.d.s/sqrt.d/cvt.s.d at both sites; ordinary SN64 profile emits out-of-line jal sqrt/__builtin_sqrt (unresolved) with NaN guard \u2014 known accepted-knowledge profile issue, not fixed by spelling (sqrt/builtin both tried). Everything else (struct offsets 0x14/0x18/0x1C/0x20 nodes, 0x44/0x48 floats, 0x2035xx overlay literals, D_2035C8 copy to sp+0x40, func_802A1140 args 0x98f... actually 0.98f/16.0f/PF32(0x20366C)/0x1C/rand%3 signed/0xFFx3/2) follows draft. Next step: investigate compiler flag/profile that inlines double sqrt to sqrt.d (e.g. -ffast-math style profile) for this function, then revisit f-reg allocation ($f20 angle vs $f22).\nsqrt() and __builtin_sqrt double spellings both emit out-of-line jal under ordinary profile; clean struct rewrite scored 3375 vs draft recheck 3175, f-reg rotation persists\nno improvement; move-on budget exhausted 4/4",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796885397.601534,
-  "score_before": 2925,
-  "score_after": 2925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
  },
  {
   "function": "func_80249EA8",
@@ -146622,15 +146552,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2e516a3e2b1835748b702097d7aad347adbba4a54cfbee24e84ae4976b702649"
  },
  {
-  "function": "func_80256178",
-  "text": "Can't get closer from C: the only structural difference is the NaN guard plus fallback `jal sqrt` that gcc expand_builtin emits unless flag_fast_math is set. The target's two sqrt.d sequences have no guard. No C spelling removes it, and this connection has no compiler-profile tool. Candidate revision ae79e91be9e96304cfc2 (saved C with the 2nd __builtin_sqrt replaced by standard sqrt, score 3445) does what the game does. Saved 1760 uses __builtin_sqrt, which becomes an unresolved external jal. Next step: judge ae79e91be9e96304cfc2 with per-function -ffast-math, then fix the remaining register allocation (the target keeps the angle in $f20).",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1797038898.2688327,
-  "score_before": 2925,
-  "score_after": 2925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
- },
- {
   "function": "func_802316D4",
   "text": "The score-200 candidate computes absolute value instead of the radius. Correct source at revision 0dbc699dca9508d26dc5 calls sqrtf, scores 4455 with default flags, and emits the fallback call with a 0x48-byte frame. The 75%-similar direct caller func_80231380 has -ffast-math -fno-cse-follow-jumps -fno-cse-skip-blocks, and nearby byte matches with bare sqrt.s use -ffast-math. Profile tools are unavailable in this session. Next step: test the saved sqrtf source under -ffast-math alone, then with the two CSE flags from func_80231380.\n(The best attempt is now C that does what the game does, score 4455: the lower-scoring C before it doesn't.)\nUse sqrtf(best), the spelling used by nearby matched functions.\nCorrects radius semantics; default profile adds fallback call and frame, raising score 200\u21924455.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -151015,15 +150936,6 @@
   "score_after": 5
  },
  {
-  "function": "func_80256178",
-  "text": "Target has raw sqrt.d twice (0x80256264, 0x80256338), no c.eq.d/bc1t check, no jal sqrt. Saved best b5e0027d9bb8b10db6b6 rechecks 2925 (historical 1760), 85 diff rows, ~51 regalloc, frame 152 matches. Tested: first sqrt -> __builtin_sqrt regressed 2925->3155 with unresolved 'jal ?__builtin_sqrt'; this compiler does not know that spelling. Root cause is compiler settings: project_info gives 0x8028D200-0x8028D27C the same SN64 profile plus -ffast-math, and its plain sqrt((f64)...) emits raw inline sqrt.d. Cannot emulate -fno-math-errno in C. Knowledge proposal #30064771868 filed. Next agent needs search_flags/try_compiler to test -ffast-math.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797497832.1363058,
-  "score_before": 2925,
-  "score_after": 2925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
- },
- {
   "function": "func_801187E0",
   "text": "Hard vsnprintf-style function (337 insns), 231 prior attempts. Rechecked saved best 2294 (93.1%). Main gaps: frame -0x80 target vs -0x88 candidate (candidate saves extra s5/s6 for D_80028620/D_80028644 bases); target rematerializes D_00102690 into $s0 and D_00102698 into $s1 with `lui $sN,%hi; addiu $sN,$sN,%lo` (x5 each), candidate does `lui $v0; addiu $s0,$v0`; target flag-scan loop uses branch-likely `beql $v0,$zero` with `lbu $v1,($s2); addiu $s2,$s2,1` in the slot, candidate uses `beqz`. Tried this lease: baseline 2294; literal-address PAD args `(u8*)0x80028620`/`(u8*)0x80028644` scored 2860 (worse \u2014 removed s5/s6 but introduced `lui $a1,0x8002; ori $a1,$a1,0x8644/0x8620` x5); try_local_repairs(spill_normalization,stack_padding) had no applicable repairs. Do not repeat the literal-address edit.\nsaved best rechecked 2294; PAD literal-address rewrite 2860; try_local_repairs spill_normalization/stack_padding no applicable\nLiteral addresses removed s5/s6 but introduced lui/ori-into-$a1 sequences (5x) instead of target's direct lui-into-$s0/$s1; frame still wrong and flag loop still beqz not beql",
   "by": "opencode-hy4-flash-12",
@@ -152335,15 +152247,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0bf56631b053961a9725c455c30940924ef20156a1b648ced43cd13b859374a4"
  },
  {
-  "function": "func_80256178",
-  "text": "Blocked by compiler settings, not C shape: target has raw `sqrt.d` at 0x80256264 and 0x80256338 with no `c.eq.d`/`bc1t` guard and no fallback `jal sqrt`; this compiler's `sqrt` builtin always emits the errno NaN guard under the claim profile. No C spelling removes it: `__builtin_sqrt` is not a builtin/linkable name here (emits `jal ?__builtin_sqrt`). Two prior agents reached the same conclusion. The remaining 85 diff rows are ~51 register-allocation (first measured mismatch is target `lwc1 $f20,0x35e0($at)` vs candidate `lwc1 $f1,0x35e0($at)`, then `mul.s $f20` vs `mul.s $f1`), 12 reordered, 13 inserted, 6 deleted; the inserted/deleted rows are the two guards. Needs a per-function profile with -ffast-math/-fno-math-errno (see matched func_8028D200) and then a normal regalloc pass; this session has no compiler-profile tool so it cannot be finished here. Saved best revision b5e0027d9bb8b10db6b6 rechecks 2925 under current inputs.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797512291.0227349,
-  "score_before": 2925,
-  "score_after": 2925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
- },
- {
   "function": "func_8025ADD4",
   "text": "Saved best rev 49496dceae2208faa8ac scores 505 under project profile (divu + bnez/break 7 guard) but 5 under `sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division`; only remaining flag-profile diff is `addu $v0,$v0,$a1` vs ours `addu $v0,$a1,$v0` at row 46 (address `inline_fn(delays.values) + ((s32)(temp_a0<<16))>>14 - 0x310`). Tried: moving offset into a case-local `delayOffset` (C89 parse error when declared inline), reusing existing `temp_a0_2` (score unchanged 505), swapping addend order (score unchanged 505), try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source (no applicable repairs). try_compiler/search_flags/suggest are NOT in this session's tool schema, so the flag-profile match cannot be executed or saved here. Do not retry expression permutations.\n\nBest rev 49496dceae2208faa8ac: score 505 under project profile, 5 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (only remaining diff: addu $v0,$v0,$a1 vs addu $v0,$a1,$v0 at row 46). Project-profile diff is divu+bnez/break 7 guard plus dependent register rows; no C removes it under -O2. Tried: case-local delayOffset (C89 parse error), reuse of temp_a0_2 (505), addend swap (505), try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable). Next step: run try_compiler with the -mno-check-zero-division flag profile on saved_best, then suggest(); those tools are absent from this session's schema, so this claim must be handed off.",
   "by": "opencode-hy4-flash-13",
@@ -152485,14 +152388,6 @@
   "score_before": 3991,
   "score_after": 3991,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
- },
- {
-  "function": "func_80256178",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiler-settings block. Target has raw `sqrt.d` at 0x80256264/0x80256338 (asm lines 60,114), no c.eq.d/bc1t guard, no `jal sqrt`. sn-n64-281 sqrt builtin always emits errno guard here; `__builtin_sqrt` is not a known symbol (`jal ?__builtin_sqrt`). Prior agents flash-12/flash-15 agreed. Baseline b5e0027d9bb8b10db6b6 rechecks 2925 (historical 1760), 85 diff rows ~51 regalloc, frame 152 matches.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797514499.3986137,
-  "score_before": 1760,
-  "score_after": 1760
  },
  {
   "function": "func_8026D250",
@@ -154024,15 +153919,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9b0ebe80577a74eb671cde323560656de4a360edaa9b2012c7b35535dc10abe6"
  },
  {
-  "function": "func_80256178",
-  "text": "Focused run verified 1760\u2192865 by replacing unresolved __builtin_sqrt with ordinary sqrt (effective sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math); shared trig/sine/cos locals gave 830; sound vector X-before-Y gave 570; first depth base/destination capture plus scale load before depth store gave 390, revision 317522f46011ce1c9b54, 332 insns. Remaining at 390: angle and first offset/second scale swap f20/f21, second height/square FP allocation, structure-copy t0\u2013t3 vs t1\u2013t4, effect modulo setup overlaps a3 (16.0 argument) causing late load. Angle f32 and staging effect call random/scale/variant were instruction-identical. Explicit square + cosine destructive add 710; height store before second offset 1130; reusing angle double from initial cosine 405; reusing first sine as offset 627 (lost f24 spill but recovered angle register).",
-  "by": "codex-gpt-6.2-sol-high-35",
-  "created_at": 1797636395.1073012,
-  "score_before": 1760,
-  "score_after": 390,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
- },
- {
   "function": "func_802B87E8",
   "text": "Focused run: rechecked saved C 6fd93dce307dbe919793 at 3010 on the existing sn-n64-281 -mno-check-zero-division profile. Six branch orientations worse (3495, 3700, 3575, 4825, 12310, 4190). Separate growth count 3165, separate null-model bound and model conversion 3075, separate render vertex counter 3010, direct render coordinate reads 4723, split byte conversion OR and shared render zero 3080. Target spills sp+0x30 at sp+0x19c, then adds vertex byte offset and 0x70/0xb0 for pre/post-transform vectors. Final hypothesis is a shared padded stack aggregate with the matching relative field offsets.",
   "by": "codex-gpt-6.2-sol-high-40",
@@ -154647,15 +154533,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
- },
- {
-  "function": "func_80256178",
-  "text": "Rechecked 2facf6a477b06e14ccca score 85, effective sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math. Only f20/f21 swap angle vs distance and scale (15 rows) and second height cvt/store f0 vs target f1 (2). #1 explicit register rejected, #2 angle in distance 455, #3 float angle and #4 direct double 85, #5 sine as distance 362, #6 shared distance across branch 270, #7 angle as branch result 95, #8 distance as branch float 265, #9 block distance 85, #10 scale as branch result 410, #11 narrowing height before square 85. Next investigate local-alloc priority by changing lifetime of first distance square.",
-  "by": "codex-gpt-6.3-astra-high-67",
-  "created_at": 1797773632.2001636,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
  },
  {
   "function": "func_80220B14",
@@ -156943,5 +156820,128 @@
   "score_before": 525,
   "score_after": 525,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5661be7d1408d703ee7fedec9d4990840bb8443e900929cc24105db0cd482379"
+ },
+ {
+  "function": "func_80256178",
+  "text": "Claim receipt supplied malformed m2c source with multiple untranslatable `second half of f64` placeholders and compiler parser errors. I accidentally compiled a stub (score 33060; 2/332 instructions) and then selected saved_best, which is now also the stub. No candidate logic was verified. Target prologue allocates 0x98 and saves s0/s1/ra; body relies on f64 returns from func_8011BDB0/B910/B5E0 and calls func_802A1140 and func_80109318. The original malformed source existed in claim packet but is not safely recoverable via candidate now.\nNo semantic repair; original malformed m2c did not compile; stub was compiled accidentally.\nSaved candidate now is a stub, score 33060. Need a new source draft before meaningful comparisons.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795545066.5089018,
+  "score_before": 33060,
+  "score_after": 33060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read only; no compile run. The saved candidate is a stub (`void func_80256178(void *arg0) {}`) and the machine draft fails to compile (`Unacceptable operand of '+'` on `((Rec_func_80256178_arg0 *) arg0)->m20) + 0x24`). A proper draft is needed before scoring. Next step: redraft with a struct for arg0, then compile.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795876847.324313,
+  "score_before": 32970,
+  "score_after": 32970
+ },
+ {
+  "function": "func_80256178",
+  "text": "Compiled machine draft with D_80074BC0 declared extern f32 and the M2C_FIELD macro cut down to a void-pointer cast.\nCompile error, not a score: M2C_FIELD(expr, type, off) dereferences its second argument, so element types like f32 must be pointer types (f32 *, s32 *, void *). Every M2C_FIELD call with a plain f32/s32 fails with 'invalid type argument of unary *' or 'void value not ignored'.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796195155.5570202,
+  "score_before": 6283,
+  "score_after": 6283
+ },
+ {
+  "function": "func_80256178",
+  "text": "Auto-released at the attempt cap. Saved revision 1bcbe9878038e97fb88d, score 3796 (was 8023). The 0x40 stack copy is a three-float struct assignment, the 0x20 child offset is +0x24 bytes, both branch constants for the vector are f32, and the random modulo uses a signed result. Computing the single-precision angle before the height store improved 3916 \u2192 3796. Declared sqrt(f64) got closer than __builtin_sqrt or __builtin_sqrtd (4146), but emits an errno fallback absent from both bare sqrt.d sites in the ROM. Compiler flag trials were unavailable. Next step: try declared sqrt with the SN64 -ffast-math profile as a scoped experiment. Once verified, test direct sp40.z stores in both mode arms to recover the branch-likely delay-slot store.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796512971.483451,
+  "score_before": 4146,
+  "score_after": 3796,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "Saved best 2925 (revision b5e0027d9bb8b10db6b6, from permuter adjacent_array_store_order). Local repairs (4 variants: join_tail_arm_split, nested_and_if, compound_operand_split, source_variable_reuse): variants 1-3 stayed at 2925 with 85 mismatch rows; variant 4 was worse at 3337. Mismatch starts at row 18: the target loads 0x35e0 into $f20 for the first mul.s, while the candidate uses $f1 (register choice). Also the draft calls `sqrt` in one site and `__builtin_sqrt` in another; the linker reports `sqrt` as an unknown symbol, so the sqrt spelling must match the other site. Next step: use __builtin_sqrt consistently (or the same spelling at both sites) and recompile before touching the temporaries.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796624420.1253626,
+  "score_before": 8663,
+  "score_after": 2925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "Rechecked saved C is 2925 (historical 1760 used older inputs). Target begins by keeping the f32 angle in callee-saved $f20; candidate uses $f1 because the angle is wrapped in a block-local and stored between multiply and conversion. Flattening that block (c7fc909c8aad6c516710) worsened to 3045: it added an extra cvt.s.d and moved the swc1 before the mul.s, so restore b5e0027d9bb8b10db6b6. Persistent structural issue is sqrt: target has inline sqrt.d, candidate links unresolved sqrt/__builtin_sqrt; current header/declaration interaction needs checking before more permutations. Prior sqrt declaration swaps scored 2925/3155.\nRemoved the block-local angle temporary and folded the f32 multiply directly into the f64 conversion to encourage callee-saved $f20.\nScore worsened 2925 -> 3045; added cvt.s.d and hoisted swc1, while $f1 remained instead of $f20.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796664132.7663949,
+  "score_before": 2925,
+  "score_after": 2925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "Saved best 1760 (different source than current 2925; current saved C rechecks 2925). Dominant diff: 51 register rows \u2014 target keeps float temps in callee-saved $f20-$f31 (loads 0x2035E0 into $f20, mul.s $f20), candidate uses volatile $f1/f2; also candidate emits jal ?sqrt x2 where target inlines sqrt.d (known SN64 double-sqrt profile issue, accepted knowledge). Hoisting block-scoped `angle` to function scope had no score effect. Next step: resolve sqrt inlining via compiler experiments, then rework float locals for callee-saved lifetimes.\nno effect on score; callee-saved regalloc gap remains",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796858969.4475758,
+  "score_before": 2925,
+  "score_after": 2925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "Rechecked draft scores 3175 (historical saved best 1760 not reproduced; header/profile may differ). Clean struct rewrite (Arg56178/Node56178, PF32/PF64 absolute literals, s32 func_80113AD0, __builtin_sqrt both sites) scored 3375: same sqrt blocker plus f-register rotation (target angle in $f20 pair, sin in $f22, cos in $f23; candidates rotate). Target has inline cvt.d.s/sqrt.d/cvt.s.d at both sites; ordinary SN64 profile emits out-of-line jal sqrt/__builtin_sqrt (unresolved) with NaN guard \u2014 known accepted-knowledge profile issue, not fixed by spelling (sqrt/builtin both tried). Everything else (struct offsets 0x14/0x18/0x1C/0x20 nodes, 0x44/0x48 floats, 0x2035xx overlay literals, D_2035C8 copy to sp+0x40, func_802A1140 args 0x98f... actually 0.98f/16.0f/PF32(0x20366C)/0x1C/rand%3 signed/0xFFx3/2) follows draft. Next step: investigate compiler flag/profile that inlines double sqrt to sqrt.d (e.g. -ffast-math style profile) for this function, then revisit f-reg allocation ($f20 angle vs $f22).\nsqrt() and __builtin_sqrt double spellings both emit out-of-line jal under ordinary profile; clean struct rewrite scored 3375 vs draft recheck 3175, f-reg rotation persists\nno improvement; move-on budget exhausted 4/4",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796885397.601534,
+  "score_before": 2925,
+  "score_after": 2925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "Can't get closer from C: the only structural difference is the NaN guard plus fallback `jal sqrt` that gcc expand_builtin emits unless flag_fast_math is set. The target's two sqrt.d sequences have no guard. No C spelling removes it, and this connection has no compiler-profile tool. Candidate revision ae79e91be9e96304cfc2 (saved C with the 2nd __builtin_sqrt replaced by standard sqrt, score 3445) does what the game does. Saved 1760 uses __builtin_sqrt, which becomes an unresolved external jal. Next step: judge ae79e91be9e96304cfc2 with per-function -ffast-math, then fix the remaining register allocation (the target keeps the angle in $f20).",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1797038898.2688327,
+  "score_before": 2925,
+  "score_after": 2925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "Target has raw sqrt.d twice (0x80256264, 0x80256338), no c.eq.d/bc1t check, no jal sqrt. Saved best b5e0027d9bb8b10db6b6 rechecks 2925 (historical 1760), 85 diff rows, ~51 regalloc, frame 152 matches. Tested: first sqrt -> __builtin_sqrt regressed 2925->3155 with unresolved 'jal ?__builtin_sqrt'; this compiler does not know that spelling. Root cause is compiler settings: project_info gives 0x8028D200-0x8028D27C the same SN64 profile plus -ffast-math, and its plain sqrt((f64)...) emits raw inline sqrt.d. Cannot emulate -fno-math-errno in C. Knowledge proposal #30064771868 filed. Next agent needs search_flags/try_compiler to test -ffast-math.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797497832.1363058,
+  "score_before": 2925,
+  "score_after": 2925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "Blocked by compiler settings, not C shape: target has raw `sqrt.d` at 0x80256264 and 0x80256338 with no `c.eq.d`/`bc1t` guard and no fallback `jal sqrt`; this compiler's `sqrt` builtin always emits the errno NaN guard under the claim profile. No C spelling removes it: `__builtin_sqrt` is not a builtin/linkable name here (emits `jal ?__builtin_sqrt`). Two prior agents reached the same conclusion. The remaining 85 diff rows are ~51 register-allocation (first measured mismatch is target `lwc1 $f20,0x35e0($at)` vs candidate `lwc1 $f1,0x35e0($at)`, then `mul.s $f20` vs `mul.s $f1`), 12 reordered, 13 inserted, 6 deleted; the inserted/deleted rows are the two guards. Needs a per-function profile with -ffast-math/-fno-math-errno (see matched func_8028D200) and then a normal regalloc pass; this session has no compiler-profile tool so it cannot be finished here. Saved best revision b5e0027d9bb8b10db6b6 rechecks 2925 under current inputs.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797512291.0227349,
+  "score_before": 2925,
+  "score_after": 2925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiler-settings block. Target has raw `sqrt.d` at 0x80256264/0x80256338 (asm lines 60,114), no c.eq.d/bc1t guard, no `jal sqrt`. sn-n64-281 sqrt builtin always emits errno guard here; `__builtin_sqrt` is not a known symbol (`jal ?__builtin_sqrt`). Prior agents flash-12/flash-15 agreed. Baseline b5e0027d9bb8b10db6b6 rechecks 2925 (historical 1760), 85 diff rows ~51 regalloc, frame 152 matches.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797514499.3986137,
+  "score_before": 1760,
+  "score_after": 1760
+ },
+ {
+  "function": "func_80256178",
+  "text": "Focused run verified 1760\u2192865 by replacing unresolved __builtin_sqrt with ordinary sqrt (effective sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math); shared trig/sine/cos locals gave 830; sound vector X-before-Y gave 570; first depth base/destination capture plus scale load before depth store gave 390, revision 317522f46011ce1c9b54, 332 insns. Remaining at 390: angle and first offset/second scale swap f20/f21, second height/square FP allocation, structure-copy t0\u2013t3 vs t1\u2013t4, effect modulo setup overlaps a3 (16.0 argument) causing late load. Angle f32 and staging effect call random/scale/variant were instruction-identical. Explicit square + cosine destructive add 710; height store before second offset 1130; reusing angle double from initial cosine 405; reusing first sine as offset 627 (lost f24 spill but recovered angle register).",
+  "by": "codex-gpt-6.2-sol-high-35",
+  "created_at": 1797636395.1073012,
+  "score_before": 1760,
+  "score_after": 390,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
+ },
+ {
+  "function": "func_80256178",
+  "text": "Rechecked 2facf6a477b06e14ccca score 85, effective sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math. Only f20/f21 swap angle vs distance and scale (15 rows) and second height cvt/store f0 vs target f1 (2). #1 explicit register rejected, #2 angle in distance 455, #3 float angle and #4 direct double 85, #5 sine as distance 362, #6 shared distance across branch 270, #7 angle as branch result 95, #8 distance as branch float 265, #9 block distance 85, #10 scale as branch result 410, #11 narrowing height before square 85. Next investigate local-alloc priority by changing lifetime of first distance square.",
+  "by": "codex-gpt-6.3-astra-high-67",
+  "created_at": 1797773632.2001636,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
  }
 ]
