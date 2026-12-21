@@ -18,9 +18,11 @@ typedef struct {f32 x,y,z;} R;
 void func_802B4E28(void *arg0) {
 s32 *base; f32 temp_f0,temp_f20,temp_f21,temp_f22,temp_f22_2,temp_f2,temp_f5; void *temp_v0; f32 temp;
 do { func_802A6808(); } while (0);
-temp_v0=*(void**)0x217C14;
-temp_f22=*(f32*)((s8*)temp_v0+0x10); temp_f21=*(f32*)((s8*)temp_v0+8);
+temp_v0=(void*)0x210000;
 temp_f20=*(f32*)0x216AB8;
+temp_v0=*(void* volatile*)((s8*)temp_v0+0x7c14);
+temp_f22=*(f32*)((s8*)temp_v0+0x10); temp_f21=*(f32*)((s8*)temp_v0+8);
+
 ((R*)D_8005EA2C)->x += func_8022EBE8(temp_f20);
 ((R*)D_8005EA2C)->y += func_8022EBE8(temp_f20);
 ((R*)D_8005EA2C)->z += func_8022EBE8(temp_f20);

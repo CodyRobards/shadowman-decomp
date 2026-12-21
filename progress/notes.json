@@ -10095,14 +10095,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:5c373fade8f8906f627f2a2e6704a293a54faf566820c946ad33596f2b25a6ac"
  },
  {
-  "function": "func_802B4E28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The m2c draft does not compile: it contains placeholder text \"(second half of f64)\" at two divisions and uses f64 field reads with f32 math. Next step: recover the two divisions from the assembly (the f64 halves are doubles loaded from 0x2C of arg0 and the float at 0x216AB8/0x216ABC) and rewrite with explicit f32 locals before any compile.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795506424.6427152,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8028F77C",
   "text": "Hand-typed rewrite of the m2c draft (base from D_8006A4FC, sp18 via func_8023A0DC, sp28/sp2C/sp30 from D_80075568 minus base fields plus constants at 0x2155FC/0x215600).\nScore 9227 (0.0%), worse than saved best 5175. Frame is 0x48 vs target 0x58; target saves $s0-$s2, $ra and two doubles (sdc1 $f20/$f21), which this draft lacks. Stopping here: the structure needs a fresh layout pass, not local edits.",
   "by": "claude-haiku-low-3",
@@ -54516,15 +54508,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:4c4d139d73c9fb465ca19b8e120f3e026e1d658313f2f4846a128b2134711016"
  },
  {
-  "function": "func_802B4E28",
-  "text": "Completed a compiling candidate after fixing machine-draft placeholders: explicit f32 loads at 0x216AB8/0x216ABC and arg0 offsets 0x2C/0x30. Compile score/result is recorded in the claim history; candidate uses inferred f32 globals and two-branch integer conversion. Next step: inspect measured diff and establish whether the source fields at offsets 0x2C/0x30 are f64 or f32, then adjust based on target FP load opcodes.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795721811.2515523,
-  "score_before": 1795,
-  "score_after": 1795,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
- },
- {
   "function": "func_8023F2B0",
   "text": "Compiled a flattened rewrite (named locals sq, a, b; no inline_fn wrapper): score 1235, worse than saved best 430 (rev 4143b44b3230). Target starts with mul.s $f3,$f14,$f14 (arg1*arg1 into $f3) and reuses $f3 for a later product; the flattened version lands the square in $f4. Saved best remains the baseline. Next step: keep the saved-best inline_fn structure and change only the first product's temp so arg1*arg1 is computed into a local that the compiler assigns $f3 before the arg0*arg0 product.",
   "by": "claude-haiku-low-2",
@@ -67358,14 +67341,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:429dc8bcb0810d922989ff9e7cdc9be8ff169cdfc2eb501a3000dc86081c57b2"
  },
  {
-  "function": "func_802B4E28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate compiles but scores 1795, far from a match. The draft's f64 placeholders were replaced with explicit f32 loads from 0x216AB8/0x216ABC and arg0 offsets 0x2C/0x30, and the integer conversion uses a two-branch form. Next step: compile the saved candidate once and read the diff. Check the float divisions (temp_f22 / temp_f5, and the arg0+0x30 / temp_f5 term) against the assembly order, and whether the 0x80000000 conversion branch matches the target.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795844767.9400535,
-  "score_before": 1785,
-  "score_after": 1785
- },
- {
   "function": "func_802A1140",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to keep the claim clean. The saved draft does not compile as-is (sqrtf is called with two args; the draft also has a `*(f32 *)(f32 *)0x215F48` cast). Earlier best is 3066 with a 0x38 frame vs the target's 0x40 and a missing lw $s2 0x5c($sp). Next step: replace the sqrtf call with a single-argument call that GCC emits as one sqrt instruction, then match the frame size first.",
   "by": "claude-haiku-low-6",
@@ -77251,15 +77226,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2e814b128bc676acc59a21b13ee8f554ed7d30551e41356f648c90512049a53e"
  },
  {
-  "function": "func_802B4E28",
-  "text": "Not matched; releasing now because this session is at low effort and the remaining move is a source-restore plus reorder search. Best saved score is 90 (89 vs 89 insns). The rewritten C from this session scored 970 and is worse. Remaining diffs: the target's constant and field loads come in a different order; the clamp adds an extra `addiu $v0,$zero,1` in the final j delay slot that the target lacks. Next step: restore saved_best 90 via get_candidate(base=\"saved_best\"), then try only moving the &D_80036B1C load and the 0x30 field load relative to the division. Keep the clamp form.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795943147.9581525,
-  "score_before": 1785,
-  "score_after": 970,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
- },
- {
   "function": "func_8028F8E0",
   "text": "Tried the saved draft with flattened temporaries and literal `% 60`: score 4430, worse than saved best 3530. Target divides by a variable (`div $zero,$v0,$s0` x2 with $s0=0x3c), so literal `% 60` is wrong. Still missing: `mtc1 $zero,$f12` and `mov.s $f14,$f12`; sp offsets 0x38/0x3c are swapped versus the draft. Next step: start from saved_best (3530), not this candidate; use a variable divisor `s32 mod = 60;` so GCC emits div, then fix the arg-0 zero/mov.s pair.\nFlattened temporaries (no do-while wrappers or repair label), literal `% 60`.\nScore 4430 (worse than saved best 3530). Divider mismatch: target uses div by variable 60.",
   "by": "claude-haiku-low-8",
@@ -79654,15 +79620,6 @@
   "score_before": 4430,
   "score_after": 3530,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c892fc17705a19f79acc185d8fd69a864ed760701b9a09af61f358cfc1dbcb7d"
- },
- {
-  "function": "func_802B4E28",
-  "text": "This function's current best is score 80 (89 instructions). I recompiled the draft at score 90, then local repair `call_one_shot_scope` added a do/while around the initial func_802A6808 call, improving to 80. Remaining differences: target loads D_217C14 via `lui $v0; lw $v0,lo($v0)` before loading float global 0x216AB8 through $at; candidate swaps that order/address register pattern. Two more operand/register differences swap f0/f1 loads from arg0+0x30 and +0x2c. Moving the D_217C14 load before/after the 0x216AB8 load did not improve (90). Local variants `{ func_802A6808(); }` and do/while around func_802A7E94 were worse/no change. Next step: retain saved_best; restructure global pointer load to force address in $v0 and move f32 global load to immediately before pointer load while preserving target order; then focus float temporary/lvalue order for arg offsets 0x30 and 0x2c.\nLocal repair wrapped func_802A6808 in do/while, yielding score 80; tested global-load statement order permutations, both score 90. Other wrappers no benefit.\nBest remains score 80. Remaining diffs are early global address load order/register and float load order for offsets 0x30/0x2c.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795951743.7733886,
-  "score_before": 970,
-  "score_after": 80,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
  },
  {
   "function": "func_802300F8",
@@ -86581,15 +86538,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c892fc17705a19f79acc185d8fd69a864ed760701b9a09af61f358cfc1dbcb7d"
  },
  {
-  "function": "func_802B4E28",
-  "text": "This session: compiled the handoff source (scored 90; the local pass gives 80, saved best). Remaining diff: the target loads `lui $v0,0x21` first, then `lui $at,0x21` and `lwc1 $f20,0x6ab8($at)`. Our code emits the $at pair first, so the $v0/$at register order is wrong. Also `lwc1 $f0,0x30(arg0)` and `lwc1 $f1,0x2c(arg0)` are swapped. Next step: restore the 80-score candidate, then move the `*(void **)0x217C14` load so `lui $v0` comes before the 0x216AB8 read, and try reading arg0+0x30 before arg0+0x2c.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795972813.9320848,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
- },
- {
   "function": "func_802847D0",
   "text": "Saved candidate 0ffa52c9af5519ed365d rechecked at 2915. Guided local repairs tried explicit loop backedge, inferred record layout, field record view, call initialization, call arity, temporary hoist; scores 3866, 2945, 2945, 3636, 3215, 2915. Mismatch begins with target preserving global D_8006A4FC in $s2 (candidate $s3), and target address load uses $s2; current global base/loop temporaries yield divergent register allocation and later order. Next step: inspect complete target around first call and try modeling D_8006A4FC as a typed record pointer shared across its field accesses to drive $s2 allocation.",
   "by": "codex-gpt-6-luna-low-7",
@@ -92329,15 +92277,6 @@
   "score_before": 735,
   "score_after": 625,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:33ca65b1b7a926434692553aef1f2f14257db158824946d01ec21a77d3589f47"
- },
- {
-  "function": "func_802B4E28",
-  "text": "Saved best stays 90. Moving the 0x216AB8 load before the 0x217C14 pointer load scores 100; the target wants lui $v0 (0x217C14 hi) first, then lui $at + lwc1 f20, then lw $v0. A pp local pointer changed nothing. Target also loads 0x30($s1) before 0x2C($s1). A fake dependency to force that order scored 410 and adds two instructions.\nf20 load first, pp local pointer, fake dependency to force 0x30-before-0x2c load order\n100, 100, then 410 worse",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796170270.525467,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
  },
  {
   "function": "func_802A290C",
@@ -110103,15 +110042,6 @@
   "score_before": 2905,
   "score_after": 2905,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
- },
- {
-  "function": "func_802B4E28",
-  "text": "Verified candidate with absolute literal pointer loads (0x216AB8/0x216ABC) reached 100 vs inherited 90; saved best retained. Focused remaining differences are register allocation/order, notably loading D_217C14 into $v0 before loading 0x216AB8, and arg0 offsets 0x30/0x2c order. Earlier typed extern symbols caused relocation operands rather than target absolute base+offset. Do not treat as exact match; current verified score 100.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796297358.4020293,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
  },
  {
   "function": "func_80228A8C",
@@ -130989,15 +130919,6 @@
   "score_after": 1400
  },
  {
-  "function": "func_802B4E28",
-  "text": "Saved best (rev 18547715, score 80-100) differs only in: (a) top: target loads lui v0 (0x217C14) before lui at/lwc1 0x216AB8; (b) target loads 0x30(arg0) before 0x2C(arg0) for the 3rd arg's division (yours reversed \u2014 the saved C caches 0x2C into temp_f5 first); (c) conversion result goes to a3 directly (yours via v1). Clean rewrite with f computed as separate statement before lim/d gave 960 (worse: addiu a0 scheduling). Next step: in saved best, drop temp_f5 and write *(f32*)(arg0+0x30)/*(f32*)(arg0+0x2c) inline in both divisions, and assign the conversion to a u32 temp before the call.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796686572.5636578,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
- },
- {
   "function": "func_8028AD6C",
   "text": "Clean signed C (m=61 local; a=rand()%m; b=rand()%m; k1/k2 from 0x21527C/0x215280; v.x+=a-k1; v.y+=k2; v.z+=b-k1; call; repeat) scores 3750: remaining diff is the 4x divmodsi4 zero/overflow trap sequences (bnez/break7, -1/INT_MIN/break6) that the ROM lacks \u2014 matches the accepted knowledge that this is a compiler-profile (no-check-zero-division) issue, not C spelling. Needs a profile/flag range for this unit rather than more source edits.",
   "by": "claude-opus-5-5-high-1",
@@ -135028,15 +134949,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c892fc17705a19f79acc185d8fd69a864ed760701b9a09af61f358cfc1dbcb7d"
  },
  {
-  "function": "func_802B4E28",
-  "text": "Verified baseline (m2c-derived C, ternary float->s32 conversion) scores 90; historical best 80. Only 6 diff rows: (1) target order lui $v0(0x217C14), lui $at, lwc1 $f20(0x216AB8), lw $v0, lwc1 $f22/$f21. Moving temp_f20=*(f32*)0x216AB8 BEFORE temp_v0=*(void**)0x217C14 made it worse (100: lui $at/$v0 swapped). Untested next step: keep temp_v0 assignment first, then temp_f20 load, THEN f22/f21 field loads - lets scheduler hoist lwc1 $f20 before lw while keeping lui $v0 first. (2) Target loads field 0x30($s1)->$f0 before 0x2C->$f1; ours reversed. Untested: named temp temp_f30=*(f32*)(arg0+0x30) assigned before temp_f5=*(...0x2C), use temp_f30/temp_f5 in call arg. (3) mfc1 $a3,$f3 target vs ours mfc1 $v1 + or $a3,$v1,$v0. Untested: replace ternary with u32 conv temp + if/else (if lim<=q conv=(s32)(q-lim)|0x80000000 else conv=(s32)q; pass conv) so both arms mfc1 directly to $a3. Note claim hit 6/6 max tries via automatic local passes - needs limit raise or fresh claim by another agent.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796766403.616065,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
- },
- {
   "function": "func_8028AD6C",
   "text": "Verified current candidate (unsigned var m=61 first block, signed second block; rev 37975e61214def49fd3d) = 2910 this claim. Residual: 24 inserted SN64 divmodsi4 guard insns (bnez/break7 x4 zero-traps, bne -1/INT_MIN/break6 x2 signed sites) + divu vs target div at rows 18/27. Historically 9 patches + 5 local repairs, best 2910: clean signed=3750, literal %61=6275 (mul synth). No C spelling removes guards; blocked on approved no-divide-check SN64 profile (same family func_8028F8E0/E528/F77C). Do not retry C variants.\nunsigned-first-block/signed-second candidate verified 2910; historical signed 3750, literal-%61 6275\nonly diff vs target is inserted div-guard sequences + divu/div opcode at 2 sites",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136375,14 +136287,6 @@
   "created_at": 1796786241.5569055,
   "score_before": 1400,
   "score_after": 1400
- },
- {
-  "function": "func_802B4E28",
-  "text": "Deep permuter: score 80 \u2192 80; 0 improvements; 1350 candidates tested; 0 cached skips; 0 rejected; 688s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949675166",
-  "created_at": 1796785595.698978,
-  "score_before": 80,
-  "score_after": 80
  },
  {
   "function": "func_8028F77C",
@@ -139045,15 +138949,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d6288afea4a2722927f403457358198b22a501a6c015e210beddd793f369c905"
- },
- {
-  "function": "func_802B4E28",
-  "text": "Best 80-90 baseline 18547715. Residuals: lw $v0,0x7c14 early vs after lui $at/lwc1 $f20; lwc1 $f0,0x30/$f1,0x2c order swapped; mfc1 $v1 vs target $a3. Tried: temp_f20 before field loads (90, unchanged rows); inline deref+if/else conv+reordered tail (680); baseline+only if/else conv local (1075, flips $f21/$f22).\ntemp_f20 reorder 90; inline deref 680; if/else conv 1075\nlw/mfc1 residuals unchanged or worse",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796864072.4129002,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
  },
  {
   "function": "func_802A1140",
@@ -145517,15 +145412,6 @@
   "created_at": 1796945643.3765516,
   "score_before": 1400,
   "score_after": 1400
- },
- {
-  "function": "func_802B4E28",
-  "text": "Recompiled saved_best-style draft: 90 (target 89 insns, ours 89), saved best 80. Only 6 rows differ: (1) `lw $v0,0x7c14($v0)` is at target row 13 but row 10 in ours (source order: read temp_v0 fields before the 0x217C14 load, or vice versa); (2) target loads `lwc1 $f0,0x30($s1)` before `lwc1 $f1,0x2c($s1)`, ours is reversed (swap the two arg0 field reads in the temp_f22_2 expression); (3) target `mfc1 $a3,$f3; or $a3,$a3,$v0` vs ours `mfc1 $v1,$f3; or $a3,$v1,$v0` -- the OR result should reuse the same register as the mfc1, i.e. write the conversion as a single s32 temp `t = (s32)temp_f22_2; if (...) t |= 0x80000000;` and pass t. Next step: apply (2) first (pure statement order), then (1), then (3) and combine with score_permutations.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796945664.5861185,
-  "score_before": 90,
-  "score_after": 90,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
  },
  {
   "function": "func_8028AD6C",
@@ -156943,5 +156829,119 @@
   "created_at": 1797797610.951554,
   "score_before": 45,
   "score_after": 45
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The m2c draft does not compile: it contains placeholder text \"(second half of f64)\" at two divisions and uses f64 field reads with f32 math. Next step: recover the two divisions from the assembly (the f64 halves are doubles loaded from 0x2C of arg0 and the float at 0x216AB8/0x216ABC) and rewrite with explicit f32 locals before any compile.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795506424.6427152,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "Completed a compiling candidate after fixing machine-draft placeholders: explicit f32 loads at 0x216AB8/0x216ABC and arg0 offsets 0x2C/0x30. Compile score/result is recorded in the claim history; candidate uses inferred f32 globals and two-branch integer conversion. Next step: inspect measured diff and establish whether the source fields at offsets 0x2C/0x30 are f64 or f32, then adjust based on target FP load opcodes.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795721811.2515523,
+  "score_before": 1795,
+  "score_after": 1795,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate compiles but scores 1795, far from a match. The draft's f64 placeholders were replaced with explicit f32 loads from 0x216AB8/0x216ABC and arg0 offsets 0x2C/0x30, and the integer conversion uses a two-branch form. Next step: compile the saved candidate once and read the diff. Check the float divisions (temp_f22 / temp_f5, and the arg0+0x30 / temp_f5 term) against the assembly order, and whether the 0x80000000 conversion branch matches the target.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795844767.9400535,
+  "score_before": 1785,
+  "score_after": 1785
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "Not matched; releasing now because this session is at low effort and the remaining move is a source-restore plus reorder search. Best saved score is 90 (89 vs 89 insns). The rewritten C from this session scored 970 and is worse. Remaining diffs: the target's constant and field loads come in a different order; the clamp adds an extra `addiu $v0,$zero,1` in the final j delay slot that the target lacks. Next step: restore saved_best 90 via get_candidate(base=\"saved_best\"), then try only moving the &D_80036B1C load and the 0x30 field load relative to the division. Keep the clamp form.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795943147.9581525,
+  "score_before": 1785,
+  "score_after": 970,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "This function's current best is score 80 (89 instructions). I recompiled the draft at score 90, then local repair `call_one_shot_scope` added a do/while around the initial func_802A6808 call, improving to 80. Remaining differences: target loads D_217C14 via `lui $v0; lw $v0,lo($v0)` before loading float global 0x216AB8 through $at; candidate swaps that order/address register pattern. Two more operand/register differences swap f0/f1 loads from arg0+0x30 and +0x2c. Moving the D_217C14 load before/after the 0x216AB8 load did not improve (90). Local variants `{ func_802A6808(); }` and do/while around func_802A7E94 were worse/no change. Next step: retain saved_best; restructure global pointer load to force address in $v0 and move f32 global load to immediately before pointer load while preserving target order; then focus float temporary/lvalue order for arg offsets 0x30 and 0x2c.\nLocal repair wrapped func_802A6808 in do/while, yielding score 80; tested global-load statement order permutations, both score 90. Other wrappers no benefit.\nBest remains score 80. Remaining diffs are early global address load order/register and float load order for offsets 0x30/0x2c.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795951743.7733886,
+  "score_before": 970,
+  "score_after": 80,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "This session: compiled the handoff source (scored 90; the local pass gives 80, saved best). Remaining diff: the target loads `lui $v0,0x21` first, then `lui $at,0x21` and `lwc1 $f20,0x6ab8($at)`. Our code emits the $at pair first, so the $v0/$at register order is wrong. Also `lwc1 $f0,0x30(arg0)` and `lwc1 $f1,0x2c(arg0)` are swapped. Next step: restore the 80-score candidate, then move the `*(void **)0x217C14` load so `lui $v0` comes before the 0x216AB8 read, and try reading arg0+0x30 before arg0+0x2c.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795972813.9320848,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "Saved best stays 90. Moving the 0x216AB8 load before the 0x217C14 pointer load scores 100; the target wants lui $v0 (0x217C14 hi) first, then lui $at + lwc1 f20, then lw $v0. A pp local pointer changed nothing. Target also loads 0x30($s1) before 0x2C($s1). A fake dependency to force that order scored 410 and adds two instructions.\nf20 load first, pp local pointer, fake dependency to force 0x30-before-0x2c load order\n100, 100, then 410 worse",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796170270.525467,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "Verified candidate with absolute literal pointer loads (0x216AB8/0x216ABC) reached 100 vs inherited 90; saved best retained. Focused remaining differences are register allocation/order, notably loading D_217C14 into $v0 before loading 0x216AB8, and arg0 offsets 0x30/0x2c order. Earlier typed extern symbols caused relocation operands rather than target absolute base+offset. Do not treat as exact match; current verified score 100.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796297358.4020293,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "Saved best (rev 18547715, score 80-100) differs only in: (a) top: target loads lui v0 (0x217C14) before lui at/lwc1 0x216AB8; (b) target loads 0x30(arg0) before 0x2C(arg0) for the 3rd arg's division (yours reversed \u2014 the saved C caches 0x2C into temp_f5 first); (c) conversion result goes to a3 directly (yours via v1). Clean rewrite with f computed as separate statement before lim/d gave 960 (worse: addiu a0 scheduling). Next step: in saved best, drop temp_f5 and write *(f32*)(arg0+0x30)/*(f32*)(arg0+0x2c) inline in both divisions, and assign the conversion to a u32 temp before the call.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796686572.5636578,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "Verified baseline (m2c-derived C, ternary float->s32 conversion) scores 90; historical best 80. Only 6 diff rows: (1) target order lui $v0(0x217C14), lui $at, lwc1 $f20(0x216AB8), lw $v0, lwc1 $f22/$f21. Moving temp_f20=*(f32*)0x216AB8 BEFORE temp_v0=*(void**)0x217C14 made it worse (100: lui $at/$v0 swapped). Untested next step: keep temp_v0 assignment first, then temp_f20 load, THEN f22/f21 field loads - lets scheduler hoist lwc1 $f20 before lw while keeping lui $v0 first. (2) Target loads field 0x30($s1)->$f0 before 0x2C->$f1; ours reversed. Untested: named temp temp_f30=*(f32*)(arg0+0x30) assigned before temp_f5=*(...0x2C), use temp_f30/temp_f5 in call arg. (3) mfc1 $a3,$f3 target vs ours mfc1 $v1 + or $a3,$v1,$v0. Untested: replace ternary with u32 conv temp + if/else (if lim<=q conv=(s32)(q-lim)|0x80000000 else conv=(s32)q; pass conv) so both arms mfc1 directly to $a3. Note claim hit 6/6 max tries via automatic local passes - needs limit raise or fresh claim by another agent.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796766403.616065,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "Deep permuter: score 80 \u2192 80; 0 improvements; 1350 candidates tested; 0 cached skips; 0 rejected; 688s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949675166",
+  "created_at": 1796785595.698978,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "Best 80-90 baseline 18547715. Residuals: lw $v0,0x7c14 early vs after lui $at/lwc1 $f20; lwc1 $f0,0x30/$f1,0x2c order swapped; mfc1 $v1 vs target $a3. Tried: temp_f20 before field loads (90, unchanged rows); inline deref+if/else conv+reordered tail (680); baseline+only if/else conv local (1075, flips $f21/$f22).\ntemp_f20 reorder 90; inline deref 680; if/else conv 1075\nlw/mfc1 residuals unchanged or worse",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796864072.4129002,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
+ },
+ {
+  "function": "func_802B4E28",
+  "text": "Recompiled saved_best-style draft: 90 (target 89 insns, ours 89), saved best 80. Only 6 rows differ: (1) `lw $v0,0x7c14($v0)` is at target row 13 but row 10 in ours (source order: read temp_v0 fields before the 0x217C14 load, or vice versa); (2) target loads `lwc1 $f0,0x30($s1)` before `lwc1 $f1,0x2c($s1)`, ours is reversed (swap the two arg0 field reads in the temp_f22_2 expression); (3) target `mfc1 $a3,$f3; or $a3,$a3,$v0` vs ours `mfc1 $v1,$f3; or $a3,$v1,$v0` -- the OR result should reuse the same register as the mfc1, i.e. write the conversion as a single s32 temp `t = (s32)temp_f22_2; if (...) t |= 0x80000000;` and pass t. Next step: apply (2) first (pure statement order), then (1), then (3) and combine with score_permutations.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796945664.5861185,
+  "score_before": 90,
+  "score_after": 90,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:d2bd905dec301fb7f2bc7f133788940889f9525341868af00b5207475a77d5c5"
  }
 ]
