@@ -1,5 +1,5 @@
-#include "common_room_verified_42949673214.h"
-
+#include "decompdecomp_sync_b52d68c5d57102331259.h"
+#line 1 "func.c"
 void func_80116750(); extern s32 D_102128,D_10212C; extern double D_102140;
 s32 func_8010F800(s32 arg0, f32 arg1) {
     f64 value;
@@ -14,3 +14,4 @@ s32 func_8010F800(s32 arg0, f32 arg1) {
     }
     return result;
 }
+
