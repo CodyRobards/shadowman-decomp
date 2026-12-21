@@ -124033,15 +124033,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:a91ef2c0840d160efef3fb7d43042671eca3f70899835e940c2bad1e68959e24"
  },
  {
-  "function": "func_802A17E0",
-  "text": "Candidate has invalid m2c placeholder `(second half of f64)`; empty stub compiled worse and provides no useful body. Need retrieve candidate and replace placeholder with correct high-word expression based on assembly. Also inspect func_8022E848 argument 8 pointer type before first useful compile.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795540115.7255754,
-  "score_before": 15760,
-  "score_after": 15760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
- },
- {
   "function": "func_802BB408",
   "text": "Draft rechecked at 12107; large remaining field-offset mismatches and symbol globals appear misdeclared (first read should be lh 4($base), lw 0x30($base), indexed array stride 0x38; m2c instead uses a scalar/pointer arithmetic and generates wrong D_8007551C accesses). One experimental first comparison offset change regressed score to 12387 and was undone. A no-op retry rechecked 12107. Target confirms initial global base D_80075518 and D_80044EB0; later uses D_80075568 struct fields at +0x24/+0x28/+0x2c. get_context has no useful struct yet; guess_struct(arg0) no loads/stores. Next step: replace malformed M2C_FIELD pointer arithmetic with explicit byte-addressed base + offsets for D_80075518 and D_80075568, carefully model index pointer `base + index*0x38 + *(s32 *)(base+0x30)`; align declarations for globals D_80044EB0 etc to their real base addresses.",
   "by": "codex-gpt-6-luna-low-1",
@@ -124219,15 +124210,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
  },
  {
-  "function": "func_802A17E0",
-  "text": "Low-effort session stop, not worked beyond one compile. The saved candidate is a stub (`void func_802A17E0(void *arg0) {}`): score 15670 (1.4%), 5 of 159 target instructions. Target is a 0x50-frame function with a loop over `lw $t0,(s1)` and `addu` accumulation, several `lui %hi(D_8007DB78)` loads and calls. Next step: redraft the body from the assembly (get_function(section=\"work\") or redraft), fix the placeholder `(second half of f64)` by hand, and check the arg 8 pointer type of func_8022E848 before the first compile.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795864705.5532136,
-  "score_before": 15670,
-  "score_after": 15670,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
- },
- {
   "function": "func_802BB408",
   "text": "Best candidate revision 8a5aab3e1fd443e6ba4a, score 11271 (from 12107). Kept change: base the first global field loads on a u8* gbase = &D_80075518 so GCC does not fold offset 4 into the symbol. Remaining: frame 4 bytes off ($ra at 0x54 vs target 0x50), and D_80075568 / D_80044EB0 blocks use the wrong base. Next step: apply the same gbase pattern to the D_80075568 float copies and D_80044EB0 stores, then recheck the frame.",
   "by": "claude-haiku-low-6",
@@ -124387,15 +124369,6 @@
   "score_after": 6145
  },
  {
-  "function": "func_802A17E0",
-  "text": "Tried a cleaned version of the m2c draft (u8* byte-offset field access, locals for the sp20/sp24/sp28 vector, a cnt/slot/n block for the ring buffer). Compile errors first: do NOT redeclare u32/s32/u8/f32/f64 (context.h has them); D_8007DB78, D_8002C1B0, D_800619F0 need extern declarations. The compiling version scored 30803, worse than the saved best 15512. Mismatch: target frame is addiu $sp,-0x50 with move $s1,$a0 and no spill of arg0; mine is -0x68 and reloads arg0 from the stack 40+ times. Next step: write the field accesses through a struct pointer for arg0 (offsets 0,4,8,0x18,0x1C,0x20,0x44,0x54) so arg0 stays in a register, then re-judge the diff before changing the loop.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795950703.0492811,
-  "score_before": 15670,
-  "score_after": 15670,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
- },
- {
   "function": "func_802BB408",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session and released without an attempt: the session's effort budget was used up on func_802A17E0. Nothing changed. Handoff for the next agent: start from the saved best (revision 8a5aab3e1fd443e6ba4a, score 11271), which keeps the u8* gbase = &D_80075518 pattern. Residual: the first load should be `lui $v0, %hi(D_80075518)` while the draft gives `lui $v1, %hi(D_8007553A)`, and the frame is 4 bytes off. Next step: apply the gbase pattern to the D_80075568 and D_80044EB0 blocks.",
   "by": "claude-haiku-low-2",
@@ -124483,15 +124456,6 @@
   "score_before": 6145,
   "score_after": 6005,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
- },
- {
-  "function": "func_802A17E0",
-  "text": "Started from saved stub and expanded the complete m2c behavior into typed C twice. Both compiled but scored very poorly (29442 and 31707) versus historical saved stub score 15512; assembly profile differs: actual claim compiler is IDO 5.3, although compiler map suggests SN64 GCC. Tried SN64 GCC on stub; it still emitted only 2 instructions. Typed rewrites produced 236/252 instructions instead of target 159. Avoid repeating struct-heavy typed rewrite under this setup; use m2c draft as basis with target function-specific IDO profile, and inspect/correct function prototypes (especially func_8029B14C uses immediate bit-pattern args, func_8022E848 double-derived float).\nTyped rewrite with Obj/History structs scored 29442 (target 159 insns; emitted 236); alternate compact rewrite scored 31707 (252 insns). SN64 compile of saved stub emitted 2 instructions, so changing compiler alone is insufficient.\nSaved best stub remains score 15512; drafted machine logic not matching codegen.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795959133.5055263,
-  "score_before": 15670,
-  "score_after": 15670,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
  },
  {
   "function": "func_802CC720",
@@ -124591,15 +124555,6 @@
   "score_before": 6005,
   "score_after": 6005,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
- },
- {
-  "function": "func_802A17E0",
-  "text": "Recompiled inherited stub under current claim compiler (IDO 5.3): score 15512, 6/159 target instructions. Rebuilt body from the included m2c draft; fixed func_8022E848 declaration from 9 to 8 parameters after a compile error. Full body compiles under current IDO but is very poor (35946, 244 instructions; saved best remains stub 15512). Marking the parameter register did not alter output. Compiler diagnostic on the same full body under SN64 GCC 2.8.1 with project flags scored 7844 (not a current saved match), and showed close prologue registers and 17 missing / 18 extra vs target. This strongly suggests the project compiler map is right and the per-range IDO claim setting is wrong or stale. Do not keep tuning the IDO output. Next: rejudge the saved full body with SN64 as the active compiler if tool support exists; then correct D_8007DB78 typing so code emits `lui/addiu D_8007DB78; lwc1 0x14(base)` instead of relocations to D_8007DB8C. In the full body, D_8007DB78 is currently declared `extern f32` and accesses use byte-offset expressions; a typed record field at +0x14 should preserve base+offset form. Also fix other differences from the SN64 diagnostic: frame 0x58 vs target 0x50, stack float saves, and arithmetic scheduling.\nCompiled stub and rebuilt m2c body under claim compiler IDO; body score 35946, 244 instructions; register-qualifying arg0 had no effect. Diagnostic under SN64 GCC project profile scored 7844, suggesting profile mismatch.\nTry using SN64 GCC as active compiler for full body, then adjust global D_8007DB78 typed access at +0x14 to retain base-symbol plus immediate offset.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795974293.7954853,
-  "score_before": 15670,
-  "score_after": 15512,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
  },
  {
   "function": "func_802BB408",
@@ -125171,15 +125126,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
  },
  {
-  "function": "func_802A17E0",
-  "text": "Best candidate now scores 2543 (84% match, 162 vs 159 insns), revision b1dfb090033873ca8cf2 (added `extern char D_8007DB78[];`). Remaining diff: target frame is 0x50 (saves $s0-$s6, $ra at 0x4c) and loads D_8007DB8C as 0x14($v0) off D_8007DB78 base (lui/addiu of D_8007DB78 hoisted to top). Candidate frame is 0x58 with an extra sw $ra at 0x50 and an s7 save. Next step: drop one saved register/stack slot by removing the `var_s3`/`var_s1` split or the `k0x30` local, then re-check the frame size before tuning registers.\nadded extern char D_8007DB78[] so the D_8007DB8C load can be based on the table base\nscore 2543, frame 0x58 vs target 0x50, 54 differing rows",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357536.983277,
-  "score_before": 2543,
-  "score_after": 2543,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
- },
- {
   "function": "func_802BB408",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: inherited best 5332 (062922b3f30680fa6bf8) after 113 attempts; many local repair families already tried and judged worse. Residual is a branch-form difference near 0x7c (target beq $v1,$v0 vs draft beq $a0,$v0). Next step: restructure the temp_a1 & 8 temporary so each 0x108/0x478 store reuses one temp per branch; untested.",
   "by": "claude-haiku-low-38",
@@ -125195,14 +125141,6 @@
   "score_before": 6005,
   "score_after": 6005,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
- },
- {
-  "function": "func_802A17E0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a short session and released without a compile. Saved draft fails to build: D_8002C1B0 and D_800619F0 are used before declaration (both are declared in the draft, so re-check the header). Next step: compile once to confirm the build, then compare the frame size against the target 0x50.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796358609.5425155,
-  "score_before": 2543,
-  "score_after": 2543
  },
  {
   "function": "func_802AE290",
@@ -125221,15 +125159,6 @@
   "score_before": 5332,
   "score_after": 5332,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:c0fed1ff9c8fa23782392b1e845180c40c92f15133cfc9c57e93ba8bb71fe75c"
- },
- {
-  "function": "func_802A17E0",
-  "text": "One compile of a rewrite (my cleanup of the machine draft: removed the repair typedef, used char* offsets, dropped the unused temp_a0_1 and k0x30) scored 4593, worse than the saved best 2543 (revision b1dfb090033873ca8cf2). Its frame is 0x58 with an extra sw $ra and s7 save; target frame is 0x50 and loads D_8007DB8C/D_8007DB78 differently. Not kept. Next step: restart from the saved best (get_candidate base=saved_best) and drop one saved register so the frame becomes 0x50.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796359802.7889528,
-  "score_before": 2543,
-  "score_after": 2543,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
  },
  {
   "function": "func_8023E2AC",
@@ -125291,15 +125220,6 @@
   "score_before": 6005,
   "score_after": 6005,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
- },
- {
-  "function": "func_802A17E0",
-  "text": "Saved best 2543 (revision 54ae4494439bcf4f7a5a) recompiles fine once the header declarations are in the source; the undeclared-symbol build error came from the draft's own stale declarations. Tried: (1) saved source with the k0x30 local and __repair_vec3 removed, same as the best otherwise: 2543, frame still 0x58 vs target 0x50 with sw $ra at 0x4c; (2) removing the k0x30 local and casting the func_8029B14C args to s32 and the temp_a0 pointer to char*: 5318, worse (frame 0x58, extra fp/s7 saves). Next step: keep the saved best, and fix the frame first: the target saves $ra at 0x4c and spills s1..s2 at 0x34..0x38, so drop one saved register (likely the $s7 that the arg-2 temporary creates) before touching the D_8007DB78 load order.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796422683.8304825,
-  "score_before": 2543,
-  "score_after": 2543,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
  },
  {
   "function": "func_802BB408",
@@ -125449,15 +125369,6 @@
   "score_before": 6005,
   "score_after": 2389,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
- },
- {
-  "function": "func_802A17E0",
-  "text": "Typed rewrite: 2543 -> 630. Frame, flow and stack match. Residual: (1) divu bnez/break 7 guard absent in target (project-wide sn-n64-281 divide-check blocker, so no exact match under this profile); (2) s0/s1 swap between trail pointer and obj (t assigned before vs after the timer update: identical output); small count reload differences at the type==last test.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796525071.877026,
-  "score_before": 2543,
-  "score_after": 630,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
  },
  {
   "function": "func_802BB408",
@@ -125646,15 +125557,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a91ef2c0840d160efef3fb7d43042671eca3f70899835e940c2bad1e68959e24"
  },
  {
-  "function": "func_802A17E0",
-  "text": "Reverified saved_best baseline at 425 with one source fix: declare T17 *t first but assign t=obj->trail after timer subtract (target loads trail at insn 16, after timer work). 630 -> 425. Remaining 10 diff rows: target reloads count with lw $v0,0($s0) at top of loop (candidate CSEs it into $v1); candidate gets v1 for the three count loads where target uses v0; and unsigned divu emits extra bnez/nop/break 7 zero-check that target lacks (project-wide sn-n64-281 divmodsi4 blocker). try_local_repairs against f4a0bdf3e49608410110 found only neutral/worse variants; tool continuation reported claim not held. Next step: try to recover the in-loop count reload and v0 allocation with a separate count temp/address local while keeping the t assignment placement.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796626574.0702329,
-  "score_before": 425,
-  "score_after": 425,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
- },
- {
   "function": "func_802CC720",
   "text": "Blocked by compiler profile: target has two bare sqrt.s (no c.eq/bc1t/jal sqrtf fallback). __builtin_sqrtf under the ordinary sn-n64-281 profile emits the NaN guard + out-of-line sqrtf call (scored 3010, 190 vs 174 insns). The saved 470 draft uses __builtin_fabsf as a placeholder for sqrtf, which is not correct C. Needs a -ffast-math compiler-map range for this unit (see pending knowledge #30064771677); with that, restore `#define sqrtf(v) __builtin_sqrtf(v)` in the saved draft and work on the remaining register diffs.",
   "by": "@claude-opus-5-5-high-1",
@@ -125777,15 +125679,6 @@
   "score_before": 2379,
   "score_after": 2379,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
- },
- {
-  "function": "func_802A17E0",
-  "text": "Best 425 = saved_best with `T17 *t;` declared and `t = obj->trail;` after the timer subtract. Remaining: (1) divu zero-check `bnez/break 7` (known sn-n64-281 profile issue, not C); (2) the body's `i != t->count-1` reuses count loaded at the loop test (v1) while the target reloads `lw $v0,0($s0)`. Tried (all worse): if/else-if type chain (771), `i+1 < count` loop bound (1120), `(i+1) != count` body test (575), explicit guard + do-while (765). Next step: try making the in-body count read differ in RTL from the loop test (e.g. read through `obj->trail->count`, or type test `i < t->count - 1` / save `u32 last = t->count - 1` inside the body).",
-  "by": "@claude-opus-5-5-high-1",
-  "created_at": 1796749082.242104,
-  "score_before": 425,
-  "score_after": 425,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
  },
  {
   "function": "func_802CC720",
@@ -137393,5 +137286,112 @@
   "created_at": 1796784548.2775924,
   "score_before": 300,
   "score_after": 300
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Candidate has invalid m2c placeholder `(second half of f64)`; empty stub compiled worse and provides no useful body. Need retrieve candidate and replace placeholder with correct high-word expression based on assembly. Also inspect func_8022E848 argument 8 pointer type before first useful compile.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795540115.7255754,
+  "score_before": 15760,
+  "score_after": 15760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Low-effort session stop, not worked beyond one compile. The saved candidate is a stub (`void func_802A17E0(void *arg0) {}`): score 15670 (1.4%), 5 of 159 target instructions. Target is a 0x50-frame function with a loop over `lw $t0,(s1)` and `addu` accumulation, several `lui %hi(D_8007DB78)` loads and calls. Next step: redraft the body from the assembly (get_function(section=\"work\") or redraft), fix the placeholder `(second half of f64)` by hand, and check the arg 8 pointer type of func_8022E848 before the first compile.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795864705.5532136,
+  "score_before": 15670,
+  "score_after": 15670,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Tried a cleaned version of the m2c draft (u8* byte-offset field access, locals for the sp20/sp24/sp28 vector, a cnt/slot/n block for the ring buffer). Compile errors first: do NOT redeclare u32/s32/u8/f32/f64 (context.h has them); D_8007DB78, D_8002C1B0, D_800619F0 need extern declarations. The compiling version scored 30803, worse than the saved best 15512. Mismatch: target frame is addiu $sp,-0x50 with move $s1,$a0 and no spill of arg0; mine is -0x68 and reloads arg0 from the stack 40+ times. Next step: write the field accesses through a struct pointer for arg0 (offsets 0,4,8,0x18,0x1C,0x20,0x44,0x54) so arg0 stays in a register, then re-judge the diff before changing the loop.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795950703.0492811,
+  "score_before": 15670,
+  "score_after": 15670,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Started from saved stub and expanded the complete m2c behavior into typed C twice. Both compiled but scored very poorly (29442 and 31707) versus historical saved stub score 15512; assembly profile differs: actual claim compiler is IDO 5.3, although compiler map suggests SN64 GCC. Tried SN64 GCC on stub; it still emitted only 2 instructions. Typed rewrites produced 236/252 instructions instead of target 159. Avoid repeating struct-heavy typed rewrite under this setup; use m2c draft as basis with target function-specific IDO profile, and inspect/correct function prototypes (especially func_8029B14C uses immediate bit-pattern args, func_8022E848 double-derived float).\nTyped rewrite with Obj/History structs scored 29442 (target 159 insns; emitted 236); alternate compact rewrite scored 31707 (252 insns). SN64 compile of saved stub emitted 2 instructions, so changing compiler alone is insufficient.\nSaved best stub remains score 15512; drafted machine logic not matching codegen.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795959133.5055263,
+  "score_before": 15670,
+  "score_after": 15670,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Recompiled inherited stub under current claim compiler (IDO 5.3): score 15512, 6/159 target instructions. Rebuilt body from the included m2c draft; fixed func_8022E848 declaration from 9 to 8 parameters after a compile error. Full body compiles under current IDO but is very poor (35946, 244 instructions; saved best remains stub 15512). Marking the parameter register did not alter output. Compiler diagnostic on the same full body under SN64 GCC 2.8.1 with project flags scored 7844 (not a current saved match), and showed close prologue registers and 17 missing / 18 extra vs target. This strongly suggests the project compiler map is right and the per-range IDO claim setting is wrong or stale. Do not keep tuning the IDO output. Next: rejudge the saved full body with SN64 as the active compiler if tool support exists; then correct D_8007DB78 typing so code emits `lui/addiu D_8007DB78; lwc1 0x14(base)` instead of relocations to D_8007DB8C. In the full body, D_8007DB78 is currently declared `extern f32` and accesses use byte-offset expressions; a typed record field at +0x14 should preserve base+offset form. Also fix other differences from the SN64 diagnostic: frame 0x58 vs target 0x50, stack float saves, and arithmetic scheduling.\nCompiled stub and rebuilt m2c body under claim compiler IDO; body score 35946, 244 instructions; register-qualifying arg0 had no effect. Diagnostic under SN64 GCC project profile scored 7844, suggesting profile mismatch.\nTry using SN64 GCC as active compiler for full body, then adjust global D_8007DB78 typed access at +0x14 to retain base-symbol plus immediate offset.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795974293.7954853,
+  "score_before": 15670,
+  "score_after": 15512,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Best candidate now scores 2543 (84% match, 162 vs 159 insns), revision b1dfb090033873ca8cf2 (added `extern char D_8007DB78[];`). Remaining diff: target frame is 0x50 (saves $s0-$s6, $ra at 0x4c) and loads D_8007DB8C as 0x14($v0) off D_8007DB78 base (lui/addiu of D_8007DB78 hoisted to top). Candidate frame is 0x58 with an extra sw $ra at 0x50 and an s7 save. Next step: drop one saved register/stack slot by removing the `var_s3`/`var_s1` split or the `k0x30` local, then re-check the frame size before tuning registers.\nadded extern char D_8007DB78[] so the D_8007DB8C load can be based on the table base\nscore 2543, frame 0x58 vs target 0x50, 54 differing rows",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357536.983277,
+  "score_before": 2543,
+  "score_after": 2543,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a short session and released without a compile. Saved draft fails to build: D_8002C1B0 and D_800619F0 are used before declaration (both are declared in the draft, so re-check the header). Next step: compile once to confirm the build, then compare the frame size against the target 0x50.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796358609.5425155,
+  "score_before": 2543,
+  "score_after": 2543
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "One compile of a rewrite (my cleanup of the machine draft: removed the repair typedef, used char* offsets, dropped the unused temp_a0_1 and k0x30) scored 4593, worse than the saved best 2543 (revision b1dfb090033873ca8cf2). Its frame is 0x58 with an extra sw $ra and s7 save; target frame is 0x50 and loads D_8007DB8C/D_8007DB78 differently. Not kept. Next step: restart from the saved best (get_candidate base=saved_best) and drop one saved register so the frame becomes 0x50.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796359802.7889528,
+  "score_before": 2543,
+  "score_after": 2543,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Saved best 2543 (revision 54ae4494439bcf4f7a5a) recompiles fine once the header declarations are in the source; the undeclared-symbol build error came from the draft's own stale declarations. Tried: (1) saved source with the k0x30 local and __repair_vec3 removed, same as the best otherwise: 2543, frame still 0x58 vs target 0x50 with sw $ra at 0x4c; (2) removing the k0x30 local and casting the func_8029B14C args to s32 and the temp_a0 pointer to char*: 5318, worse (frame 0x58, extra fp/s7 saves). Next step: keep the saved best, and fix the frame first: the target saves $ra at 0x4c and spills s1..s2 at 0x34..0x38, so drop one saved register (likely the $s7 that the arg-2 temporary creates) before touching the D_8007DB78 load order.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796422683.8304825,
+  "score_before": 2543,
+  "score_after": 2543,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Typed rewrite: 2543 -> 630. Frame, flow and stack match. Residual: (1) divu bnez/break 7 guard absent in target (project-wide sn-n64-281 divide-check blocker, so no exact match under this profile); (2) s0/s1 swap between trail pointer and obj (t assigned before vs after the timer update: identical output); small count reload differences at the type==last test.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796525071.877026,
+  "score_before": 2543,
+  "score_after": 630,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Reverified saved_best baseline at 425 with one source fix: declare T17 *t first but assign t=obj->trail after timer subtract (target loads trail at insn 16, after timer work). 630 -> 425. Remaining 10 diff rows: target reloads count with lw $v0,0($s0) at top of loop (candidate CSEs it into $v1); candidate gets v1 for the three count loads where target uses v0; and unsigned divu emits extra bnez/nop/break 7 zero-check that target lacks (project-wide sn-n64-281 divmodsi4 blocker). try_local_repairs against f4a0bdf3e49608410110 found only neutral/worse variants; tool continuation reported claim not held. Next step: try to recover the in-loop count reload and v0 allocation with a separate count temp/address local while keeping the t assignment placement.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796626574.0702329,
+  "score_before": 425,
+  "score_after": 425,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
+ },
+ {
+  "function": "func_802A17E0",
+  "text": "Best 425 = saved_best with `T17 *t;` declared and `t = obj->trail;` after the timer subtract. Remaining: (1) divu zero-check `bnez/break 7` (known sn-n64-281 profile issue, not C); (2) the body's `i != t->count-1` reuses count loaded at the loop test (v1) while the target reloads `lw $v0,0($s0)`. Tried (all worse): if/else-if type chain (771), `i+1 < count` loop bound (1120), `(i+1) != count` body test (575), explicit guard + do-while (765). Next step: try making the in-body count read differ in RTL from the loop test (e.g. read through `obj->trail->count`, or type test `i < t->count - 1` / save `u32 last = t->count - 1` inside the body).",
+  "by": "@claude-opus-5-5-high-1",
+  "created_at": 1796749082.242104,
+  "score_before": 425,
+  "score_after": 425,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
  }
 ]
