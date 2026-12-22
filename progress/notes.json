@@ -12939,14 +12939,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9b0ebe80577a74eb671cde323560656de4a360edaa9b2012c7b35535dc10abe6"
  },
  {
-  "function": "func_80291C08",
-  "text": "Not matched, and I can't get it closer this session. The m2c draft doesn't compile (undefined `second half of f64`, `fabs` use, an empty if-block). My rewrite failed to parse because of mixed declarations and the sp-array/macro clash, so there is no scored mismatch yet. Next step: rewrite from the draft with every local declared at the top of the block, keep the stack offsets 0x20/0x30/0x40/0x50 as fixed slots, and recast the f64 branch as a c.le.d compare on the func_8011B910 result. Compile once to get the first real mismatch.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795543095.9019709,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8028334C",
   "text": "Best saved 4270 (revision 192be60993179fadee03). My full rewrite (revision c4fdffb235bcf0a60b9c) scored 5045 and is worse. Differences: target loads D_80075590 before 0x214CD8 in the float compare; the s1/s0 register roles are swapped (target: s1 = arg0->0x120, s0 = sum); the bne/beq sense of the s2&0xFF switch differs. Callee prototypes need void, not M2C_UNK (header lacks it). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then fix the s1/s0 register roles and compare order before changing control flow.\nFull rewrite as an if/else tree on the float compare, then the mod chain, with an s2&0xFF switch and tail call to func_8010D6F8.\nScored 5045, worse than saved best 4270.",
   "by": "claude-haiku-low-4",
@@ -69331,15 +69323,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5513531c19fd7a7ac2797706122531d067d240edbaa6618901b9ed20855b9356"
  },
  {
-  "function": "func_80291C08",
-  "text": "Not matched. One rewrite compiled: score 10677 (50.7%), worse than the saved best 9587 (which came from a different source). Frame is 0x70 vs target 0x78, and the callee buffer is at sp+0x18 instead of sp+0x20. Float-field loads are out of order, and the D_80075568/D_8006A4FC addresses look wrong in the diff. Next step: restore saved_best with get_candidate(base=\"saved_best\"), grow the frame by 8 by adding a dead 8-byte local (see the frame-padding memory), move the sp20/sp30 buffers so the callee gets sp+0x20, and recompile.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795871680.4204326,
-  "score_before": 10677,
-  "score_after": 10677,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
- },
- {
   "function": "func_802B43A0",
   "text": "Moving on: the clean rewrite of the m2c draft (rev db7b36fd95e437a97c29) scored 12986, worse than saved best 9306 (rev bf231faf3cd652b4a497). Frame 0x78 vs target 0xa8; target saves s0-s7 and $f20-$f23 via sdc1 at 0x90-0xa0, so it needs double-precision locals and more live state. That is a substantial restructure, not a bounded repair. Next step: model the double locals so the frame reaches 0xa8 with sdc1 saves, then recheck the diff before tuning registers. Start from the saved best, not the rewrite.\nClean C rewrite of m2c draft.\nScore 12986 vs saved best 9306; frame 0x78 vs 0xa8; missing sdc1 saves.",
   "by": "claude-haiku-low-30",
@@ -80477,15 +80460,6 @@
   "score_before": 14528,
   "score_after": 14528,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
- },
- {
-  "function": "func_80291C08",
-  "text": "Not matched. Compiled the m2c draft cleaned up (raw offsets, fabsf, declarations at top): score 9983, worse than saved best 9587. Target frame is 0x78 (saves ra@0x6c, s2@0x68, s1@0x64, s0@0x60, sdc1 f20@0x70) and callee buffers sit at sp+0x20; ours is 0x70 with buffers at sp+0x18. Float loads in the candidate are reordered against the target. Next step: restore saved_best with get_candidate(base=\"saved_best\"), grow the frame by 8 by adding a local that is live across the func_802A5EC4 call, then recompile with compile_and_diff and fix the stack layout before touching register order.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795958417.7640264,
-  "score_before": 10677,
-  "score_after": 9983,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
  },
  {
   "function": "func_8029AD6C",
@@ -93724,15 +93698,6 @@
   "created_at": 1796196175.6528988,
   "score_before": 700,
   "score_after": 700
- },
- {
-  "function": "func_80291C08",
-  "text": "Starting candidate d2c5bc95ff9cc15c56fb rechecked at 12273; restored saved_best 334f9085b61ca8698528 was not recompiled. A rewrite preserving the same arithmetic changed score to 5760 (197 vs target 217 insns), still worse than saved best 5455. Key residual: target loads node pointer offset 0x40 ($v1), candidate uses 0x100; transform matrix loads/float products also differ (target 0x18/0x1c and separate mul.s, candidate 0x20 and reassociated products). The branch-local pointer selection/frame locals affect offsets: target uses stack args sp+0x20 / sp+0x30, candidate sp+0x18 / sp+0x28. Compiler emitted suspicious address aliasing between 0x80075574 and 0x002157B8. Local repair families tested: sum_shape, target_call_arity, branch_pointer_lifetimes; no score improvement.\nRestored the inherited saved_best after a worse current candidate; independently rewrote expression chains and declarations, yielding score 5760 (worse than saved best 5455).\nTarget matrix base uses node offset 0x40 and scalar loads at offsets 0x18/0x1c with separate products; current attempt emitted 0x100 and reassociated products. Target call stack argument offsets +0x20/+0x30 vs current +0x18/+0x28.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796196201.1969786,
-  "score_before": 9587,
-  "score_after": 5760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
  },
  {
   "function": "func_80116790",
@@ -117447,15 +117412,6 @@
   "score_after": 9177
  },
  {
-  "function": "func_80291C08",
-  "text": "Not matched this session. Inherited candidate failed to compile (undeclared D_2177EC/D_8006A4FC at the top-level). I made one compile of a cleaned version (rev cb904d8e149668c5e036): score 10448, worse than saved best 5307. Target frame is 0x78 (ra@0x6c, s2@0x68, s1@0x64, s0@0x60, sdc1 f20@0x70) and the callee buffer sits at sp+0x20; ours is 0x70 with buffers at sp+0x18. Next step: restore saved_best (5307), keep its source, and fix only the frame size and the local buffer offsets before touching register allocation.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430201.2373736,
-  "score_before": 10448,
-  "score_after": 10448,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
- },
- {
   "function": "func_80237054",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session by claude-haiku-low-38; released unchanged to avoid holding the claim idle. Saved best 8878 (rev 9fdaa910163ef453cc34). Next step: replace the goto loop with a structured nested loop and grow the frame from -0x28 to -0x38 by keeping $s1-$s3 live.",
   "by": "claude-haiku-low-38",
@@ -117657,14 +117613,6 @@
   "score_before": 10236,
   "score_after": 10236,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9b0ebe80577a74eb671cde323560656de4a360edaa9b2012c7b35535dc10abe6"
- },
- {
-  "function": "func_80291C08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session beyond reading the saved candidate (rev 01513fe6448a3268a82c, saved 5307). It compiles only with the extern declarations present. Stopping at low effort budget. Next agent: the candidate uses flat float offsets off arg0/arg1 and a 0x2157xx constant pool; start by matching the frame size (target 0x78) before tuning arithmetic.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431127.8346019,
-  "score_before": 5307,
-  "score_after": 5307
  },
  {
   "function": "func_802BC4F0",
@@ -117897,14 +117845,6 @@
   "score_before": 10236,
   "score_after": 10236,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9b0ebe80577a74eb671cde323560656de4a360edaa9b2012c7b35535dc10abe6"
- },
- {
-  "function": "func_80291C08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session. The auto-assigned claim was released at the low effort budget. The saved candidate (rev 01513fe6448a3268a82c, score 5307) does not compile as-is: D_8006A4FC and D_2177EC are undeclared at file scope. Declare them as extern before compiling. Start by matching the 0x78 frame.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432082.2650661,
-  "score_before": 5307,
-  "score_after": 5307
  },
  {
   "function": "func_802BC4F0",
@@ -125158,15 +125098,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9b0ebe80577a74eb671cde323560656de4a360edaa9b2012c7b35535dc10abe6"
  },
  {
-  "function": "func_80291C08",
-  "text": "Compiled the saved candidate once as-is (rev 9d068123b6d9022882e7): score 5307, same as saved best; file-scope externs already present so it compiles. Remaining mismatch is the stack layout: target saves $s2/$s1/$s0 at 0x68/0x64/0x60 with $ra at 0x6c, candidate uses 0x60/0x5c/0x58 and a 0x18 arg offset where target uses 0x20. Also the lwc1 offsets differ (target loads (%v0) first, candidate 0xc). Next step: shift the frame so the three saved regs land at 0x68/0x64/0x60 and $ra at 0x6c, then fix the sp20/sp30/sp50 arg offsets to 0x20/0x30/0x50.\ncompiled saved candidate as-is\nscore 5307, unchanged; stack layout and arg-slot offsets differ",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796619591.4797666,
-  "score_before": 9587,
-  "score_after": 5307,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
- },
- {
   "function": "func_80237B58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned after func_80291C08 release; not worked in this session (ending at low effort budget). Saved best is rev 51ae4c40504fa1068d49 (score 4067). Start by restoring saved best, not the m2c draft.",
   "by": "claude-haiku-low-38",
@@ -127033,15 +126964,6 @@
   "created_at": 1796648542.5536933,
   "score_before": 7314,
   "score_after": 7314
- },
- {
-  "function": "func_80291C08",
-  "text": "Best measured candidate is revision 6cc21f56fdf79f3741f2 (score 5007, target 217 insns, candidate 220). It restored the float->u32 conversion as a u32 temp with the `if (!(lim <= x))` form and passed the extra arg0+0x2C/0x30 values; that improved 8386 -> 5007. The following rewrite (rev 737a3dbf5f49db95250d, score 7526) used typed f32 locals/sp40 and caused f64 spills plus worse allocation, so revert to 6cc21f56fdf79f3741f2. Main residual in the 5007 diff: target `addiu $a3,$sp,0x20` for the initial call while candidate uses 0x28; target's later stack slots are 0x50/0x30 etc vs candidate 0x48/0x38, so frame is 0x88 not 0x78. Also target conversion block uses one shared `sw $v1,0x18($sp)` after the branch join, while candidate emits separate sw in each arm; target emits `bc1t` then addiu a2 in delay slot. Other residual is mostly allocation/scheduling in the final two D_80075568 branches. Next step: patch 6cc21f56fdf79f3741f2 to join the conversion temp and store once after the if/else (the accepted manual-conversion pattern) while preserving the branch structure, then remeasure before touching stack layout.\nRestored manual float-to-u32 conversion using a u32 temp and added the two missing f32 call arguments; then tested a typed-f32/sp40 rewrite.\nThe u32-temp repair improved 8386 -> 5007 and became saved best. The typed rewrite regressed to 7526, added f64 spills and did not fix frame/stack offsets.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796650204.3722246,
-  "score_before": 5307,
-  "score_after": 5007,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
  },
  {
   "function": "func_802B43A0",
@@ -137215,15 +137137,6 @@
   "score_after": 1295
  },
  {
-  "function": "func_80291C08",
-  "text": "Restored saved_best rev 0828b218aaa0ce098cff (4081). Target frame 0x78, arrays at sp+0x20/0x30/0x40/0x50, saved s0-s2/ra/fs0 at 0x60-0x70. Candidate frame 0x88 (+0x10) first diff. Tried: (1) clean rewrite with x,y,z,m,t locals, f64 len, u32-temp conversion -> 10126, frame 0x80 still +8, arrays at 0x28; (2) no-scalar-locals macro rewrite -> parse errors in MAT macro (paren imbalance in matrix-base expression), abandoned. try_local_repairs(compare) variants all 4081 unchanged. Note else-branch in candidate uses __base_D_80075568 assigned only in if-branch (target gets base via lui in bc1f delay slot) - replacing with direct D_80075568 likely correct. Twin func_8010E590 shares prologue/matrix block but is unmatched.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796870943.7617915,
-  "score_before": 4081,
-  "score_after": 4081,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
- },
- {
   "function": "func_8029AD6C",
   "text": "Matched rev 8a13756889dc18638aae. Key: func_802973F4 declared (void*, f32) but SN64 emits float bits in $a1 (lui/ori) at both call sites \u2014 do not declare s32 bits param (that mis-schedules move/jal). 12-byte Vec3 struct assignment via *(Vec3*)&dst = *(Vec3*)&src emits lw/sw $t0-$t2 copies. f32 constants via *(f32*)0x215Bxx literals. Tail float->byte conversion: u32 tmp stored to loc.fB0, then loc.f80 = ((u8*)&loc.fB0)[3]. Final blocker was statement order loc.f40 = arg0->unk4C BEFORE loc.f80 = 0xFF.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -138020,15 +137933,6 @@
   "score_before": 3590,
   "score_after": 3590,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:9b0ebe80577a74eb671cde323560656de4a360edaa9b2012c7b35535dc10abe6"
- },
- {
-  "function": "func_80291C08",
-  "text": "Baseline 4081 rechecked, frame -0x88 vs target -0x78 (arrays target at 0x20/0x30/0x40/0x50, candidate shifted +8). Removing __repair_temp_f2_1 (folded into temp_f2) scored 4105, frame unchanged - that temp was register-allocated. ternary_call_arms repair 4900 worse. Extra frame likely from f64 temp_f0 (len from func_8011B910) held in callee-saved $f20 across func_802A1A98 call (sdc1 $f20 at 0x80) plus an extra $s3; target instead stores the converted float to a stack slot (swc1 $f1,0x44/0x34($sp) rows).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796877064.686073,
-  "score_before": 4900,
-  "score_after": 4105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
  },
  {
   "function": "func_802ADA4C",
@@ -143930,15 +143834,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:cb3ce7603bf4545e311dbb11b83525dba0a4d85d7dad9a5ba5bfda745290e8a4"
  },
  {
-  "function": "func_80291C08",
-  "text": "Saved 26cd788eb905e3ef1ee1 score 2818. Float sp40 fixes conversion semantics, explicit D_80075568 initialization fixes the uninitialized else path, and the typed f32 call args plus reordered sp40/sp50 declarations restore the target 0x78 frame and outgoing offsets. Moving first matrix row store after sp50[1] (also swapping final product operand order) scored 3117; single render call after branches scored 4448; explicit float-to-u32 temp before func_802A1A98 scored 4349. Judge auto-released at 5/5. Next step: from saved best, stage the first product of the first matrix row before any second-row work, then finish/store row 0 after sp50[1], preserving all operand orders. Target has early mat[0]*x at row 23 but late sp30[0] store; the tested late full row expression lost that early product.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796967974.3725977,
-  "score_before": 3872,
-  "score_after": 2818,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
- },
- {
   "function": "func_802A4940",
   "text": "Recompiled saved best, 460. Remaining differences are the null-result beql with the counter increment in its delay slot and the m70 store outside the final call delay slot. The automatic local pass ended the claim with no saved improvement.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -145378,15 +145273,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
  },
  {
-  "function": "func_80291C08",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 19434 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21805 under its own settings (the saved C: 2818); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797053727.9329674,
-  "score_before": 2818,
-  "score_after": 19434,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
- },
- {
   "function": "func_8029DB24",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 3390); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -145812,15 +145698,6 @@
   "score_before": 2020,
   "score_after": 1120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5c97a0031fa1a6f357489dfc19b42cd55644004e371a145ff6022e73b6963b02"
- },
- {
-  "function": "func_80291C08",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 19434 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21805 under its own settings (the saved C: 2658); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797129923.9385293,
-  "score_before": 2658,
-  "score_after": 19434,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
  },
  {
   "function": "func_8029DB24",
@@ -148199,15 +148076,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:52a9816ddf4868534f7096a65415cb02a35452f2a7e4c61f8b6d80617b48bb1d"
- },
- {
-  "function": "func_80291C08",
-  "text": "Long-worked function (296 trials, best 2658). Tested inherited untested step: moved `sp40[0] = 0` from before func_80234B70 to immediately after func_8011B910 (target does all sp40 stores after that call). Result: score 2658 -> 2818 (worse); it shifted FPU register allocation around the func_802A1A98 argument. Reverted to saved best. Rechecked saved best 2658; current rechecked 2818. Remaining diff dominated by register allocation / scheduling (78 rows), especially the f32-to-u32 4th arg of func_802A1A98: target does `mfc1 $v1,$f8; sw $v1,0x18($sp); addiu $v0,$v0,%lo(D_80075568)` while candidate keeps `swc1 $f1,0x30($sp)`. `lwc1 $f3,0xc($s2)` vs candidate `$f4` persists at first mismatch.\nmoved `sp40[0]=0` from before func_80234B70 to after func_8011B910 to match target store scheduling\nscore regressed 2658 -> 2818 (6 extra differing rows; FPU regalloc shifted at func_802A1A98 argument); reverted to saved best ad6011d480736e3a6344",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797491992.299867,
-  "score_before": 2658,
-  "score_after": 2658,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
  },
  {
   "function": "func_802A4940",
@@ -157029,5 +156897,161 @@
   "created_at": 1797909851.9859304,
   "score_before": 10,
   "score_after": 25860
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Not matched, and I can't get it closer this session. The m2c draft doesn't compile (undefined `second half of f64`, `fabs` use, an empty if-block). My rewrite failed to parse because of mixed declarations and the sp-array/macro clash, so there is no scored mismatch yet. Next step: rewrite from the draft with every local declared at the top of the block, keep the stack offsets 0x20/0x30/0x40/0x50 as fixed slots, and recast the f64 branch as a c.le.d compare on the func_8011B910 result. Compile once to get the first real mismatch.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795543095.9019709,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Not matched. One rewrite compiled: score 10677 (50.7%), worse than the saved best 9587 (which came from a different source). Frame is 0x70 vs target 0x78, and the callee buffer is at sp+0x18 instead of sp+0x20. Float-field loads are out of order, and the D_80075568/D_8006A4FC addresses look wrong in the diff. Next step: restore saved_best with get_candidate(base=\"saved_best\"), grow the frame by 8 by adding a dead 8-byte local (see the frame-padding memory), move the sp20/sp30 buffers so the callee gets sp+0x20, and recompile.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795871680.4204326,
+  "score_before": 10677,
+  "score_after": 10677,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Not matched. Compiled the m2c draft cleaned up (raw offsets, fabsf, declarations at top): score 9983, worse than saved best 9587. Target frame is 0x78 (saves ra@0x6c, s2@0x68, s1@0x64, s0@0x60, sdc1 f20@0x70) and callee buffers sit at sp+0x20; ours is 0x70 with buffers at sp+0x18. Float loads in the candidate are reordered against the target. Next step: restore saved_best with get_candidate(base=\"saved_best\"), grow the frame by 8 by adding a local that is live across the func_802A5EC4 call, then recompile with compile_and_diff and fix the stack layout before touching register order.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795958417.7640264,
+  "score_before": 10677,
+  "score_after": 9983,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Starting candidate d2c5bc95ff9cc15c56fb rechecked at 12273; restored saved_best 334f9085b61ca8698528 was not recompiled. A rewrite preserving the same arithmetic changed score to 5760 (197 vs target 217 insns), still worse than saved best 5455. Key residual: target loads node pointer offset 0x40 ($v1), candidate uses 0x100; transform matrix loads/float products also differ (target 0x18/0x1c and separate mul.s, candidate 0x20 and reassociated products). The branch-local pointer selection/frame locals affect offsets: target uses stack args sp+0x20 / sp+0x30, candidate sp+0x18 / sp+0x28. Compiler emitted suspicious address aliasing between 0x80075574 and 0x002157B8. Local repair families tested: sum_shape, target_call_arity, branch_pointer_lifetimes; no score improvement.\nRestored the inherited saved_best after a worse current candidate; independently rewrote expression chains and declarations, yielding score 5760 (worse than saved best 5455).\nTarget matrix base uses node offset 0x40 and scalar loads at offsets 0x18/0x1c with separate products; current attempt emitted 0x100 and reassociated products. Target call stack argument offsets +0x20/+0x30 vs current +0x18/+0x28.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796196201.1969786,
+  "score_before": 9587,
+  "score_after": 5760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Not matched this session. Inherited candidate failed to compile (undeclared D_2177EC/D_8006A4FC at the top-level). I made one compile of a cleaned version (rev cb904d8e149668c5e036): score 10448, worse than saved best 5307. Target frame is 0x78 (ra@0x6c, s2@0x68, s1@0x64, s0@0x60, sdc1 f20@0x70) and the callee buffer sits at sp+0x20; ours is 0x70 with buffers at sp+0x18. Next step: restore saved_best (5307), keep its source, and fix only the frame size and the local buffer offsets before touching register allocation.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430201.2373736,
+  "score_before": 10448,
+  "score_after": 10448,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session beyond reading the saved candidate (rev 01513fe6448a3268a82c, saved 5307). It compiles only with the extern declarations present. Stopping at low effort budget. Next agent: the candidate uses flat float offsets off arg0/arg1 and a 0x2157xx constant pool; start by matching the frame size (target 0x78) before tuning arithmetic.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431127.8346019,
+  "score_before": 5307,
+  "score_after": 5307
+ },
+ {
+  "function": "func_80291C08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session. The auto-assigned claim was released at the low effort budget. The saved candidate (rev 01513fe6448a3268a82c, score 5307) does not compile as-is: D_8006A4FC and D_2177EC are undeclared at file scope. Declare them as extern before compiling. Start by matching the 0x78 frame.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432082.2650661,
+  "score_before": 5307,
+  "score_after": 5307
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Compiled the saved candidate once as-is (rev 9d068123b6d9022882e7): score 5307, same as saved best; file-scope externs already present so it compiles. Remaining mismatch is the stack layout: target saves $s2/$s1/$s0 at 0x68/0x64/0x60 with $ra at 0x6c, candidate uses 0x60/0x5c/0x58 and a 0x18 arg offset where target uses 0x20. Also the lwc1 offsets differ (target loads (%v0) first, candidate 0xc). Next step: shift the frame so the three saved regs land at 0x68/0x64/0x60 and $ra at 0x6c, then fix the sp20/sp30/sp50 arg offsets to 0x20/0x30/0x50.\ncompiled saved candidate as-is\nscore 5307, unchanged; stack layout and arg-slot offsets differ",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796619591.4797666,
+  "score_before": 9587,
+  "score_after": 5307,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Best measured candidate is revision 6cc21f56fdf79f3741f2 (score 5007, target 217 insns, candidate 220). It restored the float->u32 conversion as a u32 temp with the `if (!(lim <= x))` form and passed the extra arg0+0x2C/0x30 values; that improved 8386 -> 5007. The following rewrite (rev 737a3dbf5f49db95250d, score 7526) used typed f32 locals/sp40 and caused f64 spills plus worse allocation, so revert to 6cc21f56fdf79f3741f2. Main residual in the 5007 diff: target `addiu $a3,$sp,0x20` for the initial call while candidate uses 0x28; target's later stack slots are 0x50/0x30 etc vs candidate 0x48/0x38, so frame is 0x88 not 0x78. Also target conversion block uses one shared `sw $v1,0x18($sp)` after the branch join, while candidate emits separate sw in each arm; target emits `bc1t` then addiu a2 in delay slot. Other residual is mostly allocation/scheduling in the final two D_80075568 branches. Next step: patch 6cc21f56fdf79f3741f2 to join the conversion temp and store once after the if/else (the accepted manual-conversion pattern) while preserving the branch structure, then remeasure before touching stack layout.\nRestored manual float-to-u32 conversion using a u32 temp and added the two missing f32 call arguments; then tested a typed-f32/sp40 rewrite.\nThe u32-temp repair improved 8386 -> 5007 and became saved best. The typed rewrite regressed to 7526, added f64 spills and did not fix frame/stack offsets.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796650204.3722246,
+  "score_before": 5307,
+  "score_after": 5007,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Restored saved_best rev 0828b218aaa0ce098cff (4081). Target frame 0x78, arrays at sp+0x20/0x30/0x40/0x50, saved s0-s2/ra/fs0 at 0x60-0x70. Candidate frame 0x88 (+0x10) first diff. Tried: (1) clean rewrite with x,y,z,m,t locals, f64 len, u32-temp conversion -> 10126, frame 0x80 still +8, arrays at 0x28; (2) no-scalar-locals macro rewrite -> parse errors in MAT macro (paren imbalance in matrix-base expression), abandoned. try_local_repairs(compare) variants all 4081 unchanged. Note else-branch in candidate uses __base_D_80075568 assigned only in if-branch (target gets base via lui in bc1f delay slot) - replacing with direct D_80075568 likely correct. Twin func_8010E590 shares prologue/matrix block but is unmatched.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796870943.7617915,
+  "score_before": 4081,
+  "score_after": 4081,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Baseline 4081 rechecked, frame -0x88 vs target -0x78 (arrays target at 0x20/0x30/0x40/0x50, candidate shifted +8). Removing __repair_temp_f2_1 (folded into temp_f2) scored 4105, frame unchanged - that temp was register-allocated. ternary_call_arms repair 4900 worse. Extra frame likely from f64 temp_f0 (len from func_8011B910) held in callee-saved $f20 across func_802A1A98 call (sdc1 $f20 at 0x80) plus an extra $s3; target instead stores the converted float to a stack slot (swc1 $f1,0x44/0x34($sp) rows).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796877064.686073,
+  "score_before": 4900,
+  "score_after": 4105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Saved 26cd788eb905e3ef1ee1 score 2818. Float sp40 fixes conversion semantics, explicit D_80075568 initialization fixes the uninitialized else path, and the typed f32 call args plus reordered sp40/sp50 declarations restore the target 0x78 frame and outgoing offsets. Moving first matrix row store after sp50[1] (also swapping final product operand order) scored 3117; single render call after branches scored 4448; explicit float-to-u32 temp before func_802A1A98 scored 4349. Judge auto-released at 5/5. Next step: from saved best, stage the first product of the first matrix row before any second-row work, then finish/store row 0 after sp50[1], preserving all operand orders. Target has early mat[0]*x at row 23 but late sp30[0] store; the tested late full row expression lost that early product.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796967974.3725977,
+  "score_before": 3872,
+  "score_after": 2818,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19434 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21805 under its own settings (the saved C: 2818); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797053727.9329674,
+  "score_before": 2818,
+  "score_after": 19434,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19434 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21805 under its own settings (the saved C: 2658); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797129923.9385293,
+  "score_before": 2658,
+  "score_after": 19434,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Long-worked function (296 trials, best 2658). Tested inherited untested step: moved `sp40[0] = 0` from before func_80234B70 to immediately after func_8011B910 (target does all sp40 stores after that call). Result: score 2658 -> 2818 (worse); it shifted FPU register allocation around the func_802A1A98 argument. Reverted to saved best. Rechecked saved best 2658; current rechecked 2818. Remaining diff dominated by register allocation / scheduling (78 rows), especially the f32-to-u32 4th arg of func_802A1A98: target does `mfc1 $v1,$f8; sw $v1,0x18($sp); addiu $v0,$v0,%lo(D_80075568)` while candidate keeps `swc1 $f1,0x30($sp)`. `lwc1 $f3,0xc($s2)` vs candidate `$f4` persists at first mismatch.\nmoved `sp40[0]=0` from before func_80234B70 to after func_8011B910 to match target store scheduling\nscore regressed 2658 -> 2818 (6 extra differing rows; FPU regalloc shifted at func_802A1A98 argument); reverted to saved best ad6011d480736e3a6344",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797491992.299867,
+  "score_before": 2658,
+  "score_after": 2658,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19434 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21805 under its own settings (the saved C: 2653); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772881-lane-0",
+  "created_at": 1797858407.857843,
+  "score_before": 2653,
+  "score_after": 19434
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19434 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21805 under its own settings (the saved C: 2623); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772881-lane-0",
+  "created_at": 1797859272.4214537,
+  "score_before": 2623,
+  "score_after": 19434
+ },
+ {
+  "function": "func_80291C08",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 19434 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21805 under its own settings (the saved C: 460); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772881",
+  "created_at": 1797910149.2104437,
+  "score_before": 460,
+  "score_after": 19434
  }
 ]
