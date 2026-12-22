@@ -6,7 +6,7 @@ extern u8 D_80028620[];
 extern u8 D_80028644[];
 
 #define ISDIGIT(c) ((u32)((c) - '0') < 10)
-#define ATOI(i, a) for (i = 0; ISDIGIT(*a); a++) if (i < 999) i = *a + i * 10 - '0';
+#define ATOI(i,a) for(i=0; ISDIGIT(*(volatile u8 *)a); ++a) { if(i<999) i = i*10 + *a - 48; }
 #define PUT(s, n) if (0 < (n)) { if ((arg = (*pfn)(arg, s, n)) != 0) x.unk_2C += (n); else return x.unk_2C; }
 #define PAD(s, n) if (0 < (n)) { s32 i, j = (n); for (; 0 < j; j -= i) { i = 32 < (u32)j ? 32 : j; PUT(s, i); } }
 
@@ -17,6 +17,7 @@ s32 func_801187E0(s32 (*pfn)(s32, u8 *, s32), s32 arg, u8 *fmt, s32 args) {
     u8 *s;
     s32 c;
     u8 *t;
+    s32 *table;
 
     x.unk_2C = 0;
     for (;;) {
@@ -29,14 +30,17 @@ s32 func_801187E0(s32 (*pfn)(s32, u8 *, s32), s32 arg, u8 *fmt, s32 args) {
             return x.unk_2C;
         }
         fmt = ++s;
+        x.unk_30 = 0;
         __base_D_102690 = D_102690;
-        for (x.unk_30 = 0; (t = func_80118778(__base_D_102690, *s)) != 0; s++) {
-            x.unk_30 |= D_102698[t - __base_D_102690];
+        table = D_102698;
+        for (; (t = func_80118778(__base_D_102690, *s)) != 0; s++) {
+            x.unk_30 |= table[t - __base_D_102690];
         }
         if (*s == '*') {
             s32 *p = (s32 *)((args + 3) & ~3);
-            x.unk_28 = *p;
+            { s32 value = *p;
             args = (s32)(p + 1);
+            x.unk_28 = value; }
             if (x.unk_28 < 0) {
                 x.unk_28 = -x.unk_28;
                 x.unk_30 |= 4;
@@ -51,8 +55,9 @@ s32 func_801187E0(s32 (*pfn)(s32, u8 *, s32), s32 arg, u8 *fmt, s32 args) {
             s32 *p;
             ++s;
             p = (s32 *)((args + 3) & ~3); do { } while (0);
-            x.unk_24 = *p;
+            { s32 value = *p;
             args = (s32)(p + 1);
+            x.unk_24 = value; }
         } else {
             ATOI(x.unk_24, s);
         }
@@ -78,3 +83,4 @@ s32 func_801187E0(s32 (*pfn)(s32, u8 *, s32), s32 arg, u8 *fmt, s32 args) {
         fmt = s + 1;
     }
 }
+
