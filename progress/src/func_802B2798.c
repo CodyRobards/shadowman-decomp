@@ -45,6 +45,7 @@ void func_802B2798(Obj2798 *arg0) {
     s32 ret;
     Gfx2798 *g;
     u8 *p;
+u8 *__repair_phase_p;
 
     func_802A7CD4(arg0);
     arg0->field_49 = 0xB4;
@@ -67,23 +68,31 @@ void func_802B2798(Obj2798 *arg0) {
         arg0->field_98 = fv;
     }
     g = func_80103878(0x330, 2, 0);
-    if (g == NULL) {
+    do { if (g == NULL) {
         arg0->unkC = NULL;
     } else {
-        void *a;
-        void *b;
-        void *c;
-        do { arg0->unkC = g; } while (0);
-        a = (u8 *)g + 0x28;
-        *(void **)((u8 *)g + 0x20) = a;
-        b = (u8 *)a + 8;
-        *(void **)((u8 *)g + 0x28) = b;
-        c = *(void **)((u8 *)g + 0x20);
-        *(void **)((u8 *)c + 4) = (u8 *)c + 0x180;
-        g->unk4 = 0;
-        g->unk0 = 0;
-    }
+        Gfx2798 *base;
+        struct Sub2798 *temp;
+        arg0->unkC = g;
+        base = g;
+        g = (Gfx2798 *)((u8 *)g + 0x28);
+        temp = (struct Sub2798 *)g;
+        base->unk20 = temp;
+        do { p = (u8 *)g; } while (0);
+        g = (Gfx2798 *)((u8 *)g + 8);
+        *(void **)p = g;
+        __repair_phase_p = (u8 *)base->unk20;
+        g = (Gfx2798 *)((u8 *)g + 0x180);
+        ((struct Sub2798 *)__repair_phase_p)->unk4 = g;
+        base->unk4 = 0;
+        base->unk0 = 0;
+    } } while (0);
     func_802A6508(arg0, 0x29);
-    arg0->field_1C = func_80109918((u8 *)arg0 + 0x54, 0x7F, *(s16 *)0x216C1A);
+    { extern s16 D_00216C1A;
+    arg0->field_1C = func_80109918((u8 *)arg0 + 0x54, 0x7F, D_00216C1A);
+    }
     arg0->field_50 |= 2;
 }
+
+
+

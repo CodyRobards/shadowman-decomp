@@ -9873,14 +9873,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
  },
  {
-  "function": "func_802B2798",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The m2c draft has a stray __repair_hoisted temp and an inline ternary-like NULL branch that should be cleaned up. Start from the assembly: it writes 0xB4/0xFF/0 bytes at +0x49/+0x4A/+0x48, sets bit 1 of +0x50 then bit 2, and calls func_80103878(0x330, 2, 0) with a NULL check.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795506209.5639281,
-  "score_before": 2635,
-  "score_after": 2635
- },
- {
   "function": "func_802968C0",
   "text": "Best 2743 (66.1%) at revision 4d4135ef6e5d36f7b1cb. The early-out is not a tail call: the target's not-taken path does `trunc arg1 -> a1; j .L80296924`, so the `return func_80296924(arg1)` in the draft is probably merged with the shared block. Restructuring to a single if/else that computes idx (|0x80000000 branch vs plain trunc) helped (3068 -> 2743). Still open: register allocation (target keeps arg0 in $s3, the record base in $s5/$s2) and the func_802308A4 call argument order. Next step: try an if/else that calls func_80296924 only in the else branch, and try arg0 as s32 kept in a callee-saved local before the float compare.",
   "by": "claude-haiku-low-4",
@@ -53517,15 +53509,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:29048765461ba95648dc36607bbdc2fca6daf221192f1843fffaca6c04b43852"
  },
  {
-  "function": "func_802B2798",
-  "text": "Saved best score 1825; typed record trial had wrong offsets due struct layout (score 3430). Field-view and ternary/variable local repair trials all unchanged at 1825. Target prologue performs lbu of flags at 0x50 before loading float at 0x2169E8, then sb zero at 0x48; current field operations schedule differently. Allocator block target stores pointer fields at offsets 0x20, 0x28, then nested pointer at 0x24; draft may be wrong at the 0x28 store expression. Next step: use compiler diff to focus on exact allocator subobject layout and prototype/callee return types.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795720071.0282438,
-  "score_before": 1825,
-  "score_after": 1825,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
- },
- {
   "function": "func_80275C80",
   "text": "Saved/rechecked score 70 (52 instructions, essentially matched). Candidate source already uses direct *(f32 *)0x21428C and compile confirms target literal address form; no data-map change needed. One normal compile tied score 70 with exactly 3 instruction differences: a load `lw $s0,8($s1)` moved before target line 18, and loop branch target `bnez $s1,0x48` vs target 0x44. Tried local `loop_goto_form`, score 1919, much worse; starting candidate retained. Next step: seek source form moving the `n->e`/node payload load after the global/literal setup while shortening the continuing-loop branch by one instruction.",
   "by": "codex-gpt-6-luna-low-7",
@@ -66802,15 +66785,6 @@
   "score_after": 130
  },
  {
-  "function": "func_802B2798",
-  "text": "Session (haiku-low-10): compiled candidate rev 309fa5b4f1e1c1e8e2ba once more; score 1810 (78%), no improvement over saved best 1665. Remaining structural diff is the block-pointer section: target has beql $a0,$zero,0x108 / addiu $a0,$a0,8 / sw $a0,($v1) / lw $v1,0x20($v0) / addiu $a0,$a0,0x180; candidate branches with bnez and jumps to +0x108 and writes the m20/m28 offsets with the wrong temporaries. Flag-byte stores (0xB4/0xFF/0 at +0x49/+0x4A/+0x48) and the lbu of +0x50 ordering also differ. Next step: rewrite only the NULL-check/blk-init block as an if (blk != NULL) with the m20 store done via a local pointer, then compile before any other change.\ncompile_and_diff of candidate C; local repair trials earlier (best 1825 or 1810)\nscore 1810 unchanged across 2 compiles",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795844004.0689282,
-  "score_before": 1810,
-  "score_after": 1810,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
- },
- {
   "function": "func_80287EC0",
   "text": "Compiled once this session: a simplified rewrite (plain locals, no inline helpers) scored 3968, worse than the saved best 2571. Target frame is 0x80 with sdc1 $f20/$f21 saves at 0x70/0x78 and f32 args loaded from $f20 (mov.s $f12/$f14,$f20 x4); mine has a 0x78 frame and no f20/f21 save. Next step: restore saved best 2571 (get_candidate base=saved_best) and fix the frame size and the callee-saved float spill first, then the argument-setup order. Rewrite the three stack arrays as in the earlier handoff.",
   "by": "claude-haiku-low-9",
@@ -76484,15 +76458,6 @@
   "handoff_inputs": "3f6b0f2b2f0d29e82ebebed258ad6230862f8ff82782ba21bf60528aa2957fb5:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c9b30e98e97cf4bac75b05601b43c6d81aee925ac23508d35b01f01cc0f5b345"
  },
  {
-  "function": "func_802B2798",
-  "text": "My cleaned-up draft (revision d57d0cf89ffe68bbb448) scored 1520, worse than the saved best 1310. Main problem is control flow: the target has `beql $a0,$zero,0x108` / `addiu $a0,$a0,8` / `sw $a0,($v1)`, while the candidate emits `bnez` plus a `j` to +0x108. The 0x50 flag update is also reordered (target uses `lbu $v0` then `ori $v0`, candidate does `ori $v1`). Next step: restore saved best 1310 and rewrite the NULL-check block as `if (temp_v0 != NULL)` with the pointer arithmetic in the else-free form, so GCC emits beql.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795942759.666314,
-  "score_before": 1665,
-  "score_after": 1520,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
- },
- {
   "function": "func_8028D27C",
   "text": "Replaced undeclared externs D_217BEC/D_217C4C with (s32 *)0x217BEC / (s32 *)0x217C4C casts (revision f6c45d70ae084d2a4a28).\nScored 4257 (49.9%), worse than saved best 3477. Frame is 0x60 vs target 0x58, with sdc1 $f21 spills vs target $f20, and the lui/lw order for D_8006A4FC is reversed.",
   "by": "claude-haiku-low-30",
@@ -78673,15 +78638,6 @@
   "created_at": 1795950623.1907976,
   "score_before": 8774,
   "score_after": 8774
- },
- {
-  "function": "func_802B2798",
-  "text": "Tried the cached local-repair batch on revision e2734e4c524f4abdb48b. branch_orientation scored 1715 against current verified baseline 1460; batch reached the 60-second budget before the other variants were measured. No better score. Mismatch is instruction order/control flow, first differing row 7: candidate loads byte at 0x50 earlier than target. Historical best 1310 is a different source and not freshly comparable.\nbranch_orientation variant worsened score 1460 to 1715; remaining variants not run\nBaseline retained; no improvement",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795950655.4539921,
-  "score_before": 1310,
-  "score_after": 1310,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  },
  {
   "function": "func_802A17E0",
@@ -99151,15 +99107,6 @@
   "score_after": 200
  },
  {
-  "function": "func_802B2798",
-  "text": "Stopping for this session at low effort. Hand-cleaned C (char* byte-offset stores, if/else rounding, pointer-chain init) scores 1290-1350, well above saved best 955 (m2c draft). Unresolved: target uses beql on the func_80103878 NULL check (we emit bnez + j), and the 0x50 |=1 / 0x38 float store ordering. Next step: restore saved_best 955 via get_candidate(saved_best), then change only the NULL-branch form of the func_80103878 block to a `beql`-shaped if (no else), and compile once with compile_patch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796214498.757941,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
- },
- {
   "function": "func_802BF468",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; not yet compiled or worked on this session. Next step: declare the undeclared externs D_80075568 and D_80044EA0 as char arrays, then compile the saved candidate once and read the first mismatch.",
   "by": "claude-haiku-low-38",
@@ -99437,15 +99384,6 @@
   "score_before": 265,
   "score_after": 265,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c9b30e98e97cf4bac75b05601b43c6d81aee925ac23508d35b01f01cc0f5b345"
- },
- {
-  "function": "func_802B2798",
-  "text": "Session (haiku-low-38): saved rev 14864894990504f239e3 scores 955. try_local_repairs (3 variants): temp_a0 += 8 -> 955 (no change); block rewrite of 0x8C/0x98 -> 1195 (worse); raw (s8 *) byte-offset stores -> 955 (no change). First mismatch: target orders the 0x50 lbu/ori/sb before the 0x49/0x4A stores, and the 0x38 swc1 follows the jal func_80113AD0. Next step: make the 0x50 |= 1 a read-modify-write before the 0x49/0x4A stores, keeping the do-while wrapper, then compile the saved revision once. My claim lapsed before release (token stale), so this function is unclaimed.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796215541.3449354,
-  "score_before": 955,
-  "score_after": 955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  },
  {
   "function": "func_802BF468",
@@ -103543,15 +103481,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b40a00e4933450c6e53ee7df6618c38106a4ef83df76a24fc2dc383efe4f4a57"
- },
- {
-  "function": "func_802B2798",
-  "text": "Saved best 755 (revision 174187506248e2ddedea), was 955. Fix: take the prologue/float part from the twin func_802B33D8 (typed struct; load f_init and flags before the 0x48 store; func_8022EBE8 takes one f32; write fv+/-f_scale store in both arms) plus the old draft's allocation block with do{arg0->unkC=g;}while(0). Left: only that block. Target keeps g in v0 and a cursor copy in a0 (move a0,v0; beql a0; a0+=0x28; sw a0,0x20(v0); move v1,a0; a0+=8; sw a0,0(v1); lw v1,0x20(v0); a0+=0x180; sw a0,4(v1)). Tried a u8* cursor p=(u8*)g with if(p==NULL), p!=NULL, and a u8** q: 1100-1505, because CSE replaces p with g (g moves to v1). Next step: make func_80103878's result reach the cursor through a static __inline__ allocator-init helper that returns/takes the pointer (one variant with a helper taking (arg0,g) did not change output at 1485), e.g. a helper whose own local is the cursor and which receives the call result directly.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796258014.6520147,
-  "score_before": 1475,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  },
  {
   "function": "func_8028D27C",
@@ -108371,15 +108300,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6cd50d7605db8d87ff996a551692ade6b31b32cf437504067ba400e67d261792"
  },
  {
-  "function": "func_802B2798",
-  "text": "Verified saved best is score 755 on current inputs. One focused null-branch rewrite tried: assign `arg0->unkC=NULL` before `if (g != NULL)`, then store g and initialize; regressed to 850, replacing likely beql with beqz and worsening cursor regs. Restored/saved best remains 755. Residual is allocation block: target uses beql with null store in delay slot, then stores g and cursor walk through a0; source's if/else emits inverted bnel and uses v0 cursor. Previous permutations broadly exhausted. Next attempt should shape branch likely/delay scheduling and explicit cursor walk in `a0` without disturbing the saved best.\n\nSee saved note: verified 755 best retained; tested null initialization rewrite regressed to 850; residual is allocation branch delay and cursor register shape.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796295101.520029,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
- },
- {
   "function": "func_8028D3D0",
   "text": "Current saved best rechecked at 220 (same source), already includes extern declarations. Local repair batch (one-shot call scope, swapping offset zero assignment order, moving offset.y calculation) scored 1020, 560, and compile-failed; baseline retained. Residual remains outgoing args/call setup: target stores zero at 0x28(sp), loads it to $f12, then call; candidate computes `offset.x` from struct and passes it, producing loads from the object and an extra sub.s. Likely signature/argument expression issue in func_8023A0DC call. Next experiment should replace `(short)offset.x, offset.x` with correctly typed zero-valued args and test their ABI lowering; beware current prototype is all-float first three args.",
   "by": "codex-gpt-6-luna-low-20",
@@ -108545,15 +108465,6 @@
   "created_at": 1796296116.2057157,
   "score_before": 2030,
   "score_after": 2030
- },
- {
-  "function": "func_802B2798",
-  "text": "Rechecked saved best at 755; allocation block remains divergent. Target has beql and null store delay slot, then g held in v0, cursor in a0 advancing by 0x28 and 8; init next node at offset 0x180. A typed nested Sub struct attempt regressed to 1340. Earlier session also tried null assignment / allocation variants without improving. Next step: redesign allocation block with an explicit cursor pointer initialized from g->unk28 while avoiding caching a through the object field; inspect live-register/alias consequences with get_assembly.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796296173.2195246,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  },
  {
   "function": "func_8024EE04",
@@ -114743,15 +114654,6 @@
   "created_at": 1796358071.1218035,
   "score_before": 2685,
   "score_after": 2685
- },
- {
-  "function": "func_802B2798",
-  "text": "Automatic attempt limit released the claim. Revision 174187506248e2ddedea, verified 755. Tried common allocation store, explicit goto and swapped arms (1085\u20131500); fixing both stores to use node +0 and node +0x188 under original branch layout scored 1095. The ROM stores at allocation+0x28 via a node pointer and writes allocation+0x1B0 into node+4. Next step: try assigning the cursor and base from separate allocator-result locals, advancing the cursor before each node store.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796358077.3062298,
-  "score_before": 1085,
-  "score_after": 1085,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  },
  {
   "function": "func_802ADA4C",
@@ -122302,15 +122204,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c9b30e98e97cf4bac75b05601b43c6d81aee925ac23508d35b01f01cc0f5b345"
- },
- {
-  "function": "func_802B2798",
-  "text": "Baseline rev 174187506248e2ddedea score 755: first 53 insns identical; only allocation tail differs. Target: move $a0,$v0 (copy of func_80103878 result); beql $a0,$zero,end with sw $zero,0xc($s0) in delay slot (NULL unkC store), fallthrough sw $a0,0xc($s0); addiu $a0,$a0,0x28; sw $a0,0x20($v0); move $v1,$a0; addiu $a0,$a0,8; sw $a0,($v1); lw $v1,0x20($v0); addiu $a0,$a0,0x180; sw $a0,4($v1); sw $zero,4($v0); sw $zero,($v0). So g live in $v0 for field bases while a copy in $a0 does test/unkC-store/arithmetic chain (+0x28,+8,+0x180 not folded to g+0x30/g+0x1b0), and the final stored value is (g+0x30)+0x180=g+0x1B0 (baseline's c+0x180=g+0x1A8 is wrong). Tried (all worse, max tries 6): (1) p=(u8*)g; if(p!=NULL){unkC=p; p+=0x28; store via g; q=p; p+=8; *q=p; q=reload; p+=0x180; *(q+4)=p} else NULL ->1505: compiler coalesced p/g into $v1 and folded increments to g+0x30/g+0x1b0, beqz not beql. (2) baseline branch, *(void**)a=b and final=(u8*)b+0x180 ->1095. (3) direct literals *(g+0x28)=g+0x30, *(c+4)=g+0x1B0 ->1095 identical asm. (4) a loaded back from *(g+0x20) then b=a+8, *a=b, *(c+4)=b+0x180 ->1095 identical asm (CSE forward-propagates store to load, folds). (5) flipped if(g!=NULL) with load-a arithmetic, no do-while ->1500: beqz $a0 + j end, still folded g+0x30/g+0x1b0, no delay-slot store merge. Next step: find a formulation keeping two simultaneously live copies (g in $v0 field bases, p in $a0 test/arithmetic) that the compiler does not coalesce (try declaration order/type differences for p, or p derived through a struct field whose store aliases), and a branch form that yields beql with the NULL store in the delay slot. Saved best remains baseline 755.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796536267.638267,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  },
  {
   "function": "func_8029297C",
@@ -133054,15 +132947,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
  },
  {
-  "function": "func_802B2798",
-  "text": "Best 755 (rev 174187506248e2ddedea, also matched by rev aee48e9abfede235e76e = saved best + `*(void **)a = b;` instead of `*(void **)((u8 *)g + 0x28) = b;`). Head 53 insns identical. ALL tail diffs stem from two coupled issues:\n1) Layout: target `beql $a0,$zero,end` + delay-slot `sw $zero,0xc($s0)`, body fallthrough. Every C form tried gives `bnel body` + `j end` + then-block (if/else, goto, saved-best a/b/c form) or `beqz` + pre-store-before-branch (pre-store NULL + if(g!=NULL) forms, 1195). Untried: ternary assign `arg0->unkC = (temp!=NULL)? temp : NULL;` before `if (temp!=NULL){body}` (branch merging), or two sequential ifs on same temp.\n2) Reg swap: target $v0=g (all bases: sw 0x20($v0), lw 0x20($v0), sw zero 4/0($v0)), $a0=ONE chain pseudo (copy, branch, +0x28, +8, +0x180 in place). Ours: $a0=g-copy (bases), $v0=sum pseudos. Single-temp forms (void*/u8*, `temp+=const`, `temp=temp+const`, even with extra `temp+=8` mutation) ALL still split into sum pseudo in $v0 because GCC CSE rematerializes sums from the copy pseudo (attempts scored 1475/1195). Saved-best a/b/c form gets `move $v1,$v0` right shape but wrong regs; its c-reload is CSE-forwarded (no lw) whereas target reloads `lw $v1,0x20($v0)` - force reload by using a volatile-ish/struct-field read or a=b-style alias GCC cannot forward... note target last-store value is (g+0x30)+0x180 (chain+8 already applied), NOT c+0x180 (saved best spells c+0x180; changing to b+0x180 flipped layout and scored 1095 - do that change only together with the reg fix).\nAlso tail row ~77: target `lui $v0` for 0x216C1A vs ours `lui $a2` (saved best too) - may follow pseudo numbering once tail pseudos change.\nNext step: try to defeat CSE rematerialization so chain stays in copy pseudo: e.g. make temp a struct-pointer and store through temp->field (struct Sub2798 *temp; temp->unk0 = (s32)...), or assign temp through a memory round-trip, or pass temp to a no-op-like call... check compiler_passes greg/lreg priorities for copy pseudo (86->a0 in saved best) vs sum pseudos before more blind compiles. Do NOT recompile saved best unchanged (burns tries).",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796766125.8167727,
-  "score_before": 1195,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
- },
- {
   "function": "func_8029297C",
   "text": "C is exact except compiler-emitted divu zero-check trap (bnez/nop/break 7); accepted divmodsi4 profile issue already confirmed by 4 prior agents and verified here (score 300). No C spelling can remove it; needs profile change.\nCleaned candidate removing unused locals, kept unsigned % capacity\nscore 300 unchanged; only extra insns bnez/nop/break 7",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -134318,14 +134202,6 @@
   "created_at": 1796782906.6255007,
   "score_before": 110,
   "score_after": 110
- },
- {
-  "function": "func_802B2798",
-  "text": "Deep permuter: score 755 \u2192 755; 0 improvements; 4758 candidates tested; 0 cached skips; 0 rejected; 2389s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949675151",
-  "created_at": 1796784884.2726371,
-  "score_before": 755,
-  "score_after": 755
  },
  {
   "function": "func_80230AA8",
@@ -136913,15 +136789,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c9b30e98e97cf4bac75b05601b43c6d81aee925ac23508d35b01f01cc0f5b345"
- },
- {
-  "function": "func_802B2798",
-  "text": "Target final value is (g+0x30)+0x180=g+0x1b0 (b-based), not c+0x180. Tried: b+0x180 fix=1095; struct temp=1475; single mutated temp=1475 identical; pre-store unkC=g before if(g!=NULL)=1085 (correct beqz direction, missing delay-slot sw zero, CSE rematerializes into $v0); pre-store NULL+re-store=1195. Permuter exhausted 4758 @755.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796863622.1780217,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  },
  {
   "function": "func_8029297C",
@@ -142998,15 +142865,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:c9b30e98e97cf4bac75b05601b43c6d81aee925ac23508d35b01f01cc0f5b345"
- },
- {
-  "function": "func_802B2798",
-  "text": "Recompiled 755 baseline and two variants; still stuck on the g-NULL block. Target layout: `beql $a0,$zero,join` with `sw $zero,0xC($s0)` in the delay slot, then fallthrough `sw $a0,0xC($s0)`; `addiu a0,a0,0x28`; `sw a0,0x20(v0)`; `move v1,a0`; `addiu a0,a0,8`; `sw a0,0($v1)`; `lw v1,0x20($v0)` (reload!); `addiu a0,a0,0x180`; `sw a0,4($v1)`; `sw zero,4($v0)`; `sw zero,0($v0)`. So unk4 = (unk0 value) + 0x180 = a+0x188, and g->unk20 is re-read after the unk0 store. Baseline source (if (g==NULL) NULL else {do{unkC=g}while(0); a=g+0x28; g->unk20=a; b=a+8; g->unk28=b; c=g->unk20; c->unk4=c+0x180;}) emits `bnel a0,zero,else; sw a0,0xC(s0); j join; sw zero,0xC(s0)` - mirrored layout. Inverting to `if (g != NULL) {...} else unkC=NULL` gave `beqz` (not likely) and 1205. Changing c->unk4 to b+0x180 gave 1095 (worse operand distance but removed the reload? no: it produced lw 0x20 earlier). Next untested: keep baseline but store unk0 via a pointer variable that is reused (`g->unk20->unk0 = ...` then `g->unk20->unk4 = g->unk20->unk0 + 0x180`) to force the reload, and/or try `if (g) { ... }` (truthiness) instead of `g != NULL` so GCC chooses beql.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796944921.627496,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  },
  {
   "function": "func_802217EC",
@@ -156952,5 +156810,156 @@
   "score_before": 1070,
   "score_after": 360,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a91ef2c0840d160efef3fb7d43042671eca3f70899835e940c2bad1e68959e24"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The m2c draft has a stray __repair_hoisted temp and an inline ternary-like NULL branch that should be cleaned up. Start from the assembly: it writes 0xB4/0xFF/0 bytes at +0x49/+0x4A/+0x48, sets bit 1 of +0x50 then bit 2, and calls func_80103878(0x330, 2, 0) with a NULL check.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795506209.5639281,
+  "score_before": 2635,
+  "score_after": 2635
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Saved best score 1825; typed record trial had wrong offsets due struct layout (score 3430). Field-view and ternary/variable local repair trials all unchanged at 1825. Target prologue performs lbu of flags at 0x50 before loading float at 0x2169E8, then sb zero at 0x48; current field operations schedule differently. Allocator block target stores pointer fields at offsets 0x20, 0x28, then nested pointer at 0x24; draft may be wrong at the 0x28 store expression. Next step: use compiler diff to focus on exact allocator subobject layout and prototype/callee return types.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795720071.0282438,
+  "score_before": 1825,
+  "score_after": 1825,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Session (haiku-low-10): compiled candidate rev 309fa5b4f1e1c1e8e2ba once more; score 1810 (78%), no improvement over saved best 1665. Remaining structural diff is the block-pointer section: target has beql $a0,$zero,0x108 / addiu $a0,$a0,8 / sw $a0,($v1) / lw $v1,0x20($v0) / addiu $a0,$a0,0x180; candidate branches with bnez and jumps to +0x108 and writes the m20/m28 offsets with the wrong temporaries. Flag-byte stores (0xB4/0xFF/0 at +0x49/+0x4A/+0x48) and the lbu of +0x50 ordering also differ. Next step: rewrite only the NULL-check/blk-init block as an if (blk != NULL) with the m20 store done via a local pointer, then compile before any other change.\ncompile_and_diff of candidate C; local repair trials earlier (best 1825 or 1810)\nscore 1810 unchanged across 2 compiles",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795844004.0689282,
+  "score_before": 1810,
+  "score_after": 1810,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "My cleaned-up draft (revision d57d0cf89ffe68bbb448) scored 1520, worse than the saved best 1310. Main problem is control flow: the target has `beql $a0,$zero,0x108` / `addiu $a0,$a0,8` / `sw $a0,($v1)`, while the candidate emits `bnez` plus a `j` to +0x108. The 0x50 flag update is also reordered (target uses `lbu $v0` then `ori $v0`, candidate does `ori $v1`). Next step: restore saved best 1310 and rewrite the NULL-check block as `if (temp_v0 != NULL)` with the pointer arithmetic in the else-free form, so GCC emits beql.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795942759.666314,
+  "score_before": 1665,
+  "score_after": 1520,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Tried the cached local-repair batch on revision e2734e4c524f4abdb48b. branch_orientation scored 1715 against current verified baseline 1460; batch reached the 60-second budget before the other variants were measured. No better score. Mismatch is instruction order/control flow, first differing row 7: candidate loads byte at 0x50 earlier than target. Historical best 1310 is a different source and not freshly comparable.\nbranch_orientation variant worsened score 1460 to 1715; remaining variants not run\nBaseline retained; no improvement",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795950655.4539921,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Stopping for this session at low effort. Hand-cleaned C (char* byte-offset stores, if/else rounding, pointer-chain init) scores 1290-1350, well above saved best 955 (m2c draft). Unresolved: target uses beql on the func_80103878 NULL check (we emit bnez + j), and the 0x50 |=1 / 0x38 float store ordering. Next step: restore saved_best 955 via get_candidate(saved_best), then change only the NULL-branch form of the func_80103878 block to a `beql`-shaped if (no else), and compile once with compile_patch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796214498.757941,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Session (haiku-low-38): saved rev 14864894990504f239e3 scores 955. try_local_repairs (3 variants): temp_a0 += 8 -> 955 (no change); block rewrite of 0x8C/0x98 -> 1195 (worse); raw (s8 *) byte-offset stores -> 955 (no change). First mismatch: target orders the 0x50 lbu/ori/sb before the 0x49/0x4A stores, and the 0x38 swc1 follows the jal func_80113AD0. Next step: make the 0x50 |= 1 a read-modify-write before the 0x49/0x4A stores, keeping the do-while wrapper, then compile the saved revision once. My claim lapsed before release (token stale), so this function is unclaimed.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796215541.3449354,
+  "score_before": 955,
+  "score_after": 955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Saved best 755 (revision 174187506248e2ddedea), was 955. Fix: take the prologue/float part from the twin func_802B33D8 (typed struct; load f_init and flags before the 0x48 store; func_8022EBE8 takes one f32; write fv+/-f_scale store in both arms) plus the old draft's allocation block with do{arg0->unkC=g;}while(0). Left: only that block. Target keeps g in v0 and a cursor copy in a0 (move a0,v0; beql a0; a0+=0x28; sw a0,0x20(v0); move v1,a0; a0+=8; sw a0,0(v1); lw v1,0x20(v0); a0+=0x180; sw a0,4(v1)). Tried a u8* cursor p=(u8*)g with if(p==NULL), p!=NULL, and a u8** q: 1100-1505, because CSE replaces p with g (g moves to v1). Next step: make func_80103878's result reach the cursor through a static __inline__ allocator-init helper that returns/takes the pointer (one variant with a helper taking (arg0,g) did not change output at 1485), e.g. a helper whose own local is the cursor and which receives the call result directly.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796258014.6520147,
+  "score_before": 1475,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Verified saved best is score 755 on current inputs. One focused null-branch rewrite tried: assign `arg0->unkC=NULL` before `if (g != NULL)`, then store g and initialize; regressed to 850, replacing likely beql with beqz and worsening cursor regs. Restored/saved best remains 755. Residual is allocation block: target uses beql with null store in delay slot, then stores g and cursor walk through a0; source's if/else emits inverted bnel and uses v0 cursor. Previous permutations broadly exhausted. Next attempt should shape branch likely/delay scheduling and explicit cursor walk in `a0` without disturbing the saved best.\n\nSee saved note: verified 755 best retained; tested null initialization rewrite regressed to 850; residual is allocation branch delay and cursor register shape.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796295101.520029,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Rechecked saved best at 755; allocation block remains divergent. Target has beql and null store delay slot, then g held in v0, cursor in a0 advancing by 0x28 and 8; init next node at offset 0x180. A typed nested Sub struct attempt regressed to 1340. Earlier session also tried null assignment / allocation variants without improving. Next step: redesign allocation block with an explicit cursor pointer initialized from g->unk28 while avoiding caching a through the object field; inspect live-register/alias consequences with get_assembly.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796296173.2195246,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Automatic attempt limit released the claim. Revision 174187506248e2ddedea, verified 755. Tried common allocation store, explicit goto and swapped arms (1085\u20131500); fixing both stores to use node +0 and node +0x188 under original branch layout scored 1095. The ROM stores at allocation+0x28 via a node pointer and writes allocation+0x1B0 into node+4. Next step: try assigning the cursor and base from separate allocator-result locals, advancing the cursor before each node store.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796358077.3062298,
+  "score_before": 1085,
+  "score_after": 1085,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Baseline rev 174187506248e2ddedea score 755: first 53 insns identical; only allocation tail differs. Target: move $a0,$v0 (copy of func_80103878 result); beql $a0,$zero,end with sw $zero,0xc($s0) in delay slot (NULL unkC store), fallthrough sw $a0,0xc($s0); addiu $a0,$a0,0x28; sw $a0,0x20($v0); move $v1,$a0; addiu $a0,$a0,8; sw $a0,($v1); lw $v1,0x20($v0); addiu $a0,$a0,0x180; sw $a0,4($v1); sw $zero,4($v0); sw $zero,($v0). So g live in $v0 for field bases while a copy in $a0 does test/unkC-store/arithmetic chain (+0x28,+8,+0x180 not folded to g+0x30/g+0x1b0), and the final stored value is (g+0x30)+0x180=g+0x1B0 (baseline's c+0x180=g+0x1A8 is wrong). Tried (all worse, max tries 6): (1) p=(u8*)g; if(p!=NULL){unkC=p; p+=0x28; store via g; q=p; p+=8; *q=p; q=reload; p+=0x180; *(q+4)=p} else NULL ->1505: compiler coalesced p/g into $v1 and folded increments to g+0x30/g+0x1b0, beqz not beql. (2) baseline branch, *(void**)a=b and final=(u8*)b+0x180 ->1095. (3) direct literals *(g+0x28)=g+0x30, *(c+4)=g+0x1B0 ->1095 identical asm. (4) a loaded back from *(g+0x20) then b=a+8, *a=b, *(c+4)=b+0x180 ->1095 identical asm (CSE forward-propagates store to load, folds). (5) flipped if(g!=NULL) with load-a arithmetic, no do-while ->1500: beqz $a0 + j end, still folded g+0x30/g+0x1b0, no delay-slot store merge. Next step: find a formulation keeping two simultaneously live copies (g in $v0 field bases, p in $a0 test/arithmetic) that the compiler does not coalesce (try declaration order/type differences for p, or p derived through a struct field whose store aliases), and a branch form that yields beql with the NULL store in the delay slot. Saved best remains baseline 755.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796536267.638267,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Best 755 (rev 174187506248e2ddedea, also matched by rev aee48e9abfede235e76e = saved best + `*(void **)a = b;` instead of `*(void **)((u8 *)g + 0x28) = b;`). Head 53 insns identical. ALL tail diffs stem from two coupled issues:\n1) Layout: target `beql $a0,$zero,end` + delay-slot `sw $zero,0xc($s0)`, body fallthrough. Every C form tried gives `bnel body` + `j end` + then-block (if/else, goto, saved-best a/b/c form) or `beqz` + pre-store-before-branch (pre-store NULL + if(g!=NULL) forms, 1195). Untried: ternary assign `arg0->unkC = (temp!=NULL)? temp : NULL;` before `if (temp!=NULL){body}` (branch merging), or two sequential ifs on same temp.\n2) Reg swap: target $v0=g (all bases: sw 0x20($v0), lw 0x20($v0), sw zero 4/0($v0)), $a0=ONE chain pseudo (copy, branch, +0x28, +8, +0x180 in place). Ours: $a0=g-copy (bases), $v0=sum pseudos. Single-temp forms (void*/u8*, `temp+=const`, `temp=temp+const`, even with extra `temp+=8` mutation) ALL still split into sum pseudo in $v0 because GCC CSE rematerializes sums from the copy pseudo (attempts scored 1475/1195). Saved-best a/b/c form gets `move $v1,$v0` right shape but wrong regs; its c-reload is CSE-forwarded (no lw) whereas target reloads `lw $v1,0x20($v0)` - force reload by using a volatile-ish/struct-field read or a=b-style alias GCC cannot forward... note target last-store value is (g+0x30)+0x180 (chain+8 already applied), NOT c+0x180 (saved best spells c+0x180; changing to b+0x180 flipped layout and scored 1095 - do that change only together with the reg fix).\nAlso tail row ~77: target `lui $v0` for 0x216C1A vs ours `lui $a2` (saved best too) - may follow pseudo numbering once tail pseudos change.\nNext step: try to defeat CSE rematerialization so chain stays in copy pseudo: e.g. make temp a struct-pointer and store through temp->field (struct Sub2798 *temp; temp->unk0 = (s32)...), or assign temp through a memory round-trip, or pass temp to a no-op-like call... check compiler_passes greg/lreg priorities for copy pseudo (86->a0 in saved best) vs sum pseudos before more blind compiles. Do NOT recompile saved best unchanged (burns tries).",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796766125.8167727,
+  "score_before": 1195,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Deep permuter: score 755 \u2192 755; 0 improvements; 4758 candidates tested; 0 cached skips; 0 rejected; 2389s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949675151",
+  "created_at": 1796784884.2726371,
+  "score_before": 755,
+  "score_after": 755
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Target final value is (g+0x30)+0x180=g+0x1b0 (b-based), not c+0x180. Tried: b+0x180 fix=1095; struct temp=1475; single mutated temp=1475 identical; pre-store unkC=g before if(g!=NULL)=1085 (correct beqz direction, missing delay-slot sw zero, CSE rematerializes into $v0); pre-store NULL+re-store=1195. Permuter exhausted 4758 @755.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796863622.1780217,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Recompiled 755 baseline and two variants; still stuck on the g-NULL block. Target layout: `beql $a0,$zero,join` with `sw $zero,0xC($s0)` in the delay slot, then fallthrough `sw $a0,0xC($s0)`; `addiu a0,a0,0x28`; `sw a0,0x20(v0)`; `move v1,a0`; `addiu a0,a0,8`; `sw a0,0($v1)`; `lw v1,0x20($v0)` (reload!); `addiu a0,a0,0x180`; `sw a0,4($v1)`; `sw zero,4($v0)`; `sw zero,0($v0)`. So unk4 = (unk0 value) + 0x180 = a+0x188, and g->unk20 is re-read after the unk0 store. Baseline source (if (g==NULL) NULL else {do{unkC=g}while(0); a=g+0x28; g->unk20=a; b=a+8; g->unk28=b; c=g->unk20; c->unk4=c+0x180;}) emits `bnel a0,zero,else; sw a0,0xC(s0); j join; sw zero,0xC(s0)` - mirrored layout. Inverting to `if (g != NULL) {...} else unkC=NULL` gave `beqz` (not likely) and 1205. Changing c->unk4 to b+0x180 gave 1095 (worse operand distance but removed the reload? no: it produced lw 0x20 earlier). Next untested: keep baseline but store unk0 via a pointer variable that is reused (`g->unk20->unk0 = ...` then `g->unk20->unk4 = g->unk20->unk0 + 0x180`) to force the reload, and/or try `if (g) { ... }` (truthiness) instead of `g != NULL` so GCC chooses beql.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796944921.627496,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
+ },
+ {
+  "function": "func_802B2798",
+  "text": "Focused run: original sn-n64-281 profile retained. Ordinary judge saved 665 (rev 04c289ecd73fd5414650) from 755 by using a mutable Gfx2798 cursor plus a base and null-first if/else. Target advances base+0x28 by 8, reloads base->unk20 independently, then adds 0x180 to the advanced cursor (final pointer base+0x1B0). Saved 755 used the reloaded base+0x28 for that addition and was eight bytes short. Tests: direct b+0x180 1095 (folded cursor increments); null goto and split conditions 755; typed nonnull-first 875; separate char cursor 1485, explicit clear/tail labels 1505; widened sound argument through reused ret 910; twin-like typed sub or pre-branch base capture 1500; raw s32 allocator return 1475. Remaining at 665: bnez plus unconditional jump instead of beql, a1/v1 vs a0/v0 in allocation block, and lui selects a2 instead of v0 for signed halfword. Similar func_802A982C has same null-branch residual and func_802B33D8 has same LUI/LH register residual.",
+  "by": "codex-gpt-6.2-sol-xhigh-181",
+  "created_at": 1797900927.43055,
+  "score_before": 755,
+  "score_after": 655,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7727651513c1b041e745cdd114d4d628db82e72b5a81be6e859ba4e6d6920983"
  }
 ]
