@@ -82,6 +82,9 @@ u32 __repair_phase_l;
         g->w1 = (u32)in->depth << 16;
     }
     {
+        u32 l_3_arm;
+        u32 l_2_arm;
+        u32 h_arm;
         RectGfx *g;
         g = z;
         
@@ -99,9 +102,9 @@ u32 __repair_phase_l;
             }
             while (0);
         }
-        h = (converted & 0xFFF) << 12;
+        h_arm = (converted & 0xFFF) << 12;
         l_1 = rect_float_to_u32(y1, limit_entry_entry) & 0xFFF;
-        g->w0 = h | ((~l_1 & 0xE4000000U) | l_1);
+        l_1 = (l_1 | 0xE4000000U); g->w0 = h_arm | l_1;
         limit = RC(0x200088);
         if (!(limit <= x0)) {
             converted = (s32)x0;
@@ -113,9 +116,9 @@ u32 __repair_phase_l;
             }
             while (0);
         }
-        h = (converted & 0xFFF) << 12;
-        l_2 = rect_float_to_u32(y0, limit);
-        l_3 = (l_2 & 0xFFF); g->w1 = h | l_3;
+        h_arm = (converted & 0xFFF) << 12;
+        l_2_arm = rect_float_to_u32(y0, limit);
+        l_3_arm = (l_2_arm & 0xFFF); g->w1 = h_arm | l_3_arm;
     }
     {
         RectGfx *g;
@@ -131,7 +134,7 @@ u32 __repair_phase_l;
         g->w0 = 0xF1000000U;
         __repair_phase_h = rect_float_to_u32(dsdx * RC(0x2000A0), RC(0x2000A4)) << 16;
         __repair_phase_l = rect_float_to_u32(dtdy * RC(0x2000A8), RC(0x2000AC)) & 0xFFFF;
-        g->w1 = __repair_phase_l | __repair_phase_h;
+        g->w1 = __repair_phase_h | __repair_phase_l;
     }
     {
         RectGfx *g;
@@ -141,4 +144,3 @@ u32 __repair_phase_l;
     }
     return gdl;
 }
-
