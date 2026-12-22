@@ -123,9 +123,12 @@ void func_8028D6A0(void) {
         void *oth;
         PF32(0xC4) = K(0x2154B8);
         func_8028DFC0();
-        oth = D_8006A4FC;
+        do {
+        void **other = &D_8006A4FC;
+        f32 *player = D_8007AFF8;
         fbc = K(0x2154BC);
-        do { PU16(0x92) = 0;
+        oth = *other;
+        ((u16 *)player)[0x49] = 0;
         PF32(0xD0) = fbc;
         PF32(0x70) = PF32(0xB0);
         PF32(0x74) = PF32(0xB4);
@@ -195,14 +198,15 @@ void func_8028D6A0(void) {
         break;
     }
     {
-        f32 w = PF32(0x84) + K(0x2154D8);
-        if (w < 0.0f) {
-            w += K(0x2154DC);
+        r = PF32(0x84);
+        r += K(0x2154D8);
+        if (r < 0.0f) {
+            r += K(0x2154DC);
         }
-        if (K(0x2154E0) < w) {
-            w -= K(0x2154E0);
+        if (K(0x2154E0) < r) {
+            r -= K(0x2154E0);
         }
-        OF32(0x1C) = w;
+        OF32(0x1C) = r;
         func_8023B094(D_8006A4FC);
     }
 }
