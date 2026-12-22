@@ -33,6 +33,7 @@ s32 func_802BA118(u8, M2C_UNK);                     /* extern */
 M2C_UNK func_802BA1E4(void *, void *, void *);      /* extern */
 extern M2C_UNK D_80036B1C;
 extern s32 D_800458F0;
+extern s16 D_00216BFE;
 extern void *D_8005EA2C;
 typedef struct { u8 pad[0x80]; f32 position[3]; void *mesh; void *selection; } PositionSource;
 extern PositionSource D_8006A510;
@@ -148,7 +149,7 @@ void func_802ABC34(void *arg0, s32 arg1, void *arg2) {
                                 func_80109A1C(temp_a0);
                             }
                             if (D_800458F0 == 0) {
-                                ((PtrRec_arg0 *) arg0)->f1C = func_80109918(arg0 + 0x54, 0x7F, *(s16 *)0x216BFE);
+                                ((PtrRec_arg0 *) arg0)->f1C = func_80109918(arg0 + 0x54, 0x7F, D_00216BFE);
                             }
                             goto block_41;
                         }
