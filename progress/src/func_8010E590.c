@@ -21,18 +21,6 @@ void func_802A5EC4(V8010E590 *, V8010E590 *, void *, s32, s32, s32);
 extern u8 D_2177EC[][0x20];
 extern G8010E590 *D_8007AFF8;
 
-static inline void rot(V8010E590 *out, V8010E590 *in, f32 (*m)[3]) {
-    f32 ix = in->x;
-    f32 iy = in->y;
-    f32 iz = in->z;
-    f32 y = ix * m[1][0] + iy * m[1][1] + iz * m[1][2];
-    f32 x0 = ix * m[0][0];
-    f32 mx1 = m[0][1];
-    f32 mx2 = m[0][2];
-    out->y = y;
-    out->z = ix * m[2][0] + iz * m[2][2] + iy * m[2][1];
-    out->x = x0 + iy * mx1 + iz * mx2;
-}
 
 void func_8010E590(A8010E590 *arg0, V8010E590 *arg1)
 {
@@ -45,15 +33,35 @@ void func_8010E590(A8010E590 *arg0, V8010E590 *arg1)
     f32 temp2;
     f32 temp3;
     f32 temp4;
-    f32 temp5;
+    f32 temp5, px, py, pz;
 
     func_8023E724(D_8007AFF8->model, arg0->bone, arg0, &pos);
-    rot(&axis, &arg0->dir, (f32 (*)[3])((arg0->bone << 6) + (s32)D_8007AFF8->model->mtx));
-    temp5 = pos.x; do { temp3 = arg1->x - temp5; } while (0);
-    d.y = arg1->y - pos.y;
-    temp4 = pos.z;
-    d.z = arg1->z - temp4;
+    {
+    V8010E590 *in = &arg0->dir;
+    f32 (*m)[3] = (f32 (*)[3])((arg0->bone << 6) + (s32)D_8007AFF8->model->mtx);
+    f32 ix = in->x;
+    f32 iy = in->y;
+    f32 iz = in->z;
+    f32 y = ix * m[1][0] + iy * m[1][1] + iz * m[1][2];
+    f32 x0 = ix * m[0][0];
+    f32 mx1 = m[0][1];
+    f32 mx2 = m[0][2];
+    axis.y = y;
+    axis.z = ix * m[2][0] + iy * m[2][1] + iz * m[2][2];
+    px = x0;
+    py = iy * mx1;
+    pz = iz * mx2;
+    }
+    temp5 = pos.x;
+    temp3 = arg1->x - temp5;
+    temp2 = pos.y;
+    temp = px + py;
     d.x = temp3;
+    d.y = arg1->y - temp2;
+    temp4 = pos.z;
+    temp = temp + pz;
+    d.z = arg1->z - temp4;
+    axis.x = temp;
     func_80234B70(&d);
     if ((f32)func_8011B910(arg0->angle * *(f32 *)0x1020D0) <= __builtin_fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
         dir = &d;
@@ -67,6 +75,7 @@ void func_8010E590(A8010E590 *arg0, V8010E590 *arg1)
     vel.z = 0.0f;
     if (arg0->fx != -1) {
         do { do { do { func_802A1A98(&pos, &axis, &vel, arg0->fx, arg0->a, arg0->b,
-                      !(*(f32 *)0x1020D4 <= arg0->c) ? (s32)arg0->c : (s32)(arg0->c - *(f32 *)0x1020D4) | 0x80000000); } while (0); } while (0); } while (0);
+                      (u32)arg0->c); } while (0); } while (0); } while (0);
     }
 }
+
