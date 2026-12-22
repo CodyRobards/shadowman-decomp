@@ -22,13 +22,13 @@ void func_80238548(Obj *obj) {
     f32 (*m)[3] = obj->mtx;
     f32 x = *(s16 *)(data + 0xC);
     f32 x0 = x * obj->mtx[0][0];
-    f32 x1 = x * m[1][0];
     f32 y = in->y;
     f32 y0 = y * m[0][1];
     f32 y1 = y * m[1][1];
     f32 z = in->z;
     f32 z1 = z * m[1][2];
-    f32 oy = m[3][1] + (x1 + y1 + z1);
+    f32 x1 = x * m[1][0];
+    f32 oy = (x1 + y1 + z1) + m[3][1];
     f32 z0 = z * m[0][2];
     f32 tx = m[3][0];
     f32 x2, y2, z2;
@@ -46,9 +46,11 @@ void func_80238548(Obj *obj) {
     pos.x = ox;
     pos.z = oz;
     if (i < D_8006973C) {
-        f32 one = *(const f32 *)0x202470;
+        
         for (; i < D_8006973C; i++) {
-            if (D_8006989C < 8) {
+            s32 n = D_8006989C;
+            f32 one = 1.0f;
+            if (n < 8) {
                 if (light->id != -1) {
                     f32 distSq;
                     diff.x = pos.x - light->pos.x;
@@ -81,5 +83,6 @@ void func_80238548(Obj *obj) {
         }
     }
 }
+
 
 
