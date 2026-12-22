@@ -36,6 +36,7 @@ inline static E2BCB58 *inline_fn(E2BCB58 *arg0)
 
 void func_802BCB58(void)
 {
+    float limit;
   V2BCB58 v;
   V2BCB58 d;
   f32 t;
@@ -81,11 +82,12 @@ void func_802BCB58(void)
   }
   else
   {
-    d.x = D_8007BDF0->x - D_80075568.pos.x;
+    do { do { d.x = D_8007BDF0->x - D_80075568.pos.x;
     d.y = D_8007BDF0->y - D_80075568.pos.y;
     d.z = D_8007BDF0->z - D_80075568.pos.z;
     t = __builtin_sqrtf((d.x * d.x) + (d.z * d.z));
-    if (t != 0.0f)
+    limit = 0.0f; } while (0); } while (0);
+    if (t != limit)
     {
       k = *((f32 *) 0x21808C);
       v.x = func_8011B7E0(-d.y, t) * k;
