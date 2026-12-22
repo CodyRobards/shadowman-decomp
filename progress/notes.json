@@ -12773,15 +12773,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:8a86f2dcacdf981b617580143e2bf85a5e7cd7c24beed90c81dd830734d124b3"
  },
  {
-  "function": "func_8021E990",
-  "text": "Judged the inherited m2c candidate (score 8731, 59.3%); `find_similar` found no twin. Reducing `u8 sp[64]` to `u8 sp[24]` kept score and shrank frame from 0x78 to 0x50, but target frame is 0x40. Target explicitly stores incoming stack args at local offsets 0x10/0x14 and reads bytes at 0x13/0x17. `sp[24]` is needed for those byte indices; avoid shrinking it further without changing representation. Local repairs returned no applicable variants.\nCompiled unchanged candidate once; reduced local byte array from 64 to 24 bytes and compiled; searched for similar matched code; requested branch_scalar_lifetime, structured_backedge and embedded_call_assignment repair families, none applicable.\nNo score gain. Frame fell from 0x78 to 0x50 when array size was reduced, while target frame is 0x40. Target loads D_80058E20 as address and uses offsets 8/0x18/0x28/0x38; current source correctly uses `&D_80058E20` with those offsets.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795542260.645463,
-  "score_before": 8731,
-  "score_after": 8731,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
- },
- {
   "function": "func_802250C4",
   "text": "Session note: my rewrite (revision 452faec1c213c2e21472) was a stub with the loops and the per-row dot-product test dropped; it scored 14596 versus the saved best 2806. Do not start from it. Restore saved_best and rebuild the control flow from the assembly. Layout: frame is 0x38 bytes (target), not 0x30; the saved-register spills use 0x2c..0x34 and the locals sit at 0x10..0x18. The f32 vector at sp+0x10 is passed to func_8023A048 in $a1 and written at +0x0, +0x4 and +0x8. Next step: keep the saved_best C, fix the frame size to 0x38 first, then check the first branch (target beqz $v0, 0x260).",
   "by": "claude-haiku-low-6",
@@ -69637,15 +69628,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5e799cdbd965192ff9a14580baecf28c33e4674420c38d874a96fdd054773f72"
  },
  {
-  "function": "func_8021E990",
-  "text": "Build fixed: prototype of func_8021E744 changed from M2C_UNK to s32, added extern f32 fabsf(f32). Revision d7ba822a1e12cd5528d8 scores 7180 (same as best). Remaining diff is mostly register allocation and store order in the prologue (target stores $fp at 0x38/0x58, loads $t1 from 0x5c, uses $f6/$f10 for mtc1 of $a2/$a3). Next step: restructure the arg-spill order (sw of sp10/sp14 and the 0x60/0x68 loads) before tuning the float registers.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795870438.3269217,
-  "score_before": 7180,
-  "score_after": 7180,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
- },
- {
   "function": "func_80224CFC",
   "text": "Session stopped early at low effort, asking to release now. Saved best (6125) restored, not re-verified this session. Mismatch is structural: target 242 insns, candidate loop nest and branch layout is off. Do NOT use a stub: a 6-insn stub scored 23620. Next step: rebuild the three-way branch on arg3&1 / arg4 as in the target (beqz $a3 chains at 0x2dc, 0x1a8, 0x3bc), then the inner 4-bit mask loop (lhu index*0x10 + D_800619D8, offset 0xC, and-reduce over arg4 count), then registers last.",
   "by": "claude-haiku-low-3",
@@ -80893,14 +80875,6 @@
   "score_after": 6125
  },
  {
-  "function": "func_8021E990",
-  "text": "Compile attempt 1 of saved candidate (rev 1200dfc5872a72d3fb5c) failed: I dropped the M2C_DEFINES preamble (M2C_UNK typedefs, M2C_FIELD macro). No score. Next step: restore the preamble, compile, then shrink the u8 sp[] buffer toward the target's 0x40 frame and match stack-arg stores at local offsets 0x10/0x14.\ncompile of saved m2c candidate without M2C macro preamble\nbuild error only, no score",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795957970.7293773,
-  "score_before": 7180,
-  "score_after": 7180
- },
- {
   "function": "func_802206D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the packet. The current draft (revision 6e425465dda7d270286b) does not compile: the m2c output references D_8002C112 and fails in the SN64 compile. Do not start from it. Start from saved_best (6080, 74% match) via get_candidate(base=\"saved_best\"). Next step: retype arg1 as a struct with f32 fields at the offsets read by lwc1 (0x0/0x4/0x6/0xA), then match the fdiv operand order (target `div.s $f0,$f0,$f1`).",
   "by": "claude-haiku-low-4",
@@ -83453,15 +83427,6 @@
   "score_before": 7050,
   "score_after": 7050,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52204709711b7304d5878aa99dcd6e95fb30223a641e593d20e41ab7ce3692ae"
- },
- {
-  "function": "func_8021E990",
-  "text": "No C change improved the inherited 7180 score. The identical saved-best source was recompiled and rechecked at 7180; changing parameter 3 and 4 declarations to s32 produced 7915. Tried local repair search; no applicable families. Likely next step: inspect full entry assembly and match the ABI parameter types/order to the initial mtc1 and stack loads, then test one signature change. Helper func_8021E744 has a four-argument call and is unverified.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795965425.7511494,
-  "score_before": 7180,
-  "score_after": 7180,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
  },
  {
   "function": "func_80265858",
@@ -117810,14 +117775,6 @@
   "score_after": 12965
  },
  {
-  "function": "func_8021E990",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted: session stopped early on effort budget. Saved best is 7180 (inherited). The saved m2c candidate has undeclared-looking casts and an unksp13 local; compile after restoring the M2C preamble. Next step: restore the preamble, compile once, then shrink the stack buffer toward the target's 0x40 frame.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427150.7156906,
-  "score_before": 5335,
-  "score_after": 5335
- },
- {
   "function": "func_802250C4",
   "text": "Not matched. The saved candidate (score 2806 at best, 2471 recorded) does not compile: the __repair_rows label/goto block and __fence_* wrappers break the SN64 compile (exit 33). My clean stub compiled but scored 16642 (63 of 217 insns; loops dropped), so it is worse than saved best. Target frame is addiu sp,-0x38 with saved s0-s4 and ra; sp10 f32 + sp14/sp18 s32 at 0x10/0x14/0x18. Next step: restore saved best with get_candidate(base=\"saved_best\"), fix the compile error by replacing goto with a while loop for each arg4/arg5 branch, keep the -0x38 frame, then compile once to measure the first mismatch.\nReplaced the function with a simplified loop skeleton (no goto); compiled once.\nScore 16642 (63/217 insns); frame -0x30 instead of -0x38; worse than saved best 2471.",
   "by": "claude-haiku-low-38",
@@ -128118,15 +128075,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:8a86f2dcacdf981b617580143e2bf85a5e7cd7c24beed90c81dd830734d124b3"
  },
  {
-  "function": "func_8021E990",
-  "text": "Did not beat verified saved best 5335 (rev 1ad6d90c69118498e326). Two clean rewrites compiled but were worse: matrix macro/structure cleanup scored 9522; volatile arg7/arg8 locals and direct D_80058E20 addressing scored 9972. Target entry is mtc1 a2/a3 before the 0x40 prologue, then loads arg9=0x64(sp), arg5=0x54(sp), arg6=0x58(sp), arg7=0x5c(sp), arg10=0x68(sp), arg8=0x60(sp), and arg4 is loaded from 0x50(sp) late in the body. The saved C mismatch is dominated by float expression/scheduling and prologue register allocation, not just local type. Next step: split the matrix multiply-add chain into explicitly scheduled operands/temps like target (f1=M[8]*arg0; f3=M[0x18]*arg1; f0=M[0x28]*arg2; add in target order), while preserving saved candidate and testing one chain at a time.\nTwo clean rewrites: structured matrix/float temps and an alternate direct-address/volatile-arg version.\nBoth compiled but regressed: 9522 and 9972 versus rechecked saved best 5335. Main residual remains float expression order/scheduling plus entry saves/loads.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796643141.8503487,
-  "score_before": 7435,
-  "score_after": 7435,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
- },
- {
   "function": "func_802250C4",
   "text": "Inherited saved candidate did not compile because of __repair_rows/__fence_* wrappers. Clean machine-draft-based rewrite compiled and reached 3471, then Vec3f whole-struct copy for the 0x30/0x34/0x38 global load improved to 2983, but saved best remains 2471 (rev c14deb5a1b5e98a1861c). Remaining large mismatch starts at frame/save layout: target sp -0x38, saves s3@0x2c/s4@0x30/s0@0x20/s1@0x24/s2@0x28/ra@0x34; clean candidate -0x30, 8 bytes lower. The struct copy restored integer lw/lw/lw instead of lwc1. Next untested step: add a live local/padding path that makes GCC allocate -0x38 while preserving the Vec3f aggregate copy, then compare first stack rows and early argument register allocation.\nClean rewrite without repair wrappers, then changed the three D_8005EA2C 0x30..0x38 loads to one Vec3f aggregate assignment and added arg5 & 0xff temporary after the call path.\nCompiled score 2983 vs prior clean 3471; aggregate copy fixed lwc1 to integer loads. Still worse than saved 2471 and frame remains -0x30 rather than -0x38.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -135786,15 +135734,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ee0bf60353f4197e88bbdf067be27d0d86adf802d6e7e0dae1bcb862164f7340"
  },
  {
-  "function": "func_8021E990",
-  "text": "Hand-written rewrite at rev 39850e39 scores 1250. Signature: (f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u32 *arg10). D_80058E20 is f32[4][4], D_80056A00 is a 0x18-byte SpriteEntry array, and `e = &D_80056A00[D_80058E08]` comes BEFORE the *arg10 bitfield update. Making arg6 u8 gave 2098\u21921490 (fp = arg6, with arg7/arg8 spilled to 0x10/0x14); moving e earlier gave 1250. WARNING: rev 598e2012 (1180) is INVALID because it deletes the `dz = zc / wc` assignment, so dz is uninitialized; don't build on it. Valid alternative: computing `dz = zc / wc;` before sx gives 1225. What remains is mostly FP register allocation: z (a2) should be in f6 with wc in f8, and the target computes dz=zc/wc before inv=K78/zc, while the candidate sinks dz past the w/h<4 checks. Next step: from the dz-before-sx variant, keep xc/yc as separate f32 locals computed before the divisions.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796794191.483894,
-  "score_before": 2098,
-  "score_after": 1180,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
- },
- {
   "function": "func_80229F98",
   "text": "Best 435 (rev 90641854655e8cf2f246): rewrote top as `if (flags&0x800){flags&=0xF7FF; if(func_80229BF8(p)==NULL) return var_s1;}` which fixed early-return and the end moves (640->435). Remaining 9 rows only in the D_80058F08 0x1A8/0x1B8 block: target loads value into $v0 and 0x20100 const into $v1 (lui v1 before lw 0x1B8 in else arm). Tried: `var_v0_2 = x & 0x20100` in arm (1555, worse); re-reading var_s1->0x28 inline in the 0x20100 call (neutral 435). Next step: try making var_v0_2 an unsigned/u32 or declaring it in the inner block, or test `if (g58[..] & 0x20100)` duplicated in each arm.",
   "by": "claude-opus-5-5-high-1",
@@ -140112,15 +140051,6 @@
   "created_at": 1796881077.9703014,
   "score_before": 1470,
   "score_after": 1470
- },
- {
-  "function": "func_8021E990",
-  "text": "Best 615 (rev 79d451330c65e8d7f328, dz computed right after wc==0 check). Remaining 47 rows mostly FP regalloc: target z in $f6, sizeX $f10, trunc temp $f11; ours $f4/$f11/$f13. Target computes dz and inv divs paired after sy; ours schedules dz div into bnez delay slot. Moving dz after sy (635) and inv-first swap (635) both worse. try_local_repairs compare variants were worse/equal.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796881116.9388976,
-  "score_before": 635,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
  },
  {
   "function": "func_8022E848",
@@ -145537,15 +145467,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6b3428cf260fa6ad84866fbdd13d54e251cdeaaa5cc3c10d6f1612e2f0baedb2"
  },
  {
-  "function": "func_8021E990",
-  "text": "Compiler reached the max tries and automatically released the claim. Moving the final byte store improved 500 to 290. Projection FP register allocation and division scheduling remain.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796968052.6707795,
-  "score_before": 500,
-  "score_after": 290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
- },
- {
   "function": "func_802A4940",
   "text": "Recompiled saved best, 460. Remaining differences are the null-result beql with the counter increment in its delay slot and the m70 store outside the final call delay slot. The automatic local pass ended the claim with no saved improvement.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -149819,15 +149740,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0670b1d904ff2a5dce1ea2191d96f3bc36224dad8eb1328588ff8e68c6061af2"
- },
- {
-  "function": "func_8021E990",
-  "text": "Best score 290 (98.6%). All differences are FPU register allocation plus one `bnez` byte and one division placement: target zc=$f7, wc=$f8; ours zc=$f8, wc=$f7. compiler_passes(lreg/greg) reveals why: pseudo 99 = wc (5 refs, 49 live insns, priority 0.204) is allocated first to $f7; pseudo 98 = zc (4 refs, 62 live, priority 0.129) is allocated later to $f8. Target wants zc allocated first. zc's long live range comes from its last use in `inv = *0x200078 / zc` far downstream. Tried: swapping zc/wc declaration order (no change); swapping w/h assignment order (730); moving dz just before inv (315); moving inv early and deleting the late one (1345 \u2014 many new differences, do not repeat this exact form); permutation of dz/sx/sy/inv statements (best still 290); try_local_repairs suggested families scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable). Next lever must raise zc's allocation priority (more refs or shorter live range) without changing the instruction sequence.\n\nReleasing at score 290 (move-on limit reached). Blocker is FPU register allocation: target zc=$f7/wc=$f8, ours zc=$f8/wc=$f7, cascading into 18 register diffs plus a bnez byte. compiler_passes shows wc's pseudo has priority 0.204 vs zc's 0.129; zc needs higher priority to get $f7. Failed trials documented in the note; no local repair families applicable.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797490103.1563046,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
  },
  {
   "function": "func_802249B0",
@@ -156943,5 +156855,93 @@
   "score_before": 350,
   "score_after": 350,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4d9346fa60e7cc4e5d8486ead960ced6974ce93bffbcf65721ba2255a6c10541"
+ },
+ {
+  "function": "func_8021E990",
+  "text": "Judged the inherited m2c candidate (score 8731, 59.3%); `find_similar` found no twin. Reducing `u8 sp[64]` to `u8 sp[24]` kept score and shrank frame from 0x78 to 0x50, but target frame is 0x40. Target explicitly stores incoming stack args at local offsets 0x10/0x14 and reads bytes at 0x13/0x17. `sp[24]` is needed for those byte indices; avoid shrinking it further without changing representation. Local repairs returned no applicable variants.\nCompiled unchanged candidate once; reduced local byte array from 64 to 24 bytes and compiled; searched for similar matched code; requested branch_scalar_lifetime, structured_backedge and embedded_call_assignment repair families, none applicable.\nNo score gain. Frame fell from 0x78 to 0x50 when array size was reduced, while target frame is 0x40. Target loads D_80058E20 as address and uses offsets 8/0x18/0x28/0x38; current source correctly uses `&D_80058E20` with those offsets.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795542260.645463,
+  "score_before": 8731,
+  "score_after": 8731,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
+ },
+ {
+  "function": "func_8021E990",
+  "text": "Build fixed: prototype of func_8021E744 changed from M2C_UNK to s32, added extern f32 fabsf(f32). Revision d7ba822a1e12cd5528d8 scores 7180 (same as best). Remaining diff is mostly register allocation and store order in the prologue (target stores $fp at 0x38/0x58, loads $t1 from 0x5c, uses $f6/$f10 for mtc1 of $a2/$a3). Next step: restructure the arg-spill order (sw of sp10/sp14 and the 0x60/0x68 loads) before tuning the float registers.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795870438.3269217,
+  "score_before": 7180,
+  "score_after": 7180,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
+ },
+ {
+  "function": "func_8021E990",
+  "text": "Compile attempt 1 of saved candidate (rev 1200dfc5872a72d3fb5c) failed: I dropped the M2C_DEFINES preamble (M2C_UNK typedefs, M2C_FIELD macro). No score. Next step: restore the preamble, compile, then shrink the u8 sp[] buffer toward the target's 0x40 frame and match stack-arg stores at local offsets 0x10/0x14.\ncompile of saved m2c candidate without M2C macro preamble\nbuild error only, no score",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795957970.7293773,
+  "score_before": 7180,
+  "score_after": 7180
+ },
+ {
+  "function": "func_8021E990",
+  "text": "No C change improved the inherited 7180 score. The identical saved-best source was recompiled and rechecked at 7180; changing parameter 3 and 4 declarations to s32 produced 7915. Tried local repair search; no applicable families. Likely next step: inspect full entry assembly and match the ABI parameter types/order to the initial mtc1 and stack loads, then test one signature change. Helper func_8021E744 has a four-argument call and is unverified.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795965425.7511494,
+  "score_before": 7180,
+  "score_after": 7180,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
+ },
+ {
+  "function": "func_8021E990",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted: session stopped early on effort budget. Saved best is 7180 (inherited). The saved m2c candidate has undeclared-looking casts and an unksp13 local; compile after restoring the M2C preamble. Next step: restore the preamble, compile once, then shrink the stack buffer toward the target's 0x40 frame.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427150.7156906,
+  "score_before": 5335,
+  "score_after": 5335
+ },
+ {
+  "function": "func_8021E990",
+  "text": "Did not beat verified saved best 5335 (rev 1ad6d90c69118498e326). Two clean rewrites compiled but were worse: matrix macro/structure cleanup scored 9522; volatile arg7/arg8 locals and direct D_80058E20 addressing scored 9972. Target entry is mtc1 a2/a3 before the 0x40 prologue, then loads arg9=0x64(sp), arg5=0x54(sp), arg6=0x58(sp), arg7=0x5c(sp), arg10=0x68(sp), arg8=0x60(sp), and arg4 is loaded from 0x50(sp) late in the body. The saved C mismatch is dominated by float expression/scheduling and prologue register allocation, not just local type. Next step: split the matrix multiply-add chain into explicitly scheduled operands/temps like target (f1=M[8]*arg0; f3=M[0x18]*arg1; f0=M[0x28]*arg2; add in target order), while preserving saved candidate and testing one chain at a time.\nTwo clean rewrites: structured matrix/float temps and an alternate direct-address/volatile-arg version.\nBoth compiled but regressed: 9522 and 9972 versus rechecked saved best 5335. Main residual remains float expression order/scheduling plus entry saves/loads.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796643141.8503487,
+  "score_before": 7435,
+  "score_after": 7435,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
+ },
+ {
+  "function": "func_8021E990",
+  "text": "Hand-written rewrite at rev 39850e39 scores 1250. Signature: (f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u32 *arg10). D_80058E20 is f32[4][4], D_80056A00 is a 0x18-byte SpriteEntry array, and `e = &D_80056A00[D_80058E08]` comes BEFORE the *arg10 bitfield update. Making arg6 u8 gave 2098\u21921490 (fp = arg6, with arg7/arg8 spilled to 0x10/0x14); moving e earlier gave 1250. WARNING: rev 598e2012 (1180) is INVALID because it deletes the `dz = zc / wc` assignment, so dz is uninitialized; don't build on it. Valid alternative: computing `dz = zc / wc;` before sx gives 1225. What remains is mostly FP register allocation: z (a2) should be in f6 with wc in f8, and the target computes dz=zc/wc before inv=K78/zc, while the candidate sinks dz past the w/h<4 checks. Next step: from the dz-before-sx variant, keep xc/yc as separate f32 locals computed before the divisions.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796794191.483894,
+  "score_before": 2098,
+  "score_after": 1180,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
+ },
+ {
+  "function": "func_8021E990",
+  "text": "Best 615 (rev 79d451330c65e8d7f328, dz computed right after wc==0 check). Remaining 47 rows mostly FP regalloc: target z in $f6, sizeX $f10, trunc temp $f11; ours $f4/$f11/$f13. Target computes dz and inv divs paired after sy; ours schedules dz div into bnez delay slot. Moving dz after sy (635) and inv-first swap (635) both worse. try_local_repairs compare variants were worse/equal.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796881116.9388976,
+  "score_before": 635,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
+ },
+ {
+  "function": "func_8021E990",
+  "text": "Compiler reached the max tries and automatically released the claim. Moving the final byte store improved 500 to 290. Projection FP register allocation and division scheduling remain.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796968052.6707795,
+  "score_before": 500,
+  "score_after": 290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
+ },
+ {
+  "function": "func_8021E990",
+  "text": "Best score 290 (98.6%). All differences are FPU register allocation plus one `bnez` byte and one division placement: target zc=$f7, wc=$f8; ours zc=$f8, wc=$f7. compiler_passes(lreg/greg) reveals why: pseudo 99 = wc (5 refs, 49 live insns, priority 0.204) is allocated first to $f7; pseudo 98 = zc (4 refs, 62 live, priority 0.129) is allocated later to $f8. Target wants zc allocated first. zc's long live range comes from its last use in `inv = *0x200078 / zc` far downstream. Tried: swapping zc/wc declaration order (no change); swapping w/h assignment order (730); moving dz just before inv (315); moving inv early and deleting the late one (1345 \u2014 many new differences, do not repeat this exact form); permutation of dz/sx/sy/inv statements (best still 290); try_local_repairs suggested families scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable). Next lever must raise zc's allocation priority (more refs or shorter live range) without changing the instruction sequence.\n\nReleasing at score 290 (move-on limit reached). Blocker is FPU register allocation: target zc=$f7/wc=$f8, ours zc=$f8/wc=$f7, cascading into 18 register diffs plus a bnez byte. compiler_passes shows wc's pseudo has priority 0.204 vs zc's 0.129; zc needs higher priority to get $f7. Failed trials documented in the note; no local repair families applicable.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797490103.1563046,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
  }
 ]

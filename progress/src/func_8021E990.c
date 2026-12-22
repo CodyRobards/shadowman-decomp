@@ -33,6 +33,7 @@ extern SpriteEntry D_80056A00[];
 void func_8021E744(u32 *);
 void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u32 *arg10)
 {
+    s32 *__base_D_80058E08;
   SpriteCam *cam = D_8005EA2C;
   f32 zc;
   f32 wc;
@@ -52,7 +53,8 @@ void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6
   {
     return;
   }
-  if (D_80058E08 >= 0x180)
+  __base_D_80058E08 = &D_80058E08;
+  if ((*__base_D_80058E08) >= 0x180)
   {
     return;
   }
@@ -61,7 +63,7 @@ void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6
   {
     return;
   }
-  wc = (D_80058E20[3][3]) + ((((D_80058E20[0][3] * x) + (D_80058E20[1][3] * y)) + (D_80058E20[2][3] * z)));
+  wc = (((((D_80058E20[0][3] * x) + (D_80058E20[1][3] * y)) + (D_80058E20[2][3] * z)))) + ((D_80058E20[3][3]));
   if (wc == 0.0f)
   {
     return;
@@ -70,7 +72,7 @@ void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6
   sxNum = (((D_80058E20[0][0] * x) + (D_80058E20[1][0] * y)) + (D_80058E20[2][0] * z)) + D_80058E20[3][0];
   syNum = (((D_80058E20[0][1] * x) + (D_80058E20[1][1] * y)) + (D_80058E20[2][1] * z)) + D_80058E20[3][1];
   sx = (((sxNum / wc) * cam->scaleX) + cam->offX) * (*((f32 *) 0x200074));
-  sy = (cam->offY + ((syNum / wc) * cam->scaleY)) * (*((f32 *) 0x200074));
+  sy = (((syNum / wc) * cam->scaleY) + cam->offY) * (*((f32 *) 0x200074));
   zc = (*((f32 *) 0x200078)) / zc;
   w = (((sizeX * cam->scaleX) * zc) * scale) * (*((f32 *) 0x200074));
   h = (((sizeY * cam->scaleXAlt) * zc) * scale) * (*((f32 *) 0x200074));
@@ -100,13 +102,13 @@ void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6
   {
     return;
   }
-  if ((*((f32 *) 0x200078)) < __builtin_fabsf(dz))
+  do { if ((*((f32 *) 0x200078)) < __builtin_fabsf(dz))
   {
     return;
   }
-  depth = dz * (*((f32 *) 0x20007C));
+  depth = dz * (*((f32 *) 0x20007C)); } while (0);
   func_8021E744(arg10);
-  e = &D_80056A00[D_80058E08];
+  e = &D_80056A00[(*__base_D_80058E08)];
   *arg10 = ((*arg10) & 0xFF80FFFF) | (((((*arg10) >> 16) & 0x7F) | 2) << 16);
   e->type = 0;
   e->x = left;
@@ -119,7 +121,7 @@ void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6
   e->unk10 = arg8;
   e->unk11 = arg9;
   D_80058E0C += 6;
-  D_80058E08++;
+  (*__base_D_80058E08)++;
 }
 
 
