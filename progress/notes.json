@@ -10577,15 +10577,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:02f664a2b3bbb3e04be5b973634ceb8de8e09f40404d7dc2297d191bded29afb"
  },
  {
-  "function": "func_802AA41C",
-  "text": "My rewrite (rev e61428daa5a4) scored 4262, worse than the saved best 1772. It replaced the m2c frame with a flat f32 m[16] array, which the target does not use. Target frame is 0x98 with 6x lwc1 from 0x38($sp) and a 3-float block at 0x18($sp). Next step: start from saved_best (1772), not the m2c candidate. Read get_assembly for the stack layout first, then size the frame to 0x98 before changing the arithmetic.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795507036.1484423,
-  "score_before": 4262,
-  "score_after": 4262,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
- },
- {
   "function": "func_802866B0",
   "text": "Assembly reveals target calls func_8023A0DC with float args 0,37.25,0 then output pointer sp20 and matrix D_8006A4FC+0x34. Rewrite accidentally used invalid numeric global externs for 0x214F constants and emits .rdata relocations. Target's first block and vector update match nearby funcs; second vector likely uses D_80075568 fields.\nInitial saved candidate and a source-level rewrite using f32 vectors; switched globals to typed externs but target-only direct constant loads persist.\nBest inherited score 10029; rewrite scored 7133 but introduced .rdata references; current mismatches include stack frame size (target -0x80 vs -0x70), call argument/signature and register allocation.",
   "by": "codex-gpt-6-luna-low-1",
@@ -56589,15 +56580,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e2bfc152b55cd5a507d6c29226ef70c15ca9d9d48cf176f1aedeaeeff6c1fa9d"
  },
  {
-  "function": "func_802AA41C",
-  "text": "Saved candidate remains 565; the 16-byte frame gap is not explained by the sp18 scratch array. Increasing sp18 from [1] to [4] yielded 3873 and moved the frame only to -0x90 with changed register allocation. Tried hoisted global address, balanced call references, split loop increment, address-taken temp, narrowed inline offset parameter; none improved baseline. Target has frame -0x98, 7 saved s-registers plus ra and two FP pairs at sp+0x88/0x90. Scratch pointer is sp+0x18 and matrix at sp+0x38; likely some other local/temporary or missed source-level struct accounts for gap. Next step: test an unused but address-taken 16-byte local aggregate while keeping sp18[1], then assess whether FP spills and saved register allocation align.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795731026.8577373,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
- },
- {
   "function": "func_80103E10",
   "text": "Saved candidate c0ae82264c8b1c339a24 remains best at score 4577. Current local repairs tried explicit_loop_backedge, inferred_record_layout, and m2c_field_record_view; all scored 4577 with no displayed diff change. Historical draft has suspicious callee signatures/argument expressions, but main obstacle is broad mismatch (70 rows).",
   "by": "codex-gpt-6-luna-low-7",
@@ -67440,15 +67422,6 @@
   "score_before": 940,
   "score_after": 940,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8570848af3f329ee5219d95213690d24a0d5033cfd74cf529ba837cd8a6f62ca"
- },
- {
-  "function": "func_802AA41C",
-  "text": "Flattened rewrite (inline helpers replaced with plain pointer arithmetic) scored 3214, worse than saved best 565. Target frame is 0x98 vs 0x78 in the rewrite; stack slots and saved registers differ throughout. Next step: restore saved_best (565) via get_candidate(base=\"saved_best\"), then add 0x20 bytes of frame with a dead local array before tuning registers.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795849124.8230455,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
  },
  {
   "function": "func_8029B14C",
@@ -80258,15 +80231,6 @@
   "score_after": 700
  },
  {
-  "function": "func_802AA41C",
-  "text": "Verified this session: saved best 308ccded8ff45f5b022f reproduces at score 565 (113 insns, 95.0%). Target frame is 0x98 (ra@0x84, s0..s6 at 0x68..0x80, sdc1 f20/f21 at 0x88/0x90, local array at sp+0x38 passed as $a1). Draft frame is 0x88 with sp+0x28 local, so every stack-slot row follows from the frame size. Earlier attempts that scored worse (flattened rewrite 3214, sp18[4] 3873) changed other things first. Next step: add a dead 0x10 array or extra local so the frame grows to 0x98 and sp38 sits at sp+0x38, then recheck. Do not tune registers until the frame matches.\ncompile of saved best (308ccded8ff45f5b022f) to confirm baseline\nscore 565, unchanged; stack diff dominates (frame 0x88 vs 0x98)",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795956519.5506012,
-  "score_before": 565,
-  "score_after": 565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
- },
- {
   "function": "func_8029C8AC",
   "text": "Stopping this claim: the rewrite I compiled (revision eb97e788700157dcb3d5, 7891) is far worse than the saved best (4429), so it is not a useful start. Keep saved_best. Next step for the next agent: restore saved_best, then make the frame 0xf0 with saved $ra/$s0-$s3/$f20 at 0xd0-0xe8 (the target's layout), before touching arithmetic. Also D_8007DB78+0x14 is loaded through $v1 with a separate `lui $at,0x21` for 0x215C50.",
   "by": "claude-haiku-low-8",
@@ -84135,15 +84099,6 @@
   "score_before": 3341,
   "score_after": 3120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:14966e8f70d3d2fd0c7a540af5e991fa641fee07e14151812dd0dcb459fb3b96"
- },
- {
-  "function": "func_802AA41C",
-  "text": "Best candidate is 543 (down from 565): saved_best with an added unused local `f32 sp_pad[4];` declared after `sp38[9]`. That matches the target frame (addiu $sp,-0x98 and back). Remaining diff: target `addiu $a1,$sp,0x38` (sp38 at 0x38) vs ours at 0x28; the lwc1 rows at 0x38..0x58 follow from that. Tried: moving sp_pad before sp38 scored 683 (worse). Not matched. Next step: keep the 543 candidate, and try moving the sp38 base to +0x38 with a 0x10-byte pad before it (sp18 or sp28 bigger), not a reorder of the existing declarations.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795967285.8148494,
-  "score_before": 565,
-  "score_after": 543,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
  },
  {
   "function": "func_802856E0",
@@ -91692,15 +91647,6 @@
   "score_before": 2781,
   "score_after": 2781,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ff16d82b220b51450fe910a9223df8794c49e838cdc8304ed63ee8ebee39d6dd"
- },
- {
-  "function": "func_802AA41C",
-  "text": "Stack-layout tries. (1) sp_pad declared after sp38: score 305 (saved best 295). The matrix lands at sp+0x28, target has it at 0x38. The call-arg vec sp28 goes to 0x60, where the target has it at 0x28. (2) One struct {a[4]; b[4]; c[9]; pad[4]}: score 3992, frame 0xa0 vs target 0x98. Next step: from saved_best, resize sp18 to f32[3] and sp28 to f32[4], and drop sp_pad. That aims for sp18@0x18, sp28@0x28, sp38@0x38 with a 0x98 frame.",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796170617.2391863,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
  },
  {
   "function": "func_802BD554",
@@ -100699,15 +100645,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b2934af61cb3d7d9d2d26c4a147f1ced23b9dbac524258d0a4c13bbbf62e86e3"
  },
  {
-  "function": "func_802AA41C",
-  "text": "Saved C scores 295 (rev bd4501270024719b4590). Tried: (1) swapping sp18/sp28/sp38 declaration order (327); (2) adding sp_pad[4] first with sp38 (445). Both worse. Target frame is 0x98 with sp38 at $sp+0x38, sp28 at 0x28, sp18 at 0x18, and the first differing row is the frame/local layout, which local reordering alone does not reproduce. Next step: test whether the extra 0x10 of frame needs a larger local array (e.g. sp38 declared as an 8-wide block with a 4-float pad in front) or a different callee-saved set, starting from the saved best and not from these reorderings.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796220534.602586,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
- },
- {
   "function": "func_802856E0",
   "text": "Saved source (rev dc1417736d3059bb781e) now compiles with `extern void *D_8006A4FC` and recheck score 1450. The stored candidate fails only because of the header. My edits: a rewrite with u8* D_8006A4FC and a local abs gave 2540; the saved source is better. Remaining diff: the target loads 0x214E98 with lwc1 $f12 before the sh and 0x214E9C into $f21 after it, and the cfg table index (lbu D_8007AFF8[0x40], sll 3/subu/sll 2) is scheduled differently. Next step: keep the saved source and try ordering the two float loads and the sh/addiu 0xA with try_local_repairs, rather than rewriting the cfg index.",
   "by": "claude-haiku-low-38",
@@ -105281,15 +105218,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2141e885acf41498e12b7a05d43b6625bb013bbdca14415ec77fa1159a5ee773"
  },
  {
-  "function": "func_802AA41C",
-  "text": "Compiles now with the raw-address/inline_fn draft (rev 17d1cd9b66a499eb049a, score 327; saved best 295 at rev bd4501270024719b4590). The first mismatch is stack layout: target frame is -0x98 with sp38 at 0x38, sp28 at 0x28, sp18 at 0x18, and the s-register saves at 0x68-0x84. Ours is -0x88 and the locals sit 0x10 lower. Local reordering and sp_pad experiments did not fix it. Next step: make the sp38 (f32[9]) local match the target's offset by declaring 0x10 bytes of extra locals ahead of it, or by using a struct with an explicit pad sized to 0x98 total frame, then re-check the register residual (lui $v0 vs $a2 for the 0x216C26 halfword).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796280692.202696,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
- },
- {
   "function": "func_802856E0",
   "text": "Compiles (rev a41e67fe8b7acb10df51, score 400, 114/114 insns). Remaining diff is scheduling and branch layout: the target stores 0xA to 0x9c($a0) in the first func_80271DE0 call's delay slot (after the jal, not before), and the final lw of D_8007AFF8 is moved to a different point. The bc1f/bc1t sense differs at a few branches. Compile-only check: the 0xA store and the fs0/fv1 computation order are the only movable parts. Next step: move the `*(u16*)(D_8007AFF8+0x9C) = 0xA;` statement after the first func_80271DE0 call (keep the call's argument order) and retest. Other agent attempts recorded: 1450 -> 460 with struct array D_212078 and a 0x6C record; that version used a different D_212078 layout, so verify before reuse.",
   "by": "claude-haiku-low-38",
@@ -105653,14 +105581,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:956f32fcd35b0f5ef36d026ffd42ba7f7f0b1ba26d7dc2d0d273a1a8297fa677"
  },
  {
-  "function": "func_802AA41C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best (score 295, revision 3d17ddd37f137e96420b) is the raw-address/inline_fn draft. Residual per prior notes is the frame layout: target frame 0x98 with sp38 at 0x38, sp28 at 0x28, sp18 at 0x18, s-saves at 0x68-0x84. Declaration reordering (327) and an sp_pad[4] first (445) were both worse. Next step: rebuild the locals as one f32 sp18[1]/sp28[3]/sp38[9] block in the target's order so the frame size becomes 0x98, then re-check the lui $v0,0x21 / lh 0x6c26 global load.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796281799.067907,
-  "score_before": 295,
-  "score_after": 295
- },
- {
   "function": "func_80229114",
   "text": "Inherited best rechecked at 300. Typed *(f32 *)0x201D78 threshold attempt scored 1120; reverse branch form scored 1195. Both worse; saved best remains unsigned cast, whose only residual is threshold relocation (target absolute 0x201D78 vs compiler .rdata). Follow target split explicitly inside GNU statement expression in the RHS to preserve shared store.\nExplicit 2^31 threshold at 0x201D78 as typed f32 dereference, with both branch orientations.\nScores 1120 and 1195, worse than inherited 300; threshold still works at target address, but converting explicitly changed branch shape. Saved best is original unsigned cast.",
   "by": "codex-gpt-6-luna-low-20",
@@ -105833,14 +105753,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0684501abf7a103c7787c1347965be108b1b6f180e01f02286347b3d27a6724d"
- },
- {
-  "function": "func_802AA41C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this session (low effort budget). Saved best 295 at rev 3d17ddd37f137e96420b. Known residual: stack frame layout (target frame 0x98, sp38 at 0x38, sp28 at 0x28, sp18 at 0x18, s-saves 0x68-0x84, fs0/fs0f saved at 0x88/0x90). Next step: rebuild the sp38/sp28/sp18 locals so their offsets match before tuning the matrix loads, which use direct %lo(D_80036DF0)/%lo(D_8002D3C0) addressing.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796282750.8700082,
-  "score_before": 295,
-  "score_after": 295
  },
  {
   "function": "func_802B6C20",
@@ -109969,15 +109881,6 @@
   "score_after": 545
  },
  {
-  "function": "func_802AA41C",
-  "text": "Verified carried baseline revision 3d17ddd37f137e96420b at score 295. A one-token final argument change from s16* to u16* compiled but remained at score 295; target still has frame/register mismatch (notably target point vector at sp+0x28 and matrix buffer at sp+0x38; candidate codegen puts point vector at sp+0x18 and matrix temp at sp+0x60). Tried moving `sp_pad[4]` before `sp28[3]`, score worsened to 431. Restored saved_best revision 3d17ddd37f137e96420b and left it as current. Further stack-layout declaration changes need a different hypothesis; don't repeat this order change.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796300511.8152068,
-  "score_before": 295,
-  "score_after": 295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
- },
- {
   "function": "func_8021F1FC",
   "text": "Compiled this session via try_local_repairs(compare=true, max_trials=6) on revision a04fd71ba5897cc01e35. Baseline stays 660. Families: branch_orientation (variant 1 worse, 1600), copy_back_set (660, no change), signedness on temp_a0_3 (660, no change). Mismatch is in instruction order and control flow near the start: target has addu $t1 / beqz at 0x238, candidate starts with addiu $a2,$a0,-4 then move $t0,$a0 and lui for D_80058E60. Next step: untested, rewrite the top of the loop so the D_80058E60 load (lui %hi) happens before the $a2 setup, then recheck the first 8 rows.",
   "by": "claude-haiku-low-38",
@@ -112887,14 +112790,6 @@
   "score_before": 1120,
   "score_after": 1120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2a24d9502a3d3c3446aa117219ab48b46972d149425b88dabc18096f8ec7f939"
- },
- {
-  "function": "func_802AA41C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 295 (rev 3d17ddd37f137e96420b) rechecked at 295 this session, no new compile. Residual is stack frame layout: target frame 0x98 with sp38 at 0x38, sp28 at 0x28, sp18 at 0x18, s-saves 0x68-0x84, fs0/fs0f saved at 0x88/0x90; also `lui $v0,0x21` / `lh` base register differs from draft's `lui $a2`. Earlier local repairs (12 trials, best 565) and declaration reorder/sp_pad variants did not help. Next step: rebuild the sp38/sp28/sp18 locals in the order that places them at 0x38/0x28/0x18 before tuning matrix loads.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796350145.2015765,
-  "score_before": 295,
-  "score_after": 295
  },
  {
   "function": "func_802AFF78",
@@ -124800,14 +124695,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2141e885acf41498e12b7a05d43b6625bb013bbdca14415ec77fa1159a5ee773"
  },
  {
-  "function": "func_802AA41C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Interruption left this claim live while the active working context and current diff are for func_80287258. Releasing the stale claim without compiling it so the intended near-match can be resumed.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796572641.6646354,
-  "score_before": 295,
-  "score_after": 295
- },
- {
   "function": "func_802AFF78",
   "text": "Score 695 (110/110 insns), only tail scheduling/register. I tried get_assembly(focus=mismatch) and compiler_passes via get_function(work); historical revision no longer holds claim.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -124831,14 +124718,6 @@
   "created_at": 1796573170.4429505,
   "score_before": 730,
   "score_after": 730
- },
- {
-  "function": "func_802AA41C",
-  "text": "Rechecked saved best 3d17ddd37f137e96420b at score 295 (113/113 insns). Remaining 13 rows are mainly local placement: target sp18@0x18, sp28@0x28, sp38@0x38; candidate sp18@0x60 and sp28@0x18, plus matrix base-register selection and final lh base $v0. One-struct rebuild of all three arrays scored 3977; local repair probes did not improve 295. Next hypothesis: separate output buffers and a distinct matrix/input buffer/lifetime rather than one aggregate, preserving the existing matrix expressions.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796574015.9221168,
-  "score_before": 295,
-  "score_after": 295
  },
  {
   "function": "func_802C587C",
@@ -129651,15 +129530,6 @@
   "score_after": 1000
  },
  {
-  "function": "func_802AA41C",
-  "text": "Rewrote cleanly (rev b36ac5f6c86f2690e455, score 280, new best): Vec struct + static inline 3x3 mul helper (twin func_802ADA4C style) applied twice; local matrix must be f32 m[4][3] (fixes 0x98 frame). Remaining 7 rows: target computes `addiu s4, s6, %lo(D_80036DF0)` before `addiu s2, sp, 0x18` (ours reversed), plus a couple of register swaps near insns 55/58/97. Next step: try passing &D_80036DF0 via a local pointer hoisted before the loop, or swapping order of a/b declarations.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796705021.6938236,
-  "score_before": 295,
-  "score_after": 280,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
- },
- {
   "function": "func_802856E0",
   "text": "Saved best 35 (rev feb55db29fd171f13d04) rechecked; only residual: second func_80271DE0 result (fb) lands in $f14 vs target $f2. Tried (all worse): passing D_212078[...].f30 directly in first call (490), reusing fa for second result (95: mfc1 a2 moves before lwc1 fa1), swapping fa/fb declaration order (same 35). Next step: give the second result its own block-scoped variable declared inside the if (e.g. `{ f32 fc = func_80271DE0(...); ...}`) while keeping fb for first call arg.",
   "by": "claude-opus-5-5-high-1",
@@ -133638,15 +133508,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2141e885acf41498e12b7a05d43b6625bb013bbdca14415ec77fa1159a5ee773"
  },
  {
-  "function": "func_802AA41C",
-  "text": "Rechecked baseline rev 1a0833335c8f2adafbe3 scores 70 (113=113 insns), only 4 diff rows: (1) swc1 $f6,8($s2) ours row55 vs target row58 (mul_AA41C z-store scheduled 3 rows early - try computing z via temp then storing, or ab experiment); (2) final arg *(s16*)0x216C26: ours lui $a2/lh $a2($a2), target lui $v0/lh $a2($v0). Known fix per accepted knowledge #30064771694: reference as extern s16 D_00216C26 symbol instead of absolute address. Next step: extern s16 D_00216C26; replace *(s16 *)0x216C26 with D_00216C26, compile_patch. Then tackle swc1 z-store order.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796767052.9626143,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
- },
- {
   "function": "func_802856E0",
   "text": "Two near-match variants rechecked: (a) single fb var (rev ae6338c63f716255f19a) score 35 - only fb allocated $f14 instead of target $f2 (7 reg rows 54-83). (b) split temp fb2 for second call result: score 60, fb2 correctly gets $f2, but new reorder: mfc1 $a2,$f21 ours row29 vs target row31 (call1 arg setup, 2 rows). Next step: take variant (b) and flip the mfc1 by reordering statements around call1 setup (e.g. move fs1 = *(f32*)0x214E9C after the 0xA store, or fb load before fs1 load) - judge each with one compile. Declaration order variant also untested.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -135156,14 +135017,6 @@
   "created_at": 1796790926.9667852,
   "score_before": 295,
   "score_after": 295
- },
- {
-  "function": "func_802AA41C",
-  "text": "Deep permuter: score 70 \u2192 70; 0 improvements; 1866 candidates tested; 0 cached skips; 0 rejected; 606s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949675062",
-  "created_at": 1796791040.059461,
-  "score_before": 70,
-  "score_after": 70
  },
  {
   "function": "func_802856E0",
@@ -137478,15 +137331,6 @@
   "score_before": 1000,
   "score_after": 1000,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2141e885acf41498e12b7a05d43b6625bb013bbdca14415ec77fa1159a5ee773"
- },
- {
-  "function": "func_802AA41C",
-  "text": "Baseline 70: only z-store scheduling (ours swc1 f6,8($s2) row55 vs target row58) and final s16 arg lui reg (a2 vs v0). This session: declaring extern s16 D_00216C26 and using it fixed the register rows (lui $v0) but judge score rose to 360 from 2 relocation-rendering rows (symbolic %hi/%lo vs target numeric lui 0x21); advisory says exact-byte verdict unchanged, only the z-store reordered rows remain as real diffs. Move-on budget exhausted by automatic local pass.\nnamed-global s16 (register rows fixed, relocation-rendering +290); prior agents: local repairs best 130\nonly remaining real diffs: mul_AA41C z-store 3 rows early (rows55 vs 58)",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796865236.9980707,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
  },
  {
   "function": "func_802856E0",
@@ -156943,5 +156787,170 @@
   "score_before": 330,
   "score_after": 330,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2092112c25a12e6b1fde2c6956d7a5821430a34b2890b1646590c7fd616ee5d9"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "My rewrite (rev e61428daa5a4) scored 4262, worse than the saved best 1772. It replaced the m2c frame with a flat f32 m[16] array, which the target does not use. Target frame is 0x98 with 6x lwc1 from 0x38($sp) and a 3-float block at 0x18($sp). Next step: start from saved_best (1772), not the m2c candidate. Read get_assembly for the stack layout first, then size the frame to 0x98 before changing the arithmetic.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795507036.1484423,
+  "score_before": 4262,
+  "score_after": 4262,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Saved candidate remains 565; the 16-byte frame gap is not explained by the sp18 scratch array. Increasing sp18 from [1] to [4] yielded 3873 and moved the frame only to -0x90 with changed register allocation. Tried hoisted global address, balanced call references, split loop increment, address-taken temp, narrowed inline offset parameter; none improved baseline. Target has frame -0x98, 7 saved s-registers plus ra and two FP pairs at sp+0x88/0x90. Scratch pointer is sp+0x18 and matrix at sp+0x38; likely some other local/temporary or missed source-level struct accounts for gap. Next step: test an unused but address-taken 16-byte local aggregate while keeping sp18[1], then assess whether FP spills and saved register allocation align.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795731026.8577373,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Flattened rewrite (inline helpers replaced with plain pointer arithmetic) scored 3214, worse than saved best 565. Target frame is 0x98 vs 0x78 in the rewrite; stack slots and saved registers differ throughout. Next step: restore saved_best (565) via get_candidate(base=\"saved_best\"), then add 0x20 bytes of frame with a dead local array before tuning registers.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795849124.8230455,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Verified this session: saved best 308ccded8ff45f5b022f reproduces at score 565 (113 insns, 95.0%). Target frame is 0x98 (ra@0x84, s0..s6 at 0x68..0x80, sdc1 f20/f21 at 0x88/0x90, local array at sp+0x38 passed as $a1). Draft frame is 0x88 with sp+0x28 local, so every stack-slot row follows from the frame size. Earlier attempts that scored worse (flattened rewrite 3214, sp18[4] 3873) changed other things first. Next step: add a dead 0x10 array or extra local so the frame grows to 0x98 and sp38 sits at sp+0x38, then recheck. Do not tune registers until the frame matches.\ncompile of saved best (308ccded8ff45f5b022f) to confirm baseline\nscore 565, unchanged; stack diff dominates (frame 0x88 vs 0x98)",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795956519.5506012,
+  "score_before": 565,
+  "score_after": 565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Best candidate is 543 (down from 565): saved_best with an added unused local `f32 sp_pad[4];` declared after `sp38[9]`. That matches the target frame (addiu $sp,-0x98 and back). Remaining diff: target `addiu $a1,$sp,0x38` (sp38 at 0x38) vs ours at 0x28; the lwc1 rows at 0x38..0x58 follow from that. Tried: moving sp_pad before sp38 scored 683 (worse). Not matched. Next step: keep the 543 candidate, and try moving the sp38 base to +0x38 with a 0x10-byte pad before it (sp18 or sp28 bigger), not a reorder of the existing declarations.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795967285.8148494,
+  "score_before": 565,
+  "score_after": 543,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Stack-layout tries. (1) sp_pad declared after sp38: score 305 (saved best 295). The matrix lands at sp+0x28, target has it at 0x38. The call-arg vec sp28 goes to 0x60, where the target has it at 0x28. (2) One struct {a[4]; b[4]; c[9]; pad[4]}: score 3992, frame 0xa0 vs target 0x98. Next step: from saved_best, resize sp18 to f32[3] and sp28 to f32[4], and drop sp_pad. That aims for sp18@0x18, sp28@0x28, sp38@0x38 with a 0x98 frame.",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796170617.2391863,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Saved C scores 295 (rev bd4501270024719b4590). Tried: (1) swapping sp18/sp28/sp38 declaration order (327); (2) adding sp_pad[4] first with sp38 (445). Both worse. Target frame is 0x98 with sp38 at $sp+0x38, sp28 at 0x28, sp18 at 0x18, and the first differing row is the frame/local layout, which local reordering alone does not reproduce. Next step: test whether the extra 0x10 of frame needs a larger local array (e.g. sp38 declared as an 8-wide block with a 4-float pad in front) or a different callee-saved set, starting from the saved best and not from these reorderings.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796220534.602586,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Compiles now with the raw-address/inline_fn draft (rev 17d1cd9b66a499eb049a, score 327; saved best 295 at rev bd4501270024719b4590). The first mismatch is stack layout: target frame is -0x98 with sp38 at 0x38, sp28 at 0x28, sp18 at 0x18, and the s-register saves at 0x68-0x84. Ours is -0x88 and the locals sit 0x10 lower. Local reordering and sp_pad experiments did not fix it. Next step: make the sp38 (f32[9]) local match the target's offset by declaring 0x10 bytes of extra locals ahead of it, or by using a struct with an explicit pad sized to 0x98 total frame, then re-check the register residual (lui $v0 vs $a2 for the 0x216C26 halfword).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796280692.202696,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best (score 295, revision 3d17ddd37f137e96420b) is the raw-address/inline_fn draft. Residual per prior notes is the frame layout: target frame 0x98 with sp38 at 0x38, sp28 at 0x28, sp18 at 0x18, s-saves at 0x68-0x84. Declaration reordering (327) and an sp_pad[4] first (445) were both worse. Next step: rebuild the locals as one f32 sp18[1]/sp28[3]/sp38[9] block in the target's order so the frame size becomes 0x98, then re-check the lui $v0,0x21 / lh 0x6c26 global load.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796281799.067907,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this session (low effort budget). Saved best 295 at rev 3d17ddd37f137e96420b. Known residual: stack frame layout (target frame 0x98, sp38 at 0x38, sp28 at 0x28, sp18 at 0x18, s-saves 0x68-0x84, fs0/fs0f saved at 0x88/0x90). Next step: rebuild the sp38/sp28/sp18 locals so their offsets match before tuning the matrix loads, which use direct %lo(D_80036DF0)/%lo(D_8002D3C0) addressing.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796282750.8700082,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Verified carried baseline revision 3d17ddd37f137e96420b at score 295. A one-token final argument change from s16* to u16* compiled but remained at score 295; target still has frame/register mismatch (notably target point vector at sp+0x28 and matrix buffer at sp+0x38; candidate codegen puts point vector at sp+0x18 and matrix temp at sp+0x60). Tried moving `sp_pad[4]` before `sp28[3]`, score worsened to 431. Restored saved_best revision 3d17ddd37f137e96420b and left it as current. Further stack-layout declaration changes need a different hypothesis; don't repeat this order change.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796300511.8152068,
+  "score_before": 295,
+  "score_after": 295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 295 (rev 3d17ddd37f137e96420b) rechecked at 295 this session, no new compile. Residual is stack frame layout: target frame 0x98 with sp38 at 0x38, sp28 at 0x28, sp18 at 0x18, s-saves 0x68-0x84, fs0/fs0f saved at 0x88/0x90; also `lui $v0,0x21` / `lh` base register differs from draft's `lui $a2`. Earlier local repairs (12 trials, best 565) and declaration reorder/sp_pad variants did not help. Next step: rebuild the sp38/sp28/sp18 locals in the order that places them at 0x38/0x28/0x18 before tuning matrix loads.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796350145.2015765,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Interruption left this claim live while the active working context and current diff are for func_80287258. Releasing the stale claim without compiling it so the intended near-match can be resumed.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796572641.6646354,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Rechecked saved best 3d17ddd37f137e96420b at score 295 (113/113 insns). Remaining 13 rows are mainly local placement: target sp18@0x18, sp28@0x28, sp38@0x38; candidate sp18@0x60 and sp28@0x18, plus matrix base-register selection and final lh base $v0. One-struct rebuild of all three arrays scored 3977; local repair probes did not improve 295. Next hypothesis: separate output buffers and a distinct matrix/input buffer/lifetime rather than one aggregate, preserving the existing matrix expressions.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796574015.9221168,
+  "score_before": 295,
+  "score_after": 295
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Rewrote cleanly (rev b36ac5f6c86f2690e455, score 280, new best): Vec struct + static inline 3x3 mul helper (twin func_802ADA4C style) applied twice; local matrix must be f32 m[4][3] (fixes 0x98 frame). Remaining 7 rows: target computes `addiu s4, s6, %lo(D_80036DF0)` before `addiu s2, sp, 0x18` (ours reversed), plus a couple of register swaps near insns 55/58/97. Next step: try passing &D_80036DF0 via a local pointer hoisted before the loop, or swapping order of a/b declarations.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796705021.6938236,
+  "score_before": 295,
+  "score_after": 280,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Rechecked baseline rev 1a0833335c8f2adafbe3 scores 70 (113=113 insns), only 4 diff rows: (1) swc1 $f6,8($s2) ours row55 vs target row58 (mul_AA41C z-store scheduled 3 rows early - try computing z via temp then storing, or ab experiment); (2) final arg *(s16*)0x216C26: ours lui $a2/lh $a2($a2), target lui $v0/lh $a2($v0). Known fix per accepted knowledge #30064771694: reference as extern s16 D_00216C26 symbol instead of absolute address. Next step: extern s16 D_00216C26; replace *(s16 *)0x216C26 with D_00216C26, compile_patch. Then tackle swc1 z-store order.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796767052.9626143,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Deep permuter: score 70 \u2192 70; 0 improvements; 1866 candidates tested; 0 cached skips; 0 rejected; 606s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949675062",
+  "created_at": 1796791040.059461,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Baseline 70: only z-store scheduling (ours swc1 f6,8($s2) row55 vs target row58) and final s16 arg lui reg (a2 vs v0). This session: declaring extern s16 D_00216C26 and using it fixed the register rows (lui $v0) but judge score rose to 360 from 2 relocation-rendering rows (symbolic %hi/%lo vs target numeric lui 0x21); advisory says exact-byte verdict unchanged, only the z-store reordered rows remain as real diffs. Move-on budget exhausted by automatic local pass.\nnamed-global s16 (register rows fixed, relocation-rendering +290); prior agents: local repairs best 130\nonly remaining real diffs: mul_AA41C z-store 3 rows early (rows55 vs 58)",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796865236.9980707,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_802AA41C",
+  "text": "Saved 10 revision 7db7b09ed32a96804d91 with original SN64 flags. Keep p=&a after global pointer assignment and compute first product before storing p->z. Earlier pointer scored 220, direct a 3977. Only lui/lh base a2 vs v0 remains. Baseline volatile scalar 680 (lhu+shifts), extern 360, promoted/old style call, base indexing, local pointer and i reuse unchanged. Try aggregate field addressing for last load.",
+  "by": "codex-gpt-6.3-astra-high-89",
+  "created_at": 1797814269.7829301,
+  "score_before": 70,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
  }
 ]
