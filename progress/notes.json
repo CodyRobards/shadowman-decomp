@@ -51907,15 +51907,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b3a38ad2c1846e58d8baceb3264212056565b2fa8524b944035cd3362c189278"
  },
  {
-  "function": "func_8011BA50",
-  "text": "Saved best 2060 rechecked; no local repairs available for floating point scheduling. Two source rewrites worsened to 3990 and 3595; restored saved best. First remaining block has incorrect FP zero constant register allocation (target mtc1 zero -> f1 and conditional bc1fl/bc1tl; candidate uses f3 and bc1f), followed by scheduling/control-flow differences. Next step: establish the original signature/float constant idiom using another matched routine in this unit or inspect a direct source twin, then adjust zero/local reuse to force f1 while preserving bc1 likely/unlikely branches.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795712773.566734,
-  "score_before": 2060,
-  "score_after": 2060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
- },
- {
   "function": "func_80241C88",
   "text": "Saved best 3635 (machine-draft-based candidate with __repair_store temporaries, kept as the best). My clean rewrite without repair temporaries scored 4810, worse. Target is 75 insns; the main missing pattern is seven `mov.s` register copies of float fields (e.g. $f1\u2190$f0) that the C does not produce, plus the early six-float load ordering (lwc1 $f3,0xc; $f5,0x10; $f2,0; $f0,0x18; $f4,4). Next step: keep the saved best, then try introducing float temporaries that mirror the target's load order (load 0x0C, 0x10, 0x00, 0x18, 0x04 first, then compute the stored differences) instead of reading the fields inline.",
   "by": "claude-haiku-low-3",
@@ -56180,15 +56171,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
  },
  {
-  "function": "func_8011BA50",
-  "text": "Re-verified saved best (rev 180d584635ff53f9e43a) at score 2060; target 90 insns vs 86. Remaining diff: target has mov.s $f0,$f1 x5, mtc1 $zero,$f1 and bc1tl .L8c where candidate has mtc1 $zero,$f3 and bc1f .L148. Already tried and worse: 3990 and 3595 source rewrites. Next step: test whether the original branch is bc1tl by restructuring the first zero-compare as an `if (!(a == 0.0f))` style branch, or try a float-zero local staged through a struct field to steer $f1 vs $f3.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795729277.832283,
-  "score_before": 2060,
-  "score_after": 2060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
- },
- {
   "function": "func_80113BE0",
   "text": "Stalled at 425 (95.5%, 95 insns each). One compile of the inherited candidate: unchanged. Remaining diff is the start of the polynomial branch: target does `mul.s $f3,$f12,$f12` (xx) before `lui $v0,%hi(D_001024B0)`, with a delay-slot nop; ours emits the lui first and the mul.s into $f0, so $f2/$f3 and the ldc1 pairs are swapped. Next step: move the `xx = b*b` computation ahead of the table pointer use, or stage D_1024B0 through a local f64 table pointer, then recheck the single lwc1 at ($sp) (the arg spill).",
   "by": "claude-haiku-low-6",
@@ -56462,15 +56444,6 @@
   "score_before": 26005,
   "score_after": 26005,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "func_8011BA50",
-  "text": "Saved best remains 2060, verified after restoring. Six compiles: two neutral (no-op address and nested if), local conversion variant was worse at 2450; a sign return rewrite was 2460; final double comparison/goto rewrite was 2400 but substantially changed registers and branch structure, so rejected. Target early block needs preserve arg0 in $f12 and arg1 in $f20 once (target mov.s $f20,$f14), zero constant in f1 for comparing $f12; sign test has bc1fl with cvt.d.s delay; then conversion equality has bc1tl. Current compiler keeps moving arg0 to f2 and zero to f4 due to source lifetimes. Need restructure with localized comparisons and explicit goto labels close to target CFG rather than high level nested ifs.\nTried restoring source and branching on f64 equality via explicit goto; score 2400 (worse), with candidate duplicated mov.s f20/f14 and branch pattern bc1fl + bc1f.\nSaved 2060 kept. Last source form moved one compare closer but caused more register differences.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795730347.8296983,
-  "score_before": 2060,
-  "score_after": 2060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
  },
  {
   "function": "func_80116010",
@@ -66100,15 +66073,6 @@
   "score_before": 645,
   "score_after": 645,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2da000351637cedb69b9310dfcccbf56942eb6d3632817cc3ce0fce44a5faabe"
- },
- {
-  "function": "func_8011BA50",
-  "text": "Measured this session: candidate scores 2045 (77.2%; the saved 2060 is historical). Remaining diff: target uses a `mtc1 $zero,$f1` zero register with `mov.s $f0,$f1` x5 and `bc1tl .L8c`; ours uses $f3 and `bc1f .L148`, plus an extra `mov.s $f4,$f3`. Stopped for low effort budget, no further compiles. Next step: rewrite the outer `var_f12 != 0.0f` test so the zero compare sits in the else arm (bc1tl to .L8c), and reuse the zero constant for the return value so $f1 holds it.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795838071.7252948,
-  "score_before": 2045,
-  "score_after": 2045,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
  },
  {
   "function": "func_80114F90",
@@ -75878,14 +75842,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
-  "function": "func_8011BA50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Released unworked: the saved draft is a goto-heavy m2c rewrite (best 2060), and earlier agents recorded the float zero register and branch-layout residual. Left for a fresh pass.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795940338.261311,
-  "score_before": 1810,
-  "score_after": 1810
- },
- {
   "function": "func_801038FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). The saved draft does not compile: func_80103E10 is called with the wrong arguments and D_8004AD84/D_8004AD88 are undeclared. Next step: confirm the func_80103E10 signature from get_function(section=\"brief\"), fix the undeclared globals, then compile once and compare the stack slots against saved best 1281 (c0fe0681fe9aa9440510).",
   "by": "claude-haiku-low-9",
@@ -85469,15 +85425,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2da000351637cedb69b9310dfcccbf56942eb6d3632817cc3ce0fce44a5faabe"
  },
  {
-  "function": "func_8011BA50",
-  "text": "Tried one rewrite (block-scoped temps, plain do-while loops, no goto-pinned loop): scored 1975, worse than saved best 1810. Residual is the float zero register ($f1 via mtc1 $zero vs ours $f4) and the bc1tl .L8c vs bc1f branch layout. Next step: start from saved best 1810, not this revision, and test a rewrite of the outer `var_f12 != 0.0f` test so the zero compare is emitted before the first branch.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795971645.8808267,
-  "score_before": 1810,
-  "score_after": 1810,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
- },
- {
   "function": "func_8011B670",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved draft uses raw `*(f64 *)0x1028xx` address literals that sn-n64-281 rejects (two prior agents noted this). Next step: write C from get_assembly using extern-named constants for the 0x001028xx values, then compile once to check the residual (div.d operand $f2/$f3/$f4 register choice).",
   "by": "claude-haiku-low-10",
@@ -93320,15 +93267,6 @@
   "created_at": 1796192334.2023547,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_8011BA50",
-  "text": "pow(x,y). Saved best 245 (rev 868c17a8a5aeb421c6fd), 90/90 insns, only FP register rows plus one mov.s/nop. Shape: `if (x!=0 && y==0) return K10;` casts *(const f32*)0x102A10/14/18; positive loop `f32 old1; y-=K14; z=x; while((old1=y, y-=K14, old1)!=0) x*=z;`, negative same with += K18, r/=x. With plain 1.0f literals and `while (y-- != 0.0f)` registers/instructions all match (score 900, 6 rows) but literals land in unmapped .rdata. Statement-expression in the while condition breaks loop-test duplication (2160). Next step: in the casts version keep the constant in an explicit per-branch local for the negative branch only (target copies r's load $f1 into $f4: e.g. `f32 k; r = K18; k = r;`), and for the positive branch try declaring z before old1 / assigning z=x before the first subtraction to get const in $f2, z in $f1.",
-  "by": "claude-sonnet-5-5-low-2",
-  "created_at": 1796192350.2713275,
-  "score_before": 2060,
-  "score_after": 245,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
  },
  {
   "function": "func_8011C350",
@@ -113143,15 +113081,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4d810ccee91dd85fa7cb69514e9ad2615a63e4b1b98c20a609d0e01d0a70c3a1"
  },
  {
-  "function": "func_8011BA50",
-  "text": "Current score 100 verified. Explicit shared step and do-break loops scored 135, split initial decrements 245, simple predecrement loop 755, positive 1.0f literal 435 and unresolved pool references. The literal does get $f2 for the step. Next step: test assignment of the raw-address step inside the first decrement to retain the inline expression and encourage a shared $f2 lifetime.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796351336.4333665,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
- },
- {
   "function": "func_802CC720",
   "text": "Tried the sqrt residual fix: replacing the sqrtf-as-fabsf macro with __builtin_sqrtf (rev d2404df887c0044e42dd) scores 3010, worse than saved best 470. It emits two out-of-line `jal sqrtf` calls with c.eq.s NaN checks, the same problem the handoff recorded. The target uses an inline `sqrt.s`, so the builtin used here is not the inlining form. Saved best 470 (rev 8ea43d6c514ab506058f) stays the baseline. Next step: test a float-typed builtin path that avoids the NaN fallback (for example a local f32 sqrt with -fno-math-errno-equivalent form), or accept the fabs draft and fix the first-block operand order.",
   "by": "claude-haiku-low-38",
@@ -132907,15 +132836,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6c9c36318f22dc6fe813851ebfd2a105f3b519ebd895869d35f3487ac868e90d"
  },
  {
-  "function": "func_8011BA50",
-  "text": "Score 100 near-match. Only diffs: FP regalloc in both decrement/increment loops and bc1t offsets off by 1 word (target 0x18/0x08 vs ours 0x17/0x07). Tried 6 local repairs on ecc98ca3: branch_orientation 2550, local_web_split 120, target_call_arity 100 (=), float_constant_loop_pin 270, independent_statement_swap 100 (=), guard_inversion 1015. Loop shapes currently: y-=K; z=x; while((old1=y, y-=K, old1)!=0) x*=z; and symmetric y+=K loop with z=inline_fn(), z/=x. The constant is loaded inside loop each iteration in target ($f2 first loop, $f4/$f1 second) - ours loads to $f0 first loop. Next step: try declaring the decrement/increment constants as named f32 locals before loop (e.g. f32 step = *((f32*)0x102A14);) or as function-scope temps declared before z, to steer FP allocator to $f2/$f4 and restore branch distance; also try writing loops as for(;;) with inline break vs do-while form.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796764252.7786365,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
- },
- {
   "function": "func_8011C350",
   "text": "Score improved 425->235 (revision 4e0a0970 / fe88b4dd identical output) by replacing literal-constant loop arms with named locals: f64 zc,step declared in else block; zc=*(f64*)0x102B58; if(zc<y){ step=*(f64*)0x102B60; y-=step; base=x; while((t1=y,y-=step,t1!=zc)) x*=base; } else { step=*(f64*)0x102B68; result=step; while((t=y,y+=step,t!=zc)) result/=x; x=result; }. This fixed zero=$f3, step=$f2, base=$f1. Remaining 9 diffs: (1) trunc.w.d $f5 target vs $f4 ours (rows 5-6) - likely pseudo-count/allocation order; try declaring zc/step at function scope. (2) Target has two loop copies ours lacks: mov.d $f4,$f3 in bc1f-else delay slot (bottom loop cmp uses $f4) and mov.d $f2,$f3 in else arm (bottom cmp uses $f2; step copy is mov.d $f4,$f1 target vs ours $f2,$f1); ours compares directly against $f3 both arms and is missing mov.d $f0,$f20 before else pre-loop c.eq. A per-arm zl=zc local was coalesced (no effect, still 235); statement swaps zl/base also 235. Next step: restore do{...}while(0) wrappers from the 425 candidate around pre-loop statements combined with named zc/step (wrappers generated copies in 425 version, wrong regs), or try loop condition spelling against a fresh literal load *0x102B58 to force a second pseudo/copy. Do NOT use y--/y++ (1695, pulls 1.0 from wrong pool) or clean early-return rewrite (670).\n\n235 near-match (best now, was 425). Named zc/step locals fixed main FP regs ($f3 zero, $f2 step, $f1 base). Remaining: trunc reg $f5 vs $f4; target loop copies mov.d $f4,$f3 (first arm) and mov.d $f2,$f3 (else arm) missing in ours; else step copy $f4 vs ours $f2. zl=zc locals and statement swaps tried: identical 235 (coalesced).",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -134673,14 +134593,6 @@
   "created_at": 1796785947.0439267,
   "score_before": 407,
   "score_after": 407
- },
- {
-  "function": "func_8011BA50",
-  "text": "Deep permuter: score 100 \u2192 100; 0 improvements; 1379 candidates tested; 0 cached skips; 0 rejected; 533s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949675724",
-  "created_at": 1796786130.450728,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_802A290C",
@@ -136778,15 +136690,6 @@
   "score_before": 405,
   "score_after": 405,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
- },
- {
-  "function": "func_8011BA50",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 49; 36 differing rows (1 opcode, 2 register, 1 branch target, 16 reordered, 7 inserted, 9 deleted; advisory).\nTarget: c.lt.s $f3, $f20\nCandidate: c.le.s $f20, $f3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mov.s $f12, $f0\n  = mtc1 $zero, $f3\n| T: c.lt.s $f3, $f20 | C: c.le.s $f20, $f3\n  = nop\ni T: bc1f .L118 | C: bc1f .L110\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nPositive loop SOLVED by pinning constant: replace `y -= inline_fn2(); ... y -= *((const f32*)0x102A14)` with block-local `f32 one = *((const f32*)0x102A14); y -= one; while((old1=y, y-=one, old1)!=0)`. Alone: 100->135 but positive loop bytes perfect; only negative loop rows remain. Negative loop: (a) `one` pin + `z=one; y+=one` gives pin copy but in $f2 not $f4, no zero copy, missing mov.s $f0,$f20 (score 130, 6 rows). (b) `y+=z` in condition (z=inline_fn()) gives zero copy mov.s $f2,$f3 and mov.s $f0,$f20 correctly, only 4 diff rows, but no pin copy mov.s $f4,$f1 and div scheduled before loop add (score 460). Target needs BOTH pin copy $f4=$f1 and zero copy $f2=$f3. Tried and failed: block/function-scope zero var (identical output or regressed entry trunc reg), declaration-order perms of one/zero/old2 (identical), negative pre-step y+=one (490), y+=z with one=z (130 same as one-pin), function-scope zero assigned before branch (305, broke positive). Next step: find a spelling where loop addend is the variant z but compiler still pins initial z into a second register (e.g. addend variable assigned from z inside body, or body recomputes z from invariant) while keeping div in bc1f delay slot.\npositive one-pin (fixes positive loop, 135); negative one-pin z=one,y+=one (pin copy in $f2, score 130); negative y+=z (zero copy $f2 correct, no pin copy, score 460/4 rows)\nno better than saved 100; best exploratory 130 with only negative-loop register rows differing",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796861662.281867,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
  },
  {
   "function": "func_8011C350",
@@ -142766,15 +142669,6 @@
   "score_after": 2100
  },
  {
-  "function": "func_8011BA50",
-  "text": "Verified current candidate at score 100 (90 insns, same count). Remaining 12 rows are pure float register allocation in the two scaling loops: target keeps the positive step in $f2 (lwc1 f2,0x2a14; sub f20,f20,f2; mov.s f0,f20) and uses a separate $f4/$f1 for the negative loop; candidate reuses $f0/$f2 and reorders mov.s. 35 patches + 23 local repairs have been tried at this best. No C-level lever identified; needs a register-allocation insight (e.g. distinct named step locals) that has not been found.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796940823.597469,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
- },
- {
   "function": "func_8011C350",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Best 55: 11 register rows, all zc/base swap (target zc=$f3, copy $f4, base=$f1; candidate zc=$f4, base=$f3). Already tried with identical output: declaration-order permutations, block-local base, run_weight_scope/zero_guard local repairs; 26 local repairs + 14 patches. The 425 note about a narrower early-return rewrite is a different, worse candidate - start from the 55 saved best.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -142881,14 +142775,6 @@
   "created_at": 1796942300.7870178,
   "score_before": 2100,
   "score_after": 2100
- },
- {
-  "function": "func_8011BA50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Near-match 100 (90 insns, same count), rev ecc98ca3. Remaining 12 rows are float register allocation in the two scaling loops: target positive loop step in $f2 with $f3/$f4 zeros, negative loop step in $f4 and accumulator $f1; candidate reuses $f0/$f2 and reorders the mov.s. 33 compiles + 23 local repairs + 35 patches at this best, permuter finished - far past the move-on threshold. No concrete C lever identified; a fresh idea would have to target the per-loop pseudo priorities (distinct step constants / live-range lengths), not the expression shape.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796942378.9428773,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_8011C350",
@@ -143018,15 +142904,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:bdf003b9faf3f82b68d9148084767f99299ca4db0ae6a692a5e2caa6f0686674"
- },
- {
-  "function": "func_8011BA50",
-  "text": "Tried the handoff's untested next step: separate named locals `f32 step = *((const f32*)0x102A14/0x102A18)` used for the pre-loop decrement, the while condition and (negative loop) `z = step`. Judged score 130 vs saved best 100 (target 90 insns, candidate 89): the positive loop then loads step once into a long-lived reg (good), but the negative loop lost the `mov.s $f4, $f1` copy and the following rows shifted ($f2 instead of $f4/$f0), with a different bc1f target. So the named-local unification fixes the positive-loop duplicate copy but breaks the negative-loop f1/f4 split. Next idea: name the step local ONLY in the positive loop, keep `z = inline_fn()` and the inline 0x102A18 expression in the negative loop. Best remains revision ecc98ca3 at 100.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796943447.2112315,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
  },
  {
   "function": "func_802228F0",
@@ -148760,14 +148637,6 @@
   "created_at": 1797482054.5664787,
   "score_before": 180,
   "score_after": 180
- },
- {
-  "function": "func_8011BA50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Backend for SOURCE-SUBMITTING tools was DOWN this session: compile_and_diff (x4), compile_patch, compile_variants, score_permutations, try_local_repairs-with-variants all returned generic tool.execution errors. Read-only tools, prove_chain, compiler_passes, compile_family worked. Rechecked baseline = 100, rev ecc98ca3bdf61a7568a4. last_diff (3 regalloc + 1 reordered), exact rows: TARGET `lui $at,0x10; lwc1 $f2,0x2a14($at); sub.s $f20,$f20,$f2; mov.s $f0,$f20; ... sub.s $f20,$f20,$f2` vs CANDIDATE `lui $at,0x10; lwc1 $f0,0x2a14($at); sub.s $f20,$f20,$f0; mov.s $f2,$f0; mov.s $f0,$f20; ... sub.s $f20,$f20,$f2`. So the +0x102A14 step is one pseudo in $f2 in the target, but TWO pseudos in the candidate ($f0 pre-loop, $f2 in-loop) bridged by an extra mov.s. greg priorities: pseudo84 (3 refs,10 live,prio .300)->$f0; pseudos 120/105/111/116 (3 refs,5-7 live,prio .43-.60)->$f2; pseudo99 (6 refs,38 live,.316)->$f3; pseudo106 (3 refs,32 live,.094)->$f4. prove_chain(40 judged) stayed at 100; try_local_repairs with scratch_role_reuse/parameter_carriers/dead_copy_source found nothing applicable. UNTESTED: make the step a single named local `f32 step = *((const f32 *)0x102A14);` used in BOTH `y -= step` and the while condition, so CSE keeps one pseudo across the loop and it can allocate $f2; similarly `f32 step2 = *((const f32 *)0x102A18)` for the negative branch (target's negative accumulator is $f1, step copy $f4). Do NOT change the tuned inline_fn/inline_fn2 helpers or other structure while chasing these 4 rows.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797482105.5246089,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_8011C4D0",
@@ -156952,5 +156821,136 @@
   "score_before": 70,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:53e7693aa7e6c4dacc99b17c35bbdeeef96b82dc6b81942ccb90fb9462dadb32"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Saved best 2060 rechecked; no local repairs available for floating point scheduling. Two source rewrites worsened to 3990 and 3595; restored saved best. First remaining block has incorrect FP zero constant register allocation (target mtc1 zero -> f1 and conditional bc1fl/bc1tl; candidate uses f3 and bc1f), followed by scheduling/control-flow differences. Next step: establish the original signature/float constant idiom using another matched routine in this unit or inspect a direct source twin, then adjust zero/local reuse to force f1 while preserving bc1 likely/unlikely branches.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795712773.566734,
+  "score_before": 2060,
+  "score_after": 2060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Re-verified saved best (rev 180d584635ff53f9e43a) at score 2060; target 90 insns vs 86. Remaining diff: target has mov.s $f0,$f1 x5, mtc1 $zero,$f1 and bc1tl .L8c where candidate has mtc1 $zero,$f3 and bc1f .L148. Already tried and worse: 3990 and 3595 source rewrites. Next step: test whether the original branch is bc1tl by restructuring the first zero-compare as an `if (!(a == 0.0f))` style branch, or try a float-zero local staged through a struct field to steer $f1 vs $f3.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795729277.832283,
+  "score_before": 2060,
+  "score_after": 2060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Saved best remains 2060, verified after restoring. Six compiles: two neutral (no-op address and nested if), local conversion variant was worse at 2450; a sign return rewrite was 2460; final double comparison/goto rewrite was 2400 but substantially changed registers and branch structure, so rejected. Target early block needs preserve arg0 in $f12 and arg1 in $f20 once (target mov.s $f20,$f14), zero constant in f1 for comparing $f12; sign test has bc1fl with cvt.d.s delay; then conversion equality has bc1tl. Current compiler keeps moving arg0 to f2 and zero to f4 due to source lifetimes. Need restructure with localized comparisons and explicit goto labels close to target CFG rather than high level nested ifs.\nTried restoring source and branching on f64 equality via explicit goto; score 2400 (worse), with candidate duplicated mov.s f20/f14 and branch pattern bc1fl + bc1f.\nSaved 2060 kept. Last source form moved one compare closer but caused more register differences.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795730347.8296983,
+  "score_before": 2060,
+  "score_after": 2060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Measured this session: candidate scores 2045 (77.2%; the saved 2060 is historical). Remaining diff: target uses a `mtc1 $zero,$f1` zero register with `mov.s $f0,$f1` x5 and `bc1tl .L8c`; ours uses $f3 and `bc1f .L148`, plus an extra `mov.s $f4,$f3`. Stopped for low effort budget, no further compiles. Next step: rewrite the outer `var_f12 != 0.0f` test so the zero compare sits in the else arm (bc1tl to .L8c), and reuse the zero constant for the return value so $f1 holds it.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795838071.7252948,
+  "score_before": 2045,
+  "score_after": 2045,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Released unworked: the saved draft is a goto-heavy m2c rewrite (best 2060), and earlier agents recorded the float zero register and branch-layout residual. Left for a fresh pass.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795940338.261311,
+  "score_before": 1810,
+  "score_after": 1810
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Tried one rewrite (block-scoped temps, plain do-while loops, no goto-pinned loop): scored 1975, worse than saved best 1810. Residual is the float zero register ($f1 via mtc1 $zero vs ours $f4) and the bc1tl .L8c vs bc1f branch layout. Next step: start from saved best 1810, not this revision, and test a rewrite of the outer `var_f12 != 0.0f` test so the zero compare is emitted before the first branch.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795971645.8808267,
+  "score_before": 1810,
+  "score_after": 1810,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "pow(x,y). Saved best 245 (rev 868c17a8a5aeb421c6fd), 90/90 insns, only FP register rows plus one mov.s/nop. Shape: `if (x!=0 && y==0) return K10;` casts *(const f32*)0x102A10/14/18; positive loop `f32 old1; y-=K14; z=x; while((old1=y, y-=K14, old1)!=0) x*=z;`, negative same with += K18, r/=x. With plain 1.0f literals and `while (y-- != 0.0f)` registers/instructions all match (score 900, 6 rows) but literals land in unmapped .rdata. Statement-expression in the while condition breaks loop-test duplication (2160). Next step: in the casts version keep the constant in an explicit per-branch local for the negative branch only (target copies r's load $f1 into $f4: e.g. `f32 k; r = K18; k = r;`), and for the positive branch try declaring z before old1 / assigning z=x before the first subtraction to get const in $f2, z in $f1.",
+  "by": "claude-sonnet-5-5-low-2",
+  "created_at": 1796192350.2713275,
+  "score_before": 2060,
+  "score_after": 245,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Current score 100 verified. Explicit shared step and do-break loops scored 135, split initial decrements 245, simple predecrement loop 755, positive 1.0f literal 435 and unresolved pool references. The literal does get $f2 for the step. Next step: test assignment of the raw-address step inside the first decrement to retain the inline expression and encourage a shared $f2 lifetime.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796351336.4333665,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Score 100 near-match. Only diffs: FP regalloc in both decrement/increment loops and bc1t offsets off by 1 word (target 0x18/0x08 vs ours 0x17/0x07). Tried 6 local repairs on ecc98ca3: branch_orientation 2550, local_web_split 120, target_call_arity 100 (=), float_constant_loop_pin 270, independent_statement_swap 100 (=), guard_inversion 1015. Loop shapes currently: y-=K; z=x; while((old1=y, y-=K, old1)!=0) x*=z; and symmetric y+=K loop with z=inline_fn(), z/=x. The constant is loaded inside loop each iteration in target ($f2 first loop, $f4/$f1 second) - ours loads to $f0 first loop. Next step: try declaring the decrement/increment constants as named f32 locals before loop (e.g. f32 step = *((f32*)0x102A14);) or as function-scope temps declared before z, to steer FP allocator to $f2/$f4 and restore branch distance; also try writing loops as for(;;) with inline break vs do-while form.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796764252.7786365,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Deep permuter: score 100 \u2192 100; 0 improvements; 1379 candidates tested; 0 cached skips; 0 rejected; 533s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949675724",
+  "created_at": 1796786130.450728,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 49; 36 differing rows (1 opcode, 2 register, 1 branch target, 16 reordered, 7 inserted, 9 deleted; advisory).\nTarget: c.lt.s $f3, $f20\nCandidate: c.le.s $f20, $f3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mov.s $f12, $f0\n  = mtc1 $zero, $f3\n| T: c.lt.s $f3, $f20 | C: c.le.s $f20, $f3\n  = nop\ni T: bc1f .L118 | C: bc1f .L110\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nPositive loop SOLVED by pinning constant: replace `y -= inline_fn2(); ... y -= *((const f32*)0x102A14)` with block-local `f32 one = *((const f32*)0x102A14); y -= one; while((old1=y, y-=one, old1)!=0)`. Alone: 100->135 but positive loop bytes perfect; only negative loop rows remain. Negative loop: (a) `one` pin + `z=one; y+=one` gives pin copy but in $f2 not $f4, no zero copy, missing mov.s $f0,$f20 (score 130, 6 rows). (b) `y+=z` in condition (z=inline_fn()) gives zero copy mov.s $f2,$f3 and mov.s $f0,$f20 correctly, only 4 diff rows, but no pin copy mov.s $f4,$f1 and div scheduled before loop add (score 460). Target needs BOTH pin copy $f4=$f1 and zero copy $f2=$f3. Tried and failed: block/function-scope zero var (identical output or regressed entry trunc reg), declaration-order perms of one/zero/old2 (identical), negative pre-step y+=one (490), y+=z with one=z (130 same as one-pin), function-scope zero assigned before branch (305, broke positive). Next step: find a spelling where loop addend is the variant z but compiler still pins initial z into a second register (e.g. addend variable assigned from z inside body, or body recomputes z from invariant) while keeping div in bc1f delay slot.\npositive one-pin (fixes positive loop, 135); negative one-pin z=one,y+=one (pin copy in $f2, score 130); negative y+=z (zero copy $f2 correct, no pin copy, score 460/4 rows)\nno better than saved 100; best exploratory 130 with only negative-loop register rows differing",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796861662.281867,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Verified current candidate at score 100 (90 insns, same count). Remaining 12 rows are pure float register allocation in the two scaling loops: target keeps the positive step in $f2 (lwc1 f2,0x2a14; sub f20,f20,f2; mov.s f0,f20) and uses a separate $f4/$f1 for the negative loop; candidate reuses $f0/$f2 and reorders mov.s. 35 patches + 23 local repairs have been tried at this best. No C-level lever identified; needs a register-allocation insight (e.g. distinct named step locals) that has not been found.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796940823.597469,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Near-match 100 (90 insns, same count), rev ecc98ca3. Remaining 12 rows are float register allocation in the two scaling loops: target positive loop step in $f2 with $f3/$f4 zeros, negative loop step in $f4 and accumulator $f1; candidate reuses $f0/$f2 and reorders the mov.s. 33 compiles + 23 local repairs + 35 patches at this best, permuter finished - far past the move-on threshold. No concrete C lever identified; a fresh idea would have to target the per-loop pseudo priorities (distinct step constants / live-range lengths), not the expression shape.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796942378.9428773,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "Tried the handoff's untested next step: separate named locals `f32 step = *((const f32*)0x102A14/0x102A18)` used for the pre-loop decrement, the while condition and (negative loop) `z = step`. Judged score 130 vs saved best 100 (target 90 insns, candidate 89): the positive loop then loads step once into a long-lived reg (good), but the negative loop lost the `mov.s $f4, $f1` copy and the following rows shifted ($f2 instead of $f4/$f0), with a different bc1f target. So the named-local unification fixes the positive-loop duplicate copy but breaks the negative-loop f1/f4 split. Next idea: name the step local ONLY in the positive loop, keep `z = inline_fn()` and the inline 0x102A18 expression in the negative loop. Best remains revision ecc98ca3 at 100.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796943447.2112315,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:28ce98c301c21402d5ed413abc8ab6ec066f041d917f16df49b05051db3cdd31"
+ },
+ {
+  "function": "func_8011BA50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Backend for SOURCE-SUBMITTING tools was DOWN this session: compile_and_diff (x4), compile_patch, compile_variants, score_permutations, try_local_repairs-with-variants all returned generic tool.execution errors. Read-only tools, prove_chain, compiler_passes, compile_family worked. Rechecked baseline = 100, rev ecc98ca3bdf61a7568a4. last_diff (3 regalloc + 1 reordered), exact rows: TARGET `lui $at,0x10; lwc1 $f2,0x2a14($at); sub.s $f20,$f20,$f2; mov.s $f0,$f20; ... sub.s $f20,$f20,$f2` vs CANDIDATE `lui $at,0x10; lwc1 $f0,0x2a14($at); sub.s $f20,$f20,$f0; mov.s $f2,$f0; mov.s $f0,$f20; ... sub.s $f20,$f20,$f2`. So the +0x102A14 step is one pseudo in $f2 in the target, but TWO pseudos in the candidate ($f0 pre-loop, $f2 in-loop) bridged by an extra mov.s. greg priorities: pseudo84 (3 refs,10 live,prio .300)->$f0; pseudos 120/105/111/116 (3 refs,5-7 live,prio .43-.60)->$f2; pseudo99 (6 refs,38 live,.316)->$f3; pseudo106 (3 refs,32 live,.094)->$f4. prove_chain(40 judged) stayed at 100; try_local_repairs with scratch_role_reuse/parameter_carriers/dead_copy_source found nothing applicable. UNTESTED: make the step a single named local `f32 step = *((const f32 *)0x102A14);` used in BOTH `y -= step` and the while condition, so CSE keeps one pseudo across the loop and it can allocate $f2; similarly `f32 step2 = *((const f32 *)0x102A18)` for the negative branch (target's negative accumulator is $f1, step copy $f4). Do NOT change the tuned inline_fn/inline_fn2 helpers or other structure while chasing these 4 rows.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797482105.5246089,
+  "score_before": 100,
+  "score_after": 100
  }
 ]

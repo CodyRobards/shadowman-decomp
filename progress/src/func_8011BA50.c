@@ -14,6 +14,8 @@ f32 func_8011BA50(f32 x, f32 y)
 {
   s32 n = (s32) y;
   f32 z;
+f32 __repair_phase_z;
+  f32 unit;
   if ((x != 0.0f) && (y == 0.0f))
   {
     return *((const f32 *) 0x102A10);
@@ -37,9 +39,10 @@ f32 func_8011BA50(f32 x, f32 y)
     if (y > 0.0f)
   {
     f32 old1;
-    y -= inline_fn2();
+    unit = inline_fn2();
+    y -= unit;
     z = x;
-    while (((old1 = y, y -= *((const f32 *) 0x102A14), old1)) != 0.0f)
+    while (((old1 = y, y -= unit, old1)) != 0.0f)
     {
       x *= z;
     }
@@ -47,16 +50,19 @@ f32 func_8011BA50(f32 x, f32 y)
   }
   else
   {
-    f32 old2;
+    f32 old2, next;
     f32 step = *((const f32 *) 0x102A18);
-    z = step;
-    while (((old2 = y, y += step, old2)) != 0.0f)
+    __repair_phase_z = step;
+    if ((next = y + step, old2 = y, y = next, old2) != 0.0f)
     {
-      z /= x;
+      unit = 0.0f;
+      do { __repair_phase_z /= x; } while (((next = y + step, old2 = y, y = next, old2)) != unit);
     }
 
-    x = z;
+    x = __repair_phase_z;
   }
   return x;
 }
+
+
 
