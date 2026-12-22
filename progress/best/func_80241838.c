@@ -24,7 +24,6 @@ extern Vec3 D_8005EA30;
 extern s32 D_8006A5B0;
 
 void func_80241838(Vec3 *arg0, Vec3 *arg1, f32 arg2, State *arg3) {
-    f32 dist, extent, dz;
     arg3->a.x = arg0->x - D_8005EA30.x;
     arg3->a.y = arg0->y - D_8005EA30.y;
     arg3->a.z = arg0->z - D_8005EA30.z;
@@ -41,23 +40,22 @@ void func_80241838(Vec3 *arg0, Vec3 *arg1, f32 arg2, State *arg3) {
     arg3->diff.x = arg3->b.x - arg3->a.x;
     arg3->bPlus.x = arg3->b.x + arg2;
     arg3->diff.y = arg3->b.y - arg3->a.y;
-    arg3->diff.z = dz = *(volatile f32 *)&arg3->b.z - *(volatile f32 *)&arg3->a.z;
     arg3->bMinus.x = arg3->b.x - arg2;
     arg3->bMinus.y = arg3->b.y - arg2;
     arg3->bPlus.y = arg3->b.y + arg2;
     arg3->diff.z = arg3->b.z - arg3->a.z;
     arg3->len2 = arg3->diff.x * arg3->diff.x + arg3->diff.y * arg3->diff.y + arg3->diff.z * arg3->diff.z;
-    dist = __builtin_sqrtf(arg3->len2);
-    arg3->dist = dist;
-    arg3->mid.x = *(volatile f32 *)&arg3->diff.x * *(f32 *)0x2027A0 + arg3->a.x;
-    arg3->mid.y = arg3->a.y + *(volatile f32 *)&arg3->diff.y * *(f32 *)0x2027A0;
-    arg3->mid.z = arg3->a.z + dz * *(f32 *)0x2027A0;
-    arg3->f60 = *(f32 *)0x2027A4 / *(volatile f32 *)&arg3->len2;
-    arg3->f74 = dist + dist;
-    arg3->f98 = 0;
+    arg3->bMinus.z = arg3->b.z - arg2;
+    arg3->bPlus.z = arg3->b.z + arg2;
+    arg3->dist = __builtin_fabsf(arg3->len2);
+    arg3->mid.x = arg3->diff.x * *(f32 *)0x2027A0 + arg3->a.x;
+    arg3->mid.y = arg3->diff.y * *(f32 *)0x2027A0 + arg3->a.y;
+    arg3->mid.z = arg3->a.z + arg3->diff.z * *(f32 *)0x2027A0;
+    arg3->f60 = *(f32 *)0x2027A4 / arg3->len2;
+    arg3->f74 = arg3->dist + arg3->dist;
     arg3->f78 = 0;
+    arg3->f98 = 0;
     D_8006A5B0 = 0;
-    extent = *(volatile f32 *)&arg3->dist + arg2;
-    arg3->f7C = extent;
-    arg3->f64 = extent;
+    arg3->f7C = arg3->dist + arg2;
+    arg3->f64 = arg3->dist + arg2;
 }

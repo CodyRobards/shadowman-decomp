@@ -13,17 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-#define CLZ(count, x) do { \
-    u32 __xr = (u32)(x); \
-    u32 __a; \
-    if (!(0xffffU < __xr)) { \
-        __a = (__xr >= 0x100U) << 3; \
-    } else { \
-        if (!(0xffffffU < __xr)) __a = 16; \
-        else __a = 24; \
-    } \
-    (count) = 32 - (D_102E00[__xr >> __a] + __a); \
-} while (0)
+extern char D_800D6600[];
 
 s32 func_8011D5C0(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     s32 temp_a1;
@@ -201,42 +191,77 @@ block_33:
 
         }
     } else {
-        if (d1 > n1) {
-            q0 = 0;
+        if (var_a0 < arg2) {
+            goto block_67;
+        }
+        if (arg2 <= 0xFFFFU) {
+            var_a2_3 = (arg2 >= 0x100U) * 8;
         } else {
-            CLZ(bm, d1);
-            if (bm == 0) {
-                if (n1 > d1 || n0 >= d0) {
-                    q0 = 1;
-                    n1 -= d1;
-                    n0 -= d0;
-                } else {
-                    q0 = 0;
-                }
-            } else {
-                u32 m1, m0, n2;
-                u64 prod;
-                b = 32 - bm;
-                d1 = (d1 << bm) | (d0 >> b);
-                d0 = d0 << bm;
-                n2 = n1 >> b;
-                n1 = (n1 << bm) | (n0 >> b);
-                n0 = n0 << bm;
-                UDIV(q0, n1, n2, n1, d1);
-                {
-                    DIu product;
-                    product.ll = (u64)q0 * (u64)d0;
-                    m1 = product.s.high;
-                    m0 = product.s.low;
-                }
-                if (m1 > n1 || (m1 == n1 && m0 > n0)) {
-                    m0 -= d0;
-                    q0--;
-                    m1 -= d1;
-                }
+            var_a2_3 = 0x18;
+            if (arg2 <= 0xFFFFFFU) {
+                var_a2_3 = 0x10;
             }
         }
-        q1 = 0;
+        temp_a2_6 = 0x20 - (*((arg2 >> var_a2_3) + D_800D6600) + var_a2_3);
+        temp_a1_3 = 0x20 - temp_a2_6;
+        if (temp_a2_6 == 0) {
+            if ((arg2 >= var_a0) && (var_t3 >= var_t1)) {
+
+            }
+            goto block_67;
+        }
+        temp_t0_3 = (arg2 << temp_a2_6) | (var_t1 >> temp_a1_3);
+        temp_t1 = var_t1 << temp_a2_6;
+        temp_a3_2 = var_a0 >> temp_a1_3;
+        temp_a0_2 = (var_a0 << temp_a2_6) | (var_t3 >> temp_a1_3);
+        temp_a2_7 = temp_t0_3 >> 0x10;
+        var_t2_2 = temp_a3_2 / temp_a2_7;
+        temp_a1_4 = temp_t0_3 & 0xFFFF;
+        temp_lo_7 = var_t2_2 * temp_a1_4;
+        var_v1_5 = ((temp_a3_2 % temp_a2_7) << 0x10) | (temp_a0_2 >> 0x10);
+        if (var_v1_5 < temp_lo_7) {
+            var_v1_5 += temp_t0_3;
+            var_t2_2 -= 1;
+            if ((var_v1_5 >= temp_t0_3) && (var_v1_5 < temp_lo_7)) {
+                var_t2_2 -= 1;
+                var_v1_5 += temp_t0_3;
+            }
+        }
+        temp_v1_8 = var_v1_5 - temp_lo_7;
+        var_a2_4 = temp_v1_8 / temp_a2_7;
+        temp_lo_8 = var_a2_4 * temp_a1_4;
+        var_v1_6 = ((temp_v1_8 % temp_a2_7) << 0x10) | (temp_a0_2 & 0xFFFF);
+        var_v0_3 = var_t2_2 << 0x10;
+        if (var_v1_6 < temp_lo_8) {
+            var_v1_6 += temp_t0_3;
+            var_a2_4 -= 1;
+            if (var_v1_6 >= temp_t0_3) {
+                var_v0_3 = var_t2_2 << 0x10;
+                if (var_v1_6 < temp_lo_8) {
+                    var_a2_4 -= 1;
+                    var_v1_6 += temp_t0_3;
+                    goto block_62;
+                }
+            } else {
+block_62:
+                var_v0_3 = var_t2_2 << 0x10;
+            }
+        }
+        temp_a2_8 = var_v0_3 | var_a2_4;
+        temp_a0_3 = var_v1_6 - temp_lo_8;
+        temp_hi = MULTU_HI(temp_a2_8, temp_t1);
+        if (temp_a0_3 >= temp_hi) {
+            var_t2 = 0;
+            if (temp_hi == temp_a0_3) {
+                if ((u32) (var_t3 << temp_a2_6) < (u32) (temp_a2_8 * temp_t1)) {
+                    goto block_66;
+                }
+            }
+        } else {
+block_66:
+block_67:
+            var_t2 = 0;
+        }
     }
     return var_t2;
 }

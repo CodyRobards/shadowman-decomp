@@ -6,8 +6,8 @@
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 2370 matching function(s), 298 best attempt(s)
-- **Completion:** 2,370 / 2,595 functions (91.3%). 80 set aside, excluded from completion.
+- **Progress:** 2331 matching function(s), 356 best attempt(s)
+- **Completion:** 2,331 / 2,602 functions (89.6%). 99 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -23,10 +23,10 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 2,370 of 2,675 functions in C |
-| Compiles for a PC | ⬜ in progress | not checked yet |
-| Links for a PC | ⬜ in progress | not checked yet |
-| Assets extracted | ⬜ in progress | 934 resources mapped |
+| The game's code in C | ⬜ in progress | 2,331 of 2,701 functions in C |
+| Compiles for a PC | ⬜ in progress | 230 of 236 functions compile |
+| Links for a PC | ⬜ in progress | 114 symbols still undefined |
+| Assets extracted | ⬜ in progress | 45 resources mapped |
 
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
 <!-- decompdecomp:port:end -->

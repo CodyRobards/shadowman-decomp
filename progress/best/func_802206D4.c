@@ -3,8 +3,8 @@ extern u16 D_8002C112;
 extern f32 D_800569E0[];
 s32 func_802206D4(s32 arg0, void *arg1)
 {
-  f32 temp_fv0_1;
-  f32 temp_fv0_2;
+  f32 temp_fv0;
+  f32 temp_fv0_own;
   f32 temp_fv0f;
   f32 temp_fv1;
   f32 temp_fv1f;
@@ -26,10 +26,8 @@ s32 func_802206D4(s32 arg0, void *arg1)
   u16 var_s2;
   f32 temp;
   s32 __repair_narrow_temp_ft0;
-  s32 temp2;
-  var_a2 = arg0;
-  temp_s6 = *((s32 *) (((char *) arg1) + 0x10));
-  if (temp_s6 != 0)
+  
+  if ((*((s32 *) (((char *) arg1) + 0x10))) != 0)
   {
     do
     {
@@ -64,42 +62,67 @@ s32 func_802206D4(s32 arg0, void *arg1)
   {
     var_fs1 = temp_fv1f;
   } } while (0);
-  temp_fv0_1 = *((f32 *) 0x200110);
-  if (var_fs0f < temp_fv0_1)
+  temp_fv0 = *((f32 *) 0x200110);
+  if (var_fs0f < temp_fv0)
   {
-    var_fs0f = temp_fv0_1;
+    var_fs0f = temp_fv0;
   }
-  if (var_fs1 < temp_fv0_1)
+  if (var_fs1 < temp_fv0)
   {
-    var_fs1 = temp_fv0_1;
+    var_fs1 = temp_fv0;
   }
-  temp_fv0_2 = *((f32 *) 0x200114);
+  (void) (&temp_fv0);
+  temp_fv0_own = *((f32 *) 0x200114);
   var_s1 = (u16) (*((s16 *) (((char *) arg1) + 0xA)));
-  if (temp_fv0_2 <= var_fs0)
+  if (temp_fv0_own <= var_fs0)
   {
-    s32 tile_rows = (s16)temp_ft0_2;
-    f32 one = temp_fv0_2;
     __repair_narrow_temp_ft0 = (s16) temp_ft0;
     temp_s7 = __repair_narrow_temp_ft0;
     temp_s6 = (s16) ((s32) (((f32) (temp_a1 * __repair_narrow_temp_ft0)) * D_800569E0[*((u8 *) (((char *) arg1) + 0x15))]));
     do {
-      if ((s16)var_s2 >= D_8002C112) {
-        return var_a2;
+    loop_13:
+    if (((s16) var_s2) < ((s32) D_8002C112))
+    {
+      s32 temp_fp;
+      __repair_rows:
+      {
+        temp_fp = (s16) temp_ft0_2;
       }
-      temp_t0 = (s16)var_s2 + tile_rows;
+
+      if (0)
+      {
+        goto __repair_rows;
+      }
+      temp_t0 = ((s16) var_s2) + temp_fp;
       if (temp_t0 > 0)
       {
         arg0 = func_80220028(arg0, *((u8 *) (((char *) arg1) + 0x15)), *((u8 *) (((char *) arg1) + 0x14)), var_s3, (s32) (*((s16 *) (((char *) arg1) + 8))), (s32) temp_s7, (f32) (*((s16 *) (((char *) arg1) + 0))), (f32) ((s16) var_s2), (f32) ((*((s16 *) (((char *) arg1) + 0))) + (*((s16 *) (((char *) arg1) + 4)))), (f32) temp_t0, var_fs0f, var_fs1);
       }
-      var_s1 -= temp_s5;
-      var_fs0 -= one;
-      var_s3 += temp_s6;
-      var_s2 += temp_s4;
-    } while (one <= var_fs0);
+      /*__repair_loop_weight*/do { var_s1 -= temp_s5; } while (0);
+      do { var_fs0 -= temp_fv0_own; } while (0);
+      do { var_s3 += temp_s6; } while (0);
+      do { var_s2 += temp_s4; } while (0);
+      if (!(temp_fv0_own <= var_fs0))
+      {
+        goto block_17;
+      }
+      goto loop_13;
+    }
+    } while (0);
+
   }
-  if ((s16)var_s1 > 0 && (s16)var_s2 < D_8002C112)
+  else
   {
-        var_a2 = func_80220028(var_a2, *((u8 *) (((char *) arg1) + 0x15)), *((u8 *) (((char *) arg1) + 0x14)), var_s3, (s32) (*((s16 *) (((char *) arg1) + 8))), (s32) ((s16) var_s1), (f32) (*((s16 *) (((char *) arg1) + 0))), (f32) ((s16) var_s2), (f32) ((*((s16 *) (((char *) arg1) + 0))) + (*((s16 *) (((char *) arg1) + 4)))), (f32) (((s16) var_s2) + ((s16) ((s32) ((((f32) ((s16) temp_s4)) / ((f32) ((s16) temp_s5))) * ((f32) ((s16) var_s1)))))), var_fs0f, var_fs1);
+    block_17:
+    do
+    {
+      do { do { if ((((s16) var_s1) > 0) && (((s16) var_s2) < ((s32) D_8002C112)))
+      {
+        arg0 = func_80220028(arg0, *((u8 *) (((char *) arg1) + 0x15)), *((u8 *) (((char *) arg1) + 0x14)), var_s3, (s32) (*((s16 *) (((char *) arg1) + 8))), (s32) ((s16) var_s1), (f32) (*((s16 *) (((char *) arg1) + 0))), (f32) ((s16) var_s2), (f32) ((*((s16 *) (((char *) arg1) + 0))) + (*((s16 *) (((char *) arg1) + 4)))), (f32) (((s16) var_s2) + ((s16) ((s32) ((((f32) ((s16) temp_s4)) / ((f32) ((s16) temp_s5))) * ((f32) ((s16) var_s1)))))), var_fs0f, var_fs1);
+      } } while (0); } while (0);
+    }
+    while (0);
+
   }
   return arg0;
 }

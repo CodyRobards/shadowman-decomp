@@ -217,11 +217,15 @@ static inline void addFaceXform(DLCmd **gp, MeshVtx **vp, MeshData *mesh, MeshFa
 
 MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face, s32 nfaces, u8 mode, u8 fixed)
 {
-    DLCmd *batch = NULL;
+    DLCmd *batch;
     MeshVtx *start;
-    s16 lastTex = -1;
-    u8 count = 32;
-    s32 tex;
+    s16 lastTex;
+    u8 count;
+    u8 tex_1;
+    s32 tex_2;
+    batch = NULL;
+    do { lastTex = -1; } while (0);
+    count = 32;
 
     for (; nfaces != 0; nfaces--, face++) {
         if (!(face->flags & 4) && (*(u16 *)face & 0x80)) {
@@ -233,19 +237,20 @@ MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face,
                 batch = gfx++;
                 start = vtx;
             }
-            tex = face->material;
-            loadImage(&gfx, tex, lastTex, mode);
-            lastTex = tex;
+            tex_1 = face->material;
+            loadImage(&gfx, tex_1, lastTex, mode);
+            lastTex = tex_1;
             if (fixed) {
                 addFaceFixed(&gfx, &vtx, mesh, face, count);
             } else {
                 addFaceXform(&gfx, &vtx, mesh, face, count);
             }
-            count += face->count;
+            tex_2 = face->count; count += tex_2;
         }
     }
     {
-        DLCmd *_g = gfx++;
+        DLCmd *_g;
+        _g = gfx++;
         _g->w0 = 0xD8380002;
         _g->w1 = 0x40;
     }

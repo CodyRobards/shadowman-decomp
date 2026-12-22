@@ -58,8 +58,8 @@ void func_80240BC4(s32 arg0, s32 arg1)
   s32 var_s3;
   s32 var_s7;
   
-  void *var_s1;
   void *temp_s2;
+  void *var_s1;
   s32 temp;
     { long long phantom_wide = arg0; }
   var_s7 = 0;
@@ -75,10 +75,9 @@ void func_80240BC4(s32 arg0, s32 arg1)
     var_s7 = 0x22;
   }
   arg1 -= 1;
-  __repair_rows: {
+  {
     var_s3 = ((Rec_func_80240BC4_D_80061A10 *) D_80061A10)->m14 + (arg0 * 0x12);
   }
-if (0) goto __repair_rows;
   {
     temp_f20 = *((f32 *) (inline_fn(&D_8006A510) + 0x18));
   }
