@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 struct Entry { s32 key; s16 value; s16 pad; };
 extern s32 func_8026D7D0(void *);
@@ -25,4 +25,3 @@ s16 func_80228FE0(char *name, struct Entry *table)
     }
     return -1;
 }
-

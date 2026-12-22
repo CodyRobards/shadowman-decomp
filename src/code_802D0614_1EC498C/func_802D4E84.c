@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u8 pad[0x2FC]; f32 f2FC, f300, f304; u8 pad2[0xC]; f32 f314, f318, f31C; u8 pad3[0xC]; f32 f32C, f330, f334, f338; u8 pad4[0x4C]; u8 f388; } G;
 extern G D_8007BF58;

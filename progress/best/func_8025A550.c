@@ -107,7 +107,6 @@ void func_8025A550(ObjectA550 *obj)
         upperPtr = &upper;
       }
       buffer = D_80036B9C;
-      p = &positions.point;
       upper = actor->pos;
       upper.y += *((f32 *) 0x20393C);
       spread = *((f32 *) 0x203940);
@@ -125,7 +124,7 @@ void func_8025A550(ObjectA550 *obj)
       func_8022E848(&lower, upperPtr, 8.0f, 0, 60, 2, 0, colors);
       sounds = D_80072C50;
       soundPositions = D_80072C70;
-      offsets = (f32 *) D_8002E04C;
+      offsets = (f32 *) (D_8002E04C);
       colors[0] = 200;
       colors[4] = 200;
       colors[1] = 0;
@@ -135,6 +134,7 @@ void func_8025A550(ObjectA550 *obj)
       colors[5] = 0;
       colors[6] = 255;
       colors[7] = 85;
+      p = &positions.point;
       do
       {
         f32 *offset = (f32 *) (&D_8002E04C[i]);

@@ -54,4 +54,3 @@ void func_8023F678(f32 *q, f32 *out, f32 t)
     out[2] = z * a;
     out[3] = w * a;
 }
-

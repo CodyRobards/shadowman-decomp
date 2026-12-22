@@ -12,7 +12,7 @@ extern VidMode D_201FD0[];
 extern u8 D_2020CC[];
 extern VidRegs D_800278A0[];
 extern s32 D_8002C0F0;
-extern s16 D_8002C100[];
+extern volatile unsigned short D_8002C100[];
 extern u16 D_8002C110;
 extern u16 D_8002C112;
 extern s32 D_8002C114[];

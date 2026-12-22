@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec668BC;
 typedef struct { u8 p0[4]; u16 flags; u8 p6[0x32]; } Ent668BC;
@@ -89,4 +89,3 @@ void func_802668BC(s32 arg0) {
     }
     func_8026B618(arg0, 1);
 }
-

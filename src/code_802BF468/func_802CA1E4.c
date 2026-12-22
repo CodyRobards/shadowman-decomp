@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } V3_CA6E0;
 typedef struct { u8 pad[0x1C]; f32 unk1C; } S_80075568_CA6E0;
@@ -58,4 +58,3 @@ f32 func_802CA1E4(V3_CA6E0 *arg0) {
     }
     return *(f32 *)0x218610;
 }
-

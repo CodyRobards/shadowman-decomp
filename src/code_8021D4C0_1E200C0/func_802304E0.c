@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 void func_8011BA20(s32, s32, s32);
 s32 func_8022FBA0(s32);
@@ -28,4 +28,3 @@ s32 func_802304E0(s32 arg0) {
   } while (i < 0x64U);
   return 0;
 }
-

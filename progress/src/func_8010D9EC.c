@@ -53,7 +53,9 @@ s32 func_8010D9EC(Script *s, Actor *a) {
     Vec3 b2;
     Vec3 *pb;
     Player *pl;
-    f32 dist;
+    f32 k0;
+    f32 k1;
+    f32 k2;
     Cmd *next;
     s32 dbg;
     s32 t;
@@ -123,6 +125,10 @@ s32 __repair_phase_t;
     }
     func_8010BCF4(a);
 
+    k0 = *(f32 *)0x102048;
+    k1 = *(f32 *)0x10204C;
+    k2 = *(f32 *)0x102050;
+
     for (;;) {
         Cmd *c;
         switch (s->cur->type) {
@@ -138,16 +144,16 @@ s32 __repair_phase_t;
                 f32 r2;
                 b2 = D_8006A4FC->pos;
                 b1 = b2;
-                b1.x += -a->vx * 2000.0f;
-                b1.y += -a->vy * 2000.0f + 40.0f;
-                b1.z += -a->vz * 2000.0f;
-                b2.x += a->vx * 2000.0f;
-                b2.y += a->vy * 2000.0f + 40.0f;
-                b2.z += a->vz * 2000.0f;
-                r1 = func_802403D4(&D_80075568.pos, &b1, 10.0f);
-                r2 = func_802403D4(&D_80075568.pos, &b2, 10.0f);
-                if (r2 == 0.0f) r2 = 3.4028235e38f;
-                if (r1 == 0.0f) r1 = 3.4028235e38f;
+                b1.x += -a->vx * k0;
+                b1.y += -a->vy * k0 + k1;
+                b1.z += -a->vz * k0;
+                b2.x += a->vx * k0;
+                b2.y += a->vy * k0 + k1;
+                b2.z += a->vz * k0;
+                r1 = func_802403D4(&D_80075568.pos, &b1, k2);
+                r2 = func_802403D4(&D_80075568.pos, &b2, k2);
+                if (r2 == 0.0f) r2 = *(f32 *)0x102044;
+                if (r1 == 0.0f) r1 = *(f32 *)0x102044;
                 if (r2 < r1) {
                     a->f24 = (f32)(-s->cur->arg);
                 } else {
@@ -208,8 +214,7 @@ s32 __repair_phase_t;
             {
                 f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
                 f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
-                dist = __builtin_fabsf(dx * dx + dz * dz);
-                if (dist < n) {
+                if (__builtin_fabsf(dx * dx + dz * dz) < n) {
                     func_80267F78((f32)(D_212078[D_8007AFF8->f40].f24 * 100), &D_8006A4FC->pos, 7, -1);
                     s->flag = 1;
                 }
@@ -311,6 +316,14 @@ s32 __repair_phase_t;
                 break;
             }
             break;
+        case 23:
+            func_8010BD70(a, a->f68->b);
+            if (func_8010C5E8(a, &D_80075568.pos, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
+            break;
+        case 24:
+            s->flag = 1;
+            next = s->base + s->cur->arg;
+            break;
         case 25:
             func_8010BD70(a, a->f68->b);
             if (func_8010C5E8(a, &D_80075568.pos, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
@@ -326,15 +339,15 @@ s32 __repair_phase_t;
         default:
             break;
         }
-        if (s->cur->type != 0x11 && s->f40 != 0.0f) {
+        c = s->cur;
+        do { do { do { if (c->type != 0x11 && s->f40 != 0.0f) {
             f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
             f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
-            dist = __builtin_fabsf(dx * dx + dz * dz);
-            if (dist < s->f40 * s->f40) {
+            if (__builtin_fabsf(dx * dx + dz * dz) < s->f40 * s->f40) {
                 s->flag = 1;
                 do { s->f40 = 0.0f; } while (0);
             }
-        }
+        } } while (0); } while (0); } while (0);
         c = s->cur;
         if (s->timer >= s->cur->dur * 10 || s->flag == 1 || s->cur->dur == 0xFE) {
             s->flag = 0;

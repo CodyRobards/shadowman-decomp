@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s16 id; u8 pad[0x1E]; } Entry;
 typedef s32 M2C_UNK;
@@ -19,4 +19,3 @@ void func_8025E00C(void) {
  else {block_27:var_v0=(s32*)&D_8002D424;}
  temp_v1_2=D_8002D424;var_a0=0;if((temp_v1_2&0x100)||(var_a0=1,(temp_v1_2&0x200)!=0))func_8025EF64(var_a0);
 }
-

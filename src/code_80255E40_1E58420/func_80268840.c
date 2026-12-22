@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { char pad30[0x30]; float f30; char pad34[0x30]; void *p64; int i68; char pad6c[0x14]; int i80; } S75610;
 extern char D_8004AEA0[];
@@ -27,3 +27,4 @@ void func_80268840(int arg0, s16 arg1, s16 arg2) {
     D_80075610.i80 = D_8007569C;
     D_80075610.f30 = *(float *)0x20E1D0;
 }
+

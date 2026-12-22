@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { int a; int b; int c; char pad[0x50]; } Ent;
 extern char D_002462B0[];
@@ -24,3 +24,4 @@ int func_80242B40(int arg0, short arg1) {
     }
     return 1;
 }
+

@@ -18,6 +18,7 @@ extern u8 D_80046380[];
 extern u8 D_8007DC30[];
 extern s32 D_8007E03C;
 extern s32 D_8007E050;
+extern s32 D_8007E060;
 extern s32 D_8007E064;
 extern f32 D_8004DF10[2];
 extern u8 *func_8021E320(s32);
@@ -58,6 +59,11 @@ inline static u32 save_byte_from_float(f32 value, f32 limit)
   return ((s32) (value - limit)) | 0x80000000U;
 }
 
+inline static u32 inline_fn(u32 arg0)
+{
+  return arg0;
+}
+
 void func_802D85E8(s32 arg0)
 {
   SaveHeader header;
@@ -65,57 +71,62 @@ void func_802D85E8(s32 arg0)
   volatile unsigned int message;
   u8 *buffer;
   u8 *out;
-  u8 *flagsRecord;
-  u8 *slotRecord;
-  u8 *itemRecord;
-  u8 *settings;
-  unsigned char headerByte0;
   u32 j;
   s32 i;
-  
+  s32 result;
+  u32 byte;
   D_80075F20[0] = D_80074BB3;
   buffer = func_8021E320(0x4900);
   out = buffer + 4;
   *((s32 *) buffer) = 0x11;
-  header.bytes[0] = (D_80000325); header.bytes[1] = D_80075B13;
-  settings = D_8007DB78;
-  header.bits.enabledA = settings[0xC] != 0;
-  header.bits.enabledB = settings[0xD] != 0;
-  header.bytes[3] = save_byte_from_float(D_8004DF10[0] * (*((f32 *) 0x2D6DA0)), *((f32 *) 0x2D6DA4));
-  header.bytes[4] = save_byte_from_float(D_8004DF10[1] * (*((f32 *) 0x2D6DA8)), *((f32 *) 0x2D6DAC));
+  header.bytes[0] = D_80000325;
+  header.bytes[1] = D_80075B13;
+  {
+    u8 *settings = D_8007DB78;
+    header.bits.enabledA = settings[0xC] != 0;
+    header.bits.enabledB = settings[0xD] != 0;
+  }
+  byte = inline_fn(save_byte_from_float(D_8004DF10[0] * (*((f32 *) 0x2D6DA0)), *((f32 *) 0x2D6DA4)));
+  header.bytes[3] = byte;
+  byte = save_byte_from_float(D_8004DF10[1] * (*((f32 *) 0x2D6DA8)), *((f32 *) 0x2D6DAC));
+  header.bytes[4] = byte;
   header.bytes[5] = D_8000031C[7];
   header.bytes[6] = D_8000031C[0xA];
   memcpy(out, header.bytes, 7);
   out += 7;
-  flagsRecord = D_80030630;
-  i = 0;
-  do
   {
-    if (0x38 & flagsRecord[(i * 32) + 3])
+    u8 *flagsRecord = D_80030630;
+    i = 0;
+    do
     {
-      out[i / 8] |= 1 << (i % 8);
+      if (0x38 & flagsRecord[(i * 32) + 3])
+      {
+        out[i / 8] |= 1 << (i % 8);
+      }
+      else
+      {
+        out[i / 8] &= ~(1 << (i % 8));
+      }
+      i++;
     }
-    else
-    {
-      out[i / 8] &= ~(1 << (i % 8));
-    }
-    i++;
+    while (i < 0x1E);
   }
-  while (i < 0x1E);
   out += 4;
   memcpy(out, D_8004EC20, 12);
   out += 12;
   memcpy(out, D_80074C48, 3);
   out += 3;
-  slotRecord = D_80030610;
-  j = 0;
-  do
   {
-    *out = slotRecord[(j * 2) + 1];
-    j++;
-    out++;
+    u8 *slotRecord = D_80030610;
+    i = 0;
+    do
+    {
+      *out = slotRecord[(i * 2) + 1];
+      i++;
+      out++;
+    }
+    while (((u32) i) < 0x10);
   }
-  while (j < 0x10);
   memcpy(out, D_80075F20, 0x34);
   out += 0x34;
   memcpy(out, D_80075B14, 0x28);
@@ -123,7 +134,7 @@ void func_802D85E8(s32 arg0)
   i = 0;
   do
   {
-    memcpy(out, ((char *) (D_80075F80) + i * 10), 9);
+    memcpy(out, ((char *) D_80075F80) + (i * 10), 9);
     out = out + 9;
     i++;
   }
@@ -156,11 +167,10 @@ void func_802D85E8(s32 arg0)
       break;
 
     default:
-      j = *((volatile s32 *) (((((((0x8007E060 & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF));
+      result = D_8007E060;
       break;
 
   }
 
   func_802295C0(arg0, j);
 }
-

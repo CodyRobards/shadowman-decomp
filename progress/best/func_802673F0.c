@@ -50,7 +50,7 @@ extern Vec3_673F0 D_8007BE68;
 extern Vec3_673F0 D_8007BEB8;
 extern f32 D_8002D390[];
 extern f32 D_8002D360[];
-extern s32 D_80030E40[];
+extern struct { s32 value; } D_80030E40;
 f32 func_8011BA50(f32, f32);
 void func_802399E4(f32);
 void func_80239A3C(f32);
@@ -86,38 +86,36 @@ void func_802673F0(Obj_673F0 *obj)
   f32 x;
   f32 y;
   f32 z;
-  f32 az;
   f32 dx;
   f32 dy;
   f32 dz;
   Row_673F0 *row;
   f32 decay;
   f32 s;
+  f32 temp;
   x = obj->vel.x;
   y = obj->vel.y;
-  row = ((__typeof__(&(D_80075518.unk30)[0])) ((D_80075518.unk4) * sizeof((D_80075518.unk30)[0]) + (u32) (D_80075518.unk30)));
   z = obj->vel.z;
+  row = &D_80075518.unk30[D_80075518.unk4];
   decay = func_8011BA50(row->unk24, D_80074BB0.dt);
   do { func_802399E4(D_80075568.unk18); } while (0);
   func_80239A3C(D_80075568.unk1C);
   func_802398C8(D_8002D390, D_8002D360, mtx);
-  do
   {
+    f32 sx, sy, sz;
     func_8023A0DC(row->unkC, row->unk10, row->unk14, &dir, mtx);
     s = weight673F0(row->unk24, decay);
-    az = z * decay;
-    dx = dir.x * s;
-    z = x * decay;
-    x = y * decay;
-    dy = dir.y;
-    dy *= s;
-    dz = s * dir.z;
+    sx = x * decay;
+    sy = y * decay;
+    sz = z * decay;
+    dx = s * dir.x;
+    do { do { dy = (temp = s * dir.y); } while (0); dz = s * dir.z; } while (0);
+    D_80030E40.value = 0;
+
+    obj->vel.x = (x = sx + dx);
+    obj->vel.y = (y = sy + dy);
+    obj->vel.z = (z = sz + dz);
   }
-  while (0);
-  D_80030E40[0] = 0;
-  obj->vel.x = z + dx;
-  obj->vel.y = x + dy;
-  obj->vel.z = dz + az;
   D_800453D8.unk1C.x = obj->vel.x * D_80074BC0;
   D_800453D8.unk1C.y = obj->vel.y * D_80074BC0;
   D_800453D8.unk1C.z = obj->vel.z * D_80074BC0;
@@ -128,4 +126,3 @@ void func_802673F0(Obj_673F0 *obj)
   D_8007BEB8.y = 0.0f;
   D_8007BEB8.z = 0.0f;
 }
-

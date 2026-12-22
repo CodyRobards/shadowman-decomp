@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u8 pad[0x3E]; u8 state; } Inner;
 typedef struct { u8 pad[0x20]; Inner *p; u8 pad2[4]; } Ent;

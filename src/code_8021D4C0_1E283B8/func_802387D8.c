@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s8 n[3]; u8 pad; u32 color; } Vtx387D8;
 typedef struct { f32 dir[3]; f32 r, g, b; f32 scale; } Light387D8;
@@ -18,14 +18,12 @@ extern s32 D_80072BFC;
 extern s32 D_8007B0F8;
 extern s32 D_8002DBF0;
 extern s32 D_80031C50;
-
 static inline void dot387D8(s8 *n, f32 *d, f32 *out, f32 k) {
     *out = n[0] * d[0];
     *out += n[1] * d[1];
     *out += n[2] * d[2];
     *out *= k;
 }
-
 void func_802387D8(Obj387D8 *obj) {
     s16 loop_literal0;
     Vtx387D8 *v = obj->model->verts;
@@ -37,7 +35,6 @@ void func_802387D8(Obj387D8 *obj) {
     s32 i;
     s32 ir, ig, ib;
     Light387D8 *l;
-
     n = obj->model->count;
     n--;
     if (n != -1) {
@@ -52,21 +49,15 @@ void func_802387D8(Obj387D8 *obj) {
                 g += d0 * D_80069894;
                 b += d0 * D_80069890;
             } } while (0); } while (0); } while (0);
-            i = D_8006989C;
-            l = D_80069758;
-            i--;
-            if (i != -1) {
-                loop_literal0 = -1;
-    do {
-                    dot387D8(v->n, l->dir, &d1, k);
-                    if (d1 > 0.0f) {
-                        d1 *= l->scale;
-                        r += d1 * l->r;
-                        g += d1 * l->g;
-                        b += d1 * l->b;
-                    }
-                    l++;
-                } while (--i != loop_literal0);
+            for (i = D_8006989C, l = D_80069758; --i != -1;) {
+                dot387D8(v->n, l->dir, &d1, k);
+                if (d1 > 0.0f) {
+                    d1 *= l->scale;
+                    r += d1 * l->r;
+                    g += d1 * l->g;
+                    b += d1 * l->b;
+                }
+                l++;
             }
             ib = b;
             if (ib > 0xFF) {

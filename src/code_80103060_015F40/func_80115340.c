@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct {
     u8 ramarray[15 * 4];
@@ -42,4 +42,3 @@ void func_80115340(s32 channel, u16 address, u8 *buffer) {
     ptr += sizeof(RamWrite);
     ptr[0] = 0xFE;
 }
-

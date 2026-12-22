@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxL;
 typedef union { struct { u8 col[3]; char pad1; u8 colc[3]; char pad2; s8 dir[3]; char pad3; } l; long long int force[2]; } LightL;
@@ -33,4 +33,3 @@ GfxL *func_80238A54(GfxL *gdl, f32 m[4][4]) {
     LIGHTCMD(gdl++, &D_80069750->a, i + 1);
     return gdl;
 }
-

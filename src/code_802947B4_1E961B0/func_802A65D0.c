@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 f32 func_802A65D0(void *arg0, f32 arg1, f32 arg2) {
     f32 a, b, c, d, e;
@@ -18,4 +18,3 @@ f32 func_802A65D0(void *arg0, f32 arg1, f32 arg2) {
     }
     return arg1;
 }
-

@@ -29,7 +29,7 @@ void func_80224240(void *arg0, s32 arg1)
     {
         return;
     }
-    s3 = *(s32 *)(rec + 0x14);
+    do { s3 = *(s32 *)(rec + 0x14);
     r = func_80224CFC(rec, s3, *(u16 *)(rec + 0x30), *(s16 *)(rec + 0x3C), arg1 & 0xFF);
     if (r == 0)
     {
@@ -46,28 +46,28 @@ void func_80224240(void *arg0, s32 arg1)
     }
     do { if (*(u16 *)(rec + 0x40) != 0)
     {
-        dl = func_8021E344(*(u16 *)(rec + 0x40));
-        g = dl;
-        if (dl == NULL)
+        Gfx224 *g_a1;
+        Gfx224 *dl_a1;
+        dl_a1 = func_8021E344(*(u16 *)(rec + 0x40));
+        g_a1 = dl_a1;
+        if (dl_a1 == NULL)
         {
             return;
         }
         func_80225910(0x3F);
         p = D_8005387C;
         {
-            Gfx224 *_g;
-            _g = p++;
+            Gfx224 *_g = p++;
             _g->w0 = 0xDE000000;
-            _g->w1 = (u32)dl;
+            _g->w1 = (u32)dl_a1;
         }
         {
-            Gfx224 *_g;
-            _g = g++;
+            Gfx224 *_g = g_a1++;
             _g->w0 = 0xDA380002;
             _g->w1 = (u32)&D_800591A0;
         }
+        s2 = func_802234F4(dl_a1 + 1, s2, rec, s3, *(u16 *)(rec + 0x46), 0, 0);
         D_8005387C = p;
-        s2 = func_802234F4(dl + 1, s2, rec, s3, *(u16 *)(rec + 0x46), 0, 0);
         s3 += *(u16 *)(rec + 0x46) * 0x12;
     } } while (0);
     if (*(u16 *)(rec + 0x42) != 0)
@@ -80,14 +80,12 @@ void func_80224240(void *arg0, s32 arg1)
         }
         func_802259B0(0x3F);
         {
-            Gfx224 *_g;
-            _g = D_80056998++;
+            Gfx224 *_g = D_80056998++;
             _g->w0 = 0xDE000000;
             _g->w1 = (u32)dl;
         }
         {
-            Gfx224 *_g;
-            _g = g++;
+            Gfx224 *_g = g++;
             _g->w0 = 0xDA380002;
             _g->w1 = (u32)&D_800591A0;
         }
@@ -104,14 +102,12 @@ void func_80224240(void *arg0, s32 arg1)
         }
         func_80225A50(0x3F);
         {
-            Gfx224 *_g;
-            _g = D_800569A4++;
+            Gfx224 *_g = D_800569A4++;
             _g->w0 = 0xDE000000;
             _g->w1 = (u32)dl;
         }
         {
-            Gfx224 *_g;
-            _g = g++;
+            Gfx224 *_g = g++;
             _g->w0 = 0xDA380002;
             _g->w1 = (u32)&D_800591A0;
         }

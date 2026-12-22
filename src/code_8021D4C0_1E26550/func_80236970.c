@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 f32 func_80236970(void *arg0, void *arg1, f32 arg2) {
  f32 x = *(f32*)((char*)arg0+0)-*(f32*)((char*)arg1+0);
@@ -8,4 +8,3 @@ f32 func_80236970(void *arg0, void *arg1, f32 arg2) {
  if (r < arg2*arg2) return r;
  return 0.0f;
 }
-

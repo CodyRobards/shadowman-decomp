@@ -16,10 +16,10 @@ void func_80106A90(void) {
         osViBlack(1);
         var_s0 += 1;
     } while (var_s0 < 0xF4240);
-    __osDisableInt();
     var_s0_2 = 0;
+    __osDisableInt();
     var_a1 = (s32 *)0xB0001000;
-    var_v1 = &D_80300000;
+    var_v1 = (s32 *)0x80300000;
     poll = (volatile s32 *)0xA4600010;
     do {
         while (*poll & 3) {}
@@ -29,6 +29,6 @@ void func_80106A90(void) {
         *var_v1 = temp_v0;
         var_v1 += 1;
     } while (var_s0_2 < 0x4000);
-    fp = (void (*)(void))0x80300000;
+    fp = (void (*)(void))(var_v1 - 0x4000);
     fp();
 }

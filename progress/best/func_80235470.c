@@ -24,12 +24,16 @@ static inline void collect47(Obj47 *obj, void *owner, f32 x, f32 y, f32 z, f32 r
     n = obj->count;
     planes = obj->planes;
     out = &D_8005EA80[num];
-    self = obj;
     rad = radius;
-    for (n--; n != -1; n--) {
+    if (--n != -1) {
+        self = obj;
+        do {
         if (!(node->flags & 1)) {
             Pln47 *pl = &planes[node->plane];
-            if (__builtin_fabsf(pl->a * x + pl->b * y + pl->c * z + pl->d) < rad) {
+            f32 da = pl->a * x;
+            f32 db = pl->b * y;
+            f32 dc = pl->c * z;
+            if (__builtin_fabsf(pl->d + (da + db + dc)) < rad) {
                 f32 rr = (f32)node->s.r * (f32)node->s.r;
                 f32 dx = x - node->s.x;
                 f32 dy = y - node->s.y;
@@ -47,6 +51,7 @@ static inline void collect47(Obj47 *obj, void *owner, f32 x, f32 y, f32 z, f32 r
             }
         }
         node++;
+        } while (--n != -1);
     }
     D_8006196C = num;
 }
@@ -68,7 +73,11 @@ void func_80235470(s32 arg0, f32 radius, void *owner) {
     dy = s->y - y;
     z = pos.z;
     dz = s->z - z;
-    if (dz * dz + (dx * dx + dy * dy) < rr + ext) {
+    { f32 xy = dx * dx + dy * dy;
+    dz = xy + dz * dz;
+    if (dz < rr + ext) {
         collect47(obj, owner, x, y, z, radius, ext);
-    }
+    } }
 }
+
+

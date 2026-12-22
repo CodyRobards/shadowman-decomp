@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { int pad0[4]; void *unk10; } Sub;
 typedef struct { int pad0[2]; unsigned int state; Sub *sub; } Obj;
@@ -27,4 +27,3 @@ int func_802441A0(Obj *arg0) {
     }
     return 1;
 }
-

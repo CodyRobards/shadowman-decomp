@@ -57,7 +57,7 @@ s32 func_80232190(Sphere80232190 *s, Mesh80232190 *mesh)
       f32 dy = y - face->y;
       f32 dz = z - face->z;
       f32 fr = face->r;
-      if (((fr * fr) + rr) > (((dx * dx) + (dy * dy)) + (dz * dz)))
+      if (((fr * fr) + rr) > (dz = (((dx * dx) + (dy * dy)) + (dz * dz))))
       {
         return 1;
       }

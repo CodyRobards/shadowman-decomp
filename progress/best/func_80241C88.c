@@ -35,14 +35,14 @@ void func_80241C88(A241 *arg0, s32 arg1, C241 *c) {
     c->aMax.y = c->a.y + c->r;
     c->aMax.z = c->a.z + c->r;
     c->bMax.x = c->b.x + c->r;
+    do { c->end.x = c->a.x + c->dir.x * *(f32 *)0x2027A8;
+    c->end.y = c->a.y + c->dir.y * *(f32 *)0x2027A8;
     c->bMax.y = c->b.y + c->r;
     c->bMax.z = c->b.z + c->r;
-    c->end.x = c->a.x + c->dir.x * *(f32 *)0x2027A8;
-    c->end.y = c->a.y + c->dir.y * *(f32 *)0x2027A8;
     c->end.z = c->a.z + c->dir.z * *(f32 *)0x2027A8;
     c->f74 = c->f58 * *(f32 *)0x2027A8;
     D_8006A5B0 = 0;
     c->f98 = 0;
     c->f58 = arg0->f58;
-    c->f78 = 0;
+    c->f78 = 0; } while (0);
 }

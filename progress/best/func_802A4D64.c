@@ -49,10 +49,10 @@ void func_802A4D64(void *arg0) {
 
     temp_fv0 = ((*(f32 *)((s8 *)arg0 + 0x54)) * *(f32 *)0x2161C4) + *(f32 *)0x2161C8;
     temp_fv0f = *(f32 *)0x2161CC;
-    if (temp_fv0f <= temp_fv0) {
-        var_s1 = (s32) temp_fv0;
+    if (!(temp_fv0f <= temp_fv0)) {
+        var_s1 = (s32)temp_fv0;
     } else {
-        var_s1 = ((s32) (temp_fv0 - temp_fv0f)) | 0x80000000;
+        var_s1 = (s32)(temp_fv0 - temp_fv0f) | 0x80000000;
     }
     temp_fv0f_2 = (*(f32 *)((s8 *)arg0 + 0xC));
     if (temp_fv0f_2 <= 0.0f) {
@@ -137,6 +137,7 @@ void func_802A4D64(void *arg0) {
     (*(f32 *)((s8 *)arg0 + 0x54)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x54)) + (*(f32 *)((s8 *)&D_8007DB88 + 4)));
     if ((*(s8 *)((s8 *)arg0 + 0x73)) == 2) {
         func_8022DDD0(1, 5, 0xFF, 0xFF, 0xFF);
+        __repair_fzero = 0.0f;
         (*(f32 *)((s8 *)arg0 + 0x54)) = __repair_fzero;
         (*(f32 *)((s8 *)arg0 + 0x50)) = __repair_fzero;
     }

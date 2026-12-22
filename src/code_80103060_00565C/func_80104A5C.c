@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern void *D_8004AEAC;
 extern void *D_8004AEA8;
@@ -55,4 +55,3 @@ void func_80104A5C(void) {
     *(s32 *)((char *)&D_8004ADF8 + 4) = 0x58;
     *(s32 *)((char *)&D_8004AE00 + 4) = 1;
 }
-

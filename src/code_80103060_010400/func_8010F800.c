@@ -14,4 +14,3 @@ s32 func_8010F800(s32 arg0, f32 arg1) {
     }
     return result;
 }
-

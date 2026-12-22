@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern f32 sqrtf(f32);
 void func_80234B70(f32 *v) {
@@ -14,4 +14,3 @@ void func_80234B70(f32 *v) {
         v[2] = *(f32 *)0x202398;
     }
 }
-

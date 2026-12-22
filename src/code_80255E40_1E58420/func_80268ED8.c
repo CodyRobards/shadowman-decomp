@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern f32 D_80030F10;
 extern s16 D_80030F14;
@@ -23,3 +23,4 @@ void func_80268ED8(s32 arg0, s32 arg1) {
     D_80030F16 = 0;
     D_80030F18 = 0xFF;
 }
+

@@ -21,8 +21,8 @@ f64 func_8011C4D0(f64 x) {
         i = 1;
         do {
             term *= a / i;
-            prev = sum;
             sum += term;
+            prev = sum;
             i++;
         } while (sum != prev);
         while (n != 0) {

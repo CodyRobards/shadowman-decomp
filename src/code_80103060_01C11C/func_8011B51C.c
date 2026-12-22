@@ -24,4 +24,3 @@ void *func_8011B51C(void) {
     p[4] = p[4] - 1;
     return var_v0;
 }
-

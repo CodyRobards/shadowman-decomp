@@ -4,6 +4,7 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
 {
     s32 term;
   volatile unsigned int sp20;
+  volatile u64 sp28;
   s16 temp_s6;
   
   s32 temp_a3;
@@ -193,4 +194,3 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
   ;
   return var_s2_2;
 }
-

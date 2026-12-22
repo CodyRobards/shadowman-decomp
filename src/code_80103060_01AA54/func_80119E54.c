@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u32 start; u32 end; u32 count; s16 state[16]; } AdpcmLoop;
 typedef struct { u32 start; u32 end; u32 count; } RawLoop;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern char D_21786C[];
 void *func_802A5EC4(s32, s32, void *, s32, s32, s32);

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 func_80107D8C(s32, s32, s32, s32);
 s32 func_80109D80(void);
@@ -54,4 +54,3 @@ void func_8025C7C0(void) {
     D_80030E3C = D_80030E34;
     func_80262ED8();
 }
-

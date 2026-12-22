@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 #define V (*(f32 *)(D_8007BDA8 + 4))
 s32 func_80109318();
@@ -52,4 +52,3 @@ void func_802CBBA8(void) {
         func_80109318(0x112, D_8007558C, 0);
     }
 }
-

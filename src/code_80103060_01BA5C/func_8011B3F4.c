@@ -16,4 +16,3 @@ s16 func_8011B3F4(f32 arg0) {
     }
     return (s16)(s32)x;
 }
-

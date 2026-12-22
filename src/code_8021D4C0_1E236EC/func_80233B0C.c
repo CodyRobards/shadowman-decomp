@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u16 first; u16 count; u16 min; u16 range; s16 total; u8 padA[0x1E]; } Node28;
 typedef struct { u8 n; u8 pad1[5]; u16 idx; u8 pad8[10]; } Ent12;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef long Mtx_t[4][4]; typedef union { Mtx_t m; long long force_structure_alignment; } Mtx;
 void func_8011365C(float mf[4][4], Mtx *m) {
@@ -18,4 +18,3 @@ void func_8011365C(float mf[4][4], Mtx *m) {
       }
     }
 }
-

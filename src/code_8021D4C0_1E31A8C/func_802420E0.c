@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { char pad[0xC]; s8 f[1]; } S;
 typedef struct { s32 flags; char pad[0xC]; } E;
@@ -17,4 +17,3 @@ void func_802420E0(s32 arg0) {
         D_8005E90C[id].flags |= 0x800000;
     }
 }
-

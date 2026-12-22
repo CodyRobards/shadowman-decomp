@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { char pad[0x2C]; u16 s2C; char pad2[0xE]; u8 b3B; char pad3[4]; s32 f44; char pad4[0x28]; f32 x70, x74, x78; char pad5[0x1C-0x14+0x0]; } X;
 typedef struct { char pad[0x24]; f32 a, b, c; } Y;
@@ -24,3 +24,4 @@ void func_802754B0(void) {
         func_80270E0C((f32)*(s8 *)(D_8007AFF8 + 0x5C));
     }
 }
+

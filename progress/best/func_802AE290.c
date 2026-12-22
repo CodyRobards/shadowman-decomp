@@ -38,7 +38,7 @@ void func_8025DAB8(f32 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 
-void func_802AE290(Obj_AE290 *arg0)
+void func_802AE290(register Obj_AE290 *arg0)
 {
   Draw_AE290 draw;
   Path_AE290 *path;
@@ -48,22 +48,25 @@ void func_802AE290(Obj_AE290 *arg0)
   f64 d;
   f32 f;
   u32 c;
+  u8 color;
 
-    { long long phantom_wide2 = i; }
-    { long long phantom_wide = i; }
   do { path = arg0->path; } while (0);
   D_8002C1B0 = func_80296738(0x26);
   if (D_8002C1B0 == 0) {
     return;
   }
   if (arg0->unk51 != 2) {
+    f32 lim;
     if (path == NULL || path->count == 0) {
       return;
     }
-    for (i = 0; i < path->count - 1; i++) {
-      do { type = 0; } while (0);
+    i = 0;
+    if (i < path->count - 1) {
+    lim = *(f32 *)0x2166F8;
+    do {
+      type = 0;
       if (i != 0) {
-        type = 3;
+        do { type = 3; } while (0);
         if (i != path->count - 2) {
           type = 1;
         }
@@ -73,11 +76,17 @@ void func_802AE290(Obj_AE290 *arg0)
       if (v < 0) {
         d += *(f64 *)0x216700;
       }
-      if ((f32)d < *(f32 *)0x2166F8) {
-        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, 0xFF, 0x46, 0, D_800619F0);
+      {
+        s32 tFF;
+        do { tFF = 0xFF; } while (0);
+      if ((f32)d < lim) {
+        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, tFF, 0x46, 0, D_800619F0);
       } else {
-        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, 0xFF, 0x46, 0, D_800619F0);
+        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, tFF, 0x46, 0, D_800619F0);
       }
+      }
+    i++;
+    } while (i < path->count - 1);
     }
   } else {
     draw.unk80 = func_80296738(D_8002C754);
@@ -98,8 +107,9 @@ void func_802AE290(Obj_AE290 *arg0)
     } else {
       c = (s32)(f - *(f32 *)0x216710); c = c | 0x80000000;
     }
-    c &= 0xFF;
-    func_8025DCDC(draw.unk70, c, c, c);
+    color = c;
+    func_8025DCDC(draw.unk70, color, color, color);
     func_8025DD7C(&draw, 6, 0x46, -1);
   }
 }
+

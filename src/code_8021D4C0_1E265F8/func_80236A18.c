@@ -29,4 +29,3 @@ void func_80236A18(f32 *arg0, f32 *arg1, f32 *arg2) {
     }
     arg2[0] = angle;
 }
-

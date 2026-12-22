@@ -64,6 +64,7 @@ extern Tex *D_8002C1B0;
 extern s32 D_8002C844;
 extern f32 D_8002D3C0[9];
 extern Tex D_80036B9C;
+#define PF32(off) (*(const f32 *)(0x210000 + (off)))
 static inline void xform(Vec *out, Vec *in, f32 *m)
 {
   out->x = (in->x * m[0]) + (in->y * m[1]) + (in->z * m[2]);
@@ -118,7 +119,7 @@ void func_802B3758(Arg *arg0)
   l1.f6C = 0;
   l1.f68 = 0;
   d = 32.0f;
-  n = 4;
+  n = (4);
   if (arg0->unk2C == 0.0f)
   {
     l1.f70 = (u32) (arg0->unk30 * 255.0f);

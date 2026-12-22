@@ -1,0 +1,63 @@
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
+typedef struct { u32 w0; u32 w1; } GfxCmd;
+typedef struct { s16 vscale[4]; s16 vtrans[4]; } ViewportData;
+extern GfxCmd *D_8005387C;
+extern GfxCmd *D_80056998;
+extern GfxCmd *D_800569A4;
+extern f32 D_8002D204;
+extern u16 D_8002C110;
+extern u16 D_8002C112;
+extern s32 D_8002C240;
+extern ViewportData D_8002C100;
+extern ViewportData D_80059820[];
+
+#define GCMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+#define SCALE (*(f32 *)0x20214C)
+
+void func_8022ECC0(s16 arg0, s16 arg1) {
+    ViewportData *tab1;
+    GfxCmd *a, *b, *c;
+    s16 x, y;
+    s16 top, bottom;
+    s32 width, height;
+    u32 w0, w1;
+    ViewportData *vp;
+
+    x = arg0 * D_8002D204;
+    y = arg1 * D_8002D204;
+    width = D_8002C110;
+    top = x - y;
+    height = D_8002C112;
+    bottom = height - (x + y);
+    a = D_8005387C++;
+    b = D_80056998++;
+    w0 = 0xED000000 | ((s32)(top * SCALE) & 0xFFF);
+    w1 = (((s32)(width * SCALE) & 0xFFF) << 12) | ((s32)(bottom * SCALE) & 0xFFF);
+    GCMD(a, w0, w1);
+    GCMD(b, w0, w1);
+    c = D_800569A4++;
+    GCMD(c, w0, w1);
+    if (x == 0) {
+        GCMD(D_8005387C++, 0xDC080008, &D_8002C100);
+        GCMD(D_80056998++, 0xDC080008, &D_8002C100);
+        GCMD(D_800569A4++, 0xDC080008, &D_8002C100);
+    } else {
+        tab1 = D_80059820;
+        vp = tab1 + D_8002C240;
+        vp->vscale[2] = 0x3FF;
+        vp->vtrans[3] = 0;
+        vp->vscale[1] = height + (height * 1);
+        vp->vtrans[2] = 0;
+        vp->vtrans[1] = (height + (height * 1)) - (y + (y * 1));
+        vp->vscale[3] = 0;
+        vp->vscale[0] = width + (width * 1);
+        vp->vtrans[0] = width + (width * 1);
+        vp->vscale[1] = height + (height * 1);
+        vp->vtrans[1] = (height + (height * 1)) - (y + (y * 1));
+        GCMD(D_8005387C++, 0xDC080008, vp);
+        GCMD(D_80056998++, 0xDC080008, vp);
+        GCMD(D_800569A4++, 0xDC080008, vp);
+    }
+}
+

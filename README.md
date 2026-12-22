@@ -6,8 +6,8 @@
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 2131 matching function(s), 550 best attempt(s)
-- **Completion:** 2,131 / 2,618 functions (81.4%). 85 set aside, excluded from completion.
+- **Progress:** 2370 matching function(s), 298 best attempt(s)
+- **Completion:** 2,370 / 2,595 functions (91.3%). 80 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -23,16 +23,16 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 2,131 of 2,703 functions in C |
-| Compiles for a PC | ⬜ in progress | 230 of 236 functions compile |
-| Links for a PC | ⬜ in progress | 114 symbols still undefined |
-| Assets extracted | ⬜ in progress | 45 resources mapped |
+| The game's code in C | ⬜ in progress | 2,370 of 2,675 functions in C |
+| Compiles for a PC | ⬜ in progress | not checked yet |
+| Links for a PC | ⬜ in progress | not checked yet |
+| Assets extracted | ⬜ in progress | 934 resources mapped |
 
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
 <!-- decompdecomp:port:end -->
 
 A matching decompilation of Shadowman for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-593 of 2817 functions are C that compiles to exactly the original code; the rest are still assembly.
+2260 of 2782 functions are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).
@@ -44,9 +44,9 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 3. `python3 build.py`. With decompdecomp installed it uses decompdecomp's period compiler and assembler; without it,
    the first build downloads the same pinned compiler and binutils (checked against their SHA-256) into
    `~/.cache/decompdecomp-build` (`DECOMP_TOOLS` picks another folder). On macOS the MIPS binutils are built from
-   their pinned source, which needs Xcode's command line tools; on Apple Silicon the Intel compiler runs under Rosetta.
-   A compiler that can't be downloaded (the build names it) still needs decompdecomp, and so does
-   `python3 build.py check NAME`, which uses its matcher.
+   their pinned source, as some compilers are on Apple Silicon: that needs Xcode's command line tools, and Intel
+   programs run under Rosetta. Before it downloads proprietary software the build asks; `DECOMP_ACCEPT_LICENSES=1`
+   answers yes. Only `python3 build.py check NAME`, which uses its matcher, needs decompdecomp.
 
 ## Layout
 

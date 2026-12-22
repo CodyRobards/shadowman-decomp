@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } V802AE960;
 typedef struct { u32 count; s32 unk4; V802AE960 pts[12]; } T802AE960;

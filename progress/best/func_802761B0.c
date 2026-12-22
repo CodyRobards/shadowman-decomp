@@ -23,11 +23,11 @@ s32 func_802761B0(Vec761 *arg0, f32 arg1) {
     if (D_80036944 != 0) {
         arg1 *= arg1;
         p = &items[1];
+        first = p;
+        last = &items[75];
         n = func_8029224C();
         i = n;
         rec = &D_80036944[n - 1];
-        first = p;
-        last = &items[75];
         if (i != 0) {
             f32 k1 = *(f32 *)0x214294;
             f32 k2 = *(f32 *)0x214298;

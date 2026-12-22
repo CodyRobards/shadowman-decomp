@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s32 a; s32 b; s32 c; } Trip;
 typedef struct { s32 field_0; s32 field_4; u8 field_8; u8 pad_9[3]; Trip field_C; s32 field_18; f32 field_1C; f32 field_20; } Rec;
@@ -34,4 +34,3 @@ void func_802C15D4(s32 arg0) {
         }
     }
 }
-

@@ -51,12 +51,13 @@ void func_80287258(s32 arg0)
     D_8007AFF8->unk96 = 0;
     func_8026F6BC(0x38);
     func_8026F6BC(0x1E);
-    do { D_8007AFF8->unk9E = D_8007AFF8->unk5A;
-    do { obj->unk28 = -3;
+    D_8007AFF8->unk9E = D_8007AFF8->unk5A;
+    obj->unk28 = -3;
     obj->unk68 = &D_80034758;
     obj->unk104 = &obj->unk74;
-    obj->unk56 = 0x38; } while (0);
+    obj->unk56 = 0x38;
     obj->unk57 = 0x1E;
+obj->unk56 = 0x38;
     obj->unk65 = 5;
     obj->unk78 = obj->unk7C; } while (0);
     obj->unk6C = D_8007B018[*(s16 *)0x212D88];

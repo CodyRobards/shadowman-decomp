@@ -1,11 +1,15 @@
 f64 func_8011C4D0(f64);
 f64 func_8011C5E0(f64);
-f64 func_8011C350(f64 x, f64 y)
+f64 func_8011C350(f64 x_in, f64 y_in)
 {
+    f64 x;
+    f64 y;
   s32 n;
   f64 base;
   f64 result;
   f64 t;
+    x = x_in;
+    y = y_in;
   n = (s32) y;
   if ((x != (*((f64 *) 0x102B40))) && (y == (*((f64 *) 0x102B40))))
   {
@@ -26,24 +30,26 @@ f64 func_8011C350(f64 x, f64 y)
   else
   {
     f64 zc;
-    f64 step;
+    (void)&zc;
     zc = *((f64 *) 0x102B58);
     if (zc < y)
     {
+      f64 step_a1;
       f64 t1;
-      step = *((f64 *) 0x102B60);
-      y -= step;
-      base = x;
-      while ((t1 = y, y -= step, t1 != zc))
+      do { step_a1 = *((f64 *) 0x102B60); } while (0);
+ base = x;
+      y -= step_a1;
+      do { while ((t1 = y, y -= step_a1, t1 != zc))
       {
         x *= base;
-      }
-    }
+      } } while (0);
+          }
     else
     {
-      step = *((f64 *) 0x102B68);
-      result = step;
-      while ((t = y, y += step, t != zc))
+      f64 step_a2;
+      step_a2 = *((f64 *) 0x102B68);
+      result = step_a2;
+      while ((t = y, y += step_a2, t != zc))
       {
         result /= x;
       }

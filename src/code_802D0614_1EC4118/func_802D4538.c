@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 func_80230A3C(s16);
 extern s32 D_8002C2A0;
@@ -11,4 +11,3 @@ void *func_802D4538(void *arg0)
   *((s16 *) (((char *) __base_D_8002C2A0) + 0x1A2)) = (s16) D_80045C54[*((s32 *) (((char *) arg0) + 4))];
   return arg0 + 0xC;
 }
-

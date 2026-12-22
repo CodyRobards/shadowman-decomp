@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 func_80113AD0();
 void func_8027003C(void);
@@ -72,4 +72,3 @@ void func_802901A4(void)
   ((Rec_func_802901A4_D_8007AFF8 *) D_8007AFF8)->mD4 = (f32) ((temp_ret_2 % 511) + 0x7F);
   func_8027006C(temp_ret_2 / 511);
 }
-

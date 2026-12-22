@@ -21,10 +21,12 @@ s32 func_802BA800(f32 u, f32 v, f32 w, PolyBA800 *poly) {
     f32 dv;
     f32 pup;
     f32 pvp;
+    f32 queryU;
+f32 __repair_phase_queryU;
+    f32 queryV;
+    f32 querySum;
     s32 a;
-s32 __repair_phase_a;
-    s32 b;
-s32 __repair_phase_b;
+    s32 a_b1;
 
     pu = 0;
     pv = pu;
@@ -74,32 +76,35 @@ s32 __repair_phase_b;
         cur = &D_80061A10->idx[poly->first];
         prev = cur + (poly->count - 1);
         for (; i != -1; i--) {
-            do { a = prev->v; } while (0);
-            a *= 3;
-            b = cur->v * 3;
+            a = prev->v * 3;
             pvp = pv[a];
-            dv = pvp - (f32)pv[b];
+            dv = pvp - (f32)pv[(cur->v * 3)];
             pup = pu[a];
-            du = (f32)pu[b] - pup;
-            if (pup * dv + pvp * du < u * dv + v * du) {
+            queryU = u * dv;
+            du = (f32)pu[(cur->v * 3)] - pup;
+            do { queryV = v * du;
+            querySum = queryV;
+            querySum += queryU;
+            if ((pup * dv + pvp * du) < querySum) {
                 return 0;
             }
             prev = cur;
-            cur++;
+            cur++; } while (0);
         }
     } else {
         i--;
         prev = &D_80061A10->idx[poly->first];
         cur = prev + (poly->count - 1);
         for (; i != -1; i--) {
-            __repair_phase_a = prev->v;
-            __repair_phase_a *= 3;
-            __repair_phase_b = cur->v * 3;
-            pvp = pv[__repair_phase_a];
-            dv = pvp - (f32)pv[__repair_phase_b];
-            pup = pu[__repair_phase_a];
-            du = (f32)pu[__repair_phase_b] - pup;
-            if (pup * dv + pvp * du < u * dv + v * du) {
+            a_b1 = prev->v * 3;
+            pvp = pv[a_b1];
+            dv = pvp - (f32)pv[(cur->v * 3)];
+            pup = pu[a_b1];
+            __repair_phase_queryU = u * dv;
+            du = (f32)pu[(cur->v * 3)] - pup;
+            queryV = v * du;
+            querySum = __repair_phase_queryU + queryV;
+            if ((pup * dv + pvp * du) < querySum) {
                 return 0;
             }
             prev = cur;

@@ -25,4 +25,3 @@ s32 func_80103878(s32 arg0, s32 arg1, s32 arg2) {
     func_8011BA20(r, 0, arg0);
     return r;
 }
-

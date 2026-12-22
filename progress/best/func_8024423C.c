@@ -123,8 +123,8 @@ s32 func_8024423C(EventState *event)
         }
         break;
     case 2:
-        do { D_8006A9D0 += D_80052774; } while (0);
-        if (D_8006A9D0 > 75) {
+        if (75 < D_8006A9D0 + D_80052774) {
+        D_8006A9D0 += D_80052774;
         if (D_8006A9C4 == 255) {
             func_80293208(event);
             event->ticks -= D_80052774;
@@ -154,8 +154,7 @@ s32 func_8024423C(EventState *event)
                     f32 spread;
                     s32 i;
 
-                    D_8006A9C4--;
-                    D_8006A9C4 -= D_80052774;
+                    D_8006A9C4 -= D_80052774 + 1;
                     if (func_8026E2F4(8) == 0) {
                         func_8026E26C(8);
                     }
@@ -239,4 +238,3 @@ s32 func_8024423C(EventState *event)
     }
     return 1;
 }
-

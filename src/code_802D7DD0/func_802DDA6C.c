@@ -26,4 +26,3 @@ void func_802DDA6C(u8 arg0) {
     }
     p->b[0] = 0xFE;
 }
-

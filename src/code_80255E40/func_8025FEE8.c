@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s16 type; u8 pad; u8 flags; u8 unknown[28]; } Entry;
 extern Entry D_80030630[30];
@@ -37,4 +37,3 @@ activate:
     } while ((s32)entry < (s32)end);
     return 0;
 }
-

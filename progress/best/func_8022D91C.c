@@ -17,7 +17,7 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     outY.word = left;
     oldY.word = left;
     y = -(y + D_800597B0.y);
-    w = -(w + D_800597B0.w);
+    w = -(D_800597B0.w + w);
     halfW = w / 2;
     left = oldY.half.hi + halfW - y;
     w *= 2;
@@ -25,7 +25,9 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     right = origY - w - y;
     width = ((D_8002C112 - 6) << 11) / ((s16)right - (s16)left);
     z = -(z + D_800597B0.z);
-    newX = (((oldX >> 16) + z / 2 - x) << 16) | ((oldX - z * 2 - x) & 0xffff);
+    newX = ((oldX >> 16) + z / 2 - x) << 16;
+    z = (oldX - z * 2 - x) & 0xffff;
+    newX |= z;
     top = p[17];
     outZ.word = top;
     oldZ.word = top;
@@ -40,22 +42,26 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     bottom -= 3;
     outZ.half.hi = top;
     screenHeight = D_8002C110;
-    width = (p[11] & 0xffff0000) | (width & 0xffff);
     height = (screenHeight << 10) / ((s16)newX - (newX >> 16));
     outZ.half.lo = bottom;
+    width = (p[11] & 0xffff0000) | (width & 0xffff);
     if ((s16)right > (s16)origY)
         outY.half.lo = origY;
     if ((s16)bottom > (s16)origZ)
         outZ.half.lo = origZ;
-    if ((s16)oldX < (s16)newX)
-        newX = (newX & 0xffff0000) | (oldX & 0xffff);
+    if ((s16)oldX < (s16)newX) {
+        u32 oldLow = (u16)oldX;
+        newX &= 0xffff0000;
+        newX |= oldLow;
+    }
     p[11] = width;
     p[16] = width;
     p[12] = outY.word;
+    top = outZ.word;
     p[10] = 0;
     p[15] = screenHeight * 2;
     p[2] = screenHeight;
     p[8] = height;
     p[7] = newX;
-    p[17] = outZ.word;
+    p[17] = top;
 }

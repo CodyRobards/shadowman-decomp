@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { char pad[0x24]; f32 x; char pad2[4]; f32 z; } P;
 typedef struct { char pad[4]; f32 x; f32 y; f32 z; char pad2[0x34-0x10]; } V;
@@ -42,4 +42,3 @@ void func_8027A428(void) {
         D_8007AFF8->cur = best;
     }
 }
-

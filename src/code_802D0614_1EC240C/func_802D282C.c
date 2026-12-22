@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u8 pad[0x200]; f32 unk200; f32 unk204; u8 pad208[4]; f32 unk20C; f32 unk210; } S_282C;
 typedef struct { s32 unk0; f32 unk4; } S_282C_t;
@@ -12,14 +12,16 @@ void func_802D282C(void)
     f32 diff;
     f32 dist;
 
-    do { if (D_8007BF58.unk20C < 0.0f) {
-        D_8007BF58.unk20C += K(0x218CAC);
-    }
-    if (D_8007BF58.unk210 < 0.0f) {
-        D_8007BF58.unk210 += K(0x218CB0);
-    }
-    diff = D_8007BF58.unk20C - D_8007BF58.unk200;
-    dist = fabsf(diff); } while (0);
+    do {
+        if (D_8007BF58.unk20C < 0.0f) {
+            D_8007BF58.unk20C += K(0x218CAC);
+        }
+        if (D_8007BF58.unk210 < 0.0f) {
+            D_8007BF58.unk210 += K(0x218CB0);
+        }
+        diff = D_8007BF58.unk20C - D_8007BF58.unk200;
+        dist = fabsf(diff);
+    } while (0);
     if (diff >= 0.0f) {
         if (dist > K(0x218CB4)) {
             D_8007BF58.unk200 -= (K(0x218CB8) - dist) / D_80030C68.unk4;

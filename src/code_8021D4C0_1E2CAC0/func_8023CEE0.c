@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 func_8022F9D8(s32);
 s32 func_8023D030(s32, s16 *, s32, s32, s32, void *);
@@ -79,4 +79,3 @@ s32 __repair_phase_var_s0;
     while (var_s0 < ((__repair_record_arg1 *) arg1)->field_3E);
   }
 }
-

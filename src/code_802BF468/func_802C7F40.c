@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { char pad[0x1C]; f32 f; } S;
 s32 func_802C4308();
@@ -18,4 +18,3 @@ void func_802C7F40(void) {
         }
     }
 }
-

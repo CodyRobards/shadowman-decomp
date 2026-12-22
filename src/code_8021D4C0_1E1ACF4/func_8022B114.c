@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s32 a; s32 b; s32 c; f32 x, y, z; } Ent;
 extern s32 func_80116EB0(void *, void *, s32);
@@ -24,3 +24,4 @@ void func_8022B114(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
         *p = (*p + 1) % 3;
     }
 }
+

@@ -43,10 +43,10 @@ void func_802BD554(void) {
         D_8007BE90 = var_fv0f;
     }
     } else {
-        var_fv0f = *(f32 *)0x21814C;
-        if (D_8007BE90 < var_fv0f) {
+        if (D_8007BE90 < *(f32 *)0x21814C) {
             D_8007BE90 += temp_fs0;
         }
+        var_fv0f = *(f32 *)0x21814C;
         if (var_fv0f < D_8007BE90)
         {
         D_8007BE90 = var_fv0f;

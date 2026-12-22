@@ -109,6 +109,7 @@ static __inline__ u32 puzzleByte(f32 value, f32 limit) {
 }
 
 void func_8025676C(PuzzleObject *object) {
+    float limit2;
     const PuzzleFlags flags = D_203688;
     PuzzleModel *model = object->model;
     PuzzleState *state = model->state;
@@ -135,9 +136,9 @@ s32 __repair_phase_i;
     switch (state->mode) {
     case 0:
         state->index = model->command;
-        state->speed = PUZZLE_FLOAT(0x2036D0);
-        state->angle = (state->index - 1) * PUZZLE_FLOAT(0x2036CC);
+        do { state->angle = (state->index - 1) * PUZZLE_FLOAT(0x2036CC);
         state->mode = 1;
+        state->speed = PUZZLE_FLOAT(0x2036D0); } while (0);
         break;
     case 1:
         node = *D_80030C58[model->room];
@@ -276,13 +277,12 @@ s32 __repair_phase_i;
                         state->angle = angle - period;
                     }
                 } else {
-                    speed = state->angle;
-                    mark = PUZZLE_FLOAT(0x203734);
-                    state->angle = speed + minSpeed;
+                    do { prevAngle = state->angle;
+                    state->angle = prevAngle + minSpeed;
                     if (period <= state->angle) {
                         state->angle -= period;
-                    }
-                    if (speed < mark && mark <= state->angle) {
+                    } } while (0);
+                    if (prevAngle < PUZZLE_FLOAT(0x203734) && PUZZLE_FLOAT(0x203734) <= state->angle) {
                         state->mode = 5;
                         if (state->effect && state->effect->owner == object) {
                             func_80237470(state->effect);
@@ -313,8 +313,6 @@ s32 __repair_phase_i;
         if (slot != -1) {
             initial = PUZZLE_FLOAT(0x203738);
             effect = &D_800698A0[slot];
-            state->effect = effect;
-            effect->owner = object;
             effect->unk18 = initial;
             effect->unk48 = initial;
             effect->oldPos.x = effect->pos.x;
@@ -322,7 +320,8 @@ s32 __repair_phase_i;
             effect->oldPos.z = effect->pos.z;
             effect->pos.x = state->pos.x;
             effect->pos.y = state->pos.y;
-            effect->pos.z = state->pos.z;
+            state->effect = effect;
+            effect->owner = object;
             effect->type = 6;
             effect->unk10 = PUZZLE_FLOAT(0x203740);
             effect->unk14 = PUZZLE_FLOAT(0x20373C);
@@ -338,7 +337,8 @@ s32 __repair_phase_i;
             effect->green = (u32)state->brightness;
             effect->blue = (u32)state->brightness;
             state->brightness -= (f32)D_80052770[1];
-            if (state->brightness <= 0.0f) {
+            do { do { limit2 = 0.0f; } while (0); } while (0);
+            if (state->brightness <= limit2) {
                 func_80237470(state->effect);
                 if (state->emitter) {
                     state->emitter->flags |= 4;

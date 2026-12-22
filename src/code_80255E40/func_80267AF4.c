@@ -1,4 +1,4 @@
-#include "common_code_80255E40.h"
+#include "common.h"
 
 s32 func_80113AD0(void);
 

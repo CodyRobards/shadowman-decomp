@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern s32 D_80075F50;
 extern u8 D_80075F20[];
@@ -51,4 +51,3 @@ void func_802BFC3C(void) {
         func_802BFAE8(*(f32 *)0x2181D4);
     }
 }
-

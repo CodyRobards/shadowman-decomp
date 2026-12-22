@@ -28,4 +28,3 @@ s32 func_8010BBA8(void *arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
     func_80239398((s32 *)D_8002D494, (s32)temp_v0, 0, 0, 0x8000);
     return 1;
 }
-

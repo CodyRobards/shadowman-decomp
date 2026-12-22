@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#line 1 "func.c"
 typedef struct { f32 x, y, z, w; } Quat;
 
 typedef struct {
@@ -84,14 +84,15 @@ void func_8023EE74(Quat *, f32 *);
 void func_8023EF3C(f32 *, Quat *);
 void func_8023F364(Quat *, Quat *, Quat *, f32);
 void func_8023F678(Quat *, Quat *, f32);
+#define PF32(off) (*(const f32 *)(0x200000 + (off)))
 extern ChannelOrder D_2025F0;
 extern u8 D_8002D444[];
 extern s32 D_8006A504;
+extern f32 D_80074BC0;
 
 typedef struct { s16 *from; s16 *to; } KeyPair;
 
 void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4, Skeleton *arg5) {
-    s32 c;
     f32 mtx1[12];
     ChannelOrder order;
     Quat quat;
@@ -111,7 +112,8 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
     s32 time;
     Track *track;
     s32 *tbl;
-    s32 base;
+    s32 base_1;
+    s32 base_2;
     u8 *keys;
     s32 w;
     s32 n;
@@ -165,7 +167,9 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
     w = tbl[arg0];
     if (w != 0) {
         keys = track->rotKeys;
-        for (i = 0; c = i < arg0, base = w & ~1, c; i++) {
+        i = 0;
+        base_1 = w & ~1;
+        for (; i < arg0; i++) {
             if (tbl[i] != 0 && !(tbl[i] & 1)) {
                 keys += track->stride;
             }
@@ -178,9 +182,9 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
         rk.to = NULL;
         if ((track->rotTable[arg0] & 1) || time < 11) {
             if (rk.from == NULL) {
-                rk.from = (s16 *)base;
+                rk.from = (s16 *)base_1;
             } else {
-                rk.to = (s16 *)base;
+                rk.to = (s16 *)base_1;
             }
         } else if (time == track->lastKey) {
             n = arg0 + 1;
@@ -202,7 +206,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
                 rk.to = (s16 *)(v - 8);
             }
         } else if (rk.from == NULL) {
-            s32 cur = base;
+            s32 cur = base_1;
             s32 bit = 1;
             s32 *kp = (s32 *)keys + 1;
             s32 t = 10;
@@ -241,7 +245,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
             s32 w;
             s16 last;
             s32 t;
-            cur = base;
+            cur = base_1;
             bit = 1;
             w = *kp;
             kp++;
@@ -268,30 +272,30 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
         }
         if (rk.to == NULL) {
             src = rk.from;
-            quat.x = src[0] * 0.000244140625f;
-            quat.y = src[1] * 0.000244140625f;
-            quat.z = src[2] * 0.000244140625f;
-            quat.w = src[3] * 0.000244140625f;
+            quat.x = src[0] * PF32(0x25FC);
+            quat.y = src[1] * PF32(0x25FC);
+            quat.z = src[2] * PF32(0x25FC);
+            quat.w = src[3] * PF32(0x25FC);
         } else {
             if (frame == 0) {
                 f = (f32)(time - key[0]) / (f32)(key[1] - key[0]);
             } else {
                 f = (f32)(length - frame) / (f32)length;
             }
-            qa.x = rk.from[0] * 0.000244140625f;
-            qa.y = rk.from[1] * 0.000244140625f;
-            qa.z = rk.from[2] * 0.000244140625f;
-            qa.w = rk.from[3] * 0.000244140625f;
-            qb.x = rk.to[0] * 0.000244140625f;
-            qb.y = rk.to[1] * 0.000244140625f;
-            qb.z = rk.to[2] * 0.000244140625f;
-            qb.w = rk.to[3] * 0.000244140625f;
+            qa.x = rk.from[0] * PF32(0x2600);
+            qa.y = rk.from[1] * PF32(0x2600);
+            qa.z = rk.from[2] * PF32(0x2600);
+            qa.w = rk.from[3] * PF32(0x2600);
+            qb.x = rk.to[0] * PF32(0x2600);
+            qb.y = rk.to[1] * PF32(0x2600);
+            qb.z = rk.to[2] * PF32(0x2600);
+            qb.w = rk.to[3] * PF32(0x2600);
             func_8023F364(&qa, &qb, &quat, f);
             if (ch == 2 && arg3 != NULL && arg3->time > 0) {
                 m = (f32)arg3->time - D_80074BC0 * (f32)(D_8006A504 + 5);
                 arg3->time = m;
                 if (m > 0) {
-                    func_8023F364(&quat, &arg3->q, &quat, m * 0.0125f);
+                    func_8023F364(&quat, &arg3->q, &quat, m * PF32(0x2604));
                 } else {
                     arg3->time = 0;
                 }
@@ -299,17 +303,17 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
         }
     } else {
         src = arg2->rot;
-        quat.x = src[0] * 0.000244140625f;
-        quat.y = src[1] * 0.000244140625f;
-        quat.z = src[2] * 0.000244140625f;
-        quat.w = src[3] * 0.000244140625f;
+        quat.x = src[0] * PF32(0x2608);
+        quat.y = src[1] * PF32(0x2608);
+        quat.z = src[2] * PF32(0x2608);
+        quat.w = src[3] * PF32(0x2608);
     }
     if (frame == 0) {
         src = arg2->rot;
-        src[0] = quat.x * 4096.0f;
-        src[1] = quat.y * 4096.0f;
-        src[2] = quat.z * 4096.0f;
-        src[3] = quat.w * 4096.0f;
+        src[0] = quat.x * PF32(0x260C);
+        src[1] = quat.y * PF32(0x260C);
+        src[2] = quat.z * PF32(0x260C);
+        src[3] = quat.w * PF32(0x260C);
     }
     func_8023EE74(&quat, mtx2);
     mtx2[9] = mtx2[10] = mtx2[11] = 0.0f;
@@ -329,7 +333,8 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
     w = tbl2[arg0];
     if (w != 0) {
         keys2 = track->posKeys;
-        for (i = 0; c = i < arg0, base = w & ~1, c; i++) {
+        base_2 = w & ~1;
+        for (i = 0; i < arg0; i++) {
             if (tbl2[i] != 0 && !(tbl2[i] & 1)) {
                 keys2 += track->stride;
             }
@@ -342,9 +347,9 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
         pk.to = NULL;
         if ((track->posTable[arg0] & 1) || time < 11) {
             if (pk.from == NULL) {
-                pk.from = (s16 *)base;
+                pk.from = (s16 *)base_2;
             } else {
-                pk.to = (s16 *)base;
+                pk.to = (s16 *)base_2;
             }
         } else if (time == track->lastKey) {
             n = arg0 + 1;
@@ -366,7 +371,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
                 pk.to = (s16 *)((u8 *)pk.from - 6);
             }
         } else if (pk.from == NULL) {
-            s32 cur = base;
+            s32 cur = base_2;
             s32 bit = 1;
             s32 *kp = (s32 *)keys2 + 1;
             s32 t = 10;
@@ -405,7 +410,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
             s32 w;
             s16 last;
             s32 t;
-            cur = base;
+            cur = base_2;
             bit = 1;
             w = *kp;
             kp++;
@@ -431,9 +436,9 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
             }
         }
         if (pk.to == NULL) {
-            mtx2[9] = pk.from[0] * 0.0625f;
-            mtx2[10] = pk.from[1] * 0.0625f;
-            mtx2[11] = pk.from[2] * 0.0625f;
+            mtx2[9] = pk.from[0] * PF32(0x2610);
+            mtx2[10] = pk.from[1] * PF32(0x2610);
+            mtx2[11] = pk.from[2] * PF32(0x2610);
         } else {
             if (frame == 0) {
                 f = (f32)(time - key[0]) / (f32)(key[1] - key[0]);
@@ -441,21 +446,21 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
                 f = (f32)(length - frame) / (f32)length;
             }
             a = pk.from[0];
-            mtx2[9] = (a + (pk.to[0] - a) * f) * 0.0625f;
+            mtx2[9] = (a + (pk.to[0] - a) * f) * PF32(0x2614);
             a = pk.from[1];
-            mtx2[10] = (a + (pk.to[1] - a) * f) * 0.0625f;
+            mtx2[10] = (a + (pk.to[1] - a) * f) * PF32(0x2614);
             a = pk.from[2];
-            mtx2[11] = (a + (pk.to[2] - a) * f) * 0.0625f;
+            mtx2[11] = (a + (pk.to[2] - a) * f) * PF32(0x2614);
         }
     } else {
-        mtx2[9] = arg2->pos[0] * 0.0625f;
-        mtx2[10] = arg2->pos[1] * 0.0625f;
-        mtx2[11] = arg2->pos[2] * 0.0625f;
+        mtx2[9] = arg2->pos[0] * PF32(0x2618);
+        mtx2[10] = arg2->pos[1] * PF32(0x2618);
+        mtx2[11] = arg2->pos[2] * PF32(0x2618);
     }
     if (frame == 0) {
-        arg2->pos[0] = mtx2[9] * 16.0f;
-        arg2->pos[1] = mtx2[10] * 16.0f;
-        arg2->pos[2] = mtx2[11] * 16.0f;
+        arg2->pos[0] = mtx2[9] * PF32(0x261C);
+        arg2->pos[1] = mtx2[10] * PF32(0x261C);
+        arg2->pos[2] = mtx2[11] * PF32(0x261C);
     }
     if (arg0 == 0) {
         mtx2[9] += track->offset[0];
@@ -472,11 +477,17 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
     range = &arg5->ranges[arg0];
     count = range->count;
     fr = &arg5->frames[range->first];
-    for (i = 0; i < count; i++) {
-        f = fr->time * 1.52587890625e-05f;
-        func_8023F678(&quat, &qa, f);
-        func_8023EE74(&qa, mtx2);
-        func_802398C8(arg4, mtx2, fr->m);
-        fr++;
+    i = 0;
+    if (i < count) {
+        f32 scale = PF32(0x2620);
+        do {
+            f = fr->time * scale;
+            func_8023F678(&quat, &qa, f);
+            func_8023EE74(&qa, mtx2);
+            func_802398C8(arg4, mtx2, fr->m);
+            i++;
+            fr++;
+        } while (i < count);
     }
 }
+

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s32 a; f32 b; s32 c; } Triple;
 extern void *D_8006A4FC;
@@ -27,4 +27,3 @@ void func_8028BFF8(void) {
         *(f32 *)((s8 *)D_8006A4FC + 0x28) = ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_B0;
     }
 }
-

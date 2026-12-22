@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 void *func_80296BC0(s32 *, s32, s32 *);
 extern void *D_80036B08; extern s32 D_80036D20; extern s32 D_80075568;
@@ -12,4 +12,3 @@ void func_802A486C(s32 arg0) {
  case 2: if(D_80036B08 && *(s8*)((s8*)D_80036B08+0x73)<2) *(s8*)((s8*)D_80036B08+0x73)=arg0; break;
  }
 }
-

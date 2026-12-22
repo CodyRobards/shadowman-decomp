@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 extern s32 D_8002C0F0;
@@ -20,3 +20,4 @@ void func_802427E8(void) {
         u = D_80056998++; u->w0 = 0xE7000000; u->w1 = 0;
     }
 }
+

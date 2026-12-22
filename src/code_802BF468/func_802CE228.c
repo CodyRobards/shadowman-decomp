@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u16 a; u16 flags; } E;
 typedef struct { char p0[4]; s16 idx; char p1[0x2A]; E *tbl; } S;
@@ -19,3 +19,4 @@ void func_802CE228(void) {
         }
     }
 }
+

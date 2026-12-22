@@ -1,19 +1,13 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
-/* identical to func_800276A4 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80104114(s32 *arg0) {
-    s32 *var_a0;
-    s32 var_v0;
-
-    var_a0 = arg0;
-    var_v0 = 0;
-    if (var_a0 != NULL) {
+int func_80104114(void **arg0) {
+    void **p = arg0;
+    int n = 0;
+    if (p != NULL) {
         do {
-            var_a0 = (s32 *) *var_a0;
-            var_v0 += 1;
-        } while (var_a0 != NULL);
+            p = (void **)*p;
+            n++;
+        } while (p != NULL);
     }
-    return var_v0;
+    return n;
 }
-

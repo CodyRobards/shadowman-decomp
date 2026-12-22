@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
-/* draft from the matched look-alike func_8028C448 (100% similar), tried by autopilot */
+/* identical to func_8027C218 (matched), with its names changed by decompdecomp */
 /* identical to func_80279A10 (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

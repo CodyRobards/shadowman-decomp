@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { char pad[0x10]; f32 a, b, c, d, e, f; char pad2[0x5C-0x28]; } E;
 typedef struct { int pad; f32 a, b, c, d, e, f; } A;
@@ -15,3 +15,4 @@ E *func_802457D0(A *arg0) {
     }
     return 0;
 }
+

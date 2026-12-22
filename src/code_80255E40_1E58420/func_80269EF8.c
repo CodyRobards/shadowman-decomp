@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern struct { char pad[0x78]; int max; int x; } D_80075AA8;
 extern int D_80075AF8;
@@ -17,3 +17,4 @@ int func_80269EF8(int a) {
     }
     return a;
 }
+

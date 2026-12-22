@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s32 f0; s32 f4; s32 f8; char pad[0x59]; u8 f65; } A;
 s32 func_80115120(s32, s32, s32, u8 *, s32);
@@ -12,3 +12,4 @@ void func_802DED94(A *arg0) {
     }
     func_80115120(arg0->f4, arg0->f8, 0x400, buf, 0);
 }
+

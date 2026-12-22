@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 /* adapted from similar verified C in guMtxIdentF in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to func_8011360C in V-RALLY-PAL (matched), with its names changed by decompdecomp */

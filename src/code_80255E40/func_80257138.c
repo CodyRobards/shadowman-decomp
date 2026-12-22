@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct N { struct N *next; struct N *prev; char *obj; char pad[8]; short idx; } N;
 typedef struct E { char pad[0x18]; u16 flags; char pad2[0x2C-0x1A]; } E;
@@ -19,3 +19,4 @@ void func_80257138(N *n, s32 arg1) {
     }
     o[0x71] = arg1;
 }
+

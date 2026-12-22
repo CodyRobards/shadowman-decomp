@@ -53,17 +53,22 @@ u32 func_8010EED0(s32, s32, void *, s32, s32);
 void func_80112120(void *, s32, s32, s32);
 
 void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
+  u16 __repair_rateIndex_u16;
+    s16 loop_literal0;
     MotionWord *words;
     MotionRow *row;
     MotionCurve *curve;
-    s32 index, i, k, j, next, rateIndex;
+    s32 index, i, k, j, rateIndex;
+    u16 next;
     s32 span;
     s16 half;
     f32 rate, factor;
     f64 length, scale, base, power;
-    s16 *coef;
+    s16 *coef_1;
+    s16 *coef_2;
     u8 count;
     s16 *values;
+    u32 temp;
 
     func_80112120(state, 0, (s32)D_112E18, 5);
     state->field04 = D_112530;
@@ -85,7 +90,8 @@ void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
     state->values = values;
     state->baseValues = values;
     k = 0;
-    if (state->valueCount != 0) {
+    temp = state->valueCount;
+    if (temp != 0) {
         do {
             state->values[(u16)k++] = 0;
         } while ((u16)k < state->valueCount);
@@ -95,16 +101,17 @@ void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
     if (state->rowCount != 0) {
         scale = *(f64 *)0x102198;
         do {
+            u16 temp2;
             row = &state->rows[(u16)i];
             row->start = words[(u16)index].word;
-            next = index + 1;
-            row->end = words[(u16)next].word;
+            row->end = words[(u16)(next = index + 1)].word;
+            temp2 = (u16)(next + 2);
+            row->field08 = words[temp2].halves.lo;
             row->field0A = words[(u16)(next + 1)].halves.lo;
-            row->field08 = words[(u16)(next + 2)].halves.lo;
             row->field0C = words[(u16)(next + 3)].halves.lo;
-            rateIndex = next + 4;
-            if (words[(u16)rateIndex].word != 0) {
-                rate = (f32)words[(u16)rateIndex].word * *(f32 *)0x1021A0;
+            rateIndex = next + 4; __repair_rateIndex_u16 = rateIndex;
+            { { if (words[rateIndex].word != 0) {
+                rate = (f32)words[__repair_rateIndex_u16].word * *(f32 *)0x1021A0;
                 span = row->end - row->start;
                 length = span;
                 row->rate = (rate + rate) / (f32)input->divisor;
@@ -124,32 +131,33 @@ void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
             } else {
                 row->buffer = NULL;
                 index = next + 6;
-            }
+            } } }
             if (words[(u16)index].word != 0) {
                 row->curve = (MotionCurve *)func_8010EED0(0, 0, heap, 1, sizeof(MotionCurve));
                 row->curve->buffer = (void *)func_8010EED0(0, 0, heap, 1, 8);
                 j = 7;
                 row->curve->angle = words[(u16)index++].halves.lo;
                 curve = row->curve;
-                coef = &curve->coefficients[5];
+                coef_1 = &curve->coefficients[5];
                 curve->active = 1;
                 half = *(volatile s16 *)&curve->angle >> 1;
                 curve->complement = 0x4000 - half;
                 do {
-                    coef[4] = 0;
-                    coef--;
+                    coef_1[4] = 0;
+                    coef_1--;
                 } while (--j >= 0);
                 power = (f64)half * *(f64 *)0x1021B8;
                 j = 9;
-                coef = &curve->coefficients[7];
+                coef_2 = &curve->coefficients[7];
                 curve->coefficients[10] = half;
                 base = power;
-                do {
+                loop_literal0 = 16;
+    do {
                     power *= base;
                     j++;
-                    coef[4] = (s16)(s32)(power * scale);
-                    coef++;
-                } while (j != 16);
+                    coef_2[4] = (s16)(s32)(power * scale);
+                    coef_2++;
+                } while (j != loop_literal0);
             } else {
                 row->curve = NULL;
                 index++;

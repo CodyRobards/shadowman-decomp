@@ -34,8 +34,7 @@ void func_80247A20(FragObject *obj) {
         if (mesh->count) {
             f32 scale = D_80074BC0;
             velocity = D_80072D18;
-            do {
-rotationOffset = i;
+            rotationOffset = i;
             loop_0: {
                 FragIndex *start = &mesh->indices[face->index];
                 volatile FragIndex *idx;
@@ -67,7 +66,7 @@ join_0:
                     center.y = zero;
                     center.x = zero;
                     j = 0;
-                    if (face->count) {
+                    if (face->count > j) {
                       idx = start;
                       do {
                         center.x += verts[idx->vertex].x;
@@ -131,17 +130,7 @@ join_3:
                 i++;
                 face++;
                 mesh = model->mesh;
-            loop_goto_1:
-            {
- once_0 = 0;
-            }
-            if (0)
-            {
-                goto loop_goto_1;
-            }
- if (once_0) goto join_0;
             } if (i < mesh->count) { goto loop_0; }
-} while (0);
         }
         func_8025B6C0(obj);
         D_8002DC48 -= D_80052770[1];

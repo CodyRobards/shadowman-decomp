@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 func_8010E590(s32 *, void *);
 extern s32 D_8003374C;
@@ -21,4 +21,3 @@ void func_80283B74(void)
         func_8010E590(&D_8003374C, (void *)&fr);
     }
 }
-

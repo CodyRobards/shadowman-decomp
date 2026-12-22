@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 func_80109318();
 f32 func_8023B800();
@@ -17,3 +17,4 @@ void func_802605D0(void *arg0) {
         func_80268E6C(7, func_80260368(2) >= 2 ? 0x28 : 0x14);
     }
 }
+

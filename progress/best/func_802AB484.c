@@ -51,6 +51,11 @@ u8 func_802B6E08(void);
 
 void func_802AB484(EffectAB484 *effect)
 {
+  int __repair_record_index___arm;
+    int record_index__;
+    int unused_choice__;
+    int record_index_;
+    int unused_choice_;
     int record_index;
     int unused_choice;
     LinesAB484 *lines = effect->lines;
@@ -58,19 +63,19 @@ void func_802AB484(EffectAB484 *effect)
     VecAB484 high, low;
     f32 value, edge, factor;
     u32 frame, alpha;
-    u32 *count;
     u32 temp;
-    VecAB484 (*points)[10];
-    s32 offset;
+    u32 ci;
     s32 red, green, blue;
+    f32 temp2;
 
     if (!func_802B6E08()) {
         D_8002C1B0 = D_8005E90C;
         if (D_8002C1B0) {
-            value = effect->frame;
-            edge = F_AB484(0x21650C);
-            U_AB484(value, edge, frame);
-            /* The four dispatch bodies are visible. The table entries are unavailable. */
+            {
+                f32 v = effect->frame;
+                f32 threshold = F_AB484(0x21650C);
+                U_AB484(v, threshold, frame);
+            }
             switch (frame) {
                 case 0: render.image = func_802968C0(2, 0.0f); break;
                 case 1: render.image = func_802968C0(2, 1.0f); break;
@@ -147,18 +152,17 @@ save_alpha:
     if (!lines) return;
     D_8002C1B0 = func_80296738(0x18);
     if (!D_8002C1B0) return;
-    red = 8;
     if (func_802B6E08() == 1) {
         blue = 0x80;
         green = 0xF;
         red = 0x4A;
     } else {
+        red = 8;
+        green = 0xFF;
         blue = 0xD2;
         green = 0xFF;
     }
-    count = lines->count;
-    points = lines->points;
-    offset = 0;
+    ci = 0;
     factor = F_AB484(0x216560);
     edge = F_AB484(0x216564);
     do {
@@ -166,11 +170,11 @@ save_alpha:
         f32 intensity, step;
         f64 countAsDouble;
         VertexAB484 *verts, *out;
-        if (*count < 2U) goto advance;
-        verts = func_8021E37C((*count - 1) * 4);
+        if (lines->count[ci] < 2U) goto advance;
+        verts = func_8021E37C((lines->count[ci] - 1) * 4);
         if (!verts) return;
         i = 0;
-        low = (*points)[0];
+        low = lines->points[ci][0];
         high = low;
         high.x += factor;
         high.y += factor;
@@ -179,23 +183,20 @@ save_alpha:
         low.z -= factor;
         low.y -= factor;
         n = 0;
-        temp = *count - 1;
+        temp = lines->count[ci] - 1;
         if (temp) {
-            u32 *endCount = count;
-            s32 base = offset;
-            do {
-out = verts;
+            out = verts;
             loop_1: {
                 out[0].x = (s32)(high.x - D_8005EA2C->x);
                 out[0].y = (s32)(high.y - D_8005EA2C->y);
                 out[0].z = (s32)(high.z - D_8005EA2C->z);
-                record_index = 1;
-                unused_choice = effect ? 1 : 2;
-                out[record_index].x = (s32)(low.x - D_8005EA2C->x);
-                out[record_index].y = (s32)(low.y - D_8005EA2C->y);
+                record_index__ = 1;
+                unused_choice__ = effect ? 1 : 2;
+                out[record_index__].x = (s32)(low.x - D_8005EA2C->x);
+                out[record_index__].y = (s32)(low.y - D_8005EA2C->y);
                 i++;
-                out[record_index].z = (s32)(low.z - D_8005EA2C->z);
-                low = *(VecAB484 *)((u8 *)lines->points + base + i * sizeof(VecAB484));
+                out[record_index__].z = (s32)(low.z - D_8005EA2C->z);
+                low = lines->points[ci][i];
                 high = low;
                 high.x += factor;
                 high.y += factor;
@@ -203,18 +204,21 @@ out = verts;
                 low.x -= factor;
                 low.y -= factor;
                 low.z -= factor;
-                out[2].x = (s32)(low.x - D_8005EA2C->x);
-                out[2].y = (s32)(low.y - D_8005EA2C->y);
-                out[2].z = (s32)(low.z - D_8005EA2C->z);
-                out[3].x = (s32)(high.x - D_8005EA2C->x);
-                out[3].y = (s32)(high.y - D_8005EA2C->y);
+                record_index = 2;
+                unused_choice = effect ? 1 : 2;
+                out[record_index].x = (s32)(low.x - D_8005EA2C->x);
+                out[record_index].y = (s32)(low.y - D_8005EA2C->y);
+                out[record_index].z = (s32)(low.z - D_8005EA2C->z);
+                record_index_ = 3;
+                unused_choice_ = effect ? 1 : 2;
+                out[record_index_].x = (s32)(high.x - D_8005EA2C->x);
+                out[record_index_].y = (s32)(high.y - D_8005EA2C->y);
                 n += 4;
-                out[3].z = (s32)(high.z - D_8005EA2C->z);
+                out[record_index_].z = (s32)(high.z - D_8005EA2C->z);
                 out += 4;
-            } if (i < *endCount - 1) { goto loop_1; }
-} while (0);
+            } if (i < lines->count[ci] - 1) { goto loop_1; }
         }
-        i = *count;
+        i = lines->count[ci];
         intensity = (effect->elapsed / effect->length) * F_AB484(0x216568);
         countAsDouble = (s32)i;
         if ((s32)i < 0) countAsDouble += *(f64 *)0x216570;
@@ -222,51 +226,46 @@ out = verts;
         a1 = 0xFF;
         step = intensity / (f32)countAsDouble;
         i = 0; if (n != 0) {
-            do {
-out = verts;
+__repair_record_index___arm = record_index__;
+            out = verts;
             loop_2: {
-                do {
-                    out[0].r = red;
-                } while (0);
+                out[0].r = red;
                 out[0].g = green;
                 out[0].b = blue;
                 out[0].a = a0;
                 out[0].flag = 0;
                 out[0].t = 0;
                 out[0].s = 0;
+                out[__repair_record_index___arm].flag = 0;
+                out[__repair_record_index___arm].s = D_8002C1B0[4] << 6;
+                out[__repair_record_index___arm].t = 0;
+                out[__repair_record_index___arm].r = red;
+                out[__repair_record_index___arm].g = green;
+                out[__repair_record_index___arm].b = blue;
+                out[__repair_record_index___arm].a = a0;
                 out[record_index].flag = 0;
                 out[record_index].s = D_8002C1B0[4] << 6;
-                out[record_index].t = 0;
+                out[record_index].t = D_8002C1B0[5] << 6;
                 out[record_index].r = red;
                 out[record_index].g = green;
                 out[record_index].b = blue;
-                out[record_index].a = a0;
-                out[2].flag = 0;
-                out[2].s = D_8002C1B0[4] << 6;
-                out[2].t = D_8002C1B0[5] << 6;
-                out[2].r = red;
-                out[2].g = green;
-                out[2].b = blue;
-                out[2].a = a1;
-                out[3].flag = 0;
-                out[3].s = 0;
-                out[3].r = red;
-                out[3].g = green;
-                out[3].t = D_8002C1B0[5] << 6;
-                out[3].b = blue;
-                out[3].a = a1;
+                out[record_index].a = a1;
+                out[record_index_].flag = 0;
+                out[record_index_].s = 0;
+                out[record_index_].t = D_8002C1B0[5] << 6;
+                out[record_index_].r = red;
+                out[record_index_].g = green;
+                out[record_index_].b = blue;
+                out[record_index_].a = a1;
                 U_AB484(intensity, edge, a0);
                 intensity -= step;
                 U_AB484(intensity, edge, a1);
                 out += 4;
                 i += 4;
             } if (i < n) { goto loop_2; }
-} while (0);
         }
         func_80222D10(verts, n, 4, D_8002C1B0, 0);
 advance:
-        count++;
-        offset += 0x78;
-        points++;
-    } while (count < lines->count + 5);
+        ci++;
+    } while (ci < 5);
 }

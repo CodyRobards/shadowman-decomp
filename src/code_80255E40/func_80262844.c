@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } V2844;
 typedef struct { s32 f0; f32 f4, f8, fC; s32 f10, f14, f18, f1C, f20; s16 f24; } O2844;

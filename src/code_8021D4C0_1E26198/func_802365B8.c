@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 *func_801043F8(s32, s32, s32);
 extern s32 D_80061990;
@@ -50,4 +50,3 @@ s32 *func_802365B8(s32 arg0, s32 arg1, void (*arg2)(s32 *)) {
     }
     return var_v0;
 }
-

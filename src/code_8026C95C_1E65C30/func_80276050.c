@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad[0x38]; f32 f38; u8 pad2[0x6C-0x3C]; } Ent;
@@ -24,3 +24,4 @@ void func_80276050(void) {
         *(s16 *)(D_8007AFF8 + 0xE0) = D_8006A510.f90[2];
     }
 }
+

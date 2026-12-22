@@ -57,4 +57,3 @@ void func_80119190(S_func_80118D24_arg0 *px, u8 code)
         }
     }
 }
-

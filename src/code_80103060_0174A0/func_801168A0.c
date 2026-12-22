@@ -12,4 +12,3 @@ u64 func_801168A0(void) {
  __osRestoreInt(mask);
  return base+elapsed;
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern volatile f32 D_001020E0;
 void func_8010EA80(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
@@ -30,4 +30,3 @@ void func_8010EA80(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3)
   }
   arg3[3] = (arg1[0] * arg3[0]) + (arg1[1] * arg3[1]) + (arg1[2] * arg3[2]);
 }
-

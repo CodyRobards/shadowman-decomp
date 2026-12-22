@@ -16,7 +16,7 @@ s32 func_8011A738(u8 *arg0) {
     s16 i;
     s16 *flag;
     Entry *entry;
-    flag = &D_8002882E;
+    flag = (s16 *)0x8002882E;
     do { do { entry = D_800288D4; } while (0); } while (0);
 
     if (*flag == 0) {

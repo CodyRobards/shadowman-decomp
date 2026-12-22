@@ -58,7 +58,8 @@ count = count | 0x80000000;
         }
         if (count > 20) {
             count = 20;
-            obj->unk_4C = *(f32 *)0x215D6C;
+            zero = *(f32 *)0x215D6C;
+            obj->unk_4C = zero;
         }
         obj->unk_44 = func_80103878(count * 4 + 8, 2, 0);
         if (obj->unk_44 != NULL) {
@@ -99,3 +100,4 @@ count = count | 0x80000000;
     }
     return obj;
 }
+

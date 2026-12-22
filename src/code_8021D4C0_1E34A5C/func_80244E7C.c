@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct Inner { s32 a; char pad[0x24]; s32 b; s32 c; s32 d; } Inner;
 typedef struct Sub { char pad[0x6C]; Inner *p6c; } Sub;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern s32 D_8002C0F8;
 extern s32 D_8002C0FC;
@@ -38,4 +38,3 @@ void func_80233E50(Rec80233E50 *p, f32 ax, f32 ay, f32 bx, f32 by, f32 d, f32 e)
   func_8023988C(p->unk3C);
   func_8023988C(p->unk6C);
 }
-

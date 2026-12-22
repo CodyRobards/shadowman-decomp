@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8026A4B4 in Shadowman (matched), with its names changed by decompdecomp */
 typedef struct { char pad0[0x14]; s32 f14; char pad18[8]; s32 f30; s32 f34; char pad38[48]; s32 f64; } S8026;
@@ -21,3 +21,4 @@ l:
     if (D_80075AC8 == 1) func_80269604(a0);
     return 1;
 }
+

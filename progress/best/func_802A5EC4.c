@@ -65,7 +65,7 @@ struct SpawnNode
   u8 pad78[0x24];
 };
 extern SpawnVec D_80036B1C;
-extern s32 D_800458F0;
+extern s32 D_800458F0[];
 typedef struct 
 {
   u16 value;
@@ -83,12 +83,14 @@ void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_8025D960(void *);
 void func_802A64B0(void *, s32);
 s32 func_802A6650(SpawnDef *);
-SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s8 flags, s32 find, s32 id)
+SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 flags, s32 find_in, s32 id_in)
 {
+  SpawnVec * dir;
+  SpawnDef * def;
   u8 *__base_D_80075574;
   SpawnNode *node;
   SpawnNode *freeNode;
-  SpawnDef *info = def;
+  SpawnDef *info;
   SpawnEntry *entry;
   u32 i;
   u32 count;
@@ -97,12 +99,17 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s8 flags, 
   SpawnVec offset;
   u8 *matrix;
   u16 subtype;
+  s32 find = find_in;
+  s32 id = id_in;
+  def = def_in;
+  dir = dir_in;
+  info = def;
   if (D_8007BD60 == NULL)
   {
     goto fail;
   }
-  do
   {
+    u16 __rise;
     node = NULL;
     if (info == NULL)
     {
@@ -112,7 +119,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s8 flags, 
     {
       if (info->entries[0].sound4C.word != (-1))
       {
-        do { func_80109318(info->entries[0].sound4C.half.low, (s32) pos, 0); } while (0);
+        { { { func_80109318(info->entries[0].sound4C.half.low, (s32) pos, 0); } } }
       }
       fail:
       node = NULL;
@@ -128,15 +135,16 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s8 flags, 
     }
     else
     {
- do { count = info->count; i = 0; if (count != 0) { entry = info->entries; do { if (entry->id == id) { node->index = i; goto found; } i++; entry++; } while (i < count); } node->index = 0; } while (0);
+ { ( void ) & count ; { { { count = info -> count ; } } } i = 0; if (count > i) { do { if (((SpawnEntry *) (info->entries) + i * 1)->id == id) { node->index = i; goto found; } i++; } while (i < count); } node->index = 0; }
       found:
       ;
 
       ;
       ;
     }
-    node->unk4C = D_8005EA0E.value; node->subtype = D_8005EA0E.value;
-    if (pos != NULL)
+    __rise = D_8005EA0E.value;
+    node->unk4C = D_8005EA0E.value; node->subtype = __rise;
+    { if (pos != NULL)
     {
       node->pos = *pos;
     }
@@ -146,15 +154,13 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s8 flags, 
     }
     if (dir != NULL)
     {
-do {
-      node->dir = *dir; node->flags = flags;
-} while (0);
-}
+      node->dir = *dir;
+    }
     else
     {
-      node->dir = D_80036B1C; node->flags = flags;
+      node->dir = D_80036B1C;
     }
-    do { node->def = def; node->unk4E = 0; node->unk51 = 0; node->unk18 = 0; node->flags = ((u8) flags) & 0xFB;
+    node->flags = flags; node->def = def; node->unk4E = 0; node->unk51 = 0; node->unk18 = 0; node->flags = node->flags & 0xFB;
     if (info->entries[node->index].flags & 1)
     {
       func_8025D960(&node->dir);
@@ -170,11 +176,13 @@ do {
     if (info->init != NULL)
     {
       info->init(node);
-    }
+    } }
     {
-      f32 value = info->entries[node->index].unk10;
-      f32 limit = *((f32 *) 0x2162BC);
+      f32 value;
+      f32 limit;
       u32 converted;
+      { { { value = info->entries[node->index].unk10; } } }
+      limit = *((f32 *) 0x2162BC);
       if (!(limit <= value))
       {
         converted = (s32) value;
@@ -185,10 +193,17 @@ do {
       }
       node->unk3C = converted;
     }
-    node->unk24 = info->entries[node->index].unk08; } while (0); subtype = info->subtype; node->subtype = subtype;
+    loop_goto_1:
+    {
+ node->unk24 = info->entries[node->index].unk08;
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
+ ( void ) & subtype ; { { { subtype = info -> subtype ; } } } { node->subtype = subtype; }
   }
-  while (0);
-  if ((D_800458F0 == 0) || (((s16) subtype) != 2))
+  if ((D_800458F0[0] == 0) || (((s16) subtype) != 2))
   {
     func_802A64B0(node, 0);
     if ((node->index + node->def->entries)->sound38.word != (-1))
@@ -203,5 +218,6 @@ do {
   }
   node->prev = NULL;
   D_8007BD64 = node;
-  return (SpawnNode *) info;
+  return node;
 }
+

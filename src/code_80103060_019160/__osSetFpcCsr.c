@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_f4f5887c69626b4cca7c.h"
+#include "decompdecomp_sync_f8f7a05e6ef653b8ff4c.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES

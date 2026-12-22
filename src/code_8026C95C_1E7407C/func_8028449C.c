@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 /* identical to func_8028443C (matched), with its names changed by decompdecomp */
 typedef struct { char pad0[0x38]; unsigned char f38; char pad39[0xB]; int f44; int f48; char pad4c[0x44]; short f90; } S;
@@ -19,3 +19,4 @@ void func_8028449C(void) {
     }
     func_8027006C();
 }
+

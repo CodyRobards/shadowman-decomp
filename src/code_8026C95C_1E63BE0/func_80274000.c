@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern void *D_8007AFF8;
 extern char D_212078[];
@@ -31,4 +31,3 @@ s32 func_80274000(f32 arg0, f32 arg1, s32 arg2) {
     }
     return 0;
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec3;
 typedef struct {
@@ -67,29 +67,31 @@ extern Dst *D_8007B0B4;
 
 void func_80277BF0(Arg0 *arg0) {
     Child *child;
-    Base *b_0;
     Base *b_1;
+    Base *b_2;
     Dst *d;
     s32 mode;
     Vec3 pos;
     Vec3 rot;
+    s16 temp;
 
     if (func_8026E2F4(0x8A) != 0) {
         return;
     }
     child = arg0->f8;
-    if (child->f7A != 3) {
+    temp = child->f7A;
+    if (temp != 3) {
         return;
     }
     mode = D_8002D4B4;
     switch (mode) {
     case 0:
-        b_0 = D_8007B0B0;
-        b_0->f10C->f34 = &D_800312D0;
-        b_0->f10C->f4 = -1;
-        b_0->f10C->f2 = -1;
-        b_0->f10C->f0 = -1;
-        func_8023DF7C(D_8007B0B4, b_0->f10C, 0, 10, 10, 2);
+        b_1 = D_8007B0B0;
+        b_1->f10C->f34 = &D_800312D0;
+        b_1->f10C->f4 = -1;
+        b_1->f10C->f2 = -1;
+        b_1->f10C->f0 = -1;
+        func_8023DF7C(D_8007B0B4, b_1->f10C, 0, 10, 10, 2);
         D_8007B0B0->f90 = 0;
         D_8007B0B0->f10C->f1C &= 0xFFFD;
         child = arg0->f8;
@@ -109,12 +111,12 @@ void func_80277BF0(Arg0 *arg0) {
         D_8007B0B0->f9A = 1;
         break;
     case 1:
-        b_1 = D_8007B0B0;
-        b_1->f10C->f34 = &D_800312D0;
-        b_1->f10C->f4 = -1;
-        b_1->f10C->f2 = -1;
-        b_1->f10C->f0 = -1;
-        func_8023DF7C(D_8007B0B4, b_1->f10C, 1, 10, 10, 2);
+        b_2 = D_8007B0B0;
+        b_2->f10C->f34 = &D_800312D0;
+        b_2->f10C->f4 = -1;
+        b_2->f10C->f2 = -1;
+        b_2->f10C->f0 = -1;
+        func_8023DF7C(D_8007B0B4, b_2->f10C, 1, 10, 10, 2);
         D_8007B0B0->f90 = mode;
         D_8007B0B0->f10C->f1C &= 0xFFFD;
         pos = D_2142E8;

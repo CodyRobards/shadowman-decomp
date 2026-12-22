@@ -18,7 +18,7 @@ s32 func_8023E7C4();
 s32 func_80261418();
 u32 func_80268AF8();
 s32 func_8026E0BC();
-s32 func_8026E230(u8);
+s32 func_8026E230();
 s32 func_8026E2F4();
 s32 func_8026E698();
 s32 func_8026ED38();
@@ -71,6 +71,7 @@ void *func_80272830(void *arg0, void *arg1, u8 arg2, s32 arg3, u16 *arg4, u8 arg
     void *temp_v0_2;
     void *temp_v0_3;
     void *var_v0;
+    void *var_v0_entry;
 
     var_s0 = arg5;
     sp28 = arg2;
@@ -82,12 +83,12 @@ void *func_80272830(void *arg0, void *arg1, u8 arg2, s32 arg3, u16 *arg4, u8 arg
     var_v0_2 = sp28 < 0x3EU;
     do { temp_s0 = 0x24; } while (0);
     if (sp28 == temp_s0) {
-        if (((temp_a2_entry & 0xFF) != 0xB) || (var_v0 = NULL, (func_8026E2F4(0x8C) == 0))) {
+        if (((temp_a2_entry & 0xFF) != 0xB) || (var_v0_entry = NULL, (func_8026E2F4(0x8C) == 0))) {
             var_v0_2 = sp28 < 0x3EU;
             goto block_7;
         }
         /* Duplicate return node #53. Try simplifying control flow for better match */
-        return var_v0;
+        return var_v0_entry;
     }
 block_7:
     if (var_v0_2 != 0) {
@@ -96,13 +97,12 @@ block_7:
     temp_a2_entry = var_s0 & 0xFF;
     D_8007B0A8 = var_s0;
     if (func_8026E230(var_s0 & 0xFF) != 0) {
-        var_v0 = NULL;
-        return var_v0;
+        var_v0_entry = NULL;
+        return var_v0_entry;
     }
     var_s0 = 0;
-    temp_s0 = (u32)temp_a2_entry >> 0x14;
-    temp_s0 &= 0x7FF;
-    if ((temp_s0 == 0) || (temp_s0 & (1 << ((func_80268AF8(3) / 100) / 10))) || (var_v0 = NULL, ((D_8002C0F0 & 0x1000) != 0))) {
+    temp_s0 = ((u32)temp_a2_entry >> 0x14) & 0x7FF;
+    if ((temp_s0 == 0) || (temp_s0 & (1 << ((func_80268AF8(3) / 100) / 10))) || (var_v0_entry = NULL, ((D_8002C0F0 & 0x1000) != 0))) {
         temp_v0 = func_8023C3E0();
         ((((Field_s32 *) ((s8 *)temp_v0 + 0x84))->v)) = 0;
         ((((Field_f32 *) ((s8 *)temp_v0 + 0x24))->v)) = (f32) (*(f32 *)((s8 *)arg0 + 0));
@@ -233,14 +233,14 @@ block_7:
         if (temp_v0_7 != NULL) {
             temp_v0_7(temp_v0);
         }
-        { if (func_8026E698(arg0) == 0x7F) {
+        do { if (func_8026E698(arg0) == 0x7F) {
             temp_a0_2 = ((((Field_s32 *) ((s8 *)temp_v0 + 0x6C))->v));
             D_8007AFB0 = temp_a0_2;
             func_80274A3C(temp_a0_2);
-        } }
+        } } while (0);
         ((((Field_s16 *) ((s8 *)temp_v0 + 0x78))->v)) = -1;
-        { { { func_8023B094(temp_v0);
-        func_802BA2CC(sp2C, temp_v0); } } }
+        do { do { do { func_8023B094(temp_v0);
+        func_802BA2CC(sp2C, temp_v0); } while (0); } while (0); } while (0);
         var_v0 = sp2C;
     }
     return var_v0;

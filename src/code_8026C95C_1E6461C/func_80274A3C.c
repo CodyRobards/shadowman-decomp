@@ -1,7 +1,8 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 void func_80274A3C(s32 *arg0) {
     u32 t = arg0[0x44/4]; t &= 0xEFFFFFFF; t &= 0xFFFEFFFF; arg0[0x44/4] = t;
     arg0[0x48/4] = (arg0[0x48/4] & ~0x80) | 0x100;
     arg0[0x44/4] = ((arg0[0x44/4] | 2) & ~0x10) | 0x08000000;
 }
+

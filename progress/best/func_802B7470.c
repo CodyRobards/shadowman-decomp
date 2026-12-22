@@ -30,7 +30,8 @@ SndNode *func_802B7354();
 void func_802B7394(SndNode *, s32);
 s32 func_802BA118(u8, s32);
 s32 func_802BA180(s8);
-extern s32 D_8007AFAC[];
+typedef struct { s32 value; } __repair_global_s32;
+extern __repair_global_s32 D_8007AFAC;
 extern s32 D_8007BD80;
 extern SndNode *D_8007BD88;
 extern s32 D_8007BD8C;
@@ -40,15 +41,15 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
     SndNode *next;
     SndNode *found;
     SndNode *node;
-    u8 exists;
+    s32 exists;
     s32 ret;
     s32 idx;
     f32 *p;
     f32 k;
 
-    found = node = NULL;
-    n = D_8007BD88;
     ret = exists = 0;
+    n = D_8007BD88;
+    found = node = NULL;
     while (n != NULL) {
         next = n->next;
         if (n->owner == actor) {
@@ -57,7 +58,7 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
         }
         n = next;
     }
-    if (exists == 1) {
+    if (((u8) exists) == 1) {
         if (found == NULL) {
             return 1;
         }
@@ -69,16 +70,18 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
                 return 0;
             }
             node = func_802B7354();
+            k = *(f32 *)0x217CA0;
             node->unk16 = 0;
             node->unk18 = 0;
             node->unk17 = 0;
             node->unk14 = type;
             node->unk19 = 0;
+            idx = D_8007AFAC.value;
             node->owner = actor;
             node->unk08 = arg2;
             node->unk20 = 0;
-            node->unk1C = *(f32 *)0x217CA0;
-            node->unk04 = D_8007AFAC[0];
+            node->unk1C = k;
+            node->unk04 = idx;
             idx = func_802BA180(actor->unk55);
             if (idx != -1) {
                 idx = func_802BA118(actor->unk40, idx);
@@ -94,20 +97,20 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
         case 6:
         case 7:
         case 8:
-            if (D_8007BD80 == 0) {
+            if (*(s32 *)0x8007BD80 == 0) {
                 return 0;
             }
             node = func_802B7354();
             node->unk17 = 1;
             node->owner = actor;
             node->unk08 = arg2;
-            node->unk1C = *(f32 *)0x217CA4;
             node->unk20 = 0;
-            node->unk16 = 0;
+            do { node->unk16 = 0;
             node->unk18 = 0;
             node->unk14 = 0;
             node->unk15 = 0;
             node->unk19 = 0;
+            node->unk1C = *(f32 *)0x217CA4;
             if (type == 6) {
                 node->unk10 = 1;
             } else if (type == 7) {
@@ -122,8 +125,8 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
                 p[0] = k;
                 p[1] = k;
                 node->unk16 = 1;
-            }
-            node->unk04 = D_8007AFAC[0];
+            } } while (0);
+            node->unk04 = D_8007AFAC.value;
             node->next = D_8007BD88;
             if (D_8007BD88 != NULL) {
                 D_8007BD88->prev = node;
@@ -139,7 +142,7 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
         D_8007BD8C++;
     }
 check:
-    if (exists == 1) {
+    if (((u8) exists) == 1) {
         switch (type) {
         case 2:
             if (node->unk15 == 0) {

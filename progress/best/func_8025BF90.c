@@ -115,9 +115,17 @@ s32 func_8025BF90(s32 arg0) {
         D_800305A0 = 1;
         func_80268840((((Rec_func_8025BF90_temp_s0 *) temp_s0)->mC), temp_a1, (((Rec_func_8025BF90_temp_s0 *) temp_s0)->m12));
     }
-    D_80075510 = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
+    {
+    s32 allocated = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
+    f32 x, y;
+    s32 mode;
     { u8 *bp = D_209890; temp_s0 = bp + arg0 * 0x34; }
-    func_80268B14(*(f32 *)0x209F48, *(f32 *)0x209F4C, 0x42800000, (((Rec_func_8025BF90_temp_s0_2 *) temp_s0)->m9));
+    x = *(f32 *)0x209F48;
+    y = *(f32 *)0x209F4C;
+    mode = ((Rec_func_8025BF90_temp_s0_2 *)temp_s0)->m9;
+    D_80075510 = allocated;
+    func_80268B14(x, y, 0x42800000, mode);
+    }
     D_80052770 = 2;
     temp_a1_2 = (((Rec_func_8025BF90_temp_s0_2 *) temp_s0)->m18);
     if (temp_a1_2 != -1) {
@@ -159,23 +167,15 @@ s32 func_8025BF90(s32 arg0) {
         func_80259A2C();
         break;
     case 3:
+        break;
     case 4:
+        break;
     case 5:
+        break;
     case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
+        break;
     case 19:
-    case 0:
+        break;
     default:
         break;
     }

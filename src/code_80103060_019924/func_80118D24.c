@@ -104,4 +104,3 @@ void func_80118D24(S_func_80118D24_arg0 *px, s32 *pap, u8 code, u8 *ac)
     case_default:
         ac[px->unk_0C++] = code;
 }
-

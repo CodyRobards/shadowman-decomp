@@ -61,23 +61,25 @@ inline static u16 inline_fn()
 
 void func_80107E64(void)
 {
-    s32 temp;
+    s32 carry;
   void *player = D_8004DAEC;
   s32 index;
   s32 vol;
   u16 requested;
   s32 length;
   s32 offset;
-  s32 stream_0;
+  s32 stream;
   s32 stream_4;
   s16 fadeTime;
   s32 result[2];
+  s16 temp;
   switch (D_8004DA90.state)
   {
     case 0:
       if (D_8004DA90.command != NULL)
     {
-      if ((D_8004DA90.track != (-1)) && (D_8004DA90.queuedTrack == (-1)))
+      temp = D_8004DA90.track;
+      if ((temp != (-1)) && (D_8004DA90.queuedTrack == (-1)))
       {
         D_8004DA90.queuedTrack = D_8004DA90.track;
         D_8004DA90.fadeTime = -1;
@@ -105,9 +107,9 @@ void func_80107E64(void)
       D_8004DA90.requestedVolume = requested;
     }
       length = func_80104BC0(&D_8004AE90, index);
-      temp = D_8004AE90 + (index * 12);
-      temp = func_80104A14(temp);
-      offset = temp;
+      carry = D_8004AE90 + (index * 12);
+      carry = func_80104A14(carry);
+      offset = carry;
       offset += D_8004AE90;
       stream_0 = func_80106874(D_8004DA90.stream);
       D_8004DA90.stream = stream_0;

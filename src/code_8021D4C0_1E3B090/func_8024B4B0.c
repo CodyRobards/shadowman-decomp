@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { u8 pad[0xC]; s16 x; s16 y; s16 z; u16 range; } Def8024B4B0;
@@ -76,4 +76,3 @@ void func_8024B4B0(Arg8024B4B0 *arg0) {
         break;
     }
 }
-

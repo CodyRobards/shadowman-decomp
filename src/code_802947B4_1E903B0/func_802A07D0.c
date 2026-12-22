@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s32 w[3]; } Words3;
 typedef struct {
@@ -38,4 +38,3 @@ void *func_802A07D0(s32 arg0, Words3 *arg1, f32 arg2, f32 arg3) {
     }
     return p;
 }
-

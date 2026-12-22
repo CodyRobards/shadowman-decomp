@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern int D_80075AA8[];
 void func_80268E9C(void) {
@@ -13,3 +13,4 @@ void func_80268E9C(void) {
     D_80075AA8[0x90/4] = 0;
     D_80075AA8[0x8C/4] = 0;
 }
+

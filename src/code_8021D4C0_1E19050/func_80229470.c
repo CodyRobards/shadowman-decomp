@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,4 +36,3 @@ void func_80229470(Arg *arg0) {
     *(s16 *)((u8 *)obj + 0x38) = 0;
     func_80229B5C((s32)obj, arg0);
 }
-

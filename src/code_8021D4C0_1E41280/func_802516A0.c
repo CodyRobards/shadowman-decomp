@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } V3;
 typedef struct { f32 m[3][3]; } M3;
@@ -30,3 +30,4 @@ void func_802516A0(O *arg0) {
         if (D_8007BE5C == 0) func_802478C0(&v, &e->pos);
     }
 }
+

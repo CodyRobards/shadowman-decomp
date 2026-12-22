@@ -73,8 +73,10 @@ void func_8025724C(Node5724C *self)
     Instance5724C *obj;
     State5724C *state;
     Partner5724C *other;
-    Vec5724C stops = D_203750;
-    RoomList5724C rooms = D_20375C;
+    Vec5724C stops;
+    RoomList5724C rooms;
+    stops = D_203750;
+    rooms = D_20375C;
 
     obj = self->instance;
     state = obj->state;
@@ -85,16 +87,21 @@ void func_8025724C(Node5724C *self)
 
     case 1: {
         Node5724C *node;
-        f32 startZ = obj->pos.z;
+        f32 startZ;
+        startZ = obj->pos.z;
         state->startZ = 0.0f;
         state->originZ = startZ;
         node = D_80030C58[obj->room]->next;
         if (node != NULL && state->partnerInstance == NULL) {
-            f64 tolerance = D5724C(0x203778);
+            f64 tolerance;
+            (void)&tolerance;
+            tolerance = D5724C(0x203778);
             do {
                 if (node->category == 2) {
-                    s16 kind = node->kind;
-                    Instance5724C *candidate = node->instance;
+                    s16 kind;
+                    Instance5724C *candidate;
+                    kind = node->kind;
+                    candidate = node->instance;
                     if (kind == 0x126 &&
                         __builtin_fabs((f64)(candidate->pos.x - obj->pos.x)) < tolerance &&
                         __builtin_fabs((f64)(candidate->pos.z - obj->pos.z)) < tolerance) {
@@ -149,7 +156,8 @@ set_destination:
             break;
         case 3:
             if (state->direction == 0) {
-                f32 destination = state->originZ + stops.y;
+                f32 destination;
+                destination = state->originZ + stops.y;
                 state->direction = 1;
                 state->phase = command;
                 state->targetZ = destination;
@@ -159,8 +167,10 @@ set_destination:
             break;
         case 4:
             if (state->direction == 1) {
-                f32 originZ = state->originZ;
-                f32 offsetZ = stops.x;
+                f32 originZ;
+                f32 offsetZ;
+                originZ = state->originZ;
+                offsetZ = stops.x;
                 state->direction = 0;
                 originZ += offsetZ;
                 state->phase = command;
@@ -180,8 +190,9 @@ set_destination:
 
     case 3: {
         if (state->changeRoom == 1) {
-            s32 i = 0;
+            s32 i;
             s32 room;
+            do { do { i = 0; } while (0); } while (0);
             D_800753E4 = 3;
             room = obj->room;
             D_80075510->status = 1;
@@ -191,7 +202,8 @@ set_destination:
             }
             func_80263020(&D_800751C8, rooms.room[i] >= 0 ? &D_8002DFA8[i] : &D_8007558C, &obj->pos);
         } else {
-            s16 command = obj->command;
+            s16 command;
+            command = obj->command;
             if (command == 3) {
                 f32 origin, offset;
                 other = state->partnerInstance->state;
@@ -242,12 +254,17 @@ change_room:
         }
 
         if (D_80052774 > 0) {
-            s32 i = 0;
-            f32 maxSpeed = F5724C(0x203788);
-            f32 acceleration = F5724C(0x20378C);
-            f32 minSpeed = F5724C(0x203790);
+            s32 i;
+            f32 maxSpeed;
+            f32 acceleration;
+            f32 minSpeed;
+             i = 0; 
+            maxSpeed = F5724C(0x203788);
+            acceleration = F5724C(0x20378C);
+            minSpeed = F5724C(0x203790);
             do {
-                f32 speed = (state->targetZ - obj->pos.z) * F5724C(0x203794);
+                f32 speed;
+                speed = (state->targetZ - obj->pos.z) * F5724C(0x203794);
                 if (0.0f < speed) {
                     if (maxSpeed < speed) speed = maxSpeed;
                     if (state->speed < speed) state->speed += acceleration;

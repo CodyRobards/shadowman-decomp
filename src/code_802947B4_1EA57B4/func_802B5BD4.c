@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 func_80113AD0();
 s32 func_802A7CD4();
@@ -21,4 +21,3 @@ void func_802B5BD4(void *arg0) {
     (((__repair_record_arg0*)arg0)->field_78) = *(f32 *)0x216AFC;
     (((__repair_record_arg0*)arg0)->field_7C) = 0;
 }
-

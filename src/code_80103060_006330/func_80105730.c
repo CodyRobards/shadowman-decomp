@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 func_80105A68(u32, u8);
 typedef struct { s32 unk0; s32 unk4; s32 unk8; u16 unkC; u16 unkE; } Node_80105730;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern char D_8002C2A0[];
 s32 func_80230834(s32, void *);
@@ -19,4 +19,3 @@ s32 func_80296698(s32 arg0) {
 if (0) goto __repair_rows;
   return q[1];
 }
-

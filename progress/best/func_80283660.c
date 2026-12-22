@@ -33,6 +33,7 @@ void func_8027006C(void);
 void func_80283660(s32 arg0) {
     u32 r;
     O_80283660 *o;
+    char *vec;
 
     func_8027003C();
     D_80045930.unk148 = arg0;
@@ -49,8 +50,11 @@ void func_80283660(s32 arg0) {
     func_8026F6BC(0x2B);
     func_8026F6BC(0x22);
     func_80270090(2);
-    o = D_8007B1A0;
-    { O_80283660 *__fence_o; do { __fence_o = o; } while (0); __fence_o->unk0 = 3; }
+    { O_80283660 *obj; s8 mode = 3;
+      do { o = D_8007B1A0; } while (0);
+      do { obj = o; } while (0);
+      vec = D_80033758;
+      obj->unk0 = mode; }
     o->unk28 = -3;
     o->unk104 = o->unk74;
     o->unk57 = 0x2A;
@@ -73,7 +77,7 @@ void func_80283660(s32 arg0) {
     o->unk4B = 0x1E;
     o->unk134 = 0;
     o->unk4C = 0xC;
-    func_80234B70(D_80033758, D_8007B018);
+    func_80234B70(vec, D_8007B018);
     func_80234B70(D_80033790);
     o->unk124 = D_28334C;
     func_8027006C();

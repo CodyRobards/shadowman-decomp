@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { char pad0[3]; unsigned char b3; char rest[0x20 - 4]; } Ent;
 extern Ent D_80030630[30];
@@ -21,4 +21,3 @@ void func_8025DF30(void) {
     D_80074C36 = 0;
     D_80030BD0 = 0;
 }
-

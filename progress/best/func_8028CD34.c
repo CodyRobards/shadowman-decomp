@@ -16,6 +16,9 @@ void func_8028CD34(void)
   s16 n;
   f32 best;
   f32 d;
+  f32 tx;
+  f32 tz;
+  CDNode *nodes = D_80036944;
 
   p = D_8007AFF8->list + D_8007AFF8->unkA0;
   D_8007AFF8->unk96 = D_8007AFF8->unkA0;
@@ -23,7 +26,7 @@ void func_8028CD34(void)
   for (i = 0; i < 11; i++) {
     n = *p++;
     if (n == -1) break;
-    if (D_80075568.pos.y < D_80036944[n].pos.y + best) {
+    if (D_80075568.pos.y < nodes[n].pos.y + best) {
       D_8007B242 = i >> 2;
     }
   }
@@ -33,7 +36,9 @@ void func_8028CD34(void)
   p += D_8007B242 * 4;
   for (i = 0; i < 4; i++) {
     n = *p++;
-    d = __builtin_fabsf(D_80075568.pos.x - D_80036944[n].pos.x) + __builtin_fabsf(D_80075568.pos.z - D_80036944[n].pos.z);
+    tx = __builtin_fabsf(D_80075568.pos.x - D_80036944[n].pos.x);
+    tz = __builtin_fabsf(D_80075568.pos.z - D_80036944[n].pos.z);
+    d = tx + tz;
     if (best < d) {
       best = d;
       D_8007B240 = i;
@@ -45,7 +50,9 @@ void func_8028CD34(void)
   p += D_8007B242 * 4;
   for (i = 0; i < 4; i++) {
     n = *p++;
-    d = __builtin_fabsf(D_80075568.pos.x - D_80036944[n].pos.x) + __builtin_fabsf(D_80075568.pos.z - D_80036944[n].pos.z);
+    tx = __builtin_fabsf(D_80075568.pos.x - D_80036944[n].pos.x);
+    tz = __builtin_fabsf(D_80075568.pos.z - D_80036944[n].pos.z);
+    d = tx + tz;
     if (d < best) {
       best = d;
       D_8007B244 = i;

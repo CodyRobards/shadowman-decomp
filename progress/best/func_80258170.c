@@ -30,12 +30,13 @@ void func_80258170(void *arg0)
 {
   f32 temp_ft0;
   f32 temp_ft0f;
-  f32 temp_fv0;
+  f32 temp_fv0_1;
+  f32 temp_fv0_2_;
   f32 temp_fv0_2;
   f32 temp_fv0f;
-  f32 temp_fv0f_2;
+  f32 temp_fv0f_c;
   f32 temp_fv1;
-  f32 temp_fv1f_2;
+  f32 temp_fv1f;
   f32 var_fv0f;
   char *var_a0;
   s32 temp_v1;
@@ -61,20 +62,29 @@ void func_80258170(void *arg0)
       var_a1 = 0;
       if ((*((s16 *) (((char *) D_8005E9F0) + 0x22))) > 0)
       {
+        void *global_copy;
+        s32 const2 = 2;
+        temp_fv1f = *((f32 *) 0x203804);
+        global_copy = D_8005E9F0;
         var_v1 = var_a0 + 0x14;
-        temp_fv0f_2 = *((f32 *) 0x203804);
         for (;;)
         {
           {
-            if ((((*((s16 *) var_a0)) == 2) && (temp_fv0f_2 < ((*((f32 *) (((char *) var_v1) + (-0xC)))) - inline_fn(*((f32 *) (((char *) var_v1) + (-0x10))))))) && (temp_fv0f_2 < ((*((f32 *) (((char *) var_v1) + 4))) - (*((f32 *) (((char *) var_v1) + 0))))))
+            if ((*((s16 *) var_a0)) == const2)
             {
-              ((__repair_record_temp_s0 *) temp_s0)->field_C = var_a0;
+              temp_fv0f = (*((f32 *) (((char *) var_v1) + (-0xC)))) - (*((f32 *) (((char *) var_v1) + (-0x10))));
+              temp_fv0_1 = (*((f32 *) (((char *) var_v1) + 4)));
+              temp_fv0_1 -= ((*((f32 *) (((char *) var_v1) + 0))));
+              if ((temp_fv1f < temp_fv0f) && (temp_fv1f < temp_fv0_1))
+              {
+                ((__repair_record_temp_s0 *) temp_s0)->field_C = var_a0;
+              }
             }
             { s32 old, add, sum; do { do { do { do { old = var_v1; } while (0); } while (0); } while (0); } while (0);add = 0x1C;sum = old + add;do { do { var_v1 = sum; } while (0); } while (0); }
             var_a0 += 0x1C;
             var_a1 += 1;
           }
-          if (var_a1 < (*((s16 *) (((char *) D_8005E9F0) + 0x22))))
+          if (var_a1 < (*((s16 *) (((char *) global_copy) + 0x22))))
           {
             continue;
           }
@@ -95,10 +105,10 @@ void func_80258170(void *arg0)
           *((s16 *) (((char *) temp_s1) + 0x7A)) = 0;
           return;
         }
-        temp_fv0f = *((f32 *) (((char *) temp_s4) + 0x10));
-        ((__repair_record_temp_s0 *) temp_s0)->field_10 = temp_fv0f;
-        *((f32 *) (((char *) temp_s1) + 0x28)) = (f32) (((__repair_record_temp_s0 *) temp_s0)->field_4 + temp_fv0f);
-        *((f32 *) (((char *) ((__repair_record_temp_s0 *) temp_s0)->field_C) + 0x10)) = (f32) (((__repair_record_temp_s0 *) temp_s0)->field_8 + ((__repair_record_temp_s0 *) temp_s0)->field_10);
+        temp_fv0f_c = *((f32 *) (((char *) temp_s4) + 0x10));
+        ((__repair_record_temp_s0 *) temp_s0)->field_10 = temp_fv0f_c;
+        *((f32 *) (((char *) temp_s1) + 0x28)) = (f32) (((__repair_record_temp_s0 *) temp_s0)->field_4 + temp_fv0f_c);
+        { f32 base = ((__repair_record_temp_s0 *) temp_s0)->field_8; f32 offset = ((__repair_record_temp_s0 *) temp_s0)->field_10; *((f32 *) (((char *) ((__repair_record_temp_s0 *) temp_s0)->field_C) + 0x10)) = offset + base; }
         ((__repair_record_temp_s0 *) temp_s0)->field_0 = 3;
       }
       while (0);
@@ -121,47 +131,51 @@ void func_80258170(void *arg0)
       var_a1 = D_80052774;
       if (var_a1 != 0)
     {
-      temp_fv1f_2 = *((f32 *) 0x20381C);
-      temp_ft0f = *((f32 *) 0x203814);
-      temp_ft0 = *((f32 *) 0x203818);
+      s32 sentinel = 3;
+      f32 threshold = *(f32 *)0x20380C;
+      f32 gain = *(f32 *)0x203810;
+      f32 zero = 0.0f;
+      temp_ft0f = *(f32 *)0x203814;
+      temp_ft0 = *(f32 *)0x203818;
+      temp_fv1f = *(f32 *)0x20381C;
       loop_26:
-      if (((__repair_record_temp_s0 *) temp_s0)->field_0 != 3)
+      if (((__repair_record_temp_s0 *) temp_s0)->field_0 != sentinel)
       {
         temp_fv1 = *((f32 *) (((char *) temp_s4) + 0x10));
-        temp_fv0f_2 = temp_fv1 - ((__repair_record_temp_s0 *) temp_s0)->field_10;
-        if ((*((f32 *) 0x20380C)) < fabsf(temp_fv0f_2))
+        temp_fv0f = temp_fv1 - ((__repair_record_temp_s0 *) temp_s0)->field_10;
+        if (threshold < fabsf(temp_fv0f))
         {
-          var_fv0f = temp_fv0f_2 * (*((f32 *) 0x203810));
-          if (var_fv0f < 0.0f)
+          temp_fv0f = temp_fv0f * gain;
+          if (temp_fv0f < zero)
           {
-            if (var_fv0f < temp_ft0f)
+            if (temp_fv0f < temp_ft0f)
             {
-              var_fv0f = temp_ft0f;
+              temp_fv0f = temp_ft0f;
             }
-            temp_fv0 = ((__repair_record_temp_s0 *) temp_s0)->field_14;
-            if (!(var_fv0f < temp_fv0))
+            temp_fv0_2_ = ((__repair_record_temp_s0 *) temp_s0)->field_14;
+            if (!(temp_fv0f < temp_fv0_2_))
             {
-              ((__repair_record_temp_s0 *) temp_s0)->field_14 = var_fv0f;
+              ((__repair_record_temp_s0 *) temp_s0)->field_14 = temp_fv0f;
             }
             else
             {
-              ((__repair_record_temp_s0 *) temp_s0)->field_14 = (f32) (temp_fv0 - temp_ft0);
+              ((__repair_record_temp_s0 *) temp_s0)->field_14 = (f32) (temp_fv0_2_ - temp_ft0);
             }
           }
           else
           {
-            if (temp_fv1f_2 < var_fv0f)
+            if (temp_fv1f < temp_fv0f)
             {
-              var_fv0f = temp_fv1f_2;
+              temp_fv0f = temp_fv1f;
             }
             temp_fv0_2 = ((__repair_record_temp_s0 *) temp_s0)->field_14;
-            if (temp_fv0_2 < var_fv0f)
+            if (temp_fv0_2 < temp_fv0f)
             {
               ((__repair_record_temp_s0 *) temp_s0)->field_14 = (f32) (temp_fv0_2 + temp_ft0);
             }
             else
             {
-              ((__repair_record_temp_s0 *) temp_s0)->field_14 = var_fv0f;
+              ((__repair_record_temp_s0 *) temp_s0)->field_14 = temp_fv0f;
             }
           }
           ((__repair_record_temp_s0 *) temp_s0)->field_10 += ((__repair_record_temp_s0 *) temp_s0)->field_14;
@@ -172,7 +186,7 @@ void func_80258170(void *arg0)
           do
           {
             ((__repair_record_temp_s0 *) temp_s0)->field_10 = temp_fv1;
-            ((__repair_record_temp_s0 *) temp_s0)->field_0 = 3;
+            ((__repair_record_temp_s0 *) temp_s0)->field_0 = sentinel;
           }
           while (0);
             do { var_a1 -= 1; } while (0);

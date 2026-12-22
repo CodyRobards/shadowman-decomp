@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 void *func_80272830(f32 *, s32 *, s32, s32, s32, s32);
 extern s32 D_80030C50;
@@ -26,3 +26,4 @@ void func_802700F8(f32 arg0, f32 arg1, f32 arg2, u8 arg3, u8 arg4) {
     }
     D_80030C50 = temp_s1;
 }
+

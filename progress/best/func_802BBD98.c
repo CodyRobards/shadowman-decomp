@@ -55,7 +55,7 @@ Actor * __repair_argument_pointer;
     Vec3 originalPosition;
     Vec3 testPosition;
     Vec3 originalMotion;
-    ActorSlot *slot;
+    struct SlotCursor { u8 pad[0x20]; ActorSlot slot; } *slot;
     Actor *actor;
     Actor *player;
     u8 *anim;
@@ -67,7 +67,7 @@ Actor * __repair_argument_pointer;
     f32 angle;
     f32 radius;
     f32 originalDistance;
-    f32 dx, dy, dz;
+
 
     if (!D_80044EB0.enabled || !D_80044EB0.count || D_80044E90) {
         return;
@@ -79,32 +79,36 @@ Actor * __repair_argument_pointer;
     flags = 2;
     turn = F32(0x217FF4);
     player = &D_80075568;
-__repair_argument_pointer = player;
+    slot = (struct SlotCursor *)((u8 *)&D_80044EB0 + 0x370);
     do {
-        if (!((ActorSlot *) ((ActorSlot *)((u8 *)&D_80044EB0 + 0x370)) + i * 1)->active) {
+        if (!((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.active) {
             return;
         }
-        actor = ((ActorSlot *) ((ActorSlot *)((u8 *)&D_80044EB0 + 0x370)) + i * 1)->actor;
-        if (actor != NULL && (*(u16 *)((u8 *)*(void **)((u8 *)actor->model + 0xC) + 0x18) & 2)) {
+        actor = ((struct SlotCursor *)((u8 *)slot + i * 0xC))->slot.actor;
+        if (actor != NULL &&
+            (*(u16 *)((u8 *)*(void **)((u8 *)actor->model + 0xC) + 0x18) & 2)) {
             originalMotion = player->savedMotion;
             player->savedMotion.x = 0;
             player->savedMotion.y = 0;
             player->savedMotion.z = 0;
             if (mode[2] == 0) {
                 if (mode[6] == 0) {
-                    func_8023DF7C(__repair_argument_pointer, D_80075518, 0x53, 0xA, duration, flags);
+                    func_8023DF7C(player, D_80075518, 0x53, 0xA, duration, flags);
                 } else {
-                    func_8023DF7C(__repair_argument_pointer, D_80075518, 0x55, 0xA, duration, flags);
+                    func_8023DF7C(player, D_80075518, 0x55, 0xA, duration, flags);
                 }
             } else if (mode[6] == 0) {
-                func_8023DF7C(__repair_argument_pointer, D_80075518, 0x54, 0xA, duration, flags);
+                func_8023DF7C(player, D_80075518, 0x54, 0xA, duration, flags);
             }
 
+            {
+            f32 dx, dy, dz;
             dx = player->position.x - actor->position.x;
             dy = player->position.y - actor->position.y;
             dz = player->position.z - actor->position.z;
-            radius = (f32)__builtin_sqrtd((f64)(dx * dx + dy * dy + dz * dz));
             angle = player->yaw - actor->yaw;
+            radius = (f32)sqrt((f64)(dx * dx + dy * dy + dz * dz));
+            }
             while (angle < 0.0f) {
                 angle += turn;
             }
@@ -112,10 +116,12 @@ __repair_argument_pointer = player;
                 angle -= turn;
             }
             if (F32(0x217FF8) < angle && angle < F32(0x217FFC)) {
+do {
                 angle = actor->yaw + F32(0x218000);
                 D_8007BE30 = -1;
             
 player->yaw = angle;
+} while (0);
 } else {
                 angle = actor->yaw;
                 D_8007BE30 = 1;
@@ -126,33 +132,32 @@ player->yaw = angle;
             D_8007BE7C = actor;
             originalPosition = player->position;
             func_802C8DBC();
+            {
+            f32 dx, dz;
             dx = player->position.x - originalPosition.x;
             dz = player->position.z - originalPosition.z;
-            dy = player->position.y - originalPosition.y;
             D_8007BE08.x = dx;
             originalDistance = dx * dx + dz * dz;
             D_8007BE08.z = dz;
-            D_8007BE08.y = dy;
+            D_8007BE08.y = player->position.y - originalPosition.y;
+            }
             if (F32(0x218004) < originalDistance) {
+                f32 dx, dz;
                 D_8007BD94 = -radius;
                 D_8007BE7C = actor;
                 func_802C8DBC();
                 dx = player->position.x - originalPosition.x;
                 dz = player->position.z - originalPosition.z;
-                dy = player->position.y - originalPosition.y;
                 D_8007BE08.x = dx;
                 D_8007BE08.z = dz;
-                D_8007BE08.y = dy;
+                D_8007BE08.y = player->position.y - originalPosition.y;
                 if (originalDistance < dx * dx + dz * dz) {
                     D_8007BD94 = radius;
                     D_8007BE7C = actor;
                     func_802C8DBC();
-                    dx = player->position.x - originalPosition.x;
-                    dy = player->position.y - originalPosition.y;
-                    dz = player->position.z - originalPosition.z;
-                    D_8007BE08.x = dx;
-                    D_8007BE08.y = dy;
-                    D_8007BE08.z = dz;
+                    D_8007BE08.x = player->position.x - originalPosition.x;
+                    D_8007BE08.y = player->position.y - originalPosition.y;
+                    D_8007BE08.z = player->position.z - originalPosition.z;
                 }
                 if (F32(0x218008) < D_8007BE08.x * D_8007BE08.x + D_8007BE08.z * D_8007BE08.z) {
                     D_8007BE7C = NULL;

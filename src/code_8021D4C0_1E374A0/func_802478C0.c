@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s32 a, b, c; } V3_;
 extern V3_ D_80073318;
@@ -10,3 +10,4 @@ void func_802478C0(V3_ *arg0, V3_ *arg1) {
     D_80073350 = *arg0;
     D_80073318 = *arg1;
 }
+

@@ -109,4 +109,3 @@ void func_802B7760(void) {
     }
     func_802BA2DC();
 }
-

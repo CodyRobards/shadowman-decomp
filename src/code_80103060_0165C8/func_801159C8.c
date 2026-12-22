@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern s8 D_A0000000;
 void *func_801158E0();
@@ -27,4 +27,3 @@ void func_801159C8(void *arg0) {
     while (((s32 (*)(void))func_80115B00)() != 0) { }
     while (func_80115B20(1, 0x04001000, *(void **)((s8 *)temp_v0 + 8), *(s32 *)((s8 *)temp_v0 + 0xC)) == -1) { }
 }
-

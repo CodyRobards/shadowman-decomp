@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s16 a; s16 b; s16 c; char pad2[0x2E]; s32 f34; } Q;
 typedef struct { char pad[8]; void *p8; Q *pC; s32 f10; } R;

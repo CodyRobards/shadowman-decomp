@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern unsigned char D_8004EC20[];
 extern unsigned char D_8004EC80[];
@@ -20,4 +20,3 @@ void func_8010D0E8(s32 arg0) {
     flags &= ~2;
     D_8007AFF8[0x44 / 4] = flags;
 }
-

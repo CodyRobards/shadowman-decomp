@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern void func_8022DAF0(u16);
 extern char D_2D7DD0[];
@@ -19,3 +19,4 @@ void func_802DA970(void) {
     D_8002C1BC = 1;
     D_80052778 = D_2D7DD0;
 }
+

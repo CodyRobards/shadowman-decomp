@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u8 pad0[4]; s16 id; u8 pad6[0x16]; u16 flags; } Inner;
 typedef struct { u8 pad[0x10C]; Inner *inner; } Outer;
@@ -16,3 +16,4 @@ u8 func_80271F04(s32 a, s32 b, s32 c) {
     if (D_8007AFF8->inner->id == b) return 0;
     return func_80271F88(b, c);
 }
+

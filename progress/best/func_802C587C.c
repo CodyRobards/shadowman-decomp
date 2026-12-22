@@ -74,11 +74,15 @@ void func_802C587C(void) {
             if (diff > *(f32 *)0x2184B8) {
                 diff -= *(f32 *)0x2184B8;
             }
-            if (diff < *(f32 *)0x2184BC || diff > *(f32 *)0x2184C0) {
+            if (diff < *(f32 *)0x2184BC) {
+                D_80075568.angle = angle;
+                return;
+            }
+            if (diff > *(f32 *)0x2184C0) {
                 D_80075568.angle = angle;
                 return;
             }
         }
     }
-    func_8023DF7C(&D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
+    func_8023DF7C((void *)0x80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
 }

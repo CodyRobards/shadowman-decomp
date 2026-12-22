@@ -43,9 +43,7 @@ f32 __repair_phase_scale;
     f32 amplitude;
     f32 phase;
     f32 z;
-    f32 z_entry;
     s32 time;
-s32 __repair_phase_time;
     s32 i;
     s32 frames;
 
@@ -54,7 +52,7 @@ s32 __repair_phase_time;
         CameraTarget64180 *base;
         f32 y;
 
-        { amplitude = func_801132A0((f32)(D_80074E60 + 30) * *(f32 *)0x20DDE4);
+        do { amplitude = func_801132A0((f32)(D_80074E60 + 30) * *(f32 *)0x20DDE4);
         scale = *(f32 *)0x20DDE8;
         amplitude = amplitude * *(f32 *)0x20DDEC + *(f32 *)0x20DDF0;
         base = &D_80075568;
@@ -65,8 +63,8 @@ s32 __repair_phase_time;
             y += (f32)(300 - time);
         }
         desired.y = y;
-        z_entry = amplitude * func_801132A0((f32)(time + 180) * scale); }
-        desired.z = base->target.z + z_entry;
+        z = amplitude * func_801132A0((f32)(time + 180) * scale); } while (0);
+        desired.z = base->target.z + z;
         {
         CameraTarget64180 *entry = &D_80075558[D_80072C1C];
         target.x = entry->target.x;
@@ -85,16 +83,14 @@ s32 __repair_phase_time;
         phase = func_80113BE0((f32)D_80074E60 * __repair_phase_scale) * *(f32 *)0x20DE04;
         base = &D_80075568; do { } while (0);
         desired.x = base->target.x + amplitude * func_80113BE0(phase * __repair_phase_scale);
-        __repair_phase_time = D_80074E60;
-        { CameraTarget64180 *m1 = base;
-        y = m1->target.y;
-        if (__repair_phase_time < 200) {
-            y += (f32)(50 - __repair_phase_time / 4);
+        time = D_80074E60;
+        y = base->target.y;
+        if (time < 200) {
+            y += (f32)(50 - time / 4);
         }
         desired.y = y;
         z = amplitude * func_801132A0(phase * *(f32 *)0x20DE08);
-        desired.z = m1->target.z + z;
-        }
+        desired.z = base->target.z + z;
  {
         CameraTarget64180 *entry = &D_80075558[D_80072C1C];
         target.x = entry->target.x;

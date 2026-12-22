@@ -50,9 +50,12 @@ extern s32 D_8007BD90;
 extern u8 D_8007DB98;
 
 void func_802C17C0(void) {
-    StageEntry *stages = D_209890;
+    s32 stageIdx;
+    StageEntry *stages;
     RequestPair *requests;
-    s32 second;
+    
+    stageIdx = D_80074BB0;
+    stages = D_209890;
 
     do { if (stages[D_80074BB0].mode == 1 && func_80268AF8(3)) {
         if (!func_80268AF8(4)) {
@@ -74,7 +77,8 @@ void func_802C17C0(void) {
         return;
     } } while (0);
     if (D_8007DB98 == 0) {
-        PendingPair *pending = &D_8002DBD0;
+        PendingPair *pending;
+        pending = &D_8002DBD0;
         if (pending->first != 0x1D && pending->second != 0x1D) {
             if (pending->first == -1 && pending->second == pending->first) {
                 if (D_80044E84.first != pending->second) {
@@ -137,12 +141,13 @@ check_pending:
         return;
     }
     if ((u16)D_80044E9A & 0x400) {
-        PendingPair *pending = &D_8002DBD0;
-        if (pending->first != -1 || (second = pending->second) != pending->first) {
+        PendingPair *pending;
+        pending = &D_8002DBD0;
+        if (pending->first != -1 || (stageIdx = pending->second) != pending->first) {
             func_802C0C1C(0);
         } else {
             func_802C0C58(0);
-            if (pending->first == second && pending->second == pending->first) {
+            if (pending->first == stageIdx && pending->second == pending->first) {
                 func_802C0C90(1, 0);
             }
         }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s32 flags; char pad[0x34]; s32 x; s32 z; } S;
 typedef struct { char pad[0x10]; S *p; } T;
@@ -16,3 +16,4 @@ s32 func_8024319C(T *arg0) {
     }
     return 1;
 }
+

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 void func_8022F7F8(u8 *); void func_8022F8B4(void *); void func_802300F8(void);
 extern u32 D_80000318; extern void *D_80059870; extern s32 D_8005987C;
@@ -14,4 +14,3 @@ void func_8023040C(s32 arg0) {
  for(i=0;i<0x76CU;i++,p+=0x20) if(*(u16 *)(p+6)&1) func_8022F7F8(p);
  D_8005987C=0;
 }
-

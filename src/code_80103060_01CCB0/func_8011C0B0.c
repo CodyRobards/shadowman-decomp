@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 f64 func_8011C350(f64, f64);
 extern u8 D_8002BF81[];
@@ -110,4 +110,3 @@ f64 func_8011C0B0(u8 *arg0, u8 **arg1)
   }
   return value;
 }
-

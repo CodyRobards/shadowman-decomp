@@ -51,13 +51,16 @@ inline static f32 inline_fn(PObj *arg0)
 
 void func_80297F98(PObj *arg0)
 {
+    u8 dead_count_0 = 0;
+    u8 dead_count_1 = 0;
+    u8 dead_count_2 = 0;
   PVec vel;
   PVec pos;
   f32 spread;
   u32 count;
   u32 i;
   PObj *p;
-  short r;
+  s32 r;
   arg0->unk54 -= D_8007DB88.unk4;
   if (arg0->unk54 <= 0.0f)
   {
@@ -95,6 +98,9 @@ void func_80297F98(PObj *arg0)
           i++;
         }
         while (0);
+          dead_count_0++;
+          dead_count_1++;
+          dead_count_2++;
       }
       while (i < count);
     }

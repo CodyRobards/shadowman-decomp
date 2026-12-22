@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern f32 D_80045C40[];
 extern s32 D_8007C8F4;
@@ -20,3 +20,4 @@ s32 func_802D5E88(void) {
     if ((s32)(f + ((f32)cur - f) * D_80045C40[1]) < D_8007C8F4) r = 1;
     return r;
 }
+

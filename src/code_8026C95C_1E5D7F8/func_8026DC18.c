@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 void *func_8026DC18(s16 arg0, char *arg1, s16 arg2, int *arg3) {
     s32 i = 0;
@@ -15,3 +15,4 @@ void *func_8026DC18(s16 arg0, char *arg1, s16 arg2, int *arg3) {
     }
     return 0;
 }
+

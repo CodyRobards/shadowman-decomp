@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s16 anim; s16 blend; } Link;
 typedef struct { u8 p0[8]; Link *link; u8 p1[0x1C]; void (*fn)(void); s16 seq; s16 mode; u8 p2[8]; } Anim;

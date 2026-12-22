@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct {
     u8 dummy;
@@ -65,4 +65,3 @@ s32 func_80114D60(void *mq, s32 channel, u16 address, u8 *buffer) {
     func_801157D0();
     return ret;
 }
-

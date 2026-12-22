@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 void func_80109318(s32, void *, s32);
 void func_802A5EC4(void *, void *, void *, s32, s32, s32);
@@ -90,4 +90,3 @@ void func_8024B914(A8024B914 *arg0) {
         break;
     }
 }
-

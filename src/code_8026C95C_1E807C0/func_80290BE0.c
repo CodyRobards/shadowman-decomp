@@ -105,16 +105,20 @@ u8 func_802757B4(s32, f32);
 void func_8023B094(void *);
 void func_802BC4F0(s32, s32, void *, void *, void *, void *, f32);
 
+typedef struct {
+    char pad0[0x2C];
+    s16 m2C;
+} Rec_func_80290BE0_p;
+
 void func_80290BE0(void) {
     Obj *p8007AFF8;
-    u8 x;
-    s32 s;
+    s32 x;
     f32 sv;
     u32 r;
     f32 f;
     u32 t;
 
-    D_8007AFBC = 0;
+    D_8007AFBC = (0);
     if (D_800458F0 == 1) {
         func_80276050();
         func_802D2180(D_8006A4FC);
@@ -148,14 +152,13 @@ void func_80290BE0(void) {
             case 13:
             case 14:
                 break;
-            default: {
-                s = func_80275C80(1);
-                if ((s & 0xFFFF) != 0xFFFF) {
-                    Obj *q = D_8007AFF8;
-                    q->f94 = 1;
-                    q->f92 = s;
-                    q->f20 = s;
-                    q->fCC = 300.0f;
+            default:
+                x = func_80275C80(1);
+                if ((x & 0xFFFF) != 0xFFFF) {
+                    D_8007AFF8->f94 = 1;
+                    D_8007AFF8->f92 = x;
+                    D_8007AFF8->f20 = x;
+                    D_8007AFF8->fCC = *(f32 *)0x215714;
                     func_80270090(0xB);
                 }
             }
@@ -189,7 +192,7 @@ void func_80290BE0(void) {
             if (func_80272354(7, D_212078[D_8007AFF8->f40].f10) == 1) break;
         }
         if (D_8007AFF8->f3C != 2 && !(u8)x && D_8007AFF8->f4F == 0) {
-            s = (u16)D_8007AFF8->f20;
+            u16 s = D_8007AFF8->f20;
             D_8007AFF8->f20 = -1;
             if (func_802725CC(6) == 1) {
                 if (D_8007AFF8->f3C != 3) break;
@@ -275,10 +278,13 @@ void func_80290BE0(void) {
         if (D_8007AFF8->f3B != 0xA) return;
         {
             s32 v = func_80113AD0();
-            s32 a;
-            if (v % 100 < 50 || !(__builtin_fabs(D_8006A4FC->f28 - D_80075590) < 200.0)) a = 0xD;
-            else a = 8;
-            func_8027206C(a, 0x64);
+            if (v % 100 < 50) {
+                func_8027206C(0xD, 0x64);
+            } else {
+                f64 d = D_8006A4FC->f28 - D_80075590;
+                if (__builtin_fabs(d) < *(f64 *)0x215780) func_8027206C(8, 0x64);
+                else func_8027206C(0xD, 0x64);
+            }
         }
         return;
     case 10:
@@ -293,13 +299,15 @@ L27C:
             && (D_8002D420 & 0x1800020)) {
             Obj *p = D_8007AFF8;
             p->fC8 = p->fC8 + (f32)D_80052770[1];
-            if (60.0f < p->fC8) {
+            if (*(f32 *)0x21578C < p->fC8) {
                 f32 g = p->f84;
-                g += 180.0f;
-                if (g < 0.0f) g += 360.0f;
-                if (360.0f < g) g -= 360.0f;
+                g += *(f32 *)0x215790;
+                if (g < 0.0f) g += *(f32 *)0x215794;
+                if (*(f32 *)0x215798 < g) g -= *(f32 *)0x215798;
                 D_8006A4FC->f1C = g;
-                D_8007AFF8->f2C = (u32)g;
+                if (!(*(f32 *)0x21579C <= g)) t = (s32)g;
+                else t = (s32)(g - *(f32 *)0x21579C) | 0x80000000;
+                ((Rec_func_80290BE0_p *) p)->m2C = t;
                 func_8023B094(D_8006A4FC);
             }
         } else {

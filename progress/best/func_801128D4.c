@@ -18,46 +18,53 @@ extern FxGlobals *D_80027410;
 void func_801113CC(FxLp *lp);
 
 s32 func_801128D4(const void *filter, s32 paramID, const void *param) {
+    s32 x = paramID - 2;
     Fx *f = (Fx *)filter;
-    s32 p = (paramID - 2) % 8;
-    s32 s = (paramID - 2) / 8;
+    s32 p = x % 8;
+    s32 s = x / 8;
     s32 val = *(s32 *)param;
     f32 temp;
+    static void *const keep[] = { &&case0_lbl, &&case1_lbl, &&case2_lbl, &&case3_lbl, &&case4_lbl, &&case5_lbl, &&case6_lbl, &&case7_lbl };
 
-    do { do { do { do { do { do { switch (p) {
-    case 0:
-        f->delay[s].input = val & ~7;
-        break;
-    case 1:
-        f->delay[s].output = val & ~7;
-        break;
-    case 2:
-        f->delay[s].ffcoef = val;
-        break;
-    case 3:
-        f->delay[s].fbcoef = val;
-        break;
-    case 4:
-        f->delay[s].gain = val;
-        break;
-    case 5:
-        temp = *(f32 *)0x102398 * (f32)val;
-        do { f->delay[s].rsinc = (temp + temp) / D_80027410->outputRate; } while (0);
-        break;
-    case 6: {
-        u32 distance = f->delay[s].output - f->delay[s].input;
-        f64 converted = (s32)distance;
+    if ((u32)p < 8)
+        goto *(void *)(*(u32 *)(0x102378 + (p << 2)));
+    goto done;
+case0_lbl:
+    f->delay[s].input = val & ~7;
+    goto done;
+case1_lbl:
+    f->delay[s].output = val & ~7;
+    goto done;
+case2_lbl:
+    f->delay[s].ffcoef = val;
+    goto done;
+case3_lbl:
+    f->delay[s].fbcoef = val;
+    goto done;
+case4_lbl:
+    f->delay[s].gain = val;
+    goto done;
+case5_lbl:
+    temp = (f32)val * *(f32 *)0x102398;
+    do { f->delay[s].rsinc = (temp + temp) / D_80027410->outputRate; } while (0);
+    goto done;
+case6_lbl: {
+    f32 valf = (f32)val;
+    u32 distance = f->delay[s].output - f->delay[s].input;
+    f64 converted = (s32)distance;
+    do {
         if ((s32)distance < 0)
             converted += *(f64 *)0x1023A0;
-        f->delay[s].rsgain = (f32)val * (*(f32 *)0x1023A8 * (f32)converted);
-        break;
+        temp = *(f32 *)0x1023A8;
+    } while (0);
+    f->delay[s].rsgain = valf * ((f32)converted * temp);
+    goto done;
+}
+case7_lbl:
+    if (f->delay[s].lp) {
+        f->delay[s].lp->fc = val;
+        func_801113CC(f->delay[s].lp);
     }
-    case 7:
-        if (f->delay[s].lp) {
-            f->delay[s].lp->fc = val;
-            func_801113CC(f->delay[s].lp);
-        }
-        break;
-    } } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+done:
     return 0;
 }

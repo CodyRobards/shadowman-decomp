@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct N_58CB0 { struct N_58CB0 *next; struct O_58CB0 *unk4; struct O_58CB0 *obj8; u8 padC[8]; s16 type; } N_58CB0;
 typedef struct { s32 state; N_58CB0 *target; f32 unk8; s32 unkC; f32 vel; } St_58CB0;

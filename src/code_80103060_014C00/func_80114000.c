@@ -24,4 +24,3 @@ s32 func_80114000(s32 arg0) {
     func_801157D0();
     return temp_v0;
 }
-

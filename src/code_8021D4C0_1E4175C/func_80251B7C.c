@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { s32 a, b, c; } V3;
 void func_80251B7C(void *arg0) {
@@ -12,3 +12,4 @@ void func_80251B7C(void *arg0) {
         *(V3 *)(a0 + 0xC) = *(V3 *)(a1 + 0x24);
     }
 }
+

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern s32 D_800458F0;
 extern s32 D_8007C8FC;
@@ -24,3 +24,4 @@ void func_802D2180(s32 arg0) {
     }
     func_8022EEC4(arg0, 1);
 }
+

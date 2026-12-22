@@ -13,4 +13,3 @@ void func_801042FC(void) {
     p = &D_8004AD7C;
     for (i = 0; i < D_8004A510.n1; i++) { p->next = D_8004A510.b[i]; p = p->next; }
 }
-

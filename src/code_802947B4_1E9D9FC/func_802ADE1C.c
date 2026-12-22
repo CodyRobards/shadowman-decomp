@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { unsigned char pad_0[12]; void * field_C; unsigned char pad_10[16]; float field_20; unsigned char pad_24[8]; float field_2C; float field_30; int field_34; unsigned char pad_38[25]; signed char field_51; } __repair_record_arg0;
 void *func_80103878(int, int, int);

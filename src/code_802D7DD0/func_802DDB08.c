@@ -44,4 +44,3 @@ void func_802DDB08(u8 *pattern, OSContStatus *data)
     }
     *pattern = bits;
 }
-

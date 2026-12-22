@@ -89,7 +89,7 @@ void func_80266F18(MotionObject *obj)
       first.z = 0.0f;
       first.x = 0.0f;
     }
-    do { do { mode = flags & 0x20; } while (0); } while (0);
+    do { mode = flags & 0x20; } while (0);
     if (mode)
     {
       adjustAll = 1;
@@ -107,7 +107,7 @@ void func_80266F18(MotionObject *obj)
     if (D_80052774 >= limit)
     {
       mode = player->mode & 1;
-      do { do { do { do { do { do { adjustAll = mode == 0; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+      do { do { do { adjustAll = mode == 0; } while (0); } while (0); } while (0);
     }
     else if (!(player->mode & 1))
     {
@@ -136,10 +136,9 @@ void func_80266F18(MotionObject *obj)
   }
   func_8023A0DC(D_80030E40.motion.x, D_80030E40.motion.y, D_80030E40.motion.z, &second, obj->matrix);
   do { base = entries[index].factor; } while (0);
-  do { first.x += second.x; } while (0);
+  first.x += second.x;
   first.y += second.y;
-  step = second.z;
-  first.z += step;
+  first.z += second.z;
   amount = *(f32 *)0x20DF1C;
   if (base != amount)
   {
@@ -197,8 +196,8 @@ void func_80266F18(MotionObject *obj)
   }
   x = D_8007BEB8.x;
   D_8007BEB8.x = 0.0f;
-  y = D_8007BEB8.y;
   z = D_8007BEB8.z;
+  y = D_8007BEB8.y;
   D_8007BEB8.y = 0.0f;
   D_8007BEB8.z = 0.0f;
   (*__base_D_800453D8).velocity.x += x;

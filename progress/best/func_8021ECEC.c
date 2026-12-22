@@ -1,189 +1,143 @@
-inline static float inline_fn(f32 arg0)
-{
-  return arg0 * (*((f32 *) 0x200098));
+typedef struct {
+    u32 w0;
+    u32 w1;
+} RectGfx;
+typedef struct {
+    u32 unused;
+    s16 x, y;
+    u16 depth;
+    s16 width, height;
+    u8 r, g, b, a;
+} RectInput;
+
+inline static u32 rect_float_to_u32(f32 value, f32 limit) {
+    u32 packed;
+    if (!(limit <= value)) {
+        packed = (s32)value;
+    } else {
+        packed = (s32)(value - limit);
+        packed = packed | 0x80000000U;
+    }
+    return packed;
 }
+#define RC(addr) (*(const f32 *)(addr))
 
-void *func_8021ECEC(void *arg0, void *arg1, f32 arg2_in_in, f32 arg3)
-{
-  f32 arg2_in;
-  f32 arg2;
-  s8 *in;
-  s8 *out;
-  s8 *p0;
-  s8 *p1;
-  s8 *p2;
-  s8 *p3;
-  f32 temp_ft0f;
-  f32 temp_ft1;
-  f32 temp_ft3;
-  f32 temp_ft3f;
-  f32 temp_fv0_2;
-  f32 temp_fv0_3;
-  f32 temp_fv0_4;
-  f32 temp_fv0_5;
-  f32 temp_fv0_6;
-  f32 temp_fv0f;
-  f32 temp_fv0f_2;
-  f32 temp_fv0f_3;
-  f32 temp_fv0f_4;
-  f32 var_ft0;
-  f32 var_ft2f;
-  f32 var_fv0;
-  f32 var_fv0_2;
-  f32 var_fv1;
-  f32 var_fv1f;
-  s16 temp_a0;
-  s16 temp_v0;
-  s16 temp_v0_2;
-  s16 temp_v1;
-  u32 conv;
-  s32 var_v0;
-  s32 var_v0_2 ;
-  s32 var_v0_3;
-  s32 var_v0_4;
-  s32 var_v1;
-  s32 var_v1_2;
-  s32 var_v1_3;
-  s32 var_v1_4;
-  arg2_in = arg2_in_in;
-    { long long phantom_wide = temp_a0; }
-  arg2 = arg2_in;
-  arg2_in = 0;
-
-  in = (s8 *) arg0;
-  out = (s8 *) arg1;
-  temp_v0 = *((s16 *) (in + 4));
-  var_ft0 = 0.0f;
-  temp_v1 = *((s16 *) (in + 6));
-  temp_a0 = *((s16 *) (in + 0xA));
-  var_fv1 = (f32) temp_v0;
-  var_fv1f = (f32) temp_v1;
-  temp_ft0f = (f32) (temp_v0 + temp_a0);
-  temp_v0_2 = *((s16 *) (in + 0xC));
-  temp_ft1 = (f32) (temp_v1 + temp_v0_2);
-  var_ft2f = 0.0f;
-  temp_ft3 = arg2 / (temp_ft0f - var_fv1);
-  temp_ft3f = arg3 / (temp_ft1 - var_fv1f);
-  if (var_fv1 < 0.0f)
-  {
-do {
-    var_fv1 = 0.0f; } while (0); var_ft2f = arg2 * ((-var_fv1) / ((f32) temp_a0));
-}
-  p0 = out;
-  temp_fv0_2 = -var_fv1f; if (var_fv1f < 0.0f)
-  {
-    var_fv1f = 0.0f;
-    var_ft0 = arg3 * (temp_fv0_2 / ((f32) temp_v0_2));
-  }
-  out += 8;
-  p1 = out;
-  out += 8;
-  p2 = out;
-  out += 8;
-
-  var_fv0 = *((f32 *) 0x200080);
-  *((s32 *) (p0 + 0)) = 0xFA000000;
-  *((s32 *) (p0 + 4)) = (s32) (((*((u8 *) (in + 0xE)) << 0x18) | (*((u8 *) (in + 0xF)) << 0x10) | (*((u8 *) (in + 0x10)) << 8)) | *((u8 *) (in + 0x11)));
-  *((s32 *) (p1 + 0)) = 0xEE000000;
-  *((s32 *) (p1 + 4)) = (s32) ((*((u16 *) (in + 8))) << 0x10);
-
-  if (!(var_fv0 <= temp_ft0f))
-  {
-    conv = (u32) ((s32) temp_ft0f);
-  }
-  else
-  {
-    conv = (u32) ((s32) (temp_ft0f - var_fv0)); conv = conv | 0x80000000;
-    var_fv0 = *((f32 *) 0x200084);
-  }
-  var_v0 = (conv & 0xFFF) << 0xC;
-  if (!(var_fv0 <= temp_ft1))
-  {
-    conv = (u32) ((s32) temp_ft1);
-  }
-  else
-  {
-    conv = (u32) ((s32) (temp_ft1 - var_fv0)) | 0x80000000;
-  }
-  var_v0_2 = conv & 0xFFF;
-  var_fv0_2 = *((f32 *) 0x200088);
-  *((s32 *) (p2 + 0)) = (s32) (0xE4000000 | var_v0 | var_v0_2);
-
-  if (!(var_fv0_2 <= var_fv1))
-  {
-    conv = (u32) ((s32) var_fv1);
-  }
-  else
-  {
-    conv = (u32) ((s32) (var_fv1 - var_fv0_2)) | 0x80000000;
-    var_fv0_2 = *((f32 *) 0x20008C);
-  }
-  var_v0_3 = (conv & 0xFFF) << 0xC;
-  if (!(var_fv0_2 <= var_fv1f))
-  {
-    var_v1 = (s32) var_fv1f;
-  }
-  else
-  {
-    var_v1 = ((s32) (var_fv1f - var_fv0_2)) | 0x80000000;
-  }
-  p3 = out;
-  out += 8;
-  var_v1 = var_v1 & 0xFFF;
-
-  temp_fv0_3 = var_ft2f * (*((f32 *) 0x200090));
-  temp_fv0f = *((f32 *) 0x200094);
-  *((s32 *) (p2 + 4)) = (s32) (var_v0_3 | var_v1);
-  *((s32 *) (p3 + 0)) = 0xE1000000;
-  if (!(temp_fv0f <= temp_fv0_3))
-  {
-    var_v1_2 = (s32) temp_fv0_3;
-  }
-  else
-  {
-    var_v1_2 = ((s32) (temp_fv0_3 - temp_fv0f)) | 0x80000000;
-  }
-  var_v1_2 = var_v1_2 << 0x10;
-  temp_fv0_4 = (float) (var_ft0 * (*((f32 *) 0x200098)));
-  temp_fv0f_2 = *((f32 *) 0x20009C);
-  if (!(temp_fv0f_2 <= temp_fv0_4))
-  {
-    var_v1_3 = (s32) temp_fv0_4;
-  }
-  else
-  {
-    var_v1_3 = ((s32) (temp_fv0_4 - temp_fv0f_2)) | 0x80000000;
-  }
-  p2 = out;
-  out += 8;
-  var_v1_3 = var_v1_3 & 0xFFFF;
-  temp_fv0_5 = temp_ft3 * (*((f32 *) 0x2000A0));
-  temp_fv0f_3 = *((f32 *) 0x2000A4);
-  *((s32 *) (p3 + 8)) = (s32) (var_v1_2 | var_v1_3);
-  *((s32 *) (p2 + 0)) = 0xF1000000;
-  if (!(temp_fv0f_3 <= temp_fv0_5))
-  {
-    var_v1_4 = (s32) temp_fv0_5;
-  }
-  else
-  {
-    var_v1_4 = ((s32) (temp_fv0_5 - temp_fv0f_3)) | 0x80000000;
-  }
-  var_v1_4 = var_v1_4 << 0x10;
-  temp_fv0_6 = temp_ft3f * (*((f32 *) 0x2000A8));
-  temp_fv0f_4 = *((f32 *) 0x2000AC);
-  if (!(temp_fv0f_4 <= temp_fv0_6))
-  {
-    conv = (u32) ((s32) temp_fv0_6);
-  }
-  else
-  {
-    conv = (u32) ((s32) (temp_fv0_6 - temp_fv0f_4)) | 0x80000000;
-  }
-  var_v0_4 = conv & 0xFFFF;
-  *((s32 *) (p2 + 4)) = (s32) (var_v1_4 | var_v0_4);
-  p2 = out;
-  *((s32 *) (p2 + 0)) = 0xE0000000;
-  *((s32 *) (p2 + 4)) = 0;
-  return p2 + 8;
+RectGfx *func_8021ECEC(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
+    u32 red,green,blue; RectGfx *p, *q, *z;
+    s16 dead_count_0;
+    s16 dead_count_1;
+    s16 dead_count_2;
+    s16 dead_count_3;
+    f32 s;
+    f32 t;
+    f32 x0;
+    f32 y0;
+    f32 x1;
+    f32 y1;
+    f32 dsdx;
+    f32 dtdy;
+    u32 h;
+u32 __repair_phase_h;
+    u32 l_1;
+    u32 l_2;
+    u32 l_3;
+u32 __repair_phase_l;
+    f32 limit;
+    f32 limit_entry_entry;
+    u32 converted;
+    dead_count_0 = 0;
+    dead_count_1 = 0;
+    dead_count_2 = 0;
+    dead_count_3 = 0;
+    s = 0.0f;
+    t = 0.0f;
+    x0 = in->x;
+    y0 = in->y;
+    x1 = in->x + in->width;
+    y1 = in->y + in->height;
+    dsdx = width / (x1 - x0);
+    dtdy = height / (y1 - y0);
+    if (x0 < 0.0f) {
+        f32 r;
+        do { do { do { r = -x0; } while (0); } while (0); } while (0);
+        x0 = 0.0f;
+        s = width * (r / (f32)in->width);
+    }
+    if (y0 < 0.0f) {
+        f32 r;
+        do { r = -y0; } while (0);
+        y0 = 0.0f;
+        t = height * (r / (f32)in->height);
+    }
+    {
+        RectGfx *g;
+        p = gdl++; q = gdl++; z = gdl++; g = p;
+        do { g->w0 = 0xFA000000U;
+        red=in->r; green=in->g; blue=in->b; } while(0); limit_entry_entry = RC(0x200080); g->w1 = red<<24 | green<<16 | blue<<8 | in->a;
+    }
+    {
+        RectGfx *g;
+        g = q;
+        g->w0 = 0xEE000000U;
+        g->w1 = (u32)in->depth << 16;
+    }
+    {
+        RectGfx *g;
+        g = z;
+        
+        if (!(limit_entry_entry <= x1)) {
+            converted = (s32)x1;
+        } else {
+            converted = (s32)(x1 - limit_entry_entry); converted = converted | 0x80000000U;
+            do
+            {
+              limit_entry_entry = RC(0x200084);
+                dead_count_0++;
+                dead_count_1++;
+                dead_count_2++;
+                dead_count_3++;
+            }
+            while (0);
+        }
+        h = (converted & 0xFFF) << 12;
+        l_1 = rect_float_to_u32(y1, limit_entry_entry) & 0xFFF;
+        g->w0 = h | ((~l_1 & 0xE4000000U) | l_1);
+        limit = RC(0x200088);
+        if (!(limit <= x0)) {
+            converted = (s32)x0;
+        } else {
+            converted = (s32)(x0 - limit) | 0x80000000U;
+            do
+            {
+              limit = RC(0x20008C);
+            }
+            while (0);
+        }
+        h = (converted & 0xFFF) << 12;
+        l_2 = rect_float_to_u32(y0, limit);
+        l_3 = (l_2 & 0xFFF); g->w1 = h | l_3;
+    }
+    {
+        RectGfx *g;
+        g = gdl++;
+        g->w0 = 0xE1000000U;
+        h = rect_float_to_u32(s * RC(0x200090), RC(0x200094)) << 16;
+        l_3 = rect_float_to_u32(t * RC(0x200098), RC(0x20009C));
+        l_2 = (l_3 & 0xFFFF); g->w1 = h | l_2;
+    }
+    {
+        RectGfx *g;
+        g = gdl++;
+        g->w0 = 0xF1000000U;
+        __repair_phase_h = rect_float_to_u32(dsdx * RC(0x2000A0), RC(0x2000A4)) << 16;
+        __repair_phase_l = rect_float_to_u32(dtdy * RC(0x2000A8), RC(0x2000AC)) & 0xFFFF;
+        g->w1 = __repair_phase_l | __repair_phase_h;
+    }
+    {
+        RectGfx *g;
+        g = gdl++;
+        g->w0 = 0xE0000000U;
+        g->w1 = 0;
+    }
+    return gdl;
 }

@@ -48,9 +48,9 @@ static inline void swingRotatePoint(SwingVec *out, SwingVec *in, f32 m[3][3]) {
     f32 x = in->x;
     f32 y = ((volatile SwingVec *)in)->y;
     f32 z = ((volatile SwingVec *)in)->z;
-    out->x = m[0][0] * x + y * m[0][1] + z * m[0][2];
-    out->y = m[1][0] * x + y * m[1][1] + z * m[1][2];
-    out->z = m[2][0] * x + y * m[2][1] + z * m[2][2];
+    out->x = x * m[0][0] + y * m[0][1] + z * m[0][2];
+    out->y = x * m[1][0] + y * m[1][1] + z * m[1][2];
+    out->z = x * m[2][0] + y * m[2][1] + z * m[2][2];
 }
 
 static inline void swingOffset(SwingVec *out, SwingActor *actor) {
@@ -123,16 +123,15 @@ void func_802C5D04(void) {
             }
         }
         if (D_8002D420 & 8) {
-            f32 (*matrix)[3] = D_8007559C;
             v.x = *(f32 *)0x2184E8;
             v.y = 0.0f;
             v.z = 0.0f;
-            swingRotatePoint(&start, &v, matrix);
-            actor_2 = (SwingActor *)((u32)matrix - 0x34);
+            swingRotatePoint(&start, &v, D_8007559C);
+            actor_2 = (SwingActor *)((u32)D_8007559C - 0x34);
             v.y = 0.0f;
             v.z = *(f32 *)0x2184EC;
             swingOffset(&start, actor_2);
-            swingRotatePoint(&end, &v, matrix);
+            swingRotatePoint(&end, &v, D_8007559C);
             swingOffset(&end, actor_2);
             func_802BAAF8(&start, &end, 1.0f);
             target_3 = D_8006A510.target;
@@ -143,7 +142,7 @@ void func_802C5D04(void) {
                     angle_2 -= wrap_2;
                 }
                 if (angle_2 < *(f32 *)0x2184F4 || *(f32 *)0x2184F8 < angle_2) {
-                    swingRotate(&D_8007BE68, &axis, matrix);
+                    swingRotate(&D_8007BE68, &axis, D_8007559C);
                     func_8023DF7C(actor_2, D_80075518, 0xA0, 0xA, 0x1E, 2);
                 }
             }

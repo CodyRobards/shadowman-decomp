@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef u64 OSTime;
 typedef void *OSMesg;
@@ -52,4 +52,3 @@ s32 func_801141E0(OSMesgQueue *mq, u8 *bitpattern, void *data) {
     osCreateMesgQueue(&D_8004EDD0, &D_8004EDE8, 1);
     return ret;
 }
-

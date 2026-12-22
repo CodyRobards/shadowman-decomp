@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u16 id; u16 pad[3]; } Entry8022FFB8;
 extern Entry8022FFB8 *D_80059874;

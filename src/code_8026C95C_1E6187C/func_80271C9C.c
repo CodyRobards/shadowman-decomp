@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { f32 x, y, z; } V_71C9C;
 typedef struct { u8 p0[0x44]; u32 flags; u8 p48[0x24]; f32 unk6C; } T_71C9C;
@@ -29,4 +29,3 @@ f32 func_80271C9C(f32 arg0, f32 arg1, f32 arg2, u8 arg3) {
     }
     return ret;
 }
-

@@ -29,14 +29,17 @@ void func_80223F4C(LObj *obj, u8 arg1)
   LRec *rec = obj->rec;
   u8 *verts;
   s32 h;
+s32 __repair_phase_h;
   s32 data;
   
   LGfx *dl_1;
   LGfx *dl_2;
   LGfx *dl_3;
   LGfx *m;
+  
 
-  if (D_8002C0F0 & 4) {
+  h = D_8002C0F0 & 4;
+  if (h) {
     if (rec->flags.w & 0x7F) {
       func_802245B8(obj, rec);
       return;
@@ -51,16 +54,16 @@ void func_80223F4C(LObj *obj, u8 arg1)
       }
     }
     verts = rec->verts;
-    h = func_802250C4(obj, rec, verts, rec->m30, rec->flags.h, arg1);
-    if (h == 0) {
+    __repair_phase_h = func_802250C4(obj, rec, verts, rec->m30, rec->flags.h, arg1);
+    if (__repair_phase_h == 0) {
       return;
     }
-    data = func_8021E37C(h);
+    data = func_8021E37C(__repair_phase_h);
     if (data == 0) {
       return;
     }
     if (rec->flags.uh & 8) {
-      func_802387D8(obj);
+      do { do { do { func_802387D8(obj); } while (0); } while (0); } while (0);
     }
     if (func_802228F0(D_8005EA2C + 0x3C, mf) == 0) {
       return;

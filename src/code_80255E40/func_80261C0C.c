@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 s32 func_80239398();
 void *func_8023C3E0();
@@ -31,3 +31,4 @@ s32 func_80261C0C(A *arg0, s32 arg1) {
     s0->w88 = func_80239398(*(s32 *)((D_8005EA0C * 4) + func_80261408()), s0, arg1, D_229320, 0x20000);
     return 1;
 }
+

@@ -88,8 +88,10 @@ void func_8021D5A0(void)
     DebugFrame debug;
     f32 clipScale = *(f32 *)0x20005C;
     f32 one = *(f32 *)0x200060;
+    f32 temp;
 
-    D_800527C4 = *(f32 *)0x200064;
+    temp = *(f32 *)0x200064;
+    D_800527C4 = temp;
     D_800527C0 = *(f32 *)0x200068;
     D_8006A4D0 = D_202520[D_80000326];
     func_8021D53C();

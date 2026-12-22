@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 struct O { char p[0x7E]; u16 f; char q[8]; s32 w; };
 struct E { s32 id; struct O *obj; s32 c; };

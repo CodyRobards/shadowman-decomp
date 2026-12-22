@@ -144,7 +144,7 @@ void func_802C3274(void)
   s32 *var_v0;
   s32 temp_v0;
   s32 temp_v1_2;
-  s32 temp_v1_3;
+  
   s32 var_t0;
   void *temp_a0;
   
@@ -318,10 +318,10 @@ void func_802C3274(void)
       var_a2 = (&D_80052770) + 1;
 
       block_35:
-      temp_v1_3 = D_800458B4 + (*var_a2);
+      temp_v1_2 = D_800458B4 + (*var_v0);
 
-      D_800458B4 = temp_v1_3;
-      if ((temp_v1_3 >= 0x10) && (D_800458B0 < 2))
+      (&D_800458B8)[-1] = temp_v1_2;
+      if ((temp_v1_2 >= 0x10) && (D_800458B0 < 2))
       {
         func_8023DF7C(&D_80075568.position, &D_80075518, 0x6B, 0xA, 0x4B, 2);
         D_800458B4 = 0;

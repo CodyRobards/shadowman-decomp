@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 typedef struct { u8 p0[4]; f32 x, y, z; s32 vx, vy; s32 unk18; s32 unk1C; s32 unk20; s16 unk24; } Src61DB8;
 typedef struct { u8 p0[8]; s32 unk8; u8 pC[0xA]; s16 unk16; } Obj61DB8;
@@ -95,4 +95,3 @@ s32 func_80261DB8(Src61DB8 *arg0, s32 arg1) {
     }
     return 1;
 }
-

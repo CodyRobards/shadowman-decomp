@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 extern u8 D_8007DB7F;
 extern struct { char pad[0x6C]; s32 a; s32 b; } D_80075AA8;

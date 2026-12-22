@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
 #line 1 "func.c"
 struct B { u8 pad[0x2C]; s16 v; u8 pad2[0xA]; };
 struct C { u8 pad[8]; s16 *p; };
@@ -14,3 +14,4 @@ s32 func_802C4308(void) {
     }
     return *p < D_80075518.f16 + D_80052770.b * (D_8006A504 + 5);
 }
+
