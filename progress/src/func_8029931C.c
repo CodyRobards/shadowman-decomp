@@ -84,7 +84,7 @@ void func_8029931C(Particle *p, Particle *parent)
   ParticleVec lower;
   ParticleVec matrix[3];
   u32 alpha;
-  u32 alphaResult;
+  u32 firstAlpha, secondAlpha, alphaResult;
   ParticleTrail *trail = p->trail;
   f32 scale;
   f32 alphaValue;
@@ -98,7 +98,6 @@ void func_8029931C(Particle *p, Particle *parent)
   s32 index_2;
   u32 i;
   u32 i_b;
-  u32 vertexCount;
   
 
   f32 spread;
@@ -119,10 +118,14 @@ void func_8029931C(Particle *p, Particle *parent)
       p->angles.z += p->angularVelocity.z;
       func_80239C38(&p->angles, matrix);
     {
-      ParticleVec *local = &p->local;
-      f32 x = local->x;
-      f32 y = local->y;
-      f32 z = local->z;
+      ParticleVec *local;
+      f32 x;
+      f32 y;
+      f32 z;
+      local = &p->local;
+      x = local->x;
+      y = local->y;
+      z = local->z;
       p->position.x = ((x * matrix[0].x) + (y * matrix[0].y)) + (z * matrix[0].z);
       p->position.y = ((x * matrix[1].x) + (y * matrix[1].y)) + (z * matrix[1].z);
       p->position.z = ((x * matrix[2].x) + (y * matrix[2].y)) + (z * matrix[2].z);
@@ -133,6 +136,7 @@ void func_8029931C(Particle *p, Particle *parent)
       switch (p->state)
     {
         f32 temp;
+        f32 temp3;
       case 0:
         p->position.x += parent->position.x;
         p->position.y += parent->position.y;
@@ -169,8 +173,9 @@ void func_8029931C(Particle *p, Particle *parent)
       {
         p->remaining = 0.0f;
       }
+        temp3 = D_8007DB78.dt;
         accel_1_2 = *((f32 *) 0x215A28);
-        p->velocity.x *= accel_1_2 / D_8007DB78.dt;
+        p->velocity.x *= accel_1_2 / temp3;
         p->velocity.y *= accel_1_2 / D_8007DB78.dt;
         p->velocity.z *= accel_1_2 / D_8007DB78.dt;
         if (trail != NULL)
@@ -214,31 +219,39 @@ void func_8029931C(Particle *p, Particle *parent)
   }
   else
   {
-    f32 fraction = p->remaining / p->lifetime;
+    f32 fraction;
+    fraction = p->remaining / p->lifetime;
     alphaValue = fraction * (*((f32 *) 0x215A3C));
     scale = fraction * (*((f32 *) 0x215A40));
   }
   {
-    f32 lim = *((f32 *) 0x215A44);
+    f32 lim;
+    lim = *((f32 *) 0x215A44);
     if (!(lim <= alphaValue))
-      alphaResult = (s32) alphaValue;
+      firstAlpha = (s32) alphaValue;
     else
-      alphaResult = ((s32) (alphaValue - lim)) | 0x80000000;
+      { firstAlpha = (s32) (alphaValue - lim); firstAlpha |= 0x80000000; }
   }
-  alpha = alphaResult;
-  color = colors;
+  alpha = firstAlpha;
   {
-    f32 mul = *((f32 *) 0x215A48);
-    f32 lim = *((f32 *) 0x215A4C);
-    u8 *alphaPtr = (u8 *)&alpha;
-    ParticleColor *end = colors + 4;
+    f32 mul;
+    f32 lim;
+    u8 *alphaPtr;
+    ParticleColor *end;
+    u32 highBit = 0x80000000;
+    mul = *((f32 *) 0x215A48);
+    lim = *((f32 *) 0x215A4C);
+    alphaPtr = (u8 *)&alpha;
+    color = colors;
+    end = colors + 4;
     loop_0: {
-      f32 f = (p->remaining / p->lifetime) * mul;
+      f32 f;
       u32 t;
+      f = (p->remaining / p->lifetime) * mul;
       if (!(lim <= f))
         t = (s32) f;
       else
-        t = ((s32) (f - lim)) | 0x80000000;
+        t = ((s32) (f - lim)) | highBit;
       color->r = (color->g = (color->b = t));
       color->a = alphaPtr[3];
       color++;
@@ -254,23 +267,25 @@ void func_8029931C(Particle *p, Particle *parent)
     vertices = func_8021E37C((trail->count - 1) * 4);
     if (vertices != NULL)
     {
-      spread = *((f32 *) 0x215A54);
       {
-        s32 c = trail->count;
-        f64 d = c;
+        s32 c;
+        f64 d;
         f32 f;
         f32 lim;
+        do { c = trail->count; } while (0);
+        spread = *((f32 *) 0x215A54);
+        d = c;
         if (c < 0)
           d += *((f64 *) 0x215A58);
         f = (p->remaining / p->lifetime) * (*((f32 *) 0x215A60));
         spreadStep = inline_fn(spread, (f32) d);
         lim = *((f32 *) 0x215A64);
         if (!(lim <= f))
-          alphaResult = (s32) f;
+          secondAlpha = (s32) f;
         else
-          alphaResult = ((s32) (f - lim)) | 0x80000000;
+          { secondAlpha = (s32) (f - lim); secondAlpha |= 0x80000000; }
       }
-      alpha = alphaResult;
+      alpha = secondAlpha;
       index_1 = trail->index;
       point = (ParticleTrail *) (((u8 *) trail) + (index_1 * (sizeof(ParticleVec))));
       upper.x = (lower.x = point->points[0].x - p->position.x);
@@ -285,15 +300,15 @@ void func_8029931C(Particle *p, Particle *parent)
       D_8002C1B0 = func_80296738(0x18);
       if (D_8002C1B0 != NULL)
       {
-        vertexCount = 0;
-        for (i_b = 0; i_b < (trail->count - 1); i_b++)
+        alphaResult = 0;
+        for (i_b = 0; i_b < (trail->count - 1); )
         {
-          vertices[vertexCount].x = (s16) upper.x;
-          vertices[vertexCount].y = (s16) upper.y;
-          vertices[vertexCount].z = (s16) upper.z;
-          vertices[vertexCount + 1].x = (s16) lower.x;
-          vertices[vertexCount + 1].y = (s16) lower.y;
-          vertices[vertexCount + 1].z = (s16) lower.z;
+          vertices[alphaResult].x = (s16) upper.x;
+          vertices[alphaResult].y = (s16) upper.y;
+          vertices[alphaResult].z = (s16) upper.z;
+          vertices[alphaResult + 1].x = (s16) lower.x;
+          vertices[alphaResult + 1].y = (s16) lower.y;
+          vertices[alphaResult + 1].z = (s16) lower.z;
           index_1++;
           if (index_1 == 15)
           {
@@ -309,13 +324,14 @@ void func_8029931C(Particle *p, Particle *parent)
           upper.y += spread;
           lower.z -= spread;
           upper.z += spread;
-          vertices[vertexCount + 2].x = (s16) lower.x;
-          vertices[vertexCount + 2].y = (s16) lower.y;
-          vertices[vertexCount + 2].z = (s16) lower.z;
-          vertices[vertexCount + 3].x = (s16) upper.x;
-          vertices[vertexCount + 3].y = (s16) upper.y;
-          vertices[vertexCount + 3].z = (s16) upper.z;
-          vertexCount += 4;
+          vertices[alphaResult + 2].x = (s16) lower.x;
+          vertices[alphaResult + 2].y = (s16) lower.y;
+          vertices[alphaResult + 2].z = (s16) lower.z;
+          i_b++;
+          vertices[alphaResult + 3].x = (s16) upper.x;
+          vertices[alphaResult + 3].y = (s16) upper.y;
+          vertices[alphaResult + 3].z = (s16) upper.z;
+          alphaResult += 4;
         }
 
         {
@@ -333,12 +349,13 @@ void func_8029931C(Particle *p, Particle *parent)
           fade = (f32) fadeValue;
         }
         index_2 = 0;
-        for (i_b = 0; i_b < vertexCount; i_b += 4)
+        for (i_b = 0; i_b < alphaResult; i_b += 4)
         {
-          u32 rgba = (index_2 & 0xFF) + 0xE3969300u;
+          u32 rgba;
+          rgba = (index_2 & 0xFF) + 0xE3969300u;
           vertices[i_b].flag = 0;
-          vertices[i_b].s = 0;
           vertices[i_b].t = 0;
+          vertices[i_b].s = 0;
           vertices[i_b].rgba = rgba;
           vertices[i_b + 1].flag = 0;
           vertices[i_b + 1].s = D_8002C1B0->width << 6;
@@ -354,15 +371,18 @@ void func_8029931C(Particle *p, Particle *parent)
           vertices[i_b + 3].rgba = rgba;
           if (!(*(f32 *) 0x215A78 <= fade))
             index_2 = (s32) fade;
-          else
-            index_2 = ((s32) (fade - *(f32 *) 0x215A78)) | 0x80000000;
+          else {
+            index_2 = (s32) (fade - *(f32 *) 0x215A78);
+            index_2 |= 0x80000000;
+          }
           fade -= fadeStep;
         }
 
-        func_80222D10(vertices, vertexCount, 4, D_8002C1B0, p);
+        func_80222D10(vertices, alphaResult, 4, D_8002C1B0, p);
       }
     }
   }
 }
+
 
 
