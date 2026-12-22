@@ -45,5 +45,5 @@ u32 func_8011B460(s32 *arg0, s32 arg1, s32 *arg2)
     *arg2 = first;
     third = p->f10;
     scaled = (s64)third * 0x0F424000;
-    return (u32)func_8011D5C0(scaled, temp2);
+    return (u32)(scaled / temp2);
 }

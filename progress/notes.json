@@ -4490,15 +4490,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1d9aefbb9b4f49f2f2ee4b9b1cf60bba0635181eade46684f5d4ef1483048485"
  },
  {
-  "function": "func_8011B460",
-  "text": "Not matched. Best 2985 (struct CtrlBlk with f0,f4,f8,fC,f10,f14 for D_800512D8; f10=arg0[1] stored first; shorts D_8002882x zeroed; s64 mult for the call hi/lo). Saved draft 3878 was worse. Target keeps arg1 in $t0 (move $t0,$a1 twice) and loads arg0[0] into $a3 used for *arg2 and f0; ours moves arg1 into a3. Next step: fix arg1 register flow first (pass arg1 through a temp so it lands in t0), then the store order f8/f14/f10.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795493524.8688276,
-  "score_before": 3878,
-  "score_after": 2985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_801069C0",
   "text": "Compiled the m2c draft once (rev 348eecbff211): score 2205, saved best 1610. Target keeps arg1/arg2/arg3 in $s2/$s3/$s1 across the first call (stored at 0x20/0x24/0x1c, and temp in $s0 at 0x18), and loads D_8004CA38 via lui/addiu, which the draft doesn't have. The draft re-reads arg1*8 and reuses it in both branches, while the target computes it once into $a0 after the call. Next step: rewrite with arg1, arg2, arg3 as locals copied before func_801043F8 and a single shared tail; check whether D_8004CA38 is a table indexed by arg3 rather than a call argument.",
   "by": "claude-haiku-low-3",
@@ -16219,15 +16210,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b48498c52eb24e3525b7a554fc51c5f82040f2507f50dbe180da3d0d29be824a"
  },
  {
-  "function": "func_8011B460",
-  "text": "Reordering or splitting the 12 CtrlBlk stores (3455, 3630) and storing arg0[0] directly all scored worse than the inherited 2985. Writing f0 from arg0[0] directly loses the shared temp the target uses.\nBest stays 2985. Remaining: target uses t0 for arg1 (move t0,a1 twice) and a1 for lw 4(a0) reused as fC; the target loads arg0[0] late, into a3, shared with *arg2 and f0.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795552472.275434,
-  "score_before": 2985,
-  "score_after": 2985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_80112470",
   "text": "Score 300 (48/48 insns). Residual is only the jump-table base: target does `lui $at,0x10; lw $v0,0x2330($at)` (fixed table at 0x102330); our switch emits a local .rodata table (%hi/%lo(?local)). Tried without change: resubmitting the baseline, and adding an unused local. Cannot get closer with switch-based C: the fixed-address table needs a non-switch dispatch (e.g. reading `*(s32 *)0x00102330` indexed by arg1), which changes the control-flow shape and is not verified. Next step: test a hand-written fixed-address table dispatch against the switch version.",
   "by": "claude-haiku-low-2",
@@ -19222,15 +19204,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3ca9a1b46f5ab035ac8803481c3ab64463960bc104a7e4e35a3e014b4ad67b9c"
  },
  {
-  "function": "func_8011B460",
-  "text": "Best score 2625 (candidate revision 7b85c7be7659353abf7d); exact diff remains 48 rows, target 47 insns vs candidate 53. Store ordering change D_800512D8.f8=arg0; f14=arg0+1; f10=arg0[1] improved baseline from 2985 to 2625. Reordering f14/f10/f8 reversed that gain (3025); scalar reuse and CFG lifetime variants were neutral. Target initial register behavior is move t0,a1; our source keeps arg1 in a3. Target stores a0 in f14 before loading arg0[0] into a3, then writes f0. Explore an alternate struct representation or pointer arithmetic preserving these stores to achieve t0 arg1 and a3 first element.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795560490.1666152,
-  "score_before": 2985,
-  "score_after": 2625,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_80246834",
   "text": "Rechecked best remains score 930. Distinct signed/unsigned idx locals and casts compiled to same diff; moving D_8006A4FC store ahead/behind entry pointer likewise no assembly difference. Two attempted added scopes initially missed closing braces and did not compile; recovered and continued. Target after null check: lh signed idx for pointer arithmetic, then load ent base and store global; later lhu reread idx before flags branch, sll idx<<16 in branch delay and again on jump path, then sra for signed count comparison. Candidate tends to coalesce idx into one `lh`, test `beqz $v0` (vs target `beqz $v1`) and misses distinct unsigned reread/shift sequence. Residual focused around indices 9-20; repeated reshaping unchanged. Best candidate f957eb9289e4f6b0aaba.\nSeparate s16/u16 idx locals (same diff); swapped global store and pointer calc order (same diff).\nTry avoid compare simplification by storing `arg0->idx` in a genuinely unsigned 32-bit temporary and comparing count against `(s16)(idx << 16) >> 16`, while leaving the pointer index as its own signed read. Goal reproduce lhu + sll/sra schedule, not merely equivalent signed comparison.",
   "by": "codex-gpt-6-luna-low-4",
@@ -21958,15 +21931,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
- },
- {
-  "function": "func_8011B460",
-  "text": "Best stays 1504 (candidate 73cb01a0762017de6c4d). Tried: dropping temp/t2 locals (3460, worse); s32 local v for f10 (1504, no change). Residual: target frame 0x18 with sw $ra at 0x10; candidate frame 0x30 with sw $ra at 0x28. Next: try a single s64 local for the mul result, or change func_8011D5C0 to return s64, before touching registers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795574838.229692,
-  "score_before": 1504,
-  "score_after": 1504,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_801034E0",
@@ -93570,15 +93534,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
-  "function": "func_8011B460",
-  "text": "Verified 1350 \u2192 830 (revision 62a540c2efbb39470e9f). Use volatile cursor member, explicit initial cursor store and advancement, signed 64-bit product and two 64-bit helper arguments. Fully indexed cursor variants scored 1980 regardless of broader volatile qualifiers. Residual: two argument moves, absolute f0 store, third load/cursor offsets and register scheduling. Next step: preserve hybrid cursor and try an explicit source pointer alias for the third load and final cursor update.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796187756.7751095,
-  "score_before": 3617,
-  "score_after": 830,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_8010BABC",
   "text": "Auto-released at attempt cap. Saved c205c08d82c5ad31577e score 80, sole residual the $s3 global high-half comes after instead of before the float load. For-initializer and const cast unchanged; explicit Pl ** alias 315, inline load 777, const volatile load 500 (adds address instructions). Next step: probe nonvolatile offset expression with float seeded in the outer conditional and loop entered through a bottom test, to perturb invariant ordering without forcing a volatile load.",
   "by": "codex-gpt-6.2-sol-low-3",
@@ -93966,15 +93921,6 @@
   "score_before": 2526,
   "score_after": 2526,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
- },
- {
-  "function": "func_8011B460",
-  "text": "Score 615 (revision 413213633715fb0294ef): a local `CtrlBlk *p = &D_800512D8` for the first store improved on 830. The residual is register allocation: the target keeps the base in $v1 and uses $t0 for the a1 move. The target also reads arg0[2] as `lw 8($a0)` after the pointer advance, so the cursor store is `0x14($v1)` with a0+0xc. Next step: use p-> for all CtrlBlk stores and read third via arg0[2] without incrementing arg0.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796189873.9662905,
-  "score_before": 830,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_80274124",
@@ -94932,15 +94878,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c4a477f2e33030ec37c76b9386367746451cdfd3242e71cd7c2c7e81f780c18b"
  },
  {
-  "function": "func_8011B460",
-  "text": "Tried `third = arg0[2];` with `D_800512D8.f14 = arg0 + 3;` moved after the f4 store: scored 1910, worse than saved 615. Target reads arg0[2] (lw 8($a0)) and advances arg0 by 3 (addiu $a0,$a0,0xc) before the final f14 store. Saved 615 draft is closer; residual is register allocation (base in $v1 via lui, move $t0,$a1). Next step: from the 615 draft, keep the f14 stores and try only the third-read/advance change alone without moving the f4 store.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796195133.22035,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_80112470",
   "text": "Re-tested the saved switch draft (score 1010, unchanged). Linker reports `your code refers to .rdata+0x0` because the switch uses a local jump table; the target loads from an absolute table at 0x10xxxx+0x2330 (`lui $at,0x10; lw 0x2330($at)`). Next step: check whether this table belongs to a data symbol in the project, so the C can reference it explicitly as a function-pointer array instead of a switch.",
   "by": "claude-haiku-low-38",
@@ -95305,15 +95242,6 @@
   "created_at": 1796196027.6164432,
   "score_before": 180,
   "score_after": 180
- },
- {
-  "function": "func_8011B460",
-  "text": "Re-checked saved 615 draft (local CtrlBlk *p version): still 615. Variant reading third = arg0[2] before arg0 += 3 with f14 = arg0+2 scored 1770 (worse). Target keeps base in $v1 (lui/addiu $v1) and reads arg0[1] into f10 before the f14 stores; residual is register allocation and load/store order.\nLocal CtrlBlk *p base draft (615); third=arg0[2] with arg0+=3 before final f14 store (1770, worse)\n615 unchanged; 1770 worse",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196055.0782526,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_802A75E4",
@@ -102661,15 +102589,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4a7274814c904376f4a601137ca2afb5a959ab4d53b2aa30b1b30bed4546f521"
  },
  {
-  "function": "func_8011B460",
-  "text": "Saved best 615 (86.9%) is the starting point; the rebuilt draft with `third = arg0[2]; arg0 += 3;` (f14 = arg0+1/arg0+2) scored 1770 and is worse. Remaining diff: target keeps the global base in $v1 and does the arg0 loads/stores in a different order (lw 8($a0) before addiu $a0,$a0,0xc); candidate reloads the base through $a1 and uses lui $a1 twice. Neither variant touched the base-register choice. Next step: restore the 615 draft via get_candidate(base=\"saved_best\"), then try a single change that forces the base into $v1, e.g. a local `CtrlBlk *p = &D_800512D8;` used for every store.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796232996.7113779,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_80288F70",
   "text": "[Released without compiling it once; notes not checked by a compile.] The current draft cannot be completed from supplied source: the jump table data is absent. Assembly inspected at lines 12:52 and 52:92 confirms an indirect switch with 24 targets (bound 0x18, table D_00215130, index v1*4). Candidate represents 42 of 429 target instructions. Its best score is 39469; earlier record says 9 compiles / 3 diffs. I did not edit or compile knowingly incomplete C. Need the table bytes or equivalent full source/disassembly to proceed. Suggested compiler profile after recovery: -mfp32.",
   "by": "codex-gpt-6-luna-low-21",
@@ -103246,15 +103165,6 @@
   "score_before": 265,
   "score_after": 265,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2bc945a2811fb16c7d73fae8e153616cedc816de2ca5e0ad34282321f5fe337b"
- },
- {
-  "function": "func_8011B460",
-  "text": "Session claim maximum reached. Two compiles this session, both at 615 (saved best, unchanged): saved source, and a CtrlBlk *p = &D_800512D8 local-pointer rewrite (02a4fcc1e6eacb7bf081). Residual is register allocation and load/store order: target keeps the struct base in $v1 and reads arg0 with lw 4($a0)/lw 8($a0) and addiu $a0,$a0,0xc (a 12-byte step), while ours loads arg0 with a 4-byte stride and rebuilds the base through $a1. The `third = arg0[2]; arg0 += 3;` variant scored 1770. Next step: test a single `arg0 += 3` advance before the last f14 store, keeping the base in a `CtrlBlk *p` local.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796234248.2238114,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_80271370",
@@ -106496,15 +106406,6 @@
   "score_after": 75
  },
  {
-  "function": "func_8011B460",
-  "text": "Verified saved candidate revision b24465ae6a8fb11b27ac recompiles at score 615 (47 target/candidate instructions). Target keeps global struct base D_800512D8 in $v1, stores original arg0 at offsets 8 and 0x14, then performs explicit loads and pointer updates through arg0+4, +8, +12. The saved C naturally uses $a1 for the global address and loads arg0[0] then steps +4, missing register/operand matching. Adding arg0++ after f14=arg0+1 scored 1210 and produced wrong global offsets; removing it restores 615. Handoff says extensive permutation/local repair attempts already tried. Preserve baseline until measured improvement.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796280555.038382,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_802987DC",
   "text": "Best 2361 (revision c1b8ab2b41ccd2fbfd36), 5 compiles, no improvement after that. Remaining diff: target has `lw $a2, 8($s0)` where candidate emits divide guards (bnez/break 7, break 6, addiu -1 / lui 0x8000 checks) around the `% n` on the s32 cast of obj->frame. Same pattern as the known SN64 divide-guard profile issue, so the unresolved part is the compiler/assembler profile, not source. Next step: test a no-divide-check compiler setting (needs user approval) before more source variants.",
   "by": "claude-haiku-low-38",
@@ -106512,15 +106413,6 @@
   "score_before": 2451,
   "score_after": 2361,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:a44e9ed18a767a92b8095ffece2223383ff15f61b21b69214cbf8705fe03287c"
- },
- {
-  "function": "func_8011B460",
-  "text": "Current recheck stayed 615. Local repair variants against 2f0aa6da18802c05b7a9: removing temp copy stayed 615; narrowing callee return to s32 worsened to 715; moving f14=arg0+1 after f0 assignment worsened to 1665. Try_local_repairs left continuation b24465ae6a8fb11b27ac, equivalent saved baseline; claim is no longer held. Original target starts move $t0,$a1 then loads global into $v1. Next step: inspect target and candidate prologue register allocation; try preserving arg1 in a named local before taking the global address.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796280590.3232627,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_802866B0",
@@ -115061,15 +114953,6 @@
   "score_before": 5460,
   "score_after": 4406,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:3681c340c043567d75b7b2376ea7f5bc1292f1ed9252b931f2a1086330a98cc5"
- },
- {
-  "function": "func_8011B460",
-  "text": "Best remains 615 (21 regalloc, 3 operand, 2 reordered). Root cause: GCC emits the offset-0 field store as `sw $a3,%lo(D_800512D8)($a1)`, keeping a separate high pseudo in $a1 solely for that symbol-addressed store; target uses `sw $a3,0($v1)` with one base register, which would also collapse the high/lo_sum pair into `lui $v1,%hi; addiu $v1,$v1,%lo`. Second issue: source mutates arg0 (`arg0 += 2; third = *arg0++`), giving `lw $a1,0($a0); addiu $a0,$a0,4`, while target keeps arg0 in $a0 with `lw $v0,8($a0); addiu $a0,$a0,0xc`. Tried this session, all judged: struct-pointer local via `s->` (615, GCC propagates symbol), non-mutating arg0 with +1/+2/+3 and arg0[2] (1770, fixed third-read operands but scrambled store order and hoisted lui $t2,0xf42), volatile f0 (615), local `s32 *out = (s32 *)&D_800512D8; *out++ = first;` (815), `extern volatile CtrlBlk D_800512D8;` on mutating source (615). Deep Permuter families store_run_move/statement_slide/local_weight_ladder are exhausted at this best. Untested: combine whole-struct volatile with non-mutating arg0 to keep target store order AND offset-8 reads.\nWhole-struct volatile on mutating source (615); non-mutating arg0 on plain struct (1770); struct-pointer local (615); volatile f0 (615); local out pointer (815).\nf0 store still uses %lo(D_800512D8)($a1) and third read still uses lw $a1,0($a0); non-mutating arg0 alone reordered volatile f14 stores and hoisted the 0xF424000 constant.",
-  "by": "opencode-hy4-flash-free-38",
-  "created_at": 1796352551.3674538,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_8023EB4C",
@@ -124758,15 +124641,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e0c58647b5e05fe26f1331af29c43eb05bb5c3240ef7c0a12e97acd428e63249"
  },
  {
-  "function": "func_8011B460",
-  "text": "Saved best remains 615 (rev b24465ae6a8fb11b27ac). This session tested 4 compiles from 615: (1) CtrlBlk *return with p=&D_800512D8, non-mutating arg0[2]/+3 and callee call returning p: 2747, worse (callee stack frame from extra `func_8011D5C0` uses? actually return p forced frame/extra reg); (2) plain u32 with non-mutating arg0+2/+3: 1770; (3) u32 + CtrlBlk *p + arg0+=3: 1770, identical assembly to (2); (4) whole-struct volatile + non-mutating arg0[2]/+3: 1770, identical assembly. Handoff's untested combination confirmed: non-mutating reads fix third-read operands but still reorder f14 stores and hoist 0xF424000. Key residual at 615: target keeps D_800512D8 base in $v1 with `lui $v1,%hi; addiu $v1,$v1,%lo` and stores f0 as `sw $a3,0($v1)`; our 615 has extra `lui $a1,%hi` and `sw $a3,%lo(D_800512D8)($a1)`, plus third read/advance operand mismatch (`lw $a1,0($a0); addiu $a0,4` vs target `lw $v0,8($a0); addiu $a0,0xc`). New evidence from callers: func_8011D5C0 is 4-arg (`u64 func_8011D5C0(s64,s64,s64,s64)`; a2=0, a3=arg1) and func_8011B460 caller drops result, so u32 return is fine; changing the callee prototype was not tested from the 615 baseline and may alter its call setup. Next step: from 615, change `u64 func_8011D5C0(s64,s64)` to four s64 args with the scaled multiply passed as two s64 words `func_8011D5C0(scaled, temp2, 0, arg1)`? Wait target a0=mfhi, a1=mflo, a2=0, a3=arg1, so use explicit `func_8011D5C0((s32)(scaled >> 32), (s32)scaled, 0, arg1)` with a four-arg prototype, which may fix the mfhi/mflo placement and free t registers.\nWhole-struct volatile combined with non-mutating arg0 reads (handoff's untested idea), plus pointer-return and local-base variants.\nAll non-mutating arg0 variants compiled to the same 1770 assembly; pointer return regressed to 2747. 615 baseline restored for handoff.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796541675.2562058,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_8011B5E0",
   "text": "Blocked by toolchain, not C structure (re-confirmed baseline 1767 this session, rev 91f1e646d883e86060c0). Target has bare `sqrt.d $f14,$f0` with no errno guard; target frame 0x18 with only sw ra. Saved C `t=__builtin_sqrt(fabs(a-(arg0*arg0)))` emits unresolved out-of-line `jal __builtin_sqrt`, forcing 0x28 frame, sdc1/ldc1 f20/f21 and arg0 copies. History: declared sqrt(f64) form makes GCC emit sqrt.d but with c.eq.d/bc1t + fallback jal sqrt (1967/2206, worse); __builtin_sqrtf wrong width; explicit extern f64 __builtin_sqrt(f64)+func_8011B670(arg0,t) was 2467. No compile/flag tool exposed in this session; -fno-math-errno/-ffast-math unavailable. Keep best structural C; do not retry sqrt spellings. Next step: if flag/profile tooling becomes available, compile this exact source under -fno-math-errno/-ffast-math; then make func_8011B670(f64,f64) and call (arg0,t), since target has f12=arg0, f14=t at the jal. Also note outer branch is local control flow, not a call.\nReverified saved best __builtin_sqrt(fabs(...)) C (1767); reviewed all prior sqrt forms.\nBaseline reproduces out-of-line __builtin_sqrt call; every C spelling is blocked identically by fixed profile.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -125146,14 +125020,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:12fe83b863cb0f61c8214a1cea671c432f66f42f2d39ec5750acffe3edf31b57"
- },
- {
-  "function": "func_8011B460",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; 615 stays the best. Residual is register allocation only. The candidate uses $a1 for the %hi(D_800512D8) pair and $t3 for the arg1 copy, where the target has $v1 and $t0. Next step: take the address into a local `CtrlBlk *p = &D_800512D8;` placed as the first statement, store the offset-0 field through p, and keep the other stores as D_800512D8.fN. That mix may merge the high/lo pair into a single base register.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544726.1365309,
-  "score_before": 615,
-  "score_after": 615
  },
  {
   "function": "func_80271370",
@@ -129265,15 +129131,6 @@
   "score_after": 205
  },
  {
-  "function": "func_8011B460",
-  "text": "Best 395 (rev 3006f263): CtrlBlk *p=&D_800512D8 with NON-volatile s32 *f14 cursor: p->f8=arg0; p->f14=arg0; p->f0=*p->f14++; p->f10=*p->f14; p->fC=*p->f14++; p->f4=*p->f14++; shorts=0; *arg2=p->f0; return func_8011D5C0((s64)p->f10*0x0F424000, arg1) (u32 return = low word $v1; do NOT return p). Remaining: f0 store emitted as sw %lo(D)($a1) instead of sw 0($v1) (target keeps only the full address in $v1), arg1 copy in $t1 vs $t0, lui 0xf42 placement. Tried (no change): p->f14=p->f8=arg0; split p decl/assign; s64 temp for product; s32 arg1; *(s32*)p store. Next step: try making the struct an array element (e.g. extern CtrlBlk D_800512D8[]; p=&D_800512D8[0]) or passing the struct address via a static helper so CSE doesn't fold offset 0 into %lo.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796636327.611323,
-  "score_before": 510,
-  "score_after": 395,
-  "handoff_inputs": "230845e4c703367f8efb8652867cb271b50082e8f32dfb65d213ec105689d524:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_80112470",
   "text": "Plain switch (cases 1-5 bodies, 6-9 empty, default calls child->cb(child,arg1,arg2)) scores 1320 under sn-n64-281: compiler emits lui/addiu %hi/%lo(.rdata) + addu + lw 0, while ROM emits `lui $at,0x10; addu $at,$at,$v0; lw $v0,0x2330($at)` (the non-PIC folded-%lo jump table form, raw address 0x102330), and also ROM targets func_80112518/func_80112520 as separate symbols that are really this function's tail (extent/symbol split). Both are profile/boundary issues, not C spelling. Earlier permuter: gcc-2.8.1-pm -mgp32 -mfp32 scores 1. Next step: get the compiler-map range for this unit reviewed (gcc-2.8.1-pm) and merge func_80112518/func_80112520 into this function, then retry the plain switch.",
   "by": "claude-opus-5-5-high-1",
@@ -131967,15 +131824,6 @@
   "score_after": 700
  },
  {
-  "function": "func_8011B460",
-  "text": "Only regalloc remains. Target: v1=&D_800512D8 throughout (copied to v0 at end), a3=arg0[0] kept until *arg2, t0=arg1, t2=0xF424000, a1 reused for arg0[1] load and mflo. Return is (u32)r truncation; (u32)(r>>32) adds two dead sra (910 vs 710). p->f4 store is scheduled after the five zero stores; zero order 2E,30,28,2A,2C.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796714526.582218,
-  "score_before": 710,
-  "score_after": 710,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_80112470",
   "text": "Plateau at 70 (14 register rows). Everything else matches. Target roles: a3=idx (arg1-1, dead after sll), v1=self (arg0 copy, used in case bodies), at=jump-table base (lui at,0x10; addu at,at,v0; lw v0,0x2330(at)). Ours swaps them: v1=idx, a3=self, and the table base reuses v1 (addu v0,v0,v1). Tried this session: self declared/assigned before idx, idx inlined into the guard/table index - both byte-identical output to the 70 draft. Repair families store_value_lifetime, goto_forward_else (compile error), goto_shared_tail (330) do not help. The absolute table address only comes from the computed-goto hack; a plain switch cannot match under sn-n64-281 (relocated .rdata table).\nself-before-idx declaration, idx inlined, repair families store_value_lifetime/goto_forward_else/goto_shared_tail\nall keep score 70 with unchanged output; a single a3<->v1 swap plus table-base register is all that differs",
   "by": "opencode-subq-savant-1.4-free-7",
@@ -132881,15 +132729,6 @@
   "score_before": 700,
   "score_after": 700,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
- },
- {
-  "function": "func_8011B460",
-  "text": "Best 615. Target: arg1 copy $t0 at entry, base lui into $v1, second $a1, third $v0 across zero-shorts (lui $at). Candidate: $t3, lui $a1, folded sw, second/third swapped. Return regs (high,low): (u32)callee already emits move $v0,$v1; >>32 spelling adds srl and regresses. Tried: temp2 first + indexed arg0 + >>32 = 1970; indexed-only on p-form = 1770. Baseline (arg0+=2; third=*arg0++) is best.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796741914.5722847,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_80112470",
@@ -136148,14 +135987,6 @@
   "created_at": 1796776261.2329895,
   "score_before": 490,
   "score_after": 490
- },
- {
-  "function": "func_8011B460",
-  "text": "Deep permuter: score 615 \u2192 615; 0 improvements; 1791 candidates tested; 0 cached skips; 0 rejected; 1601s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673455",
-  "created_at": 1796778165.28952,
-  "score_before": 615,
-  "score_after": 615
  },
  {
   "function": "func_80291F6C",
@@ -143703,15 +143534,6 @@
   "score_after": 700
  },
  {
-  "function": "func_8011B460",
-  "text": "Verified this session: correct candidate (5 s16 zero stores 2E,30,28,2A,2C in that order) scores 615, 47/47 insns, residual pure regalloc (21 r rows): [1] arg1 copy target $t0 vs ours $t3; [2-3,10] %hi(D_800512D8) base target $v1 (lui $v1/addiu $v1, sw $a3,($v1)) vs ours $a1; [14-19] arg0[1]/third loads target $a1/$v0/$a0 vs ours $v0/$a0/$a1 (addiu +0xC vs +4 ordering); [23-36] s16 zero stores target $at vs ours $v0, f4 store $v0 vs $a1, scaled mult $v0 vs $a0. Local pointer p=&D_800512D8 as first statement (all p-> accesses) is NEUTRAL: also 615 (rev c4ef375c). try_local_repairs families (returned_register_local 2267, wide_return, relay_copy_fold) all worse/useless. Deep permuter already exhausted 1791 candidates at 615; historical explicit patches reached 395 once (source not retained in candidate). Next step: vary local declaration order/lifetimes (first/second/third/temp/temp2/scaled/p order) to shift allocator choices for $t0/$v1/$at \u2014 declaration-order permuter over the 6 locals, keeping statement order and p first statement.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796891775.0744746,
-  "score_before": 1330,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_80105730",
   "text": "Verified this session: exact candidate scores 300 (58 vs 55 insns). Sole residual: inserted bnez $s2/nop/break 7 zero-trap at row 28 around bare target divu for code/inc (q=code/inc); remaining diffs are branch-offset operands following from insertion. Accepted Shadowman SN64 knowledge: divmodsi4 zero-trap template is compiler-flag profile issue (-mno-check-zero-division range), not C spelling; unsigned form already correct. Source reached 36 times by 13 agents at 300; deep permuter 1194 candidates exhausted. Needs trap-off profile via try_compiler/search_flags (unavailable in this session schema).",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -144358,15 +144180,6 @@
   "created_at": 1796931384.4562736,
   "score_before": 222,
   "score_after": 222
- },
- {
-  "function": "func_8011B460",
-  "text": "subq-savant: rechecked baseline b24465ae = 615 (same source, current inputs), 47/47 instructions, pure regalloc residual (21 r rows). Tried try_local_repairs (6 families): wide_return_prototype = 715 (worse), relay_copy_fold / member_alias_pair = 615 (equal, no output change). No improvement. Remaining diff is allocation priority: arg1 copy in t0 (target) vs t3; D_800512D8 base v1 vs a1; arg0[1]/third loads order. No new hypothesis beyond the exhausted permuter families.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796931400.654085,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_8023FA1C",
@@ -146841,15 +146654,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5305cfc357d6cd9374de1bb31364dc95be2a06fff51f7b12d80b1f3501a0afee"
  },
  {
-  "function": "func_8011B460",
-  "text": "This session: tried handoff variant (CtrlBlk *p=&D_800512D8 first statement, all stores via p, scaled from p->f10): score unchanged 615, identical diff (compiler still uses $a1 for %hi pair, $t3 for arg1 copy at temp2 assignment, and sw $a3,%lo($a1) not ($v1)). Next step (untested): hoist temp2=(s64)(u32)arg1 to the very first statement before p declaration so the arg1 copy is materialized first like target move $t0,$a1 at row1; also try declaring temp2 before p in declaration order. Target also reloads lw $v0,0x10($v1) for scaled and arg0 pointer bumps: f14=arg0+2 stored while arg0 register itself advances by 12 total (addiu $a0,$a0,0xc after lw 8($a0)).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796955466.6896434,
-  "score_before": 615,
-  "score_after": 615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
   "function": "func_8026DC98",
   "text": "Recompiled this session: 900 rechecked; only 10 differing rows = 9 inserted div trap guards at the % n site + branch-offset knock-on. No other diffs (prior s2/s3 concern does not appear in current diff). Blocked solely by -mtraps profile; needs -mno-traps. Candidate rev c78cb2964d94aa1a940c retained.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -148777,14 +148581,6 @@
   "score_after": 897
  },
  {
-  "function": "func_8011B460",
-  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (42 functions of this project were built with it), 395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771518",
-  "created_at": 1797045982.5673735,
-  "score_before": 395,
-  "score_after": 235
- },
- {
   "function": "func_801060D0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2916 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 3515 under its own settings (the saved C: 700); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064771149",
@@ -148855,22 +148651,6 @@
   "created_at": 1797046531.9162383,
   "score_before": 100,
   "score_after": 2501
- },
- {
-  "function": "func_8011B460",
-  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (42 functions of this project were built with it), 710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771518",
-  "created_at": 1797049356.185682,
-  "score_before": 710,
-  "score_after": 235
- },
- {
-  "function": "func_8011B460",
-  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (42 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771518",
-  "created_at": 1797049373.5923169,
-  "score_before": 615,
-  "score_after": 235
  },
  {
   "function": "func_801060D0",
@@ -149625,14 +149405,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:edae47239f0bba3e88cc24a8e7e75367d573627c5a135368747113a4083707cf"
  },
  {
-  "function": "func_8011B460",
-  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (43 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771518",
-  "created_at": 1797105352.4545128,
-  "score_before": 615,
-  "score_after": 235
- },
- {
   "function": "func_802AEB60",
   "text": "Profile probe: this saved C scores 836 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 1141 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064773156",
@@ -149975,14 +149747,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
  },
  {
-  "function": "func_8011B460",
-  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (43 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771518",
-  "created_at": 1797199132.3813963,
-  "score_before": 510,
-  "score_after": 235
- },
- {
   "function": "func_80113EA0",
   "text": "Profile probe: this saved C scores 30 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (43 functions of this project were built with it), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064771399",
@@ -150311,15 +150075,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4da83d97b78d92a83a50a1b3456ae5ed8eb3672b93e94054ac182281bb43822b"
- },
- {
-  "function": "func_8011B460",
-  "text": "Baseline 510 (rev bc7bc8c4c753eb368ab2) differs only in 12 regalloc + 3 operand rows. Operand rows: target `lw $v0,8($a0)` / `addiu $a0,$a0,0xc`, candidate `lw $v0,($a0)` / `addiu $a0,$a0,4` (candidate increments arg0 with `(arg0 += 2)` then `*arg0++`). Tested replacing those with `&arg0[2]`, `arg0[2]`, `&arg0[3]` (rev after compile_patch): scored 2160 \u2014 the volatile f14 stores and f10 store get reordered (16 `o` rows), much worse. Full rewrite with a local `CtrlBlk *p = &D_800512D8` scored 2952 ($s0 saved, frame changed). Next: try a separate induction pointer for the f14 stores while keeping arg0 unmodified, so the load uses offset 8 and the final f14 uses +0xC without reordering the volatile stores. Also note target copies arg1 to $t0 (candidate $t2/t3) and computes base directly into $v1 (candidate via $a1); constant 0xF424000 goes to $t2 in target, $a1 in candidate.",
-  "by": "opencode-hy4-flash-free-41",
-  "created_at": 1797316653.1917934,
-  "score_before": 510,
-  "score_after": 510,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_80112470",
@@ -150888,15 +150643,6 @@
   "score_before": 1155,
   "score_after": 255,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
- },
- {
-  "function": "func_8011B460",
-  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (44 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797457203.386645,
-  "score_before": 510,
-  "score_after": 235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_8029202C",
@@ -152825,15 +152571,6 @@
   "score_before": 660,
   "score_after": 215,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
-  "function": "func_8011B460",
-  "text": "Blocked at 510 (89.1%): target and candidate have identical 47-instruction sequence and order; only 12 register-allocation rows + 3 operand rows differ. Operand rows: target `sw $a3,($v1)` / `lw $v0,8($a0)` / `addiu $a0,$a0,0xc`; candidate `sw $a3,%lo(D_800512D8)($a1)` / `lw $v0,($a0)` / `addiu $a0,$a0,4`. Exhaustively tested: (a) offset-form arg0 variants (arg0+2, arg0[2], arg0+3) fix operands but cause 16 reorder rows (score 2160) \u2014 the saved best's `arg0+=2; third=*arg0++` is required to keep the loads before the halfword stores; (b) local CtrlBlk *p also 2160; (c) `>>32` return 2210; (d) pointer return 1387; (e) 3-arg callee signature 1015; (f) removing volatile from f14 = same 510; (g) local repair families scratch_role_reuse/parameter_carriers/dead_copy_source = no gain. Saved best C (rev bc7bc8c4c753eb368ab2) is correct semantically: callee is u64(s64,s64), temp2=(s64)(u32)arg1 gives a2=0/a3=arg1, and `(u32)` return correctly yields v1 (low word). Blocked on GCC register allocation/profile, not C structure. Profile probe noted by another agent: this C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2.\noffset-form arg0 (2160), local pointer (2160), >>32 return (2210), pointer return (1387), 3-arg callee (1015), non-volatile f14 (510), local repairs (no gain)\nOperand shapes change but f10/fC/third loads reschedule after the halfword stores; register choices unchanged",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797497333.6497853,
-  "score_before": 510,
-  "score_after": 510,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
   "function": "func_802C17C0",
@@ -156978,14 +156715,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
-  "function": "func_8011B460",
-  "text": "Compiler detection: func_8011B460's saved C scores 10 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2, 170 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771518",
-  "created_at": 1797834004.993212,
-  "score_before": 170,
-  "score_after": 10
- },
- {
   "function": "func_8011B5E0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 880 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math (another optimisation level of its compiler), 985 under its own settings (the saved C: 590); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -157434,14 +157163,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0b4883b257373170e8d9b2cb563c4ffc5e55c6fb7793348d52c462c51c32a71a"
  },
  {
-  "function": "func_8011B460",
-  "text": "Revision 40d562cca4b13b9b4356 reverified 170 own profile, #1 gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 score 10 only arg1 $t3 vs target $t0 at entry and move to $t1. #2 widen after multiply 1730. #3 u32 arg1 and #4 u64 temp2 10. #5 u32 temp2 cast at call 2310. #6 u32 divisor initialized at entry 1615. #7-11 widening before f8/f10/f4/scaled/third reload all 10. #12 -fno-regmove unsupported. Next investigate GCC scheduling and lifetime overlap of divisor with high word of widened pair.",
-  "by": "codex-gpt-6.3-astra-high-144",
-  "created_at": 1797937968.5316136,
-  "score_before": 170,
-  "score_after": 170
- },
- {
   "function": "func_802A2E54",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 23359 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (another optimisation level of its compiler), 34289 under its own settings (the saved C: 2370); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064773039",
@@ -157886,5 +157607,284 @@
   "score_before": 85,
   "score_after": 85,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f8d5c9f8108d58577e2ebe21d810f5dec4490efdf11a3de707c297e472aa87d6"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Not matched. Best 2985 (struct CtrlBlk with f0,f4,f8,fC,f10,f14 for D_800512D8; f10=arg0[1] stored first; shorts D_8002882x zeroed; s64 mult for the call hi/lo). Saved draft 3878 was worse. Target keeps arg1 in $t0 (move $t0,$a1 twice) and loads arg0[0] into $a3 used for *arg2 and f0; ours moves arg1 into a3. Next step: fix arg1 register flow first (pass arg1 through a temp so it lands in t0), then the store order f8/f14/f10.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795493524.8688276,
+  "score_before": 3878,
+  "score_after": 2985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Reordering or splitting the 12 CtrlBlk stores (3455, 3630) and storing arg0[0] directly all scored worse than the inherited 2985. Writing f0 from arg0[0] directly loses the shared temp the target uses.\nBest stays 2985. Remaining: target uses t0 for arg1 (move t0,a1 twice) and a1 for lw 4(a0) reused as fC; the target loads arg0[0] late, into a3, shared with *arg2 and f0.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795552472.275434,
+  "score_before": 2985,
+  "score_after": 2985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Best score 2625 (candidate revision 7b85c7be7659353abf7d); exact diff remains 48 rows, target 47 insns vs candidate 53. Store ordering change D_800512D8.f8=arg0; f14=arg0+1; f10=arg0[1] improved baseline from 2985 to 2625. Reordering f14/f10/f8 reversed that gain (3025); scalar reuse and CFG lifetime variants were neutral. Target initial register behavior is move t0,a1; our source keeps arg1 in a3. Target stores a0 in f14 before loading arg0[0] into a3, then writes f0. Explore an alternate struct representation or pointer arithmetic preserving these stores to achieve t0 arg1 and a3 first element.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795560490.1666152,
+  "score_before": 2985,
+  "score_after": 2625,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Best stays 1504 (candidate 73cb01a0762017de6c4d). Tried: dropping temp/t2 locals (3460, worse); s32 local v for f10 (1504, no change). Residual: target frame 0x18 with sw $ra at 0x10; candidate frame 0x30 with sw $ra at 0x28. Next: try a single s64 local for the mul result, or change func_8011D5C0 to return s64, before touching registers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795574838.229692,
+  "score_before": 1504,
+  "score_after": 1504,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Verified 1350 \u2192 830 (revision 62a540c2efbb39470e9f). Use volatile cursor member, explicit initial cursor store and advancement, signed 64-bit product and two 64-bit helper arguments. Fully indexed cursor variants scored 1980 regardless of broader volatile qualifiers. Residual: two argument moves, absolute f0 store, third load/cursor offsets and register scheduling. Next step: preserve hybrid cursor and try an explicit source pointer alias for the third load and final cursor update.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796187756.7751095,
+  "score_before": 3617,
+  "score_after": 830,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Score 615 (revision 413213633715fb0294ef): a local `CtrlBlk *p = &D_800512D8` for the first store improved on 830. The residual is register allocation: the target keeps the base in $v1 and uses $t0 for the a1 move. The target also reads arg0[2] as `lw 8($a0)` after the pointer advance, so the cursor store is `0x14($v1)` with a0+0xc. Next step: use p-> for all CtrlBlk stores and read third via arg0[2] without incrementing arg0.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796189873.9662905,
+  "score_before": 830,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Tried `third = arg0[2];` with `D_800512D8.f14 = arg0 + 3;` moved after the f4 store: scored 1910, worse than saved 615. Target reads arg0[2] (lw 8($a0)) and advances arg0 by 3 (addiu $a0,$a0,0xc) before the final f14 store. Saved 615 draft is closer; residual is register allocation (base in $v1 via lui, move $t0,$a1). Next step: from the 615 draft, keep the f14 stores and try only the third-read/advance change alone without moving the f4 store.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796195133.22035,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Re-checked saved 615 draft (local CtrlBlk *p version): still 615. Variant reading third = arg0[2] before arg0 += 3 with f14 = arg0+2 scored 1770 (worse). Target keeps base in $v1 (lui/addiu $v1) and reads arg0[1] into f10 before the f14 stores; residual is register allocation and load/store order.\nLocal CtrlBlk *p base draft (615); third=arg0[2] with arg0+=3 before final f14 store (1770, worse)\n615 unchanged; 1770 worse",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196055.0782526,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Saved best 615 (86.9%) is the starting point; the rebuilt draft with `third = arg0[2]; arg0 += 3;` (f14 = arg0+1/arg0+2) scored 1770 and is worse. Remaining diff: target keeps the global base in $v1 and does the arg0 loads/stores in a different order (lw 8($a0) before addiu $a0,$a0,0xc); candidate reloads the base through $a1 and uses lui $a1 twice. Neither variant touched the base-register choice. Next step: restore the 615 draft via get_candidate(base=\"saved_best\"), then try a single change that forces the base into $v1, e.g. a local `CtrlBlk *p = &D_800512D8;` used for every store.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796232996.7113779,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Session claim maximum reached. Two compiles this session, both at 615 (saved best, unchanged): saved source, and a CtrlBlk *p = &D_800512D8 local-pointer rewrite (02a4fcc1e6eacb7bf081). Residual is register allocation and load/store order: target keeps the struct base in $v1 and reads arg0 with lw 4($a0)/lw 8($a0) and addiu $a0,$a0,0xc (a 12-byte step), while ours loads arg0 with a 4-byte stride and rebuilds the base through $a1. The `third = arg0[2]; arg0 += 3;` variant scored 1770. Next step: test a single `arg0 += 3` advance before the last f14 store, keeping the base in a `CtrlBlk *p` local.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796234248.2238114,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Verified saved candidate revision b24465ae6a8fb11b27ac recompiles at score 615 (47 target/candidate instructions). Target keeps global struct base D_800512D8 in $v1, stores original arg0 at offsets 8 and 0x14, then performs explicit loads and pointer updates through arg0+4, +8, +12. The saved C naturally uses $a1 for the global address and loads arg0[0] then steps +4, missing register/operand matching. Adding arg0++ after f14=arg0+1 scored 1210 and produced wrong global offsets; removing it restores 615. Handoff says extensive permutation/local repair attempts already tried. Preserve baseline until measured improvement.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796280555.038382,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Current recheck stayed 615. Local repair variants against 2f0aa6da18802c05b7a9: removing temp copy stayed 615; narrowing callee return to s32 worsened to 715; moving f14=arg0+1 after f0 assignment worsened to 1665. Try_local_repairs left continuation b24465ae6a8fb11b27ac, equivalent saved baseline; claim is no longer held. Original target starts move $t0,$a1 then loads global into $v1. Next step: inspect target and candidate prologue register allocation; try preserving arg1 in a named local before taking the global address.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796280590.3232627,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Best remains 615 (21 regalloc, 3 operand, 2 reordered). Root cause: GCC emits the offset-0 field store as `sw $a3,%lo(D_800512D8)($a1)`, keeping a separate high pseudo in $a1 solely for that symbol-addressed store; target uses `sw $a3,0($v1)` with one base register, which would also collapse the high/lo_sum pair into `lui $v1,%hi; addiu $v1,$v1,%lo`. Second issue: source mutates arg0 (`arg0 += 2; third = *arg0++`), giving `lw $a1,0($a0); addiu $a0,$a0,4`, while target keeps arg0 in $a0 with `lw $v0,8($a0); addiu $a0,$a0,0xc`. Tried this session, all judged: struct-pointer local via `s->` (615, GCC propagates symbol), non-mutating arg0 with +1/+2/+3 and arg0[2] (1770, fixed third-read operands but scrambled store order and hoisted lui $t2,0xf42), volatile f0 (615), local `s32 *out = (s32 *)&D_800512D8; *out++ = first;` (815), `extern volatile CtrlBlk D_800512D8;` on mutating source (615). Deep Permuter families store_run_move/statement_slide/local_weight_ladder are exhausted at this best. Untested: combine whole-struct volatile with non-mutating arg0 to keep target store order AND offset-8 reads.\nWhole-struct volatile on mutating source (615); non-mutating arg0 on plain struct (1770); struct-pointer local (615); volatile f0 (615); local out pointer (815).\nf0 store still uses %lo(D_800512D8)($a1) and third read still uses lw $a1,0($a0); non-mutating arg0 alone reordered volatile f14 stores and hoisted the 0xF424000 constant.",
+  "by": "opencode-hy4-flash-free-38",
+  "created_at": 1796352551.3674538,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Saved best remains 615 (rev b24465ae6a8fb11b27ac). This session tested 4 compiles from 615: (1) CtrlBlk *return with p=&D_800512D8, non-mutating arg0[2]/+3 and callee call returning p: 2747, worse (callee stack frame from extra `func_8011D5C0` uses? actually return p forced frame/extra reg); (2) plain u32 with non-mutating arg0+2/+3: 1770; (3) u32 + CtrlBlk *p + arg0+=3: 1770, identical assembly to (2); (4) whole-struct volatile + non-mutating arg0[2]/+3: 1770, identical assembly. Handoff's untested combination confirmed: non-mutating reads fix third-read operands but still reorder f14 stores and hoist 0xF424000. Key residual at 615: target keeps D_800512D8 base in $v1 with `lui $v1,%hi; addiu $v1,$v1,%lo` and stores f0 as `sw $a3,0($v1)`; our 615 has extra `lui $a1,%hi` and `sw $a3,%lo(D_800512D8)($a1)`, plus third read/advance operand mismatch (`lw $a1,0($a0); addiu $a0,4` vs target `lw $v0,8($a0); addiu $a0,0xc`). New evidence from callers: func_8011D5C0 is 4-arg (`u64 func_8011D5C0(s64,s64,s64,s64)`; a2=0, a3=arg1) and func_8011B460 caller drops result, so u32 return is fine; changing the callee prototype was not tested from the 615 baseline and may alter its call setup. Next step: from 615, change `u64 func_8011D5C0(s64,s64)` to four s64 args with the scaled multiply passed as two s64 words `func_8011D5C0(scaled, temp2, 0, arg1)`? Wait target a0=mfhi, a1=mflo, a2=0, a3=arg1, so use explicit `func_8011D5C0((s32)(scaled >> 32), (s32)scaled, 0, arg1)` with a four-arg prototype, which may fix the mfhi/mflo placement and free t registers.\nWhole-struct volatile combined with non-mutating arg0 reads (handoff's untested idea), plus pointer-return and local-base variants.\nAll non-mutating arg0 variants compiled to the same 1770 assembly; pointer return regressed to 2747. 615 baseline restored for handoff.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796541675.2562058,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; 615 stays the best. Residual is register allocation only. The candidate uses $a1 for the %hi(D_800512D8) pair and $t3 for the arg1 copy, where the target has $v1 and $t0. Next step: take the address into a local `CtrlBlk *p = &D_800512D8;` placed as the first statement, store the offset-0 field through p, and keep the other stores as D_800512D8.fN. That mix may merge the high/lo pair into a single base register.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544726.1365309,
+  "score_before": 615,
+  "score_after": 615
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Best 395 (rev 3006f263): CtrlBlk *p=&D_800512D8 with NON-volatile s32 *f14 cursor: p->f8=arg0; p->f14=arg0; p->f0=*p->f14++; p->f10=*p->f14; p->fC=*p->f14++; p->f4=*p->f14++; shorts=0; *arg2=p->f0; return func_8011D5C0((s64)p->f10*0x0F424000, arg1) (u32 return = low word $v1; do NOT return p). Remaining: f0 store emitted as sw %lo(D)($a1) instead of sw 0($v1) (target keeps only the full address in $v1), arg1 copy in $t1 vs $t0, lui 0xf42 placement. Tried (no change): p->f14=p->f8=arg0; split p decl/assign; s64 temp for product; s32 arg1; *(s32*)p store. Next step: try making the struct an array element (e.g. extern CtrlBlk D_800512D8[]; p=&D_800512D8[0]) or passing the struct address via a static helper so CSE doesn't fold offset 0 into %lo.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796636327.611323,
+  "score_before": 510,
+  "score_after": 395,
+  "handoff_inputs": "230845e4c703367f8efb8652867cb271b50082e8f32dfb65d213ec105689d524:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Only regalloc remains. Target: v1=&D_800512D8 throughout (copied to v0 at end), a3=arg0[0] kept until *arg2, t0=arg1, t2=0xF424000, a1 reused for arg0[1] load and mflo. Return is (u32)r truncation; (u32)(r>>32) adds two dead sra (910 vs 710). p->f4 store is scheduled after the five zero stores; zero order 2E,30,28,2A,2C.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796714526.582218,
+  "score_before": 710,
+  "score_after": 710,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Best 615. Target: arg1 copy $t0 at entry, base lui into $v1, second $a1, third $v0 across zero-shorts (lui $at). Candidate: $t3, lui $a1, folded sw, second/third swapped. Return regs (high,low): (u32)callee already emits move $v0,$v1; >>32 spelling adds srl and regresses. Tried: temp2 first + indexed arg0 + >>32 = 1970; indexed-only on p-form = 1770. Baseline (arg0+=2; third=*arg0++) is best.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796741914.5722847,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Deep permuter: score 615 \u2192 615; 0 improvements; 1791 candidates tested; 0 cached skips; 0 rejected; 1601s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673455",
+  "created_at": 1796778165.28952,
+  "score_before": 615,
+  "score_after": 615
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Verified this session: correct candidate (5 s16 zero stores 2E,30,28,2A,2C in that order) scores 615, 47/47 insns, residual pure regalloc (21 r rows): [1] arg1 copy target $t0 vs ours $t3; [2-3,10] %hi(D_800512D8) base target $v1 (lui $v1/addiu $v1, sw $a3,($v1)) vs ours $a1; [14-19] arg0[1]/third loads target $a1/$v0/$a0 vs ours $v0/$a0/$a1 (addiu +0xC vs +4 ordering); [23-36] s16 zero stores target $at vs ours $v0, f4 store $v0 vs $a1, scaled mult $v0 vs $a0. Local pointer p=&D_800512D8 as first statement (all p-> accesses) is NEUTRAL: also 615 (rev c4ef375c). try_local_repairs families (returned_register_local 2267, wide_return, relay_copy_fold) all worse/useless. Deep permuter already exhausted 1791 candidates at 615; historical explicit patches reached 395 once (source not retained in candidate). Next step: vary local declaration order/lifetimes (first/second/third/temp/temp2/scaled/p order) to shift allocator choices for $t0/$v1/$at \u2014 declaration-order permuter over the 6 locals, keeping statement order and p first statement.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796891775.0744746,
+  "score_before": 1330,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "subq-savant: rechecked baseline b24465ae = 615 (same source, current inputs), 47/47 instructions, pure regalloc residual (21 r rows). Tried try_local_repairs (6 families): wide_return_prototype = 715 (worse), relay_copy_fold / member_alias_pair = 615 (equal, no output change). No improvement. Remaining diff is allocation priority: arg1 copy in t0 (target) vs t3; D_800512D8 base v1 vs a1; arg0[1]/third loads order. No new hypothesis beyond the exhausted permuter families.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796931400.654085,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "This session: tried handoff variant (CtrlBlk *p=&D_800512D8 first statement, all stores via p, scaled from p->f10): score unchanged 615, identical diff (compiler still uses $a1 for %hi pair, $t3 for arg1 copy at temp2 assignment, and sw $a3,%lo($a1) not ($v1)). Next step (untested): hoist temp2=(s64)(u32)arg1 to the very first statement before p declaration so the arg1 copy is materialized first like target move $t0,$a1 at row1; also try declaring temp2 before p in declaration order. Target also reloads lw $v0,0x10($v1) for scaled and arg0 pointer bumps: f14=arg0+2 stored while arg0 register itself advances by 12 total (addiu $a0,$a0,0xc after lw 8($a0)).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796955466.6896434,
+  "score_before": 615,
+  "score_after": 615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (42 functions of this project were built with it), 395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771518",
+  "created_at": 1797045982.5673735,
+  "score_before": 395,
+  "score_after": 235
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (42 functions of this project were built with it), 710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771518",
+  "created_at": 1797049356.185682,
+  "score_before": 710,
+  "score_after": 235
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (42 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771518",
+  "created_at": 1797049373.5923169,
+  "score_before": 615,
+  "score_after": 235
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (43 functions of this project were built with it), 615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771518",
+  "created_at": 1797105352.4545128,
+  "score_before": 615,
+  "score_after": 235
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (43 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771518",
+  "created_at": 1797199132.3813963,
+  "score_before": 510,
+  "score_after": 235
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Baseline 510 (rev bc7bc8c4c753eb368ab2) differs only in 12 regalloc + 3 operand rows. Operand rows: target `lw $v0,8($a0)` / `addiu $a0,$a0,0xc`, candidate `lw $v0,($a0)` / `addiu $a0,$a0,4` (candidate increments arg0 with `(arg0 += 2)` then `*arg0++`). Tested replacing those with `&arg0[2]`, `arg0[2]`, `&arg0[3]` (rev after compile_patch): scored 2160 \u2014 the volatile f14 stores and f10 store get reordered (16 `o` rows), much worse. Full rewrite with a local `CtrlBlk *p = &D_800512D8` scored 2952 ($s0 saved, frame changed). Next: try a separate induction pointer for the f14 stores while keeping arg0 unmodified, so the load uses offset 8 and the final f14 uses +0xC without reordering the volatile stores. Also note target copies arg1 to $t0 (candidate $t2/t3) and computes base directly into $v1 (candidate via $a1); constant 0xF424000 goes to $t2 in target, $a1 in candidate.",
+  "by": "opencode-hy4-flash-free-41",
+  "created_at": 1797316653.1917934,
+  "score_before": 510,
+  "score_after": 510,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Profile probe: this saved C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (44 functions of this project were built with it), 510 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797457203.386645,
+  "score_before": 510,
+  "score_after": 235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Blocked at 510 (89.1%): target and candidate have identical 47-instruction sequence and order; only 12 register-allocation rows + 3 operand rows differ. Operand rows: target `sw $a3,($v1)` / `lw $v0,8($a0)` / `addiu $a0,$a0,0xc`; candidate `sw $a3,%lo(D_800512D8)($a1)` / `lw $v0,($a0)` / `addiu $a0,$a0,4`. Exhaustively tested: (a) offset-form arg0 variants (arg0+2, arg0[2], arg0+3) fix operands but cause 16 reorder rows (score 2160) \u2014 the saved best's `arg0+=2; third=*arg0++` is required to keep the loads before the halfword stores; (b) local CtrlBlk *p also 2160; (c) `>>32` return 2210; (d) pointer return 1387; (e) 3-arg callee signature 1015; (f) removing volatile from f14 = same 510; (g) local repair families scratch_role_reuse/parameter_carriers/dead_copy_source = no gain. Saved best C (rev bc7bc8c4c753eb368ab2) is correct semantically: callee is u64(s64,s64), temp2=(s64)(u32)arg1 gives a2=0/a3=arg1, and `(u32)` return correctly yields v1 (low word). Blocked on GCC register allocation/profile, not C structure. Profile probe noted by another agent: this C scores 235 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2.\noffset-form arg0 (2160), local pointer (2160), >>32 return (2210), pointer return (1387), 3-arg callee (1015), non-volatile f14 (510), local repairs (no gain)\nOperand shapes change but f10/fC/third loads reschedule after the halfword stores; register choices unchanged",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797497333.6497853,
+  "score_before": 510,
+  "score_after": 510,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Compiler detection: func_8011B460's saved C scores 10 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2, 170 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "permuter-30064771518",
+  "created_at": 1797834004.993212,
+  "score_before": 170,
+  "score_after": 10
+ },
+ {
+  "function": "func_8011B460",
+  "text": "Revision 40d562cca4b13b9b4356 reverified 170 own profile, #1 gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 score 10 only arg1 $t3 vs target $t0 at entry and move to $t1. #2 widen after multiply 1730. #3 u32 arg1 and #4 u64 temp2 10. #5 u32 temp2 cast at call 2310. #6 u32 divisor initialized at entry 1615. #7-11 widening before f8/f10/f4/scaled/third reload all 10. #12 -fno-regmove unsupported. Next investigate GCC scheduling and lifetime overlap of divisor with high word of widened pair.",
+  "by": "codex-gpt-6.3-astra-high-144",
+  "created_at": 1797937968.5316136,
+  "score_before": 170,
+  "score_after": 170
  }
 ]
