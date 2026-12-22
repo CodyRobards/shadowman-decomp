@@ -66,6 +66,7 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
             if (temp != 0) {
                 u16 token;
                 s32 kind;
+                s32 kind_b1;
                 s16 nextNode;
                 DecodeNode *entry;
                 token = __repair_inline(*buffer);
@@ -84,9 +85,9 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
                 }
 
                 { { token = entry->child[1]; } }
-                kind = token & 0xF00;
+                kind_b1 = token & 0xF00;
                 node = 0;
-                if (kind == 0 || kind == 0xF00) {
+                if (kind_b1 == 0 || kind_b1 == 0xF00) {
                     out[written] = token;
                     written++;
                 } else if ((s16)token == 0x900) {
@@ -96,13 +97,13 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
                     if (!func_8011A160(buffer, table->extraBits, 1, 0, stream)) {
                         return -1;
                     }
-                    sample_1 = (u16 *) (written * 2 + (s32) out); do { } while (0); { }
+                    sample_1 = (u16 *) (written * 2 + (s32) out); { }
                     written++;
                     count = D_8002882C;
                     token = token | (*buffer >> count);
                     *buffer <<= 16 - count;
                     *sample_1 = token;
-                } else if (kind == 0xA00) {
+                } else if (kind_b1 == 0xA00) {
                     s16 i;
                     DecodeSequence *sequence;
                     i = 0;
@@ -116,7 +117,7 @@ s32 func_8011A334(DecodeSegment *segments, u16 *out, s16 length, u16 *advance, s
                         } if (i < __repair_entry_sequence->count) { goto loop_0; }
                     }
                     written += signedIndex(i); }
-                } else if (kind == 0xB00) {
+                } else if (kind_b1 == 0xB00) {
                     while (written < length) {
                       out[written++] = 0;
                   }
