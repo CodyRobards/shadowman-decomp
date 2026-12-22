@@ -50,13 +50,15 @@ s64 func_8011D5C0(u64 n, u64 d) {
     u32 q0, q1, b, bm;
     DIu ww;
     u32 temp;
+    u32 n2;
+    u32 n2_b2;
 
     nn.ll = n;
     dd.ll = d;
     d0 = dd.s.low;
+    n0 = nn.s.low;
     n1 = nn.s.high;
     d1 = dd.s.high;
-    n0 = nn.s.low;
 
     if (d1 == 0) {
         if (d0 > n1) {
@@ -66,7 +68,7 @@ s64 func_8011D5C0(u64 n, u64 d) {
                 n1 = (n1 << bm) | (n0 >> (32 - bm));
                 n0 = n0 << bm;
             }
-            UDIV(q0, n0, n1, n0, d0);
+            do { UDIV(q0, n0, n1, n0, d0); } while (0);
             q1 = 0;
         } else {
             if (d0 == 0) d0 = 1 / d0;
@@ -75,21 +77,22 @@ s64 func_8011D5C0(u64 n, u64 d) {
                 n1 -= d0;
                 q1 = 1;
             } else {
-                u32 n2;
                 b = 32 - bm;
                 d0 = d0 << bm;
-                n2 = n1 >> b;
                 temp = (n1 << bm) | (n0 >> b);
+                n2 = n1 >> b;
                 n1 = temp;
                 n0 = n0 << bm;
                 do { UDIV(q1, n1, n2, n1, d0); } while (0);
             }
-            UDIV(q0, n0, n1, n0, d0);
+            do { UDIV(q0, n0, n1, n0, d0); } while (0);
         }
+        do { ww.s.low = q0; } while (0);
     } else {
         if (d1 > n1) {
             q0 = 0;
-        } else {
+    q1 = 0;
+    } else {
             CLZ(bm, d1);
             if (bm == 0) {
                 if (n1 > d1 || n0 >= d0) {
@@ -100,7 +103,6 @@ s64 func_8011D5C0(u64 n, u64 d) {
                     q0 = 0;
                 }
             } else {
-                u32 m1, m0, n2;
                 u64 prod;
                 b = 32 - bm;
                 d1 = (d1 << bm) | (d0 >> b);
@@ -108,23 +110,22 @@ s64 func_8011D5C0(u64 n, u64 d) {
                 n2 = n1 >> b;
                 n1 = (n1 << bm) | (n0 >> b);
                 n0 = n0 << bm;
-                UDIV(q0, n1, n2, n1, d1);
+                do { UDIV(q0, n1, n2, n1, d1); } while (0);
                 {
                     DIu product;
-                    product.ll = (u64)q0 * (u64)d0;
-                    m1 = product.s.high;
-                    m0 = product.s.low;
+                    do { do { product.ll = (u64)q0 * (u64)d0; } while (0); } while (0);
+                    n2_b2 = product.s.high;
+                    d1 = product.s.low;
                 }
-                if (m1 > n1 || (m1 == n1 && m0 > n0)) {
-                    m0 -= d0;
+                if (n2_b2 > n1 || (n2_b2 == n1 && d1 > n0)) {
                     q0--;
-                    m1 -= d1;
                 }
             }
-        }
-        q1 = 0;
+    q1 = 0;
     }
-    ww.s.low = q0;
+        do { ww.s.low = q0; } while (0);
+    }
     ww.s.high = q1;
     return (s64)ww.ll;
 }
+
