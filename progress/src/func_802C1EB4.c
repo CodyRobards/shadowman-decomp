@@ -110,9 +110,9 @@ void func_802C1EB4(void *arg0, void *arg1)
           f32 zero = 0.0f;
           if (var_fs0 < zero)
           {
-            __repair_pin_0 = *((f32 *) 0x2182B0);
+            edge = *((f32 *) 0x2182B0);
             do {
-              var_fs0 += __repair_pin_0;
+              var_fs0 += edge;
             } while (var_fs0 < zero);
           }
         }
@@ -196,22 +196,27 @@ void func_802C1EB4(void *arg0, void *arg1)
             goto block_52;
           }
           var_fv0f = sp10[0] + (*((f32 *) (((s8 *) D_8005EA2C) + 0x18)));
-          if (var_fv0f < 0.0f)
           {
-            do
+            f32 ea_step;
+            f32 dc_step;
+            if (var_fv0f < 0.0f)
             {
-              var_fv0f += temp_fv1f_2;
+              ea_step = temp_fv1f_2;
+              do
+              {
+                var_fv0f += ea_step;
+              }
+              while (var_fv0f < (__repair_pin_0 = 0.0f));
             }
-            while (var_fv0f < (__repair_pin_0 = 0.0f));
-          }
-          __repair_pin_0 = *((f32 *) 0x2182DC);
-          if (__repair_pin_0 < var_fv0f)
-          {
-            do
+            dc_step = *((f32 *) 0x2182DC);
+            if (dc_step < var_fv0f)
             {
-              var_fv0f -= __repair_pin_0;
+              do
+              {
+                var_fv0f -= dc_step;
+              }
+              while (dc_step < var_fv0f);
             }
-            while (__repair_pin_0 < var_fv0f);
           }
           if (!((*((f32 *) 0x2182E0)) < var_fv0f))
           {
@@ -233,11 +238,11 @@ void func_802C1EB4(void *arg0, void *arg1)
                 var_fs0 -= *((f32 *) 0x2182EC);
               }
               var_fs0 = fabsf(var_fs0);
-              var_fs0 = fabsf((D_80044E9C - var_fs0) / D_80044E9C) + (*((f32 *) 0x2182F0));
-              var_fs0 *= *((f32 *) 0x2182F4);
-              var_fs1 *= var_fs0;
+              edge = fabsf((D_80044E9C - var_fs0) / D_80044E9C) + (*((f32 *) 0x2182F0));
+              temp_fv0_3 = edge * *((f32 *) 0x2182F4);
+              __repair_pin_0 = var_fs1 * temp_fv0_3;
               var_fs0f = *((f32 *) 0x2182F8) - var_fs0f / D_8007BEB4;
-              var_fs0f *= var_fs1;
+              var_fs0f *= __repair_pin_0;
               if ((arg1 == D_8007BDE8[0]) || (arg1 == D_8007BDE8[1]))
               {
                 var_fs0f *= *((f32 *) 0x2182FC);
