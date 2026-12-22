@@ -51,7 +51,7 @@ extern State48D18 *D_80073324;
 extern Entry48D18 ***D_80030C58;
 extern u8 D_8002DC50, D_8007DB98;
 extern u32 D_8002D4B0;
-extern void *D_8003001C, *D_80030030;
+extern void *volatile D_8003001C, *volatile D_80030030;
 extern s32 D_80072C20;
 extern u8 D_80075518[], D_80075568[], D_8007558C[];
 
@@ -64,7 +64,7 @@ void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_80247600(Object48D18 *);
 void func_80248C84(void);
 s32 func_8026E2F4(s32);
-s32 func_8026E698(void *,  Actor48D18 **);
+s32 func_8026E698(void *);
 void func_8026E82C(void *, s32);
 void func_802D1C9C(void);
 void func_802D2B40(s32);
@@ -80,11 +80,11 @@ static inline f32 endTime48D18(void) {
 
 static inline void startTrack48D18(State48D18 *state, TrackPlayer48D18 *player,
                                   s32 selection, void *track, Object48D18 *object) {
-    state->selection = selection;
-    D_80073330.mode = 2;
-    player->time = 0.0f;
-    player->mode = 2;
+    *(volatile s32 *)&state->selection = selection;
+    *(volatile s32 *)&D_80073330.mode = 2;
+    *(volatile f32 *)&player->time = 0.0f;
     player->track = track;
+    *(volatile s32 *)&player->mode = 2;
     func_80231198(player->track, player->time, &player->position);
     player->previous = player->position;
     func_80247600(object);
@@ -107,7 +107,6 @@ u8 *__repair_phase_position;
     Actor48D18 *other_1;
     Actor48D18 *other_2;
     Entry48D18 *entry;
-    Actor48D18 **out;
 
     s32 mode;
 
@@ -137,7 +136,6 @@ u8 *__repair_phase_position;
     return;
 modeZero:
         entry = *D_80030C58[actor->listIndex];
-        out = (Actor48D18 **)state;
         __repair_phase_i = 0;
         while (entry != NULL) {
             if (__repair_phase_i >= 2) {
@@ -146,8 +144,7 @@ modeZero:
             if (entry->type == 2) {
                 other_1 = entry->actor;
                 if (entry->id == 0x1B2 && other_1->enabled == 1) {
-                    out[3] = other_1;
-                    out++;
+                    state->actors[__repair_phase_i] = other_1;
                     __repair_phase_i++;
                 }
             }
@@ -158,7 +155,7 @@ modeZero:
             state->actors[0] = state->actors[1];
             state->actors[1] = other;
         }
-        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0]),  out) + 1) < 2U) {
+        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0])) + 1) < 2U) {
             state->selection = 0;
             state->active = 0;
             state->mode = 1;
@@ -279,3 +276,4 @@ finish:
             func_80109A78(D_80072C20);
         }
 }
+
