@@ -136,14 +136,18 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
       }
       func_80271FAC(left, -1, 50);
       held = 1;
-      return;
       ACT->direction = held;
+      return;
     }
   }
   else
     if (ACT->direction == 1)
   {
-    step = CF(0x214910);
+    do
+    {
+      step = CF(0x214910);
+    }
+    while (0);
     if (ACT->phase == 1)
     {
       step = CF(0x214914);
@@ -255,3 +259,4 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
     }
   }
 }
+

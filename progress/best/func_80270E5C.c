@@ -57,6 +57,7 @@ void func_80270E5C(void)
   u32 flags;
   u32 flags48;
   f32 damage;
+  f32 damage_1;
   f32 resistance;
   f32 health;
   s16 healthPercent;
@@ -88,18 +89,21 @@ void func_80270E5C(void)
     linked = D_8007AFF8->linked;
     if (linked != NULL)
     {
-      if (!(linked->effect & 2))
+      u16 effect = linked->effect & 2;
+      linked->effect = effect;
+      if (!effect)
       {
         goto clearEffect;
       }
-      linked->effect &= 2;
     }
     func_80274574(-1);
     goto clearEffect;
   }
   types = D_212078;
   resistance = (f32) (100 - types[D_8007AFF8->kind].resistance);
-  damage = ((*((f32 *) 0x213F90)) * (((f32) D_8007AFF8->effect) * resistance)) * (*((f32 *) 0x213F94));
+  damage_1 = *((f32 *) 0x213F90);
+  damage = (((f32) D_8007AFF8->effect) * resistance) * damage_1;
+  damage *= *((f32 *) 0x213F94);
   if ((reaction == 0xE) && (!(D_8007AFF8->flags & 0x2000)))
   {
     damage = (f32) D_8007AFF8->health;
@@ -133,31 +137,37 @@ void func_80270E5C(void)
     flags = D_8007AFF8->flags;
     if (!(flags & 0x4000))
     {
+      u32 thresholdMask = ~0x80000U;
+      (void)&thresholdMask;
       {
         s32 andMask = ~1;
         andMask &= flags; flags = andMask;
       }
       types_2 = D_212078;
       threshold = types_2[D_8007AFF8->kind].threshold;
-      flags &= ~0x80000;
+      flags &= thresholdMask;
       D_8007AFF8->flags = flags;
       if (((f32) threshold) <= damage)
       {
         D_8007AFF8->flags = flags | 0x80000;
         D_8007AFF8->flags48 &= ~0x4000;
       }
-      if (!(D_8007AFF8->flags & 0x80000))
       {
-        if (D_8007AFF8->reaction == 0x13)
+        Entity *current = *(Entity **)0x8007AFF8;
+        (void)&current;
+        if (!(current->flags & 0x80000))
         {
-          D_8007AFF8->effect = 0;
-          return;
+          if (current->reaction == 0x13)
+          {
+            current->effect = 0;
+            return;
+          }
         }
       }
       if (D_8007AFF8->flags48 & 0x4000)
       {
+        *(s16 *)&D_8007AFF8->effect = 0;
         return;
-        D_8007AFF8->effect = 0;
       }
       D_8007AFF8->unk54 = 0;
       func_80270090(0xC);

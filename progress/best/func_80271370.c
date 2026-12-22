@@ -71,7 +71,6 @@ void func_80271370(void) {
     f32 sp28[3];
     f32 temp_f0;
     f32 temp_f0_3;
-    f32 temp_f0_4;
     f32 temp_f0_5;
     f32 temp_f20;
     f32 temp_f21;
@@ -85,19 +84,20 @@ void func_80271370(void) {
     D_8007AFF8->unk54 = 0;
     if (!(D_8007AFF8->unk44 & 1)) {
         s32 flags;
+        s32 counter;
+        f32 z;
         Motion71370 *motion;
-        flags = D_8007AFF8->unk44;
+        flags = *(volatile s32 *)&D_8007AFF8->unk44 | 1;
         motion = D_8006A4FC;
-        D_8007AFF8->unk74 = (f32) motion->unk28;
-        D_8007AFF8->unk70 = (f32) motion->unk24;
-        D_8007AFF8->unk44 = flags | 1;
-        D_8007AFF8->unk78 = (f32) motion->unk2C;
-        if (D_8007AFF8->unk51 == 3) {
-            do {
-                p8006A4FC = D_8006A4FC;
-                temp_f20 = p8006A4FC->unk1C;
-            } while (0);
-            if (!(D_8007AFF8->unk44 & 0x400000) && (func_80113AD0() & 1)) {
+        counter = D_8007AFF8->unk51;
+        D_8007AFF8->unk70 = motion->unk24;
+        D_8007AFF8->unk74 = motion->unk28;
+        z = motion->unk2C;
+        D_8007AFF8->unk44 = flags;
+        D_8007AFF8->unk78 = z;
+        temp_f20 = motion->unk1C;
+        if (counter == 3) {
+            if (!(flags & 0x400000) && (func_80113AD0() & 1)) {
                 D_8007AFF8->unk60 = temp_f20;
             } else {
                 temp_f21 = *(f32 *)0x213F98;
@@ -119,12 +119,19 @@ void func_80271370(void) {
             p8006A4FC->unk0C = 0;
             D_8006A4FC->unk10 = 0;
             D_8006A4FC->unk14 = 0;
-            D_8007AFF8->unk51 = 3;
-            D_8007AFF8->unk28 = 0;
-            D_8007AFF8->unk44 = (s32) (D_8007AFF8->unk44 & ~1);
+            {
+                State71370 *state = D_8007AFF8;
+                s32 flags;
+                state->unk51 = 3;
+                flags = state->unk44;
+                state->unk28 = 0;
+                state->unk44 = flags & ~1;
+            }
             temp_v1_2 = *(volatile s32 *) &D_8007AFF8->unk44;
             if (temp_v1_2 & 0x400000) {
-                temp_f20 = D_8006A4FC->unk1C + *(f32 *)0x213F9C;
+                State71370 *state;
+                temp_f20 = D_8006A4FC->unk1C;
+                temp_f20 += *(f32 *)0x213F9C;
                 if (temp_f20 < 0.0f) {
                     temp_f20 += *(f32 *)0x213FA0;
                 }
@@ -132,13 +139,14 @@ void func_80271370(void) {
                 if (temp_f0 < temp_f20) {
                     temp_f20 -= temp_f0;
                 }
-                D_8007AFF8->unk44 = (s32) (temp_v1_2 | 0x40);
+                state = D_8007AFF8;
+                state->unk44 = temp_v1_2 | 0x40;
                 if (!(*(f32 *)0x213FA8 <= temp_f20)) {
                     converted = (s32)temp_f20;
                 } else {
                     converted = (s32)(temp_f20 - *(f32 *)0x213FA8) | 0x80000000U;
                 }
-                do { D_8007AFF8->unk2C = (u16) converted; } while (0);
+                *(volatile s16 *)&state->unk2C = converted;
                 D_8007AFF8->unk5C = (u8) D_212078[D_8007AFF8->unk40].unk0E;
                 if (D_8007AFF8->unk48 & 8) {
                     D_8007AFF8->unk54 = 0x14U;
@@ -156,9 +164,14 @@ void func_80271370(void) {
             }
             return;
         }
-        temp_f20 = D_8007AFF8->unk60;
-        D_8007AFF8->unk5C = (u8) D_212078[D_8007AFF8->unk40].unk0D;
-        do { D_8007AFF8->unk60 = (f32) (temp_f20 + *(f32 *)0x213FAC); } while (0);
+        {
+            State71370 *state = D_8007AFF8;
+            f32 next;
+            temp_f20 = state->unk60;
+            next = temp_f20 + *(f32 *)0x213FAC;
+            state->unk5C = D_212078[state->unk40].unk0D;
+            state->unk60 = next;
+        }
         if (!((u8) D_8007AFF8->unk51 & 1)) {
             temp_f20 = -temp_f20;
         }
@@ -186,19 +199,13 @@ void func_80271370(void) {
     sp18[1] = D_8006A4FC->unk28;
     sp18[2] = D_8006A4FC->unk2C;
     func_8023A0DC(0.0f, 0.0f, (f32) D_8007AFF8->unk68, sp28, D_8006A4FC->unk34);
-    temp_f0_4 = (f32) D_8007AFF8->unk68 + *(f32 *)0x213FB8;
-    if (!(*(f32 *)0x213FBC <= temp_f0_4)) {
-        do { do { do { converted = (s32)temp_f0_4; } while (0); } while (0); } while (0);
-        do { do { do { D_8007AFF8->unk68 = (u8) converted; } while (0); } while (0); } while (0);
-    } else {
-        D_8007AFF8->unk68 = (u8) ((s32)(temp_f0_4 - *(f32 *)0x213FBC) | 0x80000000U);
-    }
+    D_8007AFF8->unk68 = (u32)((f32) D_8007AFF8->unk68 + *(f32 *)0x213FB8);
     D_8006A4FC->unk24 = (f32) (D_8006A4FC->unk24 + sp28[0]);
     D_8006A4FC->unk28 = (f32) (D_8006A4FC->unk28 + sp28[1]);
     D_8006A4FC->unk2C = (f32) (D_8006A4FC->unk2C + sp28[2]);
     D_800311F0 = 1;
     sp18[0] = D_8006A4FC->unk24;
-    sp18[1] = D_212078[D_8007AFF8->unk40].unk38 + D_8006A4FC->unk28;
+    sp18[1] = D_8006A4FC->unk28 + D_212078[D_8007AFF8->unk40].unk38;
     sp18[2] = D_8006A4FC->unk2C;
     func_8023A0DC(0.0f, 0.0f, (f32) D_212078[D_8007AFF8->unk40].unk3C, sp28, D_8006A4FC->unk34);
     sp28[0] += D_8006A4FC->unk24;
@@ -217,7 +224,7 @@ void func_80271370(void) {
         if (D_8007AFF8->unk8C < *(f32 *)0x213FC4) {
             temp_f21 = temp_f22;
         }
-        if (((f64) D_8007AFE4 < fabs((f64) (D_8006A4FC->unk28 - temp_f0_5))) || (temp_f21 == temp_f22)) {
+        if ((fabs((f64) (*(volatile f32 *)&D_8006A4FC->unk28 - temp_f0_5)) > (f64) *(volatile f32 *)&D_8007AFE4) || (temp_f21 == temp_f22)) {
             D_8006A4FC->unk24 = (f32) D_8007AFF8->unk70;
             D_8006A4FC->unk28 = (f32) D_8007AFF8->unk74;
             D_8006A4FC->unk2C = (f32) D_8007AFF8->unk78;
@@ -242,10 +249,16 @@ void func_80271370(void) {
         D_8006A4FC->unk28 = (f32) D_8007AFF8->unk74;
         D_8006A4FC->unk2C = (f32) D_8007AFF8->unk78;
         D_8006A4FC->unk1C = temp_f20;
-        D_8007AFF8->unk74 = sp28[1];
-        D_8007AFF8->unk70 = sp28[0];
-        D_8007AFF8->unk44 = (s32) (D_8007AFF8->unk44 & ~1);
-        D_8007AFF8->unk78 = sp28[2];
+        {
+            State71370 *state = D_8007AFF8;
+            f32 x = sp28[0];
+            s32 flags = state->unk44;
+            state->unk70 = x;
+            state->unk74 = sp28[1];
+            x = sp28[2];
+            state->unk44 = flags & ~1;
+            *(volatile f32 *)&state->unk78 = x;
+        }
         D_8007AFF8->unk3C = 2;
         D_8007AFF8->unk51 = 3;
         D_8007AFF8->unk14 = 0;

@@ -26,7 +26,8 @@ void func_80285D10(void) {
     }
     func_80273BCC(); func_80270E5C();
     if (!func_8026F8FC()) { return; }
-    { void *obj = D_8007AFF8;
+    { void *obj;
+ obj = D_8007AFF8;
       if (FIELD(obj, u8, 0x38) == 0xFF) {
         if (func_80272100(FIELD(obj, u8, 0x3B)) == 1) { func_8027206C(13, 100); }
         return;
@@ -52,25 +53,40 @@ void func_80285D10(void) {
     case 4: func_802705B8(5); break;
     case 5: func_80277528(5); return;
     case 6: { void *obj; func_80275B40(9, 9, 9, 75); func_80277400(2); obj = D_8007AFF8;
-        if (FIELD(obj, u8, 0x3B) == 2 && FIELD(obj, s16, 0x16) == D_8007B0A2) {
-            FIELD(obj, u16, 0x94) = 0; FIELD(obj, f32, 0x70) = D_80075568[9]; FIELD(obj, f32, 0x74) = D_80075568[10];
-            FIELD(obj, f32, 0x78) = D_80075568[11]; FIELD(obj, u32, 0x44) |= 0x40; func_802776D8(22); return;
+        if (FIELD(obj, u8, 0x3B) == 2) {
+            s32 current;
+            s32 expected;
+            current = FIELD(obj, s16, 0x16);
+            expected = D_8007B0A2;
+            FIELD(obj, u16, 0x94) = 0;
+            if (current == expected) {
+                FIELD(obj, f32, 0x70) = D_80075568[9]; FIELD(obj, f32, 0x74) = D_80075568[10];
+                FIELD(obj, f32, 0x78) = D_80075568[11]; FIELD(obj, u32, 0x44) |= 0x40; func_802776D8(22); return;
+            }
         }
-        { void *o2 = D_8007AFF8; if (FIELD(o2, u16, 0x94) == 1 || FIELD(o2, u8, 0x3C) == 3) { return; } } break; }
+        { void *o2;
+ o2 = D_8007AFF8; if (FIELD(o2, u16, 0x94) == 1 || FIELD(o2, u8, 0x3C) == 3) { return; } } break; }
     case 7: func_802747B0(D_80034650, 3); break;
     case 8: func_80277400(23); break;
     case 9: func_80271F88(5, 0); func_80272100(4); break;
     case 10: func_80275274(17, 75, 21); break;
-    case 11: { void *obj = D_8007AFF8;
-        if (FIELD(obj, u32, 0x44) & 0x20000) { FIELD(obj, u32, 0x44) &= ~0x20000; FIELD(obj, s8, 0x54) = 75; }
+    { void *obj;
+    case 11: { void *actor;
+ actor = D_8007AFF8;
+        if (FIELD(actor, u32, 0x44) & 0x20000) { FIELD(actor, u32, 0x44) &= ~0x20000; FIELD(actor, s8, 0x54) = 75; }
         func_80271F88(9, 75); FIELD(D_8007AFF8, s8, 0x54) -= D_80052777; obj = D_8007AFF8;
         if (FIELD(obj, s8, 0x54) < 0) { FIELD(obj, u16, 0x92) = 1; goto next_state; } break; }
-    case 12: { void *obj; u8 result; s32 action; obj = D_8007AFF8; action = D_212078[FIELD(obj, u8, 0x40)].unk10;
-        FIELD(obj, u32, 0x48) &= ~0x1000; result = func_8026F480(9, action); obj = D_8007AFF8;
-        FIELD(obj, u16, 0x90) = result; FIELD(obj, u32, 0x48) |= 0x1000;
-        if (func_80272100(7) == 1 && FIELD(D_8007AFF8, u16, 0x90) == 1) {
-next_state: FIELD(D_8007AFF8, s8, 0x54) = 10; func_80270090(2); } break; }
-    case 13: { void *obj = D_8007AFF8;
+    case 12: { void *before; void *after; u8 result;  s32 action; u8 index;
+        before = D_8007AFF8; index = FIELD(before, u8, 0x40); action = D_212078[index].unk10;
+        FIELD(before, u32, 0x48) &= ~0x1000; result = func_8026F480(9, action); after = D_8007AFF8;
+        FIELD(after, u16, 0x90) = result; FIELD(after, u32, 0x48) |= 0x1000;
+        action = func_80272100(7) & 0xFF;
+        if (action != 1) break;
+        obj = D_8007AFF8;
+        if (FIELD(obj, u16, 0x90) == action) {
+FIELD(obj, s8, 0x54) = 10; next_state: func_80270090(2); } break; } }
+    case 13: { void *obj;
+ obj = D_8007AFF8;
         if (FIELD(FIELD(obj, void *, 0x10C), s16, 4) == 18) { FIELD(obj, u16, 0x5A) = 1; FIELD(obj, u32, 0x44) &= ~0x2000; }
         func_80271F04(14, 18, 10); func_80272100(13); break; }
     case 14: func_80271F88(16, 75); func_80274204(2); break;
@@ -84,3 +100,4 @@ next_state: FIELD(D_8007AFF8, s8, 0x54) = 10; func_80270090(2); } break; }
     }
     if (FIELD(D_8007AFF8, u16, 0x92) != 1 || func_8028633C(speed) != 1) { func_80273E28(); }
 }
+

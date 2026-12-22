@@ -40,27 +40,28 @@ int __repair_constant = 0x10;
   u32 temp_t5;
   s32 temp;
   u16 temp2;
-  __base_D_80028828 = &D_80028828;
+  u16 first;
+  __base_D_80028828 = &D_80028828; do { } while (0);
+  var_v0 = arg2 & 0xFFFF;
   if ((*__base_D_80028828) == 0)
   {
     temp_v0 = *((u16 **) (((char *) arg4) + 0x14));
-    *((u16 **) (((char *) arg4) + 0x14)) = (u16 *) (((u16 *) temp_v0) + 1);
+    first = *temp_v0;
+    *((u16 **) (((char *) arg4) + 0x14)) = temp_v0 + 1;
     *__base_D_80028828 = __repair_constant;
-    {
-      __base_D_800506A0 = &D_800506A0;
-    }
-    *__base_D_800506A0 = *temp_v0;
+    D_800506A0 = first;
+    var_v0 = arg2 & 0xFFFF;
   }
-  var_v0 = arg2 & 0xFFFF;
   var_t1 = 0;
   if (var_v0 != 0)
   {
+    __base_D_800506A0 = &D_800506A0;
     sh = __repair_constant;
-    temp = inline_fn(arg3, sh) >> sh;
+    do { temp = inline_fn(arg3, sh) >> sh;
     temp_t7 = temp;
     do { temp_t5 = arg1 & 0xFFFF; __base_D_800286E4 = D_800286E4; } while (0);
     temp_t6 = __base_D_800286E4 + temp_t5;
-    do { __base_D_800286C0 = D_800286C0; } while (0);
+    do { __base_D_800286C0 = D_800286C0; } while (0); } while (0);
     temp_t4 = __base_D_800286C0 + temp_t5;
     do
     {
@@ -121,10 +122,8 @@ int __repair_constant = 0x10;
           {
             var_v0_2_a2 = (*__base_D_80028828) - arg1;
           }
-          while (0);
-        }
+          while (0); *__base_D_80028828 = var_v0_2_a2; }
         while (0);
-        *__base_D_80028828 = var_v0_2_a2;
       }
       temp_v0_2 = var_t1 + 1;
       var_t1 = temp_v0_2;

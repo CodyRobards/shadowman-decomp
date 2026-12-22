@@ -50,6 +50,7 @@ typedef struct {
 } Rec_func_80248210_arg0;
 
 void func_80248210(void *arg0) {
+  char *__repair_entry_var_s5_2;
     Vec48210 sp18;
     f32 sp28[3];
     s32 sp38;
@@ -83,7 +84,7 @@ void func_80248210(void *arg0) {
     s32 *temp_v0_3;
     s32 *temp_v1_3;
     s32 *temp_v1_5;
-    u16 temp_v1_2;
+    s32 temp_v1_2;
     u16 temp_v1_4;
     u16 temp_v0_7;
     s32 temp_hi;
@@ -170,8 +171,8 @@ after_sound:
         }
         }
         hoist_D_80072CB8 = &D_80072CB8;
-        var_s6 = M2C_FIELD(hoist_D_80072CB8, s32 **, 0x18);
         var_s7 = M2C_FIELD(hoist_D_80072CB8, s32 **, 0x14);
+        var_s6 = M2C_FIELD(hoist_D_80072CB8, s32 **, 0x18);
         sp40 = M2C_FIELD(hoist_D_80072CB8, s32 *, 0x20);
         if ((var_s6 != NULL) && (M2C_FIELD(hoist_D_80072CB8, s32 *, 0x20) != 0) && (var_s7 != NULL)) {
             sp18 = *(Vec48210 *)(temp_s3 + 9);
@@ -206,6 +207,7 @@ after_sound:
                 dst = (Copy6 *)sp40 + temp_v0_5;
                 src = M2C_FIELD(M2C_FIELD(temp_s3, s32 **, 0x64), Copy6 **, 0x20) + temp_v0_5;
                 if (count != 0) {
+                    __repair_entry_var_s5_2 = var_s5_2;
                     do {
                         *dst = src[var_a2];
                         temp_v1_4 = src[var_a2].index;
@@ -216,7 +218,7 @@ after_sound:
                         dst++;
                         var_fp++;
                         var_a2++;
-                    } while (var_a2 < ((Copy18 *)var_s5_2)->count);
+                    } while (var_a2 < ((Copy18 *)__repair_entry_var_s5_2)->count);
                 }
                 temp_hi = (s32)func_80113AD0() % D_8002DC44;
                 temp_fs0_3 = *(f32 *)0x202CBC;
@@ -249,7 +251,7 @@ after_sound:
             M2C_FIELD(output, u16 *, 0x30) = var_v1_3;
             M2C_FIELD(output, s32 *, 0x1C) = (s32) M2C_FIELD(M2C_FIELD(temp_s3, s32 **, 0x64), s32 *, 0x1C);
             M2C_FIELD(temp_s3, u16 *, 0x78) |= 2;
-            temp_v1_5 = M2C_FIELD(temp_s3, s32 **, 0x64);
+            { f32 *__fence_temp_s3; do { __fence_temp_s3 = temp_s3; } while (0); temp_v1_5 = M2C_FIELD(__fence_temp_s3, s32 **, 0x64); }
             temp_v0_7 = M2C_FIELD(temp_s3, u16 *, 0x7E) & 0xFFFA;
             M2C_FIELD(temp_s3, volatile u16 *, 0x7E) = temp_v0_7;
             { M2C_FIELD(temp_s3, u16 *, 0x7E) = (u16) (temp_v0_7 | 0x400);

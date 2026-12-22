@@ -115,6 +115,7 @@ typedef struct
 } SpawnSlotVector;
 SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot)
 {
+    s32 size;
   SpawnDefinition *tab1;
   
   
@@ -149,7 +150,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     case 2:
       zero = 0.0f;
       obj->model = (SpawnModel *) func_802968C0(4, zero);
-      resourceIndex = 4;
+    do { size = 4; } while (0);
+      resourceIndex = size;
       obj->resource = func_80296738(D_8002C684[0]);
       SLOT_WORDS->elapsed = zero;
       SLOT_BYTES->active = 1;
@@ -168,7 +170,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     case 4:
       resourceIndex = -1;
       tab1 = D_00203A10;
-      def = tab1 + type;
+      do { def = tab1 + type; } while (0);
       SLOT_WORDS->mode = 2;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
@@ -222,10 +224,11 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       break;
 
     case 12:
+        { long long phantom_wide2 = type; }
       resourceIndex = -1;
       tab1 = D_00203A10;
       def = tab1 + type;
-      SLOT_WORDS->mode = 4;
+      SLOT_WORDS->mode = size;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
       SLOT_BYTES->unk4A = resourceIndex;
@@ -236,6 +239,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       break;
 
     case 14:
+        { unsigned long long phantom_wide = type; }
       resourceIndex = -1;
       tab1 = D_00203A10;
       def = tab1 + type;
@@ -305,9 +309,10 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
   }
 
   {
-    SpawnDefinition *definitions = D_00203A10;
+    SpawnDefinition *definitions;
     u8 selectorByte;
     f32 setting;
+    definitions = D_00203A10;
     def = &definitions[type];
     flags = def->flags;
     if ((flags & 0xC) == 0)
@@ -336,8 +341,10 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
   node->definition = def;
   if (resourceIndex != (-1))
   {
-    u16 *slotId = &D_80075B40[slot];
-    u16 id = *D_00200468[resourceIndex].ids;
+    u16 *slotId;
+    u16 id;
+    do { slotId = &D_80075B40[slot]; } while (0);
+    id = *D_00200468[resourceIndex].ids;
     *slotId = id;
     func_80230D88(id, &obj->model);
     func_80230D88(*slotId, &obj->node->owner->model);

@@ -52,7 +52,7 @@ f32 __repair_phase_scale;
         CameraTarget64180 *base;
         f32 y;
 
-        do { amplitude = func_801132A0((f32)(D_80074E60 + 30) * *(f32 *)0x20DDE4);
+        amplitude = func_801132A0((f32)(D_80074E60 + 30) * *(f32 *)0x20DDE4);
         scale = *(f32 *)0x20DDE8;
         amplitude = amplitude * *(f32 *)0x20DDEC + *(f32 *)0x20DDF0;
         base = &D_80075568;
@@ -63,7 +63,7 @@ f32 __repair_phase_scale;
             y += (f32)(300 - time);
         }
         desired.y = y;
-        z = amplitude * func_801132A0((f32)(time + 180) * scale); } while (0);
+        z = amplitude * func_801132A0((f32)(time + 180) * scale);
         desired.z = base->target.z + z;
         {
         CameraTarget64180 *entry = &D_80075558[D_80072C1C];
@@ -89,8 +89,9 @@ f32 __repair_phase_scale;
             y += (f32)(50 - time / 4);
         }
         desired.y = y;
+        { f32 z; CameraTarget64180 *other = &D_80075568;
         z = amplitude * func_801132A0(phase * *(f32 *)0x20DE08);
-        desired.z = base->target.z + z;
+        desired.z = other->target.z + z; }
  {
         CameraTarget64180 *entry = &D_80075558[D_80072C1C];
         target.x = entry->target.x;
@@ -104,23 +105,24 @@ f32 __repair_phase_scale;
         CameraTarget64180 *base;
         f32 x;
         f32 y;
+        f32 baseY;
         f32 z;
 
-        phase = (f32)D_80074E60 * *(f32 *)0x20DE0C;
-        weights.x = weights.z = phase + *(f32 *)0x20DE10;
-        weights.y = *(f32 *)0x20DE14 - phase;
+        amplitude = (f32)D_80074E60 * *(f32 *)0x20DE0C;
+        weights.x = weights.z = amplitude + *(f32 *)0x20DE10;
+        weights.y = *(f32 *)0x20DE14 - amplitude;
         transform64180(&desired, &weights, matrix);
         base = (CameraTarget64180 *)((u8 *)matrix - 0x34);
         x = base->target.x;
         target.x = x;
-        x += desired.x;
-        y = base->target.y;
-        desired.y += y;
-        z = base->target.z;
-        desired.z += z;
-        target.z = z;
-        target.y = y + *(f32 *)0x20DE18;
-        desired.x = x;
+        desired.x += x;
+        y = desired.y;
+        baseY = base->target.y;
+        desired.y = y + baseY;
+        z = desired.z;
+        target.z = base->target.z;
+        desired.z = z + target.z;
+        target.y = baseY + *(f32 *)0x20DE18;
         break;
     }
     }
@@ -150,3 +152,5 @@ f32 __repair_phase_scale;
     camera->output = camera->angles;
     D_80074E60 += D_80052774;
 }
+
+

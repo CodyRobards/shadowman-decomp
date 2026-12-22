@@ -59,12 +59,15 @@ s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
             s32 i0;
             s32 i1;
             s32 i2;
-            tri = arg0->tris + (*((u16 *) fp6));
+            s32 triOff;
+            triOff = (*((u16 *) fp6)) * 6;
+            tri = (Tri6 *) (((char *) arg0->tris) + triOff);
             points = (Vert6 *) D_800619D4;
             i0 = (*(tri + 0)).idx;
             tri++;
             i1 = tri[0].idx;
-            do { i2 = tri[1].idx; } while (0);
+            __repair_rows_: { i2 = tri[1].idx; }
+if (0) goto __repair_rows_;
             p0 = points + i0;
             p1 = points + i1;
             {
@@ -88,7 +91,7 @@ s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
               s32 mask;
               s32 i;
               s32 n;
-              tri = arg0->tris + (*((u16 *) fp6));
+              tri = (Tri6 *) (((char *) arg0->tris) + triOff);
               mask = 0xFF;
               i = 0;
               n = ((u8 *) arg1)[0];
@@ -125,7 +128,7 @@ if (i < n) goto __repair_rows;
       fp6 = ((u8 *) arg1) + 6;
       do
       {
-        if (!(fp6[-5] & 4))
+        do { do { if (!(fp6[-5] & 4))
         {
           Tri6 *tri;
           Vert6 *points;
@@ -141,15 +144,26 @@ if (i < n) goto __repair_rows;
           s32 i0;
           s32 i1;
           s32 i2;
- do { tri = arg0->tris + (*((u16 *) fp6)); points = (Vert6 *) D_800619D4; i0 = tri[0].idx; tri++; i1 = tri[0].idx; do { do { do { i2 = tri[1].idx; } while (0); } while (0); } while (0); } while (0);
-          p1 = points + i1;
-          p2 = points + i2;
+          tri = arg0->tris + (*((u16 *) fp6));
+          points = (Vert6 *) D_800619D4;
+          i0 = (*(tri + 0)).idx;
+          tri++;
+          i2 = tri[1].idx;
+          i1 = tri[0].idx;
           p0 = points + i0;
-          d1 = ((f32) p1->x) - inline_fn(p0);
-          d2 = ((f32) p2->y) - ((f32) p1->y);
-          d3 = ((f32) p2->x) - ((f32) p1->x);
+          do { } while (0);
+          p1 = points + i1;
+          {
+            f32 x0;
+            x0 = (f32) p0->x;
+            p1 = points + i1;
+            p2 = points + i2;
+            d1 = inline_fn(p1) - x0;
+          }
+          d3 = inline_fn(p2) - ((f32) p1->x);
           d4 = ((f32) p1->y) - ((f32) p0->y);
-          cross = (d1 * d2) - (d4 * d3);
+          d2 = ((f32) p2->y) - ((f32) p1->y);
+          cross = (d1 * d2) - (d3 * d4);
           visible = cross >= 0.0f;
           if (visible != 0)
           {
@@ -160,7 +174,7 @@ if (i < n) goto __repair_rows;
             sum += ((u8 *) arg1)[0];
             arg1->flags |= 0x80;
           }
-        }
+        } } while (0); } while (0);
         arg2--;
         fp6 += 0x12;
         arg1++;

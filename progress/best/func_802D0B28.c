@@ -93,6 +93,9 @@ typedef struct {
 } Rec_func_802D0B28_D_8005E9F0;
 
 s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
+    u16 __repair_narrow_0;
+    s32 entry10;
+    void *mode_one_destination;
     s32 temp_a2;
     s32 temp_s0;
     s32 temp_v0_8;
@@ -115,6 +118,7 @@ s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
     void *temp_v1_4;
     s32 temp2;
     s32 temp3;
+    s32 sep_temp3;
     s32 temp4;
     void *temp5;
 
@@ -143,8 +147,9 @@ block_9:
             temp_v0_4 = func_80233CD8(arg0, arg1);
             D_8005E9EC = temp_v0_4;
             if (temp_v0_4 == NULL) {
-                {D_8005E9EC = temp_s3;
-        goto block_32;}
+                block_10:
+                D_8005E9EC = temp_s3;
+                goto block_32;
             }
             temp_a2_2 = (((Rec_func_802D0B28_temp_v0_4 *) temp_v0_4)->m6C);
             D_80061A10 = NULL;
@@ -208,8 +213,10 @@ return 1;
             goto block_32;
 
 mode_one:
+    temp3 = D_8007BEF0;
     var_a0 = arg1 * 0x28;
-    temp_v0_5 = M2C_FIELD((var_a0 + D_8007BEF0), void **, 0x20);
+    sep_temp3 = var_a0 + temp3; temp3 = sep_temp3;
+    temp_v0_5 = M2C_FIELD(temp3, void **, 0x20);
     if (temp_v0_5 != NULL) {
         temp_v1_3 = (((Rec_func_802D0B28_temp_v0_5 *) temp_v0_5)->m3E);
         if (temp_v1_3 != 0) {
@@ -242,18 +249,21 @@ block_27:
             (((Rec_func_802D0B28_temp_v1_4 *) temp_v1_4)->m14) = temp_v0_7;
             temp_v0_8 = func_802D0868(temp_v0_6);
             ((PtrRec_D_80061A10 *) D_80061A10)->f18 = (s32) ((u32 *) &D_8007BEF8)[temp_v0_8];
+            mode_one_destination = D_8005E9F0;
             ((PtrRec_D_80061A10 *) D_80061A10)->f14 = (s32) ((u32 *) &D_8007BF00)[temp_v0_8];
             ((PtrRec_D_80061A10 *) D_80061A10)->f1C = (s32) ((u32 *) &D_8007BF08)[temp_v0_8];
             ((PtrRec_D_80061A10 *) D_80061A10)->f20 = (s32) ((u32 *) &D_8007BF10)[temp_v0_8];
             ((PtrRec_D_80061A10 *) D_80061A10)->f24 = (s32) ((u32 *) &D_8007BF28)[temp_v0_8];
             ((PtrRec_D_80061A10 *) D_80061A10)->f28 = (s32) ((u32 *) &D_8007BF30)[temp_v0_8];
-            (((Rec_func_802D0B28_D_8005E9F0 *) D_8005E9F0)->m1C) = (u16) D_800458E2;
-            (((Rec_func_802D0B28_D_8005E9F0 *) D_8005E9F0)->m10) = (s32) ((u32 *) &D_8007BF18)[temp_v0_8];
+            entry10 = (s32) ((u32 *) &D_8007BF18)[temp_v0_8];
+            __repair_narrow_0 = D_800458E2;
+            (((Rec_func_802D0B28_D_8005E9F0 *) mode_one_destination)->m1C) = __repair_narrow_0;
+            (((Rec_func_802D0B28_D_8005E9F0 *) mode_one_destination)->m10) = entry10;
             D_8005E9C8 = ((PtrRec_D_80061A10 *) D_80061A10)->f24;
             D_8005EA08 = (s32) ((PtrRec_D_80061A10 *) D_80061A10)->f38;
             D_8005E9F8 = ((PtrRec_D_80061A10 *) D_80061A10)->f28;
             D_8005E9DC = (s32) ((PtrRec_D_80061A10 *) D_80061A10)->f3A;
-            func_802D0614(arg1, temp_v0_8, D_80061A10, D_8005E9F0);
+            func_802D0614(arg1, temp_v0_8, D_80061A10, mode_one_destination);
             ((PtrRec_D_80061A10 *) D_80061A10)->f3E = 2;
             var_v0 = 1;
             if (((PtrRec_D_80061A10 *) D_80061A10)->f12 == 0) {
@@ -267,9 +277,7 @@ block_31:
             /* Duplicate return node #33. Try simplifying control flow for better match */
             return var_v0;
         }
-block_10:
-        D_8005E9EC = temp_s3;
-        goto block_32;
+        goto block_10;
     }
 block_32:
     var_v0 = 0;

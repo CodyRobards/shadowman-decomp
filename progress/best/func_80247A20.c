@@ -40,18 +40,19 @@ void func_80247A20(FragObject *obj) {
                 s32 j;
                 j = 0;
                 if (face->count) {
+                    s32 active = i < 128;
                     FragVec *velf = velocity;
                     idx = start;
                     do {
-                      if (i < 128) {
-                        FragVertex *v;
-                        v = &verts[idx->vertex];
-                        v->x = (s16)(v->x + velf->x * scale);
-                        v = &verts[idx->vertex];
-                        v->y = (s16)(v->y + velf->y * scale);
-                        v = &verts[idx->vertex];
-                        v->z = (s16)(v->z + velf->z * scale);
-                      }
+                      do { if (active) {
+                        FragVertex *vx, *vy, *vz;
+                        vx = (FragVertex *)(idx->vertex * sizeof(FragVertex) + (u32)verts);
+                        vx->x = (s16)(vx->x + velf->x * scale);
+                        vy = (FragVertex *)(idx->vertex * sizeof(FragVertex) + (u32)verts);
+                        vy->y = (s16)(vy->y + velf->y * scale);
+                        vz = (FragVertex *)(idx->vertex * sizeof(FragVertex) + (u32)verts);
+                        vz->z = (s16)(vz->z + velf->z * scale);
+                      } } while (0);
                       idx++;
                       j++;
                     } while (j < face->count);
@@ -80,38 +81,39 @@ void func_80247A20(FragObject *obj) {
                     j = 0;
                     if (face->count) {
                       FragRotation *rotation = (FragRotation *)((u8 *)D_80073390 + rotationOffset);
-                      idx = start;
+                      volatile FragIndex *rotIdx = start;
                       do {
-                        f32 x, y, z, rx;
-                        offset.x = x = verts[idx->vertex].x - center.x;
-                        offset.y = y = verts[idx->vertex].y - center.y;
-                        offset.z = z = verts[idx->vertex].z - center.z;
+                        f32 x, y, z, rx, cx;
+                        offset.x = x = verts[rotIdx->vertex].x - (cx = center.x);
+                        offset.y = y = verts[rotIdx->vertex].y - center.y;
+                        offset.z = z = verts[rotIdx->vertex].z - center.z;
                         rotated.x = rx = x * rotation->m[0][0] + y * rotation->m[0][1] + z * rotation->m[0][2];
                         rotated.y = x * rotation->m[1][0] + y * rotation->m[1][1] + z * rotation->m[1][2];
                         rotated.z = x * rotation->m[2][0] + y * rotation->m[2][1] + z * rotation->m[2][2];
-                        verts[idx->vertex].x = (s16)(rx + center.x);
-                        verts[idx->vertex].y = (s16)(rotated.y + center.y);
-                        verts[idx->vertex].z = (s16)(rotated.z + center.z);
-                        idx++;
+                        verts[rotIdx->vertex].x = (s16)(rx + cx);
+                        verts[rotIdx->vertex].y = (s16)(rotated.y + center.y);
+                        verts[rotIdx->vertex].z = (s16)(rotated.z + center.z);
+                        rotIdx++;
                         j++;
                       } while (j < face->count);
                     }
                     {
                         s32 steps = D_80052774;
-                        j = 0;
+                        s32 step = 0;
                         if (steps > 0) {
                             FragVec *velf = velocity;
+                            s32 limit = steps;
                             f32 drag = *(const f32 *)0x202C7C;
                             f32 gravity = *(const f32 *)0x202C80;
                             do {
                                 f32 x = velf->x * drag;
                                 f32 z = velf->z * drag;
                                 f32 y = velf->y - gravity;
-                                j++;
+                                step++;
                                 velf->y = y;
                                 velf->x = x;
                                 velf->z = z;
-                            } while (j < steps);
+                            } while (step < limit);
                         }
                     }
                 }

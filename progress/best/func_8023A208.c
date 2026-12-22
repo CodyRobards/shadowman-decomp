@@ -58,6 +58,8 @@ void func_80104EC4(void *, s32, s32, s32);
 s32 func_8023646C(s32);
 s32 func_8023648C(s32);
 void func_802364D0(s32);
+static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}
+
 
 void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     PatchA208 patch;
@@ -73,7 +75,7 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     s32 width, words, dxt;
     u32 high, result;
     Gfx *packet;
-    u32 x;
+    u32 tileCmd, tile, x;
     u32 align8;
     u16 off;
     u8 *texels;
@@ -122,18 +124,18 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     func_80104EC4(pkg->unk4C, size4, 1, handle);
     if (count-- != 0) {
         do {
+            tileCmd = 0xF5180000;
+            tile = 0x07000000;
             func_80104EC4(&patch, 4, 1, handle);
             off = patch.offset - base;
-            do {
-                patch.offset = off;
-            } while (0);
+            patch.offset = off;
             tex = &D_8002C1B0[patch.index];
-            cursor = (u8 *)((Gfx *)texels + (off >> 3));
+            cursor = (u8 *)(texels + (patch.offset & ~7));
             switch (patch.kind) {
             case 10:
-                GFX_PUT(cursor, 0xF5180000,
-                        ((tex->size.bytes[3] & 0xF) << 0xE) | ((((u32)tex->size.word >> 4) & 0xF0) | 0x07000000));
-                GFX_PUT(cursor, ((((u32)((tex->size.bytes[0] * 2) + 7)) >> 3) << 9) | 0xF5180000,
+                GFX_PUT(cursor, tileCmd,
+                        ((tex->size.bytes[3] & 0xF) << 0xE) | ((((u32)tex->size.word >> 4) & 0xF0) | tile));
+                GFX_PUT(cursor, ((((u32)((tex->size.bytes[0] * 2) + 7)) >> 3) << 9) | tileCmd,
                         ((tex->size.bytes[3] & 0xF) << 0xE) | (((u32)tex->size.word >> 4) & 0xF0));
                 GFX_PUT(cursor, 0xF2000000,
                         ((((tex->size.bytes[0] - 1) * 4) & 0xFFF) << 12) | (((tex->size.bytes[1] - 1) * 4) & 0xFFF));
@@ -151,8 +153,9 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
                     if (lim >= 0x800) {
                         lim = 0x7FF;
                     }
-                    packet->w1 = (((lim & 0xFFF) << 12) | 0x07000000) |
+                    result = (((lim & 0xFFF) << 12) | tile) |
                         (words > 0 ? dxt / words : dxt);
+                    packet->w1 = result;
                 }
                 break;
             case 14:
@@ -170,13 +173,14 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
                     if (lim >= 0x800) {
                         lim = 0x7FF;
                     }
-                    packet->w1 = (((lim & 0xFFF) << 12) | 0x07000000) |
+                    result = (((lim & 0xFFF) << 12) | tile) |
                         (words > 0 ? dxt / words : dxt);
+                    packet->w1 = result;
                 }
                 break;
             case 3:
                 GFX_PUT(cursor, 0xF5100000,
-                        ((tex->size.bytes[3] & 0xF) << 0xE) | ((((u32)tex->size.word >> 4) & 0xF0) | 0x07000000));
+                        ((tex->size.bytes[3] & 0xF) << 0xE) | ((((u32)tex->size.word >> 4) & 0xF0) | tile));
                 GFX_PUT(cursor, ((((u32)((tex->size.bytes[0] >> 1) + 7)) >> 3) << 9) | 0xF5000000,
                         ((tex->size.bytes[3] & 0xF) << 0xE) | (((u32)tex->size.word >> 4) & 0xF0));
                 GFX_PUT(cursor, 0xF2000000,
@@ -194,12 +198,17 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
                 if (lim >= 0x800) {
                     lim = 0x7FF;
                 }
-                high = ((lim & 0xFFF) << 12) | 0x07000000;
+                high = ((lim & 0xFFF) << 12) | tile;
                 if (words != 0) {
                     goto divide_1;
                 }
                 result = high | dxt;
-                goto store_1;
+                packet->w1 = result;
+                GFX_PUT(cursor, 0xE7000000, 0);
+                GFX_PUT(cursor, 0xFD100000, tex->unk8);
+                GFX_PUT(cursor, 0xE6000000, 0);
+                GFX_PUT(cursor, 0xF0000000, 0x0603C000);
+                break;
             case 7:
                 GFX_PUT(cursor, 0xFD100000, tex->unkC);
                 GFX_PUT(cursor, 0xE6000000, 0);
@@ -213,7 +222,7 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
                 if (lim >= 0x800) {
                     lim = 0x7FF;
                 }
-                high = ((lim & 0xFFF) << 12) | 0x07000000;
+                high = ((lim & 0xFFF) << 12) | tile;
                 if (!(words != 0)) {
                     goto no_div_1;
                 }
@@ -235,5 +244,6 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     arg0->result = pkg;
     func_80104DE0(handle);
 }
+
 
 

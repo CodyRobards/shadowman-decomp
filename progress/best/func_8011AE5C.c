@@ -66,11 +66,13 @@ void func_8011AE5C(s16 *out, u8 *in)
     {
         f32 *dst = tmp;
         f32 *src = buf;
-        for (i_b = 0; i_b < 0x80; i_b++) {
-            dst[0] = src[i_b * 2];
-            dst[1] = src[0xFF - i_b * 2];
-            dst += 2;
-        }
+        i_b = 0;
+        do {
+            s32 offset = i_b * 8;
+            f32 *pair = (f32 *)(offset + (s32)dst);
+            pair[0] = *(f32 *)(offset + (s32)src);
+            pair[1] = src[0xFF - i_b * 2];
+        } while (++i_b < 0x80);
     }
     for (i_c = 0; i_c < 0x80; i_c++) {
         q_2 = (f32 *) ((i_c * 2) * 4 + (s32) tmp);
@@ -102,10 +104,18 @@ void func_8011AE5C(s16 *out, u8 *in)
         b = D_800506D0[i];
         y = tmp[i * 2 + 1];
         c = D_800508D0[i];
-        v = gain * (a * b + y * c);
-        w = a * c - y * b;
+        { f32 ab = a * b;
+          f32 yc = y * c;
+          f32 ac = a * c;
+          f32 yb = y * b;
+          v = gain * (ab + yc);
+          w = ac - yb; }
         { D_80050ED0[i] = tmp[i * 2]; } } while (0);
-        out[i * 2] = ({ clip_8011AE5C(v, bias, hi, lo); });
-        out[0xFF - i * 2] = clip_8011AE5C(gain * w, bias, hi, lo);
+        { s16 sample = clip_8011AE5C(v, bias, hi, lo);
+          *(s16 *)(((s32)((u32)(u16)i << 16) >> 14) + (s32)out) = sample; }
+        { s16 sample = clip_8011AE5C(gain * w, bias, hi, lo);
+          s32 reverse = 0xFF - ((s32)((u32)(u16)i << 16) >> 15);
+          *(s16 *)(reverse * 2 + (s32)out) = sample; }
     }
 }
+

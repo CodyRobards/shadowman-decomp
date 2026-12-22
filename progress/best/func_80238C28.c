@@ -103,29 +103,34 @@ var_a2 = temp_v0 + 0x18 ;
 D_80069838 += 1 ;
 }
 if ( ( * ( u16 * ) ( ( s8 * ) arg0 + 0x7E ) ) & 4 ) {
-f32 * matrix = ( f32 * ) ( ( u8 * ) arg0 + 0x34 ) ;
-s16 * position = ( s16 * ) ( * ( u8 * * ) ( ( u8 * ) arg0 + 0x64 ) + 0xC ) ;
+u8 * base = *(u8 **)((u8 *)arg0 + 0x64) ;
+s32 rawY ;
+
 f32 x , y , z , xx , yx , zx , xy , yy , zy , xz , yz , zz , tx ;
-do { do { x = ( f32 ) position [ 0 ] ;
-xx = x * matrix [ 0 ] ;
-y = ( f32 ) position [ 1 ] ;
-yx = y * matrix [ 1 ] ;
-yy = y * matrix [ 4 ] ;
-xy = x * matrix [ 3 ] ;
-z = ( f32 ) position [ 2 ] ;
-zy = z * matrix [ 5 ] ;
-sp20 [ 1 ] = ( xy + yy + zy ) + matrix [ 10 ] ; } while (0);
-tx = matrix [ 9 ] ; } while (0);
-zx = z * matrix [ 2 ] ;
-xz = x * matrix [ 6 ] ;
-yz = y * matrix [ 7 ] ;
-zz = z * matrix [ 8 ] ;
+var_a0 = (s16 *)(base + 0xC) ; do { do { do {
+x = ( f32 ) var_a0 [ 0 ] ;
+xx = x * *(f32 *)((u8 *)arg0 + 0x34) ;
+rawY = var_a0 [ 1 ] ;
+} while (0);
+base = (u8 *)arg0 + 0x34 ;
+y = ( f32 ) rawY ;
+yx = y * ((f32 *)base) [ 1 ] ;
+do { xy = x * ((f32 *)base) [ 3 ] ; } while (0);
+yy = y * ((f32 *)base) [ 4 ] ;
+rawY = var_a0 [ 2 ] ; z = ( f32 ) rawY ;
+zy = z * ((f32 *)base) [ 5 ] ;
+sp20 [ 1 ] = ( xy + yy + zy ) + ((f32 *)base) [ 10 ] ; } while (0);
+tx = ((f32 *)base) [ 9 ] ; } while (0);
+zx = z * ((f32 *)base) [ 2 ] ;
+xz = x * ((f32 *)base) [ 6 ] ;
+yz = y * ((f32 *)base) [ 7 ] ;
+zz = z * ((f32 *)base) [ 8 ] ;
 xx = xx + yx;
 xx = xx + zx;
 xx = xx + tx;
 var_a3 = D_800698A0 ;
 var_a1 = 0 ;
-sp20 [ 2 ] = ( xz + yz + zz ) + matrix [ 11 ] ;
+sp20 [ 2 ] = ( xz + yz + zz ) + ((f32 *)base) [ 11 ] ;
 sp20 [ 0 ] = xx ;
 {
 {
@@ -134,8 +139,9 @@ mode = D_8006973C ;
 }
 if ( mode != 0 ) {
 void * temp_v0_2_a1 ;
+s32 sentinel = -1 ;
 u32 topBit = 0x80000000 ;
-f32 zero = 0.0f ;
+f32 zero ;
 s32 * lightCount = & D_80069838 ;
 var_a0 = ( s8 * ) var_a3 + 0x1E ;
 {
@@ -144,8 +150,9 @@ temp_v0_2_a1 = var_a2 + 0xA ;
 k80 = * ( f32 * ) 0x202480 ;
 k84 = * ( f32 * ) 0x202484 ;
 temp_ft0 = k84 ;
+zero = 0.0f ;
 k88 = * ( f32 * ) 0x202488 ;
-loop_6 : if ( ( * var_a3 != ( - 1 ) ) && ( temp_fv0 = sp20 [ 0 ] - ( * ( f32 * ) ( ( s8 * ) var_a0 + ( - 0x1A ) ) ) , sp10 [ 0 ] = temp_fv0 , temp_fv0_2 = sp20 [ 1 ] - ( * ( f32 * ) ( ( s8 * ) var_a0 + ( - 0x16 ) ) ) , sp10 [ 1 ] = temp_fv0_2 , temp_fv0f_2 = sp20 [ 2 ] - ( * ( f32 * ) ( ( s8 * ) var_a0 + ( - 0x12 ) ) ) , sp10 [ 2 ] = temp_fv0f_2 , temp_fv1 = ( temp_fv0 * temp_fv0 ) + ( temp_fv0_2 * temp_fv0_2 ) + ( temp_fv0f_2 * temp_fv0f_2 ) , temp_fv0_3 = ( * ( f32 * ) ( ( s8 * ) var_a0 + ( - 0xA ) ) ) , ( temp_fv1 < temp_fv0_3 ) ) ) {
+loop_6 : if ( ( * var_a3 != sentinel ) && ( temp_fv0 = sp20 [ 0 ] - ( * ( f32 * ) ( ( s8 * ) var_a0 + ( - 0x1A ) ) ) , sp10 [ 0 ] = temp_fv0 , temp_fv0_2 = sp20 [ 1 ] - ( * ( f32 * ) ( ( s8 * ) var_a0 + ( - 0x16 ) ) ) , sp10 [ 1 ] = temp_fv0_2 , temp_fv0f_2 = sp20 [ 2 ] - ( * ( f32 * ) ( ( s8 * ) var_a0 + ( - 0x12 ) ) ) , sp10 [ 2 ] = temp_fv0f_2 , temp_fv1 = ( temp_fv0 * temp_fv0 ) + ( temp_fv0_2 * temp_fv0_2 ) + ( temp_fv0f_2 * temp_fv0f_2 ) , temp_fv0_3 = ( * ( f32 * ) ( ( s8 * ) var_a0 + ( - 0xA ) ) ) , ( temp_fv1 < temp_fv0_3 ) ) ) {
 u32 component ;
 temp_fv0f_2 = k80 - temp_fv1 / temp_fv0_3 ;
 temp_fv0_4 = ( f32 ) * ( ( u8 * ) var_a0 + ( - 2 ) ) * temp_fv0f_2 ;
@@ -206,3 +213,5 @@ goto loop_6 ;
 }
 }
 }
+
+

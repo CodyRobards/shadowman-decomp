@@ -23,6 +23,7 @@ typedef struct {
 } Rec_func_8029DB24;
 
 void func_8029DB24(void *arg0) {
+  void *__repair_entry_var_t0;
     s32 *p8007BB24;
     s32 *__repair_phase_p8007BB24;
     u8 sp[8];
@@ -30,12 +31,7 @@ void func_8029DB24(void *arg0) {
     f32 temp_fs0;
     f32 temp_fs0f;
     f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
     f32 temp_fv0f_3;
-    f32 temp_fv0f_4;
     f32 temp_fv1;
     f32 temp_fv1_2;
     f32 temp_fv1f;
@@ -58,32 +54,35 @@ void func_8029DB24(void *arg0) {
     u32 var_t2;
     void *temp_a0;
     void *temp_a2;
+void *__repair_phase_temp_a2;
     void *temp_a3;
     void *temp_v0;
-    void *temp_v0_2;
     void *temp_v1_2;
     void *var_a2;
     void *var_s1;
     void *var_t0;
 
     if (D_8007BB24 != NULL) {
-        temp_fv0 = (*(const f32 *)((s8 *)arg0 + 0x58));
+        do { temp_fv1 = (*(const f32 *)((s8 *)arg0 + 0x58)); } while (0);
         c215CFC = *(f32 *)0x215CFC;
         do {
             p8007BB24 = D_8007BB24;
             temp_a2 = (void *)(p8007BB24); temp_a2 = (void *)((char *)temp_a2 + (s32)((((*(const s8 *)((s8 *)arg0 + 0x73)) * 0x1E04) + 8)));
         } while (0);
-        (((Rec_func_8029DB24 *) arg0)->m58) = (f32) (temp_fv0 + c215CFC);
-        temp_fv0f = *(f32 *)0x215D00;
-        if (temp_fv0f <= temp_fv0) {
-            (((Rec_func_8029DB24 *) arg0)->m58) = temp_fv0f;
+        temp_fv0 = temp_fv1 + c215CFC;
+        (((Rec_func_8029DB24 *) arg0)->m58) = temp_fv0;
+        c215CFC = *(f32 *)0x215D00;
+        if (c215CFC <= temp_fv1) {
+            (((Rec_func_8029DB24 *) arg0)->m58) = c215CFC;
         }
-        temp_fv0_2 = (*(const f32 *)((s8 *)arg0 + 0x58));
-        temp_fv0f_2 = *(f32 *)0x215D04;
-        if (temp_fv0f_2 > temp_fv0_2) {
-            var_s2 = (s32) temp_fv0_2 - 1;
+        temp_fv0 = (*(const f32 *)((s8 *)arg0 + 0x58));
+        c215CFC = *(f32 *)0x215D04;
+        if (!(c215CFC <= temp_fv0)) {
+            var_s2 = (s32) temp_fv0 - 1;
         } else {
-            var_s2 = ((s32) (temp_fv0_2 - temp_fv0f_2) | 0x80000000) - 1;
+            temp_fv0 -= c215CFC;
+            var_a1_2 = (s32)temp_fv0 | 0x80000000;
+            var_s2 = var_a1_2 - 1;
         }
         if (var_s2 >= 2U) {
             temp_fv1f = (*(const f32 *)((s8 *)arg0 + 0x50));
@@ -124,15 +123,17 @@ block_13:
                         __repair_phase_p8007BB24 = D_8007BB24;
                         var_t1 = *__repair_phase_p8007BB24;
                         var_a1_2 = 0;
-                        temp_v0_2 = var_s1 + (var_t1 * 0xC);
-                        var_fv0f = (*(const f32 *)((s8 *)temp_v0_2 + 0));
-                        var_fv1_2 = (*(const f32 *)((s8 *)temp_v0_2 + 4));
-                        var_fv0_2 = (*(const f32 *)((s8 *)temp_v0_2 + 8));
+                        __repair_phase_temp_a2 = var_s1 + (var_t1 * 0xC);
+                        var_fv0f = (*(const f32 *)((s8 *)__repair_phase_temp_a2 + 0));
+                        var_fv1_2 = (*(const f32 *)((s8 *)__repair_phase_temp_a2 + 4));
+                        var_fv0_2 = (*(const f32 *)((s8 *)__repair_phase_temp_a2 + 8));
                         var_ft1 = var_fv0f;
                         var_ft0f = var_fv1_2;
                         var_ft0 = var_fv0_2;
                         if (var_s2 != 0) {
-                            var_t0 = temp_v0_2;
+                            f32 temp_fv0f_a1;
+                            f32 temp_fv0_a1;
+                            var_t0 = __repair_phase_temp_a2;
                             var_a2 = temp_v0;
                             __repair_rows: {
                                 var_t0 += 0xC;
@@ -148,19 +149,21 @@ block_13:
                                     var_t0 = var_s1;
                                     var_t1 = 0;
                                 }
-                                do { var_fv1f -= temp_fs0; } while (0);
-                                { temp_fv0f_4 = (*(const f32 *)((s8 *)var_t0 + 0)); }
-                                temp_fv1_2 = (*(const f32 *)((s8 *)var_t0 + 4));
-                                do { var_fv0f = temp_fv0f_4 + var_fv1f; } while (0);
-                                temp_fv0_3 = (*(const f32 *)((s8 *)var_t0 + 8));
-                                var_fv0_2 = temp_fv0_3 + var_fv1f;
+                                do { do { do { do { var_fv1f -= temp_fs0; } while (0); } while (0); } while (0); } while (0);
+                                { { void *__fence_var_t0; do { __fence_var_t0 = __repair_entry_var_t0; } while (0); temp_fv0f_a1 = (*(const f32 *)((s8 *)__fence_var_t0 + 0)); } }
+                                __repair_entry_var_t0 = var_t0;
+                                { void *__fence_var_t0; do { __fence_var_t0 = var_t0; } while (0); temp_fv1_2 = (*(const f32 *)((s8 *)__fence_var_t0 + 4)); }
+                                var_fv0f = temp_fv0f_a1 + var_fv1f;
+                                { void *__fence_var_t0; do { __fence_var_t0 = var_t0; } while (0); temp_fv0_a1 = (*(const f32 *)((s8 *)__fence_var_t0 + 8)); }
+                                var_fv0_2 = temp_fv0_a1;
+                                var_fv0_2 += var_fv1f;
                                 var_fv1_2 = temp_fv1_2 + var_fv1f;
-                                var_ft1 = temp_fv0f_4 - var_fv1f;
+                                var_ft1 = temp_fv0f_a1 - var_fv1f;
                                 var_t2 += 1;
                                 var_a1_2 += 4;
                                 temp_a0 = var_a2 + 0x20;
                                 temp_v1_2 = var_a2 + 0x30;
-                                var_ft0 = temp_fv0_3 - var_fv1f;
+                                var_ft0 = temp_fv0_a1 - var_fv1f;
                                 var_ft0f = temp_fv1_2 - var_fv1f;
                                 (((Rec_func_8029DB24 *) var_a2)->m20) = (s16) (s32) var_ft1;
                                 (((Rec_func_8029DB24 *) temp_a0)->m2) = (s16) (s32) var_ft0f;

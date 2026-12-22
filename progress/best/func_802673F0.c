@@ -96,7 +96,7 @@ void func_802673F0(Obj_673F0 *obj)
   x = obj->vel.x;
   y = obj->vel.y;
   z = obj->vel.z;
-  row = &D_80075518.unk30[D_80075518.unk4];
+  row = ((__typeof__(&(D_80075518.unk30)[0])) ((D_80075518.unk4) * sizeof((D_80075518.unk30)[0]) + (u32) (D_80075518.unk30)));
   decay = func_8011BA50(row->unk24, D_80074BB0.dt);
   func_802399E4(D_80075568.unk18);
   func_80239A3C(D_80075568.unk1C);
@@ -106,9 +106,9 @@ void func_802673F0(Obj_673F0 *obj)
     func_8023A0DC(row->unkC, row->unk10, row->unk14, &dir, mtx);
     s = weight673F0(row->unk24, decay);
     sx = x * decay;
+    dx = s * dir.x;
     sy = y * decay;
     sz = z * decay;
-    dx = s * dir.x;
     do { do { dy = (temp = s * dir.y); } while (0); dz = s * dir.z; } while (0);
     D_80030E40.value = 0;
 
@@ -116,7 +116,7 @@ void func_802673F0(Obj_673F0 *obj)
     obj->vel.y = (y = sy + dy);
     obj->vel.z = (z = sz + dz);
   }
-  D_800453D8.unk1C.x = obj->vel.x * D_80074BC0;
+  D_800453D8.unk1C.x = D_80074BC0 * obj->vel.x;
   D_800453D8.unk1C.y = obj->vel.y * D_80074BC0;
   D_800453D8.unk1C.z = obj->vel.z * D_80074BC0;
   scale673F0(&D_8007BE68, *((f32 *) 0x20DF2C));

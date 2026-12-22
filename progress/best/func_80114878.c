@@ -38,7 +38,10 @@ extern u8 D_8004EF40[];
 extern u8 D_8004F060[];
 s32 func_80114878(void *queue, Pak *pak, s32 channel)
 {
-  u8 probe[32];
+  union {
+    u8 probe[32];
+    volatile u16 address;
+  } scratch;
   MotorPacket packet;
   MotorPacket *pkt;
   MotorPacket *pkt_1;
@@ -46,20 +49,24 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
   s32 lit_80;
   s32 lit_FE;
   s32 i;
+s32 __repair_phase_i;
   u8 *bytes;
   u8 *bytes_1;
   u8 *fill0;
   u8 *fill1;
   u32 *words;
+u32 *__repair_phase_words;
   u8 *start;
   u8 *stop;
+  u32 *startWords;
+  u32 *stopWords;
   pak->queue = queue;
   pak->channel = channel;
   pak->status = 0;
   pak->activeBank = 0x80;
   lit_FE = 0xFE;
   i = 31;
-  bytes_1 = &probe[31];
+  bytes_1 = &scratch.probe[31];
   do
   {
     *bytes_1 = lit_FE;
@@ -67,16 +74,16 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
     --bytes_1;
   }
   while (i >= 0);
-  ret = func_80115120(queue, channel, 0x400, probe, 0);
+  ret = func_80115120(queue, channel, 0x400, scratch.probe, 0);
   if (ret == 2)
   {
-    ret = func_80115120(queue, channel, 0x400, probe, 0);
+    ret = func_80115120(queue, channel, 0x400, scratch.probe, 0);
   }
   if (ret != 0)
   {
     return ret;
   }
-  ret = func_80114D60(queue, channel, 0x400, probe);
+  ret = func_80114D60(queue, channel, 0x400, scratch.probe);
   if (ret == 2)
   {
     ret = 4;
@@ -85,13 +92,13 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
   {
     return ret;
   }
-  if (probe[31] == 0xFE)
+  if (scratch.probe[31] == 0xFE)
   {
     return 11;
   }
   lit_80 = 0x80;
   i = 31;
-  bytes = &probe[31];
+  bytes = &scratch.probe[31];
   do
   {
     *bytes = lit_80;
@@ -99,16 +106,16 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
     --bytes;
   }
   while (i >= 0);
-  ret = func_80115120(queue, channel, 0x400, probe, 0);
+  ret = func_80115120(queue, channel, 0x400, scratch.probe, 0);
   if (ret == 2)
   {
-    ret = func_80115120(queue, channel, 0x400, probe, 0);
+    ret = func_80115120(queue, channel, 0x400, scratch.probe, 0);
   }
   if (ret != 0)
   {
     return ret;
   }
-  ret = func_80114D60(queue, channel, 0x400, probe);
+  ret = func_80114D60(queue, channel, 0x400, scratch.probe);
   if (ret == 2)
   {
     ret = 4;
@@ -117,7 +124,7 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
   {
     return ret;
   }
-  if (probe[31] != 0x80)
+  if (scratch.probe[31] != 0x80)
   {
     return 11;
   }
@@ -132,7 +139,9 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
     do
     {
       u8 *f1 = D_8004F060;
-      i[f0] = fill;
+      u32 offset = i;
+      offset += (u32) f0;
+      *(u8 *) offset = fill;
       i[f1] = 0;
       i++;
     }
@@ -141,24 +150,29 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
   pkt_1 = &packet;
   fill0 = D_8004EF40;
   start = (u8 *) D_8004EE40[channel];
+  startWords = D_8004EE40[channel];
   i = 14;
   words = (u32 *) (start + 0x38);
-  do
+  do { do
   {
     *words = 0;
     --i;
     --words;
   }
   while (i >= 0);
-  ((u32 *) start)[15] = 1;
+  startWords[15] = 1;
   pkt_1->dummy = 0xFF;
   pkt_1->txsize = 0x23;
   pkt_1->rxsize = 1;
   pkt_1->command = 3;
-  packet.address = (0x600 << 5) | (func_801154E0(0x600) & 0xFF);
+  {
+    u8 crc = func_801154E0(0x600);
+    scratch.address = 0x600;
+    packet.address = (scratch.address << 5) | crc;
+  }
   pkt_1->dataCrc = 0xFF;
-  i = 0;
-  do
+  i = 0; } while (0);
+  do { do
   {
     pkt_1->data[i] = *(fill0++);
     i++;
@@ -177,29 +191,34 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
   pkt = &packet;
   fill1 = D_8004F060;
   stop = (u8 *) D_8004EF60[channel];
+  stopWords = D_8004EF60[channel];
   i = 14;
-  words = (u32 *) (stop + 0x38);
+  __repair_phase_words = (u32 *) (stop + 0x38);
   do
   {
-    *words = 0;
+    *__repair_phase_words = 0;
     --i;
-    --words;
+    --__repair_phase_words;
   }
-  while (i >= 0);
-  ((u32 *) stop)[15] = 1;
+  while (i >= 0); } while (0);
+  stopWords[15] = 1;
   pkt->dummy = 0xFF;
   pkt->txsize = 0x23;
   pkt->rxsize = 1;
   pkt->command = 3;
-  pkt->address = ((char) (0x600 << 5)) | (func_801154E0(0x600) & 0xFF);
+  {
+    u8 crc = func_801154E0(0x600);
+    scratch.address = 0x600;
+    packet.address = (scratch.address << 5) | crc;
+  }
   pkt->dataCrc = 0xFF;
-  i = 0;
+  __repair_phase_i = 0;
   do
   {
-    pkt->data[i] = *(fill1++);
-    i++;
+    pkt->data[__repair_phase_i] = *(fill1++);
+    __repair_phase_i++;
   }
-  while (i < 32);
+  while (__repair_phase_i < 32);
   do
   {
     if (channel != 0)
@@ -219,4 +238,6 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
   return 0;
 
 }
+
+
 

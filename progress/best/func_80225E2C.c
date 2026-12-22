@@ -48,43 +48,6 @@ extern Clip80225 *D_800619D8;
 extern Model80225 *D_80061A10;
 s32 func_80224820(Model80225 *, u16, u16);
 
-static inline void updateFace80225(Face80225 *face, s32 index)
-{
-    u16 prev = D_80059200[face->material];
-    Material80225 *material;
-    s32 nextCount;
-    s32 materialIndex;
-
-    face->previous = prev;
-    if ((s16)prev == -1) {
-        material = &D_8002C1B0[face->material];
-        switch (material->type) {
-        case 0:
-            material->previous = D_80059400;
-            nextCount = D_800591F0;
-            materialIndex = face->material;
-            D_800591F0 = nextCount + 13;
-            D_80059400 = materialIndex;
-            break;
-        case 1:
-            material->previous = D_80059402;
-            nextCount = D_800591F2;
-            materialIndex = face->material;
-            D_800591F2 = nextCount + 7;
-            D_80059402 = materialIndex;
-            break;
-        case 2:
-            material->previous = D_80059404;
-            nextCount = D_800591F4;
-            materialIndex = face->material;
-            D_800591F4 = nextCount + 13;
-            D_80059404 = materialIndex;
-            break;
-        }
-    }
-    D_80059200[face->material] = index;
-}
-
 void func_80225E2C(Region80225 *region, u8 checkClip)
 {
     Model80225 *model;
@@ -98,6 +61,7 @@ void func_80225E2C(Region80225 *region, u8 checkClip)
     Face80225 *face;
     Plane80225 *plane;
     Index80225 *entry;
+    Material80225 *material;
     s32 count;
     s32 mask;
 
@@ -135,13 +99,48 @@ void func_80225E2C(Region80225 *region, u8 checkClip)
                         count = face->count;
                         if (count != 0) {
                             do {
+                                --count;
                                 mask &= D_800619D8[entry->vertex - region->vertexStart].flags;
                                 entry++;
-                            } while (--count != 0);
+                            } while (count != 0);
                         }
                         if (mask == 0) {
-                            total += face->count;
-                            updateFace80225(face, faceIndex);
+                            {
+                                u16 prev = D_80059200[face->material];
+                                s32 faceCount = face->count;
+                                s32 nextCount;
+                                s32 materialIndex;
+                            
+                                face->previous = prev;
+                                total += faceCount;
+                                if ((s16)prev == -1) {
+                                    material = face->material + D_8002C1B0;
+                                    switch (material->type) {
+                                    case 0:
+                                        material->previous = D_80059400;
+                                        nextCount = D_800591F0;
+                                        materialIndex = face->material;
+                                        D_800591F0 = nextCount + 13;
+                                        D_80059400 = materialIndex;
+                                        break;
+                                    case 1:
+                                        material->previous = D_80059402;
+                                        nextCount = D_800591F2;
+                                        materialIndex = face->material;
+                                        D_800591F2 = nextCount + 7;
+                                        D_80059402 = materialIndex;
+                                        break;
+                                    case 2:
+                                        material->previous = D_80059404;
+                                        nextCount = D_800591F4;
+                                        materialIndex = face->material;
+                                        D_800591F4 = nextCount + 13;
+                                        D_80059404 = materialIndex;
+                                        break;
+                                    }
+                                }
+                                D_80059200[face->material] = faceIndex;
+                            }
                         }
                     }
                 }
@@ -157,8 +156,42 @@ void func_80225E2C(Region80225 *region, u8 checkClip)
                 if (!(face->flags & 4)) {
                     plane = &model->planes[face->plane];
                     if (!(plane->x*x + plane->y*y + plane->z*z + plane->d >= 0.0f)) {
-                        total += face->count;
-                        updateFace80225(face, faceIndex);
+                        {
+                            u16 prev = D_80059200[face->material];
+                            s32 faceCount = face->count;
+                            s32 nextCount;
+                            s32 materialIndex;
+                        
+                            face->previous = prev;
+                            total += faceCount;
+                            if ((s16)prev == -1) {
+                                material = face->material + D_8002C1B0;
+                                switch (material->type) {
+                                case 0:
+                                    material->previous = D_80059400;
+                                    nextCount = D_800591F0;
+                                    materialIndex = face->material;
+                                    D_800591F0 = nextCount + 13;
+                                    D_80059400 = materialIndex;
+                                    break;
+                                case 1:
+                                    material->previous = D_80059402;
+                                    nextCount = D_800591F2;
+                                    materialIndex = face->material;
+                                    D_800591F2 = nextCount + 7;
+                                    D_80059402 = materialIndex;
+                                    break;
+                                case 2:
+                                    material->previous = D_80059404;
+                                    nextCount = D_800591F4;
+                                    materialIndex = face->material;
+                                    D_800591F4 = nextCount + 13;
+                                    D_80059404 = materialIndex;
+                                    break;
+                                }
+                            }
+                            D_80059200[face->material] = faceIndex;
+                        }
                     }
                 }
                 faceIndex++;

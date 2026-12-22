@@ -66,8 +66,12 @@ void func_8026D250(void)
     f32 tex = 0.0f;
     f32 zero;
     f32 red, green, blue;
-    f32 du, dr, dg, db;
+    f32 du, dr, dg;
     f32 bias, scale;
+    u8 *displayBuffer;
+    RibbonShade *initialR, *initialG, *initialB;
+    RibbonPoint *initialPoints;
+    f32 *initialU;
 
     frame.done = 0; 
     *(Float4 *)frame.v = *(Float4 *)D_20E514;
@@ -79,22 +83,28 @@ void func_8026D250(void)
     if (D_80030F74 == 0)
         return;
 
-    D_8002C1B0 = func_80296738(12);
+    displayBuffer = func_80296738(12);
     zero = tex;
-    frame.rPtr = &frame.r;
-    frame.gPtr = &frame.g;
-    frame.bPtr = &frame.b;
-    frame.pointsPtr = frame.points;
-    frame.uPtr = frame.u;
+    initialR = &frame.r;
+    initialG = &frame.g;
+    initialB = &frame.b;
+    initialPoints = frame.points;
+    frame.rPtr = initialR;
+    initialU = frame.u;
     cursor = (u8 *)D_80075B48;
     nextOffset = 0x10;
     frame.i = 0;
     du = *(f32 *)0x20E52C;
     scale = *(f32 *)0x20E530;
     bias = *(f32 *)0x20E534;
+    frame.gPtr = initialG;
+    frame.bPtr = initialB;
     dr = (frame.end.r - frame.start.r) * scale;
+    frame.pointsPtr = initialPoints;
+    frame.uPtr = initialU;
     dg = (frame.end.g - frame.start.g) * scale;
-    db = (frame.end.b - frame.start.b) * scale;
+    D_8002C1B0 = displayBuffer;
+    scale = (frame.end.b - frame.start.b) * scale;
     do {
   u32 temp;
         temp = frame.i;
@@ -103,8 +113,14 @@ void func_8026D250(void)
         } else {
             RibbonEdge *edge;
             f32 intensity;
-            edge = (RibbonEdge *)cursor;
-            do { do { intensity = edge->intensity; } while (0); } while (0);
+            loop_goto_1:
+            {
+ do { do { intensity = (edge = (RibbonEdge *)cursor)->intensity; } while (0); } while (0);
+            }
+            if (0)
+            {
+                goto loop_goto_1;
+            }
             if (!(intensity <= zero)
                 || !(((RibbonEdge *)((u8 *)data_80075B48 + nextOffset))->intensity <= zero)) {
                 RibbonEdge *next;
@@ -115,8 +131,14 @@ void func_8026D250(void)
 
                 frame.r.word = (s32)red;
                 frame.g.word = (s32)green;
-                frame.b.word = (s32)blue;
-                frame.points[0] = edge->point;
+                loop_goto_2:
+                {
+ frame.b.word = (s32)blue; do { do { frame.points[0] = edge->point; } while (0); } while (0);
+                }
+                if (0)
+                {
+                    goto loop_goto_2;
+                }
                 frame.points[1] = ((RibbonEdge *)((u8 *)edge + 0x1E0))->point;
                 next = (RibbonEdge *)((u8 *)D_80075B48 + nextOffset); do { } while (0);
                 nextTex = tex + du;
@@ -133,12 +155,12 @@ void func_8026D250(void)
                 frame.colors[0].r = rp->bytes[3];
                 green += dg;
                 frame.colors[0].g = gp->bytes[3];
-                blue += db;
+                blue += scale;
                 frame.colors[0].b = bp->bytes[3];
                 frame.r.word = (s32)red;
                 frame.g.word = (s32)green;
                 frame.b.word = (s32)blue;
-                frame.colors[3].r = rp->bytes[3];
+                do { frame.colors[3].r = rp->bytes[3]; } while (0); (void)&alpha;
                 alpha = intensity * *(f32 *)0x20E538;
                 frame.colors[3].g = gp->bytes[3];
                 frame.colors[3].b = bp->bytes[3];
@@ -160,15 +182,15 @@ void func_8026D250(void)
                     j = 0;
                     p = frame.pointsPtr;
                     c = frame.colors;
-                    s = frame.uPtr;
+                    do { s = frame.uPtr; } while (0);
                     t = frame.v;
                     out = output;
                     loop_0: {
+                        j++;
                         func_80222BA8(out, p->x, p->y, p->z, 0, *s++, *t++, c->r, c->g, c->b,
                                      frame.shade.bytes[3], D_8002C1B0 + 0x10);
                         c++;
                         p++;
-                        j++;
                     } do { out += 0x10; if (j < 4) { goto loop_0; } } while (0);
                     if (D_8002C1B0 != 0)
                         func_8021E81C(output, 0, 0, 4, 0, (u32 *)(D_8002C1B0 + 0x10));
@@ -176,7 +198,7 @@ void func_8026D250(void)
                     if (((*__base_D_8007DB78)).paused == 0) {
                         f32 intensity0;
                         f32 intensity1;
-                        intensity0 = edge->intensity;
+                        do { do { do { intensity0 = edge->intensity; } while (0); } while (0); } while (0);
                         if (intensity0 > zero)
                             edge->intensity = intensity0 - ((*__base_D_8007DB78)).dt * *(f32 *)0x20E53C;
                         intensity1 = ((RibbonEdge *)((u8 *)edge + 0x1E0))->intensity;
@@ -193,7 +215,7 @@ void func_8026D250(void)
                 }
             }
         }
-        cursor += sizeof(RibbonEdge);
+        do { cursor += sizeof(RibbonEdge); } while (0);
         nextOffset += sizeof(RibbonEdge);
         frame.i++;
     } while (frame.done == 0);

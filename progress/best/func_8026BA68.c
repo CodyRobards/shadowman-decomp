@@ -254,8 +254,8 @@ void func_8026BA68(s32 arg0) {
                 break;
             }
             i = 0;
-            half = F32(0x20E430);
             two32 = *(f64 *)0x20E428;
+            half = F32(0x20E430);
             for (;;) {
                 f32 a;
                 f64 d = i;

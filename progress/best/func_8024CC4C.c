@@ -222,16 +222,22 @@ void func_8024CC4C(Object *obj)
         Vec *offsetPtr = &offset;
         oy = offsetPtr->y; oz = offsetPtr->z;
       }
-      basis = actor->basis; result.x = (oy * basis[0][1]) + (oz * basis[0][2]); result.y = (oy * basis[1][1]) + (oz * basis[1][2]); result.z = (oy * basis[2][1]) + (oz * basis[2][2]); result.x += actor->pos.x; result.y += actor->pos.y; result.z += actor->pos.z;
+      basis = actor->basis; result.x = (oy * basis[0][1]) + (oz * basis[0][2]); result.y = (oy * basis[1][1]) + (oz * basis[1][2]); result.z = (oy * basis[2][1]) + (oz * basis[2][2]); result.x += actor->pos.x; result.y += actor->pos.y;
+      {
+        f32 finalZ;
+        f32 xDiff;
+        f32 yDiff;
+        f32 zDiff;
+        finalZ = result.z + actor->pos.z;
+        do { xDiff = result.x - cam->pos.x; yDiff = result.y - cam->pos.y; } while (0);
+        D_8007BE08.x = xDiff;
+        zDiff = finalZ - cam->pos.z;
+        D_8007BE08.y = yDiff;
+        result.z = finalZ;
+        { Camera *__fence_cam; do { __fence_cam = cam; } while (0); __fence_cam->pos = result; }
+        D_8007BE08.z = zDiff;
+      }
     }
-    newX = result.x - cam->pos.x;
-    newY = result.y - cam->pos.y;
-    delta = &D_8007BE08;
-    delta->x = newX;
-    deltaZ = result.z - cam->pos.z;
-    cam->pos = result;
-    delta->y = newY;
-    delta->z = deltaZ;
   }
   else
   {

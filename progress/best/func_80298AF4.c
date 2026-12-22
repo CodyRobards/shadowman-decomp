@@ -19,9 +19,9 @@ typedef struct { f32 v[3]; } TrailVector;
 
 void func_80298AF4(void *arg0)
 {
-    s32 size;
+    
     void *p8002C1B0;
-    f32 *origin;
+    f32 *origin, zStep;
 
   f32 sp30[3];
   f32 sp40[3];
@@ -61,7 +61,6 @@ void func_80298AF4(void *arg0)
   void *temp_v1;
   void *temp_v1_2;
   void *temp_v1_3;
-  void *temp_v1_4;
   void *temp_v1_5;
   void *var_a2;
   void *var_a2_2;
@@ -88,21 +87,14 @@ void func_80298AF4(void *arg0)
     *((f32 *) inline_fn((s8 *) arg0, 0x1C)) = (f32) ((*((f32 *) inline_fn((s8 *) arg0, 0x10))) - (*((f32 *) inline_fn((s8 *) arg0, 4))));
     *((f32 *) inline_fn((s8 *) arg0, 0x20)) = (f32) ((*((f32 *) inline_fn((s8 *) arg0, 0x14))) - (*((f32 *) inline_fn((s8 *) arg0, 8))));
   }
-  *((f32 *) inline_fn((s8 *) arg0, 0)) = (f32) ((*((f32 *) inline_fn((s8 *) arg0, 0))) + ((*((f32 *) inline_fn((s8 *) arg0, 0x18))) * (*((f32 *) inline_fn((s8 *) (&D_8007DB78), 0x14)))));
-  *((f32 *) inline_fn((s8 *) arg0, 4)) = (f32) ((*((f32 *) inline_fn((s8 *) arg0, 4))) + ((*((f32 *) inline_fn((s8 *) arg0, 0x1C))) * (*((f32 *) inline_fn((s8 *) (&D_8007DB78), 0x14)))));
+  *((f32 *) inline_fn((s8 *) arg0, 0)) = (f32) ((*((f32 *) inline_fn((s8 *) arg0, 0))) + ((*((f32 *) inline_fn((s8 *) arg0, 0x18))) * (*((volatile f32 *) inline_fn((s8 *) (&D_8007DB78), 0x14)))));
+  *((f32 *) inline_fn((s8 *) arg0, 4)) = (f32) ((*((f32 *) inline_fn((s8 *) arg0, 4))) + ((*((f32 *) inline_fn((s8 *) arg0, 0x1C))) * (*((volatile f32 *) inline_fn((s8 *) (&D_8007DB78), 0x14)))));
+  zStep = ((*((f32 *) inline_fn((s8 *) arg0, 0x20))) * (*((volatile f32 *) inline_fn((s8 *) (&D_8007DB78), 0x14))));
   temp_f20_2 = *((f32 *) 0x2159F0);
   temp_f22 = *((f32 *) 0x2159F4);
   temp_f21 = *((f32 *) 0x2159F8);
   var_s3 = 2;
-  do
-  {
-    do
-    {
-      *((f32 *) inline_fn((s8 *) arg0, 8)) = (f32) ((*((f32 *) inline_fn((s8 *) arg0, 8))) + ((*((f32 *) inline_fn((s8 *) arg0, 0x20))) * (*((f32 *) inline_fn((s8 *) (&D_8007DB78), 0x14)))));
-    }
-    while (0);
-  }
-  while (0);
+  ((f32 *)arg0)[2] += zStep;
   do
   {
     sp50[0] = ((*((f32 *) inline_fn((s8 *) arg0, 0x18))) * func_8022EC3C(temp_f20_2)) * temp_f22;
@@ -151,13 +143,9 @@ void func_80298AF4(void *arg0)
       do
       {
         temp_f0 = func_8022EBE8(temp_f20_3);
-        size_a1 = var_s3 - 1;
-        do
-        {
-          temp_s0 = inline_fn(temp_s5, size_a1 * 0xC);
-        }
-        while (0);
         temp_s1 = inline_fn(temp_s5, var_s3 * 0xC);
+        size_a1 = var_s3 - 1;
+        temp_s0 = inline_fn(temp_s5, size_a1 * 0xC);
         *((f32 *) inline_fn((s8 *) temp_s1, 8)) = (f32) ((*((f32 *) inline_fn((s8 *) temp_s0, 8))) + temp_f0);
         *((f32 *) inline_fn((s8 *) temp_s1, 0xC)) = (f32) ((*((f32 *) inline_fn((s8 *) temp_s0, 0xC))) + func_8022EBE8(temp_f20_3));
         var_s3 = size_a1;
@@ -172,12 +160,11 @@ void func_80298AF4(void *arg0)
       D_8002C1B0 = temp_v0_3;
       if (temp_v0_3 != NULL)
       {
-        temp_v0_4 = func_8021E37C(((*((u32 *) inline_fn((s8 *) temp_s5, 4))) - 1) * 4);
-        var_s3_3 = 1;
-        if (temp_v0_4 != NULL)
+        temp_v0_4_copy = func_8021E37C(((*((u32 *) inline_fn((s8 *) temp_s5, 4))) - 1) * 4);
+        if (temp_v0_4_copy != NULL)
         {
-          temp_v0_4_copy = temp_v0_4;
-          sp70 = *(TrailVector *)inline_fn(temp_s5, 8);
+          do {  var_s3_3 = 1; } while (0);
+          do { sp70 = *(TrailVector *)inline_fn(temp_s5, 8); } while (0);
           sp60 = sp70;
           temp_f5 = *((f32 *) 0x215A04);
           sp60.v[0] += temp_f5;
@@ -189,8 +176,12 @@ void func_80298AF4(void *arg0)
           var_a1 = 0;
           if (var_s3_3 < *((u32 *)inline_fn(temp_s5, 4)))
           {
-            var_a2 = temp_v0_4_copy;
-            var_a3 = inline_fn(temp_s5, 0xC);
+            do { do { do { var_a2 = temp_v0_4_copy; } while (0); } while (0); } while (0);
+            do
+            {
+              var_a3 = inline_fn(temp_s5, 0xC);
+            }
+            while (0);
             loop_2: {
               origin = D_8005EA2C;
               *((s16 *) inline_fn((s8 *) var_a2, 0)) = (s16) ((s32) (sp60.v[0] - (*((f32 *) inline_fn((s8 *) origin, 0)))));
@@ -216,7 +207,11 @@ void func_80298AF4(void *arg0)
               *((s16 *) inline_fn((s8 *) temp_v1_2, 2)) = (s16) ((s32) (sp70.v[1] - (*((f32 *) inline_fn((s8 *) origin, 4)))));
               *((s16 *) inline_fn((s8 *) temp_v1_2, 4)) = (s16) ((s32) (sp70.v[2] - (*((f32 *) inline_fn((s8 *) origin, 8)))));
               *((s16 *) inline_fn((s8 *) var_a2, 0x30)) = (s16) ((s32) (sp60.v[0] - (*((f32 *) inline_fn((s8 *) origin, 0)))));
-              temp_v1_3 = inline_fn(var_a2, 0x30);
+              do
+              {
+                temp_v1_3 = inline_fn(var_a2, 0x30);
+              }
+              while (0);
               *((s16 *) inline_fn((s8 *) temp_v1_3, 2)) = (s16) ((s32) (sp60.v[1] - (*((f32 *) inline_fn((s8 *) origin, 4)))));
               var_s3_3 += 1;
               var_a1 += 4;
@@ -229,32 +224,30 @@ void func_80298AF4(void *arg0)
           if (var_s3 < var_a1)
           {
             p8002C1B0 = D_8002C1B0;
-            var_a2_2 = temp_v0_4_copy;
+            do { do { do { do { var_a2_2 = temp_v0_4_copy; } while (0); } while (0); } while (0); } while (0);
             loop_3: {
-              temp_v1_4 = inline_fn(var_a2_2, 0x10);
+              do { temp_v1_3 = inline_fn(var_a2_2, 0x10); } while (0);
               *((volatile s16 *) inline_fn((s8 *) var_a2_2, 6)) = 0;
               *((volatile s16 *) inline_fn((s8 *) var_a2_2, 8)) = 0;
               *((s16 *) inline_fn((s8 *) var_a2_2, 0xA)) = 0;
-              do { size = 0xE39693FF; } while (0);
-              *((s32 *) inline_fn((s8 *) var_a2_2, 0xC)) = size;
-              *((volatile s16 *) inline_fn((s8 *) temp_v1_4, 6)) = 0;
-              *((volatile s16 *) inline_fn((s8 *) temp_v1_4, 0xA)) = 0;
-              *((s32 *) inline_fn((s8 *) temp_v1_4, 0xC)) = size;
+              do { var_s3_3 = 0xE39693FF; } while (0);
+              *((s32 *) inline_fn((s8 *) var_a2_2, 0xC)) = var_s3_3;
+              *((volatile s16 *) inline_fn((s8 *) temp_v1_3, 6)) = 0;
+              *((volatile s16 *) inline_fn((s8 *) temp_v1_3, 0xA)) = 0;
+              *((s32 *) inline_fn((s8 *) temp_v1_3, 0xC)) = var_s3_3;
               do {
-                  *((s16 *) inline_fn((s8 *) temp_v1_4, 8)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 4))))) << 6);
+                  *((s16 *) inline_fn((s8 *) temp_v1_3, 8)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 4))))) << 6);
                   temp_v1_5 = inline_fn(var_a2_2, 0x20);
               } while (0);
-              *((s16 *) inline_fn((s8 *) temp_v1_5, 6)) = 0;
-              temp_a0 = inline_fn(var_a2_2, 0x30);
-              *((s16 *) inline_fn((s8 *) temp_v1_5, 8)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 4))))) << 6);
+              do { *((s16 *) inline_fn((s8 *) temp_v1_5, 6)) = 0; temp_a0 = inline_fn(var_a2_2, 0x30); *((s16 *) inline_fn((s8 *) temp_v1_5, 8)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 4))))) << 6); } while (0);
               var_s3 += 4;
-              *((s32 *) inline_fn((s8 *) temp_v1_5, 0xC)) = size;
+              *((s32 *) inline_fn((s8 *) temp_v1_5, 0xC)) = var_s3_3;
               *((s16 *) inline_fn((s8 *) temp_v1_5, 0xA)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 5))))) << 6);
               *((s16 *) inline_fn((s8 *) temp_a0, 6)) = 0;
               *((s16 *) inline_fn((s8 *) temp_a0, 8)) = 0;
-              *((s32 *) inline_fn((s8 *) temp_a0, 0xC)) = size;
+              *((s32 *) inline_fn((s8 *) temp_a0, 0xC)) = var_s3_3;
               *((s16 *) inline_fn((s8 *) temp_a0, 0xA)) = (s16) (((s32) ((f32) (*((u8 *) inline_fn((s8 *) p8002C1B0, 5))))) << 6);
-              var_a2_2 += 0x40;
+              do { var_a2_2 += 0x40; } while (0);
             } if (var_s3 < var_a1) { goto loop_3; }
           }
           func_80222D10(temp_v0_4_copy, var_a1, 4, D_8002C1B0, 0);
@@ -263,6 +256,7 @@ void func_80298AF4(void *arg0)
     }
   }
 }
+
 
 
 

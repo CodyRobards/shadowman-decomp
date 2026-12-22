@@ -101,17 +101,17 @@ cmd_2_a1 = dl++; do {
 } while (0);
 }
                 if (!sprite->paletteType) {
-                    cmd1 = dl++;
+                    do { do { cmd1 = dl++; } while (0); } while (0);
                     cmd_2 = dl++;
-                    tile = dl++;
+                    do { do { tile = dl++; } while (0); } while (0);
                     w_f5 = 0xF5000100;
-                    load = dl++;
+                    do { load = dl++; } while (0);
                     lut = dl++;
                     w_e200 = 0x0703C000;
                 } else {
-                    cmd1 = dl++;
+                    do { do { cmd1 = dl++; } while (0); } while (0);
                     cmd_2 = dl++;
-                    tile = dl++;
+                    do { tile = dl++; } while (0);
                     w_f5 = 0xF5000100;
                     load = dl++;
                     lut = dl++;

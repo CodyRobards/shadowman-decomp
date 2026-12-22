@@ -52,14 +52,15 @@ extern char D_112530[], D_1128D4[], D_112E18[];
 u32 func_8010EED0(s32, s32, void *, s32, s32);
 void func_80112120(void *, s32, s32, s32);
 
-void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
+void func_80110C50(MotionState *state_in, MotionInput *input, void *heap) {
+  MotionState * state;
   u16 __repair_rateIndex_u16;
     s16 loop_literal0;
     MotionWord *words;
     MotionRow *row;
     MotionCurve *curve;
     s32 index, i, k, j, rateIndex;
-    u16 next;
+    s32 next;
     s32 span;
     s16 half;
     f32 rate, factor;
@@ -69,18 +70,24 @@ void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
     u8 count;
     s16 *values;
     u32 temp;
+  state = state_in;
 
     func_80112120(state, 0, (s32)D_112E18, 5);
     state->field04 = D_112530;
     state->field28 = D_1128D4;
-    switch (input->type) {
-    case 1: words = D_80027420; index = 2; break;
-    case 2: words = D_80027488; index = 2; break;
-    case 3: words = D_80027510; index = 2; break;
-    case 4: words = D_80027538; index = 2; break;
-    case 5: words = D_80027560; index = 2; break;
-    case 6: words = input->words; index = 2; break;
-    default: words = D_80027588; index = 2; break;
+    {
+        static void *keep[] = { &&case1, &&case2, &&case5, &&case3, &&case4, &&case6 };
+        u32 selector = input->type - 1;
+        if (selector >= 6) goto fallback;
+        goto *(void *)*(u32 *)(0x102180 + (selector << 2));
+case1: words = D_80027420; index = 2; goto selected;
+case2: words = D_80027488; index = 2; goto selected;
+case5: words = D_80027510; index = 2; goto selected;
+case3: words = D_80027538; index = 2; goto selected;
+case4: words = D_80027560; index = 2; goto selected;
+case6: words = input->words; index = 2; goto selected;
+fallback: words = D_80027588; index = 2;
+selected:;
     }
 
     count = state->rowCount = (u8)words[0].halves.lo;
@@ -102,25 +109,31 @@ void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
         scale = *(f64 *)0x102198;
         do {
             u16 temp2;
+            int temp3;
+            u16 temp4;
+            u16 temp5;
             row = &state->rows[(u16)i];
             row->start = words[(u16)index].word;
             row->end = words[(u16)(next = index + 1)].word;
-            temp2 = (u16)(next + 2);
+            temp5 = (u16)(next + 3);
+            temp4 = (u16)(next + 1);
+            temp3 = ((u16) next) + 2;
+            temp2 = (u16)temp3;
+            row->field0A = words[temp4].halves.lo;
             row->field08 = words[temp2].halves.lo;
-            row->field0A = words[(u16)(next + 1)].halves.lo;
-            row->field0C = words[(u16)(next + 3)].halves.lo;
-            rateIndex = next + 4; __repair_rateIndex_u16 = rateIndex;
+            row->field0C = words[temp5].halves.lo;
+            rateIndex = ((u16) next) + 4; __repair_rateIndex_u16 = rateIndex;
             { { if (words[rateIndex].word != 0) {
                 rate = (f32)words[__repair_rateIndex_u16].word * *(f32 *)0x1021A0;
                 span = row->end - row->start;
                 length = span;
                 row->rate = (rate + rate) / (f32)input->divisor;
                 factor = (f32)words[(u16)(next + 5)].word;
-                index = next + 6;
+                index = ((u16) next) + 6;
                 if (span < 0) {
                     length += *(f64 *)0x1021A8;
                 }
-                factor *= (f32)length * *(f32 *)0x1021B0;
+                factor *= *(f32 *)0x1021B0 * (f32)length;
                 row->field18 = 0;
                 row->field14 = *(f32 *)0x1021B4;
                 row->field1C = factor;
@@ -130,7 +143,7 @@ void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
                 row->buffer->active = 1;
             } else {
                 row->buffer = NULL;
-                index = next + 6;
+                index = ((u16) next) + 6;
             } } }
             if (words[(u16)index].word != 0) {
                 row->curve = (MotionCurve *)func_8010EED0(0, 0, heap, 1, sizeof(MotionCurve));

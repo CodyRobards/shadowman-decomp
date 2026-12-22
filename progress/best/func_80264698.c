@@ -100,10 +100,12 @@ else if (!D_800755F8) {
 } else {
     f32 x, y, z;
     u8 *t = (u8 *)&D_80075568;
+    f32 *point;
     frame.point = *(Vec64698 *)(t + 0x18);
     frame.point.x -= *(f32 *)0x20DE34;
+    point = &frame.point.x;
+    func_8023B714(point, frame.matrix[0], t + 0x24);
     mat = frame.matrix[0];
-    func_8023B714(&frame.point.x, mat, t + 0x24);
     inp = &frame.input;
     x = frame.input.x;
     y = inp->y;
@@ -142,8 +144,8 @@ LC_N:;
 if(arg0==0)goto LA0;
 if(arg0==1)goto LA1;
 goto LCOMMON;
-LA0:func_8023E724(&D_80075518,D_80072BC8,&sp78,&sp118);{f32 *dst=(f32*)frame.pad88;for(i=0;i<12;i++)dst[i+13]=*(f32*)((D_80072BC8<<6)+D_80075518.f40+i*4);}goto LCOMMON;
-LA1:func_8023E724(&D_80075518,D_80072BCC,&sp78,&sp118);{f32 *dst=(f32*)frame.pad88;for(i=0;i<12;i++)dst[i+13]=*(f32*)((D_80072BCC<<6)+D_80075518.f40+i*4);}
+LA0:func_8023E724(&D_80075518,D_80072BC8,&sp78,&sp118);{f32 *dst=(f32*)frame.pad88;for(i=0;i<12;i++){u32 off=i*4; s32 base=(D_80072BC8<<6)+D_80075518.f40; base+=off; dst[i+13]=*(f32*)base;}}goto LCOMMON;
+LA1:func_8023E724(&D_80075518,D_80072BCC,&sp78,&sp118);{f32 *dst=(f32*)frame.pad88;for(i=0;i<12;i++){u32 off=i*4; s32 base=(D_80072BCC<<6)+D_80075518.f40; base+=off; dst[i+13]=*(f32*)base;}}
 LCOMMON:frame.parameters=*(Vec64698 *)&D_20DE20;func_80299D50(3,&sp118,&sp128,0x40000000,*(f32*)0x20DE4C,1);}
 #undef sp18
 #undef sp1C

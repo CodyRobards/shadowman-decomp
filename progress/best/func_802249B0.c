@@ -10,7 +10,6 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   void *base;
   f32 *var_t1;
-  f32 *var_t1_entry;
   f32 *temp_v0;
   f32 temp_fa1;
   f32 temp_fa1f;
@@ -64,11 +63,12 @@ f32 __repair_temp_fv1_1;
   f32 *var_a0;
   f32 *var_a0_2;
   s32 temp_a2;
+  s32 count;
   s32 var_t3;
   s32 var_t4;
   s32 var_v0;
   s32 var_v0_2;
-  var_t1_entry = D_800619D8;
+  var_t1 = D_800619D8;
   base = D_8005EA2C;
   temp_v0 = (f32 *) (((u8 *) base) + 0x3C);
   var_v1 = (*((s16 **) (((u8 *) arg0) + 0x18))) + ((arg1 & 0xFFFF) * 3);
@@ -100,7 +100,7 @@ f32 __repair_temp_fv1_1;
     {
       temp_ft2 = *((f32 *) 0x2001A0);
       var_t0 = var_t2 + 2;
-      var_a0 = var_t1_entry + 3;
+      var_a0 = var_t1 + 3;
       var_a1 = var_v1 + 2;
       loop_0:
       {
@@ -150,7 +150,7 @@ f32 __repair_temp_fv1_1;
         temp_fv1 = temp_fv1 * temp_fs1;
         var_t3 &= var_v0_2;
         var_t4 |= var_v0_2;
-        *var_t1_entry = temp_fv1f;
+        *var_t1 = temp_fv1f;
         var_a0[-1] = temp_ft0f;
         *((s32 *) var_a0) = var_v0_2;
         var_a0[-2] = temp_fv1;
@@ -166,7 +166,7 @@ f32 __repair_temp_fv1_1;
         var_a1 += 3;
         var_v1 += 3;
         var_a0 += 4;
-        var_t1_entry += 4;
+        var_t1 += 4;
         temp_fv0_3 = temp_fv1f * temp_fs3;
         temp_fv0f_3 = temp_fv1 * temp_fs2f;
         temp_fv0_3 = temp_fv0_3 * temp_ft0f;
@@ -185,22 +185,21 @@ f32 __repair_temp_fv1_1;
         goto loop_0;
       }
     }
-    var_v0 = 0;
-    if ((var_t3 << 0x10) == 0)
+    if ((var_t3 << 0x10) != 0)
     {
-      var_v0 = 1;
-      if ((var_t4 << 0x10) != 0)
-      {
-        var_v0 = 2;
-      }
+      return 0;
     }
-    return var_v0;
+    if ((var_t4 << 0x10) == 0)
+    {
+      return 1;
+    }
+    return 2;
   }
-  arg2 &= 0xFFFF;
+  count = arg2 & 0xFFFF;
   arg3 = 0;
-  if (arg2 != 0)
+  if (count != 0)
   {
-    var_a0_2 = var_t1_entry + 3;
+    var_a0_2 = var_t1 + 3;
     do
     {
       var_a1_2 = var_v1 + 2;
@@ -211,7 +210,7 @@ f32 __repair_temp_fv1_1;
         *((s32 *) var_a0_2) = 0; var_a0_2[-2] = temp_fv1_3_5; var_a0_2 += 4;
       }
 
-      if (arg3 < arg2)
+      if (arg3 < count)
       {
         goto loop_1;
       }

@@ -35,7 +35,7 @@ void func_80240BC4(s32 arg0, s32 arg1)
 {
   f32 sp10[3];
   f32 sp20[3];
-  f32 sp30[4];
+  f32 sp30[5];
   s32 sp40;
   f32 temp_f0;
   f32 temp_f0_2;
@@ -105,7 +105,7 @@ if (0) goto __repair_rows;
           {
             do
             {
-              sp30[2] = (sp30[0] - temp_f20) / (sp30[0] + sp30[1]);
+              do { do { sp30[2] = (sp30[0] - temp_f20) / (sp30[0] + sp30[1]); } while (0); } while (0);
             }
             while (0);
           }
@@ -140,7 +140,7 @@ if (0) goto __repair_rows;
         {
           do
           {
-            temp_f5_2 = ((f32) (*((u16 *) (inline_fn(var_s1) + 2)))) + temp_f20;
+            do { do { temp_f5_2 = ((f32) (*((u16 *) (inline_fn(var_s1) + 2)))) + temp_f20; } while (0); } while (0);
           }
           while (0);
           temp_f1_3 = ((f32) (*((s16 *) (inline_fn(var_s1) + (-4))))) - (*((f32 *) (inline_fn(&D_8006A510) + 0)));

@@ -64,17 +64,19 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
         {
           EffectVec *start;
           start = position_1;
-          phase = &state->phase[i];
+          phase = (s32 *)((i * (s32)sizeof(s32)) + (s32)state);
           loop_0:
           {
             do
             {
+              s32 next_phase;
               point = *start;
               point.x += (delta.x * ((f32) (*phase))) - offset.x;
               point.y += (delta.y * ((f32) (*phase))) - offset.y;
               point.z += (delta.z * ((f32) (*phase))) - offset.z;
-              *phase = ((*phase) + phase[256]) & 0x1FF;
+              next_phase = (*phase) + phase[256];
               packet_1 = D_8002C1B0;
+              *phase = next_phase & 0x1FF;
               if (packet_1 != 0)
               {
                 func_8021E990(point.x, point.y, point.z, size, size, *((f32 *) 0x215868), D_8007B340[0], D_8007B340[1], D_8007B340[2], D_8007B340[3], packet_1);
@@ -119,13 +121,16 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
           {
             EffectVec *start;
             start = position;
-            phase = &state->phase[i];
+            phase = (s32 *)((i * (s32)sizeof(s32)) + (s32)state);
             loop_1:
             {
               do
               {
+                s32 next_phase;
                 point.x = (start->x + (delta.x * ((f32) (*phase)))) - offset.x; point.y = (start->y + (delta.y * ((f32) (*phase)))) - offset.y; point.z = (start->z + (delta.z * ((f32) (*phase)))) - offset.z;
-                *phase = ((*phase) + phase[256]) & 0x1FF; packet_2 = D_8002C1B0;
+                next_phase = (*phase) + phase[256];
+                packet_2 = D_8002C1B0;
+                *phase = next_phase & 0x1FF;
                 if (packet_2 != 0)
                 {
                   f32 extent;
@@ -152,7 +157,11 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
     if (state->count > 0)
     {
       f32 size;
+      f32 *origin;
+      const u8 *color;
+      origin = D_80075568;
       size = *((f32 *) 0x215874);
+      color = D_8007B340;
       do
       {
         func_80239AEC(&state->rotation[i_1].x, &matrix[0][0]);
@@ -168,19 +177,19 @@ void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 coun
           point.x = ((velocity.x * matrix[0][0]) + (velocity.y * matrix[0][1])) + (velocity.z * matrix[0][2]);
           point.y = ((velocity.x * matrix[1][0]) + (velocity.y * matrix[1][1])) + (velocity.z * matrix[1][2]);
           point.z = ((velocity.x * matrix[2][0]) + (velocity.y * matrix[2][1])) + (velocity.z * matrix[2][2]);
-          point.x += D_80075568[9];
-          point.y += D_80075568[10] + (*((f32 *) 0x215884));
-          point.z += D_80075568[11];
+          point.x += origin[9];
+          point.y += origin[10] + (*((f32 *) 0x215884));
+          point.z += origin[11];
         }
         while (0);
         packet_3 = D_8002C1B0;
         if (packet_3 != 0)
         {
-          func_8021E990(point.x, point.y, point.z, size, size, *((f32 *) 0x215888), D_8007B340[0], D_8007B340[1], D_8007B340[2], D_8007B340[3], packet_3);
+          func_8021E990(point.x, point.y, point.z, size, size, *((f32 *) 0x215888), D_8007B340[0], color[1], color[2], color[3], packet_3);
         }
         ++i_1;
       }
-      while ((state->count - 1) > (i_1 - 1));
+      while (i_1 < state->count);
     }
   }
 }

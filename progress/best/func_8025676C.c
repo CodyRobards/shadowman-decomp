@@ -135,9 +135,9 @@ s32 __repair_phase_i;
     switch (state->mode) {
     case 0:
         state->index = model->command;
-        do { state->angle = (state->index - 1) * PUZZLE_FLOAT(0x2036CC);
         state->mode = 1;
-        state->speed = PUZZLE_FLOAT(0x2036D0); } while (0);
+        { state->angle = (state->index - 1) * PUZZLE_FLOAT(0x2036CC);
+        state->speed = PUZZLE_FLOAT(0x2036D0); }
         break;
     case 1:
         node = *D_80030C58[model->room];
@@ -232,10 +232,15 @@ s32 __repair_phase_i;
             }
             model->command = 0;
         }
-        if (state->speed < PUZZLE_FLOAT(0x20371C)) {
-            state->speed += D_80074BC0 * PUZZLE_FLOAT(0x203720);
-            if (PUZZLE_FLOAT(0x20371C) < state->speed) {
-                state->speed = PUZZLE_FLOAT(0x20371C);
+        {
+            f32 currentSpeed = state->speed;
+            f32 maxSpeed = PUZZLE_FLOAT(0x20371C);
+            if (currentSpeed < maxSpeed) {
+                currentSpeed += D_80074BC0 * PUZZLE_FLOAT(0x203720);
+                state->speed = currentSpeed;
+                if (maxSpeed < currentSpeed) {
+                    state->speed = maxSpeed;
+                }
             }
         }
         state->angle += state->speed * D_80074BC0;
@@ -271,12 +276,15 @@ s32 __repair_phase_i;
                         state->angle = angle - period;
                     }
                 } else {
-                    do { prevAngle = state->angle;
-                    state->angle = prevAngle + minSpeed;
-                    if (period <= state->angle) {
-                        state->angle -= period;
-                    } } while (0);
-                    if (prevAngle < PUZZLE_FLOAT(0x203734) && PUZZLE_FLOAT(0x203734) <= state->angle) {
+                    f32 stopAngle;
+                    prevAngle = state->angle;
+                    angle = prevAngle + minSpeed;
+                    state->angle = angle;
+                    stopAngle = PUZZLE_FLOAT(0x203734);
+                    if (period <= angle) {
+                        state->angle = angle - period;
+                    }
+                    if (prevAngle < stopAngle && stopAngle <= state->angle) {
                         state->mode = 5;
                         if (state->effect && state->effect->owner == object) {
                             func_80237470(state->effect);
@@ -305,45 +313,62 @@ s32 __repair_phase_i;
         (!effect || effect->owner != object)) {
         slot = func_80237428();
         if (slot != -1) {
+            f32 x, y, z;
+            f32 prevX, prevY, prevZ;
+            f32 decay, scale;
             initial = PUZZLE_FLOAT(0x203738);
             effect = &D_800698A0[slot];
+            state->effect = effect;
+            prevX = effect->pos.x;
+            prevY = effect->pos.y;
+            prevZ = effect->pos.z;
+            effect->owner = object;
             effect->unk18 = initial;
             effect->unk48 = initial;
-            effect->oldPos.x = effect->pos.x;
-            effect->oldPos.y = effect->pos.y;
-            effect->oldPos.z = effect->pos.z;
-            effect->pos.x = state->pos.x;
-            effect->pos.y = state->pos.y;
-            state->effect = effect;
-            effect->owner = object;
-            effect->type = 6;
-            effect->unk14 = PUZZLE_FLOAT(0x20373C);
+            effect->oldPos.x = prevX;
+            effect->oldPos.y = prevY;
+            effect->oldPos.z = prevZ;
+            x = state->pos.x;
+            effect->pos.x = x;
+            y = state->pos.y;
+            effect->pos.y = y;
+            z = state->pos.z;
+            decay = PUZZLE_FLOAT(0x20373C);
+            scale = PUZZLE_FLOAT(0x203740);
+            *(volatile s16 *)&effect->type = 6;
+            effect->unk10 = scale;
+            effect->unk14 = decay;
             effect->red = 255;
             effect->green = 255;
             effect->blue = 255;
-            effect->unk10 = PUZZLE_FLOAT(0x203740);
-            effect->pos.z = state->pos.z;
+            effect->pos.z = z;
         }
     }
     if (effect != NULL) {
         effect->stamp = D_80069738 + 1;
         if (state->mode != 3) {
             {
+                f32 value = state->brightness;
+                f32 limit = PUZZLE_FLOAT(0x203744);
                 u32 t;
-                if (!(PUZZLE_FLOAT(0x203744) <= state->brightness)) t = (s32)state->brightness;
-                else t = (s32)(state->brightness - PUZZLE_FLOAT(0x203744)) | 0x80000000;
+                if (!(limit <= value)) t = (s32)value;
+                else t = (s32)(value - limit) | 0x80000000;
                 effect->red = t;
             }
             {
+                f32 value = state->brightness;
+                f32 limit = PUZZLE_FLOAT(0x203748);
                 u32 t;
-                if (!(PUZZLE_FLOAT(0x203748) <= state->brightness)) t = (s32)state->brightness;
-                else t = (s32)(state->brightness - PUZZLE_FLOAT(0x203748)) | 0x80000000;
+                if (!(limit <= value)) t = (s32)value;
+                else t = (s32)(value - limit) | 0x80000000;
                 effect->green = t;
             }
             {
+                f32 value = state->brightness;
+                f32 limit = PUZZLE_FLOAT(0x20374C);
                 u32 t;
-                if (!(PUZZLE_FLOAT(0x20374C) <= state->brightness)) t = (s32)state->brightness;
-                else t = (s32)(state->brightness - PUZZLE_FLOAT(0x20374C)) | 0x80000000;
+                if (!(limit <= value)) t = (s32)value;
+                else t = (s32)(value - limit) | 0x80000000;
                 effect->blue = t;
             }
             state->brightness -= (f32)D_80052770[1];
@@ -357,3 +382,4 @@ s32 __repair_phase_i;
         }
     }
 }
+

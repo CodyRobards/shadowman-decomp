@@ -69,10 +69,10 @@ void func_802705B8(s32 arg0)
   f32 temp_fv0f;
   s16 temp_a0_3;
   s16 temp_a0;
-  s32 temp_a2;
+  u16 temp_a2;
   s16 temp_s0;
   s16 temp_s1;
-  s16 temp_v0;
+  s32 temp_v0;
   s32 temp_v0_2;
   s16 temp_v1_3;
   s32 __repair_result_temp_v1_2;
@@ -82,6 +82,7 @@ void func_802705B8(s32 arg0)
   s32 temp_s4;
   MoveNode *temp_v0_3;
   void *var_a1;
+void *__repair_phase_var_a1;
   void *var_a1_2_;
   void *var_a1_3;
   var_a1_2_ = D_8007AFF8; temp_s4 = *((u8 *) (((char *) var_a1_2_) + 0x3C));
@@ -99,8 +100,8 @@ void func_802705B8(s32 arg0)
     {
       *(u16 *)((char *)var_a1 + 0x22) = *(u16 *)((char *)var_a1 + 0x18);
     }
-    var_a1 = D_8007AFF8;
-    temp_v0 = *(s16 *)((char *)var_a1 + 0x22);
+    __repair_phase_var_a1 = D_8007AFF8;
+    temp_v0 = *(s16 *)((char *)__repair_phase_var_a1 + 0x22);
     if (temp_v0 == temp_a0)
     {
       goto reset;
@@ -126,7 +127,7 @@ void func_802705B8(s32 arg0)
         }
         if ((((*((u8 *) (((char *) D_8007AFF8) + 0x40))) == 0x24) && ((func_80113AD0() % 100) < 0x32)) && ((*((s32 *) (((char *) D_8007AFF8) + 0x48))) & 0x1000))
         {
-          *((u8 *) (((char *) D_8007AFF8) + 0x3C)) = 2U;
+          *((u8 *) (((char *) D_8007AFF8) + 0x3C)) = 2;
           *((u16 *) (((char *) D_8007AFF8) + 0x22)) = (u16) temp_s0_2_a1;
           block_19:
           func_80273FB8();
@@ -134,8 +135,8 @@ void func_802705B8(s32 arg0)
         }
         var_a1_3 = D_8007AFF8; *((s8 *) (((char *) var_a1_3) + 0x4F)) = 0;
         *((s32 *) (((char *) var_a1_3) + 0x44)) &= 0xFFFF7FFF;
-        *((u8 *) (((char *) var_a1_3) + 0x3C)) = 2U;
-        func_80270090(0x10);
+        *((u8 *) (((char *) var_a1_3) + 0x3C)) = 2;
+        do { func_80270090(0x10); } while (0);
         return;
       }
       block_21:
@@ -163,17 +164,18 @@ void func_802705B8(s32 arg0)
           *((s8 *) (((char *) D_8007AFF8) + 0x4F)) = temp_v0_5;
           if ((temp_v0_5 << 0x18) <= 0)
           {
-            *((u16 *) (((char *) D_8007AFF8) + 0x22)) = -1U;
+            *((s16 *) (((char *) D_8007AFF8) + 0x22)) = -1;
           }
         }
-        *((s16 *) (((char *) D_8007AFF8) + 0x1A)) = temp_a2;
+        do { *((s16 *) (((char *) D_8007AFF8) + 0x1A)) = temp_a2;
         func_8029224C();
-        temp_v0_3 = &D_80036944[temp_a2];
-        ((__repair_record_var_a1 *)D_8007AFF8)->field_70 = temp_v0_3->position.x;
-        ((__repair_record_var_a1 *)D_8007AFF8)->field_74 = temp_v0_3->position.y;
-        *((u8 *) (((char *) D_8007AFF8) + 0x3C)) = 3U;
+        do { temp_v0_3 = &D_80036944[temp_a2]; } while (0);
         var_a1_2 = D_8007AFF8;
-        ((__repair_record_var_a1 *)D_8007AFF8)->field_78 = temp_v0_3->position.z;
+        ((__repair_record_var_a1 *)D_8007AFF8)->field_70 = temp_v0_3->position.x;
+        ((__repair_record_var_a1 *)D_8007AFF8)->field_74 = temp_v0_3->position.y; } while (0);
+        temp_ft0 = temp_v0_3->position.z;
+        *((u8 *) (((char *) D_8007AFF8) + 0x3C)) = 3U;
+        ((__repair_record_var_a1 *)D_8007AFF8)->field_78 = temp_ft0;
 
         *((s32 *) (((char *) var_a1_2) + 0x44)) |= 0x40;
 
@@ -187,48 +189,48 @@ void func_802705B8(s32 arg0)
   }
   {
     reset:
-    ((__repair_record_var_a1 *) var_a1)->field_22 = temp_v0;
-    ((__repair_record_var_a1 *) var_a1)->field_44 &= 0xBFFFFFFF;
-    if ((((__repair_record_var_a1 *) var_a1)->field_C) != 0)
+    ((__repair_record_var_a1 *) __repair_phase_var_a1)->field_22 = temp_v0;
+    ((__repair_record_var_a1 *) __repair_phase_var_a1)->field_44 &= 0xBFFFFFFF;
+    if ((((__repair_record_var_a1 *) __repair_phase_var_a1)->field_C) != 0)
     {
-      if (((__repair_record_var_a1 *) var_a1)->field_10 == 0)
+      if (((__repair_record_var_a1 *) __repair_phase_var_a1)->field_10 == 0)
       {
-        ((__repair_record_var_a1 *) var_a1)->field_10 = (((__repair_record_var_a1 *) var_a1)->field_C);
+        ((__repair_record_var_a1 *) __repair_phase_var_a1)->field_10 = (((__repair_record_var_a1 *) __repair_phase_var_a1)->field_C);
       }
       *((s32 *) (((char *) D_8007AFF8) + 0x44)) |= 0x40;
       func_8026F800(*((u8 *) (((char *) D_8007AFF8) + 0x3B)));
       return;
     }
-    ((__repair_record_var_a1 *)var_a1)->field_70 = (&D_80075568)->position.x;
-    ((__repair_record_var_a1 *)var_a1)->field_74 = (&D_80075568)->position.y;
-    ((__repair_record_var_a1 *)var_a1)->field_78 = (&D_80075568)->position.z;
+    ((__repair_record_var_a1 *)__repair_phase_var_a1)->field_70 = (&D_80075568)->position.x;
+    ((__repair_record_var_a1 *)__repair_phase_var_a1)->field_74 = (&D_80075568)->position.y;
+    ((__repair_record_var_a1 *)__repair_phase_var_a1)->field_78 = (&D_80075568)->position.z;
     sp30.x = (&D_80075568)->position.x;
     temp_ft0 = (&D_80075568)->position.y + *(f32 *)0x213F50;
     sp30.z = (&D_80075568)->position.z;
     sp30.y = temp_ft0;
     sp20.x = ((MoveVec *)((char *)D_8006A4FC + 0x24))->x;
-    sp20.y = (((MoveVec *)((char *)D_8006A4FC + 0x24))->y + ((View_D_212078 *) D_212078)->m30[((__repair_record_var_a1 *)var_a1)->field_40][0]) + *(f32 *)0x213F54;
-    if (((__repair_record_var_a1 *)var_a1)->field_40 == 0x1F)
+    sp20.y = (((MoveVec *)((char *)D_8006A4FC + 0x24))->y + ((View_D_212078 *) D_212078)->m30[((__repair_record_var_a1 *)__repair_phase_var_a1)->field_40][0]) + *(f32 *)0x213F54;
+    if (((__repair_record_var_a1 *)__repair_phase_var_a1)->field_40 == 0x1F)
     {
       sp30.y = temp_ft0 + *(f32 *)0x213F58;
     }
     sp20.z = ((MoveVec *)((char *)D_8006A4FC + 0x24))->z;
     temp_fv0f = *(f32 *)0x213F5C;
-    D_8007B0A4 = (((__repair_record_var_a1 *) var_a1)->field_6C);
-    if ((((__repair_record_var_a1 *) var_a1)->field_6C) == temp_fv0f)
+    D_8007B0A4 = (((__repair_record_var_a1 *) __repair_phase_var_a1)->field_6C);
+    if ((((__repair_record_var_a1 *) __repair_phase_var_a1)->field_6C) == temp_fv0f)
     {
       func_8026FCC4(sp20, sp30, *(f32 *)0x213F60);
       return;
     }
-    ((__repair_record_var_a1 *) var_a1)->field_6C = temp_fv0f;
-    ((__repair_record_var_a1 *) var_a1)->field_44 &= ~0x400;
-    if ((((__repair_record_var_a1 *) var_a1)->field_48 & 0x1000) != 0)
+    ((__repair_record_var_a1 *) __repair_phase_var_a1)->field_6C = temp_fv0f;
+    ((__repair_record_var_a1 *) __repair_phase_var_a1)->field_44 &= ~0x400;
+    if ((((__repair_record_var_a1 *) __repair_phase_var_a1)->field_48 & 0x1000) != 0)
     {
       D_8007B0A4 = *((f32 *) 0x213F64);
     }
     if (D_8007B0A4 == 0.0f)
     {
-      ((__repair_record_var_a1 *) var_a1)->field_44 |= 0x40000000;
+      ((__repair_record_var_a1 *) __repair_phase_var_a1)->field_44 |= 0x40000000;
     }
     if (func_80276148() & 0xFFFF)
     {
@@ -247,12 +249,13 @@ void func_802705B8(s32 arg0)
         func_8029224C();
         temp_v0_3 = &D_80036944[temp_s0];
         ((__repair_record_var_a1 *)D_8007AFF8)->field_70 = temp_v0_3->position.x;
-        ((__repair_record_var_a1 *)D_8007AFF8)->field_74 = temp_v0_3->position.y;
-        *((u8 *) (((char *) D_8007AFF8) + 0x3C)) = temp_s4;
         var_a1_2 = D_8007AFF8;
+        ((__repair_record_var_a1 *)D_8007AFF8)->field_74 = temp_v0_3->position.y;
+        temp_ft0 = temp_v0_3->position.z;
+        *((u8 *) (((char *) D_8007AFF8) + 0x3C)) = temp_s4;
         *((s16 *) (((char *) D_8007AFF8) + 0x1A)) = temp_s1;
-        *((u16 *) (((char *) D_8007AFF8) + 0x18)) = (u16) temp_s1;
         ((__repair_record_var_a1 *)D_8007AFF8)->field_78 = temp_v0_3->position.z;
+        *((u16 *) (((char *) D_8007AFF8) + 0x18)) = (u16) temp_s1;
         {
 *((s32 *) (((char *) var_a1_2) + 0x44)) |= 0x40;
 func_802776D8(5);
@@ -308,9 +311,7 @@ return;
     }
     else
     {
-      goto block_19;
+      do { goto block_19; } while (0);
     }
   }
 }
-
-

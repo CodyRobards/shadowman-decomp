@@ -51,28 +51,28 @@ void func_8029F6F8(FlareSource *source) {
     FlareVec3 cameraPos;
     FlareVec3 viewPos;
     FlareVec3 screen;
-    FlareCamera *camera = D_8005EA2C;
-    f32 one = *(f32 *)0x215E04;
-    f32 max;
+    FlareCamera *camera;
+    f32 one;
+    camera = D_8005EA2C;
+    one = *(f32 *)0x215E04;
     pos = source->pos;
     cameraPos = camera->pos;
     source->timer -= one;
     if (D_8007BB20 < 50) {
-        if (source->timer <= 0.0f) {
+        do { if (source->timer <= 0.0f) {
             source->timer = *(f32 *)0x215E08;
             source->visible = func_80232BD8(&pos, 170.0f, 7) != 0;
         }
         if (source->brightness != 0.0f || source->visible != 0) {
             f32 (*view)[3] = ((FlareCamera *)D_8005EA2C)->view;
             f32 x = source->pos.x;
-            f32 z = source->pos.z;
             f32 y = source->pos.y;
+            f32 z = source->pos.z;
             FlareEntry *entry;
-            do {
-                viewPos.y = view[3][1] + (x * view[0][1] + y * view[1][1] + z * view[2][1]);
-            } while (0);
-            viewPos.x = x * view[0][0] + y * view[1][0] + z * view[2][0] + view[3][0];
-            viewPos.z = x * view[0][2] + y * view[1][2] + z * view[2][2] + view[3][2];
+            f32 xPartial = x * view[0][0] + y * view[0][1];
+            viewPos.y = x * view[1][0] + y * view[1][1] + z * view[1][2] + view[3][1];
+            do { viewPos.x = xPartial + z * view[0][2] + view[3][0]; } while (0);
+            viewPos.z = x * view[2][0] + y * view[2][1] + z * view[2][2] + view[3][2];
             if (viewPos.z <= 0.0f) {
                 screen.z = one;
             } else {
@@ -92,18 +92,20 @@ void func_8029F6F8(FlareSource *source) {
             entry->screen.z = screen.z;
             entry->source = source;
             entry->weight = *(f32 *)0x215E0C;
-        }
+        } } while (0);
     } else {
         source->visible = 0;
     }
     if (source->visible == 0) {
-        f32 step = D_80052770[1];
+        f32 step;
+        step = D_80052770[1];
         if (step < source->brightness) {
             source->brightness -= step;
         } else {
             source->brightness = 0.0f;
         }
     } else {
+        f32 max;
         max = *(f32 *)0x215E10;
         source->brightness += (f32)D_80052770[1];
         if (max <= source->brightness) {
@@ -113,22 +115,27 @@ void func_8029F6F8(FlareSource *source) {
     if (source->visible != 0 || source->brightness != 0.0f) {
         D_8002C1B0 = func_80296738(7);
         if (D_8002C1B0 != 0) {
-            f32 near = *(f32 *)0x215E14;
+            f32 max;
+            f32 near;
+            near = *(f32 *)0x215E14;
             camera = D_8005EA2C;
             pos.x -= camera->pos.x;
             pos.y -= camera->pos.y;
             pos.z -= camera->pos.z;
             max = pos.x * pos.x + pos.y * pos.y + pos.z * pos.z;
             if (!(max < near)) {
-                f32 far = *(f32 *)0x215E18;
+                f32 far;
                 f32 intensity;
                 f32 limit;
                 f32 size;
                 u32 alpha;
+                far = *(f32 *)0x215E18;
                 if (far < max) {
                     max = far;
                 }
-                intensity = *(f32 *)0x215E1C * (max - near) * *(f32 *)0x215E20;
+                max -= near;
+                max *= *(f32 *)0x215E1C;
+                intensity = max * *(f32 *)0x215E20;
                 limit = *(f32 *)0x215E24;
                 if (!(limit <= intensity)) {
                     alpha = (s32)intensity;

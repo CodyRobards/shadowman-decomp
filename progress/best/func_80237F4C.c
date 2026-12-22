@@ -20,7 +20,11 @@ void func_80237F4C(TargetLight *arg0) {
     u32 entryCount;
     s32 oldColor;
     u8 *undoBase;
-    f32 slope, invLength, intensity, endRadius, rawIntensity;
+    f32 slope, len, start, one;
+    f32 invLength;
+    f32 intensity;
+    f32 endRadius;
+    f32 rawIntensity;
     f32 sp10[3];
     f32 sp20[3];
     f32 sp30[3];
@@ -35,16 +39,16 @@ void func_80237F4C(TargetLight *arg0) {
     f32 temp_ft2;
     f32 temp_fv0;
     f32 temp_fv0f;
-    f32 temp_fv0f_2;
     f32 temp_fv1f;
     f32 temp_fv1f_2;
     f32 var_fv1;
     TargetPoint *var_a1;
     s32 temp_t6;
     s32 var_t0;
+s32 __repair_phase_var_t0;
     s32 var_t3;
     s32 var_v0;
-    s32 var_v1;
+    u32 var_v1;
     s32 var_v1_3;
     s32 var_v1_4;
     char *var_a3;
@@ -56,7 +60,8 @@ void func_80237F4C(TargetLight *arg0) {
     void *var_a0;
     TargetLink *var_a2;
     TargetMap *map;
-    s32 firstPoint, firstLink;
+    s32 firstPoint;
+    s32 firstLink;
     void *var_t2;
 
     if (func_802D0B28(D_8005EA14, D_800755D9, 0) != 0) {
@@ -64,7 +69,7 @@ void func_80237F4C(TargetLight *arg0) {
         if (temp_t6 != 0) {
             endRadius = arg0->endRadius;
             temp_ft0 = arg0->startRadius;
-            temp_fv1f = arg0->length;
+            len = arg0->length;
             rawIntensity = arg0->intensity;
             var_t5 = (*(u16 **)((s8 *)D_8005E9F0 + 8));
             sp10[0] = arg0->x;
@@ -74,13 +79,17 @@ void func_80237F4C(TargetLight *arg0) {
             sp20[1] = arg0->position[1] - (*(f32 *)((s8 *)&D_8005EA30 + 4));
             sp20[2] = arg0->position[2] - (*(f32 *)((s8 *)&D_8005EA30 + 8));
             var_t3 = (*(s16 *)((s8 *)D_8005E9F0 + 0x20));
+            
+            start = temp_ft0;
+            slope = (endRadius - temp_ft0) / len;
             temp_fv0f = *(f32 *)0x202460;
-            slope = (endRadius - temp_ft0) / temp_fv1f;
-            invLength = temp_fv0f / temp_fv1f;
-            intensity = rawIntensity * *(f32 *)0x202464;
+            one = temp_fv0f;
+            invLength = temp_fv0f / len;
+            intensity = rawIntensity;
+            intensity *= (*(f32 *)0x202464);
             if (var_t3-- != 0) {
-                undoBase = (u8 *)&D_80061A20;
-                var_t2 = var_t5 + 8;
+                do { do { do { undoBase = (u8 *)&D_80061A20; } while (0); } while (0); } while (0);
+                var_t2 = (void *) ((8) + (s32) var_t5);
 loop_4:
                 map = D_80061A10;
                 firstLink = map->groups[*(u16 *)var_t5].firstLink;
@@ -97,14 +106,17 @@ loop_4:
                 sp30[2] = temp_fv1f_2;
                 temp_fv1f_2 = sp30[2];
                 temp_ft2 = (f32) (*(u16 *)((s8 *)var_t2 + 0x16));
-                temp_ft1f = temp_ft2 + temp_fv1f;
+                temp_ft1f = temp_ft2 + len;
                 temp_ft1 = (sp10[0] * temp_ft0f) + (sp10[1] * temp_ft0_2) + (sp10[2] * temp_fv1f_2);
                 if (!((temp_ft1f * temp_ft1f) < ((temp_ft0f * temp_ft0f) + (temp_ft0_2 * temp_ft0_2) + (temp_fv1f_2 * temp_fv1f_2))) && (!(temp_ft1 < (__repair_pin_0 = 0.0f)) || !((temp_ft2 * temp_ft2) < (temp_ft1 * temp_ft1)))) {
-                    var_a3 = temp_t6 + (*(u16 *)((s8 *)var_t2 + (-4)));
-                    var_v1 = (*(u16 *)((s8 *)var_t2 + (-2))) - 1;
+                    var_v0 = (*(u16 *)((s8 *)var_t2 + (-4))); var_a3 = temp_t6 + var_v0;
+                    var_v1 = (*(u16 *)((s8 *)var_t2 + (-2))); var_v1--;
+                    
+                    var_v0 = -1;
                     var_t0 = 0;
-                    if (var_v1 != -1) {
-                        var_a0 = (s8 *)var_a1 + 4;
+                    if (var_v1 != var_v0) {
+                        s32 stop = var_v0;
+                        var_a0 = (void *) ((4) + (s32) var_a1);
                         do {
                             temp_ft1f_2 = (f32) *(s16 *)var_a1 - sp20[0];
                             sp30[0] = temp_ft1f_2;
@@ -113,19 +125,19 @@ loop_4:
                             sp30[1] = temp_ft0f_2;
                             temp_ft0f_2 = sp30[1];
                             temp_ft0_3 = (f32) (*(s16 *)((s8 *)var_a0 + 0)) - sp20[2];
-                            temp_ft1 = (sp10[0] * temp_ft1f_2) + (sp10[1] * temp_ft0f_2) + (sp10[2] * temp_ft0_3);
+                            temp_ft1 = (sp10[1] * temp_ft0f_2) + (sp10[0] * temp_ft1f_2) + (sp10[2] * temp_ft0_3);
                             var_v0 = 0;
                             sp30[2] = temp_ft0_3;
                             temp_ft0_3 = sp30[2];
-                            if ((temp_ft1 > (__repair_pin_0 = 0.0f)) && (temp_ft1 < temp_fv1f)) {
+                            if ((temp_ft1 > (__repair_pin_0 = 0.0f)) && (temp_ft1 < len)) {
                                 var_fv1 = ((temp_ft1f_2 * temp_ft1f_2) + (temp_ft0f_2 * temp_ft0f_2) + (temp_ft0_3 * temp_ft0_3)) - (temp_ft1 * temp_ft1);
                                 if (var_fv1 < (__repair_pin_0 = 0.0f)) {
                                     var_fv1 = 0.0f;
                                 }
-                                temp_fv0f_2 = temp_ft0 + (temp_ft1 * slope);
-                                if (var_fv1 < (temp_fv0f_2 * temp_fv0f_2)) {
-                                    temp_fv0 = temp_fv0f - (sqrtf(var_fv1) / temp_fv0f_2);
-                                    var_v0 = (s32) (temp_fv0 * temp_fv0 * (temp_fv0f - (temp_ft1 * invLength)) * intensity);
+                                temp_ft0_3 = start + (temp_ft1 * slope);
+                                if (var_fv1 < (temp_ft0_3 * temp_ft0_3)) {
+                                    temp_fv0 = one - (sqrtf(var_fv1) / temp_ft0_3);
+                                    var_v0 = (s32) (temp_fv0 * temp_fv0 * (one - (temp_ft1 * invLength)) * intensity);
                                     if (var_v0 != 0) {
                                         var_t0 += 1;
                                     }
@@ -136,11 +148,11 @@ loop_4:
                             var_a0 += 6;
                             var_v1 -= 1;
                             var_a1++;
-                        } while (var_v1 != -1);
+                        } while (var_v1 != stop);
                     }
                     if (var_t0 == 0) goto block_32;
-                    var_t0 = *(u16 *)var_t2;
-                    if (var_t0-- != 0) {
+                    __repair_phase_var_t0 = *(u16 *)var_t2;
+                    if (__repair_phase_var_t0-- != 0) {
                     do {
                         temp_t1 = *(u8 *)(temp_t6 + var_a2->weightIndex);
                         if (temp_t1 != 0) {
@@ -149,7 +161,7 @@ loop_4:
                             if (entryCount < 0xFA0U) {
                                 if ((*(u8 *)((s8 *)temp_a1 + 3)) == 0) {
 do {
-                                    temp_v0 = (entryCount * 8) + undoBase;
+                                    temp_v0 = (void *) (((entryCount * 8)) + (s32) undoBase);
                                     (*(s32 **)((s8 *)temp_v0 + 0)) = temp_a1;
                                     oldColor = *(s32 *)((s8 *)temp_a1 + 4);
                                     D_80069720 = entryCount + 1;
@@ -177,7 +189,7 @@ do {
                             }
                         }
                         var_a2++;
-                    } while (var_t0-- != 0);
+                    } while (__repair_phase_var_t0-- != 0);
                     goto block_32;
                     } else {
                         goto block_32;
@@ -198,4 +210,5 @@ block_33:
         }
     }
 }
+
 

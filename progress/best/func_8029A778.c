@@ -89,7 +89,8 @@ void func_8029A778(void *arg0)
     temp_f20 = var_f7_2_ + var_f0_2_;
   }
   var_s2 = 0;
-  origin_1 = &D_80075568;
+  temp_v0 = &D_80075568;
+  origin_1 = temp_v0;
   temp_f26 = *((f64 *) 0x215AD8);
   temp_f24 = *((f32 *) 0x215AE0);
   sp38[1] = origin_1->pos.y - (*((f32 *) 0x215AE4));

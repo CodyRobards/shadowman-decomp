@@ -53,17 +53,26 @@ typedef struct
 } ModelAuxRecord;
 void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void **auxOut, s32 flags)
 {
-int __repair_constant = 15;
+int __repair_constant;
 
-  u8 *model = NULL;
-  s32 format = 0;
-  u8 *aux = NULL;
-  u8 *buffer = NULL;
+  u8 *model;
+  s32 format;
+  s32 format_b3;
+  s32 n0;
+  u8 *aux;
+  u8 *buffer;
   s32 stream;
   u32 magic;
   s32 size;
   u32 i;
     s32 n1;
+    s32 n1_b1;
+    s32 n1_1;
+__repair_constant = 15;
+model = NULL;
+buffer = NULL;
+aux = NULL;
+format = 0;
   if (modelId == (-1))
   {
     return;
@@ -145,14 +154,14 @@ int __repair_constant = 15;
     PTR(model, 0x18) = buffer + o18;
     PTR(model, 0x20) = buffer + o20;
     PTR(model, 0x24) = buffer + o24;
-    PTR(model, 0x28) = buffer + o28;
+    { u8 *__fence_buffer; do { __fence_buffer = buffer; } while (0); PTR(model, 0x28) = __fence_buffer + o28; }
     PTR(model, 0x1C) = buffer + o1C;
     S16(model, 0x30) = n0;
     S16(model, 0x32) = n1;
     S16(model, 0x36) = n2;
     S16(model, 0x38) = n5;
     S16(model, 0x3A) = n4;
-    S16(model, 0x3C) = __repair_constant;
+    S16(model, 0x3C) = 15;
     I32(model, 0x2C) = 0;
     S16(model, 0x34) = n3;
     D_8002D400++;
@@ -176,8 +185,10 @@ int __repair_constant = 15;
       U16(model, 0x42) += 2;
     }
     {
-      void *p = PTR(model, 0x14);
-      s32 c = U16(model, 0x30);
+      void *p;
+      s32 c;
+      p = PTR(model, 0x14);
+      c = U16(model, 0x30);
       savedStream = D_8005E9FC;
       D_8005E9FC = stream;
       func_80232E84(p, c);
@@ -199,40 +210,41 @@ int __repair_constant = 15;
   }
   else if (format == 1)
   {
+    
+    s32 size_a1;
     u8 *cursor;
     u8 *start;
     s32 packed;
     s32 n2u;
-    s32 n0;
     s32 n2;
     s32 n3;
     func_802364D0(stream);
-    n0 = func_8023648C(stream);
-    size = ((u16) n0) + 0x58;
-    n1 = func_8023648C(stream);
-    size += (u16) n1;
+    n1_1 = func_8023648C(stream);
+    size_a1 = ((u16) n1_1) + 0x58;
+    format_b3 = func_8023648C(stream);
+    size_a1 += (u16) format_b3;
     n2 = func_8023648C(stream);
-    size += (u16) n2;
-    size = ALIGNED(size, 16);
+    size_a1 += (u16) n2;
+    size_a1 = ALIGNED(size_a1, 16);
     n3 = func_8023648C(stream);
-    size += (u16) n3;
+    size_a1 += (u16) n3;
     switch (flags & 7)
     {
       case 0:
-        aux = func_801043F8(size, 2, 0);
+        aux = func_801043F8(size_a1, 2, 0);
         break;
       case 1:
-        aux = func_80103878(size, 2, 0);
+        aux = func_80103878(size_a1, 2, 0);
         break;
       case 2:
-        aux = func_802304E0(size);
+        aux = func_802304E0(size_a1);
         break;
       case 3:
-        aux = func_80230AA8(size, (u16) (((u32) flags) >> 8));
+        aux = func_80230AA8(size_a1, (u16) (((u32) flags) >> 8));
         break;
       case 4:
         aux = *modelOut;
-        func_8011BA20(aux, 0, size);
+        func_8011BA20(aux, 0, size_a1);
         break;
     }
     if (aux == NULL)
@@ -243,18 +255,18 @@ int __repair_constant = 15;
     model = aux;
     cursor = (u8 *) ALIGNED((u32) (model + 0x54), 8);
     start = cursor;
-    n0 = (u16) n0;
-    if (n0 != 0)
+    n1_b1 = (u16) n1_1;
+    if (n1_b1 != 0)
     {
       PTR(model, 0x40) = cursor;
-      /*__repair_update_run*/do { cursor += n0; } while (0);
+      /*__repair_update_run*/do { cursor += n1_b1; } while (0);
     }
-    n1 = (u16) n1;
+    format_b3 = (u16) format_b3;
     n2u = (u16) n2;
-    if (n1 != 0)
+    if (format_b3 != 0)
     {
       PTR(model, 0x44) = cursor;
-      cursor += n1;
+      cursor += format_b3;
     }
     if (n2u != 0)
     {
@@ -271,7 +283,7 @@ int __repair_constant = 15;
     packed = func_8023646C(stream);
     I32(model, 0x3C) = (((I32(model, 0x3C) & (~0x80)) | (packed & 0x80)) & (~0x7F)) | (packed & 0x7F);
     func_8023646C(stream);
-    func_80104EC4(start, (n0 + n1) + n2u, 1, stream);
+    func_80104EC4(start, (n1_b1 + format_b3) + n2u, 1, stream);
     func_80104EC4(PTR(model, 0x4C), (u16) n3, 1, stream);
     func_80104DE0(stream);
   }
@@ -286,7 +298,6 @@ int __repair_constant = 15;
     ModelIndexTriple *modelTriples;
     s32 n0;
     s32 n2;
-    s32 n3;
     s32 skinSize;
     if (flags != 4)
     {
@@ -297,9 +308,10 @@ int __repair_constant = 15;
     n0 = func_8023648C(stream);
     n1 = func_8023648C(stream);
     n2 = func_8023648C(stream);
-    n3 = (s16) func_8023648C(stream);
+    format = (s16) func_8023648C(stream);
     {
-      s32 t = (((u16) n0) * 4) + 0x1C;
+      s32 t;
+      t = (((u16) n0) * 4) + 0x1C;
       i = (u16) n1;
     skinSize = (t + (((u16) n0) * 12)) + ((i) * 60);
     }
@@ -328,7 +340,7 @@ int __repair_constant = 15;
     }
     skin = aux;
     i = 0;
-    aux = skin + 0x1C;
+    do { do { aux = skin + 0x1C; } while (0); } while (0);
     S16(skin, 0) = n0;
     PTR(skin, 0x18) = aux;
     aux += ((u16) n0) * 4;
@@ -338,7 +350,7 @@ int __repair_constant = 15;
     S16(skin, 2) = n1;
     PTR(skin, 0xC) = aux;
     PTR(skin, 0x10) = func_802304E0(((u16) n2) * 2);
-    PTR(skin, 0x14) = func_802304E0(n3 * 6);
+    PTR(skin, 0x14) = func_802304E0(format * 6);
     func_80104EC4(PTR(skin, 0x18), 4, U16(skin, 0), stream);
     func_80104EC4(PTR(skin, 8), 12, U16(skin, 0), stream);
     records = PTR(skin, 0xC);
@@ -351,9 +363,9 @@ int __repair_constant = 15;
       func_80104EC4(records->payload, 4, 12, stream);
     }
     func_80104EC4(PTR(skin, 0x10), 2, U16(skin, 4), stream);
-    triples = func_802304E0(n3 * 6);
-    func_80104EC4(triples, 6, n3, stream);
-    for (i = 0; i < ((u32) n3); i++)
+    triples = func_802304E0(format * 6);
+    func_80104EC4(triples, 6, format, stream);
+    for (i = 0; i < ((u32) format); i++)
     {
       ((ModelIndexTriple *) PTR(skin, 0x14))[i] = triples[((u16 *) PTR(skin, 0x10))[i]];
     }
@@ -392,7 +404,8 @@ int __repair_constant = 15;
     func_8022FE7C(triples);
     func_8022FE7C(attributes);
     {
-      void *last = PTR(model, 0x18);
+      void *last;
+      do { do { last = PTR(model, 0x18); } while (0); } while (0);
       PTR(skin, 0x10) = NULL;
       S16(skin, 4) = 0;
       PTR(skin, 0x14) = last;

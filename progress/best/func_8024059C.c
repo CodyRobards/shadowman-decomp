@@ -56,11 +56,11 @@ void func_8024059C(Rec_func_8024059C_arg0 *arg0, Rec_func_8024059C_arg1 *arg1, f
     f32 temp_f2_2;
     f32 temp_f4;
     f32 temp_f6;
-    f32 temp_f7;
     f32 productX, productY, productZ;
     f32 temp_f9;
     f32 temp_f9_2;
     f32 temp_f9_3;
+    f32 temp;
 
     arg3->m0 = (f32) arg0->m0;
     arg3->m4 = (f32) arg0->m4;
@@ -85,18 +85,19 @@ void func_8024059C(Rec_func_8024059C_arg0 *arg0, Rec_func_8024059C_arg1 *arg1, f
     arg3->m38 = (f32) (arg0->m4 + arg2);
     arg3->m30 = (f32) (arg0->m8 - arg2);
     temp_f4 = arg3->m20;
+    temp = temp_f4 * temp_f4;
     temp_f2_2 = arg3->m24;
-    temp_f9 = (temp_f2 * temp_f2) + (temp_f4 * temp_f4) + (temp_f2_2 * temp_f2_2);
-    temp_f7 = *(f32 *)0x202790;
-    productX = arg3->m1C * temp_f7;
+    temp_f4 = *(f32 *)0x202790;
+    productX = arg3->m1C * temp_f4;
+    temp_f9 = (temp_f2 * temp_f2) + temp + (temp_f2_2 * temp_f2_2);
     arg3->m3C = (f32) (arg0->m8 + arg2);
     arg3->m40 = (f32) (arg1->m0 - arg2);
-    productY = arg3->m20 * temp_f7;
+    productY = arg3->m20 * temp_f4;
     arg3->m4C = (f32) (arg1->m0 + arg2);
     arg3->m44 = (f32) (arg1->m4 - arg2);
     arg3->m50 = (f32) (arg1->m4 + arg2);
     arg3->m48 = (f32) (arg1->m8 - arg2);
-    productZ = arg3->m24 * temp_f7;
+    productZ = arg3->m24 * temp_f4;
     arg3->m5C = temp_f9;
     temp_f9_2 = sqrtf(temp_f9);
     arg3->m58 = temp_f9_2;
@@ -107,11 +108,9 @@ void func_8024059C(Rec_func_8024059C_arg0 *arg0, Rec_func_8024059C_arg1 *arg1, f
     arg3->m54 = (f32) (arg1->m8 + arg2);
     arg3->m74 = (f32) (2.0f * temp_f9_2);
     arg3->m60 = (f32) (*(f32 *)0x202794 / arg3->m5C);
-    arg3->m7C = temp_f9_3;
-    arg3->m64 = temp_f9_3;
-    arg3->m78 = 0;
-    arg3->m98 = 0;
-    D_8006A5B0 = 0;
+    do { arg3->m7C = temp_f9_3; } while (0);
+    do { arg3->m64 = temp_f9_3; } while (0);
+    do { arg3->m78 = 0; arg3->m98 = 0; D_8006A5B0 = 0; } while (0);
 }
 
 

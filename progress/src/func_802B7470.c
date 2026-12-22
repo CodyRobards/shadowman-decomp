@@ -41,8 +41,8 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
     SndNode *next;
     SndNode *found;
     SndNode *node;
-    s32 exists;
-    s32 ret;
+    s16 exists;
+    u8 ret;
     s32 idx;
     f32 *p;
     f32 k;
@@ -93,24 +93,29 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
             if (D_8007BD88 != NULL) {
                 D_8007BD88->prev = node;
             }
-            break;
+            ret = 1;
+            node->prev = NULL;
+            D_8007BD88 = node;
+            D_8007BD8C++;
+            goto check;
         case 6:
         case 7:
         case 8:
-            if (*(s32 *)0x8007BD80 == 0) {
+            if (D_8007BD80 == 0) {
                 return 0;
             }
             node = func_802B7354();
+            k = *(f32 *)0x217CA4;
             node->unk17 = 1;
             node->owner = actor;
             node->unk08 = arg2;
             node->unk20 = 0;
-            do { node->unk16 = 0;
+            { node->unk16 = 0;
             node->unk18 = 0;
             node->unk14 = 0;
             node->unk15 = 0;
             node->unk19 = 0;
-            node->unk1C = *(f32 *)0x217CA4;
+            node->unk1C = k;
             if (type == 6) {
                 node->unk10 = 1;
             } else if (type == 7) {
@@ -125,21 +130,20 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
                 p[0] = k;
                 p[1] = k;
                 node->unk16 = 1;
-            } } while (0);
+            } }
             node->unk04 = D_8007AFAC.value;
             node->next = D_8007BD88;
             if (D_8007BD88 != NULL) {
                 D_8007BD88->prev = node;
             }
-            break;
-        default:
-            ret = 0;
+        
+            ret = 1;
+            node->prev = NULL;
+            D_8007BD88 = node;
+            D_8007BD8C++;
             goto check;
         }
-        ret = 1;
-        node->prev = NULL;
-        D_8007BD88 = node;
-        D_8007BD8C++;
+        ret = 0;
     }
 check:
     if (((u8) exists) == 1) {
@@ -170,3 +174,5 @@ check:
     }
     return ret;
 }
+
+

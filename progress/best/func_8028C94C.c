@@ -68,8 +68,15 @@ void func_8028C94C(void) {
                 D_8007AFF8->unkA0 = 0;
             }
         }
-        D_8007AFF8->unk96 = D_8007AFF8->unkA0;
-        n = ((s16 *)D_8007AFF8->table + D_8007AFF8->unkA0)[D_8007AFF8->unk94 * 4];
+        {
+            State *state = D_8007AFF8;
+            s16 column = state->unkA0;
+            s16 *indices = *(s16 **volatile)&state->table + column;
+            u16 row = *(volatile u16 *)&state->unk94;
+            indices += row * 4;
+            *(volatile u16 *)&state->unk96 = *(volatile u16 *)&state->unkA0;
+            n = *indices;
+        }
         D_8007AFF8->pos.x = D_80036944[n].pos.x;
         D_8007AFF8->pos.y = D_80036944[n].pos.y;
         D_8007AFF8->pos.z = D_80036944[n].pos.z;
@@ -105,10 +112,7 @@ void func_8028C94C(void) {
         func_8028CD34();
         {
             State *state = D_8007AFF8;
-            s16 *indices = (s16 *)state->table + state->unk96;
-            u16 row = state->unkA0;
-            state->unk94 = row;
-            n = indices[row * 4];
+            s16 *indices = (s16 *)state->table + state->unk96; u16 row = state->unkA0; state->unk94 = row; n = *(s16 *)((u32)indices + (row << 3));
         }
         D_8007AFF8->pos.x = D_8006A4FC->pos.x;
         D_8007AFF8->pos.z = D_8006A4FC->pos.z;
@@ -132,3 +136,5 @@ void func_8028C94C(void) {
     }
     return;
 }
+
+

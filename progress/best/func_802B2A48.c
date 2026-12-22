@@ -75,6 +75,10 @@ static __inline__ void rotateRibbon(F32x3 *out, const F32x3 *in, f32 m[3][3]) {
 }
 
 void func_802B2A48(void *arg0) {
+  s32 temp_t0_b1;
+  s32 temp_t0_b1_web;
+  s32 var_s1_b1;
+    int named_sum;
     u8 *p8002C1B0;
     RibbonDraw draw;
     s32 spB0;
@@ -88,10 +92,8 @@ void func_802B2A48(void *arg0) {
     f32 spF0[3];
     f32 sp100[9];
     f32 sp128[3];
-    s32 sp138;
     u8 sp13C;
-    u8 sp13D;
-    u8 sp13E;
+    s32 sp13D;
     u8 sp147;
     u8 sp14F;
     s32 sp150_0; s32 sp150_1; s32 sp150_2; s32 sp150_3; s32 sp150_4; s32 sp150_5; s32 sp150_6;
@@ -110,7 +112,6 @@ void func_802B2A48(void *arg0) {
     f32 temp_f4;
     f32 temp_f4_2;
     f32 var_f20;
-    f32 var_f21;
     f32 var_f22;
     
     s32 temp_s1_2;
@@ -121,38 +122,38 @@ void func_802B2A48(void *arg0) {
     s32 temp_s6;
     s32 temp_t0;
     s32 temp_t5;
-    s32 temp_v0;
     s32 temp_v0_2;
     s32 var_v1;
-    u8 temp_s3;
+    
     u8 var_s0;
     u8 var_s1;
     u8 var_s2;
-    void *temp_fp;
     void *temp_s1;
     s32 temp;
     float temp2;
+    f32 temp3;
 
 
-    temp_v0 = func_80296738(D_8002C844);
-    draw.material = temp_v0;
-    if (temp_v0 != 0) {
+    temp = func_80296738(D_8002C844);
+    draw.material = temp;
+    if (temp != 0) {
         draw.position = ((Rec_func_802B2A48_arg0 *)arg0)->pos;
         temp2 = 0.0f;
         draw.mesh = func_802968C0(0x20, temp2);
         draw.rotation.x = temp2;
-        draw.rotation.y = *(f32 *)0x2169FC;
+        temp3 = *(f32 *)0x2169FC;
+        draw.rotation.y = temp3;
         draw.rotation.z = (((Rec_func_802B2A48_arg0 *) arg0)->m8C);
         draw.field6C = 0;
         draw.field68 = 0;
         temp_f2 = *(f32 *)0x216A04;
         temp_f0 = ((((Rec_func_802B2A48_arg0 *) arg0)->m30) * *(f32 *)0x216A00) / (((Rec_func_802B2A48_arg0 *) arg0)->m2C);
         if (!(temp_f2 <= temp_f0)) {
-            var_v1 = (s32) temp_f0;
+            spB0 = (s32) temp_f0;
         } else {
-            var_v1 = (s32) (temp_f0 - temp_f2) | 0x80000000;
+            spB0 = (s32) (temp_f0 - temp_f2) | 0x80000000;
         }
-        draw.alpha = (u8) var_v1;
+        draw.alpha = (u8) spB0;
         draw.scale = func_802A65D0(arg0, 0.5f, 0.95f);
         drawMatrix = draw.matrix;
         temp_s1 = arg0 + 0x6C;
@@ -163,122 +164,125 @@ void func_802B2A48(void *arg0) {
     }
     if (!((((Rec_func_802B2A48_arg0 *) arg0)->m30) <= 0.0f)) {
         *(F32x3 *)&sp100[6] = D_2169F0;
-        temp_fp = (((Rec_func_802B2A48_arg0 *) arg0)->mC);
+        temp_s4 = (u32) ((((Rec_func_802B2A48_arg0 *) arg0)->mC));
         D_8002C1B0 = D_80036B9C;
-        if (((Rec_func_802B2A48_temp_fp *)temp_fp)->m0 >= 3U) {
+        if (((Rec_func_802B2A48_temp_fp *)((void *) temp_s4))->m0 >= 3U) {
             passes = 2;
             angleStep = (f32)(360 / passes);
-            temp_t5 = (((Rec_func_802B2A48_temp_fp *) temp_fp)->m0) / 3;
+            temp_t0_b1 = (((Rec_func_802B2A48_temp_fp *) ((void *) temp_s4))->m0) / 3;
             temp_f1 = *(f32 *)0x216A08;
             sp13C = 0xA0;
             sp13D = 0x13;
-            sp150_3 = temp_t5;
-            sp13E = 0xFF;
+            sp150_3 = temp_t0_b1;
             var_f22 = 2.0f * (((Rec_func_802B2A48_arg0 *) arg0)->m8C);
-            temp_f25 = temp_f1 / (f32) temp_t5;
-            temp = temp_t5 - 1;
-            sp14F = (u8) ((s32) draw.alpha / temp_t5);
-            if (temp > 0) {
-                f32 step = (f32)(20 / temp_t5);
+            temp_f25 = temp_f1 / (f32) temp_t0_b1;
+            sp150_5 = temp_t0_b1 - 1;
+            sp14F = (u8) ((s32) draw.alpha / temp_t0_b1);
+            {
+                f32 step = (f32)(20 / temp_t0_b1);
+                if (sp150_5 > 0) {
                 temp_f23 = *(f32 *)0x216A0C;
                 temp_f26 = temp_f1;
                 sp150_2 = 0;
 for (;;)
 {
                 temp_v0_2 = func_8021E37C(0x190);
-                sp138 = temp_v0_2;
                 if (temp_v0_2 != 0) {
                     sp147 = draw.alpha;
                     func_80239A94(var_f22);
                     var_f20 = 0.0f;
-                    var_f21 = var_f22;
+                    temp_f1 = var_f22;
                     sp150_0 = 0;
                     sp150_1 = 0;
                     sp100[6] = 0.0f;
                     if ((sp150_3 - 1) > 0) {
+s32 __block_sp150_4;
+
                         sp150_5 = 0xC;
-                        sp150_6 = 0;
                         
-                        sp150_4 = sp138;
+                        
+                        __block_sp150_4 = temp_v0_2;
                         do {
                             temp_f0_2 = sp100[6] + step;
                             sp100[6] = temp_f0_2;
                             if (sp150_0 == 0) {
                                 rotateRibbon((F32x3 *)sp128, (F32x3 *)&sp100[6], D_8002D3C0);
-                                func_802A5D00(M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), M2C_UNK **, 4), draw.matrix);
+                                func_802A5D00(M2C_FIELD((((Rec_func_802B2A48_temp_fp *) ((void *) temp_s4))->m20), M2C_UNK **, 4), draw.matrix);
                                 temp_f15 = (sp128[0] * draw.matrix[0]) + (sp128[1] * draw.matrix[1]) + (sp128[2] * draw.matrix[2]);
                                 temp_f2_2 = (sp128[0] * draw.matrix[3]) + (sp128[1] * draw.matrix[4]) + (sp128[2] * draw.matrix[5]);
                                 temp_f4 = (sp128[0] * draw.matrix[6]) + (sp128[1] * draw.matrix[7]) + (sp128[2] * draw.matrix[8]);
                                 sp100[0] = temp_f15;
                                 sp100[1] = temp_f2_2;
                                 sp100[2] = temp_f4;
-                                sp100[0] = temp_f15 + (*M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.x));
-                                sp100[1] = temp_f2_2 + (M2C_FIELD(M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0), f32 *, 4) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.y));
-                                sp100[2] = temp_f4 + (M2C_FIELD(M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0), f32 *, 8) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.z));
+                                sp100[0] = temp_f15 + (*M2C_FIELD((((Rec_func_802B2A48_temp_fp *) ((void *) temp_s4))->m20), f32 **, 0) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.x));
+                                sp100[1] = temp_f2_2 + (M2C_FIELD(M2C_FIELD((((Rec_func_802B2A48_temp_fp *) ((void *) temp_s4))->m20), f32 **, 0), f32 *, 4) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.y));
+                                sp100[2] = temp_f4 + (M2C_FIELD(M2C_FIELD((((Rec_func_802B2A48_temp_fp *) ((void *) temp_s4))->m20), f32 **, 0), f32 *, 8) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.z));
                             } else {
                                 *(F32x3 *)&sp100[0] = *(F32x3 *)&sp100[3];
                             }
-                            var_f21 += (f32) (0x168 / sp150_3);
-                            func_80239A94(var_f21);
+                            temp_f1 += (f32) (0x168 / sp150_3);
+                            func_80239A94(temp_f1);
                             rotateRibbon((F32x3 *)sp128, (F32x3 *)&sp100[6], D_8002D3C0);
-                            { func_802A5D00((u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), void **, 4) + sp150_5, draw.matrix); }
+                            { func_802A5D00((u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) ((void *) temp_s4))->m20), void **, 4) + sp150_5, draw.matrix); }
                             temp_f2_3 = (sp128[0] * draw.matrix[0]) + (sp128[1] * draw.matrix[1]) + (sp128[2] * draw.matrix[2]);
                             temp_f15_2 = (sp128[0] * draw.matrix[3]) + (sp128[1] * draw.matrix[4]) + (sp128[2] * draw.matrix[5]);
                             temp_f4_2 = (sp128[0] * draw.matrix[6]) + (sp128[1] * draw.matrix[7]) + (sp128[2] * draw.matrix[8]);
                             sp100[3] = temp_f2_3;
                             sp100[4] = temp_f15_2;
                             sp100[5] = temp_f4_2;
-                            sp100[3] = temp_f2_3 + (M2C_FIELD((sp150_6 + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0xC) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.x));
-                            sp100[4] = temp_f15_2 + (M2C_FIELD((sp150_6 + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0x10) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.y));
-                            sp100[5] = temp_f4_2 + (M2C_FIELD((sp150_6 + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) temp_fp)->m20), f32 **, 0)), f32 *, 0x14) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.z));
+                            sp100[3] = temp_f2_3 + (M2C_FIELD((sp150_0 * 0xC + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) ((void *) temp_s4))->m20), f32 **, 0)), f32 *, 0xC) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.x));
+                            sp100[4] = temp_f15_2 + (M2C_FIELD((sp150_0 * 0xC + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) ((void *) temp_s4))->m20), f32 **, 0)), f32 *, 0x10) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.y));
+                            sp100[5] = temp_f4_2 + (M2C_FIELD((sp150_0 * 0xC + (u8 *)M2C_FIELD((((Rec_func_802B2A48_temp_fp *) ((void *) temp_s4))->m20), f32 **, 0)), f32 *, 0x14) - (((Rec_func_802B2A48_arg0 *) arg0)->pos.z));
                             *(F32x3 *)&spD0[0] = *(F32x3 *)&sp100[0];
                             *(F32x3 *)&spC0[0] = *(F32x3 *)&spD0[0];
                             spC0[1] += temp_f23;
                             spD0[1] -= temp_f23;
                             if (sp150_0 == 0) {
-                                var_s0 = 0;
                                 var_s1 = 0;
                                 var_s2 = 0;
+                                var_s0 = 0;
                             } else {
                                 var_s2 = sp13C;
                                 var_s1 = sp13D;
-                                var_s0 = sp13E;
+                                sp13D = var_s1;
+                                var_s1 = sp13D;
+                                var_s0 = 0xFF;
                             }
                             temp_s2 = var_s2 & 0xFF;
                             temp_s1_2 = var_s1 & 0xFF;
-                            temp_s3 = sp147;
+                            var_s1_b1 = sp147;
                             spB0 = var_s0 & 0xFF;
-                            sp147 -= sp14F;
-                            func_80222C6C(sp150_4, spC0[0], spC0[1], spC0[2], 0, 0.0f, var_f20, temp_s2, temp_s1_2, spB0, (s32) temp_s3, (s8 *) D_8002C1B0 + 0x30);
+                            func_80222C6C(__block_sp150_4, spC0[0], spC0[1], spC0[2], 0, 0.0f, var_f20, temp_s2, temp_s1_2, spB0, (s32) var_s1_b1, (s8 *) D_8002C1B0 + 0x30);
                             temp_s1_3 = sp150_1 * 0x10;
+                            sp147 -= sp14F;
                             p8002C1B0 = D_8002C1B0;
                             temp_t0 = temp_s1_3 + 0x10;
-                            func_80222C6C(sp138 + temp_t0, spD0[0], spD0[1], spD0[2], 0, temp_f26, var_f20, temp_s2, temp_s1_2, spB0, (s32) temp_s3, (s8 *) p8002C1B0 + 0x30);
-                            temp_s5 = sp13C & 0xFF;
-    temp_s6 = temp_s5;
+                            func_80222C6C(temp_v0_2 + temp_t0, spD0[0], spD0[1], spD0[2], 0, temp_f26, var_f20, temp_s2, temp_s1_2, spB0, (s32) var_s1_b1, (s8 *) p8002C1B0 + 0x30);
+                            sp150_5 = sp13C & 0xFF;
+    temp_s6 = sp150_5;
                             temp_s5 = sp13D & 0xFF;
-                            temp_s4 = sp13E & 0xFF;
+                            temp_s4 = 0xFF & 0xFF;
                             *(F32x3 *)&spF0[0] = *(F32x3 *)&sp100[3];
                             *(F32x3 *)&spE0[0] = *(F32x3 *)&spF0[0];
                             var_f20 += temp_f25;
                             sp150_5 += 0xC;
-                            sp150_6 += 0xC;
+                            
                             temp_f0_3 = spF0[1] - temp_f23;
                             
+                            __block_sp150_4 += 0x40;
                             sp150_0 += 1;
-                            sp150_4 += 0x40;
                             spE0[1] += temp_f23;
                             spF0[1] = temp_f0_3;
                             p8002C1B0 = D_8002C1B0;
-                            func_80222C6C(sp138 + (temp_s1_3 + 0x20), spF0[0], temp_f0_3, spF0[2], 0, temp_f26, var_f20, temp_s6, temp_s5, temp_s4, (s32) sp147, p8002C1B0 + 0x30);
+                            func_80222C6C(temp_v0_2 + (named_sum = temp_s1_3 + 0x20), spF0[0], temp_f0_3, spF0[2], 0, temp_f26, var_f20, temp_s6, temp_s5, temp_s4, (s32) sp147, p8002C1B0 + 0x30);
                             sp150_1 += 4;
-                            { temp_t0 = temp_s1_3 + 0x30;
-                            func_80222C6C(sp138 + temp_t0, spE0[0], spE0[1], spE0[2], 0, 0.0f, var_f20, temp_s6, temp_s5, temp_s4, (s32) sp147, D_8002C1B0 + 0x30); }
+                            { temp_t0_b1_web = temp_s1_3 + 0x30;
+                            func_80222C6C(temp_v0_2 + temp_t0_b1_web, spE0[0], spE0[1], spE0[2], 0, 0.0f, var_f20, temp_s6, temp_s5, temp_s4, (s32) sp147, D_8002C1B0 + 0x30); }
                         } while (sp150_0 < (sp150_3 - 1));
                     }
                     if (sp150_1 > 0) {
                         p8002C1B0 = D_8002C1B0;
-                        func_80222D10(sp138, sp150_1, 4, p8002C1B0, arg0 + 0x54);
+                        func_80222D10(temp_v0_2, sp150_1, 4, p8002C1B0, arg0 + 0x54);
                     }
                     temp_t0 = sp150_2 + 1;
                     sp150_2 = temp_t0;
@@ -291,6 +295,6 @@ break;
 }
             }
         }
+        }
     }
 }
-

@@ -24,7 +24,7 @@ inline static s32 inline_fn(State122B0 *arg0, f32 arg1)
   return (s32) (arg0->unk18 * arg1);
 }
 
-Cmd122B0 *func_801122B0(State122B0 *arg0, u16 *arg1, s32 arg2, s32 arg3, Cmd122B0 *arg4)
+Cmd122B0 *func_801122B0(State122B0 *arg0, u16 *arg1, f32 unused_parameter, s32 arg2, s32 arg3, Cmd122B0 *arg4)
 {
   Cmd122B0 *cmd = arg4;
   s16 sp18 = 0x140;
@@ -36,7 +36,7 @@ Cmd122B0 *func_801122B0(State122B0 *arg0, u16 *arg1, s32 arg2, s32 arg3, Cmd122B
   {
     if (arg0->unk1C != 0)
     {
-      cmd = obj->func(obj, &sp18, ((arg2 & 0xFFu) & 0xFFu) & 0xFFu, arg3, cmd);
+      cmd = obj->func(obj, &sp18, arg2, arg3, cmd);
       {
         Cmd122B0 *c = cmd++;
         c->w0 = (sp18 & 0xFFFFFF) | 0x0A000000;
@@ -45,7 +45,7 @@ Cmd122B0 *func_801122B0(State122B0 *arg0, u16 *arg1, s32 arg2, s32 arg3, Cmd122B
     }
     else
     {
-      f32 temp;
+      f32 temp, rate;
       if (arg0->unk18 > (*((f32 *) 0x102320)))
       {
         arg0->unk18 = *((f32 *) 0x102320);
@@ -58,22 +58,29 @@ Cmd122B0 *func_801122B0(State122B0 *arg0, u16 *arg1, s32 arg2, s32 arg3, Cmd122B
       arg0->unk20 = f - ((f32) n);
       cmd = obj->func(obj, &sp18, n, arg3, cmd);
       {
-        Cmd122B0 *c = cmd++;
-        c->w0 = ((u16) sp18) | 0x08000000;
+        Cmd122B0 *next;
+        Cmd122B0 *c = cmd;
+        u32 opcode = 0x08000000;
+        u16 size;
+        cmd++;
+        size = *(volatile u16 *)&sp18;
+        rate = arg0->unk18;
+        c->w0 = size | opcode;
+        next = cmd;
         c->w1 = ((*arg1) << 16) | ((arg2 << 1) & 0xFFFF);
-      }
-      do
       {
         {
-          Cmd122B0 *c = cmd++;
-          c->w0 = (0x05000000 | ((*(((u8 *) arg0) + 0x27)) << 16)) | (inline_fn(arg0, unity) & 0xFFFF);
+          Cmd122B0 *c = next;
+          cmd++;
+          c->w0 = (0x05000000 | ((*(((u8 *) arg0) + 0x27)) << 16)) | (((s32) (rate * unity) & 0xFFFF));
           c->w1 = func_801176C0(arg0->unk14);
         }
       }
-      while (0);
+      }
       arg0->unk24 = 0;
     }
   }
   return cmd;
 }
+
 

@@ -26,14 +26,16 @@ f32 __repair_phase_temp_fv0;
     f32 var_fv0;
     f32 var_fv0f;
     f32 temp;
+    f32 temp2;
 
-    do { do { temp = *(f32 *)0x20A1B0; } while (0); } while (0);
-    __repair_phase_temp_fv0 = M2C_FIELD(arg0, f32 *, 0);
+    temp = *(f32 *)0x20A1B0;
+    __repair_phase_temp_fv0 = (*(f32 *)((s8 *)arg0 + 0));
     sp0[0] = __repair_phase_temp_fv0;
-    temp_fv0_2 = M2C_FIELD(arg0, f32 *, 4);
+    temp_fv0_2 = (*(f32 *)((s8 *)arg0 + 4));
     sp0[1] = temp_fv0_2;
-    temp_fv0_3 = M2C_FIELD(arg0, f32 *, 8);
-    temp_fv0f = (__repair_phase_temp_fv0 * __repair_phase_temp_fv0) + (temp_fv0_2 * temp_fv0_2) + (temp_fv0_3 * temp_fv0_3);
+    temp_fv0_3 = (*(f32 *)((s8 *)arg0 + 8));
+    temp2 = (__repair_phase_temp_fv0 * __repair_phase_temp_fv0) + (temp_fv0_2 * temp_fv0_2) + (temp_fv0_3 * temp_fv0_3);
+    temp_fv0f = temp2;
     temp_fv0 = temp;
     sp0[2] = temp_fv0_3;
     if (temp_fv0f != 0.0f) {
@@ -49,13 +51,13 @@ f32 __repair_phase_temp_fv0;
         var_fv0f = *(f32 *)0x20A1B8;
     }
     if (var_fv0f != 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0) = (f32) (sp0[0] / var_fv0f);
-        M2C_FIELD(arg0, f32 *, 4) = (f32) (sp0[1] / var_fv0f);
-        M2C_FIELD(arg0, f32 *, 8) = (f32) (sp0[2] / var_fv0f);
+        (*(f32 *)((s8 *)arg0 + 0)) = (f32) (sp0[0] / var_fv0f);
+        (*(f32 *)((s8 *)arg0 + 4)) = (f32) (sp0[1] / var_fv0f);
+        (*(f32 *)((s8 *)arg0 + 8)) = (f32) (sp0[2] / var_fv0f);
     } else {
-        M2C_FIELD(arg0, f32 *, 8) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 4) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0) = 0.0f;
+        (*(f32 *)((s8 *)arg0 + 8)) = 0.0f;
+        (*(f32 *)((s8 *)arg0 + 4)) = 0.0f;
+        (*(f32 *)((s8 *)arg0 + 0)) = 0.0f;
     }
     return var_fv0f;
 }

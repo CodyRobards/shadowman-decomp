@@ -331,16 +331,14 @@ void func_80293208(void *arg0) {
         if (var_s7 > 10) {
             var_s7 = 10;
         }
-        temp_fv1_3 = ((S2B0 *)&D_8007B2B0)->b4 + *(f32 *)0x215824;
-        temp_fv0f_2 = ((S2B0 *)&D_8007B2B0)->b0 + *(f32 *)0x215824;
-        temp_fv1f = *(f32 *)0x215828;
-        ((S2B0 *)&D_8007B2B0)->b4 = temp_fv1_3;
-        ((S2B0 *)&D_8007B2B0)->b0 = temp_fv0f_2;
-        if (temp_fv1f < temp_fv1_3) {
-            ((S2B0 *)&D_8007B2B0)->b4 = temp_fv1_3 - temp_fv1f;
+        ((S2B0 *)&D_8007B2B0)->b4 += *(f32 *)0x215824;
+        var_fv1f = *(f32 *)0x215828;
+        ((S2B0 *)&D_8007B2B0)->b0 += *(f32 *)0x215824;
+        if (var_fv1f < ((S2B0 *)&D_8007B2B0)->b4) {
+            ((S2B0 *)&D_8007B2B0)->b4 -= var_fv1f;
         }
-        if (temp_fv1f < temp_fv0f_2) {
-            ((S2B0 *)&D_8007B2B0)->b0 = temp_fv0f_2 - temp_fv1f;
+        if (var_fv1f < ((S2B0 *)&D_8007B2B0)->b0) {
+            ((S2B0 *)&D_8007B2B0)->b0 -= var_fv1f;
         }
         func_80239AEC(&D_8007B2B0, D_8007B2E0);
         D_8002C1B0 = func_80296738(0x14);

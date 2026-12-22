@@ -65,10 +65,10 @@ void func_80283660(s32 arg0) {
     o->unk58 = 0;
     o->unk65 = 0xD;
     o->unk78 = o->unk7C;
-    D_8007AFF8->unk9E = D_8007AFF8->unk5A;
-    o->unk68 = D_80033140;
-    o->unk70 = D_800337F4;
+    do { D_8007AFF8->unk9E = D_8007AFF8->unk5A;
+    o->unk68 = D_80033140; } while (0);
     o->unk6C = D_8007B018[*(s16 *)0x2120E0];
+    o->unk70 = D_800337F4;
     o->unk130 = -1;
     o->unk3C = D_8004EC30;
     o->unk44 = D_8004ED10;

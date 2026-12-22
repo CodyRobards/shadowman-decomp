@@ -15,7 +15,7 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     left = p[12];
     outY.word = left;
     oldY.word = left;
-    y = -(y + D_800597B0.y);
+    y = -(D_800597B0.y + y);
     w = -(D_800597B0.w + w);
     halfW = w / 2;
     left = oldY.half.hi + halfW - y;

@@ -103,8 +103,8 @@ s32 func_802C9C58(void)
         }
         break;
       }
-      D_80061A10 = p;
       q = (f32 *) (p->f1C + (info->index << 4));
+      D_80061A10 = p;
       if (D_80044EB0[0].s[i].obj != NULL)
       {
         if (D_80044EB0[0].s[i].obj->f88 == 0)
@@ -116,13 +116,13 @@ s32 func_802C9C58(void)
         }
         else
         {
+ q = (f32 *) (D_80044EB0[0].s[i].p->f1C + (info->index << 4));
           D_80061A10 = D_80044EB0[0].s[i].p;
- do { q = (f32 *) ((info->index << 4) + D_80044EB0[0].s[i].p->f1C); } while (0);
           if (q != NULL)
           {
-            px = q[0];
             py = q[1];
             pz = q[2];
+            px = q[0];
             mat = &D_80044EB0[0].s[i].obj->mat;
             vec.x = ((px * D_80044EB0[0].s[i].obj->mat.m00) + (py * mat->m01)) + (pz * mat->m02);
             { f32 *__fence_vp; do { __fence_vp = vp; } while (0); __fence_vp[1] = ((px * mat->m10) + (py * mat->m11)) + (pz * mat->m12); }
@@ -186,11 +186,11 @@ s32 func_802C9C58(void)
     i++;
     if (i >= 5)
     {
-      do
-      {
-        return 1;
-      }
-      while (0);
+      do {
+          {
+            return 1;
+          }
+      } while (0);
     }
   }
 

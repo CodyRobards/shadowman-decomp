@@ -92,7 +92,7 @@ void func_802AB484(EffectAB484 *effect)
                 render.scale = func_802A65D0(effect, effect->frame * F_AB484(0x21653C) + F_AB484(0x216540), factor);
                 if (effect->flags & 4) {
                     f32 length = effect->length;
-                    value = effect->elapsed * F_AB484(0x216548);
+                    do { value = effect->elapsed * F_AB484(0x216548);
                     if (length != 0.0f) {
                         edge = F_AB484(0x21654C);
                         value /= length;
@@ -101,7 +101,7 @@ void func_802AB484(EffectAB484 *effect)
                             goto wide_flags;
                         }
                         goto narrow_flags;
-                    }
+                    } } while (0);
                     edge = F_AB484(0x216550);
                     if (edge > value) {
 narrow_flags:
@@ -149,7 +149,14 @@ save_alpha:
         }
     }
 
-    if (!lines) return;
+    loop_goto_1:
+    {
+ if (!lines) return;
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
     D_8002C1B0 = func_80296738(0x18);
     if (!D_8002C1B0) return;
     if (func_802B6E08() == 1) {
@@ -179,10 +186,10 @@ save_alpha:
         high.y += factor;
         high.z += factor;
         low.x -= factor;
-        low.z -= factor;
         low.y -= factor;
+        low.z -= factor;
         n = 0;
-        temp = lines->count[ci] - 1;
+        do { temp = lines->count[ci] - 1; } while (0);
         if (temp) {
             out = verts;
             loop_1: {
@@ -225,12 +232,11 @@ save_alpha:
         a1 = 0xFF;
         step = intensity / (f32)countAsDouble;
         i = 0; if (n != 0) {
-__repair_record_index___arm = record_index__;
+do { __repair_record_index___arm = record_index__; } while (0);
             out = verts;
             loop_2: {
-                out[0].r = red;
-                out[0].g = green;
-                out[0].b = blue;
+                out[0].r = red; out[0].g = green; do {
+                out[0].b = blue; } while (0);
                 out[0].a = a0;
                 out[0].flag = 0;
                 out[0].t = 0;
@@ -248,12 +254,12 @@ __repair_record_index___arm = record_index__;
                 out[record_index].r = red;
                 out[record_index].g = green;
                 out[record_index].b = blue;
-                out[record_index].a = a1;
+                out[record_index].a = a1; do {
                 out[record_index_].flag = 0;
                 out[record_index_].s = 0;
                 out[record_index_].t = D_8002C1B0[5] << 6;
                 out[record_index_].r = red;
-                out[record_index_].g = green;
+                out[record_index_].g = green; } while (0);
                 out[record_index_].b = blue;
                 out[record_index_].a = a1;
                 U_AB484(intensity, edge, a0);

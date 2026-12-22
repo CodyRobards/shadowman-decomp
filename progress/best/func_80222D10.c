@@ -56,7 +56,6 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
   u8 temp_a0_2;
   u8 temp_a0_4;
   u8 temp_a3;
-  void *temp_a0;
   void *temp_s0;
   void *temp_s0_10;
   void *temp_s0_11;
@@ -87,7 +86,8 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
     {
       var_a0 = 0xA;
     }
-    temp_lo_2 = ((0x20 / arg2) & 0xFFFF) * arg2;
+    temp_lo_2 = (0x20 / arg2) & 0xFFFF;
+    temp_lo_2 *= arg2;
     temp_v1 = temp_lo_2 & 0xFFFF;
     temp_a1 = var_a0 + (((s32) ((arg1 + temp_v1) - 1)) / temp_v1);
     var_a0 = temp_a1;
@@ -115,17 +115,17 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
         sp60[1] = *((f32 *) (((s8 *) D_8005EA2C) + 0x64));
         sp60[2] = *((f32 *) (((s8 *) D_8005EA2C) + 0x68));
         temp_fv1f = *((f32 *) (((s8 *) arg4) + 0));
-        temp_a0 = D_8005EA2C + 0x3C;
+        temp_a0_6 = (u32) (D_8005EA2C + 0x3C);
         temp_ft1 = *((f32 *) (((s8 *) arg4) + 4));
         temp_ft0f = *((f32 *) (((s8 *) arg4) + 8));
-        temp_ft0 = ((temp_fv1f * (*((f32 *) (((s8 *) D_8005EA2C) + 0x3C)))) + (temp_ft1 * (*((f32 *) (((s8 *) temp_a0) + 4))))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_a0) + 8))));
+        temp_ft0 = ((temp_fv1f * (*((f32 *) (((s8 *) D_8005EA2C) + 0x3C)))) + (temp_ft1 * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 4))))) + (temp_ft0f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 8))));
         sp50[0] = temp_ft0;
-        sp50[1] = ((temp_fv1f * (*((f32 *) (((s8 *) temp_a0) + 0xC)))) + (temp_ft1 * (*((f32 *) (((s8 *) temp_a0) + 0x10))))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_a0) + 0x14))));
-        sp50[2] = ((temp_fv1f * (*((f32 *) (((s8 *) temp_a0) + 0x18)))) + (temp_ft1 * (*((f32 *) (((s8 *) temp_a0) + 0x1C))))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_a0) + 0x20))));
+        sp50[1] = ((temp_fv1f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0xC)))) + (temp_ft1 * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x10))))) + (temp_ft0f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x14))));
+        sp50[2] = ((temp_fv1f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x18)))) + (temp_ft1 * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x1C))))) + (temp_ft0f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x20))));
         *((f32 *) (((s8 *) D_8005EA2C) + 0x60)) += temp_ft0;
         *((f32 *) (((s8 *) D_8005EA2C) + 0x64)) += sp50[1];
         *((f32 *) (((s8 *) D_8005EA2C) + 0x68)) += sp50[2];
-        if (func_802228F0(temp_a0, sp10) == 0) return;
+        if (func_802228F0(((void *) temp_a0_6), sp10) == 0) return;
         {
           *((f32 *) (((s8 *) D_8005EA2C) + 0x60)) = sp60[0];
           *((f32 *) (((s8 *) D_8005EA2C) + 0x64)) = sp60[1];
@@ -164,14 +164,14 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
           size->w0 = 0xF2000000; size->w1 = TILE_SIZE;
           image->w0 = 0xFD180000; image->w1 = ((u32 *)tex)[3];
           sync->w0 = 0xE6000000; sync->w1 = 0;
-          cmd = block;
-          cmd->w0 = 0xF3000000;
+          
+          block->w0 = 0xF3000000;
           width = tex[4];
           dxtDivisor = (u32)width >> 1;
           dxtNumerator = dxtDivisor > 0 ? dxtDivisor + 0x7FF : 0x800;
           count = width * tex[5] - 1;
           if (count >= 0x800) count = 0x7FF;
-          cmd->w1 = ((count & 0xFFF) << 12) | 0x07000000 |
+          block->w1 = ((count & 0xFFF) << 12) | 0x07000000 |
             (dxtDivisor > 0 ? dxtNumerator / dxtDivisor : dxtNumerator);
         }
         else
@@ -194,8 +194,8 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
           block = dl++;
           image->w0 = 0xFD100000; image->w1 = ((u32 *)tex)[3];
           sync->w0 = 0xE6000000; sync->w1 = 0;
-          cmd = block;
-          cmd->w0 = 0xF3000000;
+          
+          block->w0 = 0xF3000000;
           width = tex[4];
           dxtDivisor = (u32)width >> 4;
           dxtNumerator = dxtDivisor != 0 ? dxtDivisor + 0x7FF : 0x800;
@@ -208,7 +208,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
             Command *paletteImage = dl++;
             Command *paletteSync = dl++;
             Command *tlut = dl++;
-            cmd->w1 = word;
+            block->w1 = word;
             pipe->w0 = 0xE7000000; pipe->w1 = 0;
             paletteImage->w0 = 0xFD100000; paletteImage->w1 = ((u32 *)tex)[2];
             paletteSync->w0 = 0xE6000000; paletteSync->w1 = 0;
@@ -247,9 +247,8 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
               var_t1 = 0;
             }
             var_a2 = 1;
-            if (!noPairs)
+            pairLimit = temp_t5; if (!noPairs)
             {
-              pairLimit = temp_t5;
               temp_t2 = var_t1 & 0xFFFF;
               temp_t0 = ((temp_t2 * 2) & 0xFF) << 0x10;
               var_a1 = (u32) ((char *)dl - 4);
@@ -315,3 +314,4 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
     }
   }
 }
+

@@ -103,7 +103,9 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
   u32 ic;
   u32 j;
   u32 n;
-  s32 k;
+  u32 n_b1;
+  s32 k_1;
+  s32 k_2;
   s32 obj;
   s32 __repair_result_obj;
   Model *model;
@@ -195,19 +197,19 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
         if (model == NULL)
         {
           lim = *(f32 *)0x217DEC;
-          n = (u16)(D_00212078[arg1->kind].unk46 / 12);
-          k = 0;
-          if (n < 13)
+          n_b1 = (u16)(D_00212078[arg1->kind].unk46 / 12);
+          k_1 = 0;
+          if (n_b1 < 13)
           {
-            lim = (s32)n;
+            lim = (s32)n_b1;
           }
           a2 = *(f32 *)0x217DF0;
           b2 = *(f32 *)0x217DF4;
           c2 = *(f32 *)0x217DF8;
           while (1)
           {
-            d = k;
-            if (k < 0)
+            d = k_1;
+            if (k_1 < 0)
             {
               d += *(f64 *)0x217E00;
             }
@@ -226,7 +228,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             sp50.z = func_8022EBE8(c2);
             __repair_result_obj = func_80113AD0();
             __repair_result_obj %= 3;
-            k++;
+            k_1++;
             t = func_8022EC3C(*(f32 *)0x217E10) + *(f32 *)0x217E14;
             func_8029ACC8(13, __repair_result_obj, &ring->pos, &sp30, &sp40, &sp50, t, func_80113AD0() % 50 + 100);
           }
@@ -250,12 +252,12 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           {
             n /= (u32)model->count;
           }
-          if (n == 0)
+          do { if (n == 0)
           {
             n = 1;
           }
           n = (n >= 3) ? 2 : n;
-          i = 0;
+          i = 0; } while (0);
           if (model->count != 0)
           {
             a3 = *(f32 *)0x217E24;
@@ -318,8 +320,8 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
         b = *(f32 *)0x217E5C;
         do
         {
-          k = func_8021E37C(5);
-          if (k == 0)
+          k_2 = func_8021E37C(5);
+          if (k_2 == 0)
           {
             break;
           }
@@ -356,18 +358,18 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             f32 s;
             f32 e;
             u32 alpha;
-            s = ring->timer * *(f32 *)0x217E64;
-            if (s < 0.0f)
+            do { s = ring->timer * *(f32 *)0x217E64;
+            do { do { if (s < 0.0f)
             {
               s = 0.0f;
-            }
+            } } while (0); } while (0);
             e = s * *(f32 *)0x217E68;
             alpha = (u32)e;
             sp160[0][3] = alpha;
             sp160[1][3] = 0;
             sp160[2][3] = 0;
             sp160[3][3] = 0;
-            e = s * *(f32 *)0x217E6C;
+            e = s * *(f32 *)0x217E6C; } while (0);
             alpha = (u32)e;
             e = b - s * *(f32 *)0x217E70;
             sp160[4][3] = alpha;
@@ -390,28 +392,29 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           spA0[1].y -= sp90.y * t2;
           spA0[2] = sp90;
           spA0[3] = sp90;
-          spA0[3].x = spA0[3].x + cc + b;
+          spA0[3].x = spA0[3].x   + cc + b;
           spA0[3].y -= sp90.y * t2;
           spA0[4] = sp80;
           spA0[4].x += cc;
           func_80239AEC(&ring->rot[ic], sp130);
           for (j = 0; j < 5; j++)
           {
-            x = spA0[j].x;
-            y = spA0[j].y;
-            z = spA0[j].z;
-            spE0[j].x = x * sp130[0] + y * sp130[1] + z * sp130[2];
-            spE0[j].y = x * sp130[3] + y * sp130[4] + z * sp130[5];
-            spE0[j].z = x * sp130[6] + y * sp130[7] + z * sp130[8];
+            p = &spA0[j];
+            x = p->x;
+            y = p->y;
+            z = p->z;
+            spE0[j].x = (z * sp130[2] + x * sp130[0]) + (y * sp130[1]);
+            spE0[j].y = y * sp130[4] + x * sp130[3] + z * sp130[5];
+            spE0[j].z = sp130[6] * x + y * sp130[7] + z * sp130[8];
             p = &spE0[j];
             p->x += sp120.x;
             p->y += sp120.y;
             p->z += sp120.z;
-            func_80222BA8(k + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], D_8002C1B0);
+            func_80222BA8(k_2 + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], D_8002C1B0);
           }
           if (D_8002C1B0 != NULL)
           {
-            func_8021E81C(k, 0, 0, 5, 0, D_8002C1B0);
+            func_8021E81C(k_2, 0, 0, 5, 0, D_8002C1B0);
           }
           if (ring->height[ic] < (D_800373B8[(ic + 1) % 3]))
           {
@@ -440,8 +443,9 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
   }
   else
   {
-    func_802BA2B0(4, arg0->unk0, arg0->unk8);
+    do { func_802BA2B0(4, arg0->unk0, arg0->unk8); } while (0);
   }
 }
+
 
 

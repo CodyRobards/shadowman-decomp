@@ -21,38 +21,36 @@ void func_802D10F0(s32);
 
 void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
     Level *p8005E9F0;
-    char buf[0x28];
+    char buf[0x20];
     Zone *z = D_8005E9F0->zones;
     s32 i = 0;
 
     if (D_8005E9F0->count > 0) {
-        f32 half;
+        s32 *names = D_8002D290;
+        f32 half = *(const f32 *)0x2022D0;
         do {
-            do { half = *(const f32 *)0x2022D0; } while (0);
             { { if (D_8002C0F0 & 0x200) {
                 if ((u16)z->type < 4 || z->type == 6 || z->type == 5) {
-                    func_801186D0(buf, D_2022CC, D_8002D290[z->type]);
+                    func_801186D0(buf, D_2022CC, names[z->type]);
                     func_80220F7C((z->x1 - z->x0) * half + z->x0, (z->y1 - z->y0) * half + z->y0,
                                   (z->z1 - z->z0) * half + z->z0, buf);
                 }
             } } }
             if (func_80231D44(arg0, arg1, arg2, &z->x0)) {
                 switch (z->type) {
+                s32 *clear = &D_8005E9CC;
                 case 0:
       {
-        s32 *ptr;
-        ptr = &D_8002D2B4;
                     if (D_8005E9F0->current != z->id) {
                         func_802D0B28(D_8005EA14, z->id, 1);
-                        *ptr = z->id;
+                        D_8002D2B4 = z->id;
                         func_80234780();
                         if (D_8005E9F0->unk10 != 0) {
                             { long long phantom_wide = i; }
                             p8005E9F0 = D_8005E9F0;
-                            do { D_800698A0 = p8005E9F0->unk10;
+                            D_800698A0 = p8005E9F0->unk10;
                                 p8005E9F0 = D_8005E9F0;
                                 D_8006973C = p8005E9F0->unk1C;
-                            } while (0);
                             func_80237AA8();
                         }
                         return;
@@ -68,7 +66,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                     }
                     break;
                 case 3:
-                    D_8005E9CC = 0;
+                    *clear = 0;
                     break;
                 }
             }
@@ -77,3 +75,5 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
         } while (i < D_8005E9F0->count);
     }
 }
+
+

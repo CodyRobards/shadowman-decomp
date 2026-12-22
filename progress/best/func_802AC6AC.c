@@ -71,9 +71,9 @@ void func_802AC6AC(O2AC6AC *arg0)
  do { v = arg0->pos; } while (0);
       i = 0;
       v.x -= 2.0f * arg0->vel.x;
-      a = *(f32 *) 0x216608;
       v.y -= 2.0f * arg0->vel.y;
       b = *(f32 *) 0x21660C;
+      a = *(f32 *) 0x216608;
       v.z -= 2.0f * arg0->vel.z;
       {
         f32 factor = *(const f32 *) 0x216610;

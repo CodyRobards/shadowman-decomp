@@ -46,6 +46,7 @@ void func_8025E214(void)
     s32 total;
     MenuEntry *tab1;
     MenuEntry *tab2;
+    MenuEntry *selected;
     Color color;
     char text[256];
     u16 frame;
@@ -81,8 +82,8 @@ s32 __repair_phase_x;
                   D_80074C20[frame] + 32, D_80074C20[frame], 0, 0, color.r, color.g, color.b, 255);
 
     tab1 = D_80030630;
-    entry = tab1 + D_80074C36;
-    flags = entry->flags; } while (0);
+    selected = tab1 + D_80074C36;
+    flags = selected->flags; } while (0);
     if ((flags & 8) && (flags & D_80074C32)) {
         const void *font;
         s32 textY = 0;
@@ -92,18 +93,19 @@ s32 __repair_phase_x;
         color.b = 255;
         color.g = 255;
         color.r = 255;
-        if (D_800590B0 == 0 && entry->detailType != 2) {
+        if (D_800590B0 == 0 && selected->detailType != 2) {
             
             f64 time;
             f32 period;
             total = D_80074C40 + D_80052774;
             time = (f64)total;
-            period = *(f32 *)0x20B298;
+
 
             D_80074C40 = total;
             if (total < 0) {
                 time += *(f64 *)0x20B290;
             }
+            period = *(f32 *)0x20B298;
             if (period <= (f32)time) {
                 f32 remaining;
                 time = (f64)total;
@@ -200,7 +202,7 @@ bright:
                         color.a = 128;
                     }
                     func_8021F8CC(total, y, zero, zero, D_8002D200, D_8002D204, 32, 24,
-                                  D_80074C20[entry->icon] + 32, D_80074C20[entry->icon],
+                                  D_80074C20[((volatile MenuEntry *)entry)->icon] + 32, D_80074C20[((volatile MenuEntry *)entry)->icon],
                                   0, 0, color.r, color.g, color.b, color.a);
                 }
             }
@@ -208,3 +210,6 @@ bright:
         }
     }
 }
+
+
+

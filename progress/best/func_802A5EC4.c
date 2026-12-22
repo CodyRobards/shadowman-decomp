@@ -83,10 +83,10 @@ void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_8025D960(void *);
 void func_802A64B0(void *, s32);
 s32 func_802A6650(SpawnDef *);
-SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 flags, s32 find_in, s32 id_in)
+SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, s32 flags, s32 find_in, s32 id_in)
 {
-  SpawnVec * dir;
-  SpawnDef * def;
+  
+  
   u8 *__base_D_80075574;
   SpawnNode *node;
   SpawnNode *freeNode;
@@ -99,11 +99,11 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
   SpawnVec offset;
   u8 *matrix;
   u16 subtype;
-  s32 find = find_in;
-  s32 id = id_in;
-  def = def_in;
-  dir = dir_in;
-  info = def;
+  s32 find;
+  s32 id;
+  find = find_in;
+  id = id_in;
+  info = def_in;
   if (D_8007BD60 == NULL)
   {
     goto fail;
@@ -119,7 +119,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
     {
       if (info->entries[0].sound4C.word != (-1))
       {
-        { { { func_80109318(info->entries[0].sound4C.half.low, (s32) pos, 0); } } }
+        do { { { { func_80109318(info->entries[0].sound4C.half.low, (s32) pos, 0); } } } } while (0);
       }
       fail:
       node = NULL;
@@ -135,8 +135,9 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
     }
     else
     {
- { ( void ) & count ; { { { count = info -> count ; } } } i = 0; if (count > i) { do { if (((SpawnEntry *) (info->entries) + i * 1)->id == id) { node->index = i; goto found; } i++; } while (i < count); } node->index = 0; }
+ { ( void ) & count ; { { { count = info -> count ; } } } i = 0; if (count > i) { do { if (((SpawnEntry *) (info->entries) + i * 1)->id == id) { node->index = i; goto found; } i++; } while (i < count); } }
       found:
+      node->index = 0;
       ;
 
       ;
@@ -144,7 +145,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
     }
     __rise = D_8005EA0E.value;
     node->unk4C = D_8005EA0E.value; node->subtype = __rise;
-    { if (pos != NULL)
+    do { { if (pos != NULL)
     {
       node->pos = *pos;
     }
@@ -152,15 +153,15 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
     {
       node->pos = D_80036B1C;
     }
-    if (dir != NULL)
+    if (dir_in != NULL)
     {
-      node->dir = *dir;
+      node->dir = *dir_in;
     }
     else
     {
       node->dir = D_80036B1C;
     }
-    node->flags = flags; node->def = def; node->unk4E = 0; node->unk51 = 0; node->unk18 = 0; node->flags = node->flags & 0xFB;
+    node->flags = flags; node->def = def_in; node->unk4E = 0; node->unk51 = 0; node->unk18 = 0; node->flags = node->flags & 0xFB;
     if (info->entries[node->index].flags & 1)
     {
       func_8025D960(&node->dir);
@@ -176,22 +177,22 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, u16 
     if (info->init != NULL)
     {
       info->init(node);
-    } }
+    } } } while (0);
     {
       f32 value;
       f32 limit;
-      u32 converted;
+      
       { { { value = info->entries[node->index].unk10; } } }
       limit = *((f32 *) 0x2162BC);
       if (!(limit <= value))
       {
-        converted = (s32) value;
+        find = (s32) value;
       }
       else
       {
-        converted = (s32) (value - limit); converted = converted | 0x80000000;
+        find = (s32) (value - limit) | 0x80000000; 
       }
-      node->unk3C = converted;
+      node->unk3C = find;
     }
     loop_goto_1:
     {

@@ -210,10 +210,12 @@ loop1:
   }
   if (i < 31) goto loop1;
   } while (0);
+  { f32 limit;
   alpha = 0;
   slope = PF32(0x6B20);
   accumulator = 0.0f;
   q = obj->progress / obj->duration;
+  limit = PF32(0x6B24);
   increment = q * PF32(0x6B28);
   fraction = q;
 #define v ((TrailVertex *)((u8 *)vertices + k))
@@ -228,7 +230,8 @@ loop1:
     SET_ATTR(&v[5], texture[0x34] << 6, texture[0x35]);
     accumulator += increment;
     fraction += slope;
-    next = (u32)accumulator;
+    if (!(limit <= accumulator)) next = (s32)accumulator;
+    else { next = (s32)(accumulator - limit); next |= 0x80000000U; }
     alpha = next;
     texture = D_8002C1B0;
     SET_ATTR(&v[2], texture[0x34] << 6, texture[0x35]);
@@ -237,6 +240,7 @@ loop1:
     SET_ATTR(&v[7], 0, texture[0x35]);
     k += 0x80;
   } while (k < 0xF80);
+  }
 #undef v
   func_80222D10(vertices, count, 4, D_8002C1B0 + 0x30, &obj->start);
   side[0].x *= PF32(0x6B2C);
@@ -251,9 +255,11 @@ loop1:
   side[1].x -= obj->start.x;
   side[1].y -= obj->start.y;
   side[1].z -= obj->start.z;
+  { f32 stepScale = PF32(0x6B30);
+  f32 limit4 = PF32(0x6B34);
   for (pass = 0; pass < 2; pass++)
   {
-    { f32 stepScale = PF32(0x6B30);
+    {
     vertices = func_8021E37C(0x60);
     if (vertices == NULL)
     {
@@ -306,6 +312,7 @@ loop3:
     } while (0);
 #undef CLR
 #define CLR color4
+    { u32 highBit = 0x80000000U;
     alpha = 0;
     accumulator = 0.0f;
     increment = (obj->progress / obj->duration) * PF32(0x6B40);
@@ -319,13 +326,16 @@ loop3:
       SET_ATTR(&v[1], texture4[0x44] << 6, texture4[0x45]);
       accumulator += increment;
       fraction += slope;
-      next4 = (u32)accumulator;
+      if (!(limit4 <= accumulator)) next4 = (s32)accumulator;
+      else { next4 = (s32)(accumulator - limit4); next4 |= highBit; }
       alpha = next4;
       SET_ATTR(&v[2], texture4[0x44] << 6, texture4[0x45]);
       SET_ATTR(&v[3], 0, texture4[0x45]);
       k += 0x40;
-    } while (k < 0x600);
+    } while (k < 0x600); }
 #undef v
     func_80222D10(vertices, count, 4, D_8002C1B0 + 0x30, &obj->start);
   }
+  }
 }
+

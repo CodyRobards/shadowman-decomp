@@ -1,3 +1,4 @@
+static __inline__ int __repair_inline(s32 a, s32 b) { return a < b; }
 typedef struct {
     u8 count;
     u8 n1;
@@ -106,7 +107,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         func_8023A208(arg0, r);
         return;
     }
-    if (tag < 0x454D7063 && tag == 0x454D616E) {
+    if (!__repair_inline(0x454D7063, tag) && tag == 0x454D616E) {
         flag = 1;
     }
     switch (flag) {
@@ -201,7 +202,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
             obj->parts->count = cnt;
             obj->parts->n1 = func_8023648C(r);
             obj->parts->p4 = func_801043F8(obj->parts->n1, 2, 0);
-            ptr = func_801043F8(obj->m32 * (obj->parts->count * 6), 2, 0);
+            ptr = func_801043F8((obj->m32 * 6) * obj->parts->count, 2, 0);
         }
         func_80104EC4(obj->parts->p4, 1, obj->parts->n1, r);
         for (i = 0; i < obj->parts->count; i++) {
