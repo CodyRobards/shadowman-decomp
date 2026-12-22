@@ -62,8 +62,7 @@ void func_80108AAC(s16, s32, s32);
 s32 func_80109318(s16, EventVec *, s32);
 void func_80109A78(s32);
 u32 func_80113AD0(void);
-void func_8021FB8C(s16, s16, s16, s16, s16, s16, void *, void *,
-                   u16, u16, u8, u8, u8, u8);
+void func_8021FB8C();
 f32 func_8022EBE8(f32);
 f32 func_8022EC3C(f32);
 void func_8023A0DC(f32, f32, f32, EventVec *, f32 (*)[3]);
@@ -123,8 +122,13 @@ s32 func_8024423C(EventState *event)
         }
         break;
     case 2:
-        if (75 < D_8006A9D0 + D_80052774) {
-        D_8006A9D0 += D_80052774;
+        {
+        s32 elapsed = D_8006A9D0;
+        s32 delta = D_80052774;
+        s32 threshold = 75;
+        elapsed += delta;
+        D_8006A9D0 = elapsed;
+        if (threshold < elapsed) {
         if (D_8006A9C4 == 255) {
             func_80293208(event);
             event->ticks -= D_80052774;
@@ -187,11 +191,13 @@ s32 func_8024423C(EventState *event)
                         particle.x += func_8022EBE8(spread);
                         particle.y += func_8022EBE8(*(f32 *)0x2028CC);
                         particle.z += func_8022EBE8(spread);
-                        variant = (s32)func_80113AD0() % 3;
+                        variant = (s32)func_80113AD0();
+                        variant %= 3;
                         speed = func_8022EC3C(*(f32 *)0x2028D0) + *(f32 *)0x2028D4;
                         size = (s32)func_80113AD0() % 50 + 100;
                         func_8029ACC8(6, variant, &position, &particle, &direction, &particle, speed, size);
                     }
+                    goto penalty;
                 } else {
                     func_8023DF7C(&D_80075568, &D_80075518, 0x77, 10, 30, 2);
                     func_80109318(0xCE, &D_80075568.origin, 0);
@@ -202,6 +208,7 @@ s32 func_8024423C(EventState *event)
                     flags[1] = 0;
                     func_80109A78(D_8006A9C8);
                     func_80109A78(D_8006A9CC);
+                penalty:
                     func_80268E6C(4, -10000);
                     break;
                 }
@@ -210,9 +217,9 @@ s32 func_8024423C(EventState *event)
             func_80268E6C(4, 50);
         } else {
             if (D_8006A9C4 != 0) {
-                u8 shade = D_8006A9C4;
                 func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, D_80036AF8, NULL,
-                              0, 3, shade, shade, shade, shade);
+                              0, 3, ((u8 *)&D_8006A9C4)[3], ((u8 *)&D_8006A9C4)[3],
+                              ((u8 *)&D_8006A9C4)[3], ((u8 *)&D_8006A9C4)[3]);
             }
             D_8006A9C4 -= (D_80052774 + 1) * 2;
             if (D_8006A9C4 <= 0) {
@@ -225,16 +232,17 @@ s32 func_8024423C(EventState *event)
             }
         }
         }
+        }
         break;
     case 0:
-        return 0;
     case 3:
-        return 1;
     case 4:
-        event->state = 4;
-        D_8002D488 = 0;
-        D_80075510->state = 2;
+    default:
         break;
     }
     return 1;
 }
+
+
+
+
