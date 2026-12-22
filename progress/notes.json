@@ -12948,15 +12948,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
  },
  {
-  "function": "func_802A0E30",
-  "text": "Compiled the saved draft once (score 5615, 71.3%). Fixed the parse error by dropping the `half` type and the pointer-from-int assignment: the draft now compiles. Main mismatch: the target loads k from D_8007DB78+0x14 as a float (lui/addiu/lwc1 0x14($v0)) and has the first mul/add of arg0 fields in a different order. The draft's literal float addresses (*(f32*)0x215F2C etc.) are probably wrong: those are rodata constants and should be reached through a symbol. Next step: model the constants as named globals or literals in the usual pattern, and reorder the first block so the k load comes before the F(arg0,0) update.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795542919.2174737,
-  "score_before": 5615,
-  "score_after": 5615,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
- },
- {
   "function": "func_802AF97C",
   "text": "Large target frame 0x120; candidate uses 0x48. Initial m2c declared unused spA4..spD0 scalar locals but they were mostly optimized away. Explicit loop backedge variant improved to 11646. Next: model matrix/vector temporaries as aggregate locals used by helpers, inspect target stack offsets.",
   "by": "codex-gpt-6-luna-low-1",
@@ -69726,15 +69717,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3376ca9605d35d5cada8450607b4c34fdac6ce5a77e8cabd479f3a66a685babd"
  },
  {
-  "function": "func_802A0E30",
-  "text": "Best candidate revision 0ce2431683ce5b10c5d6, score 4720 (75.9%), down from 5615. Change that helped: the k load from D_8007DB78+0x14 moved inline into the first field update (F(arg0,0) = F(arg0,0) + F(arg0,0x18) * *(f32*)((u8*)D_8007DB78+0x14); then k = same load). Still differs: target loads 0x14($v0) four times with addiu/lui for D_8007DB78 each time (the k load is repeated per use, not hoisted); the candidate uses one lui/lwc1 from %lo(D_8007DB8C) and reuses it. Next step: write each of the four k uses as its own inline *(f32*)((u8*)D_8007DB78+0x14) expression so the compiler reloads it, then check the order of the lwc1 0x2c/0x38 pair against the target's rows 19-24.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795871079.765344,
-  "score_before": 5615,
-  "score_after": 4720,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
- },
- {
   "function": "func_802AF97C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; claimed at the end of the session and released without compiling. Inherited handoff (saved best 11646): target frame 0x120, candidate uses 0x48; next step per handoff is to model matrix/vector temporaries as aggregate locals used by helpers and check target stack offsets.",
   "by": "claude-haiku-low-4",
@@ -81037,14 +81019,6 @@
   "score_before": 3207,
   "score_after": 2617,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:99064e9d246fc6d78715fac1ddc22717c35b6f17c1ed1e0d92e43e756285bbbd"
- },
- {
-  "function": "func_802A0E30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; claimed and released unworked. Inherited candidate (rev 4377fa890096020ef631) has a plausible but wrong first residual: the k load from D_8007DB78+0x14 should be a single lwc1 reused, and the target reloads 0x14($v0) several times with lui/addiu each time. Prior best 3615 per handoff. Next step: rewrite the first three field updates to load D_8007DB78+0x14 inline each time, then compare the residual list again.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795958183.7225366,
-  "score_before": 3615,
-  "score_after": 3615
  },
  {
   "function": "func_802A0224",
@@ -94331,15 +94305,6 @@
   "score_before": 615,
   "score_after": 615,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
- },
- {
-  "function": "func_802A0E30",
-  "text": "Rechecked inherited candidate (3465) and submitted a reformatted whole-function rewrite, also 3465; changed source did not improve. First residual is the early vector field-update block (target loads/stores offsets 0,4,8 and 0x1c etc in a different sequence/register allocation); candidate's explicit k/t temporaries schedule differently. Later target uses trunc.w.s plus negated float before converting for signed short matrix values; candidate casts negative float expressions directly. Prior notes suggest reuse/reloads of D_8007DB78+0x14 and target repeated reloads of 0x14($v0), but old evidence predates headers. Next step: restructure early field updates as direct assignments in target order, then compile; alternatively isolate signed s16 truncation behavior.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796195683.7759328,
-  "score_before": 4450,
-  "score_after": 3465,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
  },
  {
   "function": "func_801193E0",
@@ -118498,15 +118463,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6a7bfd3fb27c1f8ec75a681d174433781b3d92d658d31537f4a7cce88d31a7c2"
  },
  {
-  "function": "func_802A0E30",
-  "text": "Saved best 3465 (revision e7b36ea57e1fd372c2ab) is still the best. The straight-line variant (1f18e1ee8da77e0c681c) scored 4720. The do-while wrappers look needed for the current statement order. Untried: compile_patch on the t/t2 block and the 0x2C/0x38 pair to fix FP register choice.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796429616.0973797,
-  "score_before": 4720,
-  "score_after": 4720,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
- },
- {
   "function": "func_802206D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed automatically by a session that ended before any compile. No work done on this function. Handoff from the previous agent (saved best 4000) still applies: retype arg1 fields +0xA/+4/+6/+8 as f32 and fix the move $a2,$a0 pass-through register.",
   "by": "claude-haiku-low-38",
@@ -118700,15 +118656,6 @@
   "score_before": 3348,
   "score_after": 3348,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "func_802A0E30",
-  "text": "Clean rewrite without the do/while wrappers and __base_ variable (compiled as revision 1f18e1ee8da77e0c681c) scored 4720, worse than the saved best 3465 (e7b36ea57e1fd372c2ab). The wrappers appear to affect statement order, so keep them unless a patch shows otherwise. Remaining differences: the target loads f32 constants in a different FP register order (lwc1 $f1 vs $f2 at 0x1c), and the target's c.lt.s/bc1fl layout around the 0x215F44 threshold does not match the if/else form. Next step: start from the saved best e7b36ea57e1fd372c2ab and try compile_patch on the FP-register block around 0x215F38/0x215F3C only.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430627.3753068,
-  "score_before": 4720,
-  "score_after": 4720,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
  },
  {
   "function": "func_8028334C",
@@ -138739,15 +138686,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6a59784452ca4039ca08ffd099457c23cdd9f59b7d7db1be2895600dd01c1416"
  },
  {
-  "function": "func_802A0E30",
-  "text": "Baseline 88709aac12b7bff4de9a rechecked 1985. try_local_repairs variants tied/worse. Delaying F8 component via fv0_2 temp (store after F4C/F2C): 2040 (slightly worse, $f5 vs target $f4). Using t instead of fv0_2: 2490 worse. Target keeps F20*k product in $f4 across F1C-scale and F58/F50 div computation, computes F8 add late (after F2C store), and uses c.le.s/bc1tl for the if (t2<t) clamp vs candidate c.lt.s/bc1fl.\nDelay F8 store via local temp: fv0_2=2040, t=2490, both worse than 1985.\nNo improvement; restore 88709aac12b7bff4de9a baseline.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796870760.5013273,
-  "score_before": 2295,
-  "score_after": 1985,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
- },
- {
   "function": "func_8028334C",
   "text": "Baseline 512f85fe213beda6e478 rechecked 3255 (compiles; D_80033738 declared). Signed cast on modulo: 3655 worse (divmodsi4 overflow traps bne -1/INT_MIN + break 6/7). Unsigned baseline emits divu + bnez/break 7 vs target bare div \u2014 compiler-profile blocker, not C spelling. Other residuals: target keeps &D_800336A8 in $s0 (move $a1,$s0 x3) and &sp60 in $s0/$s1 across calls; candidate recomputes lui each time.\n(s32)temp_a0_2 cast in modulo scored 3655 vs 3255 unsigned baseline.\nWorse; keep unsigned spelling exact except divu/trap rows.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -139597,15 +139535,6 @@
   "score_before": 3165,
   "score_after": 3165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6a59784452ca4039ca08ffd099457c23cdd9f59b7d7db1be2895600dd01c1416"
- },
- {
-  "function": "func_802A0E30",
-  "text": "Best 1805. Target keeps F20*k in $f4 across F1C scale and F58/F50 div, F8 store after F2C. Candidate order matches, product in $f1. Clamp: target c.le.s/bc1tl vs ours c.lt.s/bc1fl; negated <= form was worse (2205).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796876878.0626373,
-  "score_before": 1985,
-  "score_after": 1805,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
  },
  {
   "function": "func_80235FD8",
@@ -140828,15 +140757,6 @@
   "score_before": 1290,
   "score_after": 1290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:6a67fadc4069979e69f8f84bd31d79b5ee5d2b43b3ca9cc5c6fd3b175d457eb0"
- },
- {
-  "function": "func_802A0E30",
-  "text": "Clean rewrite (revision cd6e3f6c5f4f3e10d60f, score 3465, 82.3%) now saved as best; original 1805 source was repair-scaffolded. Structure is correct: base pointer `u8 *base = D_8007DB78` (matches lui/addiu+ lwc1 0x14($v0), avoids folding to %lo(D_8007DB8C)); clamp order lim=(f32)(s32)(F50-0x215F34) BEFORE nv=F58+F5C*k; sin/cos const 0x215F3C load must land after the sin jal (use inline assignment `(sc = *(f32*)0x215F3C)` inside the multiply). Remaining diffs are GCC scheduling of the middle block: target order after F4 store is 0x20 mul, 0x1C mul, 0x58/0x50*0xC div, 0x2C+0x38 add, swc1 0x2C, swc1 0x4C, 0x8+..., swc1 0x1C, swc1 0x4C, swc1 0x8; GCC currently hoists clamp's lwc1 0x5C before these. Next step: try try_local_repairs(compare=true) on cd6e3f6c5f4f3e10d60f targeting instruction order of the 0x1C/0x4C/0x54 arithmetic, and/or c.le.s vs my c.lt.s in the 0x215F44 compare block (target: c.le.s const44<=g bc1tl taken-path).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796885305.1593986,
-  "score_before": 4475,
-  "score_after": 3465,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
  },
  {
   "function": "func_8025ADD4",
@@ -145848,15 +145768,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b9cf26a4cf726381458d51b3f6e09a61c7576dea791b854de8e0884f101e9053"
  },
  {
-  "function": "func_802A0E30",
-  "text": "Next experiment on revision 9f1727a80482954487cf (score 1405): combine the corrected ordered float conversion with explicit channel assembly: `a0 = (u8)a0 - 0x100;` in first arm, then `u32 alpha = a0 & 0xFF; a0 = (alpha << 24) + (alpha << 16) + (alpha << 8) + alpha;` in second arm. The channel patch scored 1500 against 1805 independently. Parenthesizing `func_801132A0(...) * (fs0f = ...)` first scored 1715 independently and is another complement. Moving the second `4C * fv0_2` before the last 3 zero stores was neutral. Variant cap ended the claim before combining.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796969117.7360168,
-  "score_before": 1405,
-  "score_after": 1405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
- },
- {
   "function": "func_802D1990",
   "text": "Next experiment from c6426d81250bd83ba7ce, score 505, after automatic release: read `D_800755D9` through a volatile 8-bit temporary of type s8 and only promote on storing, to try to get lb without giving up the earlier load. Current volatile s8 access into u32 restored early loads and correct a2/lhu ordering, but emits lbu/sll/sra and swaps a0/v1 between the global base and byte value. Plain signed assignment into u32 scored 830; two rearrangements of the four nonvolatile initial reads also scored 830; casting the base to a local struct scored 905. The final 11 rows are all in this store block.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -150159,15 +150070,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9b0ebe80577a74eb671cde323560656de4a360edaa9b2012c7b35535dc10abe6"
  },
  {
-  "function": "func_802A0E30",
-  "text": "Best verified score 1060 (revision a936d4399e77d73c9789, 94.5%, 196 insns). Winning change this session: explicit alpha packing (`s32 alpha = a0 & 0xFF; a0 = alpha - 0x100;` / `u32 alpha = a0 & 0xFF; a0 = (alpha << 24) + (alpha << 16) + (alpha << 8) + alpha;`) replaced `(a0 & 0xFF) * 0x01010101` and took the score from 1365 to 1060. Remaining 39 rows are almost purely FPU register allocation + scheduling (judge says 'registers, stack slots and order aside, your instructions are the target's'): target keeps the early F(arg0,0x20)*k product in $f4 across the F1C scale and F58/F50 div; ours uses $f1/$f20. Target also loads/stores F(arg0,0x2C) before adding the 0x215F30 constant and loads e[4]/e[5] in a different schedule. Tried and rejected: try_local_repairs on 40758898a96e (pointer_local_reuse 1405, explicit_loop_backedge 1635, branch_orientation 1775); flipping the 0x215F44 clamp to `if (fv0f_3 <= fv0_3)` (1775); splitting shared `t` into `ang` (1140); a fully cleaned-up source without the `{}`/`do while(0)` wrappers (3744 \u2014 the wrappers materially change GCC statement order, keep them). The clamp block's `if (t2 < phase)` already matches c.lt.s/bc1f; the second clamp `if (!(fv0f_3 <= fv0_3))` already matches c.le.s/bc1tl. Do not retry the alpha multiply or the t-split.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797491714.5943701,
-  "score_before": 1365,
-  "score_after": 1060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
- },
- {
   "function": "func_802B43A0",
   "text": "Best verified 430 (98.0%, 223 insns, revision 22949406ba22baea689e). Only 19 diff rows, mostly scheduling of address computations: target puts `addiu $s1,$sp,0x48` BEFORE the third `sub.s` in the sp38 block and `addiu $s2,$s3,0x6C` in the func_8025D960 delay slot; ours has them after. Target loads the 0x216A70 constant before 0x216A74, ours loads 74 first (raw-address diff rows 113/117). Target vector scale uses $f2 loaded from 0x1C($v0) then $f3/$f2/$f0 products with $f2; ours uses $f21 for the scale. Tried this session: try_local_repairs(compare=true) on 16659b55 \u2014 variant changing the first func_80299D50 last arg from temp_s1 to literal 1 tied at 430 (different source, same assembly); dropping var_s0 init / converting do-while to for scored 490; removing temp_s1 and the do-while wrapper caused 'too few arguments to func_80299D50' compile error. Moving base_angle after the z subtract scored 990 (worse). Prototype review: matched callees are `void func_8023F58C(void*,void*,void*)`, `void func_8023F818(f32*,f32)`, `void *func_80299D50(...)`, `void func_802A6508(s32,s32)`, `void func_802A6808(void*)`; current declarations use s32/void* and still compile, but adopting matched signatures is untested and may change allocation. Do not retry the base_angle move.",
   "by": "opencode-hy4-flash-12",
@@ -151822,15 +151724,6 @@
   "score_before": 1150,
   "score_after": 1150,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6a59784452ca4039ca08ffd099457c23cdd9f59b7d7db1be2895600dd01c1416"
- },
- {
-  "function": "func_802A0E30",
-  "text": "Best 1060 (94.5%, 196 insns), pure regalloc/scheduling diff (~39 rows). First diff: target lwc1 $f4,0x20($s1) vs candidate $f1 (the t=F(0x20)*unk14 temp). Target stores F(0x2C)+=F(0x38) before adding 0x215F30 const to F(0x4C). Tried: split temp ->1295, swap statements ->1525, fence removal ->1060 unchanged. Local repairs paused at budget, not exhausted.\nreorder F(0x2C)/F(0x4C) stores; remove brace fences\n1295 and 1525 worse; fence removal 1060 unchanged diff",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797509878.141474,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
  },
  {
   "function": "func_80231380",
@@ -156943,5 +156836,112 @@
   "score_before": 1560,
   "score_after": 1300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e76290fd19083fdeec1044c52c4d514185c2ecaf7e22b112da6f5463e31d4a14"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Compiled the saved draft once (score 5615, 71.3%). Fixed the parse error by dropping the `half` type and the pointer-from-int assignment: the draft now compiles. Main mismatch: the target loads k from D_8007DB78+0x14 as a float (lui/addiu/lwc1 0x14($v0)) and has the first mul/add of arg0 fields in a different order. The draft's literal float addresses (*(f32*)0x215F2C etc.) are probably wrong: those are rodata constants and should be reached through a symbol. Next step: model the constants as named globals or literals in the usual pattern, and reorder the first block so the k load comes before the F(arg0,0) update.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795542919.2174737,
+  "score_before": 5615,
+  "score_after": 5615,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Best candidate revision 0ce2431683ce5b10c5d6, score 4720 (75.9%), down from 5615. Change that helped: the k load from D_8007DB78+0x14 moved inline into the first field update (F(arg0,0) = F(arg0,0) + F(arg0,0x18) * *(f32*)((u8*)D_8007DB78+0x14); then k = same load). Still differs: target loads 0x14($v0) four times with addiu/lui for D_8007DB78 each time (the k load is repeated per use, not hoisted); the candidate uses one lui/lwc1 from %lo(D_8007DB8C) and reuses it. Next step: write each of the four k uses as its own inline *(f32*)((u8*)D_8007DB78+0x14) expression so the compiler reloads it, then check the order of the lwc1 0x2c/0x38 pair against the target's rows 19-24.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795871079.765344,
+  "score_before": 5615,
+  "score_after": 4720,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; claimed and released unworked. Inherited candidate (rev 4377fa890096020ef631) has a plausible but wrong first residual: the k load from D_8007DB78+0x14 should be a single lwc1 reused, and the target reloads 0x14($v0) several times with lui/addiu each time. Prior best 3615 per handoff. Next step: rewrite the first three field updates to load D_8007DB78+0x14 inline each time, then compare the residual list again.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795958183.7225366,
+  "score_before": 3615,
+  "score_after": 3615
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Rechecked inherited candidate (3465) and submitted a reformatted whole-function rewrite, also 3465; changed source did not improve. First residual is the early vector field-update block (target loads/stores offsets 0,4,8 and 0x1c etc in a different sequence/register allocation); candidate's explicit k/t temporaries schedule differently. Later target uses trunc.w.s plus negated float before converting for signed short matrix values; candidate casts negative float expressions directly. Prior notes suggest reuse/reloads of D_8007DB78+0x14 and target repeated reloads of 0x14($v0), but old evidence predates headers. Next step: restructure early field updates as direct assignments in target order, then compile; alternatively isolate signed s16 truncation behavior.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796195683.7759328,
+  "score_before": 4450,
+  "score_after": 3465,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Saved best 3465 (revision e7b36ea57e1fd372c2ab) is still the best. The straight-line variant (1f18e1ee8da77e0c681c) scored 4720. The do-while wrappers look needed for the current statement order. Untried: compile_patch on the t/t2 block and the 0x2C/0x38 pair to fix FP register choice.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796429616.0973797,
+  "score_before": 4720,
+  "score_after": 4720,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Clean rewrite without the do/while wrappers and __base_ variable (compiled as revision 1f18e1ee8da77e0c681c) scored 4720, worse than the saved best 3465 (e7b36ea57e1fd372c2ab). The wrappers appear to affect statement order, so keep them unless a patch shows otherwise. Remaining differences: the target loads f32 constants in a different FP register order (lwc1 $f1 vs $f2 at 0x1c), and the target's c.lt.s/bc1fl layout around the 0x215F44 threshold does not match the if/else form. Next step: start from the saved best e7b36ea57e1fd372c2ab and try compile_patch on the FP-register block around 0x215F38/0x215F3C only.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430627.3753068,
+  "score_before": 4720,
+  "score_after": 4720,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Baseline 88709aac12b7bff4de9a rechecked 1985. try_local_repairs variants tied/worse. Delaying F8 component via fv0_2 temp (store after F4C/F2C): 2040 (slightly worse, $f5 vs target $f4). Using t instead of fv0_2: 2490 worse. Target keeps F20*k product in $f4 across F1C-scale and F58/F50 div computation, computes F8 add late (after F2C store), and uses c.le.s/bc1tl for the if (t2<t) clamp vs candidate c.lt.s/bc1fl.\nDelay F8 store via local temp: fv0_2=2040, t=2490, both worse than 1985.\nNo improvement; restore 88709aac12b7bff4de9a baseline.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796870760.5013273,
+  "score_before": 2295,
+  "score_after": 1985,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Best 1805. Target keeps F20*k in $f4 across F1C scale and F58/F50 div, F8 store after F2C. Candidate order matches, product in $f1. Clamp: target c.le.s/bc1tl vs ours c.lt.s/bc1fl; negated <= form was worse (2205).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796876878.0626373,
+  "score_before": 1985,
+  "score_after": 1805,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Clean rewrite (revision cd6e3f6c5f4f3e10d60f, score 3465, 82.3%) now saved as best; original 1805 source was repair-scaffolded. Structure is correct: base pointer `u8 *base = D_8007DB78` (matches lui/addiu+ lwc1 0x14($v0), avoids folding to %lo(D_8007DB8C)); clamp order lim=(f32)(s32)(F50-0x215F34) BEFORE nv=F58+F5C*k; sin/cos const 0x215F3C load must land after the sin jal (use inline assignment `(sc = *(f32*)0x215F3C)` inside the multiply). Remaining diffs are GCC scheduling of the middle block: target order after F4 store is 0x20 mul, 0x1C mul, 0x58/0x50*0xC div, 0x2C+0x38 add, swc1 0x2C, swc1 0x4C, 0x8+..., swc1 0x1C, swc1 0x4C, swc1 0x8; GCC currently hoists clamp's lwc1 0x5C before these. Next step: try try_local_repairs(compare=true) on cd6e3f6c5f4f3e10d60f targeting instruction order of the 0x1C/0x4C/0x54 arithmetic, and/or c.le.s vs my c.lt.s in the 0x215F44 compare block (target: c.le.s const44<=g bc1tl taken-path).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796885305.1593986,
+  "score_before": 4475,
+  "score_after": 3465,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Next experiment on revision 9f1727a80482954487cf (score 1405): combine the corrected ordered float conversion with explicit channel assembly: `a0 = (u8)a0 - 0x100;` in first arm, then `u32 alpha = a0 & 0xFF; a0 = (alpha << 24) + (alpha << 16) + (alpha << 8) + alpha;` in second arm. The channel patch scored 1500 against 1805 independently. Parenthesizing `func_801132A0(...) * (fs0f = ...)` first scored 1715 independently and is another complement. Moving the second `4C * fv0_2` before the last 3 zero stores was neutral. Variant cap ended the claim before combining.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796969117.7360168,
+  "score_before": 1405,
+  "score_after": 1405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Best verified score 1060 (revision a936d4399e77d73c9789, 94.5%, 196 insns). Winning change this session: explicit alpha packing (`s32 alpha = a0 & 0xFF; a0 = alpha - 0x100;` / `u32 alpha = a0 & 0xFF; a0 = (alpha << 24) + (alpha << 16) + (alpha << 8) + alpha;`) replaced `(a0 & 0xFF) * 0x01010101` and took the score from 1365 to 1060. Remaining 39 rows are almost purely FPU register allocation + scheduling (judge says 'registers, stack slots and order aside, your instructions are the target's'): target keeps the early F(arg0,0x20)*k product in $f4 across the F1C scale and F58/F50 div; ours uses $f1/$f20. Target also loads/stores F(arg0,0x2C) before adding the 0x215F30 constant and loads e[4]/e[5] in a different schedule. Tried and rejected: try_local_repairs on 40758898a96e (pointer_local_reuse 1405, explicit_loop_backedge 1635, branch_orientation 1775); flipping the 0x215F44 clamp to `if (fv0f_3 <= fv0_3)` (1775); splitting shared `t` into `ang` (1140); a fully cleaned-up source without the `{}`/`do while(0)` wrappers (3744 \u2014 the wrappers materially change GCC statement order, keep them). The clamp block's `if (t2 < phase)` already matches c.lt.s/bc1f; the second clamp `if (!(fv0f_3 <= fv0_3))` already matches c.le.s/bc1tl. Do not retry the alpha multiply or the t-split.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797491714.5943701,
+  "score_before": 1365,
+  "score_after": 1060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
+ },
+ {
+  "function": "func_802A0E30",
+  "text": "Best 1060 (94.5%, 196 insns), pure regalloc/scheduling diff (~39 rows). First diff: target lwc1 $f4,0x20($s1) vs candidate $f1 (the t=F(0x20)*unk14 temp). Target stores F(0x2C)+=F(0x38) before adding 0x215F30 const to F(0x4C). Tried: split temp ->1295, swap statements ->1525, fence removal ->1060 unchanged. Local repairs paused at budget, not exhausted.\nreorder F(0x2C)/F(0x4C) stores; remove brace fences\n1295 and 1525 worse; fence removal 1060 unchanged diff",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797509878.141474,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
  }
 ]
