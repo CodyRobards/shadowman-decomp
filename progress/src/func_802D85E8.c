@@ -88,7 +88,16 @@ void func_802D85E8(s32 arg0)
   }
   byte = inline_fn(save_byte_from_float(D_8004DF10[0] * (*((f32 *) 0x2D6DA0)), *((f32 *) 0x2D6DA4)));
   header.bytes[3] = byte;
-  byte = save_byte_from_float(D_8004DF10[1] * (*((f32 *) 0x2D6DA8)), *((f32 *) 0x2D6DAC));
+  {
+    f32 value = D_8004DF10[1] * *(f32 *)0x2D6DA8;
+    f32 limit = *(f32 *)0x2D6DAC;
+    if (!(limit <= value)) {
+      byte = (s32)value;
+    } else {
+      byte = (s32)(value - limit);
+      byte |= 0x80000000U;
+    }
+  }
   header.bytes[4] = byte;
   header.bytes[5] = D_8000031C[7];
   header.bytes[6] = D_8000031C[0xA];
@@ -174,3 +183,5 @@ void func_802D85E8(s32 arg0)
 
   func_802295C0(arg0, result);
 }
+
+
