@@ -58,6 +58,12 @@ typedef struct
   u8 b;
   u8 a;
 } SpiritColor;
+typedef struct {
+  SpiritColor first;
+  SpiritColor second;
+  SpiritColor third;
+  SpiritColor fourth;
+} SpiritPalette;
 typedef struct 
 {
   u32 words[0x781];
@@ -71,7 +77,7 @@ typedef struct
 extern SpiritPlayer D_80075568;
 extern SpiritTime D_8007DB78;
 extern f32 D_8007DB8C;
-extern SpiritColor D_8007BB00[4];
+extern SpiritPalette D_8007BB00;
 extern SpiritMeshes *D_8007BB24;
 extern u16 D_80075534[];
 extern u8 *D_8002C1B0;
@@ -102,7 +108,7 @@ void func_8029E020(SpiritObject *obj)
   f32 remaining;
   f32 __repair_phase_remaining;
   u8 *display;
-  SpiritColor *colors;
+  SpiritPalette *colors;
   x = obj->pos.x - D_80075568.pos.x;
   attachment = obj->attachment;
   delta.x = x;
@@ -183,17 +189,21 @@ void func_8029E020(SpiritObject *obj)
     D_8002C1B0 = func_80296738(0x16);
     if (D_8002C1B0 != NULL)
     {
-      u32 colorAlpha;
-      f32 level;
-      f32 limit;
-      colors = D_8007BB00;
- do { level = (obj->remaining / obj->duration) * (*((f32 *) 0x215D50)); limit = *((f32 *) 0x215D54); if (!(limit <= level)) { colorAlpha = (s32) level; } else { colorAlpha = ((s32) (level - limit)) | 0x80000000; } display = D_8002C1B0; colors[3].a = colorAlpha; } while (0);
-      colors[2].a = colorAlpha;
-      colors[1].a = colorAlpha;
-      colors[0].a = colorAlpha;
+      SpiritPalette *first;
+      SpiritPalette *second;
+      SpiritPalette *third;
+      SpiritPalette *fourth;
+      colors = &D_8007BB00;
+      first = colors;
+      second = colors;
+      third = colors;
+      fourth = colors;
+      first->first.a = second->second.a = third->third.a = fourth->fourth.a =
+          (u32)((obj->remaining / obj->duration) * (*(f32 *)0x215D50));
+      display = D_8002C1B0;
       if (display != NULL)
       {
-        func_8021E990(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, *((f32 *) 0x215D58), D_8007BB00[0].r, D_8007BB00[0].g, D_8007BB00[0].b, D_8007BB00[0].a, display);
+        func_8021E990(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, *((f32 *) 0x215D58), D_8007BB00.first.r, D_8007BB00.first.g, D_8007BB00.first.b, D_8007BB00.first.a, display);
       }
     }
     draw.display = func_80296738(D_8002C704);
@@ -211,3 +221,4 @@ void func_8029E020(SpiritObject *obj)
     }
   }
 }
+

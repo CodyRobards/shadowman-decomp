@@ -13573,15 +13573,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
-  "function": "func_8029E020",
-  "text": "Inherited m2c contained two literal `(second half of f64)` placeholders and wouldn't compile. A shortened rewrite compiled at score 21679, 181/282 instructions. It has wrong frame (0x48 vs 0xE0), loses sizable copy/render path and shifted symbol references: target starts with D_80075568 at 0x80075568, current was D_8007558C; constant references for 0x215D48/4 shifted to 0x215D50/54. Avoid relying on truncated draft. Start from original full m2c; replace f64 placeholder using float conversion grounded in target assembly and preserve render setup.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544738.9580748,
-  "score_before": 21679,
-  "score_after": 21679,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
- },
- {
   "function": "func_8029BF94",
   "text": "Best 13422. Recovered from failed copy/paste compile; verified callee func_8022EC3C is f32(f32) from exact matched definition, but candidate calls with extra arg0 at two sites. Removing extra args causes compilation errors because source uses arg0 there, so signature alone cannot be changed blindly. Other verified/nearly-scoring local repairs (layout, field width, call arity) didn't improve; prior threshold 10 no-improvement. Next attempt should treat called expression and parameter declaration jointly / inspect actual target call argument producers; do not alter shared context or infer extra parameter from declaration mismatch alone.",
   "by": "codex-gpt-6-luna-low-1",
@@ -70668,14 +70659,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
  },
  {
-  "function": "func_8029E020",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the claim does not sit idle. Existing handoff: the m2c draft has placeholder `(second half of f64)` lines that do not compile. The saved best (21679, 181/282 insns) is a shortened rewrite with the wrong frame (0x48 vs 0xE0) that drops the copy/render path. Next step: rebuild the draft from m2c with the f64 placeholders replaced by a proper double/two-word read, then match the 0xE0 frame before tuning.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795875928.4088118,
-  "score_before": 12809,
-  "score_after": 12809
- },
- {
   "function": "func_802BCE2C",
   "text": "Low-effort pass. Rewrote m2c draft with a 4-word row-copy loop, a float block and a dispatch on D_80074BB0. Scored 11670, worse than saved best 11326. Main gap: target frame is 0xa0 (saves ra/s0-s2 at 0x90..0x9c, a local array around sp+0x18), mine is 0x68. Fix the frame and local array size first, then the copy loop should match the target's lw/sw grouping. Next step: restore saved_best and only change the local array size/saves; the row-copy loop wants a struct of four words, see the grouped-copy knowledge.",
   "by": "claude-haiku-low-4",
@@ -82299,14 +82282,6 @@
   "score_before": 11676,
   "score_after": 10371,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8f423fdc2d35913ee9c86fea00bc260cd366411d767e93b0addacb269e2185be"
- },
- {
-  "function": "func_8029E020",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The candidate (revision cbca811061550b0a259d) is raw m2c output: float constants are literal-address derefs such as *(f32 *)0x215D34, D_80075568/D_8007DB78/D_8007BB00 are used through M2C_FIELD casts, and there are M2C_BITS/M2C_PTR helper macros. Next step: replace the literal-address float loads with named extern f32 constants, replace M2C_FIELD with normal struct or pointer access on a typed arg0, and compile once with compile_and_diff.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795960512.4326322,
-  "score_before": 12809,
-  "score_after": 12809
  },
  {
   "function": "func_802A12A8",
@@ -94495,15 +94470,6 @@
   "score_before": 13090,
   "score_after": 12902,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e6ce974e23e19d709fe1d59b9ff22ba7231fd1aedebf150ca3625f904c117fbd"
- },
- {
-  "function": "func_8029E020",
-  "text": "Not matched. Restored saved_best (revision 704e76d65b8b6e78c1e1, saved 11974, not reverified this session). I accidentally compiled a stub body first (score 28060, 2 of 282 insns); that result is not the baseline, so ignore it. Target: 282 insns, frame addiu $sp,-0xe0, saves $s0 at 0xd0($sp), move $s0,$a0, loads from 0x44($s0). Next step: compile saved_best once to get a fresh baseline, then fix the frame size (0xe0) and the sp30/sp40-sp70 local layout before tuning registers.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796194575.941709,
-  "score_before": 12064,
-  "score_after": 12064,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
  },
  {
   "function": "func_8010EFB0",
@@ -123837,15 +123803,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:beb51a2121110de39044337d42396454341c8469777f5859bd9f5459573f27f1"
  },
  {
-  "function": "func_8029E020",
-  "text": "Auto-released at 5/5. Revision 1de094c4096b24349fbe scored 2951 from 11029. Typed 0x90 draw record and aggregate copies recover frame and copy operations. Matched calls to func_8021E990 establish six floats, four color words, and a display pointer. Volatile delta forced duplicate loads and swapped s0/s1 (3771); removing volatile restored register allocation and improved to 2951. Native u32 casts generated unresolved .rdata, so keep the manual conversions. Next step: split the combined activation test into a flags gate and an explicit distance-failure goto before the copy block to target the missing bnel and its time-global lui delay slot. The batch stopped after the first variant, so no gate or call-branch variant was judged.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796534018.5298645,
-  "score_before": 11029,
-  "score_after": 2951,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
- },
- {
   "function": "func_8024CC4C",
   "text": "Revision 83a033b23c7211a261e4, score 2125, auto-released at the claim's five-compile cap. Typed camera and delta globals as objects, shared the two transform tails, and recovered the 0x78 frame and indexed-entry guard using a volatile scratch aggregate and explicit table base. Moving the angle store before the wrap condition scored 2125 versus 2480 after it and 2545 when duplicated. Remaining differences include the wrap compare's branch/delay-slot, saved FP register lifetime for squared distance, and transform input base/load order. Next step: split x*x, y*y, and z*z into distinct locals, then assign their sum once to the across-call distance local, to target f3 through the first add and f21 only on the final add. That supplied variant was skipped at the compile cap.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -128262,15 +128219,6 @@
   "score_before": 15803,
   "score_after": 4810,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
-  "function": "func_8029E020",
-  "text": "Compiled the handoff candidate as given (revision 5c48899f123c63431d4e): score 2951 (89.5%), 282 target vs 275 mine. Remaining diff is control flow around the first D_80075534 test: the target tests (D_80075534 & 4) with a `bnel` that skips to the D_8007DB78 block and then a `j` back into the common tail, with `move $a0,$s0` repeated four times; mine uses bnez/andi and falls through. Next step: restructure the early `if (!(D_80075534 & 4) && ...)` so the else branch shares the D_8007DB78 load, then recheck the four `move $a0,$s0` sites.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623741.3019545,
-  "score_before": 12064,
-  "score_after": 2951,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
  },
  {
   "function": "func_80295904",
@@ -140098,15 +140046,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b9cf26a4cf726381458d51b3f6e09a61c7576dea791b854de8e0884f101e9053"
  },
  {
-  "function": "func_8029E020",
-  "text": "Draft rewritten from target assembly; score 2960/282 insns. Fixed SpiritDraw (angles@0x18,pos@0x24,scale@0x30,anim@0x64,extras@0x68/6C,alpha@0x70,display@0x80,pad to 0x88) and mesh copy as explicit 4-word loop+1-word tail (0x1E04 bytes). Remaining diffs: 31 register, 15 operand, 7 reordered, 7 inserted. Copy loop shape: target loads 4 words into t1-t4 then 4 stores; candidate interleaves pairs with pre-advanced pointers (a1=src+0xC, a0=dst+0xC extra regs). Try chunk-struct temp copy (typedef SpiritChunk{u32 w[4]} added in rev 350dc7244896efb61ff8 but loop not yet rewritten to use it). Also target has move s1,a0 x3 (alpha paths) to match.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796870823.609618,
-  "score_before": 695,
-  "score_after": 695,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
- },
- {
   "function": "func_802A0224",
   "text": "Baseline 9700b1d81e4d627b0dae rechecked 2565. try_local_repairs: staged-scalar-split tied 2565, others worse. Moving offset-3 byte store after BE0 call: 3137 worse (frame -0x70 vs target -0x68, extra $s3). Residuals in baseline: saturation bc1tl/j-tail vs candidate bc1f/jumps; $s0/$s1 swap (target s1=&D_8005276C, s0=var_s0); target interleaves sb stores with div/mul and BE0 delay slot.\nOffset-3 store after BE0 call scored 3137 vs 2565 baseline; local repairs tied/worse.\nWorse; restore baseline.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -142025,15 +141964,6 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:8f423fdc2d35913ee9c86fea00bc260cd366411d767e93b0addacb269e2185be"
- },
- {
-  "function": "func_8029E020",
-  "text": "695 (279 vs 282 insns). Copies use $t1-$t4 target vs $t0-$t3 mine (mesh copy + draw pos/angles); colors &D_8007BB00 computed after mul.s in target with extra move $t0/$a3/$a1,$a0; lui $v0,0x8003 vs %hi(D_8002C1B0). Tried: mesh local ptr identical; no colors assign 1293; direct D_8007BB00 stores 1625; local repairs neutral.\nmesh local ptr, colors variants, local repairs\nall >=695, neutral ones byte-identical",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796884569.3014238,
-  "score_before": 695,
-  "score_after": 695,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
  },
  {
   "function": "func_80295904",
@@ -152085,15 +152015,6 @@
   "score_after": 35
  },
  {
-  "function": "func_8029E020",
-  "text": "635 best. Diff is register-only: target uses $t1-$t4 vs candidate $t0-$t3 in memcpy loop and later loads; target emits addu $t0/$a3/$a1,$a0 copies for the four alpha byte stores, candidate CSEs one base. Likely one root cause. Do not repeat direct global indexing or colors-at-declaration.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797496912.7964728,
-  "score_before": 635,
-  "score_after": 635,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
- },
- {
   "function": "func_802A241C",
   "text": "Best 870 (97.0%, 295 insns). Sole blocker is case-0xA FP branch: target `bc1fl .L414; addiu $s1,$s1,1; lui $a0,%hi(D_80075518)` \u2014 candidate `bc1f; lui $a0,...; addiu $s1,$s1,1`. Also target `beqz $v0,0x414` vs candidate `beql $v0,$zero,0x414` and one extra jump. Tried: ++i at loop top (1115, hoists lui $s4), ++i at if-body top (870 but different diff), i+1 call arg with single ++i (1110), 3 branch_orientation inversions (1640/1610/2250). All kept bc1f. Target puts addiu in delay slot from fall-through arm; guide says that arm's first C statement belongs there. Try explicit `continue` in the false arm, or compiler_passes(jump,sched2,dbr) to find what marks the branch likely. Saved-best C uses switch cases 3/9 falling through, D_8005E6E8[0], and a struct view at D_8007BAB8+0x18 with D_8007DB8C increment.\n++i at loop top / if-body top / i+1 call arg; branch_orientation inversions\n1115 / 870 / 1110 / 1640,1610,2250; bc1fl never reproduced",
   "by": "opencode-hy4-flash-13",
@@ -157894,5 +157815,84 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_8029E020",
+  "text": "Inherited m2c contained two literal `(second half of f64)` placeholders and wouldn't compile. A shortened rewrite compiled at score 21679, 181/282 instructions. It has wrong frame (0x48 vs 0xE0), loses sizable copy/render path and shifted symbol references: target starts with D_80075568 at 0x80075568, current was D_8007558C; constant references for 0x215D48/4 shifted to 0x215D50/54. Avoid relying on truncated draft. Start from original full m2c; replace f64 placeholder using float conversion grounded in target assembly and preserve render setup.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544738.9580748,
+  "score_before": 21679,
+  "score_after": 21679,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
+ },
+ {
+  "function": "func_8029E020",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the claim does not sit idle. Existing handoff: the m2c draft has placeholder `(second half of f64)` lines that do not compile. The saved best (21679, 181/282 insns) is a shortened rewrite with the wrong frame (0x48 vs 0xE0) that drops the copy/render path. Next step: rebuild the draft from m2c with the f64 placeholders replaced by a proper double/two-word read, then match the 0xE0 frame before tuning.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795875928.4088118,
+  "score_before": 12809,
+  "score_after": 12809
+ },
+ {
+  "function": "func_8029E020",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The candidate (revision cbca811061550b0a259d) is raw m2c output: float constants are literal-address derefs such as *(f32 *)0x215D34, D_80075568/D_8007DB78/D_8007BB00 are used through M2C_FIELD casts, and there are M2C_BITS/M2C_PTR helper macros. Next step: replace the literal-address float loads with named extern f32 constants, replace M2C_FIELD with normal struct or pointer access on a typed arg0, and compile once with compile_and_diff.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795960512.4326322,
+  "score_before": 12809,
+  "score_after": 12809
+ },
+ {
+  "function": "func_8029E020",
+  "text": "Not matched. Restored saved_best (revision 704e76d65b8b6e78c1e1, saved 11974, not reverified this session). I accidentally compiled a stub body first (score 28060, 2 of 282 insns); that result is not the baseline, so ignore it. Target: 282 insns, frame addiu $sp,-0xe0, saves $s0 at 0xd0($sp), move $s0,$a0, loads from 0x44($s0). Next step: compile saved_best once to get a fresh baseline, then fix the frame size (0xe0) and the sp30/sp40-sp70 local layout before tuning registers.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796194575.941709,
+  "score_before": 12064,
+  "score_after": 12064,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
+ },
+ {
+  "function": "func_8029E020",
+  "text": "Auto-released at 5/5. Revision 1de094c4096b24349fbe scored 2951 from 11029. Typed 0x90 draw record and aggregate copies recover frame and copy operations. Matched calls to func_8021E990 establish six floats, four color words, and a display pointer. Volatile delta forced duplicate loads and swapped s0/s1 (3771); removing volatile restored register allocation and improved to 2951. Native u32 casts generated unresolved .rdata, so keep the manual conversions. Next step: split the combined activation test into a flags gate and an explicit distance-failure goto before the copy block to target the missing bnel and its time-global lui delay slot. The batch stopped after the first variant, so no gate or call-branch variant was judged.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796534018.5298645,
+  "score_before": 11029,
+  "score_after": 2951,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
+ },
+ {
+  "function": "func_8029E020",
+  "text": "Compiled the handoff candidate as given (revision 5c48899f123c63431d4e): score 2951 (89.5%), 282 target vs 275 mine. Remaining diff is control flow around the first D_80075534 test: the target tests (D_80075534 & 4) with a `bnel` that skips to the D_8007DB78 block and then a `j` back into the common tail, with `move $a0,$s0` repeated four times; mine uses bnez/andi and falls through. Next step: restructure the early `if (!(D_80075534 & 4) && ...)` so the else branch shares the D_8007DB78 load, then recheck the four `move $a0,$s0` sites.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623741.3019545,
+  "score_before": 12064,
+  "score_after": 2951,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
+ },
+ {
+  "function": "func_8029E020",
+  "text": "Draft rewritten from target assembly; score 2960/282 insns. Fixed SpiritDraw (angles@0x18,pos@0x24,scale@0x30,anim@0x64,extras@0x68/6C,alpha@0x70,display@0x80,pad to 0x88) and mesh copy as explicit 4-word loop+1-word tail (0x1E04 bytes). Remaining diffs: 31 register, 15 operand, 7 reordered, 7 inserted. Copy loop shape: target loads 4 words into t1-t4 then 4 stores; candidate interleaves pairs with pre-advanced pointers (a1=src+0xC, a0=dst+0xC extra regs). Try chunk-struct temp copy (typedef SpiritChunk{u32 w[4]} added in rev 350dc7244896efb61ff8 but loop not yet rewritten to use it). Also target has move s1,a0 x3 (alpha paths) to match.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796870823.609618,
+  "score_before": 695,
+  "score_after": 695,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
+ },
+ {
+  "function": "func_8029E020",
+  "text": "695 (279 vs 282 insns). Copies use $t1-$t4 target vs $t0-$t3 mine (mesh copy + draw pos/angles); colors &D_8007BB00 computed after mul.s in target with extra move $t0/$a3/$a1,$a0; lui $v0,0x8003 vs %hi(D_8002C1B0). Tried: mesh local ptr identical; no colors assign 1293; direct D_8007BB00 stores 1625; local repairs neutral.\nmesh local ptr, colors variants, local repairs\nall >=695, neutral ones byte-identical",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796884569.3014238,
+  "score_before": 695,
+  "score_after": 695,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
+ },
+ {
+  "function": "func_8029E020",
+  "text": "635 best. Diff is register-only: target uses $t1-$t4 vs candidate $t0-$t3 in memcpy loop and later loads; target emits addu $t0/$a3/$a1,$a0 copies for the four alpha byte stores, candidate CSEs one base. Likely one root cause. Do not repeat direct global indexing or colors-at-declaration.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797496912.7964728,
+  "score_before": 635,
+  "score_after": 635,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
  }
 ]
