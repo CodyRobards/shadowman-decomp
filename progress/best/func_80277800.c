@@ -21,7 +21,7 @@ typedef struct {
     u8 pad14[8];
     s16 unk1C;
 } Info_77800;
-void func_80109D88(void);
+void waitPiDmaDone(void);
 void func_80237AA8(s32, void *);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802D0B28(s32, s32, s32);
@@ -47,7 +47,7 @@ void func_80277800(s32 arg0) {
     s32 temp;
     s32 __repair_temp_1;
 
-    func_80109D88();
+    waitPiDmaDone();
     D_8005276C = 1;
     func_802D0B28(D_8005EA14, arg0, 1);
 

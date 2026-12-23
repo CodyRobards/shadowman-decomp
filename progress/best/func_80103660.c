@@ -12,7 +12,7 @@ extern Blk103660 *D_8004AD88;
 void func_80103BD8(void);
 Blk103660 *func_80103E10(void);
 void func_80103FA8(Blk103660 *);
-void func_8010400C(Blk103660 *, Blk103660 *);
+void memBlockAppend(Blk103660 *, Blk103660 *);
 
 u32 func_80103660(u32 size, s32 shift, s32 arg2, s32 flags) {
     Blk103660 *block;
@@ -46,7 +46,7 @@ u32 func_80103660(u32 size, s32 shift, s32 arg2, s32 flags) {
                 need = size + (aligned_c - block->addr);
                 if (block->size >= need) {
                     if (D_8004AD78.used != NULL) {
-                        func_8010400C(node, D_8004AD78.used);
+                        memBlockAppend(node, D_8004AD78.used);
                     } else {
                         D_8004AD78.used = node;
                     }
