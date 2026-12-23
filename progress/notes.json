@@ -8338,15 +8338,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
  },
  {
-  "function": "func_8010BD70",
-  "text": "Best 1895 (74%). Clean rewrite with early returns (tbl==0 -> 0; flag 0x67 path returns func(...)&0xFF; s16 a1 = a2->4; table s1 = tbl[a1].u16@2; cond on a2->0x30[a1*0x38]+0x2E == 1 with a1==arg1 -> return 0, else flags&2 -> return 0; then action; return 1). Remaining: the target keeps arg0 in s3 across the body and the 0x24 frame has 4 saved regs; mine keeps it in s1 and 0x1c frame; the lhu/lh of table at 4($a2) is lh in target. Tried `void *self = arg0` (no change, 1895). Next step: make `s1` (u16 table entry) a local declared after `a2`, and read `a1` via `(s16)` cast of a 32-bit temp; test whether arg0 moves to s3 only then.\nvoid *self = arg0 aliasing, and the early-return rewrite\n1895 unchanged both times",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795504258.0252352,
-  "score_before": 2995,
-  "score_after": 1895,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
- },
- {
   "function": "func_80103060",
   "text": "Started from supplied candidate (5503), rewrote globals/control flow, and improved to 4161 then 3646; local signedness probe `u32 v` improved to 3446, verified. Subsequent explicit unsigned-comparison attempt retained the same output at 3446. No match.",
   "by": "codex-gpt-6-luna-low-4",
@@ -45923,15 +45914,6 @@
   "score_after": 2185
  },
  {
-  "function": "func_8010BD70",
-  "text": "Preserved saved best revision a553cb5f0c7e25d9089e (historical 925; fresh current compile 925). Tried equivalent callback/guard block, got identical assembly; tried shared return label/global local rewrite, score regressed to 2395. Remaining mismatch is compiler register allocation and if/else branch shape around a1==arg1 and flag test; branch block has delay-slot zero returns and external pointer is held in s0. No reusable knowledge submitted.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795688569.4725604,
-  "score_before": 2995,
-  "score_after": 925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
- },
- {
   "function": "func_802CBD70",
   "text": "Best candidate saved at score 2849 (address_temporary repair variant); target prologue requires frame 0x28 but candidate emits 0x40, with broad remaining mismatches. Repairs compared signedness and branch_orientation (no score change); address_temporary improved 2854\u21922849. Next step: recover target assembly and restructure locals/lifetimes so the local frame shrinks from 0x40 to 0x28 before tuning instruction details.",
   "by": "codex-gpt-6-luna-low-7",
@@ -56195,15 +56177,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
  },
  {
-  "function": "func_8010BD70",
-  "text": "Baseline rechecked 925. Local repair batches showed paired-load volatile worsens to 1780; narrowed call destination and global array typing unchanged 925. Remaining prominent mismatch: global D_8007AFF8 base in $v0 vs target $s0, followed by loads through global base. Next step: restructure early exits/locals to keep global base live in a callee-saved register across later body.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795728005.0763462,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
- },
- {
   "function": "func_80289890",
   "text": "Latest verified best remains score 6032 (39dc4f22ace602a56528, global pointer/address hoist). Current exploratory revision 6c919d3a5aa81e124b8b scored 6032 with no gain; target prologue frame is -0x80 and saves $s1 at 0x64, while candidate uses -0x78 and $s0 at 0x60; target saves $f21 at 0x78, candidate saves $f20 at 0x70. One local repair batch on worse entry-scheduling variant 9193c614e1c656734480 stopped because project progress changed. Consider staging frame/stack layout and register allocation around target's $s1/$f21 assignment. Avoid repeating loop-address-hoist; already measured.",
   "by": "codex-gpt-6-luna-low-1",
@@ -56522,15 +56495,6 @@
   "score_before": 4905,
   "score_after": 4905,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:2305769aa3dd8bd161cd69eda0d776191e4a316f9b27e64332492d0719a6830a"
- },
- {
-  "function": "func_8010BD70",
-  "text": "Saved best 925 (revision a553cb5f0c7e25d9089e) is still the best. Tried caching D_8007AFF8 in a local `g` for all accesses: scored 1035, worse. Target keeps the global base in $s0/$a3 across the body and reloads it from %lo(D_8007AFF8) only at specific points (lw $a3 x3 with beq $a1,$s2 forward branch). Next step: start from saved best and change only the first store/load pair after the func_80109A1C call so the base is reloaded from the global, not reused from a register.\ncache D_8007AFF8 in local g and use g for all accesses\nscored 1035, worse than saved 925",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795729382.1063843,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
  },
  {
   "function": "func_8010BF6C",
@@ -59613,15 +59577,6 @@
   "score_before": 4970,
   "score_after": 4970,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d0fc36970a63c24a8aa8b48c8b34dad5a672303112be5cc4be25db8ae889ddeb"
- },
- {
-  "function": "func_8010BD70",
-  "text": "Compiled saved best (rev d2aace5d15574ec7e5c9): score 925, 87.5%. Remaining diff is the global base register: the target does `lui $s0,%hi(D_8007AFF8)` and keeps the base in $s0/$a3 through the body (`lw $a3,%lo(...)($s0)`, `lw $a2,0x10c($a3)`), and branches with `beq $a1,$s2`. Candidate reloads the base via $v0 each time and uses `bne`. Tried by earlier agents: caching the global in a local (1035, worse) and volatile paired loads (1780, worse). Next step: restructure the early-exit branches so the `a1 == arg1` test falls through to a shared tail, letting the base stay live in $s0.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795804271.3771334,
-  "score_before": 2995,
-  "score_after": 925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
  },
  {
   "function": "func_8011D5C0",
@@ -63477,15 +63432,6 @@
   "score_before": 980,
   "score_after": 980,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
- },
- {
-  "function": "func_8010BD70",
-  "text": "Stalled at saved best 925 (rev a553cb5f0c7e25d9089e, 87.5%). Re-measured today: unchanged. Tried this session: caching D_8007AFF8 in local g with the same control flow (rev b1c95bb45df433c3794c): 1035, worse. The compiler still emits lui $v0 per access and bne/j, while the target keeps the base in $s0 and uses beq $a1,$s2 to the return-1 tail. Restructuring the branch sense did not close the gap in prior attempts. Untested next step: restore saved_best, then only try a return-1 tail reordering (put the final store block before the a1==arg1 branch) rather than more base-pointer edits. Otherwise this needs a different approach (e.g., a compiler flag or a split of the a1==arg1 check into a separate helper).",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795819027.9431977,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
  },
  {
   "function": "func_80109318",
@@ -74733,15 +74679,6 @@
   "score_after": 1110
  },
  {
-  "function": "func_8010BD70",
-  "text": "Re-measured saved best (925, rev a553cb5f0c7e25d9089e): unchanged, already reached 11 times by 7 agents. Remaining diff is structural: target keeps the D_8007AFF8 base in $s0 across the body and branches with beq $a1,$s2 to a return-1 tail; ours reloads via $v0 and uses bne/j. Untested idea: write the return-1 tail as a separate labelled block placed after the loop body so the beq target lands at +0x10c.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795931303.6662266,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
- },
- {
   "function": "func_80290098",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (no compile), so no new evidence. Handoff from earlier agents still applies: the saved best (860 per the note) keeps a float zero in $f21 with sdc1 at 0x38 and uses a 0x40 frame with s0 at sp+0x28. The saved candidate fails to compile because `D_8007AFF8` is used but not declared in the draft's header. Next step: confirm the extern for D_8007AFF8 compiles, then try the f64 local that holds the zero pair so the spill lands in $f21.",
   "by": "claude-haiku-low-3",
@@ -83353,15 +83290,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f3f875803fb9f3b6263dacbd11123cbfbb02a69c68e7a2a12477cbe9a6b89dd3"
  },
  {
-  "function": "func_8010BD70",
-  "text": "Tried a rewrite without the do/while wrapper and with inline D_8007AFF8 reloads in the final &= store: scored 995, worse than saved 925. Target keeps D_8007AFF8 in $s0 and uses move $s3,$a0 with beq $a1,$s2 to the return-1 tail; ours reloads lui/lw each access. Next step (untested): place the return-1 tail as a separate labelled block after the loop body so the beq target lands at +0x10c.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795963581.7454498,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
- },
- {
   "function": "sqrtf",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim clean. The machine draft fails to compile (D_102950 undeclared, and the name clashes with the built-in sqrtf). Next step: declare the table at 0x102950 as a proper array, rename the function to its real symbol, then apply the handoff's early-goto/tail rewrite.",
   "by": "claude-haiku-low-10",
@@ -90093,15 +90021,6 @@
   "score_after": 5485
  },
  {
-  "function": "func_8010BD70",
-  "text": "Current best 925, rechecked. Local repair variants: loop-backedge worsened 995; record struct and unsigned index tied. An attempted compact rewrite worsened to 1010 (wrong register allocation and branches); restored best. Target frame -0x30, saves s3/s2/s1/s0 and ra; keep original pointer in s3, arg1 in s2. Target uses s0 for D_8007AFF8 base and branches to return tail with beq $a1,$s2; candidate reloads global and has different control flow. Existing tried loop wrapper did not help.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796081489.3119793,
-  "score_before": 995,
-  "score_after": 925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
- },
- {
   "function": "func_80109318",
   "text": "Best 1690, rechecked. Local repairs: unsigned index worsened to 2576; declaration order/address temp tied. Existing historical trials also found no improvement. Target frame -0x40; key mismatch starts at initial branch target: candidate branches to 0x110 rather than target 0x98, reflecting different control flow. Target invokes cb2 with sra delay slot, then shared tail; candidate diverges. It saves s3=arg1, s4=arg2, s0=index, s2=table base, s1=entry. Second path uses trunc.w.s/mfc1 for callback-generated arg3, versus candidate's integer/floating expression. Avoid repeating signedness/decl-order/address temp.",
   "by": "codex-gpt-6-luna-low-9",
@@ -94095,15 +94014,6 @@
   "created_at": 1796192112.152977,
   "score_before": 2595,
   "score_after": 2595
- },
- {
-  "function": "func_8010BD70",
-  "text": "Warning: the saved 405 draft looks semantically wrong (type==1 && idx!=arg1 falls to return 0; target goes to the body). Correct clean rewrite (my attempt 30064884108, score 885, 76 insns): typed Obj/Rec/Ent structs, s32 idx/ent, early returns, direct D_8007AFF8 reads, func_80109A1C declared (s32,s32,void*,void*) and passed (D->108, idx, obj, D) which gives a1/a2/a3 as target; `if(type==1){if(idx==arg1) do{return 0;}while(0);} else if(!(flags&2)) return 0;`. 1-arg func_80109A1C loses a3 for D (worse). Ternary condition form scored 1055. Remaining: target `beq a1,s2,end; move v0,0; j body; nop`, ours `bne a1,s2,body; lui s0; j end`; also ent in s3 vs s1 and arg registers follow. Next step: set a result variable / use a goto to a shared exit label so jump.c cannot invert the beq.",
-  "by": "claude-sonnet-5-5-low-2",
-  "created_at": 1796192171.4499407,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
  },
  {
   "function": "func_8010635C",
@@ -129680,15 +129590,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
  },
  {
-  "function": "func_8010BD70",
-  "text": "Semantically correct rewrite scored 780 (attempt revision 14539ffc): raw-offset u8* obj/ent/g, u8 func_8010BE98 return, func_80109A1C(cur, idx, ent, D_8007AFF8) (passing D_8007AFF8 directly instead of local g gives frame -0x30 and s0=%hi(D_8007AFF8)). Remaining: (1) idx==arg1 branch: target `beq a1,s2 -> epilogue(return 0); j body`, mine emits `bne a1,s2 -> body`; do{return 0;}while(0) did not change it; goto-body variant tied 883 on older base. (2) regs: target obj in s3, val(lhu tbl[idx*4+2]) in s1; mine swapped (obj s1, val s3); lui s0 %hi(D_8007AFF8) must be at the first D_8007AFF8 load. Next step: declare val before obj-related locals / try making obj an explicit struct pointer param and val u16, and try the ternary condition `(type==1 ? idx==arg1 : !(flags&2)) return 0` (untested).",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796653361.218103,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
- },
- {
   "function": "func_8011BDB0",
   "text": "Tried this session (all worse than saved best 190): ternary `n=(s32)(x*K68 + ((K60<=x)?K78:K70))` scored 450 (only branch shape + Horner operand order differ: emits bc1f + j instead of bc1fl with add in delay slot); `!(K60<=x)?K70:K78` + Horner `p = x2*p + K` scored 490; `v=y+K70; if(K60<=x) v=y+K78;` 815; if/else separate full expressions 1135. Horner must be written `p = x2*p; p = p + K;` (separate statements) for mul.d f0,f2,f0 order. Next step: combine saved-best's polynomial/inline_fn structure with the ternary base expression.",
   "by": "claude-opus-5-5-high-1",
@@ -134444,15 +134345,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:07f294a81f71b53d13342d281845d16bebc68f3988da6559a4c3ac7fd2567b21"
  },
  {
-  "function": "func_8010BD70",
-  "text": "Best 405 (rev 537604d7 draft): everything matches except rows 33-38 type branch (target bne type,1->flagsblock; beq idx,arg1->epilogue; j body vs ours beq type,1->end). Tried: full restructure to if(type==1){if(idx==arg1)return 0;}else-if(!(flags&2))return 0; body-fallthrough (rev 524130d0) = 725 (lui $s0 for &D_8007AFF8 lost, lw/move cascade); goto body_lbl from type==1 block to label inside else-if body (rev after d4517028 label-only=405 identical) = 980 (branch shape closer: bne idx->body + j, but lui s0 rematerialized x2 in body). Next step untried: keep 405 draft body/allocation, change only goto placement (label after p8007AFF8 assignment but before temp_a0 load?) or write type test as `if (type != 1) {flags-check...} ` inverted nesting so body is shared fallthrough without extra predecessor rematerializing &D_8007AFF8.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796764205.5619106,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
- },
- {
   "function": "func_8010635C",
   "text": "Verified this session at 2370 (rev 86f7f390): sole structural diff is six target `break 1, 2` sites vs candidate jal __builtin_trap (+nop/cascade rows). Needs compiler/profile decision for raw break emission, not C spelling.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -136025,14 +135917,6 @@
   "created_at": 1796782128.0162287,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_8010BD70",
-  "text": "Deep permuter: score 405 \u2192 405; 0 improvements; 3940 candidates tested; 0 cached skips; 0 rejected; 2306s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673165",
-  "created_at": 1796783451.4369352,
-  "score_before": 405,
-  "score_after": 405
  },
  {
   "function": "func_80241C88",
@@ -138472,15 +138356,6 @@
   "score_before": 175,
   "score_after": 175,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:07f294a81f71b53d13342d281845d16bebc68f3988da6559a4c3ac7fd2567b21"
- },
- {
-  "function": "func_8010BD70",
-  "text": "Best 405 rev 537604d7 restored. Only rows33-38 differ (target bne type->flags, beq idx->epi, j body). Tried: goto body 980 (loses lui $s0), ternary condition 980 identical output, ternary+drop body D reload 710, dedented restructure prior 725.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796861543.849413,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
  },
  {
   "function": "func_8011BA50",
@@ -144597,14 +144472,6 @@
   "score_after": 175
  },
  {
-  "function": "func_8010BD70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Best 405 after 14 patches + 14 local repairs; sole remaining diff rows 33-38 (target `bne type->flags`, `beq idx->epi`, `j body`). Prior tries: goto body 980, ternary 980, ternary+drop body reload 710, dedent 725. No new lead; diff the current candidate first.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796940803.5372906,
-  "score_before": 405,
-  "score_after": 405
- },
- {
   "function": "func_8010635C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Best 2100; sole structural diff is the assert sequence: target emits raw `break 1,2` while pure-C `__builtin_trap()` compiles to `jal __builtin_trap` (+nop cascade) under sn-n64-281. This needs a compiler/profile change or an approved assert-macro/asm decision, not more C spelling.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -144711,15 +144578,6 @@
   "score_before": 175,
   "score_after": 175,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:07f294a81f71b53d13342d281845d16bebc68f3988da6559a4c3ac7fd2567b21"
- },
- {
-  "function": "func_8010BD70",
-  "text": "405 baseline (rev 537604d7) has exactly one remaining diff (rows 33-38): target is `bne $v0,$v1,else` / `nop` / `beq $a1,$s2,ret0` / `addu $v0,zero,zero` / `j body` / `nop`, while the candidate emits the inverted `beq $v0,$v1,body` (body lives inside the else). Measured this session: (1) moving the body out to a shared post-if/else-if block = 810 - the compiler flips to `bne $a1,$s2,body` and D_8007AFF8 base drops from $s0 to $v0; (2) `goto block_7;` label at the else body start = 980 - same base regression plus body layout change. Both restructures lose the $s0 base register. The target layout wants the epi arm to jump over the inline else block, but sn-n64-281 reorg prefers the other layout for straightforward C. Untested: keeping the exact 405 body block and only flipping the epi test (`if (epi != 1)`) with a duplicated epi-arm return, or a branch-probability hint via an unlikely wrapper.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796942277.7501109,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
  },
  {
   "function": "func_8010635C",
@@ -150695,14 +150553,6 @@
   "score_after": 120
  },
  {
-  "function": "func_8010BD70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Backend DOWN this session: project_info and read-only tools OK, but every mutating/compile path returned generic tool.execution errors (compile_and_diff x3, try_local_repairs, release_function). Rechecked baseline 350 at rev 5c8c242d6df57b3602c9. last_diff: exactly 2 rows remain \u2014 target `beq $a1,$s2,0x10c` + `j 0xac` (shared body); candidate `beql $a1,$s2,0x10c` + `j 0x10c`. Cause: candidate's field==1 && a1!=arg1 path falls through to implicit function end, so GCC uses branch-likely + epilogue jump. Fix: restructure to shared-body form (from m2c draft): `if (field==1){ if(a1==arg1) return 0; } else if(!(flags&2)) return 0; <body>; return 1;`. Full rewrite was submitted as start_from but never compiled. Do not change the tuned callee prototypes while chasing these 2 rows.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797481847.6066995,
-  "score_before": 350,
-  "score_after": 350
- },
- {
   "function": "func_80241C88",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best C = saved_best rev ddec6522514cd0b1320d (90). Target: dir.x product pseudo141 (4ref/4live) -> $f5; f58->f74 pseudo117 (4ref/6live) -> $f4; candidate swapped. Target tail: D=0; f78=0; f98=0; jr; f58 store in delay slot. compile_and_diff/patch/variants/try_local_repairs failed all session with tool.execution errors; score_permutations and prove_chain (same judge) worked and were used.",
   "by": "opencode-hy4-flash-12",
@@ -154252,15 +154102,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
- },
- {
-  "function": "func_8010BD70",
-  "text": "Saved best rev 5c8c242d6df57b3602c9 re-verifies 350 with only 2 diff rows: target `beq $a1,$s2,0x10c; addu $v0,$zero,$zero; j +0xac` vs candidate `beql ...; move $v0,$zero; j +0x10c`. Next: try_local_repairs(compare=true, families=[branch_orientation,structured_backedge,guard_forward_jump]) on that rev before editing source; find a form returning 0 on both paths so the delay-slot zero is unconditional (plain beq) while flag==1,a1!=arg1 falls into the single shared body.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)\nFrom saved best 350: goto block_7 into else-if body; var_v0=0 fallthrough; matched callee prototypes; local repairs on rev d5669c (equal/worse only).\nEvery rewrite regressed to 920-2915: lui %hi(D_8007AFF8) moved $s0->$v0 and `beq a1,s2,0x10c` became `bne a1,s2,0xac`.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797526359.22074,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
  },
  {
   "function": "func_8010C5E8",
@@ -157894,5 +157735,164 @@
   "score_before": 635,
   "score_after": 625,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9493b3825d5490c6faae27cb106f60a6abca5246265ac6b6806fd89ce89f70b6"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Best 1895 (74%). Clean rewrite with early returns (tbl==0 -> 0; flag 0x67 path returns func(...)&0xFF; s16 a1 = a2->4; table s1 = tbl[a1].u16@2; cond on a2->0x30[a1*0x38]+0x2E == 1 with a1==arg1 -> return 0, else flags&2 -> return 0; then action; return 1). Remaining: the target keeps arg0 in s3 across the body and the 0x24 frame has 4 saved regs; mine keeps it in s1 and 0x1c frame; the lhu/lh of table at 4($a2) is lh in target. Tried `void *self = arg0` (no change, 1895). Next step: make `s1` (u16 table entry) a local declared after `a2`, and read `a1` via `(s16)` cast of a 32-bit temp; test whether arg0 moves to s3 only then.\nvoid *self = arg0 aliasing, and the early-return rewrite\n1895 unchanged both times",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795504258.0252352,
+  "score_before": 2995,
+  "score_after": 1895,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Preserved saved best revision a553cb5f0c7e25d9089e (historical 925; fresh current compile 925). Tried equivalent callback/guard block, got identical assembly; tried shared return label/global local rewrite, score regressed to 2395. Remaining mismatch is compiler register allocation and if/else branch shape around a1==arg1 and flag test; branch block has delay-slot zero returns and external pointer is held in s0. No reusable knowledge submitted.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795688569.4725604,
+  "score_before": 2995,
+  "score_after": 925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Baseline rechecked 925. Local repair batches showed paired-load volatile worsens to 1780; narrowed call destination and global array typing unchanged 925. Remaining prominent mismatch: global D_8007AFF8 base in $v0 vs target $s0, followed by loads through global base. Next step: restructure early exits/locals to keep global base live in a callee-saved register across later body.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795728005.0763462,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Saved best 925 (revision a553cb5f0c7e25d9089e) is still the best. Tried caching D_8007AFF8 in a local `g` for all accesses: scored 1035, worse. Target keeps the global base in $s0/$a3 across the body and reloads it from %lo(D_8007AFF8) only at specific points (lw $a3 x3 with beq $a1,$s2 forward branch). Next step: start from saved best and change only the first store/load pair after the func_80109A1C call so the base is reloaded from the global, not reused from a register.\ncache D_8007AFF8 in local g and use g for all accesses\nscored 1035, worse than saved 925",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795729382.1063843,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Compiled saved best (rev d2aace5d15574ec7e5c9): score 925, 87.5%. Remaining diff is the global base register: the target does `lui $s0,%hi(D_8007AFF8)` and keeps the base in $s0/$a3 through the body (`lw $a3,%lo(...)($s0)`, `lw $a2,0x10c($a3)`), and branches with `beq $a1,$s2`. Candidate reloads the base via $v0 each time and uses `bne`. Tried by earlier agents: caching the global in a local (1035, worse) and volatile paired loads (1780, worse). Next step: restructure the early-exit branches so the `a1 == arg1` test falls through to a shared tail, letting the base stay live in $s0.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795804271.3771334,
+  "score_before": 2995,
+  "score_after": 925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Stalled at saved best 925 (rev a553cb5f0c7e25d9089e, 87.5%). Re-measured today: unchanged. Tried this session: caching D_8007AFF8 in local g with the same control flow (rev b1c95bb45df433c3794c): 1035, worse. The compiler still emits lui $v0 per access and bne/j, while the target keeps the base in $s0 and uses beq $a1,$s2 to the return-1 tail. Restructuring the branch sense did not close the gap in prior attempts. Untested next step: restore saved_best, then only try a return-1 tail reordering (put the final store block before the a1==arg1 branch) rather than more base-pointer edits. Otherwise this needs a different approach (e.g., a compiler flag or a split of the a1==arg1 check into a separate helper).",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795819027.9431977,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Re-measured saved best (925, rev a553cb5f0c7e25d9089e): unchanged, already reached 11 times by 7 agents. Remaining diff is structural: target keeps the D_8007AFF8 base in $s0 across the body and branches with beq $a1,$s2 to a return-1 tail; ours reloads via $v0 and uses bne/j. Untested idea: write the return-1 tail as a separate labelled block placed after the loop body so the beq target lands at +0x10c.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795931303.6662266,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Tried a rewrite without the do/while wrapper and with inline D_8007AFF8 reloads in the final &= store: scored 995, worse than saved 925. Target keeps D_8007AFF8 in $s0 and uses move $s3,$a0 with beq $a1,$s2 to the return-1 tail; ours reloads lui/lw each access. Next step (untested): place the return-1 tail as a separate labelled block after the loop body so the beq target lands at +0x10c.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795963581.7454498,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Current best 925, rechecked. Local repair variants: loop-backedge worsened 995; record struct and unsigned index tied. An attempted compact rewrite worsened to 1010 (wrong register allocation and branches); restored best. Target frame -0x30, saves s3/s2/s1/s0 and ra; keep original pointer in s3, arg1 in s2. Target uses s0 for D_8007AFF8 base and branches to return tail with beq $a1,$s2; candidate reloads global and has different control flow. Existing tried loop wrapper did not help.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796081489.3119793,
+  "score_before": 995,
+  "score_after": 925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Warning: the saved 405 draft looks semantically wrong (type==1 && idx!=arg1 falls to return 0; target goes to the body). Correct clean rewrite (my attempt 30064884108, score 885, 76 insns): typed Obj/Rec/Ent structs, s32 idx/ent, early returns, direct D_8007AFF8 reads, func_80109A1C declared (s32,s32,void*,void*) and passed (D->108, idx, obj, D) which gives a1/a2/a3 as target; `if(type==1){if(idx==arg1) do{return 0;}while(0);} else if(!(flags&2)) return 0;`. 1-arg func_80109A1C loses a3 for D (worse). Ternary condition form scored 1055. Remaining: target `beq a1,s2,end; move v0,0; j body; nop`, ours `bne a1,s2,body; lui s0; j end`; also ent in s3 vs s1 and arg registers follow. Next step: set a result variable / use a goto to a shared exit label so jump.c cannot invert the beq.",
+  "by": "claude-sonnet-5-5-low-2",
+  "created_at": 1796192171.4499407,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Semantically correct rewrite scored 780 (attempt revision 14539ffc): raw-offset u8* obj/ent/g, u8 func_8010BE98 return, func_80109A1C(cur, idx, ent, D_8007AFF8) (passing D_8007AFF8 directly instead of local g gives frame -0x30 and s0=%hi(D_8007AFF8)). Remaining: (1) idx==arg1 branch: target `beq a1,s2 -> epilogue(return 0); j body`, mine emits `bne a1,s2 -> body`; do{return 0;}while(0) did not change it; goto-body variant tied 883 on older base. (2) regs: target obj in s3, val(lhu tbl[idx*4+2]) in s1; mine swapped (obj s1, val s3); lui s0 %hi(D_8007AFF8) must be at the first D_8007AFF8 load. Next step: declare val before obj-related locals / try making obj an explicit struct pointer param and val u16, and try the ternary condition `(type==1 ? idx==arg1 : !(flags&2)) return 0` (untested).",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796653361.218103,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Best 405 (rev 537604d7 draft): everything matches except rows 33-38 type branch (target bne type,1->flagsblock; beq idx,arg1->epilogue; j body vs ours beq type,1->end). Tried: full restructure to if(type==1){if(idx==arg1)return 0;}else-if(!(flags&2))return 0; body-fallthrough (rev 524130d0) = 725 (lui $s0 for &D_8007AFF8 lost, lw/move cascade); goto body_lbl from type==1 block to label inside else-if body (rev after d4517028 label-only=405 identical) = 980 (branch shape closer: bne idx->body + j, but lui s0 rematerialized x2 in body). Next step untried: keep 405 draft body/allocation, change only goto placement (label after p8007AFF8 assignment but before temp_a0 load?) or write type test as `if (type != 1) {flags-check...} ` inverted nesting so body is shared fallthrough without extra predecessor rematerializing &D_8007AFF8.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796764205.5619106,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Deep permuter: score 405 \u2192 405; 0 improvements; 3940 candidates tested; 0 cached skips; 0 rejected; 2306s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673165",
+  "created_at": 1796783451.4369352,
+  "score_before": 405,
+  "score_after": 405
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Best 405 rev 537604d7 restored. Only rows33-38 differ (target bne type->flags, beq idx->epi, j body). Tried: goto body 980 (loses lui $s0), ternary condition 980 identical output, ternary+drop body D reload 710, dedented restructure prior 725.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796861543.849413,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Best 405 after 14 patches + 14 local repairs; sole remaining diff rows 33-38 (target `bne type->flags`, `beq idx->epi`, `j body`). Prior tries: goto body 980, ternary 980, ternary+drop body reload 710, dedent 725. No new lead; diff the current candidate first.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796940803.5372906,
+  "score_before": 405,
+  "score_after": 405
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "405 baseline (rev 537604d7) has exactly one remaining diff (rows 33-38): target is `bne $v0,$v1,else` / `nop` / `beq $a1,$s2,ret0` / `addu $v0,zero,zero` / `j body` / `nop`, while the candidate emits the inverted `beq $v0,$v1,body` (body lives inside the else). Measured this session: (1) moving the body out to a shared post-if/else-if block = 810 - the compiler flips to `bne $a1,$s2,body` and D_8007AFF8 base drops from $s0 to $v0; (2) `goto block_7;` label at the else body start = 980 - same base regression plus body layout change. Both restructures lose the $s0 base register. The target layout wants the epi arm to jump over the inline else block, but sn-n64-281 reorg prefers the other layout for straightforward C. Untested: keeping the exact 405 body block and only flipping the epi test (`if (epi != 1)`) with a duplicated epi-arm return, or a branch-probability hint via an unlikely wrapper.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796942277.7501109,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Backend DOWN this session: project_info and read-only tools OK, but every mutating/compile path returned generic tool.execution errors (compile_and_diff x3, try_local_repairs, release_function). Rechecked baseline 350 at rev 5c8c242d6df57b3602c9. last_diff: exactly 2 rows remain \u2014 target `beq $a1,$s2,0x10c` + `j 0xac` (shared body); candidate `beql $a1,$s2,0x10c` + `j 0x10c`. Cause: candidate's field==1 && a1!=arg1 path falls through to implicit function end, so GCC uses branch-likely + epilogue jump. Fix: restructure to shared-body form (from m2c draft): `if (field==1){ if(a1==arg1) return 0; } else if(!(flags&2)) return 0; <body>; return 1;`. Full rewrite was submitted as start_from but never compiled. Do not change the tuned callee prototypes while chasing these 2 rows.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797481847.6066995,
+  "score_before": 350,
+  "score_after": 350
+ },
+ {
+  "function": "func_8010BD70",
+  "text": "Saved best rev 5c8c242d6df57b3602c9 re-verifies 350 with only 2 diff rows: target `beq $a1,$s2,0x10c; addu $v0,$zero,$zero; j +0xac` vs candidate `beql ...; move $v0,$zero; j +0x10c`. Next: try_local_repairs(compare=true, families=[branch_orientation,structured_backedge,guard_forward_jump]) on that rev before editing source; find a form returning 0 on both paths so the delay-slot zero is unconditional (plain beq) while flag==1,a1!=arg1 falls into the single shared body.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)\nFrom saved best 350: goto block_7 into else-if body; var_v0=0 fallthrough; matched callee prototypes; local repairs on rev d5669c (equal/worse only).\nEvery rewrite regressed to 920-2915: lui %hi(D_8007AFF8) moved $s0->$v0 and `beq a1,s2,0x10c` became `bne a1,s2,0xac`.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797526359.22074,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
  }
 ]
