@@ -58,8 +58,7 @@ count = count | 0x80000000;
         }
         if (count > 20) {
             count = 20;
-            zero = *(f32 *)0x215D6C;
-            obj->unk_4C = zero;
+            obj->unk_4C = *(f32 *)0x215D6C;
         }
         obj->unk_44 = func_80103878(count * 4 + 8, 2, 0);
         if (obj->unk_44 != NULL) {
@@ -69,7 +68,7 @@ count = count | 0x80000000;
             list->count = count;
             if (count != 0) {
                 range = *(f32 *)0x215D70;
-                zero = 0.0f;
+                do { do { do { zero = 0.0f; } while (0); } while (0); } while (0);
                 offset = *(f32 *)0x215D74;
                 do {
                     vec[0] = func_8022EBE8(range);

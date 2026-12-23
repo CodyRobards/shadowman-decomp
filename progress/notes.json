@@ -10719,15 +10719,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:dc4331735a9d3bbc5495505cd5874d5c6c657ffe46d2a845b593b39214e8e4f4"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "Compilation fix achieved best 4741. Simplified hand-coded loop scored 6121; restored best. Prologue saves still misallocated: target ra 0x30, s0-s3 0x20-0x2c, fs0 0x38, fs1 0x40; candidate locals compress frame. Globals address discrepancy 0x215D64 also reported.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795507162.5661933,
-  "score_before": 4741,
-  "score_after": 4741,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_80299DE0",
   "text": "Full body now compiles. Best score 5231 (revision 96370411c18d2931027b): uses arg0 directly (no obj local, which forced an extra s1 copy), g = D_8007DB78 base pointer, and an 11-arg call to func_8021E990 (4 reg args + 7 stack words, 0x10..0x28). Remaining diffs: frame is 0x38 in ours vs 0x40 in target; target saves s0 at 0x38 and ra at 0x3C; target reloads D_8007DB78 via lui/addiu once and reuses the base (lwc1 0x14($v1) x5), ours constant-folds to D_8007DB8C per use. Tried: 13-arg call with 3 trailing zeros (9027 -> 8189 with obj local, frame 0x48, worse); obj local + g pointer (5567). Next step: force the 0x40 frame with 8 extra bytes of locals (e.g. a second s32 spill) and keep g as a live pointer across the calls so the lui/addiu is not folded.",
   "by": "claude-haiku-low-1",
@@ -57315,15 +57306,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2af0fb32f35dc7dd63370639a464bc2c9de42a7196cdc466de193e0f882d886a"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "Started verified 4741; best current 4273 after loop backedge label and preserving original object pointer across allocation (copy_across_join). Record layout variants worsened. Structural rewrite with s32 float-bit parameter scored 7880 and introduced wrong arg FP register; recovered saved best. Next target frame is 0x50; best candidate frame remains 0x48, placing f20 at 0x30 instead of 0x38. Current assembly confirms arg1 should be s32 copied to f32 before first call to get mtc1 $a1,$f20, then target frame likely needs dead 8-byte local/array to increase frame. Next step: test `u8 pad[8]; if (0) pad[0]=0;` in best candidate to expand frame while preserving arg prototype.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795732517.6764226,
-  "score_before": 4368,
-  "score_after": 4273,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_802DE788",
   "text": "Not matched. My rewrite (rev 72620e4f520249b8c67a) scored 2615, worse than the saved best 920, so start from saved_best. Diff in my rewrite: the copy loop compares signed (slti) where the target uses sltiu, and it indexes via a pointer increment where the target recomputes addu $v1,$s1,$a0 each iteration. Next step: restore saved_best, make the 0x20-byte copy loop index-based with an unsigned counter (u32 i; *((u8*)arg0+0xc+i) = ((u8*)s0)[i]), then check the branch after the func_802DE330 call (row 18 of the saved best).",
   "by": "claude-haiku-low-3",
@@ -67962,15 +67944,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f5f9101ccea09d23217696e5752d9d4147857d282fdf849ca9b4774d8b9a762e"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "Stopping this claim: the saved best (4666) is the starting point and my rewrite is 1415 points worse. The remaining gap is a frame layout mismatch (8 bytes in the saved-register area, sdc1 at 0x38 vs 0x30) plus float constant addresses that don't match the ROM (0x215D64/0x215D70 vs my 0x215D68/0x215D74). Next step: restore saved_best, check the 0x215D6x literal loads against the raw assembly, then adjust the frame with a dead pad local.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795849845.4392843,
-  "score_before": 6081,
-  "score_after": 6081,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_802AD6AC",
   "text": "Rewrote the body from the machine draft with a Rec struct (m30,m34,m51,m54,m58,m5C), a 3-iteration loop for the first block, and extern-address floats. Compiled once.\nScore 6404, worse than saved best 3747. The target has a 0x68 frame with 5 saved registers (s0-s3, s2, ra); the candidate has 0x48. The loop body is missing its three-call structure.",
   "by": "claude-haiku-low-3",
@@ -77628,15 +77601,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f53e498bf8e91f9f3a4d1df5c1da639149640ae7d60ac792786c3264d555473a"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "Not matched. Best saved is 2585 (attempt history); do NOT inherit the m2c draft (fails to compile) or my rewrite (rev bca712e0b8d28e782769, score 6685: frame/register allocation for sdc1 $f20/$f21/$f22 slots is wrong, and branch structure differs: target has beqz $s2 + bnel/bc1fl chains, mine emits extra j to the epilogue). Tried: compile of m2c draft (fails), hand rewrite with ternaries for sp10 (6685). Next step: get_candidate(base=\"saved_best\") and fix the first mismatch, the sdc1 frame slots at 0x38/0x40/0x48, by changing the local set (sp10 array and the float temps) before touching the loop.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795944140.472899,
-  "score_before": 2647,
-  "score_after": 2647,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_802AEB60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: I stopped to keep the session small after func_802BF5B4. The claim comes with a saved draft that still has the M2C typedef/macro block, which duplicates context.h and fails to build (same as func_802BF5B4). Next step: strip the M2C_DEFINES block, replace M2C_UNK with s32, use a local M2C_FIELD macro, and compile the body alone. The residual from the previous agent: target frame 0x50 with ra at 0x40 and s5 at 0x3c; candidate frame 0x48. Use the saved best (revision 887e7e38e048db8380eb, score 4926 at last check) as the baseline.",
   "by": "claude-haiku-low-1",
@@ -80708,15 +80672,6 @@
   "score_before": 80,
   "score_after": 80,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ae75ba1b359fcd36739c5b333837d7829eea13a26b4a8bf8a10f00bfd0ad2cd1"
- },
- {
-  "function": "func_8029E4BC",
-  "text": "Saved best explicitly recompiled; score 2585 (same historical best). A C89 rewrite made the address-load sequence align to target but resulted in score 3060; discard it. Inherited repairs exhausted, and no plausible bounded next edit established. Target assembly confirms initial constants are 0x215D60, 0x215D64, 0x215D68 in that order. Best candidate instead loads fields from 0x215D60, 0x215D68, then 0x215D64 due source ordering. Still mismatches frame/reg allocation (target 0x50 frame with fs0 at 0x38, fs1 at 0x48; saved draft gaps) and branch structure.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795955386.2658222,
-  "score_before": 2647,
-  "score_after": 2585,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
  },
  {
   "function": "func_802823C4",
@@ -101765,15 +101720,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f53e498bf8e91f9f3a4d1df5c1da639149640ae7d60ac792786c3264d555473a"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "The saved candidate (2262) has broken do/while and goto blocks. Two clean rewrites from the assembly scored worse: 5528 (frame 0x48, pointer kept in $s1) and 4150 (control flow close; diffs are the NULL-check branch register, zero-store order, and the 0x215D70 constant in $f21 instead of $f22). Target: p in $s2, arg1 kept in $fs0 across calls, constant 0x215D70 in $fs1, sp10[3] at 0x10($sp), frame 0x50 with $fs0/$fs0f/$fs1 saved. Next step: restore saved_best, then keep p in $s2 by writing the NULL check as `if (p != NULL) {...} return p;`, and force the 0x215D70 value into a second persistent float ($f22) before the first call.\nClean C rewrite from assembly: early return on NULL, 0.0f stores, n via ternary on fv1f <= arg1 with | 0x80000000, u32 loop calling func_8022EBE8(k) three times into sp10 with (x<0)?x-h:x+h, k and h in float locals.\nScore 4150 (from 5528 with plain constants). Remaining: p in $s1 not $s2, bnel NULL-check, zero-store order, 0x215D70 in $f21 not $f22.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796220812.644312,
-  "score_before": 4775,
-  "score_after": 4150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_802BDD60",
   "text": "Not matched. Saved best 1978 (rechecks at 4333 with current inputs). Fresh rewrite of the s1 dispatch (if/else chain on 0x10..0x13 with shared goto into loop) scored 5768: frame is 0x38 with s5-s7/fp saved, target is 0x28 with s0-s4 and ra only. The 0x80070000 fallback path and the initial D_800458F0 test are where the structure diverges. Next step: start from saved_best 1978 and only change the dispatch to a switch-like form that keeps the 0x28 frame; do not add loop temporaries.",
   "by": "claude-haiku-low-38",
@@ -105436,15 +105382,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f53e498bf8e91f9f3a4d1df5c1da639149640ae7d60ac792786c3264d555473a"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "Saved best 370 (rev 47825eea762b764ea491, clean rewrite, 123/123 insns) replaces the old m2c draft (2147). Only register diffs: target obj=$s2/count=$s1 (draft swapped), and in the loop preheader target loads range(0x215D70)->$f22, then mtc1 zero->$f21, then offset(0x215D74)->$f20 (draft puts zero last, in $f22). Gains came from: explicit u32 split `if (!(limit <= arg1)) s32 cast else ...|0x80000000`; D60/D64/D68 read into locals before the stores; `obj->unk_44 = alloc(); if (obj->unk_44) { i = 0; list = obj->unk_44; ...}`; guarded do/while with range/offset locals. `*(const f32 *)addr` inline in a for loop is NOT hoisted (4629). Next step: the target order range, zero, offset suggests all three are loop invariants hoisted in use order; try only `offset` loaded lazily (e.g. a local zero `f32 z = 0.0f;` assigned between range and offset inside the guard).\n\nRelated match: func_8029C5E4 matched with float->u32 splits in blocks having their own `f32 x; f32 limit; u32 t;` locals; a plain (u32) cast with float literals/derefs also reproduces the allocation (but emits unresolved .rdata). Untested next step from saved score 370: apply that block shape (u32 t copied into count) to the count conversion; it may fix the obj/count $s2/$s1 swap.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796274458.5063157,
-  "score_before": 5594,
-  "score_after": 370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_802A1DE0",
   "text": "Saved best 25 (rev 46bbdde1de44970d9f2e, clean struct rewrite, 123/123). Only diff: in the third float->u32 split (0x215FB8, flags&2 branch) target holds the result in $a0, draft in $v1, before sw to 0xA4(sp). Each split goes through a block-local `u32 t` then assigns the address-taken u32 (alpha/color), whose byte [3] is read. Giving that block's byte a `u8 c` local did not change anything (25); claim ended before the other variants ran. Untested next step: `color = t = ...` in each arm, `s32 t`, or one function-scope t; or a static inline f32->u32 helper used by all three conversions.\n\nRelated match: func_8029C5E4 matched using blocks shaped `{ f32 x = value; f32 limit = *(f32*)ADDR; u32 t; if (!(limit <= x)) t = (s32)x; else t = (s32)(x - limit) | 0x80000000; alpha = t; }` (x and limit declared inside each block, not shared at function scope). Untested next step from saved score 25: make x/limit block-local in all three splits.",
   "by": "claude-sonnet-5-5-low-1",
@@ -106421,15 +106358,6 @@
   "score_before": 805,
   "score_after": 730,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f53e498bf8e91f9f3a4d1df5c1da639149640ae7d60ac792786c3264d555473a"
- },
- {
-  "function": "func_8029E4BC",
-  "text": "Best score 235 (98.0%, 123/123 insns) at revision 9b624fb8588f360fcbc2. Remaining diff is register allocation of the loop constants: target loads range(0x215D70) into $f22 and zero (mtc1 $zero) into $f21 before the loop; ours has them swapped. Tried: swapping the offset/range load order (score 250, worse, revision 4c3c9b7bafa3e1867de4). Next step: try declaring the zero-valued vec/offset as a fresh local loaded after range, or move the 0.0f comparison constant, to flip the $f21/$f22 assignment.\nSwapped order of offset and range loads before the loop\nScore 250 (worse than 235); register $f21/$f22 assignment flipped the wrong way",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796280776.8662093,
-  "score_before": 235,
-  "score_after": 235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
  },
  {
   "function": "func_802A1DE0",
@@ -111363,15 +111291,6 @@
   "score_before": 8446,
   "score_after": 8446,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d9078b83ae8af62a3a097cac9f3c57d193185bce6d1dfdcc9b101bc712a47f9"
- },
- {
-  "function": "func_8029E4BC",
-  "text": "Rechecked saved best score 235. Target loop preheader loads range at 0x215D70 to $f22, then mtc1 zero to $f21, then offset at 0x215D74. Best C loads range then offset, producing range in $f21 and zero in $f22. Tried adding a `zero` local, first comparison switched to it (score worsened 1182, frame grew from 0x50 to 0x58); local repairs: address local same score, reversed comparison branch 490, wrapping null check in do/while 385. Historical source had tried swapping offset/range declarations order, score 250. Best restored implicitly via saved_best before local repairs. Next step: try expressing vec temporary as a struct/local aggregate with a zero initializer that remains live alongside range, to steer FPR allocation without changing frame; otherwise look for register allocation adjustment.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796301152.6594505,
-  "score_before": 235,
-  "score_after": 235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
  },
  {
   "function": "func_80233F78",
@@ -125055,15 +124974,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "Score improved 235 -> 40 (rev 2aed2d1f5325e45a49fd) by adding explicit `f32 zero;` local, assigning `zero = 0.0f;` between range load (0x215D70) and offset load (0x215D74) in the if(count!=0) preheader, and using `zero` in all three vec<0 comparisons (not just first). Remaining diff is only register allocation: target range=$f22, zero=$f21, offset=$f20; candidate still swaps range/zero (mov.s $f12 and c.lt.s operands). Claim auto-released after that compile and reassigned. Next step: reclaim and vary allocation levers to swap range/zero priority: e.g. decl order of range/zero/offset, or moving zero assignment before range vs offset, or using zero only in later comparisons while keeping literal in first, checking live-length/priority effect (allocno_compare: floor_log2(refs)*refs/live_length).",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796545370.3601892,
-  "score_before": 235,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_802234F4",
   "text": "Target has 3 round.w.s (nearest-even float->s16 stores at vertex offsets 0,-0xB,-0xD). sn-n64-281 binary has no round.w.s string or round builtin (prior agent checked; trunc.w.s only); union/magic-add emulation gives 34785+ (700+ insns vs 662). Likely hand-written asm macro in the original. If a round.w.s-emitting construct is found: flatten into one function (no inline helpers), sp26 as stack s16, arg3 copied to $t8.",
   "by": "claude-sonnet-high-1",
@@ -135408,15 +135318,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f53e498bf8e91f9f3a4d1df5c1da639149640ae7d60ac792786c3264d555473a"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "Score 40 baseline (rev 2aed2d1f) retained. Only diff: range/zero callee-saved FP regs swapped (target range=$f22 zero=$f21 offset=$f20; candidate range=$f21 zero=$f22). greg dump: pseudo89 (range, 7 refs, live 45, prio .311) allocated 9th -> f21; pseudo91 (zero, 7 refs, live 88, prio .159) allocated last -> f22; pseudo90 (offset) -> f20 earlier. Tried this claim: declaration-order perms of range/offset/zero = identical 40 (allocator ignores decl order); assignment order zero-before-range = 235; try_local_repairs loop_weight variants = 100, decl-move = 40. Next step: change zero's live length/refs so it allocates before range - e.g. literal 0.0f in all three comparisons (delete zero var/assignment; prior agent only tried first-comparison literal = 1182) or define zero inside loop body (hoisted to preheader by loop opt, maybe shorter measured live range), or split zero into two vars for vec0/1 vs vec2.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796767231.9301007,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_8028F77C",
   "text": "Cannot get closer in C: rechecked 1400, sole diff is 12 inserted SN64 div-guard insns + divu vs div (accepted divmodsi4 profile knowledge). Signed second % tried = 1800 worse. Twin func_8028E528 same blocker at 1000. Needs no-divide-check compiler profile for unit code_8026C95C; releasing early per tool guidance to ask again.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -137252,14 +137153,6 @@
   "created_at": 1796793046.7529566,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_8029E4BC",
-  "text": "Deep permuter: score 40 \u2192 40; 0 improvements; 2 candidates tested; 0 cached skips; 0 rejected; 1s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949674941",
-  "created_at": 1796793049.1337497,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_80241838",
@@ -139422,15 +139315,6 @@
   "score_before": 3650,
   "score_after": 3485,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
- },
- {
-  "function": "func_8029E4BC",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 55; 24 differing rows (1 opcode, 13 register, 3 operand, 3 inserted, 4 deleted; advisory).\nTarget: beqz $v0, 0x1bc\nCandidate: bnez $v0, 0xec\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80103878\n  = move $a2, $zero\n| T: beqz $v0, 0x1bc | C: bnez $v0, 0xec\n> T:  | C: sw $v0, 0x44($s2)\n> T:  | C: j func_8029E4BC+0x1bc\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 40 baseline (rev 2aed2d1f): only diff is FP regs range/zero swapped (target range=f22 zero=f21 offset=f20; candidate range=f21 zero=f22). greg: range pseudo89 7 refs/45 live prio .311 allocated before zero pseudo91 7 refs/88 live prio .159; zero live inflated by merged 0.0f constant (early obj field stores + loop compares). Tried: literal 0.0f compares instead of zero var =235 (same swap, mtc1 order differs); double literal 0.0 for early stores =40 identical output; load range before func_80103878 call =831 (extra s4 spill); load range at if(unk_44) block start =295; zero var used for early obj stores =260 (early mtc1 goes to f21 not f1); vec[0..2]=zero init before loop =570 but allocation flips correctly (range=f22) at cost of 3 extra swc1 stores; zero def moved inside loop after rand calls =235 (hoisted, same swap); removing range load entirely (uninit range) =200 with only lui/lwc1 rows missing and correct f21/f22 allocation \u2014 allocation flips when range def removed; direct *(f32*)0x215D70 at calls =1414 (not hoisted, load per call from base reg); range load inside loop =290 (LICM moves it but regs rotate). Next: find a spelling that raises zero refs (needs >range .311; vec-init stores proved refs matter) or lowers range refs/live without adding insns, e.g. a real zero use in loop that survives to greg but emits no extra instruction, refcounted via compiler_passes greg dump on each trial.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796865573.2272103,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
  },
  {
   "function": "func_802A1DE0",
@@ -145961,15 +145845,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:f53e498bf8e91f9f3a4d1df5c1da639149640ae7d60ac792786c3264d555473a"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "Baseline 40 (rev 2aed2d1f5325e45a49fd, 123/123 insns). Only 8 register diffs, all a swap of $f21/$f22 between `range` and `zero`: target range=$f22, zero=$f21; candidate range=$f21, zero=$f22 (offset stays $f20). Source currently does `range = *(f32*)0x215D70; zero = 0.0f; offset = *(f32*)0x215D74;`. Untested (tries exhausted): swap to `zero = 0.0f; range = *(f32*)0x215D70;` so first-use order matches the target allocation, or reorder the declarations of range/zero.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796947897.503787,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_802A1DE0",
   "text": "Best 25 (rev 46bbdde1de44970d9f2e, 123/123 insns): only 5 register diffs, all in the else branch (0x215FB8): target trunc result is $a0 (mfc1 a0; sw a0,0xA4; mfc1 a0; or a0,a0,v0; sw a0,0xA4), candidate uses $v1. Everything else identical. Tried this session: (1) introducing `u8 c = ((u8*)&color)[3]; func_8025DCDC(c,c,c,c);` -> still 25, no change. (2) sharing one function-scope `u32 cvt` across all three conversion blocks -> 1411 (worse; GCC kept the value in an FP stack slot instead of mfc1). Saved best remains 25. Untested: anything that changes the else temp's live range/coalescing with the a0 argument; the alpha branch temp correctly stays $v1.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -149682,15 +149557,6 @@
   "created_at": 1797230622.908773,
   "score_before": 1760,
   "score_after": 1760
- },
- {
-  "function": "func_8029E4BC",
-  "text": "Reverified 2aed2d1f5325e45a49fd at 40: range=f21 and zero=f22 reversed, offset=f20 already correct. greg: range priority .311 (7 refs, 45 live), zero .159 (7 refs, 88 live). Tested negative-zero comparison (485), reordered early zero stores (1230), staging RNG results in scalars (1312), a union for early zero field writes (40), and block-local preheader declarations (40 identical instructions). Tool 5-try cap auto-released. Next step: use a small static inline bias helper returning x < 0.0f ? x - offset : x + offset for the three components and inspect whether its inlined zero pseudo avoids the long lifetime.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797230995.4659536,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
  },
  {
   "function": "func_802A1DE0",
@@ -155774,15 +155640,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
  },
  {
-  "function": "func_8029E4BC",
-  "text": "Score 10 revision 2a625e85d1ec547e5299 on unchanged sn-n64-281 profile. Reusing zero for capped height gives it multiple definitions, fixes entire loop allocation, leaves only capped height f21 vs f0 load/store. Scale/limit reuse 80/60. Diagnostic 1.0f range gave exact normalized instructions but unresolved relocation score 300, actual data unavailable at 0x215D70. Try making zero multi-definition with a redundant copy eliminated late or avoiding REG_EQUIV doubling live length.",
-  "by": "codex-gpt-6.3-astra-high-34",
-  "created_at": 1797704804.5977213,
-  "score_before": 40,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
- },
- {
   "function": "func_80227B4C",
   "text": "Baseline e12c3c259ef48ddfa323 verified 45 unchanged profile. do { e = slope * *(f32 *)0x200EC8; } while (0); after fi gets desired f25 scale/f24 slope but scores 165 incl reversed product. Grouping fi and e in that do with slope * scale scores 110 (131 insns, two32 moves to f21). Try isolating slope use in single-pass scope without affecting conversion. Counted loops, alias splits, late scale and compound slope were worse.",
   "by": "codex-gpt-6.3-astra-high-37",
@@ -157894,5 +157751,148 @@
   "score_before": 190,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:99064e9d246fc6d78715fac1ddc22717c35b6f17c1ed1e0d92e43e756285bbbd"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Compilation fix achieved best 4741. Simplified hand-coded loop scored 6121; restored best. Prologue saves still misallocated: target ra 0x30, s0-s3 0x20-0x2c, fs0 0x38, fs1 0x40; candidate locals compress frame. Globals address discrepancy 0x215D64 also reported.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795507162.5661933,
+  "score_before": 4741,
+  "score_after": 4741,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Started verified 4741; best current 4273 after loop backedge label and preserving original object pointer across allocation (copy_across_join). Record layout variants worsened. Structural rewrite with s32 float-bit parameter scored 7880 and introduced wrong arg FP register; recovered saved best. Next target frame is 0x50; best candidate frame remains 0x48, placing f20 at 0x30 instead of 0x38. Current assembly confirms arg1 should be s32 copied to f32 before first call to get mtc1 $a1,$f20, then target frame likely needs dead 8-byte local/array to increase frame. Next step: test `u8 pad[8]; if (0) pad[0]=0;` in best candidate to expand frame while preserving arg prototype.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795732517.6764226,
+  "score_before": 4368,
+  "score_after": 4273,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Stopping this claim: the saved best (4666) is the starting point and my rewrite is 1415 points worse. The remaining gap is a frame layout mismatch (8 bytes in the saved-register area, sdc1 at 0x38 vs 0x30) plus float constant addresses that don't match the ROM (0x215D64/0x215D70 vs my 0x215D68/0x215D74). Next step: restore saved_best, check the 0x215D6x literal loads against the raw assembly, then adjust the frame with a dead pad local.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795849845.4392843,
+  "score_before": 6081,
+  "score_after": 6081,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Not matched. Best saved is 2585 (attempt history); do NOT inherit the m2c draft (fails to compile) or my rewrite (rev bca712e0b8d28e782769, score 6685: frame/register allocation for sdc1 $f20/$f21/$f22 slots is wrong, and branch structure differs: target has beqz $s2 + bnel/bc1fl chains, mine emits extra j to the epilogue). Tried: compile of m2c draft (fails), hand rewrite with ternaries for sp10 (6685). Next step: get_candidate(base=\"saved_best\") and fix the first mismatch, the sdc1 frame slots at 0x38/0x40/0x48, by changing the local set (sp10 array and the float temps) before touching the loop.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795944140.472899,
+  "score_before": 2647,
+  "score_after": 2647,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Saved best explicitly recompiled; score 2585 (same historical best). A C89 rewrite made the address-load sequence align to target but resulted in score 3060; discard it. Inherited repairs exhausted, and no plausible bounded next edit established. Target assembly confirms initial constants are 0x215D60, 0x215D64, 0x215D68 in that order. Best candidate instead loads fields from 0x215D60, 0x215D68, then 0x215D64 due source ordering. Still mismatches frame/reg allocation (target 0x50 frame with fs0 at 0x38, fs1 at 0x48; saved draft gaps) and branch structure.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795955386.2658222,
+  "score_before": 2647,
+  "score_after": 2585,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "The saved candidate (2262) has broken do/while and goto blocks. Two clean rewrites from the assembly scored worse: 5528 (frame 0x48, pointer kept in $s1) and 4150 (control flow close; diffs are the NULL-check branch register, zero-store order, and the 0x215D70 constant in $f21 instead of $f22). Target: p in $s2, arg1 kept in $fs0 across calls, constant 0x215D70 in $fs1, sp10[3] at 0x10($sp), frame 0x50 with $fs0/$fs0f/$fs1 saved. Next step: restore saved_best, then keep p in $s2 by writing the NULL check as `if (p != NULL) {...} return p;`, and force the 0x215D70 value into a second persistent float ($f22) before the first call.\nClean C rewrite from assembly: early return on NULL, 0.0f stores, n via ternary on fv1f <= arg1 with | 0x80000000, u32 loop calling func_8022EBE8(k) three times into sp10 with (x<0)?x-h:x+h, k and h in float locals.\nScore 4150 (from 5528 with plain constants). Remaining: p in $s1 not $s2, bnel NULL-check, zero-store order, 0x215D70 in $f21 not $f22.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796220812.644312,
+  "score_before": 4775,
+  "score_after": 4150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Saved best 370 (rev 47825eea762b764ea491, clean rewrite, 123/123 insns) replaces the old m2c draft (2147). Only register diffs: target obj=$s2/count=$s1 (draft swapped), and in the loop preheader target loads range(0x215D70)->$f22, then mtc1 zero->$f21, then offset(0x215D74)->$f20 (draft puts zero last, in $f22). Gains came from: explicit u32 split `if (!(limit <= arg1)) s32 cast else ...|0x80000000`; D60/D64/D68 read into locals before the stores; `obj->unk_44 = alloc(); if (obj->unk_44) { i = 0; list = obj->unk_44; ...}`; guarded do/while with range/offset locals. `*(const f32 *)addr` inline in a for loop is NOT hoisted (4629). Next step: the target order range, zero, offset suggests all three are loop invariants hoisted in use order; try only `offset` loaded lazily (e.g. a local zero `f32 z = 0.0f;` assigned between range and offset inside the guard).\n\nRelated match: func_8029C5E4 matched with float->u32 splits in blocks having their own `f32 x; f32 limit; u32 t;` locals; a plain (u32) cast with float literals/derefs also reproduces the allocation (but emits unresolved .rdata). Untested next step from saved score 370: apply that block shape (u32 t copied into count) to the count conversion; it may fix the obj/count $s2/$s1 swap.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796274458.5063157,
+  "score_before": 5594,
+  "score_after": 370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Best score 235 (98.0%, 123/123 insns) at revision 9b624fb8588f360fcbc2. Remaining diff is register allocation of the loop constants: target loads range(0x215D70) into $f22 and zero (mtc1 $zero) into $f21 before the loop; ours has them swapped. Tried: swapping the offset/range load order (score 250, worse, revision 4c3c9b7bafa3e1867de4). Next step: try declaring the zero-valued vec/offset as a fresh local loaded after range, or move the 0.0f comparison constant, to flip the $f21/$f22 assignment.\nSwapped order of offset and range loads before the loop\nScore 250 (worse than 235); register $f21/$f22 assignment flipped the wrong way",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796280776.8662093,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Rechecked saved best score 235. Target loop preheader loads range at 0x215D70 to $f22, then mtc1 zero to $f21, then offset at 0x215D74. Best C loads range then offset, producing range in $f21 and zero in $f22. Tried adding a `zero` local, first comparison switched to it (score worsened 1182, frame grew from 0x50 to 0x58); local repairs: address local same score, reversed comparison branch 490, wrapping null check in do/while 385. Historical source had tried swapping offset/range declarations order, score 250. Best restored implicitly via saved_best before local repairs. Next step: try expressing vec temporary as a struct/local aggregate with a zero initializer that remains live alongside range, to steer FPR allocation without changing frame; otherwise look for register allocation adjustment.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796301152.6594505,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Score improved 235 -> 40 (rev 2aed2d1f5325e45a49fd) by adding explicit `f32 zero;` local, assigning `zero = 0.0f;` between range load (0x215D70) and offset load (0x215D74) in the if(count!=0) preheader, and using `zero` in all three vec<0 comparisons (not just first). Remaining diff is only register allocation: target range=$f22, zero=$f21, offset=$f20; candidate still swaps range/zero (mov.s $f12 and c.lt.s operands). Claim auto-released after that compile and reassigned. Next step: reclaim and vary allocation levers to swap range/zero priority: e.g. decl order of range/zero/offset, or moving zero assignment before range vs offset, or using zero only in later comparisons while keeping literal in first, checking live-length/priority effect (allocno_compare: floor_log2(refs)*refs/live_length).",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796545370.3601892,
+  "score_before": 235,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Score 40 baseline (rev 2aed2d1f) retained. Only diff: range/zero callee-saved FP regs swapped (target range=$f22 zero=$f21 offset=$f20; candidate range=$f21 zero=$f22). greg dump: pseudo89 (range, 7 refs, live 45, prio .311) allocated 9th -> f21; pseudo91 (zero, 7 refs, live 88, prio .159) allocated last -> f22; pseudo90 (offset) -> f20 earlier. Tried this claim: declaration-order perms of range/offset/zero = identical 40 (allocator ignores decl order); assignment order zero-before-range = 235; try_local_repairs loop_weight variants = 100, decl-move = 40. Next step: change zero's live length/refs so it allocates before range - e.g. literal 0.0f in all three comparisons (delete zero var/assignment; prior agent only tried first-comparison literal = 1182) or define zero inside loop body (hoisted to preheader by loop opt, maybe shorter measured live range), or split zero into two vars for vec0/1 vs vec2.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796767231.9301007,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Deep permuter: score 40 \u2192 40; 0 improvements; 2 candidates tested; 0 cached skips; 0 rejected; 1s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949674941",
+  "created_at": 1796793049.1337497,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 55; 24 differing rows (1 opcode, 13 register, 3 operand, 3 inserted, 4 deleted; advisory).\nTarget: beqz $v0, 0x1bc\nCandidate: bnez $v0, 0xec\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80103878\n  = move $a2, $zero\n| T: beqz $v0, 0x1bc | C: bnez $v0, 0xec\n> T:  | C: sw $v0, 0x44($s2)\n> T:  | C: j func_8029E4BC+0x1bc\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 40 baseline (rev 2aed2d1f): only diff is FP regs range/zero swapped (target range=f22 zero=f21 offset=f20; candidate range=f21 zero=f22). greg: range pseudo89 7 refs/45 live prio .311 allocated before zero pseudo91 7 refs/88 live prio .159; zero live inflated by merged 0.0f constant (early obj field stores + loop compares). Tried: literal 0.0f compares instead of zero var =235 (same swap, mtc1 order differs); double literal 0.0 for early stores =40 identical output; load range before func_80103878 call =831 (extra s4 spill); load range at if(unk_44) block start =295; zero var used for early obj stores =260 (early mtc1 goes to f21 not f1); vec[0..2]=zero init before loop =570 but allocation flips correctly (range=f22) at cost of 3 extra swc1 stores; zero def moved inside loop after rand calls =235 (hoisted, same swap); removing range load entirely (uninit range) =200 with only lui/lwc1 rows missing and correct f21/f22 allocation \u2014 allocation flips when range def removed; direct *(f32*)0x215D70 at calls =1414 (not hoisted, load per call from base reg); range load inside loop =290 (LICM moves it but regs rotate). Next: find a spelling that raises zero refs (needs >range .311; vec-init stores proved refs matter) or lowers range refs/live without adding insns, e.g. a real zero use in loop that survives to greg but emits no extra instruction, refcounted via compiler_passes greg dump on each trial.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796865573.2272103,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Baseline 40 (rev 2aed2d1f5325e45a49fd, 123/123 insns). Only 8 register diffs, all a swap of $f21/$f22 between `range` and `zero`: target range=$f22, zero=$f21; candidate range=$f21, zero=$f22 (offset stays $f20). Source currently does `range = *(f32*)0x215D70; zero = 0.0f; offset = *(f32*)0x215D74;`. Untested (tries exhausted): swap to `zero = 0.0f; range = *(f32*)0x215D70;` so first-use order matches the target allocation, or reorder the declarations of range/zero.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796947897.503787,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Reverified 2aed2d1f5325e45a49fd at 40: range=f21 and zero=f22 reversed, offset=f20 already correct. greg: range priority .311 (7 refs, 45 live), zero .159 (7 refs, 88 live). Tested negative-zero comparison (485), reordered early zero stores (1230), staging RNG results in scalars (1312), a union for early zero field writes (40), and block-local preheader declarations (40 identical instructions). Tool 5-try cap auto-released. Next step: use a small static inline bias helper returning x < 0.0f ? x - offset : x + offset for the three components and inspect whether its inlined zero pseudo avoids the long lifetime.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797230995.4659536,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_8029E4BC",
+  "text": "Score 10 revision 2a625e85d1ec547e5299 on unchanged sn-n64-281 profile. Reusing zero for capped height gives it multiple definitions, fixes entire loop allocation, leaves only capped height f21 vs f0 load/store. Scale/limit reuse 80/60. Diagnostic 1.0f range gave exact normalized instructions but unresolved relocation score 300, actual data unavailable at 0x215D70. Try making zero multi-definition with a redundant copy eliminated late or avoiding REG_EQUIV doubling live length.",
+  "by": "codex-gpt-6.3-astra-high-34",
+  "created_at": 1797704804.5977213,
+  "score_before": 40,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
  }
 ]
