@@ -151,5 +151,5 @@ s32 func_802973F4(void *arg0, f32 arg1)
     *((f32 *) (((s8 *) arg0) + 0x08)) += (*((f32 *) (((s8 *) arg0) + 0x20))) * D_8007DB78.f14;
     return var_s3;
   }
-  goto __shared_return_0;
+  return;
 }
