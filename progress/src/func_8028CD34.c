@@ -20,7 +20,8 @@ void func_8028CD34(void)
   f32 tz;
   CDNode *nodes = D_80036944;
 
-  p = D_8007AFF8->list + D_8007AFF8->unkA0;
+  p = D_8007AFF8->list;
+  p += D_8007AFF8->unkA0;
   D_8007AFF8->unk96 = D_8007AFF8->unkA0;
   best = *(f32 *)0x2153E0;
   for (i = 0; i < 11; i++) {

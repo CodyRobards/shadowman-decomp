@@ -12032,15 +12032,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:c66a0be3095dff0c2913eabb5ec60cb0ee6221bebb9d539921cee108e3e688c7"
  },
  {
-  "function": "func_8028CD34",
-  "text": "Recompiled inherited candidate (revision 14e86f330554da918989): score 3040 (77.1%), no improvement. Target 133 insns vs 129. Target loads float constants via lui $at,0x21 + lwc1 0x53e0($at) and addresses the table via %lo(D_80075568) with offsets 0x24/0x28/0x2c; candidate uses %hi/%lo(D_80075590) and D_8007558C/D_80075594 directly. Next step: rewrite the three loops so the table base is computed once from D_80075568 and the constants come from the 0x2153xx literal pool, then compile.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795539471.0677745,
-  "score_before": 3040,
-  "score_after": 3040,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
- },
- {
   "function": "func_802823C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved draft is not usable as-is: it treats D_8006A4FC as a byte pointer with mixed D_8006A4FC + 0x34 pointer arithmetic, uses a bogus do/while(0), and has a sp50[2] array with an out-of-range sp50[1] write. Next step: read get_assembly first, confirm the struct at D_8006A4FC (offsets 0x1C, 0x24, 0x28, 0x2C, 0x34), and rewrite the vector math as plain float locals before compiling.",
   "by": "claude-haiku-low-1",
@@ -69108,15 +69099,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bedeebd742d39b6a4c3d79a3b303759d2c9ddf543943a3467c57dbd23b5f7732"
  },
  {
-  "function": "func_8028CD34",
-  "text": "Best now 2835 (revision c27f4ac2c82939256d37; 3040 before). Not matched. Using a `char *tbl = D_80075568` base and reading tbl+0x24/0x28/0x2c helped. Still differs: the target loads the 0x2153E0/E4/E8 constants via lui $at,0x21 with lwc1 offsets (candidate uses D_80075590-style lui). The target also has lhu+sll+sra in the first loop (candidate uses lh). Next step: change `(s16)(*(u16*)var_a1)` to an explicit `(s16)` load through a u16 temp shifted with sll/sra, and load the three 0x2153E* constants through a single `char *k = (char*)0x2153E0` base so GCC emits lui $at once. fabsf needs a prototype (warnings only).",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795862255.8438647,
-  "score_before": 3040,
-  "score_after": 2835,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
- },
- {
   "function": "func_80221A50",
   "text": "Tried the suggested explicit 4-byte local copy of arg5 (local4 = arg5; passed to func_80221CE8 in place of M2C_UNALIGNED32). Result 12479, worse than saved best 12359. The local copy does not produce the lwl/lwr/swl/swr sequence at 0x274($sp), and the frame stays far from 0x260 (candidate uses 0x1f0 buffer). Next step: keep the saved best (12359) and first find what makes the frame 0x260 (buffer size or extra locals) before touching the arg5 copy or register order.\nexplicit 4-byte local copy of arg5 (local4 = arg5)\nscore 12359 -> 12479, worse",
   "by": "claude-haiku-low-30",
@@ -78974,14 +78956,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:77f45ab4069b1b3851a155ed0b82bb2fec9ee4f3f68416a0d8a28216dd29447a"
  },
  {
-  "function": "func_8028CD34",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile this session. Inherited draft (dab82f6f149db94c2b07) does not compile: undeclared D_8007B240/D_8007B244 and a stray `do {` block, so no score is available. Prior best 2835 (c27f4ac2c82939256d37) is the one to start from. Open differences noted by previous agents: target loads float constants via lui $at,0x21 + lwc1 offsets (0x53E0/0x53E4/0x53E8) rather than D_80075590-style symbols; target uses lhu+sll+sra in the first loop where the candidate uses lh; mov.s $f2,$f0 vs $f1 and sh to %lo(D_8007B240)($t0) vs $t1 in the residual. Next step: fix the declarations and braces first, then compile from c27f4ac2c82939256d37.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795949358.7340462,
-  "score_before": 2690,
-  "score_after": 2690
- },
- {
   "function": "func_80292ACC",
   "text": "Not matched. My rewrite scored 11330 (stub, 39 of 132 insns), worse than saved best 1330. Restore saved_best before tuning. Target loop: move $t0,$a1; sll/addu chain builds index from arg1 (x*0x34 via sll 1 + addu + sll 2 +addu) and loads D_80036944 first; my loop structure does not match the 4-iteration scan (sltiu/beql). Next step: restore saved_best and rebuild the loop from the target assembly before touching registers.",
   "by": "claude-haiku-low-4",
@@ -80107,15 +80081,6 @@
   "score_before": 4598,
   "score_after": 4198,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e0c58647b5e05fe26f1331af29c43eb05bb5c3240ef7c0a12e97acd428e63249"
- },
- {
-  "function": "func_8028CD34",
-  "text": "Starting candidate revision 2c0babd86484181c2bcf, rechecked 2690. Six local repairs tried: arithmetic_operand_order (2695), independent_statement_swap (2690), symbol_address_local (4060), run_weight_scope (2690), call_operand_eval_order (2710), skip_join_collapse (3095). No improvement; baseline retained. Assembly at entry requires D_80075568 address materialized into $t1 before global loads, but candidate loads absolute 0x2153E0. Data address and sign-extension mismatches remain.\nSix independent local repairs; none improved 2690 baseline.\nNo score improvement. Target assembly requires D_80075568 address materialized into $t1 at entry before globals; candidate instead loads 0x2153E0.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795953949.0204523,
-  "score_before": 2690,
-  "score_after": 2690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
  },
  {
   "function": "func_802BC2F4",
@@ -115188,15 +115153,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bedeebd742d39b6a4c3d79a3b303759d2c9ddf543943a3467c57dbd23b5f7732"
  },
  {
-  "function": "func_8028CD34",
-  "text": "Saved draft (rev 5902d9bcc6cae8ca526e) scores 2690, unchanged across this session. Target has the ROM float constants (0x2153E0/E4/E8) as lui $at,0x21 + lwc1 offset, and D_80075568 loaded via lui/addiu into a temp reused for the 0x24/0x28 table reads. Our build uses separate lui $v1,%hi(D_80075590) and reloads the constant through it. Next step: declare the float pool constants via a single pointer base (e.g. *(f32 *)(0x2153E0) style via a u32 base at 0x00215000) so the lwc1 offsets come from one lui, then reorder the table base load before the 0x24 reads.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796354756.962828,
-  "score_before": 2690,
-  "score_after": 2690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
- },
- {
   "function": "func_80285930",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session but not compiled; my one compile_patch attempt was an invalid no-op and was not applied. Saved best 1096-1106 from earlier agents. Next step: rewrite the top-level branch structure from the target assembly (the D_800458F0 == 1 path, then the func_8026E2F4(0x20) early-return path) before tuning the entry register layout.",
   "by": "claude-haiku-low-38",
@@ -115437,15 +115393,6 @@
   "score_before": 3285,
   "score_after": 3285,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:980c8fe5404515dbe0bdb798e9ac7b4ab31c0cb02b951cf71ee3e4e65cc7542d"
- },
- {
-  "function": "func_8028CD34",
-  "text": "Tried two sources this session. (1) Current draft rev 207e578054e03011328d: 2720, worse than saved best 2690. (2) Float-pool constants routed through one typed pointer base `f32 *pool = (f32 *)0x2153E0;` (rev cd0fabbe7c48cb41cf89): 3555, clearly worse. The compiler emits lui $t0,0x21 + ori and lwc1 via a register from the pointer, while the target emits lui $at,0x21 + lwc1 0x53e0($at) directly, so this form does not reproduce the target's addressing. Also, raw-address float reads raise 'assignment makes pointer from integer' warnings. Do not repeat the pool-pointer form. Next step: restore saved_best (2690) and try writing the pool reads as plain `*(f32 *)0x2153E0` in the exact target order (lwc1 $f2 first, before the D_80075568 table address), checking whether lui $at is kept when the pool read is the only use of its high half.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796355737.5410252,
-  "score_before": 2690,
-  "score_after": 2690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
  },
  {
   "function": "func_80285930",
@@ -122635,15 +122582,6 @@
   "score_before": 2965,
   "score_after": 2500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:bedeebd742d39b6a4c3d79a3b303759d2c9ddf543943a3467c57dbd23b5f7732"
- },
- {
-  "function": "func_8028CD34",
-  "text": "Clean rewrite reached 330 then 320 (rev 563a49bc167e9556aadf, saved) from 2690: D_80075568 as struct with vec{x,y,z} at 0x24; D_80036944 = node* (0x34 bytes, vec at +4); D_8007AFF8 = struct* {u16 *list @0xC; u16 unk96; s16 unkA0}; u8 loop counter; s16 n = *p++; __builtin_fabsf; load *(f32*)0x2153E0 into `best` before loop 1. Variant 2 (`p = list; p += D_8007B242*4;` in loop 2 setup) gave the -10. Remaining: lw order of D_80036944 vs D_8007AFF8 before loop 1; lw $a1,0xC register; fabs add dest register (target add.s f0,f1,f0). Moving best= above p=, and dx/dz temps, changed nothing. Next step: apply the p+= split to loop 3 too, and try `d = fabsf(z diff); d = fabsf(x diff) + d;` or an inline helper for the distance; for loop-1 order try a local `CDNode *nodes`.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796522773.3766613,
-  "score_before": 830,
-  "score_after": 320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
  },
  {
   "function": "func_802D282C",
@@ -133360,15 +133298,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:d0fc36970a63c24a8aa8b48c8b34dad5a672303112be5cc4be25db8ae889ddeb"
  },
  {
-  "function": "func_8028CD34",
-  "text": "Rev 023b8a19197a443b8b44 = 310. Two remaining diffs: (1) at the top, the target loads D_80036944 into a3 BEFORE the D_8007AFF8 load; (2) in loops 2 and 3, the fabs sum lands in the z-abs register (target add.s f0,f1,f0, ours f1). Tried, all with no gain: a `CDNode *nodes = D_80036944;` local at the top (310); moving `best=` before the p= line (310); moving the unk96 store before p= (565, worse). Not tested: `d = fabs(x); d += fabs(z);` split for the fabs register, and declaring `f32 dx, dz` used as separate fabs temps (d = dx + dz).",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796748331.596547,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
- },
- {
   "function": "func_80297F98",
   "text": "Saved best is still rev 3bf41aa90e0674fd452d at 455. The only difference is in the %360 block. Tried and judged: prototype `s16 func_80113AD0` (1137); `(s16)call % 360` (1137); `s32 r` (697); direct `call % 360` (697). In the s32 forms, loop.c hoists the 0xB60B60B7 constant into s4 and D_80036D90 into s5, which makes the frame 0x60. With `short r` there is no hoist, but the sign extension adds sll/sra.\ns32 r and direct call % 360\nmagic constant hoisted to s4, score 697",
   "by": "claude-opus-5-5-high-1",
@@ -140368,15 +140297,6 @@
   "score_before": 2245,
   "score_after": 2245,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
-  "function": "func_8028CD34",
-  "text": "310->85. Kept: named tx/tz fabs temps in loops2/3 (fixed add.s dest reg), and CDNode*nodes=D_80036944 assigned first and used only in loop1 (fixed top load order). Remaining 5 rows at top: target lui v0,36944; lw a3; lui v0,AFF8; lw a0. Ours: lui v1,36944; lui v0,AFF8; lw a0; lw a3. Everything else identical. Decl-order swaps unchanged; nodes used everywhere without reassignment was 805 (target reloads base per section).\nnodes everywhere (805), decl swaps (85 unchanged)\nunchanged 85",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796874531.2441578,
-  "score_before": 895,
-  "score_after": 85,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
  },
  {
   "function": "func_80297F98",
@@ -147812,15 +147732,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4135df670efae66cae49c1c0f6f65010ac34cd840d5da5bb72cf2ed49cfbdad3"
  },
  {
-  "function": "func_8028CD34",
-  "text": "Auto-released at 4/4. Rechecked d603180e412faf96a0b8 at 85, with only five diff rows around the two opening pointer loads. Marking either pointer read volatile alone or staging path/start locals left the same diff. Marking both pointer reads volatile scored 225 with a regional improvement (revision 3914093cd208cac05041). Next step: inspect compiler_passes scheduling for both revisions to determine whether the target pair order is established before reload, then stage the two pointer loads accordingly.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797040900.7925487,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
- },
- {
   "function": "func_8028702C",
   "text": "Default-profile 500 baseline rechecked; it differs at divu versus div and three guard instructions. The claim now includes a recorded 200 trial with -mno-check-zero-division, but that trial used unsigned remainder. The compiler-profile tools remain unavailable in this session.\nRecheck the unsigned source under the effective default profile and inspect the earlier flag trial.\n500 with divu and three added zero-divisor rows; the recorded unsigned flag trial scored 200.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -150912,15 +150823,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f4cac19bd932bae2a29a5af450610f2d6ccff15114df98e99e69a4753b0a453b"
- },
- {
-  "function": "func_8028CD34",
-  "text": "Only 5 instructions differ (score 85): target interleaves the two global pointer loads as lui $v0,%hi(D_80036944)/lw $a3,%lo(D_80036944)($v0)/lui $v0,%hi(D_8007AFF8)/lw $a0,%lo(D_8007AFF8)($v0), reusing $v0; candidate groups both luis (lui $v1,%hi(D_80036944); lui $v0,%hi(D_8007AFF8)) then both lws. All other ~137 instructions are byte-identical. This is a pure regalloc/scheduling artifact in the function prologue; 100 prior attempts across 11 agents never beat 85.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797486688.272167,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
  },
  {
   "function": "func_802AE290",
@@ -155774,15 +155676,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c47be54d55fda674bd07c1a2fd3a03e8db5fcbb74d819501ad712506b683cdc5"
  },
  {
-  "function": "func_8028CD34",
-  "text": "Best d603180e412faf96a0b8 verified 85 on unchanged sn-n64-281 profile. sched backwards T-9 to T-12 picks node load, path load, path high, node high, overlapping high registers. A do { nodes = D_80036944; } while (0) isolates the load (335), but loop constants move after it. Explicitly initializing i, end, obj, group before that block scores 500 (extra group addiu, duplicate zero), implicit group 475. Path-only block 1065, path capture block 1325, both loads and store block 1215, node in for initializer 280, index store first 200, volatile index 645. Next investigate changing loop invariant motion to get group high before separated loads without materializing full group pointer.",
-  "by": "codex-gpt-6.3-astra-high-94",
-  "created_at": 1797814877.131316,
-  "score_before": 85,
-  "score_after": 85,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
- },
- {
   "function": "func_80234780",
   "text": "Reverified ea90641574eb0927809b score 90 on unchanged sn-n64-281 profile. Single global store before OR after dx, volatile global, slot pointer and two adjacent stores after dx all score 245 (pos.y hoists). Two separated obj stores remain 90 even moving first before s, capturing state, either x operand or difference before first store, or moving second after dz. Repeating dx around global store 1005. Next explore aliasing of y via a different vector base or numerator scheduling.",
   "by": "codex-gpt-6.3-astra-high-96",
@@ -157894,5 +157787,121 @@
   "score_before": 350,
   "score_after": 350,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6971f52179843b06c122924472bacf49cf26bf5806f51668759ad2aac15bf1b8"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Recompiled inherited candidate (revision 14e86f330554da918989): score 3040 (77.1%), no improvement. Target 133 insns vs 129. Target loads float constants via lui $at,0x21 + lwc1 0x53e0($at) and addresses the table via %lo(D_80075568) with offsets 0x24/0x28/0x2c; candidate uses %hi/%lo(D_80075590) and D_8007558C/D_80075594 directly. Next step: rewrite the three loops so the table base is computed once from D_80075568 and the constants come from the 0x2153xx literal pool, then compile.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795539471.0677745,
+  "score_before": 3040,
+  "score_after": 3040,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Best now 2835 (revision c27f4ac2c82939256d37; 3040 before). Not matched. Using a `char *tbl = D_80075568` base and reading tbl+0x24/0x28/0x2c helped. Still differs: the target loads the 0x2153E0/E4/E8 constants via lui $at,0x21 with lwc1 offsets (candidate uses D_80075590-style lui). The target also has lhu+sll+sra in the first loop (candidate uses lh). Next step: change `(s16)(*(u16*)var_a1)` to an explicit `(s16)` load through a u16 temp shifted with sll/sra, and load the three 0x2153E* constants through a single `char *k = (char*)0x2153E0` base so GCC emits lui $at once. fabsf needs a prototype (warnings only).",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795862255.8438647,
+  "score_before": 3040,
+  "score_after": 2835,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile this session. Inherited draft (dab82f6f149db94c2b07) does not compile: undeclared D_8007B240/D_8007B244 and a stray `do {` block, so no score is available. Prior best 2835 (c27f4ac2c82939256d37) is the one to start from. Open differences noted by previous agents: target loads float constants via lui $at,0x21 + lwc1 offsets (0x53E0/0x53E4/0x53E8) rather than D_80075590-style symbols; target uses lhu+sll+sra in the first loop where the candidate uses lh; mov.s $f2,$f0 vs $f1 and sh to %lo(D_8007B240)($t0) vs $t1 in the residual. Next step: fix the declarations and braces first, then compile from c27f4ac2c82939256d37.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795949358.7340462,
+  "score_before": 2690,
+  "score_after": 2690
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Starting candidate revision 2c0babd86484181c2bcf, rechecked 2690. Six local repairs tried: arithmetic_operand_order (2695), independent_statement_swap (2690), symbol_address_local (4060), run_weight_scope (2690), call_operand_eval_order (2710), skip_join_collapse (3095). No improvement; baseline retained. Assembly at entry requires D_80075568 address materialized into $t1 before global loads, but candidate loads absolute 0x2153E0. Data address and sign-extension mismatches remain.\nSix independent local repairs; none improved 2690 baseline.\nNo score improvement. Target assembly requires D_80075568 address materialized into $t1 at entry before globals; candidate instead loads 0x2153E0.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795953949.0204523,
+  "score_before": 2690,
+  "score_after": 2690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Saved draft (rev 5902d9bcc6cae8ca526e) scores 2690, unchanged across this session. Target has the ROM float constants (0x2153E0/E4/E8) as lui $at,0x21 + lwc1 offset, and D_80075568 loaded via lui/addiu into a temp reused for the 0x24/0x28 table reads. Our build uses separate lui $v1,%hi(D_80075590) and reloads the constant through it. Next step: declare the float pool constants via a single pointer base (e.g. *(f32 *)(0x2153E0) style via a u32 base at 0x00215000) so the lwc1 offsets come from one lui, then reorder the table base load before the 0x24 reads.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796354756.962828,
+  "score_before": 2690,
+  "score_after": 2690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Tried two sources this session. (1) Current draft rev 207e578054e03011328d: 2720, worse than saved best 2690. (2) Float-pool constants routed through one typed pointer base `f32 *pool = (f32 *)0x2153E0;` (rev cd0fabbe7c48cb41cf89): 3555, clearly worse. The compiler emits lui $t0,0x21 + ori and lwc1 via a register from the pointer, while the target emits lui $at,0x21 + lwc1 0x53e0($at) directly, so this form does not reproduce the target's addressing. Also, raw-address float reads raise 'assignment makes pointer from integer' warnings. Do not repeat the pool-pointer form. Next step: restore saved_best (2690) and try writing the pool reads as plain `*(f32 *)0x2153E0` in the exact target order (lwc1 $f2 first, before the D_80075568 table address), checking whether lui $at is kept when the pool read is the only use of its high half.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796355737.5410252,
+  "score_before": 2690,
+  "score_after": 2690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Clean rewrite reached 330 then 320 (rev 563a49bc167e9556aadf, saved) from 2690: D_80075568 as struct with vec{x,y,z} at 0x24; D_80036944 = node* (0x34 bytes, vec at +4); D_8007AFF8 = struct* {u16 *list @0xC; u16 unk96; s16 unkA0}; u8 loop counter; s16 n = *p++; __builtin_fabsf; load *(f32*)0x2153E0 into `best` before loop 1. Variant 2 (`p = list; p += D_8007B242*4;` in loop 2 setup) gave the -10. Remaining: lw order of D_80036944 vs D_8007AFF8 before loop 1; lw $a1,0xC register; fabs add dest register (target add.s f0,f1,f0). Moving best= above p=, and dx/dz temps, changed nothing. Next step: apply the p+= split to loop 3 too, and try `d = fabsf(z diff); d = fabsf(x diff) + d;` or an inline helper for the distance; for loop-1 order try a local `CDNode *nodes`.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796522773.3766613,
+  "score_before": 830,
+  "score_after": 320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Rev 023b8a19197a443b8b44 = 310. Two remaining diffs: (1) at the top, the target loads D_80036944 into a3 BEFORE the D_8007AFF8 load; (2) in loops 2 and 3, the fabs sum lands in the z-abs register (target add.s f0,f1,f0, ours f1). Tried, all with no gain: a `CDNode *nodes = D_80036944;` local at the top (310); moving `best=` before the p= line (310); moving the unk96 store before p= (565, worse). Not tested: `d = fabs(x); d += fabs(z);` split for the fabs register, and declaring `f32 dx, dz` used as separate fabs temps (d = dx + dz).",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796748331.596547,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "310->85. Kept: named tx/tz fabs temps in loops2/3 (fixed add.s dest reg), and CDNode*nodes=D_80036944 assigned first and used only in loop1 (fixed top load order). Remaining 5 rows at top: target lui v0,36944; lw a3; lui v0,AFF8; lw a0. Ours: lui v1,36944; lui v0,AFF8; lw a0; lw a3. Everything else identical. Decl-order swaps unchanged; nodes used everywhere without reassignment was 805 (target reloads base per section).\nnodes everywhere (805), decl swaps (85 unchanged)\nunchanged 85",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796874531.2441578,
+  "score_before": 895,
+  "score_after": 85,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Auto-released at 4/4. Rechecked d603180e412faf96a0b8 at 85, with only five diff rows around the two opening pointer loads. Marking either pointer read volatile alone or staging path/start locals left the same diff. Marking both pointer reads volatile scored 225 with a regional improvement (revision 3914093cd208cac05041). Next step: inspect compiler_passes scheduling for both revisions to determine whether the target pair order is established before reload, then stage the two pointer loads accordingly.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797040900.7925487,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Only 5 instructions differ (score 85): target interleaves the two global pointer loads as lui $v0,%hi(D_80036944)/lw $a3,%lo(D_80036944)($v0)/lui $v0,%hi(D_8007AFF8)/lw $a0,%lo(D_8007AFF8)($v0), reusing $v0; candidate groups both luis (lui $v1,%hi(D_80036944); lui $v0,%hi(D_8007AFF8)) then both lws. All other ~137 instructions are byte-identical. This is a pure regalloc/scheduling artifact in the function prologue; 100 prior attempts across 11 agents never beat 85.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797486688.272167,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Best d603180e412faf96a0b8 verified 85 on unchanged sn-n64-281 profile. sched backwards T-9 to T-12 picks node load, path load, path high, node high, overlapping high registers. A do { nodes = D_80036944; } while (0) isolates the load (335), but loop constants move after it. Explicitly initializing i, end, obj, group before that block scores 500 (extra group addiu, duplicate zero), implicit group 475. Path-only block 1065, path capture block 1325, both loads and store block 1215, node in for initializer 280, index store first 200, volatile index 645. Next investigate changing loop invariant motion to get group high before separated loads without materializing full group pointer.",
+  "by": "codex-gpt-6.3-astra-high-94",
+  "created_at": 1797814877.131316,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
+ },
+ {
+  "function": "func_8028CD34",
+  "text": "Best d603180e412faf96a0b8 rechecked at 85, default sn-n64-281 flags. Both opening pointer reads volatile with a volatile path->list produces c54aaf73511d3b928e69 at 225: correct node/path load order, but both highs precede the node load and group high follows the two pointer highs. Making the start field volatile (880), first store volatile (570), scoping only path with do/while(0) (450), wrapping both loads in do/while(0) (730), and using a goto to the path read (same 225) failed. Literal volatile pointer addresses produced extra ori instructions (900). Empty asm is rejected. Scheduler moves path high ahead of node load even with volatile reads; next explore a plain C dependency or a first-loop preheader form that preserves group/object setup ahead of the two loads.",
+  "by": "codex-gpt-6.2-sol-xhigh-251",
+  "created_at": 1797999959.468176,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
  }
 ]
