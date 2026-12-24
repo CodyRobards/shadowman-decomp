@@ -47,12 +47,12 @@ void func_802A4D64(void *arg0) {
     void *temp_v0;
     void *temp_v0_2;
 
-    temp_fv0 = ((*(f32 *)((s8 *)arg0 + 0x54)) * *(f32 *)0x2161C4) + *(f32 *)0x2161C8;
+    do { do { temp_fv0 = ((*(f32 *)((s8 *)arg0 + 0x54)) * *(f32 *)0x2161C4) + *(f32 *)0x2161C8; } while (0); } while (0);
     temp_fv0f = *(f32 *)0x2161CC;
     if (!(temp_fv0f <= temp_fv0)) {
-        var_s1 = (s32)temp_fv0;
+        do { do { do { var_s1 = (s32)temp_fv0; } while (0); } while (0); } while (0);
     } else {
-        var_s1 = (s32)(temp_fv0 - temp_fv0f) | 0x80000000;
+        var_s1 = (s32)(temp_fv0 - temp_fv0f); var_s1 = var_s1 | 0x80000000;
     }
     temp_fv0f_2 = (*(f32 *)((s8 *)arg0 + 0xC));
     if (temp_fv0f_2 <= 0.0f) {
