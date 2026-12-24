@@ -8702,15 +8702,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9a91c0390ed22a07bcc61fac522f6d4fcc2650eb3f618a560c6911336eb96aec"
  },
  {
-  "function": "func_8011E150",
-  "text": "Cannot get closer this session: the saved draft is a call-signature mess and my rebuilt stub scored 9828, worse than saved best 8512. Target needs the full branch tree rebuilt (0x103020 multiply, 0x103028 compare, 0x80000000 sign-or, func_8011E050 gate, func_8011E320 call, 0x103030/0x103038 range branches calling func_8011E298/E2EC/E300), with frame -0x28 saving $ra, $s0, $s1 and $f20. Next step: restore saved_best (get_candidate base=saved_best) and rebuild the branch tree from get_assembly before tuning registers. Also the .rdata reference to 0x103020 needs a data symbol so the linker stops reporting it.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795504858.2000165,
-  "score_before": 8512,
-  "score_after": 8512,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
- },
- {
   "function": "func_8010D490",
   "text": "Recovered plausible loop body, improving stub to score 8159 (target 111 instructions, candidate 97). Local signedness trial worsened to 8355; s32 loop index trial was also worse at 10151 and caused larger frame/save set. Avoid those. Current saved best remains 8159. Remaining major differences: frame layout/register allocation, global threshold address use, and variable mapping. Next step: start from saved_best and replace direct D_00102024 reference with a typed pointer/value load matching target's early lui $v0,0x10 and lwc1 threshold sequence; inspect caller signatures and target data addresses before adjusting float threshold expression.",
   "by": "codex-gpt-6-luna-low-1",
@@ -47745,15 +47736,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:a1166741dea27d3951451184cf11dd9c8c6bf5912c9403eac13c127b60c5e332"
  },
  {
-  "function": "func_8011E150",
-  "text": "Baseline score 7009; merged draft branch-counter temps once (var_v1_2 -> var_v1), but score and instruction count unchanged (73 vs target 116). Main mismatch: target explicitly builds 64-bit integer pair in s0:s1 for input/call results and emits bitwise carry/borrow blocks; draft collapses to scalar s32 and misses ~41 instructions. Target converts float param to double, computes scaled integer pair, calls func_8011E050(s32,u32,s32,u32), then func_8011E320 with two-word arguments. Next step: rewrite using u64/s64 split words or explicit struct pair for the quotient/remainder and intermediate helper argument; ensure func_8011E320 prototype accepts (u32,u32) and returns f64. Avoid a single s32 temp_s0.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795696019.6049218,
-  "score_before": 7009,
-  "score_after": 7009,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
- },
- {
   "function": "func_8026F800",
   "text": "Not matched. Best 5 (one register row: target `addiu $v0,$a2,2`, ours `addiu $v0,$a0,2`). Tried a separate `s16 *n = s + 1;` local: still 5, same diff, already reached about 52 times by other agents. Released early because this is a known plateau and further compiles are unlikely to change it. Next step: keep the start pointer in a local declared before the cur==-1 branch so $a2 holds it, and check whether row 21 moves.",
   "by": "claude-haiku-low-30",
@@ -57561,15 +57543,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:a1166741dea27d3951451184cf11dd9c8c6bf5912c9403eac13c127b60c5e332"
  },
  {
-  "function": "func_8011E150",
-  "text": "Saved best was 7009; local join-tail split reached 7004. One custom u64 rewrite reached 7659 and generated unresolved .rdata, so do not inherit it.\nRelease is requested after 9 total compiles; service reports 3/6 since best improvement and requires another attempt before release. Best candidate remains 7004 saved source.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795734959.1124785,
-  "score_before": 7009,
-  "score_after": 7004,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
- },
- {
   "function": "func_802D282C",
   "text": "Best candidate is saved revision 2d5b4006cb66e6096d81 (historical 3410; rechecked 3410 after declaring D_80030C68 as float array and fabsf). The draft misreads internal label .L802D2950 as func_802D2950 and has early returns in the first-axis logic, while target assembly continues into the second-axis update. Tried converting a single fake call/return into goto block_16 (score 3550), simplifying another such branch (no score change), and removing the duplicate fake calls/return in the negative-delta branch (score 3635). Keep saved best. The distinct remaining mismatch is mainly float control flow, stores, register choice, and frame allocation. Function-specific learning: label .L802D2950 is a local store/join in this function, not an external helper.",
   "by": "codex-gpt-6-luna-low-1",
@@ -66263,15 +66236,6 @@
   "created_at": 1795838802.3323345,
   "score_before": 5570,
   "score_after": 5570
- },
- {
-  "function": "func_8011E150",
-  "text": "Claimed, then compiled a stripped stub (no loop/branch control flow). It scored 8929, worse than the saved best 6040, so it is not the candidate to inherit.\nStub regressed to 8929 (42 of 116 target instructions). Saved best 6040 (rev f065826dfdf9881b3954) is still the starting point.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795838868.870532,
-  "score_before": 8929,
-  "score_after": 8929,
-  "handoff_inputs": "1b99c9b40e46912b562578f73d9c533fd3c494a1cc0afd70405695e7cfd2be34:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
  },
  {
   "function": "func_80103E10",
@@ -76213,15 +76177,6 @@
   "handoff_inputs": "3f6b0f2b2f0d29e82ebebed258ad6230862f8ff82782ba21bf60528aa2957fb5:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad7cb2c0b9609cfa8fcfefe554c78c395f9e69510e4d562377d9e20ef89c9b9f"
  },
  {
-  "function": "func_8011E150",
-  "text": "Stub compile scored 8727 (saved best 5441), so it is not usable. Machine draft has invalid masking expressions and is not a base. Target has frame 0x28 with sdc1 $f20 at 0x20, cvt.d.s $f20,$f12, and c.lt.d $f20,$f0 before a nop. Next step: restore saved best with get_candidate(base=\"saved_best\") and fix the frame size and the $f20 save first, then rebuild the control flow from the target assembly.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795940900.0316153,
-  "score_before": 7135,
-  "score_after": 7135,
-  "handoff_inputs": "1b99c9b40e46912b562578f73d9c533fd3c494a1cc0afd70405695e7cfd2be34:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
- },
- {
   "function": "func_80109DBC",
   "text": "Held claim already had three no-improvement compiles; one current attempt remained identical and one structural change was worse. Restored the historical best candidate (score 5305, not freshly recompiled). Evidence shows core remaining issue is target hoisting -1 in $s3 and saving at sp+0x24, whereas current source allocates loop sentinel to another saved register; current try with explicit byte cast did not match. Recommend next claimant inspect call-argument type of func_802364D0/6C and reconstruct global D_8005EA0C access around target $s2.",
   "by": "codex-gpt-6-luna-low-1",
@@ -85898,14 +85853,6 @@
   "score_before": 4350,
   "score_after": 1330,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bedeebd742d39b6a4c3d79a3b303759d2c9ddf543943a3467c57dbd23b5f7732"
- },
- {
-  "function": "func_8011E150",
-  "text": "Handoff: saved best 5441 (revision 9a2f1385807b). Rewrite from target control flow scored 7330, worse. The m2c draft has junk expressions such as (0 & 1) and (temp_s0 & 0), so do not reuse it as-is. Next step: restore saved_best, fix the 0x28 frame (sdc1 $f20 at 0x20, sw $ra at 0x18, sw $s1 at 0x14), then rebuild the float-to-int branches and the func_8011E050/func_8011E320 calls.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795972064.1245732,
-  "score_before": 5441,
-  "score_after": 5441
  },
  {
   "function": "func_8011A160",
@@ -95897,14 +95844,6 @@
   "score_after": 200
  },
  {
-  "function": "func_8011E150",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile, at the three-claim limit for this session. No new result. Saved best 5441 per the previous handoff; the m2c draft has invalid masking expressions, so start from saved_best and fix the 0x28 frame first (sdc1 $f20 at 0x20, sw $ra at 0x18).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796200543.496403,
-  "score_before": 5204,
-  "score_after": 5204
- },
- {
   "function": "func_80116010",
   "text": "Not matched after 2 clean rewrites this session (3157, 3165; saved best 905 is still better). Both use globals D_8004F0E0, D_80050434, D_80050430, D_80050438 in a for(;;) switch loop. Frame stays at -0x38/-0x48 instead of target -0x40 when adding a dummy local; the target's per-access lui/addiu %lo hoisting into s2..s5 is not reproduced. Next step: start from saved best 905 (get_candidate base=saved_best), make the frame -0x40 by adjusting locals only, and keep the loop body unchanged.\nglobal-based for(;;) switch rewrite, with and without a dummy u32 pad[4] local\nscores 3157 and 3165, both worse than saved best 905; frame -0x38/-0x48 instead of -0x40",
   "by": "claude-haiku-low-38",
@@ -96239,15 +96178,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a1166741dea27d3951451184cf11dd9c8c6bf5912c9403eac13c127b60c5e332"
  },
  {
-  "function": "func_8011E150",
-  "text": "Not matched. Best score 4845 (revision 0ed907820a1f048d8c62). Blocker: every float-constant reference (0x103020, 0x103028, 0x103030, 0x103038 in .rdata) fails at link: \"your code refers to .rdata+0x0 / .rdata+0x8 where the ROM's code has no address\", whether written as raw casts or as extern f64 D_00103020 etc. Until that is solved the diff can't be read reliably. Structure is right: u64 return (hi=v0, lo=v1); hi from the t vs 0x103028 branch with OR 0x80000000 on the subtract path; hi-based func_8011E050 call selects one of two func_8011E320 paths; 64-bit add/sub of the low word with 0x103030 / 0x103038 constants.\nNext step: find how other .rdata f64 constants in this game are referenced (find_similar on a function that loads a double from .rdata, or get_context), copy that spelling, then re-diff from revision 0ed907820a1f048d8c62 (the 4845 one). Don't reuse the 7f6c9a9779eb6e017b37 rewrite; it scored 6030.\nextern f64 D_00103020/28/30/38 constants in place of raw casts; u64 from-scratch rewrite\n4845 best; extern version 6030 (worse); link still fails on .rdata+0x0 / +0x8",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796201661.0814197,
-  "score_before": 7305,
-  "score_after": 4845,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
- },
- {
   "function": "func_8011ACD8",
   "text": "Removing the `do { p2 = w2; } while (0);` line from the saved draft and rewriting the loop as a plain `for (k...)` gives 1190, worse than the saved 680. Remaining diff: target has `sll $t4,$t6,1` and `bnel $v0,$zero,0xb8`; candidate has `bnez $v0,0xb8`, plus register differences on `lw $t8` vs `lw $t9`. Next step: keep the saved 680 draft as the base, and try making the inner `if (k < mul)` guard a `bnel`-style conditional (for example, move the `k < mul` test into the loop header with `k = 0` assigned before it) and check whether the `sll` for `step = size * 2` gets hoisted.",
   "by": "claude-haiku-low-38",
@@ -96531,15 +96461,6 @@
   "score_before": 910,
   "score_after": 910,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:787fdbd2f341076c4ed4ea9ff32a21941d1b3389ab6721df7b9d5746e4648d50"
- },
- {
-  "function": "func_8011E150",
-  "text": "Not matched; best 4845 at revision 0ed907820a1f048d8c62. Blocker unchanged: linker reports \"your code refers to .rdata+0x0 / +0x8 where the ROM's code has no address\" for the f64 constant loads (0x103020/0x103028/0x103030/0x103038). Re-tried the current C this turn: same 4845, same diagnostic. Structure is right (u64 return, hi/lo split, func_8011E050 and func_8011E320 calls). The remaining diff is the ldc1 register choice ($f2/$f2/$f0 in target vs $f1 in candidate) and the branch polarity, which cannot be read until the rdata reference links. Next step: find a matched function in this game that loads an f64 literal from .rdata, copy its reference spelling, then re-diff from revision 0ed907820a1f048d8c62. Do not reuse the 7f6c9a9779eb rewrite (scored 6030).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796202701.7097166,
-  "score_before": 4845,
-  "score_after": 4845,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
  },
  {
   "function": "func_8011A160",
@@ -103181,15 +103102,6 @@
   "score_before": 3444,
   "score_after": 730,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:735559a616ad78d908cf387fa7e3e4048f5edfc801bff0c13c5117ad3c6d8708"
- },
- {
-  "function": "func_8011E150",
-  "text": "libgcc __fixunssfdi. Plain source (v=(u32)(a/4294967296.0); v<<=32; a-=(f64)v; if(a<0) v-=(u32)(-a); else v+=(u32)a;) with u64 v, f64 a gives score 2080, 116/116 insns. Blockers: target needs -mfp32-style code (mtc1 zero pairs, even FPRs) and literals at 0x103020-38. Proposed set_aside_sdk. Next step: if the user declines, try a per-unit -mfp32 / -mips2 profile and rodata import with this source.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796238275.6344337,
-  "score_before": 2080,
-  "score_after": 2080,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
  },
  {
   "function": "func_8011A160",
@@ -157912,5 +157824,93 @@
   "score_before": 1145,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:b911cf4516a5103cd0e2767bcbb6e276a7c6ae726f8b1b82c38fdc9fa4a43e00"
+ },
+ {
+  "function": "func_8011E150",
+  "text": "Cannot get closer this session: the saved draft is a call-signature mess and my rebuilt stub scored 9828, worse than saved best 8512. Target needs the full branch tree rebuilt (0x103020 multiply, 0x103028 compare, 0x80000000 sign-or, func_8011E050 gate, func_8011E320 call, 0x103030/0x103038 range branches calling func_8011E298/E2EC/E300), with frame -0x28 saving $ra, $s0, $s1 and $f20. Next step: restore saved_best (get_candidate base=saved_best) and rebuild the branch tree from get_assembly before tuning registers. Also the .rdata reference to 0x103020 needs a data symbol so the linker stops reporting it.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795504858.2000165,
+  "score_before": 8512,
+  "score_after": 8512,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
+ },
+ {
+  "function": "func_8011E150",
+  "text": "Baseline score 7009; merged draft branch-counter temps once (var_v1_2 -> var_v1), but score and instruction count unchanged (73 vs target 116). Main mismatch: target explicitly builds 64-bit integer pair in s0:s1 for input/call results and emits bitwise carry/borrow blocks; draft collapses to scalar s32 and misses ~41 instructions. Target converts float param to double, computes scaled integer pair, calls func_8011E050(s32,u32,s32,u32), then func_8011E320 with two-word arguments. Next step: rewrite using u64/s64 split words or explicit struct pair for the quotient/remainder and intermediate helper argument; ensure func_8011E320 prototype accepts (u32,u32) and returns f64. Avoid a single s32 temp_s0.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795696019.6049218,
+  "score_before": 7009,
+  "score_after": 7009,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
+ },
+ {
+  "function": "func_8011E150",
+  "text": "Saved best was 7009; local join-tail split reached 7004. One custom u64 rewrite reached 7659 and generated unresolved .rdata, so do not inherit it.\nRelease is requested after 9 total compiles; service reports 3/6 since best improvement and requires another attempt before release. Best candidate remains 7004 saved source.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795734959.1124785,
+  "score_before": 7009,
+  "score_after": 7004,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
+ },
+ {
+  "function": "func_8011E150",
+  "text": "Claimed, then compiled a stripped stub (no loop/branch control flow). It scored 8929, worse than the saved best 6040, so it is not the candidate to inherit.\nStub regressed to 8929 (42 of 116 target instructions). Saved best 6040 (rev f065826dfdf9881b3954) is still the starting point.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795838868.870532,
+  "score_before": 8929,
+  "score_after": 8929,
+  "handoff_inputs": "1b99c9b40e46912b562578f73d9c533fd3c494a1cc0afd70405695e7cfd2be34:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
+ },
+ {
+  "function": "func_8011E150",
+  "text": "Stub compile scored 8727 (saved best 5441), so it is not usable. Machine draft has invalid masking expressions and is not a base. Target has frame 0x28 with sdc1 $f20 at 0x20, cvt.d.s $f20,$f12, and c.lt.d $f20,$f0 before a nop. Next step: restore saved best with get_candidate(base=\"saved_best\") and fix the frame size and the $f20 save first, then rebuild the control flow from the target assembly.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795940900.0316153,
+  "score_before": 7135,
+  "score_after": 7135,
+  "handoff_inputs": "1b99c9b40e46912b562578f73d9c533fd3c494a1cc0afd70405695e7cfd2be34:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
+ },
+ {
+  "function": "func_8011E150",
+  "text": "Handoff: saved best 5441 (revision 9a2f1385807b). Rewrite from target control flow scored 7330, worse. The m2c draft has junk expressions such as (0 & 1) and (temp_s0 & 0), so do not reuse it as-is. Next step: restore saved_best, fix the 0x28 frame (sdc1 $f20 at 0x20, sw $ra at 0x18, sw $s1 at 0x14), then rebuild the float-to-int branches and the func_8011E050/func_8011E320 calls.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795972064.1245732,
+  "score_before": 5441,
+  "score_after": 5441
+ },
+ {
+  "function": "func_8011E150",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile, at the three-claim limit for this session. No new result. Saved best 5441 per the previous handoff; the m2c draft has invalid masking expressions, so start from saved_best and fix the 0x28 frame first (sdc1 $f20 at 0x20, sw $ra at 0x18).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796200543.496403,
+  "score_before": 5204,
+  "score_after": 5204
+ },
+ {
+  "function": "func_8011E150",
+  "text": "Not matched. Best score 4845 (revision 0ed907820a1f048d8c62). Blocker: every float-constant reference (0x103020, 0x103028, 0x103030, 0x103038 in .rdata) fails at link: \"your code refers to .rdata+0x0 / .rdata+0x8 where the ROM's code has no address\", whether written as raw casts or as extern f64 D_00103020 etc. Until that is solved the diff can't be read reliably. Structure is right: u64 return (hi=v0, lo=v1); hi from the t vs 0x103028 branch with OR 0x80000000 on the subtract path; hi-based func_8011E050 call selects one of two func_8011E320 paths; 64-bit add/sub of the low word with 0x103030 / 0x103038 constants.\nNext step: find how other .rdata f64 constants in this game are referenced (find_similar on a function that loads a double from .rdata, or get_context), copy that spelling, then re-diff from revision 0ed907820a1f048d8c62 (the 4845 one). Don't reuse the 7f6c9a9779eb6e017b37 rewrite; it scored 6030.\nextern f64 D_00103020/28/30/38 constants in place of raw casts; u64 from-scratch rewrite\n4845 best; extern version 6030 (worse); link still fails on .rdata+0x0 / +0x8",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796201661.0814197,
+  "score_before": 7305,
+  "score_after": 4845,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
+ },
+ {
+  "function": "func_8011E150",
+  "text": "Not matched; best 4845 at revision 0ed907820a1f048d8c62. Blocker unchanged: linker reports \"your code refers to .rdata+0x0 / +0x8 where the ROM's code has no address\" for the f64 constant loads (0x103020/0x103028/0x103030/0x103038). Re-tried the current C this turn: same 4845, same diagnostic. Structure is right (u64 return, hi/lo split, func_8011E050 and func_8011E320 calls). The remaining diff is the ldc1 register choice ($f2/$f2/$f0 in target vs $f1 in candidate) and the branch polarity, which cannot be read until the rdata reference links. Next step: find a matched function in this game that loads an f64 literal from .rdata, copy its reference spelling, then re-diff from revision 0ed907820a1f048d8c62. Do not reuse the 7f6c9a9779eb rewrite (scored 6030).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796202701.7097166,
+  "score_before": 4845,
+  "score_after": 4845,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
+ },
+ {
+  "function": "func_8011E150",
+  "text": "libgcc __fixunssfdi. Plain source (v=(u32)(a/4294967296.0); v<<=32; a-=(f64)v; if(a<0) v-=(u32)(-a); else v+=(u32)a;) with u64 v, f64 a gives score 2080, 116/116 insns. Blockers: target needs -mfp32-style code (mtc1 zero pairs, even FPRs) and literals at 0x103020-38. Proposed set_aside_sdk. Next step: if the user declines, try a per-unit -mfp32 / -mips2 profile and rodata import with this source.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796238275.6344337,
+  "score_before": 2080,
+  "score_after": 2080,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:eaac739b56f1be180296bfcd3071d337db2ade5e92671b0eacbaa7da25aa3382"
  }
 ]
