@@ -26,7 +26,7 @@ s32 func_802DE974(PakFileSystem *, u8 *, u8, u8);
 s32 func_802DECCC(PakFileSystem *);
 s32 func_802DED94(PakFileSystem *);
 
-static inline s32 pakNextPage(PakFileSystem *pak, u16 *inode, u8 *lastBank, PakFilePage *page) {
+static inline s32 pakNextPage(PakFileSystem *pak, u8 *lastBank, u16 *inode, PakFilePage *page) {
     s32 ret;
     if (page->parts.bank != *lastBank) {
         *lastBank = page->parts.bank;
@@ -91,7 +91,7 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
     block = offset / 32;
     page = dir.start;
     while (block >= 8) {
-        ret = pakNextPage(pak, inode, &lastBank, &page);
+        ret = pakNextPage(pak, &lastBank, inode, &page);
         block -= 8;
         if (ret != 0) {
             return ret;
@@ -104,7 +104,7 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
         data = buffer;
         while (count > 0) {
             if (block == 8) {
-                ret = pakNextPage(pak, inode, &lastBank, &page);
+                ret = pakNextPage(pak, &lastBank, inode, &page);
                 block = 0;
                 if (ret != 0) {
                     return ret;
