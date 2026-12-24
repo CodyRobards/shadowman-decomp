@@ -4782,15 +4782,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2c065f10085dac977553249ad22d8654dcc27a838b029e14c217ef7ec2087990"
  },
  {
-  "function": "func_80282394",
-  "text": "Best score 220: void func_80282394(void) { func_802823C4(*(f32 *)0x214BC4, *(f32 *)0x214BC8, 0x425C0000); } with extern prototype `void func_802823C4(f32, f32, s32);`. Remaining diff: target has `lui $a2,0x425c` hoisted before the frame setup (addiu sp / sw ra / jal, with the nop after jal); ours emits the lui after the jal's delay slot. Tried: local `s32 k = 0x425C0000` (no change). Next step: try a float-typed third-argument or a call through a different prototype so the constant is materialised earlier, or check whether the constant is a literal-pool float.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795494114.647741,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7514013172093f5ca017cc569dfd2968fbf7b075e0881c245683244831d60129"
- },
- {
   "function": "func_802A6508",
   "text": "Best 60/16 insns at revision ca4a496619b4e24284fa. Start with `extern s16 D_216BC4[];` and `temp_a0 = D_216BC4[arg1]`; that fixed target index scale from sll 2 to sll 1 and achieved 96.2%. Original scalar declaration produced sll 2. Remaining mismatch is only branch delay placement: target sw $ra at delay slot of beq sentinel, candidate stores RA before beq, causing branch displacement 3 vs 4; control structure and equivalent early-return formulation both produced same output. Local repair batch: inline, temp hoists, callee arg width were neutral; unsigned index was worse 160. No global knowledge shared.\nNext step: test a C short-circuit expression or split conditional that allows compiler to sink the RA save to the sentinel branch delay slot.",
   "by": "codex-gpt-6-luna-low-1",
@@ -20567,15 +20558,6 @@
   "score_after": 220
  },
  {
-  "function": "func_80282394",
-  "text": "Ordinary C baseline and local repairs retain score 220; target includes distinctive movn $zero,$zero,$s0 and tge $zero,$sp,409 from prior inspection, not expressible through normal C. Recent local scope variants worsened to 280; typed callee variant unchanged. Treat as likely handwritten assembly.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795570597.187207,
-  "score_before": 550,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7514013172093f5ca017cc569dfd2968fbf7b075e0881c245683244831d60129"
- },
- {
   "function": "func_80232908",
   "text": "Best score 950/58 instructions. Replacing the null-global helper call with return 0 yielded the major improvement (2001\u2192950), matching target's local epilogue behavior. Remaining diff is predominantly float-register allocation/order around initial point/global coordinate loads and subtractions; target loads point into $f1, globals into $f0 and computes sub into $f3, while candidate uses $f0/$f1 and subtracts in-place. Array/struct/scalar declarations for D_8005EA30 and explicit sequential dot accumulation all retained the same diff. Saved best is revision 94474169fd7a8292a33a.\nChanged D_8005EA30 declaration between scalar, f32[3], and 3-float struct; explicit stepwise accumulation.\nAll retained score 950 and identical assembly diff. Null-case return 0 was the only improving change.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22916,14 +22898,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  },
  {
-  "function": "func_80282394",
-  "text": "Prior notes say the target contains movn $zero,$zero,$s0 and tge $zero,$sp,409, which normal C cannot express. Best saved C scores 220 with the lui $a2 hoist unresolved. Not re-measured this session. Suspected hand-written assembly; confirm the movn/tge rows before accepting not_c.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795577982.504297,
-  "score_before": 165,
-  "score_after": 165
- },
- {
   "function": "func_80282304",
   "text": "Cannot get closer from this side: best is 165 (long-long third arg, which adds an `addiu $a2,$zero,0` the target lacks); s32 third arg gives 220; the local-variable variant gives 165 too. The target's frame setup comes after the lui/lwc1 loads and a trailing nop, which points to a boundary or call-wrapping question rather than a C expression. Next step: report_boundary / get_boundary_evidence on the 48-byte extent before further C edits.",
   "by": "claude-haiku-low-6",
@@ -24714,15 +24688,6 @@
   "score_before": 756,
   "score_after": 437,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:2e814b128bc676acc59a21b13ee8f554ed7d30551e41356f648c90512049a53e"
- },
- {
-  "function": "func_80282394",
-  "text": "Target assembly is a 5-instruction global-load/constant entry prelude followed by a shared interior label at +0x14 and conventional call/return body. C candidate matches body but cannot arrange the entry loads before frame setup; even wide third arg generates extra addiu a2,zero,0 and puts lui into a3. Rechecked score 165, same as historical best. Resembles neighboring wrappers.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795581741.942914,
-  "score_before": 165,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:7514013172093f5ca017cc569dfd2968fbf7b075e0881c245683244831d60129"
  },
  {
   "function": "func_80118230",
@@ -157912,5 +157877,40 @@
   "score_before": 12989,
   "score_after": 990,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:fd7060031abfffa5247e0116a03f2b3ac4fed25b99d8cafba9e5b201300d1e34"
+ },
+ {
+  "function": "func_80282394",
+  "text": "Best score 220: void func_80282394(void) { func_802823C4(*(f32 *)0x214BC4, *(f32 *)0x214BC8, 0x425C0000); } with extern prototype `void func_802823C4(f32, f32, s32);`. Remaining diff: target has `lui $a2,0x425c` hoisted before the frame setup (addiu sp / sw ra / jal, with the nop after jal); ours emits the lui after the jal's delay slot. Tried: local `s32 k = 0x425C0000` (no change). Next step: try a float-typed third-argument or a call through a different prototype so the constant is materialised earlier, or check whether the constant is a literal-pool float.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795494114.647741,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7514013172093f5ca017cc569dfd2968fbf7b075e0881c245683244831d60129"
+ },
+ {
+  "function": "func_80282394",
+  "text": "Ordinary C baseline and local repairs retain score 220; target includes distinctive movn $zero,$zero,$s0 and tge $zero,$sp,409 from prior inspection, not expressible through normal C. Recent local scope variants worsened to 280; typed callee variant unchanged. Treat as likely handwritten assembly.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795570597.187207,
+  "score_before": 550,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7514013172093f5ca017cc569dfd2968fbf7b075e0881c245683244831d60129"
+ },
+ {
+  "function": "func_80282394",
+  "text": "Prior notes say the target contains movn $zero,$zero,$s0 and tge $zero,$sp,409, which normal C cannot express. Best saved C scores 220 with the lui $a2 hoist unresolved. Not re-measured this session. Suspected hand-written assembly; confirm the movn/tge rows before accepting not_c.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795577982.504297,
+  "score_before": 165,
+  "score_after": 165
+ },
+ {
+  "function": "func_80282394",
+  "text": "Target assembly is a 5-instruction global-load/constant entry prelude followed by a shared interior label at +0x14 and conventional call/return body. C candidate matches body but cannot arrange the entry loads before frame setup; even wide third arg generates extra addiu a2,zero,0 and puts lui into a3. Rechecked score 165, same as historical best. Resembles neighboring wrappers.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795581741.942914,
+  "score_before": 165,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:7514013172093f5ca017cc569dfd2968fbf7b075e0881c245683244831d60129"
  }
 ]
