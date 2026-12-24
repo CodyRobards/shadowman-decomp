@@ -1,6 +1,6 @@
 typedef struct {
     u8 pad00[8];
-    s16 mode;
+    const s16 mode;
     u8 pad0A[0x2A];
 } StageEntry;
 typedef struct {
@@ -31,7 +31,7 @@ void func_802C15D4(s32);
 void func_802C1730(s32);
 void func_802C1780(s32);
 
-extern StageEntry D_209890[];
+extern const StageEntry D_209890[];
 extern s32 D_8002D420;
 extern s32 D_8002D424;
 extern PendingPair D_8002DBD0;
@@ -50,14 +50,14 @@ extern s32 D_8007BD90;
 extern u8 D_8007DB98;
 
 void func_802C17C0(void) {
-    s32 stageIdx;
-    StageEntry *stages;
+    s32 stageIdx, index;
+    const StageEntry *stages;
     RequestPair *requests;
     
-    stageIdx = D_80074BB0;
     stages = D_209890;
+    index = D_80074BB0;
 
-    do { if (stages[D_80074BB0].mode == 1 && func_80268AF8(3)) {
+    { if (D_209890[index].mode == 1 && func_80268AF8(3)) {
         if (!func_80268AF8(4)) {
             func_802C1780(0);
             func_802C1780(1);
@@ -75,7 +75,7 @@ void func_802C17C0(void) {
     }
     if (D_800458F0 != 0) {
         return;
-    } } while (0);
+    } }
     if (D_8007DB98 == 0) {
         PendingPair *pending;
         pending = &D_8002DBD0;
@@ -177,3 +177,4 @@ check_pending:
         }
     }
 }
+
