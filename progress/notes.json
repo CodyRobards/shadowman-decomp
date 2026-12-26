@@ -6285,14 +6285,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:17a68f5277a5ff4bf5ae896e752c930c142a5c0bc08c0a6b512eea329cbf7102"
  },
  {
-  "function": "func_802D980C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: function uses a jr jump table, and the table bytes are not in the imported game data (no memory_regions entry). Needs the jump table added to the project before a draft is possible. Switch can be worked out by hand once the table is available.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795496129.5066729,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802D54EC",
   "text": "Recovered historical best and rechecked at 3555. Local families inferred_record_layout, signedness, declaration_order were all score-neutral. Current source has large control-flow mismatch; target dispatch uses repeated addiu $v0,$s0,0x18 and direct jumps, while draft compiles to nested condition branches/calls. Next step: inspect target assembly control flow and rewrite switch as explicit ordered early returns/conditions to reproduce dispatch blocks.",
   "by": "codex-gpt-6-luna-low-1",
@@ -22095,14 +22087,6 @@
   "score_before": 2341,
   "score_after": 2341,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
-  "function": "func_802D980C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target's switch table is referenced by `lui/addiu v0,%hi/%lo(jtbl_2D6DF0)`, indexed by (func_802DA6E0()-2), bounds <6, then indirect jr. Tool reports bytes for table absent from imported game data, so machine draft cannot be generated. Boundary evidence confirms function spans 0x802D980C-0x802D9914 and returns normally; no extent correction warranted.\nMachine draft unavailable because switch jump table bytes are absent; examined target and boundary evidence.\nNo source compiled or candidate created. Function remains blocked by absent jtbl_2D6DF0 data, but control-flow extent itself is sound.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795579214.1770313,
-  "score_before": null,
-  "score_after": null
  },
  {
   "function": "func_802A0AA8",
@@ -39088,14 +39072,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7253e65871f9a4588fce438c921499a09ef9746f37012cc6210ac5d94eda0711"
  },
  {
-  "function": "func_802D980C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not attempted: the jr jump table at jtbl_2D6DF0 (indexed by func_802DA6E0()-2, bounds <6) is not in the imported game data, so the machine draft fails. Add the table to the project (memory_regions for the overlay) before drafting. The switch itself is C-able once the table is known.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795673720.0391557,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8011213C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence lookup repeatedly failed with \u201cproject changed while reading boundary evidence\u201d; prior handoffs state the 8-byte extent includes func_80112144\u2019s stack-prologue delay slot, and should be reviewed before any C tuning.",
   "by": "codex-gpt-6-luna-low-8",
@@ -42895,15 +42871,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:9217cc667e97e521ad742861de2fbcf11c586d19ee1d19f0b3589f7ed8a1b663"
  },
  {
-  "function": "func_802D980C",
-  "text": "Manually reconstructed six-case switch from assembly and compiled C; score 2500 (64.2%). Jump table D_002D6DF0 is absent from imported data, causing relocation to .rdata and preventing exact match. Target dispatch computes value-2, bounds-checks <6 and indirect-jumps; cases 0..5 map to set D_8004638C/call func_802DA5CC(0), E03C, E050, conditional E038+0xC, E044, E038. Current tested source's repeated early `return`s led to duplicated paths; next step use shared labels/structured fallthrough and resolve table symbol availability before further compile.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795686253.158955,
-  "score_before": 2500,
-  "score_after": 2500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
- },
- {
   "function": "func_801159C8",
   "text": "Best candidate b5edca8760ed0086f04d, score 460. Six further compiles reached same diff/score. Variants: do/while tail loop, explicit mask assignment, if condition !=0 with offset local, volatile D_A0000000. None changed assembly. Target's divergent block is at the conditional address load: target emits branch delay-slot lui v1,%hi(D_A0000000), then lw v0,0x38(s1), addiu v0,v0,0xbfc, or v0,v0,v1, and lw v0,%lo(D_A0000000)(v0). Best emits extra lw v0,0x38(s1) and a separate lw v0,($v0), plus address base/load register mismatch. Also an extra addiu a0,zero,1 remains where target has nop. Proposed future experiment: model address as volatile memory-mapped pointer with a struct field at offset 0xBFC and test symbol-relative access, while retaining direct global references.",
   "by": "codex-gpt-6-luna-low-1",
@@ -43265,15 +43232,6 @@
   "score_before": 2271,
   "score_after": 1417,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b8580b099beb54adda4b674a19efd1cd7e77dd6e128f2ca6624b9e2902b508d4"
- },
- {
-  "function": "func_802D980C",
-  "text": "Blocked by project data, not by C. The jr jump table at D_002D6DF0 (indexed by func_802DA6E0()-2, bounds <6) is not in the imported game data, so the link resolves the table to .rdata+0x0 and the diagnostic is 'your code refers to .rdata+0x0'. Saved best 2500 (64.2%) is the hand-built switch in the candidate above. Compiled this session: same revision 386aaf3b807e0ec6f183, score 2500, no change. Target also saves $s0 at 0x10 and uses $s0 for the flag address, which the candidate does not match, but these are secondary to the table.\nNext step: add the jump table bytes for D_002D6DF0 to the overlay's memory_regions, then re-run the machine draft and compile the switch.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795687412.3808603,
-  "score_before": 2500,
-  "score_after": 2500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
  },
  {
   "function": "func_80290950",
@@ -45193,14 +45151,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:1496701dad7306d44d326d4a45f2d1deb7d40155f9b25aad9c1211cb807ccb3d"
  },
  {
-  "function": "func_802D980C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not compiled: the jr jump table at jtbl_2D6DF0 (indexed by func_802DA6E0()-2, bounds <6) is missing from the imported game data, so the machine draft fails. Add the table to the overlay's memory_regions before drafting. The switch is C-able once the table bytes are known.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795693988.5359614,
-  "score_before": 2500,
-  "score_after": 2500
- },
- {
   "function": "func_8029A6B8",
   "text": "Two more compiles this session, both still 575 with the same diff: (a) flag base as `fl = D_8007DB78` declared without init and assigned first; (b) separate `void *r` holding the first func_80296BC0 result, then `v = r`. Target keeps the flag base in $a0 (addiu $a0,$v0,%lo) while the candidate uses $v1. Next step: try putting the flag-base load directly in the `if` (`if (!D_8007DB78[0x21])`) and reuse `D_8007DB78 + 0x21` as the store address, so the base is not a named local at all.",
   "by": "claude-haiku-low-3",
@@ -46628,15 +46578,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:1e68e76f9457e4832508f2876cfd481da4d836d5d099c81a127a560d641dd4cd"
  },
  {
-  "function": "func_802D980C",
-  "text": "Compiled once: score 2500 (64.2%). The switch's jump table at D_002D6DF0 is not in the imported game data (linker reports ?.rdata), so the switch arms can't be matched correctly until the table bytes are added to the overlay's memory_regions. Control flow and prologue differ too (sw $s0/$s1 order, bne vs beq). Next step: add the jump table to memory_regions, then redraft the switch; do not tune registers first.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795699222.049261,
-  "score_before": 2500,
-  "score_after": 2500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
- },
- {
   "function": "func_8024BC48",
   "text": "Typed record layout gave a strong improvement from the rechecked 885 baseline to 560 (field_1C float @0x1C, field_68 pointer @0x68, field_7A s16 @0x7A); this candidate is preserved. Call-arity trials against func_80266BA4's matched signature did not change score/diff; reducing other callees' arguments worsened. Remaining observed discrepancy includes target bc1fl near final positive-float test, while candidate emits bc1f plus jump. Next step: rewrite the final positive test as an if/else single store path that lets SN64 use branch-likely with the zero store in its delay slot, then compile.\nCorrected caller declaration to func_80266BA4(void *, s32, void (*)(void *)); call produced same verified score 560 and same instruction diff.\nNo change to 560; compiler warned because integer head pointer and D_24BC14 callback types differ, reinforcing that target call signature args are ABI-level raw values.",
   "by": "codex-gpt-6-luna-low-7",
@@ -47180,14 +47121,6 @@
   "score_before": 845,
   "score_after": 845,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:d5d7cbe66b1927972ef01f83fbbd2adcda2be2b5c15a2d9316be3e25543439ad"
- },
- {
-  "function": "func_802D980C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not compiled: the jump table at jtbl_2D6DF0 (indexed by func_802DA6E0()-2, bounds <6) is missing from the imported game data, so the machine draft fails. Add the table to the overlay's memory_regions, then re-draft. The C switch is ready once the table bytes are known.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795701561.150055,
-  "score_before": 2500,
-  "score_after": 2500
  },
  {
   "function": "func_802DE1B0",
@@ -49851,15 +49784,6 @@
   "score_before": 2505,
   "score_after": 2505,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
- },
- {
-  "function": "func_802D980C",
-  "text": "Session (haiku-low): compiled candidate at 2355 (saved 2500). Blocked by data: the jr jump table jtbl at D_002D6DF0 (indexed by func_802DA6E0()-2, bound <6) is not in the imported game data; the diff shows a linker '.rdata+0x0' mismatch and the lui targets ?.rdata instead of %hi(D_002D6DF0). Needs table bytes in memory_regions before the switch can be judged. Next step (untested): once the table is present, redraft and check the switch case order; the fallthrough shape of the first if-block also differs (target branches to 0x104 on D_8007DC29 != 0 path).",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795713359.6590106,
-  "score_before": 2355,
-  "score_after": 2355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
  },
  {
   "function": "func_802CF620",
@@ -54840,15 +54764,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
  },
  {
-  "function": "func_802D980C",
-  "text": "switch(value-2) with cases 0-5 plus early D_8007DC29 branch; jump table now resolves in the compile\nscore 2355 (66.3%); remaining diff is register allocation (s0/s1 swapped) and branch order; the target puts the D_8007DC29!=0 test after the first lbu; linker notes the table as .rdata+0x0 instead of D_002D6DF0",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795733597.5016286,
-  "score_before": 2355,
-  "score_after": 2355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
- },
- {
   "function": "func_80109080",
   "text": "Best machine score 355 at the saved candidate with cases -1 and 0..17 (fallback-valued cases 14..17 appended). The target has a dedicated signed -1 check followed by unsigned index < 0x13; adding cases 14..17 changes the compiler bound from 0xF to 0x13, but the candidate still folds -1 into a +1 biased check. Inspect target case mapping carefully: table dispatch starts at case 0 => 0x143; the dedicated -1 path returns -1. The inherited draft mapped -1=>0x143 and shifted the subsequent cases, so the score-355 candidate may be semantically mis-mapped. Correcting to case -1=>-1 and shifting the table entries worsened score (505); separating -1 with if(v!=-1) yielded scores 430\u2013730 and a branch landing eight bytes early. Next experiment: retain the correct case mapping, use separate raw s32 and signed s16 key variables and adjust control-flow layout to reproduce the compare and common return. No reusable matching discovery submitted; share_knowledge rejected the stale finding.",
   "by": "codex-gpt-6-luna-low-7",
@@ -58470,15 +58385,6 @@
   "score_before": 1130,
   "score_after": 1130,
   "handoff_inputs": "5899d48685b0702d33f9f41b6972c413c09d5d59897944fe8362e84f8d2e874e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1ddd4b070d38b2bcf949f05d60decb3fb9be38dd1d7789327bcb3475437c9d1c"
- },
- {
-  "function": "func_802D980C",
-  "text": "Blocked on linker data: the switch's jump table at D_002D6DF0 is not in the imported overlay data, so our switch compiles to a plain `j` and references .rdata+0x0 instead of the table. Further register or order edits cannot close this gap. Next step: add the jump table at D_002D6DF0 to the overlay memory_regions, re-draft, then recompile the switch from rev daa33d1cc9b5475790f2.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795809880.6053667,
-  "score_before": 2355,
-  "score_after": 2355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
  },
  {
   "function": "func_802CEBA4",
@@ -69040,15 +68946,6 @@
   "score_before": 3571,
   "score_after": 3047,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f4c6842f03f25558196146635faa31c5ca2a3f8040940a3741b1d3a434451377"
- },
- {
-  "function": "func_802D980C",
-  "text": "Blocked by data, not C. Rev 9ecfb0e5a383b3dfaa5b scores 1620 (saved best 1575). The switch's jump table resolves to ?.rdata+0 because jtbl_2D6DF0 (ROM 0x2D6DF0 region) is not in a mapped rdata range, so the switch cannot match yet. Next step: map the jump table as rdata in the overlay's memory_regions, then recompile the saved best (1575) and judge the switch layout again.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795927377.7258577,
-  "score_before": 1575,
-  "score_after": 1575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
  },
  {
   "function": "func_8011E320",
@@ -82793,15 +82690,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
  },
  {
-  "function": "func_802D980C",
-  "text": "Current source compiled after repairing missing globals and making func_802295C0 variadic; score 1620, first linker mismatch is a reference to .rdata+0 caused by the switch jump table, not present in this unit. An if-chain avoided the jump table but scored 3685. Saved best 1575 remains preferable. Handoff notes indicate missing jtbl_2D6DF0 in imported game data; do not alter source data. Need resolve data availability or reproduce computed dispatch without unsupported table.\nCompiled repaired switch with declarations/prototypes, then an if-chain rewrite. Switch scores 1620 but has missing .rdata jump table; if-chain scored 3685.\nSwitch is closest measured candidate; mismatch is linkage of jump table in unit, not its C declarations. Saved historical best 1575 remains.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796078469.362823,
-  "score_before": 1620,
-  "score_after": 1620,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
- },
- {
   "function": "func_802D52D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed baseline 4265. Function cannot match without missing jump table jtbl_21ACB0 data: target has 16-entry indirect dispatch and six visible callback arms, but project lacks table bytes/case mapping. Existing m2c and saved C both lack cases; inherited handoffs identify this data dependency. Avoid repeated compiles until table is imported.",
   "by": "codex-gpt-6-luna-low-14",
@@ -84232,15 +84120,6 @@
   "score_before": 3880,
   "score_after": 1495,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
- },
- {
-  "function": "func_802D980C",
-  "text": "Fixed the callee declaration to `void func_802295C0(void *, s32)` and removed the spurious contradictory nested condition; best improved 1575\u21921505. Remaining mismatch is case 3: target takes the address of the D_8007E038 structure base, loads offsets +8 and +12, then branches on first load; direct scalar `D_8007E038` mismatches. Attempting a global struct declaration broke scalar uses in cases 1/5; casts/offset expressions compiled but scored 1850.\nStruct-based global declaration and direct byte-offset expressions both failed to improve; offset expression score 1850. Callee signature correction + deleting contradictory branch remains best at 1505.\nTarget case 3 expects pointer-style loads +8/+12 from D_8007E038 base; global is also referenced as a scalar in other switch cases.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796094156.5436392,
-  "score_before": 1620,
-  "score_after": 1505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
  },
  {
   "function": "func_802CEBA4",
@@ -143511,5 +143390,126 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:583f483a3084743a08537a1eab49bf69404215ec586f199f75d89c417db0422d"
+ },
+ {
+  "function": "func_802D980C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: function uses a jr jump table, and the table bytes are not in the imported game data (no memory_regions entry). Needs the jump table added to the project before a draft is possible. Switch can be worked out by hand once the table is available.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795496129.5066729,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802D980C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target's switch table is referenced by `lui/addiu v0,%hi/%lo(jtbl_2D6DF0)`, indexed by (func_802DA6E0()-2), bounds <6, then indirect jr. Tool reports bytes for table absent from imported game data, so machine draft cannot be generated. Boundary evidence confirms function spans 0x802D980C-0x802D9914 and returns normally; no extent correction warranted.\nMachine draft unavailable because switch jump table bytes are absent; examined target and boundary evidence.\nNo source compiled or candidate created. Function remains blocked by absent jtbl_2D6DF0 data, but control-flow extent itself is sound.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795579214.1770313,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802D980C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not attempted: the jr jump table at jtbl_2D6DF0 (indexed by func_802DA6E0()-2, bounds <6) is not in the imported game data, so the machine draft fails. Add the table to the project (memory_regions for the overlay) before drafting. The switch itself is C-able once the table is known.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795673720.0391557,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802D980C",
+  "text": "Manually reconstructed six-case switch from assembly and compiled C; score 2500 (64.2%). Jump table D_002D6DF0 is absent from imported data, causing relocation to .rdata and preventing exact match. Target dispatch computes value-2, bounds-checks <6 and indirect-jumps; cases 0..5 map to set D_8004638C/call func_802DA5CC(0), E03C, E050, conditional E038+0xC, E044, E038. Current tested source's repeated early `return`s led to duplicated paths; next step use shared labels/structured fallthrough and resolve table symbol availability before further compile.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795686253.158955,
+  "score_before": 2500,
+  "score_after": 2500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
+ },
+ {
+  "function": "func_802D980C",
+  "text": "Blocked by project data, not by C. The jr jump table at D_002D6DF0 (indexed by func_802DA6E0()-2, bounds <6) is not in the imported game data, so the link resolves the table to .rdata+0x0 and the diagnostic is 'your code refers to .rdata+0x0'. Saved best 2500 (64.2%) is the hand-built switch in the candidate above. Compiled this session: same revision 386aaf3b807e0ec6f183, score 2500, no change. Target also saves $s0 at 0x10 and uses $s0 for the flag address, which the candidate does not match, but these are secondary to the table.\nNext step: add the jump table bytes for D_002D6DF0 to the overlay's memory_regions, then re-run the machine draft and compile the switch.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795687412.3808603,
+  "score_before": 2500,
+  "score_after": 2500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
+ },
+ {
+  "function": "func_802D980C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not compiled: the jr jump table at jtbl_2D6DF0 (indexed by func_802DA6E0()-2, bounds <6) is missing from the imported game data, so the machine draft fails. Add the table to the overlay's memory_regions before drafting. The switch is C-able once the table bytes are known.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795693988.5359614,
+  "score_before": 2500,
+  "score_after": 2500
+ },
+ {
+  "function": "func_802D980C",
+  "text": "Compiled once: score 2500 (64.2%). The switch's jump table at D_002D6DF0 is not in the imported game data (linker reports ?.rdata), so the switch arms can't be matched correctly until the table bytes are added to the overlay's memory_regions. Control flow and prologue differ too (sw $s0/$s1 order, bne vs beq). Next step: add the jump table to memory_regions, then redraft the switch; do not tune registers first.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795699222.049261,
+  "score_before": 2500,
+  "score_after": 2500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
+ },
+ {
+  "function": "func_802D980C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not compiled: the jump table at jtbl_2D6DF0 (indexed by func_802DA6E0()-2, bounds <6) is missing from the imported game data, so the machine draft fails. Add the table to the overlay's memory_regions, then re-draft. The C switch is ready once the table bytes are known.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795701561.150055,
+  "score_before": 2500,
+  "score_after": 2500
+ },
+ {
+  "function": "func_802D980C",
+  "text": "Session (haiku-low): compiled candidate at 2355 (saved 2500). Blocked by data: the jr jump table jtbl at D_002D6DF0 (indexed by func_802DA6E0()-2, bound <6) is not in the imported game data; the diff shows a linker '.rdata+0x0' mismatch and the lui targets ?.rdata instead of %hi(D_002D6DF0). Needs table bytes in memory_regions before the switch can be judged. Next step (untested): once the table is present, redraft and check the switch case order; the fallthrough shape of the first if-block also differs (target branches to 0x104 on D_8007DC29 != 0 path).",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795713359.6590106,
+  "score_before": 2355,
+  "score_after": 2355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
+ },
+ {
+  "function": "func_802D980C",
+  "text": "switch(value-2) with cases 0-5 plus early D_8007DC29 branch; jump table now resolves in the compile\nscore 2355 (66.3%); remaining diff is register allocation (s0/s1 swapped) and branch order; the target puts the D_8007DC29!=0 test after the first lbu; linker notes the table as .rdata+0x0 instead of D_002D6DF0",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795733597.5016286,
+  "score_before": 2355,
+  "score_after": 2355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
+ },
+ {
+  "function": "func_802D980C",
+  "text": "Blocked on linker data: the switch's jump table at D_002D6DF0 is not in the imported overlay data, so our switch compiles to a plain `j` and references .rdata+0x0 instead of the table. Further register or order edits cannot close this gap. Next step: add the jump table at D_002D6DF0 to the overlay memory_regions, re-draft, then recompile the switch from rev daa33d1cc9b5475790f2.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795809880.6053667,
+  "score_before": 2355,
+  "score_after": 2355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
+ },
+ {
+  "function": "func_802D980C",
+  "text": "Blocked by data, not C. Rev 9ecfb0e5a383b3dfaa5b scores 1620 (saved best 1575). The switch's jump table resolves to ?.rdata+0 because jtbl_2D6DF0 (ROM 0x2D6DF0 region) is not in a mapped rdata range, so the switch cannot match yet. Next step: map the jump table as rdata in the overlay's memory_regions, then recompile the saved best (1575) and judge the switch layout again.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795927377.7258577,
+  "score_before": 1575,
+  "score_after": 1575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
+ },
+ {
+  "function": "func_802D980C",
+  "text": "Current source compiled after repairing missing globals and making func_802295C0 variadic; score 1620, first linker mismatch is a reference to .rdata+0 caused by the switch jump table, not present in this unit. An if-chain avoided the jump table but scored 3685. Saved best 1575 remains preferable. Handoff notes indicate missing jtbl_2D6DF0 in imported game data; do not alter source data. Need resolve data availability or reproduce computed dispatch without unsupported table.\nCompiled repaired switch with declarations/prototypes, then an if-chain rewrite. Switch scores 1620 but has missing .rdata jump table; if-chain scored 3685.\nSwitch is closest measured candidate; mismatch is linkage of jump table in unit, not its C declarations. Saved historical best 1575 remains.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796078469.362823,
+  "score_before": 1620,
+  "score_after": 1620,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
+ },
+ {
+  "function": "func_802D980C",
+  "text": "Fixed the callee declaration to `void func_802295C0(void *, s32)` and removed the spurious contradictory nested condition; best improved 1575\u21921505. Remaining mismatch is case 3: target takes the address of the D_8007E038 structure base, loads offsets +8 and +12, then branches on first load; direct scalar `D_8007E038` mismatches. Attempting a global struct declaration broke scalar uses in cases 1/5; casts/offset expressions compiled but scored 1850.\nStruct-based global declaration and direct byte-offset expressions both failed to improve; offset expression score 1850. Callee signature correction + deleting contradictory branch remains best at 1505.\nTarget case 3 expects pointer-style loads +8/+12 from D_8007E038 base; global is also referenced as a scalar in other switch cases.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796094156.5436392,
+  "score_before": 1620,
+  "score_after": 1505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
  }
 ]
