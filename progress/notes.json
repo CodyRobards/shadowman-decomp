@@ -6468,14 +6468,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
  },
  {
-  "function": "func_802D928C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile. The machine draft fails: the switch's jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in the imported data, so the case-to-block mapping is unknown. Shape from the asm: `addiu v1, v0, -2` then `sltiu v0, v1, 6` (cases 2..7), 5 distinct blocks loading D_8007E03C, D_8007E050, D_8007E044 (twice), D_8007E038, and a default path to .L802D93D0 that calls func_802D85E8 with a byte from sp+0x33 stored to D_8007DC15. Next step: add the 0x2D6DC0 table bytes (6 words) to the data input, then redraft. Also needs types for the sp+0x1A/0x1E buffers and the D_8007DC10 struct written through s0.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795496508.00189,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802DD788",
   "text": "Best 65% (score 3076), compiles cleanly. Structure: outer loop over u8 i from 0 while i < arg0[0x64]; start=1 or arg0->0x60 when i==0; if (i==hi || bit i of arg2[base+0x101]) then if i != arg2[0x100] call func_802DE974(arg0,arg2,0,i) (return on ret not 0/3, else store i to arg2[0x100]); then scan u16 array from arg2+start*2 up to 0x80 for val, count<2; then i++. Return count, or 2 when count>=2. Remaining diff: register allocation and prologue ordering; the target does sra a1 first and computes base/val from it in that order, and the saved-register order differs. Tried: s32 temp t = arg1>>16 (no change). Next step: check the target loop shape with last_diff (the candidate is 90 insns vs 88), and try reusing the plain loop-with-break form instead of for(;;).",
   "by": "claude-haiku-low-3",
@@ -24859,15 +24851,6 @@
   "created_at": 1795584427.0990143,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_802D928C",
-  "text": "Best candidate e9c6b4bd3b1bd5ed86ef, score 3336. Changed D_8007DC10 declaration from byte array/pointer arithmetic to s32 global and direct field offsets, improving 3771 to 3336 by removing redundant lui and getting stores closer. Equivalent no-op rewrite remained 3336. Still wrong prologue/stack frame and locals; linker reports .rdata+0x0 reference. Next step: inspect target global/case loads and resolve the D_8007E03C-family declaration/address linker issue before testing.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795584430.104703,
-  "score_before": 3771,
-  "score_after": 3336,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
  },
  {
   "function": "func_80227D60",
@@ -43311,15 +43294,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a5336dc4c686cb8fe77f59b664b44a80fcbbb18bd2d9d44dc0a78051fe65f6a5"
  },
  {
-  "function": "func_802D928C",
-  "text": "Compiling workaround reconstructed the six-case switch from assembly; best score 3296 from stack/argument edits, target still frame 0x50 vs candidate 0x58 and initialization call signature/layout mismatch. Tried saved baseline compiles and isolated 2-arg func_802DA134 correction; one compile error from wrong signature was discarded. Linker diagnostics persist for D_8007E050 and .rdata+0. Move on pending declarations/type evidence, focus next on true func_802DA134 prototype and a struct mapping frame slots: target passes D_2D6DB4, sp+0x1e, constants 0x3531 and 0x4e534445; stack stores at +0x14/+0x18. Target D_8007DC15 byte is written from sp+0x33 before fallback call; candidate currently passes global incorrectly.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795688138.4354904,
-  "score_before": 3336,
-  "score_after": 3296,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
- },
- {
   "function": "func_802C54E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Inherited draft (saved 3433) still has the start-of-function mismatch noted in the handoff: target uses a 0x10 frame and reads the halfword at D_80044EB0+0x16 through a base pointer, while the draft references D_80044EC6 as a symbol and keeps a 0x28 frame with a call to func_802C5604 that the target does not make. The draft also fails to compile at present (\"D_80061A10 undeclared\"). Next step: check the extent with report_boundary / get_boundary_evidence before tuning C, since the target may end early.",
   "by": "claude-haiku-low-1",
@@ -43583,14 +43557,6 @@
   "score_before": 7253,
   "score_after": 7253,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:efa65422ea65c6978415a8f18679cf64198953d6272d109fb94a3087a893ce11"
- },
- {
-  "function": "func_802D928C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in the imported data, so the machine draft fails and the case-to-block mapping is unknown. Next step: confirm the jump table extent in memory_regions for this overlay, then read the six case targets from the table before writing the switch.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795689183.9805236,
-  "score_before": 3296,
-  "score_after": 3296
  },
  {
   "function": "func_802D5990",
@@ -45764,14 +45730,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:c0ec5606587905c49254ffb07af46653bccf5148e6bd0983135f7ea1041217c7"
  },
  {
-  "function": "func_802D928C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked: the switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in imported data, so the machine draft fails and the case-to-block mapping is unknown. Needs memory_regions/table bytes added for this overlay before a switch can be written. Next step: add the jump table extent, then read the six case targets from it.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795697041.4352314,
-  "score_before": 3296,
-  "score_after": 3296
- },
- {
   "function": "func_8027AAB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Inherited best rechecked at 415. Relevant loop-counter/float load/saved-FPR/lifetime repairs had no applicable variants. Earlier finding: D_80052770+4 is signed integer converted to float; treating it as float worsens score, signed-to-float form remains best. Match still low, likely significant loop/FPU ordering mismatch.",
   "by": "codex-gpt-6-luna-low-7",
@@ -46848,15 +46806,6 @@
   "score_before": 595,
   "score_after": 595,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:6c57d6dfcba3e508287ed9c2e02bd711b935e8ff1ea25c8a6080f16f71aa4602"
- },
- {
-  "function": "func_802D928C",
-  "text": "Blocked: switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in imported data, so the machine draft fails. Current candidate (saved 3296, 88 vs 93 insns) has the wrong frame (-0x58 vs -0x50) and wrong arg setup (the 0x4E534445 constant is in a0/a3 instead of v1 pair). I did not verify the case-to-block mapping. Next step: add the jump table extent to memory_regions for this overlay, read the six case targets, then fix the prologue/frame before tuning registers.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795701279.2370422,
-  "score_before": 3296,
-  "score_after": 3296,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
  },
  {
   "function": "func_802D54EC",
@@ -48025,15 +47974,6 @@
   "score_before": 2961,
   "score_after": 2961,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:410d91b29f129e6973f508e1bb3963af68bd309492a00bd73c4d2da8d190b09c"
- },
- {
-  "function": "func_802D928C",
-  "text": "Blocked. Switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in imported data, so the machine draft fails and the case-to-block mapping is unknown. Compiled the saved candidate: score 3296 (64.5%), unchanged. Diff is mostly frame/arg-setup: target frame 0x50, ours 0x58; target stores s3 and spills 3x sw $s3,0x44($sp); the local sp1A/sp10/sp30 layout differs; target has an extra lui/ori building 0x4E534445 in $v1 before the call. Next step: add the jump table extent to memory_regions.json for this overlay, then read the six case targets before rewriting the switch and frame layout.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795706042.7882867,
-  "score_before": 3296,
-  "score_after": 3296,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
  },
  {
   "function": "func_80109450",
@@ -49913,15 +49853,6 @@
   "score_before": 4165,
   "score_after": 1625,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b884024c9d460667703360137169f152c015552b891faaf165d745bd2a07637b"
- },
- {
-  "function": "func_802D928C",
-  "text": "Compiled the candidate once (revision d3657707b763ca339a76): score 3296 (64.5%), same as saved best, so no improvement. Diff: target has a 0x50 frame and sw $s3/$s2 spills; candidate has 0x58 frame. Target loads 0x3531 into $v0 then passes it in $a2 only after a separate `lui $v1,0x4e53; ori` for the 0x4E534445 argument into $a3, so argument order of the func_802DA134 call differs. Also the switch jump table jtbl_2D6DC0 (0x002D6DC0) still has no bytes in imported data, so the case mapping is unverified. Next step: first add the jump table extent to memory_regions.json for this overlay, then fix the func_802DA134 call's argument order and frame size before touching registers.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795715578.6640573,
-  "score_before": 3296,
-  "score_after": 3296,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
  },
  {
   "function": "func_80250394",
@@ -54917,14 +54848,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
  },
  {
-  "function": "func_802D928C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C: the switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in the imported data, so the machine draft fails. Until the table extent is added to memory_regions for this overlay, the case-to-block mapping is unknown. The candidate C (score 3296, not compiled this session) keeps the call structure but the switch cases are guesses. Next step: add the table bytes, then map the six case targets before tuning.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795736074.0638201,
-  "score_before": 3296,
-  "score_after": 3296
- },
- {
   "function": "func_8024EB78",
   "text": "Best remains 1370 (78.9%, revision ebe1c6f8e071d7b5e9b9); already judged at that source by several agents. Remaining diff: target does `lui $a1, %hi(D_80072C28)` early and reuses $a1 for the flag load/store; candidate uses `lui $a2` + `addiu $a1,$a2,%lo` and extra `move $a2,$a3` x2, so the 0x17b call-argument setup and the case-0 store order differ. Tried this claim: moving the float store after the func_80109918 call (case 0) regressed to 2266 (revision b447e567c4c14ebb338b) and changed the frame to 0x28 with an $s3 spill; do not repeat. Earlier attempts (from other agents): call result into temp before the 0x168 store, and a shared `s32 *flag = &D_80072C28` pointer, both identical diff. Next step: restore saved_best, then try a single compile_patch that changes only the D_80072C28 address expression in the case-0 path (e.g. write the load as `D_80072C28` directly before the branch, not after the `temp_s2` assignment) to make the `lui $a1` appear first.",
   "by": "claude-haiku-low-2",
@@ -58319,15 +58242,6 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:de41b4a581c0b8552122956ebfdef6f6a14991a5dd31a78d1de7fe214e68025c"
- },
- {
-  "function": "func_802D928C",
-  "text": "Releasing now: cannot get closer without data. The switch jump table jtbl_2D6DC0 has no bytes in imported data, so the case-to-block mapping is unknown, and the call-argument shape differs from the target (target uses $v0/$v1 for the 0x3531/0x4E534445 pair). Next step: add the jtbl_2D6DC0 extent to memory_regions for this overlay, then read the six case targets before rewriting the switch.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795810967.7106092,
-  "score_before": 3296,
-  "score_after": 3296,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
  },
  {
   "function": "func_802D5990",
@@ -68679,15 +68593,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:85d92c8e48cbc510b5321e75d29b12d0bb898375e792f63e9f36d83f1b3116fc"
  },
  {
-  "function": "func_802D928C",
-  "text": "Not matched. Compiled the saved candidate (rev b12d14f1efc71a6afd0a): score 2719, 70.7% match, 86 vs 93 insns. Target frame is 0x50, ours 0x58; the target loads the 0x3531/0x4E534445 string args into $v0/$a0-$a1 differently, and our lui/ori for 0x4E534445 lands in $a3 instead of $v1. The switch jump table jtbl_2D6DC0 (0x002D6DC0) still has no bytes in imported data, so the case-to-block mapping is unknown. Next step: add the jump table extent to memory_regions for this overlay, read the six case targets, then fix the call argument setup (the 0x4E534445 constant as the 4th arg, string buffer at sp+0x1e) and the frame size.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795928452.0813813,
-  "score_before": 3296,
-  "score_after": 2719,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
- },
- {
   "function": "func_8023CA0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Start-boundary problem: first word 0x8023CA0C is a stray lwc2 (padding or previous function's tail); real entry 0x8023CA10 is targeted by func_8026F6BC and func_80272830. No C can match this extent. Next step: after boundary review, reclaim and decompile from 0x8023CA10.",
   "by": "claude-haiku-low-30",
@@ -75813,15 +75718,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e9e213a1b1413178b7f96e8ba4d002a2a07cb9aa6e7140764828256de506c7a1"
  },
  {
-  "function": "func_802D928C",
-  "text": "claude-haiku-low-9: Compiled the saved candidate once: 2719 (70.7%), unchanged from the saved best. Frame is 0x58 vs target 0x50; the string-arg setup differs (target `lui $v1,0x4e53; ori $v1,$v1,0x4445` before the call, mine puts them in $a3 with the 0x3531 in $a2). The switch case mapping is still unknown: the case-6 table entry at 0x002D6DC0 is not in imported data, so the switch arms (D_8007E03C/E050/E044/E038) cannot be confirmed. Next step: add the jump table extent for this overlay, then fix the frame and call-argument registers.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795961037.188344,
-  "score_before": 2719,
-  "score_after": 2719,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
- },
- {
   "function": "func_8027A6A0",
   "text": "Not matched. Saved best 15d7ccc9442a877648cd (3047) remains the baseline. Tried splitting D_80075568[7]/[8] into float locals before the calls (rev 910c8c7961385657dff0): scored 3928, worse. Target frame is 0x58 (saves $ra,$s0,$f20,$f21) and keeps D_8006A4FC in $s0; ours is 0x30-0x48. Next step: start from saved best and make the target keep D_8006A4FC in $s0 across the calls, with $f20/$f21 live across func_8026FCC4 to grow the frame to 0x58.",
   "by": "claude-haiku-low-10",
@@ -82013,15 +81909,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c47be54d55fda674bd07c1a2fd3a03e8db5fcbb74d819501ad712506b683cdc5"
  },
  {
-  "function": "func_802D928C",
-  "text": "Rechecked saved best at 2719. Current diff indicates local stack layout drives frame mismatch: target frame 0x50 with s3 saved at +0x44; candidate frame 0x58. Target first-call args include D_2D6DB4, sp+0x1e, halfword 0x3531 at +0x18, word 0x4E534445 at +0x14. A proposed aggregate stack rewrite failed to compile because references were not updated. Jump table/data address mismatch at D_002D6DC0 also remains. Next step: start from machine draft and accurately model locals at offsets sp+0x10, +0x14, +0x18, +0x1a, +0x1e, +0x30, then compile; inspect target switch continuation.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796079091.3588471,
-  "score_before": 2719,
-  "score_after": 2719,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
- },
- {
   "function": "func_802C2CC0",
   "text": "Fresh baseline reproduced historical score 2985, 27 differing rows. Call-tail mismatch: three target paths branch to shared block at +0x11c setting a3=0xA then j into a tail, while C emits calls; prior attempts tried shared-tail idea without improvement. First baseline compile accidentally placeholder, then full candidate compiled. Next step: inspect full assembly around offsets +0x40..+0x120 and exact callees' signatures; test a function-pointer/return-tail structure only if it creates branch-to-tail without jal.\nSubmitted complete supplied C; fresh score 2985, unchanged from historical.\nShared jump/call tail mismatch remains; no new score.",
   "by": "codex-gpt-6-luna-low-17",
@@ -83328,15 +83215,6 @@
   "score_before": 1955,
   "score_after": 1955,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:38550666363e18bdaa63127e2466bacb1b279378d1a4848ed078825f1af33d42"
- },
- {
-  "function": "func_802D928C",
-  "text": "Recovered saved historical best score 2719; fresh trial of that candidate was not done before moving on. One compiled rewrite at 3691 accidentally declared D_80046380 as integer; corrected pointers/prototype scored 3301 but remains worse than saved best. Target frame is 0x50 and includes an extra likely dead stack aggregate/address temp at sp+0x30; rewrite retained 0x58 frame. Jump table target uses D_002D6DC0, with post-call store sb v0,5(s0), plus case loads and a target path storing lbu sp+0x33 into D_8007DC15. Next step: recover saved_best and model target switch as explicit jump-table indexed function-pointer dispatch, preserving the side effect to D_8007DC15 and frame aggregate.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796094516.7916222,
-  "score_before": 2719,
-  "score_after": 2719,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
  },
  {
   "function": "func_802CBD70",
@@ -86093,15 +85971,6 @@
   "score_before": 1955,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:38550666363e18bdaa63127e2466bacb1b279378d1a4848ed078825f1af33d42"
- },
- {
-  "function": "func_802D928C",
-  "text": "Matched .text. Case values 2..6 plus an empty case 7 are assumed from body order; jump table 0x2D6DC0 is not imported, so the value-to-body mapping is unverified.",
-  "by": "claude-sonnet-5-5-low-2",
-  "created_at": 1796191290.6176608,
-  "score_before": 2719,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
  },
  {
   "function": "func_802CEF34",
@@ -143511,5 +143380,136 @@
   "score_before": 360,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b0749927756d90dcd10e097f1fe1951129ea61987d97afd7ad2ee29ad8dca417"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile. The machine draft fails: the switch's jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in the imported data, so the case-to-block mapping is unknown. Shape from the asm: `addiu v1, v0, -2` then `sltiu v0, v1, 6` (cases 2..7), 5 distinct blocks loading D_8007E03C, D_8007E050, D_8007E044 (twice), D_8007E038, and a default path to .L802D93D0 that calls func_802D85E8 with a byte from sp+0x33 stored to D_8007DC15. Next step: add the 0x2D6DC0 table bytes (6 words) to the data input, then redraft. Also needs types for the sp+0x1A/0x1E buffers and the D_8007DC10 struct written through s0.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795496508.00189,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Best candidate e9c6b4bd3b1bd5ed86ef, score 3336. Changed D_8007DC10 declaration from byte array/pointer arithmetic to s32 global and direct field offsets, improving 3771 to 3336 by removing redundant lui and getting stores closer. Equivalent no-op rewrite remained 3336. Still wrong prologue/stack frame and locals; linker reports .rdata+0x0 reference. Next step: inspect target global/case loads and resolve the D_8007E03C-family declaration/address linker issue before testing.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795584430.104703,
+  "score_before": 3771,
+  "score_after": 3336,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Compiling workaround reconstructed the six-case switch from assembly; best score 3296 from stack/argument edits, target still frame 0x50 vs candidate 0x58 and initialization call signature/layout mismatch. Tried saved baseline compiles and isolated 2-arg func_802DA134 correction; one compile error from wrong signature was discarded. Linker diagnostics persist for D_8007E050 and .rdata+0. Move on pending declarations/type evidence, focus next on true func_802DA134 prototype and a struct mapping frame slots: target passes D_2D6DB4, sp+0x1e, constants 0x3531 and 0x4e534445; stack stores at +0x14/+0x18. Target D_8007DC15 byte is written from sp+0x33 before fallback call; candidate currently passes global incorrectly.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795688138.4354904,
+  "score_before": 3336,
+  "score_after": 3296,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in the imported data, so the machine draft fails and the case-to-block mapping is unknown. Next step: confirm the jump table extent in memory_regions for this overlay, then read the six case targets from the table before writing the switch.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795689183.9805236,
+  "score_before": 3296,
+  "score_after": 3296
+ },
+ {
+  "function": "func_802D928C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked: the switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in imported data, so the machine draft fails and the case-to-block mapping is unknown. Needs memory_regions/table bytes added for this overlay before a switch can be written. Next step: add the jump table extent, then read the six case targets from it.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795697041.4352314,
+  "score_before": 3296,
+  "score_after": 3296
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Blocked: switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in imported data, so the machine draft fails. Current candidate (saved 3296, 88 vs 93 insns) has the wrong frame (-0x58 vs -0x50) and wrong arg setup (the 0x4E534445 constant is in a0/a3 instead of v1 pair). I did not verify the case-to-block mapping. Next step: add the jump table extent to memory_regions for this overlay, read the six case targets, then fix the prologue/frame before tuning registers.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795701279.2370422,
+  "score_before": 3296,
+  "score_after": 3296,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Blocked. Switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in imported data, so the machine draft fails and the case-to-block mapping is unknown. Compiled the saved candidate: score 3296 (64.5%), unchanged. Diff is mostly frame/arg-setup: target frame 0x50, ours 0x58; target stores s3 and spills 3x sw $s3,0x44($sp); the local sp1A/sp10/sp30 layout differs; target has an extra lui/ori building 0x4E534445 in $v1 before the call. Next step: add the jump table extent to memory_regions.json for this overlay, then read the six case targets before rewriting the switch and frame layout.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795706042.7882867,
+  "score_before": 3296,
+  "score_after": 3296,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2b6f489c0951945c69fb8b8f5961603fd8224cb46822ab2446bc8926f7a1adf5:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Compiled the candidate once (revision d3657707b763ca339a76): score 3296 (64.5%), same as saved best, so no improvement. Diff: target has a 0x50 frame and sw $s3/$s2 spills; candidate has 0x58 frame. Target loads 0x3531 into $v0 then passes it in $a2 only after a separate `lui $v1,0x4e53; ori` for the 0x4E534445 argument into $a3, so argument order of the func_802DA134 call differs. Also the switch jump table jtbl_2D6DC0 (0x002D6DC0) still has no bytes in imported data, so the case mapping is unverified. Next step: first add the jump table extent to memory_regions.json for this overlay, then fix the func_802DA134 call's argument order and frame size before touching registers.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795715578.6640573,
+  "score_before": 3296,
+  "score_after": 3296,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C: the switch jump table jtbl_2D6DC0 (0x002D6DC0) has no bytes in the imported data, so the machine draft fails. Until the table extent is added to memory_regions for this overlay, the case-to-block mapping is unknown. The candidate C (score 3296, not compiled this session) keeps the call structure but the switch cases are guesses. Next step: add the table bytes, then map the six case targets before tuning.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795736074.0638201,
+  "score_before": 3296,
+  "score_after": 3296
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Releasing now: cannot get closer without data. The switch jump table jtbl_2D6DC0 has no bytes in imported data, so the case-to-block mapping is unknown, and the call-argument shape differs from the target (target uses $v0/$v1 for the 0x3531/0x4E534445 pair). Next step: add the jtbl_2D6DC0 extent to memory_regions for this overlay, then read the six case targets before rewriting the switch.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795810967.7106092,
+  "score_before": 3296,
+  "score_after": 3296,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Not matched. Compiled the saved candidate (rev b12d14f1efc71a6afd0a): score 2719, 70.7% match, 86 vs 93 insns. Target frame is 0x50, ours 0x58; the target loads the 0x3531/0x4E534445 string args into $v0/$a0-$a1 differently, and our lui/ori for 0x4E534445 lands in $a3 instead of $v1. The switch jump table jtbl_2D6DC0 (0x002D6DC0) still has no bytes in imported data, so the case-to-block mapping is unknown. Next step: add the jump table extent to memory_regions for this overlay, read the six case targets, then fix the call argument setup (the 0x4E534445 constant as the 4th arg, string buffer at sp+0x1e) and the frame size.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795928452.0813813,
+  "score_before": 3296,
+  "score_after": 2719,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "claude-haiku-low-9: Compiled the saved candidate once: 2719 (70.7%), unchanged from the saved best. Frame is 0x58 vs target 0x50; the string-arg setup differs (target `lui $v1,0x4e53; ori $v1,$v1,0x4445` before the call, mine puts them in $a3 with the 0x3531 in $a2). The switch case mapping is still unknown: the case-6 table entry at 0x002D6DC0 is not in imported data, so the switch arms (D_8007E03C/E050/E044/E038) cannot be confirmed. Next step: add the jump table extent for this overlay, then fix the frame and call-argument registers.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795961037.188344,
+  "score_before": 2719,
+  "score_after": 2719,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Rechecked saved best at 2719. Current diff indicates local stack layout drives frame mismatch: target frame 0x50 with s3 saved at +0x44; candidate frame 0x58. Target first-call args include D_2D6DB4, sp+0x1e, halfword 0x3531 at +0x18, word 0x4E534445 at +0x14. A proposed aggregate stack rewrite failed to compile because references were not updated. Jump table/data address mismatch at D_002D6DC0 also remains. Next step: start from machine draft and accurately model locals at offsets sp+0x10, +0x14, +0x18, +0x1a, +0x1e, +0x30, then compile; inspect target switch continuation.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796079091.3588471,
+  "score_before": 2719,
+  "score_after": 2719,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Recovered saved historical best score 2719; fresh trial of that candidate was not done before moving on. One compiled rewrite at 3691 accidentally declared D_80046380 as integer; corrected pointers/prototype scored 3301 but remains worse than saved best. Target frame is 0x50 and includes an extra likely dead stack aggregate/address temp at sp+0x30; rewrite retained 0x58 frame. Jump table target uses D_002D6DC0, with post-call store sb v0,5(s0), plus case loads and a target path storing lbu sp+0x33 into D_8007DC15. Next step: recover saved_best and model target switch as explicit jump-table indexed function-pointer dispatch, preserving the side effect to D_8007DC15 and frame aggregate.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796094516.7916222,
+  "score_before": 2719,
+  "score_after": 2719,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
+ },
+ {
+  "function": "func_802D928C",
+  "text": "Matched .text. Case values 2..6 plus an empty case 7 are assumed from body order; jump table 0x2D6DC0 is not imported, so the value-to-body mapping is unverified.",
+  "by": "claude-sonnet-5-5-low-2",
+  "created_at": 1796191290.6176608,
+  "score_before": 2719,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b4f1771041a0abd68ad7dcf23967d6c8c747cd9a791f9ff9cc09ba388cc70301"
  }
 ]
