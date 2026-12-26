@@ -9527,14 +9527,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:1993db21d289cff0a1f498990a69aefeb3770993338b254398901c994f2b7226"
  },
  {
-  "function": "func_8022F17C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not on C. The function has a `jr` through a jump table, but the table's bytes are not in the imported game data, so m2c can't draft it. Next step: add the jump table's address and bytes to memory_regions.json (overlay) or the project data, then claim again. The switch can also be written by hand from the assembly.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795505699.4162493,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80225AF0",
   "text": "Best 405 (96.5%) from a clean rewrite with three blocks, each: flags from arg0 bits and D_800591E0, then a bump of D_8005387C / D_80056998 / D_800569A4 by 8 and two stores of (~flags & 0xFFFFFF) | 0xD9000000 and 0. Target differs only in register choice: it keeps the old pointer in $v0 and moves it to $a0 for each store (3x 'move $a0, $v0'), and builds the 0xFF,0xFFFF mask in $a1. Rewriting the temp as a void* local made no change (405 again). Next step: try 'D_8005387C = (char*)D_8005387C + 8' with the store through a non-temp expression, or write the mask as 0xFFFFFF via a separate variable.",
   "by": "claude-haiku-low-4",
@@ -48470,15 +48462,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:064e0df1440f9011d74236edb02ebadc390c4863daf886b550f1a4aee01441cb"
  },
  {
-  "function": "func_8022F17C",
-  "text": "Revision 7b1a2a3af2d7335191c9 scored 2990/121 instructions (75.2%); retained best known from byte-global correction (D_8007DC04 and D_8007BD98 as u8). Six recompiles since best showed no improvement. Tried removing unused table local (no effect), alternate conditional form (regressed to 3600), and memcpy declaration as extern void (same 2990; removed diagnostic ambiguity). Remaining differences include C switch-generated .rdata jump-table relocation, target computed dispatch via D_00202158; target uses s2 for indices 0x17-0x1F, while C switch currently assigns idx/s0. The original imported jump table data is absent, so linker reports .rdata+0 with no ROM address. Also early type filter target emits slti v0,v1,13 / bnez and tests type 12/14; current C lacks that exact shape. Tried: initial manual candidate 3390; corrected byte globals 2990; removed unused table no effect; changed memcpy prototype reached same score; two conditional rewrites were worse/no effect. Changed: preserved byte-global declarations and switched memcpy to old-style extern void; saved best remains 2990. Untested next title: express switch result via a function-pointer/computed dispatch table anchored to D_00202158, if table symbol can be resolved; alternatively add the missing jump table data and rerun m2c. Preserve target\u2019s `s2` case-value live range and early `<13` branch structure.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795708033.0156028,
-  "score_before": 3390,
-  "score_after": 2990,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
- },
- {
   "function": "func_8022DDD0",
   "text": "Best saved score 245 (rev 548020b1cd7a774fc847) reproduces. Remaining diff: stack load of 5th arg (lw $v1, 0x30($sp)) and which register holds arg1 in the halfword stores. Next step: compile_patch on the halfword-store block so arg1 lives in the register the target uses.",
   "by": "claude-haiku-low-8",
@@ -60586,15 +60569,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5c748adf381425100fc24a464e0635c38332652cb7ae124220a03d27d75c09bb"
  },
  {
-  "function": "func_8022F17C",
-  "text": "Current candidate rechecked 2790 at bb5b6023e9d4ed407bc8. Variants normalized_phase_split, signedness, declaration_order, address_temporary were unchanged; inferred_record_layout 3240, branch_orientation 3635, init_sink_into_guard 3220, call_into_each_arm 4156 were worse. Target assembly has a jump-table style type selection: if type == 12 exits; slti v0,v1,13; bnez to label after addiu 9; then addiu 14; branch equals 14. Candidate switch misses this exact comparisons/control flow. Historical note says table data unavailable, but target selection only needs hand-coded comparisons; also globals D_800755CC and D_80075560 were undeclared in an older machine draft, now declared as s32.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795821103.500455,
-  "score_before": 2790,
-  "score_after": 2790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
- },
- {
   "function": "func_8023CA0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: possible start boundary problem. First word 0x8023CA0C is a stray lwc2 (padding or previous function's tail); real entry is 0x8023CA10, targeted by func_8026F6BC and func_80272830. No C can match this extent. Suggested start +4 is for the user's boundary review. Next step: after boundary review, reclaim and decompile from 0x8023CA10.",
   "by": "claude-haiku-low-1",
@@ -60822,15 +60796,6 @@
   "score_before": 1190,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:516c9ef717ed9841035360006ff1692d6e6f0e152df72fcc7795077e2aefc4d7"
- },
- {
-  "function": "func_8022F17C",
-  "text": "Compiled the saved candidate: 2790 (76.9%), same as before, no improvement. Diff: target has the type-switch range check `slti $v0,$v1,0xd; bnez; addiu 9` and `andi $a0,$a0,0xff` that the candidate lacks; the candidate emits `sltiu ...,7` instead. Target also loads `D_00202158` where the candidate has `D_8002D250`, so the `D_8002D250 = 1` flag address is wrong in the candidate or the target uses a different global there. Next step: rewrite the switch as explicit `if (type < 13) ... ` range test before the 7-case switch, and check the address of the flag store. The draft is stale (undeclared D_800755CC/D_80075560 in the machine draft). The memcpy prototype conflicts with the built-in; declare it as `void *memcpy(void *, const void *, u32)` or drop the declaration.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795822535.231195,
-  "score_before": 2790,
-  "score_after": 2790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
  },
  {
   "function": "func_8011C5E0",
@@ -70039,15 +70004,6 @@
   "score_after": 860
  },
  {
-  "function": "func_8022F17C",
-  "text": "Measured this session: candidate rev 7089dba5fa5606ba7576 scores 2485 (79.4%), 121 target vs 112 yours. Two structural gaps. (1) The target has a range check `slti $v0,$v1,0xd; bnez` plus `addiu 9` on the type selector before the switch that the C lacks. (2) The target's `lui/addiu` loads ROM address D_00202158 (.rdata), not D_8002D250; the candidate's address there is wrong. Also a `sltiu $v0,$v1,7; beqz` bounds check is extra in the candidate. Untested next step: replace the switch with an explicit `if ((u32)type < 13)` guard and compute the ROM address via a `(s32*)0x00202158` style access, then recheck.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795936806.8964467,
-  "score_before": 2485,
-  "score_after": 2485,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
- },
- {
   "function": "func_80231A5C",
   "text": "Stalled at saved best 1700 (113 target vs 110 ours). Saved best needs `f32 fabsf(f32);` declared to compile. Residual is register allocation and ordering in the initial matrix transform: target loads the 0x64 pointer into $v1 first, reads the X float into $f12 before the 0x34 add, and uses $v1 for the 0x18 slot. Tried without improvement: local repairs (run_weight_scope, statement_interleave, temporary_hoist, float_local_merge, allocation_lever, compound_operand_split); hoisting the result over the call (worse). Tried a per-component rewrite reading each matrix row through a char* base: 5770, worse. Next step (untested): keep the saved 1700 C and reorder only the first three loads so the 0x64 pointer load comes first.",
   "by": "claude-haiku-low-3",
@@ -77404,15 +77360,6 @@
   "score_before": 2300,
   "score_after": 2300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
- },
- {
-  "function": "func_8022F17C",
-  "text": "Unmatched. Saved best is 2485 (rev 7089dba5fa5606ba7576); my rewrite of the type test scored 3985 (worse, not kept). Target type test: `addiu $v0,0xC; beq $v1,$v0,end; slti $v0,$v1,0xD; bnez $v0,L1C0; addiu $v0,9; addiu $v0,0xE; L1C0: beq $v1,$v0,end`. Also the 0x00202158 jump-table address (jtbl_202158) is not D_8002D250; my attempt pointed the table at D_8002D250 and mis-placed the sltiu 7 guard (target has `sltiu $v0,$v1,7; beqz` near the end, which my code lacks).\nNext step: restore saved_best, then add the `sltiu(type-1, 0xF)` guard exactly as the target orders it, and express the table load via a separate `s32 *tbl = (s32 *)&D_00202158` (check the address form) before tuning registers.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795965977.6675143,
-  "score_before": 2485,
-  "score_after": 2485,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
  },
  {
   "function": "func_8028D3D0",
@@ -90773,14 +90720,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:94ae42e8c049922b745a87f6318ef5621752636964bc0f85491bf93ffc1123f3"
  },
  {
-  "function": "func_8022F17C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattempted to end the session at low effort. Saved best 2485 (rev 7089dba5fa5606ba7576) per prior notes. Next step: recheck the type-test branch order in the target (addiu 0xC / beq / slti 0xD / bnez / addiu 9 / addiu 0xE / beq) against the saved draft before editing the switch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796210568.9267924,
-  "score_before": 1950,
-  "score_after": 1950
- },
- {
   "function": "func_80231198",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort). Saved best 3065 unchanged. Next step: compile the saved draft once and check whether the residual is still `move $t0,$v0` vs `move $a1,$zero` before editing the loop.",
   "by": "claude-haiku-low-38",
@@ -91175,15 +91114,6 @@
   "score_after": 2073
  },
  {
-  "function": "func_8022F17C",
-  "text": "Low-effort session: rewrote the saved draft (plain && conditions, flat switch, no table local); score stayed 1950 (83.8%). Residual is the type-test branch: target has addiu $v0,$zero,0xc / beq / slti $v0,$v1,0xd / bnez 0x44 / addiu $v0,$zero,9 / addiu 0xe / beq; the draft lacks that and uses sltiu $v0,$v1,7 + beqz 0x104 for the (u32)type<15 switch. Next step (untested): split the type test into an explicit `if (type == 12) ... else if (type < 13)` ladder before the 0..6 switch, then check the 9 and 0xe constants.\nRewrote the saved draft with plain && conditions, a flat switch and no table local; no score change.\nScore 1950 unchanged (83.8%). Residual is the type-test branch that the draft does not reproduce.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796211949.3073785,
-  "score_before": 2485,
-  "score_after": 1950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
- },
- {
   "function": "func_80221CE8",
   "text": "Compiled saved candidate once more: score 1478 (86.3%), no change. Frame residual unchanged: target uses addiu $sp,-0x70 with lbu 0x84($sp) x4; draft uses -0x78 with lw 0x88/0x8c. Next step (untested): make pk a byte view of a local u32 copy of packed (u32 pkw = packed; pk = (u8 *)&pkw) so the bytes load with lbu and the frame shrinks.",
   "by": "claude-haiku-low-38",
@@ -91346,15 +91276,6 @@
   "created_at": 1796213539.4027045,
   "score_before": 2073,
   "score_after": 2073
- },
- {
-  "function": "func_8022F17C",
-  "text": "Stalled at 1950 after many attempts. The type-test split regressed to 2250. The switch is a jump table at jtbl_202158, which the draft does not reproduce.\nSplit type test as type != 12 && type != (type < 13 ? 9 : 14).\nScored 2250, worse than saved 1950.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796213586.5853772,
-  "score_before": 1950,
-  "score_after": 1950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
  },
  {
   "function": "func_80231198",
@@ -143511,5 +143432,84 @@
   "created_at": 1796219953.1569674,
   "score_before": 8445,
   "score_after": 8445
+ },
+ {
+  "function": "func_8022F17C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not on C. The function has a `jr` through a jump table, but the table's bytes are not in the imported game data, so m2c can't draft it. Next step: add the jump table's address and bytes to memory_regions.json (overlay) or the project data, then claim again. The switch can also be written by hand from the assembly.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795505699.4162493,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8022F17C",
+  "text": "Revision 7b1a2a3af2d7335191c9 scored 2990/121 instructions (75.2%); retained best known from byte-global correction (D_8007DC04 and D_8007BD98 as u8). Six recompiles since best showed no improvement. Tried removing unused table local (no effect), alternate conditional form (regressed to 3600), and memcpy declaration as extern void (same 2990; removed diagnostic ambiguity). Remaining differences include C switch-generated .rdata jump-table relocation, target computed dispatch via D_00202158; target uses s2 for indices 0x17-0x1F, while C switch currently assigns idx/s0. The original imported jump table data is absent, so linker reports .rdata+0 with no ROM address. Also early type filter target emits slti v0,v1,13 / bnez and tests type 12/14; current C lacks that exact shape. Tried: initial manual candidate 3390; corrected byte globals 2990; removed unused table no effect; changed memcpy prototype reached same score; two conditional rewrites were worse/no effect. Changed: preserved byte-global declarations and switched memcpy to old-style extern void; saved best remains 2990. Untested next title: express switch result via a function-pointer/computed dispatch table anchored to D_00202158, if table symbol can be resolved; alternatively add the missing jump table data and rerun m2c. Preserve target\u2019s `s2` case-value live range and early `<13` branch structure.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795708033.0156028,
+  "score_before": 3390,
+  "score_after": 2990,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
+ },
+ {
+  "function": "func_8022F17C",
+  "text": "Current candidate rechecked 2790 at bb5b6023e9d4ed407bc8. Variants normalized_phase_split, signedness, declaration_order, address_temporary were unchanged; inferred_record_layout 3240, branch_orientation 3635, init_sink_into_guard 3220, call_into_each_arm 4156 were worse. Target assembly has a jump-table style type selection: if type == 12 exits; slti v0,v1,13; bnez to label after addiu 9; then addiu 14; branch equals 14. Candidate switch misses this exact comparisons/control flow. Historical note says table data unavailable, but target selection only needs hand-coded comparisons; also globals D_800755CC and D_80075560 were undeclared in an older machine draft, now declared as s32.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795821103.500455,
+  "score_before": 2790,
+  "score_after": 2790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
+ },
+ {
+  "function": "func_8022F17C",
+  "text": "Compiled the saved candidate: 2790 (76.9%), same as before, no improvement. Diff: target has the type-switch range check `slti $v0,$v1,0xd; bnez; addiu 9` and `andi $a0,$a0,0xff` that the candidate lacks; the candidate emits `sltiu ...,7` instead. Target also loads `D_00202158` where the candidate has `D_8002D250`, so the `D_8002D250 = 1` flag address is wrong in the candidate or the target uses a different global there. Next step: rewrite the switch as explicit `if (type < 13) ... ` range test before the 7-case switch, and check the address of the flag store. The draft is stale (undeclared D_800755CC/D_80075560 in the machine draft). The memcpy prototype conflicts with the built-in; declare it as `void *memcpy(void *, const void *, u32)` or drop the declaration.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795822535.231195,
+  "score_before": 2790,
+  "score_after": 2790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
+ },
+ {
+  "function": "func_8022F17C",
+  "text": "Measured this session: candidate rev 7089dba5fa5606ba7576 scores 2485 (79.4%), 121 target vs 112 yours. Two structural gaps. (1) The target has a range check `slti $v0,$v1,0xd; bnez` plus `addiu 9` on the type selector before the switch that the C lacks. (2) The target's `lui/addiu` loads ROM address D_00202158 (.rdata), not D_8002D250; the candidate's address there is wrong. Also a `sltiu $v0,$v1,7; beqz` bounds check is extra in the candidate. Untested next step: replace the switch with an explicit `if ((u32)type < 13)` guard and compute the ROM address via a `(s32*)0x00202158` style access, then recheck.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795936806.8964467,
+  "score_before": 2485,
+  "score_after": 2485,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
+ },
+ {
+  "function": "func_8022F17C",
+  "text": "Unmatched. Saved best is 2485 (rev 7089dba5fa5606ba7576); my rewrite of the type test scored 3985 (worse, not kept). Target type test: `addiu $v0,0xC; beq $v1,$v0,end; slti $v0,$v1,0xD; bnez $v0,L1C0; addiu $v0,9; addiu $v0,0xE; L1C0: beq $v1,$v0,end`. Also the 0x00202158 jump-table address (jtbl_202158) is not D_8002D250; my attempt pointed the table at D_8002D250 and mis-placed the sltiu 7 guard (target has `sltiu $v0,$v1,7; beqz` near the end, which my code lacks).\nNext step: restore saved_best, then add the `sltiu(type-1, 0xF)` guard exactly as the target orders it, and express the table load via a separate `s32 *tbl = (s32 *)&D_00202158` (check the address form) before tuning registers.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795965977.6675143,
+  "score_before": 2485,
+  "score_after": 2485,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
+ },
+ {
+  "function": "func_8022F17C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released unattempted to end the session at low effort. Saved best 2485 (rev 7089dba5fa5606ba7576) per prior notes. Next step: recheck the type-test branch order in the target (addiu 0xC / beq / slti 0xD / bnez / addiu 9 / addiu 0xE / beq) against the saved draft before editing the switch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796210568.9267924,
+  "score_before": 1950,
+  "score_after": 1950
+ },
+ {
+  "function": "func_8022F17C",
+  "text": "Low-effort session: rewrote the saved draft (plain && conditions, flat switch, no table local); score stayed 1950 (83.8%). Residual is the type-test branch: target has addiu $v0,$zero,0xc / beq / slti $v0,$v1,0xd / bnez 0x44 / addiu $v0,$zero,9 / addiu 0xe / beq; the draft lacks that and uses sltiu $v0,$v1,7 + beqz 0x104 for the (u32)type<15 switch. Next step (untested): split the type test into an explicit `if (type == 12) ... else if (type < 13)` ladder before the 0..6 switch, then check the 9 and 0xe constants.\nRewrote the saved draft with plain && conditions, a flat switch and no table local; no score change.\nScore 1950 unchanged (83.8%). Residual is the type-test branch that the draft does not reproduce.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796211949.3073785,
+  "score_before": 2485,
+  "score_after": 1950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
+ },
+ {
+  "function": "func_8022F17C",
+  "text": "Stalled at 1950 after many attempts. The type-test split regressed to 2250. The switch is a jump table at jtbl_202158, which the draft does not reproduce.\nSplit type test as type != 12 && type != (type < 13 ? 9 : 14).\nScored 2250, worse than saved 1950.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796213586.5853772,
+  "score_before": 1950,
+  "score_after": 1950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
  }
 ]
