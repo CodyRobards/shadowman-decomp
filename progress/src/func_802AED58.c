@@ -49,12 +49,12 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
         ang[1] = func_8011B7E0(-n[0], -n[2]);
         ang[2] = 0.0f;
         func_8025DAB8(ang, mtx);
-        func_8029C7DC(&arg0->unk54, D_80036B1C, ang, D_80036B1C, D_80036B1C, D_80036DFC, *(f32 *)0x216770);
+        func_8029C7DC(&arg0->unk54, D_80036B1C, ang, D_80036B1C, D_80036B1C, D_80036DFC, 16.0f);
     }
     i = 0;
-    r = *(f32 *)0x216774;
-    t = *(f32 *)0x216778;
-    c = *(f32 *)0x21677C;
+    r = 75.0f;
+    t = 0.15f;
+    c = 2.0f;
     func_80299D50(0x29, &arg0->unk54, D_80036B1C, 8.0f, func_8022EC3C(t) + t, 1);
     k = t;
     do {
@@ -62,8 +62,8 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
         pos.x += func_8022EBE8(r);
         pos.y += func_8022EBE8(r);
         pos.z += func_8022EBE8(r);
-        t = func_8022EC3C(*(f32 *)0x216780) + c;
-        func_80299D50(0x29, &pos, D_80036B1C, t, func_8022EC3C(*(f32 *)0x216784) + k, 1);
+        t = func_8022EC3C(4.0f) + c;
+        func_80299D50(0x29, &pos, D_80036B1C, t, func_8022EC3C(0.45f) + k, 1);
         i++;
     } while (i < 6);
 }

@@ -11829,15 +11829,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
  },
  {
-  "function": "func_802AED58",
-  "text": "No match. Best saved score is 7925 (different source); my rewrite scored 9768. Target frame is 0xa8 and saves s0-s4, ra, and f20-f23; my draft has a 0x48 frame. The m2c draft's switch/goto structure and literal float addresses (*(f32*)0x216770 etc.) must be replaced by real float globals, which I did not do. Next step: start from the saved best (get_candidate base=saved_best), fix the 0xa8 frame by declaring more float/s32 locals so the callee-saved set matches (f20-f23, s0-s4), then compare the first call.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795540369.5509975,
-  "score_before": 9768,
-  "score_after": 9768,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
- },
- {
   "function": "func_802ACF00",
   "text": "Claimed at 05e614f970ae00b84da6. My compile of the m2c-style draft rewritten with plain pointer arithmetic scored 6853 (62.1%), same as the saved best. Not matched.\nBlocker: the linker does not know sqrtf, so the call in case 0 has no address. Resolve its symbol before judging the rest (rename_symbol on the real address, or check the relocation list). Also the frame is 0x70 in the target and 0x68 in mine, with the saved registers shifted by 8. That suggests one more 4-byte local or one more callee-saved double, which I did not test.\nNext step: find sqrtf's address from the case-0 relocations, then compile again and check the frame size first.",
   "by": "claude-haiku-low-2",
@@ -64513,14 +64504,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:91b17e404b3275a4df07f590c1abe5c6622eb66947e6afe7b462457ebbc2e155"
  },
  {
-  "function": "func_802AED58",
-  "text": "Not attempted in a fresh compile. The saved candidate (revision edec588d61bcda7fb7f9) is m2c's draft and has not been compiled. My compile_and_diff call passed a placeholder instead of the candidate source, so it measured nothing. Target frame is 0xa8, saving s0-s4, ra and f20-f23; the draft's frame is 0x48. The draft's literal float loads (*(f32*)0x216770..0x216784) need real float globals. Next step: compile the saved candidate unchanged with its full source to get a real score, then fix the frame size and the float globals.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795865056.3787975,
-  "score_before": 4871,
-  "score_after": 4871
- },
- {
   "function": "func_802A6DF4",
   "text": "Status: open, not matched. Best saved candidate is revision d0aa2a4bfcbdc6573088 (score 6827); the inherited C at that revision does not compile (SN64 cc1 exit 33; func.sn.i:192-193 report D_80036E08 and D_8007BBD0 undeclared, and the header declarations do not match their uses). My stub attempt (revision 35a1400ba5cbe903396a, score 15502, 3 of 158 instructions) is worse and should be ignored; recover saved_best before continuing. Tried this session: a declaration-only stub; no structural progress. Next step: restart from get_assembly and rebuild the control flow (the frame is 0x70 with sdc1 $f20 spill; the first branch tests byte at obj+0x30 & 2 and state D_8007BD70+0x0 != 0x1E). Then fix the extern declarations for D_80036E08 (u32) and D_8007BBD0 (char array) so the file compiles.",
   "by": "claude-haiku-low-3",
@@ -72381,14 +72364,6 @@
   "score_after": 1648
  },
  {
-  "function": "func_802AED58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The saved candidate is the raw m2c draft with a 0x48 frame; the target has a 0xa8 frame saving s0-s4, ra and f20-f23. The literal float loads (*(f32*)0x216770..0x216784) need real float globals. Next step: rewrite from the target assembly with named float constants and an explicit 0xa8 frame, rather than tuning the m2c draft.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795950592.855809,
-  "score_before": 2550,
-  "score_after": 2550
- },
- {
   "function": "func_802BBAEC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile. Effort budget for this session is low, and the saved draft (score about 12k, 119/171 insns) needs its global declarations and the helper prototype fixed before any measurement is useful. Current compile error: func.c:58 passes `&D_80075568 + 0x24` to func_802403D4(f32 *, f32 *, f32) as a pointer, which the prototype rejects. Global offsets also disagree with the target: D_80044EB0 target versus 0x80044F60 resolved, and D_80075568 +0x24 resolves to 0x8007558C. The target frame is -0x50 with s3 saved at 0x3c, and it loads D_8002DBD0 into s3 before the loop. Next step: fix the declarations from get_assembly, compile once to get the first real mismatch, then work on the frame before registers.",
   "by": "claude-haiku-low-8",
@@ -74411,15 +74386,6 @@
   "created_at": 1795960406.6721866,
   "score_before": 11664,
   "score_after": 11664
- },
- {
-  "function": "func_802AED58",
-  "text": "A bounded prototype experiment demonstrates that `func_80299D50`'s draft prototype caused unnecessary pointer-type conversions: changing its pointer parameters to `void *` compiled cleanly for that call and retained score 2550 (the prior score 2550 remains best, assembly equivalence not proven). The target call setup uses `$a0=0x29`, `$a1=sp30`, `$a2=D_80036B1C`, `$a3` from float register, stack args at 0x10/0x14. That candidate's first mismatch is still entry register allocation/save layout: target maps arg0\u2192s1 and arg1\u2192s0, then arg2\u2192s2 in delay slot, with 0xa8 frame; draft current mapping differs. Correcting target load from 0x216780 to 0x216784 worsened the score, confirming those loads were already correctly assigned; raw target order is 0x216774 then 0x216778. One full-source compile succeeded 2550 and prototype edit compile succeeded 2550; no better candidate.\nPrototype change func_80299D50 pointer params to void *; compiled at 2550, neutral score. Changing constant address 0x216780\u21920x216784 worsened to 3727.\nNo score improvement; preserved best. Earlier failed fuzzy patch was not applied.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795960416.2573678,
-  "score_before": 7609,
-  "score_after": 2550,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
  },
  {
   "function": "func_8029BF94",
@@ -78490,15 +78456,6 @@
   "score_before": 1395,
   "score_after": 1395,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6e163d5f21f5be37c92587d6c9c32bc5363ff759a617f4927d4738683e7d20c7"
- },
- {
-  "function": "func_802AED58",
-  "text": "Saved best score 2550; exploratory attempts at 2655 and 4137 were worse. Diff shows major early branch/stack register allocation mismatch: current source keeps arg0_in copy and arg2 plus locals, whereas target maps arg0->s1, arg1->s0, arg2->s2. Target assigns float zero at offsets 0x2c/0x30, and non-likely branch structure differs. Later call data global addresses 0x216774/778 are crossed in candidate. Tried direct sp30 float member assignment, regressed to 4137. Prior exact C remains best. Next step: rewrite branch as structured if/else preserving arg0 directly as s1 and represent temporary status in s0 to reproduce bnel/beq likely delay-slot branches; then fix global float load order at 0x216774/0x216778.\nRestored saved_best; tested direct float member copies into sp30 and float zero stores at fields; score 4137 from 2550 saved best.\nWorse; stack/register allocation and early branch mismatches increased.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795974687.776685,
-  "score_before": 2550,
-  "score_after": 2550,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
  },
  {
   "function": "func_802A2098",
@@ -102100,14 +102057,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6e163d5f21f5be37c92587d6c9c32bc5363ff759a617f4927d4738683e7d20c7"
  },
  {
-  "function": "func_802AED58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in a compile. The saved m2c draft does not compile: sqrtf and D_80036B1C/D_80036DFC are undeclared, and the arg0/arg0_in handling is broken. Target frame is 0xa8 and saves s0-s4, ra and f20-f23 (per the get_assembly first page: lw/sw order of s1/s0/s2 differs from the draft). Next step: write a clean C version from the target assembly: declare the externs, use a plain void *arg0 parameter, and keep the three-way arg1 dispatch (0/1/2) with the shared D_8007BD5C check.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357591.1791682,
-  "score_before": 1310,
-  "score_after": 1310
- },
- {
   "function": "func_8029DA00",
   "text": "Verified inherited 1084. Explicit pointer stride/do-while produced separate induction bases and score 2570; scalar float copy scored 3160. Next step: test a typed cursor with a single aggregate access path and a copy helper to avoid competing induction bases.",
   "by": "codex-gpt-6.2-sol-low-1",
@@ -102411,15 +102360,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:c892fc17705a19f79acc185d8fd69a864ed760701b9a09af61f358cfc1dbcb7d"
  },
  {
-  "function": "func_802AED58",
-  "text": "Rewrote the saved draft with extern-declared symbols and __builtin_sqrtf (score 2695, saved best 2295 still better). Remaining diffs: arg1 dispatch register/stack order (target keeps arg0 in $s1 and arg2 in $s2 before the first call; the candidate reuses $a0/$a2 directly), the arg1==1 path is currently the wrong block order, and the float constant loads from 0x216770-0x216784 are scheduled differently. Target frame is 0xa8 with f20-f23 saved. Next step: restore saved_best (2295) and restructure the arg1==0/1/2 branches so arg0 and arg2 are copied into s1/s2 at entry, then retry the sqrtf setup.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796358755.0024307,
-  "score_before": 5632,
-  "score_after": 2695,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
- },
- {
   "function": "func_8028AD6C",
   "text": "Rechecked at 3720 by changing the divisor assignment to 61U while retaining its signed local type. Output remains 126 versus 90 instructions with four divide guards. Restored saved best. Profile trial tools are unavailable, and installed source lookup for this compiler was unavailable. Prior source experiments already cover unsigned and separately computed arithmetic.",
   "by": "codex-gpt-6.2-sol-low-1",
@@ -102669,14 +102609,6 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6e163d5f21f5be37c92587d6c9c32bc5363ff759a617f4927d4738683e7d20c7"
- },
- {
-  "function": "func_802AED58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate (d71bf68f4ee53a6913af) does not compile as written: D_80036B1C and D_80036DFC are declared as char arrays, sqrtf is undeclared, and the arg0/arg0_in shuffle and goto blocks are broken. Next step: rewrite a clean C version from get_assembly, starting with the prologue register save order (target saves s1 at 0x74 and s0 at 0x70, while the draft's order is s3/s2/s1) and the arg1 dispatch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796360133.080015,
-  "score_before": 1310,
-  "score_after": 1310
  },
  {
   "function": "func_80224240",
@@ -103292,15 +103224,6 @@
   "created_at": 1796422771.994016,
   "score_before": 580,
   "score_after": 580
- },
- {
-  "function": "func_802AED58",
-  "text": "Not matched. Two clean rewrites tried: rev 5738620a05ed2faabd59 scored 4662 and rev b54be10093d0f0128a0f scored 4260; saved best 2295 (d71bf68f4ee53a6913af) is still better. Both rewrites fail on structure: the mode dispatch (mode 2 / mode 1 / mode 0 / other) leaves each branch's tail in a different place, so the target's jumps to the common epilogue at +0xc8 are not reproduced. The target frame is 0xa8 with saves s0-s4, ra, f20-f23. My candidates put the saves at different offsets (0x80/0x7c/0x78) and the constant float loads at 0x216774/0x216778 are swapped (target reads 0x216774 for fs0f). Next step: start from saved_best and fix the mode-1 tail first (it should jump to the same epilogue as mode 2), then the float-constant order, then the 0x40 vs 0x30 sp40 offset in the func_8025DAB8 call.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796422839.5277379,
-  "score_before": 4662,
-  "score_after": 4260,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
  },
  {
   "function": "func_8025CAA4",
@@ -106468,15 +106391,6 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:bbff1ad57966cfe9a0105a843d92bfae4f037235697226da0eabed055f1fd8f1"
- },
- {
-  "function": "func_802AED58",
-  "text": "WARNING: the saved best (score 220, around revision df111bd37efc8e87f76c variant 1) is DIAGNOSTIC: it uses __builtin_fabsf where the ROM has a bare sqrt.s. It is not valid final C. Structure is otherwise nearly exact: if/else-if on arg1 (2,1,0), `unk30 = unk2C = 0.0f` chain in the mode 1/0 arms, normal pointer = arg2->unk0->unk1C[arg2->unk4->unk8] (f32 (*)[4]), the symbol shown as sqrtf is func_8011B7E0 (two-arg atan2). With __builtin_sqrtf the current profile adds c.eq.s/bc1t/jal sqrtf (score 1110 before the last constant-order fixes). Remaining besides sqrt: variant 1 (`...func_8022EC3C(t) + t, 1); k = t;`) leaves a few constant-load/register rows around 0x216774/0x216778. Next step: with a -fno-math-errno profile for this address, restore __builtin_sqrtf and then fix those load-order rows.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796525302.56775,
-  "score_before": 4260,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
  },
  {
   "function": "func_802B9B60",
@@ -110676,15 +110590,6 @@
   "score_before": 425,
   "score_after": 425,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
- },
- {
-  "function": "func_802AED58",
-  "text": "Baseline 220 is exact except one instruction: target has `sqrt.s $f12,$f12` in the delay slot of `jal sqrtf`; candidate `__builtin_fabsf(n[0]*n[0]+n[2]*n[2])` emits `abs.s`. Spelling with __builtin_sqrtf (tested twice, revisions 69b0878b/f765f8ff) makes sqrt.s but adds the ordinary-profile NaN guard/fallback (c.eq.s, bc1t, extra jal sqrtf/mov.s, 1005 score) and shifts register allocation, so exact match needs a compiler-map range with -ffast-math for 0x802AED58 rather than more C spelling. Also profile hypothesis: fixed-address f32 loads at 0x216774/0x216778 swap order in candidate (r/t assignment). Rest of function matches at 220.\n__builtin_fabsf baseline (220, one abs.s vs sqrt.s diff) and __builtin_sqrtf twice (1005 both times; NaN-guard fallback appears).\nsqrtf spelling adds c.eq/bc1t/jal sqrtf/mov.s and FPR allocation changes; fabsf baseline remains closest.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796626791.3578217,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
  },
  {
   "function": "func_8029EEBC",
@@ -115845,15 +115750,6 @@
   "score_before": 425,
   "score_after": 425,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
- },
- {
-  "function": "func_802AED58",
-  "text": "Best 220 (saved source). Remaining: (1) target has bare `sqrt.s $f12,$f12` (no NaN guard) for the first func_8011B7E0 arg; candidate uses __builtin_fabsf as placeholder. Bare sqrt.s needs -ffast-math profile (see knowledge #30064771677), so not reachable in C under the current profile. (2) lwc1 0x216774/0x216778 get f21/f20 swapped. Tried with no change (220): swapping the r/t assignment order, swapping the r/t and k/c declaration order. Hoisting k=t before the first call made it worse (285). Next step: once the sqrt profile is sorted, use __builtin_sqrtf and retest the f20/f21 order (the guard's live ranges may be what changes the allocation).",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796749108.9458928,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
  },
  {
   "function": "func_8011B670",
@@ -122787,15 +122683,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
  },
  {
-  "function": "func_802AED58",
-  "text": "Verified best 220 (98.6%, same insn count). Only 3 diff rows: (1) row66 target sqrt.s $f12 vs candidate abs.s from __builtin_fabsf(n[0]*n[0]+n[2]*n[2]); __builtin_sqrtf scored 1005 (emits sqrt.s + c.eq.s NaN guard + bc1t + jal sqrtf fallback, 173 insns) and sqrtf(fabsf(...)) scored 1105 (guard remains) \u2014 bare sqrt.s needs a compiler-profile fix (fast-math/other SN64 build), not C spelling, consistent with accepted SN64 sqrt knowledge. (2) rows97/99 constant loads: target lwc1 $f21,0x6774 then $f20,0x6778; candidate reverse registers. Swapping r/t assignment order and all 6 permutations of the r/t/c load statements (score_permutations) gave no improvement (220x2, 230x3). Next step: try_compiler/other SN64 profile for bare sqrt.s; for f20/f21 swap, change FP reg priority via declaration order or an extra use of r (3x func_8022EBE8(r) in loop).\n__builtin_sqrtf -> 1005 (NaN guard + jal sqrtf); __builtin_sqrtf(__builtin_fabsf(...)) -> 1105 (guard remains, abs.s extra); r/t assignment swap and 6 statement permutations -> unchanged 220\nsqrtf forms add 7-8 insns (guard+call) vs target bare sqrt.s; load-order permutations do not move f20/f21 allocation",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796877717.6545634,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
- },
- {
   "function": "func_80270E5C",
   "text": "Saved best rev d020d2f81bc238d2babf = 1580 (94.2%). Remaining 69 rows are mostly one global regalloc shift: target loads D_8007AFF8's value into $a1 at prologue (mask 0xfffeffff already computed in $a0 first: `lui $a0,0xfffe; lui $v0,%hi(D); lw $a1,%lo(D)($v0); ori $a0,$a0,0xffff; sw $ra,0x14($sp)`), then uses $a1 for all early entity accesses incl. `move $a0,$a1` before func_80274A3C; our candidate uses $a3 (or $a2 without the volatile health store). Tried: mask-as-local computed before pointer load (no effect), volatile health store removal (2505, worse), linked-via-temp (compile error), late_zero health compare (no effect). Other target traits: `lui $v0,0x8008` x3 + `sh $v0,0x1c($v1)` (0x80080000-related constants \u2014 likely a `D_8007AFF8->flags48 &= ~0x...`-style mask or the kind==0x21 block storing via a combined 0x8008xxxx address), `lh $v0,0x5a($a1)` (health reload at 0x5a), `bne $a2,$v0,0x170`, `j func_80270E5C+0x444`. Next step: determine what makes GCC pick $a1 for the first pointer range (try making the first block use the pointer only via a helper/inline that takes it as an arg, or copy the pointer into a second local before use).",
   "by": "opencode-glm-5.3-flash-low-1",
@@ -129259,15 +129146,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:081809843a0bd2f6cf725d167ddd19fc78ad5b401bd8ac4e78689b83fc38377c"
  },
  {
-  "function": "func_802AED58",
-  "text": "Rechecked bd3aa009bacf450ad6dc score 220: the two lwc1 address/register pairs are individually correct but reversed in order (0x216774 into f21 must precede 0x216778 into f20). Volatile on all constants scored 1550; on both reversed loads scored 1100; on only 0x216774 scored 800. Reusing invariant t through the loop with a separate radius local removed a required mov.s and scored 325. Claim auto-ended. Next step: use __builtin_sqrtf with per-function -ffast-math and then recheck the order of the two loads. If still reversed, test a single aggregate read of the adjacent constants followed by extraction into r and t.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797037987.8542206,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
- },
- {
   "function": "func_8024A1C0",
   "text": "Rechecked a6204ec603f4b1ae3e12 at 3000. All 165 target instructions align once the 27 inserted trap instructions (three signed modulo sites, nine guards each) are omitted. Two apparent LUI differences are relocation rendering. Current tools cannot trial the required driver flag. Next step: compile this unchanged signed source with the original SN driver option -mno-check-zero-division.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -132760,15 +132638,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:bd8515e3f4b702a1d6acce08445a7c73681278876c3dba6f8757e9101c68cf16"
  },
  {
-  "function": "func_802AED58",
-  "text": "Unattended-session release: this function cannot get closer under the claim's current compiler profile. Target needs bare `sqrt.s` in a call delay slot; the matched near-twin func_8029EEBC is byte-identical in that region and is compiled with its address range's `-ffast-math` override (visible in get_function brief), while this claim's range has no override. Under -fmath-errno every sqrt spelling (sqrtf, __builtin_sqrtf, __builtin_sqrt, fabs-wrapped) measured 1005 with a `c.eq.s $f0,$f0; bc1t` NaN guard and an extra out-of-line call \u2014 7 inserted rows, never bare sqrt.s. All 5 compiles this session: 220 (baseline and load-swap variants), 1005 x3 for sqrt spellings. The two reversed lwc1 loads are also scheduler-driven and should fall into place once the -ffast-math profile is applied. Flag tools are not exposed in this CLI session, so further pure-C compiles cannot improve the score. Known game proposal #30064771842 documents this exact profile requirement.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797487312.5157804,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
- },
- {
   "function": "func_802BCB58",
   "text": "Cannot get closer under this function's compiler profile: the single remaining row is target `sqrt.s $f14,$f2` vs candidate `abs.s $f14,$f2`. Emitting real `sqrt.s` from `__builtin_sqrtf` under the project's standard profile adds the errno/NaN guard (`c.eq.s`/`bc1t`/`jal sqrtf`), scoring 1260-1350; the inherited macro is the only way to keep instruction count at 181. A recorded -ffast-math run of the clean C scored 185, so the flag is the blocker. try_compiler/suggest/search_flags are disabled in this CLI; no pure-C source form produces a bare sqrt.s here. Best saved candidate is rev a294835bcd1441dc2477 at score 350 (I fixed the addu operand order). Release now rather than spend the remaining no-improvement budget on flag experiments that cannot be run.",
   "by": "opencode-hy4-flash-16",
@@ -134604,15 +134473,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6ce2fb95280a76c64ffe4e1d6a7f60900c31dd650827fb965705ec7355d79c1f"
- },
- {
-  "function": "func_802AED58",
-  "text": "Best 220 (98.6%). Three diff rows: target sqrt.s $f12,$f12 in the jal sqrtf delay slot vs candidate abs.s (__builtin_fabsf stand-in, numerically wrong); and target lwc1 $f21,0x6774 / $f20,0x6778 vs candidate the same pairs reversed. Both loads are individually correct. Prior load-order swaps, volatile attempts and repair families were inert or worse. func_8011B7E0 is the call target named sqrtf in the ROM.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797507629.1425734,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
  },
  {
   "function": "func_8023FC14",
@@ -136595,15 +136455,6 @@
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7253e65871f9a4588fce438c921499a09ef9746f37012cc6210ac5d94eda0711"
  },
  {
-  "function": "func_802AED58",
-  "text": "Verified score 20 at f765f8ff5252c81639ad under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math: replace __builtin_fabsf with __builtin_sqrtf to recover ROM sqrt.s. Only two float constant loads remain, with r (0x216774 -> f21) and t (0x216778 -> f20) emitted in reverse order. Swapping the C assignments was neutral. Volatile numeric reads materialize addresses and score 900, volatile D_00216774/D_00216778 declarations scored 700. Combined matrix/control-flow rewrite scored 1655. Keep the narrow sqrt correction.",
-  "by": "codex-gpt-6.2-sol-high-13",
-  "created_at": 1797630270.5488956,
-  "score_before": 220,
-  "score_after": 20,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
- },
- {
   "function": "func_8028DEC0",
   "text": "Rechecked saved best 5c5fce29ecbd8dc3a21e at 255 (64/64 instructions), effective sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division. Correct matched prototypes u32(void) and void(s32), with signed cast retained on RNG result, were neutral (bb11bbdff84f9945b4ce). Early separate volatile u16 list capture, early old-X and scalar captures, and delaying Y mirror store together produced 330 (6207cc0b78f1fb26de5b) and matched the early lhu but optimized away X reload. Forcing the X reload via volatile read or store lost the Z move and scored 580. Draft ordering without early list capture scored 1185. Next hypothesis: maintain X reload via a distinct aliasing memory reference while preserving early lhu and baseline Z reload/coalescing.",
   "by": "codex-gpt-6.2-sol-high-16",
@@ -136703,15 +136554,6 @@
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:874d14d394cc75cb60930394f1f7020ce72cc6ac14112a95e3f132a47b0cbfa3"
  },
  {
-  "function": "func_802AED58",
-  "text": "Score 20: only load order t-load before r-load (regs correct: t=f20/6778, r=f21/6774, c=f23). Decl swap r/t neutral; assignment permutations (r/t/c) all 20/30; splitting loop t into own var w (making initial t single-set) identical output. Focused tries 8/12 used. Next: diagnostic experiments for volatile loads / second set of r to drop birthing boost.",
-  "by": "opencode-muse-ember-1.1-1",
-  "created_at": 1797646272.0944312,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
- },
- {
   "function": "func_8010C35C",
   "text": "Focused baseline revision 262b834e6d4be78ca69a independently rechecked at 265 under sn-n64-281 with -ffast-math. func_8010C8C8 begins mtc1 $a1,$fs0 and preserves its first argument from $a0, supporting the existing (f32 *, f32) ABI. Remaining baseline differences: second func_8010C170 branch-delay pointer move and jal-delay halfword store; reciprocal dest $f1 versus $f2 and resulting FP allocation; late scale multiply operands reversed. Explicit unsigned load/nonvolatile store eliminated the extra nop but used bnel with the store in its delay slot, scoring 370 with an accompanying scale change. Direct scale product 270, split scale result 345, double reciprocal/volatile constant 600, shared success goto/comma store 1863, using n.z for reciprocal 685. Merged rotation call ties 265. Inline assembly probe rejected by app. Preserve compiler profile and focus on C lifetimes and halfword store scheduling.",
   "by": "codex-gpt-6.2-sol-xhigh-16",
@@ -136755,15 +136597,6 @@
   "score_before": 8526,
   "score_after": 8526,
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:fc13602ec72284b3d44728bd3f16a50afbf94b94c73eade499b64c9a8f15fe10"
- },
- {
-  "function": "func_802AED58",
-  "text": "#1 fence do{r=*774}while(0) before t: r/t order FIXED (r before t) but s3/s2/s4 setups displaced after t load; score 20->240. Next: explicit early base=&D_80036B1C, ppos=&pos, one=1 before fence to keep them early.\n\n#2-4 fence+explicit base/ppos/one locals: registers rotated (base=s3 full-addr, one=s2), score 855. Abandon explicit locals; s-setups are reload remats, don't touch. Next: volatile t load only, or second-set-of-r.",
-  "by": "opencode-muse-ember-1.1-free-11",
-  "created_at": 1797659303.3937078,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
  },
  {
   "function": "func_802B1F74",
@@ -143511,5 +143344,172 @@
   "created_at": 1796791104.755248,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "func_802AED58",
+  "text": "No match. Best saved score is 7925 (different source); my rewrite scored 9768. Target frame is 0xa8 and saves s0-s4, ra, and f20-f23; my draft has a 0x48 frame. The m2c draft's switch/goto structure and literal float addresses (*(f32*)0x216770 etc.) must be replaced by real float globals, which I did not do. Next step: start from the saved best (get_candidate base=saved_best), fix the 0xa8 frame by declaring more float/s32 locals so the callee-saved set matches (f20-f23, s0-s4), then compare the first call.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795540369.5509975,
+  "score_before": 9768,
+  "score_after": 9768,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Not attempted in a fresh compile. The saved candidate (revision edec588d61bcda7fb7f9) is m2c's draft and has not been compiled. My compile_and_diff call passed a placeholder instead of the candidate source, so it measured nothing. Target frame is 0xa8, saving s0-s4, ra and f20-f23; the draft's frame is 0x48. The draft's literal float loads (*(f32*)0x216770..0x216784) need real float globals. Next step: compile the saved candidate unchanged with its full source to get a real score, then fix the frame size and the float globals.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795865056.3787975,
+  "score_before": 4871,
+  "score_after": 4871
+ },
+ {
+  "function": "func_802AED58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The saved candidate is the raw m2c draft with a 0x48 frame; the target has a 0xa8 frame saving s0-s4, ra and f20-f23. The literal float loads (*(f32*)0x216770..0x216784) need real float globals. Next step: rewrite from the target assembly with named float constants and an explicit 0xa8 frame, rather than tuning the m2c draft.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795950592.855809,
+  "score_before": 2550,
+  "score_after": 2550
+ },
+ {
+  "function": "func_802AED58",
+  "text": "A bounded prototype experiment demonstrates that `func_80299D50`'s draft prototype caused unnecessary pointer-type conversions: changing its pointer parameters to `void *` compiled cleanly for that call and retained score 2550 (the prior score 2550 remains best, assembly equivalence not proven). The target call setup uses `$a0=0x29`, `$a1=sp30`, `$a2=D_80036B1C`, `$a3` from float register, stack args at 0x10/0x14. That candidate's first mismatch is still entry register allocation/save layout: target maps arg0\u2192s1 and arg1\u2192s0, then arg2\u2192s2 in delay slot, with 0xa8 frame; draft current mapping differs. Correcting target load from 0x216780 to 0x216784 worsened the score, confirming those loads were already correctly assigned; raw target order is 0x216774 then 0x216778. One full-source compile succeeded 2550 and prototype edit compile succeeded 2550; no better candidate.\nPrototype change func_80299D50 pointer params to void *; compiled at 2550, neutral score. Changing constant address 0x216780\u21920x216784 worsened to 3727.\nNo score improvement; preserved best. Earlier failed fuzzy patch was not applied.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795960416.2573678,
+  "score_before": 7609,
+  "score_after": 2550,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Saved best score 2550; exploratory attempts at 2655 and 4137 were worse. Diff shows major early branch/stack register allocation mismatch: current source keeps arg0_in copy and arg2 plus locals, whereas target maps arg0->s1, arg1->s0, arg2->s2. Target assigns float zero at offsets 0x2c/0x30, and non-likely branch structure differs. Later call data global addresses 0x216774/778 are crossed in candidate. Tried direct sp30 float member assignment, regressed to 4137. Prior exact C remains best. Next step: rewrite branch as structured if/else preserving arg0 directly as s1 and represent temporary status in s0 to reproduce bnel/beq likely delay-slot branches; then fix global float load order at 0x216774/0x216778.\nRestored saved_best; tested direct float member copies into sp30 and float zero stores at fields; score 4137 from 2550 saved best.\nWorse; stack/register allocation and early branch mismatches increased.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795974687.776685,
+  "score_before": 2550,
+  "score_after": 2550,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in a compile. The saved m2c draft does not compile: sqrtf and D_80036B1C/D_80036DFC are undeclared, and the arg0/arg0_in handling is broken. Target frame is 0xa8 and saves s0-s4, ra and f20-f23 (per the get_assembly first page: lw/sw order of s1/s0/s2 differs from the draft). Next step: write a clean C version from the target assembly: declare the externs, use a plain void *arg0 parameter, and keep the three-way arg1 dispatch (0/1/2) with the shared D_8007BD5C check.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357591.1791682,
+  "score_before": 1310,
+  "score_after": 1310
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Rewrote the saved draft with extern-declared symbols and __builtin_sqrtf (score 2695, saved best 2295 still better). Remaining diffs: arg1 dispatch register/stack order (target keeps arg0 in $s1 and arg2 in $s2 before the first call; the candidate reuses $a0/$a2 directly), the arg1==1 path is currently the wrong block order, and the float constant loads from 0x216770-0x216784 are scheduled differently. Target frame is 0xa8 with f20-f23 saved. Next step: restore saved_best (2295) and restructure the arg1==0/1/2 branches so arg0 and arg2 are copied into s1/s2 at entry, then retry the sqrtf setup.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796358755.0024307,
+  "score_before": 5632,
+  "score_after": 2695,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate (d71bf68f4ee53a6913af) does not compile as written: D_80036B1C and D_80036DFC are declared as char arrays, sqrtf is undeclared, and the arg0/arg0_in shuffle and goto blocks are broken. Next step: rewrite a clean C version from get_assembly, starting with the prologue register save order (target saves s1 at 0x74 and s0 at 0x70, while the draft's order is s3/s2/s1) and the arg1 dispatch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796360133.080015,
+  "score_before": 1310,
+  "score_after": 1310
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Not matched. Two clean rewrites tried: rev 5738620a05ed2faabd59 scored 4662 and rev b54be10093d0f0128a0f scored 4260; saved best 2295 (d71bf68f4ee53a6913af) is still better. Both rewrites fail on structure: the mode dispatch (mode 2 / mode 1 / mode 0 / other) leaves each branch's tail in a different place, so the target's jumps to the common epilogue at +0xc8 are not reproduced. The target frame is 0xa8 with saves s0-s4, ra, f20-f23. My candidates put the saves at different offsets (0x80/0x7c/0x78) and the constant float loads at 0x216774/0x216778 are swapped (target reads 0x216774 for fs0f). Next step: start from saved_best and fix the mode-1 tail first (it should jump to the same epilogue as mode 2), then the float-constant order, then the 0x40 vs 0x30 sp40 offset in the func_8025DAB8 call.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796422839.5277379,
+  "score_before": 4662,
+  "score_after": 4260,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "WARNING: the saved best (score 220, around revision df111bd37efc8e87f76c variant 1) is DIAGNOSTIC: it uses __builtin_fabsf where the ROM has a bare sqrt.s. It is not valid final C. Structure is otherwise nearly exact: if/else-if on arg1 (2,1,0), `unk30 = unk2C = 0.0f` chain in the mode 1/0 arms, normal pointer = arg2->unk0->unk1C[arg2->unk4->unk8] (f32 (*)[4]), the symbol shown as sqrtf is func_8011B7E0 (two-arg atan2). With __builtin_sqrtf the current profile adds c.eq.s/bc1t/jal sqrtf (score 1110 before the last constant-order fixes). Remaining besides sqrt: variant 1 (`...func_8022EC3C(t) + t, 1); k = t;`) leaves a few constant-load/register rows around 0x216774/0x216778. Next step: with a -fno-math-errno profile for this address, restore __builtin_sqrtf and then fix those load-order rows.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796525302.56775,
+  "score_before": 4260,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Baseline 220 is exact except one instruction: target has `sqrt.s $f12,$f12` in the delay slot of `jal sqrtf`; candidate `__builtin_fabsf(n[0]*n[0]+n[2]*n[2])` emits `abs.s`. Spelling with __builtin_sqrtf (tested twice, revisions 69b0878b/f765f8ff) makes sqrt.s but adds the ordinary-profile NaN guard/fallback (c.eq.s, bc1t, extra jal sqrtf/mov.s, 1005 score) and shifts register allocation, so exact match needs a compiler-map range with -ffast-math for 0x802AED58 rather than more C spelling. Also profile hypothesis: fixed-address f32 loads at 0x216774/0x216778 swap order in candidate (r/t assignment). Rest of function matches at 220.\n__builtin_fabsf baseline (220, one abs.s vs sqrt.s diff) and __builtin_sqrtf twice (1005 both times; NaN-guard fallback appears).\nsqrtf spelling adds c.eq/bc1t/jal sqrtf/mov.s and FPR allocation changes; fabsf baseline remains closest.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796626791.3578217,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Best 220 (saved source). Remaining: (1) target has bare `sqrt.s $f12,$f12` (no NaN guard) for the first func_8011B7E0 arg; candidate uses __builtin_fabsf as placeholder. Bare sqrt.s needs -ffast-math profile (see knowledge #30064771677), so not reachable in C under the current profile. (2) lwc1 0x216774/0x216778 get f21/f20 swapped. Tried with no change (220): swapping the r/t assignment order, swapping the r/t and k/c declaration order. Hoisting k=t before the first call made it worse (285). Next step: once the sqrt profile is sorted, use __builtin_sqrtf and retest the f20/f21 order (the guard's live ranges may be what changes the allocation).",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796749108.9458928,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Verified best 220 (98.6%, same insn count). Only 3 diff rows: (1) row66 target sqrt.s $f12 vs candidate abs.s from __builtin_fabsf(n[0]*n[0]+n[2]*n[2]); __builtin_sqrtf scored 1005 (emits sqrt.s + c.eq.s NaN guard + bc1t + jal sqrtf fallback, 173 insns) and sqrtf(fabsf(...)) scored 1105 (guard remains) \u2014 bare sqrt.s needs a compiler-profile fix (fast-math/other SN64 build), not C spelling, consistent with accepted SN64 sqrt knowledge. (2) rows97/99 constant loads: target lwc1 $f21,0x6774 then $f20,0x6778; candidate reverse registers. Swapping r/t assignment order and all 6 permutations of the r/t/c load statements (score_permutations) gave no improvement (220x2, 230x3). Next step: try_compiler/other SN64 profile for bare sqrt.s; for f20/f21 swap, change FP reg priority via declaration order or an extra use of r (3x func_8022EBE8(r) in loop).\n__builtin_sqrtf -> 1005 (NaN guard + jal sqrtf); __builtin_sqrtf(__builtin_fabsf(...)) -> 1105 (guard remains, abs.s extra); r/t assignment swap and 6 statement permutations -> unchanged 220\nsqrtf forms add 7-8 insns (guard+call) vs target bare sqrt.s; load-order permutations do not move f20/f21 allocation",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796877717.6545634,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Rechecked bd3aa009bacf450ad6dc score 220: the two lwc1 address/register pairs are individually correct but reversed in order (0x216774 into f21 must precede 0x216778 into f20). Volatile on all constants scored 1550; on both reversed loads scored 1100; on only 0x216774 scored 800. Reusing invariant t through the loop with a separate radius local removed a required mov.s and scored 325. Claim auto-ended. Next step: use __builtin_sqrtf with per-function -ffast-math and then recheck the order of the two loads. If still reversed, test a single aggregate read of the adjacent constants followed by extraction into r and t.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797037987.8542206,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Unattended-session release: this function cannot get closer under the claim's current compiler profile. Target needs bare `sqrt.s` in a call delay slot; the matched near-twin func_8029EEBC is byte-identical in that region and is compiled with its address range's `-ffast-math` override (visible in get_function brief), while this claim's range has no override. Under -fmath-errno every sqrt spelling (sqrtf, __builtin_sqrtf, __builtin_sqrt, fabs-wrapped) measured 1005 with a `c.eq.s $f0,$f0; bc1t` NaN guard and an extra out-of-line call \u2014 7 inserted rows, never bare sqrt.s. All 5 compiles this session: 220 (baseline and load-swap variants), 1005 x3 for sqrt spellings. The two reversed lwc1 loads are also scheduler-driven and should fall into place once the -ffast-math profile is applied. Flag tools are not exposed in this CLI session, so further pure-C compiles cannot improve the score. Known game proposal #30064771842 documents this exact profile requirement.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797487312.5157804,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Best 220 (98.6%). Three diff rows: target sqrt.s $f12,$f12 in the jal sqrtf delay slot vs candidate abs.s (__builtin_fabsf stand-in, numerically wrong); and target lwc1 $f21,0x6774 / $f20,0x6778 vs candidate the same pairs reversed. Both loads are individually correct. Prior load-order swaps, volatile attempts and repair families were inert or worse. func_8011B7E0 is the call target named sqrtf in the ROM.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797507629.1425734,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Verified score 20 at f765f8ff5252c81639ad under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math: replace __builtin_fabsf with __builtin_sqrtf to recover ROM sqrt.s. Only two float constant loads remain, with r (0x216774 -> f21) and t (0x216778 -> f20) emitted in reverse order. Swapping the C assignments was neutral. Volatile numeric reads materialize addresses and score 900, volatile D_00216774/D_00216778 declarations scored 700. Combined matrix/control-flow rewrite scored 1655. Keep the narrow sqrt correction.",
+  "by": "codex-gpt-6.2-sol-high-13",
+  "created_at": 1797630270.5488956,
+  "score_before": 220,
+  "score_after": 20,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "Score 20: only load order t-load before r-load (regs correct: t=f20/6778, r=f21/6774, c=f23). Decl swap r/t neutral; assignment permutations (r/t/c) all 20/30; splitting loop t into own var w (making initial t single-set) identical output. Focused tries 8/12 used. Next: diagnostic experiments for volatile loads / second set of r to drop birthing boost.",
+  "by": "opencode-muse-ember-1.1-1",
+  "created_at": 1797646272.0944312,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_802AED58",
+  "text": "#1 fence do{r=*774}while(0) before t: r/t order FIXED (r before t) but s3/s2/s4 setups displaced after t load; score 20->240. Next: explicit early base=&D_80036B1C, ppos=&pos, one=1 before fence to keep them early.\n\n#2-4 fence+explicit base/ppos/one locals: registers rotated (base=s3 full-addr, one=s2), score 855. Abandon explicit locals; s-setups are reload remats, don't touch. Next: volatile t load only, or second-set-of-r.",
+  "by": "opencode-muse-ember-1.1-free-11",
+  "created_at": 1797659303.3937078,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
  }
 ]
