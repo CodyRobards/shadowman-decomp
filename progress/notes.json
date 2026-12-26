@@ -12742,15 +12742,6 @@
   "score_after": 28596
  },
  {
-  "function": "func_80225E2C",
-  "text": "Releasing now: the saved m2c draft does not compile (parse error on the f64 artifact at the fs0f/fs0 float pair) and my single trial was a truncated stub, so I cannot get a meaningful diff in this session at low effort. Function is 1144 bytes, 286 insns; frame 0x40 with s0-s3 and f20-f22 saved. Floats at D_8005EA2C+0x30/0x34/0x38 load via lwc1 into fs1, fs0f, fs0: three f32 fields. Next step: rewrite the draft with those three f32 fields and a switch on the byte at D_8002C1B0 + idx*0x10, then compile the whole function before judging.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795544410.7914076,
-  "score_before": 26548,
-  "score_after": 26548,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
- },
- {
   "function": "func_80237F4C",
   "text": "Baseline compile measured 22649 (19.6%; target 282 insns vs 306; frame -0x48 vs candidate -0xb0). Linker flagged unresolved sqrtf. Target assembly proves this is a hardware `sqrt.s $fv0,$fv1` instruction around instruction 261, not a jal. Tested changing sqrtf to __builtin_sqrtf (no diff, same unresolved sqrtf) and __builtin_sqrt (worse 22424; emits jal ?__builtin_sqrt and extra conversion instructions). Restore best source before continuing. Many warnings from inferred pointer types; stack/register mismatch is substantial. No exact match.\nBaseline; replaced sqrtf with __builtin_sqrtf (same diff), then __builtin_sqrt (worse 22424).\nTarget uses hardware sqrt.s; both builtin spellings left unresolved calls. Candidate frame is -0xb0 vs target -0x48, target uses $s0/$f regs; candidate uses extra callee saved regs/double FP spills.",
   "by": "codex-gpt-6-luna-low-4",
@@ -66704,15 +66695,6 @@
   "score_after": 11270
  },
  {
-  "function": "func_80225E2C",
-  "text": "Compiled the inherited candidate as-is (after dropping the f64 artifact and the bad D_8005941C pointer type); it is a stub emitting 30 of 286 target insns.\nScore 26548 (7.1%), worse than saved best 26113. Frame is 0x18 vs target 0x40 and the s0-s3, ra and f20-f22 saves are missing.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795875417.2288976,
-  "score_before": 26548,
-  "score_after": 26548,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
- },
- {
   "function": "func_802B0550",
   "text": "Stopping at low effort: the best current candidate scores 10464, behind the saved best 9094, and it needs several structural rounds (frame 0x68 vs 0x70, spill order, struct-copy pattern for D_8007BD50). Next step: restore saved_best (9094) and add the 8-byte frame difference with a dead local pad, then compile before changing the float blocks. Draft fix: func_8022EBE8 takes one f32 argument, so the m2c two-argument call must be removed.",
   "by": "claude-haiku-low-6",
@@ -76412,15 +76394,6 @@
   "score_before": 11550,
   "score_after": 11550,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
- },
- {
-  "function": "func_80225E2C",
-  "text": "Not matched. Candidate rev 3bb99ec6a6a28132cada (score 26258) is a stub: 31 of 286 target insns. Target frame 0x40 saves s0-s3, ra, f20-f22; candidate frame 0x18. Rebuilding the loop, the three u16 accumulators (D_800591F0/F2/F4 from arg0[0xA], [0xB], [0x24]), the func_80224820(D_80061A10, u16 arg0[4], u16 arg0[6]) call, and the f32 reads from D_8005EA2C+0x30/0x34/0x38 is a substantial reconstruction. Tuning registers on the stub cannot get closer, so I am releasing for a fuller session.\nNext step: rebuild the loop and call structure from get_assembly pages 1-3, then tune registers.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795960264.2222295,
-  "score_before": 26548,
-  "score_after": 26258,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
  },
  {
   "function": "func_802B0550",
@@ -94035,15 +94008,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cef33d450744c879497be3ce02706adcb0c820fca5d71c7dae9eee58a5743a5d"
  },
  {
-  "function": "func_80225E2C",
-  "text": "Saved candidate revision 3f8b92efea37c3e2d4d0 rechecked at 13088, same as historical best. Local repair variants copy_back_set, staged_narrow_store and narrow_widening each remained exactly 13088. Candidate is a badly irregular m2c draft; compile diagnostics also showed invalid switch shape in earlier incomplete draft. Current diff focus is stack frame: target addiu sp,-0x40, candidate -0x38; overall 188 differing rows (105 deleted).",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796231117.685509,
-  "score_before": 13088,
-  "score_after": 13088,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
- },
- {
   "function": "func_8022C730",
   "text": "Blocked by two indirect jumps through jtbl_201E70 (case index < 0x1F) and jtbl_201EF0 (index-5 < 0x19). Jump table bytes are not in project data, so case arms cannot be drafted or verified. Saved best 66656 is the draft with the switch returns stubbed out. A stub compile this session scored 81965 (2 of 821 insns); saved_best was restored. Next step: confirm the jump table extent and contents from the ROM, or import them as data, then compile the non-switch blocks.",
   "by": "claude-haiku-low-37",
@@ -110245,15 +110209,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:89d17ea572bec79818d146a3792f16d559ef46bfe4844326beb5ef0b79f7e736"
  },
  {
-  "function": "func_80225E2C",
-  "text": "Saved best d6a6871b7024d082757c scored 2566. Typed face/model/index/material structs and the three material cases restored both loops (3460). Staging the counter read and the face material byte in s32 locals before writing both globals improved case scheduling (2566), but allocated an extra s4. Volatile head words 4050; raw-pointer material + narrow temp 4056; hoisting the inner vertexStart/clip pointer by hand 5619. First loop wrongly hoists three %hi(D_8005940x) loads, second loop has a register-allocation cascade. Next experiment: inline separate switch bodies for the clipped and unclipped paths and start from the unstaged switch in the first while keeping s32 temps in the second; judge each intent independently. Auto-released after five compiles.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796532669.6099977,
-  "score_before": 3460,
-  "score_after": 2566,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
- },
- {
   "function": "func_80228CE0",
   "text": "Baseline 100 (rev 58dda030/a955...): missing `j draw` after /f handling, bc1t off by one. Restructuring parser call into outer else (`if(str[0]=='/'){ if(str[1]=='f'){font=3;str+=2;} } else { str=func_80228CA0(buf,str); }`) gives 165: j exists, 124 insns both, but bne/j targets 0x12c vs target 0x11c and bne delay slot addiu $a1,sp,0x20 vs target addiu $a0,sp,0x20. Goto-over-fallthrough-parser variant produced identical 165 assembly. Next step: find which 4-insn block candidate places before draw (draw lands 0x10 late) - try inverted outer condition `if(str[0]!='/') parser else if(str[1]=='f'){...}` or try_local_repairs block-order families on rev b93c13dc74c747f3c46c; target delay slot has parser arg a0=buf, suggesting scheduler filled delay from fallthrough parser setup.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -125779,15 +125734,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5544e83c9d0162e99f2d552a96f0308632d2f5c8bc04654f7ee43257f847a086"
  },
  {
-  "function": "func_80225E2C",
-  "text": "Target regmap (from full target assembly): s0=checkClip (set to 0 in beql delay when func_80224820 returns 1; ANDed 0xFF before beqz), s1=model, s2=region, s3=-1 const in simple loop; x/y/z view coords live in fs0f/fs0/fs1 (callee-saved fp, saved). Shared loop setup BEFORE the checkClip test: t0=faces+faceStart*0x12, t2=faceIndex, t1=faceCount, t3=total; clip loop keeps table bases t5=&D_80059200, t4=D_800619D8, t6=D_8002C1B0 plus SECOND face pointer a3=face+2 (material@0, previous@+2, indexStart@+4, plane@+6, flags@-1) \u2014 both advance 0x12 per iter. Simple loop reuses s0=&D_80059200 and s2=D_8002C1B0, pre-hoists hi regs t7/t6/t5/t4/a3/a2 for the 6 globals. region->vertexStart hoisted into beqz(count==0) delay before the mask loop. face->material read fresh from memory in each switch case (staging locals nextCount/materialIndex reproduce that order). Switch lowers to binary-search dispatch (type==1? / type<2? / type==0|2). Known best 2566 (rev d6a6871b7024d082757c); remaining diffs: extra s4 save + 66 register + 10 operand rows. Tried: shared-setup + dual-pointer restructure (6299, worse), split remaining (2611), do-while wrap (2981).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796871190.7263806,
-  "score_before": 2566,
-  "score_after": 2566,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
- },
- {
   "function": "func_8029E6A8",
   "text": "Clean rev 533a0a60 (5500): frame 0x60 correct, pad48 after unk44 needed, locals struct {vec[3];pad4;buf[16]} no leading pad. Remaining: $f1 vs $f0 allocation from reused temps (saved_best 3420 uses per-site temp_f0_N), loop pointer form differs.\nClean rewrite, single reused temp/t variables\n5500 vs saved_best 3420; frame/offsets fixed",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -127653,15 +127599,6 @@
   "score_before": 2005,
   "score_after": 1265,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
-  "function": "func_80225E2C",
-  "text": "Restored saved_best 2566 after worse explorations. Extra $s4 save (frame 0x48 vs 0x40) from &D_80059200 taking $s0 in clip loop; candidate hoists lui 59400/402/404 at clip setup, target loads lui per case there but hoists all six at simple-loop setup. Tried: local repairs families 7561/2611/2611; clone helper for clip loop 2566 identical; hist pointer staging in clip helper 2566 alone but 7734 combined with *hist=index (saved s5). Do not retry hist staging.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796884198.2913065,
-  "score_before": 7561,
-  "score_after": 2566,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
  },
  {
   "function": "func_802A5EC4",
@@ -137689,15 +137626,6 @@
   "score_before": 16572,
   "score_after": 16572,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
- },
- {
-  "function": "func_80225E2C",
-  "text": "Best 2566 (91%, 286 vs 288 insns). Extra $s4 spill (frame 0x48 vs 0x40): &D_80059200 base held in $s0 across clip loop; target uses temp $t5 and keeps $s0=checkClip. Target hoists all six lui at simple-loop setup but loads per case at clip setup; ours hoists 59400/402/404 at clip setup.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797495347.1440957,
-  "score_before": 2566,
-  "score_after": 2566,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
  },
  {
   "function": "func_802A5EC4",
@@ -162226,5 +162154,77 @@
   "created_at": 1797952553.861234,
   "score_before": 755,
   "score_after": 470
+ },
+ {
+  "function": "func_80225E2C",
+  "text": "Releasing now: the saved m2c draft does not compile (parse error on the f64 artifact at the fs0f/fs0 float pair) and my single trial was a truncated stub, so I cannot get a meaningful diff in this session at low effort. Function is 1144 bytes, 286 insns; frame 0x40 with s0-s3 and f20-f22 saved. Floats at D_8005EA2C+0x30/0x34/0x38 load via lwc1 into fs1, fs0f, fs0: three f32 fields. Next step: rewrite the draft with those three f32 fields and a switch on the byte at D_8002C1B0 + idx*0x10, then compile the whole function before judging.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795544410.7914076,
+  "score_before": 26548,
+  "score_after": 26548,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
+ },
+ {
+  "function": "func_80225E2C",
+  "text": "Compiled the inherited candidate as-is (after dropping the f64 artifact and the bad D_8005941C pointer type); it is a stub emitting 30 of 286 target insns.\nScore 26548 (7.1%), worse than saved best 26113. Frame is 0x18 vs target 0x40 and the s0-s3, ra and f20-f22 saves are missing.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795875417.2288976,
+  "score_before": 26548,
+  "score_after": 26548,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
+ },
+ {
+  "function": "func_80225E2C",
+  "text": "Not matched. Candidate rev 3bb99ec6a6a28132cada (score 26258) is a stub: 31 of 286 target insns. Target frame 0x40 saves s0-s3, ra, f20-f22; candidate frame 0x18. Rebuilding the loop, the three u16 accumulators (D_800591F0/F2/F4 from arg0[0xA], [0xB], [0x24]), the func_80224820(D_80061A10, u16 arg0[4], u16 arg0[6]) call, and the f32 reads from D_8005EA2C+0x30/0x34/0x38 is a substantial reconstruction. Tuning registers on the stub cannot get closer, so I am releasing for a fuller session.\nNext step: rebuild the loop and call structure from get_assembly pages 1-3, then tune registers.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795960264.2222295,
+  "score_before": 26548,
+  "score_after": 26258,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
+ },
+ {
+  "function": "func_80225E2C",
+  "text": "Saved candidate revision 3f8b92efea37c3e2d4d0 rechecked at 13088, same as historical best. Local repair variants copy_back_set, staged_narrow_store and narrow_widening each remained exactly 13088. Candidate is a badly irregular m2c draft; compile diagnostics also showed invalid switch shape in earlier incomplete draft. Current diff focus is stack frame: target addiu sp,-0x40, candidate -0x38; overall 188 differing rows (105 deleted).",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796231117.685509,
+  "score_before": 13088,
+  "score_after": 13088,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
+ },
+ {
+  "function": "func_80225E2C",
+  "text": "Saved best d6a6871b7024d082757c scored 2566. Typed face/model/index/material structs and the three material cases restored both loops (3460). Staging the counter read and the face material byte in s32 locals before writing both globals improved case scheduling (2566), but allocated an extra s4. Volatile head words 4050; raw-pointer material + narrow temp 4056; hoisting the inner vertexStart/clip pointer by hand 5619. First loop wrongly hoists three %hi(D_8005940x) loads, second loop has a register-allocation cascade. Next experiment: inline separate switch bodies for the clipped and unclipped paths and start from the unstaged switch in the first while keeping s32 temps in the second; judge each intent independently. Auto-released after five compiles.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796532669.6099977,
+  "score_before": 3460,
+  "score_after": 2566,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
+ },
+ {
+  "function": "func_80225E2C",
+  "text": "Target regmap (from full target assembly): s0=checkClip (set to 0 in beql delay when func_80224820 returns 1; ANDed 0xFF before beqz), s1=model, s2=region, s3=-1 const in simple loop; x/y/z view coords live in fs0f/fs0/fs1 (callee-saved fp, saved). Shared loop setup BEFORE the checkClip test: t0=faces+faceStart*0x12, t2=faceIndex, t1=faceCount, t3=total; clip loop keeps table bases t5=&D_80059200, t4=D_800619D8, t6=D_8002C1B0 plus SECOND face pointer a3=face+2 (material@0, previous@+2, indexStart@+4, plane@+6, flags@-1) \u2014 both advance 0x12 per iter. Simple loop reuses s0=&D_80059200 and s2=D_8002C1B0, pre-hoists hi regs t7/t6/t5/t4/a3/a2 for the 6 globals. region->vertexStart hoisted into beqz(count==0) delay before the mask loop. face->material read fresh from memory in each switch case (staging locals nextCount/materialIndex reproduce that order). Switch lowers to binary-search dispatch (type==1? / type<2? / type==0|2). Known best 2566 (rev d6a6871b7024d082757c); remaining diffs: extra s4 save + 66 register + 10 operand rows. Tried: shared-setup + dual-pointer restructure (6299, worse), split remaining (2611), do-while wrap (2981).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796871190.7263806,
+  "score_before": 2566,
+  "score_after": 2566,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
+ },
+ {
+  "function": "func_80225E2C",
+  "text": "Restored saved_best 2566 after worse explorations. Extra $s4 save (frame 0x48 vs 0x40) from &D_80059200 taking $s0 in clip loop; candidate hoists lui 59400/402/404 at clip setup, target loads lui per case there but hoists all six at simple-loop setup. Tried: local repairs families 7561/2611/2611; clone helper for clip loop 2566 identical; hist pointer staging in clip helper 2566 alone but 7734 combined with *hist=index (saved s5). Do not retry hist staging.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796884198.2913065,
+  "score_before": 7561,
+  "score_after": 2566,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
+ },
+ {
+  "function": "func_80225E2C",
+  "text": "Best 2566 (91%, 286 vs 288 insns). Extra $s4 spill (frame 0x48 vs 0x40): &D_80059200 base held in $s0 across clip loop; target uses temp $t5 and keeps $s0=checkClip. Target hoists all six lui at simple-loop setup but loads per case at clip setup; ours hoists 59400/402/404 at clip setup.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797495347.1440957,
+  "score_before": 2566,
+  "score_after": 2566,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
  }
 ]
