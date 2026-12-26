@@ -6849,14 +6849,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:689396d5b5501206fd74f89c9d569b8b2f5ee71b03b8fb40d017ad817804bc09"
  },
  {
-  "function": "func_80245458",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the `jr` dispatches through jtbl_202930, which is not in the imported game data (no bytes at that address), so no m2c draft was produced. Not compiled. Next step: add the jump table to memory_regions/imported data, then write the switch from the assembly (cases 0..5 on lbu 0x38(0x6C of 0xC)).",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795497173.53963,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80274A90",
   "text": "Best is the saved 2210 draft; my clean rewrites scored 3162 and 3280. Key finding: the target loads the global D_8007AFF8 (lui/lw %lo) as the struct pointer, and arg1 is the table base (used as arg1 + (idx*4) for s16 pairs passed to func_8027206C). The divisor is (arg2&0xFF)*100 - 1, with /100 done as a magic multiply (0x51EB851F). Remaining diff: the target keeps a0/arg2 in s2/s4 and reloads D_8007AFF8 after the call, so the saved-register assignment and order are off. Next step: restore saved_best, then put the D_8007AFF8 load right before each use (not cached in one variable) and check the s4/s2 save order.",
   "by": "claude-haiku-low-2",
@@ -28382,14 +28374,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0df450d9e9bd79ec23babf4f3faf6177e1be7b82cb353cdf876316a8ef005323"
  },
  {
-  "function": "func_80245458",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unbuildable blank candidate; prior session noted the switch jump table jtbl_202930 is missing from imported data. Assembly uses indirect jr through that table at the state dispatch. Need restore/import table before compiling.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795590015.7326229,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802A0AA8",
   "text": "Not matched. Best stays 550 (revision 9c7b1a2232b0e245ccb0). This session tried two more variants: using D_80036AF4 directly for old (645, worse) and hoisting old earlier (645 earlier). Target needs a separate lwc1 of D_80036AF4 into $f4 near the top and a mov.s $f0,$f2 before the sub.s; neither edit reached that shape from C. Next step: try a compile_patch that splits the 'temp_fv1 - old' into a variable assigned after the D_80036AF4 store, to force the mov.s; untested.",
   "by": "claude-haiku-low-2",
@@ -44728,15 +44712,6 @@
   "score_after": 75
  },
  {
-  "function": "func_80245458",
-  "text": "Best candidate kept at score 2528: hand-written source switch on the byte at object+0x38 with cases 0..4. This reproduces more target code than an if-chain (score 5258). Candidate switch warns linker it references .rdata+0x0 where target code has no address; renaming the declaration to jtbl_202930 did not change instructions or warning. get_data_unit confirms jtbl_202930 is a 64-byte BSS object at 0x00202930, no initialized bytes. Target dispatch uses a bounded six-entry indirect jr through jtbl_202930. Remaining differences: initial state tests, frame size/register allocation, branches. Explicit empty checks for states 0 and 2 worsened score 2528 to 2588.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795692565.5491517,
-  "score_before": 2528,
-  "score_after": 2528,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
- },
- {
   "function": "func_80114F90",
   "text": "Current best 4495 (54.1%), improved from historical 8678 by modeling the 0x30-byte local record and copying it to D_8007E680+0x10. It compiles 87/98 target instructions. Candidate latest models 32 bytes of 0xff fill but still generates different control/stack shape and misses target prologue register allocation (target uses s3 for arg0, s2 for base, s1=-1), initial D_8007E680[0x3c]=1 store and copy loops including unaligned destination paths. Earlier candidate at 4888 had full leading loops but less similar copy. No score below 4495; claim's budget says move on after measured candidate. The unaligned copy is likely source struct assignment to destination at an offset whose alignment depends on global base.",
   "by": "codex-gpt-6-luna-low-1",
@@ -49255,15 +49230,6 @@
   "created_at": 1795710291.6067402,
   "score_before": 26005,
   "score_after": 26005
- },
- {
-  "function": "func_80245458",
-  "text": "Blocked, cannot get closer until data is fixed: the `jr` dispatches through jtbl_202930, which is absent from imported game data, so the switch cannot be verified and the linker reports a reference to .rdata+0x0. Compiled the saved candidate once (2528, unchanged). Target frame/branch order also differs (target: addiu sp,-0x18, s0 saved at 0x10, ra at 0x14; v==3 check first). Next step: add jtbl_202930 to memory_regions/imported data, then fix frame and branch order before judging the switch.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795710303.4076078,
-  "score_before": 2528,
-  "score_after": 2528,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
  },
  {
   "function": "func_802A982C",
@@ -54976,14 +54942,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:e1823b6956a901bff2e60095f8460c36a3c8dc3493fb7bbaf41edb40a40a2e6d"
  },
  {
-  "function": "func_80245458",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked again, not compiled: the jr dispatches through jtbl_202930, which has no bytes in the imported data. Needs the overlay jump table added to memory_regions/imported data before any compile. Candidate C in the saved revision is written from the assembly (cases 0..4 on byte at p+0x38, status writes to p+0x96). Next step: add the table to memory data, then compile_and_diff the saved candidate.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795734162.5426853,
-  "score_before": 2528,
-  "score_after": 2528
- },
- {
   "function": "func_80244A58",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked: jr jump table at 0x2028F0 (5 entries) is not in imported game data, so the decompiler gives no draft and the switch cannot be verified. Candidate c73f988c530a5adaf2d9 rechecks at 3308. Next step: add the table bytes to memory_regions.json for this overlay, then compile the candidate switch.",
   "by": "claude-haiku-low-1",
@@ -58914,15 +58872,6 @@
   "score_before": 2329,
   "score_after": 2329,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f7e2abdac6a53d9eb30fd60ea184f5af8b1ef641957deb86ba279dc8dbaf82cb"
- },
- {
-  "function": "func_80245458",
-  "text": "Compiles now (the jump-table blocker in older notes no longer applies). Score 2228, 68%. Diff: target frame is 0x18 with s0 saved at 0x10 and ra at 0x14; ours is 0x20 with s1 saved. Target has an extra v==2 comparison (beqz/addiu 2/beq) that the candidate lacks, and the call to func_80245684 is ordered differently. Next step: frame size first (drop to 0x18, save s0 not s1), then add the v==2 branch and check the switch case order against the target's jr table.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795811094.199727,
-  "score_before": 2228,
-  "score_after": 2228,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
  },
  {
   "function": "func_80240418",
@@ -67107,15 +67056,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f7e2abdac6a53d9eb30fd60ea184f5af8b1ef641957deb86ba279dc8dbaf82cb"
  },
  {
-  "function": "func_80245458",
-  "text": "Compiled the candidate once: score 2068 (70.4%). It does compile, so the earlier \"blocked on jtbl_202930\" note looks stale. Remaining diff: the target has frame 0x18 with s0 as the saved pointer and ra at 0x14; the candidate uses 0x20 with s1. The target's first branch is `beq v1,v0` on state==1 with an early-out for v==3 before the jal to func_80245684. Next step: shrink the frame to 0x18 by using only one saved register (store arg0 in s0, not s1), and move the `v == 3` check ahead of the `jal func_80245684` call so the branch order matches.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795880477.048654,
-  "score_before": 2068,
-  "score_after": 2068,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
- },
- {
   "function": "func_802D54EC",
   "text": "Best 1510 (78.1%, rev c5eb25c1966dd1202e8c): switch((u32)t) with cases 1, 0, 2, 3 and the return after the switch. Improved from 2420 (else-if chain). Remaining diff: target's case 0/1 tests begin with `beq $v1,$v0` then `slti $v0,$v1,2; beqz` (range check t<2 before the t==0 case), and case 0 ends in a `j` to the shared return with the `addiu $v0,$s0,0x18` return value computed before the jump. Candidate has the case-3 test order and the lh/addiu argument loads reordered. Next step: write the return value as a local `void *ret = (char *)arg0 + 0x18;` computed at the top and return it in every arm, and move the case-1 call into the default fallthrough so the compiler emits the slti range test. The else-if source (2420) and this switch (1510) are both judged; don't resubmit them unchanged.",
   "by": "claude-haiku-low-8",
@@ -67473,15 +67413,6 @@
   "created_at": 1795881604.05735,
   "score_before": 3778,
   "score_after": 3778
- },
- {
-  "function": "func_80245458",
-  "text": "Blocked, so releasing now. The `jr` dispatches through jtbl_202930, and that table has no bytes in the imported data, so the switch cannot be compiled to the target's shape until the overlay jump table is added to the data regions. Best saved score stays 2068 (historical). Current candidate 2228 is worse. Next step: add the jtbl_202930 region to the data import, then restore saved_best (get_candidate base=saved_best) and fix the frame to 0x18 with the s0/ra layout.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795881608.8320372,
-  "score_before": 2068,
-  "score_after": 2068,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
  },
  {
   "function": "func_80252E84",
@@ -69451,15 +69382,6 @@
   "created_at": 1795928471.8432918,
   "score_before": 410,
   "score_after": 410
- },
- {
-  "function": "func_80245458",
-  "text": "The jump table D_00202930 is no longer a blocker: the compile builds with the stray pre-case statements in the switch (score 1330, saved best; the dead statements produce an 'unreachable code' warning). Tried this session: moving the 0x96 store inside each case (score 1930, worse). Residual: the target's first test is `beq $v1,$v0,0x40` (branch on v==1 taken to the body), whereas the draft emits `bne`, and the target's 0x96 stores differ in placement and value handling. Next experiment (untested): invert the top-level test to `if (v != 1) { ... } else { ... }` so GCC emits beq for the v==1 arm, keeping the 1330 switch.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795928484.340184,
-  "score_before": 1330,
-  "score_after": 1330,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
  },
  {
   "function": "func_80246C08",
@@ -77123,15 +77045,6 @@
   "created_at": 1795962650.6569173,
   "score_before": 1168,
   "score_after": 1168
- },
- {
-  "function": "func_80245458",
-  "text": "Not matched. Saved best 400 (94.2%), revision 20b64764af45a3cbfb5f. Progress came from a switch on v (cases 1 and 3), an empty `case 2` arm, and an empty `case 5` arm for the 6-entry jump table. Remaining diff: the target tests v==0 with `beqz $v1` straight to the return; my `case 0:` arm compiles to `slti`+`bnez`. Removing the case 0 arm scored 410 (97ea58d2a659d85b882b), worse. Next step: from 20b64764af45a3cbfb5f, add `if (v == 0) return 1;` before the switch and keep `case 2:` as an empty arm.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795962685.2767065,
-  "score_before": 1330,
-  "score_after": 400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
  },
  {
   "function": "func_8025C444",
@@ -162226,5 +162139,92 @@
   "created_at": 1795659633.3524494,
   "score_before": 75,
   "score_after": 75
+ },
+ {
+  "function": "func_80245458",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the `jr` dispatches through jtbl_202930, which is not in the imported game data (no bytes at that address), so no m2c draft was produced. Not compiled. Next step: add the jump table to memory_regions/imported data, then write the switch from the assembly (cases 0..5 on lbu 0x38(0x6C of 0xC)).",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795497173.53963,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80245458",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unbuildable blank candidate; prior session noted the switch jump table jtbl_202930 is missing from imported data. Assembly uses indirect jr through that table at the state dispatch. Need restore/import table before compiling.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795590015.7326229,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80245458",
+  "text": "Best candidate kept at score 2528: hand-written source switch on the byte at object+0x38 with cases 0..4. This reproduces more target code than an if-chain (score 5258). Candidate switch warns linker it references .rdata+0x0 where target code has no address; renaming the declaration to jtbl_202930 did not change instructions or warning. get_data_unit confirms jtbl_202930 is a 64-byte BSS object at 0x00202930, no initialized bytes. Target dispatch uses a bounded six-entry indirect jr through jtbl_202930. Remaining differences: initial state tests, frame size/register allocation, branches. Explicit empty checks for states 0 and 2 worsened score 2528 to 2588.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795692565.5491517,
+  "score_before": 2528,
+  "score_after": 2528,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
+ },
+ {
+  "function": "func_80245458",
+  "text": "Blocked, cannot get closer until data is fixed: the `jr` dispatches through jtbl_202930, which is absent from imported game data, so the switch cannot be verified and the linker reports a reference to .rdata+0x0. Compiled the saved candidate once (2528, unchanged). Target frame/branch order also differs (target: addiu sp,-0x18, s0 saved at 0x10, ra at 0x14; v==3 check first). Next step: add jtbl_202930 to memory_regions/imported data, then fix frame and branch order before judging the switch.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795710303.4076078,
+  "score_before": 2528,
+  "score_after": 2528,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
+ },
+ {
+  "function": "func_80245458",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked again, not compiled: the jr dispatches through jtbl_202930, which has no bytes in the imported data. Needs the overlay jump table added to memory_regions/imported data before any compile. Candidate C in the saved revision is written from the assembly (cases 0..4 on byte at p+0x38, status writes to p+0x96). Next step: add the table to memory data, then compile_and_diff the saved candidate.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795734162.5426853,
+  "score_before": 2528,
+  "score_after": 2528
+ },
+ {
+  "function": "func_80245458",
+  "text": "Compiles now (the jump-table blocker in older notes no longer applies). Score 2228, 68%. Diff: target frame is 0x18 with s0 saved at 0x10 and ra at 0x14; ours is 0x20 with s1 saved. Target has an extra v==2 comparison (beqz/addiu 2/beq) that the candidate lacks, and the call to func_80245684 is ordered differently. Next step: frame size first (drop to 0x18, save s0 not s1), then add the v==2 branch and check the switch case order against the target's jr table.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795811094.199727,
+  "score_before": 2228,
+  "score_after": 2228,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
+ },
+ {
+  "function": "func_80245458",
+  "text": "Compiled the candidate once: score 2068 (70.4%). It does compile, so the earlier \"blocked on jtbl_202930\" note looks stale. Remaining diff: the target has frame 0x18 with s0 as the saved pointer and ra at 0x14; the candidate uses 0x20 with s1. The target's first branch is `beq v1,v0` on state==1 with an early-out for v==3 before the jal to func_80245684. Next step: shrink the frame to 0x18 by using only one saved register (store arg0 in s0, not s1), and move the `v == 3` check ahead of the `jal func_80245684` call so the branch order matches.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795880477.048654,
+  "score_before": 2068,
+  "score_after": 2068,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
+ },
+ {
+  "function": "func_80245458",
+  "text": "Blocked, so releasing now. The `jr` dispatches through jtbl_202930, and that table has no bytes in the imported data, so the switch cannot be compiled to the target's shape until the overlay jump table is added to the data regions. Best saved score stays 2068 (historical). Current candidate 2228 is worse. Next step: add the jtbl_202930 region to the data import, then restore saved_best (get_candidate base=saved_best) and fix the frame to 0x18 with the s0/ra layout.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795881608.8320372,
+  "score_before": 2068,
+  "score_after": 2068,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
+ },
+ {
+  "function": "func_80245458",
+  "text": "The jump table D_00202930 is no longer a blocker: the compile builds with the stray pre-case statements in the switch (score 1330, saved best; the dead statements produce an 'unreachable code' warning). Tried this session: moving the 0x96 store inside each case (score 1930, worse). Residual: the target's first test is `beq $v1,$v0,0x40` (branch on v==1 taken to the body), whereas the draft emits `bne`, and the target's 0x96 stores differ in placement and value handling. Next experiment (untested): invert the top-level test to `if (v != 1) { ... } else { ... }` so GCC emits beq for the v==1 arm, keeping the 1330 switch.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795928484.340184,
+  "score_before": 1330,
+  "score_after": 1330,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
+ },
+ {
+  "function": "func_80245458",
+  "text": "Not matched. Saved best 400 (94.2%), revision 20b64764af45a3cbfb5f. Progress came from a switch on v (cases 1 and 3), an empty `case 2` arm, and an empty `case 5` arm for the 6-entry jump table. Remaining diff: the target tests v==0 with `beqz $v1` straight to the return; my `case 0:` arm compiles to `slti`+`bnez`. Removing the case 0 arm scored 410 (97ea58d2a659d85b882b), worse. Next step: from 20b64764af45a3cbfb5f, add `if (v == 0) return 1;` before the switch and keep `case 2:` as an empty arm.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795962685.2767065,
+  "score_before": 1330,
+  "score_after": 400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:24f2bf94eab669af6f00bf4f2a9ef7a6a8d52e729440497ad6e14d9d986e5a09"
  }
 ]
