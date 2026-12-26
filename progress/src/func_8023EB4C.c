@@ -24,33 +24,11 @@ void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
     Row8023EB4C *row = model->rows;
 
     for (i = 0; i < obj->numRows; i++, mtx++, row++) {
-        u8 *child;
-        Child8023EB4C *base;
-        u16 first;
-        s32 j;
-        s32 n;
-        s32 n2, v;
-
-        func_8023EA30((s8 *)&dst[row->vtx], (f32 *)mtx, row->unk4, (s8 *)&obj->src[row->vtx]);
-        j = 0;
-        first = row->first;
-        n = row->count;
-        base = &model->children[first];
-        if (j < n) {
-            s32 limit = row->count;
-            u8 *matrix;
-            child = base->mtx;
-            matrix = child;
-            do {
-                j++;
-                n2 = *(s16 *)(child - 6);
-                v = *(s16 *)(child - 4);
-                child = matrix + 0x3C;
-                func_8023EA30((s8 *)&dst[v], (f32 *)matrix, n2, (s8 *)&obj->src[v]);
-                matrix = child;
-            } while (j < limit);
-        }
-    }
+Child8023EB4C *child; s32 j; s32 n;
+func_8023EA30((s8 *)&dst[row->vtx], (f32 *)mtx, row->unk4, (s8 *)&obj->src[row->vtx]);
+j=0; child=&model->children[row->first]; if (j<row->count) { n=row->count; do {f32 *m; s32 n2=child->unk6; s32 v=child->vtx; m=(f32 *)child->mtx; func_8023EA30((s8 *)&dst[v], m, n2, (s8 *)&obj->src[v]);
+j++;child++;} while(j<n);}    }
 }
+
 
 
