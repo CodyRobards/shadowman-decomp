@@ -6328,14 +6328,6 @@
   "score_after": 4197
  },
  {
-  "function": "func_802D52D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Blocked: the switch jump table (jtbl_21ACB0 at 0x0021ACB0) is not in the imported game data, so the case-to-block mapping cannot be read and no machine draft exists. Structure from asm: arg0->field4 is the switch value (minus 3, range 0..15). Cases jump to one of 6 blocks that call func_80272830 with a0/a1 = &D_80045C68 and a2 = 0x1D/0x1E/0x39/0x35/0x07/0x1F. Tail uses the D_80045930 record at index (arg0->field4)*20, +0x8 pointer, toggles bit 0x10 at obj+0x44 when the record's +0x18 field == 1. Next step: add the jump table bytes to the project's data (memory_regions.json), then redraft.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795496217.742712,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802C3BC0",
   "text": "Best 1850 (74.6%) from the m2c-based draft with `if/goto block_12` structure. Target shares one call tail: `addiu a2/a3` then `j` to a common jal for the 0x32/0x33 cases, and the 0x19 path reuses the same pattern. My attempts put a `jal` per branch, so the call count is wrong. Tried: a variant using a shared `n` argument and one call site for 0x32/0x33 scored 2820 (worse). Next step: try an `if/else` chain that falls through into a single func_802C3C68 call with the other arguments set before the branch.",
   "by": "claude-haiku-low-4",
@@ -22150,14 +22142,6 @@
   "score_before": 840,
   "score_after": 840,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1a18399b7ebe256b3f6e8182b37996d9c1ef93c064eee6ebc1efc6caadd9b36a"
- },
- {
-  "function": "func_802D52D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed target extent 0x802D52D8\u20130x802D5418 (80 instructions). Indirect switch uses (arg0->field4 - 3), unsigned range <16, and loads entries from jtbl_21ACB0 at 0x0021ACB0; machine draft generation is blocked because table data is absent from imported game data. Assembly reveals six shared blocks with a2 values 0x1D,0x1E,0x39,0x35,7,0x1F, each joining func_80272830 call at 0x802D5390; then common D_80045930 indexed lookup and optional flag toggle at object offsets. Need table import or hand reconstruction of all 16 case-to-block assignments before a compiling draft.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795579371.0766234,
-  "score_before": null,
-  "score_after": null
  },
  {
   "function": "func_802D54EC",
@@ -39188,14 +39172,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:8401e6574fc5d884729ece1d4ee045d8f47219cce1d765cd0bb3ae49e48a5055"
  },
  {
-  "function": "func_802D52D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Blocked: the switch jump table jtbl_21ACB0 (0x0021ACB0) is absent from imported game data, so no machine draft and no case-to-block mapping. Needs the table added to the project's data (memory_regions / overlay) before work can start.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795674027.8075383,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802C7FF4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; the session's compile budget was spent on the two sibling functions above. Saved best 4771 is the starting point. Prior notes say the cleaner rewrite regresses (frame layout and FP register allocation differ). Next step: keep the saved best's frame shape and fix only the 0x21856C/0x218570 float loads ordering.",
   "by": "claude-haiku-low-27",
@@ -42837,15 +42813,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d02f7b01c34baa8e2b40f4bcbc4d334b6820ea65adce5aa491ccea3a44db0846"
  },
  {
-  "function": "func_802D52D8",
-  "text": "Hand reconstructed dispatch and remaining block; compiled three candidates. Best score 5295 (28.4%), with linker warning candidate references .rdata+0 because jump table jtbl_21ACB0/D_0021ACB0 is absent in imported data. Switch C recovered six known values (0x1D,0x1E,0x39,0x35,7,0x1F); branch chain scored worse (6245). Adding an extern D_0021ACB0 did not resolve the generated switch table relocation or change score. Target switch range is id-3 <16 and actual jump table is required for case mapping; later block computes D_80045930[id*0x14], checks pointer and object status fields then toggles bit 0x10. First prologue register mismatch likely follow-on from control flow. Table data is the substantive blocker; no exact match.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795686408.0455792,
-  "score_before": 5295,
-  "score_after": 5295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
- },
- {
   "function": "func_80105B78",
   "text": "Not matched; best stays 295 (89.8%). Two variants gave the same 295 diff: the saved source, and the head-local variant (`head = *(g+0x10); if (head) head[3] = arg0;`). Measured diff is unchanged: target does `addiu $a1,$v1,%lo(D_8004AEB8)` and tests the reloaded head in $v1 (`bnel $v1,$zero`), while the candidate keeps the base in $v1 and tests $v0. Source-level staging does not move this. Next step: change the hypothesis, not the expression. Try a single shared local for the global base (`char *g` assigned once and used for the bnel test) or check whether the bnel test should be on the value stored to (g+0x10) before the store, using compile_variants on those alternatives.",
   "by": "claude-haiku-low-9",
@@ -43507,15 +43474,6 @@
   "score_before": 330,
   "score_after": 330,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:893b31e7c66f3b7780cb82f5e1be5b1962d2357428745ef271da07de319d5538"
- },
- {
-  "function": "func_802D52D8",
-  "text": "Compiled the saved candidate (score 5295, 28.4%) with no change. Target is a 74-insn switch on id-3 (cases 0..5) using jtbl_21ACB0 at 0x0021ACB0; the candidate's switch is compiled as a compare chain with a local .rdata table, so the linker reports an unresolved .rdata+0 reference. Blocked on project data: add the jump table (memory_regions/overlay) so the switch can be emitted against the real address. Next step: once the table exists, compile a switch on (id-3) with 6 cases and check the jtbl relocation before any register tuning.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795688533.2767725,
-  "score_before": 5295,
-  "score_after": 5295,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
  },
  {
   "function": "func_802D1F64",
@@ -52194,14 +52152,6 @@
   "score_before": 3436,
   "score_after": 3436,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:bd209b5747539a18f7885ede9ba36b432454071058eaaf030704b975f0b3a386"
- },
- {
-  "function": "func_802D52D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not attempted: switch jump table jtbl_21ACB0 (0x0021ACB0) is absent from imported data, so no machine draft or case mapping. Needs the table added to project data (memory_regions/overlay). Target extent 0x802D52D8-0x802D5418.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795723331.9066365,
-  "score_before": 5295,
-  "score_after": 5295
  },
  {
   "function": "func_80290950",
@@ -62366,14 +62316,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:53e69c97a3360ec721180a3c6602750c066fe2d85ba92b7e400954c28365b222"
  },
  {
-  "function": "func_802D52D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not attempted in C. The switch jump table jtbl_21ACB0 (0x0021ACB0) is not in the project data, so no case mapping. Needs the table bytes imported (memory_regions/overlay) before drafting. Extent 0x802D52D8-0x802D5418.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795832152.923753,
-  "score_before": 5275,
-  "score_after": 5275
- },
- {
   "function": "func_8029CCB0",
   "text": "Best 90 (97.1%) at revision 271b375509f0f3b49872: compute s = y + *(f32*)0x215C6C before the zero-float stores (f4c=s). Residual: 'move' is addu in target vs daddu in ours (known codegen limitation, shared knowledge #30064771142), and lwc1 uses $f2 in target vs $f4 in ours. Next step: confirm with search_flags on this function; if unchanged, try reusing z to shift $f2 vs $f4.",
   "by": "claude-haiku-low-1",
@@ -68572,15 +68514,6 @@
   "score_before": 4087,
   "score_after": 4087,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bd209b5747539a18f7885ede9ba36b432454071058eaaf030704b975f0b3a386"
- },
- {
-  "function": "func_802D52D8",
-  "text": "Cannot get closer from here: the switch jump table jtbl_21ACB0 (0x0021ACB0) is not in the project data, so the case mapping and the 0x80045C68 path cannot be drafted. The current candidate (rev 19ca28db1159d3f8833a, score 4265) is a 35-of-74-instruction stub. Next step: import the jump table bytes (memory_regions/overlay), then redraft the switch from the target assembly.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795927134.8165412,
-  "score_before": 4265,
-  "score_after": 4265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
  },
  {
   "function": "func_80117040",
@@ -78732,15 +78665,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ecd63aa7a00f6b915bb669c59714f7f16ced1289362c1ca99532aa96828e2a2a"
  },
  {
-  "function": "func_802D52D8",
-  "text": "Blocked on data, not attempted in C. My single compile was a placeholder stub (score 7265, not a real attempt). The switch jump table jtbl_21ACB0 (0x0021ACB0) is not in the project data, so the case mapping and the 0x80045C68 path cannot be drafted. The saved draft does not compile (undeclared D_80045930). Next step: import the jump table bytes (memory_regions/overlay), then redraft the switch from the target assembly.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795968533.647923,
-  "score_before": 4265,
-  "score_after": 4265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
- },
- {
   "function": "func_802A7B60",
   "text": "claude-haiku-low-9: releasing now because this session cannot get closer: the only clean rewrite (revision d729babc5fab1e9f76b2) scored 1880 against saved 285, and the cause is structural (per-field reloads of D_8007BD6C, byte store for the record flag), which needs a fresh draft, not a local tweak. Next step: declare `void *p = D_8007BD6C;` once at the top, read 0x24/0x54/0x58/0x5C from p, and make the flag store a u8 store before the arg0 store at +0x18.",
   "by": "claude-haiku-low-9",
@@ -82323,14 +82247,6 @@
   "score_before": 675,
   "score_after": 675,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
-  "function": "func_802D52D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed baseline 4265. Function cannot match without missing jump table jtbl_21ACB0 data: target has 16-entry indirect dispatch and six visible callback arms, but project lacks table bytes/case mapping. Existing m2c and saved C both lack cases; inherited handoffs identify this data dependency. Avoid repeated compiles until table is imported.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796078473.1440656,
-  "score_before": 4265,
-  "score_after": 4265
  },
  {
   "function": "func_802CEBA4",
@@ -143511,5 +143427,89 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Blocked: the switch jump table (jtbl_21ACB0 at 0x0021ACB0) is not in the imported game data, so the case-to-block mapping cannot be read and no machine draft exists. Structure from asm: arg0->field4 is the switch value (minus 3, range 0..15). Cases jump to one of 6 blocks that call func_80272830 with a0/a1 = &D_80045C68 and a2 = 0x1D/0x1E/0x39/0x35/0x07/0x1F. Tail uses the D_80045930 record at index (arg0->field4)*20, +0x8 pointer, toggles bit 0x10 at obj+0x44 when the record's +0x18 field == 1. Next step: add the jump table bytes to the project's data (memory_regions.json), then redraft.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795496217.742712,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed target extent 0x802D52D8\u20130x802D5418 (80 instructions). Indirect switch uses (arg0->field4 - 3), unsigned range <16, and loads entries from jtbl_21ACB0 at 0x0021ACB0; machine draft generation is blocked because table data is absent from imported game data. Assembly reveals six shared blocks with a2 values 0x1D,0x1E,0x39,0x35,7,0x1F, each joining func_80272830 call at 0x802D5390; then common D_80045930 indexed lookup and optional flag toggle at object offsets. Need table import or hand reconstruction of all 16 case-to-block assignments before a compiling draft.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795579371.0766234,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Blocked: the switch jump table jtbl_21ACB0 (0x0021ACB0) is absent from imported game data, so no machine draft and no case-to-block mapping. Needs the table added to the project's data (memory_regions / overlay) before work can start.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795674027.8075383,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "Hand reconstructed dispatch and remaining block; compiled three candidates. Best score 5295 (28.4%), with linker warning candidate references .rdata+0 because jump table jtbl_21ACB0/D_0021ACB0 is absent in imported data. Switch C recovered six known values (0x1D,0x1E,0x39,0x35,7,0x1F); branch chain scored worse (6245). Adding an extern D_0021ACB0 did not resolve the generated switch table relocation or change score. Target switch range is id-3 <16 and actual jump table is required for case mapping; later block computes D_80045930[id*0x14], checks pointer and object status fields then toggles bit 0x10. First prologue register mismatch likely follow-on from control flow. Table data is the substantive blocker; no exact match.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795686408.0455792,
+  "score_before": 5295,
+  "score_after": 5295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "Compiled the saved candidate (score 5295, 28.4%) with no change. Target is a 74-insn switch on id-3 (cases 0..5) using jtbl_21ACB0 at 0x0021ACB0; the candidate's switch is compiled as a compare chain with a local .rdata table, so the linker reports an unresolved .rdata+0 reference. Blocked on project data: add the jump table (memory_regions/overlay) so the switch can be emitted against the real address. Next step: once the table exists, compile a switch on (id-3) with 6 cases and check the jtbl relocation before any register tuning.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795688533.2767725,
+  "score_before": 5295,
+  "score_after": 5295,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not attempted: switch jump table jtbl_21ACB0 (0x0021ACB0) is absent from imported data, so no machine draft or case mapping. Needs the table added to project data (memory_regions/overlay). Target extent 0x802D52D8-0x802D5418.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795723331.9066365,
+  "score_before": 5295,
+  "score_after": 5295
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not attempted in C. The switch jump table jtbl_21ACB0 (0x0021ACB0) is not in the project data, so no case mapping. Needs the table bytes imported (memory_regions/overlay) before drafting. Extent 0x802D52D8-0x802D5418.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795832152.923753,
+  "score_before": 5275,
+  "score_after": 5275
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "Cannot get closer from here: the switch jump table jtbl_21ACB0 (0x0021ACB0) is not in the project data, so the case mapping and the 0x80045C68 path cannot be drafted. The current candidate (rev 19ca28db1159d3f8833a, score 4265) is a 35-of-74-instruction stub. Next step: import the jump table bytes (memory_regions/overlay), then redraft the switch from the target assembly.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795927134.8165412,
+  "score_before": 4265,
+  "score_after": 4265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "Blocked on data, not attempted in C. My single compile was a placeholder stub (score 7265, not a real attempt). The switch jump table jtbl_21ACB0 (0x0021ACB0) is not in the project data, so the case mapping and the 0x80045C68 path cannot be drafted. The saved draft does not compile (undeclared D_80045930). Next step: import the jump table bytes (memory_regions/overlay), then redraft the switch from the target assembly.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795968533.647923,
+  "score_before": 4265,
+  "score_after": 4265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b19d83233e4d5189f0214918c6bf00b0f9749964e0500884d624582a6cd08e76"
+ },
+ {
+  "function": "func_802D52D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed baseline 4265. Function cannot match without missing jump table jtbl_21ACB0 data: target has 16-entry indirect dispatch and six visible callback arms, but project lacks table bytes/case mapping. Existing m2c and saved C both lack cases; inherited handoffs identify this data dependency. Avoid repeated compiles until table is imported.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796078473.1440656,
+  "score_before": 4265,
+  "score_after": 4265
  }
 ]

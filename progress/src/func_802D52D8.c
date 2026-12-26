@@ -11,11 +11,11 @@ void *func_802D52D8(Request *request)
     s32 flags;
     switch (request->type) {
         case 3: func_80272830(D_80045C68,D_80045C68,0x1D,0,0,0); break;
-        case 4: func_80272830(D_80045C68,D_80045C68,0x1E,0,0,0); break;
-        case 8: func_80272830(D_80045C68,D_80045C68,0x39,0,0,0); break;
-        case 9: func_80272830(D_80045C68,D_80045C68,0x35,0,0,0); break;
-        case 17: func_80272830(D_80045C68,D_80045C68,7,0,0,0); break;
-        case 18: func_80272830(D_80045C68,D_80045C68,0x1F,0,0,0); break;
+        case 5: func_80272830(D_80045C68,D_80045C68,0x1E,0,0,0); break;
+        case 18: func_80272830(D_80045C68,D_80045C68,0x39,0,0,0); break;
+        case 13: func_80272830(D_80045C68,D_80045C68,0x35,0,0,0); break;
+        case 15: func_80272830(D_80045C68,D_80045C68,7,0,0,0); break;
+        case 6: func_80272830(D_80045C68,D_80045C68,0x1F,0,0,0); break;
     }
     actor = ((Entry *)D_80045930)[request->type].actor;
     if (actor && FIELD(s32, FIELD(void *, actor, 0x88), 0x18) == 1) {
