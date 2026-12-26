@@ -104973,14 +104973,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:14f27cbfad9441bd3fd78a57e8219024342b0c14d51839507a43de42b20f7eb9"
  },
  {
-  "function": "func_802BA800",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing unclaimed-in-practice to keep the queue clear. Current draft is m2c output with broken loop structure. Next step: rebuild the 6-byte record loop from the target assembly, starting from the saved best.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425369.0566776,
-  "score_before": 5765,
-  "score_after": 5765
- },
- {
   "function": "func_8025B6C0",
   "text": "Replaced the invented __repair_store_halfword shim with a plain u16 store and declared D_8007DB98/D_8002D2B4 as extern. Revision 87f61cfb5c91d8c91777 scores 1635 (was 1639); the draft now compiles cleanly. Remaining diff: target loads D_80074BF4 with lui $v0 then lw $v0,%lo($v0) in the entry block; candidate uses lui $v1 and a separate addiu $s2,$v1,%lo(D_80074BF4) for the &D_80074BF4 pointer (var_v0 alias), which shifts the saved-register order (target saves $s2 at 0x18 then $s3 at 0x1c; candidate saves $s3 first). Also the target keeps lh $s3,0x14(arg0) live at entry, which the candidate loads later.",
   "by": "claude-haiku-low-38",
@@ -110394,14 +110386,6 @@
   "score_after": 6304
  },
  {
-  "function": "func_802BA800",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released at low effort without a new draft. Read the target start: loads 3 f32 from a record at arg3 field 8 index (lwc1 0/4/8), takes fabs of each, and picks a dominant axis with c.le.s/c.lt.s branches; the selected axis index goes in $v1 (0, 1 or 2) with a branch-condition bit in $a1. The saved m2c draft has broken loop structure (for(;;) mixed with break/continue, duplicated do-while(0) wrappers, undeclared var_a2/var_v1_2 typing). Next step: rewrite the axis selection as a plain if/else chain on fabsf values, then the 6-byte record loop as a single do/while over the count from arg3, and compile.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796611240.5177166,
-  "score_before": 5765,
-  "score_after": 5765
- },
- {
   "function": "func_802CAC7C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released at low effort to keep the queue clear. The candidate (rev 852f2165a442a216c615) does not compile: cc1 exit 33 with D_8002DBE8 and D_80075568 undeclared at func.sn.i:259/261, even though the extern list declares them. Check the extern list is emitted before the function. Next step: fix the extern block so the candidate compiles, then replace the raw D_80075598 + 4 pointer arithmetic with a typed struct and compile against the saved best (2841).",
   "by": "claude-haiku-low-38",
@@ -112205,15 +112189,6 @@
   "created_at": 1796630649.167349,
   "score_before": 7085,
   "score_after": 7085
- },
- {
-  "function": "func_802BA800",
-  "text": "No improvement this session. Verified saved_best 6790. Tried moving var_condition_bit assignments directly into var_a1 in the dominant-axis branches: 7390, worse (bc1tl shape/register allocation). Earlier axis if/else rewrite: 8015, worse. Remaining main diff is loop-shape and empty-poly epilogue: target computes count*6-6 inline and branches to one return-1 block; candidates add reachable code and a400-ish extra addressing.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796631532.1976151,
-  "score_before": 6790,
-  "score_after": 6790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
  },
  {
   "function": "func_802721D8",
@@ -124931,15 +124906,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:32351ae7b4d33c154939bd818601835761b1f8580275e362c2c940ecd418e61a"
  },
  {
-  "function": "func_802BA800",
-  "text": "Baseline 1510 (7202713). First loop u_flag temp: inlining if(pup*dv+pvp*du<u*dv+v*du) gave 1650 but insn count 190=target (removes materialized bool addiu v0,1/move v0,zero/bnez). Then inline indexes pv[prev->v*3] etc gave 2185 (CSE keeps idx loads, worse regalloc). Target loop: both lhu idx loads upfront per component (prev->v->$v0, cur->v->$a0), *3 via sll1+addu then sll1, pu addr in $a1/$a0 ($t2), pv in $t1; float order dv first, u*dv early ($f3=$f12*$f6) before pu loads, then du, v*du, pup*dv, pvp*du, c.lt.s $f0,$f3. Remaining diffs are regalloc/order in both loops; else-branch separate a_b1/__repair_phase_b vars likely wrong - original probably shared a/b temps like first loop.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796879479.1370914,
-  "score_before": 1550,
-  "score_after": 1550,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
- },
- {
   "function": "func_8029EBBC",
   "text": "Cannot get closer in C: baseline 900 diffs are solely the 9 extra SN64 divmodsi4 trap insns around signed % cnt (target bare div/mfhi); signed %4 already matches target sra sequence. Unsigned variants 2530/1785 and &3 1785 all worse. Needs compiler-profile change, not C.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -130865,15 +130831,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:07ad221f50a4c8ac0bb8e938922598654272319badc8690033c438718aa02aa3"
  },
  {
-  "function": "func_802BA800",
-  "text": "Auto-released at cap with saved 1510. Target dominant-axis selection and both traversal setups agree. Both loop bodies need queryU=u*dv issued before U coordinate loads, and queryV before the two edge products. Broad product-temp rewrite across both loops scored 2020 with either index timing. First-loop direct float comparison scored 1525; shared goto failure path scored 1685. Next step: on saved revision 7202713dcb232ea5c528, combine first-loop direct comparison with one early queryU temp written immediately after dv, preserving other variable lifetimes and existing reverse loop.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796969572.1771328,
-  "score_before": 1510,
-  "score_after": 1510,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
- },
- {
   "function": "func_80223F4C",
   "text": "Saved best revision 5a3e318be27c0ab8fa23 rechecked 530. Separate short-lived initial handle from matrix handle scored 648. Reassigning dead obj as each command pointer 808 (718 when advanced for the next call). Conventional m++ local command pointer and passing incremented m scored 738 and shrank frame to 0x78. Target needs both the original list pointer in s0 and its pre-call copy in s4. Next step: keep existing dl_n and m source, use a Gfx packet helper called with m++ and keep (dl_n + 1) at func_802234F4; test first list only and inspect whether the helper restores the move and delay slot.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -134957,15 +134914,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b4696ce5420dfeaef8640c891a74d7873e305b36fdef70b4bae640db1805eb18"
- },
- {
-  "function": "func_802BA800",
-  "text": "Score 100; 20 register-only diffs. Tried phase_dv/phase_pup split -> 150 worse. Target dv f6/queryU f3/pup f5; best dv f5/queryU f6/pup f3.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797488975.627461,
-  "score_before": 605,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
  },
  {
   "function": "func_8024D0B0",
@@ -143511,5 +143459,57 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_802BA800",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; releasing unclaimed-in-practice to keep the queue clear. Current draft is m2c output with broken loop structure. Next step: rebuild the 6-byte record loop from the target assembly, starting from the saved best.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425369.0566776,
+  "score_before": 5765,
+  "score_after": 5765
+ },
+ {
+  "function": "func_802BA800",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released at low effort without a new draft. Read the target start: loads 3 f32 from a record at arg3 field 8 index (lwc1 0/4/8), takes fabs of each, and picks a dominant axis with c.le.s/c.lt.s branches; the selected axis index goes in $v1 (0, 1 or 2) with a branch-condition bit in $a1. The saved m2c draft has broken loop structure (for(;;) mixed with break/continue, duplicated do-while(0) wrappers, undeclared var_a2/var_v1_2 typing). Next step: rewrite the axis selection as a plain if/else chain on fabsf values, then the 6-byte record loop as a single do/while over the count from arg3, and compile.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796611240.5177166,
+  "score_before": 5765,
+  "score_after": 5765
+ },
+ {
+  "function": "func_802BA800",
+  "text": "No improvement this session. Verified saved_best 6790. Tried moving var_condition_bit assignments directly into var_a1 in the dominant-axis branches: 7390, worse (bc1tl shape/register allocation). Earlier axis if/else rewrite: 8015, worse. Remaining main diff is loop-shape and empty-poly epilogue: target computes count*6-6 inline and branches to one return-1 block; candidates add reachable code and a400-ish extra addressing.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796631532.1976151,
+  "score_before": 6790,
+  "score_after": 6790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
+ },
+ {
+  "function": "func_802BA800",
+  "text": "Baseline 1510 (7202713). First loop u_flag temp: inlining if(pup*dv+pvp*du<u*dv+v*du) gave 1650 but insn count 190=target (removes materialized bool addiu v0,1/move v0,zero/bnez). Then inline indexes pv[prev->v*3] etc gave 2185 (CSE keeps idx loads, worse regalloc). Target loop: both lhu idx loads upfront per component (prev->v->$v0, cur->v->$a0), *3 via sll1+addu then sll1, pu addr in $a1/$a0 ($t2), pv in $t1; float order dv first, u*dv early ($f3=$f12*$f6) before pu loads, then du, v*du, pup*dv, pvp*du, c.lt.s $f0,$f3. Remaining diffs are regalloc/order in both loops; else-branch separate a_b1/__repair_phase_b vars likely wrong - original probably shared a/b temps like first loop.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796879479.1370914,
+  "score_before": 1550,
+  "score_after": 1550,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
+ },
+ {
+  "function": "func_802BA800",
+  "text": "Auto-released at cap with saved 1510. Target dominant-axis selection and both traversal setups agree. Both loop bodies need queryU=u*dv issued before U coordinate loads, and queryV before the two edge products. Broad product-temp rewrite across both loops scored 2020 with either index timing. First-loop direct float comparison scored 1525; shared goto failure path scored 1685. Next step: on saved revision 7202713dcb232ea5c528, combine first-loop direct comparison with one early queryU temp written immediately after dv, preserving other variable lifetimes and existing reverse loop.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796969572.1771328,
+  "score_before": 1510,
+  "score_after": 1510,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
+ },
+ {
+  "function": "func_802BA800",
+  "text": "Score 100; 20 register-only diffs. Tried phase_dv/phase_pup split -> 150 worse. Target dv f6/queryU f3/pup f5; best dv f5/queryU f6/pup f3.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797488975.627461,
+  "score_before": 605,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d16f323eece3c10680fcf3ccb2eb3cb5a1cd4f4d69d5fefee4179d45bfceda62"
  }
 ]

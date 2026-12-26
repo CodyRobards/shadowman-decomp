@@ -76,20 +76,19 @@ f32 __repair_phase_queryU;
         cur = &D_80061A10->idx[poly->first];
         prev = cur + (poly->count - 1);
         for (; i != -1; i--) {
-            a = prev->v * 3;
+{ f32 qu, qv, qs;            a = prev->v * 3;
             pvp = pv[a];
             dv = pvp - (f32)pv[(cur->v * 3)];
             pup = pu[a];
-            queryU = u * dv;
+            qu = u * dv;
             du = (f32)pu[(cur->v * 3)] - pup;
-            do { queryV = v * du;
-            querySum = queryV;
-            querySum += queryU;
-            if ((pup * dv + pvp * du) < querySum) {
+            qv = v * du;
+            qs = qu + qv;
+            if ((pup * dv + pvp * du) < qs) {
                 return 0;
             }
-            prev = cur;
-            cur++; } while (0);
+}            prev = cur;
+            cur++; 
         }
     } else {
         i--;
@@ -113,3 +112,4 @@ f32 __repair_phase_queryU;
     }
     return 1;
 }
+
