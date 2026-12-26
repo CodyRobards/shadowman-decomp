@@ -122774,15 +122774,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c3f74ad81b2bbd802f273c65ef85c7a2be96348f1537e1d51d5738c1b95106d0"
  },
  {
-  "function": "func_80283BE0",
-  "text": "Best rechecked candidate score 750, 373 instructions. Main function logic and switches reconstructed, but remaining layout discrepancy around actor fields: target state byte is offset 0x3B and candidate emits offset 0x3C for switch; same mismatch for an inner state check. Correcting field order by moving state earlier regressed score to 1200 because it shifted several other fields (0x40 etc), then restoring original layout returns score 750. Only measured meaningful edit: keep mode at 0x38, state should likely be distinct actor byte at 0x3B without disrupting offsets; assess struct padding/field names carefully. Target additionally accesses display/data pointer at 0x214D00 while candidate materializes global Actor* address; likely jump table relocation/data declaration interaction. Last compile did not improve and hit 3/4 move-on. Next step: model actor layout with explicit fields/padding based on matched helpers, and correct global jump table declaration/data mapping before attempting full rewrite.",
-  "by": "opencode-gpt-6-luna-low-1",
-  "created_at": 1796849048.91842,
-  "score_before": 870,
-  "score_after": 750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:73b1c2291989261d7f5c3951eb4f9cdd528643fbc08a251624c2cccc3322818d"
- },
- {
   "function": "func_8025F550",
   "text": "Inherited candidate rechecked at 890, 97.5% match. One full compile rewrite only reached 920; changing `u8 item` to `s32 item` worsened to 2680 due changed loop/index code. Best source should remain the inherited saved candidate. Original handoff idea remains untested: use a separate s32 row-start index/local for table addressing while keeping `u8 item`, or experiment with cast placement/volatile to remove redundant `andi $v1,$s1,0xff`; also try loading D_8007DC06 before computing scale as target loads it earlier. Main persistent mismatch starts at D_8007DC06 load order; remaining differences mainly register allocation and loop arithmetic.\nFull recompile of unchanged source measured 920; changing item from u8 to s32 scored 2680 and altered loop/index code; neither improved on saved 890.\nTarget uses move $s0,$s1 and avoids repeated andi $v1,$s1,0xff; there are also ordering differences around D_8007DC06 and register allocation. Saved best is still 890.",
   "by": "opencode-gpt-6-luna-low-1",
@@ -123526,15 +123517,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
- },
- {
-  "function": "func_80283BE0",
-  "text": "Target: state byte at 0x3B (lbu $v1, 0x3b($a1) in case-2 check), mode at 0x38. Swapping struct fields to mode(0x38),pad39[2],state(0x3B),oldMode(0x3C) keeps index at 0x40 and matched the target's byte offsets, but scored 1555 vs saved best 750 because GCC merged `AF->mode==1 && AF->state==2` into one word load + mask (lui 0xff00/ori 0xff, lw 0x38, and) while the target emits two separate lbu \u2014 the source likely used nested ifs. Untested next step: apply BOTH the field swap AND rewrite the case-2 check as `if (AF->mode == 1) { if (AF->state == 2) { ... } }`, then compare the remaining ~11 diff rows (first row: target loads D_00214D00 where candidate loads AF/D_8007AFF8 \u2014 verify which pointer the prologue uses).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796859327.4528015,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:73b1c2291989261d7f5c3951eb4f9cdd528643fbc08a251624c2cccc3322818d"
  },
  {
   "function": "func_80296840",
@@ -143511,5 +143493,23 @@
   "score_before": 3255,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
+ },
+ {
+  "function": "func_80283BE0",
+  "text": "Best rechecked candidate score 750, 373 instructions. Main function logic and switches reconstructed, but remaining layout discrepancy around actor fields: target state byte is offset 0x3B and candidate emits offset 0x3C for switch; same mismatch for an inner state check. Correcting field order by moving state earlier regressed score to 1200 because it shifted several other fields (0x40 etc), then restoring original layout returns score 750. Only measured meaningful edit: keep mode at 0x38, state should likely be distinct actor byte at 0x3B without disrupting offsets; assess struct padding/field names carefully. Target additionally accesses display/data pointer at 0x214D00 while candidate materializes global Actor* address; likely jump table relocation/data declaration interaction. Last compile did not improve and hit 3/4 move-on. Next step: model actor layout with explicit fields/padding based on matched helpers, and correct global jump table declaration/data mapping before attempting full rewrite.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796849048.91842,
+  "score_before": 870,
+  "score_after": 750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:73b1c2291989261d7f5c3951eb4f9cdd528643fbc08a251624c2cccc3322818d"
+ },
+ {
+  "function": "func_80283BE0",
+  "text": "Target: state byte at 0x3B (lbu $v1, 0x3b($a1) in case-2 check), mode at 0x38. Swapping struct fields to mode(0x38),pad39[2],state(0x3B),oldMode(0x3C) keeps index at 0x40 and matched the target's byte offsets, but scored 1555 vs saved best 750 because GCC merged `AF->mode==1 && AF->state==2` into one word load + mask (lui 0xff00/ori 0xff, lw 0x38, and) while the target emits two separate lbu \u2014 the source likely used nested ifs. Untested next step: apply BOTH the field swap AND rewrite the case-2 check as `if (AF->mode == 1) { if (AF->state == 2) { ... } }`, then compare the remaining ~11 diff rows (first row: target loads D_00214D00 where candidate loads AF/D_8007AFF8 \u2014 verify which pointer the prologue uses).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796859327.4528015,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:73b1c2291989261d7f5c3951eb4f9cdd528643fbc08a251624c2cccc3322818d"
  }
 ]
