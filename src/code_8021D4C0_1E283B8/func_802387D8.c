@@ -25,6 +25,7 @@ static inline void dot387D8(s8 *n, f32 *d, f32 *out, f32 k) {
     *out *= k;
 }
 void func_802387D8(Obj387D8 *obj) {
+    s16 loop_literal0;
     Vtx387D8 *v = obj->model->verts;
     s32 n;
     f32 d0;

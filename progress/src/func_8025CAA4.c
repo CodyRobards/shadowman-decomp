@@ -41,21 +41,34 @@ void func_8025CAA4(void) {
         }
     }
     switch (D_80074BB0) {
-    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 16:
+    case 17:
+    case 18:
+    case 19:
         func_8026E26C(0x11);
         break;
-    case 1:
+    case 4:
+    case 5:
         func_8026E26C(0x10);
         break;
-    case 2:
+    case 6:
+    case 7:
+    case 8:
+    case 10:
+    case 11:
+    case 13:
+    case 15:
         func_8026E26C(0x12);
         break;
-    case 3:
-    case 4:
-    case 20:
+    case 0:
         if (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3) {
             D_80074BB0 = 0x10;
         }
+        break;
+    case 20:
         break;
     }
     func_8025BF90(D_80074BB0);

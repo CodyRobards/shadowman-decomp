@@ -36,6 +36,7 @@ void func_8023E7C4(u8 *arg0, u8 *arg1) {
                 t = q->z;
                 if (t < minZ) minZ = t;
                 if (maxZ < t) maxZ = t;
+                p += 16;
                 i++;
             } while (i < n);
         }

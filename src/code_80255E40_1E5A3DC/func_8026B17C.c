@@ -189,7 +189,7 @@ void func_8026B17C(void *arg0)
               {
                 *((f32 *) (((s8 *) temp_s0_2) + 0x20)) = (f32) (func_80113AD0() % 360);
               }
-              func_8026B75C(temp_s4, temp_s0_2, var_a0);
+              do { func_8026B75C(temp_s4, temp_s0_2, var_a0); } while (0);
               if ((*((u8 *) (((s8 *) temp_s1) + 0))) == 3)
               {
                 *((s32 *) (((s8 *) temp_s0_2) + 0x80)) += (*((u8 *) (((s8 *) temp_s1) + 0xF))) * 0x10;
@@ -201,7 +201,8 @@ void func_8026B17C(void *arg0)
               {
                 continue;
               }
-            }
+                  }
+    }
             break;
           }
 

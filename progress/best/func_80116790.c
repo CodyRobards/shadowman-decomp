@@ -41,6 +41,7 @@ void func_80116790(Thread *thread, s32 id, s32 entry, s32 arg, s32 stack, s32 pr
     thread->sp = sp;
     mask = func_80118330();
     D_800285DC = thread;
-    thread->allNext = D_800285DC;
+    head = D_800285DC;
+    thread->allNext = head;
     do { func_80118350(mask); } while (0);
 }

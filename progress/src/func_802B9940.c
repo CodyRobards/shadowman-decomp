@@ -1,0 +1,57 @@
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct { f32 cur; f32 total; } Timer;
+typedef struct { u8 pad0[0x3E]; s16 count; } Model;
+typedef struct { s32 unk0; u8 pad4[4]; s32 unk8; u8 padC[4]; u32 type; u8 pad14[2]; u8 unk16; u8 pad17[0xD]; Timer *timer; } Effect;
+typedef struct { u8 pad0[0x10C]; Model *model; } Actor;
+extern f32 D_8007DB88[];
+s8 *func_8011BA20(void *, s32, s32);
+f32 func_8022EBE8(f32);
+f32 func_8022EC3C(f32);
+void func_8023E724(void *, s32, void *, void *);
+s32 func_80299D50(s32, Vec3 *, Vec3 *, f32, f32, s32);
+void func_802BA2B0(s32, s32, s32);
+void func_802B9940(Effect *arg0, Actor *arg1) {
+    if (arg0->unk16 == 1) {
+        Vec3 offset;
+        Vec3 pos;
+        Vec3 dir;
+        Timer *timer;
+        Model *model;
+        s32 count;
+        s32 i;
+
+        func_8011BA20(&offset, 0, sizeof(Vec3));
+        func_8011BA20(&dir, 0, sizeof(Vec3));
+        timer = arg0->timer;
+        model = arg1->model;
+        if (timer->cur > 0.0f) {
+            if (model != NULL) {
+                count = model->count - timer->cur * model->count / timer->total;
+                if (count < 0) {
+                    count = 0;
+                }
+                if (count > model->count) {
+                    count = model->count;
+                }
+                for (i = 0; i < count; i++) {
+                    dir.x = func_8022EBE8(2.0f);
+                    dir.y = func_8022EC3C(2.0f);
+                    dir.z = func_8022EBE8(2.0f);
+                    func_8023E724(model, i, &offset, &pos);
+                    switch (arg0->type) {
+                    case 1:
+                        func_80299D50(0x4B, &pos, &dir, func_8022EC3C(8.0f) + 1.4f, func_8022EC3C(0.1f) + 0.2f, 1);
+                        break;
+                    case 2:
+                    case 3:
+                        func_80299D50(3, &pos, &dir, func_8022EC3C(8.0f) + 1.4f, func_8022EC3C(0.1f) + 0.2f, 1);
+                        break;
+                    }
+                }
+            }
+            timer->cur -= D_8007DB88[1];
+        }
+    } else {
+        func_802BA2B0(4, arg0->unk0, arg0->unk8);
+    }
+}

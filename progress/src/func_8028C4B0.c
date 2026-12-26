@@ -92,7 +92,7 @@ void func_8028C4B0(void) {
         func_8028C94C();
     }
     if ((s16)D_212078[D_8007AFF8->m40].m4 / 2 >= D_8007AFF8->m5A) {
-        D_8007AFF8->mC0 = *(f32 *)0x215350;
+        D_8007AFF8->mC0 = 1.0f;
     }
     func_80270E5C();
     D_8006A4FC->m64->mC = 0;
@@ -100,47 +100,37 @@ void func_8028C4B0(void) {
     D_8006A4FC->m64->m10 = 0;
     func_8023B094(D_8006A4FC);
     switch (D_8007AFF8->m3B) {
-    case 0:
+    case 1:
         func_80270090(2);
         break;
-    case 1:
+    case 2:
         func_8028C79C();
         break;
-    case 2:
+    case 12:
         func_80274A90(2, D_8003632C, 1);
         break;
-    case 3:
+    case 0:
         func_80271F88(0, 100);
-    case 4:
         if (func_80272100(D_8007AFF8->m3B) == 1) {
             func_802D2B40(15);
         }
         break;
-    case 5:
+    case 14:
         D_8007AFF8->m44 &= ~0x2000;
         func_80270090(2);
         break;
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-        break;
     }
     a = D_8007AFF8->m84;
-    a += *(f32 *)0x215394;
+    a += 180.0f;
     D_8007AFF8->mB8 = D_8006A4FC->m1C;
     if (a < 0.0f) {
-        a += *(f32 *)0x215398;
+        a += 360.0f;
     }
-    lim = *(f32 *)0x21539C;
+    lim = 360.0f;
     if (lim < a) {
         a -= lim;
     }
     D_8006A4FC->m1C = a;
     func_8023B094(D_8006A4FC);
 }
+

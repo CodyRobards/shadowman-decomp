@@ -31,12 +31,12 @@ s32 func_802D1F64(void *arg0, s16 arg1) {
         case 4:
             func_802D62B0(q);
             break;
-        case 5:
-            func_8022F17C(q[7]);
-            break;
-        case 6:
         case 7:
+        case 36:
+        case 44:
+        case 45:
         case 50:
+            func_8022F17C(q[7]);
             break;
         }
         n++;

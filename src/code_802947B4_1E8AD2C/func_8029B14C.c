@@ -49,6 +49,7 @@ f32 __repair_phase_fs;
 
     r = func_80296BC0(arg0, 0, &D_80036D98);
     if (r != 0) {
+        temp = *(f32 *)0x215B54;
         c50 = *(f32 *)0x215B50;
         temp = *(f32 *)0x215B54;
         c54 = temp;

@@ -8,18 +8,18 @@ extern E802C24F0 D_00209890[];
 f32 func_802C24F0(s32 arg0) {
     s32 q;
     switch (arg0) {
-    case 2:
+    case 7: case 25:
         if (D_00209890[D_80074BB0].flag == 0) { extern O802C24F0 *D_002177F4; return D_002177F4->b * D_002177F4->a; }
         q = func_80268AF8(4) / 1000;
-        return (OBJ(0x217834)->b * (f32)q + *(f32 *)0x218374) * OBJ(0x217834)->a;
-    case 3: RET(0x217814)
-    case 4: RET(0x217914)
-    case 5: RET(0x217854)
-    case 6: RET(0x2178D4)
-    case 7: RET(0x217954)
-    case 8: RET(0x217994)
-    case 9: RET(0x2179D4)
-    case 30: RET(0x2179B4)
+        return (OBJ(0x217834)->b * (f32)q + 40.0f) * OBJ(0x217834)->a;
+    case 26: RET(0x217814)
+    case 3: RET(0x217914)
+    case 11: RET(0x217854)
+    case 18: RET(0x2178D4)
+    case 2: RET(0x217954)
+    case 30: RET(0x217994)
+    case 12: RET(0x2179D4)
+    case 13: RET(0x2179B4)
     default: return 0.0f;
     }
 }

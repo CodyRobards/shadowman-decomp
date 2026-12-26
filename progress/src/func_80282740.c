@@ -54,31 +54,31 @@ void func_80282740(void) {
             if (func_80108B30() == 0) {
                 D_8007AFF8->unk9C -= D_80052776;
             }
-        } else if (dist < *(f32 *)0x214C00 && (D_8007AFF8->unk48 & 2)) {
+        } else if (dist < 2250000.0f && (D_8007AFF8->unk48 & 2)) {
             if (func_802D3708() == 1 && func_80108B30() == 0) {
                 D_8007AFF8->unk9C = 500;
                 func_8023DF7C(D_8006A4FC, D_8007AFF8->unk10C, 1, 0, 0, 2);
                 switch (func_80113AD0() % 6) {
-                case 0:
+                case 1:
                     func_80108AAC(0x36, 0x3F, 0x7FFF);
                     break;
-                case 1:
+                case 2:
                     func_80108AAC(0x37, 0x3F, 0x7FFF);
                     break;
-                case 2:
+                case 3:
                     func_80108AAC(0x3A, 0x3F, 0x7FFF);
                     break;
-                case 3:
+                case 4:
                     func_80108AAC(0x39, 0x3F, 0x7FFF);
                     break;
-                case 4:
+                case 5:
                     func_80108AAC(0x38, 0x3F, 0x7FFF);
                     break;
-                case 5:
+                case 0:
                     break;
                 }
             }
-        } else if (*(f32 *)0x214C20 < dist) {
+        } else if (6250000.0f < dist) {
             D_8007AFF8->unk9C = 0;
         }
 

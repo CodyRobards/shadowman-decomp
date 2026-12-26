@@ -221,7 +221,8 @@ MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face,
     MeshVtx *start;
     s16 lastTex;
     u8 count;
-    u8 tex;
+    u8 tex_1;
+    s32 tex_2;
     batch = NULL;
     do { lastTex = -1; } while (0);
     count = 32;
@@ -236,15 +237,15 @@ MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face,
                 batch = gfx++;
                 start = vtx;
             }
-            tex = face->material;
-            loadImage(&gfx, tex, lastTex, mode);
-            lastTex = tex;
+            tex_1 = face->material;
+            loadImage(&gfx, tex_1, lastTex, mode);
+            lastTex = tex_1;
             if (fixed) {
                 addFaceFixed(&gfx, &vtx, mesh, face, count);
             } else {
                 addFaceXform(&gfx, &vtx, mesh, face, count);
             }
-            count += face->count;
+            tex_2 = face->count; count += tex_2;
         }
     }
     {

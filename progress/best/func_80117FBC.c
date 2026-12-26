@@ -17,19 +17,18 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80117FBC(s32 **arg0, void *arg1) {
-    void *__repair_hdr_arg1 = arg1;
     s32 unset_t9;
     s32 *var_t8;
     s32 temp_t7;
 
     var_t8 = *arg0;
-    temp_t7 = M2C_FIELD(__repair_hdr_arg1, s32 *, 4);
+    temp_t7 = M2C_FIELD(arg1, s32 *, 4);
     if (M2C_FIELD(var_t8, s32 *, 4) >= temp_t7) {
         do {
             var_t8 = *var_t8;
         } while (M2C_FIELD(*var_t8, s32 *, 4) >= temp_t7);
     }
     *(s32 *)unset_t9 = arg1;
-    M2C_FIELD(__repair_hdr_arg1, s32 *, 0) = (s32) *(s32 *)unset_t9;
-    M2C_FIELD(__repair_hdr_arg1, s32 ***, 8) = arg0;
+    M2C_FIELD(arg1, s32 *, 0) = (s32) *(s32 *)unset_t9;
+    M2C_FIELD(arg1, s32 ***, 8) = arg0;
 }

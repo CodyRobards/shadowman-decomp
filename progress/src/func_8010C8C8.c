@@ -28,9 +28,9 @@ s16 func_8010C8C8(f32 *pos, f32 radius)
         i = count;
         obj = &D_80036944[count - 1];
         if (i != 0) {
-            f32 c1 = *(f32 *)0x101FD8;
-            f32 c2 = *(f32 *)0x101FDC;
-            f32 c3 = *(f32 *)0x101FE0;
+            f32 c1 = 50.0f;
+            f32 c2 = -150.0f;
+            f32 c3 = 150.0f;
             do {
                 i--;
                 dy = pos[1] - (obj->y + c1);

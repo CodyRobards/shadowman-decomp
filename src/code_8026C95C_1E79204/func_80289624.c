@@ -4,13 +4,10 @@ extern void func_8027003C(char *);
 extern void func_8027006C(void);
 extern s32 func_8027206C(s32, s32);
 extern void *D_8007AFF8;
-void func_80289624(char *arg0) {
-    s32 bits;
-    s32 *p;
+
+void func_80289624(s8 *arg0) {
     func_8027003C(arg0);
-    bits = 0x22088;
-    p = (s32 *) D_8007AFF8;
-    p[0x44 / 4] |= bits;
+    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x22088);
     func_8027206C(0, 0x4B);
     func_8027006C();
 }

@@ -47,7 +47,9 @@ void func_8022ECC0(s16 arg0, s16 arg1) {
         vp = tab1 + D_8002C240;
         vp->vscale[2] = 0x3FF;
         vp->vtrans[3] = 0;
+        vp->vscale[1] = height + (height * 1);
         vp->vtrans[2] = 0;
+        vp->vtrans[1] = (height + (height * 1)) - (y + (y * 1));
         vp->vscale[3] = 0;
         vp->vscale[0] = width + (width * 1);
         vp->vtrans[0] = width + (width * 1);

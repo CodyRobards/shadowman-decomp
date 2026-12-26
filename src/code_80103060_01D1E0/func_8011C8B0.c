@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 extern u8 D_8002BF81[];
 extern u8 D_8002C0C0[];

@@ -20,6 +20,28 @@
 
 
 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2999,7 +3021,7 @@ typedef struct {
 
 
 void    alHeapInit(ALHeap *hp, u8 *base, s32 len);
-void    *alHeapDBAlloc(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
+void    *func_8010EED0(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
 s32     alHeapCheck(ALHeap *hp);
 
 
@@ -3213,7 +3235,7 @@ typedef struct {
 
 } ALSynth;
 
-void    alSynNew(ALSynth *s, ALSynConfig *config);
+void    func_801104B0(ALSynth *s, ALSynConfig *config);
 void    alSynDelete(ALSynth *s);
 
 void    alSynAddPlayer(ALSynth *s, ALPlayer *client);
@@ -3235,7 +3257,7 @@ void    alSynSetFXMix(ALSynth *s, ALVoice *voice, u8 fxmix);
 void    alSynSetPriority(ALSynth *s, ALVoice *voice, s16 priority);
 s16     alSynGetPriority(ALSynth *s, ALVoice *voice);
 
-ALFxRef *alSynAllocFX(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
+ALFxRef *func_80113200(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
 ALFxRef alSynGetFXRef(ALSynth *s, s16 bus, s16 index);
 void    alSynFreeFX(ALSynth *s, ALFxRef *fx);
 void    alSynSetFXParam(ALSynth *s, ALFxRef fx, s16 paramID, void *param);
@@ -3824,32 +3846,6 @@ s32             alSndpGetState(ALSndPlayer *sndp);
 
 
 
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
  
 
@@ -4018,7 +4014,7 @@ typedef struct {
 void    alLoadNew(ALLoadFilter *f, ALDMANew dma, ALHeap *hp);
 Acmd    *alAdpcmPull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
 Acmd    *alRaw16Pull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
-s32     alLoadParam(void *filter, s32 paramID, void *param);
+s32     func_80119E54(void *filter, s32 paramID, void *param);
 
 typedef struct ALResampler_s {
     ALFilter            filter;
@@ -4083,7 +4079,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     alMainBusParam(void *filter, s32 paramID, void *param);
+s32     func_80112280(void *filter, s32 paramID, void *param);
 
 
 
@@ -4096,12 +4092,12 @@ typedef struct ALAuxBus_s {
 } ALAuxBus;
 
 void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
-Acmd    *func_80110B40(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     alAuxBusParam(void *filter, s32 paramID, void *param);
+Acmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+s32     func_80110C1C(void *filter, s32 paramID, void *param);
 
-void    alResampleNew(ALResampler *r, ALHeap *hp);
+void    func_8011124C(ALResampler *r, ALHeap *hp);
 Acmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
-s32     alResampleParam(void *f, s32 paramID, void *param);
+s32     func_80112470(void *f, s32 paramID, void *param);
 
 typedef struct ALSave_s {
     ALFilter            filter;
@@ -4111,7 +4107,7 @@ typedef struct ALSave_s {
 
 void    alSaveNew(ALSave *r);
 Acmd    *alSavePull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     alSaveParam(void *f, s32 paramID, void *param);
+s32     func_80012190(void *f, s32 paramID, void *param);
 
 typedef struct ALEnvMixer_s {
     ALFilter            filter;
@@ -4137,9 +4133,9 @@ typedef struct ALEnvMixer_s {
     s32                 motion;
 } ALEnvMixer;
 
-void    alEnvmixerNew(ALEnvMixer *e, ALHeap *hp);
+void    func_8011131C(ALEnvMixer *e, ALHeap *hp);
 Acmd    *alEnvmixerPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
-s32     alEnvmixerParam(void *filter, s32 paramID, void *param);
+s32     func_80111EF8(void *filter, s32 paramID, void *param);
 
 
  
@@ -4175,10 +4171,10 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *allocAudioParam(void);
+ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            collectPVoices(ALSynth *drvr);
+void            _collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -4195,24 +4191,143 @@ void            func_800978E0 (ALLowPass *lp);
 
 
 
-s32 alAuxBusParam(void *filter, s32 paramID, void *param);
 
-/* Emits this aux bus's mix commands into the audio command list, then has each source filter append its own commands; returns the advanced command pointer. */ Acmd *func_80110B40(void *filter, s16 *outBuf, s32 outCount, s32 sampleOffset,
-                   Acmd *cmdList)
+
+extern void __assert(const char *, const char *, int);
+
+
+
+
+
+
+static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
+static s32 _timeToSamplesNoRound(ALSynth *ALSynth, s32 micros);
+
+ 
+
+
+
+ 
+
+
+
+
+Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
+ 
+
+
+
+ALParam *__allocParam();
+void __freeParam(ALParam *param);
+void _collectPVoices(ALSynth *drvr);
+void _freePVoice(ALSynth *drvr, PVoice *pvoice);
+ 
+
+
+
+
+s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
+s32 _timeToSamples(ALSynth *synth, s32 micros);
+
+
+
+
+
+void func_801104B0(ALSynth *drvr, ALSynConfig *c)
 {
-    Acmd        *cmd = cmdList;
-    ALAuxBus     *bus = (ALAuxBus *)filter;
-    ALFilter    **sources = bus->sources;
     s32         i;
+    ALVoice     *vv;
+    PVoice      *pv;
+    ALVoice     *vvoices;
+    PVoice      *pvoices;
+    ALHeap      *hp = c->heap;
+    ALSave      *save;
+    ALFilter    *sources;
+    ALParam     *params;
+    ALParam     *paramPtr;
 
-    {	Acmd *_a = (Acmd *) cmd++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1728   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
-    {	Acmd *_a = (Acmd *) cmd++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   2048   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
+    drvr->head            = 0 ;
+    drvr->numPVoices      = c->maxPVoices;
+    drvr->curSamples      = 0;
+    drvr->paramSamples    = 0;
+    drvr->outputRate      = c->outputRate;
+    drvr->maxOutSamples   = 160 ;
+    drvr->dma             = (ALDMANew) c->dmaproc;
 
-    for (i = 0; i < bus->sourceCount; i++) {
-        cmd = (sources[i]->handler)(sources[i], outBuf, outCount, sampleOffset,
-                                    cmd);
+    save = func_8010EED0(0, 0,( hp ),(  1 ),(  sizeof(ALSave) )) ;
+    alSaveNew(save);
+    drvr->outputFilter = (ALFilter *)save;
+
+     
+
+
+
+    drvr->auxBus = func_8010EED0(0, 0,( hp ),(  1 ),(  sizeof(ALAuxBus) )) ;
+    drvr->maxAuxBusses = 1;
+    sources = func_8010EED0(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
+    alAuxBusNew(drvr->auxBus, sources, c->maxPVoices);
+
+     
+
+
+    drvr->mainBus = func_8010EED0(0, 0,( hp ),(  1 ),(  sizeof(ALMainBus) )) ;
+    sources = func_8010EED0(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
+    alMainBusNew(drvr->mainBus, sources, c->maxPVoices);
+
+    if (c->fxType != 0 ){
+         
+
+
+        func_80113200(drvr, 0, c, hp);
+    } else
+         
+
+
+    	func_80112280(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
+
+     
+
+
+    drvr->pFreeList.next = 0;
+    drvr->pFreeList.prev = 0;
+    drvr->pLameList.next = 0;
+    drvr->pLameList.prev = 0;
+    drvr->pAllocList.next = 0;
+    drvr->pAllocList.prev = 0;
+
+    pvoices = func_8010EED0(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(PVoice) )) ;
+    for (i = 0; i < c->maxPVoices; i++) {
+        pv = &pvoices[i];
+        alLink((ALLink *)pv, &drvr->pFreeList);
+        pv->vvoice = 0;
+
+        alLoadNew(&pv->decoder, drvr->dma, hp);
+        func_80119E54(&pv->decoder, AL_FILTER_SET_SOURCE, 0);
+
+        func_8011124C(&pv->resampler, hp);
+        func_80112470(&pv->resampler, AL_FILTER_SET_SOURCE, &pv->decoder);
+
+        func_8011131C(&pv->envmixer, hp);
+        func_80111EF8(&pv->envmixer, AL_FILTER_SET_SOURCE, &pv->resampler);
+
+        func_80110C1C(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
+
+        pv->channelKnob   = (ALFilter *)&pv->envmixer;
     }
 
-    return cmd;
+    func_801131C0(save, AL_FILTER_SET_SOURCE, drvr->mainBus);
+
+     
+
+
+    params = func_8010EED0(0, 0,( hp ),(  c->maxUpdates ),(  sizeof(ALParam) )) ;
+    drvr->paramList = 0;
+    for (i = 0; i < c->maxUpdates; i++) {
+        paramPtr= &params[i];
+        paramPtr->next = drvr->paramList;
+        drvr->paramList = paramPtr;
+    }
+
+    drvr->heap = hp;
 }
 

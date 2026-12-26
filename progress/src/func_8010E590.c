@@ -1,7 +1,7 @@
-typedef struct { f32 x, y, z; } V8010E590;
+typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
-    V8010E590 pos;
-    V8010E590 dir;
+    Vec3 pos;
+    Vec3 dir;
     s32 bone;
     f32 angle;
     s32 type;
@@ -9,73 +9,49 @@ typedef struct {
     s32 fx;
     f32 a;
     f32 b;
-    f32 c;
-} A8010E590;
-typedef struct { u8 pad[0x40]; u8 *mtx; } M8010E590;
-typedef struct { u8 pad[0x40]; u8 unk40; u8 pad41[0xCB]; M8010E590 *model; } G8010E590;
+    f32 life;
+} Emitter;
+typedef struct { f32 m[3][3]; u8 pad24[0x1C]; } Bone;
+typedef struct { u8 pad0[0x40]; Bone *bones; } Model;
+typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0xCB]; Model *model; } Player;
 f64 func_8011B910(f64);
-void func_80234B70(V8010E590 *);
-void func_8023E724(M8010E590 *, s32, A8010E590 *, V8010E590 *);
-void func_802A1A98(V8010E590 *, V8010E590 *, V8010E590 *, s32, f32, f32, u32);
-void func_802A5EC4(V8010E590 *, V8010E590 *, void *, s32, s32, s32);
+void func_80234B70(Vec3 *);
+void func_8023E724(Model *, s32, Vec3 *, Vec3 *);
+void func_802A1A98(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
+void func_802A5EC4(Vec3 *, Vec3 *, void *, s32, s32, s32);
 extern u8 D_2177EC[][0x20];
-extern G8010E590 *D_8007AFF8;
+extern Player *D_8007AFF8;
 
+void func_8010E590(Emitter *e, Vec3 *target) {
+    Vec3 pos;
+    Vec3 axis;
+    Vec3 vel;
+    Vec3 d;
+    Vec3 *in;
+    f32 (*m)[3];
+    f32 x, y, z, a, b, c, p, oy, oz;
 
-void func_8010E590(A8010E590 *arg0, V8010E590 *arg1)
-{
-    V8010E590 pos;
-    V8010E590 axis;
-    V8010E590 vel;
-    V8010E590 d;
-    V8010E590 *dir;
-    f32 temp;
-    f32 temp2;
-    f32 temp3;
-    f32 temp4;
-    f32 temp5, px, py, pz;
-
-    func_8023E724(D_8007AFF8->model, arg0->bone, arg0, &pos);
-    {
-    V8010E590 *in = &arg0->dir;
-    f32 (*m)[3] = (f32 (*)[3])((arg0->bone << 6) + (s32)D_8007AFF8->model->mtx);
-    f32 ix = in->x;
-    f32 iy = in->y;
-    f32 iz = in->z;
-    f32 y = ix * m[1][0] + iy * m[1][1] + iz * m[1][2];
-    f32 x0 = ix * m[0][0];
-    f32 mx1 = m[0][1];
-    f32 mx2 = m[0][2];
-    axis.y = y;
-    axis.z = ix * m[2][0] + iy * m[2][1] + iz * m[2][2];
-    px = x0;
-    py = iy * mx1;
-    pz = iz * mx2;
-    }
-    temp5 = pos.x;
-    temp3 = arg1->x - temp5;
-    temp2 = pos.y;
-    temp = px + py;
-    d.x = temp3;
-    d.y = arg1->y - temp2;
-    temp4 = pos.z;
-    temp = temp + pz;
-    d.z = arg1->z - temp4;
-    axis.x = temp;
+    func_8023E724(D_8007AFF8->model, e->bone, &e->pos, &pos);
+    in = &e->dir;
+    m = ((Bone *)(e->bone * sizeof(Bone) + (s32)D_8007AFF8->model->bones))->m;
+    x = in->x;
+    y = in->y;
+    z = in->z;
+    a = m[0][0]; b = m[0][1]; c = m[0][2];p = x * a; axis.y = x * m[1][0] + y * m[1][1] + z * m[1][2]; axis.z = x * m[2][0] + y * m[2][1] + z * m[2][2];
+    d.x = target->x - pos.x;
+    d.y = target->y - pos.y;
+    d.z = target->z - pos.z;
+    axis.x = p + y * b + z * c;
     func_80234B70(&d);
-    if ((f32)func_8011B910(arg0->angle * *(f32 *)0x1020D0) <= __builtin_fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
-        dir = &d;
-      func_802A5EC4(&pos, dir, D_2177EC[arg0->type], 0, 1, D_8007AFF8->unk40);
+    if ((f32)func_8011B910(e->angle * 0.017453294f) <= fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
+        func_802A5EC4(&pos, &d, D_2177EC[e->type], 0, 1, D_8007AFF8->unk40);
     } else {
-        dir = &axis;
-      func_802A5EC4(&pos, dir, D_2177EC[arg0->type], 0, 1, D_8007AFF8->unk40);
+        func_802A5EC4(&pos, &axis, D_2177EC[e->type], 0, 1, D_8007AFF8->unk40);
     }
     vel.x = 0.0f;
-    vel.y = arg0->len;
+    vel.y = e->len;
     vel.z = 0.0f;
-    if (arg0->fx != -1) {
-        do { do { do { func_802A1A98(&pos, &axis, &vel, arg0->fx, arg0->a, arg0->b,
-                      (u32)arg0->c); } while (0); } while (0); } while (0);
+    if (e->fx != -1) {
+        func_802A1A98(&pos, &axis, &vel, e->fx, e->a, e->b, (u32)e->life);
     }
 }
-

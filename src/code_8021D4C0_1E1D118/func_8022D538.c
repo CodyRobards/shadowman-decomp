@@ -23,4 +23,3 @@ void func_8022D538(void)
   while ((++i) < 2);
   D_8002C11C = D_800597B4;
 }
-

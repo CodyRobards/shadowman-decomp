@@ -206,10 +206,10 @@ s32 __repair_phase_t;
             }
             break;
         case 9: {
-            f32 f = a->f1C * *(f32 *)0x1020C4;
+            f32 f = a->f1C * 0.11764707f;
             f32 n;
-            if (f > *(f32 *)0x1020C8) f = *(f32 *)0x1020C8;
-            else if (f < *(f32 *)0x1020CC) f = *(f32 *)0x1020CC;
+            if (f > 1.3f) f = 1.3f;
+            else if (f < -1.3f) f = -1.3f;
             func_8010B470(f);
             n = (f32)(s->cur->arg * s->cur->arg);
             {
@@ -225,9 +225,9 @@ s32 __repair_phase_t;
             }
             g1 = D_8006A4FC->pos;
             g1.y += D_212078[D_8007AFF8->f40].f38;
-            g2.x = g1.x + D_8006A4FC->v0 * k2;
-            g2.y = g1.y + D_8006A4FC->v1 * k2;
-            g2.z = g1.z + D_8006A4FC->v2 * k2;
+            g2.x = g1.x + D_8006A4FC->v0 * 10.0f;
+            g2.y = g1.y + D_8006A4FC->v1 * 10.0f;
+            g2.z = g1.z + D_8006A4FC->v2 * 10.0f;
             if (func_802403D4(&g1, &g2, 30.0f) != 0.0f) s->flag = 1;
             break;
         }
@@ -263,12 +263,10 @@ s32 __repair_phase_t;
             a->tm[t] = s->cur->arg;
             s->flag = 1;
             break;
-        case 15: {
-            s32 arg = s->cur->arg;
+        case 15:
+            s->flags = s->cur->arg;
             s->flag = 1;
-            s->flags = arg;
             break;
-        }
         case 16:
             switch (s->state) {
             case 0:
@@ -331,7 +329,14 @@ s32 __repair_phase_t;
             s->flag = 1;
             next = s->base + arg;
             break;
-        }
+        case 25:
+            func_8010BD70(a, a->f68->b);
+            if (func_8010C5E8(a, &D_80075568.pos, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
+            break;
+        case 26:
+            next = s->base + s->cur->arg;
+            s->flag = 1;
+            break;
         case 27:
             D_8007AFF8->f3B = 1;
             s->cur->dur = 1;
@@ -344,11 +349,11 @@ s32 __repair_phase_t;
             f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
             if (__builtin_fabsf(dx * dx + dz * dz) < s->f40 * s->f40) {
                 s->flag = 1;
-                s->f40 = 0.0f;
+                do { s->f40 = 0.0f; } while (0);
             }
         } } while (0); } while (0); } while (0);
-        c = *(Cmd *volatile *)&s->cur;
-        if (s->timer >= c->dur * 10 || s->flag == 1 || c->dur == 0xFE) {
+        c = s->cur;
+        if (s->timer >= s->cur->dur * 10 || s->flag == 1 || s->cur->dur == 0xFE) {
             s->flag = 0;
             s->timer = 0;
             s->state = 0;

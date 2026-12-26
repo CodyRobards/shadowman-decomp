@@ -1,9 +1,11 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Obj {
     u8 pad0[0x20];
     s16 f20;
-    u8 pad22[0x19];
+    u8 pad22[0xA];
+    s16 f2C;
+    u8 pad2E[0xD];
     u8 f3B;
     u8 f3C;
     u8 pad3D[3];
@@ -136,7 +138,7 @@ void func_80290BE0(void) {
     if (!func_8026F8FC()) return;
     func_80270E5C();
     func_80272260();
-    f = *(f32 *)0x215710;
+    f = -90.0f;
     D_8007B264 = f;
     D_8007B268 = f;
     D_8007B26C = f;
@@ -160,6 +162,7 @@ void func_80290BE0(void) {
                     D_8007AFF8->fCC = *(f32 *)0x215714;
                     func_80270090(0xB);
                 }
+            }
             }
         } else {
             p->fCC = cc - (f32)D_80052770[1];
@@ -293,7 +296,7 @@ L27C:
             break;
         }
         if ((D_8004EC88[0] == (s32)D_8006A4FC || D_8004EC88[1] == (s32)D_8006A4FC)
-            && D_8007AFF8->f80 < *(f32 *)0x215788
+            && D_8007AFF8->f80 < 422500.0f
             && (D_8002D420 & 0x1800020)) {
             D_8007AFF8->fC8 += (f32)D_80052770[1];
             if (*(f32 *)0x21578C < D_8007AFF8->fC8) {
@@ -312,7 +315,7 @@ L27C:
         } else {
             D_8007AFF8->fC8 = 0;
         }
-        if (D_8007AFF8->fC8 < *(f32 *)0x2157A0) {
+        if (D_8007AFF8->fC8 < 60.0f) {
             func_8026F078(0x16);
             if (func_80272354(7, D_212078[D_8007AFF8->f40].f10) == 1) break;
         }

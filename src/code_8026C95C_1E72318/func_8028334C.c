@@ -41,7 +41,7 @@ s32 *func_8028334C(void *arg0) {
         if (temp_fv0f <= temp_fv0) {
             return &D_800335DC;
         }
-        if (temp_fv0f <= (*(f32 *)((s8 *)D_8006A4FC + 0x28))) {
+        if (temp_fv0f <= (*(s32 *)((s8 *)D_8006A4FC + 0x28))) {
             return &D_800335DC;
         }
         return &D_800336BC;

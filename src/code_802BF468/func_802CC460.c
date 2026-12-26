@@ -89,6 +89,7 @@ void func_802CC460(u32 arg0) {
         do { var_s1 += 1; } while (0);
     } while (var_s1 < temp_div); }
 }
+    do { once_0 = 0; } while (0); if (once_0) goto join_0;
 }
 
 

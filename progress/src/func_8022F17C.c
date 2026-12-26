@@ -11,7 +11,6 @@ extern s32 D_8004AE38;
 extern s32 D_80075560[];
 extern S80075568 D_80075568;
 extern S80075F20 D_80075F20;
-extern f32 D_00202194;
 void func_8023B8B8(void *, s32, s32, void *, void *, s32);
 s32 func_802304E0(s32);
 void func_8022C730(s32, s32, s32);
@@ -41,13 +40,13 @@ void func_8022F17C(u8 arg0)
           } else {
             n = 0x86; idx = 0x18; n2 = 0x87;
             switch (D_80030E54) {
-            case 1: case 2: idx = 0x19; break;
-            case 3: case 4: idx = 0x1A; break;
-            case 5: case 6: idx = 0x1B; break;
-            case 7: case 8: idx = 0x1C; break;
-            case 9: case 10: idx = 0x1D; break;
-            case 11: case 12: idx = 0x1E; break;
-            case 13: case 14: case 15: idx = 0x1F; break;
+            case 1: idx = 0x19; break;
+            case 3: idx = 0x1A; break;
+            case 7: idx = 0x1B; break;
+            case 8: idx = 0x1C; break;
+            case 9: idx = 0x1D; break;
+            case 11: idx = 0x1E; break;
+            case 15: idx = 0x1F; break;
             }
           }
           func_8023B8B8(&D_8004AE38, n, n2, &D_80075568.obj, D_80075560, 0x8202);
@@ -59,7 +58,7 @@ void func_8022F17C(u8 arg0)
             func_802BFBB0(D_80075568.obj, 0.5f);
           }
           if (D_80075F20.flags & 0x400) {
-            func_802BFAE8(*(f32 *)0x202194);
+            func_802BFAE8(2.0f);
           }
         }
         break;
@@ -68,3 +67,4 @@ void func_8022F17C(u8 arg0)
     }
   }
 }
+

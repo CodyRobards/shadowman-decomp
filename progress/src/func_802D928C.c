@@ -51,10 +51,8 @@ void func_802D928C(void *arg0) {
     case 5:
         func_802295C0(arg0, D_8007E044);
         break;
-    case 6:
-        func_802295C0(arg0, D_8007E038);
-        break;
     case 7:
+        func_802295C0(arg0, D_8007E038);
         break;
     default:
         D_8007DC15 = resp.b[3];

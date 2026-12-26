@@ -51,7 +51,7 @@ u32 func_80103660(u32 size, s32 shift, s32 arg2, s32 flags) {
                     } else {
                         D_8004AD78.used = node;
                     }
-                    node->addr = aligned;
+                    node->addr = aligned_c;
                     node->size = size;
                     node->flags |= flags;
                     D_8004AD88 = node;

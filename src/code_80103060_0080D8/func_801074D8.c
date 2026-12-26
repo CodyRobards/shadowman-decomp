@@ -3,30 +3,38 @@
 extern char D_8004B420[];
 
 s32 func_801074D8(void) {
-    s16 idx;
-    u16 cur;
-    u8 *base;
-    u8 *p;
-    u8 id;
+    u8 *__base_D_800639B0;
+char *__repair_addr;
 
-    base = D_8004B420;
-    cur = *(u16 *)(base + 0x1614);
-    *(u16 *)(base + 0x1614) = cur + 1;
-    idx = cur;
-    if ((s16)(cur + 1) >= 0x1F) {
-        *(u16 *)(base + 0x1614) = 1;
-        idx = cur;
+    s32 temp_a2;
+    s32 var_v0;
+    u16 temp_v0;
+    u16 temp_v1;
+    u8 temp_v0_2;
+    u8 temp_v0_3;
+    void *temp_v1_2;
+
+    __base_D_800639B0 = D_8004B420;
+    temp_v1 = (((Rec_func_80117538_D_800639B0 *) __base_D_800639B0)->m1C74);
+    temp_v0 = temp_v1 + 1;
+    (((Rec_func_80117538_D_800639B0 *) __base_D_800639B0)->m1C74) = temp_v0;
+    if ((s16) temp_v0 >= 0x1F) {
+        (((Rec_func_80117538_D_800639B0 *) __base_D_800639B0)->m1C74) = 1U;
     }
-    p = base + idx * 4;
-    id = p[0x1582];
-    if (id != 0xFF) {
-        base[id * 16 + 0x933] = 0xFF;
-        p[0x1582] = 0xFF;
+    var_v0 = temp_v1 << 0x10;
+    temp_a2 = var_v0 >> 0x10;
+    temp_v1_2 = (temp_a2 * 4) + __base_D_800639B0;
+    temp_v0_2 = (((Rec_func_80117538_temp_v1_2 *) temp_v1_2)->m17CA);
+    if (temp_v0_2 != 0xFF) {
+__repair_addr = (char *)(((temp_v0_2 * 0x10) + __base_D_800639B0));
+
+        M2C_FIELD(__repair_addr, u8 *, 0x933) = 0xFF;
+        (((Rec_func_80117538_temp_v1_2 *) temp_v1_2)->m17CA) = 0xFFU;
     }
-    id = p[0x1583];
-    if (id != 0xFF) {
-        base[id * 16 + 0x933] = 0xFF;
-        p[0x1583] = 0xFF;
+    temp_v0_3 = (((Rec_func_80117538_temp_v1_2 *) temp_v1_2)->m17CB);
+    if (temp_v0_3 != 0xFF) {
+        M2C_FIELD(((temp_v0_3 * 0x10) + __base_D_800639B0), u8 *, 0x933) = 0xFF;
+        (((Rec_func_80117538_temp_v1_2 *) temp_v1_2)->m17CB) = 0xFFU;
     }
-    return idx;
+    return temp_a2;
 }
