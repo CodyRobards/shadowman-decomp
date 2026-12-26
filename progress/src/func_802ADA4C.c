@@ -23,37 +23,28 @@ void func_802A6508(Obj_ADA4C *, s32);
 void func_802A6588(Obj_ADA4C *, void *);
 extern u8 D_217A0C[];
 extern u8 D_2ADCB4[];
-extern f32 D_8002D390[3][3];
+extern f32 D_8002D390[9];
 extern Vec_ADA4C D_80036DD8;
 extern Obj_ADA4C *D_8007BD4C;
 extern s32 D_8007BD68;
-inline static void mul_ADA4C(Vec_ADA4C *out, Vec_ADA4C *in, f32 (*m)[3])
+inline static void mul_ADA4C(Vec_ADA4C *out, Vec_ADA4C *in, f32 *m)
 {
-  f32 x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
-  f32 y = ((in->x * m[1][0]) + (in->y * m[1][1])) + (in->z * m[1][2]);
+  f32 x = ((in->x * m[0]) + (in->y * m[1])) + (in->z * m[2]);
+  f32 y = ((in->x * m[3]) + (in->y * m[4])) + (in->z * m[5]);
   out->x = x;
   out->y = y;
-  out->z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
-}
-
-inline static f32 *inline_fn(int arg0)
-{
-  return (f32 *) arg0;
-}
-
-inline static Vec_ADA4C *inline_fn2()
-{
-  return &D_80036DD8;
+  out->z = ((in->x * m[6]) + (in->y * m[7])) + (in->z * m[8]);
 }
 
 void func_802ADA4C(Obj_ADA4C *obj, s32 type, void *msg)
 {
-  f32 step = *inline_fn(0x2166A4);
+  f32 step = 72.0f;
   if ((obj->unk51 == 0) && ((type == 0) || (type == 2)))
   {
     u32 i;
     f32 angle;
     Vec_ADA4C v;
+    Vec_ADA4C *src;
     i = 0;
     angle = func_80113AD0() % 360;
     D_8007BD4C = obj;
@@ -61,17 +52,17 @@ void func_802ADA4C(Obj_ADA4C *obj, s32 type, void *msg)
     func_80239480(D_2ADCB4);
     for (; i < (5 - D_8007BD68); i++)
     {
-      f32 k = *inline_fn(0x2166A8);
       func_80239A3C(angle);
-      mul_ADA4C(&v, inline_fn2(), D_8002D390);
-      v.x *= k;
-      v.y += k;
-      v.z *= k;
+      src = &D_80036DD8;
+      mul_ADA4C(&v, src, D_8002D390);
+      v.x *= 20.0f;
+      v.y += 20.0f;
+      v.z *= 20.0f;
       angle += step;
       func_802A5EC4(&D_8007BD4C->pos, &v, D_217A0C, 0, 0, 0);
     }
 
-    obj->unk2C = (obj->unk30 = *inline_fn(0x2166AC));
+    obj->unk2C = (obj->unk30 = 20.0f);
     obj->unk51++;
     func_802A6508(obj, 5);
     func_8022B114(1, 40.0f, 5.0f, 10.0f);
@@ -81,4 +72,5 @@ void func_802ADA4C(Obj_ADA4C *obj, s32 type, void *msg)
     }
   }
 }
+
 
