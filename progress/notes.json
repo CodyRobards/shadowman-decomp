@@ -115048,15 +115048,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Rechecked best is 5126; local repair batch retained baseline (best variants equal 5126, no improvement). Remaining diffs have concrete fixes to try: (1) format 1 size must be `((0x58 + (u16)n0 + (u16)n1_2 + (u16)n2 + 0xF) & ~0xF) + (u16)n3` (target adds n3 after the 16-byte ALIGN, current ALIGNs the sum including n3). (2) format 1 cursor starts at `(model+0x54+7)&~7`, but `start` should be recomputed as `(model+0x54+7)&~7` at the first func_80104EC4 call, not held in the long-lived local; target computes `addiu a0,s3,0x5b; and s7,...` only after four reads. (3) store `0x4C` should be `(cursor + 0xF) & ~0xF`, not `cursor & ~0xF`; target has addiu a0,s4,0xf; the store 0x12 is scheduled before the and result/store 0x4C. (4) aux record loop target sets up a1=2/a3=stream before the loop-top lhu/lw and updates pointer/counter before reload; model as do/while/manual cursor loop. (5) third lookup loop reloads aux->0x10 and aux count inside each iteration; target hoists aux 0x10 for the first search and repeats loads around the second. Branch offset mismatch is downstream of extra lw scheduling.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796676993.4122827,
-  "score_before": 51814,
-  "score_after": 5126,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
   "function": "func_802721D8",
   "text": "Rechecked saved best: score 610, source `return ((u32)func_80113AD0()) % ((u16)arg0);`. Target has bare `div $zero,$v0,$s0`; candidate emits `divu` after `andi 0xffff` plus bnez/break zero-division trap. Signed spelling `func_80113AD0() % arg0` scored 900: bare signed div plus bnez/nop/break 7 and bne -1/INT_MIN/break 6 traps. Confirms accepted knowledge this is sn-n64-281/asn64 divide-template profile blocker, not C spelling; locals/prior 17 local repairs exhausted at 610. Next step: only retest under a compiler/assembler profile that emits unguarded div/mfhi (or strips divmodsi4 traps); otherwise keep structural C.\nSigned and unsigned modulo against rechecked baseline; signed scored 900, unsigned best 610. Both leave assembler-inserted division traps.\nOnly trap sequence and div-vs-divu/operand widening differ; ROM's bare div cannot be reached by C under current profile.\n\nReconfirmed saved best score 610: unsigned remainder avoids the signed overflow traps but emits divu plus bnez/break zero-check, and uses extra argument-extension instructions. Natural signed C `return func_80113AD0() % arg0;` is worse (score 900, 24 insns) because asn64 expands the signed div into zero and INT_MIN/-1 trap sequences around the target's bare `div`/`mfhi`. Together with 167 prior attempts/local repairs, this matches the accepted Shadowman SN64 divmodsi4-template compiler-profile blocker. Submitted set_aside proposal with instruction-level evidence; no further C repair is indicated.\nCompared the saved unsigned remainder (610) with natural signed remainder using a proper `s32 func_80113AD0(void)` declaration (900).\nSigned C retains the desired div/mfhi but adds bnez/break 7 and the INT_MIN/-1 guard sequence; unsigned C instead uses divu and still retains the zero-check guard.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -121217,14 +121208,6 @@
   "score_after": 60
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Saved best 2245. Remaining: (1) format 0 at 0x210-0x388 (~1300): target's sums read the switch result ($s1) while the stores go through the copy model ($s3); cse merges them whenever `model = buffer` is visible in the same extended block (cse1 and cse2). Tried and failed: do{}while(0) fence, redundant null tests, goto shapes, out-of-line else, copy in every arm (cse swaps the adjacent `buffer = f(); model = buffer;`). Fixing it also raises the buffer's priority so it takes $s1 and the format flag $s2 (regions 0-1). See docs/learnings/experiment/switch-result-copy-unseen-by-cse.md. (2) phase 2 header at 0x76c (~835): target sets i = 0 (move $s1,$zero) right after `sh $s0,0($s2)` and gives n2 $fp, n1 $s7; a guarded do-while keeps i = 0 early but swaps n1/n2 (2260).",
-  "by": "RR.manual-c5130016fac643d5",
-  "created_at": 1796786788.9072394,
-  "score_before": 5126,
-  "score_after": 2245
- },
- {
   "function": "func_802CBD70",
   "text": "Deep permuter: score 80 \u2192 80; 0 improvements; 3355 candidates tested; 0 cached skips; 0 rejected; 1314s elapsed. Current candidate families finished.",
   "by": "restored",
@@ -125279,15 +125262,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:bedeebd742d39b6a4c3d79a3b303759d2c9ddf543943a3467c57dbd23b5f7732"
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Clean readable rebuild of the m2c draft (removed M2C macros, compiled at revision fd479f2b0fbe044f9889) scores 2245 (96.8%, 96 rows), matching the historical best. Structure is believed right (format 0 / format 1 / skin loader). Remaining 96 rows are mostly s1/s2/s3/s4 register swaps from local/decl ordering: target initializes its NULL locals as s3@0x44 first, then s1@0x3c (model), s4, s2; a plain swap of model/buffer declarations scored 2265 (worse). Target also has one `andi $v0,$s2,0xffff` we lack (some (u16) read). Manual-c513 handoff: format-0 sums read the switch result ($s1) while stores go through the copy model ($s3); cse merges them when `model = buffer` is visible in the same extended block \u2014 try removing the do{}while(0) fence around `model = buffer` (the historical best kept it, untested in a fresh compile).\n\nWorking readable source at fd479f2b0fbe044f9889 (96.8%); remaining work is register allocation, not structure.\nFresh compile at 2245; one decl-order swap\nReadable macro-free rebuild compiles at 2245, equal to historical best. Swapping model/buffer decls scored 2265 (worse, reverted). 96 rows remain: s1/s2/s3/s4 alloc swaps in NULL-local init and the n0..n5 read sequence; target has one andi $v0,$s2,0xffff we lack.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796874503.9265492,
-  "score_before": 2245,
-  "score_after": 2245,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
   "function": "func_80297F98",
   "text": "Best saved 455 (short r): extra sll/sra16 x2 around %360, magic in-loop. Tested worse: direct s32 (697), plain for (717), block-scoped s32 rr (697) - all hoist magic 0xB60B60B7 to s4 and D hi to s5, frame 0x60 vs target 0x58 (s4=D_80036D90 hi only, magic lui/ori v1 in loop). Rest matches.\ndirect/block s32 dividend and plain-for: magic hoisted, frame 0x60\nworse (697/717)",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -127251,15 +127225,6 @@
   "score_before": 3165,
   "score_after": 3165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:6a59784452ca4039ca08ffd099457c23cdd9f59b7d7db1be2895600dd01c1416"
- },
- {
-  "function": "func_8023B8B8",
-  "text": "Best/current 5126 (rev 9eeeac5e8d690ce84b46). Semantics/opcodes essentially match; diff is almost entirely regalloc/stack/reorder (124 reg rows). Target allocation: format=$s2, buffer=$s1, n0=$s7, n1=$s6, n2=$s2(reused), model copy=$s3; candidate rotates these. Tried: declaration-order permutations of model/buffer/aux/format (5146-5156, worse), n0..n5 as s16 (14903) and u16 (10632), format as s16 (6391), try_local_repairs variants (5966/5526/5126-equal), prove_chain no improvement in 38 children. Historical best 2245 from another source not currently saved_best.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796888115.655047,
-  "score_before": 5966,
-  "score_after": 5126,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
  },
  {
   "function": "func_8023D030",
@@ -135060,15 +135025,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:72069627a02a56cb7320aa986c417246cfbdc65aa07ca44c65049a06db16eb14"
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Profile probe: this saved C scores 1980 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (48 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797458042.142174,
-  "score_before": 5126,
-  "score_after": 1980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
   "function": "func_8028AD6C",
   "text": "BLOCKER (compiler profile, not C): target has 4 bare `div $zero,$v0,$s0` + `mfhi` with no zero-divisor guard; divisor 61 is in $s0 materialized by `addiu $s0,$zero,0x3D` in the first jal delay slot. Saved C (rev 090088a36b92e2c55b40) is structurally exact: it matches every non-guard instruction (loads/stores, float adds/subs, both func_80291C08 calls, frame 0x48). Diff is ONLY the GCC divmodsi4 guard: 2x (bnez $s0 / nop / break 7 / addiu $at,-1 / bne $s0,$at / lui $at,0x8000 / break 6 ...) = 24 extra insns => score 3710 under default profile. Accepted knowledge: guard cannot be removed from C under -O2 with -mcheck-zero-division; needs -mno-check-zero-division (historical score 110 with that flag; still not 0, so residual scheduling/regalloc work remains there). This session's tools have NO try_compiler/compiler_experiments/suggest, so the profile cannot be changed here. Do not retry guard-removal C spellings: 183 attempts (explicit patches best 135, local repairs best 1065) already exhausted that space. NEXT: with a session that has try_compiler/compiler_experiments, compile this exact C with flags '-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division', then fix the ~110 residual (scheduling of lwc1 $f1,0x14($sp) / $f21,0x5280($at) order and sub.s register) and call suggest() to save the match.\n\n[Released without compiling it once; notes not checked by a compile.] Compiler-profile blocker, not a C defect. Target has 4 bare signed `div $zero,$v0,$s0`+`mfhi` remainders (divisor 61 in $s0 via addiu in first jal delay slot) and NO zero-divisor guard. Saved C (rev 090088a36b92e2c55b40, score 3710) is structurally exact: correct frame 0x48, saves, two v= D_80075568.v copies, both func_80291C08 calls, all float arithmetic and stack offsets. Diff is solely GCC divmodsi4 guards (bnez/break 7/addiu -1/bne/lui 0x8000/break 6) = 24 extra insns. Accepted knowledge: guard cannot be removed from C under -O2 + -mcheck-zero-division; requires -mno-check-zero-division (historical score 110 with that flag, not yet 0). Try that profile with try_compiler/compiler_experiments in a session that has them, then fix the residual (~110): target ordering `lui $at,0x21; lwc1 $f1,0x14($sp); lwc1 $f21,0x5280($at); sub.s $f22,$f22,$f20` vs draft `lui $at; lwc1 $f21,0x5280($at); lwc1 $f1,0x14($sp); sub.s $f0,$f22,$f20`. Then call suggest() to save. Do not retry guard-removal C spellings under the default profile.",
   "by": "opencode-hy4-flash-10",
@@ -137333,15 +137289,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:725a1aa57e15157bd23f2cd27e3074169b882d867f134f1587f410c156d6c37c"
  },
  {
-  "function": "func_8023B8B8",
-  "text": "714-insn model loader; stuck at 5126 across ~186 attempts/14 agents (best historical 1980 only under -mno-check-zero-division, which is unavailable here: no try_compiler/suggest in this session). Target switch dispatch DOES use a jump table (lui $v0,%hi(jtbl_2024D8); addiu; sll $v1,$v1,2; addu; lw; jr) and the current switch compiles to the same table structurally - jump-table conversion is NOT the blocker. Pervasive register allocation is: target keeps buffer/model in $s1, o1C in $fp, n0 in $s7, n1 in $s6, n2 in $s2, size in $s0; ours keeps buffer in $s2 and o1C in $s6. First diff rows 3-5 are just $s1/$s2 save/init order. try_local_repairs(compare=true): variants (func_80233094 u16->int; separate i_b loop counter; magic if->switch) all score 5126 or worse (6077). No structural repair found.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797503598.9484458,
-  "score_before": 1980,
-  "score_after": 1980,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
   "function": "func_8029931C",
   "text": "Huge 644-insn particle/trail function; 255 attempts by 13 agents, best 10433 under the project profile (8473 only under -mno-check-zero-division -fno-strength-reduce, which is not the project profile and cannot be adopted). Three compiles at this best, two distinct diffs, no byte-exact progress. First mismatch is a frame/stack access difference (m2c warns of a gap at 0xd0 in the callee-saved word region; target frame 0xE0 saves $s0-$s4/$ra plus sdc1 $fs0/$fs1 at 0xd0/0xd8). Tried: deep do_while_goto_loop rebuild of the color loop with float-to-byte u32 temporaries (11895 -> 10433); do/while vs for/count forms of the vertex and color loops; typed struct layouts and 12-byte vector copies; 257+ cached local-repair proposals remain, discovery paused at its generation budget (not exhaustion). Avoid re-spending compiles on loop-shape and float-conversion families; they have been measured repeatedly. Next step is in the handoff: recover the exact first mismatching frame/stack instruction and confine one edit to the responsible local (likely the volatile pad slot or matrix/colors frame layout).",
   "by": "opencode-hy4-flash-12",
@@ -138631,14 +138578,6 @@
   "score_after": 1545
  },
  {
-  "function": "func_8023B8B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (inherited best 5126 under own profile; 1980 under -mno-check-zero-division, unavailable here). 714-insn model loader; 186 attempts/14 agents, no exact match. Handoff says allocator register placement (buffer in $s1, o1C in $fp) is the untested next step; prior local repairs were 5126 or worse. Jump-table dispatch already structurally correct, not the blocker.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797517986.2651927,
-  "score_before": 1980,
-  "score_after": 1980
- },
- {
   "function": "func_802630C8",
   "text": "Best stays 970 (rev deca05be99eddd75bbe2), 39 diff rows all FPU regalloc/reorder in the first inline xform of sp50.in={0,0,1} plus downstream literal-load scheduling. First mismatch row 80: target lwc1 $f6,%lo(D_8002D390)($v0)+mul.s $f6,$f3,$f6 vs candidate $f5; target y in $f1/z in $f2 vs candidate y $f2/z $f7. Target loads literal -0x2284(0x20DD7C)+add BEFORE literal -0x2280(0x20DD80)+mul; candidate reverses them. greg priorities: pseudo85(f2,34) 14refs/28live, pseudo84(f1,33) 6refs/9live, pseudo86(f1,33) 4refs/7live, pseudo82(f6,38) 6refs/21live \u2014 long-lived float is occupying f2 in candidate but target gives f2 to short-lived z. 140+ attempts/6 agents; pure regalloc tie. Linker note persists: LO16 BE relocation for D_80030C70 (harmless). Do NOT repeat: xform read order z/y/x, pos.x/pos.y assignment swap, reversed local declaration order, temp output locals (all 970 equal, 0 rows changed); chained-zero store swap (980); prototype bitcast (1075/1195); prove_chain (no gain).",
   "by": "opencode-hy4-flash-13",
@@ -138780,15 +138719,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:945271fea3e533a1bbc24e80cd08ed85b2dd29c108d1d9e8ed9068b5a639643e"
  },
  {
-  "function": "func_8023B8B8",
-  "text": "714-insn model loader; best 1950 (97%). Structure (format0/format1/skin loader) matches; diff is almost entirely register placement (96/119 rows) plus ~6 deleted/4 inserted in format detection. This session tried on rev 3d9ceb9b350c67d6b775: (1) positive-form magic detection `if(magic==0x454D7063)format=1; else if(magic==0x454D7368)format=0;` -> 2645 (worse); (2) `u32 magic` -> 1950 equal, 0 rows changed (no effect); (3) swapping format/model declaration order -> 1990 (worse). Move-on at 5/4. First differing row 42 is `move $s2,$zero` target vs `move $s1,$zero` candidate \u2014 register allocation, not control flow. Variant-1 diagnostics flagged D_002024D8 jump-table data mismatch (candidate 80 23 ba dc... vs ROM 00 23 ba...); table bytes not imported in this overlay, so keep emitted-switch structure unless a hand-matched table is available.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797519930.38347,
-  "score_before": 1950,
-  "score_after": 1950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
   "function": "func_802A9D24",
   "text": "Very hard: 273+ attempts, best 6793. Frame defect root cause: target has sdc1 $fs0,0x108($sp) and frame -0x110; candidate -0x108 with no fs0 save, sw $s0 at 0xd8 vs 0xe0. The 8-byte gap = the missing callee-saved FPU reg holding 0.0f live across func_802968C0. Prototype changes (func_8021E37C void vs void*, func_8025DCDC void vs s32) are neutral=6793. -mno-check-zero-division profile scores 5413 but unavailable in default profile (guard-free divu). Remaining diffs: 96 reg, 34 reorder, 23 stack, 23 ins, 17 del. Need to restructure 0.0f lifetime/uses so allocator picks f20($fs0).",
   "by": "opencode-hy4-flash-14",
@@ -138865,14 +138795,6 @@
   "score_after": 155
  },
  {
-  "function": "func_8023B8B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 714-insn model/aux loader, three jump tables (D_002024D8/F0/2508). Best 5126; first mismatch is prologue $s1/$s2 swap. Next: apply the declaration-order patch above, then compiler_passes(greg, loop) to see competing pseudos and retry local repairs. Alternatively restart from macro-style score-1980 candidate under -mno-check-zero-division. Avoid repeating magic/format/u32-i_b patches.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797520462.3932621,
-  "score_before": 1950,
-  "score_after": 1950
- },
- {
   "function": "func_80248210",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: 2560-byte function whose target uses raw signed `div`/`mfhi` with no zero-divisor guard against globals D_8002DC44/D_8002DC46. Standard profile always inserts the divmodsi4 guard; only score <9000 came from sn-n64-281 with -mno-check-zero-division (2660), and no available tool in this CLI (no try_compiler/search_flags/suggest) can apply that flag to compile_and_diff. 88 prior attempts/15 agents. Next agent: if a flag-changing tool is available, retry the recorded macro-style candidate under -mno-check-zero-division; otherwise leave for flag-enabled tooling.",
   "by": "opencode-hy4-flash-12",
@@ -138922,15 +138844,6 @@
   "score_before": 6793,
   "score_after": 6793,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1f3151d50d6143ed07d0220b1b1b94e941e82e4d4c7757c2b6050b812a3aa5db"
- },
- {
-  "function": "func_8023B8B8",
-  "text": "Regalloc-only diff, score 1980, 123 rows. First diff: target sw $s1,0x3c vs ours sw $s2,0x40. Declaration order does not help. Next step: compiler_passes(greg,dbr) on first 12 insns, target-only andi $v0,$s1,0xffff.\nSix reorderings of model/buffer/aux/format declarations; u32 magic\nAll reorderings worse (1995-2010); u32 magic neutral at 1980",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797520981.5367281,
-  "score_before": 1950,
-  "score_after": 1950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
  },
  {
   "function": "func_802AB484",
@@ -140024,14 +139937,6 @@
   "score_after": 3874
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Profile probe: this saved C scores 1950 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797667564.3483589,
-  "score_before": 5126,
-  "score_after": 1950
- },
- {
   "function": "func_802A9D24",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 21675 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (another optimisation level of its compiler), 33616 under its own settings (the saved C: 2223); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -140955,14 +140860,6 @@
   "score_after": 3874
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Profile probe: this saved C scores 1950 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797667564.3483589,
-  "score_before": 5126,
-  "score_after": 1950
- },
- {
   "function": "func_802A9D24",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 21675 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (another optimisation level of its compiler), 33616 under its own settings (the saved C: 2223); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -141353,14 +141250,6 @@
   "created_at": 1797667524.4658167,
   "score_before": 731,
   "score_after": 3874
- },
- {
-  "function": "func_8023B8B8",
-  "text": "Profile probe: this saved C scores 1950 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797667564.3483589,
-  "score_before": 5126,
-  "score_after": 1950
  },
  {
   "function": "func_802A9D24",
@@ -143359,14 +143248,6 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any C was written. Function is 2980 bytes / 745 insns with a `jr` at line 208 whose jump table is not in the imported data (no bytes at the table address), so m2c fails and no draft exists. Next step: add the jump table location to memory_regions.json (overlay) or provide the table bytes, then redraft. Data used: D_00102058, D_00212078, D_80052774, D_80052776, D_8006A4FC, D_8007558C, D_8007AFF8. Neighbours func_8010B470, func_8010BCF4, func_8010BE98, func_8010D0CC are matched and can serve as style references.",
   "by": "claude-haiku-low-2",
   "created_at": 1795546991.4384072,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "func_8023B8B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is blocked: the jr at func_8023B8B8.s line 499 uses a jump table that isn't in the imported data (no bytes at the table address, so m2c can't run). Next step: add the table to memory_regions.json for this overlay (or supply its address and entries), then regenerate the draft and write the C by hand from get_assembly. Function is 2856 bytes, so start with the switch dispatch.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795546991.7430327,
   "score_before": null,
   "score_after": null
  },
@@ -146411,15 +146292,6 @@
   "score_before": 54879,
   "score_after": 54879,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
- },
- {
-  "function": "func_8023B8B8",
-  "text": "Blocked by missing data. The jr at func_8023B8B8 (around .s line 499) dispatches through jump tables jtbl_2024D8, jtbl_2024F0, jtbl_202508, which are not in the imported data, so m2c cannot draft the switch cases. Not matched. My one compile was a 2-instruction stub that overwrote the working candidate; the saved best is 50884 (use get_candidate(base=\"saved_best\")). Next step: import the table bytes for this overlay (memory_regions.json or table address and entries), regenerate the draft, then hand-write the C from get_assembly.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795880011.9338915,
-  "score_before": 50884,
-  "score_after": 50884,
-  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
  },
  {
   "function": "func_8023D030",
@@ -150207,15 +150079,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Tried local repair families against f718aac2ed9c9fea7fa6. cfg_integer_lifetimes variant 3 improved 51814 to 51664 by reusing sp16 for temp_a1 in the final lookup loop; other tested families were equal/worse. Candidate continuation d09db4493848e11c7d27, claim released automatically after max trials. Primary obstacle remains absent jtbl_2024D8/jtbl_2024F0/jtbl_202508 cases (the 3 jump tables; switch dispatches occur before most body code). Next step: obtain/import the table bytes and regenerate the draft; then model the five case arms for each table. Candidate still has impossible constant-condition placeholders due missing data.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796235139.653347,
-  "score_before": 52209,
-  "score_after": 51664,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
   "function": "func_8023D030",
   "text": "Resumed with current rechecked baseline 13923 (historical best 13733 is not comparable). try_local_repairs(compare=true) on d0d07393d98ffebc180e produced no useful continuation: family variants branch_call/copy_register_reuse/sum_shape were worse or not selected; best saved current revision remains c47d358b5f78ea5d4c98 with stack frame target -0x110 vs candidate -0x100. Claim was automatically released. Next step: recover saved_best and investigate local/stack object sizing and live ranges to reproduce the target 0x110 frame.",
   "by": "codex-gpt-6-luna-low-20",
@@ -150554,15 +150417,6 @@
   "score_before": 54289,
   "score_after": 54204,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
- },
- {
-  "function": "func_8023B8B8",
-  "text": "Saved revision 809ee1135615d765189a, score 8774 (prior stub 51664). Rebuilt both model formats and auxiliary path from assembly, including the three five-way allocation switches. Case 4 is confirmed by caller-owned output buffers, and matched caller func_802308A4 confirms mode 3 with a packed tag. Cases 0\u20132 use assembly arm order, pending confirmation from table bytes. All three known callers discard the result; candidate is void. Inverting the magic condition and nesting the other tag check improved 10079\u21928774. A union array for 32-bit stack counts/16-bit reads scored 9859; the auxiliary allocation size regrouping was unchanged at 10079. Next step: isolate and verify the allocation case numbering from the three 20-byte tables at 0x2024D8, 0x2024F0 and 0x202508, then tune the saved-register allocation and the first header's stack counts.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796262550.8180068,
-  "score_before": 51664,
-  "score_after": 8774,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
  },
  {
   "function": "func_8026BA68",
@@ -157968,14 +157822,6 @@
   "score_after": 3874
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Profile probe: this saved C scores 1950 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771961",
-  "created_at": 1797667564.3483589,
-  "score_before": 5126,
-  "score_after": 1950
- },
- {
   "function": "func_802A9D24",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 21675 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (another optimisation level of its compiler), 33616 under its own settings (the saved C: 2223); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064773114",
@@ -158833,15 +158679,6 @@
   "score_after": 1240
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Baseline 957c7422c9c9ebf64161 verified 1395 (713/714 instructions). Local first n1 1800, reuse format as n1_b1 1425, cursor=buffer variable reuse and do-while model copy fences tied, inline skin count 1605, split aux format 1585, assign model before null check 1460 both predicates (still s3 additions), counters before halfwords 2370. Next investigate skin n0 duplicate andi via distinct widened locals and packed start/cursor copy direction. No profile changes.",
-  "by": "codex-gpt-6.3-astra-high-173",
-  "created_at": 1797944494.2896395,
-  "score_before": 1395,
-  "score_after": 1395,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
   "function": "func_8011AE5C",
   "text": "Comparison evidence: ordinary trial revision 5aef26b0c7732ab96d77 (1410) scores 640 (97.2%) with sn-n64-281 standard flags plus -mno-split-addresses via try_compiler. Exact prologue and first two loops through first twist. Reconstruct from 15d644e3c555ef0af88e: init=&D_80028830; replace q_1 declaration with f32 *base5, *base6, *base3, *base4, *scratch, *base1, *base2, *history; assign scratch=tmp, base1=D_800506D0, base2=D_800508D0 before i_c, index via these bases including scratch in q_2. Assign base3/4 to AD0/CD0 before i_d. Before bias assign history=ED0, base5/6=6D0/8D0. Index through distinct pointers including history store. Shared bases 800, scratch 740, separate second 700, all distinct 640. Named tables pointer no effect. Next fix v0/v1 swap at FFT call and missing mov.s first clip. No profile changed. Ordinary baseline 885, symbol alone 1265, direct math 900, mutating clip 1645.",
   "by": "codex-gpt-6.3-astra-high-174",
@@ -158948,14 +158785,6 @@
   "created_at": 1797952607.9194102,
   "score_before": 731,
   "score_after": 3874
- },
- {
-  "function": "func_8023B8B8",
-  "text": "Profile probe: this saved C scores 1395 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (75 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771961",
-  "created_at": 1797952652.946435,
-  "score_before": 5126,
-  "score_after": 1395
  },
  {
   "function": "func_802A12A8",
@@ -162226,5 +162055,176 @@
   "created_at": 1796433393.3024924,
   "score_before": 7655,
   "score_after": 7655
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Rechecked best is 5126; local repair batch retained baseline (best variants equal 5126, no improvement). Remaining diffs have concrete fixes to try: (1) format 1 size must be `((0x58 + (u16)n0 + (u16)n1_2 + (u16)n2 + 0xF) & ~0xF) + (u16)n3` (target adds n3 after the 16-byte ALIGN, current ALIGNs the sum including n3). (2) format 1 cursor starts at `(model+0x54+7)&~7`, but `start` should be recomputed as `(model+0x54+7)&~7` at the first func_80104EC4 call, not held in the long-lived local; target computes `addiu a0,s3,0x5b; and s7,...` only after four reads. (3) store `0x4C` should be `(cursor + 0xF) & ~0xF`, not `cursor & ~0xF`; target has addiu a0,s4,0xf; the store 0x12 is scheduled before the and result/store 0x4C. (4) aux record loop target sets up a1=2/a3=stream before the loop-top lhu/lw and updates pointer/counter before reload; model as do/while/manual cursor loop. (5) third lookup loop reloads aux->0x10 and aux count inside each iteration; target hoists aux 0x10 for the first search and repeats loads around the second. Branch offset mismatch is downstream of extra lw scheduling.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796676993.4122827,
+  "score_before": 51814,
+  "score_after": 5126,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Saved best 2245. Remaining: (1) format 0 at 0x210-0x388 (~1300): target's sums read the switch result ($s1) while the stores go through the copy model ($s3); cse merges them whenever `model = buffer` is visible in the same extended block (cse1 and cse2). Tried and failed: do{}while(0) fence, redundant null tests, goto shapes, out-of-line else, copy in every arm (cse swaps the adjacent `buffer = f(); model = buffer;`). Fixing it also raises the buffer's priority so it takes $s1 and the format flag $s2 (regions 0-1). See docs/learnings/experiment/switch-result-copy-unseen-by-cse.md. (2) phase 2 header at 0x76c (~835): target sets i = 0 (move $s1,$zero) right after `sh $s0,0($s2)` and gives n2 $fp, n1 $s7; a guarded do-while keeps i = 0 early but swaps n1/n2 (2260).",
+  "by": "RR.manual-c5130016fac643d5",
+  "created_at": 1796786788.9072394,
+  "score_before": 5126,
+  "score_after": 2245
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Clean readable rebuild of the m2c draft (removed M2C macros, compiled at revision fd479f2b0fbe044f9889) scores 2245 (96.8%, 96 rows), matching the historical best. Structure is believed right (format 0 / format 1 / skin loader). Remaining 96 rows are mostly s1/s2/s3/s4 register swaps from local/decl ordering: target initializes its NULL locals as s3@0x44 first, then s1@0x3c (model), s4, s2; a plain swap of model/buffer declarations scored 2265 (worse). Target also has one `andi $v0,$s2,0xffff` we lack (some (u16) read). Manual-c513 handoff: format-0 sums read the switch result ($s1) while stores go through the copy model ($s3); cse merges them when `model = buffer` is visible in the same extended block \u2014 try removing the do{}while(0) fence around `model = buffer` (the historical best kept it, untested in a fresh compile).\n\nWorking readable source at fd479f2b0fbe044f9889 (96.8%); remaining work is register allocation, not structure.\nFresh compile at 2245; one decl-order swap\nReadable macro-free rebuild compiles at 2245, equal to historical best. Swapping model/buffer decls scored 2265 (worse, reverted). 96 rows remain: s1/s2/s3/s4 alloc swaps in NULL-local init and the n0..n5 read sequence; target has one andi $v0,$s2,0xffff we lack.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796874503.9265492,
+  "score_before": 2245,
+  "score_after": 2245,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Best/current 5126 (rev 9eeeac5e8d690ce84b46). Semantics/opcodes essentially match; diff is almost entirely regalloc/stack/reorder (124 reg rows). Target allocation: format=$s2, buffer=$s1, n0=$s7, n1=$s6, n2=$s2(reused), model copy=$s3; candidate rotates these. Tried: declaration-order permutations of model/buffer/aux/format (5146-5156, worse), n0..n5 as s16 (14903) and u16 (10632), format as s16 (6391), try_local_repairs variants (5966/5526/5126-equal), prove_chain no improvement in 38 children. Historical best 2245 from another source not currently saved_best.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796888115.655047,
+  "score_before": 5966,
+  "score_after": 5126,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Profile probe: this saved C scores 1980 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (48 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797458042.142174,
+  "score_before": 5126,
+  "score_after": 1980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "714-insn model loader; stuck at 5126 across ~186 attempts/14 agents (best historical 1980 only under -mno-check-zero-division, which is unavailable here: no try_compiler/suggest in this session). Target switch dispatch DOES use a jump table (lui $v0,%hi(jtbl_2024D8); addiu; sll $v1,$v1,2; addu; lw; jr) and the current switch compiles to the same table structurally - jump-table conversion is NOT the blocker. Pervasive register allocation is: target keeps buffer/model in $s1, o1C in $fp, n0 in $s7, n1 in $s6, n2 in $s2, size in $s0; ours keeps buffer in $s2 and o1C in $s6. First diff rows 3-5 are just $s1/$s2 save/init order. try_local_repairs(compare=true): variants (func_80233094 u16->int; separate i_b loop counter; magic if->switch) all score 5126 or worse (6077). No structural repair found.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797503598.9484458,
+  "score_before": 1980,
+  "score_after": 1980,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (inherited best 5126 under own profile; 1980 under -mno-check-zero-division, unavailable here). 714-insn model loader; 186 attempts/14 agents, no exact match. Handoff says allocator register placement (buffer in $s1, o1C in $fp) is the untested next step; prior local repairs were 5126 or worse. Jump-table dispatch already structurally correct, not the blocker.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797517986.2651927,
+  "score_before": 1980,
+  "score_after": 1980
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "714-insn model loader; best 1950 (97%). Structure (format0/format1/skin loader) matches; diff is almost entirely register placement (96/119 rows) plus ~6 deleted/4 inserted in format detection. This session tried on rev 3d9ceb9b350c67d6b775: (1) positive-form magic detection `if(magic==0x454D7063)format=1; else if(magic==0x454D7368)format=0;` -> 2645 (worse); (2) `u32 magic` -> 1950 equal, 0 rows changed (no effect); (3) swapping format/model declaration order -> 1990 (worse). Move-on at 5/4. First differing row 42 is `move $s2,$zero` target vs `move $s1,$zero` candidate \u2014 register allocation, not control flow. Variant-1 diagnostics flagged D_002024D8 jump-table data mismatch (candidate 80 23 ba dc... vs ROM 00 23 ba...); table bytes not imported in this overlay, so keep emitted-switch structure unless a hand-matched table is available.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797519930.38347,
+  "score_before": 1950,
+  "score_after": 1950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 714-insn model/aux loader, three jump tables (D_002024D8/F0/2508). Best 5126; first mismatch is prologue $s1/$s2 swap. Next: apply the declaration-order patch above, then compiler_passes(greg, loop) to see competing pseudos and retry local repairs. Alternatively restart from macro-style score-1980 candidate under -mno-check-zero-division. Avoid repeating magic/format/u32-i_b patches.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797520462.3932621,
+  "score_before": 1950,
+  "score_after": 1950
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Regalloc-only diff, score 1980, 123 rows. First diff: target sw $s1,0x3c vs ours sw $s2,0x40. Declaration order does not help. Next step: compiler_passes(greg,dbr) on first 12 insns, target-only andi $v0,$s1,0xffff.\nSix reorderings of model/buffer/aux/format declarations; u32 magic\nAll reorderings worse (1995-2010); u32 magic neutral at 1980",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797520981.5367281,
+  "score_before": 1950,
+  "score_after": 1950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Profile probe: this saved C scores 1950 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797667564.3483589,
+  "score_before": 5126,
+  "score_after": 1950
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Profile probe: this saved C scores 1950 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797667564.3483589,
+  "score_before": 5126,
+  "score_after": 1950
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Profile probe: this saved C scores 1950 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797667564.3483589,
+  "score_before": 5126,
+  "score_after": 1950
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is blocked: the jr at func_8023B8B8.s line 499 uses a jump table that isn't in the imported data (no bytes at the table address, so m2c can't run). Next step: add the table to memory_regions.json for this overlay (or supply its address and entries), then regenerate the draft and write the C by hand from get_assembly. Function is 2856 bytes, so start with the switch dispatch.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795546991.7430327,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Blocked by missing data. The jr at func_8023B8B8 (around .s line 499) dispatches through jump tables jtbl_2024D8, jtbl_2024F0, jtbl_202508, which are not in the imported data, so m2c cannot draft the switch cases. Not matched. My one compile was a 2-instruction stub that overwrote the working candidate; the saved best is 50884 (use get_candidate(base=\"saved_best\")). Next step: import the table bytes for this overlay (memory_regions.json or table address and entries), regenerate the draft, then hand-write the C from get_assembly.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795880011.9338915,
+  "score_before": 50884,
+  "score_after": 50884,
+  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Tried local repair families against f718aac2ed9c9fea7fa6. cfg_integer_lifetimes variant 3 improved 51814 to 51664 by reusing sp16 for temp_a1 in the final lookup loop; other tested families were equal/worse. Candidate continuation d09db4493848e11c7d27, claim released automatically after max trials. Primary obstacle remains absent jtbl_2024D8/jtbl_2024F0/jtbl_202508 cases (the 3 jump tables; switch dispatches occur before most body code). Next step: obtain/import the table bytes and regenerate the draft; then model the five case arms for each table. Candidate still has impossible constant-condition placeholders due missing data.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796235139.653347,
+  "score_before": 52209,
+  "score_after": 51664,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Saved revision 809ee1135615d765189a, score 8774 (prior stub 51664). Rebuilt both model formats and auxiliary path from assembly, including the three five-way allocation switches. Case 4 is confirmed by caller-owned output buffers, and matched caller func_802308A4 confirms mode 3 with a packed tag. Cases 0\u20132 use assembly arm order, pending confirmation from table bytes. All three known callers discard the result; candidate is void. Inverting the magic condition and nesting the other tag check improved 10079\u21928774. A union array for 32-bit stack counts/16-bit reads scored 9859; the auxiliary allocation size regrouping was unchanged at 10079. Next step: isolate and verify the allocation case numbering from the three 20-byte tables at 0x2024D8, 0x2024F0 and 0x202508, then tune the saved-register allocation and the first header's stack counts.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796262550.8180068,
+  "score_before": 51664,
+  "score_after": 8774,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Profile probe: this saved C scores 1950 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771961",
+  "created_at": 1797667564.3483589,
+  "score_before": 5126,
+  "score_after": 1950
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Baseline 957c7422c9c9ebf64161 verified 1395 (713/714 instructions). Local first n1 1800, reuse format as n1_b1 1425, cursor=buffer variable reuse and do-while model copy fences tied, inline skin count 1605, split aux format 1585, assign model before null check 1460 both predicates (still s3 additions), counters before halfwords 2370. Next investigate skin n0 duplicate andi via distinct widened locals and packed start/cursor copy direction. No profile changes.",
+  "by": "codex-gpt-6.3-astra-high-173",
+  "created_at": 1797944494.2896395,
+  "score_before": 1395,
+  "score_after": 1395,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Profile probe: this saved C scores 1395 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (75 functions of this project were built with it), 5126 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771961",
+  "created_at": 1797952652.946435,
+  "score_before": 5126,
+  "score_after": 1395
  }
 ]
