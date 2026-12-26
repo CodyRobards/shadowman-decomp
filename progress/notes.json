@@ -10726,14 +10726,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:f8478c21005c37e9d2ed474133bd2352d7337bb52e95a9ec00eacfacd0d6598c"
  },
  {
-  "function": "func_802DA2BC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jr at line 77 of func_802DA2BC.s is a switch jump table, and the table bytes are not in the imported game data (no memory_regions entry). No draft is possible until the table is added to the project. Next step: locate the table address from the jr's preceding lui/lw sequence, add its region, then regenerate the m2c draft.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795507207.485412,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802DC650",
   "text": "Tried a hand-rewrite (score 7360, worse than saved best 6468). Target frame is addiu $sp,-0x168 with locals at 0x120..0x160; my rewrite used a 0x1b8 frame, so the stack layout is the first mismatch. Loop body is a while over var_s0 < arg0->[0x64] with three calls per iteration; the draft's sp146 byte-unpacking (s3 = low byte, s1 = next byte) is probably right. Next step: fix the local struct layout to a 0x168 frame (sp120 as a 0x30-ish struct, sp140 and sp144/sp146 above it) before touching register choices.",
   "by": "claude-haiku-low-3",
@@ -54899,15 +54891,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:7526a2d2f967aa9a4a5003f3c11c4b03d36c6b6fc32c665985176a3de2c1aaf4"
  },
  {
-  "function": "func_802DA2BC",
-  "text": "Best score 8015 (38.3%, 105/130 target instructions). Target begins by forming &D_8007E038 in $a3, then loading D_8007DB68 and its +8 pointer; target stores are D_8007E03C, E038, E050, E048, DC10, DC14, E04C. Flat extern declarations mismap target addresses. Boundary confirmed at 0x802DA4C4; return at 0x802DA4BC uses stack adjustment delay slot.\nCast first func_80116D80 argument to void *; compile scored 8015 equal to saved best. Removed extra fourth arg to func_80116EB0; score regressed to 8100.\nUse a context-derived aggregate/global layout for D_8007E03* and recover switch jump-table data at 0x802D7078 and 0x802D7090.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795734522.194377,
-  "score_before": 8015,
-  "score_after": 8015,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
- },
- {
   "function": "func_802C413C",
   "text": "Session claude-haiku-low-2 stopped at its effort budget after one compile. The best is 2095 (81.7%) at revision 0490d66d480d79aa8a1e, which needs extern declarations for D_80075518, D_80075568, D_80044EB0, D_8002D420 and D_800458AC. The diff is the prologue order: the target computes the lui/addiu for D_80075568, D_80075518 and D_80044EB0 in a different order, and spills s2 at 0x30 (the candidate does not). Next step: give the function a separate local for the 0x30 spill (s2) and reorder the three address loads to match the target; this diff was already judged twice at this score, so change a different row.",
   "by": "claude-haiku-low-2",
@@ -64651,14 +64634,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8478c21005c37e9d2ed474133bd2352d7337bb52e95a9ec00eacfacd0d6598c"
  },
  {
-  "function": "func_802DA2BC",
-  "text": "Blocked: the jr at line 77 of func_802DA2BC is a switch jump table, and its table data (jtbl_2D7078 / jtbl_2D7090) is not in the imported game data, so the draft cannot be trusted. My trimmed compile failed on undeclared D_8004638C and D_8007DC29 (need declarations from get_function(section=\"declarations\")). Next step: add the jump-table memory region, get the declarations for those two globals, then regenerate the draft with redraft. Saved best 8015.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795850259.970038,
-  "score_before": 8015,
-  "score_after": 8015
- },
- {
   "function": "func_802AE960",
   "text": "Compiling candidate at revision 8636758958dcff4e4eed, score 3227 (118 vs 128 insns). Replaced the M2C_FIELD macros with explicit (s8 *) casts and it now compiles. First mismatch is the frame: target is addiu $sp,-0x40 with saves at 0x28-0x38, mine is -0x38 with saves at 0x20-0x30. Next step: add one 8-byte local (or an 0x08 pad array) so the frame becomes 0x40, then recheck the stack offsets before the register work. Target also loads 0x6c/0x70/0x74 of arg0 into temps before the func_8029FB2C call; mine does not, which is the other structural gap.",
   "by": "claude-haiku-low-8",
@@ -72566,15 +72541,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b3a880b6d7b45015a224d111f88bc24f076d790c0a4c5773fd20a820941e6aba"
  },
  {
-  "function": "func_802DA2BC",
-  "text": "Compiles now at score 7025 (best, 45.9%). Current candidate is revision 1c6a909c91705ca9d75d. The first mismatch is the argument setup for func_80116EB0: target loads D_8007DB68 first, then sets D_8007E038 address into $a3, but the candidate loads D_80046380 first. Also the candidate's D_8007E050 / D_8007E03C store order is swapped relative to the target. The jump-table relocation (jtbl_2D7078) is still an unresolved symbol in the trimmed compile, so the switch targets are not verified. Next step: add the jump-table regions for jtbl_2D7078 and jtbl_2D7090 before trusting the switch returns, then reorder the stores to D_8007E050 / D_8007E03C and the call args.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795944456.7401586,
-  "score_before": 8015,
-  "score_after": 7025,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
- },
- {
   "function": "func_80283660",
   "text": "Stalled at saved best 2680 (revision 901d2c5a1d1f). This session recompiled the 9fde50628bfea59a525d candidate: 2740, worse. Remaining diff: target loads D_80045930 with `lui $v1` + `addiu $v1,$v1,%lo(D_80045930)` before the first call, then `andi $a0,$v0,0xffff` and `srl $v0,$v0,0x10`. Ours uses `lw ...,%lo(D_80045930)($v0)` and `move $a0,$zero`. Target also has `move $a0,$zero` before the first jal. Not tried yet: a char* base temp for D_80045930 in the first block.\nRestored saved best; recompiled 9fde50628bfea59a525d (2740, no gain).\n2740 candidate is worse than saved best 2680.",
   "by": "claude-haiku-low-6",
@@ -75187,15 +75153,6 @@
   "score_before": 4250,
   "score_after": 3114,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2d673bfeaa2e28651018ce6b7a856422f83f7a8bea1da6d55e7c81326c53934e"
- },
- {
-  "function": "func_802DA2BC",
-  "text": "Current best measured at 6995 after correcting func_80116EB0 to its matched three-argument prototype (OSMesgQueue *, OSMesg, s32). Further record-layout attempt regressed to 7480 and was abandoned. Best source still miscompiles the opening setup: target treats D_8007DB68 as a global pointer slot (load the pointer, then field +8) and uses a struct at D_8007E038 with ordered stores at offsets 4,0,0x18,0x10,0x14. Current source declares DB68 as void * and those fields as independent globals, causing loads/stores and register scheduling to differ. It also has unresolved switch tables in external data but compiles them as indexed s32 arrays. Next step: from saved best revision 2f25373ce58bf5e9c930, introduce typed global pointer slot semantics and a record view rooted at E038 (or staged locals preserving store sequence), compile, and examine first mismatch; avoid last whole-record rewrite as it scored 7480.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795955761.0790617,
-  "score_before": 7025,
-  "score_after": 6995,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
  },
  {
   "function": "func_802A45B4",
@@ -93692,15 +93649,6 @@
   "score_after": 3842
  },
  {
-  "function": "func_802DA2BC",
-  "text": "Compiled candidate revision d8be6e0376a6dca7c974: score 6645 (48.8%), compiles cleanly. Remaining diff is structural, not register-only. Target writes the 0x3E8/0x528/0x488/0x4B0 pointer results through one base (D_8007E038 region) and reloads *(DB68+8) once per store; the draft emits separate lui/sw per global, so store grouping and the lui $a1,%hi(D_8007E038)/addiu $a3 base setup are wrong. Target also has lui/addiu for D_80046380 after the stores, which the draft lacks. jtbl_2D7078 and jtbl_2D7090 are not in memory_regions, so the switch arms cannot be verified. Next step: rewrite the D_8007E038.. stores as writes through one base pointer (a local struct pointer to &D_8007E038) so the addiu $a3 base and sw offsets 4/0x18 come out; then add the jtbl regions.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796221229.4896688,
-  "score_before": 8015,
-  "score_after": 6645,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
- },
- {
   "function": "func_80287D08",
   "text": "Not matched. Saved best (rev b9bcd693cde67ab6b5e9) rechecks at 4810. I tried one rewrite that takes the flag from func_8023A0DC's return value and drops the duplicated if/else. It scored 6367 (rev 4217b5a1b7c4e4af1a89), so it is worse. Target differences in that rewrite: the target keeps the 0x44($sp) float store and a trunc/div sequence that my version lacks, and it reloads 0x28($sp) at a different point. Next step: start from the saved best and fix only the trunc.w.s/div sequence feeding func_802A5EC4 arguments, leaving the call order alone.\nRewrite with flag = func_8023A0DC return value and a single shared tail, no duplicated if/else\nScored 6367 (worse than saved 4810); residual is trunc/div argument production and a misplaced 0x28($sp) reload",
   "by": "claude-haiku-low-38",
@@ -96363,15 +96311,6 @@
   "score_before": 6175,
   "score_after": 260,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b3a880b6d7b45015a224d111f88bc24f076d790c0a4c5773fd20a820941e6aba"
- },
- {
-  "function": "func_802DA2BC",
-  "text": "Code matched (revision 47e3073fcc9061f9ce5a), but the switch case-to-label mapping is a GUESS: the ROM jump tables at 0x2D7078/0x2D7090 are not in imported data, so only .text was verified. Current guess: switch1 cases 2,4,6,7 -> push 0x3E8, 3,5 break; switch2 2,4,6 -> 0x3E8, 3,7 -> 0x460, 5 break. Check the 48 bytes of .rdata against the ROM tables and reorder the case labels (keep body order) before a full rebuild.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796274865.0753005,
-  "score_before": 3255,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
  },
  {
   "function": "func_802C5628",
@@ -143511,5 +143450,66 @@
   "score_before": 2275,
   "score_after": 1090,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
+ },
+ {
+  "function": "func_802DA2BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jr at line 77 of func_802DA2BC.s is a switch jump table, and the table bytes are not in the imported game data (no memory_regions entry). No draft is possible until the table is added to the project. Next step: locate the table address from the jr's preceding lui/lw sequence, add its region, then regenerate the m2c draft.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795507207.485412,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802DA2BC",
+  "text": "Best score 8015 (38.3%, 105/130 target instructions). Target begins by forming &D_8007E038 in $a3, then loading D_8007DB68 and its +8 pointer; target stores are D_8007E03C, E038, E050, E048, DC10, DC14, E04C. Flat extern declarations mismap target addresses. Boundary confirmed at 0x802DA4C4; return at 0x802DA4BC uses stack adjustment delay slot.\nCast first func_80116D80 argument to void *; compile scored 8015 equal to saved best. Removed extra fourth arg to func_80116EB0; score regressed to 8100.\nUse a context-derived aggregate/global layout for D_8007E03* and recover switch jump-table data at 0x802D7078 and 0x802D7090.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795734522.194377,
+  "score_before": 8015,
+  "score_after": 8015,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
+ },
+ {
+  "function": "func_802DA2BC",
+  "text": "Blocked: the jr at line 77 of func_802DA2BC is a switch jump table, and its table data (jtbl_2D7078 / jtbl_2D7090) is not in the imported game data, so the draft cannot be trusted. My trimmed compile failed on undeclared D_8004638C and D_8007DC29 (need declarations from get_function(section=\"declarations\")). Next step: add the jump-table memory region, get the declarations for those two globals, then regenerate the draft with redraft. Saved best 8015.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795850259.970038,
+  "score_before": 8015,
+  "score_after": 8015
+ },
+ {
+  "function": "func_802DA2BC",
+  "text": "Compiles now at score 7025 (best, 45.9%). Current candidate is revision 1c6a909c91705ca9d75d. The first mismatch is the argument setup for func_80116EB0: target loads D_8007DB68 first, then sets D_8007E038 address into $a3, but the candidate loads D_80046380 first. Also the candidate's D_8007E050 / D_8007E03C store order is swapped relative to the target. The jump-table relocation (jtbl_2D7078) is still an unresolved symbol in the trimmed compile, so the switch targets are not verified. Next step: add the jump-table regions for jtbl_2D7078 and jtbl_2D7090 before trusting the switch returns, then reorder the stores to D_8007E050 / D_8007E03C and the call args.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795944456.7401586,
+  "score_before": 8015,
+  "score_after": 7025,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
+ },
+ {
+  "function": "func_802DA2BC",
+  "text": "Current best measured at 6995 after correcting func_80116EB0 to its matched three-argument prototype (OSMesgQueue *, OSMesg, s32). Further record-layout attempt regressed to 7480 and was abandoned. Best source still miscompiles the opening setup: target treats D_8007DB68 as a global pointer slot (load the pointer, then field +8) and uses a struct at D_8007E038 with ordered stores at offsets 4,0,0x18,0x10,0x14. Current source declares DB68 as void * and those fields as independent globals, causing loads/stores and register scheduling to differ. It also has unresolved switch tables in external data but compiles them as indexed s32 arrays. Next step: from saved best revision 2f25373ce58bf5e9c930, introduce typed global pointer slot semantics and a record view rooted at E038 (or staged locals preserving store sequence), compile, and examine first mismatch; avoid last whole-record rewrite as it scored 7480.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795955761.0790617,
+  "score_before": 7025,
+  "score_after": 6995,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
+ },
+ {
+  "function": "func_802DA2BC",
+  "text": "Compiled candidate revision d8be6e0376a6dca7c974: score 6645 (48.8%), compiles cleanly. Remaining diff is structural, not register-only. Target writes the 0x3E8/0x528/0x488/0x4B0 pointer results through one base (D_8007E038 region) and reloads *(DB68+8) once per store; the draft emits separate lui/sw per global, so store grouping and the lui $a1,%hi(D_8007E038)/addiu $a3 base setup are wrong. Target also has lui/addiu for D_80046380 after the stores, which the draft lacks. jtbl_2D7078 and jtbl_2D7090 are not in memory_regions, so the switch arms cannot be verified. Next step: rewrite the D_8007E038.. stores as writes through one base pointer (a local struct pointer to &D_8007E038) so the addiu $a3 base and sw offsets 4/0x18 come out; then add the jtbl regions.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796221229.4896688,
+  "score_before": 8015,
+  "score_after": 6645,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
+ },
+ {
+  "function": "func_802DA2BC",
+  "text": "Code matched (revision 47e3073fcc9061f9ce5a), but the switch case-to-label mapping is a GUESS: the ROM jump tables at 0x2D7078/0x2D7090 are not in imported data, so only .text was verified. Current guess: switch1 cases 2,4,6,7 -> push 0x3E8, 3,5 break; switch2 2,4,6 -> 0x3E8, 3,7 -> 0x460, 5 break. Check the 48 bytes of .rdata against the ROM tables and reorder the case labels (keep body order) before a full rebuild.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796274865.0753005,
+  "score_before": 3255,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5a9e8f74ca0e8484dadd683ba3ca821ec28418a0193f787ef1ec2dd2aa00bbbb"
  }
 ]

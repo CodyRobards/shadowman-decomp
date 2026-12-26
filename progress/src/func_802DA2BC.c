@@ -39,8 +39,9 @@ void func_802DA2BC(O2BC *o) {
     case 6:
     case 7:
         PUSH(0x3E8);
-    case 3:
     case 5:
+        PUSH(0x460);
+    case 3:
         break;
     }
     func_802DA5CC(0);
@@ -52,11 +53,11 @@ void func_802DA2BC(O2BC *o) {
     case 2:
     case 4:
     case 6:
-        PUSH(0x3E8);
-    case 3:
     case 7:
-        PUSH(0x460);
+        PUSH(0x3E8);
     case 5:
+        PUSH(0x460);
+    case 3:
         break;
     }
     if (D_8007DC30.unk3F6 == 0 || D_8007DC30.unk400 < 0x4900) {
