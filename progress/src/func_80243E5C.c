@@ -20,7 +20,7 @@ extern void func_80245614(A *a);
 s32 func_80243E5C(A *a) {
     B *b = a->b;
     switch (a->state) {
-    case 0:
+    case 1:
         if (b->flag == 1) {
             if (func_80245684(a)) {
                 a->acc = 0;
@@ -30,7 +30,7 @@ s32 func_80243E5C(A *a) {
             a->state = 0;
         }
         break;
-    case 1:
+    case 0:
         break;
     case 2: {
         s32 d = a->d;
