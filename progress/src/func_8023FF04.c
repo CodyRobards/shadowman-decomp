@@ -72,46 +72,47 @@ void func_8023FF04(f32 *angles, Quat_8023FF04 *out, s32 order) {
     ccs = cc * s3;
     switch (order) {
     case 0:
-    case 6:
         q.w = sss - ccc;
         q.x = css + scc;
         q.y = scs - csc;
         q.z = ssc + ccs;
         break;
     case 1:
-    case 7:
         q.w = sss + ccc;
         q.x = css - scc;
         q.y = scs - csc;
         q.z = ssc + ccs;
         break;
     case 2:
-    case 8:
         q.w = sss - ccc;
         q.x = css + scc;
         q.y = scs + csc;
         q.z = ssc - ccs;
         break;
     case 3:
-    case 9:
         q.w = sss + ccc;
         q.x = css + scc;
         q.y = scs - csc;
         q.z = ssc - ccs;
         break;
     case 4:
-    case 10:
         q.w = sss - ccc;
         q.x = css - scc;
         q.y = scs + csc;
         q.z = ssc + ccs;
         break;
     case 5:
-    case 11:
         q.w = sss + ccc;
         q.x = css - scc;
         q.y = scs + csc;
         q.z = ssc - ccs;
+        break;
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
         break;
     }
     if (negate) {
