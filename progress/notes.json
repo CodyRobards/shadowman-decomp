@@ -9297,14 +9297,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:711b028445a75707d39407c4bcc130477a83daea5f63d3e47862452de795d0f5"
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Unmatched. Best saved score 1507 (rev 679e58db3c74) is a m2c draft with repair junk; the cleaner current candidate (rev 6a5d4b9ec9ad) scores 2304. Both differ in stack frame: target uses 0x30, candidates use 0x38, with an extra ra save at 0x34 that did not go away. Tried: restructured loop guard (n>0 do/while), separate float temps for min/max. Neither improved.\nNext step: restore saved_best, then shrink the frame by dropping the res[3] local in favour of direct out-pointer stores, and check whether func_8023A154's 7th arg (out pointer) really needs a stack slot.\nloop guard restructure; separate min/max temps\nscore 2304, frame 0x38 vs target 0x30, ra save at 0x34 persists",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795505537.743037,
-  "score_before": 1507,
-  "score_after": 1507
- },
- {
   "function": "func_8023959C",
   "text": "Best score 115 (98.8%, 4 differing rows). Three list walks over nodes (next at 0, info at 8, flags at 0x18, info->u16 at 0x7E tested with 0x21 in walks 2 and 3). Walk 1 uses head = *(void**)((void**)D_80030C58)[D_8002D2B4] with no 0x7E check. Walk 2 iterates a row of D_80030C54 + idx*32 (s32 ids ending in -1) and does head = *(void**)table[id]. Walk 3 uses head = *D_8002E0A0. Remaining diff: target computes the row address into a0 and only copies it into s1 after the -1 check, and keeps the -1 constant in a register (s3, move $s3,$v0). Tried: row via a temporary (same 115). Next step: rewrite walk 2 as: row = ...; if (*row != -1) { s1 = row; do {...} while (*s1 != -1); } with the constant -1 in a local (s32 end = -1) so it lives in s3.",
   "by": "claude-haiku-low-6",
@@ -46849,15 +46841,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:8665e3161f4a6a3ab5b914ea5acbdb84044927a42a27343b40adc56772ec5a66"
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Saved best rechecked at 1507. Straight f32 res[3] rewrite with normal var_a3++ loop scored 1521 and 92 insns; discarded. Repair family frame_struct_unwrap generated broken C, no score. Target uses 0x30 frame and passes sp+0x18 as output buffer; seventh arg goes in 0x10(sp), loop cursor starts temp_a2+0x2c then advances 0x40 in delay slot. Save best retained.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795702189.4096525,
-  "score_before": 1521,
-  "score_after": 1521,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
- },
- {
   "function": "func_8022BC48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 485 (rev 89766d96e468373ee96a) is plateaued. Residual per prior agents: target does mflo $a3 right after the first mult and keeps the width in $v1 for the inner loop; candidate uses mflo $t0 and reloads arg0[4]. The current candidate in this claim does not compile (D_80059798 extern is declared, but check the D_80059794/D_80059798 declarations against get_context). Next step: restore saved best and write the inner loop with the width held in a local, then compile once.",
   "by": "claude-haiku-low-10",
@@ -59347,15 +59330,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6c57d6dfcba3e508287ed9c2e02bd711b935e8ff1ea25c8a6080f16f71aa4602"
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Target advances pointer from p+0x2c by 0x40 and uses count-1 loop bound. Rechecked saved best at 1456; loop-backedge, signedness, declaration-order repairs did not improve. Start by changing loop condition representation to prevent constant-folding comparison to `slti`; current mismatch starts at loop bound and shifts FPR allocation.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795816541.8406355,
-  "score_before": 2746,
-  "score_after": 1456,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
- },
- {
   "function": "func_8029FD28",
   "text": "Score 60 (98.8%): only one scheduling diff remains. Target rows 16-18: addiu $v0,$zero,0x3f; beqz $s1,.L; sh $v0,0x1a2($s0) (store in beqz delay slot, branch bytes 1220001f). Best source: addiu; sh; beqz (branch bytes 1220001e). All 19 register allocations otherwise match: s0=&D_8002C2A0, s1=result of func_80296BC0. Tried: moving the 0x3F store after the if (score 365/405 \u2014 flips regalloc to s0=temp_s1/s1=pointer); removing M2C_FIELD store (365); removing volatile store (1035); early-return guard (570); member store reorder (510); M2C_FIELD struct-view macro (60, no change); store-order reversal (1217); volatile M2C_FIELD after call (60, no change); search_flags (project flags best at 60); compilers sn-n64-272-0004 (430), sn-n64-272-970404 (1770), others don't compile. The pre-if volatile u16 store is essential for correct s0/s1 register allocation; removing it always flips regalloc.",
   "by": "opencode-hy4-flash-free-14",
@@ -62965,15 +62939,6 @@
   "score_before": 940,
   "score_after": 940,
   "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:44d4c65953cd8859918dd96c1890de210be9296b0981d27b379909b353ba97f2"
- },
- {
-  "function": "func_8023E7C4",
-  "text": "Releasing early: this session's effort budget is nearly spent and the best known score (1456) is far from a match. Recompiled the saved C with explicit casts and a matched-style s32 prototype for func_8023A154: score 1606, worse. Remaining mismatches: the loop bound must be `slt $v0,$a3,$v1` (separate counter a3, bound count-1), not `slti $v0,$v1,2`; the cursor is `addiu $a0,$a2,0x2c` followed by `addiu $a0,$a0,0x40`, not one `0x6c`; s0 is `v0+0xc`, not `v0+0x30`; and the FPR loads are ordered f4/f5/f6 for the base values, which my version does not reproduce. Next step: start from saved best 1456, rewrite only the loop cursor as two adds, and keep the counter a3 live in the condition.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795840887.1761515,
-  "score_before": 1456,
-  "score_after": 1456,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
  },
  {
   "function": "func_80234DC8",
@@ -71028,15 +70993,6 @@
   "score_after": 800
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Stopping early: the session's effort budget is nearly spent, and the best candidate I can reach from this start (2511) is far worse than the saved best (1041). Restore saved_best before the next attempt. The frame and prologue differ (target saves $ra at 0x2c and $s0 at 0x28, with arg1+0x64 loaded into $s0 before the loop), so the cause is in the frame layout, not the loop bound. Next step: get_candidate(base=\"saved_best\") and compare the prologue only.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795941846.6026103,
-  "score_before": 1441,
-  "score_after": 1441,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
- },
- {
   "function": "func_80221EF0",
   "text": "Compiles now (old M2C_UNALIGNED32 draft was unbuildable). Replacement uses a packed, may_alias struct `UnalW { u32 w; }` for the 10 unaligned word copies: `((UnalW*)(base+off))->w = ((UnalW*)(base-0x162+4k))->w`. Best score 6750 (83 insns vs 102 target). Remaining diff: target emits the 10 copies as grouped lwl/lwr batches (loads into $t3..$t6 before swl/swr), and the loop part is unrolled/branchy in the target, not a 4-iteration do-while as in the draft. Next step: write the copies as 4-word groups with local temporaries loaded first, then stores; and rework the tail (`var_v1 |= ...` clamp checks) as 2 unrolled iterations.",
   "by": "claude-haiku-low-6",
@@ -78532,15 +78488,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e74ef132727d8d9165f1e62975aa51b3171ae74e0725fb0d96b91e522ad277a6"
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Not matched; best score 1041 (equal to saved best, no improvement). Tried in this session: (1) `var_a0 = temp_a2 + 0x2C;` instead of `+ 0x2C + 0x40` -> 1041; (2) additionally `var_a0 += 0x40;` before the do-loop -> still 1041, the loop now shows `addiu $a0,$a2,0x6c` rather than target's `addiu $a0,$a2,0x2c; addiu $a0,$a0,0x40`. Remaining diff is mostly float register allocation (target lwc1 into $f5/$f6, draft $f3/$f2) and a stack slot `sw $v0,0x10($sp)` plus an extra `move $a2,$a0`. Next step: the target computes the loop base from a2+0x2c into $a0 and keeps the sentinel/count in a separate temp; try declaring the float min/max locals in a different order, and remove the `temp_a2` alias so the 0x2c base is taken directly from arg0 at the start of the loop.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795970822.9937716,
-  "score_before": 1441,
-  "score_after": 1041,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
- },
- {
   "function": "func_80236B64",
   "text": "Stopping: this function can't get closer from the current draft. Verified rev 28da97539c53de01e3d9 at 5245 (41%). Tried merging the null/zero guards into one early exit (rev 5a369cc74167279eb592): same score 5245, same diff, so the guard shape is not the lever. The remaining gap is the loop body: the target calls/loads lw $a1,($t2) five times and orders the 0xd0 and 0x144 branches differently than the draft, and the draft's record-store block (D_80069720 table write) sits in a different position. Next step: rebuild the loop body from get_assembly(focus=\"mismatch\") rather than patching the existing draft; don't retry the register-only edits listed in the earlier handoff.",
   "by": "claude-haiku-low-10",
@@ -83956,15 +83903,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6e15990c0a8e43a0521292bdf59e3de96a735490539563989d5258eae787c238"
- },
- {
-  "function": "func_8023E7C4",
-  "text": "Best 555 (saved_best, struct-array form): typedef struct{u8 pad[0x24]; f32 x,y,z; u8 pad2[0x10];} V; v=*(V**)(arg0+0x40); loop do{t=v[i].x..v[i].y..v[i].z; i++;}while(i<n); call func_8023A154(f32,f32,f32,f32*,void*); out s16* stores. Only diff: target loop base is `addiu $a0,$a2,0x2c; addiu $a0,$a0,0x40` with reads -8/-4/0($a0); mine `addiu $a0,$a2,0x40` reads 0x24/0x28/0x2c. Tried (all worse, 4 variants): f32*/u8* pointer walks starting at +0x2C (710; compiler splits into two IVs 0x68/0x6c), pz[i*16-2] indexed (945), q-based init loads (1015), &v->z pointer walk (710). Next step: struct with fields x,y,z declared so the struct base is mesh+0x2C-0x8 differently, e.g. struct whose first member is a 0x24-byte pad then f32 arr[3], accessed as v[i].arr[...]; or make the loop var a u8* advanced in a for-header.",
-  "by": "claude-sonnet-5-5-2",
-  "created_at": 1796166173.233599,
-  "score_before": 710,
-  "score_after": 555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
  },
  {
   "function": "func_80106240",
@@ -89804,14 +89742,6 @@
   "score_after": 4915
  },
  {
-  "function": "func_8023E7C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session wound down at low effort. No compile run on this claim.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796209539.2561202,
-  "score_before": 555,
-  "score_after": 555
- },
- {
   "function": "func_8021E81C",
   "text": "Stuck at saved best 70 (4 rows: andi result lands in $a2 not $a1; lui D_80058E10 hoisted before the ori). Tried: (a) deferring the D_80058E10 load after the masked store gave 445 (lw/lui order scrambled); (b) inlining temp_a1 as ((temp_v0&0x7f)|1) gave 280 with a bnez encoding diff. Next step: restore saved_best (194e84c099f0e11f22c3) and test declaring temp_a1 as s32 with the andi computed directly into it before the func_8021E744-independent path, or split the if/else write so the lui is emitted after ori.",
   "by": "claude-haiku-low-38",
@@ -90163,15 +90093,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6c0d32a8a65d676d503e1083da7c12ac7ac08ed35467605fb7fe5b0abf496f0d"
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Saved best 555 (rev 8537ec8f726af4d1b1ba) recompiled, unchanged. Residual: target loop base is addiu $a0,$a2,0x2c, then addiu $a0,$a0,0x40 before the loads at -8/-4/0. Tried a pointer form (p = (u8*)v + 0x2c; p += 0x40 at loop top; reads *(f32*)(p-8), (p-4), p): 855, worse. Tried the saved struct-array form again: 555. Next step (untested): keep the saved form but make the loop base an explicit f32 pointer that is advanced after the reads, to get the 0x2c base with the increment applied before the first load in the body.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796210526.466037,
-  "score_before": 555,
-  "score_after": 555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
- },
- {
   "function": "func_8022E6D0",
   "text": "Tried a clean rewrite (4-row loop, separate float locals, buf[4]): score 5818, worse than saved best 2261. The rewrite produced a 0x30 frame vs target 0x38, so it lost the stack layout. Saved best (rev f8d55d50386fafa60f92) is the better start. Next step: keep the saved draft and fix only the frame size first (0x38 frame, ra slot at 0x30), then the float expression order.",
   "by": "claude-haiku-low-38",
@@ -90411,15 +90332,6 @@
   "created_at": 1796211437.0063934,
   "score_before": 4891,
   "score_after": 4891
- },
- {
-  "function": "func_8023E7C4",
-  "text": "Tried explicit f32 pointer loop (p += 0x10 at loop top, reads p[-2]/p[-1]/p[0]): scored 1025, worse than saved 555. It moves the increment into $a2 with negative load offsets, unlike target. Saved best 555 (rev 0945f4780e6a6f95135f) still has residual: target computes loop base as addiu $a0,$a2,0x2c before the loop and adds 0x40 inside. Next step (untested): keep the struct-array form and try a u8* loop base computed as (u8*)v + 0x2c with the step applied to that base.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796211469.1762915,
-  "score_before": 555,
-  "score_after": 555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
  },
  {
   "function": "func_8022E6D0",
@@ -98094,15 +98006,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:735559a616ad78d908cf387fa7e3e4048f5edfc801bff0c13c5117ad3c6d8708"
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Rechecked saved candidate revision 0945f... scored 555 historically but with current headers the current unmodified compile reportedly 700; header differs, so scores aren't comparable. Tried adding v=(V*)((u8*)v+0x2C) inside loop before access: score 955; moving it once before loop: 700, one fewer instruction, same residual structure but address folds to 0x6c and offsets remain positive. Local repair variants produced 700 unchanged (address-of loads/guard scope), 910 (guard hoist), 2500 (float triple copy). Current handoff: target loop uses addiu a0,a2,0x2c then addiu a0,a0,0x40 and negative offsets -8/-4/0. Candidate's pointer advances/folds to +0x6c and field loads use +0x24/+0x28/+0x2c. Need a typed pointer/lifetime expression that keeps base at array + 0x2c then increment by 0x40 per iteration; avoid previously tried pointer adjustment locations and local repair families.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796292601.4698346,
-  "score_before": 710,
-  "score_after": 700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
- },
- {
   "function": "func_8021E81C",
   "text": "Fresh baseline score 70. Tried local repair batch raw_store_width, signed_shift_operand, constant_memory_store_scope; scores 670, 270, 130. Earlier handoff documents additional failed edits (store deferral 445; inline temp 280; type/self-assignment/do-while same output). Target computes andi $a1 before D_80058E10 load; candidate allocates $a2 and hoists global address. Remaining diffs are register allocation and ordering.\nCurrent candidate freshly rechecked at score 70; three local repair variants scored worse.\nTarget masked value uses $a1 and global load happens later; candidate uses $a2 and hoists global address.",
   "by": "codex-gpt-6-luna-low-20",
@@ -102680,15 +102583,6 @@
   "score_before": 1317,
   "score_after": 1317,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e832c528d090aa61c9717ed686d04bb7c31622f670d359411fb1963d511d2c8f"
- },
- {
-  "function": "func_8023E7C4",
-  "text": "Auto-released at try limit. Verified saved revision 0945f4780e6a6f95135f at 555, with only loop cursor initialization and three load displacements differing. Explicit z float pointer 710 (two induction registers), advance at loop head 860, read z first 2255, integer cursor 710. Next step: test byte cursor with declaration at block start, and derive initial XYZ loads from that cursor as well. The last trial put the declaration after statements and failed to parse.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796352994.0113266,
-  "score_before": 710,
-  "score_after": 710,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
  },
  {
   "function": "func_8024E8D0",
@@ -108352,15 +108246,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5cbc7de55d0d22a7e23e6a1ccdcde5133361ced21723eacbe801dc8618c7c244"
- },
- {
-  "function": "func_8023E7C4",
-  "text": "Baseline 555 (indexed v[i]) only 5 rows diff: target cursor a0=a2+0x2c then +0x40, loads -8/-4/0; candidate a0=a2+0x40 loads 0x24/0x28/0x2c. Partial variant rev 3d6aba889737c7c87e46 (f32 *p=&v[1].z for x only, v[i] for y/z) scores 460: compiler folds p to t0=a2+0x6c, keeps a0 induction for y/z. Variants with p advance at loop head (&v->z +16, byte* +0x40) scored 560 (register cascade). Next step: full p[-2,-1,0] conversion with p+=16 at loop end in various declaration positions (top vs inside-if), or byte cursor declared at block start assigned (u8*)&v->z then advanced 0x40 before loop (not at head) to force two addius into a0. Try macro/split-lifetime families per brief.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796530092.9390595,
-  "score_before": 555,
-  "score_after": 460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
  },
  {
   "function": "func_80234DC8",
@@ -118634,15 +118519,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:292269b31f16400355ce605cbf9509b866899fbd0ad8548262e58cfebaeb7069"
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Score 10 baseline (rev 511b83f7): sole diff is loop branch target bnez $v0,0x50 target vs 0x4c candidate; instruction sequence otherwise identical, loop label in candidate sits 1 insn before target loop label (candidate loop top includes the second addiu $a0,$a0,0x40, target loop top is lwc1 -8($a0) after two preheader addius a0=a2+0x2C then +0x40). Current C has p+=16 at both top and bottom of do-while (compiler keeps top advance as loop-top insn, bottom in bnez delay). Tried: removing bottom p+=16 =860 (worse); p=&v->z+16 removing top =720; adding p+=16 before do keeping top =720; p=&v[1].z-16 keeping top =10 no-op. Pre-advancing p+=16 before do (removing top, keeping bottom) =720: compiler fuses to addiu $t0,$a2,0x6c then addiu $a0,$a2,0x68 with loads -4($a0) etc (9 diff rows) -- fusion/register change is the blocker. Next step: find a formulation where the first-iteration advance is peeled into preheader as two separate addius (a0=a2+0x2C; a0+=0x40) without fusion and without a0-derived $t0 -- e.g. make &v->z assignment a separate statement whose value is live across the if(i<n) guard, or use a while-loop form so loop rotation peels top advance; verify preheader has 2 addius in $a0 and loop label at first lwc1.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796765263.1510804,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
- },
- {
   "function": "func_8023F898",
   "text": "Cannot get closer under ordinary profile: __builtin_sqrtf/__builtin_sqrt spelling verified this session = 6990 (jal sqrtf x3, NaN fallback, 0x58 frame) vs target bare sqrt.s/sqrt.d, 97 insns. Saved_best 1525 restored. Blocker is compiler profile (-ffast-math needed, cf. neighbor func_8023F678), not C spelling. Next step: judge under -ffast-math profile, then replace fabs stand-ins with real sqrt spellings.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -119379,14 +119255,6 @@
   "text": "Deep permuter: score 10 \u2192 10; 0 improvements; 4207 candidates tested; 0 cached skips; 0 rejected; 1623s elapsed. Current candidate families finished.",
   "by": "",
   "created_at": 1796790195.8039887,
-  "score_before": 10,
-  "score_after": 10
- },
- {
-  "function": "func_8023E7C4",
-  "text": "Deep permuter: score 10 \u2192 10; 0 improvements; 2996 candidates tested; 0 cached skips; 0 rejected; 1327s elapsed. Current candidate families finished.",
-  "by": "",
-  "created_at": 1796786387.885487,
   "score_before": 10,
   "score_after": 10
  },
@@ -122652,15 +122520,6 @@
   "score_before": 1600,
   "score_after": 1600,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5cd0116c419ea09664dd0b74df6ce771e197fceb5e4981d954ae018598072b8b"
- },
- {
-  "function": "func_8023E7C4",
-  "text": "Best 10 (511b83f7): sole diff loop branch target 0x50 vs 0x4c; candidate loop top includes top p+=16, target preheader has both addiu 2C and 40. Natural forms (while/for with pre-advance, top-only increment) all split IV into a0/t0 bases = 720-1020. Both-increments do-while hack prevents split but label off by one insn. While+do-while forms with both increments both give identical 10 asm.\npre-advanced while/do/for natural loops: 720-1020, IV split; top-increment-only for: 860\nall worse than 10; natural consecutive loop splits p[-2..0] IVs",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796862623.4750202,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
  },
  {
   "function": "func_80234DC8",
@@ -128959,15 +128818,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:292269b31f16400355ce605cbf9509b866899fbd0ad8548262e58cfebaeb7069"
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Verified best 511b83f7 at 10: the ONLY diff is the loop back-edge branch target (target `bnez $v0, 0x50` -> lwc1 loop top; candidate `0x4c` -> the `p += 16` preheader addiu). The candidate's loop body has TWO `p += 16` per iteration, so the back edge re-executes the preheader increment (2 elements/iter); the target advances one element per iteration. But removing the second increment (either as do-while or as a plain `while (i < n) { p += 16; ... i++; }`) makes GCC split the base pointer: it emits `addiu $t0, $a2, 0x2C; addiu $a0, $a2, 0x28` and accesses -4/0/(a0) and (t0) instead of the target's single `addiu $a0, $a2, 0x2C; addiu $a0, $a0, 0x40` with -8/-4/0. Scores: do-while single-increment 860, while single-increment 855. So the double increment is what keeps GCC's single-base -8/-4/0 addressing; any fix must preserve that while making the loop entry lwc1. Untested idea: keep both increments but make the first one conditional/hoisted, e.g. `p = &v->z + 16; do { body; i++; p += 16; } while (i < n);` (increment at bottom only, pre-incremented pointer) so the body's accesses stay relative to one induction var.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796943768.8192859,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
- },
- {
   "function": "func_80234DC8",
   "text": "Tried 3 variants around the `temp_s0 = arg0 * 0x22; temp_v1_2 = temp_s0 + D_80061988;` site (saved best 848e3069, score 60, only lui %hi(D_80061988) ordering row 23 vs 27): swapped operands `D_80061988 + temp_s0` = 65 (1 row changed, worse); split `temp_v1_2 = temp_s0; temp_v1_2 += D_80061988;` = 60 equal (0 rows changed); removed the do-while wrapper `temp_s0 = arg0 * 0x22;` = 180 (95 rows changed, worse). Baseline retained at 60. The lui ordering is not movable by operand order or the do-wrapper; target hoists `lui $s1,%hi(D_80061988)` before the sll/addu/sll s0 computation at .L80234E24.",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -134938,14 +134788,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8023E7C4",
-  "text": "Session with compile backend DOWN (all source-submitting tools returned generic `tool.execution` error; reads fine). No source/score/revision changed. Baseline revision 511b83f7e4a81e291302 rechecked score 10 (saved best also 10).\n\nStored last_diff (no compile needed) shows exactly ONE operand-level difference, everything else is register/order cascade:\n  target: bnez $v0, 0x50   |   ours: bnez $v0, 0x4c\nTarget .L8023E814 (loop start) sits at function offset 0x50; ours at 0x4c. So our prologue before the loop is one instruction (4 bytes) shorter than the target. Find the missing entry instruction and insert it; the loop-body register/order diffs should then resolve.\n\nTarget prologue (20 insns before loop): addiu a3,$zero,1; lw a2,0x40(a0); lw v0,0x64(a1); addiu s0,v0,0xC; lh v1,0x3E(a0); addiu v1,v1,-1; lwc1 ft0,0x24(a2); lwc1 ft0f,0x28(a2); lwc1 ft1,0x2C(a2); mov.s fv1,ft0; mov.s fv0f,ft0f; beqz v0,.L890; mov.s fv1f,ft1 (delay); addiu a0,a2,0x2C; addiu a0,a0,0x40. Candidate init `minX=maxX=v->x; minY=maxY=v->y; minZ=maxZ=v->z` may be coalescing one of the three `mov.s` copies (likely maxZ) so GCC drops it. Try forcing distinct entry locals/registers for maxX/maxY/maxZ vs minX/minY/minZ so all three `mov.s` survive -> loop shifts back to 0x50.\n\nAlready exhausted by earlier agents (do not repeat blindly): explicit patches 21 trials (best 10), local repairs 11 trials (best 10), deep permuter 2996 candidates (0 improvements). Use compile_patch for a single mov.s-forcing edit, then compile_and_diff.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797483405.9636123,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_8023F898",
   "text": "Blocked by compiler profile/target flags in this CLI session: target has bare sqrt.s x2 and cvt.d.s/sqrt.d/cvt.s.d, but under sn-n64-281 -O2 -fmath-errno every C sqrt spelling emits jal sqrtf with 0x58 frame/NaN guard; `sqrt` is an unresolved link symbol. Verified recheck 8630 (11%, 136 vs 97 insns), unchanged across 6 compiles. Fabs stand-ins reach ~1175-1465 but are wrong semantics; do not repeat fabs-wrapped-sqrt. 19 agents/100 attempts exhausted same-profile options.\nsqrtf/sqrt and builtins under -fmath-errno, local repairs, patches, fabs stand-ins\n8630 unchanged; out-of-line jal sqrtf x3, NaN guard, unresolved sqrt symbol",
   "by": "opencode-hy4-flash-13",
@@ -135025,15 +134867,6 @@
   "score_before": 585,
   "score_after": 585,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:15aed6ceccdf2cd4edd423c88fad05f8a33e4eaef9a3a5a75f02822804ed7633"
- },
- {
-  "function": "func_8023E7C4",
-  "text": "Score-10 near-match: only diff is loop back-edge `bnez $v0,0x4c` vs target `0x50`. Cause: m2c's `p += 16` twice per do-while iteration keeps two `addiu $a0,$a0,0x40` inside the loop (loop starts one instruction early). Target has one `addiu $a0,$a0,0x40` in the preheader (`addiu $a0,$a2,0x2c; addiu $a0,$a0,0x40`) and one in the bnez delay slot.\nTrial results (all worse unless noted): remove bottom increment / move increment outside loop -> 720-860 (GCC strength-reduces p into separate $t0/$a0 pointers: `addiu $t0,$a2,0x6c`, `addiu $a0,$a2,0x68`, loads -4/0/0 instead of -8/-4/0); `&v->z + i*16` for-loop -> 415; explicit for-loop -> 855; `first` flag -> 1130; `if (i==1) p+=16` -> 245; u8*/void* byte-offset pointers with single increment -> 1130; `p+=32; p-=16` -> neutral (folded away).\nBest new lead: explicit `goto` back-edge with one increment per iteration and `p = &v->z; p += 16;` as pre-loop statements scores 250 and FIXES the branch target: only remaining diff is `addiu $a0,$a2,0x6c` vs target's two instructions `addiu $a0,$a2,0x2c` + `addiu $a0,$a0,0x40` (88 vs 89 insns). Union punning between the two pointer adds did not prevent folding (still 250). Next: force a basic-block/scheduling boundary between `p = &v->z` and `p += 16` so GCC cannot fold the two constant adds, e.g. a redundant `if (i < n) goto preinc;` before the increment, or change the compiler profile for this function.\n\nNear-match score 10; sole diff is loop back-edge target 0x4c vs target 0x50 (one extra `addiu $a0,$a0,0x40` inside the loop). Target has a two-addiu preheader. All semantically-correct single-increment variants trigger GCC strength reduction that splits the pointer ($t0/$a0, loads -4/0/0). Explicit goto variant (score 250) fixes the branch but folds the preheader adds. See add_note for full trial list. Next: force a basic-block boundary between `p = &v->z` and `p += 16` (e.g. redundant guarded goto) or test this function's compiler profile.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797484913.032661,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
  },
  {
   "function": "func_802A982C",
@@ -143511,5 +143344,172 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7d25265fb935a3f361fae358775ae844fa6615f52d4a5f9ea7977960dd75ced9"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Unmatched. Best saved score 1507 (rev 679e58db3c74) is a m2c draft with repair junk; the cleaner current candidate (rev 6a5d4b9ec9ad) scores 2304. Both differ in stack frame: target uses 0x30, candidates use 0x38, with an extra ra save at 0x34 that did not go away. Tried: restructured loop guard (n>0 do/while), separate float temps for min/max. Neither improved.\nNext step: restore saved_best, then shrink the frame by dropping the res[3] local in favour of direct out-pointer stores, and check whether func_8023A154's 7th arg (out pointer) really needs a stack slot.\nloop guard restructure; separate min/max temps\nscore 2304, frame 0x38 vs target 0x30, ra save at 0x34 persists",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795505537.743037,
+  "score_before": 1507,
+  "score_after": 1507
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Saved best rechecked at 1507. Straight f32 res[3] rewrite with normal var_a3++ loop scored 1521 and 92 insns; discarded. Repair family frame_struct_unwrap generated broken C, no score. Target uses 0x30 frame and passes sp+0x18 as output buffer; seventh arg goes in 0x10(sp), loop cursor starts temp_a2+0x2c then advances 0x40 in delay slot. Save best retained.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795702189.4096525,
+  "score_before": 1521,
+  "score_after": 1521,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Target advances pointer from p+0x2c by 0x40 and uses count-1 loop bound. Rechecked saved best at 1456; loop-backedge, signedness, declaration-order repairs did not improve. Start by changing loop condition representation to prevent constant-folding comparison to `slti`; current mismatch starts at loop bound and shifts FPR allocation.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795816541.8406355,
+  "score_before": 2746,
+  "score_after": 1456,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Releasing early: this session's effort budget is nearly spent and the best known score (1456) is far from a match. Recompiled the saved C with explicit casts and a matched-style s32 prototype for func_8023A154: score 1606, worse. Remaining mismatches: the loop bound must be `slt $v0,$a3,$v1` (separate counter a3, bound count-1), not `slti $v0,$v1,2`; the cursor is `addiu $a0,$a2,0x2c` followed by `addiu $a0,$a0,0x40`, not one `0x6c`; s0 is `v0+0xc`, not `v0+0x30`; and the FPR loads are ordered f4/f5/f6 for the base values, which my version does not reproduce. Next step: start from saved best 1456, rewrite only the loop cursor as two adds, and keep the counter a3 live in the condition.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795840887.1761515,
+  "score_before": 1456,
+  "score_after": 1456,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Stopping early: the session's effort budget is nearly spent, and the best candidate I can reach from this start (2511) is far worse than the saved best (1041). Restore saved_best before the next attempt. The frame and prologue differ (target saves $ra at 0x2c and $s0 at 0x28, with arg1+0x64 loaded into $s0 before the loop), so the cause is in the frame layout, not the loop bound. Next step: get_candidate(base=\"saved_best\") and compare the prologue only.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795941846.6026103,
+  "score_before": 1441,
+  "score_after": 1441,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Not matched; best score 1041 (equal to saved best, no improvement). Tried in this session: (1) `var_a0 = temp_a2 + 0x2C;` instead of `+ 0x2C + 0x40` -> 1041; (2) additionally `var_a0 += 0x40;` before the do-loop -> still 1041, the loop now shows `addiu $a0,$a2,0x6c` rather than target's `addiu $a0,$a2,0x2c; addiu $a0,$a0,0x40`. Remaining diff is mostly float register allocation (target lwc1 into $f5/$f6, draft $f3/$f2) and a stack slot `sw $v0,0x10($sp)` plus an extra `move $a2,$a0`. Next step: the target computes the loop base from a2+0x2c into $a0 and keeps the sentinel/count in a separate temp; try declaring the float min/max locals in a different order, and remove the `temp_a2` alias so the 0x2c base is taken directly from arg0 at the start of the loop.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795970822.9937716,
+  "score_before": 1441,
+  "score_after": 1041,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Best 555 (saved_best, struct-array form): typedef struct{u8 pad[0x24]; f32 x,y,z; u8 pad2[0x10];} V; v=*(V**)(arg0+0x40); loop do{t=v[i].x..v[i].y..v[i].z; i++;}while(i<n); call func_8023A154(f32,f32,f32,f32*,void*); out s16* stores. Only diff: target loop base is `addiu $a0,$a2,0x2c; addiu $a0,$a0,0x40` with reads -8/-4/0($a0); mine `addiu $a0,$a2,0x40` reads 0x24/0x28/0x2c. Tried (all worse, 4 variants): f32*/u8* pointer walks starting at +0x2C (710; compiler splits into two IVs 0x68/0x6c), pz[i*16-2] indexed (945), q-based init loads (1015), &v->z pointer walk (710). Next step: struct with fields x,y,z declared so the struct base is mesh+0x2C-0x8 differently, e.g. struct whose first member is a 0x24-byte pad then f32 arr[3], accessed as v[i].arr[...]; or make the loop var a u8* advanced in a for-header.",
+  "by": "claude-sonnet-5-5-2",
+  "created_at": 1796166173.233599,
+  "score_before": 710,
+  "score_after": 555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session wound down at low effort. No compile run on this claim.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796209539.2561202,
+  "score_before": 555,
+  "score_after": 555
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Saved best 555 (rev 8537ec8f726af4d1b1ba) recompiled, unchanged. Residual: target loop base is addiu $a0,$a2,0x2c, then addiu $a0,$a0,0x40 before the loads at -8/-4/0. Tried a pointer form (p = (u8*)v + 0x2c; p += 0x40 at loop top; reads *(f32*)(p-8), (p-4), p): 855, worse. Tried the saved struct-array form again: 555. Next step (untested): keep the saved form but make the loop base an explicit f32 pointer that is advanced after the reads, to get the 0x2c base with the increment applied before the first load in the body.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796210526.466037,
+  "score_before": 555,
+  "score_after": 555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Tried explicit f32 pointer loop (p += 0x10 at loop top, reads p[-2]/p[-1]/p[0]): scored 1025, worse than saved 555. It moves the increment into $a2 with negative load offsets, unlike target. Saved best 555 (rev 0945f4780e6a6f95135f) still has residual: target computes loop base as addiu $a0,$a2,0x2c before the loop and adds 0x40 inside. Next step (untested): keep the struct-array form and try a u8* loop base computed as (u8*)v + 0x2c with the step applied to that base.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796211469.1762915,
+  "score_before": 555,
+  "score_after": 555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Rechecked saved candidate revision 0945f... scored 555 historically but with current headers the current unmodified compile reportedly 700; header differs, so scores aren't comparable. Tried adding v=(V*)((u8*)v+0x2C) inside loop before access: score 955; moving it once before loop: 700, one fewer instruction, same residual structure but address folds to 0x6c and offsets remain positive. Local repair variants produced 700 unchanged (address-of loads/guard scope), 910 (guard hoist), 2500 (float triple copy). Current handoff: target loop uses addiu a0,a2,0x2c then addiu a0,a0,0x40 and negative offsets -8/-4/0. Candidate's pointer advances/folds to +0x6c and field loads use +0x24/+0x28/+0x2c. Need a typed pointer/lifetime expression that keeps base at array + 0x2c then increment by 0x40 per iteration; avoid previously tried pointer adjustment locations and local repair families.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796292601.4698346,
+  "score_before": 710,
+  "score_after": 700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Auto-released at try limit. Verified saved revision 0945f4780e6a6f95135f at 555, with only loop cursor initialization and three load displacements differing. Explicit z float pointer 710 (two induction registers), advance at loop head 860, read z first 2255, integer cursor 710. Next step: test byte cursor with declaration at block start, and derive initial XYZ loads from that cursor as well. The last trial put the declaration after statements and failed to parse.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796352994.0113266,
+  "score_before": 710,
+  "score_after": 710,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Baseline 555 (indexed v[i]) only 5 rows diff: target cursor a0=a2+0x2c then +0x40, loads -8/-4/0; candidate a0=a2+0x40 loads 0x24/0x28/0x2c. Partial variant rev 3d6aba889737c7c87e46 (f32 *p=&v[1].z for x only, v[i] for y/z) scores 460: compiler folds p to t0=a2+0x6c, keeps a0 induction for y/z. Variants with p advance at loop head (&v->z +16, byte* +0x40) scored 560 (register cascade). Next step: full p[-2,-1,0] conversion with p+=16 at loop end in various declaration positions (top vs inside-if), or byte cursor declared at block start assigned (u8*)&v->z then advanced 0x40 before loop (not at head) to force two addius into a0. Try macro/split-lifetime families per brief.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796530092.9390595,
+  "score_before": 555,
+  "score_after": 460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Score 10 baseline (rev 511b83f7): sole diff is loop branch target bnez $v0,0x50 target vs 0x4c candidate; instruction sequence otherwise identical, loop label in candidate sits 1 insn before target loop label (candidate loop top includes the second addiu $a0,$a0,0x40, target loop top is lwc1 -8($a0) after two preheader addius a0=a2+0x2C then +0x40). Current C has p+=16 at both top and bottom of do-while (compiler keeps top advance as loop-top insn, bottom in bnez delay). Tried: removing bottom p+=16 =860 (worse); p=&v->z+16 removing top =720; adding p+=16 before do keeping top =720; p=&v[1].z-16 keeping top =10 no-op. Pre-advancing p+=16 before do (removing top, keeping bottom) =720: compiler fuses to addiu $t0,$a2,0x6c then addiu $a0,$a2,0x68 with loads -4($a0) etc (9 diff rows) -- fusion/register change is the blocker. Next step: find a formulation where the first-iteration advance is peeled into preheader as two separate addius (a0=a2+0x2C; a0+=0x40) without fusion and without a0-derived $t0 -- e.g. make &v->z assignment a separate statement whose value is live across the if(i<n) guard, or use a while-loop form so loop rotation peels top advance; verify preheader has 2 addius in $a0 and loop label at first lwc1.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796765263.1510804,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Deep permuter: score 10 \u2192 10; 0 improvements; 2996 candidates tested; 0 cached skips; 0 rejected; 1327s elapsed. Current candidate families finished.",
+  "by": "",
+  "created_at": 1796786387.885487,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Best 10 (511b83f7): sole diff loop branch target 0x50 vs 0x4c; candidate loop top includes top p+=16, target preheader has both addiu 2C and 40. Natural forms (while/for with pre-advance, top-only increment) all split IV into a0/t0 bases = 720-1020. Both-increments do-while hack prevents split but label off by one insn. While+do-while forms with both increments both give identical 10 asm.\npre-advanced while/do/for natural loops: 720-1020, IV split; top-increment-only for: 860\nall worse than 10; natural consecutive loop splits p[-2..0] IVs",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796862623.4750202,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Verified best 511b83f7 at 10: the ONLY diff is the loop back-edge branch target (target `bnez $v0, 0x50` -> lwc1 loop top; candidate `0x4c` -> the `p += 16` preheader addiu). The candidate's loop body has TWO `p += 16` per iteration, so the back edge re-executes the preheader increment (2 elements/iter); the target advances one element per iteration. But removing the second increment (either as do-while or as a plain `while (i < n) { p += 16; ... i++; }`) makes GCC split the base pointer: it emits `addiu $t0, $a2, 0x2C; addiu $a0, $a2, 0x28` and accesses -4/0/(a0) and (t0) instead of the target's single `addiu $a0, $a2, 0x2C; addiu $a0, $a0, 0x40` with -8/-4/0. Scores: do-while single-increment 860, while single-increment 855. So the double increment is what keeps GCC's single-base -8/-4/0 addressing; any fix must preserve that while making the loop entry lwc1. Untested idea: keep both increments but make the first one conditional/hoisted, e.g. `p = &v->z + 16; do { body; i++; p += 16; } while (i < n);` (increment at bottom only, pre-incremented pointer) so the body's accesses stay relative to one induction var.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796943768.8192859,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Session with compile backend DOWN (all source-submitting tools returned generic `tool.execution` error; reads fine). No source/score/revision changed. Baseline revision 511b83f7e4a81e291302 rechecked score 10 (saved best also 10).\n\nStored last_diff (no compile needed) shows exactly ONE operand-level difference, everything else is register/order cascade:\n  target: bnez $v0, 0x50   |   ours: bnez $v0, 0x4c\nTarget .L8023E814 (loop start) sits at function offset 0x50; ours at 0x4c. So our prologue before the loop is one instruction (4 bytes) shorter than the target. Find the missing entry instruction and insert it; the loop-body register/order diffs should then resolve.\n\nTarget prologue (20 insns before loop): addiu a3,$zero,1; lw a2,0x40(a0); lw v0,0x64(a1); addiu s0,v0,0xC; lh v1,0x3E(a0); addiu v1,v1,-1; lwc1 ft0,0x24(a2); lwc1 ft0f,0x28(a2); lwc1 ft1,0x2C(a2); mov.s fv1,ft0; mov.s fv0f,ft0f; beqz v0,.L890; mov.s fv1f,ft1 (delay); addiu a0,a2,0x2C; addiu a0,a0,0x40. Candidate init `minX=maxX=v->x; minY=maxY=v->y; minZ=maxZ=v->z` may be coalescing one of the three `mov.s` copies (likely maxZ) so GCC drops it. Try forcing distinct entry locals/registers for maxX/maxY/maxZ vs minX/minY/minZ so all three `mov.s` survive -> loop shifts back to 0x50.\n\nAlready exhausted by earlier agents (do not repeat blindly): explicit patches 21 trials (best 10), local repairs 11 trials (best 10), deep permuter 2996 candidates (0 improvements). Use compile_patch for a single mov.s-forcing edit, then compile_and_diff.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797483405.9636123,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_8023E7C4",
+  "text": "Score-10 near-match: only diff is loop back-edge `bnez $v0,0x4c` vs target `0x50`. Cause: m2c's `p += 16` twice per do-while iteration keeps two `addiu $a0,$a0,0x40` inside the loop (loop starts one instruction early). Target has one `addiu $a0,$a0,0x40` in the preheader (`addiu $a0,$a2,0x2c; addiu $a0,$a0,0x40`) and one in the bnez delay slot.\nTrial results (all worse unless noted): remove bottom increment / move increment outside loop -> 720-860 (GCC strength-reduces p into separate $t0/$a0 pointers: `addiu $t0,$a2,0x6c`, `addiu $a0,$a2,0x68`, loads -4/0/0 instead of -8/-4/0); `&v->z + i*16` for-loop -> 415; explicit for-loop -> 855; `first` flag -> 1130; `if (i==1) p+=16` -> 245; u8*/void* byte-offset pointers with single increment -> 1130; `p+=32; p-=16` -> neutral (folded away).\nBest new lead: explicit `goto` back-edge with one increment per iteration and `p = &v->z; p += 16;` as pre-loop statements scores 250 and FIXES the branch target: only remaining diff is `addiu $a0,$a2,0x6c` vs target's two instructions `addiu $a0,$a2,0x2c` + `addiu $a0,$a0,0x40` (88 vs 89 insns). Union punning between the two pointer adds did not prevent folding (still 250). Next: force a basic-block/scheduling boundary between `p = &v->z` and `p += 16` so GCC cannot fold the two constant adds, e.g. a redundant `if (i < n) goto preinc;` before the increment, or change the compiler profile for this function.\n\nNear-match score 10; sole diff is loop back-edge target 0x4c vs target 0x50 (one extra `addiu $a0,$a0,0x40` inside the loop). Target has a two-addiu preheader. All semantically-correct single-increment variants trigger GCC strength reduction that splits the pointer ($t0/$a0, loads -4/0/0). Explicit goto variant (score 250) fixes the branch but folds the preheader adds. See add_note for full trial list. Next: force a basic-block boundary between `p = &v->z` and `p += 16` (e.g. redundant guarded goto) or test this function's compiler profile.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797484913.032661,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ad893aa6894c59c473ff8672c3d8abe8c07f83ad63de9e6c45ff64fbba9ccf05"
  }
 ]
