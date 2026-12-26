@@ -128,8 +128,10 @@ void func_80237054(Light *light)
     d.x = grp->x - pos.x;
     d.y = grp->y - pos.y;
     d.z = grp->z - pos.z;
+    dist = ((d.x * d.x) + (d.y * d.y)) + (d.z * d.z);
     rad = lightRadius + grp->radius;
-    if ((rad * rad) <= ((d.z * d.z) + ((d.x * d.x) + (d.y * d.y))))
+    rad = rad * rad;
+    if (rad <= dist)
     {
       continue;
     }
@@ -158,7 +160,7 @@ void func_80237054(Light *light)
         f32 *out = &dot;
         *out = c->nx * d.x;
         *out += c->ny * d.y;
-        *out = ((*out) + (c->nz * d.z)) * (*((f32 *) 0x202410));
+        *out = ((*out) + (c->nz * d.z)) * 0.007874016f;
       }
       if (dot <= 0.0f)
       {
@@ -169,7 +171,7 @@ void func_80237054(Light *light)
       {
         dot = inline_fn2(dot, dist);
       }
-      f = (*((f32 *) 0x202414)) - inline_fn2(dist, range);
+      f = 1.0f - inline_fn2(dist, range);
       f = inline_fn(inline_fn(f, f), dot);
       r = inline_fn(f, light->r);
       g = inline_fn(f, light->g);
