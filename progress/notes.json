@@ -10231,15 +10231,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:9b4e0b2feb71506d007829342925afbde2be416b5183ae66d68e39f6d1cf387b"
  },
  {
-  "function": "func_802BF8EC",
-  "text": "Target uses global base D_8007558C for arg0 then base-0xC for arg1; source draft arithmetic/typing yields swapped addresses. D_2041F8 + 0x2C must be byte arithmetic (cast to char*). Target float constants mapped offsets are 0x2181B8, BC, C0; draft loads B8 incorrectly from BC and subsequent values shifted. Best score 3935. Candidate revision saved best e818a6b8b112628bb1c2.\nRecompiled saved draft, changed pointer arithmetic/callee signature/global type, and tried alternate compilers.\nBest 3935 remains. Four source edits yielded identical output; byte-pointer cast fixed the malformed huge body but did not change mismatch. gcc/IDO profiles worse or equal.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795506762.0234003,
-  "score_before": 3935,
-  "score_after": 3935,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
- },
- {
   "function": "func_80293068",
   "text": "No match. Three hand-written rewrites tried, none beat saved best 4518: pointer-walk 5499; extra locals 6384; accumulator temporaries 6253. All three have a 0x48-0x60 frame while the target is 0x58, and the target keeps $s5/$s6/$fp/$f20/$f22 live across the inner call to func_80292E80. Not closed out because the frame/live-register mismatch needs a structurally different loop shape that I did not find at low effort.\nthree rewrites: pointer-walk 5499, extra locals 6384, accumulator temps 6253\nall worse than saved best 4518; frame sizes 0x48/0x60 vs target 0x58",
   "by": "claude-haiku-low-6",
@@ -51625,14 +51616,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:2979b514748f6c8ab79bf844de1112b74aaede035dbf5c67c6a62f59f2d7eaf1"
  },
  {
-  "function": "func_802BF8EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] New claim candidate acquired but not explored. Handoff notes identify likely fixes: base pointers target D_8007558C then base-0xC; D_2041F8+0x2C requires byte arithmetic; constants target offsets 0x2181B8, 0x2181BC, 0x2181C0. Saved score 3935 historically; no current recheck.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795724054.5875032,
-  "score_before": 3155,
-  "score_after": 3155
- },
- {
   "function": "func_802BD3C8",
   "text": "Saved best rechecked at 5513. Local repairs: backedge 5528 worse; signedness unchanged; constant local unchanged; call arity worse 6012; temp hoist unchanged; block temp hoist unchanged. Keep revision 5e4d69194d2ecaae04c5. Main target frame -0x28 vs candidate -0x20, target saves s3 at 0x1c and move s3,a0. Handoff notes: use arg0 local copy to drive frame/save order; float symbol offsets need correction.",
   "by": "codex-gpt-6-luna-low-1",
@@ -63108,15 +63091,6 @@
   "handoff_inputs": "70506753d5a98e858d740f4310c2662aae7cb9f4fcb382c1c219730aaff69d85:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d803afd3dc3bd9f123b8b91c1134fe7454b2d001ee336c90f53ef68adda8b50"
  },
  {
-  "function": "func_802BF8EC",
-  "text": "Best score now 2706 (from 2801) using: arg0 = D_8007558C, arg1 = D_8007558C - 0xC via a shared pointer s2; float constants read as *(f32*)0x2181B8/BC/C0 etc.; D_2041F8 + 0x2C as a u8[] array base. Still differs: target keeps base D_8007558C in $s0 (lui/addiu $s0, then move $a0,$s0), and the first stack save is sw $s0,0x18($sp) with s2 at 0x20; GCC folded my base into D_80075580, so the base should be a named local `void *base = D_8007558C;` used for both calls before the -0xC. Also the target's `move $a3,$zero` differs in encoding only (bytes 00003821 vs 0000382d = $a3 vs $a3 register choice), so check the 5th/6th arg order. Next step: restructure with a local base pointer and compare; then reorder the first-block float loads.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795847516.6957595,
-  "score_before": 2706,
-  "score_after": 2706,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
- },
- {
   "function": "func_802B4AD4",
   "text": "Stopping early: this session is at low effort and cannot run the 6 compiles needed. The one compile I made failed on my own source (the M2C_UNK typedef and M2C_DEFINES block were dropped), so it measured nothing about the target. Next step: compile candidate revision efb01b82701ccf91b79b unchanged, with its full header, to get the first real mismatch, then fix the switch-arm and field-offset ordering from that diff.",
   "by": "claude-haiku-low-11",
@@ -70795,15 +70769,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:deb3db8beb859c10836d848fd58d7241ae07e048f398445d707931e268ea7bb1"
  },
  {
-  "function": "func_802BF8EC",
-  "text": "Saved best 1705 (revision e1d5fa948f7242e05ff8) is still the baseline; recompiled it: 98 target vs 100 insns. Residual: candidate emits daddu (bytes ...2d) for pointer moves and pointer adds where target uses addu (...21). Tried converting all pointer locals and extern-based pointers to s32 with casts: scored 1831, worse, and it also lost the separate s3/D_80075510 base (target: lui/addiu $s3, lw $a1,%lo($s3), move $s4,$v0, sw $ra at 0x2c). Next step: start from saved best, keep void* pointers, and only change the D_80075510 base to a local s32* so the target's addiu $s3 pointer is kept; leave the stack-save layout (sw $s0 at 0x18, sdc1 f21 at 0x38) for later.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795943526.0902367,
-  "score_before": 2706,
-  "score_after": 1705,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
- },
- {
   "function": "func_802842C8",
   "text": "Compiled the m2c-draft source once (locals for temp_f4/temp_f5/temp_v0_2, D_8007AFF8 base reloaded per field). No change from the saved best.\nScore 1868, unchanged. Stack frame is 0x30 vs target 0x38 (ra at 0x34, s2 at 0x30, s1 at 0x2c, s0 at 0x28), so every saved slot is offset by 8. Also: target loads D_80033A00 via lui v0 / lw a1,%lo(v0) before the D_8007B1C0 address, mine loads D_8007B1C0 first.",
   "by": "claude-haiku-low-6",
@@ -72929,15 +72894,6 @@
   "score_before": 2694,
   "score_after": 2274,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:962298f417e3f5432d5b7c211d21bb8801ea8dd08a365dfda15f07e72efaaefb"
- },
- {
-  "function": "func_802BF8EC",
-  "text": "Candidate rechecked at 1705; type/cast tweaks (s32 vs void* return and local, D_80075510 array form, second resource cast) did not change output. Mismatch includes target addu register moves vs candidate daddu for pointer moves/adds, repeated addiu + lo(D_80075510) then lw vs target lui base and lw offset; target address uses float literals 0x2181B8 then 0x2181C0 while candidate reverses those. One attempted first argument integer cast changed no score. Next step: try declaring these pointers as 32-bit integer typedef aliases to trigger addu, while preserving base D_8007558C and materializing D_80075510 as address base in a callee-saved register.\nFirst call arg explicit pointer cast; callee return signature/local variants, global array declaration/indexing, cast of second resource pointer; all 1705/no emitted change.\nNo improvement. Target uses addu for address arithmetic; candidate has daddu. Target float constant loads 0x2181B8 then C0; draft reverses loads. Global load base D_80075510 emitted differently.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795952621.077523,
-  "score_before": 1705,
-  "score_after": 1705,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
  },
  {
   "function": "func_8022D6A8",
@@ -93742,15 +93698,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e0a3d1176cec4d93a8f52b301b1f608a2af3537efd633449ef8ee6d0dbd2799e"
  },
  {
-  "function": "func_802BF8EC",
-  "text": "Revision 40f4bd7b3add833a1e3e scores 360 (was 1045): 98/98 insns, only register/order diffs. What worked: typed node/obj structs; direct member stores (not an inline vec setter with 0.0f args, which keeps zero in a saved FPR); scalar `extern void *D_80075510`; f32 locals a,b,c,d loaded from *(f32*)0x2181B8..C4 before node->func store, b/c reused in the second block. Float literals emit unresolved .rdata. Remaining: lwc1 load order is d,b,c but target is b,c,d (->f20,f21,f1), and obj lands in $v1 instead of $t0. Next step: use a separate local for the second block's D_002181D0 instead of reusing d (and/or a separate obj variable for block 2).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796273137.6257026,
-  "score_before": 5162,
-  "score_after": 360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
- },
- {
   "function": "func_8028E250",
   "text": "Revision 7665f051efbc516f7ca3 (also 51f32b90b283d72e4814) scores 940, 102/102 insns (was 2615 and not compiling). Clean typed structs; signature func_8028E250(void *arg0) forwarding to func_8027003C(arg0); func_802776D8(1) supplies the sllv $a0; list is s16*, loop is while(*list != -1){count++; list++;}. Only diff: in the flag block, li 4/sh 0x9C/sw 0xC4/sh 0x94 and the 0x44/0x48 stores are ordered differently (target: sw 44, sw 48, ori 0x2000, sw 48, then li 4). Tried with no change: combining |0x10080 and &~0x08000000 in one statement, moving flags|=4 before C4/mode/count. Worse: flags statement before flags2|=0x1000 (1680); both flags2 ORs before flags (1300, but fewer differing rows: 19). Next step (untested): split flags into flags|=0x80; flags&=~0x08000000; flags2|=0x2000; flags|=0x10000, or move flags|0x10080 before flags2|=0x1000 with the &~ after.",
   "by": "claude-sonnet-5-5-low-1",
@@ -107434,15 +107381,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2979b514748f6c8ab79bf844de1112b74aaede035dbf5c67c6a62f59f2d7eaf1"
  },
  {
-  "function": "func_802BF8EC",
-  "text": "Score 20, only 2 operand rows differ: load order of first block. Target: lwc1 $f0,0x2181B8(a); lwc1 $f20(fs0),0x2181BC(b); lwc1 $f21(fs0f),0x2181C0(c); lwc1 $f1,0x2181C4(d). Candidate emits a,d,c,b (b/d swapped positions) with correct registers per value. Tried via compile_variants vs rev fd15e225: (1) direct sequential a,b,c,d loads (no temp) =30 worse, 3 rows; (2) a,b,temp(C0),d,c=temp =30 worse; (3) temp(C0) first, a,b,d,c=temp =20 equal/no change. Variants 4-6 (d before b in source; obj before temp; a,b,temp,c=temp,d) were NOT submitted (max tries). Next step (untested): try variant 6 (obj; a=B8; b=BC; temp=C0; c=temp; d=C4) and/or inline loads into the stores themselves (obj->v24.y=*(B8) etc.) so scheduler order follows store order a,b,c..., and/or change declaration order of a,b,c,d,temp. Scheduler seems to hoist d early regardless of load statement order when loads are grouped in locals.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796539745.9859266,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
- },
- {
   "function": "func_801113CC",
   "text": "Saved best 220 (revision a0261efd4c3bc9c62bbd, rechecked 220 this session) remains best; 4 compiles without beating it. Sole structural blocker is the sample load: target does `lh $v1,0($a0)` then `srav $v1,$v1,$v0` (v0=1), i.e. an s16 load followed by a VARIABLE shift by the value stored to 0x2c. Saved best uses `s32 sample = arg0_in[0]; v = sample >> *(volatile s32 *)shift;`, which produces an extra `lw $v0,0x2c($a0)` plus ordering churn (5 differing rows). Trials: (1) rewrote with s32 sh local, s16* p, do/while clear loop -> 725 (lost srav because shift became constant; lhu/sll/sra); (2) same but restore volatile read -> 345; (3) s32 v, initialized decls, non-volatile *shift -> 820 (srav gone); (4) s32 sample, s32 v, `v = sample >> *shift` non-volatile with do/while pointer clear loop -> 500, only 3 differing rows: extra lhu/sll/sra replacing lh/srav. Conclusion: sample must be s16 so the load is `lh`, and the shift must stay volatile-read so GCC emits `srav`. Untested exact patch on saved best below.\nFour structural variants (see notes); best exploratory reached 500 with only lh/srav site wrong.\nNone beat saved best 220. Saved best's extra `lw` reload and all other rows match; only sample load/shift spelling differs.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -117294,15 +117232,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2979b514748f6c8ab79bf844de1112b74aaede035dbf5c67c6a62f59f2d7eaf1"
  },
  {
-  "function": "func_802BF8EC",
-  "text": "Score 20 (98=98 insns): only first-block load order differs. Target lwc1 sequence a(B8,$f0), b(BC,$f20), c(C0,$f21), d(C4,$f1); candidate rev 569eda3d emits a,d,c,b (registers per value correct). Tried compile_variants vs that rev: (1) plain sequential a,b,c,d no temp = 30 (3 rows); (2) interleaved load+store = 540; (3) direct-to-field loads = 540; (4) decl order a,d,b,c = 20 unchanged; (5) delay d load to just before BE38.z store = 30; (6) temp=C0 placed between b and c assignments = 30. Interleaeaved variants wreck scheduling (16 rows) - keep load block + store block split. Next step: try loading d directly into its final field early (D_8007BE38.z = *(f32*)0x2181C4 as 4th load) or extern-symbol array spelling for the 0x2181B8 constants; also try_local_repairs families temporaries/declaration_order on rev 569eda3d.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796766734.56635,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
- },
- {
   "function": "func_802B4AD4",
   "text": "Score 185 baseline (105 rows, 8 mismatch rows): x/z regalloc swap (target x->$f12,z->$f0; cand x->$f0,z->$f12), add.s operand order follows, first jal sqrtf position (target neg.s $f14 before jal, sqrt.s $f12,$f12 in jal delay slot; cand jal before neg, no sqrt.s). Tried compile_variants vs rev c19eb607: (1) inner __builtin_sqrtf inside 2-arg sqrtf call =1285; (2) swap to z*z+x*x =195 (same 8 rows, slightly worse); (3) __builtin_sqrtf first only =925; (4) 1-arg cast sqrtf first =385; (5) ex/ez/ey temps =1584; (6) __builtin_sqrtf both =2300. None better. Next step: check a matched twin via find_similar for the jal+sqrt.s delay-slot pattern (maybe SN64 sqrtf 2-arg helper spelled via a named prototype in shared header rather than cast), or try_local_repairs temporaries on baseline.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -118695,14 +118624,6 @@
   "created_at": 1796789210.2633743,
   "score_before": 430,
   "score_after": 430
- },
- {
-  "function": "func_802BF8EC",
-  "text": "Deep permuter: score 20 \u2192 20; 0 improvements; 6026 candidates tested; 0 cached skips; 0 rejected; 2110s elapsed. Current candidate families finished.",
-  "by": "",
-  "created_at": 1796790059.9980633,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_8011A738",
@@ -121121,15 +121042,6 @@
   "score_before": 250,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:2979b514748f6c8ab79bf844de1112b74aaede035dbf5c67c6a62f59f2d7eaf1"
- },
- {
-  "function": "func_802BF8EC",
-  "text": "Score 20 saved (rev 569eda3d, temp version). Rows 35/39 only: target a,b,c,d loads; draft a,d,c,b. This session also dumped sched/sched2 passes on rev 4c118330 (no-temp, 30): priorities don't isolate the swap in excerpts. Tried: 64 load-stmt perms, ptr-index loads (1200), Vec4 aggregate (2168), a/b store interleave (130), decl perms (unchanged), local repairs (unchanged). Next step: guide(\"near-match\") sched priority \u2014 make b's first use earlier in RTL (store b to v24.z right after its load but keep other stores after all loads) on the temp draft, not the no-temp one.\nperms, ptr loads, Vec4, interleave on no-temp variant, decl perms, local repairs, sched/sched2 dump\nnothing beat 20; no-temp = 30 (a,d,b,c)",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796864436.254268,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
  },
  {
   "function": "func_802B4AD4",
@@ -143511,5 +143423,93 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "Target uses global base D_8007558C for arg0 then base-0xC for arg1; source draft arithmetic/typing yields swapped addresses. D_2041F8 + 0x2C must be byte arithmetic (cast to char*). Target float constants mapped offsets are 0x2181B8, BC, C0; draft loads B8 incorrectly from BC and subsequent values shifted. Best score 3935. Candidate revision saved best e818a6b8b112628bb1c2.\nRecompiled saved draft, changed pointer arithmetic/callee signature/global type, and tried alternate compilers.\nBest 3935 remains. Four source edits yielded identical output; byte-pointer cast fixed the malformed huge body but did not change mismatch. gcc/IDO profiles worse or equal.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795506762.0234003,
+  "score_before": 3935,
+  "score_after": 3935,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] New claim candidate acquired but not explored. Handoff notes identify likely fixes: base pointers target D_8007558C then base-0xC; D_2041F8+0x2C requires byte arithmetic; constants target offsets 0x2181B8, 0x2181BC, 0x2181C0. Saved score 3935 historically; no current recheck.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795724054.5875032,
+  "score_before": 3155,
+  "score_after": 3155
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "Best score now 2706 (from 2801) using: arg0 = D_8007558C, arg1 = D_8007558C - 0xC via a shared pointer s2; float constants read as *(f32*)0x2181B8/BC/C0 etc.; D_2041F8 + 0x2C as a u8[] array base. Still differs: target keeps base D_8007558C in $s0 (lui/addiu $s0, then move $a0,$s0), and the first stack save is sw $s0,0x18($sp) with s2 at 0x20; GCC folded my base into D_80075580, so the base should be a named local `void *base = D_8007558C;` used for both calls before the -0xC. Also the target's `move $a3,$zero` differs in encoding only (bytes 00003821 vs 0000382d = $a3 vs $a3 register choice), so check the 5th/6th arg order. Next step: restructure with a local base pointer and compare; then reorder the first-block float loads.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795847516.6957595,
+  "score_before": 2706,
+  "score_after": 2706,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "Saved best 1705 (revision e1d5fa948f7242e05ff8) is still the baseline; recompiled it: 98 target vs 100 insns. Residual: candidate emits daddu (bytes ...2d) for pointer moves and pointer adds where target uses addu (...21). Tried converting all pointer locals and extern-based pointers to s32 with casts: scored 1831, worse, and it also lost the separate s3/D_80075510 base (target: lui/addiu $s3, lw $a1,%lo($s3), move $s4,$v0, sw $ra at 0x2c). Next step: start from saved best, keep void* pointers, and only change the D_80075510 base to a local s32* so the target's addiu $s3 pointer is kept; leave the stack-save layout (sw $s0 at 0x18, sdc1 f21 at 0x38) for later.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795943526.0902367,
+  "score_before": 2706,
+  "score_after": 1705,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "Candidate rechecked at 1705; type/cast tweaks (s32 vs void* return and local, D_80075510 array form, second resource cast) did not change output. Mismatch includes target addu register moves vs candidate daddu for pointer moves/adds, repeated addiu + lo(D_80075510) then lw vs target lui base and lw offset; target address uses float literals 0x2181B8 then 0x2181C0 while candidate reverses those. One attempted first argument integer cast changed no score. Next step: try declaring these pointers as 32-bit integer typedef aliases to trigger addu, while preserving base D_8007558C and materializing D_80075510 as address base in a callee-saved register.\nFirst call arg explicit pointer cast; callee return signature/local variants, global array declaration/indexing, cast of second resource pointer; all 1705/no emitted change.\nNo improvement. Target uses addu for address arithmetic; candidate has daddu. Target float constant loads 0x2181B8 then C0; draft reverses loads. Global load base D_80075510 emitted differently.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795952621.077523,
+  "score_before": 1705,
+  "score_after": 1705,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "Revision 40f4bd7b3add833a1e3e scores 360 (was 1045): 98/98 insns, only register/order diffs. What worked: typed node/obj structs; direct member stores (not an inline vec setter with 0.0f args, which keeps zero in a saved FPR); scalar `extern void *D_80075510`; f32 locals a,b,c,d loaded from *(f32*)0x2181B8..C4 before node->func store, b/c reused in the second block. Float literals emit unresolved .rdata. Remaining: lwc1 load order is d,b,c but target is b,c,d (->f20,f21,f1), and obj lands in $v1 instead of $t0. Next step: use a separate local for the second block's D_002181D0 instead of reusing d (and/or a separate obj variable for block 2).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796273137.6257026,
+  "score_before": 5162,
+  "score_after": 360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "Score 20, only 2 operand rows differ: load order of first block. Target: lwc1 $f0,0x2181B8(a); lwc1 $f20(fs0),0x2181BC(b); lwc1 $f21(fs0f),0x2181C0(c); lwc1 $f1,0x2181C4(d). Candidate emits a,d,c,b (b/d swapped positions) with correct registers per value. Tried via compile_variants vs rev fd15e225: (1) direct sequential a,b,c,d loads (no temp) =30 worse, 3 rows; (2) a,b,temp(C0),d,c=temp =30 worse; (3) temp(C0) first, a,b,d,c=temp =20 equal/no change. Variants 4-6 (d before b in source; obj before temp; a,b,temp,c=temp,d) were NOT submitted (max tries). Next step (untested): try variant 6 (obj; a=B8; b=BC; temp=C0; c=temp; d=C4) and/or inline loads into the stores themselves (obj->v24.y=*(B8) etc.) so scheduler order follows store order a,b,c..., and/or change declaration order of a,b,c,d,temp. Scheduler seems to hoist d early regardless of load statement order when loads are grouped in locals.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796539745.9859266,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "Score 20 (98=98 insns): only first-block load order differs. Target lwc1 sequence a(B8,$f0), b(BC,$f20), c(C0,$f21), d(C4,$f1); candidate rev 569eda3d emits a,d,c,b (registers per value correct). Tried compile_variants vs that rev: (1) plain sequential a,b,c,d no temp = 30 (3 rows); (2) interleaved load+store = 540; (3) direct-to-field loads = 540; (4) decl order a,d,b,c = 20 unchanged; (5) delay d load to just before BE38.z store = 30; (6) temp=C0 placed between b and c assignments = 30. Interleaeaved variants wreck scheduling (16 rows) - keep load block + store block split. Next step: try loading d directly into its final field early (D_8007BE38.z = *(f32*)0x2181C4 as 4th load) or extern-symbol array spelling for the 0x2181B8 constants; also try_local_repairs families temporaries/declaration_order on rev 569eda3d.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796766734.56635,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "Deep permuter: score 20 \u2192 20; 0 improvements; 6026 candidates tested; 0 cached skips; 0 rejected; 2110s elapsed. Current candidate families finished.",
+  "by": "",
+  "created_at": 1796790059.9980633,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_802BF8EC",
+  "text": "Score 20 saved (rev 569eda3d, temp version). Rows 35/39 only: target a,b,c,d loads; draft a,d,c,b. This session also dumped sched/sched2 passes on rev 4c118330 (no-temp, 30): priorities don't isolate the swap in excerpts. Tried: 64 load-stmt perms, ptr-index loads (1200), Vec4 aggregate (2168), a/b store interleave (130), decl perms (unchanged), local repairs (unchanged). Next step: guide(\"near-match\") sched priority \u2014 make b's first use earlier in RTL (store b to v24.z right after its load but keep other stores after all loads) on the temp draft, not the no-temp one.\nperms, ptr loads, Vec4, interleave on no-temp variant, decl perms, local repairs, sched/sched2 dump\nnothing beat 20; no-temp = 30 (a,d,b,c)",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796864436.254268,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:dc35d16a3a72b84ce8ab063873019254b5d2f0914c10c50d9287cfff668bb6f3"
  }
 ]
