@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8010400C(M2C_UNK *arg0, M2C_UNK *arg1) {
+void memBlockAppend(M2C_UNK *arg0, M2C_UNK *arg1) {
     M2C_UNK *var_a1;
     M2C_UNK *var_v0;
 
