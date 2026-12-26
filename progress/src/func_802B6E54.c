@@ -20,7 +20,7 @@ void func_802B6E54(u8 *arg0)
             D802B6E54 *entry = D_8006A510.unk98;
             C802B6E54 *c = entry->unkC;
             s32 blocked = c->unk20;
-            B802B6E54 *b = *(B802B6E54 *volatile *)&entry->unk8;
+            B802B6E54 *b = entry->unk8;
             if (blocked != 0) {
                 return;
             }
@@ -31,31 +31,18 @@ void func_802B6E54(u8 *arg0)
     }
     switch (type) {
         case 1:
+        case 3:
+        case 6:
+        case 7:
+        case 12:
+        case 14:
+        case 15:
+        case 18:
             func_802A6508(arg0, func_80113AD0() % 6 + 0x37);
             break;
         case 2:
-            func_802A6508(arg0, func_80113AD0() % 6 + 0x37);
-            break;
-        case 3:
-            func_802A6508(arg0, func_80113AD0() % 6 + 0x37);
-            break;
-        case 4:
-            func_802A6508(arg0, func_80113AD0() % 6 + 0x37);
-            break;
-        case 5:
-            func_802A6508(arg0, func_80113AD0() % 6 + 0x37);
-            break;
-        case 6:
-            func_802A6508(arg0, func_80113AD0() % 6 + 0x37);
-            break;
-        case 13:
-        case 14:
-        case 15:
-        case 16:
         case 17:
-        case 18:
             func_80109318(-1, arg0 + 0x54, 0);
             break;
     }
 }
-
