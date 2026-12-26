@@ -117,14 +117,12 @@ void func_802A241C(void)
 
     case 0xA:
       count = D_80075556;
-      i = 0;
-      if (count != 0)
-    {
-      speed = *((f32 *) 0x216044);
-      radius = *((f32 *) 0x216048);
-      zero = 0.0f;
-      do
       {
+      for (i = 0; i < count; ++i)
+      {
+      do { speed = *((f32 *) 0x216044);
+      radius = *((f32 *) 0x216048);
+      zero = 0.0f; } while (0);
         if (speed < func_8022EC3C(*((f32 *) 0x21604C)))
         {
           do { func_8023E724(D_80075518, i, D_80036B1C, &origin);
@@ -139,19 +137,13 @@ void func_802A241C(void)
           {
             particle = func_802978E4(&origin, &velocity, D_8005E6E8[0]);
           } } while (0);
-          ++i;
-          if (particle != NULL)
+          if (particle == NULL) continue;
           {
             particle->m58 = zero;
             particle->m54 = *((f32 *) 0x216058);
           }
         }
-        else
-        {
-          ++i;
-        }
       }
-      while (i < count);
     }
       break;
 
@@ -180,3 +172,4 @@ void func_802A241C(void)
     *amount = cap;
   }
 }
+

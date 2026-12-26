@@ -254,7 +254,7 @@ if ( temp_a3 != 0 ) {
 var_a0_2 = temp_v0_2 ;
 var_a1 = __block_var_t0 ;
 loop_0 : {
-var_a0_2 [ 0 ] . x = ( s16 ) ( ( s32 ) spA8 [ 0 ] ) ;
+do { var_a0_2 [ 0 ] . x = ( s16 ) ( ( s32 ) spA8 [ 0 ] ) ;
 var_a0_2 [ 0 ] . y = ( s16 ) ( ( s32 ) spA8 [ 1 ] ) ;
 var_a0_2 [ 0 ] . z = ( s16 ) ( ( s32 ) spA8 [ 2 ] ) ;
 var_a0_2 [ 1 ] . x = ( s16 ) ( ( s32 ) spB8 [ 0 ] ) ;
@@ -283,7 +283,7 @@ var_s1 += 4 ;
 var_a1 += 0xC ;
 var_a0_2 [ 3 ] . x = ( s16 ) ( ( s32 ) spA8 [ 0 ] ) ;
 temp_v1_3 = var_a0_2 + 3 ;
-( ( TrailVertex * ) temp_v1_3 ) -> y = ( s16 ) ( ( s32 ) spA8 [ 1 ] ) ;
+( ( TrailVertex * ) temp_v1_3 ) -> y = ( s16 ) ( ( s32 ) spA8 [ 1 ] ) ; } while (0);
 ( ( TrailVertex * ) temp_v1_3 ) -> z = ( s16 ) ( ( s32 ) spA8 [ 2 ] ) ;
 var_a0_2 += 4 ;
 }

@@ -14,7 +14,8 @@ s32 func_802206D4(s32 arg0, void *arg1)
   f32 var_fv0;
   s16 temp_a1;
   s32 temp_s6;
-  s32 temp_s6_b1;
+  s16 temp_s6_b1;
+  f32 stride;
   s16 temp_s7;
   s16 temp_ft0;
   s16 temp_ft0_2;
@@ -33,29 +34,38 @@ s32 func_802206D4(s32 arg0, void *arg1)
   {
     do
     {
-      var_fv0 = (*((f32 *) 0x200104)) / (D_800569E0[*((u8 *) (((char *) arg1) + 0x15))] * ((f32) (*((s16 *) (((char *) arg1) + 8)))));
+      f32 width = ((f32) (*((s16 *) (((char *) arg1) + 8))));
+      f32 scale = D_800569E0[*((u8 *) (((char *) arg1) + 0x15))];
+
+      scale = width * scale;
+      var_fv0 = (*((f32 *) 0x200104)) / scale;
     }
     while (0);
   }
   else
   {
- do { var_fv0 = (*((f32 *) 0x200108)) / (D_800569E0[*((u8 *) (((char *) arg1) + 0x15))] * ((f32) (*((s16 *) (((char *) arg1) + 8))))); } while (0);
+ do { f32 width = ((f32) (*((s16 *) (((char *) arg1) + 8))));
+      f32 scale = D_800569E0[*((u8 *) (((char *) arg1) + 0x15))];
+
+      scale = width * scale;
+      var_fv0 = (*((f32 *) 0x200108)) / scale; } while (0);
   }
   var_s2 = *((u16 *) (((char *) arg1) + 2));
   var_s3 = *((s32 *) (((char *) arg1) + 0xC));
   temp_a1 = *((s16 *) (((char *) arg1) + 8));
-  temp = *((f32 *) 0x20010C);
-  temp_fv1f = temp;
+  temp_fv1f = *((f32 *) 0x20010C);
   temp_fv0f = (f32) (*((s16 *) (((char *) arg1) + 0xA)));
   var_fs0 = temp_fv0f / ((f32) ((s16) ((s32) var_fv0)));
-  var_fs0f = ((f32) temp_a1);
-  var_fs0f /= (((f32) (*((s16 *) (((char *) arg1) + 4)))));
+  var_fs0f = (f32)temp_a1 / (((f32) (*((s16 *) (((char *) arg1) + 4)))));
   temp_fv1 = (f32) (*((s16 *) (((char *) arg1) + 6)));
   var_fs1 = temp_fv0f / temp_fv1;
   temp_ft0 = (s32) (temp_fv0f / var_fs0);
   temp_s5 = temp_ft0;
+    __repair_narrow_temp_ft0 = (s16) temp_ft0;
+    stride = (((f32) (temp_a1 * __repair_narrow_temp_ft0)) * D_800569E0[*((u8 *) (((char *) arg1) + 0x15))]);
   temp_ft0_2 = (s32) (temp_fv1 / var_fs0);
   temp_s4 = temp_ft0_2;
+  temp_s6_b1 = (s16)(s32)stride;
   if (temp_fv1f < var_fs0f)
   {
     var_fs0f = temp_fv1f;
@@ -81,9 +91,7 @@ s32 func_802206D4(s32 arg0, void *arg1)
     s32 tile_rows;
     do { one = temp_fv0_2; } while (0);
     tile_rows = (s16)temp_ft0_2;
-    __repair_narrow_temp_ft0 = (s16) temp_ft0;
     temp_s7 = __repair_narrow_temp_ft0;
-    temp_s6_b1 = (s16) ((s32) (((f32) (temp_a1 * __repair_narrow_temp_ft0)) * D_800569E0[*((u8 *) (((char *) arg1) + 0x15))]));
     do {
       if ((s16)var_s2 >= D_8002C112) {
         return arg0;

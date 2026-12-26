@@ -73,25 +73,21 @@ void func_8024D44C(MotionEvent *event)
 
             i = 0;
             if (D_8002DC64[0].id != -1) {
+                do { id = event->id; } while (0);
                 table = D_8002DC64;
-                id = event->id;
                 sound = table;
                 entryId = sound->id;
-            scan_sound:
+            do {
                 if (id == entryId) {
                     goto found_sound;
                 }
                 sound++;
-                entryId = sound->id;
                 i++;
-                if (entryId != -1) {
-                    goto scan_sound;
-                }
+            } while (sound->id != -1);
             found_sound:
-                sound = &table[i];
                 soundId = 0;
-                if (sound->id != -1) {
-                    soundId = sound->sound;
+                if (table[i].id != -1) {
+                    soundId = table[i].sound;
                     goto store_sound;
                 }
             }
@@ -130,9 +126,9 @@ void func_8024D44C(MotionEvent *event)
         break;
     case 2: {
         s32 ticks = D_80052770[1];
-        i = 0;
         if (ticks > 0) {
             factor = *(f32 *)0x20301C;
+            i = 0;
             do {
                 if (motion->ramp < 300) {
                     motion->ramp++;

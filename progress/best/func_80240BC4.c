@@ -61,14 +61,15 @@ void func_80240BC4(s32 arg0, s32 arg1)
   void *var_s1;
   void *temp_s2;
   s32 temp;
+  s32 bit;
   var_s7 = 0;
   if (D_800311F0 == 1)
   {
     func_802416BC();
     return;
   }
-  temp = D_8006A5B4 & 4;
-  temp = temp == 0;
+  bit = D_8006A5B4 & 4;
+  temp = bit ? 0 : 1;
   if (D_8006A5B4 & 0x10)
   {
     var_s7 = 0x22;

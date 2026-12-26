@@ -66,7 +66,7 @@ void func_802D9924(MenuOwner *owner)
     MenuItem *item;
     MenuItem *selected;
     s32 selection;
-    s32 rowIndex, rowNumber;
+    s32 rowNumber;
     u16 flags;
     u8 *row;
     u8 *rowArg;
@@ -153,21 +153,21 @@ cancel:
         list = D_8007E074;
         loopState = &D_8007DC30;
         item = func_80229AD8(list, loopState->start);
+        selection = loopState->first;
         if (item != NULL) {
-            rowIndex = loopState->first;
-            defaultLabel = D_2D6E24;
-            row = loopState->rows + rowIndex * 0x3C;
-            rowArg = (loopState->rows + rowIndex * 0x3C) + 0x20;
-            rowNumber = rowIndex + 1;
+
             do {
-                if (rowIndex >= 16) {
+                rowArg = D_8007DC30.rows + 0x20 + selection * 0x3C;
+                row = D_8007DC30.rows + selection * 0x3C;
+
+                if (selection >= 16) {
                     return;
                 }
                 flags = *(u16 *)((u8 *)item + 0x1E) & 0xFF7F;
                 *(u16 *)((u8 *)item + 0x1E) = flags;
-                switch ((u32)(loopState->mode)) {
+                switch ((u32)(D_8007DC30.mode)) {
                 case 2:
-                    if (loopState->alternate && !row[0x5B]) {
+                    if (D_8007DC30.alternate && !row[0x5B]) {
                         *(u16 *)((u8 *)item + 0x1E) = flags | 0x80;
                     }
                     break;
@@ -185,20 +185,20 @@ cancel:
                 }
 
                 if (row[0x5A]) {
-                    func_801186D0(item->text[D_8007DB78[0x8E]], D_2D6E08, rowNumber, rowArg);
+                    func_801186D0(item->text[D_8007DB78[0x8E]], D_2D6E08, selection + 1, rowArg);
                 } else {
-                    const char *fmt;
 unnamed:
-                    fmt = D_2D6E10;
-                    do { { u8 *__fence_rowArg; s32 number; number = rowNumber; do { __fence_rowArg = rowArg; } while (0); func_801186D0(item->text[D_8007DB78[0x8E]], fmt, number, __fence_rowArg,
+                    {
+                    s32 number = selection + 1;
+                    u8 *arg = rowArg;
+                    do { do { func_801186D0(item->text[D_8007DB78[0x8E]], D_2D6E10, number, arg,
                                   *(s16 *)(row + 0x58),
-                                  *(s16 *)(row + 0x58) == 1 ? D_2D6E28 : defaultLabel); } } while (0);
+                                  *(s16 *)(row + 0x58) == 1 ? D_2D6E24 : D_2D6E28); } while (0); } while (0);
+                    }
                 }
                 item = item->previous;
-                row += 0x3C;
-                rowArg += 0x3C;
-                rowIndex++;
-                rowNumber++;
+                selection++;
+
             } while (item != NULL);
         }
     } else {
@@ -210,4 +210,3 @@ unnamed:
         }
     }
 }
-

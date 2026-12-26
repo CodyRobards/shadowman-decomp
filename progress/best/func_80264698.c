@@ -115,7 +115,7 @@ else if (!D_800755F8) {
     frame.direction.z = (x * mat[6] + y * mat[7]) + z * mat[8];
 }
 D_8007BD90=0;
-if(D_209890[D_80074BB0].f8==1){func_8026B618(arg0,2);func_8026B718(arg0,0);if(!(((S38 *)D_80075518.f30)[D_80075518.f4].f4&0x20)){D_8006A5B4=3;a0=D_800458F0?&D_80075568:&D_8007558C;func_802401D0(a0,&sp28,1.0f);if(D_8006A510.f78){frame.position.x=D_8006A510.x80;frame.position.y=D_8006A510.y84;frame.position.z=D_8006A510.z88;}}
+if(D_209890[D_80074BB0].f8==1){func_8026B618(arg0,2);func_8026B718(arg0,0);if(!(((S38 *)D_80075518.f30)[D_80075518.f4].f4&0x20)){D_8006A5B4=3;if(D_800458F0){func_802401D0(&D_80075568,&sp28,1.0f);}else{func_802401D0(&D_8007558C,&sp28,1.0f);}if(D_8006A510.f78){frame.position.x=D_8006A510.x80;frame.position.y=D_8006A510.y84;frame.position.z=D_8006A510.z88;}}
 switch (arg0) {
     case 0:
         a2=D_8007BDE8;
@@ -128,7 +128,7 @@ switch (arg0) {
         func_802AAD2C(&sp28,&sp38,a2,a3,0);
         break;
 }func_80268E6C(4,-0x2710);return;}
-if(!(((S38 *)D_80075518.f30)[D_80075518.f4].f4&0x20)){D_8006A5B4=3;a0=D_800458F0?&D_80075568:&D_8007558C;func_802401D0(a0,&sp28,1.0f);if(D_8006A510.f78){frame.position.x=D_8006A510.x80;frame.position.y=D_8006A510.y84;frame.position.z=D_8006A510.z88;}}
+if(!(((S38 *)D_80075518.f30)[D_80075518.f4].f4&0x20)){D_8006A5B4=3;if(D_800458F0){func_802401D0(&D_80075568,&sp28,1.0f);}else{func_802401D0(&D_8007558C,&sp28,1.0f);}if(D_8006A510.f78){frame.position.x=D_8006A510.x80;frame.position.y=D_8006A510.y84;frame.position.z=D_8006A510.z88;}}
 s0=func_802A5EC4(&sp28,&sp38,&D_2177EC,0,0,0);func_8026B618(arg0,1);func_8026B718(arg0,0);
 if(s0){func_8011BA20(&sp118,0,12);if (arg0 == 0) goto LC0;
 if (arg0 == 1) goto LC1;

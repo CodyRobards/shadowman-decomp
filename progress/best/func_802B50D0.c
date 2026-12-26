@@ -80,7 +80,7 @@ RibbonData * data ;
 f32 texHeight , angle , phase , width , t , tStep , phaseStep , radialStep , value ;
 volatile u8 red , green ;
 u8 blue , alpha , alphaStep ;
-volatile u64 unused0, unused1 ;
+volatile u64 unused0 ;
 s32 passes ;
 s32 count , pass , row , vertexCount , color , a ;
 passes = 4 ;
@@ -90,7 +90,7 @@ draw . mesh = func_802968C0 ( 0x20 , 0.0f ) ;
 draw . rotation . x = 0.0f ;
 draw . rotation . y = * ( f32 * ) 0x216ACC ;
 draw . rotation . z = ribbon -> angle ;
-draw . unk6C = 0 ;
+draw . unk6C = 0xc ;
 draw . unk68 = 0 ;
 value = ribbon -> length * * ( f32 * ) 0x216AD0 / ribbon -> extent ;
 if ( ! ( * ( f32 * ) 0x216AD4 <= value ) ) a = ( s32 ) value ;
@@ -107,7 +107,7 @@ if ( ribbon -> length <= 0.0f ) return ;
 vertices = func_8021E37C ( 0x190 ) ;
 if ( vertices == NULL ) return ;
 data = ribbon -> data ;
-count = data -> count ;
+do { count = data -> count ; } while (0);
 if ( count == 0 ) return ;
 if ( count <= 0 ) return ;
 red = 0xA0 ;
@@ -119,10 +119,10 @@ alphaStep = draw . alpha / count ;
 radialStep = 80 / count ;
 D_8002C1B0 = & D_80036B9C ;
 phase = ribbon -> angle + ribbon -> angle ;
+pass = 0 ;
+if ( passes != 0 ) {
 width = * ( f32 * ) 0x216ADC ;
-for ( pass = 0 ;
-pass < passes ;
-) {
+do {
 angle = phase ;
 t = 0.0f ;
 radial . x = 0.0f ;
@@ -130,12 +130,11 @@ alpha = draw . alpha ;
 func_80239A94 ( phase ) ;
 vertexCount = 0 ;
 for ( row = 0 ;
-row < count - 1 ;
-row ++ ) {
+row < count - 1 ; row ++, t += tStep, vertexCount += 4) {
 radial . x += radialStep ;
 if ( row == 0 ) {
 transform_ribbon_vec ( & transformed , & radial , & D_8002D3C0 ) ;
-func_802A5D00 ( & data -> path -> angles [ 0 ] , & draw . matrix ) ;
+do { func_802A5D00 ( & data -> path -> angles [ 0 ] , & draw . matrix ) ; } while (0);
 transform_ribbon_vec ( & seg [ 0 ] , & transformed , & draw . matrix ) ;
 seg [ 0 ] . x += data -> path -> points [ 0 ] . x - ribbon -> pos . x ;
 seg [ 0 ] . y += data -> path -> points [ 0 ] . y - ribbon -> pos . y ;
@@ -147,7 +146,7 @@ seg [ 0 ] = seg [ 1 ] ;
 angle += 360 / count ;
 func_80239A94 ( angle ) ;
 transform_ribbon_vec ( & transformed , & radial , & D_8002D3C0 ) ;
-func_802A5D00 ( & data -> path -> angles [ row + 1 ] , & draw . matrix ) ;
+do { func_802A5D00 ( & data -> path -> angles [ row + 1 ] , & draw . matrix ) ; } while (0);
 transform_ribbon_vec ( & seg [ 1 ] , & transformed , & draw . matrix ) ;
 seg [ 1 ] . x += data -> path -> points [ row + 1 ] . x - ribbon -> pos . x ;
 seg [ 1 ] . y += data -> path -> points [ row + 1 ] . y - ribbon -> pos . y ;
@@ -196,9 +195,6 @@ q3 -> z = seg [ 1 ] . z ;
 }
 }
 }
-t += tStep ;
-vertexCount += 4 ;
-alpha -= alphaStep ;
 }
 if ( vertexCount != 0 ) {
 vertices [ 0 ] . flag = 0 ;
@@ -290,6 +286,6 @@ pass ++ ;
 blue = 0xFF ;
 func_80222D10 ( vertices , vertexCount , 4 , D_8002C1B0 , & ribbon -> pos ) ;
 phase += phaseStep ;
+} while ( pass < passes ) ;
 }
 }
-

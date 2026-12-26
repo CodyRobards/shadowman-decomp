@@ -54,19 +54,22 @@ void func_802A982C(Obj982C *c)
   c->angle = func_80113AD0() % 360;
   c->unk94 = func_8022EC3C(*(f32 *)0x216434) + *(f32 *)0x216438;
   {
+    char *cursor = (char *)func_80103878(0xA8, 2, 0);
     Node982C *p;
     Sub982C *sub;
-    { p = func_80103878(0xA8, 2, 0); }
-    c->node = p;
-    if (p != 0)
-    {
-      p->unk20 = &p->sub;
-      sub = *(volatile __typeof__ (p->unk20) *) &(p->unk20);
-      sub->unk0 = (char *)p + 0x30;
-      do { p->unk20->unk4 = (char *)p + 0x6C; } while (0);
-      do { p->unk4 = 0; } while (0);
-      do { p->unk0 = 0; } while (0);
-    }
+    if (cursor) {
+      c->node = (Node982C *)cursor;
+      p = c->node;
+      cursor += 0x28;
+      do { p->unk20 = (Sub982C *)cursor; } while (0);
+      sub = p->unk20;
+      cursor += 8;
+      sub->unk0 = cursor;
+      cursor += 0x3c;
+      p->unk20->unk4 = cursor;
+      p->unk4 = 0;
+      p->unk0 = 0;
+    } else c->node = 0;
   }
   if (c->flags & 2)
   {

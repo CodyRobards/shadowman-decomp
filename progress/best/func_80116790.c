@@ -23,7 +23,6 @@ extern Thread *D_800285DC;
 void func_80116790(Thread *thread, s32 id, s32 entry, s32 arg, s32 stack, s32 priority) {
     s64 sp = (s64)stack - 16;
     s64 argument = arg;
-    Thread *head;
     s32 mask;
 
     thread->ra = (s32)D_0011821C;
@@ -41,8 +40,7 @@ void func_80116790(Thread *thread, s32 id, s32 entry, s32 arg, s32 stack, s32 pr
     thread->priority = priority;
     thread->sp = sp;
     mask = func_80118330();
-    head = D_800285DC;
     D_800285DC = thread;
-    thread->allNext = head;
-    func_80118350(mask);
+    thread->allNext = D_800285DC;
+    do { func_80118350(mask); } while (0);
 }

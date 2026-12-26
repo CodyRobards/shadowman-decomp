@@ -69,10 +69,12 @@ void func_8029F6F8(FlareSource *source) {
             f32 y = source->pos.y;
             f32 z = source->pos.z;
             FlareEntry *entry;
-            f32 xPartial = x * view[0][0] + y * view[0][1];
-            viewPos.y = x * view[1][0] + y * view[1][1] + z * view[1][2] + view[3][1];
-            do { viewPos.x = xPartial + z * view[0][2] + view[3][0]; } while (0);
+            f32 xx = x * view[0][0], xy = y * view[0][1];
+            f32 vy = x * view[1][0] + y * view[1][1] + z * view[1][2] + view[3][1];
+            { f32 xz = z * view[0][2], tx = view[3][0];
+            viewPos.y = vy;
             viewPos.z = x * view[2][0] + y * view[2][1] + z * view[2][2] + view[3][2];
+            viewPos.x = xx + xy + xz + tx; }
             if (viewPos.z <= 0.0f) {
                 screen.z = one;
             } else {
@@ -82,11 +84,12 @@ void func_8029F6F8(FlareSource *source) {
             entry = &D_8007BAFC[D_8007BB20];
             screen.y = viewPos.y * camera->scaleY * screen.z + camera->centerY;
             screen.x = viewPos.x * camera->scaleX * screen.z + camera->centerX;
+            { __typeof__(entry->screen.x) __reread85 = screen.x;
             entry->view.x = viewPos.x;
             entry->view.y = viewPos.y;
             entry->view.z = viewPos.z;
             entry->distanceSq = viewPos.x * viewPos.x + viewPos.y * viewPos.y + viewPos.z * viewPos.z;
-            entry->screen.x = screen.x;
+            entry->screen.x = __reread85; }
             entry->screen.y = screen.y;
             D_8007BB20++;
             entry->screen.z = screen.z;
@@ -150,3 +153,5 @@ void func_8029F6F8(FlareSource *source) {
         }
     }
 }
+
+

@@ -177,9 +177,13 @@ temp_s7 = var_a2; temp_s3 = var_a0;
     var_a3 = arg3;
     do { var_s4 = var_a3; } while (0);
     var_v0 = NULL;
-    if (arg5 != NULL) {
+    if (!(arg5 != NULL)) {
+        return NULL;
+    }
         var_s0 = 0;
-        if ((((Rec_func_8025BA08_arg5 *) arg5)->m0) != 0) {
+        if (!((((Rec_func_8025BA08_arg5 *) arg5)->m0) != 0)) {
+            return NULL;
+        }
             var_v0 = NULL;
             if ((((Rec_func_8025BA08_arg5 *) arg5)->m4) != -1) {
                 var_v0 = NULL;
@@ -272,8 +276,10 @@ block_19:
                     if ((((Rec_func_8025BA08_arg5 *) arg5)->m1A) != 0) {
                         (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m6C) = func_801043F8((((Rec_func_8025BA08_arg5 *) arg5)->m1A), 2, 0);
                     }
-                    (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m71) = D_8005EA0C.b.byte;
+                    { u8 model = D_8005EA0C.b.byte;
                     (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m30) = *(f32 *)(f32 *)0x209884;
+                    (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m71) = model;
+                    }
                     __rise = ((u16) (((Rec_func_8025BA08_arg5 *) arg5)->m18));
                     (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m7A) = (s16) var_s4;
                     (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m7C) = (s16) arg4;
@@ -327,10 +333,6 @@ block_19:
             }
             /* Duplicate return node #46. Try simplifying control flow for better match */
             return var_v0;
-        }
-        return NULL;
-    }
-    return var_v0;
 repair_exit:
     var_v0 = (((Rec_func_8025BA08_temp_v0 *) temp_v0)->m88);
                     /* Duplicate return node #46. Try simplifying control flow for better match */

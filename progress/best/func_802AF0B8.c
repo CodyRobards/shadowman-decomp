@@ -87,7 +87,6 @@ void func_802AF0B8(void *arg0) {
     f32 temp_f0_5;
     f32 temp_f12;
     f32 temp_f20;
-    f32 temp_f20_2;
     f32 temp_f20_4;
     f32 temp_f20_5;
     f32 temp_f22;
@@ -126,7 +125,10 @@ void func_802AF0B8(void *arg0) {
         func_802A6448(arg0);
         return;
     }
-    temp_f0 = (((Rec_func_802AF0B8_arg0 *) arg0)->m30) - D_8007DB78[5];
+    {
+        f32 delta = D_8007DB78[5];
+        temp_f0 = (((Rec_func_802AF0B8_arg0 *) arg0)->m30) - delta;
+    }
     (((Rec_func_802AF0B8_arg0 *) arg0)->m30) = temp_f0;
     if (temp_f0 <= 0.0f) {
         (((Rec_func_802AF0B8_arg0 *) arg0)->m30) = 0.0f;
@@ -281,8 +283,8 @@ void func_802AF0B8(void *arg0) {
                     sp40.__repair_v[1] += func_8022EBE8(temp_f29);
                     var_s1 += 1;
                     sp40.__repair_v[2] += func_8022EBE8(temp_f29);
-                    temp_f20_2 = func_8022EC3C(*(f32 *)0x216804) + temp_f20;
-                    func_80299D50(0x29, var_s2, &D_80036B1C, temp_f20_2, func_8022EC3C(*(f32 *)0x216808) + temp_f2, 1);
+                    temp_f20 = func_8022EC3C(*(f32 *)0x216804) + temp_f20;
+                    func_80299D50(0x29, var_s2, &D_80036B1C, temp_f20, func_8022EC3C(*(f32 *)0x216808) + temp_f2, 1);
                 } while (var_s1 < 6U);
             }
         }

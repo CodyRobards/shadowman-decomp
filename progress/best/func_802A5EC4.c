@@ -113,7 +113,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, s32 
     node = NULL;
     if (info == NULL)
     {
-      return (SpawnNode *) info;
+      goto fail;
     }
     if (!((u8) func_802A6650(info)))
     {
@@ -124,7 +124,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, s32 
       fail:
       node = NULL;
 
-      return (SpawnNode *) info;
+      return NULL;
     }
     freeNode = D_8007BD60; D_8007BD60 = freeNode->next;
     func_8011BA20((s8 *) freeNode, 0, 0x9C);
@@ -221,4 +221,3 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir_in, SpawnDef *def_in, s32 
   D_8007BD64 = node;
   return node;
 }
-

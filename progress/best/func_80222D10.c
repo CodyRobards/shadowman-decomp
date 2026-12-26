@@ -171,8 +171,16 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
           dxtNumerator = dxtDivisor > 0 ? dxtDivisor + 0x7FF : 0x800;
           count = width * tex[5] - 1;
           if (count >= 0x800) count = 0x7FF;
-          block->w1 = ((count & 0xFFF) << 12) | 0x07000000 |
-            (dxtDivisor > 0 ? dxtNumerator / dxtDivisor : dxtNumerator);
+          {
+            u32 blockFlags = ((count & 0xFFF) << 12) | 0x07000000;
+            u32 blockWord;
+            if (dxtDivisor > 0) {
+              blockWord = blockFlags | (dxtNumerator / dxtDivisor);
+            } else {
+              blockWord = blockFlags | dxtNumerator;
+            }
+            block->w1 = blockWord;
+          }
         }
         else
         {
@@ -180,17 +188,20 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
           Command *renderTile = dl++;
           Command *size = dl++;
           Command *palette = dl++;
-          Command *image = dl++;
+          Command *image;
           Command *sync;
           Command *block;
-          loadTile->w0 = 0xF5100000;
+          u32 paletteW0 = 0xF5000100;
+          u32 loadW0 = 0xF5100000;
+          image = dl++;
+          loadTile->w0 = loadW0;
           loadTile->w1 = 0x07000000 | ((tex[7] & 15) << 14) | ((((u32 *)tex)[1] >> 4) & 0xF0);
           sync = dl++;
           renderTile->w0 = 0xF5000000 | (((u32)((tex[4] >> 1) + 7) >> 3) << 9);
           renderTile->w1 = TILE_FLAGS;
           size->w0 = 0xF2000000; size->w1 = TILE_SIZE;
           palette->w1 = 0x06000000;
-          palette->w0 = 0xF5000100;
+          palette->w0 = paletteW0;
           block = dl++;
           image->w0 = 0xFD100000; image->w1 = ((u32 *)tex)[3];
           sync->w0 = 0xE6000000; sync->w1 = 0;
@@ -222,8 +233,10 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
         var_t1 = temp_lo_2;
         if (var_s5-- != 0)
         {
-          temp_t4 = var_t1 & 0xFFFF;
-          temp_s4 = 0x01000000 | ((var_t1 & 0xFF) << 0xC) | ((temp_t4 & 0x7F) * 2);
+          u32 vertexOpcode;
+          temp_t4 = (u16)var_t1;
+          vertexOpcode = 0x01000000;
+          temp_s4 = ((var_t1 & 0xFF) << 0xC) | (((temp_t4 & 0x7F) * 2) | vertexOpcode);
           temp_t5 = arg2 - 3;
           noPairs = temp_t5 < 1;
           var_a3 = (char *)dl - 4;
@@ -235,7 +248,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
               {
                 var_a3 += 8;
                 dl++;
-                *((s32 *) (((s8 *) var_a3) + (-4))) = (s32) ((((arg1 & 0xFF) << 0xC) | 0x01000000) | ((arg1 & 0x7F) * 2));
+                *((s32 *) (((s8 *) var_a3) + (-4))) = (s32) (((arg1 & 0xFF) << 0xC) | (((arg1 & 0x7F) * 2) | vertexOpcode));
               }
               else
               {
@@ -250,7 +263,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
             pairLimit = temp_t5; if (!noPairs)
             {
               temp_t2 = var_t1 & 0xFFFF;
-              temp_t0 = ((temp_t2 * 2) & 0xFF) << 0x10;
+              temp_t0 = (((u32)temp_t2 << 1) & 0xFF) << 0x10;
               var_a1 = (u32) ((char *)dl - 4);
               do
               {
@@ -314,4 +327,5 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, u8 *tex, void *arg4)
     }
   }
 }
+
 

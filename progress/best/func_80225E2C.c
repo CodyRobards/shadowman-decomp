@@ -125,21 +125,19 @@ void func_80225E2C(Region80225 *region, u8 checkClip)
                                         break;
                                     case 1:
                                         material->previous = D_80059402;
-                                        nextCount = D_800591F2;
                                         materialIndex = face->material;
-                                        D_800591F2 = nextCount + 7;
+                                        D_800591F2 = (D_800591F2) + 7;
                                         D_80059402 = materialIndex;
                                         break;
                                     case 2:
                                         material->previous = D_80059404;
-                                        nextCount = D_800591F4;
                                         materialIndex = face->material;
-                                        D_800591F4 = nextCount + 13;
+                                        D_800591F4 = (D_800591F4) + 13;
                                         D_80059404 = materialIndex;
                                         break;
                                     }
                                 }
-                                D_80059200[face->material] = faceIndex;
+                                do { u16 *t = D_80059200; t[face->material] = faceIndex; } while (0);
                             }
                         }
                     }
@@ -160,6 +158,9 @@ void func_80225E2C(Region80225 *region, u8 checkClip)
                             u16 prev = D_80059200[face->material];
                             s32 faceCount = face->count;
                             s32 nextCount;
+                            s32 nextCount_2;
+                            s32 nextCount_3;
+                            s32 nextCount_4;
                             s32 materialIndex;
                         
                             face->previous = prev;
@@ -169,23 +170,23 @@ void func_80225E2C(Region80225 *region, u8 checkClip)
                                 switch (material->type) {
                                 case 0:
                                     material->previous = D_80059400;
-                                    nextCount = D_800591F0;
+                                    nextCount_2 = D_800591F0;
                                     materialIndex = face->material;
-                                    D_800591F0 = nextCount + 13;
+                                    D_800591F0 = nextCount_2 + 13;
                                     D_80059400 = materialIndex;
                                     break;
                                 case 1:
                                     material->previous = D_80059402;
-                                    nextCount = D_800591F2;
+                                    nextCount_3 = D_800591F2;
                                     materialIndex = face->material;
-                                    D_800591F2 = nextCount + 7;
+                                    D_800591F2 = nextCount_3 + 7;
                                     D_80059402 = materialIndex;
                                     break;
                                 case 2:
                                     material->previous = D_80059404;
-                                    nextCount = D_800591F4;
+                                    nextCount_4 = D_800591F4;
                                     materialIndex = face->material;
-                                    D_800591F4 = nextCount + 13;
+                                    D_800591F4 = nextCount_4 + 13;
                                     D_80059404 = materialIndex;
                                     break;
                                 }

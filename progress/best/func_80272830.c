@@ -141,8 +141,7 @@ block_7:
           temp_v0_2 = func_801043F8(0x118, 2, 0);
         }
         while (0);
-        sp2C = temp_v0_2;
-        D_8007AFB0 = temp_v0_2;
+        D_8007AFB0 = sp2C = temp_v0_2;
         (*(__repair_words3 *)((s8 *)temp_v0_2 + 0x0)) = (((Field_repair_words3 *) ((s8 *) temp_v0 + 0x24))->v);
         (*(u8 *)((s8 *)temp_v0_2 + 0x40)) = sp28;
         temp_s5 = (*(s32 *)((s8 *)temp_s2 + 0x58));

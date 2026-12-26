@@ -17,9 +17,10 @@ extern OSThread *D_800285E0;
 extern OSThread *D_800285D8;
 
 void func_801171A0(OSThread *t) {
+    OSThread **__base_D_800285E0;
     register u32 saveMask = __osDisableInt();
 
-    switch (t->state) {
+    do { do { switch (t->state) {
     case 8:
         t->state = 2;
         func_80117FB8(&D_800285D8, t);
@@ -34,11 +35,16 @@ void func_801171A0(OSThread *t) {
             func_80117FB8(&D_800285D8, func_80118008(t->queue));
         }
         break;
-    }
-    if (D_800285E0 == NULL) {
-        func_80118020();
-    } else if (D_800285E0->priority < D_800285D8->priority) {
-        D_800285E0->state = 2;
+    } } while (0); } while (0);
+    __base_D_800285E0 = &D_800285E0;
+    if ((*__base_D_800285E0) == NULL) {
+        /*__repair_pointer_balance*/if ((unsigned long)__base_D_800285E0 & 0x100) {
+func_80118020();
+} else {
+func_80118020();
+}
+    } else if ((*__base_D_800285E0)->priority < D_800285D8->priority) {
+        (*__base_D_800285E0)->state = 2;
         func_80117E1C(&D_800285D8);
     }
     __osRestoreInt(saveMask);

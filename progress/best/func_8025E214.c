@@ -163,11 +163,18 @@ s32 __repair_phase_x;
     }
 
     i = 0;
-    rowY = 0;
-    for (row = 0; row < 6; row++, rowY += 27) {
-        do { columnX = 0;
+    for (row = 0; row < 6; row++) {
+        rowY = 0 + row * 27;
+        loop_goto_1:
+        {
+ columnX = 0;
         tab2 = D_80030630;
-        entry = tab2 + i; } while (0);
+        entry = tab2 + i;
+        }
+        if (0)
+        {
+            goto loop_goto_1;
+        }
         for (column = 0; column < 5; column++, entry++, i++) {
             if (i >= 30) {
                 return;

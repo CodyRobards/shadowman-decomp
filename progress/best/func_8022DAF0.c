@@ -79,7 +79,11 @@ void func_8022DAF0(s32 mode)
   fw = (*((volatile u16 *) (&D_8002C110))) * (*((f32 *) 0x2020F4)); fh = (*((volatile u16 *) (&D_8002C112))) * (*((f32 *) 0x2020F8));
   k = *((f32 *) 0x2020FC); D_8002D200 = fw; D_8002D204 = fh; D_8002D208 = k / fw; D_8002D20C = k / fh;
   osViSwapBuffer(D_8002C114[D_8002C240]);
-  D_8002C240 = inline_fn();
+  {
+    s32 n = D_8002C240 + 1;
+    n -= ((s32)(n + ((u32)n >> 31)) >> 1) * 2;
+    D_8002C240 = n;
+  }
   func_8011BA20(D_8002C114[0], 0, (D_8002C110 * D_8002C112) * 4, D_8002C110);
   if (changed)
   {

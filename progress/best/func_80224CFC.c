@@ -40,7 +40,7 @@ s32 func_80224CFC(Obj20 *arg0, Item18 *arg1, s32 arg2, s32 arg3, u8 arg4)
     {
       if (arg2 != 0)
       {
-        fp6 = ((u8 *) arg1) + 6;
+        fp6 = (6) + (((u8 *) arg1));
         do
         {
           if (!(fp6[-5] & 4))

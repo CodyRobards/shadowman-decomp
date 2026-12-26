@@ -124,7 +124,6 @@ s32 __repair_phase_i;
     s32 ticks;
     s32 slot;
     f32 angle;
-    f32 prevAngle;
     f32 speed;
     f32 initial;
     f32 minSpeed;
@@ -277,14 +276,14 @@ s32 __repair_phase_i;
                     }
                 } else {
                     f32 stopAngle;
-                    prevAngle = state->angle;
-                    angle = prevAngle + minSpeed;
+                    speed = state->angle;
+                    angle = speed + minSpeed;
                     state->angle = angle;
                     stopAngle = PUZZLE_FLOAT(0x203734);
                     if (period <= angle) {
                         state->angle = angle - period;
                     }
-                    if (prevAngle < stopAngle && stopAngle <= state->angle) {
+                    if (speed < stopAngle && stopAngle <= state->angle) {
                         state->mode = 5;
                         if (state->effect && state->effect->owner == object) {
                             func_80237470(state->effect);

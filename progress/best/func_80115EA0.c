@@ -21,7 +21,7 @@ M2C_UNK __osRestoreInt(s32);                        /* extern */
 M2C_UNK __osTimerServicesInit();                    /* extern */
 M2C_UNK func_80115D60();                            /* extern */
 M2C_UNK func_80116790(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK *, s32); /* extern */
-s32 func_80116880(M2C_UNK);                         /* extern */
+s32 func_80116880(s32, M2C_UNK);                         /* extern */
 M2C_UNK func_80116FE0(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK func_80117040(M2C_UNK, s32);                /* extern */
 M2C_UNK func_801171A0(M2C_UNK *);                   /* extern */
@@ -39,6 +39,7 @@ void func_80115EA0(s32 arg0) {
     s32 temp_v0_2;
     s32 var_s3;
 
+    { long long phantom_wide = arg0; }
     if (M2C_FIELD(&D_80027790, s32 *, 0) == 0) {
         var_s3 = -1;
         __osTimerServicesInit();
@@ -51,7 +52,7 @@ void func_80115EA0(s32 arg0) {
         M2C_FIELD(&D_80050380, s32 *, 4) = 0;
         func_80116FE0(7, ((M2C_UNK *) ((u8 *) &D_80050340 - 0x20)), &D_80050360);
         func_80116FE0(3, ((M2C_UNK *) ((u8 *) &D_80050340 - 0x20)), &D_80050380);
-        temp_v0 = func_80116880(0);
+        temp_v0 = func_80116880(arg0, M2C_FIELD(&D_80050380, s8 *, 2));
         if (temp_v0 < arg0) {
             var_s3 = temp_v0;
             do { func_80117040(0, arg0); } while (0);

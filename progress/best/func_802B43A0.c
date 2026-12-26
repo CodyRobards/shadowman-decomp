@@ -53,6 +53,7 @@ void func_802B43A0(void *arg0) {
         r->v84.y = r->v84.y + r->v90.y;
         r->v84.z = r->v84.z + r->v90.z;
         if (r->m50 & 2) {
+            { long long phantom_wide = temp_s1; }
             sp38.x = D_80075568.v24.x - r->v54.x;
             sp38.y = D_80075568.v24.y - r->v54.y;
             sp38.z = D_80075568.v24.z - r->v54.z;

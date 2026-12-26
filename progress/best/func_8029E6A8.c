@@ -30,6 +30,7 @@ typedef struct {
 
 void func_8029E6A8(void *arg0)
 {
+    f32 limit;
   f32 sp30[3];
   
   u8 sp40[16];
@@ -136,21 +137,23 @@ void func_8029E6A8(void *arg0)
   D_8002C1B0 = temp_v0;
   if (temp_v0 != 0)
   {
+    int var_t0_a1;
     if ((*((s8 *) (((char *) arg0) + 0x73))) == 0)
     {
       f32 var_f0_1;
       temp_f0_7 = ((*((f32 *) (((char *) arg0) + 0x54))) / (*((f32 *) (((char *) arg0) + 0x50)))) * inline_fn(0x215D8C);
       {
-        f32 limit = inline_fn(0x215D90);
+        limit = inline_fn(0x215D90);
         if (!(limit <= temp_f0_7)) {
           var_v1 = (s32)temp_f0_7;
         } else {
           temp_f0_7 -= limit;
-          var_v1 = (s32)temp_f0_7 | 0x80000000;
+          var_v1 = (s32)temp_f0_7;
+          var_v1 |= 0x80000000;
         }
       }
       var_f0_1 = inline_fn(0x215D94);
-      var_t0 = var_v1;
+      var_t0_a1 = var_v1;
       temp_f0_7 = (*((f32 *) (((char *) arg0) + 0x4C)));
       temp_f0_7 = var_f0_1 * temp_f0_7;
     }
@@ -159,16 +162,17 @@ void func_8029E6A8(void *arg0)
       f32 var_f0_2;
       temp_f0_8 = ((*((f32 *) (((char *) arg0) + 0x54))) / (*((f32 *) (((char *) arg0) + 0x50)))) * inline_fn(0x215D98);
       {
-        f32 limit = inline_fn(0x215D9C);
+        limit = inline_fn(0x215D9C);
         if (!(limit <= temp_f0_8)) {
           var_v1_2 = (s32)temp_f0_8;
         } else {
           temp_f0_8 -= limit;
-          var_v1_2 = (s32)temp_f0_8 | 0x80000000;
+          var_v1_2 = (s32)temp_f0_8;
+          var_v1_2 |= 0x80000000;
         }
       }
       var_f0_2 = ((*((f32 *) (((char *) arg0) + 0x54))) / (*((f32 *) (((char *) arg0) + 0x50)))) * inline_fn(0x215DA0);
-      var_t0 = var_v1_2;
+      var_t0_a1 = var_v1_2;
       temp_f0_7 = *(f32 *)((char *)arg0 + 0x4C);
       temp_f0_7 = var_f0_2 * temp_f0_7;
     }
@@ -202,7 +206,7 @@ void func_8029E6A8(void *arg0)
         *((u8 *) (((char *) var_v1_3) + 2)) = 0xFF;
         *((u8 *) (((char *) var_v1_3) + 0)) = 0xFF;
       } } while (0);
-      *((volatile u8 *)var_v1_3 + 3) = (u8)var_t0;
+      *((volatile u8 *)var_v1_3 + 3) = (u8)var_t0_a1;
       var_v1_3 += 4;
     }
     while (var_v1_3 < ((char *) &sp40[16]));

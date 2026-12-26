@@ -316,7 +316,7 @@ else {
 D_8005EA50 = - ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> m4 ) ;
 }
 if ( ( ( ( struct __rows_sp138_2 * ) sp138 ) -> e [ var_s5 ] . m0 ) & 4 ) {
-if ( ! ( * ( f32 * ) 0x218150 < D_8005EA50 ) ) {
+if ( ! ( D_8005EA50 > * ( f32 * ) 0x218150 ) ) {
 goto block_23 ;
 }
 }
@@ -326,10 +326,10 @@ goto block_24 ;
 }
 else {
 block_23 : block_24 : if ( ( ! ( D_80075518 . surfaces [ D_80075518 . index ] . flags & 0x40 ) || ( var_s5 == 0 ) || ( var_s5 == 5 ) ) && ( ! ( ( ( ( struct __rows_sp138_2 * ) sp138 ) -> e [ var_s5 ] . m0 ) & 0x10 ) || ( ( * ( u8 * ) ( ( s8 * ) D_8005EA80 [ var_s2_2_index ] . surface + 1 ) ) & 0x22 ) ) ) {
-temp_fv1f = ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> m0 ) ;
-temp_fs0 = fabsf ( ( spF0 [ 0 ] * temp_fv1f ) + ( spF0 [ 1 ] * ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> m4 ) ) + ( spF0 [ 2 ] * ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> m8 ) ) + ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> mC ) ) ;
+temp_fs0 = ( spF0 [ 0 ] * ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> m0 ) ) + ( spF0 [ 1 ] * ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> m4 ) ) + ( spF0 [ 2 ] * ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> m8 ) ) + ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> mC ) ;
+temp_fs0 = fabsf ( temp_fs0 ) ;
 if ( ( temp_fs0 + * ( f32 * ) 0x218154 ) < ( D_80044EB0 + var_s5 ) -> radius ) {
-temp_fa0 = spF0 [ 0 ] + ( temp_fs0 * temp_fv1f ) ;
+temp_fa0 = spF0 [ 0 ] + ( temp_fs0 * ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> m0 ) ) ;
 sp100 [ 0 ] = temp_fa0 ;
 temp_fa1 = spF0 [ 1 ] + ( temp_fs0 * ( ( ( Rec_func_802BD70C_temp_s0_2 * ) temp_s0_2 ) -> m4 ) ) ;
 sp100 [ 1 ] = temp_fa1 ;
@@ -359,7 +359,8 @@ do {
 do {
 D_8007BE60 = temp_s0_2 ;
 D_8007BE5C = var_s5 ;
-temp_a2 = ( * ( void ( * * ) ( void * , s32 ) ) ( ( s8 * ) ( ( ( Rec_func_802BD70C_temp_v0_4 * ) temp_v0_4 ) -> mC ) + 0x24 ) ) ;
+temp_a3 = ( ( ( Rec_func_802BD70C_temp_v0_4 * ) temp_v0_4 ) -> mC ) ;
+temp_a2 = ( * ( void ( * * ) ( void * , s32 ) ) ( ( s8 * ) temp_a3 + 0x24 ) ) ;
 ( * ( s16 * ) ( ( s8 * ) ( ( ( 0 ) + var_s5 * 88 ) + ( char * ) D_800453D8 . entries ) + 0x16 ) ) = 1 ;
 if ( temp_a2 != NULL ) {
 sp140 = var_t0 ;
@@ -406,10 +407,10 @@ sp120 [ 2 ] = temp_ft1_2 ;
 }
 }
 while ( ++var_s5 < 15 ) ;
-temp_t1 = objectIndex + 1 ;
 var_s2_2_index ++ ;
-objectIndex = temp_t1 ;
+objectIndex ++ ;
 }
-while ( temp_t1 < D_8006196C ) ;
+while ( objectIndex < D_8006196C ) ;
 }
 }
+

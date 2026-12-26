@@ -93,6 +93,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     u32 i;
     s32 cnt;
     s32 temp;
+    u8 *base;
 
     flag = 0;
     n = 0;
@@ -136,7 +137,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         break;
     }
     temp = ((a * 9 * 2 + 3) & ~3) + 0x54;
-    size1 = temp;
+    size1 = temp;temp=0;
     size2 = size1 + ((n * 6 + 3) & ~3);
     size3 = size2 + ((c * 6 + 3) & ~3);
     size4 = size3 + ((f * 4 + 3) & ~3);
@@ -144,17 +145,20 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     total = size5 + ((d * 16 + 3) & ~3);
     if (arg1) {
         obj = func_80103878(total, 2, 0);
+        base = (u8 *)obj;
     } else {
         obj = func_801043F8(total, 2, 0);
+        base = (u8 *)obj;
     }
-    obj->m14 = (u8 *)obj + 0x54;
-    obj->m18 = (u8 *)obj + size1;
-    obj->m20 = (u8 *)obj + size2;
-    obj->m24 = (u8 *)obj + size3;
-    obj->m28 = (u8 *)obj + size4;
-    obj->m1C = (u8 *)obj + size5;
+    obj->m14 = base + 0x54;
+    obj->m18 = base + size1;
+    obj->m20 = base + size2;
+    obj->m24 = base + size3;
+    obj->m28 = base + size4;
+    obj->m1C = base + size5;
     obj->m30 = a;
     obj->m32 = b;
+obj->m30 = a;
     obj->m36 = c;
     obj->m38 = f;
     obj->m3A = e;
@@ -227,3 +231,4 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     func_80231380(obj, obj->unkC);
     arg0->obj = obj;
 }
+

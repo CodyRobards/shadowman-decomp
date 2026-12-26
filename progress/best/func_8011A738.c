@@ -11,6 +11,7 @@ extern s16 D_8002882E;
 extern Entry D_800288D4[];
 extern u16 D_800506B0[];
 
+struct __table_18_u16 { char pad[0x18]; u16 a[1]; };
 s32 func_8011A738(u8 *arg0) {
     s16 index;
     s16 i;
@@ -24,9 +25,10 @@ s32 func_8011A738(u8 *arg0) {
         if (func_8011A160(arg0 + 0x18, 6, 0x10, 0, arg0) <= 0) {
             goto fail;
         }
-        do { do { entry->unkC += 0x60; } while (0); } while (0);
-        for (i = 0; i < 16; i++) {
-            D_800506B0[i] = ((u16 *)(arg0 + 0x18))[i];
+        do { i = 0; } while (0);
+        entry->unkC += 0x60;
+        for (; i < 16; i++) {
+            D_800506B0[i] = ((struct __table_18_u16 *)(arg0))->a[i];
         }
         while (entry->unk0 != 0) {
             do { entry++; } while (0);
@@ -35,13 +37,13 @@ s32 func_8011A738(u8 *arg0) {
         if (func_8011A334(entry, arg0 + 0x18, 0x10, &index, arg0) != 0x10) {
             return -1;
         }
-        entry = &D_800288D4[index];
+        entry += index;
         for (i = 0; i < 16; i++) {
-            u16 sum;
-            u16 temp;
-            temp = D_800506B0[i];
-            sum = ((u16 *)(arg0 + 0x18))[i] + temp;
-            D_800506B0[i] = ((u16 *)(arg0 + 0x18))[i] = sum;
+            u16 *previous = D_800506B0 + i;
+            u16 *current = (u16 *)(arg0 + 2 * i + 0x18);
+            u16 delta = *previous;
+            *current += delta;
+            *previous = *current;
         }
     }
     if (func_8011A334(entry, arg0 + 0xB8, 0x100, &index, arg0) != 0x100)
@@ -51,3 +53,4 @@ fail:
     }
     return 1;
 }
+

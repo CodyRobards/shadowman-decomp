@@ -58,14 +58,28 @@ void func_8023A0DC(f32, f32, f32, MotionVec *, f32 *);
 void func_80266F18(MotionObject *obj)
 {
     MotionOutput *__base_D_800453D8;
-    s32 mode_1;
+    u16 mode_1;
     s32 mode_2;
   MotionVec first;
   MotionVec second;
   s32 index;
   MotionEntry *entries;
-  f32 x, y, z, factor, amount, base, len, step, scale;
-  s32 adjustY, adjustAll, adjustXZ, external, ticks, i;
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 factor;
+  f32 amount;
+  f32 base;
+  f32 len;
+  f32 step;
+  f32 scale;
+  s32 adjustY;
+  s32 adjustAll;
+  s32 adjustXZ;
+  s32 external;
+  s32 ticks;
+s32 __repair_phase_ticks;
+  s32 i;
   s32 flags;
   x = obj->velocity.x;
   y = obj->velocity.y;
@@ -92,17 +106,18 @@ void func_80266F18(MotionObject *obj)
   }
   if (!external)
   {
-    s32 flags_arm;
-    flags_arm = D_80075534;
-    if (((u16) flags_arm) & 0x10)
+    
+    mode_1 = D_80075534;
+    if (((u16) mode_1) & 0x10)
     {
       f32 zero = 0.0f;
       first.z = zero;
       first.x = zero;
     }
-    mode_1 = ((u16) flags_arm) & 0x20;
+    ticks = D_80030E40.ticks + D_80052774;
+    mode_1 &= 0x20;
     adjustAll = mode_1 != 0;
-    D_80030E40.ticks += D_80052774;
+    D_80030E40.ticks = ticks;
   }
   else
   {
@@ -131,9 +146,9 @@ void func_80266F18(MotionObject *obj)
   }
   if (adjustY)
   {
-    len = first.y;
+    f32 initialY = first.y;
     step = *(f32 *)0x20DF10;
-    len += step;
+    len = initialY + step;
     first.y = len;
     if (external)
     {
@@ -201,13 +216,13 @@ void func_80266F18(MotionObject *obj)
   (*__base_D_800453D8).velocity.x += D_8007BE68.x * scale;
   (*__base_D_800453D8).velocity.y += D_8007BE68.y * scale;
   (*__base_D_800453D8).velocity.z += D_8007BE68.z * scale;
-  ticks = D_80052774;
+  __repair_phase_ticks = D_80052774;
   i = 0;
-  if (ticks > 0)
+  if (__repair_phase_ticks > 0)
   {
     MotionVec *decaying = &D_8007BE68;
     f32 decay = *(f32 *)0x20DF24;
-    mode_1 = ticks;
+    mode_1 = __repair_phase_ticks;
     do
     {
       D_8007BE68.x *= decay;
@@ -215,11 +230,13 @@ void func_80266F18(MotionObject *obj)
       decaying->z *= decay;
       i++;
     }
-    while (i < mode_1);
+    while (i < __repair_phase_ticks);
   }
   {
     f32 dx = D_8007BEB8.x;
-    f32 outX, outY, outZ;
+    f32 outX;
+    f32 outY;
+    f32 outZ;
     D_8007BEB8.x = 0.0f;
     outX = D_800453D8.velocity.x + dx;
     outY = D_800453D8.velocity.y + D_8007BEB8.y;
@@ -231,3 +248,4 @@ void func_80266F18(MotionObject *obj)
     D_800453D8.velocity.z = outZ;
   }
 }
+

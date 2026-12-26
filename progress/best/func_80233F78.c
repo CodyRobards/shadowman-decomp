@@ -37,7 +37,7 @@ typedef struct
   f32 mC0;
   f32 mC4;
   f32 mC8;
-  volatile f32 mCC;
+  f32 mCC;
   volatile f32 mD0;
   volatile f32 mD4;
   char padD8[0x4];
@@ -87,7 +87,7 @@ void func_80233F78(void *arg0)
   cam->mCC = temp_f11;
   cam->mD0 = temp_f0;
   cam->mD4 = (f32) (-temp_f0);
-  temp_f0_2 = temp_f11 / cam->mD0;
+  temp_f0_2 = cam->mCC / cam->mD0;
   cam->mDC = temp_f0_2;
   cam->m104 = (f32) ((*((f32 *) 0x2022F8)) / temp_f0_2);
     func_80239D9C(angles, first);
@@ -103,11 +103,11 @@ void func_80233F78(void *arg0)
     cam->m98 = -work[2];
 
     temp2 = cam->m3C;
-    sx = cam->mCC;
+    sx = *(volatile f32 *)&cam->mCC;
     cam->m9C = temp2 * sx;
     cam->mA0 = cam->m40 * sx;
     cam->mA4 = cam->m44 * sx;
-    cam->mC0 = cam->mCC * cam->m60;
+    cam->mC0 = *(f32 *)&cam->mCC * cam->m60;
     sy = cam->mD4;
     cam->mA8 = cam->m48 * sy;
     cam->mAC = cam->m4C * sy;
@@ -120,3 +120,4 @@ void func_80233F78(void *arg0)
         do { cam->mC8 = cam->m68; func_80234780(); } while (0);
     }
 }
+

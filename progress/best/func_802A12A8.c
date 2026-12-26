@@ -80,6 +80,7 @@ if (0) goto __repair_rows;
   {
     (((Field_f32 *) (((char *) arg0) + 0x1C))->v) = (f32) ((*((f32 *) (inline_fn(arg0) + 0x1C))) - ((*((volatile f32 *) (inline_fn(&D_8007DB78) + 0x14))) * (*((f32 *) 0x215F6C))));
   }
+  temp_f2 = *((f32 *) (inline_fn(arg0) + 0x34));
   (((Field_f32 *) (((char *) arg0) + 0x24))->v) = (f32) (((((Field_f32 *) (((char *) arg0) + 0x24))->v)) + ((*((f32 *) (inline_fn(arg0) + 0x30))) * ((((Field_f32 *) (((char *) (&D_8007DB78)) + 0x14))->v))));
   do { *((f32 *) (inline_fn(arg0) + 0x28)) = (f32) ((*((f32 *) (inline_fn(arg0) + 0x28))) + ((*((f32 *) (inline_fn(arg0) + 0x34))) * (*((f32 *) (inline_fn(&D_8007DB78) + 0x14)))));
   temp_f7 = *((f32 *) (inline_fn(arg0) + 0x38)) * *((volatile f32 *) (inline_fn(&D_8007DB78) + 0x14));
@@ -117,13 +118,13 @@ if (0) goto __repair_rows;
         temp_f21 = *((f32 *) 0x215F80);
         temp_f20_2 = (*((f32 *) (inline_fn(arg0) + 0x4C))) * (temp_f20_2 * temp_f21);
         temp_f0_4 = func_80113BE0(temp_f0_4) * temp_f21;
+        temp_f7_4 = *((f32 *) (inline_fn(arg0) + 0x4C)) * temp_f0_4;
         *((s16 *) (inline_fn(temp_v0_2) + 4)) = 0;
         *((s16 *) (inline_fn(temp_v0_2) + 0x14)) = 0;
         (((Field_s16 *) (((char *) temp_v0_2) + 0x24))->v) = 0;
         (((Field_s16 *) (((char *) temp_v0_2) + 0x34))->v) = 0;
         temp_f4 = (s32) temp_f20_2;
         temp_f4_2 = (s32) (-temp_f20_2);
-        temp_f7_4 = (*((f32 *) (inline_fn(arg0) + 0x4C))) * temp_f0_4;
         *((s16 *) (inline_fn(temp_v0_2) + 0)) = (s16) temp_f4;
         (((Field_s16 *) (((char *) temp_v0_2) + 0x12))->v) = (s16) temp_f4_2;
         (((Field_s16 *) (((char *) temp_v0_2) + 0x20))->v) = (s16) temp_f4_2;
@@ -148,31 +149,30 @@ if (0) goto __repair_rows;
         temp_f7_5 = *((f32 *) 0x215F84);
         if (!(temp_f7_5 <= temp_f0_5))
         {
-          var_v0 = (s32 *) 0x80030000;
+
           var_a3 = (s32) temp_f0_5;
         }
         else
         {
-          key = (s32) (temp_f0_5 - temp_f7_5);
-          var_a3 = key;
-            var_a3 |= 0x80000000; do
-          {
-            var_v0 = &D_8002C1B0;
-          }
-          while (0);
+          s32 key_a1;
+          key_a1 = (s32) (temp_f0_5 - temp_f7_5);
+          var_a3 = key_a1;
+            var_a3 |= 0x80000000; 
         }
+        temp_a2 = (void *)((var_a3 << 4) + D_8002C1B0);
         *((s16 *) (inline_fn(temp_v0_2) + 6)) = 0;
-        (((Field_s16 *) (((char *) temp_v0_2) + 0x16))->v) = 0;
-        temp_a2 = (void *) *((u8 *) &sp10 + 3); temp_v1 = (((var_v1_2 << 0x18) + ((var_a0 & 0xFF) << 0x10)) + ((var_t0 & 0xFF) << 8)) + (u32) temp_a2;
+        key = *((u8 *)temp_a2 + 4);
         (((Field_s16 *) (((char *) temp_v0_2) + 0xA))->v) = 0;
+        temp_v1 = (((var_v1_2 << 0x18) + ((var_a0 & 0xFF) << 0x10)) + ((var_t0 & 0xFF) << 8));
+        temp_v1 += *((u8 *) &sp10 + 3);
+        (((Field_s16 *) (((char *) temp_v0_2) + 0x16))->v) = 0;
         *((s32 *) (inline_fn(temp_v0_2) + 0xC)) = temp_v1;
-        { s32 *__fence_var_v0; do { __fence_var_v0 = var_v0; } while (0); temp_a2 = ((*__fence_var_v0)) + ((var_a3 + (var_a3 * 0xF))); }
-        *((s16 *) (inline_fn(temp_v0_2) + 8)) = (s16) ((*((u8 *) (inline_fn(temp_a2) + 4))) << 6);
+        *((s16 *) (inline_fn(temp_v0_2) + 8)) = key << 6;
         *((s16 *) (inline_fn(temp_v0_2) + 0x18)) = (s16) ((*((u8 *) (inline_fn(temp_a2) + 4))) << 6);
         *((s32 *) (inline_fn(temp_v0_2) + 0x1C)) = temp_v1;
+        (((Field_s16 *) (((char *) temp_v0_2) + 0x1A))->v) = (s16) (((((Field_u8 *) (((char *) temp_a2) + 5))->v)) << 6);
         *((s16 *) (inline_fn(temp_v0_2) + 0x26)) = 0;
         *((s16 *) (inline_fn(temp_v0_2) + 0x28)) = 0;
-        (((Field_s16 *) (((char *) temp_v0_2) + 0x1A))->v) = (s16) (((((Field_u8 *) (((char *) temp_a2) + 5))->v)) << 6);
         (((Field_s32 *) (((char *) temp_v0_2) + 0x2C))->v) = temp_v1;
         (((Field_s16 *) (((char *) temp_v0_2) + 0x36))->v) = 0;
         *((s16 *) (inline_fn(temp_v0_2) + 0x3A)) = 0;
@@ -184,5 +184,6 @@ if (0) goto __repair_rows;
     }
   }
 }
+
 
 

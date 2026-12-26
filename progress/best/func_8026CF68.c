@@ -37,7 +37,7 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
   u32 var_s4;
   void *temp_a0;
   void *temp_v0;
-  void *temp_v1;
+  void *copy; void *temp_v1;
   void *temp_v1_2;
   void *temp_v1_3;
   void *var_s2;
@@ -51,7 +51,7 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
   sp14 = *((s32 *) (((s8 *) temp_v0) + 0x24));
   temp_fs2 = arg1 * temp_fv0;
   sp10 = *((s32 *) (((s8 *) temp_v0) + 0x18));
-  if (temp_fp != 0)
+  if (var_s4 < temp_fp)
   {
     temp_fs3f = temp_fv0;
     var_s2 = var_s3 + 2;
@@ -68,11 +68,12 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
       temp_s5 = *((u16 *) (((s8 *) var_s2) + 0));
       temp_s1 = *((u16 *) (((s8 *) var_s2) + 2));
       temp_fs0f = -__builtin_sqrtf((temp_fs6 * temp_fs6) + (temp_fs1 * temp_fs1));
-      temp_v1 = (temp_s1 * 8) + temp_s6; do { } while (0);
+      temp_v1 = (temp_s1 * 8) + temp_s6; 
       temp_fa0 = (temp_fs5 + temp_fs0f) * temp_fs3;
       temp_a0_2 = *((s16 *) (((s8 *) temp_a0) + 2));
       temp_fs1f = (f32) temp_a0_2;
       *((s8 *) (((s8 *) temp_v1) + 4)) = 0x14;
+      copy = temp_v1;
       temp_fv0_2 = (((func_80113BE0(temp_fa0) * temp_fs3f) + temp_fs3f) * ((f32) (*((f32 *) 0x20E504)))) + ((f32) (*((f32 *) 0x20E504)));
       if (!(temp_fs2f <= temp_fv0_2)) {
 do {
@@ -85,10 +86,11 @@ do {
           do { var_v1 |= 0x80000000; } while (0);
           var_v0 = arg2 & 0xFF;
       }
-      do { *((s8 *) (((s8 *) temp_v1) + 5)) = (s8) var_v1;
+      do { *((s8 *) (((s8 *) copy) + 5)) = (s8) var_v1;
       temp_fv0_3_1 = temp_fs1f * ((f32) var_v0);
       temp_fv0_3_2 = temp_fv0_3_1 * (*((f32 *) 0x20E508));
-      temp_v1_2 = (temp_s1 * 8) + temp_s6;
+      temp_v1_2 = (temp_s1 * 8);
+      temp_v1_2 += temp_s6;
       *((u8 *) (((s8 *) temp_v1_2) + 6)) = 0xFF; } while (0);
       loop_goto_1:
       {
@@ -128,5 +130,6 @@ do {
     while (var_s4 < temp_fp);
   }
 }
+
 
 

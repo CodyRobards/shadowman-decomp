@@ -77,12 +77,13 @@ void func_802AE290(register Obj_AE290 *arg0)
         d += *(f64 *)0x216700;
       }
       {
-        s32 tFF;
+        s32 tFF, t46;
         do { tFF = 0xFF; } while (0);
-      if ((f32)d < lim) {
-        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, tFF, 0x46, 0, D_800619F0);
+      do { t46 = 0x46; } while (0);
+      if (arg0->unk30 < lim) {
+        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, tFF, t46, 0, D_800619F0);
       } else {
-        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, tFF, 0x46, 0, D_800619F0);
+        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, tFF, t46, 0, D_800619F0);
       }
       }
     i++;
@@ -112,4 +113,5 @@ void func_802AE290(register Obj_AE290 *arg0)
     func_8025DD7C(&draw, 6, 0x46, -1);
   }
 }
+
 

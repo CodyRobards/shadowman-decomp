@@ -85,9 +85,8 @@ void func_8026D250(void)
 
     displayBuffer = func_80296738(12);
     zero = tex;
-    initialR = &frame.r;
-    initialG = &frame.g;
-    initialB = &frame.b;
+    do {
+        initialR = &frame.r; initialG = &frame.g; initialB = &frame.b; } while (0);
     initialPoints = frame.points;
     frame.rPtr = initialR;
     initialU = frame.u;

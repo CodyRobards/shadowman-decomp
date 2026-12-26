@@ -168,7 +168,7 @@ u32 *__repair_phase_words;
   {
     u8 crc = func_801154E0(0x600);
     scratch.address = 0x600;
-    packet.address = (scratch.address << 5) | crc;
+    packet.address = crc | (scratch.address << 5);
   }
   pkt_1->dataCrc = 0xFF;
   i = 0; } while (0);
@@ -209,7 +209,7 @@ u32 *__repair_phase_words;
   {
     u8 crc = func_801154E0(0x600);
     scratch.address = 0x600;
-    packet.address = (scratch.address << 5) | crc;
+    packet.address = crc | (scratch.address << 5);
   }
   pkt->dataCrc = 0xFF;
   __repair_phase_i = 0;

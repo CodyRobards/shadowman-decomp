@@ -30,9 +30,9 @@ void func_8029DB24(void *arg0) {
     s32 *var_v0;
     f32 temp_fs0;
     f32 temp_fs0f;
-    f32 temp_fv0;
-    f32 temp_fv0f_3;
     f32 temp_fv1;
+    f32 temp_fv0f_3;
+    f32 temp_fv0;
     f32 temp_fv1_2;
     f32 temp_fv1f;
     f32 c215CFC;
@@ -63,13 +63,12 @@ void *__repair_phase_temp_a2;
     void *var_t0;
 
     if (D_8007BB24 != NULL) {
-        do { temp_fv1 = (*(const f32 *)((s8 *)arg0 + 0x58)); } while (0);
+        temp_fv0 = ((Rec_func_8029DB24 *)arg0)->m58;
         c215CFC = *(f32 *)0x215CFC;
         do {
             p8007BB24 = D_8007BB24;
-            temp_a2 = (void *)(p8007BB24); temp_a2 = (void *)((char *)temp_a2 + (s32)((((*(const s8 *)((s8 *)arg0 + 0x73)) * 0x1E04) + 8)));
-        } while (0);
-        temp_fv0 = temp_fv1 + c215CFC;
+            temp_a2 = (void *)(p8007BB24); } while (0); temp_a2 = (void *)((char *)temp_a2 + (s32)((((*(const s8 *)((s8 *)arg0 + 0x73)) * 0x1E04) + 8)));
+        temp_fv0 = temp_fv0 + c215CFC;
         (((Rec_func_8029DB24 *) arg0)->m58) = temp_fv0;
         c215CFC = *(f32 *)0x215D00;
         if (c215CFC <= temp_fv1) {
@@ -80,8 +79,8 @@ void *__repair_phase_temp_a2;
         if (!(c215CFC <= temp_fv0)) {
             var_s2 = (s32) temp_fv0 - 1;
         } else {
-            temp_fv0 -= c215CFC;
-            var_a1_2 = (s32)temp_fv0 | 0x80000000;
+            do { temp_fv0 -= c215CFC;
+            var_a1_2 = (s32)temp_fv0 | 0x80000000; } while (0);
             var_s2 = var_a1_2 - 1;
         }
         if (var_s2 >= 2U) {
@@ -204,3 +203,4 @@ block_13:
         }
     }
 }
+

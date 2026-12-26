@@ -115,7 +115,7 @@ typedef struct
 } SpawnSlotVector;
 SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot)
 {
-    s32 size;
+    s32 size, archive, res;
   SpawnDefinition *tab1;
   
   
@@ -170,13 +170,15 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     case 4:
       resourceIndex = -1;
       tab1 = D_00203A10;
-      do { def = tab1 + type; } while (0);
+      def = tab1 + type;
+      archive = def->archive;
+      res = def->resource;
       SLOT_WORDS->mode = 2;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
       SLOT_BYTES->unk4A = resourceIndex;
       SLOT_BYTES->active = 0;
-      obj->resource = func_8021DD0C(def->archive, def->resource);
+      obj->resource = func_8021DD0C(archive, res);
       D_8002C1B0 = obj->resource;
       obj->model = func_8023A1D0(def->archive, def->model);
       break;
@@ -185,12 +187,14 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       resourceIndex = -1;
       tab1 = D_00203A10;
       def = tab1 + type;
+      archive = def->archive;
+      res = def->resource;
       SLOT_WORDS->mode = 6;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
       SLOT_BYTES->unk4A = resourceIndex;
       SLOT_BYTES->active = 0;
-      obj->resource = func_8021DD0C(def->archive, def->resource);
+      obj->resource = func_8021DD0C(archive, res);
       D_8002C1B0 = obj->resource;
       obj->model = func_8023A1D0(def->archive, def->model);
       break;
@@ -199,13 +203,15 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       resourceIndex = -1;
       tab1 = D_00203A10;
       def = tab1 + type;
+      archive = def->archive;
+      res = def->resource;
       SLOT_WORDS->mode = 5;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
       SLOT_BYTES->unk4A = resourceIndex;
       SLOT_BYTES->active = 0;
       SLOT_VECTOR->vec[0] = 0.0f;
-      obj->resource = func_8021DD0C(def->archive, def->resource);
+      obj->resource = func_8021DD0C(archive, res);
       D_8002C1B0 = obj->resource;
       obj->model = func_8023A1D0(def->archive, def->model);
       break;
@@ -224,25 +230,27 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       break;
 
     case 12:
-        { long long phantom_wide2 = type; }
       resourceIndex = -1;
       tab1 = D_00203A10;
       def = tab1 + type;
-      SLOT_WORDS->mode = size;
+      archive = def->archive;
+      res = def->resource;
+      SLOT_WORDS->mode = 4;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
       SLOT_BYTES->unk4A = resourceIndex;
       SLOT_BYTES->active = 0;
-      obj->resource = func_8021DD0C(def->archive, def->resource);
+      obj->resource = func_8021DD0C(archive, res);
       D_8002C1B0 = obj->resource;
       obj->model = func_8023A1D0(def->archive, def->model);
       break;
 
     case 14:
-        { unsigned long long phantom_wide = type; }
       resourceIndex = -1;
       tab1 = D_00203A10;
       def = tab1 + type;
+      archive = def->archive;
+      res = def->resource;
       SLOT_WORDS->mode = 7;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
@@ -252,7 +260,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       SLOT_VECTOR->vec[1] = 0.0f;
       SLOT_VECTOR->vec[2] = 0.0f;
       SLOT_VECTOR->vec[3] = 0.0f;
-      obj->resource = func_8021DD0C(def->archive, def->resource);
+      obj->resource = func_8021DD0C(archive, res);
       D_8002C1B0 = obj->resource;
       obj->model = func_8023A1D0(def->archive, def->model);
       break;
@@ -261,6 +269,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       resourceIndex = -1;
       tab1 = D_00203A10;
       def = tab1 + type;
+      archive = def->archive;
+      res = def->resource;
       SLOT_WORDS->mode = 8;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
@@ -268,7 +278,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       SLOT_BYTES->active = 0;
       SLOT_VECTOR->vec[0] = 0.0f;
       SLOT_VECTOR->vec[1] = 0.0f;
-      obj->resource = func_8021DD0C(def->archive, def->resource);
+      obj->resource = func_8021DD0C(archive, res);
       D_8002C1B0 = obj->resource;
       obj->model = func_8023A1D0(def->archive, def->model);
       break;
@@ -298,7 +308,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       break;
 
     default:
-      def = &D_00203A10[type];
+      tab1 = D_00203A10;
+      def = tab1 + type;
       resourceIndex = -1;
       obj->resource = func_8021DD0C(def->archive, def->resource);
       D_8002C1B0 = obj->resource;
@@ -313,7 +324,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     u8 selectorByte;
     f32 setting;
     definitions = D_00203A10;
-    def = &definitions[type];
+    do { def = &definitions[type]; } while (0);
     flags = def->flags;
     if ((flags & 0xC) == 0)
     {
@@ -355,3 +366,4 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
   }
   return obj->node;
 }
+

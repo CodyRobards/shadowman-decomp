@@ -217,11 +217,14 @@ static inline void addFaceXform(DLCmd **gp, MeshVtx **vp, MeshData *mesh, MeshFa
 
 MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face, s32 nfaces, u8 mode, u8 fixed)
 {
-    DLCmd *batch = NULL;
+    DLCmd *batch;
     MeshVtx *start;
-    s16 lastTex = -1;
-    u8 count = 32;
-    s32 tex;
+    s16 lastTex;
+    u8 count;
+    u8 tex;
+    batch = NULL;
+    do { lastTex = -1; } while (0);
+    count = 32;
 
     for (; nfaces != 0; nfaces--, face++) {
         if (!(face->flags & 4) && (*(u16 *)face & 0x80)) {
@@ -245,7 +248,8 @@ MeshVtx *func_802234F4(DLCmd *gfx, MeshVtx *vtx, MeshData *mesh, MeshFace *face,
         }
     }
     {
-        DLCmd *_g = gfx++;
+        DLCmd *_g;
+        _g = gfx++;
         _g->w0 = 0xD8380002;
         _g->w1 = 0x40;
     }

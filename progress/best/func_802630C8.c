@@ -76,6 +76,7 @@ void func_802630C8(Camera *arg0) {
     f32 d;
     f32 ad;
     f32 r;
+    f32 d2;
 
     if (D_80075518.flags & 8) {
         return;
@@ -200,7 +201,8 @@ void func_802630C8(Camera *arg0) {
     sp10[1] += sp20.y;
     sp10[2] += sp20.z;
     func_80236A18(&arg0->pos.x, sp10, &arg0->rot2.x);
-    arg0->rot2.x = *(f32 *)0x20DDA4 - arg0->rot2.x;
+    d2 = arg0->rot2.x;
+    arg0->rot2.x = *(f32 *)0x20DDA4 - d2;
     arg0->rot2.y = *(f32 *)0x20DDA4 - arg0->rot2.y;
     d = arg0->rot2.x - arg0->rot.x;
     ad = fabsf(d);
@@ -249,3 +251,4 @@ void func_802630C8(Camera *arg0) {
         D_800752D0 = 1;
     }
 }
+

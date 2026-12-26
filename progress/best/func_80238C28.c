@@ -103,11 +103,11 @@ var_a2 = temp_v0 + 0x18 ;
 D_80069838 += 1 ;
 }
 if ( ( * ( u16 * ) ( ( s8 * ) arg0 + 0x7E ) ) & 4 ) {
-u8 * base = *(u8 **)((u8 *)arg0 + 0x64) ;
+u8 * base ;
 s32 rawY ;
 
 f32 x , y , z , xx , yx , zx , xy , yy , zy , xz , yz , zz , tx ;
-var_a0 = (s16 *)(base + 0xC) ; do { do { do {
+var_a0 = (s16 *)(*(u8 **)((u8 *)arg0 + 0x64) + 0xC) ; do { do { do {
 x = ( f32 ) var_a0 [ 0 ] ;
 xx = x * *(f32 *)((u8 *)arg0 + 0x34) ;
 rawY = var_a0 [ 1 ] ;

@@ -47,6 +47,7 @@ void func_802DB808(u8 alpha) {
     s32 row;
     s32 rowOffset;
 s32 __repair_phase_i;
+    s32 gridNext;
     s32 j;
 
     s32 offset;

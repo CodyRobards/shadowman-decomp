@@ -47,7 +47,7 @@ s32 func_8022B588 ( s32 ) ;
 void func_8022DDD0 ( s32 , s16 , s8 , s8 , s8 ) ;
 s32 func_8022DEA0 ( void ) ;
 void func_8023DF7C ( void * , void * , s32 , s32 , s32 , s32 ) ;
-void func_802BCE2C ( void ) {
+void func_802BCE2C ( void ) { f32 x2_new;
 TransitionTable table = D_2180B8 ;
 TransitionPoint center ;
 TransitionPoint delta ;
@@ -102,13 +102,13 @@ while ( 0 ) ;
 tx = __fence_matrix -> t [ 0 ] ;
 }
 center . z = D_8007BEA8 [ 0 ] * matrix -> m [ 2 ] [ 0 ] + D_8007BEA8 [ 1 ] * matrix -> m [ 2 ] [ 1 ] + D_8007BEA8 [ 2 ] * matrix -> m [ 2 ] [ 2 ] + matrix -> t [ 2 ] ;
-x2 = D_8007BEA8 [ 2 ] * x2 ;
+x2_new = D_8007BEA8 [ 2 ] * x2 ;
 y *= camera -> scale ;
 moved = 0 ;
 untouched = moved ;
 point = D_800619D8 ;
 i = moved ;
-center . x = x0 + x1 + x2 + tx ;
+center . x = x0 + x1 + x2_new + tx ;
 center . y = y ;
 if ( count != 0 ) {
 f32 limit = radius ;

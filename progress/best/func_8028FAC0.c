@@ -12,7 +12,7 @@ typedef struct {
     u8 pad88[8];
     u16 unk90;
     u8 pad92[6];
-    u16 unk98;
+    s16 unk98;
     s16 unk9A;
     s16 unk9C;
     u8 pad9E[2];
@@ -83,6 +83,7 @@ void func_8028FAC0(void)
             }
         }
     }
+    objBase = (u8 *)0x80080000;
     if (gObj->unk98 != 0) {
         gObj->unk98--;
     }
@@ -115,12 +116,14 @@ void func_8028FAC0(void)
         if (*(const f32 *)0x215624 < a) {
             a -= *(const f32 *)0x215624;
         }
+        #undef gCam
+#define gCam (*(Cam8028 **)0x8006A4FC)
         do { gCam->unk1C = a; } while (0);
         func_802776D8(obj->unk3B);
-        obj = gObj;
-        obj->unkAC = 0x32;
-        obj->unkAA = 0xFA;
-        obj->unkA0 = 0xC8;
+        { Obj8028 *init = gObj;
+        init->unkAC = 0x32;
+        init->unkAA = 0xFA;
+        init->unkA0 = 0xC8; }
         gObj->unkD4 = (s32)(func_80113AD0() & 0xF);
         func_80270090(2);
         break;
@@ -132,13 +135,17 @@ void func_8028FAC0(void)
         {
             Cam8028 *camera;
             f32 speed;
+            u8 *localBase;
             obj = gObj;
-            camera = gCam;
+
+            localBase = (u8 *)0x80070000;
             if (obj->unkA4 != 0) {
+                camera = *(Cam8028 **)(localBase - 0x5B04);
                 speed = *(const f32 *)0x215628;
                 obj->unkA4--;
                 goto set_camera;
             }
+            camera = *(Cam8028 **)(localBase - 0x5B04);
             camera->unk10 = 0.0f;
             if (obj->unkA6 != 0) {
                 s16 count = obj->unkA8 - 1;
@@ -151,15 +158,16 @@ set_camera:
                 }
             }
         }
+        objBase = (u8 *)0x80080000;
         if (*(s32 *)&gObj->unkA4 == 0) {
             t = (func_80113AD0() & 0xF) + 0xF;
             gObj->unkA6 = gObj->unkA4 = t;
             gObj->unkA8 = func_80113AD0() & 0x1E;
         }
-        obj = gObj;
-        obj->unkA0--;
-        if (obj->unkAA != 0) {
-            if (--obj->unkAA <= 0) {
+        { Obj8028 *timer = gObj;
+        timer->unkA0--;
+        if (timer->unkAA != 0) {
+            if (--timer->unkAA <= 0) {
                 gObj->unkAA = func_80113AD0() & 0x16;
                 gObj->unkAC = func_80113AD0() & 0x16;
                 if ((s32)func_80113AD0() % 100 > 50) {
@@ -169,9 +177,11 @@ set_camera:
                 }
             }
         }
+        }
         {
             Cam8028 *cam = gCam;
-            Obj8028 *source = gObj;
+            u8 *lastBase = (u8 *)0x80080000;
+            Obj8028 *source = *(Obj8028 **)(lastBase - 0x5008);
         if (func_802701A4(source->unkC8, source->unkCC, source->unkD0,
                           cam->unk24, cam->unk28, cam->unk2C,
                           *(const f32 *)0x215630) != *(const f32 *)0x215634
@@ -184,9 +194,17 @@ set_camera:
             }
         }
         }
-        func_80290098(gObj->unk38 != 1 ? *(const f32 *)0x215638 : *(const f32 *)0x21563C);
-        gObj->unk9A = 0;
+        {
+            u8 *stateBase = (u8 *)0x80080000;
+            u8 state = (*(Obj8028 **)(stateBase - 0x5008))->unk38;
+            f32 value = *(const f32 *)0x215638;
+            if (state == 1)
+                value = *(const f32 *)0x21563C;
+            func_80290098(value);
+        }
+        (*(Obj8028 **)0x8007AFF8)->unk9A = 0;
         break;
     }
     }
 }
+

@@ -116,9 +116,12 @@ void func_802673F0(Obj_673F0 *obj)
     obj->vel.y = (y = sy + dy);
     obj->vel.z = (z = sz + dz);
   }
-  D_800453D8.unk1C.x = D_80074BC0 * obj->vel.x;
-  D_800453D8.unk1C.y = obj->vel.y * D_80074BC0;
-  D_800453D8.unk1C.z = obj->vel.z * D_80074BC0;
+  {
+    f32 dt = *(volatile f32 *)&D_80074BC0;
+    D_800453D8.unk1C.x = obj->vel.x * dt;
+    D_800453D8.unk1C.y = obj->vel.y * dt;
+    D_800453D8.unk1C.z = obj->vel.z * dt;
+  }
   scale673F0(&D_8007BE68, *((f32 *) 0x20DF2C));
   add673F0(&D_8007BE68);
   add673F0(&D_8007BEB8);

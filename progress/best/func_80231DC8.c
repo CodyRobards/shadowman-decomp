@@ -37,8 +37,8 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                 }
             } } }
             if (func_80231D44(arg0, arg1, arg2, &z->x0)) {
-                switch (z->type) {
                 s32 *clear = &D_8005E9CC;
+                switch (z->type) {
                 case 0:
       {
                     if (D_8005E9F0->current != z->id) {

@@ -158,7 +158,7 @@ void func_802B5D68(TrailObject *obj)
   side[1].z = D_80036E18.x * render.basis.m[2][0] + D_80036E18.y * render.basis.m[2][1] + D_80036E18.z * render.basis.m[2][2];
   do {
   base.x = obj->end.x - obj->start.x;
-  base.y = obj->end.y - obj->start.y;
+  base.y = *(volatile f32 *)&obj->end.y - obj->start.y;
   base.z = obj->end.z - obj->start.z;
   i = 0;
   count = 0;
@@ -312,8 +312,9 @@ loop3:
     } while (0);
 #undef CLR
 #define CLR color4
-    { u32 highBit = 0x80000000U;
+    { u32 highBit;
     alpha = 0;
+    highBit = 0x80000000U;
     accumulator = 0.0f;
     increment = (obj->progress / obj->duration) * PF32(0x6B40);
 #define v ((TrailVertex *)((u8 *)vertices + k))

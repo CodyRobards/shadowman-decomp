@@ -112,7 +112,7 @@ void func_8028C94C(void) {
         func_8028CD34();
         {
             State *state = D_8007AFF8;
-            s16 *indices = (s16 *)state->table + state->unk96; u16 row = state->unkA0; state->unk94 = row; n = *(s16 *)((u32)indices + (row << 3));
+            s16 *indices = (s16 *)state->table + state->unk96; u16 row = state->unkA0; state->unk94 = row; n = *(s16 *)((u32)indices + (state->unk94 << 3));
         }
         D_8007AFF8->pos.x = D_8006A4FC->pos.x;
         D_8007AFF8->pos.z = D_8006A4FC->pos.z;

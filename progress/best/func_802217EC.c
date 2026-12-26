@@ -18,6 +18,7 @@ s32 func_802217EC(void *arg0, s16 arg1, s16 arg2, s32 arg3, f32 arg4, f32 arg5, 
   temp_a3 = arg0 + (temp_s0 * 8); temp_t0 = *((s32 *) (((char *) temp_a3) + 0xE4));
   if (temp_t0)
   {
+      { long long phantom_wide = arg1; }
     temp_a0 = *((u16 *) (((char *) temp_a3) + 0xE0));
     arg3 = 0;
     __base_D_8002C260 = D_8002C260;

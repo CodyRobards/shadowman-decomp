@@ -253,8 +253,8 @@ format = 0;
       return;
     }
     model = aux;
-    cursor = (u8 *) ALIGNED((u32) (model + 0x54), 8);
-    start = cursor;
+    start = (u8 *) ALIGNED((u32) (model + 0x54), 8);
+    cursor = start;
     n1_b1 = (u16) n1_1;
     if (n1_b1 != 0)
     {
@@ -365,7 +365,7 @@ format = 0;
     func_80104EC4(PTR(skin, 0x10), 2, U16(skin, 4), stream);
     triples = func_802304E0(format * 6);
     func_80104EC4(triples, 6, format, stream);
-    for (i = 0; i < ((u32) format); i++)
+    for (i = 0; i < format; i++)
     {
       ((ModelIndexTriple *) PTR(skin, 0x14))[i] = triples[((u16 *) PTR(skin, 0x10))[i]];
     }

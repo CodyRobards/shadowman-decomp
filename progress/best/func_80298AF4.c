@@ -49,7 +49,7 @@ void func_80298AF4(void *arg0)
   s32 var_s3;
   
   u32 temp_v0_2;
-  u32 var_s3_3;
+  register u32 var_s3_3;
   void *temp_a0;
   void *temp_s0;
   void *temp_s1;
@@ -166,8 +166,9 @@ void func_80298AF4(void *arg0)
           do {  var_s3_3 = 1; } while (0);
           do { sp70 = *(TrailVector *)inline_fn(temp_s5, 8); } while (0);
           sp60 = sp70;
+          temp_f0_5 = sp60.v[0];
           temp_f5 = *((f32 *) 0x215A04);
-          sp60.v[0] += temp_f5;
+          sp60.v[0] = temp_f0_5 + temp_f5;
           sp60.v[1] += temp_f5;
           sp60.v[2] += temp_f5;
           sp70.v[0] -= temp_f5;
@@ -256,6 +257,7 @@ void func_80298AF4(void *arg0)
     }
   }
 }
+
 
 
 

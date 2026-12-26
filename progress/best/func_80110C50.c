@@ -52,8 +52,8 @@ extern char D_112530[], D_1128D4[], D_112E18[];
 u32 func_8010EED0(s32, s32, void *, s32, s32);
 void func_80112120(void *, s32, s32, s32);
 
-void func_80110C50(MotionState *state_in, MotionInput *input, void *heap) {
-  MotionState * state;
+void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
+
   u16 __repair_rateIndex_u16;
     s16 loop_literal0;
     MotionWord *words;
@@ -61,7 +61,6 @@ void func_80110C50(MotionState *state_in, MotionInput *input, void *heap) {
     MotionCurve *curve;
     s32 index, i, k, j, rateIndex;
     s32 next;
-    s32 span;
     s16 half;
     f32 rate, factor;
     f64 length, scale, base, power;
@@ -70,7 +69,7 @@ void func_80110C50(MotionState *state_in, MotionInput *input, void *heap) {
     u8 count;
     s16 *values;
     u32 temp;
-  state = state_in;
+
 
     func_80112120(state, 0, (s32)D_112E18, 5);
     state->field04 = D_112530;
@@ -81,18 +80,18 @@ void func_80110C50(MotionState *state_in, MotionInput *input, void *heap) {
         if (selector >= 6) goto fallback;
         goto *(void *)*(u32 *)(0x102180 + (selector << 2));
 case1: words = D_80027420; index = 2; goto selected;
-case2: words = D_80027488; index = 2; goto selected;
+case2: index = 2; words = D_80027488; goto selected;
 case5: words = D_80027510; index = 2; goto selected;
-case3: words = D_80027538; index = 2; goto selected;
-case4: words = D_80027560; index = 2; goto selected;
-case6: words = input->words; index = 2; goto selected;
-fallback: words = D_80027588; index = 2;
+case3: index = 2; words = D_80027538; goto selected;
+case4: index = 2; words = D_80027560; goto selected;
+case6: index = 2; words = input->words; goto selected;
+fallback: index = 2; words = D_80027588;
 selected:;
     }
 
-    count = state->rowCount = (u8)words[0].halves.lo;
+    state->rowCount = (u8)words[0].halves.lo;
     state->valueCount = words[1].word;
-    state->rows = (MotionRow *)func_8010EED0(0, 0, heap, count, sizeof(MotionRow));
+    state->rows = (MotionRow *)func_8010EED0(0, 0, heap, state->rowCount, sizeof(MotionRow));
     values = (s16 *)func_8010EED0(0, 0, heap, state->valueCount, sizeof(s16));
     state->values = values;
     state->baseValues = values;
@@ -125,12 +124,12 @@ selected:;
             rateIndex = ((u16) next) + 4; __repair_rateIndex_u16 = rateIndex;
             { { if (words[rateIndex].word != 0) {
                 rate = (f32)words[__repair_rateIndex_u16].word * *(f32 *)0x1021A0;
-                span = row->end - row->start;
-                length = span;
+                rateIndex = row->end - row->start;
+                length = rateIndex;
                 row->rate = (rate + rate) / (f32)input->divisor;
                 factor = (f32)words[(u16)(next + 5)].word;
                 index = ((u16) next) + 6;
-                if (span < 0) {
+                if (rateIndex < 0) {
                     length += *(f64 *)0x1021A8;
                 }
                 factor *= *(f32 *)0x1021B0 * (f32)length;
@@ -153,7 +152,7 @@ selected:;
                 curve = row->curve;
                 coef_1 = &curve->coefficients[5];
                 curve->active = 1;
-                half = *(volatile s16 *)&curve->angle >> 1;
+                { s32 angle = curve->angle; half = angle >> 1; }
                 curve->complement = 0x4000 - half;
                 do {
                     coef_1[4] = 0;
@@ -170,7 +169,7 @@ selected:;
                     j++;
                     coef_2[4] = (s16)(s32)(power * scale);
                     coef_2++;
-                } while (j != loop_literal0);
+                } while (j < loop_literal0);
             } else {
                 row->curve = NULL;
                 index++;
@@ -179,3 +178,4 @@ selected:;
         } while ((u16)i < state->rowCount);
     }
 }
+

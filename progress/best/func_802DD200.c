@@ -73,15 +73,18 @@ s32 func_802DD200(Pak *pak) {
         if (entry.companyCode != 0) {
             bad = 0;
             if (entry.gameCode != 0) {
+                u8 bank_a1;
                 checked = 0;
-                page.value = entry.startPage;
+                { u16 x = entry.startPage; if ((x < 5) || (x > 0)) {
+page.value = x;  
+} else { page.value = x; } }
                 lastBank = 0xFF;
                 while (page.value >= pak->inode_start_page && (page.value >> 8) < pak->banks &&
                        (u8)page.value != 0 && (s8)page.value >= 0) {
-                    bank = page.value >> 8;
-                    if (lastBank != bank) {
-                        lastBank = bank;
-                        ret = func_802DE974(pak, (u8 *)oldInode, 0, bank);
+                    bank_a1 = page.value >> 8;
+                    if (lastBank != bank_a1) {
+                        lastBank = bank_a1;
+                        ret = func_802DE974(pak, (u8 *)oldInode, 0, bank_a1);
                         if (ret != 0 && ret != 3) {
                             return ret;
                         }
@@ -113,13 +116,13 @@ s32 func_802DD200(Pak *pak) {
             }
         }
         ret = func_80115120(pak->queue, pak->channel, pak->dir_table + i, (u8 *)&entry, 0);
-        repaired++;
+        do { repaired++; } while (0);
         if (ret != 0) {
             return ret;
         }
     }
     slot = starts;
-    for (i = 0; i < pak->dir_size; i++, slot++) {
+    for (i = 0; i < pak->dir_size; slot++, i++) {
         ret = func_80114D60(pak->queue, pak->channel, pak->dir_table + i, (u8 *)&entry);
         if (ret != 0) {
             return ret;
@@ -128,10 +131,10 @@ s32 func_802DD200(Pak *pak) {
             *slot = 0;
         } else if (entry.gameCode == 0) {
             *slot = 0;
-        } else if (entry.startPage < (u16)pak->inode_start_page) {
-            *slot = 0;
-        } else {
+        } else if (!(entry.startPage < (u16)pak->inode_start_page)) {
             *slot = entry.startPage;
+        } else {
+            *slot = 0;
         }
     }
     for (bank = 0; bank < pak->banks; bank++) {

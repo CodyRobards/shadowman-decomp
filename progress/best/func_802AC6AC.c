@@ -51,6 +51,7 @@ void func_802AC6AC(O2AC6AC *arg0)
   f32 b;
   f32 c;
   f32 s;
+  f32 adjusted;
   u32 i;
   func_802A6808(arg0);
   arg0->timer -= D_8007DB88.delta;
@@ -70,11 +71,14 @@ void func_802AC6AC(O2AC6AC *arg0)
     {
  do { v = arg0->pos; } while (0);
       i = 0;
-      v.x -= 2.0f * arg0->vel.x;
-      v.y -= 2.0f * arg0->vel.y;
+      adjusted = v.x - 2.0f * arg0->vel.x;
+      v.x = adjusted;
+      adjusted = v.y - 2.0f * arg0->vel.y;
+      v.y = adjusted;
       b = *(f32 *) 0x21660C;
       a = *(f32 *) 0x216608;
-      v.z -= 2.0f * arg0->vel.z;
+      adjusted = v.z - 2.0f * arg0->vel.z;
+      v.z = adjusted;
       {
         f32 factor = *(const f32 *) 0x216610;
         f32 random = func_8022EC3C(factor);
@@ -105,4 +109,5 @@ void func_802AC6AC(O2AC6AC *arg0)
     func_802A6448(arg0);
   }
 }
+
 
