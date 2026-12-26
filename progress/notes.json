@@ -12475,15 +12475,6 @@
   "score_after": null
  },
  {
-  "function": "func_8029617C",
-  "text": "The saved best (score 11664 historical) is a full machine-draft translation; my compile of a stub emitted only 2/265 instructions, and a rewrite attempt failed due to incorrect field helper pointer types. No useful verified repair. Continue from saved best and inspect compile diagnostics/declarations. Main issue likely actual layouts/types for D_80036964 offsets, then matrix float stack layout. Next step: compile the restored saved-best candidate and examine first mismatch.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544561.238439,
-  "score_before": 26360,
-  "score_after": 26360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
- },
- {
   "function": "func_802B0550",
   "text": "Local repairs tested symbol_address_local, field_width, inferred_record_layout. None beat 9871; field width removed two sites but worsened overall score to 9961. Candidate frame still allocates 0x80 vs target 0x70; saved-register offsets differ. Next step: restructure float temporaries/calls to reduce live callee-saved values and recover the 0x70 frame.",
   "by": "codex-gpt-6-luna-low-1",
@@ -65118,15 +65109,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
  },
  {
-  "function": "func_8029617C",
-  "text": "Not worked on this session. The reduced stub I compiled (switch on D_80036964+0x2018 with two calls) emits 19 of 265 instructions, score 24824; the saved best (11664) is the full machine-draft translation and should stay the base. The m2c draft is not compilable as written: void* arithmetic on D_80036964, sp30..sp60 macros over a u8 sp[152] that does not match the 0x98 target frame, an undeclared temp_v0_6, and an irregular switch with goto. Next step: rebuild case 1's loop as a typed f32 loop over a struct at D_80036964 (row stride 0xC, floats at +0x800/+0x804/+0x808 and +0x1400/+0x1404/+0x1408), set the frame to 0x98 from the target, then compile. Saved best is historical; recheck before relying on it.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795875781.8907125,
-  "score_before": 24824,
-  "score_after": 24824,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
- },
- {
   "function": "func_8029BF94",
   "text": "Not matched. The m2c draft (saved best 11676) is the best starting point; my hand stub scored 26768 and was discarded. The target is 275 instructions with a frame of 0x58 (saves s0-s3, ra, f20). The draft's control flow is wrong: it needs a full rewrite of the three branches on arg0->0x73 (0 / 1 / other), the sp18/sp28 float arrays, and the loop with func_8029B14C. Next step: restore saved_best, then fix the frame size and prologue (save s0-s3, ra, f20) before touching the branch bodies.",
   "by": "claude-haiku-low-3",
@@ -74361,14 +74343,6 @@
   "score_before": 8078,
   "score_after": 8078,
   "handoff_inputs": "53dedb70c952fe247a74be46489ba368c0615770ffeb633ee95101ae70b9d73f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:824c7c30394403d4185ec31395b1e24c4aee16b1c6295640b48c7e8b480599bd"
- },
- {
-  "function": "func_8029617C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved m2c draft is not compilable as written: it uses `*(f32 *)0x2158A0`-style literal-address derefs, void* arithmetic on D_80036964, an undeclared temp_v0_ name family, and sp30..sp60 macros over a u8 sp[152] that does not match the 0x98 target frame. Next step: replace the literal-address derefs with declared externs, make D_80036964 a typed struct pointer, and compile once to measure the first mismatch before trying register or scheduling repairs.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795960406.6721866,
-  "score_before": 11664,
-  "score_after": 11664
  },
  {
   "function": "func_8029BF94",
@@ -108656,15 +108630,6 @@
   "score_after": 4593
  },
  {
-  "function": "func_8029617C",
-  "text": "Auto-released at 5/5 compiles. Saved revision 65ed959c5b843c7df24c verifies at 830, 265/265 instructions, exact 0x98 frame. InitialState split fixed entry $a0 and removed the extra move (1065\u2192885); separate short-lived z-indexed and post-matrix state pointers fixed x/y address $a1 and post-matrix base $v1 (885\u2192830). Computing translated x/y before either store fixed z call argument stack lw (1741\u21921065); pointer-only translation was worse (1800). Remaining differences are the hoisted point address order, matrix FPR assignment, and final stores/scheduling, including target lwc1 $f14,0x34($sp) versus forwarding y to $f14. Next step: test a local volatile read of point.y solely at the final call as a diagnostic for the stack reload and its scheduling, then seek equivalent ordinary C if it improves.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796607671.9375167,
-  "score_before": 1741,
-  "score_after": 830,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
- },
- {
   "function": "func_802721D8",
   "text": "Local repairs (6 variants, all \u2265610) ran: no improvement. Blocker is the div trap sequence (compiler profile); no C fix.",
   "by": "claude-sonnet-5-5-low-1",
@@ -110218,15 +110183,6 @@
   "score_before": 10462,
   "score_after": 10040,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0bf56631b053961a9725c455c30940924ef20156a1b648ced43cd13b859374a4"
- },
- {
-  "function": "func_8029617C",
-  "text": "Score 60 (265/265 insns, 99.7%) with the current C at revision a3e9ff31b4a328af2c4f. The only remaining mismatch is the order of the `addiu $s2, $sp, 0x30` (target row 72 vs ours row 75), which is an operand-ordering/temporary-lifetime difference. Next step: try moving the `&m[0][0]` / `point` address computation or the `func_80239AEC` call ordering relative to the `angles` pointer setup so the $s2 stack address is materialized one row earlier.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623250.3301854,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
  },
  {
   "function": "func_80110C50",
@@ -111997,14 +111953,6 @@
   "score_before": 4945,
   "score_after": 4945,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:73839a838ca4dc33420f2402362566b4faa3f87e408ff3a5c9ee7ca11af55c6a"
- },
- {
-  "function": "func_8029617C",
-  "text": "Score 60 at revision a3e9ff31b4a328af2c4f: only mismatch is ordering of `addiu $s2,$sp,0x30` (target row 72, ours row 75). All 265 insns otherwise match. Next: reorder &m[0][0]/point address computation relative to func_80239AEC call and angles pointer setup.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796660971.6312563,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_802AA760",
@@ -119443,15 +119391,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bc043768247a0912e7fcc06c686918985a96b00580449c9ea8504c730b8ecf0b"
  },
  {
-  "function": "func_8029617C",
-  "text": "Residual is one pure reorder: target emits `addiu $s2,$sp,0x30` (&m[0][0]) at row 72, right after the beqz entering the loop, ours emits it 3 rows later (row 75, after the D_80075568/D_8007B360 pointer setups). Verified ineffective: staging a local `f32 *mp = &m[0][0];` before the `step = *(f32*)0x2158A0` load (compiled, still score 60, GCC recomputes at the call site). Best 60 (rev a3e9ff31b4a328af2c4f); 265/265 insns match otherwise. Next step: make GCC treat the matrix address as loop-invariant earlier, e.g. reorder the loop-body pointer setups (D_80075568/D_8007B360 staging) in the source relative to the first use of m, or spell the func_80239AEC second arg so its address is taken via a hoisted expression the compiler must sink before the lwc1 $fs0.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796856824.2531776,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
- },
- {
   "function": "func_8029BF94",
   "text": "Tried (not compiled, try budget 5/5): two untested spelling fixes for the last diffs at score 310 (275/275 insns, rev 569294be7dd0502dc9ea): (1) target emits raw `lui $v1, 0x8006` with NO relocation for the D_8005EA0C read/write \u2014 spell them as literal addresses: `u16 saved = *(u16 *)0x8005EA0E;` / `*(s32 *)0x8005EA0C = -1;` / restore `*(s32 *)0x8005EA0C = saved;` (encoding identical, drops the symbol relocations). (2) target loads the sound ID as `lui $v0,0x21; lh $a2,0x6bdc($v0)` \u2014 inline the deref in the call arg instead of a named temp: `sounds[emitter->index] = func_80109918(emitter, 127, *(s16 *)0x216BDC);`. Both edits are in my last submission attempt; apply them together and compile.",
   "by": "opencode-glm-5.3-flash-low-1",
@@ -123528,15 +123467,6 @@
   "score_before": 475,
   "score_after": 475,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
- },
- {
-  "function": "func_8029617C",
-  "text": "Score 60 baseline rev a3e9ff31b4a328af2c4f: only diff is addiu $s2,$sp,0x30 at target row72 (right after move $s3,$s0, before lui $at for step const) vs ours row75 (after lui/lwc1 $f20 and lui $v0). Staging mp=&m[0][0] before step load: neutral (dead/CSE, identical asm). Using mp as call arg: 650 - mp becomes $s7-resident var, frame grows 0x98->0xa0, extra move $a1,$s7 at call. Scheduler hoists &m from call site but issues lui/lwc1 chain first by latency.\nmp=&m[0][0] staged before step (neutral 60); mp used as func_80239AEC arg (650, frame/register cascade)\nno improvement over 60",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796884443.0046525,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
  },
  {
   "function": "func_8029BF94",
@@ -129922,14 +129852,6 @@
   "score_after": 510
  },
  {
-  "function": "func_8029617C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 21535 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 29736 under its own settings (the saved C: 60); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797052405.860288,
-  "score_before": 60,
-  "score_after": 21535
- },
- {
   "function": "func_80293208",
   "text": "Profile probe: this saved C scores 155 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 1055 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -133254,15 +133176,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a1ff7f8346b04d67eb549bd2a4d6f1e3cced1fe559adae84ae5645a466dc514a"
  },
  {
-  "function": "func_8029617C",
-  "text": "Cannot get closer with source spellings tried: the sole difference is the hoisted `addiu $s2,$sp,0x30` (address of local `point`, at sp+0x30) scheduled 3 insns after the step load instead of before it. Making the point address explicit (Vec9617C *pp=&point before step) moves it to the right row but permutes all saved registers (4160). Moving `step=...` into the loop fixes only the point-address row and sinks the step load to row 138 (540). Adding a pointer to m changes the frame to -0xa0 (650). These trade-offs exhaust the reasonable spellings without a compiler/scheduling change; best stays a3e9ff31b4a328af2c4f at score 60. Next agent: try gcc scheduler-level control, or find a spelling that computes &point early without creating a new live pseudo.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797495978.367567,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
- },
- {
   "function": "func_802A12A8",
   "text": "Saved best 3420 rechecked. Residual ~92 rows, mostly register/operand/scheduling. Target reloads D_8007DB78+0x14 repeatedly (`lwc1 $f0,0x14($v1)`), candidate CSEs into $f2/$f3. Target addresses D_8002C1B0 with `lw $v0,%lo(D_8002C1B0)($v0)`; candidate uses `addiu $a1,$v0,%lo` then `lw $a1,($a1)`. Tried this session: (a) f32 func_801132A0(f32) with explicit m0x24*temp_f20 arg -> 3525 worse, keep void prototype; (b) volatile f32 casts on all eight +0x14 reads -> 4240 worse and shifts branch displacements; (c) local repairs stack_argument_record/float_zero_local/loop_address_hoist/copy_across_join/walk_shape_chain -> all identical 3420; masked_value_reuse -> 4460. Restored saved_best eda08a.",
   "by": "opencode-hy4-flash-14",
@@ -134668,15 +134581,6 @@
   "score_before": 3180,
   "score_after": 3180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:966c8b6c03ec9e7a910a16f5cba99e7628ce92fef7bee99b38d8d6f8117f5553"
- },
- {
-  "function": "func_8029617C",
-  "text": "Stalled near-match: score 60, 265/265 insns, 2 rows differ (pure scheduling). Target emits addiu $s2,$sp,0x30 (&m[0][0]) as first insn of the `if (i<0x100)` block, before `lui $at,0x21 / lwc1 $fs0,0x58a0` (step). Ours emits it 3 rows later. ~100 attempts/13 agents stuck at 60; likely compiler-schedule limit. m0-before-step gave no instruction change. Next: try retyping m (flat f32[12] vs f32[4][3] vs embedded struct) so its address materializes earlier, or check whether ROM uses a global not the stack for that address.\nPlaced `f32 *m0 = &m[0][0];` before `step = *((f32*)0x2158A0)` and passed m0 to func_80239AEC; tried one_shot_scope wrappers via try_local_repairs.\nm0 placement: zero instruction change, still score 60. Scope wrappers: 830/890/95 (worse) and three neutral 60s. Only diff remains a 3-row scheduling reorder.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797511573.7107422,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
  },
  {
   "function": "func_8024C7BC",
@@ -136619,15 +136523,6 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d6c541d7512ed13cec631b2ba0a1a29731d6a45c07e1ed487f27e2e930b0f8bb"
- },
- {
-  "function": "func_8029617C",
-  "text": "Verified alternate score-60 revision bfe9de1eb1f15648278a on the unchanged sn-n64-281 profile. Against saved a3e9ff31b4a328af2c4f, hoist Vec9617C *p = &point to immediately before step assignment and use tx directly for the origin-adjusted x instead of reloading point.x. This fixes the original addiu s2 position and all float diffs caused by pointer hoisting alone (410). Only move s3,s0 remains: candidate places it after the step load, target places it before addiu s2. It copies the high half of D_80036964 for loop reads. Preheader stateRef = &D_80036964 gets the copy into the target position but materializes a full address, score 1065. Defining p before the guard is neutral. Direct numeric state address, volatile step, and sinking the step load into the loop failed. Next investigate how to move the high-half copy earlier while preserving symbolic low-half displacements and tx reuse.",
-  "by": "codex-gpt-6.2-sol-xhigh-50",
-  "created_at": 1797706547.378041,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
  },
  {
   "function": "func_802CB828",
@@ -143511,5 +143406,110 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:51107317e096a4d62078a0c769e116c3281b5a553c11b31f5dae0c01947971d2"
+ },
+ {
+  "function": "func_8029617C",
+  "text": "The saved best (score 11664 historical) is a full machine-draft translation; my compile of a stub emitted only 2/265 instructions, and a rewrite attempt failed due to incorrect field helper pointer types. No useful verified repair. Continue from saved best and inspect compile diagnostics/declarations. Main issue likely actual layouts/types for D_80036964 offsets, then matrix float stack layout. Next step: compile the restored saved-best candidate and examine first mismatch.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544561.238439,
+  "score_before": 26360,
+  "score_after": 26360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Not worked on this session. The reduced stub I compiled (switch on D_80036964+0x2018 with two calls) emits 19 of 265 instructions, score 24824; the saved best (11664) is the full machine-draft translation and should stay the base. The m2c draft is not compilable as written: void* arithmetic on D_80036964, sp30..sp60 macros over a u8 sp[152] that does not match the 0x98 target frame, an undeclared temp_v0_6, and an irregular switch with goto. Next step: rebuild case 1's loop as a typed f32 loop over a struct at D_80036964 (row stride 0xC, floats at +0x800/+0x804/+0x808 and +0x1400/+0x1404/+0x1408), set the frame to 0x98 from the target, then compile. Saved best is historical; recheck before relying on it.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795875781.8907125,
+  "score_before": 24824,
+  "score_after": 24824,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
+ },
+ {
+  "function": "func_8029617C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved m2c draft is not compilable as written: it uses `*(f32 *)0x2158A0`-style literal-address derefs, void* arithmetic on D_80036964, an undeclared temp_v0_ name family, and sp30..sp60 macros over a u8 sp[152] that does not match the 0x98 target frame. Next step: replace the literal-address derefs with declared externs, make D_80036964 a typed struct pointer, and compile once to measure the first mismatch before trying register or scheduling repairs.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795960406.6721866,
+  "score_before": 11664,
+  "score_after": 11664
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Auto-released at 5/5 compiles. Saved revision 65ed959c5b843c7df24c verifies at 830, 265/265 instructions, exact 0x98 frame. InitialState split fixed entry $a0 and removed the extra move (1065\u2192885); separate short-lived z-indexed and post-matrix state pointers fixed x/y address $a1 and post-matrix base $v1 (885\u2192830). Computing translated x/y before either store fixed z call argument stack lw (1741\u21921065); pointer-only translation was worse (1800). Remaining differences are the hoisted point address order, matrix FPR assignment, and final stores/scheduling, including target lwc1 $f14,0x34($sp) versus forwarding y to $f14. Next step: test a local volatile read of point.y solely at the final call as a diagnostic for the stack reload and its scheduling, then seek equivalent ordinary C if it improves.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796607671.9375167,
+  "score_before": 1741,
+  "score_after": 830,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Score 60 (265/265 insns, 99.7%) with the current C at revision a3e9ff31b4a328af2c4f. The only remaining mismatch is the order of the `addiu $s2, $sp, 0x30` (target row 72 vs ours row 75), which is an operand-ordering/temporary-lifetime difference. Next step: try moving the `&m[0][0]` / `point` address computation or the `func_80239AEC` call ordering relative to the `angles` pointer setup so the $s2 stack address is materialized one row earlier.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623250.3301854,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Score 60 at revision a3e9ff31b4a328af2c4f: only mismatch is ordering of `addiu $s2,$sp,0x30` (target row 72, ours row 75). All 265 insns otherwise match. Next: reorder &m[0][0]/point address computation relative to func_80239AEC call and angles pointer setup.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796660971.6312563,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Residual is one pure reorder: target emits `addiu $s2,$sp,0x30` (&m[0][0]) at row 72, right after the beqz entering the loop, ours emits it 3 rows later (row 75, after the D_80075568/D_8007B360 pointer setups). Verified ineffective: staging a local `f32 *mp = &m[0][0];` before the `step = *(f32*)0x2158A0` load (compiled, still score 60, GCC recomputes at the call site). Best 60 (rev a3e9ff31b4a328af2c4f); 265/265 insns match otherwise. Next step: make GCC treat the matrix address as loop-invariant earlier, e.g. reorder the loop-body pointer setups (D_80075568/D_8007B360 staging) in the source relative to the first use of m, or spell the func_80239AEC second arg so its address is taken via a hoisted expression the compiler must sink before the lwc1 $fs0.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796856824.2531776,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Score 60 baseline rev a3e9ff31b4a328af2c4f: only diff is addiu $s2,$sp,0x30 at target row72 (right after move $s3,$s0, before lui $at for step const) vs ours row75 (after lui/lwc1 $f20 and lui $v0). Staging mp=&m[0][0] before step load: neutral (dead/CSE, identical asm). Using mp as call arg: 650 - mp becomes $s7-resident var, frame grows 0x98->0xa0, extra move $a1,$s7 at call. Scheduler hoists &m from call site but issues lui/lwc1 chain first by latency.\nmp=&m[0][0] staged before step (neutral 60); mp used as func_80239AEC arg (650, frame/register cascade)\nno improvement over 60",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796884443.0046525,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 21535 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 29736 under its own settings (the saved C: 60); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797052405.860288,
+  "score_before": 60,
+  "score_after": 21535
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Cannot get closer with source spellings tried: the sole difference is the hoisted `addiu $s2,$sp,0x30` (address of local `point`, at sp+0x30) scheduled 3 insns after the step load instead of before it. Making the point address explicit (Vec9617C *pp=&point before step) moves it to the right row but permutes all saved registers (4160). Moving `step=...` into the loop fixes only the point-address row and sinks the step load to row 138 (540). Adding a pointer to m changes the frame to -0xa0 (650). These trade-offs exhaust the reasonable spellings without a compiler/scheduling change; best stays a3e9ff31b4a328af2c4f at score 60. Next agent: try gcc scheduler-level control, or find a spelling that computes &point early without creating a new live pseudo.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797495978.367567,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Stalled near-match: score 60, 265/265 insns, 2 rows differ (pure scheduling). Target emits addiu $s2,$sp,0x30 (&m[0][0]) as first insn of the `if (i<0x100)` block, before `lui $at,0x21 / lwc1 $fs0,0x58a0` (step). Ours emits it 3 rows later. ~100 attempts/13 agents stuck at 60; likely compiler-schedule limit. m0-before-step gave no instruction change. Next: try retyping m (flat f32[12] vs f32[4][3] vs embedded struct) so its address materializes earlier, or check whether ROM uses a global not the stack for that address.\nPlaced `f32 *m0 = &m[0][0];` before `step = *((f32*)0x2158A0)` and passed m0 to func_80239AEC; tried one_shot_scope wrappers via try_local_repairs.\nm0 placement: zero instruction change, still score 60. Scope wrappers: 830/890/95 (worse) and three neutral 60s. Only diff remains a 3-row scheduling reorder.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797511573.7107422,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
+ },
+ {
+  "function": "func_8029617C",
+  "text": "Verified alternate score-60 revision bfe9de1eb1f15648278a on the unchanged sn-n64-281 profile. Against saved a3e9ff31b4a328af2c4f, hoist Vec9617C *p = &point to immediately before step assignment and use tx directly for the origin-adjusted x instead of reloading point.x. This fixes the original addiu s2 position and all float diffs caused by pointer hoisting alone (410). Only move s3,s0 remains: candidate places it after the step load, target places it before addiu s2. It copies the high half of D_80036964 for loop reads. Preheader stateRef = &D_80036964 gets the copy into the target position but materializes a full address, score 1065. Defining p before the guard is neutral. Direct numeric state address, volatile step, and sinking the step load into the loop failed. Next investigate how to move the high-half copy earlier while preserving symbolic low-half displacements and tx reuse.",
+  "by": "codex-gpt-6.2-sol-xhigh-50",
+  "created_at": 1797706547.378041,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
  }
 ]
