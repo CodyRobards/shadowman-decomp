@@ -26,9 +26,10 @@ void func_8025EF64(s32 arg0)
       switch (r->unk0)
       {
         case 0: func_80246DA8(D_8002DB80); return;
-        case 1: func_80246DA8(D_8002DB90); return;
-        case 2: func_80246DA8(D_8002DBA0); return;
-        case 3: func_80246DA8(D_8002DBB0); return;
+        case 22: func_80246DA8(D_8002DB90); return;
+        case 24: func_80246DA8(D_8002DBA0); return;
+        case 4: func_80246DA8(D_8002DBB0); return;
+        case 5: case 16: case 17: case 28: return;
         case 29:
           D_80074C44 = D_0025FB78;
           D_8002C1BC = 1;

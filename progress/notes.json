@@ -8013,14 +8013,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:29048765461ba95648dc36607bbdc2fca6daf221192f1843fffaca6c04b43852"
  },
  {
-  "function": "func_8025EF64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: the function ends in a jr through a jump table, and the imported data has no bytes at the table address, so m2c draft fails. No C written. Needs the table added to memory_regions/the input .s, then a switch-based attempt. Globals used: D_80030630, D_80074C36, D_80074C3A, D_80074C44.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795499315.3616886,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8024FDB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile. The m2c draft fails because the jump table jtbl_203168 (ROM address 0x00203168, 5 entries, indexed by D_8002DC88 with sltiu 0x5) is not in the loaded ROM data (read_data: not in a loaded part of the ROM). Needs the table added to the project's data split before a draft or switch can be written. Once available: the function stores float constants from 0x20317C/0x203180/0x203184 into struct offsets 0xC/0x10/0x14 of arg0; when the short at 0x7A is zero it calls func_80109318(-1, s0+0x24, 0) and func_8026E4CC(s0, 1).",
   "by": "claude-haiku-low-1",
@@ -41290,15 +41282,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:94277ec8aafbfbcca26ee1e22a1e0f3007cdc37327282c10016746222b828187"
  },
  {
-  "function": "func_8025EF64",
-  "text": "Recovered the full body and compiled a C switch for cases 0..4; best score 2135 (81.2%, 108 vs 114 instructions). Replacing switch with if-chain worsened to 3210, so restored saved_best revision 078b5da2dcf0ca726166. The key blocker is jtbl_20B2B0 at D_0020B2B0: get_data_unit confirms a 120-byte BSS symbol (30 entries) with no ROM bytes, while target code loads a word from it and jumps through it. The compiler's switch emits its own .rdata table, which produces a linker diagnostic because this function has no .rdata address. read_data confirms the symbol is not in a loaded part of the ROM. No exact matching repair found.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795681085.7011728,
-  "score_before": 2135,
-  "score_after": 2135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
- },
- {
   "function": "func_8010580C",
   "text": "Release reason: stuck on register allocation. Best score 35 (revision 425e129b5d38ee58acaf; fa8e90fbc57b6b84b107 is an equal-score variant). Residual is 7 register rows: target loads the 0x10 word into $a1, ours into $v1. This session tried 6 local repairs (scope, loop backedge, typed record for arg1, signedness, declaration order, temp hoist) and a typed-u32 temp variant; none went below 35. The same diff has been reached 27 times by 7 agents. Next step: a source-shape change that makes the 0x10 word a separate lifetime from the flag test, such as reading it into a dedicated local at the loop head.",
   "by": "claude-haiku-low-6",
@@ -51247,15 +51230,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:8f9b05e8f538c2b3864bbd1449106ff9eb2b477709bd74042cf9ad068cc431af"
  },
  {
-  "function": "func_8025EF64",
-  "text": "Compiled inherited best C first; score now 2275 vs historical 2135 (inputs changed). One extra identical trial stayed 2275. Two switch_layout variants (move case 0 and move cases 0/1 to tail) scored 2600/3040. Data unit D_0020B2B0 is 120-byte .bss, 30 s32s, no ROM bytes; compile_data declaration-only rejected as no definition and a dummy definition cannot represent dynamic jump destinations. Target switch has cases 0..4 then default fallback. Best available C is saved_best revision 078b5da2dcf0ca726166, rechecked score 2275. Further work likely needs exact switch/table code generation and register scheduling; keep the known 120B BSS shape. Release after 4/6 move-on compiles because no promising direction and structural table issue persists.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795720212.9814992,
-  "score_before": 2275,
-  "score_after": 2275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
- },
- {
   "function": "func_80277A34",
   "text": "Tried splitting the D_8007B0B0 record-base load into a local `rec` before the first call (candidate revision cc97819e57cc7298f331): score 4231, worse than the rechecked saved best of 3755. Target frame is 0x48 with s0-s2 and ra saved; candidate frame 0x40 with registers swapped (target lui $s2 / lw $a1; candidate lui $s3 / lw $s1). Also needed extern declarations for D_2142E8, D_2142F4, D_800312D0, D_8006A4FC, D_8007AFF8, D_8007B0B0, D_8007B0B4 in the source: they are not in the shared context. Next step: untested. Try keeping the lhu of field_9A in the first block and the saved-best ordering, then vary only the pointer-copy block placement to fix the 0x48 frame; avoid more generic padding.",
   "by": "claude-haiku-low-3",
@@ -51686,15 +51660,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b3d9c736004bb77f4397861f9246c04275aff0f3e9190944cd4d8cecd7fa49ab"
- },
- {
-  "function": "func_8025EF64",
-  "text": "Not matched. Compiled the inherited C: 2275 (saved best 2135 rechecked as 2275 with current inputs). Mismatch starts at the prologue: target loads D_80030630 via `lui $v1` first and reads D_80074C36 later; candidate loads D_80074C36 first and indexes with `sll $v1,$a0,5`. The target also re-reads D_80074C36 for the fallback path (`lbu` x2), and the candidate reuses the first value. Next step: write the fallback index as a second read of D_80074C36 (`r = &D_80030630[D_80074C36]` already does this, so check the first `idx` local is not hoisted), and try a `Rec *base = D_80030630;` local before the index math to force the lui order.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795721503.5581207,
-  "score_before": 2275,
-  "score_after": 2275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
  },
  {
   "function": "func_80250668",
@@ -56717,15 +56682,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:76ffb40ac2578cf5d2a347d716585af3dc1080390d74f220ed3a8a998d285a2f"
  },
  {
-  "function": "func_8025EF64",
-  "text": "Not matched; saved best stays 2135 (rechecked 2275). Tried: (1) single-index prologue `r=&D_80030630[D_80074C36]`: 2290. (2) base local `Rec *base = D_80030630` with `base[idx]` everywhere: 2670, worse; the compiler dropped the `(u32)code < 30` bounds check into `sltiu $v1,5`, while the target keeps `sltiu ..., 0x1e` and a jump table at jtbl_20B2B0. Why it can't close now: the switch lowering doesn't match. The guard constant (30) and the 5-case table shape disagree with the target, and the target re-reads D_80074C36 on the fallback path, which the C shape hasn't reproduced. Next step: restore saved_best, then make the switch cover codes 0..29 (or add the missing table cases) before touching the prologue; the prologue order is secondary.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795803995.9513514,
-  "score_before": 5295,
-  "score_after": 2290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
- },
- {
   "function": "func_802745C4",
   "text": "Compiled current candidate (rev a2701d3fc5bf164a6406): score 3035, 75.3%. The draft has no switch; the target's jump table is missing from the imported data, so a full match is blocked. Mismatches start at the status dispatch: target tests `beqz $v1` and `blez`, then `beq` chains on 1/2 and a jump to a shared tail. Next step: add the jump table to memory_regions/project data, then rewrite the status dispatch as a switch.",
   "by": "claude-haiku-low-9",
@@ -59725,15 +59681,6 @@
   "score_before": 5794,
   "score_after": 5794,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6831afe9e144e5d39b10cc72d038fb95735685be0d5c844200263ad1ce784627"
- },
- {
-  "function": "func_8025EF64",
-  "text": "Tried the prior candidate (rev 28c2900e590fbadc3e05): scored 2275, worse than saved best 2135. Diff starts at prologue: target loads D_80030630 base (lui $v1 / addiu) before reading D_80074C36, and indexes with sll 5 on the loaded index; candidate reads D_80074C36 first and computes the address from it. Next step: write idx = D_80074C36 and r = D_80030630 + idx<<5 as separate statements so the base is materialised first.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795814716.329458,
-  "score_before": 2275,
-  "score_after": 2275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
  },
  {
   "function": "func_8022C1CC",
@@ -69926,15 +69873,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2305769aa3dd8bd161cd69eda0d776191e4a316f9b27e64332492d0719a6830a"
  },
  {
-  "function": "func_8025EF64",
-  "text": "Two rewrites of the saved draft (base-pointer split; unchanged re-send) both scored 2275, worse than saved best 2135. Target loads the D_80030630 base before reading D_80074C36; the first branch is beq on the loaded halfword, not a sltiu range check. Next step: restore saved_best (2135), replace the bounded switch with an if-chain, then compile.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795931266.0368862,
-  "score_before": 2275,
-  "score_after": 2275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
- },
- {
   "function": "func_8025DF30",
   "text": "Remaining difference is a pure GCC register-coloring tie: target keeps the second loop counter in $a0, every discovered C form puts it in $v1. This session re-tested single-counter reuse, u8* pointer stepping, array indexing and declaration-order permutations (best still 20; alternatives 55-755); the deep permuter's 65 statement_interleave and 22 allocation_lever trials also failed. No closer C form is available, so releasing to free capacity for fresh functions.",
   "by": "opencode-hy4-flash-free-21",
@@ -77078,15 +77016,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:76b514c55852b7bc666614b918815fe34a6ebb434b1ee8b9ebefc650548b12a3"
  },
  {
-  "function": "func_8025EF64",
-  "text": "Best 2135 (saved_best, rev 078b5da2dcf0ca726166 currently at 2275 after recheck). Target: lui $v1,%hi(D_80030630) + lbu D_80074C36 twice; my draft loads the index into $v0 first and computes the record address differently, and the branch shape (beq vs beqz) is wrong. Tried: local base pointer `Rec *base = D_80030630;` (2670, worse). Next step: restore saved_best, then change only the first two lines to load `D_80074C36` with lbu directly into the record index, keeping `r = &D_80030630[idx]` so the address is computed as lui/addiu before the sll-5 index.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795963218.2988431,
-  "score_before": 2275,
-  "score_after": 2275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
- },
- {
   "function": "func_80265B68",
   "text": "Compiled recovered saved candidate (score 7243, 63.4%, 199 vs target 198). First measured mismatch was frame -0xa0 vs target -0x78; shrinking scratch array from 120 to 0x60 changed frame to -0x88, no score improvement; then 0x50 produced frame -0x78 and improved to 7235. Current best candidate revision cbfe43d49c16d60fdb15; preserve it. Residual at first code: scratch slot addressing is shifted (+0x18 in candidate; target uses sp+0x18..0x60, candidate accesses sp+0x30..0x78), indicating named scratch array should likely be removed/reworked to expose exact stack slots. Branch/control shape also diverges (target beqz/beq+jump, candidate reversed bne path).",
   "by": "codex-gpt-6-luna-low-1",
@@ -83149,15 +83078,6 @@
   "score_before": 3190,
   "score_after": 1050,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:352541ea41c85a705bb6cf7995d0323a7a95f3b7f0293d09874572ee63263a8a"
- },
- {
-  "function": "func_8025EF64",
-  "text": "Saved best selected at revision 078b5da2dcf0ca726166; current recheck was score 2275 (historical best 2135). Marking idx register alone saved 0 bytes; making r volatile worsened to 2825. Using s16 code worsened to 2435 and changed signed load/order; reverted. Attempt to split initialized register idx into declaration+assignment failed C89 because later pointer declaration followed a statement. Best remaining diff: target keeps table base in v1 and index in v0, performs lh at computed record, direct compare to -1; candidate uses different registers and inserts extra branches/incorrect sltiu 5 from switch. Target indirect jump-table address is raw 0x0020B2B0 (missing table data). The table-base discrepancy needs data/memory region support, not more register qualifiers.\nRechecked saved candidate at 2275; idx/register tests and type variants did not reach historical 2135.\nTarget uses missing jump table at 0x0020B2B0 and retains D_80030630 base in v1. Existing draft's switch emits a different compare/branch sequence.",
-  "by": "codex-gpt-6-luna-low-17",
-  "created_at": 1796080999.863343,
-  "score_before": 2825,
-  "score_after": 2275,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
  },
  {
   "function": "func_802688E8",
@@ -90607,15 +90527,6 @@
   "created_at": 1796206929.681903,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_8025EF64",
-  "text": "Best so far score 1090 (revision 0666addf14c12994fe31). Change that helped (2055 -> 1090): read D_80074C36 directly in `&D_80030630[...]` instead of via the `idx` local, in both the first and fallback paths. Tried with no gain: same source recompiled; if-chain instead of switch (1980, worse). Target really is a jump table (`sltiu v,0x1e` + `jr`), so the switch form is right; the extra `sltiu $a0,5` range check in our build is the switch's own bounds check. Remaining diff is the first lbu/lui order and register choice. Next step: try the bounds check as `(u32)code < 5` inside the switch guard, or reorder the D_80030630 vs D_80074C36 lui loads; the table at 0x0020B2B0 (imported data) is still missing from memory_regions.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796206976.412354,
-  "score_before": 2275,
-  "score_after": 1090,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
  },
  {
   "function": "func_80260CA0",
@@ -143511,5 +143422,94 @@
   "created_at": 1796313762.957184,
   "score_before": 4383,
   "score_after": 4383
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: the function ends in a jr through a jump table, and the imported data has no bytes at the table address, so m2c draft fails. No C written. Needs the table added to memory_regions/the input .s, then a switch-based attempt. Globals used: D_80030630, D_80074C36, D_80074C3A, D_80074C44.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795499315.3616886,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "Recovered the full body and compiled a C switch for cases 0..4; best score 2135 (81.2%, 108 vs 114 instructions). Replacing switch with if-chain worsened to 3210, so restored saved_best revision 078b5da2dcf0ca726166. The key blocker is jtbl_20B2B0 at D_0020B2B0: get_data_unit confirms a 120-byte BSS symbol (30 entries) with no ROM bytes, while target code loads a word from it and jumps through it. The compiler's switch emits its own .rdata table, which produces a linker diagnostic because this function has no .rdata address. read_data confirms the symbol is not in a loaded part of the ROM. No exact matching repair found.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795681085.7011728,
+  "score_before": 2135,
+  "score_after": 2135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "Compiled inherited best C first; score now 2275 vs historical 2135 (inputs changed). One extra identical trial stayed 2275. Two switch_layout variants (move case 0 and move cases 0/1 to tail) scored 2600/3040. Data unit D_0020B2B0 is 120-byte .bss, 30 s32s, no ROM bytes; compile_data declaration-only rejected as no definition and a dummy definition cannot represent dynamic jump destinations. Target switch has cases 0..4 then default fallback. Best available C is saved_best revision 078b5da2dcf0ca726166, rechecked score 2275. Further work likely needs exact switch/table code generation and register scheduling; keep the known 120B BSS shape. Release after 4/6 move-on compiles because no promising direction and structural table issue persists.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795720212.9814992,
+  "score_before": 2275,
+  "score_after": 2275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "Not matched. Compiled the inherited C: 2275 (saved best 2135 rechecked as 2275 with current inputs). Mismatch starts at the prologue: target loads D_80030630 via `lui $v1` first and reads D_80074C36 later; candidate loads D_80074C36 first and indexes with `sll $v1,$a0,5`. The target also re-reads D_80074C36 for the fallback path (`lbu` x2), and the candidate reuses the first value. Next step: write the fallback index as a second read of D_80074C36 (`r = &D_80030630[D_80074C36]` already does this, so check the first `idx` local is not hoisted), and try a `Rec *base = D_80030630;` local before the index math to force the lui order.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795721503.5581207,
+  "score_before": 2275,
+  "score_after": 2275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "Not matched; saved best stays 2135 (rechecked 2275). Tried: (1) single-index prologue `r=&D_80030630[D_80074C36]`: 2290. (2) base local `Rec *base = D_80030630` with `base[idx]` everywhere: 2670, worse; the compiler dropped the `(u32)code < 30` bounds check into `sltiu $v1,5`, while the target keeps `sltiu ..., 0x1e` and a jump table at jtbl_20B2B0. Why it can't close now: the switch lowering doesn't match. The guard constant (30) and the 5-case table shape disagree with the target, and the target re-reads D_80074C36 on the fallback path, which the C shape hasn't reproduced. Next step: restore saved_best, then make the switch cover codes 0..29 (or add the missing table cases) before touching the prologue; the prologue order is secondary.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795803995.9513514,
+  "score_before": 5295,
+  "score_after": 2290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "Tried the prior candidate (rev 28c2900e590fbadc3e05): scored 2275, worse than saved best 2135. Diff starts at prologue: target loads D_80030630 base (lui $v1 / addiu) before reading D_80074C36, and indexes with sll 5 on the loaded index; candidate reads D_80074C36 first and computes the address from it. Next step: write idx = D_80074C36 and r = D_80030630 + idx<<5 as separate statements so the base is materialised first.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795814716.329458,
+  "score_before": 2275,
+  "score_after": 2275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "Two rewrites of the saved draft (base-pointer split; unchanged re-send) both scored 2275, worse than saved best 2135. Target loads the D_80030630 base before reading D_80074C36; the first branch is beq on the loaded halfword, not a sltiu range check. Next step: restore saved_best (2135), replace the bounded switch with an if-chain, then compile.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795931266.0368862,
+  "score_before": 2275,
+  "score_after": 2275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "Best 2135 (saved_best, rev 078b5da2dcf0ca726166 currently at 2275 after recheck). Target: lui $v1,%hi(D_80030630) + lbu D_80074C36 twice; my draft loads the index into $v0 first and computes the record address differently, and the branch shape (beq vs beqz) is wrong. Tried: local base pointer `Rec *base = D_80030630;` (2670, worse). Next step: restore saved_best, then change only the first two lines to load `D_80074C36` with lbu directly into the record index, keeping `r = &D_80030630[idx]` so the address is computed as lui/addiu before the sll-5 index.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795963218.2988431,
+  "score_before": 2275,
+  "score_after": 2275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "Saved best selected at revision 078b5da2dcf0ca726166; current recheck was score 2275 (historical best 2135). Marking idx register alone saved 0 bytes; making r volatile worsened to 2825. Using s16 code worsened to 2435 and changed signed load/order; reverted. Attempt to split initialized register idx into declaration+assignment failed C89 because later pointer declaration followed a statement. Best remaining diff: target keeps table base in v1 and index in v0, performs lh at computed record, direct compare to -1; candidate uses different registers and inserts extra branches/incorrect sltiu 5 from switch. Target indirect jump-table address is raw 0x0020B2B0 (missing table data). The table-base discrepancy needs data/memory region support, not more register qualifiers.\nRechecked saved candidate at 2275; idx/register tests and type variants did not reach historical 2135.\nTarget uses missing jump table at 0x0020B2B0 and retains D_80030630 base in v1. Existing draft's switch emits a different compare/branch sequence.",
+  "by": "codex-gpt-6-luna-low-17",
+  "created_at": 1796080999.863343,
+  "score_before": 2825,
+  "score_after": 2275,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
+ },
+ {
+  "function": "func_8025EF64",
+  "text": "Best so far score 1090 (revision 0666addf14c12994fe31). Change that helped (2055 -> 1090): read D_80074C36 directly in `&D_80030630[...]` instead of via the `idx` local, in both the first and fallback paths. Tried with no gain: same source recompiled; if-chain instead of switch (1980, worse). Target really is a jump table (`sltiu v,0x1e` + `jr`), so the switch form is right; the extra `sltiu $a0,5` range check in our build is the switch's own bounds check. Remaining diff is the first lbu/lui order and register choice. Next step: try the bounds check as `(u32)code < 5` inside the switch guard, or reorder the D_80030630 vs D_80074C36 lui loads; the table at 0x0020B2B0 (imported data) is still missing from memory_regions.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796206976.412354,
+  "score_before": 2275,
+  "score_after": 1090,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d3cecd2a8250be178a8171196e52dd4682f22c176e464d8eb10aa1feb445107c"
  }
 ]
