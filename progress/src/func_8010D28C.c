@@ -29,13 +29,13 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
   s16 *p;
   result = -1;
   src = *pos;
-  best = ((struct { char pad[0x2008]; volatile f32 value; } *)0x100000)->value;
-  src.y += *((f32 *) 0x10200C);
+  best = 3.4028235e+38f;
+  src.y += 70.0f;
   i = count;
   if (0 != i)
   {
     f32 radius;
-    radius = *((f32 *) 0x102010);
+    radius = 30.0f;
     do
     {
       i--;
@@ -43,7 +43,7 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
       cur.x = D_80036944[*p].x;
       cur.y = D_80036944[*p].y;
       cur.z = D_80036944[*p].z;
-      if (__builtin_fabs(src.y - cur.y) < (*((f64 *) 0x102018)))
+      if (__builtin_fabs(src.y - cur.y) < (300.0))
       {
         dx = src.x - cur.x;
         dz = src.z - cur.z;
@@ -52,7 +52,7 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
         {
           dst.x = cur.x;
           dst.z = cur.z;
-          dst.y = cur.y + (*((f32 *) 0x102020));
+          dst.y = cur.y + (50.0f);
           if (func_802403D4(D_8007558C, &dst, radius) != 0.0f)
           {
             if (func_802403D4(&src, &dst, radius) != 0.0f)
