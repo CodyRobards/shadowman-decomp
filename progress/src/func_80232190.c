@@ -41,8 +41,9 @@ s32 func_80232190(Sphere80232190 *s, Mesh80232190 *mesh)
   f32 y;
   f32 z;
   s32 i;
+  f32 dx, dy, dz, fr;
   D_80061A10 = mesh;
-  rr = (s->r * s->r) * (*((f32 *) 0x2022D4));
+  rr = (s->r * s->r) * 4.0f;
   planes = mesh->planes;
   face = mesh->faces;
   x = s->x;
@@ -51,12 +52,13 @@ s32 func_80232190(Sphere80232190 *s, Mesh80232190 *mesh)
   for (i = 0; i < mesh->count; i++, face++)
   {
     Plane80232190 *p = &planes[face->plane];
-    if (fabsf(p->d + (((p->a * x) + (p->b * y)) + (p->c * z))) < s->r)
+    dz = ((p->a * x + p->b * y) + p->c * z) + p->d;
+    if (fabsf(dz) < s->r)
     {
-      f32 dx = x - face->x;
-      f32 dy = y - face->y;
-      f32 dz = z - face->z;
-      f32 fr = face->r;
+      dx = x - face->x;
+      dy = y - face->y;
+      dz = z - face->z;
+      fr = face->r;
       if (((fr * fr) + rr) > (dz = (((dx * dx) + (dy * dy)) + (dz * dz))))
       {
         return 1;
