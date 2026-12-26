@@ -62,14 +62,16 @@ void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
             func_80109318(0xC6, D_8007558C, 0);
         } else {
             switch (D_8007551C) {
-            case 0x1A: case 0x2A: case 0x3A: case 0x4A: case 0x5A:
+            case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
                 func_8023DF7C(&D_80075568, &D_80075518, 0xB4, 0, 0x14, 2);
                 break;
-            case 0x1B: case 0x2B: case 0x3B: case 0x4B: case 0x5B:
+            case 0x34: case 0x35: case 0x36: case 0x9F: case 0xA0: case 0xA1:
                 func_8023DF7C(&D_80075568, &D_80075518, 0xB3, 0, 0x14, 2);
                 break;
-            case 0x65: case 0x75: case 0x85: case 0x95: case 0xA5:
+            case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x4B: case 0x4C:
                 func_8023DF7C(&D_80075568, &D_80075518, 0xB7, 0, 0x14, 2);
+                break;
+            case 0x6F: case 0x70: case 0x71: case 0x72:
                 break;
             default:
                 switch ((s32)func_80113AD0() % 3) {
