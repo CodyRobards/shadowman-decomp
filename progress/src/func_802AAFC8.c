@@ -17,6 +17,7 @@ typedef struct
   u8 flags;
   u8 pad_34[0x1C];
 } TrailEntry;
+typedef struct { u32 unk_00; TrailVec *target; u32 unk_08; TrailVec points[5][10]; u32 counts[5]; } TrailHistory;
 typedef struct TrailObject TrailObject;
 typedef struct 
 {
@@ -34,7 +35,7 @@ struct TrailObject
 {
   u8 pad_00[8];
   TrailDefinition *definition;
-  TrailHistoryHeader *history;
+  TrailHistory *history;
   u8 pad_10[0x20];
   f32 lifetime;
   u8 pad_34[0x10];
@@ -60,74 +61,39 @@ void func_8023FA1C(TrailVec *, TrailVec *, TrailQuat *);
 void func_8023F818(TrailQuat *, f32);
 void func_8023F58C(void *, void *, void *);
 void func_802A6808(TrailObject *);
-inline static int inline_fn(s32 arg0, int arg1, s32 arg2, s32 arg3)
-{
-  return (((arg0 - arg1) + ((arg2 - 1) * 2)) * 4) + arg3;
-}
-
 void func_802AAFC8(TrailObject *object)
 {
   u32 trail = 0;
-  s32 offset = 0;
   TrailDefinition *definition = object->definition;
-  TrailHistoryHeader *history = object->history;
-  f32 jitter = *((f32 *) 0x2164F4);
-  u8 *first = (u8 *) history;
-  u8 *base = (u8 *) history;
-  u32 *count = (u32 *) base;
+  TrailHistory *history = object->history;
+  TrailHistory *base = history;
   TrailVec delta;
   TrailVec direction;
   TrailQuat rotation;
-  f32 velocityX;
-  loop_0:
+  do
   {
     if (base != NULL)
     {
       s32 i = 9;
-      s32 row = offset;
-      do
+do {base->points[trail][i].x = base->points[trail][i-1].x + func_8022EBE8(8.0f);
+base->points[trail][i].y = base->points[trail][i-1].y + func_8022EBE8(8.0f);
+base->points[trail][i].z = base->points[trail][i-1].z + func_8022EBE8(8.0f);
+ i--; } while (i != 0);
+      base->points[trail][0] = object->position;
+      if ((++base->counts[trail]) > 10U)
       {
-        f32 noise = func_8022EBE8(jitter);
-        s32 dstIndex = i * 3;
-        s32 next = i - 1;
-        TrailVec *src;
-        TrailVec *dst;
-        src = (TrailVec *) (base + ((((next << 1) + next) << 2) + row));
-        dst = (TrailVec *) (base + ((dstIndex * 4) + row));
-        dst[1].x = src[1].x + noise;
-        noise = func_8022EBE8(jitter);
-        dst[1].y = src[1].y + noise;
-        noise = func_8022EBE8(jitter);
-        dst[1].z = src[1].z + noise;
-        i = next;
-      }
-      while (i != 0);
-      *((TrailVec *) (first + 0xC)) = object->position;
-      if ((++count[0x99]) > 10U)
-      {
-        count[0x99] = 10;
+        base->counts[trail] = 10;
       }
     }
-    count++;
-    do
-    {
-      first += 0x78;
-      offset += 0x78;
-      trail++;
-    }
-    while (0);
+    trail++;
   }
-
-  if (trail < 5U)
-  {
-    goto loop_0;
-  }
+  while (trail < 5U);
   if (!(object->flags & 4))
   {
     func_802A6808(object);
     if (object->definition->entries[object->entry].flags & 1)
     {
-      object->velocity.y -= D_8007DB78.step * (*((f32 *) 0x2164F8));
+      object->velocity.y -= D_8007DB78.step * 0.9f;
     }
   }
   else
@@ -139,11 +105,8 @@ void func_802AAFC8(TrailObject *object)
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
-    if ((*((f32 *) 0x2164FC)) < func_8025D960(&delta))
+    if (50.0f < func_8025D960(&delta))
     {
-      if (1)
-      {
-      }
       if (object->arrived == 0)
       {
         direction = object->velocity;
@@ -151,9 +114,9 @@ void func_802AAFC8(TrailObject *object)
         func_8023FA1C(&direction, &delta, &rotation);
         func_8023F818(&rotation, 0.97814f);
         func_8023F58C(&rotation, &direction, &object->velocity);
-        object->velocity.x *= *((f32 *) 0x216500);
-        object->velocity.y *= *((f32 *) 0x216500);
-        object->velocity.z *= *((f32 *) 0x216500);
+        object->velocity.x *= 12.0f;
+        object->velocity.y *= 12.0f;
+        object->velocity.z *= 12.0f;
       }
     }
     else
@@ -175,16 +138,16 @@ void func_802AAFC8(TrailObject *object)
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
-    if ((*((f32 *) 0x216504)) < func_8025D960(&delta))
+    if (100.0f < func_8025D960(&delta))
     {
       direction = object->velocity;
       func_8025D960(&direction);
       func_8023FA1C(&direction, &delta, &rotation);
       func_8023F818(&rotation, 0.97814f);
       func_8023F58C(&rotation, &direction, &object->velocity);
-      object->velocity.x *= *((f32 *) 0x216508);
-      object->velocity.y *= *((f32 *) 0x216508);
-      object->velocity.z *= *((f32 *) 0x216508);
+      object->velocity.x *= 15.0f;
+      object->velocity.y *= 15.0f;
+      object->velocity.z *= 15.0f;
     }
   }
   object->lifetime = object->lifetime - D_8007DB78.step;
@@ -197,6 +160,7 @@ void func_802AAFC8(TrailObject *object)
     definition->onExpire(object);
   }
 }
+
 
 
 
