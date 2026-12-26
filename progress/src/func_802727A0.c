@@ -1,0 +1,17 @@
+extern u16 func_80273800(void);
+extern void *D_8007AFF8;
+
+void func_802727A0(void) {
+    u32 value;
+    switch (func_80273800() & 0xFFFF) {
+    case 4: value = 0x64; break;
+    default: value = 0x64; break;
+    case 3: value = 0x50; break;
+    case 5: value = 0x3C; break;
+    case 6: value = 0x28; break;
+    case 7: value = 0x1E; break;
+    case 8: value = 0x14; break;
+    case 9: value = 0x0A; break;
+    }
+    *((u8 *)D_8007AFF8 + 0x14) = value;
+}
