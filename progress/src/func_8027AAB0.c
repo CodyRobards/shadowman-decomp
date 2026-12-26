@@ -11,7 +11,6 @@ void func_8023B094(void *);
 void func_80276EC0(f32, f32, f32, s32);
 extern s32 D_80052774;
 extern Obj_8027AAB0 *D_8006A4FC;
-extern const f32 D_002144C0;
 
 void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 vx, vy, vz;
@@ -19,7 +18,6 @@ void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     Vec3_8027AAB0 accel;
     f32 frames;
     f32 i;
-    f32 temp;
 
     vx = D_8006A4FC->vx;
     vy = D_8006A4FC->vy;
@@ -28,12 +26,11 @@ void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     func_8023A0DC(arg0, arg1, arg2, &accel, D_8006A4FC->mtx);
     sumZ = sumX = sumY = 0.0f;
     frames = D_80052774;
-    for (i = 0.0f; i < frames; i += *(f32 *)0x2144C0) {
-        temp = accel.y * *(f32 *)0x2144BC;
-        vx += accel.x * *(f32 *)0x2144BC;
+    for (i = 0.0f; i < frames; i += 1.0f) {
+        vx += accel.x * 0.1f;
         vx *= arg3;
-        vy += temp;
-        vz += accel.z * *(f32 *)0x2144BC;
+        vy += accel.y * 0.1f;
+        vz += accel.z * 0.1f;
         vz *= arg3;
         vy *= arg3;
         sumX += vx;
@@ -45,3 +42,4 @@ void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     D_8006A4FC->vz = vz;
     func_80276EC0(sumX, sumY, sumZ, 0x60);
 }
+
