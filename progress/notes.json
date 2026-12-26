@@ -72641,15 +72641,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f0236540bd78bedb8ab03980500251c94f660a2c3d1f6413da612402a7f28538"
  },
  {
-  "function": "func_80235470",
-  "text": "Fresh compile of saved-best continuation confirms score 1340 (131 instructions), no exact match. Reversing the loop test to `if (var_a2 != -1) goto loop_3;` restored baseline. Local repairs returned no untried applicable variants. Other source shape/neutral self-assignment did not change diff. Main residual begins at target lw $a0,0x64($s0) vs candidate lw $a1,0x64($s0), followed by dependent pointer/reg allocation differences; branch offset mismatch remains (target beqz displacement 0x0c vs candidate 0x0d). Preserve saved best/current candidate.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795948117.9272857,
-  "score_before": 1350,
-  "score_after": 1340,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
- },
- {
   "function": "func_8022ECC0",
   "text": "Clean rewrite with externs in source, pointer locals, early-return branch and s16 table fill. Two compiles only, judged in this session.\nBest this session 12360 (4.1%), worse than saved best 3290. Target loads D_8005387C/D_80056998/D_800569A4 with lui/lw at the top, then the arg0/arg1 sll/sra and float math. Mine orders these differently, and the table base came out as 0x8002C100 instead of 0x80059820.",
   "by": "claude-haiku-low-4",
@@ -115294,15 +115285,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:06ea2986af219d2e2305f9e6884189b4f61c523718a4d91ca7b0d7728ceb482e"
  },
  {
-  "function": "func_80235470",
-  "text": "Best 115 (rev f53faaeea4a47d82b2c2). Remaining: (1) main-block distance sum result in f1 vs target f0 (target add.s f0,f1,f0 = (dx2+dy2)+dz2 with result in dz2's reg); same swap in the loop plane-dot sum; (2) `move $t1,$a0` (obj copy for out->obj) placed before beq in candidate, target after beq inside loop preheader. Tried: out->obj=obj instead of self -> 130; dropping the inline's reload of obj from owner+0x64 -> 115 neutral (fine to keep simpler); static inline sphdist/plndist helpers -> 135 (main swap unchanged; loop sub order flipped because helper used s->x - x; loop needs x - node->s.x, and planes+idx addu order flipped); dx = sum; if (dx < rr+ext) -> 180.\nsum into variable / inline helpers / self removal\nall worse or neutral",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796707432.8276377,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
- },
- {
   "function": "func_8011B670",
   "text": "Stalled at score 25 for 9 agents: 5 register-only rows. Target div.d $f2,$f3,$f2 uses x as denominator; ours uses q ($f4). Target eps=$f0/sum=$f1; ours swapped. Batched variants (q/x decl order, fabs(x), x=arg0/arg1;q=x, acc/res decl order, q>eps, block-local d for acc+eps) changed nothing or made it worse (plain res assignment and d temp both 80). Recover revision 946756922858162a431e.",
   "by": "opencode-subq-savant-1.4-free-7",
@@ -123679,15 +123661,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
  },
  {
-  "function": "func_80235470",
-  "text": "Best remains 115 (f53faaeea). Tried: dz+(dx+dy) association both sums -> main dest reg correct but operands swapped (120); self=obj inside loop -> obj reads via $t1 copy everywhere, worse (135); plane accumulator dist+=... -> identical output (120). Remaining at 115: main/loop distance sum dest reg, plane a/c term regs swapped, move $t1,$a0 before beq vs target after.\nreversed distance association dz+(dx+dy)\nmain sum dest became $f0 correct but add operands reversed; score 120 vs 115",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796868719.2903063,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
- },
- {
   "function": "func_80231380",
   "text": "Profile-blocked, re-verified: target bare sqrt.s, ra-only -0x18 frame, 136 insns. Ordinary profile __builtin_sqrtf emits NaN guard + out-of-line sqrtf call, forcing s0-s3 saves, -0x38 frame, 159 insns (score 3813 current inputs; historical 260 under older settings). Needs -ffast-math (or equivalent no-NaN-guard) compiler map range for this unit before C spelling matters.\nresubmitted saved candidate under current profile\nsqrtf guard+call inflates frame to -0x38, 159 vs 136 insns",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -127005,15 +126978,6 @@
   "score_before": 3905,
   "score_after": 2823,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:fe0f1af70d62bbbc21912bc225e600cb75a883b64d13d0c7df2e60880e87de4f"
- },
- {
-  "function": "func_80235470",
-  "text": "Improved 115->75 (rev 6ca012df). Key: last-term-first association: main `dz2 + (dx*dx + dy*dy)` with named dz2 temp, plane `__builtin_fabsf(pl->d + (da + db + dc))` with named da/db/dc temps. Final add dest now $f0 matching target; only operand order swapped on both final adds (ours $f0,$f0,$f1 vs target $f0,$f1,$f0). Remaining 6 rows also include move $t1,$a0 placement (ours pre-loop, target in loop preheader after beq), lw $t2 from $t1 vs $a0, beq offset by one insn. Tried neutral: self=obj after rad, dsum named result, reverse da/db/dc declarations. Worse: out->obj=obj (90, move retained and obj loads via $t1), (dx+dy)+dz2 left-assoc (115, dest back to $f1).\nLast-term-first associations (75, dest ok operands swapped); left-assoc (115 dest wrong); named temps/decl orders neutral; out->obj=obj 90.\n75 best; 6 rows remain (2 operand swaps, move placement, lw t2 reg, beq offset).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796890732.0569475,
-  "score_before": 115,
-  "score_after": 75,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
  },
  {
   "function": "func_80231380",
@@ -132889,15 +132853,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4c32f1bdb1911e8c62ca521b7ee60b3a5c4f21b329556001fe76a655735ef7f9"
- },
- {
-  "function": "func_80235470",
-  "text": "Best verified 10, revision 0f061ac18399c9dc6625. Explicit decrement guard plus do/while with self=obj inside the guard repaired all loop-entry differences. Only two `add.s $f0,$f0,$f1` vs `$f0,$f1,$f0` remain. Trial `f32 xy2 = dx*dx + dy*dy; if (xy2 + dz2 < ...)` gave 15 (right sources, wrong dest and compare register). Assigning both sums back to their right operands in one trial on the older loop scored 1145. Next experiment on saved best: keep `f32 xy2` and explicitly assign `dz2 = xy2 + dz2` before comparing, as a single-site trial. The companion `dot+pl->d` trial was skipped by the lease limit.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797095030.8952787,
-  "score_before": 75,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
  },
  {
   "function": "func_8025E928",
@@ -143511,5 +143466,50 @@
   "created_at": 1797483453.668519,
   "score_before": 15,
   "score_after": 15
+ },
+ {
+  "function": "func_80235470",
+  "text": "Fresh compile of saved-best continuation confirms score 1340 (131 instructions), no exact match. Reversing the loop test to `if (var_a2 != -1) goto loop_3;` restored baseline. Local repairs returned no untried applicable variants. Other source shape/neutral self-assignment did not change diff. Main residual begins at target lw $a0,0x64($s0) vs candidate lw $a1,0x64($s0), followed by dependent pointer/reg allocation differences; branch offset mismatch remains (target beqz displacement 0x0c vs candidate 0x0d). Preserve saved best/current candidate.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795948117.9272857,
+  "score_before": 1350,
+  "score_after": 1340,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
+ },
+ {
+  "function": "func_80235470",
+  "text": "Best 115 (rev f53faaeea4a47d82b2c2). Remaining: (1) main-block distance sum result in f1 vs target f0 (target add.s f0,f1,f0 = (dx2+dy2)+dz2 with result in dz2's reg); same swap in the loop plane-dot sum; (2) `move $t1,$a0` (obj copy for out->obj) placed before beq in candidate, target after beq inside loop preheader. Tried: out->obj=obj instead of self -> 130; dropping the inline's reload of obj from owner+0x64 -> 115 neutral (fine to keep simpler); static inline sphdist/plndist helpers -> 135 (main swap unchanged; loop sub order flipped because helper used s->x - x; loop needs x - node->s.x, and planes+idx addu order flipped); dx = sum; if (dx < rr+ext) -> 180.\nsum into variable / inline helpers / self removal\nall worse or neutral",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796707432.8276377,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
+ },
+ {
+  "function": "func_80235470",
+  "text": "Best remains 115 (f53faaeea). Tried: dz+(dx+dy) association both sums -> main dest reg correct but operands swapped (120); self=obj inside loop -> obj reads via $t1 copy everywhere, worse (135); plane accumulator dist+=... -> identical output (120). Remaining at 115: main/loop distance sum dest reg, plane a/c term regs swapped, move $t1,$a0 before beq vs target after.\nreversed distance association dz+(dx+dy)\nmain sum dest became $f0 correct but add operands reversed; score 120 vs 115",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796868719.2903063,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
+ },
+ {
+  "function": "func_80235470",
+  "text": "Improved 115->75 (rev 6ca012df). Key: last-term-first association: main `dz2 + (dx*dx + dy*dy)` with named dz2 temp, plane `__builtin_fabsf(pl->d + (da + db + dc))` with named da/db/dc temps. Final add dest now $f0 matching target; only operand order swapped on both final adds (ours $f0,$f0,$f1 vs target $f0,$f1,$f0). Remaining 6 rows also include move $t1,$a0 placement (ours pre-loop, target in loop preheader after beq), lw $t2 from $t1 vs $a0, beq offset by one insn. Tried neutral: self=obj after rad, dsum named result, reverse da/db/dc declarations. Worse: out->obj=obj (90, move retained and obj loads via $t1), (dx+dy)+dz2 left-assoc (115, dest back to $f1).\nLast-term-first associations (75, dest ok operands swapped); left-assoc (115 dest wrong); named temps/decl orders neutral; out->obj=obj 90.\n75 best; 6 rows remain (2 operand swaps, move placement, lw t2 reg, beq offset).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796890732.0569475,
+  "score_before": 115,
+  "score_after": 75,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
+ },
+ {
+  "function": "func_80235470",
+  "text": "Best verified 10, revision 0f061ac18399c9dc6625. Explicit decrement guard plus do/while with self=obj inside the guard repaired all loop-entry differences. Only two `add.s $f0,$f0,$f1` vs `$f0,$f1,$f0` remain. Trial `f32 xy2 = dx*dx + dy*dy; if (xy2 + dz2 < ...)` gave 15 (right sources, wrong dest and compare register). Assigning both sums back to their right operands in one trial on the older loop scored 1145. Next experiment on saved best: keep `f32 xy2` and explicitly assign `dz2 = xy2 + dz2` before comparing, as a single-site trial. The companion `dot+pl->d` trial was skipped by the lease limit.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797095030.8952787,
+  "score_before": 75,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:652b0afe5792879e81c7dbc58159e2da7f3e28891afe531d20af3242ea0d5aaf"
  }
 ]
