@@ -8,7 +8,7 @@ extern void func_8023A0DC(f32, f32, f32, f32 *, void *);
 s32 func_80244924(A_44924 *a) {
     B_44924 *b = a->b;
     switch (a->state) {
-    case 0:
+    case 1:
         if (b->flag == 0) {
             if (func_80245684(a)) {
                 func_80109318(0x170, &b->x, 0);
@@ -19,7 +19,7 @@ s32 func_80244924(A_44924 *a) {
             a->state = 0;
         }
         break;
-    case 1:
+    case 0:
         break;
     case 2: {
         f32 out[3];

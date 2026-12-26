@@ -7173,14 +7173,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:098683e0c7aadb11184480fc84b25519d0d39e97e8fedaadcc379226899af751"
  },
  {
-  "function": "func_80244924",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: func_80244924 (308 bytes) dispatches on state (lw $v1,0x8($s1), sltiu 5) through jtbl_2028D8 at 0x002028D8. The ROM bytes for that table are not in the imported data, so the switch arms cannot be verified. Needed: add the table to memory_regions.json / the .s inputs, then the machine draft and switch shape can be checked. Reads: state at 0x8, timer-like field at 0x38 (+= 3*D_80052770+4 each frame), field 0x7A halfword, calls func_80245684, func_80109318(0x170, s0+0x24).",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795498012.2076693,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80257C9C",
   "text": "Best 60 (99.2%) is the straight state-machine version (case 0/1/2 on *(s32*)(s0), s1+0x7A, D_80074BC0*0x2037C0, clamp to 0x2037C4 setting state=3). Only two rows differ: order of the `sw state=3` relative to the s1+0x1C sum store. Tried moving the clamp-state store after the sum (second if): scored 780, worse. Next step: keep the 60 candidate and only test a single reorder of the clamp so the stores appear as target order (sum-store-of-s0+8 then state store). Sibling of func_80258994 (same state machine shape, different offsets).",
   "by": "claude-haiku-low-4",
@@ -29147,14 +29139,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:787fdbd2f341076c4ed4ea9ff32a21941d1b3389ab6721df7b9d5746e4648d50"
  },
  {
-  "function": "func_80244924",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No saved C; m2c generation explicitly blocked because indirect jr dispatch uses absent data table jtbl_2028D8 (0x002028D8). Decompiled target confirms state dispatch: state load at entity+8, bound <5, table lookup and jr; table bytes unavailable from imported data. Need project data/table region supplied before trustworthy switch case recovery or machine comparison. Assembly can be partially viewed; hand reconstruction not currently actionable. Released uncompiled.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795591438.6546767,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80275C80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled this claim. Saved best 300 is blocked by the 70.0f literal at ROM 0x21428C (target lui $at,0x21 / lwc1 0x428c). Ours links as .rdata+0. Needs the unit data map to cover 0x21428C before it can improve from C. Machine draft fails to compile (temp_a3 and D_8006A4FC undeclared in draft). Next step: add a data-map entry for 0x21428C (single float word), then recompile saved candidate 05726e9141035d638993 unchanged.",
   "by": "claude-haiku-low-8",
@@ -45770,14 +45754,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:38550666363e18bdaa63127e2466bacb1b279378d1a4848ed078825f1af33d42"
  },
  {
-  "function": "func_80244924",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited best rechecked at 1445. Tried available switch-layout/case-order/default-tail/join/tail-call local repairs; none applicable. Core blocker is unresolved indirect jr dispatch due missing jump table bytes at 0x002028D8. Candidate adapted from matched func_80243D30 but lacks the exact table-driven cases; exact match cannot be proven from current imported data.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795696781.4774866,
-  "score_before": 1445,
-  "score_after": 1445
- },
- {
   "function": "func_80114438",
   "text": "Saved best stays 410 (rev 18116a0c49d79a14170d). Tried the next step: `cnt = &D_8004EDEC;` with `*cnt` in the loop condition. Result 550 (worse): the compiler reloaded the struct base into $v0 and used `lbu $v1, %lo(D_8004EDEC)($v0)` with the count address folded into the base, instead of the target's separate lui/addiu for each address. Target needs two independent lui/addiu pairs: struct base into $a3 and the count address into $v1, with the count loaded via `lbu $v0,($v1)`. Untested next step: keep `i < D_8004EDEC` as a direct global read (as in the saved source), and try declaring the count address as a separate `u8 *cnt` only after the loop starts, or use try_local_repairs(compare=true) from the saved 410 candidate.",
   "by": "claude-haiku-low-30",
@@ -49669,15 +49645,6 @@
   "created_at": 1795714015.3458815,
   "score_before": 2615,
   "score_after": 2615
- },
- {
-  "function": "func_80244924",
-  "text": "Cannot get closer without data: state dispatch is jr through a jump table at raw 0x002028D8 absent from project data, so no machine draft and no reliable case recovery. Twin-derived candidate scores 1745, worse than saved best 1445. Remaining diffs: target add.s (candidate sub.s) x3; target computes x*3 via sll+addu x2 that the candidate lacks.\nTwin-derived candidate, one compile_and_diff.\nScore 1745 vs saved 1445; no match.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795714020.9778953,
-  "score_before": 1445,
-  "score_after": 1445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
  },
  {
   "function": "func_8028160C",
@@ -55259,15 +55226,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:098683e0c7aadb11184480fc84b25519d0d39e97e8fedaadcc379226899af751"
  },
  {
-  "function": "func_80244924",
-  "text": "Session 2 (haiku-low): compiled the inherited candidate, which scores 1745 and is worse than saved best 1445. Remaining diffs: the target's switch uses jump table D_002028D8, which has no bytes in the imported data, so the dispatch (lui/addiu/jr) can't be reproduced. Also the target computes `add.s` (not sub.s) for the f32 accumulation and uses sll-by-1 plus addu (x*3) where the candidate uses sll 2. Blocked on project data: supply the jump table region for 0x002028D8 before drafting. Next step: restore saved_best (1445), then fix the case 2 arithmetic (add vs sub, and k*3 form) once the table is known.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795737260.5563018,
-  "score_before": 1745,
-  "score_after": 1745,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
- },
- {
   "function": "func_802365B8",
   "text": "Improved saved candidate from 2825 to 2630 with typed Node search and a shared sentinel local. Subsequent attempt to manually force match-flag/increment branch did not compile (undefined block_increment); restored saved_best 2630. Key remaining diff: target keeps list node in s0, args in s3/s4/s2, and a0 sentinel; draft uses s1 etc and expands s16 comparison with shifts. Preserve saved best. Next direction: restructure body to match target short-circuit compare order and target branch-delay match flag; do not apply the incomplete goto edit.",
   "by": "codex-gpt-6-luna-low-7",
@@ -58725,15 +58683,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
- },
- {
-  "function": "func_80244924",
-  "text": "Blocked by missing data: the state dispatch is an indirect `jr` through a jump table at 0x002028D8 whose bytes are not in the imported data, so the switch cannot be recovered from the ROM. The candidate (adapted from matched func_80243D30) scores 1745 this round, worse than the saved best 1445; the main residual is the table load and the add.s vs sub.s / sll-addu arithmetic order in case 2. Next step: supply the jump table region at 0x002028D8 in the project data map, then re-derive the case bodies from it.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795812073.2581904,
-  "score_before": 1745,
-  "score_after": 1745,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
  },
  {
   "function": "func_80246C08",
@@ -66726,14 +66675,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:098683e0c7aadb11184480fc84b25519d0d39e97e8fedaadcc379226899af751"
  },
  {
-  "function": "func_80244924",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the state dispatch is an indirect jr through a jump table at 0x002028D8, and those table bytes are not in the imported data, so the switch cannot be recovered from the ROM. Current candidate scores 1745; saved best 1445. Not compiled further. Next step: import the jump table bytes at 0x002028D8 (or ask the user to confirm the table), then rebuild the switch from them.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795880937.311304,
-  "score_before": 1445,
-  "score_after": 1445
- },
- {
   "function": "func_802CDB6C",
   "text": "Still 305 (96.9%). Re-verified saved-best m2c-style source (rev 150bba9616c2d976450c) and a cleaned variant (rev 6a820d89a9a14e38335f); same 2 residual rows. Row 1: target `lui $v0,0x8003` literal in delay slot of `j +0x138` vs ours `lui %hi(D_8002D420)`; row 2 is the resulting branch-target shift. Ruled out: moving D_80075518 read before branch (1926). Unchecked: whether the 0x8003xxxx literal is a different extern address (D_8002D420 is 0x8002D420 in this ROM; the literal suggests the target uses a non-symbol address). Next step: try expressing the 0x80030000 base as an explicit pointer local before the D_8002D420 test.",
   "by": "claude-haiku-low-8",
@@ -67512,15 +67453,6 @@
   "score_before": 2240,
   "score_after": 2240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b33aa7575c18905e2719924ee59f04dec2f501835553dad930385fd5077243cb"
- },
- {
-  "function": "func_80244924",
-  "text": "Blocked by missing data, not C: the state dispatch is an indirect `jr` through a jump table at 0x002028D8 whose bytes are not in the imported data, so the switch cases cannot be read from the ROM. Measured this round: adapted candidate scores 1745 (saved best 1445, not reverified). Residuals beyond the table: `sub.s` vs target `add.s` in case 2, and an `sll $v1,$v0,1; addu $v1,$v1,$v0` (x3 index scaling) that the candidate writes as `sll 2`. Next step: import the jump table bytes at 0x002028D8 (needs user confirmation of table extent), then rewrite the dispatch as one `switch ((u32)a->state)` with cases in table order and check the add.s/sub.s sign and the x3 index scaling.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795903618.4482002,
-  "score_before": 1745,
-  "score_after": 1745,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
  },
  {
   "function": "func_8027AAB0",
@@ -82443,15 +82375,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e53dced9f08d0322a92b8a88eff878f59af3b9b54fc1c57cc64f2981eb4478cf"
  },
  {
-  "function": "func_80244924",
-  "text": "Inherited saved_best compiled under current inputs at score 1745 (historical score 1445 not reproduced). Target assembly confirms five-case dispatch: sltiu state, then address 0x002028D8, index*4, lw target, jr. Prior handoffs also recorded table bytes missing. Current available tools expose the address/dispatch but not five entries, so can't recover exact case mapping. Saved best restored before release. Baseline C state2 also has suspicious mismatch: target uses D_80052770+4 *3 (sll 1 + addu), while candidate uses D_80052774<<2; target helper outputs are added while candidate subtracts. Verify semantics and jump table data when available; do not infer switch cases from score-only changes.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796079860.1648223,
-  "score_before": 1745,
-  "score_after": 1745,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
- },
- {
   "function": "func_80250C2C",
   "text": "No actionable improvement after verified saved-best and bounded repair batch. Current best stays revision 5452b91d1497565cde2b score 2015. Typed rewrite scored 4379 and discarded. Local repairs: fence unwrap 2450, reversed stores 2045, entry split 2595, others equal/worse. Mismatch target structure shows indexed global lookup `D_80030C58[(s8)(arg0+0x71)]` then call; target uses s1/s2/s3 and frame 0x28, target loads float globals through D_80075568 pointer before indexed lookup. Saved best remains source with invalid temp_v0_2 semantically, though compile passes. Handoff focus source struct types, address indexing and control flow at post-call null check. No further hypotheses likely without rebuilding function structure.",
   "by": "codex-gpt-6-luna-low-17",
@@ -83974,15 +83897,6 @@
   "created_at": 1796111423.596375,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_80244924",
-  "text": "Saved C freshly compiles at 1745 under current inputs; historical 1445 not reproduced. Target dispatch uses jump table at 0x002028D8 (jr through indexed table); candidate instead loads D_80052774, so table bytes/data mapping are needed before recovering case layout. Case-2 accumulator target uses multiply-by-3 sequence (sll 1 + addu), while candidate uses <<2 and subtracts float outputs where target adds. Current one rewrite scored 1745 (worse).\nResubmitted adapted switch C; compiled at 1745 vs historical saved 1445.\nCurrent score 1745; target jump table address 0x2028D8 differs from D_80052774, and target adds float outputs while candidate subtracts.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796111509.060156,
-  "score_before": 1745,
-  "score_after": 1745,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
  },
  {
   "function": "func_80271C9C",
@@ -89084,15 +88998,6 @@
   "created_at": 1796202794.2309399,
   "score_before": 2015,
   "score_after": 2015
- },
- {
-  "function": "func_80244924",
-  "text": "Best candidate scores 530 (revision 96c0ac625094f192ee75). Improvements that held: x = acc + k*3 (not k<<2); float updates use += (add.s); arg (f32)(D_80052774*3); case 3 stores state 1 to 0x7a. Tried and worse: flipping the case-0 branch sense (965). Remaining blocker: the switch dispatch loads a jump table at rodata 0x002028D8, while C produces its own table at D_80052774; table bytes are not recoverable with current tools, so the lui/addiu address and the case-0 branch/store ordering can't be matched from source. Next step: recover the five table entries for 0x002028D8 before trying further source edits to case 0.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796202833.075091,
-  "score_before": 1745,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
  },
  {
   "function": "func_8027AAB0",
@@ -143511,5 +143416,100 @@
   "created_at": 1795497898.3472166,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "func_80244924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: func_80244924 (308 bytes) dispatches on state (lw $v1,0x8($s1), sltiu 5) through jtbl_2028D8 at 0x002028D8. The ROM bytes for that table are not in the imported data, so the switch arms cannot be verified. Needed: add the table to memory_regions.json / the .s inputs, then the machine draft and switch shape can be checked. Reads: state at 0x8, timer-like field at 0x38 (+= 3*D_80052770+4 each frame), field 0x7A halfword, calls func_80245684, func_80109318(0x170, s0+0x24).",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795498012.2076693,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80244924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No saved C; m2c generation explicitly blocked because indirect jr dispatch uses absent data table jtbl_2028D8 (0x002028D8). Decompiled target confirms state dispatch: state load at entity+8, bound <5, table lookup and jr; table bytes unavailable from imported data. Need project data/table region supplied before trustworthy switch case recovery or machine comparison. Assembly can be partially viewed; hand reconstruction not currently actionable. Released uncompiled.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795591438.6546767,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80244924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited best rechecked at 1445. Tried available switch-layout/case-order/default-tail/join/tail-call local repairs; none applicable. Core blocker is unresolved indirect jr dispatch due missing jump table bytes at 0x002028D8. Candidate adapted from matched func_80243D30 but lacks the exact table-driven cases; exact match cannot be proven from current imported data.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795696781.4774866,
+  "score_before": 1445,
+  "score_after": 1445
+ },
+ {
+  "function": "func_80244924",
+  "text": "Cannot get closer without data: state dispatch is jr through a jump table at raw 0x002028D8 absent from project data, so no machine draft and no reliable case recovery. Twin-derived candidate scores 1745, worse than saved best 1445. Remaining diffs: target add.s (candidate sub.s) x3; target computes x*3 via sll+addu x2 that the candidate lacks.\nTwin-derived candidate, one compile_and_diff.\nScore 1745 vs saved 1445; no match.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795714020.9778953,
+  "score_before": 1445,
+  "score_after": 1445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
+ },
+ {
+  "function": "func_80244924",
+  "text": "Session 2 (haiku-low): compiled the inherited candidate, which scores 1745 and is worse than saved best 1445. Remaining diffs: the target's switch uses jump table D_002028D8, which has no bytes in the imported data, so the dispatch (lui/addiu/jr) can't be reproduced. Also the target computes `add.s` (not sub.s) for the f32 accumulation and uses sll-by-1 plus addu (x*3) where the candidate uses sll 2. Blocked on project data: supply the jump table region for 0x002028D8 before drafting. Next step: restore saved_best (1445), then fix the case 2 arithmetic (add vs sub, and k*3 form) once the table is known.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795737260.5563018,
+  "score_before": 1745,
+  "score_after": 1745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
+ },
+ {
+  "function": "func_80244924",
+  "text": "Blocked by missing data: the state dispatch is an indirect `jr` through a jump table at 0x002028D8 whose bytes are not in the imported data, so the switch cannot be recovered from the ROM. The candidate (adapted from matched func_80243D30) scores 1745 this round, worse than the saved best 1445; the main residual is the table load and the add.s vs sub.s / sll-addu arithmetic order in case 2. Next step: supply the jump table region at 0x002028D8 in the project data map, then re-derive the case bodies from it.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795812073.2581904,
+  "score_before": 1745,
+  "score_after": 1745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
+ },
+ {
+  "function": "func_80244924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the state dispatch is an indirect jr through a jump table at 0x002028D8, and those table bytes are not in the imported data, so the switch cannot be recovered from the ROM. Current candidate scores 1745; saved best 1445. Not compiled further. Next step: import the jump table bytes at 0x002028D8 (or ask the user to confirm the table), then rebuild the switch from them.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795880937.311304,
+  "score_before": 1445,
+  "score_after": 1445
+ },
+ {
+  "function": "func_80244924",
+  "text": "Blocked by missing data, not C: the state dispatch is an indirect `jr` through a jump table at 0x002028D8 whose bytes are not in the imported data, so the switch cases cannot be read from the ROM. Measured this round: adapted candidate scores 1745 (saved best 1445, not reverified). Residuals beyond the table: `sub.s` vs target `add.s` in case 2, and an `sll $v1,$v0,1; addu $v1,$v1,$v0` (x3 index scaling) that the candidate writes as `sll 2`. Next step: import the jump table bytes at 0x002028D8 (needs user confirmation of table extent), then rewrite the dispatch as one `switch ((u32)a->state)` with cases in table order and check the add.s/sub.s sign and the x3 index scaling.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795903618.4482002,
+  "score_before": 1745,
+  "score_after": 1745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
+ },
+ {
+  "function": "func_80244924",
+  "text": "Inherited saved_best compiled under current inputs at score 1745 (historical score 1445 not reproduced). Target assembly confirms five-case dispatch: sltiu state, then address 0x002028D8, index*4, lw target, jr. Prior handoffs also recorded table bytes missing. Current available tools expose the address/dispatch but not five entries, so can't recover exact case mapping. Saved best restored before release. Baseline C state2 also has suspicious mismatch: target uses D_80052770+4 *3 (sll 1 + addu), while candidate uses D_80052774<<2; target helper outputs are added while candidate subtracts. Verify semantics and jump table data when available; do not infer switch cases from score-only changes.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796079860.1648223,
+  "score_before": 1745,
+  "score_after": 1745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
+ },
+ {
+  "function": "func_80244924",
+  "text": "Saved C freshly compiles at 1745 under current inputs; historical 1445 not reproduced. Target dispatch uses jump table at 0x002028D8 (jr through indexed table); candidate instead loads D_80052774, so table bytes/data mapping are needed before recovering case layout. Case-2 accumulator target uses multiply-by-3 sequence (sll 1 + addu), while candidate uses <<2 and subtracts float outputs where target adds. Current one rewrite scored 1745 (worse).\nResubmitted adapted switch C; compiled at 1745 vs historical saved 1445.\nCurrent score 1745; target jump table address 0x2028D8 differs from D_80052774, and target adds float outputs while candidate subtracts.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796111509.060156,
+  "score_before": 1745,
+  "score_after": 1745,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
+ },
+ {
+  "function": "func_80244924",
+  "text": "Best candidate scores 530 (revision 96c0ac625094f192ee75). Improvements that held: x = acc + k*3 (not k<<2); float updates use += (add.s); arg (f32)(D_80052774*3); case 3 stores state 1 to 0x7a. Tried and worse: flipping the case-0 branch sense (965). Remaining blocker: the switch dispatch loads a jump table at rodata 0x002028D8, while C produces its own table at D_80052774; table bytes are not recoverable with current tools, so the lui/addiu address and the case-0 branch/store ordering can't be matched from source. Next step: recover the five table entries for 0x002028D8 before trying further source edits to case 0.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796202833.075091,
+  "score_before": 1745,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c434fd4e56eda80250679a688a1596c0cd2be42bd669e2706258848fac6d65ea"
  }
 ]
