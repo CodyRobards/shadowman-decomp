@@ -1,5 +1,7 @@
+
+extern const s16 D_216C3E;
 s32 func_80113AD0();
-s32 func_802A7CD4();
+s32 func_802A7CD4(void *);
 f32 func_8022EBE8(f32);
 s32 func_80109918(void *, s32, s16);
 
@@ -29,9 +31,8 @@ void func_802B33D8(void *arg0) {
     float f_scale;
     float fv;
     u32 ret;
-    s32 angle;
 
-    func_802A7CD4();
+    func_802A7CD4(arg0);
     ((__repair_record_arg0 *)arg0)->field_49 = 0xB4;
     ((__repair_record_arg0 *)arg0)->field_4A = 0xFF;
     flags = ((__repair_record_arg0 *)arg0)->field_50;
@@ -51,8 +52,9 @@ void func_802B33D8(void *arg0) {
         fv += f_scale;
         ((__repair_record_arg0 *)arg0)->field_98 = fv;
     }
-    angle = *(s16 *)0x216C3E;
+
     ((__repair_record_arg0 *)arg0)->field_68 = 0;
     ((__repair_record_arg0 *)arg0)->field_51 = 0;
-    ((__repair_record_arg0 *)arg0)->field_1C = func_80109918((u8 *)arg0 + 0x54, 0x7F, angle);
+    ((__repair_record_arg0 *)arg0)->field_1C = func_80109918((u8 *)arg0 + 0x54, 0x7F, D_216C3E);
 }
+
