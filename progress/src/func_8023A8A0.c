@@ -1,0 +1,237 @@
+typedef struct {
+    u8 count;
+    u8 n1;
+    u8 flags;
+    u8 pad3;
+    void *p4;
+    void *p8;
+} Part;
+
+typedef struct {
+    u8 pad0[0xC];
+    u8 unkC[8];
+    void *m14;
+    void *m18;
+    void *m1C;
+    void *m20;
+    void *m24;
+    void *m28;
+    Part *parts;
+    u16 m30;
+    u16 m32;
+    u16 m34;
+    u16 m36;
+    u16 m38;
+    u16 m3A;
+    u16 m3C;
+    u16 pad3E;
+    u16 m40;
+    u16 m42;
+    u16 m44;
+    u16 m46;
+    u16 m48;
+    u16 m4A;
+    u16 pad4C[2];
+    u16 m50;
+    u16 m52;
+} Obj;
+
+typedef struct {
+    u8 pad0[8];
+    Obj *obj;
+    u8 padC[4];
+    s32 *m10;
+    s16 m14;
+} Holder;
+
+void *func_80103878();
+void *func_801043F8();
+void func_80104458();
+s32 func_80104C50();
+void func_80104DE0();
+s32 func_80104EB0();
+void func_80104EC4();
+void func_80231380();
+void func_80232DD0();
+void func_80232E84();
+void func_8023301C();
+void func_80233094();
+void func_802330F0();
+void func_8023317C();
+s8 func_8023646C();
+s16 func_8023648C();
+s32 func_802364D0();
+void func_8023A208();
+extern s32 D_8002D400;
+extern s32 D_8002D404;
+extern s32 D_8005E9FC;
+extern s32 D_800619D0;
+extern u8 D_8007DB7D;
+
+void func_8023A8A0(Holder *arg0, u8 arg1) {
+    s32 f;
+    s32 e;
+    s32 d;
+    s32 size1;
+    s32 size2;
+    s32 flag;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 n;
+    s32 size3;
+    s32 size4;
+    s32 size5;
+    s32 total;
+    s32 r;
+    s32 tag;
+    s32 saved;
+    Obj *obj;
+    u8 *ptr;
+    u8 *mem;
+    s32 size0;
+    u32 i;
+    s32 cnt;
+    s32 temp;
+
+    flag = 0;
+    n = 0;
+    if (arg0->m14 == -1) {
+        arg0->obj = NULL;
+        return;
+    }
+    func_80104458(arg0->m10, arg0->m14);
+    r = func_80104C50(arg0->m10, arg0->m14);
+    tag = func_802364D0(r);
+    if (tag == 0x454D7063) {
+        func_8023A208(arg0, r);
+        return;
+    }
+    switch (tag) {
+    case 0x454D616E:
+        flag = 1;
+        break;
+    case 0x454D7063:
+    case 0x454D7368:
+        break;
+    }
+    switch (flag) {
+    case 0:
+        func_802364D0(r);
+        break;
+    case 1:
+        func_802364D0(r);
+        break;
+    }
+    a = func_8023648C(r);
+    b = func_8023648C(r);
+    c = func_8023648C(r);
+    d = func_8023648C(r);
+    e = func_8023648C(r);
+    f = func_8023648C(r);
+    if (D_800619D0 < b && D_8007DB7D == 0) {
+        D_800619D0 = b;
+    }
+    switch (flag) {
+    case 0:
+        n = b;
+        break;
+    case 1:
+        n = 0;
+        break;
+    }
+    size0 = 0;
+    temp = ((a * 9 * 2 + 3) & ~3) + 0x54;
+    size1 = temp;
+    size2 = size1 + ((n * 6 + 3) & ~3);
+    size3 = size2 + ((c * 6 + 3) & ~3);
+    size4 = size3 + ((f * 4 + 3) & ~3);
+    size5 = size4 + ((e * 8 + 3) & ~3);
+    total = size5 + ((d * 16 + 3) & ~3);
+    if (arg1) {
+        mem = func_80103878(total, 2, 0);
+    } else {
+        mem = func_801043F8(total, 2, 0);
+    }
+    obj = (Obj *)(mem + size0);
+    obj->m14 = mem + 0x54;
+    obj->m18 = mem + size1;
+    obj->m20 = mem + size2;
+    obj->m24 = mem + size3;
+    obj->m28 = mem + size4;
+    obj->m1C = mem + size5;
+    obj->m30 = a;
+    obj->m32 = b;
+    obj->m36 = c;
+    obj->m38 = f;
+    obj->m3A = e;
+    obj->m34 = d;
+    obj->m3C = 15;
+    D_8002D400++;
+    D_8002D404 += total;
+    obj->m46 = func_8023648C(r);
+    obj->m48 = func_8023648C(r);
+    obj->m4A = func_8023648C(r);
+    obj->m40 = func_8023648C(r);
+    obj->m42 = func_8023648C(r);
+    obj->m44 = func_8023648C(r);
+    if (obj->m44 != 0) {
+        obj->m44 += 2;
+    }
+    if (obj->m40 != 0) {
+        obj->m40 += 2;
+    }
+    if (obj->m42 != 0) {
+        obj->m42 += 2;
+    }
+    saved = D_8005E9FC;
+    D_8005E9FC = r;
+    func_80232E84(obj->m14, obj->m30);
+    func_8023301C(obj->m20, obj->m36);
+    func_8023317C(obj->m1C, obj->m34);
+    func_802330F0(obj->m28, obj->m3A);
+    func_80233094(obj->m24, obj->m38);
+    if (flag == 0) {
+        obj->parts = NULL;
+        func_80232DD0(obj->m18, obj->m32);
+    } else {
+        func_802364D0(r);
+        if (arg1) {
+            cnt = func_8023648C(r);
+            obj->parts = func_80103878(cnt * 12, 2, 0);
+            obj->parts->count = cnt;
+            obj->parts->n1 = func_8023648C(r);
+            obj->parts->p4 = func_80103878(obj->parts->n1, 2, 0);
+            ptr = func_80103878((6 * obj->m32) * obj->parts->count, 2, 0);
+        } else {
+            cnt = func_8023648C(r);
+            obj->parts = func_801043F8(cnt * 12, 2, 0);
+            obj->parts->count = cnt;
+            obj->parts->n1 = func_8023648C(r);
+            obj->parts->p4 = func_801043F8(obj->parts->n1, 2, 0);
+            ptr = func_801043F8((6 * obj->m32) * obj->parts->count, 2, 0);
+        }
+        func_80104EC4(obj->parts->p4, 1, obj->parts->n1, r);
+        for (i = 0; i < obj->parts->count; i++) {
+            obj->parts[i].flags = func_8023646C(r);
+        }
+        for (i = 0; i < obj->parts->count; i++) {
+            obj->parts[i].count = obj->parts->count;
+            if (obj->parts[i].flags & 1) {
+                obj->parts[i].p8 = ptr;
+                func_80232DD0(obj->parts[i].p8, obj->m32);
+                ptr += obj->m32 * 6;
+            }
+        }
+        obj->m18 = obj->parts->p8;
+    }
+    if (func_80104EB0(r) == 0 && func_802364D0(r) == 0x41544558) {
+        obj->m50 = func_8023648C(r);
+        obj->m52 = func_8023648C(r);
+    }
+    D_8005E9FC = saved;
+    func_80104DE0(r);
+    func_80231380(obj, obj->unkC);
+    arg0->obj = obj;
+}
+

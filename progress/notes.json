@@ -12077,6 +12077,15 @@
   "score_after": null
  },
  {
+  "function": "func_802AC6AC",
+  "text": "Compiled machine draft with cleanup (rev fd272fdd522a): 3935 (77.7%). Main diff: call ordering for func_8029B14C args. Target sets $a0=s1+0x54 and $v0=2 before the call and stores 2 at 0x10($sp) after; mine computes the stack-arg store earlier. Also target loads 0x54/0x58/0x5c($s1) as integers into $v1/$t0/$t1 and spills them to 0x28-0x2c; mine uses lwc1 for them. Next step: reorder the func_8029B14C call setup (args before the 2 store) and check the 0x54..0x5c loads as s32 copies, then try_local_repairs on operand order.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795540368.681096,
+  "score_before": 3935,
+  "score_after": 3935,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+ },
+ {
   "function": "func_802AED58",
   "text": "No match. Best saved score is 7925 (different source); my rewrite scored 9768. Target frame is 0xa8 and saves s0-s4, ra, and f20-f23; my draft has a 0x48 frame. The m2c draft's switch/goto structure and literal float addresses (*(f32*)0x216770 etc.) must be replaced by real float globals, which I did not do. Next step: start from the saved best (get_candidate base=saved_best), fix the 0xa8 frame by declaring more float/s32 locals so the callee-saved set matches (f20-f23, s0-s4), then compare the first call.",
   "by": "claude-haiku-low-3",
@@ -66290,6 +66299,15 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af358f274fb84d6fb685f9ee8da1cd761f2c0eb5d5df1ce14aac2878b996a829"
  },
  {
+  "function": "func_802AC6AC",
+  "text": "Saved draft compiles at 3935 (77.7%), no improvement. Diff: func_8029B14C call arg setup order (addiu a0 and li v0,2 before jal, sw 0x10($sp) after). Next step, untested: move the stack-arg store after the call; copy sp28 words as s32 loads/stores.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795865428.6096692,
+  "score_before": 3935,
+  "score_after": 3935,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+ },
+ {
   "function": "func_802ACF00",
   "text": "Not matched. Best candidate is revision 143a8872b25d9f8ebb99, score 3352 (81.4%), better than the saved 3590. What changed: the four float globals (0x216644/48/4C/50) and 0x216654 are read into f32 locals before each loop, and the arg1==0 path is unchanged. Still differs: target frame 0x70, mine 0x78; target loads 0x216644..0x216654 in $f21-$f23 and reuses them, mine uses $f22-$f24; target saves s1/s2/s4, mine s3/s5; sqrt.s is emitted in the target but mine uses cvt.d.s x5 (sqrtf is declared with a conflicting built-in, so the sqrtf call should be replaced by a matching sqrt-free form or a correct prototype). Next step: remove the sqrtf conflict first (declare it as f32 sqrtf(f32) matching the callee in the project, or use sqrt.s-style expression), then re-check the frame size and the $s1/$s2 argument save order.",
   "by": "claude-haiku-low-11",
@@ -74562,6 +74580,15 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:722fe0909edc491e597c13142f29a17bc435ddb4613cbe711775e671a2e78607"
  },
  {
+  "function": "func_802AC6AC",
+  "text": "Compiles at score 990 (94.4%, revision 416e9ec01fbca1219315). Remaining diff is register allocation in the first sp28 block plus a float round-trip: my draft emits trunc.w.s/mfc1/mtc1/cvt.s.w where the target has a plain mov.s $f12,$f2. Next step: the `(int)` cast on the temp_fs0f arguments may be the source of the trunc sequence; try passing temp_fs0f to inline_fn directly (no int cast) and keep the rest unchanged. Also the lui/ldc constants at 0x216608/0x21660C/0x216610 are loaded in a different order in the target, so reorder those three loads after the first func_80299D50 call.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795950884.2442484,
+  "score_before": 3935,
+  "score_after": 990,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+ },
+ {
   "function": "func_802BCB58",
   "text": "Not matched (best 12193, 32.6%). Saved draft is raw m2c output: it uses absolute addresses (0x2180xx float literals, 0x80080000) as pointers, implicit fabsf/sqrtf, and a 0x70-byte frame vs target 0x48. Frame mismatch is the first residual. Next step: rewrite the body as structured if-blocks, replace absolute float literals with file-scope f32 constants, use game symbols for D_* data, and match the 0x48 frame (locals sp[0x10..0x28] only) before tuning registers.",
   "by": "claude-haiku-low-8",
@@ -76751,6 +76778,15 @@
   "score_before": 3247,
   "score_after": 3247,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6dfa46e10e5226656df8a5b25be633a4d26a188dad3cd6b31953abe42887a90f"
+ },
+ {
+  "function": "func_802AC6AC",
+  "text": "One change tested from draft: removed `(int)` cast on first inline_fn argument; compiled at score 990, matching saved best 990, but no score improvement and did not remove trunc.w.s/mfc1/mtc1/cvt.s.w. Do not infer cast was root cause. Target/candidate constant discrepancies are confirmed by raw address checks: target row 90 address 0x21660C vs candidate 0x216610, and target row 94 0x216610 vs candidate 0x216608; review whether temp_fs1f and temp_fv1 declarations were swapped. The one concrete target mismatch window shows target sequence uses f0 for loaded arg0+0x6c, doubles it, loads stack temp to f1, subtracts then stores f1 at sp+0x28; candidate reverses f0/f1. Candidate score remains 990, 180 instructions vs target 177. Saved best recorded 990 (revision 416e9ec01fbca1219315) but that revision's source may differ.\nRemoved `(int)` cast from inline_fn call. Compiled 990, neutral; target's float move still doesn't match. Raw instruction-address mismatch checks reveal swapped constant addresses.\nNo improvement.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795960887.297659,
+  "score_before": 990,
+  "score_after": 990,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
  },
  {
   "function": "func_802AD4A4",
@@ -110283,6 +110319,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:af358f274fb84d6fb685f9ee8da1cd761f2c0eb5d5df1ce14aac2878b996a829"
  },
  {
+  "function": "func_802AC6AC",
+  "text": "Clean typed rewrite rev 7f49b0bcb27dfcd1bedf scores 590 (176 vs 177 insns); structure all right (O2AC6AC struct: plane@0xC, timer@0x30, flags@0x50, pos@0x54, vel@0x6C, dist@0x84; D_8007DB88.delta@4). Remaining: target loads 0x216608 first (before addiu s4,1), then 0x21660C, then 0x216610 into plain $f2 and then mov.s fa0,f2 / mov.s fs1,f2 (extra copy). Mine loads 610 straight into fs1 and omits the mov. Tried: reordering the a/b/c locals, temp t=c with copy, embedded assign: no change (590). Next step: make the first-call argument a separate pseudo from the loop's c, e.g. loop uses *(f32*)0x216610 reloaded into a local that is then CSE-hoisted, or pass c through a volatile-free helper.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796525868.8014376,
+  "score_before": 610,
+  "score_after": 590,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+ },
+ {
   "function": "func_802ACF00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Case 0 has a bare sqrt.s in the jal delay slot of the func_8011B7E0 (atan2, shown as sqrtf) call, the same -ffast-math/no-errno profile blocker as func_8029EEBC. Next step: rewrite typed (as in func_8029EEBC's saved diagnostic rev 08cff8499a6159ab6b8b), using __builtin_sqrtf for the inner term and f32 func_8011B7E0(f32,f32) for the outer, and judge with a diagnostic fabsf define.",
   "by": "claude-sonnet-5-5-low-1",
@@ -114664,6 +114709,15 @@
   "created_at": 1796627342.0413427,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "func_802AC6AC",
+  "text": "Rechecked saved best at 220 (177 target vs 176 candidate insns); all control flow and calls match. Remaining diff is 11 rows in the vec3 setup: candidate uses f1/f0 swapped for the first velocity doubling, and loads 0x216608/0x21660C/0x216610 into f22/f21/f23 (scheduled as 0x216610, 0x216608, 0x21660C) whereas target loads 0x216608 to fs0 during v.x, 0x21660C to fs1 during v.y, then 0x216610 to plain f2, followed by `mov.s fa0,f2; mov.s fs1,f2`. Tried interleaving the three constant loads into the v.x/v.y/v.z subtract statements and an extra `cCopy=c`: both stayed exactly 220 with the same diff. An integer word-copy rewrite of v/p was much worse (1496). Next step: force the 0x216610 value through a distinct short-lived temporary expression so GCC materializes it in f2 and copies to fs1, while preserving a=0x216608 in fs0 and b=0x21660C in fs1f; then use local repairs for the f0/f1 swap.\nInterleaved a/b/c constant loads with the three velocity subtracts and separately tested an extra cCopy temporary; both left the saved-best 220 diff unchanged, while integer word copies for the vec3 locals regressed to 1496.\nNo register-allocation change: candidate still loads 0x216610 directly into f22 and omits the target's `mov.s $f12,$f2` / `mov.s $f22,$f2`; f0/f1 in the first velocity doubling also remain swapped.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796628045.9030197,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
  },
  {
   "function": "func_80297BDC",
@@ -127059,6 +127113,15 @@
   "score_after": 2100
  },
  {
+  "function": "func_802AC6AC",
+  "text": "Best 210 (revision ad983f8c408233972dbb, 96.6%+). Structure fully correct. Two remaining diffs vs target (177 insns):\n1) vel.x doubling block: target loads vel.x into half f0 (fv0) and the pos copy into f1 (fv0f), sub.s f1=f1-f0, store f1; candidate has the halves swapped (vel in f1, pos in f0). Prior code rows are identical, so this is a half-register allocation choice.\n2) c's pool load (0x216610): target does lwc1 $f2(temp) then mov.s $f12,$f2 and mov.s $f22,$f2, load scheduled AFTER a(0x6608->f21) and b(0x660C->f23); candidate loads 0x6610 straight into its home f22 (hoisted BEFORE b's load) and only mov f12=f22. a/b homes/loads match.\nTRIED (all worse, keep 210): (a) reordering to v=pos; a;b;c; vel.x/y/z (590); (b) inlining the pool load twice in the arg expression EC3C(PF)+PF (1461 \u2014 GCC CSE'd the ADDRESS into lui $s0/ori + reloads, cascade); (c) c = EC3C(PF)+PF then arg=c (2266 \u2014 inherited the $s0 CSE problem). Local repairs (address_param_copy, float_zero_local, target_call_arity) all worse.\nNext step: find a source shape that makes GCC materialize 0x216610's value into a temp f2 with two copies (like a shared subexpression used both as call arg and after the call, e.g. a third local d = PF(0x216610) used as EC3C(d)+c with c aliased differently), and shift the vel.x half allocation \u2014 possibly by moving b's load or introducing an earlier statement that occupies the other half. Try score_permutations on the order of the three pool loads around the vel ops with the vel ops fixed.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796875884.6935508,
+  "score_before": 590,
+  "score_after": 590,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+ },
+ {
   "function": "func_8023FC14",
   "text": "Best compilable candidate is revision b008b102b754433be71a (3902 verified this session), NOT saved_best 01375614 whose ((cast)sqrtf) ATAN2 now fails to compile under context v111. b008 differs only in ATAN2 macro: (((f32(*)(f32,f32))&sqrtf)((y),(x))) \u2014 compiles to direct jal sqrtf (library sqrtf is 2-arg atan2). Residual root diff: target has 3x bare sqrt.s and frame 0x38; candidate emits sqrt NaN guards + out-of-line jal sqrt (unknown symbol), frame 0x48, inflating regs. Tried this session: try_local_repairs (statement_hoist 4417, entry_clobber 3902 equal, float_literal 4042); all-sqrt-sites as plain sqrtf() calls 4817 (much worse). Prior sessions: case0 __builtin_fsqrt->sqrtf 4117 worse; atan2f decl 4252 worse. Blocked on SN64 profile emitting bare sqrt.s (needs -ffast-math-style experiment, unavailable here).\nplain sqrtf() at all sqrt sites scored 4817; try_local_repairs best variant equal 3902; __builtin_sqrtf at case0 (prior) 4117\n4817 for plain sqrtf() calls (worse than 3902 baseline); local repairs 4417/3902/4042",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -127390,6 +127453,15 @@
   "score_before": 4512,
   "score_after": 200,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
+ },
+ {
+  "function": "func_802AC6AC",
+  "text": "210 (176 vs 177 insns), 10 diff rows in vec setup. (1) First vel doubling: target lwc1 $f0,vel.x/add $f0,$f0,$f0/lwc1 $f1,v.x/sub $f1,$f1,$f0; candidate swaps f0/f1. Tried: plain v=pos (450, worse than do-while copy 210), v.x-(vel.x+vel.x) (210, identical output), assignment form v.x=v.x-2*vel.x (795). (2) Missing mov.s $f12,$f2: target loads 0x216610 into temp $f2 then mov $f12,$f2 (EC3C arg) + mov $f22,$f2 (c callee-saved); candidate loads directly to $f22, mov $f12,$f22. Tried: third local d with EC3C(d)+c (compiler CSEs, identical 210), volatile reload at call (1565, address materialization differs), reordering a/b loads around v.y/v.z statements (220). Next step: find source shape forcing $f2 temp materialization for c without CSE (e.g. c used as call arg via a function-like macro/temp struct field?) and shifting vel.x half allocation.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796878036.5233693,
+  "score_before": 590,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
  },
  {
   "function": "func_80245898",
@@ -133935,6 +134007,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4d9346fa60e7cc4e5d8486ead960ced6974ce93bffbcf65721ba2255a6c10541"
  },
  {
+  "function": "func_802AC6AC",
+  "text": "Rechecked 210 (176/177). Named doubled-x temp unchanged; pre-reading x and vx scored 395; copying position through a pointer scored 1171; factoring the 0x216610 value as a local factor and assigning c after EC3C scored 310. Next step: inspect lreg/reload for the 0x216610 pseudo and test explicit re-use of a short-lived float used earlier in this block to keep its first load in the temporary register class.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797037512.9350853,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+ },
+ {
   "function": "func_8021F8CC",
   "text": "Signed source rechecked at 900, with the 0x58 frame and all 176 ROM instructions aligned. Nine inserted div guards are the only difference. Compiler experiment tools are absent in this session. The lower-scoring unsigned source emits divu.\n(The best attempt is now C that does what the game does, score 900: the lower-scoring C before it doesn't.)",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -137668,6 +137749,15 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c6f69d412f33be00c5d58f269d226867b9e6fb0880d95f43f53e943a4130a4ca"
+ },
+ {
+  "function": "func_802AC6AC",
+  "text": "Score 210 (98.8%), 176 vs 177 insns, 10 diff rows in three clusters: (1) rows 69-74 first vel doubling swaps $f0/$f1 and target has an extra `addiu $s3,$sp,0x18` before the store; (2) rows 82/91/93 target loads 0x216608 (a) into $f21 before 0x216610 (c) into $f2 and copies to $f12/$f22, candidate loads c first into $f22; (3) one reorder row. Prior 4 agents/17 explicit patches never beat 210.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797487134.0141683,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
  },
  {
   "function": "func_8025D2AC",
@@ -142231,6 +142321,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:53ae5d74ff32e3a0dce2dc60c89e7c29d175eb478959c2365d998277ee86c449"
  },
  {
+  "function": "func_802AC6AC",
+  "text": "Verified 175 -> 55 revision 6ff3b6c7b4fdba290317 on unchanged sn-n64-281 profile. i=0 immediately after v copy and point=&p immediately before for(;i<3;i++) fixed both reorder rows. Remaining x f0/f1 swap and constant loads factor,a,b vs target a,b,factor. Local vx, px/dx, moving a/b or block factor early, removing do wrapper neutral. Reusing s gives f20, volatile factor 510, early c 590, i before copy 530, negative multiplier 500. Next inspect sched1 priority for factor vs a,b and lreg for x.",
+  "by": "codex-gpt-6.3-astra-high-58",
+  "created_at": 1797737121.4349394,
+  "score_before": 175,
+  "score_after": 55,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+ },
+ {
   "function": "func_802A9170",
   "text": "Rechecked db27ca79c1118f744e41 at 190 with unchanged sn-n64-281 profile. Only rows 58-71 differ. Split f60 neutral. z *= scale scores 210 (f0/f1 swapped), as do separate xyz outputs and early separate z load. Explicit zero local assigned after var_s1=0 used for both sp28[0] comparisons on original scores 190 with mtc1 in place (3ad1224a043ff5e23b2d), but 345 with z *=. Explicit pointer plus zero 1080, moving f22/f21 inside loop 1147. Next investigate sched2 priority for loop counter and pointer vs stack stores.",
   "by": "codex-gpt-6.3-astra-high-59",
@@ -143496,102 +143595,147 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6d24bd0ce2072b567c6fd39fefbb23c88013dd464bdf677334146a0e73065fd5"
  },
  {
-  "function": "func_802AC6AC",
-  "text": "Compiled machine draft with cleanup (rev fd272fdd522a): 3935 (77.7%). Main diff: call ordering for func_8029B14C args. Target sets $a0=s1+0x54 and $v0=2 before the call and stores 2 at 0x10($sp) after; mine computes the stack-arg store earlier. Also target loads 0x54/0x58/0x5c($s1) as integers into $v1/$t0/$t1 and spills them to 0x28-0x2c; mine uses lwc1 for them. Next step: reorder the func_8029B14C call setup (args before the 2 store) and check the 0x54..0x5c loads as s32 copies, then try_local_repairs on operand order.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795540368.681096,
-  "score_before": 3935,
-  "score_after": 3935,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_802C8DBC",
+  "text": "sm-22: still 60 (best unchanged). sched2 (backward list) picks sw $ra late because it becomes ready with priority equal to the lui/lw group and wins the store hazard after sw $zero,0x30; the target never moves it. NEW: an empty do { } while (0); before the first statement ends the prologue block, so sw $ra stays second as in the target; then `f32 z = D_8007BD94; D_80044E90 = 1; rot.x = 0.0f; rot.y = 0.0f; rot.z = z; dir = rot;` scores 21: only sw $v0,D_80044E90 comes before the two sw $zero instead of after them (same priorities, so sched1 order decides and lui/li of the flag must precede the zero stores while its sw follows). Same fence with the zeros first: 220 (sw $zero rises above the luis). All 30 orders of these five statements x 6 fence places: best 21. Also tried, no better: flag/value in locals, comma operator, setVec/setAll inlines, chained 0.0f (660+), int zero stores, literal addresses 0x8007BD94 etc. ($at forms, 721+), fence round the whole body (305-330), extern const / array / struct forms of every global (60). Next: something that computes the flag address and 1 before the zero stores and survives cse and combine. The empty loop is scaffolding, not known source.",
+  "by": "manual-a9ef4c79e8a845bf",
+  "created_at": 1798256033.229985,
+  "score_before": 60,
+  "score_after": 60
  },
  {
-  "function": "func_802AC6AC",
-  "text": "Saved draft compiles at 3935 (77.7%), no improvement. Diff: func_8029B14C call arg setup order (addiu a0 and li v0,2 before jal, sw 0x10($sp) after). Next step, untested: move the stack-arg store after the call; copy sp28 words as s32 loads/stores.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795865428.6096692,
-  "score_before": 3935,
-  "score_after": 3935,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_80106A90",
+  "text": "Everything matches in plain C but the last call (saved attempt scoring 560: dst = (s32 *)0x80300000, fp = 0x80300000). The remaining rows are lui $a0,0x8030; jalr $a0; nop; nop at 0x80106B0C-0x80106B18: inline asm in the original (li $4,0x80300000; jalr $4; nop, in reorder mode). GCC folds a constant callee to lui $at; jalr $at with one nop, and no other call in the game has a second nop after its slot. needs_inline_asm refused it because jalr R alone occurs in matched C: it compares single instructions, not the sequence. The saved best (355) computes the callee from the cursor: not the original.",
+  "by": "manual-63becc362bb04bc2",
+  "created_at": 1798256039.755664,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4da83d97b78d92a83a50a1b3456ae5ed8eb3672b93e94054ac182281bb43822b"
  },
  {
-  "function": "func_802AC6AC",
-  "text": "Compiles at score 990 (94.4%, revision 416e9ec01fbca1219315). Remaining diff is register allocation in the first sp28 block plus a float round-trip: my draft emits trunc.w.s/mfc1/mtc1/cvt.s.w where the target has a plain mov.s $f12,$f2. Next step: the `(int)` cast on the temp_fs0f arguments may be the source of the trunc sequence; try passing temp_fs0f to inline_fn directly (no int cast) and keep the rest unchanged. Also the lui/ldc constants at 0x216608/0x21660C/0x216610 are loaded in a different order in the target, so reorder those three loads after the first func_80299D50 call.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795950884.2442484,
-  "score_before": 3935,
-  "score_after": 990,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_80106A90",
+  "text": "Exact in plain C except the inline asm call to 0x80300000 (li $4; jalr $4; nop); needs_inline_asm refused by a per-instruction check; request on the repair list.",
+  "by": "manual-63becc362bb04bc2",
+  "created_at": 1798256048.259765,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4da83d97b78d92a83a50a1b3456ae5ed8eb3672b93e94054ac182281bb43822b"
  },
  {
-  "function": "func_802AC6AC",
-  "text": "One change tested from draft: removed `(int)` cast on first inline_fn argument; compiled at score 990, matching saved best 990, but no score improvement and did not remove trunc.w.s/mfc1/mtc1/cvt.s.w. Do not infer cast was root cause. Target/candidate constant discrepancies are confirmed by raw address checks: target row 90 address 0x21660C vs candidate 0x216610, and target row 94 0x216610 vs candidate 0x216608; review whether temp_fs1f and temp_fv1 declarations were swapped. The one concrete target mismatch window shows target sequence uses f0 for loaded arg0+0x6c, doubles it, loads stack temp to f1, subtracts then stores f1 at sp+0x28; candidate reverses f0/f1. Candidate score remains 990, 180 instructions vs target 177. Saved best recorded 990 (revision 416e9ec01fbca1219315) but that revision's source may differ.\nRemoved `(int)` cast from inline_fn call. Compiled 990, neutral; target's float move still doesn't match. Raw instruction-address mismatch checks reveal swapped constant addresses.\nNo improvement.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795960887.297659,
-  "score_before": 990,
-  "score_after": 990,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_80267B80",
+  "text": "sm-28: one instruction left. Everything matches (the lui 0x8007 / addiu 0x558C rows are only symbol display) except the kind==1 arm of case 5: target `addiu $a3,$zero,1` (after `li $v0,1; bne`), ours `move $a3,$v0`. This is reload_cse_regs reusing $v0: the target needs a CODE_LABEL at that arm at reload time, or $v0 already overwritten (110) before a3 is set. Tried, all still 650: typed row records, D_80075568 as an object with pos at 0x24 (natural, use it), switch/case 1 with 0/2/3 companions, goto forms, ||, &&, loops round the arm, else form, isKind() predicates (xori form, 855), helper inlines for the arm, locals for 1 / 0x6E / 3, parameter types u8/s8/s16/u16/void*, no prototype. A 0x6E local set before the test moves to $s0 (970).",
+  "by": "manual-33d54026021c44aa",
+  "created_at": 1798257873.576971,
+  "score_before": 650,
+  "score_after": 650
  },
  {
-  "function": "func_802AC6AC",
-  "text": "Clean typed rewrite rev 7f49b0bcb27dfcd1bedf scores 590 (176 vs 177 insns); structure all right (O2AC6AC struct: plane@0xC, timer@0x30, flags@0x50, pos@0x54, vel@0x6C, dist@0x84; D_8007DB88.delta@4). Remaining: target loads 0x216608 first (before addiu s4,1), then 0x21660C, then 0x216610 into plain $f2 and then mov.s fa0,f2 / mov.s fs1,f2 (extra copy). Mine loads 610 straight into fs1 and omits the mov. Tried: reordering the a/b/c locals, temp t=c with copy, embedded assign: no change (590). Next step: make the first-call argument a separate pseudo from the loop's c, e.g. loop uses *(f32*)0x216610 reloaded into a local that is then CSE-hoisted, or pass c through a volatile-free helper.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796525868.8014376,
-  "score_before": 610,
-  "score_after": 590,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_80267B80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] One instruction left (li $a3,1 against move $a3,$v0); see the note.",
+  "by": "manual-33d54026021c44aa",
+  "created_at": 1798257883.99147,
+  "score_before": 650,
+  "score_after": 650
  },
  {
-  "function": "func_802AC6AC",
-  "text": "Rechecked saved best at 220 (177 target vs 176 candidate insns); all control flow and calls match. Remaining diff is 11 rows in the vec3 setup: candidate uses f1/f0 swapped for the first velocity doubling, and loads 0x216608/0x21660C/0x216610 into f22/f21/f23 (scheduled as 0x216610, 0x216608, 0x21660C) whereas target loads 0x216608 to fs0 during v.x, 0x21660C to fs1 during v.y, then 0x216610 to plain f2, followed by `mov.s fa0,f2; mov.s fs1,f2`. Tried interleaving the three constant loads into the v.x/v.y/v.z subtract statements and an extra `cCopy=c`: both stayed exactly 220 with the same diff. An integer word-copy rewrite of v/p was much worse (1496). Next step: force the 0x216610 value through a distinct short-lived temporary expression so GCC materializes it in f2 and copies to fs1, while preserving a=0x216608 in fs0 and b=0x21660C in fs1f; then use local repairs for the f0/f1 swap.\nInterleaved a/b/c constant loads with the three velocity subtracts and separately tested an extra cCopy temporary; both left the saved-best 220 diff unchanged, while integer word copies for the vec3 locals regressed to 1496.\nNo register-allocation change: candidate still loads 0x216610 directly into f22 and omits the target's `mov.s $f12,$f2` / `mov.s $f22,$f2`; f0/f1 in the first velocity doubling also remain swapped.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796628045.9030197,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_802217EC",
+  "text": "sm-27, unsolved at 595 (saved best). The saved best lacks the target's sll/sra of the 5th argument. A clean typed form with func_8021FB8C(s16 x, s16 y, s16 w, s16 h, s16 w2, s16 h2, s32, s32, u16, u16, u8, u8, u8, u8) has every instruction and scores 895: only the order differs (the store to 0x10($sp), the load of D_8002D204, the lhu/lbu reads). What matters: the texture needs a local; the address of D_8002C260 has to be formed before the arguments (a base local); comparing with a variable holding zero gives the slti. No gain from flag probes, inline wrappers, index forms, about 5000 random spellings, or the library's families with combinations.",
+  "by": "manual-be4dfca703c64453",
+  "created_at": 1798259188.847261,
+  "score_before": 595,
+  "score_after": 595
  },
  {
-  "function": "func_802AC6AC",
-  "text": "Best 210 (revision ad983f8c408233972dbb, 96.6%+). Structure fully correct. Two remaining diffs vs target (177 insns):\n1) vel.x doubling block: target loads vel.x into half f0 (fv0) and the pos copy into f1 (fv0f), sub.s f1=f1-f0, store f1; candidate has the halves swapped (vel in f1, pos in f0). Prior code rows are identical, so this is a half-register allocation choice.\n2) c's pool load (0x216610): target does lwc1 $f2(temp) then mov.s $f12,$f2 and mov.s $f22,$f2, load scheduled AFTER a(0x6608->f21) and b(0x660C->f23); candidate loads 0x6610 straight into its home f22 (hoisted BEFORE b's load) and only mov f12=f22. a/b homes/loads match.\nTRIED (all worse, keep 210): (a) reordering to v=pos; a;b;c; vel.x/y/z (590); (b) inlining the pool load twice in the arg expression EC3C(PF)+PF (1461 \u2014 GCC CSE'd the ADDRESS into lui $s0/ori + reloads, cascade); (c) c = EC3C(PF)+PF then arg=c (2266 \u2014 inherited the $s0 CSE problem). Local repairs (address_param_copy, float_zero_local, target_call_arity) all worse.\nNext step: find a source shape that makes GCC materialize 0x216610's value into a temp f2 with two copies (like a shared subexpression used both as call arg and after the call, e.g. a third local d = PF(0x216610) used as EC3C(d)+c with c aliased differently), and shift the vel.x half allocation \u2014 possibly by moving b's load or introducing an earlier statement that occupies the other half. Try score_permutations on the order of the three pool loads around the vel ops with the vel ops fixed.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796875884.6935508,
-  "score_before": 590,
-  "score_after": 590,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_8011A738",
+  "text": "sm-26 (Opus): isolated score 20 with this function's profile set to base + -mno-split-addresses -fforce-addr (its neighbours func_8011A160, func_8011A334 and func_8011B460 matched under that pair). Under the plain base flags the same C scores 830, so it is NOT the saved best. Judge it with the pair.\nLeft: 4 register rows in the second loop only. Target: address of D_800506B0[i] in $a1, the loaded prev in $a2; ours swapped (local-alloc takes prev's short quantity before the address).\nWhat got it here: n is one s32 for both func_8011A334 results; goto fail into the last `if (n != 256) return -1`; a separate s16 prev.\nTried without effect (20 or worse): ~60 spellings of the loop body, u16/s16/s32 for D_800506B0/scale/prev, pointer to either array, for/while/do/goto loops, inline helpers for the step or for the whole loop (35-110), prove_chain --families all --combine 8.\nC:\ntypedef struct {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n    s32 unk10;\n} Entry;\ntypedef struct {\n    u8 pad0[0x18];\n    s16 scale[0x50];\n    s16 coef[0x100];\n} Block;\ns16 func_8011A160(s16 *, s32, s32, s32, Block *);\ns16 func_8011A334(Entry *, s16 *, s32, s16 *, Block *);\nextern s16 D_8002882E;\nextern Entry D_800288D4[];\nextern s16 D_800506B0[];\n\n\ns32 func_8011A738(Block *block) {\n    s16 index;\n    s16 i;\n    s32 n;\n    s16 prev;\n    Entry *entry = D_800288D4;\n\n    if (D_8002882E == 0) {\n        D_8002882E = 1;\n        if (func_8011A160(block->scale, 6, 16, 0, block) <= 0) goto fail;\n        entry->unkC += 0x60;\n        for (i = 0; i < 16; i++) {\n            D_800506B0[i] = block->scale[i];\n        }\n        while (entry->unk0 != 0) {\n            entry++;\n        }\n    } else {\n        n = func_8011A334(entry, block->scale, 16, &index, block);\n        if (n != 16) return -1;\n        entry += index;\n        for (i = 0; i < 16; i++) { D_800506B0[i] = block->scale[i] += (prev = D_800506B0[i]); }\n    }\n    n = func_8011A334(entry, block->coef, 256, &index, block);\n    if (n != 256) {\nfail:   return -1;\n    }\n    return 1;\n}",
+  "by": "manual-c9aecee163e8416b",
+  "created_at": 1798259417.0479,
+  "score_before": 620,
+  "score_after": 620
  },
  {
-  "function": "func_802AC6AC",
-  "text": "210 (176 vs 177 insns), 10 diff rows in vec setup. (1) First vel doubling: target lwc1 $f0,vel.x/add $f0,$f0,$f0/lwc1 $f1,v.x/sub $f1,$f1,$f0; candidate swaps f0/f1. Tried: plain v=pos (450, worse than do-while copy 210), v.x-(vel.x+vel.x) (210, identical output), assignment form v.x=v.x-2*vel.x (795). (2) Missing mov.s $f12,$f2: target loads 0x216610 into temp $f2 then mov $f12,$f2 (EC3C arg) + mov $f22,$f2 (c callee-saved); candidate loads directly to $f22, mov $f12,$f22. Tried: third local d with EC3C(d)+c (compiler CSEs, identical 210), volatile reload at call (1565, address materialization differs), reordering a/b loads around v.y/v.z statements (220). Next step: find source shape forcing $f2 temp materialization for c without CSE (e.g. c used as call arg via a function-like macro/temp struct field?) and shifting vel.x half allocation.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796878036.5233693,
-  "score_before": 590,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_8023512C",
+  "text": "Saved 340 is a real distance of 40: the app adds a flat 300 while the 4.0f literal is not in place, so compare with the isolated judge. What worked: one function-wide f32 tmp for every squared difference ($f0); rec = (CollRecord *)col->records + start in ONE sum (all integer registers right); dd = plane sum + p->d. Left, 8 float rows: velocity x/z loads want $f1/$f0 (ours $f4/$f3), and the broad test's x and y squares want $f2/$f4 (ours swapped). Plain a->velX * a->velX gives the velocity block exactly but then sa[3]*sa[3] loses $f1 and the rest shifts (200). Tried without gain: sharing r2 with the distance sum, sharing ly/lz with the squares, r2 *= r2, 4.0f in tmp. A square macro sharing tmp inside one expression is invalid C here.",
+  "by": "manual-63becc362bb04bc2",
+  "created_at": 1798259605.749779,
+  "score_before": 470,
+  "score_after": 340,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f1240ea4a1583a65d21bff61f47e02912d712d892151bf981d136d78266f2fb8"
  },
  {
-  "function": "func_802AC6AC",
-  "text": "Rechecked 210 (176/177). Named doubled-x temp unchanged; pre-reading x and vx scored 395; copying position through a pointer scored 1171; factoring the 0x216610 value as a local factor and assigning c after EC3C scored 310. Next step: inspect lreg/reload for the 0x216610 pseudo and test explicit re-use of a short-lived float used earlier in this block to keep its first load in the temporary register class.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797037512.9350853,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_80227064",
+  "text": "120 is two rows: the store of the third parameter to its home (sw $a2,0x128) belongs in the first beqz slot, after lbu/addiu of the first read; ours is emitted first. A second pointer set inside the first read macro (ch = *input++; ap = args; ...) puts it exactly there, but ap then gets a register or its own slot (2980), not the home. Tried without gain: const input/format (no /u in the RTL), volatile, address-taken, struct-by-value and array parameter, ternary/if/block-local spellings of the first read (all reallocate assigned to the frame unless the do-while(0) stays), order of the zero initialisers.",
+  "by": "manual-ed439a98fab742dc",
+  "created_at": 1798260584.578617,
+  "score_before": 120,
+  "score_after": 120
  },
  {
-  "function": "func_802AC6AC",
-  "text": "Score 210 (98.8%), 176 vs 177 insns, 10 diff rows in three clusters: (1) rows 69-74 first vel doubling swaps $f0/$f1 and target has an extra `addiu $s3,$sp,0x18` before the store; (2) rows 82/91/93 target loads 0x216608 (a) into $f21 before 0x216610 (c) into $f2 and copies to $f12/$f22, candidate loads c first into $f22; (3) one reorder row. Prior 4 agents/17 explicit patches never beat 210.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797487134.0141683,
-  "score_before": 210,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_8022D91C",
+  "text": "sm-33: typed rewrite, 3007 -> 240 (saved). Every instruction is right; only the first division is about five slots early. The target loads the z offset (lh v0,0xE) before addiu -6; sll 11 and does addu/negu a2 before div/mflo; sra v1,t7,16. Word/halfword unions for each range, arrays r[2]/old[2] (stack homes) and n = D_8002C112 read early are needed. 70 statement orders, fresh result locals, z*2 in place and h locals for D_8002C110 all stay at 240 or get worse; flipped clamps 855.",
+  "by": "manual-4958dcda96d64ab1",
+  "created_at": 1798263207.558108,
+  "score_before": 3007,
+  "score_after": 240,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:43f6d60d0f96d087c0051862bf8a6703d0025ce50a0a3eb18a1a53c76eb802d5"
  },
  {
-  "function": "func_802AC6AC",
-  "text": "Verified 175 -> 55 revision 6ff3b6c7b4fdba290317 on unchanged sn-n64-281 profile. i=0 immediately after v copy and point=&p immediately before for(;i<3;i++) fixed both reorder rows. Remaining x f0/f1 swap and constant loads factor,a,b vs target a,b,factor. Local vx, px/dx, moving a/b or block factor early, removing do wrapper neutral. Reusing s gives f20, volatile factor 510, early c 590, i before copy 530, negative multiplier 500. Next inspect sched1 priority for factor vs a,b and lreg for x.",
-  "by": "codex-gpt-6.3-astra-high-58",
-  "created_at": 1797737121.4349394,
-  "score_before": 175,
-  "score_after": 55,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
+  "function": "func_8022D91C",
+  "text": "See the note: 240, one division scheduled too early.",
+  "by": "manual-4958dcda96d64ab1",
+  "created_at": 1798263213.61933,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:43f6d60d0f96d087c0051862bf8a6703d0025ce50a0a3eb18a1a53c76eb802d5"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Hand-off of func_8023A8A0: best 95 (19 differing rows) in best/8023A8A0_95.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $fp, $v0, 0x10 | sra $s7, $v0, 0x10\n  r | sra $s6, $v0, 0x10 | sra $s5, $v0, 0x10\n  r | sll $v0, $fp, 3 | sll $v0, $s7, 3\n  r | addu $v0, $v0, $fp | addu $v0, $v0, $s7\n  r | sll $v0, $fp, 3 | sll $v0, $s7, 3\n  r | addu $v0, $v0, $fp | addu $v0, $v0, $s7\n  r | sll $v0, $s6, 1 | sll $v0, $s5, 1\n  r | addu $v0, $v0, $s6 | addu $v0, $v0, $s5\n  r | addu $s7, $t0, $v0 | addu $fp, $t0, $v0\n  r | addu $s5, $s7, $v0 | addu $s6, $fp, $v0\n  r | addu $s3, $s5, $v0 | addu $s3, $s6, $v0\n  r | move $v1, $v0 | move $s0, $v0\n  r | move $v1, $v0 | move $s0, $v0\n  r | move $a0, $s4 | move $v1, $s0\n  r | move $s0, $v1 | move $a0, $s4\n  r | addu $v0, $v1, $s7 | addu $v0, $v1, $fp\n  r | addu $v0, $v1, $s5 | addu $v0, $v1, $s6\n  r | sh $fp, 0x30($s0) | sh $s7, 0x30($s0)\n  r | sh $s6, 0x36($s0) | sh $s5, 0x36($s0)\n\nRegister pairs (explain_regs.py):\n  $s7 where the target has $fp (6 rows):\n  why not $fp: $fp was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s6 (4 rows):\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $fp where the target has $s7 (3 rows):\n  why not $s7: $s7 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s6 where the target has $s5 (3 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s0 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 117 (0.60), pseudo 137 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 117 (0.60), pseudo 137 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 117 (0.60), pseudo 137 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 954 sets $a0 as argument 1 of the call to func_80232DD0 (insn 958), C lines 191, 217 while pseudo 293 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 655 puts a value computed from pseudo 240 into $a0 for the call to func_80103878 (insn 661), argument 1, C lines 151, 196, 199. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - one alloc local then obj = mem at the join: 445\n  - allocation straight into obj: 410 (only the v1/s0 split is missing)\n  - obj = mem = f()",
+  "by": "manual-410c1ec5df2c4ac5",
+  "created_at": 1798263904.503272,
+  "score_before": 1025,
+  "score_after": 95,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_802D0B28",
+  "text": "Solved except for one permission, not submitted. A typed rewrite is 0 in the isolated judge, with one declaration the user's rule forbids: `extern volatile s32 D_800458D0;` (RAM, not a hardware register). Without that word the same C is 6760. Evidence the original had it: in mode 0 the target stores D_800458D0 and loads it back in the next instruction, then loads it again before each of the 7 table reads, while D_80061A10 and D_8005E9F0 are not reloaded over the same stores, and the last reload passes the store to model+0x28 (so it is not aliasing). func_802D0868 (matched) declares it the same way. The rest: switch (arg2) with the cases in the order 2, 0, 1; `D_8005E9EC = func_80233CD8(arg0, arg1); if (D_8005E9EC == NULL) { D_8005E9EC = old; return 0; }`; every field written through D_80061A10-> and D_8005E9F0->; the unk10 (D_8007BF18) store before unk1C (D_800458E2) in both modes; mode 1's state byte is `switch (a->unk3E) { case 1: case 2: return f(arg0, arg1, 0); case 3: while (a->unk3E == 3) { func_8022265C(); } return f(arg0, arg1, 0); }` (gives the separate $s2 = 3). Next step: the user decides on the volatile.",
+  "by": "manual-50721d2917e94734",
+  "created_at": 1798264030.434933,
+  "score_before": 2630,
+  "score_after": 2630
+ },
+ {
+  "function": "func_80240BC4",
+  "text": "Hand-off of func_80240BC4: best 110 (22 differing rows) in w3.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $s3, $v1, $v0 | addu $s4, $v1, $v0\n  r | move $s4, $v1 | move $s3, $v1\n  r | addiu $s1, $s3, 0xe | addiu $s1, $s4, 0xe\n  r | lwc1 $f0, 0x58($s4) | lwc1 $f0, 0x58($s3)\n  r | lwc1 $f0, 0x7c($s4) | lwc1 $f0, 0x7c($s3)\n  r | lwc1 $f3, 4($s4) | lwc1 $f3, 4($s3)\n  r | lwc1 $f2, 0x1c($s4) | lwc1 $f2, 0x1c($s3)\n  r | lwc1 $f4, 8($s4) | lwc1 $f4, 8($s3)\n  r | lw $a2, 0x18($s4) | lw $a2, 0x18($s3)\n  r | move $a0, $s3 | move $a0, $s4\n  r | sw $v0, 0x78($s4) | sw $v0, 0x78($s3)\n  r | swc1 $f21, 0x7c($s4) | swc1 $f21, 0x7c($s3)\n  r | sw $s3, 0x90($s4) | sw $s4, 0x90($s3)\n  r | swc1 $f0, 0x94($s4) | swc1 $f0, 0x94($s3)\n  r | swc1 $f1, 0x80($s4) | swc1 $f1, 0x80($s3)\n  r | swc1 $f2, 0x84($s4) | swc1 $f2, 0x84($s3)\n  r | swc1 $f3, 0x88($s4) | swc1 $f3, 0x88($s3)\n  r | sw $v0, 0x8c($s4) | sw $v0, 0x8c($s3)\n  r | swc1 $f4, 0x9c($s4) | swc1 $f4, 0x9c($s3)\n  r | move $a0, $s3 | move $a0, $s4\n  r | sw $s3, 0x90($s0) | sw $s4, 0x90($s0)\n  r | addiu $s3, $s3, 0x12 | addiu $s4, $s4, 0x12\n\nRegister pairs (explain_regs.py):\n  $s3 where the target has $s4 (16 rows):\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s4 where the target has $s3 (7 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - typed sweep record, inline vecMA/vecSub/PLANE_DIST, natural 0,1,2 order: 110\n  - tri as s32 address stepped by sizeof: 450\n  - state pointer local for D_8006A510: 3225-3950\n  - separate loop counter: 1530; while(--count != -1): 3610\n  - scalar extern for the hit stores: 605\n  - tri copied to a second local: 840; index form: 4960\n  - tri->center in a local: 2765; vector copy inline for pos: 2790; PLANE_DIST as macro: 1205\n\nFindings:\nOnly $s3/$s4 differ (22 rows): the target has the stepped triangle pointer in $s3 and the hoisted &D_8006A510 in $s4. global.c allocates the address first (32 refs over 382 insns against 14 over 213); the triangle pointer must outrank it, so look for source that reads the pointer more often or the record's address less often. No scaffolding in the best.",
+  "by": "manual-7bd64163ac2e41b6",
+  "created_at": 1798265398.092117,
+  "score_before": 2435,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0bf56631b053961a9725c455c30940924ef20156a1b648ced43cd13b859374a4"
+ },
+ {
+  "function": "func_8010CACC",
+  "text": "Typed rewrite saved at 1282 (three literals are about 900 of it; 382 without). All instructions are right, 15 rows left, scheduling only. func_8023988C takes only the matrix (dropping the stale extra arguments fixed an s3/s4 swap, 787 -> 712); D_80052774 is its own extern; the two records are the Sweep/SweepProbe types in func_8023567C's source. Left: old.x/z/y are loaded x,z,y and stored x,z,y; in the parameter block li 4 is early but its sh 0x8c, &pm and sw 0x3c come after the type lbu. Tried without gain: locals for the flags or start values, an inline setter, moving the start block and the radius, argument variants of the list calls, a separate length local. Untried: a local set twice (sched1 does not launch those), which moved the same kind of rows in func_802A0224.",
+  "by": "manual-6591b572f17d4d65",
+  "created_at": 1798265941.970988,
+  "score_before": 1282,
+  "score_after": 1282,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:97a26db8ea6fec50c8f67dc0580669a8344790bf55637a4bbdec325234bf06f3"
+ },
+ {
+  "function": "func_80108630",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Case labels read from the ROM tables: first switch 0 free slot, 1 playing, 2 stopping, 4 stop asked, 6 volume (falls into 1); second 0,3,4,5,6,2,1. The typed rewrite is byte-exact in the isolated judge only with D_8004DAD4 declared volatile; without it the counter's sb goes into the j's delay slot (1050). The project allows volatile on hardware registers only, so it was not submitted. Tried without volatile: s8/u8, record member, array element, raw address, inline helper forms, continue for break in every copy, one shared copy by goto. See docs/learnings/experiment/byte-counter-store-kept-out-of-the-delay-slot.md.",
+  "by": "manual-6591b572f17d4d65",
+  "created_at": 1798266008.301969,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_80106A90",
+  "text": "Waits for the app update, not for more C. Plain C (saved attempt scoring 560: dst = (s32 *)0x80300000; fp = (void (*)(void))0x80300000; fp();) equals the target everywhere except 0x80106B0C-0x80106B18 `lui $a0,0x8030; jalr $a0; nop; nop` (the D_80300000 rows are only address against symbol). func_80268E6C, which the refusal named, does not show how: its C is D_80030EE0[arg0](arg1), a pointer loaded from a table (`lw $v0; jalr $v0`, slot filled, one jalr, no second nop). Forms of the last call judged this session under the function's own profile: through a static inline that takes the pointer 560, return fp() 560, fp passed to itself 760, inline taking the address and passing it 760, &D_80300000 called 850, extern void func_80300000(void) 850: every constant callee becomes lui $at; jalr $at; nop (or jal), never $a0, never a second nop. The refusal is fixed by decompdecomp #9909 (merged 26 Dec, `jalr R; nop; nop` is one form); the running app started before it. After the app is updated and restarted, call needs_inline_asm with evidence [{\"at\":[\"0x80106B0C-0x80106B18\"],\"reason\":\"never_emitted\",\"why\":\"asm(li $4,0x80300000; jalr $4; nop) in reorder mode: GCC 2.8.1 folds a constant callee to $at and leaves one nop\"}]. Do not search for more C.",
+  "by": "manual-27ddcdbf4fe24ae2",
+  "created_at": 1798267523.549362,
+  "score_before": 355,
+  "score_after": 355
  }
 ]
