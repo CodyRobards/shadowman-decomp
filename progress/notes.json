@@ -115831,15 +115831,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4ef2ea0a504ef9270027b50b7d6ef8853300b9cd278626ff0a371b9bdfd2e4c3"
  },
  {
-  "function": "func_8023A8A0",
-  "text": "Current rechecked best remains revision 8deef561730596ad8614, score 3375. Six local repairs were all neutral or worse: join_tail_arm_split 3760, source_variable_reuse 5168 (uses var_v0 for sp20 and corrupts later multiplies), s32 arg1 4909; nested_and_if, staged_narrow_store, copy_back_set unchanged. First remaining mismatch is the sp28 range/tag check: candidate emits `sltiu v0,t0,2`, while target branches directly on t0 and has an extra `addiu v0,zero,1` on one path. Next step: rewrite the `sp28 == 0 || sp28 == 1` tagging logic as direct comparisons/if-else to remove the sltiu and recover the target branch layout.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796667705.201705,
-  "score_before": 9134,
-  "score_after": 3375,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
- },
- {
   "function": "func_80285D10",
   "text": "Rechecked revision 885522a242216ddf69a6 at score 4080. Local probes: func_80272100 int prototype 4475, signed u8 result 4580; nested if, u8 result, declaration order, and constant local were neutral. First remaining difference is the switch base: target loads D_00214EF8 for the jump table while the compiler names the generated table from D_8007AFF8/source switch. Next step: recover the actual 24-entry 0x214EF8 case mapping (or declare/use that table explicitly) before tuning arm bodies; current physical-order case labels are provisional.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -122903,15 +122894,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
  },
  {
-  "function": "func_8023A8A0",
-  "text": "Score-3375 baseline revision 3f6a86e8: replacing `if ((sp28 == 0) || (sp28 == 1)) { func_802364D0(temp_v0); }` with an explicit two-branch form (`if (sp28 == 0) goto sp_body; if (sp28 != 1) goto sp_end; sp_body: func_802364D0(temp_v0); sp_end:`) improved score 3375 -> 2905 (compile_variants variant 2; saved as revision dba1b8f09949d14dd308). This kills the candidate's `slti $v0,$t0,2` and produces the target's `beqz $t0 / addiu $v0,1 / bne $t0,$v0` pair. Variant 3 (switch case 0/1) gave 3575 (worse); volatile s32 sp28 gave 4069 (worse). Function is at max tries 3/3; resume from revision dba1b8f09949d14dd308. Remaining diff is dominated by regalloc/order (~76 rows), needs full local-declaration-order reconstruction.",
-  "by": "opencode-hy4-flash-4",
-  "created_at": 1796847969.6892412,
-  "score_before": 4069,
-  "score_after": 2905,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
- },
- {
   "function": "func_80248D18",
   "text": "Baseline candidate d2e15aea8b51feca0b93 = 3775 (413-instruction state machine, 83 diff rows). try_local_repairs 6 families all neutral/worse: compare_bias_fold 4175, comparison_sides 3810, guarded_body_scope 3775 (identical output), case_temporary_merge (merge position_3/__repair_phase_position), split_call_result, region_local_split (handle_2..4) \u2014 no score reported for latter families (max tries 3/3 reached first). Dominant diff is regalloc (target uses $s6 for object, candidate $s7; state $s3 vs $s0 in places) plus startTrack48D18 inline call setup: target loads track global into $v0, stores it, then `jal func_80231198; move $a0,$v0` (arg in delay slot); candidate loads straight into $a0 before the jal. finish/goto region also differs (target `beqz $s3,0x70` + lui/lbu D_8002DC50 guard; candidate uses beql and a j to 0x5f0). Next step: try passing player->track to func_80231198 in the helper, or reorder `__repair_*` local declarations to match register assignment.",
   "by": "opencode-hy4-flash-4",
@@ -123223,15 +123205,6 @@
   "created_at": 1796852727.0463915,
   "score_before": 700,
   "score_after": 700
- },
- {
-  "function": "func_8023A8A0",
-  "text": "Full target structure re-derived from assembly (444 insns, frame 0x58). Six func_8023648C reads before the D_800619D0 check: var_fp, var_s2, var_s6, sp1C(word@0x1C), sp18(word@0x18), sp14(word@0x14) \u2014 all sign-extended (sll/sra). The struct writes m38/m3A/m34 are lhu 0x16/0x1A/0x1E = LOW halves of words@0x14/0x18/0x1C, i.e. s->m38=(u16)sp14, s->m3A=(u16)sp18, s->m34=(u16)sp1C (GCC reloads the halfword from the spilled s32). Branch shapes: (1) magic check is a 2-case switch (bne v1,0x454D7063 with delay slt v0=magic1<v1 \u2192 range guard); (2) `if (sp28==0||sp28==1) func_802364D0(s4)` emitted as beqz t0->call / addiu v0,1 / bne t0,v0->skip; (3) sp28 dispatch: beqz->A24(s0=s2), beq 1->A2C(s0=0), default path computes fp*9 in its own block and jumps past the shared fp*9 at A30 \u2014 i.e. fp*9 is duplicated only in the default branch (use if/else-if/else with goto after, NOT a switch, and do NOT let GCC hoist a single computation). alloc: if(arg1) 80103878 else 801043F8(sum,2,0); s0=v1; m14=v1+0x54 etc. m2C section: m2C[0]=first count byte (sb in delay of next call), m2C[1]=next read byte (accessed via s0->m2C reload), m2C[4]=alloc(m2C[1]), var_s3=alloc(m32*(m2C[0]*6)). Loops: s1 counter, s2 byte offset +=0xC. My full rewrite scored 8199 vs saved best 2765 (rev fd8597e68614dd4f83a5) \u2014 regalloc/branch-layout differences throughout; the saved-best candidate still has unassigned unksp16/1A/1E and m2c goto scaffolding as its main structural defects. Next step: start from saved_best, replace only unksp16/unksp1A/unksp1E assignments with (u16)sp14/(u16)sp18/(u16)sp1C, keep everything else; then fix the sp28 dispatch shapes one at a time with compile_patch.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796853399.6405706,
-  "score_before": 2765,
-  "score_after": 2765,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
  },
  {
   "function": "func_80112470",
@@ -128022,15 +127995,6 @@
   "score_before": 1820,
   "score_after": 1820,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:24d9a4122044538cb5bc0ca847c712cf3503d54ed9d2eab584578c1d5852b2cc"
- },
- {
-  "function": "func_8023A8A0",
-  "text": "Clean rewrite rev 6bb364e8 scored 4195 vs saved 2765. Target stack: flag@0x28,size2@0x24,size1@0x20,reads4-6@0x1C/0x18/0x14,arg1@0x10. Clean had flag@0x14,reads@0x18/1C/20,sizes@24/28 (ascending decl order) and rotated regs: n0=$s7 want $fp, var_s0=$a0 want $s0. Tag test target: slt const<code in delay slot; clean code<const gave sltiu const-1. Discard call branched flag==0/flag==1 to shared call; clean || gave sltiu<2. m34=read@0x1C,m38=@0x14,m3A=@0x18.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796886537.964143,
-  "score_before": 2765,
-  "score_after": 2765,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
  },
  {
   "function": "func_80285D10",
@@ -138116,15 +138080,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e4f3f8110f597391355318d2e155d608fe6668fb8547889caf545a5cd5faea87"
  },
  {
-  "function": "func_8023A8A0",
-  "text": "Deeply stalled: ~100 attempts / 14 agents, best score 1535 (revision 29a006189e7cf986e5b0, rechecked 1535). All structural experiments tried in prior sessions (switch/flag restructuring, size-expression grouping, call reordering) regressed (1795-2320). 585+ known local-repair proposals exist; generation paused at budget, not exhausted. C is semantically complete but byte diff is large, likely many interacting register/scheduling issues. IMPORTANT: context v116 lacks `extern s32 D_800619D0;`; I added it to source to get a compiling baseline at 1535 \u2014 the saved candidate alone won't compile in this context. Fresh diff: target builds switch compare with lui $a0,0x454d / ori $a0,$a0,0x7063 then `move $v1,$v0`,`bne $v1,$a0`,`slt $v0,$a0,$v1`,`bnez` \u2014 a range/jump-table style dispatch; candidate uses `lui $v1` twice and chained `beq`/`bne`. Next: replace the `switch(tag)` with an explicit if/else or computed-goto so GCC emits the slt range check; then attack size/offset scheduling with compiler_passes (rtl/greg/sched2). Cached local-repair stages resume on next pass.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797499143.789565,
-  "score_before": 1535,
-  "score_after": 1535,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
- },
- {
   "function": "func_8026A828",
   "text": "Target dispatch (assembly lines 36-51): `addiu $v1,$s3,-0x2` (s3=type=a2); `sltiu $v0,$v1,0x1D`; `beqz $v0,.L8026AD40`; then `lui $v0,%hi(jtbl_20E290); addiu $v0,$v0,%lo(jtbl_20E290); sll $v1,$v1,2; addu $v1,$v1,$v0; lw $v0,0($v1); jr $v0; nop`. So it is a real computed-goto table with 29 entries, not a GCC switch. Our switch generates a table at the same address but with wrong entries (alternating case/default). ROM table first words at 0x20E290: 0026AA44, 0026A9E4, 0026AD40, 0026AD40, 0026AD40, 0026A8F0... (0x0026xxxx = physical; runtime 0x8026xxxx). 11 distinct case bodies seen in assembly: func_802968C0(4,0) [type2]; mode2; mode6; mode5(vec0=0); func_802968C0(7,0)/mode3/consts 0x20E304,308 [type10]; mode4; mode7(4 vec zeros); mode8(2 vec zeros); func_802968C0(24)/mode9 [type18]; func_802968C0(25)/mode10 [type30]; default at .L8026AD40=0x8026AD40. Our C's case values may be mis-assigned (ROM table suggests idx2/3/4=default). Follow accepted knowledge #30064771824: extern void *jtbl_20E290[]; goto *jtbl_20E290[idx]; keep[]={&&case...}; then fix table mapping and register diffs.",
   "by": "opencode-hy4-flash-13",
@@ -139562,15 +139517,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:87d044647b86a4b75bc73db13167c5d5ada1d665ee5ca528c2559515693718fc"
  },
  {
-  "function": "func_8023A8A0",
-  "text": "416 insns, best 1535. First mismatch row 32: target lui $a0,0x454d + ori 0x7063 + move $v1,$v0, then bne/slt/bnez chain; candidate lui $v1 twice + beq/bne. Target slt $v0,$a0,$v1 sits in bne delay slot and skips case2 when tag>0x454D7063. Flipping switch case order regressed to 2145. 39 differing rows total; deeply stalled (~100 attempts, 14 agents). Saved_best restored at rev 29a006189e7cf986e5b0.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797515257.2793238,
-  "score_before": 1535,
-  "score_after": 1535,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
- },
- {
   "function": "func_802341E4",
   "text": "Best 10: 2 register diffs at row 143; target loads tgt[1] into $f0, ours into $f1. First block matches; 356+ trials never beat 10.",
   "by": "opencode-hy4-flash-16",
@@ -139690,15 +139636,6 @@
   "created_at": 1797516626.7769315,
   "score_before": 7570,
   "score_after": 7570
- },
- {
-  "function": "func_8023A8A0",
-  "text": "Improved best from 1535 to 1030 by replacing `switch(tag){case 0x454D7063: func_8023A208(arg0,r); return; case 0x454D616E: flag=1; break;}` with `if (tag==0x454D7063){...return;} if (tag<0x454D7063 && tag==0x454D616E){flag=1;}`. Remaining 35-row diff: target [32] lui $a0,0x454d; [33] ori $a0,$a0,0x7063; [34] move $v1,$v0 (tag); [35] bne $v1,$a0,0xa8; [36] slt $v0,$a0,$v1 (delay slot); [42] bnez $v0,0xc0; [43] lui $v0,0x454d; [45] bne $v1,$v0,0xc0. Candidate has `lui $v1` (const1), `move $a0,$v0` (tag), `bne $a0,$v1`, and `lui $v0,0x454d` in the delay slot instead of slt. Later diff at rows 145-152: target `move $v1,$v0; move $s0,$v1; addiu $v0,$v1,0x54` vs candidate `move $s0,$v0; addiu $v0,$s0,0x54`. Try swapping comparison operand order (constant on left) or declaring tag at first assignment to change its pseudo priority.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797516630.14375,
-  "score_before": 1535,
-  "score_after": 1030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
  },
  {
   "function": "func_802DB808",
@@ -142925,15 +142862,6 @@
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:43f6d60d0f96d087c0051862bf8a6703d0025ce50a0a3eb18a1a53c76eb802d5"
  },
  {
-  "function": "func_8023A8A0",
-  "text": "Hand-off of func_8023A8A0: best 95 (19 differing rows) in best/8023A8A0_95.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $fp, $v0, 0x10 | sra $s7, $v0, 0x10\n  r | sra $s6, $v0, 0x10 | sra $s5, $v0, 0x10\n  r | sll $v0, $fp, 3 | sll $v0, $s7, 3\n  r | addu $v0, $v0, $fp | addu $v0, $v0, $s7\n  r | sll $v0, $fp, 3 | sll $v0, $s7, 3\n  r | addu $v0, $v0, $fp | addu $v0, $v0, $s7\n  r | sll $v0, $s6, 1 | sll $v0, $s5, 1\n  r | addu $v0, $v0, $s6 | addu $v0, $v0, $s5\n  r | addu $s7, $t0, $v0 | addu $fp, $t0, $v0\n  r | addu $s5, $s7, $v0 | addu $s6, $fp, $v0\n  r | addu $s3, $s5, $v0 | addu $s3, $s6, $v0\n  r | move $v1, $v0 | move $s0, $v0\n  r | move $v1, $v0 | move $s0, $v0\n  r | move $a0, $s4 | move $v1, $s0\n  r | move $s0, $v1 | move $a0, $s4\n  r | addu $v0, $v1, $s7 | addu $v0, $v1, $fp\n  r | addu $v0, $v1, $s5 | addu $v0, $v1, $s6\n  r | sh $fp, 0x30($s0) | sh $s7, 0x30($s0)\n  r | sh $s6, 0x36($s0) | sh $s5, 0x36($s0)\n\nRegister pairs (explain_regs.py):\n  $s7 where the target has $fp (6 rows):\n  why not $fp: $fp was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s6 (4 rows):\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $fp where the target has $s7 (3 rows):\n  why not $s7: $s7 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s6 where the target has $s5 (3 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s0 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 117 (0.60), pseudo 137 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 117 (0.60), pseudo 137 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 117 (0.60), pseudo 137 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 954 sets $a0 as argument 1 of the call to func_80232DD0 (insn 958), C lines 191, 217 while pseudo 293 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 655 puts a value computed from pseudo 240 into $a0 for the call to func_80103878 (insn 661), argument 1, C lines 151, 196, 199. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - one alloc local then obj = mem at the join: 445\n  - allocation straight into obj: 410 (only the v1/s0 split is missing)\n  - obj = mem = f()",
-  "by": "manual-410c1ec5df2c4ac5",
-  "created_at": 1798263904.503272,
-  "score_before": 1025,
-  "score_after": 95,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
- },
- {
   "function": "func_802D0B28",
   "text": "Solved except for one permission, not submitted. A typed rewrite is 0 in the isolated judge, with one declaration the user's rule forbids: `extern volatile s32 D_800458D0;` (RAM, not a hardware register). Without that word the same C is 6760. Evidence the original had it: in mode 0 the target stores D_800458D0 and loads it back in the next instruction, then loads it again before each of the 7 table reads, while D_80061A10 and D_8005E9F0 are not reloaded over the same stores, and the last reload passes the store to model+0x28 (so it is not aliasing). func_802D0868 (matched) declares it the same way. The rest: switch (arg2) with the cases in the order 2, 0, 1; `D_8005E9EC = func_80233CD8(arg0, arg1); if (D_8005E9EC == NULL) { D_8005E9EC = old; return 0; }`; every field written through D_80061A10-> and D_8005E9F0->; the unk10 (D_8007BF18) store before unk1C (D_800458E2) in both modes; mode 1's state byte is `switch (a->unk3E) { case 1: case 2: return f(arg0, arg1, 0); case 3: while (a->unk3E == 3) { func_8022265C(); } return f(arg0, arg1, 0); }` (gives the separate $s2 = 3). Next step: the user decides on the volatile.",
   "by": "manual-50721d2917e94734",
@@ -144315,14 +144243,6 @@
   "score_before": 43760,
   "score_after": 43760,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
- },
- {
-  "function": "func_8023A8A0",
-  "text": "Current candidate accidentally replaced with a comment after I submitted a placeholder compile, so the claim has no working source and its baseline is blocked. The previously documented best exact candidate is available in get_function(section=\"brief\"), score historical 13431, but this lease's source was overwritten. Review matched callee declarations in func_8023A8A0 brief; the prior prototype errors were identified for func_80104C50, func_80104DE0 and func_80104EB0. Need restore complete best candidate before any tuning.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795546138.8825645,
-  "score_before": 13431,
-  "score_after": 13431
  },
  {
   "function": "func_802BD70C",
@@ -147380,15 +147300,6 @@
   "score_before": 36608,
   "score_after": 36608,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:87d044647b86a4b75bc73db13167c5d5ada1d665ee5ca528c2559515693718fc"
- },
- {
-  "function": "func_8023A8A0",
-  "text": "Stopping for this session: the claim's source is a stub and restoring a working body needs a full rewrite of a 416-instruction function, which is beyond this session's low effort budget. Restore saved_best (score 11377) with get_candidate(base=\"saved_best\") first. Next step: check the matched callee prototypes (func_80103878, func_801043F8, func_8023648C, func_80104C50) and compile the full m2c-based body once with compile_and_diff.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795878376.9585683,
-  "score_before": 12682,
-  "score_after": 12682,
-  "handoff_inputs": "ef244968c9bd9db4475cdb2c1a3f8d806cb20ccfebe124679e226be49042a9d6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
  },
  {
   "function": "func_80285D10",
@@ -156308,15 +156219,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:21241f30158e7cd07bd6506f1490b54946956feb7951c625c2b4cf0eb0d9c45a"
  },
  {
-  "function": "func_8023A8A0",
-  "text": "Revision 8deef561730596ad8614 (3375) removes two spurious address arguments to func_8023648C; target a1/a2 only hold %hi bases for global counter accesses. Tag if-to-switch scored 4215, volatile mode reads 3489, volatile reader-result slots 5288 (frame 0x60 instead of 0x58). Tool released at max tries. Next step: replace the mode-one path's jump past initialization of temp2 with a mode dispatch that sets the entry count and computes temp_fp * 9 on every path (target .L8023AA24 and .L8023AA2C join before scale/add). Untried in this session.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796508982.7155159,
-  "score_before": 3430,
-  "score_after": 3375,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
- },
- {
   "function": "func_80248D18",
   "text": "Best revision 83ed7724169ffd1452e3 at 10910 has all three state handlers and the inner four-arm switch reconstructed. Ordered outer mode comparisons improved 11640\u219210910. Against 11640, scanning with state base + member offset gave 11145 and splitting the finish guard gave 11605. Tool automatically released at claim compile cap. Next step: inspect func_8026E698's actual register inputs and, if only a0 is read, change BOTH its declaration and call to one argument. Prototype-only change was rejected for excess call arguments. In target the null-entry case bypasses a1/a3 setup, evidence against their being required arguments. Case 2/3 audio calls also cross-jump into a shared tail too early; target retains separate 0x162/0x160 calls in each.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -160103,14 +160005,6 @@
   "score_after": 84181
  },
  {
-  "function": "func_8023A8A0",
-  "text": "Profile probe: this saved C scores 675 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771951",
-  "created_at": 1797910128.612008,
-  "score_before": 755,
-  "score_after": 675
- },
- {
   "function": "func_80291C08",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 19434 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 21805 under its own settings (the saved C: 460); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064772881",
@@ -160481,14 +160375,6 @@
   "created_at": 1797952458.3041117,
   "score_before": 200,
   "score_after": 165
- },
- {
-  "function": "func_8023A8A0",
-  "text": "Profile probe: this saved C scores 470 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (75 functions of this project were built with it), 755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771951",
-  "created_at": 1797952553.861234,
-  "score_before": 755,
-  "score_after": 470
  },
  {
   "function": "func_80224CFC",
@@ -162226,5 +162112,119 @@
   "created_at": 1796773035.7852204,
   "score_before": 205,
   "score_after": 205
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Current rechecked best remains revision 8deef561730596ad8614, score 3375. Six local repairs were all neutral or worse: join_tail_arm_split 3760, source_variable_reuse 5168 (uses var_v0 for sp20 and corrupts later multiplies), s32 arg1 4909; nested_and_if, staged_narrow_store, copy_back_set unchanged. First remaining mismatch is the sp28 range/tag check: candidate emits `sltiu v0,t0,2`, while target branches directly on t0 and has an extra `addiu v0,zero,1` on one path. Next step: rewrite the `sp28 == 0 || sp28 == 1` tagging logic as direct comparisons/if-else to remove the sltiu and recover the target branch layout.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796667705.201705,
+  "score_before": 9134,
+  "score_after": 3375,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Score-3375 baseline revision 3f6a86e8: replacing `if ((sp28 == 0) || (sp28 == 1)) { func_802364D0(temp_v0); }` with an explicit two-branch form (`if (sp28 == 0) goto sp_body; if (sp28 != 1) goto sp_end; sp_body: func_802364D0(temp_v0); sp_end:`) improved score 3375 -> 2905 (compile_variants variant 2; saved as revision dba1b8f09949d14dd308). This kills the candidate's `slti $v0,$t0,2` and produces the target's `beqz $t0 / addiu $v0,1 / bne $t0,$v0` pair. Variant 3 (switch case 0/1) gave 3575 (worse); volatile s32 sp28 gave 4069 (worse). Function is at max tries 3/3; resume from revision dba1b8f09949d14dd308. Remaining diff is dominated by regalloc/order (~76 rows), needs full local-declaration-order reconstruction.",
+  "by": "opencode-hy4-flash-4",
+  "created_at": 1796847969.6892412,
+  "score_before": 4069,
+  "score_after": 2905,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Full target structure re-derived from assembly (444 insns, frame 0x58). Six func_8023648C reads before the D_800619D0 check: var_fp, var_s2, var_s6, sp1C(word@0x1C), sp18(word@0x18), sp14(word@0x14) \u2014 all sign-extended (sll/sra). The struct writes m38/m3A/m34 are lhu 0x16/0x1A/0x1E = LOW halves of words@0x14/0x18/0x1C, i.e. s->m38=(u16)sp14, s->m3A=(u16)sp18, s->m34=(u16)sp1C (GCC reloads the halfword from the spilled s32). Branch shapes: (1) magic check is a 2-case switch (bne v1,0x454D7063 with delay slt v0=magic1<v1 \u2192 range guard); (2) `if (sp28==0||sp28==1) func_802364D0(s4)` emitted as beqz t0->call / addiu v0,1 / bne t0,v0->skip; (3) sp28 dispatch: beqz->A24(s0=s2), beq 1->A2C(s0=0), default path computes fp*9 in its own block and jumps past the shared fp*9 at A30 \u2014 i.e. fp*9 is duplicated only in the default branch (use if/else-if/else with goto after, NOT a switch, and do NOT let GCC hoist a single computation). alloc: if(arg1) 80103878 else 801043F8(sum,2,0); s0=v1; m14=v1+0x54 etc. m2C section: m2C[0]=first count byte (sb in delay of next call), m2C[1]=next read byte (accessed via s0->m2C reload), m2C[4]=alloc(m2C[1]), var_s3=alloc(m32*(m2C[0]*6)). Loops: s1 counter, s2 byte offset +=0xC. My full rewrite scored 8199 vs saved best 2765 (rev fd8597e68614dd4f83a5) \u2014 regalloc/branch-layout differences throughout; the saved-best candidate still has unassigned unksp16/1A/1E and m2c goto scaffolding as its main structural defects. Next step: start from saved_best, replace only unksp16/unksp1A/unksp1E assignments with (u16)sp14/(u16)sp18/(u16)sp1C, keep everything else; then fix the sp28 dispatch shapes one at a time with compile_patch.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796853399.6405706,
+  "score_before": 2765,
+  "score_after": 2765,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Clean rewrite rev 6bb364e8 scored 4195 vs saved 2765. Target stack: flag@0x28,size2@0x24,size1@0x20,reads4-6@0x1C/0x18/0x14,arg1@0x10. Clean had flag@0x14,reads@0x18/1C/20,sizes@24/28 (ascending decl order) and rotated regs: n0=$s7 want $fp, var_s0=$a0 want $s0. Tag test target: slt const<code in delay slot; clean code<const gave sltiu const-1. Discard call branched flag==0/flag==1 to shared call; clean || gave sltiu<2. m34=read@0x1C,m38=@0x14,m3A=@0x18.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796886537.964143,
+  "score_before": 2765,
+  "score_after": 2765,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Deeply stalled: ~100 attempts / 14 agents, best score 1535 (revision 29a006189e7cf986e5b0, rechecked 1535). All structural experiments tried in prior sessions (switch/flag restructuring, size-expression grouping, call reordering) regressed (1795-2320). 585+ known local-repair proposals exist; generation paused at budget, not exhausted. C is semantically complete but byte diff is large, likely many interacting register/scheduling issues. IMPORTANT: context v116 lacks `extern s32 D_800619D0;`; I added it to source to get a compiling baseline at 1535 \u2014 the saved candidate alone won't compile in this context. Fresh diff: target builds switch compare with lui $a0,0x454d / ori $a0,$a0,0x7063 then `move $v1,$v0`,`bne $v1,$a0`,`slt $v0,$a0,$v1`,`bnez` \u2014 a range/jump-table style dispatch; candidate uses `lui $v1` twice and chained `beq`/`bne`. Next: replace the `switch(tag)` with an explicit if/else or computed-goto so GCC emits the slt range check; then attack size/offset scheduling with compiler_passes (rtl/greg/sched2). Cached local-repair stages resume on next pass.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797499143.789565,
+  "score_before": 1535,
+  "score_after": 1535,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "416 insns, best 1535. First mismatch row 32: target lui $a0,0x454d + ori 0x7063 + move $v1,$v0, then bne/slt/bnez chain; candidate lui $v1 twice + beq/bne. Target slt $v0,$a0,$v1 sits in bne delay slot and skips case2 when tag>0x454D7063. Flipping switch case order regressed to 2145. 39 differing rows total; deeply stalled (~100 attempts, 14 agents). Saved_best restored at rev 29a006189e7cf986e5b0.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797515257.2793238,
+  "score_before": 1535,
+  "score_after": 1535,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Improved best from 1535 to 1030 by replacing `switch(tag){case 0x454D7063: func_8023A208(arg0,r); return; case 0x454D616E: flag=1; break;}` with `if (tag==0x454D7063){...return;} if (tag<0x454D7063 && tag==0x454D616E){flag=1;}`. Remaining 35-row diff: target [32] lui $a0,0x454d; [33] ori $a0,$a0,0x7063; [34] move $v1,$v0 (tag); [35] bne $v1,$a0,0xa8; [36] slt $v0,$a0,$v1 (delay slot); [42] bnez $v0,0xc0; [43] lui $v0,0x454d; [45] bne $v1,$v0,0xc0. Candidate has `lui $v1` (const1), `move $a0,$v0` (tag), `bne $a0,$v1`, and `lui $v0,0x454d` in the delay slot instead of slt. Later diff at rows 145-152: target `move $v1,$v0; move $s0,$v1; addiu $v0,$v1,0x54` vs candidate `move $s0,$v0; addiu $v0,$s0,0x54`. Try swapping comparison operand order (constant on left) or declaring tag at first assignment to change its pseudo priority.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797516630.14375,
+  "score_before": 1535,
+  "score_after": 1030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Hand-off of func_8023A8A0: best 95 (19 differing rows) in best/8023A8A0_95.c.\n\nRemaining rows (marker | target | candidate):\n  r | sra $fp, $v0, 0x10 | sra $s7, $v0, 0x10\n  r | sra $s6, $v0, 0x10 | sra $s5, $v0, 0x10\n  r | sll $v0, $fp, 3 | sll $v0, $s7, 3\n  r | addu $v0, $v0, $fp | addu $v0, $v0, $s7\n  r | sll $v0, $fp, 3 | sll $v0, $s7, 3\n  r | addu $v0, $v0, $fp | addu $v0, $v0, $s7\n  r | sll $v0, $s6, 1 | sll $v0, $s5, 1\n  r | addu $v0, $v0, $s6 | addu $v0, $v0, $s5\n  r | addu $s7, $t0, $v0 | addu $fp, $t0, $v0\n  r | addu $s5, $s7, $v0 | addu $s6, $fp, $v0\n  r | addu $s3, $s5, $v0 | addu $s3, $s6, $v0\n  r | move $v1, $v0 | move $s0, $v0\n  r | move $v1, $v0 | move $s0, $v0\n  r | move $a0, $s4 | move $v1, $s0\n  r | move $s0, $v1 | move $a0, $s4\n  r | addu $v0, $v1, $s7 | addu $v0, $v1, $fp\n  r | addu $v0, $v1, $s5 | addu $v0, $v1, $s6\n  r | sh $fp, 0x30($s0) | sh $s7, 0x30($s0)\n  r | sh $s6, 0x36($s0) | sh $s5, 0x36($s0)\n\nRegister pairs (explain_regs.py):\n  $s7 where the target has $fp (6 rows):\n  why not $fp: $fp was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s6 (4 rows):\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $fp where the target has $s7 (3 rows):\n  why not $s7: $s7 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s6 where the target has $s5 (3 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s0 where the target has $v1 (2 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 117 (0.60), pseudo 137 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 117 (0.60), pseudo 137 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 117 (0.60), pseudo 137 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 954 sets $a0 as argument 1 of the call to func_80232DD0 (insn 958), C lines 191, 217 while pseudo 293 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 655 puts a value computed from pseudo 240 into $a0 for the call to func_80103878 (insn 661), argument 1, C lines 151, 196, 199. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n\nTried (approach: score):\n  - one alloc local then obj = mem at the join: 445\n  - allocation straight into obj: 410 (only the v1/s0 split is missing)\n  - obj = mem = f()",
+  "by": "manual-410c1ec5df2c4ac5",
+  "created_at": 1798263904.503272,
+  "score_before": 1025,
+  "score_after": 95,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Current candidate accidentally replaced with a comment after I submitted a placeholder compile, so the claim has no working source and its baseline is blocked. The previously documented best exact candidate is available in get_function(section=\"brief\"), score historical 13431, but this lease's source was overwritten. Review matched callee declarations in func_8023A8A0 brief; the prior prototype errors were identified for func_80104C50, func_80104DE0 and func_80104EB0. Need restore complete best candidate before any tuning.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795546138.8825645,
+  "score_before": 13431,
+  "score_after": 13431
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Stopping for this session: the claim's source is a stub and restoring a working body needs a full rewrite of a 416-instruction function, which is beyond this session's low effort budget. Restore saved_best (score 11377) with get_candidate(base=\"saved_best\") first. Next step: check the matched callee prototypes (func_80103878, func_801043F8, func_8023648C, func_80104C50) and compile the full m2c-based body once with compile_and_diff.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795878376.9585683,
+  "score_before": 12682,
+  "score_after": 12682,
+  "handoff_inputs": "ef244968c9bd9db4475cdb2c1a3f8d806cb20ccfebe124679e226be49042a9d6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Revision 8deef561730596ad8614 (3375) removes two spurious address arguments to func_8023648C; target a1/a2 only hold %hi bases for global counter accesses. Tag if-to-switch scored 4215, volatile mode reads 3489, volatile reader-result slots 5288 (frame 0x60 instead of 0x58). Tool released at max tries. Next step: replace the mode-one path's jump past initialization of temp2 with a mode dispatch that sets the entry count and computes temp_fp * 9 on every path (target .L8023AA24 and .L8023AA2C join before scale/add). Untried in this session.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796508982.7155159,
+  "score_before": 3430,
+  "score_after": 3375,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Profile probe: this saved C scores 675 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (73 functions of this project were built with it), 755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771951",
+  "created_at": 1797910128.612008,
+  "score_before": 755,
+  "score_after": 675
+ },
+ {
+  "function": "func_8023A8A0",
+  "text": "Profile probe: this saved C scores 470 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (75 functions of this project were built with it), 755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771951",
+  "created_at": 1797952553.861234,
+  "score_before": 755,
+  "score_after": 470
  }
 ]

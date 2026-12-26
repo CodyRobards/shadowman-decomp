@@ -164,7 +164,6 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     obj->m1C = mem + size5;
     obj->m30 = a;
     obj->m32 = b;
-obj->m30 = a;
     obj->m36 = c;
     obj->m38 = f;
     obj->m3A = e;
