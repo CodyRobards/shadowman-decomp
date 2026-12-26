@@ -12502,15 +12502,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:8f423fdc2d35913ee9c86fea00bc260cd366411d767e93b0addacb269e2185be"
  },
  {
-  "function": "func_80295904",
-  "text": "Candidate source first full build measured 13179 (277/285 target insns); current recheck same. Local scalar-storage and explicit loop-backedge variants were worse (13184 and 13221); no improvement selected. Main mismatch is target frame -0x98 vs candidate -0xf0 and excess conversions/stack temporaries (target sw s0 at 0x70, candidate 0xd0; target lw a2 0x38, multiple cvt.s.w and swc1 0x68). Further work: fix incorrect declared function/global types and inspect assembly after correcting loop temporaries.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544779.838806,
-  "score_before": 13184,
-  "score_after": 13179,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
- },
- {
   "function": "func_802AA760",
   "text": "Inherited candidate was only a declaration. Rebuilt from guessed struct, but attempt had C89 declaration error. Corrected declarations and submitted a cleaner typed rewrite; it scored 16877 (target 300 instructions, candidate 280), worse than inherited historical 11200. Linker rejected invented C_2164xx constants; target uses raw 0x2164xx addresses. Major unresolved call mismatch: func_80299D50 target uses first three args (0x2D, stack vec*, stack vec*), then float bit pattern in a3, stack float at +0x10, int at +0x14; matched callee declaration disagrees and requires joint caller/callee investigation. Next step: return to saved_best m2c and use raw *(f32*)0x2164xx references, preserve six separate stack float locals at sp28/2C/30 and sp38/3C/40, and correct nested object offsets/call prototypes from assembly.",
   "by": "codex-gpt-6-luna-low-1",
@@ -65145,14 +65136,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8f423fdc2d35913ee9c86fea00bc260cd366411d767e93b0addacb269e2185be"
  },
  {
-  "function": "func_80295904",
-  "text": "Session stopped at low effort. The one compile I ran failed because I pasted the function body without the file header (macros sp30..sp60, extern declarations, and the sp[152] buffer were missing); it was a source error, not a measured score. Saved best remains 13179 (277/285 target insns), revision abc0286b21a71eccfafe. Next step: resend the full candidate including the header and declarations, then compare the frame: the target is -0x98 and the candidate is -0xf0, so cut the stack temporaries before changing FP expression order.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795876264.0341008,
-  "score_before": 13179,
-  "score_after": 13179
- },
- {
   "function": "func_802AA760",
   "text": "Not matched this session (claude-haiku-low-6). Why I stopped: the function is 1200 bytes (about 300 instructions, 0x70 frame, many float calls). My attempts only produced stubs: the minimal snippet scored 27187 (40 of 300 instructions). The inherited saved best (9840) is still the best. Data declarations: D_80036B1C, D_8007DB78, D_8007DB8C (unknown size; D_8007DB88 is used by the draft but not listed). Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the full control flow from the target assembly (the 0x216478..0x2164D8 float constants are raw addresses in the draft; load them from the ROM's literal pool, not guessed names) before tuning registers.",
   "by": "claude-haiku-low-6",
@@ -74437,14 +74420,6 @@
   "score_before": 12274,
   "score_after": 8479,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1d8bfeb80015938c1d82d9b96a60fb38ba061379846ceb2ac5ab3ce7d32717c1"
- },
- {
-  "function": "func_80295904",
-  "text": "Session attempt: my compile omitted the file header (D_80036960, D_8002C1B0, D_80074BB0, sp30..sp60 macros, extern declarations), so it failed to build; no score was measured. Saved best 13179 is unchanged. Next step: compile the saved candidate with the full header from get_function(section=\"work\") (the macros and externs are in its Current C block), then compare frame size (target -0x98 vs -0xf0) before touching FP order.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795960585.468916,
-  "score_before": 13179,
-  "score_after": 13179
  },
  {
   "function": "func_802C77B4",
@@ -106761,15 +106736,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e6c2928a4bb594b81d18ccbbe3218216d169c80c15123499112cb17efd359b7f"
  },
  {
-  "function": "func_80295904",
-  "text": "Revision 47aa1728400f064bfe18, verified 1936 (285 target vs 286 candidate, down from 9956). Claim auto-ended at 5/5. C now has signed rand()%32, whole vector copy, correct two-argument matrix builder and 11-argument draw call (six f32 plus RGBA and handle), and advances all three angles. Baseline has exact 0x98 frame. Inline two-pointer transform was 5287 with extra s7/0xa0 frame. Remaining: phase-1 texture selector uses $a2 then move $a0 rather than keeping state in $a0, first two point updates use $a2 instead of $a1, and render reloads z via mfc1 instead of lw plus some FP scheduling. Next step: rename the phase-entry state local separately from the loop state local, then compile variant using individually scoped point-base locals in the first two updates to compare integer register allocation.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796532949.2686331,
-  "score_before": 7824,
-  "score_after": 1936,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
- },
- {
   "function": "func_80245898",
   "text": "Verified 1260 \u2192 805 with the D_80030C5C lookup indexed by the signed word at arg0+0x2C. Preserve f0d0b2acaee7f1a8dfc7. Tool reported the claim no longer held after saving the improvement. Next step: make the outer iterator point at table entries and load each entry's sentinel before inner iteration. In ROM the two lw at offsets 0x16c/0x170 load the sentinel, then its link. The backedge jumps to 0x170 after processing a node, and the outer backedge jumps to 0x16c. The current while starts directly from *var_t0, puts the link load at the bottom, and branches to the wrong block.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -110372,14 +110338,6 @@
   "score_before": 12064,
   "score_after": 2951,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
- },
- {
-  "function": "func_80295904",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to avoid holding the claim idle. Saved best 13179 (candidate 47aa1728400f064bfe18). Next step: compile the saved candidate with the full header (the macros, externs and the sp[] buffer from get_function(section=\"work\")), and check the frame size (target -0x98 vs -0xf0) before touching the switch body.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623746.7057307,
-  "score_before": 1936,
-  "score_after": 1936
  },
  {
   "function": "func_802A241C",
@@ -119512,15 +119470,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
  },
  {
-  "function": "func_80295904",
-  "text": "Target order after loop-entry beqz: addiu $s2,$sp,0x30, lwc1 step, lui/addiu s6 (D_80075568), lui/addiu s5 (D_8007B360), s4=i*12+0x1400. Candidate emits addiu $s2 three rows late; rest identical. func_8029617C has the identical residual (score 60).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796856942.9925783,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
- },
- {
   "function": "func_8029BF94",
   "text": "Tried (not compiled, try budget 5/5): two untested spelling fixes for the last diffs at score 310 (275/275 insns, rev 569294be7dd0502dc9ea): (1) target emits raw `lui $v1, 0x8006` with NO relocation for the D_8005EA0C read/write \u2014 spell them as literal addresses: `u16 saved = *(u16 *)0x8005EA0E;` / `*(s32 *)0x8005EA0C = -1;` / restore `*(s32 *)0x8005EA0C = saved;` (encoding identical, drops the symbol relocations). (2) target loads the sound ID as `lui $v0,0x21; lh $a2,0x6bdc($v0)` \u2014 inline the deref in the call arg instead of a named temp: `sounds[emitter->index] = func_80109918(emitter, 127, *(s16 *)0x216BDC);`. Both edits are in my last submission attempt; apply them together and compile.",
   "by": "opencode-glm-5.3-flash-low-1",
@@ -123633,15 +123582,6 @@
   "score_before": 695,
   "score_after": 695,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:871e17bced76c73641c0e2f7c963a85635b1b835c725873f12443b6769463197"
- },
- {
-  "function": "func_80295904",
-  "text": "Score 60, only 2 reordered rows: target `addiu $s2,$sp,0x30` before `lui/lwc1 step (0x21588C)`, candidate computes it after. $s2 is &point (m is at sp+0x40 per target row159 `addiu $a1,$sp,0x40` at func_80239AEC call). Tried: f32 *mp=&m[0][0] assigned before step + used in call = 650 worse (mp allocated $s7, frame 0xa0); mp declared-unused = neutral 60. Local repairs neutral/worse.\n&m pointer mp before step (650 worse)\nframe 0x98->0xa0, extra $s7",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796884613.865174,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
  },
  {
   "function": "func_802A241C",
@@ -133410,15 +133350,6 @@
   "score_before": 3718,
   "score_after": 3718,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:73839a838ca4dc33420f2402362566b4faa3f87e408ff3a5c9ee7ca11af55c6a"
- },
- {
-  "function": "func_80295904",
-  "text": "Score 60 (99.7%), 285 insns match except one reordered addiu $s2,$sp,0x30 (target row 92 before step const load; candidate row 95). Twin func_8029617C stuck at identical 60/diff. Tried explicit Vec95904* pp: frame changed -0x98 to -0xa0 and regalloc shifted (scores 3115/3985). try_local_repairs variants: 830/95/60, none better. Saved best 8fa3e6763d329a06f2ef is correct C; needs a scheduling fix that moves &point computation before the step load without touching frame/regalloc.\nExplicit Vec95904* for point broke frame (-0x98 to -0xa0) and regalloc: 3115/3985; do-scope variants 830/95/60\nOnly diff: target addiu $s2,$sp,0x30 at row 92 before lui/lwc1 step; candidate at row 95",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797496650.7940104,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
  },
  {
   "function": "func_8029F170",
@@ -143511,5 +143442,74 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e6eac4ea77d4355119b32cef4086d4cab267d7bb5847ae7eccd9a33d858e4924"
+ },
+ {
+  "function": "func_80295904",
+  "text": "Candidate source first full build measured 13179 (277/285 target insns); current recheck same. Local scalar-storage and explicit loop-backedge variants were worse (13184 and 13221); no improvement selected. Main mismatch is target frame -0x98 vs candidate -0xf0 and excess conversions/stack temporaries (target sw s0 at 0x70, candidate 0xd0; target lw a2 0x38, multiple cvt.s.w and swc1 0x68). Further work: fix incorrect declared function/global types and inspect assembly after correcting loop temporaries.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544779.838806,
+  "score_before": 13184,
+  "score_after": 13179,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
+ },
+ {
+  "function": "func_80295904",
+  "text": "Session stopped at low effort. The one compile I ran failed because I pasted the function body without the file header (macros sp30..sp60, extern declarations, and the sp[152] buffer were missing); it was a source error, not a measured score. Saved best remains 13179 (277/285 target insns), revision abc0286b21a71eccfafe. Next step: resend the full candidate including the header and declarations, then compare the frame: the target is -0x98 and the candidate is -0xf0, so cut the stack temporaries before changing FP expression order.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795876264.0341008,
+  "score_before": 13179,
+  "score_after": 13179
+ },
+ {
+  "function": "func_80295904",
+  "text": "Session attempt: my compile omitted the file header (D_80036960, D_8002C1B0, D_80074BB0, sp30..sp60 macros, extern declarations), so it failed to build; no score was measured. Saved best 13179 is unchanged. Next step: compile the saved candidate with the full header from get_function(section=\"work\") (the macros and externs are in its Current C block), then compare frame size (target -0x98 vs -0xf0) before touching FP order.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795960585.468916,
+  "score_before": 13179,
+  "score_after": 13179
+ },
+ {
+  "function": "func_80295904",
+  "text": "Revision 47aa1728400f064bfe18, verified 1936 (285 target vs 286 candidate, down from 9956). Claim auto-ended at 5/5. C now has signed rand()%32, whole vector copy, correct two-argument matrix builder and 11-argument draw call (six f32 plus RGBA and handle), and advances all three angles. Baseline has exact 0x98 frame. Inline two-pointer transform was 5287 with extra s7/0xa0 frame. Remaining: phase-1 texture selector uses $a2 then move $a0 rather than keeping state in $a0, first two point updates use $a2 instead of $a1, and render reloads z via mfc1 instead of lw plus some FP scheduling. Next step: rename the phase-entry state local separately from the loop state local, then compile variant using individually scoped point-base locals in the first two updates to compare integer register allocation.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796532949.2686331,
+  "score_before": 7824,
+  "score_after": 1936,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
+ },
+ {
+  "function": "func_80295904",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to avoid holding the claim idle. Saved best 13179 (candidate 47aa1728400f064bfe18). Next step: compile the saved candidate with the full header (the macros, externs and the sp[] buffer from get_function(section=\"work\")), and check the frame size (target -0x98 vs -0xf0) before touching the switch body.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623746.7057307,
+  "score_before": 1936,
+  "score_after": 1936
+ },
+ {
+  "function": "func_80295904",
+  "text": "Target order after loop-entry beqz: addiu $s2,$sp,0x30, lwc1 step, lui/addiu s6 (D_80075568), lui/addiu s5 (D_8007B360), s4=i*12+0x1400. Candidate emits addiu $s2 three rows late; rest identical. func_8029617C has the identical residual (score 60).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796856942.9925783,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
+ },
+ {
+  "function": "func_80295904",
+  "text": "Score 60, only 2 reordered rows: target `addiu $s2,$sp,0x30` before `lui/lwc1 step (0x21588C)`, candidate computes it after. $s2 is &point (m is at sp+0x40 per target row159 `addiu $a1,$sp,0x40` at func_80239AEC call). Tried: f32 *mp=&m[0][0] assigned before step + used in call = 650 worse (mp allocated $s7, frame 0xa0); mp declared-unused = neutral 60. Local repairs neutral/worse.\n&m pointer mp before step (650 worse)\nframe 0x98->0xa0, extra $s7",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796884613.865174,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
+ },
+ {
+  "function": "func_80295904",
+  "text": "Score 60 (99.7%), 285 insns match except one reordered addiu $s2,$sp,0x30 (target row 92 before step const load; candidate row 95). Twin func_8029617C stuck at identical 60/diff. Tried explicit Vec95904* pp: frame changed -0x98 to -0xa0 and regalloc shifted (scores 3115/3985). try_local_repairs variants: 830/95/60, none better. Saved best 8fa3e6763d329a06f2ef is correct C; needs a scheduling fix that moves &point computation before the step load without touching frame/regalloc.\nExplicit Vec95904* for point broke frame (-0x98 to -0xa0) and regalloc: 3115/3985; do-scope variants 830/95/60\nOnly diff: target addiu $s2,$sp,0x30 at row 92 before lui/lwc1 step; candidate at row 95",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797496650.7940104,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
  }
 ]
