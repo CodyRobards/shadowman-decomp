@@ -40,12 +40,12 @@ void func_80251BD4(Arg *a0) {
                 s->state = 2;
             }
             break;
-        case 2:
+        case 5:
             if (*(f32 *)0x2032C8 < func_802369D8(D_8007558C, &obj->pos)) {
                 s->state = 4;
             }
             break;
-        case 3:
+        case 4:
             s->t -= D_80074BC0 * *(f32 *)0x2032CC;
             if (s->t <= 0.0f) {
                 s->t = 0.0f;
@@ -61,7 +61,7 @@ void func_80251BD4(Arg *a0) {
             obj->pos.y = s->pos.y + out.y;
             obj->pos.z = s->pos.z + out.z;
             break;
-        case 4:
+        case 3:
             s->t += D_80074BC0 * *(f32 *)0x2032D0;
             if (*(f32 *)0x2032D4 <= s->t) {
                 s->t = *(f32 *)0x2032D4;
@@ -75,7 +75,7 @@ void func_80251BD4(Arg *a0) {
             obj->pos.y = s->pos.y + out.y;
             obj->pos.z = s->pos.z + out.z;
             break;
-        case 5:
+        case 2:
             break;
     }
 }

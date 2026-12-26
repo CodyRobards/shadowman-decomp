@@ -11233,15 +11233,6 @@
   "score_after": null
  },
  {
-  "function": "func_80251BD4",
-  "text": "Blocked on data: the 6-way switch jumps through jtbl_2032B0, which isn't in project data (m2c fails; compiled C gets its own .rdata table, so linking reports .rdata+0x0/0x14/0x18 with no ROM address). Best attempt: revision fb8a909ab6aa4d99385c, score 5743 (141 vs 155 insns). Case bodies are reconstructed from the asm: case 0 (lh 0x7A), case 1 (0x7A==1 -> state 2), case 2 (func_802369D8 vs const 0x2032C8 -> state 4), case 3 (D_80074BC0*K1 subtraction, t<=0 copies s0+0xC..0x14 to s1+0x24..0x2C), case 4/5 (add/clamp), shared tail (3x3 matrix at s1+0x34 times vector, added to s0 vec). Entry const for func_80254840 is 0x471C4000 (40000.0f). Still wrong: frame is -0x40 with ra at 0x3C, s0-s3 saved; the candidate uses -0x48 and an extra s3. Next step: once jtbl_2032B0 is added to memory data, redraft via m2c and fix the case mapping from the table; before then, fix the frame size and saved-register set (s0,s1,s2 only, no s3).",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795537437.8054762,
-  "score_before": 13605,
-  "score_after": 5743,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
- },
- {
   "function": "func_8024B4B0",
   "text": "Best 3168. Signature change third arg to s32 worsened 4007\u21924177. Casting integer bits directly without prior assignment was an uninitialized temp; corrected separate assignment yielded 3168. Target prologue frame is 0x40 while candidate 0x38, with argument pointer/spill and callee-saved allocations mismatched. Next step: use a dedicated s32 value temp (separate from temp_v1, which is reused later for switch) and test call argument producer/lifetime, then inspect structured control flow.",
   "by": "codex-gpt-6-luna-low-4",
@@ -58877,14 +58868,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
-  "function": "func_80251BD4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is compiled with sn-n64-272-0004, not project default; try_compiler with sn-n64-281 yielded 5743 and is still far from target. The jump table D_002032B0 is not backed by project data, so machine draft generation failed; C switch creates a private .rdata table. Existing cases 0..4 and default do not match target sltiu state bound 6. Case 0 writes state 2 unconditionally because it clears the tested field immediately before reading it; likely deliberate. Function\u2019s best retained score 5612 / target-compiler probe 5743. Next step is to resolve target jump table and missing sixth case, then reduce vector temporary lifetime/frame.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795811464.9846354,
-  "score_before": 5612,
-  "score_after": 5612
- },
- {
   "function": "func_802D1544",
   "text": "Baseline 580; unused local/redundant i reset did not alter output; adding i into total regressed 895; preinitializing i=1 and while loop regressed 1330.\nNo improvement after move-on threshold. Significant mismatch remains first-loop branch shape/target and register allocation; baseline has 73 vs target 74 instructions.",
   "by": "codex-gpt-6-luna-low-7",
@@ -65179,15 +65162,6 @@
   "created_at": 1795855051.0183413,
   "score_before": 15710,
   "score_after": 15710
- },
- {
-  "function": "func_80251BD4",
-  "text": "Blocked on data, not C. The 6-way switch jumps through jtbl at D_002032B0, which is not in project data, so the machine draft fails and the compiled C gets a private .rdata table (linker reports .rdata+0x18/0x1C with no ROM address). Best: revision df05efe5ca7d037d8f05, score 5462 (142 vs 155 insns). Remaining diffs are frame size (0x48 vs 0x40) and s0/s1/s2 register assignment. Next step: add the jump table at D_002032B0 to project data (memory_regions.json overlay entry), then re-run the machine draft and retry the switch layout. Do not spend compiles tuning registers until the table exists.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795855096.45162,
-  "score_before": 5462,
-  "score_after": 5462,
-  "handoff_inputs": "c1f3d843b6a5f2386b9b7b2e16702d1731480eb5b57e256fa887fca0712a5fb1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
  },
  {
   "function": "func_80259F34",
@@ -73199,15 +73173,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8b2b406a2c7a5ea60cd419c37b15fade66a739afbd66651a2c453ad68059dc17"
  },
  {
-  "function": "func_80251BD4",
-  "text": "Verified baseline this session: score 5172 (142 vs 155 insns), revision 725c900affaeee5c9927. Blocked on data: the 6-way switch jump table D_002032B0 is not in project .rdata, so the compile shows linker diagnostics for .rdata+0x18/0x1C. The draft also misses the target's case 1/case 5 paths and the lh $v0,0x7a($s1) test; the 'do { ... } while (0)' copy in case 3 is a placeholder. Next step: import the jump table bytes near ROM 0x00203110 first, then rewrite the switch so the case 0/1 bodies match the lh/bnez/sw sequence before touching registers.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795946742.7955701,
-  "score_before": 5462,
-  "score_after": 5172,
-  "handoff_inputs": "c1f3d843b6a5f2386b9b7b2e16702d1731480eb5b57e256fa887fca0712a5fb1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
- },
- {
   "function": "func_80247F98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session: I only read the saved best (revision 25de950d685bfcffce30, historical 130) and did not compile. Handoff: the residual is at instruction ~93 (target `move $s0,$v0` before `mult`; candidate uses $v0 directly after func_80113AD0() % 3). Next step: try a hoisted `temp_s0` local so the modulo result is assigned before the float setup, and compile once to verify.",
   "by": "claude-haiku-low-8",
@@ -77623,15 +77588,6 @@
   "score_before": 1775,
   "score_after": 1775,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:55b71fdaffd3280434e9c767556803a3444133563f9d2a83279b251011fbda83"
- },
- {
-  "function": "func_80251BD4",
-  "text": "Rechecked saved best 5172. Two batches (12 total) of local repair variants: switch_layout, explicit loop backedge, branch orientation, address_temporary, constant_local, temporary_hoist; no improvement, several worse (up to 10107). Target assembly confirms jump table dispatch jtbl_2032B0; table missing from project data. Baseline frame is 0x48 with extra saved $s3 vs target 0x40 saving only $ra,$s2,$s1,$s0.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795964594.1308029,
-  "score_before": 5172,
-  "score_after": 5172,
-  "handoff_inputs": "c1f3d843b6a5f2386b9b7b2e16702d1731480eb5b57e256fa887fca0712a5fb1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
  },
  {
   "function": "func_8025EB34",
@@ -98392,14 +98348,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:25253a6ddeca0127f5bff1c172648431bdccdc66e4593431f1e4befdb9b5e922"
  },
  {
-  "function": "func_80251BD4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unmatched; blocked on data. Rechecked saved draft: 4383 (no change). Prior notes say the 6-way switch jump table D_002032B0 is missing from project .rdata, so the compile shows linker diagnostics, and the draft also misses case 1/case 5 paths. Stack frame also differs: target frame 0x40 with $ra at 0x3c, draft 0x48 with $s3 at 0x3c. Next step: define the jump table data (or confirm its extent) before tuning the frame or registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796286095.5410693,
-  "score_before": 4383,
-  "score_after": 4383
- },
- {
   "function": "func_80257DCC",
   "text": "Best candidate rev c8b8846ea8daec3251d3 (score 1430, 141 insns both sides, 37 differing rows). Fixed the case-0 structure from the saved draft (lh/sw index and sh $zero precede the func_8026E2F4 call; return inside the if). Remaining diff is the Quad copy from D_2037C8 to the stack: target loads with one addiu $t2 base (a3/t0/t1 order), ours uses addiu $t3 with t0/t1/t2, plus an extra target 'addiu $a2, $v0, %lo(D_2037C8)' at row 17 that our output lacks. Tried with no effect: *(s32*)((u8*)D_2037C8+12) for the case-2 arg (rev 5b43da8a...), and a Quad *src local copy (rev b414ad2f...). Untested next step: the extra addiu $a2 may mean the case-2 call passes &D_2037C8[k] via a register, so try a temporary pointer to D_2037C8 used both for the copy and the call argument.\nQuad copy via Quad *src local; case-2 arg via *(s32*)((u8*)D_2037C8+12). Both no effect on score.\n1430 unchanged, 37 differing rows",
   "by": "claude-haiku-low-38",
@@ -98757,15 +98705,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:09b1699023470ba23ca3a3d53dc9701a9faf874376cb79b560eb79d339d1fe27"
  },
  {
-  "function": "func_80251BD4",
-  "text": "Measured after compile: score 4383 (revision b99a04c9e7a6d0e0def6, same as saved best). Diffs: stack frame 0x48 vs target 0x40 (target saves ra at 0x3c, no separate 0x40 ra slot); missing lh 0x7a/bnez/li 1/li 2 block of case 0 (target has a conditional with lh $v0,0x7a($s1)); the jump table reference is missing and the linker reports .rdata+0x18 and +0x1C with no ROM address, so the switch jump table data is not mapped. Local repairs gave no progress.\nCompiled saved candidate; rechecked 4383; linker reports unmapped .rdata+0x18/+0x1C\nUnchanged at 4383; frame 0x48 vs 0x40 and switch layout differ",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796287646.5393612,
-  "score_before": 4383,
-  "score_after": 4383,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
- },
- {
   "function": "func_802747B0",
   "text": "Rejudged current saved best at 500. The only residual is target signed `div` versus candidate `divu` plus SN64 divide guard instructions. Prior signed-expression candidate scored 1655 (worse), emitted the signed opcode with guards and changed the downstream unsigned `/100` path. No further C-side route is evidenced; preserve current clean best.\nRecompiled the saved-best unsigned remainder unchanged; score 500 and same four residual instructions. Earlier signed remainder was judged at 1655 and retained guards.\nNo improvement; current best remains score 500.",
   "by": "codex-gpt-6-luna-low-20",
@@ -99024,15 +98963,6 @@
   "score_before": 1476,
   "score_after": 1476,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:410d91b29f129e6973f508e1bb3963af68bd309492a00bd73c4d2da8d190b09c"
- },
- {
-  "function": "func_80251BD4",
-  "text": "Compiled saved draft (rev b99a04c9e7a6d0e0def6): score 4383, unchanged. Blocked on data: the 6-way switch jump table jtbl_2032B0 is not in project .rdata, so the link reports .rdata+0x18/+0x1C with no ROM address. Frame also differs (target 0x40 with ra at 0x3c; draft 0x48 with s3 at 0x3c). Case 0 is missing the lh 0x7a / bnez / li 1 / li 2 block. Next step: add the jump table data to the project (or confirm its ROM address) before further C edits; until then the switch cases cannot match.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796288582.5998323,
-  "score_before": 4383,
-  "score_after": 4383,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
  },
  {
   "function": "func_8027F9B0",
@@ -101838,15 +101768,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:68fb93bbd2aff2b23227108e7c9629496b2e8bd04693e25459f790df9fbcda76"
  },
  {
-  "function": "func_80251BD4",
-  "text": "Current saved candidate verified at 4383 (71.7%, 142 vs 155 insns), revision 186827a1297b3b543c2d; target frame -0x40 while candidate -0x48. Compile confirms unresolved link refs .rdata+0x18 and .rdata+0x1C because switch jump table jtbl_2032B0 is absent from project data. Target table dispatch starts at 0x1c: loads state, bounds checks <6, jumps via jtbl_2032B0; case 0 target block at 0x28 reads lh 0x7a, branches, sets v1=1/2 then stores state, then clears s1+0x7a and checks it. Existing C switch doesn't recreate that duplicated case 0 flow and is missing target operations. No frame-only change can be evaluated cleanly until table/link issue is resolved. Move-on evidence: 6 prior compiles at this best and one recheck tied; 4/4 current policy threshold reached on next compile. Future: add/import 6-entry jump table data (ROM mapping for .rdata+0x18/+0x1C) and regenerate machine draft, then resolve case 0 flow; investigate frame -0x40 / saved s-reg set. Callee prototype advisory mismatch for func_80254840 is void caller vs matched s32 definition; inspect actual use/callers jointly before changing signatures.\n\nVerified candidate ties at 4383; switch jump table jtbl_2032B0 is absent, linker reports unresolved .rdata+0x18/+0x1C, and target case 0 flow is missing. See saved note for exact assembly and next steps.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796306002.0118742,
-  "score_before": 4383,
-  "score_after": 4383,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
- },
- {
   "function": "func_80243B08",
   "text": "Verified saved stub revision a3a2f7b8628b37d050d6 score 12877 (17/138), no diff change. Target assembly recovered: frame -0x30; s2=arg0; fields state +8, s3=+0xC, s0=+0x10; dispatch state <5 via jtbl_202858 at instructions 10-18, table missing from project data. Five case bodies span ~120 instructions and include calls func_8022B588, func_8022B090, func_80245684, func_8023A0DC, func_802D0B28, func_80263020, func_80245614 and state/global updates. Case beginning at instr20 sets up D_8007DC30 calls; first completed block conditionally tests state flags, updates D_80070798 vector using s3 offsets 0x58/0x5C/0x60, calls func_8023A0DC then effect functions. Later block adjusts +0x38 timer and D_8002D488, sets state 3; final block checks globals D_80075B20 vs D_8002D48C, calls func_80245614 and sets state 2 or 4. Exact complete assembly is accessible through get_assembly pages 0,40,100. Repair needs actual case reconstruction and absent jump table, not register tuning. One compile rechecked identical stub; bounded repair budget exhausted.\n\nSaved stub rechecked at 12877/138; assembly confirms extensive five-case body absent and jtbl_202858 missing from project data. Full target assembly outline saved in function note; move on.",
   "by": "codex-gpt-6-luna-low-20",
@@ -101962,15 +101883,6 @@
   "score_before": 3816,
   "score_after": 3816,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:25253a6ddeca0127f5bff1c172648431bdccdc66e4593431f1e4befdb9b5e922"
- },
- {
-  "function": "func_80251BD4",
-  "text": "Tried three independent local variants from cb8ffd49f2e83272be5b. Swapping case-0 stores and localizing D_80074BC0 worsened scores (5468 and 5078); reversing the condition emitted no source change (4383). Baseline remains 4383 with 84 mismatch sites. Target frame is -0x40 vs candidate -0x48, and link diagnostics show unresolved .rdata+0x18/+0x1C switch-table references.\nThree local repair variants; no improvement.\nCurrent baseline score 4383; 0x48 candidate frame vs target 0x40.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796306978.7685883,
-  "score_before": 4383,
-  "score_after": 4383,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
  },
  {
   "function": "func_80243B08",
@@ -102096,14 +102008,6 @@
   "score_before": 7203,
   "score_after": 1995,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:a3a4ae34368f2907d33525b767766ff5c9bdb51cd92a7faa76c33652290df8f7"
- },
- {
-  "function": "func_80251BD4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Selected saved best 4a4683c24d265907b063, historical score 4383. No applicable untried local repairs for switch-arm stores or frame narrowing. Existing handoff confirms jump table jtbl_2032B0 is absent and unresolved, with prior variants mostly exhausted; preserve best pending table recovery.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796307914.6408622,
-  "score_before": 4383,
-  "score_after": 4383
  },
  {
   "function": "func_802668BC",
@@ -102683,14 +102587,6 @@
   "created_at": 1796313707.546145,
   "score_before": 12114,
   "score_after": 12114
- },
- {
-  "function": "func_80251BD4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited candidate historical score 4383; switch table jtbl_2032B0 absent from imported data, unresolved, prior variants and 15 local repairs exhausted. Next step: recover/import jump-table bytes, restore case 1 and case 5 paths, then address target 0x40 frame vs draft 0x48.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796313762.957184,
-  "score_before": 4383,
-  "score_after": 4383
  },
  {
   "function": "func_802536E8",
@@ -143511,5 +143407,109 @@
   "created_at": 1796238860.568872,
   "score_before": 1997,
   "score_after": 1997
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "Blocked on data: the 6-way switch jumps through jtbl_2032B0, which isn't in project data (m2c fails; compiled C gets its own .rdata table, so linking reports .rdata+0x0/0x14/0x18 with no ROM address). Best attempt: revision fb8a909ab6aa4d99385c, score 5743 (141 vs 155 insns). Case bodies are reconstructed from the asm: case 0 (lh 0x7A), case 1 (0x7A==1 -> state 2), case 2 (func_802369D8 vs const 0x2032C8 -> state 4), case 3 (D_80074BC0*K1 subtraction, t<=0 copies s0+0xC..0x14 to s1+0x24..0x2C), case 4/5 (add/clamp), shared tail (3x3 matrix at s1+0x34 times vector, added to s0 vec). Entry const for func_80254840 is 0x471C4000 (40000.0f). Still wrong: frame is -0x40 with ra at 0x3C, s0-s3 saved; the candidate uses -0x48 and an extra s3. Next step: once jtbl_2032B0 is added to memory data, redraft via m2c and fix the case mapping from the table; before then, fix the frame size and saved-register set (s0,s1,s2 only, no s3).",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795537437.8054762,
+  "score_before": 13605,
+  "score_after": 5743,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is compiled with sn-n64-272-0004, not project default; try_compiler with sn-n64-281 yielded 5743 and is still far from target. The jump table D_002032B0 is not backed by project data, so machine draft generation failed; C switch creates a private .rdata table. Existing cases 0..4 and default do not match target sltiu state bound 6. Case 0 writes state 2 unconditionally because it clears the tested field immediately before reading it; likely deliberate. Function\u2019s best retained score 5612 / target-compiler probe 5743. Next step is to resolve target jump table and missing sixth case, then reduce vector temporary lifetime/frame.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795811464.9846354,
+  "score_before": 5612,
+  "score_after": 5612
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "Blocked on data, not C. The 6-way switch jumps through jtbl at D_002032B0, which is not in project data, so the machine draft fails and the compiled C gets a private .rdata table (linker reports .rdata+0x18/0x1C with no ROM address). Best: revision df05efe5ca7d037d8f05, score 5462 (142 vs 155 insns). Remaining diffs are frame size (0x48 vs 0x40) and s0/s1/s2 register assignment. Next step: add the jump table at D_002032B0 to project data (memory_regions.json overlay entry), then re-run the machine draft and retry the switch layout. Do not spend compiles tuning registers until the table exists.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795855096.45162,
+  "score_before": 5462,
+  "score_after": 5462,
+  "handoff_inputs": "c1f3d843b6a5f2386b9b7b2e16702d1731480eb5b57e256fa887fca0712a5fb1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "Verified baseline this session: score 5172 (142 vs 155 insns), revision 725c900affaeee5c9927. Blocked on data: the 6-way switch jump table D_002032B0 is not in project .rdata, so the compile shows linker diagnostics for .rdata+0x18/0x1C. The draft also misses the target's case 1/case 5 paths and the lh $v0,0x7a($s1) test; the 'do { ... } while (0)' copy in case 3 is a placeholder. Next step: import the jump table bytes near ROM 0x00203110 first, then rewrite the switch so the case 0/1 bodies match the lh/bnez/sw sequence before touching registers.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795946742.7955701,
+  "score_before": 5462,
+  "score_after": 5172,
+  "handoff_inputs": "c1f3d843b6a5f2386b9b7b2e16702d1731480eb5b57e256fa887fca0712a5fb1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "Rechecked saved best 5172. Two batches (12 total) of local repair variants: switch_layout, explicit loop backedge, branch orientation, address_temporary, constant_local, temporary_hoist; no improvement, several worse (up to 10107). Target assembly confirms jump table dispatch jtbl_2032B0; table missing from project data. Baseline frame is 0x48 with extra saved $s3 vs target 0x40 saving only $ra,$s2,$s1,$s0.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795964594.1308029,
+  "score_before": 5172,
+  "score_after": 5172,
+  "handoff_inputs": "c1f3d843b6a5f2386b9b7b2e16702d1731480eb5b57e256fa887fca0712a5fb1:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unmatched; blocked on data. Rechecked saved draft: 4383 (no change). Prior notes say the 6-way switch jump table D_002032B0 is missing from project .rdata, so the compile shows linker diagnostics, and the draft also misses case 1/case 5 paths. Stack frame also differs: target frame 0x40 with $ra at 0x3c, draft 0x48 with $s3 at 0x3c. Next step: define the jump table data (or confirm its extent) before tuning the frame or registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796286095.5410693,
+  "score_before": 4383,
+  "score_after": 4383
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "Measured after compile: score 4383 (revision b99a04c9e7a6d0e0def6, same as saved best). Diffs: stack frame 0x48 vs target 0x40 (target saves ra at 0x3c, no separate 0x40 ra slot); missing lh 0x7a/bnez/li 1/li 2 block of case 0 (target has a conditional with lh $v0,0x7a($s1)); the jump table reference is missing and the linker reports .rdata+0x18 and +0x1C with no ROM address, so the switch jump table data is not mapped. Local repairs gave no progress.\nCompiled saved candidate; rechecked 4383; linker reports unmapped .rdata+0x18/+0x1C\nUnchanged at 4383; frame 0x48 vs 0x40 and switch layout differ",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796287646.5393612,
+  "score_before": 4383,
+  "score_after": 4383,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "Compiled saved draft (rev b99a04c9e7a6d0e0def6): score 4383, unchanged. Blocked on data: the 6-way switch jump table jtbl_2032B0 is not in project .rdata, so the link reports .rdata+0x18/+0x1C with no ROM address. Frame also differs (target 0x40 with ra at 0x3c; draft 0x48 with s3 at 0x3c). Case 0 is missing the lh 0x7a / bnez / li 1 / li 2 block. Next step: add the jump table data to the project (or confirm its ROM address) before further C edits; until then the switch cases cannot match.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796288582.5998323,
+  "score_before": 4383,
+  "score_after": 4383,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "Current saved candidate verified at 4383 (71.7%, 142 vs 155 insns), revision 186827a1297b3b543c2d; target frame -0x40 while candidate -0x48. Compile confirms unresolved link refs .rdata+0x18 and .rdata+0x1C because switch jump table jtbl_2032B0 is absent from project data. Target table dispatch starts at 0x1c: loads state, bounds checks <6, jumps via jtbl_2032B0; case 0 target block at 0x28 reads lh 0x7a, branches, sets v1=1/2 then stores state, then clears s1+0x7a and checks it. Existing C switch doesn't recreate that duplicated case 0 flow and is missing target operations. No frame-only change can be evaluated cleanly until table/link issue is resolved. Move-on evidence: 6 prior compiles at this best and one recheck tied; 4/4 current policy threshold reached on next compile. Future: add/import 6-entry jump table data (ROM mapping for .rdata+0x18/+0x1C) and regenerate machine draft, then resolve case 0 flow; investigate frame -0x40 / saved s-reg set. Callee prototype advisory mismatch for func_80254840 is void caller vs matched s32 definition; inspect actual use/callers jointly before changing signatures.\n\nVerified candidate ties at 4383; switch jump table jtbl_2032B0 is absent, linker reports unresolved .rdata+0x18/+0x1C, and target case 0 flow is missing. See saved note for exact assembly and next steps.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796306002.0118742,
+  "score_before": 4383,
+  "score_after": 4383,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "Tried three independent local variants from cb8ffd49f2e83272be5b. Swapping case-0 stores and localizing D_80074BC0 worsened scores (5468 and 5078); reversing the condition emitted no source change (4383). Baseline remains 4383 with 84 mismatch sites. Target frame is -0x40 vs candidate -0x48, and link diagnostics show unresolved .rdata+0x18/+0x1C switch-table references.\nThree local repair variants; no improvement.\nCurrent baseline score 4383; 0x48 candidate frame vs target 0x40.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796306978.7685883,
+  "score_before": 4383,
+  "score_after": 4383,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b323286b201f7dc478a70eb8e26969f49dd08d853422e934d65159fd63fb7051"
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Selected saved best 4a4683c24d265907b063, historical score 4383. No applicable untried local repairs for switch-arm stores or frame narrowing. Existing handoff confirms jump table jtbl_2032B0 is absent and unresolved, with prior variants mostly exhausted; preserve best pending table recovery.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796307914.6408622,
+  "score_before": 4383,
+  "score_after": 4383
+ },
+ {
+  "function": "func_80251BD4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited candidate historical score 4383; switch table jtbl_2032B0 absent from imported data, unresolved, prior variants and 15 local repairs exhausted. Next step: recover/import jump-table bytes, restore case 1 and case 5 paths, then address target 0x40 frame vs draft 0x48.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796313762.957184,
+  "score_before": 4383,
+  "score_after": 4383
  }
 ]
