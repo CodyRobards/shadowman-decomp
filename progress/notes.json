@@ -11616,15 +11616,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:980c8fe5404515dbe0bdb798e9ac7b4ab31c0cb02b951cf71ee3e4e65cc7542d"
  },
  {
-  "function": "func_80297F98",
-  "text": "Target prologue saves arg0 in s2, uses s2 throughout, and reserves 0x58; current candidate accesses arg0 directly and allocates 0x58 but has different saved register/FPU layout. Target uses D_8007DB88+4, confirming D_8007DB8C equate is likely address-correct. Inspect function declaration/object fields and delay-slot floating operations. The attempted change to D_8007DB88[1] inserted byte loads and was discarded.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795539410.8202858,
-  "score_before": 4763,
-  "score_after": 4527,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
- },
- {
   "function": "func_80285930",
   "text": "Tried one hand-written stub (handles the D_800458F0 == 1 / == 0 branches and the D_80033CE0 reset): 11398 (15.5%), worse than saved best 2706. The machine draft is an m2c output with bogus 0x214EC0-style addresses and misses most of the 135-instruction control flow (func_8026E2F4 calls, f20 saves, the second D_80033CE0 block). Next step: rebuild the full body from the assembly (get_assembly), starting from the saved best 2706 via get_candidate(base=\"saved_best\") rather than the draft.",
   "by": "claude-haiku-low-6",
@@ -64918,15 +64909,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d16a43b21b2e91b886b2fed16192b7ee60b394b9e50bfe3814727abbb79fb427"
  },
  {
-  "function": "func_80297F98",
-  "text": "Stopping for this session at low effort. The m2c draft is far off (63% match, score 4982, saved best 3820). It uses raw integer addresses (0x215964-0x21597C) as float pointers and wrong saved-register layout. Fixing it needs real named globals for those addresses and a rewritten arg0 register flow, which is more than this session's budget. Next step: restore saved_best (3820), replace raw addresses with named globals, and make arg0 live in $s2 across the calls.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795862670.2397358,
-  "score_before": 4982,
-  "score_after": 4982,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
- },
- {
   "function": "func_8029BCE4",
   "text": "Releasing now: the stub rewrite (56 of 135 target insns, score 10075) cannot get closer to the target without rebuilding the full control flow, and that is beyond this low-effort session. Saved best (5579) remains the baseline. Target frame is -0x50 (s0/s1/ra saved at 0x40/0x44/0x48); candidate uses -0x20. Target fills sp+0x30..0x3F with four byte-replicated words in a 4-iteration loop, then makes the call to func_8021E990 with 13 arguments, one of which is computed as temp_a0 + var_v1_2*0x10. Declare D_8007DB78 as extern u8[] in the source. Next step: start from the saved best and fix the frame size and the sp+0x30 fill loop before the float math.",
   "by": "claude-haiku-low-2",
@@ -72817,15 +72799,6 @@
   "score_after": 2690
  },
  {
-  "function": "func_80297F98",
-  "text": "Rewrote the m2c draft with plain pointer casts and no goto. Scored 3565 (73.5%), worse than saved best 3235, so saved best remains baseline. First mismatch: target keeps arg0 in $s2 (saved at 0x38($sp)); ours uses $s1 (0x34($sp)). Target uses c.le.s $f1,$f0 + bc1tl where ours has c.lt.s $f0,$f1 + bc1fl. Next step: restore saved_best (3235), force arg0 into $s2 with a 0x38 save slot, and flip the first comparison to c.le.s form.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795949450.6522696,
-  "score_before": 3820,
-  "score_after": 3565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
- },
- {
   "function": "func_8029BCE4",
   "text": "Unmatched. No valid score measured this session; my one test compile was a trimmed body missing the M2C_FIELD macros, so it failed to build (my error). The saved draft (a343b77) is still the baseline. The draft is m2c output with literal addresses and a -0x98 frame from an sp[80] array. Next step: restore saved_best, shrink the buffer to the four words at sp+0x30..0x3F to get the -0x50 frame, then recompile before any register tuning.",
   "by": "claude-haiku-low-4",
@@ -74041,15 +74014,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b4c5774a50858efe051abfd2fb9a13a2263f2ad71917ab77f7b4131fe9ad6ecb"
- },
- {
-  "function": "func_80297F98",
-  "text": "Saved best rechecked at score 3235. Ad hoc full rewrite scored 3325 and was discarded. Local-repair alternatives yielded no improvement (one regional target_call_arity alternative is 3800); saved best retained. Leading mismatch is float compare/control flow: target c.le.s $f1,$f0 then bc1tl, while draft has c.lt.s $f0,$f1 then bc1fl. Target repeatedly converts an s32 value via trunc.w.s into $v1 and reserves arg0 as $s2 saved at sp+0x38; several changed approaches disturbed conventions and scored worse.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795955031.747553,
-  "score_before": 3565,
-  "score_after": 3315,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
  },
  {
   "function": "func_80283660",
@@ -102819,15 +102783,6 @@
   "score_after": 1070
  },
  {
-  "function": "func_80297F98",
-  "text": "Tried a clean rewrite (no goto/__repair_rows) with the c.le.s/bc1tl layout: `if (!(*(f32*)0x215968 <= temp_fv0_2)) v=(s32)f; else v=(s32)(f-C)|0x80000000;`. Compiles, but scores 5526 (worse than saved 3235). Raw (s8*) offset accesses make arg0 land in $s1 instead of $s2, and the stack slots move. Also the call-site sp10/sp20 handling differs. Next step: keep the saved best's M2C_FIELD-style struct for arg0 so it lives in $s2, then change only the branch to the c.le.s form via compile_patch on the saved revision 568e770255be9cd6cda7.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796354821.6204925,
-  "score_before": 5526,
-  "score_after": 5526,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
- },
- {
   "function": "func_80108630",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 13483 unchanged (rechecked). Blocker: the switch dispatches through jtbl_1005A0 and jtbl_1005C0, whose bytes at 0x1005A0 and 0x1005C0 are not in the project, so the switch arms can't be drafted. The current draft also fails to compile in the draft check (undeclared D_8004DF20 and jtbl_1005C0 in the m2c context). No compiles run this session. Next step: import the table bytes at 0x1005A0 and 0x1005C0 (memory_regions or equivalent), regenerate the m2c draft, then compile the switch arms.",
   "by": "claude-haiku-low-38",
@@ -107637,15 +107592,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
  },
  {
-  "function": "func_80297F98",
-  "text": "Clean rewrite: 3235 -> 752 (rev f2c8111ff21d2c7e6ac9, saved). Typed particle struct (pos vec @0, f32 0xC/0x10/0x14/0x24/0x30/0x4C/0x50/0x54), static inline ftou for the 0x215968 u32 conversion, pos = arg0->pos struct copy, explicit `i=0; if (i<count) { f32 base=spread; f32 life=*(f32*)0x215974; do {...} while(i<count);}`. p->unk30 = func_8022EBE8(const), p->unk24 = rand%360. Remaining: GCC hoists the 360 magic 0xB60B60B7 into $s5 (target recomputes in loop), so frame is 0x60 not 0x58; lui s4/lwc1 f20 order. Tried: direct %360, r=%360, life declared separately, for loop (worse 1506), pointer local for vel (762). Next step: make the loop body's RTL larger so loop.c leaves the magic in place, e.g. a static inline that spawns one particle (velocity setup + func_80296BC0 + field init).",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796522850.059615,
-  "score_before": 1439,
-  "score_after": 752,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
- },
- {
   "function": "func_8029BCE4",
   "text": "3187 -> 290. Adapted matched twin func_8029BA98 (same structs/prototypes), added u8 color[4][4] filled by a u32-counter loop, and static inline u32-conversion helpers for the 0x215BCC/0x215BD0 constants. Only diff: target copies the first conversion result `move $a0,$v1` (in both arms) before the fill loop and uses $v1 as the color pointer; we keep the value in $v1 and the pointer in $a0. Identical output (290) from: s32 key copy reassigned in loop, u8 c local in loop, inline fill()/fade() helpers, u8 a.\ns32 key copy, u8 c in loop, inline fill and fade helpers, u8 a\nidentical 290",
   "by": "claude-sonnet-5-5-low-1",
@@ -109707,15 +109653,6 @@
   "created_at": 1796565404.6529849,
   "score_before": 1201,
   "score_after": 1201
- },
- {
-  "function": "func_80297F98",
-  "text": "Baseline rev 3bf41aa9 score 455 (96.6%): ONLY diff is the %360 block: target loads magic 0xB60B60B7 in $v1 at use site and mults $v0 (raw call result) directly; saved C uses `short r` temp so GCC sign-extends (sll/sra $a1) before mult, cascading regalloc differences for 14 rows. Tried (all worse): s32 r temp -> 697 (GCC hoists magic lui/ori into callee-saved $s4 before loop, frame 0x58->0x60, D_80036D90 hi moves to $s5); direct `p->unk24=func_80113AD0()%360` -> 697 same hoist; block-local `{s32 t=func...(); ...t%360}` both init forms -> 697 same hoist; s16 return prototype -> 1137 (caller still sign-extends + hoist). Next step: anti-hoist spelling that keeps dividend as a variable pseudo (like short case, which does NOT hoist) but full-word: e.g. u32 temp with (s32) cast at use, declared at function scope, or break loop-invariance of divisor; or change the artificial do{}while(0) loop scaffolding to a plain for/do-while and retest s32 temp. Target modulo insns: lui $v1,0xb60b; ori; mult $v0,$v1; sra $a0,...; mfhi $a3; then cvt.s.w after mtc1, store to 0x24($s0) in jal func_8022EBE8 delay slot.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796565970.847741,
-  "score_before": 455,
-  "score_after": 455,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
  },
  {
   "function": "func_802823C4",
@@ -112146,15 +112083,6 @@
   "score_before": 22625,
   "score_after": 12701,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:699c4e9d5da57e96a1e3c9df694f800a8a82e1ce8f00626b673faa984553d7aa"
- },
- {
-  "function": "func_80297F98",
-  "text": "Rechecked saved best 455: residual is only %360 block plus 4 extra sll/sra rows from `short r` sign extension. Restore saved_best 3bf41aa90e0674fd452d. Tried removing `short r` and using direct `p->unk24 = func_80113AD0() % 360` -> score 697: full-word dividend stops sign-extension but GCC hoists 0xB60B60B7 lui/ori into callee-saved $s4 before loop, adds frame 0x58->0x60 and moves D_80036D90 hi to $s5. Local repair families on saved best (do_while_goto, loop_fence_unwrap, statement swap, call arity, index helper, guarded loop) did not improve; unwrapping inner do/while is score-neutral. Next step: anti-hoist spelling keeping raw $v0 dividend without loop-invariant magic hoist, e.g. make divisor non-invariant through a volatile-free helper whose result is loop-dependent, or an s32 temp scoped/scheduled inside a larger inlined spawn block. Note current claim was dropped after max tries.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796624819.2107887,
-  "score_before": 455,
-  "score_after": 455,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
  },
  {
   "function": "func_802823C4",
@@ -117280,15 +117208,6 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
- },
- {
-  "function": "func_80297F98",
-  "text": "Saved best is still rev 3bf41aa90e0674fd452d at 455. The only difference is in the %360 block. Tried and judged: prototype `s16 func_80113AD0` (1137); `(s16)call % 360` (1137); `s32 r` (697); direct `call % 360` (697). In the s32 forms, loop.c hoists the 0xB60B60B7 constant into s4 and D_80036D90 into s5, which makes the frame 0x60. With `short r` there is no hoist, but the sign extension adds sll/sra.\ns32 r and direct call % 360\nmagic constant hoisted to s4, score 697",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796748370.5699542,
-  "score_before": 455,
-  "score_after": 455,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
  },
  {
   "function": "func_8027C0EC",
@@ -124247,15 +124166,6 @@
   "score_before": 895,
   "score_after": 85,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
- },
- {
-  "function": "func_80297F98",
-  "text": "Best saved 455 (short r): extra sll/sra16 x2 around %360, magic in-loop. Tested worse: direct s32 (697), plain for (717), block-scoped s32 rr (697) - all hoist magic 0xB60B60B7 to s4 and D hi to s5, frame 0x60 vs target 0x58 (s4=D_80036D90 hi only, magic lui/ori v1 in loop). Rest matches.\ndirect/block s32 dividend and plain-for: magic hoisted, frame 0x60\nworse (697/717)",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796874609.585891,
-  "score_before": 455,
-  "score_after": 455,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
  },
  {
   "function": "func_802823C4",
@@ -131744,15 +131654,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:09ead3c18bdfd5bf773fa41d2e1cc06ac9c470ae9f95d8c41534140b4dce7081"
  },
  {
-  "function": "func_80297F98",
-  "text": "Auto-released at 4/4. Inherited 3bf41aa90e0674fd452d rechecked at 455: the only extra operations are two sign-extension pairs around the signed remainder. With a 32-bit random result SN64 emits the correct remainder arithmetic but hoists the magic constant to $s4, renumbers the data-base register and expands the frame from 0x58 to 0x60 (697). Spelling r - (r / 360) * 360 or using the matched u32 callee prototype left the 697 diff unchanged, and explicit s64 multiply-high scored 1357. Next step: use compiler_passes on a 32-bit remainder continuation to identify the first pass hoisting 0xB60B60B7, then test whether the translation unit's loop optimization setting explains the hoist.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797040751.295686,
-  "score_before": 455,
-  "score_after": 455,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
- },
- {
   "function": "func_80103660",
   "text": "Max tries auto-released after improving to 25, revision 651e3a905a65a86799e0. The earlier 40 candidate has an uninitialized aligned read in the else branch; the 25 candidate defines aligned on both paths. Keeping a shared aligned, with three staged assignments per loop, scored 95; copy-then-mask in either loop scored 135. Reusing dead shift for the first loop's intermediate fixed the entire first loop. The second loop still interchanges $v0/$v1 across five instructions at rows 75\u201381. Next step: apply the same shift-carrier substitution to the second loop's unique remaining `tmp = block->addr - 1; tmp += align; aligned = tmp & -align;`.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -134876,15 +134777,6 @@
   "score_before": 920,
   "score_after": 920,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
- },
- {
-  "function": "func_80297F98",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 72; 4 differing rows (1 branch target, 1 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lwc1 $f12, 0xc($s2)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mov.s $f21, $f20\n  = lui $s4, %hi(D_80036D90)\n> T:  | C: lwc1 $f12, 0xc($s2)\n  = lui $at, 0x21\n< T: lwc1 $f20, 0x5974($at) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest = score 10, revision 8062c5a2dd7257d06f8e, only diff: loop back-edge `bnez $v0` targets 0x120 vs target 0x128. Target runs `lui $at,0x215974; lwc1 $fs0,0x5974($at)` (life load) ONCE in preheader; candidate's loop starts at that load, so it runs each iteration. All 135 other instructions are byte-identical.\n\nTried and FAILED (do not repeat verbatim): moving `f32 life = *0x215974;` out of the do-loop (with for/do/while variants) \u2192 score 752. It hoists the load but cascades: stack grows 0x58\u21920x60, extra saved $s5, magic constant 0xB60B60B7 for `% 360` gets hoisted into $s4, D_80036D90 base moves to $s5. Direct literal loads `p->unk54 = *0x215974; p->unk50 = p->unk54;` scored 597.\n\nClosest alternative: declare `f32 life;` before the do-loop and assign `life = *((f32*)0x215974);` as the FIRST statement inside it \u2192 score 220, only 4 rendered rows differ: `lwc1 $f12,0xc($s2)` (inline_fn/arg0->unk0C) is scheduled BEFORE the life load instead of after; back-edge still 0x120. Next step: from saved_best (score 10), apply that declaration split AND reorder the first body statement so the arg0->unk0C load follows the life load; then try compiler_passes(greg/loop) to see which pseudo keeps the preheader label. Also try compile_variants(combine=true) with neutral edits.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797486848.5295508,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
  },
  {
   "function": "func_802B9940",
@@ -143511,5 +143403,113 @@
   "score_before": 40,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2ead7c4d3d7199b07aee0f8982dcccb5f4f9a088b1e8c1d4e8342003ccd68d5d"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Target prologue saves arg0 in s2, uses s2 throughout, and reserves 0x58; current candidate accesses arg0 directly and allocates 0x58 but has different saved register/FPU layout. Target uses D_8007DB88+4, confirming D_8007DB8C equate is likely address-correct. Inspect function declaration/object fields and delay-slot floating operations. The attempted change to D_8007DB88[1] inserted byte loads and was discarded.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795539410.8202858,
+  "score_before": 4763,
+  "score_after": 4527,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Stopping for this session at low effort. The m2c draft is far off (63% match, score 4982, saved best 3820). It uses raw integer addresses (0x215964-0x21597C) as float pointers and wrong saved-register layout. Fixing it needs real named globals for those addresses and a rewritten arg0 register flow, which is more than this session's budget. Next step: restore saved_best (3820), replace raw addresses with named globals, and make arg0 live in $s2 across the calls.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795862670.2397358,
+  "score_before": 4982,
+  "score_after": 4982,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Rewrote the m2c draft with plain pointer casts and no goto. Scored 3565 (73.5%), worse than saved best 3235, so saved best remains baseline. First mismatch: target keeps arg0 in $s2 (saved at 0x38($sp)); ours uses $s1 (0x34($sp)). Target uses c.le.s $f1,$f0 + bc1tl where ours has c.lt.s $f0,$f1 + bc1fl. Next step: restore saved_best (3235), force arg0 into $s2 with a 0x38 save slot, and flip the first comparison to c.le.s form.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795949450.6522696,
+  "score_before": 3820,
+  "score_after": 3565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Saved best rechecked at score 3235. Ad hoc full rewrite scored 3325 and was discarded. Local-repair alternatives yielded no improvement (one regional target_call_arity alternative is 3800); saved best retained. Leading mismatch is float compare/control flow: target c.le.s $f1,$f0 then bc1tl, while draft has c.lt.s $f0,$f1 then bc1fl. Target repeatedly converts an s32 value via trunc.w.s into $v1 and reserves arg0 as $s2 saved at sp+0x38; several changed approaches disturbed conventions and scored worse.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795955031.747553,
+  "score_before": 3565,
+  "score_after": 3315,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Tried a clean rewrite (no goto/__repair_rows) with the c.le.s/bc1tl layout: `if (!(*(f32*)0x215968 <= temp_fv0_2)) v=(s32)f; else v=(s32)(f-C)|0x80000000;`. Compiles, but scores 5526 (worse than saved 3235). Raw (s8*) offset accesses make arg0 land in $s1 instead of $s2, and the stack slots move. Also the call-site sp10/sp20 handling differs. Next step: keep the saved best's M2C_FIELD-style struct for arg0 so it lives in $s2, then change only the branch to the c.le.s form via compile_patch on the saved revision 568e770255be9cd6cda7.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796354821.6204925,
+  "score_before": 5526,
+  "score_after": 5526,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Clean rewrite: 3235 -> 752 (rev f2c8111ff21d2c7e6ac9, saved). Typed particle struct (pos vec @0, f32 0xC/0x10/0x14/0x24/0x30/0x4C/0x50/0x54), static inline ftou for the 0x215968 u32 conversion, pos = arg0->pos struct copy, explicit `i=0; if (i<count) { f32 base=spread; f32 life=*(f32*)0x215974; do {...} while(i<count);}`. p->unk30 = func_8022EBE8(const), p->unk24 = rand%360. Remaining: GCC hoists the 360 magic 0xB60B60B7 into $s5 (target recomputes in loop), so frame is 0x60 not 0x58; lui s4/lwc1 f20 order. Tried: direct %360, r=%360, life declared separately, for loop (worse 1506), pointer local for vel (762). Next step: make the loop body's RTL larger so loop.c leaves the magic in place, e.g. a static inline that spawns one particle (velocity setup + func_80296BC0 + field init).",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796522850.059615,
+  "score_before": 1439,
+  "score_after": 752,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Baseline rev 3bf41aa9 score 455 (96.6%): ONLY diff is the %360 block: target loads magic 0xB60B60B7 in $v1 at use site and mults $v0 (raw call result) directly; saved C uses `short r` temp so GCC sign-extends (sll/sra $a1) before mult, cascading regalloc differences for 14 rows. Tried (all worse): s32 r temp -> 697 (GCC hoists magic lui/ori into callee-saved $s4 before loop, frame 0x58->0x60, D_80036D90 hi moves to $s5); direct `p->unk24=func_80113AD0()%360` -> 697 same hoist; block-local `{s32 t=func...(); ...t%360}` both init forms -> 697 same hoist; s16 return prototype -> 1137 (caller still sign-extends + hoist). Next step: anti-hoist spelling that keeps dividend as a variable pseudo (like short case, which does NOT hoist) but full-word: e.g. u32 temp with (s32) cast at use, declared at function scope, or break loop-invariance of divisor; or change the artificial do{}while(0) loop scaffolding to a plain for/do-while and retest s32 temp. Target modulo insns: lui $v1,0xb60b; ori; mult $v0,$v1; sra $a0,...; mfhi $a3; then cvt.s.w after mtc1, store to 0x24($s0) in jal func_8022EBE8 delay slot.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796565970.847741,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Rechecked saved best 455: residual is only %360 block plus 4 extra sll/sra rows from `short r` sign extension. Restore saved_best 3bf41aa90e0674fd452d. Tried removing `short r` and using direct `p->unk24 = func_80113AD0() % 360` -> score 697: full-word dividend stops sign-extension but GCC hoists 0xB60B60B7 lui/ori into callee-saved $s4 before loop, adds frame 0x58->0x60 and moves D_80036D90 hi to $s5. Local repair families on saved best (do_while_goto, loop_fence_unwrap, statement swap, call arity, index helper, guarded loop) did not improve; unwrapping inner do/while is score-neutral. Next step: anti-hoist spelling keeping raw $v0 dividend without loop-invariant magic hoist, e.g. make divisor non-invariant through a volatile-free helper whose result is loop-dependent, or an s32 temp scoped/scheduled inside a larger inlined spawn block. Note current claim was dropped after max tries.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796624819.2107887,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Saved best is still rev 3bf41aa90e0674fd452d at 455. The only difference is in the %360 block. Tried and judged: prototype `s16 func_80113AD0` (1137); `(s16)call % 360` (1137); `s32 r` (697); direct `call % 360` (697). In the s32 forms, loop.c hoists the 0xB60B60B7 constant into s4 and D_80036D90 into s5, which makes the frame 0x60. With `short r` there is no hoist, but the sign extension adds sll/sra.\ns32 r and direct call % 360\nmagic constant hoisted to s4, score 697",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796748370.5699542,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Best saved 455 (short r): extra sll/sra16 x2 around %360, magic in-loop. Tested worse: direct s32 (697), plain for (717), block-scoped s32 rr (697) - all hoist magic 0xB60B60B7 to s4 and D hi to s5, frame 0x60 vs target 0x58 (s4=D_80036D90 hi only, magic lui/ori v1 in loop). Rest matches.\ndirect/block s32 dividend and plain-for: magic hoisted, frame 0x60\nworse (697/717)",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796874609.585891,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Auto-released at 4/4. Inherited 3bf41aa90e0674fd452d rechecked at 455: the only extra operations are two sign-extension pairs around the signed remainder. With a 32-bit random result SN64 emits the correct remainder arithmetic but hoists the magic constant to $s4, renumbers the data-base register and expands the frame from 0x58 to 0x60 (697). Spelling r - (r / 360) * 360 or using the matched u32 callee prototype left the 697 diff unchanged, and explicit s64 multiply-high scored 1357. Next step: use compiler_passes on a 32-bit remainder continuation to identify the first pass hoisting 0xB60B60B7, then test whether the translation unit's loop optimization setting explains the hoist.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797040751.295686,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
+ },
+ {
+  "function": "func_80297F98",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 72; 4 differing rows (1 branch target, 1 operand, 1 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lwc1 $f12, 0xc($s2)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mov.s $f21, $f20\n  = lui $s4, %hi(D_80036D90)\n> T:  | C: lwc1 $f12, 0xc($s2)\n  = lui $at, 0x21\n< T: lwc1 $f20, 0x5974($at) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest = score 10, revision 8062c5a2dd7257d06f8e, only diff: loop back-edge `bnez $v0` targets 0x120 vs target 0x128. Target runs `lui $at,0x215974; lwc1 $fs0,0x5974($at)` (life load) ONCE in preheader; candidate's loop starts at that load, so it runs each iteration. All 135 other instructions are byte-identical.\n\nTried and FAILED (do not repeat verbatim): moving `f32 life = *0x215974;` out of the do-loop (with for/do/while variants) \u2192 score 752. It hoists the load but cascades: stack grows 0x58\u21920x60, extra saved $s5, magic constant 0xB60B60B7 for `% 360` gets hoisted into $s4, D_80036D90 base moves to $s5. Direct literal loads `p->unk54 = *0x215974; p->unk50 = p->unk54;` scored 597.\n\nClosest alternative: declare `f32 life;` before the do-loop and assign `life = *((f32*)0x215974);` as the FIRST statement inside it \u2192 score 220, only 4 rendered rows differ: `lwc1 $f12,0xc($s2)` (inline_fn/arg0->unk0C) is scheduled BEFORE the life load instead of after; back-edge still 0x120. Next step: from saved_best (score 10), apply that declaration split AND reorder the first body statement so the arg0->unk0C load follows the life load; then try compiler_passes(greg/loop) to see which pseudo keeps the preheader label. Also try compile_variants(combine=true) with neutral edits.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797486848.5295508,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0240a83330d9f7b24925a5f103660994920b75c0a6b6db9da337d662e885a64b"
  }
 ]
