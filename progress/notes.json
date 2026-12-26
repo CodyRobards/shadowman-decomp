@@ -12344,15 +12344,6 @@
   "score_after": 13581
  },
  {
-  "function": "func_802973F4",
-  "text": "Draft with header restored scores 17019 (20.0%), worse than the historical best 13698. Target frame is 0x70 bytes with ra at 0x60 and s0-s3 and f20 at 0x50-0x68; my version has a 0x30 frame. The target has about 21 mul.s and 10 add.s, so the float math is far from the draft. Next step: rebuild the locals as a struct at the target's sp offsets (0x50-0x68), then re-check the float expression order.\nDraft with M2C_FIELD header restored, scored 17019\nFrame 0x30 vs target 0x70; float expression order differs",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795542999.8927655,
-  "score_before": 17019,
-  "score_after": 17019,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
- },
- {
   "function": "func_802A4940",
   "text": "Initial draft omitted declarations and had erroneous func_8022EBE8 call with two args. Fixing prototypes (including u32 func_80113AD0 and void* func_802A3AD0(void*,s32)) and removing extra arg improved score 13132\u219211580. Still 159 differences; local call arity/signedness variants failed. Target frame 0x58, saves s3-s0 and fs1/fs1f/fs2, while candidate frame differs. Random modulo 2 is compiled inline in target and source currently calls func_80113AD0()%2. Verify full target around threshold/call flow. Historical saved 10760 not verified under current header.\nCorrected helper prototypes and removed an incorrect second argument to func_8022EBE8; score improved from 13132 to 11580. Local call-arity and signedness variants did not improve; move threshold reached.\nTarget begins with s3 saved as arg0, ra/s4 saved and 3 callee-saved float registers; candidate still only saves s0..s3 and omits float saves. Candidate's calculated random count references 0x216178/17C/180; target early asm loads threshold at 0x216178 and forms it in fv registers.",
   "by": "codex-gpt-6-luna-low-1",
@@ -65340,14 +65331,6 @@
   "score_after": 9735
  },
  {
-  "function": "func_802973F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The m2c draft in the candidate does not compile as written (undeclared D_80036C90 and D_8007DB78 in the extern block, and the `d` identifier error). The target frame is 0x70 with ra at 0x60 and s0-s3 and f20 at 0x50-0x68, which the draft's 0x30 frame does not match. Next step: fix the extern declarations first so the draft compiles, then rebuild the sp10/sp20/sp30/sp40 arrays as one local struct at the target's stack offsets before tuning float order.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795871255.158917,
-  "score_before": 12749,
-  "score_after": 12749
- },
- {
   "function": "func_802A8A60",
   "text": "Stopping this claim for the session, not because it is impossible. Best candidate: revision 9698f1cd6406b6f3743b, score 4380 (saved 4622). Remaining mismatch is the frame: target is addiu $sp,-0x50 with sw $s1 at 0x3c and sw $ra at 0x44; candidate is -0x48 with sw $s2 at 0x38 and sw $ra at 0x3c, and the target keeps an extra saved $f20. Next step (untested): add a float local that stays live across the func_8029B14C calls so the frame grows to 0x50 and $f20 is spilled, then recompile before touching register order. Local repair families other than explicit_loop_backedge did not change the score.",
   "by": "claude-haiku-low-11",
@@ -74653,15 +74636,6 @@
   "score_before": 5521,
   "score_after": 5366,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f2a5380829aea22cb5d3f92e34fbe133cf388f40b8f2d34c70d0fbb9b8e082e4"
- },
- {
-  "function": "func_802973F4",
-  "text": "Compiled once. My stub scored 19522 (8.3%), worse than the saved best 12359; the stub is not a useful starting point. The saved draft does not compile as written (undeclared D_80036C90 and D_8007DB78). Target is 0x70 frame, 213 insns, about 25 mul.s and 14 add.s. Next step: restore saved_best with get_candidate(base=\"saved_best\"), add the two missing externs, and compile before any other change.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795958376.9383101,
-  "score_before": 14528,
-  "score_after": 14528,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
  },
  {
   "function": "func_802D1C9C",
@@ -86074,15 +86048,6 @@
   "score_before": 2670,
   "score_after": 2670,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
- },
- {
-  "function": "func_802973F4",
-  "text": "Saved candidate is now compile-verified at score 9696; this matches the stored best score under current inputs. Corrected missing extern D_8007DB78. Attempts: simple frame padding (unused and volatile) had no meaningful effect; volatile var_s3 inflated frame to 0x78 and scored 10720; restoring and adding (void)sp40[0] returned score 9696 but target differences remain. Target frame 0x70, saves s1 at 0x54, s3 0x5c, ra 0x60, s2 0x58, s0 0x50, fs0 0x68. Candidate frame 0x68; uses s2 for boolean state instead of s3, and remains 16 instructions short. Raw symbol offsets between D_8005EA40/48 appear swapped relative to target and should be inspected.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796195952.8005006,
-  "score_before": 12749,
-  "score_after": 9696,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
  },
  {
   "function": "func_80275C80",
@@ -105155,14 +105120,6 @@
   "score_after": 7314
  },
  {
-  "function": "func_802973F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Candidate d40d09c5eb0ab7511c09 scores 8919 (rechecked) and is far from a match. First mismatch at row 19: target `andi $v0,$s3,0xff`, candidate `move $v0,$s3`. The first-branch assignment `var_v0_2 = 1 & 0xFF;` should probably be `var_v0_2 = var_s3 & 0xFF;`. The target frame is 0x70 and the candidate's is smaller, so stack locals (sp10/sp20/sp30/sp40) still need a layout fix. I did not compile any edit in this session.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796429935.0577831,
-  "score_before": 8919,
-  "score_after": 8919
- },
- {
   "function": "func_80237B58",
   "text": "Nothing compiled successfully this session. A compile_and_diff call I made passed the placeholder text as source and failed with a parse error; I restored the saved best with get_candidate(base=saved_best) (rev 51ae4c40504fa1068d49, historical 4067). The saved C still uses M2C_FIELD macros, which the SN64 C89 compile does not accept, so it needs a clean C89 rewrite before any score is meaningful.",
   "by": "claude-haiku-low-38",
@@ -105266,14 +105223,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
  },
  {
-  "function": "func_802973F4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run. Stopping at low effort. Candidate draft (revision d40d09c5eb0ab7511c09) has undeclared externs (D_80036C90, D_8007DB78, D_80061A10 need declaring) and a stray `d` identifier, so it fails to compile as written. Next step: declare the missing externs, fix the 0x70 frame (ra at 0x60, s0-s3 and f20 at 0x50-0x68), then apply the handoff's untested `var_v0_2 = var_s3 & 0xFF;` change and compile.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430875.5449965,
-  "score_before": 8919,
-  "score_after": 8919
- },
- {
   "function": "func_802A4D64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the saved-best candidate (rev f00d1c69442f50d6d856, historical score 912) is an m2c-style draft with cast-heavy raw-address loads and a skip_join_1 goto. Target frame is addiu $sp,-0x68 with saves at 0x28-0x60, which the draft does not reproduce. Next step: rewrite cleanly with a typed struct for arg0 (fields at 0xC, 0x50, 0x54, 0x73) and named float constants, then compile once and check the frame size before touching registers.",
   "by": "claude-haiku-low-38",
@@ -105350,15 +105299,6 @@
   "score_before": 12325,
   "score_after": 9270,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
- },
- {
-  "function": "func_802973F4",
-  "text": "Compiled the handoff candidate with the var_v0_2 fix (revision c0264d6f854339ec6b70): score 9829, worse than the saved best 8919 (revision d40d09c5eb0ab7511c09 remains the starting point). The compiler folds var_s3 & 0xFF to a plain move, so the target's andi $v0,$s3,0xff at row 19 is not reproduced by that form. Also the target's 0x8005EA44/EA4C load order differs (rows 117/128), and the struct-copy of sp30 is emitted as lwc1 rather than integer lw/sw a3/t0/t1 copies. Untested next step: write the sp30 copy as three integer-typed word copies (s32 through a union) to get lw/sw instead of lwc1/swc1, and try an explicit (u8) cast on var_s3 to force andi.\nvar_v0_2 = var_s3 & 0xFF with the handoff candidate; sp30 kept as F32x3 struct copy\nscore 8919 -> 9829 (worse); compiler folds to move, not andi",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431831.670603,
-  "score_before": 9829,
-  "score_after": 9829,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
  },
  {
   "function": "func_802A4D64",
@@ -110810,15 +110750,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
  },
  {
-  "function": "func_802973F4",
-  "text": "Tried a full rewrite of the inherited candidate (revision a190856625e1ef80861c): score 9829, worse than saved best 8919. Removed the do/while scaffolding and goto-based temp layout, but the stack copies still differ: the target copies arg0[0..2] to 0x20($sp) and then to 0x10($sp) with integer lw/sw, while the candidate uses swc1/lwc1. The first differing row is 19, where the target has andi $v0,$s3,0xff and the candidate folds it to move $v0,$s3. Next step: restore saved_best and only change the sp30/sp40 copy sequence.\nFull rewrite of the scaffolding and goto temp layout\nScore 9829 vs saved 8919; stack copy uses float stores where target uses integer lw/sw",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796619330.9717891,
-  "score_before": 12749,
-  "score_after": 9829,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
- },
- {
   "function": "func_802A4940",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of a low-effort session and not worked; no compile was run. The inherited candidate (revision 06d5cea031a98da6d01f, saved 3427) is a m2c draft with repair scaffolding (__repair_fzero, skip_join labels, goto-style do/while wrappers). Untested next step: strip the scaffolding and rebuild control flow from get_assembly, then match the 0x58 frame size before tuning registers.",
   "by": "claude-haiku-low-38",
@@ -110911,15 +110842,6 @@
   "score_before": 912,
   "score_after": 912,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:ffd2c6ea6e126955a1f3ae880bddb28c5a6db53d5373231334d8e8c6921115cc"
- },
- {
-  "function": "func_802973F4",
-  "text": "Compiles now (revision 30e043170741994a29d5 is a simplified rewrite that scored 15948, worse than saved best 8919). Target frame is 0x70 with ra at 0x60, s0/s2/s3 saved, sdc1 $f20 at 0x68; candidate uses 0x60 frame. The rewrite dropped the sp10/sp20 stack copies that the ROM does with integer lw/sw (a3/t0/t1 through 0x20($sp) and 0x10($sp)). Not resolved.\nsimplified rewrite without do/while scaffolding, with integer-copy stack temporaries removed\nscore 15948, worse than saved best 8919",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796620277.00075,
-  "score_before": 9829,
-  "score_after": 9829,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
  },
  {
   "function": "func_802A4940",
@@ -124827,15 +124749,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:15dccbeaca6bc7067fee3f591e8d5007c2370d07db56c9688107d6327629a710:23c96a67e533aecef985489df5ae4675c45c6a0c7da25738a7e3db36bfdd127b"
  },
  {
-  "function": "func_802973F4",
-  "text": "525 best restored (rev 7de21300). Left: beqz after func_802D0B28 goes to shared return block vs target epilogue; matrix block FP regalloc/load order (target loads EA44 before sp30.x, keeps x in $f0; candidate rematerializes x, loads EA44 twice).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796881972.7432454,
-  "score_before": 875,
-  "score_after": 875,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
- },
- {
   "function": "func_802A85F4",
   "text": "Best compiling candidate this session: revision 1559516b3707f8643056, score 3123 (87.5%). It uses the ATAN2 macro (((f32(*)(f32,f32))&sqrtf)((y),(x))) for 2-arg calls and raw casts *(f32*)0x216354 etc. DO NOT use the extern f32 D_216354.. symbols added to context v114 for this function: GCC then emits lui $v0,%hi + lwc1 %lo($v0) per constant, but the target emits `lui $at, 0x21` + `lwc1 0x6354($at)` \u2014 the raw-cast spelling is correct (GCC hi/lo-splits literal addresses into $at). Key insight verified in target assembly (arg1==0 path): `jal sqrtf` is the 2-arg atan2 library call, and the first arg is a real square root \u2014 `sqrt.s $fa0, $fa0` sits in the jal's DELAY SLOT (executes before the call). So sp18.x = ATAN2(__builtin_sqrtf(x0*x0 + z0*z0), -y0), NOT ATAN2(__builtin_fabsf(...), -y0). The fabsf->sqrtf change is untested against the 3123 baseline (3123 used __builtin_fabsf + casts; later variants mixed externs in and scored 6768-8368). Next steps: (1) start from 1559516b, replace __builtin_fabsf with __builtin_sqrtf, keep casts; (2) frame: target 0xd0 saves s0@0xb0, s1@0xb4, s2@0xb8, ra@0xbc; mine 0xc8 with extra s3 (mine allocates 1 constant to s3; target uses s2=1) \u2014 one fewer live s-reg needed; (3) D_8006A510 loads: target lui+addiu %hi/%lo pair then lwc1 0x80/0x84/0x88($v0) \u2014 check the pad00[0x80] struct layout is right (x at 0x80).",
   "by": "opencode-glm-5.3-flash-low-1",
@@ -130268,15 +130181,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:9b0ebe80577a74eb671cde323560656de4a360edaa9b2012c7b35535dc10abe6"
  },
  {
-  "function": "func_802973F4",
-  "text": "Automatic release at 5 compiles. Combining the hoisted EA44 coefficient with the separated Y product improved 525 to 500. The false collision-query branch still goes via the shared zero-return block, and matrix scheduling remains.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796968277.6875453,
-  "score_before": 525,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
- },
- {
   "function": "func_802249B0",
   "text": "Max tries auto-released the claim. Saved revision e125965cc3cad2376b38 scored 855: reuse temp_ft0f as reciprocal result to recover the target's in-place depth overwrite and branch shape. Ordering var_a0 before var_a1 in the first loop setup took 1470 to 1455. Interleaving each coordinate load with its products was byte-identical to the baseline (1470). Direct return 0/1/2 scored 1120 independently against 1455. Next step: test direct returns against the 855 reciprocal revision, then try sharing var_a3 and temp_a2 across the two exclusive loop paths to recover the a3 induction counter and t0 argument capture.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -134731,15 +134635,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:847ca1dcfb785b56155932dad461d8627893f4800798a3070849737f64880349"
  },
  {
-  "function": "func_802973F4",
-  "text": "Best 135 (213 insns): 1 branch target + 25 float regalloc diffs. Target: after func_802D0B28 `beqz $v0, func+0x334` goes straight to shared epilogue (func_80297728 = `lw ra,0x60($sp)`), while candidate `beqz $v0,0x180` jumps to an early return. Other return-0 paths use `j func_80297728; addu $v0,zero,zero`; tail block sets $v0=var_s3 then flows into that epilogue. Tried: goto __shared_return_0 in func_802D0B28==0 case (still 0x180); ret0:return 0 after tail (score 345, extra trampoline + f78 branch retargeted to 0x338); reorder rot declaration first (identical diff). Float reg shift: target rot=$f11/persistent $f6-$f11, candidate rot=$f10 shifted down, temp_fa0 in $f11 vs target $f6. try_local_repairs found only member_alias_pair(D_8002D2B4 as struct)=135 and signedness(f78 u32)=135; declaration_order f8C/f90 swap unmeasured. Never copy code from outside this project.\ngoto-to-early-label and ret0-after-tail for the func_802D0B28==0 path\ngoto label landed at func+0x180; ret0-after-tail scored 345 (extra j/move trampoline, f78 branch retargeted)",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797492186.4139254,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
- },
- {
   "function": "func_802A4D64",
   "text": "Score 50 only, 10-row register-only diff: var_s1 (float->int) needs $s1, loop counter var_s3 needs $s3. Rechecked baseline cea70c04ccd10b166716; saved_best 1a8a90fc2b88ad62dec2 differs only in declaration order. 562+ trials/10 agents stuck at 50.\nDeclaration-order and s32/u32 type swaps (compile_variants/local repairs): no change, score 50. Forced register-asm rejected as inline assembly.\nNo move. Only 10 diffs, a $s1<->$s3 swap: target mfc1 $s1,$f2 vs candidate mfc1 $s3,$f2. greg: loop-counter pseudo95 (priority 0.221) takes $s1 before var_s1 pseudo96 takes $s3; target needs reverse.",
   "by": "opencode-hy4-flash-12",
@@ -138893,15 +138788,6 @@
   "score_before": 450,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:598c338ec385691ee37efc495d918ea0f8f2cc9109753523667825cc5f6c17f0"
- },
- {
-  "function": "func_802973F4",
-  "text": "Focused run: baseline da79b55d8731db60c278 verified 10 (sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64). Only row 64 differs: target collision-query beqz goes to epilogue 0x334, best goes to shared zero-return 0x180. Explicit return query with separate tail return = 220 (adds zero-return trampoline and retargets callback mismatch branch); early return = 415; shared query/tail result = 785, restores 213 instructions and routes toward epilogue but branch imm still +1 and switches arg0 with &sp20 allocation. Allocation priority for &sp20 rises .333 -> .400 (live 6 -> 5) while arg0 drops .361 -> .359. Named sp20 pointer and explicit goto done were neutral at 785; do-while wrappers around vector block and callback made worse. Next hypothesis for shared-result form: shift address pseudo lifetime / reload schedule around collision call, retaining target branch and other zero exits. Inline asm is rejected; use C89 declarations.",
-  "by": "codex-gpt-6.2-sol-xhigh-138",
-  "created_at": 1797773451.748787,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
  },
  {
   "function": "func_80256178",
@@ -143511,5 +143397,119 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:17a68f5277a5ff4bf5ae896e752c930c142a5c0bc08c0a6b512eea329cbf7102"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "Draft with header restored scores 17019 (20.0%), worse than the historical best 13698. Target frame is 0x70 bytes with ra at 0x60 and s0-s3 and f20 at 0x50-0x68; my version has a 0x30 frame. The target has about 21 mul.s and 10 add.s, so the float math is far from the draft. Next step: rebuild the locals as a struct at the target's sp offsets (0x50-0x68), then re-check the float expression order.\nDraft with M2C_FIELD header restored, scored 17019\nFrame 0x30 vs target 0x70; float expression order differs",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795542999.8927655,
+  "score_before": 17019,
+  "score_after": 17019,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The m2c draft in the candidate does not compile as written (undeclared D_80036C90 and D_8007DB78 in the extern block, and the `d` identifier error). The target frame is 0x70 with ra at 0x60 and s0-s3 and f20 at 0x50-0x68, which the draft's 0x30 frame does not match. Next step: fix the extern declarations first so the draft compiles, then rebuild the sp10/sp20/sp30/sp40 arrays as one local struct at the target's stack offsets before tuning float order.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795871255.158917,
+  "score_before": 12749,
+  "score_after": 12749
+ },
+ {
+  "function": "func_802973F4",
+  "text": "Compiled once. My stub scored 19522 (8.3%), worse than the saved best 12359; the stub is not a useful starting point. The saved draft does not compile as written (undeclared D_80036C90 and D_8007DB78). Target is 0x70 frame, 213 insns, about 25 mul.s and 14 add.s. Next step: restore saved_best with get_candidate(base=\"saved_best\"), add the two missing externs, and compile before any other change.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795958376.9383101,
+  "score_before": 14528,
+  "score_after": 14528,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "Saved candidate is now compile-verified at score 9696; this matches the stored best score under current inputs. Corrected missing extern D_8007DB78. Attempts: simple frame padding (unused and volatile) had no meaningful effect; volatile var_s3 inflated frame to 0x78 and scored 10720; restoring and adding (void)sp40[0] returned score 9696 but target differences remain. Target frame 0x70, saves s1 at 0x54, s3 0x5c, ra 0x60, s2 0x58, s0 0x50, fs0 0x68. Candidate frame 0x68; uses s2 for boolean state instead of s3, and remains 16 instructions short. Raw symbol offsets between D_8005EA40/48 appear swapped relative to target and should be inspected.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796195952.8005006,
+  "score_before": 12749,
+  "score_after": 9696,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Candidate d40d09c5eb0ab7511c09 scores 8919 (rechecked) and is far from a match. First mismatch at row 19: target `andi $v0,$s3,0xff`, candidate `move $v0,$s3`. The first-branch assignment `var_v0_2 = 1 & 0xFF;` should probably be `var_v0_2 = var_s3 & 0xFF;`. The target frame is 0x70 and the candidate's is smaller, so stack locals (sp10/sp20/sp30/sp40) still need a layout fix. I did not compile any edit in this session.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796429935.0577831,
+  "score_before": 8919,
+  "score_after": 8919
+ },
+ {
+  "function": "func_802973F4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile run. Stopping at low effort. Candidate draft (revision d40d09c5eb0ab7511c09) has undeclared externs (D_80036C90, D_8007DB78, D_80061A10 need declaring) and a stray `d` identifier, so it fails to compile as written. Next step: declare the missing externs, fix the 0x70 frame (ra at 0x60, s0-s3 and f20 at 0x50-0x68), then apply the handoff's untested `var_v0_2 = var_s3 & 0xFF;` change and compile.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430875.5449965,
+  "score_before": 8919,
+  "score_after": 8919
+ },
+ {
+  "function": "func_802973F4",
+  "text": "Compiled the handoff candidate with the var_v0_2 fix (revision c0264d6f854339ec6b70): score 9829, worse than the saved best 8919 (revision d40d09c5eb0ab7511c09 remains the starting point). The compiler folds var_s3 & 0xFF to a plain move, so the target's andi $v0,$s3,0xff at row 19 is not reproduced by that form. Also the target's 0x8005EA44/EA4C load order differs (rows 117/128), and the struct-copy of sp30 is emitted as lwc1 rather than integer lw/sw a3/t0/t1 copies. Untested next step: write the sp30 copy as three integer-typed word copies (s32 through a union) to get lw/sw instead of lwc1/swc1, and try an explicit (u8) cast on var_s3 to force andi.\nvar_v0_2 = var_s3 & 0xFF with the handoff candidate; sp30 kept as F32x3 struct copy\nscore 8919 -> 9829 (worse); compiler folds to move, not andi",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431831.670603,
+  "score_before": 9829,
+  "score_after": 9829,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "Tried a full rewrite of the inherited candidate (revision a190856625e1ef80861c): score 9829, worse than saved best 8919. Removed the do/while scaffolding and goto-based temp layout, but the stack copies still differ: the target copies arg0[0..2] to 0x20($sp) and then to 0x10($sp) with integer lw/sw, while the candidate uses swc1/lwc1. The first differing row is 19, where the target has andi $v0,$s3,0xff and the candidate folds it to move $v0,$s3. Next step: restore saved_best and only change the sp30/sp40 copy sequence.\nFull rewrite of the scaffolding and goto temp layout\nScore 9829 vs saved 8919; stack copy uses float stores where target uses integer lw/sw",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796619330.9717891,
+  "score_before": 12749,
+  "score_after": 9829,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "Compiles now (revision 30e043170741994a29d5 is a simplified rewrite that scored 15948, worse than saved best 8919). Target frame is 0x70 with ra at 0x60, s0/s2/s3 saved, sdc1 $f20 at 0x68; candidate uses 0x60 frame. The rewrite dropped the sp10/sp20 stack copies that the ROM does with integer lw/sw (a3/t0/t1 through 0x20($sp) and 0x10($sp)). Not resolved.\nsimplified rewrite without do/while scaffolding, with integer-copy stack temporaries removed\nscore 15948, worse than saved best 8919",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620277.00075,
+  "score_before": 9829,
+  "score_after": 9829,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "525 best restored (rev 7de21300). Left: beqz after func_802D0B28 goes to shared return block vs target epilogue; matrix block FP regalloc/load order (target loads EA44 before sp30.x, keeps x in $f0; candidate rematerializes x, loads EA44 twice).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796881972.7432454,
+  "score_before": 875,
+  "score_after": 875,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "Automatic release at 5 compiles. Combining the hoisted EA44 coefficient with the separated Y product improved 525 to 500. The false collision-query branch still goes via the shared zero-return block, and matrix scheduling remains.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796968277.6875453,
+  "score_before": 525,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "Best 135 (213 insns): 1 branch target + 25 float regalloc diffs. Target: after func_802D0B28 `beqz $v0, func+0x334` goes straight to shared epilogue (func_80297728 = `lw ra,0x60($sp)`), while candidate `beqz $v0,0x180` jumps to an early return. Other return-0 paths use `j func_80297728; addu $v0,zero,zero`; tail block sets $v0=var_s3 then flows into that epilogue. Tried: goto __shared_return_0 in func_802D0B28==0 case (still 0x180); ret0:return 0 after tail (score 345, extra trampoline + f78 branch retargeted to 0x338); reorder rot declaration first (identical diff). Float reg shift: target rot=$f11/persistent $f6-$f11, candidate rot=$f10 shifted down, temp_fa0 in $f11 vs target $f6. try_local_repairs found only member_alias_pair(D_8002D2B4 as struct)=135 and signedness(f78 u32)=135; declaration_order f8C/f90 swap unmeasured. Never copy code from outside this project.\ngoto-to-early-label and ret0-after-tail for the func_802D0B28==0 path\ngoto label landed at func+0x180; ret0-after-tail scored 345 (extra j/move trampoline, f78 branch retargeted)",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797492186.4139254,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
+ },
+ {
+  "function": "func_802973F4",
+  "text": "Focused run: baseline da79b55d8731db60c278 verified 10 (sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64). Only row 64 differs: target collision-query beqz goes to epilogue 0x334, best goes to shared zero-return 0x180. Explicit return query with separate tail return = 220 (adds zero-return trampoline and retargets callback mismatch branch); early return = 415; shared query/tail result = 785, restores 213 instructions and routes toward epilogue but branch imm still +1 and switches arg0 with &sp20 allocation. Allocation priority for &sp20 rises .333 -> .400 (live 6 -> 5) while arg0 drops .361 -> .359. Named sp20 pointer and explicit goto done were neutral at 785; do-while wrappers around vector block and callback made worse. Next hypothesis for shared-result form: shift address pseudo lifetime / reload schedule around collision call, retaining target branch and other zero exits. Inline asm is rejected; use C89 declarations.",
+  "by": "codex-gpt-6.2-sol-xhigh-138",
+  "created_at": 1797773451.748787,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d82d13eeed206ff67ba29ab60cd23bb13e324e17a78ad514775b15379ddf5657"
  }
 ]
