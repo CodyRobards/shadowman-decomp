@@ -32,34 +32,19 @@ void *func_8029E4BC(s32 arg0, f32 arg1) {
     u32 count;
     u32 i;
     f32 vec[3];
-    f32 scale;
-    f32 height;
-    f32 limit;
-    f32 range;
-    f32 offset;
-    f32 zero;
 
     obj = func_80296BC0(arg0, 0, &D_80036CC0);
     if (obj != NULL) {
-        scale = *(f32 *)0x215D60;
-        height = *(f32 *)0x215D64;
-        limit = *(f32 *)0x215D68;
         obj->unk_73 = 0;
         obj->unk_0C = arg1;
-        obj->unk_50 = scale;
-        obj->unk_54 = scale;
-        obj->unk_4C = height;
+        obj->unk_50 = 600.0f;
+        obj->unk_54 = 600.0f;
+        obj->unk_4C = 1.0f;
         obj->unk_24 = obj->unk_28 = obj->unk_2C = 0.0f;
-        if (!(limit <= arg1)) {
-            count = (s32)arg1;
-        } else {
-            count = (s32)(arg1 - limit);
-count = count | 0x80000000;
-        }
+        count = arg1;
         if (count > 20) {
             count = 20;
-            zero = *(f32 *)0x215D6C;
-            obj->unk_4C = zero;
+            obj->unk_4C = 2.0f;
         }
         obj->unk_44 = func_80103878(count * 4 + 8, 2, 0);
         if (obj->unk_44 != NULL) {
@@ -68,27 +53,24 @@ count = count | 0x80000000;
             list->items = (void **)(list + 1);
             list->count = count;
             if (count != 0) {
-                range = *(f32 *)0x215D70;
-                zero = 0.0f;
-                offset = *(f32 *)0x215D74;
                 do {
-                    vec[0] = func_8022EBE8(range);
-                    vec[1] = func_8022EBE8(range);
-                    vec[2] = func_8022EBE8(range);
-                    if (vec[0] < zero) {
-                        vec[0] -= offset;
+                    vec[0] = func_8022EBE8(30.0f);
+                    vec[1] = func_8022EBE8(30.0f);
+                    vec[2] = func_8022EBE8(30.0f);
+                    if (vec[0] < 0.0f) {
+                        vec[0] -= 15.0f;
                     } else {
-                        vec[0] += offset;
+                        vec[0] += 15.0f;
                     }
-                    if (vec[1] < zero) {
-                        vec[1] -= offset;
+                    if (vec[1] < 0.0f) {
+                        vec[1] -= 15.0f;
                     } else {
-                        vec[1] += offset;
+                        vec[1] += 15.0f;
                     }
-                    if (vec[2] < zero) {
-                        vec[2] -= offset;
+                    if (vec[2] < 0.0f) {
+                        vec[2] -= 15.0f;
                     } else {
-                        vec[2] += offset;
+                        vec[2] += 15.0f;
                     }
                     list->items[i] = func_80299248(vec);
                     i++;
