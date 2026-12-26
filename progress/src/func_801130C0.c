@@ -7489,7 +7489,7 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
     ALSave *save = (ALSave *)filter;
     ALFilter *source = save->filter.source;
 
-    ((save->filter.source) ? ((void)0) : func_80116750("EX", "save.c", 34));
+    ((save->filter.source) ? ((void)0) : func_80116750("EX", "audio/save.c", 34));
 
     cmd = (*source->handler)(source, outp, outCount, sampleOffset, cmd);
 
