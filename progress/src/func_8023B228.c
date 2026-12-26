@@ -129,12 +129,12 @@ void func_8023B228(AnimEntity *entity) {
         entry = &config->tracks[state->trackIndex];
         motion = entity->motion;
         switch (motion->mode) {
-            case 1:
+            case 3:
                 SAMPLE_MOTION(motion);
                 motion->mode = 4;
                 state->counter = 0;
                 break;
-            case 2:
+            case 4:
                 motion->delta.x = 0.0f;
                 motion->delta.y = 0.0f;
                 motion->delta.z = 0.0f;
@@ -145,7 +145,7 @@ void func_8023B228(AnimEntity *entity) {
                 motion->delta.y = 0.0f;
                 motion->delta.z = 0.0f;
                 break;
-            case 3:
+            case 2:
                 motion->time += D_80074BC0 * motion->speed;
                 end = (f32)((s32)entry->limit->end - 10);
                 if (end <= motion->time) {
@@ -154,7 +154,7 @@ void func_8023B228(AnimEntity *entity) {
                     state->counter = 0;
                 }
                 goto sample;
-            case 4:
+            case 1:
                 motion->time += D_80074BC0 * motion->speed;
                 end = (f32)((s32)entry->limit->end - 10);
                 if (end < motion->time) {
