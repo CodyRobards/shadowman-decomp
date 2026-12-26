@@ -12834,15 +12834,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:92d368b14bf6bb5451fbfaa1eba3f4180317901b2f99b711043f588b51d49f1e"
  },
  {
-  "function": "func_802D472C",
-  "text": "Not started. The stub compiled at 38305 (2 of 385 insns). The machine draft failed: the `jr` at func_802D472C.s line 15 needs a jump table that is not in the imported data. Next step: add the jump table to memory_regions.json (or the overlay's data), then redraft and read the switch by hand. The function is 1540 bytes and calls func_802BFA9C about 51 times.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795545996.06251,
-  "score_before": 38305,
-  "score_after": 38305,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b0749927756d90dcd10e097f1fe1951129ea61987d97afd7ad2ee29ad8dca417"
- },
- {
   "function": "func_802CB1D8",
   "text": "Releasing now at low effort: the m2c draft is a 1608-byte function with a tangled switch and many gotos, and my only trial was a truncated rewrite that failed to compile. It cannot get closer without a full rewrite of the declarations and control flow, which this session can't finish. Next step: fetch get_context declarations, restore the M2C_FIELD macros and the extern list, then compile only the entry section (calls to func_802C9F60/func_802CA1E4 and the D_800458C8 update) to verify the frame layout (sp18/sp28/sp38/sp48 as f32[3]/s32[3]) before modeling the switch on D_80075518+4 (cases 0x1A, 0x3E, 0x3F, default).",
   "by": "claude-haiku-low-4",
@@ -66270,14 +66261,6 @@
   "score_after": 12738
  },
  {
-  "function": "func_802D472C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, not compiled. Blocker: the `jr $v0` at the top of the function (after `sltiu` bounds check on 0x2F) dispatches through a jump table whose bytes are not in the project data, so the switch cannot be written. Next step: import the jump table bytes (memory_regions.json or overlay data) and redraft; then write one switch on the (u32) selector and check the first diff.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795877731.8627436,
-  "score_before": 37922,
-  "score_after": 37922
- },
- {
   "function": "func_802CB1D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (no compile run). The inherited m2c draft (1608 bytes) does not compile: it has broken goto/label structure and incompatible-pointer assignments, and it uses literal float addresses (0x218684..0x218698, 0x2186A0, 0x21869C) that need named f32 constants. Next step: rebuild the declarations from get_context and get_function(section=\"declarations\"), restore the M2C_FIELD macros, and write the tail (the sp38/sp48 vector blocks and the D_8002D420 flag tests) as structured if/else before tuning anything.",
   "by": "claude-haiku-low-2",
@@ -93152,15 +93135,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e8e220b9ae39abe97fcadff0528f39920466405656c40b5f04dfc990faa155b6"
  },
  {
-  "function": "func_802D472C",
-  "text": "Function is 385 instructions. Entry checks *(u32*)(arg0+4) < 0x2f, then loads jump-table entry via jtbl_21ABD8 and jr $v0. Target default returns arg0+0x2c; case 0 starts jal func_802BFA9C then returns same. Jump table data is not surfaced in prior draft; need resolve entries/case branches from target assembly. Latest attempted stub compile regressed 39 score vs saved best, which was restored.\nCompiled simplified stub with type guard and first call; score 37639 versus saved historical 37600, still only 15/385 target instructions. Restored saved_best afterward.\nNo full switch recovery; target jump-table dispatch at index 0-0x2e calls a large body with many cases.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796232347.723413,
-  "score_before": 37639,
-  "score_after": 37639,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b0749927756d90dcd10e097f1fe1951129ea61987d97afd7ad2ee29ad8dca417"
- },
- {
   "function": "func_8011E3A8",
   "text": "Compiled once as the m2c draft: score 1720 (21.8%). Mismatch is mostly the extent: the target begins with a sltiu/daddiu pair that is not part of this entry. The first word 0x8011E3A8 looks like padding and the real entry is likely 0x8011E3B0. Boundary review needed before any C is tuned. Do not tune C against this extent.",
   "by": "claude-haiku-low-37",
@@ -107525,15 +107499,6 @@
   "score_before": 530,
   "score_after": 530,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2a24d9502a3d3c3446aa117219ab48b46972d149425b88dabc18096f8ec7f939"
- },
- {
-  "function": "func_802D472C",
-  "text": "Verified linked .text score 0 (385 instructions), repair category temporaries: split one shared actor pointer into six block-local pointers, removing two inserted moves and 32 register mismatches (baseline 360). The 47 original table entries at 0x21ABD8 were unavailable. Case labels 0\u201339 and 46 follow a provisional physical-order hypothesis and 40\u201345 fall through default; check all entries against the ROM and correct case labels without rearranging the arm bodies. The judge inventories 188 bytes of generated .rdata but its score verifies linked text. report_candidate_issue rejects already matched functions.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796510352.3727329,
-  "score_before": 360,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b0749927756d90dcd10e097f1fe1951129ea61987d97afd7ad2ee29ad8dca417"
  },
  {
   "function": "func_8025F550",
@@ -143511,5 +143476,40 @@
   "score_before": 28639,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cfe1d4880f21bdb6131573c19c764bdb580dd99e0cea8f1f8d5a1ffb8e0fe08a"
+ },
+ {
+  "function": "func_802D472C",
+  "text": "Not started. The stub compiled at 38305 (2 of 385 insns). The machine draft failed: the `jr` at func_802D472C.s line 15 needs a jump table that is not in the imported data. Next step: add the jump table to memory_regions.json (or the overlay's data), then redraft and read the switch by hand. The function is 1540 bytes and calls func_802BFA9C about 51 times.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795545996.06251,
+  "score_before": 38305,
+  "score_after": 38305,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b0749927756d90dcd10e097f1fe1951129ea61987d97afd7ad2ee29ad8dca417"
+ },
+ {
+  "function": "func_802D472C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, not compiled. Blocker: the `jr $v0` at the top of the function (after `sltiu` bounds check on 0x2F) dispatches through a jump table whose bytes are not in the project data, so the switch cannot be written. Next step: import the jump table bytes (memory_regions.json or overlay data) and redraft; then write one switch on the (u32) selector and check the first diff.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795877731.8627436,
+  "score_before": 37922,
+  "score_after": 37922
+ },
+ {
+  "function": "func_802D472C",
+  "text": "Function is 385 instructions. Entry checks *(u32*)(arg0+4) < 0x2f, then loads jump-table entry via jtbl_21ABD8 and jr $v0. Target default returns arg0+0x2c; case 0 starts jal func_802BFA9C then returns same. Jump table data is not surfaced in prior draft; need resolve entries/case branches from target assembly. Latest attempted stub compile regressed 39 score vs saved best, which was restored.\nCompiled simplified stub with type guard and first call; score 37639 versus saved historical 37600, still only 15/385 target instructions. Restored saved_best afterward.\nNo full switch recovery; target jump-table dispatch at index 0-0x2e calls a large body with many cases.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796232347.723413,
+  "score_before": 37639,
+  "score_after": 37639,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b0749927756d90dcd10e097f1fe1951129ea61987d97afd7ad2ee29ad8dca417"
+ },
+ {
+  "function": "func_802D472C",
+  "text": "Verified linked .text score 0 (385 instructions), repair category temporaries: split one shared actor pointer into six block-local pointers, removing two inserted moves and 32 register mismatches (baseline 360). The 47 original table entries at 0x21ABD8 were unavailable. Case labels 0\u201339 and 46 follow a provisional physical-order hypothesis and 40\u201345 fall through default; check all entries against the ROM and correct case labels without rearranging the arm bodies. The judge inventories 188 bytes of generated .rdata but its score verifies linked text. report_candidate_issue rejects already matched functions.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796510352.3727329,
+  "score_before": 360,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b0749927756d90dcd10e097f1fe1951129ea61987d97afd7ad2ee29ad8dca417"
  }
 ]

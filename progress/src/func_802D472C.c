@@ -77,10 +77,10 @@ void *func_802D472C(Command472C *cmd)
     void *target;
 
     switch (cmd->command) {
-    case 0:
+    case 1:
         func_802BFA9C();
         return cmd->next;
-    case 1: {
+    case 0: {
         Actor472C *actor = func_8029DEF4(cmd->pos, 50.0f, 0);
         D_8007C850 = actor;
         actor->unk70 = -1;
@@ -90,24 +90,24 @@ void *func_802D472C(Command472C *cmd)
     case 2:
         func_80260474();
         return cmd->next;
-    case 3:
+    case 40:
         if ((u8)func_8025FEA0(0x1d)) {
             func_802601F4(0x1d);
         }
         return cmd->next;
-    case 4:
+    case 3:
         func_802604A0();
         return cmd->next;
-    case 5: {
+    case 4: {
         Actor472C *actor = D_8007C850;
         actor->unk54 = 0;
         func_8029E488(actor);
         return cmd->next;
     }
-    case 6:
+    case 5:
         func_802470A0(8, 0);
         return cmd->next;
-    case 7: {
+    case 6: {
         Actor472C *actor = D_8002DBD0[0].actor;
         actor->script = NULL;
         D_8002DBD0[0].actor = NULL;
@@ -116,7 +116,7 @@ void *func_802D472C(Command472C *cmd)
         D_8002DBD0[0].id = -1;
         break;
     }
-    case 8: {
+    case 7: {
         Actor472C *actor = D_8007B1D0;
         D_8007B1D0 = NULL;
         D_8007C854 = actor;
@@ -127,19 +127,19 @@ void *func_802D472C(Command472C *cmd)
         sound = 0xbd;
         goto play_sound;
     }
-    case 9:
+    case 8:
         func_8025BF10(D_8007C854);
         return cmd->next;
     case 10:
         func_80264698(1);
         return cmd->next;
-    case 11:
+    case 12:
         func_8027003C(D_80045930[0x15c / 4]);
         func_8029202C();
         target = D_80045930[0x15c / 4];
         sound = 0x37;
         goto play_and_restore;
-    case 12:
+    case 13:
         func_8027003C(D_80045930[0x120 / 4]);
         func_8028AD6C();
         sound = 0xb9;
@@ -148,10 +148,10 @@ void *func_802D472C(Command472C *cmd)
         func_80109318(sound, (s32)target, 0);
         func_8027006C();
         return cmd->next;
-    case 13:
+    case 14:
         func_802470A0(0x1d, 1);
         return cmd->next;
-    case 14: {
+    case 15: {
         Actor472C *actor = D_8002DBD0[1].actor;
         D_8007B0B8 = actor;
         actor->script = NULL;
@@ -160,20 +160,20 @@ void *func_802D472C(Command472C *cmd)
         D_8002DBD0[1].id = -1;
         break;
     }
-    case 15: {
+    case 16: {
         Actor472C *actor = D_8007B0B8;
         D_8007B0B8 = NULL;
         D_8007C858 = actor;
         actor->script = D_002D46A8;
         break;
     }
-    case 16:
+    case 17:
         func_8025BF10(D_8007C858);
         return cmd->next;
-    case 17:
+    case 18:
         func_80272830(cmd->pos, cmd->rot, 0x21, 0, 0, 0);
         return cmd->next;
-    case 18:
+    case 19:
         D_8005E9E4[0] = 0xb9;
         D_8005E9E4[1] = 0x92;
         D_8005E9E4[2] = 0x48;
@@ -181,7 +181,7 @@ void *func_802D472C(Command472C *cmd)
         D_80069730[1] = 0x1b;
         D_80069730[2] = 0;
         break;
-    case 19:
+    case 20:
         D_8005E9E4[0] = 0x2c;
         D_8005E9E4[1] = 0x4a;
         D_8005E9E4[2] = 0x69;
@@ -189,47 +189,47 @@ void *func_802D472C(Command472C *cmd)
         D_80069730[1] = 0xf;
         D_80069730[2] = 0x11;
         break;
-    case 20:
+    case 21:
         D_8007C2E1 = 1;
         break;
-    case 21:
+    case 22:
         D_8007C2E1 = 0;
         break;
-    case 22:
+    case 23:
         func_802A47D8();
         return cmd->next;
-    case 23:
+    case 9: case 24:
         func_80246F50(7, 1);
         return cmd->next;
-    case 24:
+    case 25:
         func_802A486C(0);
         func_80109318(0xb5, (s32)D_80045938, 1);
         return cmd->next;
-    case 25:
+    case 26:
         func_802A486C(1);
         sound = 0xbb;
         target = D_80045938;
     play_sound:
         func_80109318(sound, (s32)target, 0);
         return cmd->next;
-    case 26:
+    case 27:
         func_802A486C(2);
         return cmd->next;
-    case 27:
+    case 28:
         func_802A4C98(0);
         return cmd->next;
-    case 28:
+    case 29:
         func_802A4C98(1);
         return cmd->next;
-    case 29:
+    case 30:
         func_802A4C98(2);
         return cmd->next;
-    case 30:
+    case 31:
         func_80228ED0((s32)D_8004ADF8, 0x57);
         D_80045C50 = 0;
         D_8007DB7E = 1;
         break;
-    case 31:
+    case 32:
         if ((u8)func_8025FEA0(0x10)) {
             func_802601F4(0x10);
         }
@@ -240,27 +240,27 @@ void *func_802D472C(Command472C *cmd)
             func_802601F4(0x1c);
         }
         return cmd->next;
-    case 32:
+    case 33:
         func_80250370();
         return cmd->next;
-    case 33:
+    case 34:
         func_8027003C(D_80045A78);
         func_802839D4();
         func_8027006C();
         return cmd->next;
-    case 34:
+    case 35:
         if (D_8007DC04 == 4) {
             func_80268ED8(3, 9000);
         }
         return cmd->next;
-    case 35:
+    case 36:
         func_80268ED8(3, 0);
         return cmd->next;
-    case 36:
+    case 37:
         D_80045C48 = 1;
         D_80045C4C = func_80268AF8(3) * *(f32 *)0x21ac94;
         break;
-    case 37:
+    case 41:
         func_80107D8C(0x28, -1, 1, 0x7f);
         waitPiDmaDone();
         func_8022F360();
@@ -272,11 +272,11 @@ void *func_802D472C(Command472C *cmd)
         D_8002C1BC = 1;
         D_80052778 = D_002286E8;
         break;
-    case 38:
+    case 42:
         func_8025BF10(*(void **)((u8 *)D_80045930[0x6c / 4] + 0x88));
         D_80045930[0x6c / 4] = NULL;
         break;
-    case 39:
+    case 45:
         D_8004E050 = (s32)cmd->pos[0] + 1;
         break;
     case 46:
@@ -292,3 +292,4 @@ void *func_802D472C(Command472C *cmd)
     }
     return cmd->next;
 }
+
