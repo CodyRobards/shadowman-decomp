@@ -17,6 +17,7 @@ s32 func_80261CFC(S *a0) {
             break;
         case 4:
         case 5:
+            break;
         default:
             return 0;
         }
