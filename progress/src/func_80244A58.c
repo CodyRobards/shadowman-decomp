@@ -25,7 +25,7 @@ s32 func_80244A58(A80244A58 *a) {
 
     b = a->unk_0C;
     switch (a->unk_08) {
-    case 0:
+    case 1:
         if (b->unk_7A == 0) {
             if (func_80245684(a)) {
                 a->unk_38 = 0;
@@ -35,7 +35,7 @@ s32 func_80244A58(A80244A58 *a) {
             a->unk_08 = 0;
         }
         break;
-    case 1:
+    case 0:
         break;
     case 2:
         a->unk_38 += D_80052774 * 3;
