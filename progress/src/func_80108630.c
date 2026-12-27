@@ -42,14 +42,12 @@ void func_80108630(void) {
     s32 i;
     s32 state;
     u8 counter_tmp;
-    vu8 *counter_base;
     SndSlot *slot;
     void *sndp;
 
     sndp = &D_8004DAEC;
     func_80107E64();
     index = -1;
-    counter_base = (vu8 *)0x80050000;
     slot = D_8004DAEC.slots;
     for (i = 0; i < 16; i++, slot++) {
         switch (slot->active) {
@@ -57,10 +55,10 @@ void func_80108630(void) {
             func_8010FD60(sndp, slot->id);
             if (func_8010F130(sndp) == 0) {
                 func_8010F0E0(sndp, slot->id);
-                counter_tmp = counter_base[-0x252C];
+                counter_tmp = D_8004DAD4;
                 slot->active = 0;
                 counter_tmp++;
-                counter_base[-0x252C] = counter_tmp;
+                D_8004DAD4 = counter_tmp;
             }
             break;
         case 6:
@@ -75,10 +73,10 @@ void func_80108630(void) {
                     alSndpPlay(sndp);
                 } else {
                     func_8010F0E0(sndp, slot->id);
-                    counter_tmp = counter_base[-0x252C];
+                    counter_tmp = D_8004DAD4;
                     slot->active = 0;
                     counter_tmp++;
-                    counter_base[-0x252C] = counter_tmp;
+                    D_8004DAD4 = counter_tmp;
                 }
             }
             break;
@@ -87,10 +85,10 @@ void func_80108630(void) {
             state = func_8010F130(sndp);
             if (state == 0) {
                 func_8010F0E0(sndp, slot->id);
-                counter_tmp = counter_base[-0x252C];
+                counter_tmp = D_8004DAD4;
                 slot->active = 0;
                 counter_tmp++;
-                counter_base[-0x252C] = counter_tmp;
+                D_8004DAD4 = counter_tmp;
             } else {
                 if (state != 2) {
                     alSndpStop(sndp);
