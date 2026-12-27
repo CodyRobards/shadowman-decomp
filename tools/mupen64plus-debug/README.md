@@ -1,20 +1,51 @@
 # Shadowman N64 Mupen64Plus debugger tools
 
 This directory contains a debugger-enabled Mupen64Plus build for headless ROM
-testing and interactive R4300 debugging.
+testing, interactive R4300 debugging, and playing Shadowman in a WSLg window.
 
 ## Files
 
 - `mupen64plus` — console frontend (`mupen64plus-ui-console` 2.6.0, debugger support)
 - `lib/libmupen64plus.so.2.0.0` — debugger-enabled core library
-- `plugins/mupen64plus-rsp-hle.so` — HLE RSP plugin
-- `data/` — Mupen64Plus ROM database and cheat data
-- `mupen-debug` — interactive wrapper (dummy video/audio/input, pure interpreter)
+- `plugins/` — RSP HLE, Rice video, SDL audio, and SDL input plugins
+- `data/` — Mupen64Plus ROM database, cheat data, and plugin INI files
+- `mupen-debug` — interactive debugger wrapper (dummy video/audio/input, pure interpreter)
 - `mupen_smoke.py` — headless smoke test for a Shadowman ROM
+- `mupen-play` — visible WSLg/X11 window: Rice video, SDL audio/input, cached interpreter
 - `logs/` — smoke-test transcripts
 
-The emulator uses the **dummy video/audio/input plugins** and `--emumode 0`
-(pure interpreter), so smoke tests run without a display or real controller.
+The smoke test and debugger use the **dummy video/audio/input plugins** and
+`--emumode 0` (pure interpreter), so they run without a display or controller.
+
+## Play in a window (WSLg)
+
+```bash
+tools/mupen64plus-debug/mupen-play [ROM]
+```
+
+By default it plays `build/game.z64` (or `$SHADOWMAN_ROM`) at 960x720 with
+Rice video, SDL audio/input, and `--emumode 1` (cached interpreter).
+
+**Why not the dynamic recompiler?** With `--emumode 2`, Shadowman's boot hits
+an exception vector that jumps to `0x00117730`; the TLB entry for that low
+virtual alias is missing, so the CPU loops forever between the exception
+vectors (`0x80000180` / `0x80000000`) and the window stays black. The cached
+interpreter (`--emumode 1`) and pure interpreter (`--emumode 0`) boot the game
+normally. Use `--emumode 1` for play and also for debugger sessions that need
+to run past boot.
+
+Default keyboard mapping (from `data/InputAutoCfg.ini`):
+
+- D-pad: `W` `A` `S` `D`; analog stick: arrow keys
+- Start: `Enter`; Z: `Z`; L: `X`; R: `C`
+- A: Left Shift; B: Left Ctrl; C-buttons: `I` `J` `K` `L`
+
+The play plugins need a few runtime libraries not present in a minimal WSL
+Ubuntu install: `libspeexdsp1` (for `mupen64plus-audio-sdl`),
+`libboost-filesystem1.83.0` (for `mupen64plus-video-glide64mk2`), and the
+Debian packages `mupen64plus-video-rice`, `mupen64plus-audio-sdl`, and
+`mupen64plus-input-sdl`. Their `.so` files and `data/*.ini` are extracted into
+`plugins/`, `lib/`, and `data/` here.
 
 ## Smoke test
 
@@ -81,6 +112,8 @@ Notes:
 - The frontend prints the prompt `(dbg) `; commands are case-sensitive.
 - Dummy plugins mean there is no video/audio output or input; use this harness
   for execution and memory inspection, not visual verification.
+- In debugger mode, `pause` and `step` stop the core through its debug break
+  mechanism; use `--emumode 0` or `1` for anything that runs past boot.
 
 ## Rebuilding the debugger
 

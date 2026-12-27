@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Play Shadowman in a visible WSLg/X11 window: Rice video, SDL audio/input,
+# cached interpreter (--emumode 1). The dynamic recompiler in this debugger
+# build gets stuck in a TLB-refill loop during Shadowman's boot.
+set -e
+BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROM="${SHADOWMAN_ROM:-$BASE/../../build/game.z64}"
+if [ "$#" -gt 0 ]; then
+  ROM="$1"
+  shift
+fi
+export LD_LIBRARY_PATH="$BASE/lib:${LD_LIBRARY_PATH:-}"
+export SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-x11}"
+export DISPLAY="${DISPLAY:-:0}"
+mkdir -p "$BASE/play-config"
+if [ ! -f "$BASE/play-config/mupen64plus.cfg" ]; then
+  cp "$BASE/config/mupen64plus.cfg" "$BASE/play-config/mupen64plus.cfg"
+fi
+exec "$BASE/mupen64plus" \
+  --corelib "$BASE/lib/libmupen64plus.so.2.0.0" \
+  --configdir "$BASE/play-config" \
+  --datadir "$BASE/data" \
+  --plugindir "$BASE/plugins" \
+  --rsp "$BASE/plugins/mupen64plus-rsp-hle.so" \
+  --gfx mupen64plus-video-rice \
+  --audio mupen64plus-audio-sdl \
+  --input mupen64plus-input-sdl \
+  --emumode 1 --windowed --resolution 960x720 --nosaveoptions \
+  "$ROM" "$@"
