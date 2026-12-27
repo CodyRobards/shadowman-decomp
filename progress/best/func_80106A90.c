@@ -9,7 +9,7 @@ void func_80106A90(void) {
     s32 var_s0;
     s32 var_s0_2;
     volatile s32 *poll;
-    void (*fp)(void);
+    
 
     var_s0 = 0;
     do {
@@ -29,6 +29,5 @@ void func_80106A90(void) {
         *var_v1 = temp_v0;
         var_v1 += 1;
     } while (var_s0_2 < 0x4000);
-    fp = (void (*)(void))(var_v1 - 0x4000);
-    fp();
+    poll = (volatile s32 *)0x80300000U; var_v1 = (s32 *)((u32)var_v1 & (u32)poll); ((void (*)(void))var_v1)();
 }
