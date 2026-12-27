@@ -129,6 +129,7 @@ s32 __repair_phase_i;
     f32 minSpeed;
     f32 slowDown;
     f32 period;
+    f32 newSpeed;
 
     PuzzleModel *keepPlatform;
     switch (state->mode) {
@@ -232,13 +233,14 @@ s32 __repair_phase_i;
             model->command = 0;
         }
         {
-            f32 currentSpeed = state->speed;
-            f32 maxSpeed = PUZZLE_FLOAT(0x20371C);
-            if (currentSpeed < maxSpeed) {
-                currentSpeed += D_80074BC0 * PUZZLE_FLOAT(0x203720);
-                state->speed = currentSpeed;
-                if (maxSpeed < currentSpeed) {
-                    state->speed = maxSpeed;
+            f32 newSpeed;
+            limit2 = state->speed;
+            initial = PUZZLE_FLOAT(0x20371C);
+            if (limit2 < initial) {
+                newSpeed = limit2 + D_80074BC0 * PUZZLE_FLOAT(0x203720);
+                state->speed = newSpeed;
+                if (initial < newSpeed) {
+                    state->speed = initial;
                 }
             }
         }
@@ -275,15 +277,14 @@ s32 __repair_phase_i;
                         state->angle = angle - period;
                     }
                 } else {
-                    f32 stopAngle;
                     speed = state->angle;
                     angle = speed + minSpeed;
                     state->angle = angle;
-                    stopAngle = PUZZLE_FLOAT(0x203734);
+                    limit2 = PUZZLE_FLOAT(0x203734);
                     if (period <= angle) {
                         state->angle = angle - period;
                     }
-                    if (speed < stopAngle && stopAngle <= state->angle) {
+                    if (speed < limit2 && limit2 <= state->angle) {
                         state->mode = 5;
                         if (state->effect && state->effect->owner == object) {
                             func_80237470(state->effect);
@@ -315,15 +316,15 @@ s32 __repair_phase_i;
             f32 x, y, z;
             f32 prevX, prevY, prevZ;
             f32 decay, scale;
-            initial = PUZZLE_FLOAT(0x203738);
+            f32 initVal = PUZZLE_FLOAT(0x203738);
             effect = &D_800698A0[slot];
             state->effect = effect;
             prevX = effect->pos.x;
             prevY = effect->pos.y;
             prevZ = effect->pos.z;
             effect->owner = object;
-            effect->unk18 = initial;
-            effect->unk48 = initial;
+            effect->unk18 = initVal;
+            effect->unk48 = initVal;
             effect->oldPos.x = prevX;
             effect->oldPos.y = prevY;
             effect->oldPos.z = prevZ;
@@ -346,6 +347,7 @@ s32 __repair_phase_i;
     if (effect != NULL) {
         effect->stamp = D_80069738 + 1;
         if (state->mode != 3) {
+            f32 zeroLimit;
             {
                 f32 value = state->brightness;
                 f32 limit = PUZZLE_FLOAT(0x203744);
@@ -371,8 +373,8 @@ s32 __repair_phase_i;
                 effect->blue = t;
             }
             state->brightness -= (f32)D_80052770[1];
-            do { do { limit2 = 0.0f; } while (0); } while (0);
-            if (state->brightness <= limit2) {
+            do { do { zeroLimit = 0.0f; } while (0); } while (0);
+            if (state->brightness <= zeroLimit) {
                 func_80237470(state->effect);
                 if (state->emitter) {
                     state->emitter->flags |= 4;
