@@ -90,13 +90,17 @@ void func_8028C94C(void) {
             D_8007AFF8->unk9E = -1; break;
         }
         break;
-    case 1:
+    case 5:
         if (D_8007AFF8->unkC0 != 0.0f) {
             D_8007AFF8->unk9E = -1;
         }
+        /* fall through */
+    case 1:
+    case 2:
+    case 3:
         func_8028CD34();
         break;
-    case 2:
+    case 4:
         if (D_8007AFF8->unkC0 != 0.0f) {
             D_8007AFF8->unkA0 = 0x63;
         }
@@ -112,7 +116,12 @@ void func_8028C94C(void) {
         func_8028CD34();
         {
             State *state = D_8007AFF8;
-            s16 *indices = (s16 *)state->table + state->unk96; u16 row = state->unkA0; state->unk94 = row; n = *(s16 *)((u32)indices + (state->unk94 << 3));
+            s16 *tbl = *(s16 *volatile *)&state->table;
+            u16 col = *(volatile u16 *)&state->unk96;
+            s16 *indices = tbl + col;
+            u16 row = state->unkA0;
+            state->unk94 = row;
+            n = *(s16 *)((u32)indices + (state->unk94 << 3));
         }
         D_8007AFF8->pos.x = D_8006A4FC->pos.x;
         D_8007AFF8->pos.z = D_8006A4FC->pos.z;
@@ -128,9 +137,6 @@ void func_8028C94C(void) {
             }
         }
         break;
-    case 3:
-    case 4:
-    case 5:
     default:
         break;
     }

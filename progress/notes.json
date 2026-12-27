@@ -88458,15 +88458,6 @@
   "score_after": 120
  },
  {
-  "function": "func_8028C94C",
-  "text": "Rechecked baseline 21420; it emits only 47/250 instructions because the switch table jtbl_2153C0 and all case bodies are absent. Inspected the full 266-line assembly: jump-table dispatch at instruction 50, six cases, calls func_80113AD0 / func_8028CD34 / func_8028D200 / func_80271F88 and final return. redraft without nonempty declarations rejects; current tool surface offers no table-import path. Tried six local repairs (symbol_address_local, wide_local_to_halfword, halfword_store_normalization, guarded_do_while_loop, struct_retype_raw_offsets, narrow_unmask): only equal or worse; one compile's details in continuation. Next step: recover overlay jump table bytes at 0x2153C0 from project data/memory_regions then redraft full switch before any tuning.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796196721.552418,
-  "score_before": 21420,
-  "score_after": 21420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
   "function": "func_80237AA8",
   "text": "Not matched. Saved best 350 (rev 71b9d790d555958dff21) stands. Tried: pointer-hoisted base (`base = D_800698A0` before loop) scored 420, worse. Target reads D_8006973C (count) first and loads D_800698A0 after the loop's first test; the draft loads D_800698A0 first. Next step: untested, write the first loop so `count` is loaded into a temp before the D_800698A0 address is formed, e.g. `count = D_8006973C; if (count == 0) goto second; p = D_800698A0; ...`.\nhoisting D_800698A0 into a base pointer before the loop\nscore 420, worse than saved 350; first diff is lui/lw order of D_800698A0 vs D_8006973C",
   "by": "claude-haiku-low-38",
@@ -107921,14 +107912,6 @@
   "score_after": 2879
  },
  {
-  "function": "func_8028C94C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping at low effort. Blocker: the target is a switch via jr through jtbl_2153C0, and that table is not imported into the project, so no case bodies can be drafted. The inherited candidate is a 48-instruction stub against a 250-instruction target. Next step: import the jump table bytes (memory_regions for the overlay), regenerate the draft, then rebuild the control flow before tuning registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430680.614267,
-  "score_before": 21235,
-  "score_after": 21235
- },
- {
   "function": "func_802A85F4",
   "text": "Tried two forms of the first sp18 call. (a) 2-arg `atan2f` with unknown symbol: linker error. (b) unprototyped `sqrtf()` with __builtin_sqrtf inner: score 4502, worse, emits cvt.d.s because the unprototyped float call promotes to double. Best remains 3902 (saved 3097). The target calls the 2-arg symbol named `sqrtf` after `sqrt.s $f12` with the neg of the y term in $f14. Next step: declare that callee as `f32 sqrtf(f32, f32);` and drop the `sqrtf` prototype from the shared header if needed, then compare only the sp18 region. Also sp98 copy: target loads D_8007BD50 with addiu $t3 then lw x3 and stores to 0x98..0xa0($sp); candidate uses lwc1 pairs, so try a `s32` word copy.",
   "by": "claude-haiku-low-38",
@@ -108034,14 +108017,6 @@
   "score_after": 1460
  },
  {
-  "function": "func_8028C94C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, no compile this session. Target is a 250-insn switch via `jr` through jtbl_2153C0 (D_002153C0), and that table's bytes are not in the project, so case bodies cannot be drafted. The saved best (21235) is a 48-insn stub. Next step: import the jump table bytes (memory_regions or equivalent for this overlay), regenerate the m2c draft, then rebuild the switch cases in source order with the table's case order (see the accepted knowledge on switch case order).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431738.416989,
-  "score_before": 21235,
-  "score_after": 21235
- },
- {
   "function": "func_802A706C",
   "text": "Compiled a cleaned rewrite (no repair scaffolding, break-based search loop): 9270, worse than saved best 7314. Target frame is 0x78 and saves $ra, $fp, $s0-$s7, $f20; mine is 0x68 with $s5 at the top slot, so the stack layout is the first mismatch. Target keeps the 0x38-0x40 vec words live (lwc1/lw from $sp+0x38) and spills them before the scaled address; mine does not. Next step: model the three vec words plus the sp18/sp1C/sp20 record as one stack struct sized to make the frame 0x78, then recheck the callee-saved save order before touching registers.",
   "by": "claude-haiku-low-38",
@@ -108093,15 +108068,6 @@
   "score_before": 12173,
   "score_after": 12173,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:fe0f1af70d62bbbc21912bc225e600cb75a883b64d13d0c7df2e60880e87de4f"
- },
- {
-  "function": "func_8028C94C",
-  "text": "Not matched. Blocker: the target is a 250-insn switch via jr through jtbl_2153C0, and that jump table is not imported into the project, so case bodies cannot be drafted. I compiled a rewrite of the candidate (revision a0fe08882502c17a1525, score 21775), which is worse than saved best 21235. Its only jump is a direct call through jtbl_2153C0, and it has no switch body. Next step: import the jump table bytes for this overlay (memory_regions), regenerate the m2c draft, and rebuild the case bodies from get_assembly before tuning anything else.\nRewrote the candidate to use a direct indexed read of jtbl_2153C0 without a switch body.\nScore 21775, worse than saved best 21235; target has 250 insns and this emits 48.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432766.9189115,
-  "score_before": 21775,
-  "score_after": 21775,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
   "function": "func_802A85F4",
@@ -113814,14 +113780,6 @@
   "score_after": 9177
  },
  {
-  "function": "func_8028C94C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not compiled this session. Target is a switch via jr through jtbl_2153C0, and that table's bytes are not imported, so case bodies cannot be drafted. Saved best 21235 is a 48-insn stub against a 250-insn target. Next step: import the jump table bytes for this overlay (memory_regions or equivalent), then regenerate the m2c draft and compile once.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796620439.47205,
-  "score_before": 21235,
-  "score_after": 21235
- },
- {
   "function": "func_802A85F4",
   "text": "Compiles now with one-arg sqrtf(x) (inherited sqrtf(a,b) calls were invalid). Best measured score 4127 on revision 12b3055ce592d6bd8237, worse than saved best 3097 (revision 69d90131cc923cf9f32e). Mismatch: target copies the D_8007BD50 vector via addiu $t3 + lw/lw/lw into $t0-$t2 then sw to 0x98/0x9c/0xa0($sp); candidate uses scalar lwc1/swc1 copies to 0xa0/0xa4/0xa8. Next step: start from saved_best (3097) and make the D_8007BD50 copy use the same 3-float struct type as the source (aggregate assignment) so it emits the integer word copy; then recheck both sqrtf sites in sp18, which currently use the same argument as a guess.",
   "by": "claude-haiku-low-38",
@@ -114006,15 +113964,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:2e516a3e2b1835748b702097d7aad347adbba4a54cfbee24e84ae4976b702649"
  },
  {
-  "function": "func_8028C94C",
-  "text": "Blocked on data. Compiled the saved draft once: score 21235 (48 of 250 insns), no improvement. The target is a jr switch through jtbl_2153C0, and that table's bytes are not imported, so the case bodies can't be drafted. Next step: import the jump-table bytes for this overlay (memory region), regenerate the m2c draft, then compile the case bodies.\nCompiled the saved stub once; no register or ordering edits, since the missing control flow is the blocker.\nScore 21235 unchanged; 232 differing rows, mostly deleted case bodies.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796621441.2022843,
-  "score_before": 22140,
-  "score_after": 21235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
   "function": "func_802BC4F0",
   "text": "Measured once: saved candidate rev bcee172e79c5bb75fb77 scores 4811 with 92 differing rows. The first mismatch is at prologue row 9: the ROM loads two stack args (lw $s2,0x78($sp); lw $s3,0x7C($sp); lwc1 $fs1,0x80($sp)) before the func_8011BA20 call, but the candidate does not read them there. The draft's arg list (s32 arg0..arg1, void* arg2..arg5, f32 arg6) likely needs the stack-arg order fixed first. A variant that renamed var_a0_2 to var_a0 (try_local_repairs arm_variable_share) gave the same 4811, so it is not the issue. Dead ends: hand rewrite scored 13041; the goto into block_32/block_33 remains.",
   "by": "claude-haiku-low-38",
@@ -114170,14 +114119,6 @@
   "score_before": 23530,
   "score_after": 7547,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
- },
- {
-  "function": "func_8028C94C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked on the jump table at jtbl_2153C0: its bytes are not imported, so the case bodies can't be drafted. Also D_80036270 is undeclared in the draft. Next step: import the overlay's jump-table bytes, regenerate the m2c draft, then compile the cases.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796622380.5264232,
-  "score_before": 21235,
-  "score_after": 21235
  },
  {
   "function": "func_8011DB50",
@@ -115822,14 +115763,6 @@
   "score_before": 2530,
   "score_after": 903,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:410d91b29f129e6973f508e1bb3963af68bd309492a00bd73c4d2da8d190b09c"
- },
- {
-  "function": "func_8028C94C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked on missing jump-table bytes for jtbl_2153C0 (D_002153C0); target is a 250-insn jr switch, saved best 21235 is a 48-insn stub. Verified via get_assembly: switch has 7 case bodies at 0x8028CA10..0x8028CD1C; table data absent from project. Also D_80036270/D_80036944/D_8006A4FC/D_8007B240..44/D_8007AFF8 are needed for hand-written cases.\nNext step: import the overlay jump-table bytes, regenerate m2c, then write cases in table order (0,1,3,2 source-order rule).",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796652448.9151967,
-  "score_before": 21235,
-  "score_after": 21235
  },
  {
   "function": "func_80292884",
@@ -126495,15 +126428,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:fe0f1af70d62bbbc21912bc225e600cb75a883b64d13d0c7df2e60880e87de4f"
  },
  {
-  "function": "func_8028C94C",
-  "text": "Score 2625 (89.5%, 252 vs 250 insns). Fixes applied: D_80036270 as u16[][3] with [idx][k], unkA2 assignment before unk9A increment, inline unk9A reads. Volatile State*volatile D_8007AFF8 was far worse (12150). Remaining: at dispatch candidate emits lui/addiu D_8007AFF8 where target loads jtbl_2153C0 base (row42); case0 table lookup rows98-108 register/order swap (lh/lhu unkA0,unk94). Swapping unk96 store after n computation worsened to 3580; local repairs (split n, stored_field_readback) gave >=2625.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796871472.9427423,
-  "score_before": 4405,
-  "score_after": 2625,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
   "function": "func_802BC4F0",
   "text": "Rechecked baseline 4811 (historical 3688). Draft signature matches target prologue: a0->s5,a1->s0,a2->s4,a3->s1, stack 0x78->s2(arg4), 0x7C->s3(arg5), 0x80->fs1(arg6 f32). First mismatch row9: candidate lacks sw s2/lw s2,0x78($sp) (and s3/fs1 equivalents), frame mismatch. Prior agent had structured rebuild rev d41fbf5862a490259e7b at 3874 using func_8011B7E0(f32,f32) named sqrt helper instead of __builtin_sqrtf and D_80052774 bound - recover that revision if possible. Local repairs (pointer_block_scope, guard_temp_sink, constant_local) all 4811 unchanged.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -127426,15 +127350,6 @@
   "score_before": 2505,
   "score_after": 1580,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "func_8028C94C",
-  "text": "Baseline 2625 rechecked (252 vs 250 insns; candidate emits own 24-byte .rdata jump table). First diff row42: switch dispatch lui/addiu \u2014 target %hi/%lo(jtbl_2153C0=0x2153C0), candidate %hi/%lo(D_8007AFF8=0x8007AFF8); raw-address warning at row44 confirms candidate table base address is wrong, likely needs overlay table symbol placed at 0x2153C0 rather than candidate-generated .rdata. Remaining ~48 rows are regalloc/order in case0/case2 (table index lhu/sh/sll order, pos load order). Tried: case2 pos x,y,z natural order -> 2925 worse (keep saved x,z,y); try_local_repairs -> neutral/worse (2990). Next step: solve jump-table symbol placement first, then case0 rows98-110 index computation (target lh $v0,0xA0; lhu $v1,0x94; sll,sll3 pattern vs candidate lhu/sh order).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796877769.6705446,
-  "score_before": 2625,
-  "score_after": 2625,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
   "function": "func_8029EEBC",
@@ -133194,15 +133109,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
-  "function": "func_8028C94C",
-  "text": "Revision 81bbd7d8121dfb912c27 scored 1205 (250/250 instructions). Case 2 split address as (s16 *)state->table + state->unk96, then row*4 after storing row at +94 (2625\u21921850). Applied short-circuit success test with one cached D_8007B242 and one else sound call (1850\u21921205 combined); fixes duplicate byte load and epilogue branches. Direct case 0 analog with a state temp scored 2785 before those fixes. Removing the explicit range guard gave identical output. Next step: use an s16 *entry built from +C, signed +A0 and unsigned +94 before the +96 store in case 0, but dereference it only after the store. Raw jump table address remains 0x002153C0 vs linked generated .rdata at 0x8007AFF8; check overlay linker placement separately.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796965783.0346396,
-  "score_before": 2785,
-  "score_after": 1205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
   "function": "func_80293208",
   "text": "Rev fe4dfa5d6d7826db3c32 scores 1055 (was 1225): `#define var_s0_6 temp_v0_4` (reusing the first loop's Vtx pointer for the 5..0 quad loop) fixed the whole $s0/$s1 swap. 21 rows left, in three groups.\n(1) Case 2 add.s: ROM has b0 sum in $f1 and the 0x215828 limit in $f3; ours are swapped (7 rows). Untested: drop the temp_fv1f variable and write *(const f32*)0x215828 at all four uses.\n(2) Last loop: lwc1 $f20,0x5848 sits before `addiu $s4,0xc`, ROM has it after `addiu $s2,$s3,%lo(D_8007B370)` (4 rows). Untested: move `temp_fs0_5 = ...` after tbl93, preceded by an out-of-loop `var_v1 = (char*)&D_8007B370;`.\n(3) 9 extra rows are signed-div trap guards on `4 / var_s1_4->life`. ROM has bare `div $zero,$v1,$v0; mflo` (compiler profile, -mno-traps), so score 0 is not reachable from C alone with this profile.\nNext step: apply (1) and (2) with compile_patch on fe4dfa5d.",
   "by": "claude-sonnet-high-1",
@@ -138242,15 +138148,6 @@
   "score_before": 2987,
   "score_after": 2987,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "func_8028C94C",
-  "text": "Best verified 525 (revision ce8d78d2f6e5192d2c67). Remaining 22 rows: case 0 hoists lhu $v0,0xa0 / lhu $v1,0x94 / lw $a0,0xc / sh $v0,0x96 to block head and computes addu $v0,$v0,$a0 then addu $v1,$v1,$v0; target keeps lh $v0,0xa0; lw $a0,0xc; lhu $v1,0x94; sll $v0; addu $a0,$a0,$v0; sll $v1; lhu $v0,0xa0; addu $a0,$a0,$v1; sh; lh $v1,($a0). Case 2: target loads table first then unk96/unkA0 and delays addu $a0,$a0,$v0 past the unk94 store; candidate reverses loads, adds earlier, final address in $v1. Linker diagnostic: generated D_002153C0 data differs from imported ROM bytes (entries after first 0x0028cba4/0x0028cbb4/0x0028cb80, high halfword zero); imported table likely wrong, not fixable from C. Rejected: swap store after index (1550), named col/row locals (C89 errors and 1355-2560), s16 *colp nested block (765), case-2 pointer forms (1090-2420), call_one_shot_scope (525 unchanged).",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797493120.5747614,
-  "score_before": 560,
-  "score_after": 525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
   "function": "func_802A85F4",
@@ -144589,14 +144486,6 @@
   "score_after": null
  },
  {
-  "function": "func_8028C94C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jr at func_8028C94C.s line 50 is a switch jump, and its table is not in the imported game data, so no machine draft is possible. Needs the jump table bytes added (memory_regions.json for the overlay) before this can be worked. No C was attempted.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795543241.3772144,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8029DB24",
   "text": "Stub baseline was 24260; restored saved candidate d6902aa2fe42019880da and rechecked to 5470. const_read attempt unchanged. Candidate uses a 0x90 frame vs target 0x50 and has 132 advisory mismatch rows; no source improvement.",
   "by": "codex-gpt-6-luna-low-4",
@@ -147778,14 +147667,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8d5497c9dcecf8e2008ae895cf3f5e6b78be758b0c9e03e2e10f8d5a49a183c"
  },
  {
-  "function": "func_8028C94C",
-  "text": "Compiled the hand-written candidate without the draft's extern declarations; failed on undeclared D_8007AFF8, D_80036270, jtbl_2153C0. The switch cases are missing, so no meaningful diff is possible.\nCompile error only; no assembly comparison produced.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795872467.9768457,
-  "score_before": 22045,
-  "score_after": 22045
- },
- {
   "function": "func_8029E6A8",
   "text": "Not matched; best 8942 (62.7%), unchanged by recompile with M2C_DEFINES. Target frame is 0x60 (sw $s2 at 0x58); candidate frame 0x58 and saves s3-s5. Next step: rewrite the loop/repair block so only s0-s2 are live across calls, then check whether the frame becomes 0x60.\nRecompile of the m2c draft with M2C_DEFINES included, no source change.\nScore 8942, unchanged; 142 differing rows, frame mismatch 0x58 vs 0x60.",
   "by": "claude-haiku-low-3",
@@ -149686,14 +149567,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  },
  {
-  "function": "func_8028C94C",
-  "text": "Blocked, no matching C. The compile of the candidate fails to parse: `extern M2C_UNK jtbl_2153C0;` is invalid because M2C_UNK is only defined in the m2c defines block, so declare it as `extern s32 jtbl_2153C0[];` instead. The real blocker is that the jr at func_8028C94C.s line 50 is a switch jump whose table (jtbl_2153C0) is not in the imported game data, so the cases can't be drafted. Next step: import the jump-table bytes for this overlay (memory_regions.json), then regenerate the m2c draft so the switch cases exist.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795958786.516405,
-  "score_before": 22045,
-  "score_after": 22045
- },
- {
   "function": "func_802A85F4",
   "text": "Best now 4477 (82.0%), revision 1c1f83e1d3226f870246. Change tried: sp68 buffer 0x30 -> 0x38, which fixes the frame toward 0xd0. Remaining diff is the D_8007BD50 copy: target does addiu $t3 then lw/lw/lw and sw x3 to 0x98-0xa0($sp); draft uses lwc1 pairs and swc1 to 0xa0-0xa8. Next step: write the three sp98 initialisations from D_8007BD50 as one 3-word struct copy so GCC emits integer lw/sw through a $t3 base, then recheck slots 0x98-0xa0.",
   "by": "claude-haiku-low-8",
@@ -151332,15 +151205,6 @@
   "score_before": 8942,
   "score_after": 6474,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
- },
- {
-  "function": "func_8028C94C",
-  "text": "Baseline candidate compiles but emits only 47/250 instructions (stub), score 21420. The imported draft omits switch cases because jump table jtbl_2153C0 bytes are unavailable; target assembly continues through a large switch and indirect jump. No edits yet. Next step: import overlay/table bytes for jtbl_2153C0 from project data/memory_regions and regenerate a complete C draft; current candidate's loop/index arithmetic and assembly are not meaningfully tunable until control flow exists.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796196631.7547843,
-  "score_before": 22140,
-  "score_after": 21420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
   "function": "func_802D0B28",
@@ -160548,15 +160412,6 @@
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
  },
  {
-  "function": "func_8028C94C",
-  "text": "Focused run: 1/12 trials. Explicit case 0 signed column and volatile unsigned reread scored 720, adding andi; restored historical best 525 (ce8d78d2f6e5192d2c67, sn-n64-281). Data split escalation: target sltiu index,6; sll index,2; lw; jr proves table [0x002153C0,0x002153D8). read_data reports unloaded ROM region. Judge ROM words 8028CA10 0028CBA4 0028CBA4 0028CBA4 0028CBB4 0028CB80 mix relocation forms; generated switch emits all 80-prefixed addresses. Import/split table and verify relocation before further compiles. report_data_region rejects the separate overlay data address because its range must contain the claimed function. Focused backend has no release_function tool.",
-  "by": "codex-gpt-6.2-sol-xhigh-175",
-  "created_at": 1797832086.9615648,
-  "score_before": 525,
-  "score_after": 210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
   "function": "func_8011B460",
   "text": "Compiler detection: func_8011B460's saved C scores 10 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2, 170 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter-30064771518",
@@ -161424,23 +161279,6 @@
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
  },
  {
-  "function": "func_8028C94C",
-  "text": "Confirmed data blocker: target switch indexes jtbl_2153C0 at 0x002153C0 with six 4-byte entries (index 0..5; inferred span [0x002153C0,0x002153D8)). read_data(D_002153C0,32) says not in a loaded ROM part. Existing target table-word diagnostics include 0x8028CA10 and 0x0028CBA4 values; exact case order/grouping depends on imported overlay bytes. Attempted report_data_region for [0x002153C0,0x002153D8), but tool rejected it because reported region must contain claimed function. No C compile run; best remains score 140 revision cf3d403010217a29bd5b. Resume by identifying/reporting the full overlay/unit data span or importing jump-table bytes, then regenerate m2c and write switch bodies in recovered table order.",
-  "by": "codex-gpt-6-luna-low-61",
-  "created_at": 1797965496.566366,
-  "score_before": 140,
-  "score_after": 140
- },
- {
-  "function": "func_8028C94C",
-  "text": "Correction after a real judge run: D_002153C0 is reported as a 160-byte BSS data unit, but the linker diagnostic for jtbl_2153C0 proves the jump table bytes exist at 0x002153C0. Expected table words are 8028CA10, 0028CBA4, 0028CBA4, 0028CBA4, 0028CBB4, 0028CB80. The candidate generated 8028CA10, 8028CB80, 8028CBB4, 8028CD24, 8028CD24, 8028CD24. Mixed 0x80xxxxxx / 0x00xxxxxx target values mean no C spelling can match these data words under the accepted SN64 guidance; this needs an overlay/data split/escalation. The experiment to read old unk96 before storing unkA0 was inferior (score 480; inherited best remains 140) and used 1/12 focused tries. Do not repeat it; resolve the table mapping/data split before further case-body compiles.",
-  "by": "codex-gpt-6-luna-low-61",
-  "created_at": 1797965581.794895,
-  "score_before": 140,
-  "score_after": 140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
   "function": "func_80231DC8",
   "text": "Verified improvement: moving `s32 *clear = &D_8005E9CC;` from the first statement inside `switch (z->type)` to immediately before the switch (inside the func_80231D44 true block) reduced score 250\u2192215; 161 target/draft instructions. This preserves case 3's branch-likely `beql` and delay-slot store. Current remaining diffs are register allocation: draft preloads D_8005E9CC into $s6 early, shifts D_80075568 pointer to $s5; target uses D_80075568 in $s6 and D_8005E9CC in $s5 (lui at target row 34). Local repair families scratch_role_reuse/parameter_carriers/dead_copy_source had no applicable variants. Direct `D_8005E9CC=0` scored 955; `*clear = D_8005E9CC = 0` scored 700.",
   "by": "codex-gpt-6-luna-low-63",
@@ -162264,15 +162102,6 @@
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
  },
  {
-  "function": "func_8028C94C",
-  "text": "Released offline claim after saving improved old source.",
-  "by": "you",
-  "created_at": 1798334541.327813,
-  "score_before": 80,
-  "score_after": 80,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
   "function": "func_802B50D0",
   "text": "Released offline claim after saving improved old source.",
   "by": "you",
@@ -162289,5 +162118,185 @@
   "score_before": 3010,
   "score_after": 670,
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Rechecked baseline 21420; it emits only 47/250 instructions because the switch table jtbl_2153C0 and all case bodies are absent. Inspected the full 266-line assembly: jump-table dispatch at instruction 50, six cases, calls func_80113AD0 / func_8028CD34 / func_8028D200 / func_80271F88 and final return. redraft without nonempty declarations rejects; current tool surface offers no table-import path. Tried six local repairs (symbol_address_local, wide_local_to_halfword, halfword_store_normalization, guarded_do_while_loop, struct_retype_raw_offsets, narrow_unmask): only equal or worse; one compile's details in continuation. Next step: recover overlay jump table bytes at 0x2153C0 from project data/memory_regions then redraft full switch before any tuning.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796196721.552418,
+  "score_before": 21420,
+  "score_after": 21420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; stopping at low effort. Blocker: the target is a switch via jr through jtbl_2153C0, and that table is not imported into the project, so no case bodies can be drafted. The inherited candidate is a 48-instruction stub against a 250-instruction target. Next step: import the jump table bytes (memory_regions for the overlay), regenerate the draft, then rebuild the control flow before tuning registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430680.614267,
+  "score_before": 21235,
+  "score_after": 21235
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, no compile this session. Target is a 250-insn switch via `jr` through jtbl_2153C0 (D_002153C0), and that table's bytes are not in the project, so case bodies cannot be drafted. The saved best (21235) is a 48-insn stub. Next step: import the jump table bytes (memory_regions or equivalent for this overlay), regenerate the m2c draft, then rebuild the switch cases in source order with the table's case order (see the accepted knowledge on switch case order).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431738.416989,
+  "score_before": 21235,
+  "score_after": 21235
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Not matched. Blocker: the target is a 250-insn switch via jr through jtbl_2153C0, and that jump table is not imported into the project, so case bodies cannot be drafted. I compiled a rewrite of the candidate (revision a0fe08882502c17a1525, score 21775), which is worse than saved best 21235. Its only jump is a direct call through jtbl_2153C0, and it has no switch body. Next step: import the jump table bytes for this overlay (memory_regions), regenerate the m2c draft, and rebuild the case bodies from get_assembly before tuning anything else.\nRewrote the candidate to use a direct indexed read of jtbl_2153C0 without a switch body.\nScore 21775, worse than saved best 21235; target has 250 insns and this emits 48.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432766.9189115,
+  "score_before": 21775,
+  "score_after": 21775,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not compiled this session. Target is a switch via jr through jtbl_2153C0, and that table's bytes are not imported, so case bodies cannot be drafted. Saved best 21235 is a 48-insn stub against a 250-insn target. Next step: import the jump table bytes for this overlay (memory_regions or equivalent), then regenerate the m2c draft and compile once.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620439.47205,
+  "score_before": 21235,
+  "score_after": 21235
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Blocked on data. Compiled the saved draft once: score 21235 (48 of 250 insns), no improvement. The target is a jr switch through jtbl_2153C0, and that table's bytes are not imported, so the case bodies can't be drafted. Next step: import the jump-table bytes for this overlay (memory region), regenerate the m2c draft, then compile the case bodies.\nCompiled the saved stub once; no register or ordering edits, since the missing control flow is the blocker.\nScore 21235 unchanged; 232 differing rows, mostly deleted case bodies.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796621441.2022843,
+  "score_before": 22140,
+  "score_after": 21235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked on the jump table at jtbl_2153C0: its bytes are not imported, so the case bodies can't be drafted. Also D_80036270 is undeclared in the draft. Next step: import the overlay's jump-table bytes, regenerate the m2c draft, then compile the cases.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796622380.5264232,
+  "score_before": 21235,
+  "score_after": 21235
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked on missing jump-table bytes for jtbl_2153C0 (D_002153C0); target is a 250-insn jr switch, saved best 21235 is a 48-insn stub. Verified via get_assembly: switch has 7 case bodies at 0x8028CA10..0x8028CD1C; table data absent from project. Also D_80036270/D_80036944/D_8006A4FC/D_8007B240..44/D_8007AFF8 are needed for hand-written cases.\nNext step: import the overlay jump-table bytes, regenerate m2c, then write cases in table order (0,1,3,2 source-order rule).",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796652448.9151967,
+  "score_before": 21235,
+  "score_after": 21235
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Score 2625 (89.5%, 252 vs 250 insns). Fixes applied: D_80036270 as u16[][3] with [idx][k], unkA2 assignment before unk9A increment, inline unk9A reads. Volatile State*volatile D_8007AFF8 was far worse (12150). Remaining: at dispatch candidate emits lui/addiu D_8007AFF8 where target loads jtbl_2153C0 base (row42); case0 table lookup rows98-108 register/order swap (lh/lhu unkA0,unk94). Swapping unk96 store after n computation worsened to 3580; local repairs (split n, stored_field_readback) gave >=2625.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796871472.9427423,
+  "score_before": 4405,
+  "score_after": 2625,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Baseline 2625 rechecked (252 vs 250 insns; candidate emits own 24-byte .rdata jump table). First diff row42: switch dispatch lui/addiu \u2014 target %hi/%lo(jtbl_2153C0=0x2153C0), candidate %hi/%lo(D_8007AFF8=0x8007AFF8); raw-address warning at row44 confirms candidate table base address is wrong, likely needs overlay table symbol placed at 0x2153C0 rather than candidate-generated .rdata. Remaining ~48 rows are regalloc/order in case0/case2 (table index lhu/sh/sll order, pos load order). Tried: case2 pos x,y,z natural order -> 2925 worse (keep saved x,z,y); try_local_repairs -> neutral/worse (2990). Next step: solve jump-table symbol placement first, then case0 rows98-110 index computation (target lh $v0,0xA0; lhu $v1,0x94; sll,sll3 pattern vs candidate lhu/sh order).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796877769.6705446,
+  "score_before": 2625,
+  "score_after": 2625,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Revision 81bbd7d8121dfb912c27 scored 1205 (250/250 instructions). Case 2 split address as (s16 *)state->table + state->unk96, then row*4 after storing row at +94 (2625\u21921850). Applied short-circuit success test with one cached D_8007B242 and one else sound call (1850\u21921205 combined); fixes duplicate byte load and epilogue branches. Direct case 0 analog with a state temp scored 2785 before those fixes. Removing the explicit range guard gave identical output. Next step: use an s16 *entry built from +C, signed +A0 and unsigned +94 before the +96 store in case 0, but dereference it only after the store. Raw jump table address remains 0x002153C0 vs linked generated .rdata at 0x8007AFF8; check overlay linker placement separately.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796965783.0346396,
+  "score_before": 2785,
+  "score_after": 1205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Best verified 525 (revision ce8d78d2f6e5192d2c67). Remaining 22 rows: case 0 hoists lhu $v0,0xa0 / lhu $v1,0x94 / lw $a0,0xc / sh $v0,0x96 to block head and computes addu $v0,$v0,$a0 then addu $v1,$v1,$v0; target keeps lh $v0,0xa0; lw $a0,0xc; lhu $v1,0x94; sll $v0; addu $a0,$a0,$v0; sll $v1; lhu $v0,0xa0; addu $a0,$a0,$v1; sh; lh $v1,($a0). Case 2: target loads table first then unk96/unkA0 and delays addu $a0,$a0,$v0 past the unk94 store; candidate reverses loads, adds earlier, final address in $v1. Linker diagnostic: generated D_002153C0 data differs from imported ROM bytes (entries after first 0x0028cba4/0x0028cbb4/0x0028cb80, high halfword zero); imported table likely wrong, not fixable from C. Rejected: swap store after index (1550), named col/row locals (C89 errors and 1355-2560), s16 *colp nested block (765), case-2 pointer forms (1090-2420), call_one_shot_scope (525 unchanged).",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797493120.5747614,
+  "score_before": 560,
+  "score_after": 525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jr at func_8028C94C.s line 50 is a switch jump, and its table is not in the imported game data, so no machine draft is possible. Needs the jump table bytes added (memory_regions.json for the overlay) before this can be worked. No C was attempted.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795543241.3772144,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Compiled the hand-written candidate without the draft's extern declarations; failed on undeclared D_8007AFF8, D_80036270, jtbl_2153C0. The switch cases are missing, so no meaningful diff is possible.\nCompile error only; no assembly comparison produced.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795872467.9768457,
+  "score_before": 22045,
+  "score_after": 22045
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Blocked, no matching C. The compile of the candidate fails to parse: `extern M2C_UNK jtbl_2153C0;` is invalid because M2C_UNK is only defined in the m2c defines block, so declare it as `extern s32 jtbl_2153C0[];` instead. The real blocker is that the jr at func_8028C94C.s line 50 is a switch jump whose table (jtbl_2153C0) is not in the imported game data, so the cases can't be drafted. Next step: import the jump-table bytes for this overlay (memory_regions.json), then regenerate the m2c draft so the switch cases exist.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795958786.516405,
+  "score_before": 22045,
+  "score_after": 22045
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Baseline candidate compiles but emits only 47/250 instructions (stub), score 21420. The imported draft omits switch cases because jump table jtbl_2153C0 bytes are unavailable; target assembly continues through a large switch and indirect jump. No edits yet. Next step: import overlay/table bytes for jtbl_2153C0 from project data/memory_regions and regenerate a complete C draft; current candidate's loop/index arithmetic and assembly are not meaningfully tunable until control flow exists.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796196631.7547843,
+  "score_before": 22140,
+  "score_after": 21420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Focused run: 1/12 trials. Explicit case 0 signed column and volatile unsigned reread scored 720, adding andi; restored historical best 525 (ce8d78d2f6e5192d2c67, sn-n64-281). Data split escalation: target sltiu index,6; sll index,2; lw; jr proves table [0x002153C0,0x002153D8). read_data reports unloaded ROM region. Judge ROM words 8028CA10 0028CBA4 0028CBA4 0028CBA4 0028CBB4 0028CB80 mix relocation forms; generated switch emits all 80-prefixed addresses. Import/split table and verify relocation before further compiles. report_data_region rejects the separate overlay data address because its range must contain the claimed function. Focused backend has no release_function tool.",
+  "by": "codex-gpt-6.2-sol-xhigh-175",
+  "created_at": 1797832086.9615648,
+  "score_before": 525,
+  "score_after": 210,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Confirmed data blocker: target switch indexes jtbl_2153C0 at 0x002153C0 with six 4-byte entries (index 0..5; inferred span [0x002153C0,0x002153D8)). read_data(D_002153C0,32) says not in a loaded ROM part. Existing target table-word diagnostics include 0x8028CA10 and 0x0028CBA4 values; exact case order/grouping depends on imported overlay bytes. Attempted report_data_region for [0x002153C0,0x002153D8), but tool rejected it because reported region must contain claimed function. No C compile run; best remains score 140 revision cf3d403010217a29bd5b. Resume by identifying/reporting the full overlay/unit data span or importing jump-table bytes, then regenerate m2c and write switch bodies in recovered table order.",
+  "by": "codex-gpt-6-luna-low-61",
+  "created_at": 1797965496.566366,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Correction after a real judge run: D_002153C0 is reported as a 160-byte BSS data unit, but the linker diagnostic for jtbl_2153C0 proves the jump table bytes exist at 0x002153C0. Expected table words are 8028CA10, 0028CBA4, 0028CBA4, 0028CBA4, 0028CBB4, 0028CB80. The candidate generated 8028CA10, 8028CB80, 8028CBB4, 8028CD24, 8028CD24, 8028CD24. Mixed 0x80xxxxxx / 0x00xxxxxx target values mean no C spelling can match these data words under the accepted SN64 guidance; this needs an overlay/data split/escalation. The experiment to read old unk96 before storing unkA0 was inferior (score 480; inherited best remains 140) and used 1/12 focused tries. Do not repeat it; resolve the table mapping/data split before further case-body compiles.",
+  "by": "codex-gpt-6-luna-low-61",
+  "created_at": 1797965581.794895,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Released offline claim after saving improved old source.",
+  "by": "you",
+  "created_at": 1798334541.327813,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
+ },
+ {
+  "function": "func_8028C94C",
+  "text": "Released offline session claim to continue Phase 3 work later.",
+  "by": "you",
+  "created_at": 1798334776.5977795,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  }
 ]
