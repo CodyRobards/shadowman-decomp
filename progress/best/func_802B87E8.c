@@ -87,9 +87,9 @@ static inline void transform_point(Vec3f *in, Vec3f *out, f32 *m)
     f32 x = in->x;
     f32 y = in->y;
     f32 z = in->z;
-    out->x = (z * m[2] + x * m[0]) + (y * m[1]);
-    out->y = y * m[4] + x * m[3] + z * m[5];
-    out->z = m[6] * x + y * m[7] + z * m[8];
+    out->x = x * m[0] + y * m[1] + z * m[2];
+    out->y = x * m[3] + y * m[4] + z * m[5];
+    out->z = x * m[6] + y * m[7] + z * m[8];
 }
 
 void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
