@@ -10840,22 +10840,6 @@
     "-mfp64",
     "-mno-split-addresses"
    ]
-  },
-  "30352:2148559504": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "func_80106A90",
-   "vram": 2148559504
   }
  },
  "instructions": "Compiler profiles are correct for the remaining bare-sqrt and unguarded-div functions; they use per-function overrides (-ffast-math or -mno-check-zero-division). Do not change or remove a function's compiler profile without an exact match or comparison evidence; \u201cprofile blocker\u201d is no longer a valid reason to stop on these. Boundary or missing jump-table functions: release with boundary/data evidence instead of burning C compiles. Do not propose setting aside a function just because its best score is high.",
@@ -10896,7 +10880,8 @@
   "On Shadowman SN64, compiler helper sequences for float-to-u32 and 64-bit arithmetic/conversions may come from natural C casts/operations, not source-level helper calls. Prefer the natural cast/expression and inspect linked output before manually splitting high/low words or calling helpers: manual calls/splits can merge store tails or change registers/relocations. Use explicit absolute ROM constants only when the pool mapping requires it.",
   "When a float-to-u32 cast references an unmapped ROM 2^31 constant, use the target's absolute `f32` address and the explicit signed-conversion split. Preserve `if (!(limit <= value))` to obtain `c.le.s`/`bc1tl`; spelling `value < limit` yields `c.lt.s`/`bc1fl`. Prefer a plain cast where the pool symbol maps correctly.",
   "On Shadowman SN64, use `__builtin_sqrtf` for a single-precision hardware square root; generic `__builtin_sqrt` can promote to double/out-of-line. Keep that operation distinct from a ROM call named `sqrtf`: symbol `sqrtf` at `0x8011B7E0` is a two-float atan2-style routine, not scalar sqrt. Check caller float registers and callee body/prototype, and inspect linked assembly to confirm the hardware `sqrt.s` and ROM call separately.",
-  "When jump-table bytes are missing, reconstruct an ordinary C `switch` from the assembly arms; enough labels establish the table size, and an `extern` jump-table stub is not a blocker. Then validate exact case values and default holes from ROM table bytes\u2014function-text score alone cannot prove the mapping."
+  "When jump-table bytes are missing, reconstruct an ordinary C `switch` from the assembly arms; enough labels establish the table size, and an `extern` jump-table stub is not a blocker. Then validate exact case values and default holes from ROM table bytes\u2014function-text score alone cannot prove the mapping.",
+  "SN64 GCC (2.7.2 and 2.8.1, -O2) rematerializes a single-set constant indirect callee into $at: lui $at; jalr $at; nop. It does not emit jalr of that constant's allocated GPR, and it never emits a second nop after jalr. A ROM sequence jalr $a0; nop; nop that is unique in the game is not reachable from a C indirect call; do not permute C to force that tail."
  ],
  "knowledge_evidence": {
   "SN64 GCC: if the target shifts an index with `sllv rX,rX,$aN` where $aN holds a constant call argument, it comes from typed array indexing with struct-member deref, e.g. ((struct { s32 m; } *)table[idx])->m, not byte-offset casts. Conversely, when base[idx].member leaves the wrong `addu` destination, byte-offset pointer arithmetic `((Struct *)((u8 *)base + (idx << 4)))->member` can move the register while keeping the member access typed.": {
@@ -12568,6 +12553,28 @@
      "value": "func_8011D5C0, default sn-n64-281 -O2, revisions bbe42a474928c40d38bb -> 6ca5f7374eebed866609: replacing (u32)(prod >> 32)/(u32)prod with the product union eliminated srl $v1,$t8,0, recovered entry t1/t0 assignments, and improved score 2855 -> 2560. HI/LO scheduling still differs; diagnostic improvement only."
     }
    ]
+  },
+  "SN64 GCC (2.7.2 and 2.8.1, -O2) rematerializes a single-set constant indirect callee into $at: lui $at; jalr $at; nop. It does not emit jalr of that constant's allocated GPR, and it never emits a second nop after jalr. A ROM sequence jalr $a0; nop; nop that is unique in the game is not reachable from a C indirect call; do not permute C to force that tail.": {
+   "model": [
+    {
+     "by": "opencode-grok-4.7-high-1",
+     "value": "grok-4.7"
+    },
+    {
+     "by": "opencode-qwen4-max-high-1",
+     "value": "qwen4-max"
+    }
+   ],
+   "text": [
+    {
+     "by": "opencode-grok-4.7-high-1",
+     "value": "func_80106A90 best 205 is the mask workaround (lui $a0,0x8030; and $v1,$v1,$a0; jalr $v1; nop). Direct ((void(*)(void))0x80300000)() is lui $at; jalr $at; nop on sn-n64-281, gcc-2.8.1-pm, and gcc-2.8.1-pm-sn-as (score 560). Self-arg, union, s64 return, volatile gate, -ffixed-at, -fno-peephole, -fno-schedule-insns, -fno-delayed-branch all still use $at and one nop. sn-n64-272-0001/0004/0006 also use $at and fail to fill the jr delay slot. register asm and __asm__ are rejected. The double nop after jalr occurs only at 0x80106B10."
+    },
+    {
+     "by": "opencode-qwen4-max-high-1",
+     "value": "func_80106A90 (Shadowman) tail 0x80106B10: lui $a0,0x8030; jalr $a0; nop; nop \u2014 the ONLY jalr;nop;nop in the ROM (search_rom over 2713 functions). Verified across sn-n64-281, sn-n64-272-0001/0001-as0004/0004/0006, gcc-2.8.1-pm-sn-as: constant, self-arg, two-arg and value-returning callees all give jalr $at + one nop; -fno-schedule-insns/-fno-schedule-insns2 add no nop. Matched twins func_80246720/func_80246834 reach jalr $a0 only via a loaded fn pointer (lw $a0,...; jalr $a0; nop) \u2014 one nop. Best C for func_80106A90 = 205 (only the tail differs); the second nop cannot come from C."
+    }
+   ]
   }
  },
  "claim_order": "",
@@ -12722,8 +12729,7 @@
   "local_source_30064773793": "common_local_source_30064773793.h",
   "local_source_42949674244": "common_local_source_42949674244.h",
   "local_source_42949674508": "common_local_source_42949674508.h",
-  "local_source_42949675337": "common_local_source_42949675337.h",
-  "code_80103060_007690": "common_code_80103060_007690.h"
+  "local_source_42949675337": "common_local_source_42949675337.h"
  },
  "functions": {
   "func_80103060": {
