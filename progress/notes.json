@@ -125689,15 +125689,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b3a880b6d7b45015a224d111f88bc24f076d790c0a4c5773fd20a820941e6aba"
  },
  {
-  "function": "func_802B50D0",
-  "text": "Target: bare div/mflo for all 4 signed divisions, no zero/-1 traps; candidate has 4 trap sequences (~24 insns). Target spills count to 0xfc($sp) once after the beqz/blez checks and reloads it for alpha/count and count-1 inside the pass loop; candidate keeps count in $fp. Target frame 0x168 vs 0x158 (+0x10). Divisions in target order: 360/passes, alpha/count, 80/count. Remaining ~100 rows are regalloc/stack shifts that likely follow from the trap pressure.\nSigned spelling of all four divisions (alpha/count, 360/passes, 80/count, 360/count) still emits full trap sequences (bnez/break 7, -1/lui 0x8000/break 6) that the ROM does not have; ROM uses bare div/mflo. No compiler_experiments/search_flags tool available in this session to test profiles.\nBaseline recheck scored 10844 (not the historical 17815). Dividing order patch (phaseStep=360/passes before alphaStep before radialStep=80/count) improved to 10593. Moving the width load earlier had no effect.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796866456.682731,
-  "score_before": 10844,
-  "score_after": 10593,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
- },
- {
   "function": "func_802C5628",
   "text": "Baseline 925 retained (rev 69e0a55aba46149d2eae). Residual: 15 regalloc rows (const 0x21849C in $f3 vs target $f0, mul operand order for x-terms, $f4/$f5 swap for m[3]/m[4] products), 4 reorder rows at final call. Tried: x-term m*v.x swap (980), do{}while(0) on v-init+first rotate (3796), decl reorder (7548), self-assign v.y (925 neutral), expanded scalar-c first rotate with named f32 c (6556 - breaks matrix addressing/scheduling badly). Prior agents exhausted weight ladders (245+ trials).",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -126819,15 +126810,6 @@
   "score_before": 9360,
   "score_after": 9290,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:72069627a02a56cb7320aa986c417246cfbdc65aa07ca44c65049a06db16eb14"
- },
- {
-  "function": "func_802B50D0",
-  "text": "10593->10583 via local_web_split (texture split into texture_1/texture_2, rev 926bd1a262d249010194 restored as saved_best). Volatile count tried: worse 11431 \u2014 emits sw/lw 0xe4($sp) 3x vs target single sw 0xfc($sp) after checks; do not retry volatile. Remaining blockers: frame 0x168 target vs 0x158 candidate (candidate keeps count in $fp, target spills to 0xfc($sp) and reloads); 4 signed divisions emit divmodsi4 traps (break 7 etc) while target has bare div/mflo \u2014 known SN64 profile issue. load_before_store equal, stray_global_call_argument worse 11203.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796874021.4727855,
-  "score_before": 10593,
-  "score_after": 10583,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
  },
  {
   "function": "func_802630C8",
@@ -133041,14 +133023,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
  },
  {
-  "function": "func_802B50D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 2026-12-10: not recompiled. Blocker is the compiler profile, not C: target has bare div/mflo (no zero/-1 checks) for `360 / passes`, `/ count`; the current profile always adds trap checks (same as sibling func_802B3758). Skip until a no-div-check profile (-mno-check-zero-division) exists for this overlay.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796965031.2143567,
-  "score_before": 9703,
-  "score_after": 9703
- },
- {
   "function": "func_802B2A48",
   "text": "[Released without compiling it once; notes not checked by a compile.] 2026-12-10: not compiled. Target has bare `div $zero`/mflo (no zero/-1 checks) for `360 / 2`, `alpha / n`, `20 / n`; the current profile always adds trap checks, so no C can match until a no-div-check profile (-mno-check-zero-division) exists (same blocker as func_802B3758 and func_802B50D0).",
   "by": "claude-sonnet-high-1",
@@ -133172,14 +133146,6 @@
   "score_before": 3385,
   "score_after": 3385,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
- },
- {
-  "function": "func_802B50D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Per earlier notes the target has bare div/mflo (no zero/-1 checks) on `360 / passes`, `/ count`; the ordinary profile always adds them, so no C can reach 0 until a no-div-check profile exists. Skip until then.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796966124.8634193,
-  "score_before": 9703,
-  "score_after": 9703
  },
  {
   "function": "func_80237054",
@@ -135105,15 +135071,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
  },
  {
-  "function": "func_802B50D0",
-  "text": "Profile probe: this saved C scores 6103 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 9703 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797053816.3057432,
-  "score_before": 9703,
-  "score_after": 6103,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
- },
- {
   "function": "func_802A3CDC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 25004 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 34817 under its own settings (the saved C: 12185); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -135565,15 +135522,6 @@
   "score_before": 8980,
   "score_after": 2960,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:72069627a02a56cb7320aa986c417246cfbdc65aa07ca44c65049a06db16eb14"
- },
- {
-  "function": "func_802B50D0",
-  "text": "Profile probe: this saved C scores 5783 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 9383 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797130234.619854,
-  "score_before": 9383,
-  "score_after": 5783,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
  },
  {
   "function": "func_802B87E8",
@@ -139081,15 +139029,6 @@
   "score_after": 2660
  },
  {
-  "function": "func_802B50D0",
-  "text": "Compiler-flag blocker, not C. Target has 4 raw div with no zero-divisor guard (get_assembly lines 118-125, 270-278); own-profile compiles always emit 4 divmodsi4 guards (bnez/bne/break 7/lui 0x8000). Accepted knowledge: guard cannot be removed from C under -O2; needs -mno-check-zero-division. Saved best own-profile 9383 (rev f914e333991128230236, frame 0x158 vs 0x168, 637 vs 612 insns). A closer 5783 candidate is in get_function(section=\"brief\") using -mno-check-zero-division, but this CLI has no try_compiler/suggest tools, so compile_and_diff cannot use that profile. Do not repeat C-only repairs.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797502863.6293821,
-  "score_before": 9503,
-  "score_after": 9383,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
- },
- {
   "function": "func_802BFE08",
   "text": "Regalloc wall: best 2536 (95.2%), 100+ attempts/12 agents. Target saves s0-s5+ra at 0x18..0x30; candidate saves s0-s4+ra at 0x20..0x34 (needs one more live-across-call value to allocate s5). Failed: unify state1/state2 -> 2576; replace temp_v0_4 pointer math with hoist pointer -> 2706; branch_orientation inverted ifs -> 3741. Keep distinct data_80075568/D_80075568 externs and the &D_80075598+4-0x34 arithmetic. Saved best revision bbd27b7dae82fe9544e1.",
   "by": "opencode-hy4-flash-15",
@@ -140659,14 +140598,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:82fec13c7914964782c0602cc13eabf43e99a48aedfb8b27bb7e8c7d417b6677"
  },
  {
-  "function": "func_802B50D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Ribbon builder, 612 target insns, best 9383 own-profile (rev f914e333991128230236, rechecked). Hard blocker: target has 4 bare `div $zero,...` (e.g. lines 118-125: 360/4, draw.alpha/count, 80/count, and float->int path) with NO zero-divisor guard \u2014 target was compiled with -mno-check-zero-division. This project's sn-n64-281 profile always emits divmodsi4 guard sequences (bnez/bne + break 7 + lui $at,0x8000), which accepted knowledge says cannot be removed from C under -O2. The 5783 score quoted in the handoff comes from -mno-check-zero-division (unavailable to compile_and_diff), so it is not reachable here. Also structural: target frame 0x168 vs candidate 0x158; target saves $s0-$s7 + $fp + $ra + a float pair at 0x130 and spills ribbon to 0x168($sp), with 6 sdc1 pairs at 0x138-0x160 (seg[2], transformed, radial) \u2014 candidate keeps fewer values live. Prologue-first diff: addiu $sp,$sp,-0x168; sdc1 $fs0,0x130; sw $ra,0x12C; sw $fp,0x128; sw $s7..$s0 at 0x124..0x108. Recommend de-prioritizing functions with signed divisions under this profile.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797520337.7564266,
-  "score_before": 5783,
-  "score_after": 5783
- },
- {
   "function": "func_8023B8B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] 714-insn model/aux loader, three jump tables (D_002024D8/F0/2508). Best 5126; first mismatch is prologue $s1/$s2 swap. Next: apply the declaration-order patch above, then compiler_passes(greg, loop) to see competing pseudos and retry local repairs. Alternatively restart from macro-style score-1980 candidate under -mno-check-zero-division. Avoid repeating magic/format/u32-i_b patches.",
   "by": "opencode-hy4-flash-12",
@@ -140707,14 +140638,6 @@
   "created_at": 1797520783.576493,
   "score_before": 4055,
   "score_after": 4055
- },
- {
-  "function": "func_802B50D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Ribbon builder, 612 target insns. Compiler-flag blocker, not C: target has 4 bare `div $zero` with NO zero-divisor guard (360/4, draw.alpha/count, 80/count, float->int path, get_assembly ~118-125, 270-278). Own profile sn-n64-281 always emits 4 divmodsi4 guards (bnez/bne/break 7/lui 0x8000), which no C formulation removes under -O2 (accepted game knowledge). Own-profile best 9383 (rev f914e333991128230236, rechecked); -mno-check-zero-division profile scores 5783 on the same C but is not judgeable by compile_and_diff (use try_compiler to iterate, suggest() to save when exact). Local repairs 9 trials best 10583; explicit patches 2 trials best 18115; many parameterized trials 0 improvements. Residual under own profile: frame 0x158 vs target 0x168 (candidate 637 vs 612 insns), first diff at prologue stack slots sdc1/sw ra/sw fp offsets 0x120/0x11c/0x118 vs 0x130/0x12c/0x128. 9+ other source variants produced identical measured output. Needs flag change to reach 0; do not burn more compiles under own profile.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797520849.5633907,
-  "score_before": 5783,
-  "score_after": 5783
  },
  {
   "function": "func_802A9D24",
@@ -145171,15 +145094,6 @@
   "score_after": 59049
  },
  {
-  "function": "func_802B50D0",
-  "text": "No match this session. The saved best is 48113 (5% match, 612 target instructions). My probe compiled to 58139 with 359 instructions, but it dropped much of the logic, so it's not a usable base. Findings: the target frame is `addiu $sp,-0x168` with the callee-saved block at 0x12c..0x134 and a gap at 0x138. The draft's frame is -0x1b8, so the locals are mis-sized. The target starts with `sdc1 $f20,0x130($sp)` and `mtc1 $zero,$f20`. Next step: call get_candidate(base=\"saved_best\"), then fix the frame size to 0x168 and the locals' offsets before touching the loop. The draft's goto block must become a do-while, which the compiler accepts. Also, `func_802A5D00` raised a linker diagnostic about .rdata+0x0, so check whether that callee's argument is a float constant address.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795546862.9857824,
-  "score_before": 58139,
-  "score_after": 58139,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
- },
- {
   "function": "func_802B7A44",
   "text": "Cannot get closer from the current draft without a full re-read of the 620-instruction target: the loop nesting and call sites differ structurally (target has about 250 more instructions and a -0xc0 frame with 12 saved registers, mine is -0x70). Baseline revision 06773b1ece6f340fa25c, score 37154. Compile errors from the machine draft were fixed (no invalid '(second half of f64)' text, no M2C_FIELD, no redefined typedefs). Next step: read get_assembly for the outer loop and the first call block, rebuild the loop nest from that, then match the frame size before registers.",
   "by": "claude-haiku-low-4",
@@ -148254,15 +148168,6 @@
   "created_at": 1795879793.3292403,
   "score_before": 37154,
   "score_after": 37154
- },
- {
-  "function": "func_802B50D0",
-  "text": "Compiled a prologue-only stub this session (score 59520, 79 of 612 insns): it matches the frame and the first constant loads only. The stub is not a usable base. The loop body (4 outer iterations, inner do-while over spF8[1]-1 with 0x40-byte row stores, then a second 4-at-a-time loop) is still unwritten. Next step: write the outer do/while and the inner row loop from the target assembly, then compile the full candidate once before tuning registers.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795879849.04227,
-  "score_before": 27669,
-  "score_after": 27669,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
  },
  {
   "function": "func_802630C8",
@@ -154119,15 +154024,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:880c58ff4e14d2cda6eb1fa0f9473fb3e9f77aacf39511633a2140806a538307"
  },
  {
-  "function": "func_802B50D0",
-  "text": "Revision 684eeef6176cd27973b3, confirmed 18115 (previous 19295). Tried calculating the three signed quotients into integer locals before color setup and converting/storing them afterward. Target and candidate still diverge on the 0x168 vs 0x178 frame and the target's unchecked DIV/MFLO. An independent geometry-loop experiment adding explicit v+1/v+2/v+3 locals plus the two observed color reads also improved the old baseline (18448), but was not combined. Next step: apply the geometry-loop edit to the saved revision and check whether it recovers the target's pointer bases and stack-frame difference. The lease automatically released before the combined build.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796319211.6234765,
-  "score_before": 19295,
-  "score_after": 18115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
- },
- {
   "function": "func_802D0868",
   "text": "Saved best 5660 (rev 7dbe8d7d9653ac7c2afb), 176/176 insns: three for-loops indexing D_8007BEF0[i] (stride 0x28), shared static inline reset(i), trailing empty for loop, and extern volatile s32 D_800458D4 (explains the double reload; this took 170->176 insns). Left: in loops 1/2 target keeps e->a in v0 and reloads it in the out-of-line body (nop delay slot), mine keeps it in v1 and reuses it (beql + sw), which shifts registers. Worse: do{}while(0) at inline start (12420), volatile D_8007BEF0 (15400); idx copy in inline = no change; E *e local used only in tests (6250, without volatile). Next step: try making only the tests differ in form from the body (e.g. a static inline predicate taking s32 i, or loop with E *e biv e++ for tests while reset(i) indexes), keeping volatile D_800458D4.",
   "by": "claude-sonnet-5-5-low-1",
@@ -157756,15 +157652,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
  },
  {
-  "function": "func_802B50D0",
-  "text": "Best 17815, revision 6911415adeb66c1ab66a; use get_candidate(base=\"saved_best\"), since the current head scores 18015. Main blocker: the target's three divisions are bare `div $zero,a,b; mflo` with no `bnez/break 7` and no -1/INT_MIN check, and 0x168/4 is not constant-folded; the target loads 4 into a register with addiu. My C emits both checks, so mine is 24 insns longer (636 vs 612) and has a -0x178 frame vs -0x168. Tried: a (s16) cast on one divisor, which made it worse (18015), as it adds a sign-extension. Untried: a divisor typed u8 with the dividend still s32 (so the check changes), or an s64 intermediate. Maybe the unchecked divides come from a compile-time-known nonzero divisor in a loop-invariant register; try making `passes`/`count` plain non-volatile locals separate from the volatile scratch copy. Next step: try that on one division and check whether the `break 7` goes away.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544557.0312066,
-  "score_before": 17815,
-  "score_after": 17815,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
- },
- {
   "function": "func_8025676C",
   "text": "Not recompiled this session; the held candidate (2785) was only read. Prologue mismatch: the target saves s0-s7, fp and 3 FP regs (sdc1 at 0x68/0x70/0x78), with `object` in $s7 and `model` in $s5. The candidate's `object` is in $s6, so it uses fewer or different callee-saved registers. Around 1000 automatic local repairs were already tried and none helped. Next step: hold more values live across the switch. For example, keep the 3 case-4 float constants (minSpeed, slowDown, period) in locals that are live from function entry. The target's 3 FP saves suggest 3 FP values live across calls, and the three PUZZLE_FLOAT locals in case 4 are the likely candidates. Also keep `state` and `model` in separate locals and check which one ends up in $s7.",
   "by": "claude-sonnet-high-1",
@@ -157899,14 +157786,6 @@
   "score_before": 63748,
   "score_after": 12995,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:72069627a02a56cb7320aa986c417246cfbdc65aa07ca44c65049a06db16eb14"
- },
- {
-  "function": "func_802B50D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still 17815 after 100+ attempts. Blocker: target's divisions are bare div/mflo with no zero/-1 checks and 360/4 not folded (4 loaded via addiu); my C emits checks, 24 insns longer. Next step: check whether other matched functions have bare div/mflo (find_similar / search_learnings) and copy their idiom.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796545571.8700233,
-  "score_before": 17815,
-  "score_after": 17815
  },
  {
   "function": "func_8025676C",
@@ -161991,15 +161870,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
-  "function": "func_802B50D0",
-  "text": "Released offline claim after saving improved old source.",
-  "by": "you",
-  "created_at": 1798334543.8492205,
-  "score_before": 5648,
-  "score_after": 4359,
-  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
- },
- {
   "function": "func_802B87E8",
   "text": "Released offline claim after saving improved old source.",
   "by": "you",
@@ -162034,15 +161904,6 @@
   "score_before": 585,
   "score_after": 585,
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
-  "function": "func_802B50D0",
-  "text": "Baseline 3661036160aca8c77ca1 verified 4359, existing SN64 profile handles divisions. ROM sw zero,0x84(sp) requires draw.unk6C=0 (isolated 4414). ROM keeps blue in fp, count spilled fc, alpha s5 data s6. Removing blue reset folds constant, moving reset to quad loop still spills blue, volatile savedCount displaces frame and frees fp for stride. RGB order red green blue in both sums. Try increasing blue live range priority via same variable reuse, or original channel setup. Width loaded inside row loop regressed 4679.",
-  "by": "codex-gpt-6.3-astra-high-232",
-  "created_at": 1798342011.3658223,
-  "score_before": 4359,
-  "score_after": 4359,
-  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
  },
  {
   "function": "func_802B87E8",
@@ -162405,5 +162266,144 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "Target: bare div/mflo for all 4 signed divisions, no zero/-1 traps; candidate has 4 trap sequences (~24 insns). Target spills count to 0xfc($sp) once after the beqz/blez checks and reloads it for alpha/count and count-1 inside the pass loop; candidate keeps count in $fp. Target frame 0x168 vs 0x158 (+0x10). Divisions in target order: 360/passes, alpha/count, 80/count. Remaining ~100 rows are regalloc/stack shifts that likely follow from the trap pressure.\nSigned spelling of all four divisions (alpha/count, 360/passes, 80/count, 360/count) still emits full trap sequences (bnez/break 7, -1/lui 0x8000/break 6) that the ROM does not have; ROM uses bare div/mflo. No compiler_experiments/search_flags tool available in this session to test profiles.\nBaseline recheck scored 10844 (not the historical 17815). Dividing order patch (phaseStep=360/passes before alphaStep before radialStep=80/count) improved to 10593. Moving the width load earlier had no effect.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796866456.682731,
+  "score_before": 10844,
+  "score_after": 10593,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "10593->10583 via local_web_split (texture split into texture_1/texture_2, rev 926bd1a262d249010194 restored as saved_best). Volatile count tried: worse 11431 \u2014 emits sw/lw 0xe4($sp) 3x vs target single sw 0xfc($sp) after checks; do not retry volatile. Remaining blockers: frame 0x168 target vs 0x158 candidate (candidate keeps count in $fp, target spills to 0xfc($sp) and reloads); 4 signed divisions emit divmodsi4 traps (break 7 etc) while target has bare div/mflo \u2014 known SN64 profile issue. load_before_store equal, stray_global_call_argument worse 11203.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796874021.4727855,
+  "score_before": 10593,
+  "score_after": 10583,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 2026-12-10: not recompiled. Blocker is the compiler profile, not C: target has bare div/mflo (no zero/-1 checks) for `360 / passes`, `/ count`; the current profile always adds trap checks (same as sibling func_802B3758). Skip until a no-div-check profile (-mno-check-zero-division) exists for this overlay.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796965031.2143567,
+  "score_before": 9703,
+  "score_after": 9703
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Per earlier notes the target has bare div/mflo (no zero/-1 checks) on `360 / passes`, `/ count`; the ordinary profile always adds them, so no C can reach 0 until a no-div-check profile exists. Skip until then.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796966124.8634193,
+  "score_before": 9703,
+  "score_after": 9703
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "Profile probe: this saved C scores 6103 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 9703 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797053816.3057432,
+  "score_before": 9703,
+  "score_after": 6103,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "Profile probe: this saved C scores 5783 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 9383 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797130234.619854,
+  "score_before": 9383,
+  "score_after": 5783,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "Compiler-flag blocker, not C. Target has 4 raw div with no zero-divisor guard (get_assembly lines 118-125, 270-278); own-profile compiles always emit 4 divmodsi4 guards (bnez/bne/break 7/lui 0x8000). Accepted knowledge: guard cannot be removed from C under -O2; needs -mno-check-zero-division. Saved best own-profile 9383 (rev f914e333991128230236, frame 0x158 vs 0x168, 637 vs 612 insns). A closer 5783 candidate is in get_function(section=\"brief\") using -mno-check-zero-division, but this CLI has no try_compiler/suggest tools, so compile_and_diff cannot use that profile. Do not repeat C-only repairs.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797502863.6293821,
+  "score_before": 9503,
+  "score_after": 9383,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Ribbon builder, 612 target insns, best 9383 own-profile (rev f914e333991128230236, rechecked). Hard blocker: target has 4 bare `div $zero,...` (e.g. lines 118-125: 360/4, draw.alpha/count, 80/count, and float->int path) with NO zero-divisor guard \u2014 target was compiled with -mno-check-zero-division. This project's sn-n64-281 profile always emits divmodsi4 guard sequences (bnez/bne + break 7 + lui $at,0x8000), which accepted knowledge says cannot be removed from C under -O2. The 5783 score quoted in the handoff comes from -mno-check-zero-division (unavailable to compile_and_diff), so it is not reachable here. Also structural: target frame 0x168 vs candidate 0x158; target saves $s0-$s7 + $fp + $ra + a float pair at 0x130 and spills ribbon to 0x168($sp), with 6 sdc1 pairs at 0x138-0x160 (seg[2], transformed, radial) \u2014 candidate keeps fewer values live. Prologue-first diff: addiu $sp,$sp,-0x168; sdc1 $fs0,0x130; sw $ra,0x12C; sw $fp,0x128; sw $s7..$s0 at 0x124..0x108. Recommend de-prioritizing functions with signed divisions under this profile.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797520337.7564266,
+  "score_before": 5783,
+  "score_after": 5783
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Ribbon builder, 612 target insns. Compiler-flag blocker, not C: target has 4 bare `div $zero` with NO zero-divisor guard (360/4, draw.alpha/count, 80/count, float->int path, get_assembly ~118-125, 270-278). Own profile sn-n64-281 always emits 4 divmodsi4 guards (bnez/bne/break 7/lui 0x8000), which no C formulation removes under -O2 (accepted game knowledge). Own-profile best 9383 (rev f914e333991128230236, rechecked); -mno-check-zero-division profile scores 5783 on the same C but is not judgeable by compile_and_diff (use try_compiler to iterate, suggest() to save when exact). Local repairs 9 trials best 10583; explicit patches 2 trials best 18115; many parameterized trials 0 improvements. Residual under own profile: frame 0x158 vs target 0x168 (candidate 637 vs 612 insns), first diff at prologue stack slots sdc1/sw ra/sw fp offsets 0x120/0x11c/0x118 vs 0x130/0x12c/0x128. 9+ other source variants produced identical measured output. Needs flag change to reach 0; do not burn more compiles under own profile.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797520849.5633907,
+  "score_before": 5783,
+  "score_after": 5783
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "No match this session. The saved best is 48113 (5% match, 612 target instructions). My probe compiled to 58139 with 359 instructions, but it dropped much of the logic, so it's not a usable base. Findings: the target frame is `addiu $sp,-0x168` with the callee-saved block at 0x12c..0x134 and a gap at 0x138. The draft's frame is -0x1b8, so the locals are mis-sized. The target starts with `sdc1 $f20,0x130($sp)` and `mtc1 $zero,$f20`. Next step: call get_candidate(base=\"saved_best\"), then fix the frame size to 0x168 and the locals' offsets before touching the loop. The draft's goto block must become a do-while, which the compiler accepts. Also, `func_802A5D00` raised a linker diagnostic about .rdata+0x0, so check whether that callee's argument is a float constant address.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795546862.9857824,
+  "score_before": 58139,
+  "score_after": 58139,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "Compiled a prologue-only stub this session (score 59520, 79 of 612 insns): it matches the frame and the first constant loads only. The stub is not a usable base. The loop body (4 outer iterations, inner do-while over spF8[1]-1 with 0x40-byte row stores, then a second 4-at-a-time loop) is still unwritten. Next step: write the outer do/while and the inner row loop from the target assembly, then compile the full candidate once before tuning registers.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795879849.04227,
+  "score_before": 27669,
+  "score_after": 27669,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "Revision 684eeef6176cd27973b3, confirmed 18115 (previous 19295). Tried calculating the three signed quotients into integer locals before color setup and converting/storing them afterward. Target and candidate still diverge on the 0x168 vs 0x178 frame and the target's unchecked DIV/MFLO. An independent geometry-loop experiment adding explicit v+1/v+2/v+3 locals plus the two observed color reads also improved the old baseline (18448), but was not combined. Next step: apply the geometry-loop edit to the saved revision and check whether it recovers the target's pointer bases and stack-frame difference. The lease automatically released before the combined build.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796319211.6234765,
+  "score_before": 19295,
+  "score_after": 18115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "Best 17815, revision 6911415adeb66c1ab66a; use get_candidate(base=\"saved_best\"), since the current head scores 18015. Main blocker: the target's three divisions are bare `div $zero,a,b; mflo` with no `bnez/break 7` and no -1/INT_MIN check, and 0x168/4 is not constant-folded; the target loads 4 into a register with addiu. My C emits both checks, so mine is 24 insns longer (636 vs 612) and has a -0x178 frame vs -0x168. Tried: a (s16) cast on one divisor, which made it worse (18015), as it adds a sign-extension. Untried: a divisor typed u8 with the dividend still s32 (so the check changes), or an s64 intermediate. Maybe the unchecked divides come from a compile-time-known nonzero divisor in a loop-invariant register; try making `passes`/`count` plain non-volatile locals separate from the volatile scratch copy. Next step: try that on one division and check whether the `break 7` goes away.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544557.0312066,
+  "score_before": 17815,
+  "score_after": 17815,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still 17815 after 100+ attempts. Blocker: target's divisions are bare div/mflo with no zero/-1 checks and 360/4 not folded (4 loaded via addiu); my C emits checks, 24 insns longer. Next step: check whether other matched functions have bare div/mflo (find_similar / search_learnings) and copy their idiom.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796545571.8700233,
+  "score_before": 17815,
+  "score_after": 17815
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "Released offline claim after saving improved old source.",
+  "by": "you",
+  "created_at": 1798334543.8492205,
+  "score_before": 5648,
+  "score_after": 4359,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B50D0",
+  "text": "Baseline 3661036160aca8c77ca1 verified 4359, existing SN64 profile handles divisions. ROM sw zero,0x84(sp) requires draw.unk6C=0 (isolated 4414). ROM keeps blue in fp, count spilled fc, alpha s5 data s6. Removing blue reset folds constant, moving reset to quad loop still spills blue, volatile savedCount displaces frame and frees fp for stride. RGB order red green blue in both sums. Try increasing blue live range priority via same variable reuse, or original channel setup. Width loaded inside row loop regressed 4679.",
+  "by": "codex-gpt-6.3-astra-high-232",
+  "created_at": 1798342011.3658223,
+  "score_before": 4359,
+  "score_after": 4359,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
  }
 ]
