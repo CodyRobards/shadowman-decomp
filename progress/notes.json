@@ -124023,15 +124023,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f2099bd6eb938f2126e66b6bc9aecec8c628688d4a57ea50712e5b4ead78ea72"
  },
  {
-  "function": "func_8023567C",
-  "text": "Best verified 8380 (85%), rev 28b2d9d51c2cf643b0dc (saved, current inputs). Key verified facts: func_8023A0DC/func_8023A154 prototype (f32,f32,f32,void*,void*) with 5th arg (matrix) passed ON THE STACK at 0x10($sp) and out-vector pointer in $a3=sp+0x18 \u2014 reordering prototype to (vec*,f32,f32,f32,m*) scored 12162 (worse); mfc1-floats-in-int-regs spelling also worse. Target frame 0xe8 vs candidate 0xd8 (0x10 more); target keeps pass in $fp (move $fp,$zero x6, sll/sra 16) and materializes D_8006197C via lui $t2 each use instead of a dedicated base register. Next step: find the 0x10 of extra target locals (likely two extra scalar locals near the per-probe block) and drop the dedicated %hi base register for D_8006197C.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796856281.753142,
-  "score_before": 8380,
-  "score_after": 8380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
- },
- {
   "function": "func_80292884",
   "text": "Baseline re-verified: score 300, sole diff is the SN64 divmodsi4 zero-trap (bnez/nop/break 7) inserted before the target's bare divu/mfhi; nothing else differs. Tested this session: early `if (fC==0) return 0;` guard (875), ternary `fC ? x%fC : 0` (2115), and `x % (fC|1)` to force a provably-nonzero divisor (610) -- all worse, and the trap stayed even with a provably nonzero divisor, so the zero check is unconditional in this SN64's divmodsi4 pattern. No C spelling can remove it; it is a -mcheck-zero-division / compiler-profile difference. try_compiler/search_flags are unavailable in this session so the no-trap profile could not be tested. Correct C preserved at rev aaed862c.",
   "by": "opencode-subq-savant-1.4-free-low-1",
@@ -126817,14 +126808,6 @@
   "score_before": 5595,
   "score_after": 5595,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:a2768acb9aeee91d216a14767a17c1f949d0acbd7aa93177a6511baa4465477a"
- },
- {
-  "function": "func_8023567C",
-  "text": "Historical best 6889 rev 3e18bad3405a1e6ab740 after 984 repair trials. Candidate restored to saved_best. Suspect literal float addresses 0x2023B0/0x2023B4/0x2023B8 in candidate are wrong rodata/global references and many register/stack mismatches remain throughout. Structure broadly follows assembly but far from exact.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796873874.5814385,
-  "score_before": 6889,
-  "score_after": 6889
  },
  {
   "function": "func_80251EAC",
@@ -133167,15 +133150,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b1f9c3c1d7224b7d3030deeacb43e381d1bbc811dc9fd7eb21cc72e6dbc638c3"
  },
  {
-  "function": "func_8023567C",
-  "text": "Rev 8ab6566c7cc30db2d720 scores 6585 (88%, 558/559 insns) from a rewrite \u2014 continue from it. Key: separate scalar externs for D_80061960/64/68 and D_8005EA64/68/6C; float C literals (not *(f32*)0x2023B0) for the three constants (values 1.1f/1.001f/0.001f are GUESSES, judge reports .rdata unmapped until rows align). Remaining: callee-saved float register numbering (target f26/f27/f25/f24 for x/y/z/cos group differ \u2014 try float declaration order), first loop `sh zero,0x16(s2)` placement, probe loop increments (target has beql with `addiu s1,s1,0x58` for contacts[pass] pointer). Next step: reorder the f32 declarations (x,y,z before dx..vz, or sin/cos last).\n\nCorrection to my earlier note: in this game `*(f32 *)0x2023B0` DOES compile to the target's `lui $at,0x20; lwc1 0x23B0($at)` form (seen matching at `lui $at,0x21; lwc1 0x5828($at)` in func_80293208), whereas float literals leave unmapped .rdata. Replace the three guessed literals (1.1f, 1.001f, 0.001f) with *(f32 *)0x2023B0, *(f32 *)0x2023B4, *(f32 *)0x2023B8 (untested on rev 8ab6566c).",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796965500.9282844,
-  "score_before": 10236,
-  "score_after": 6585,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
- },
- {
   "function": "func_802B83F4",
   "text": "Verified saved revision dfdbd62655a387fdc5e1 at 60 under the current build: identical 253 instructions except that mtc1 $zero,$f0 is placed before the 0x217DC8 load; target places it after the lwc1 and before the three stores. Baseline verification plus the automatic local pass ended this lease; no new candidate survived. Next step: move the float-zero initialization below the absolute load with a nested C89 block enclosing the three stores, and if needed compare an explicit assignment at the first store.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -139137,15 +139111,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:d3a7777c5940b8b49d9c061a41fe4567c184c07d57a8b369d9649e787e5448a3"
  },
  {
-  "function": "func_8023567C",
-  "text": "BASELINE: cleaned-up C scores 4922 (91.1%), target 559 insns / ours 557, 143 differing rows (94 register, 16 reordered, 11 operand, 10 inserted, 9 deleted, 2 stack, 1 branch target). Much better than the saved historical 6889 from 984 repair trials; keep this source.\nCONSTANT FIX (applied, revision d73613701dd00e57ad29): target does `D_80061974 = *(f32*)0x2023B0` and ROM word at 0x2023B0 is 1000.0f (0x447A0000), NOT 1.1f. Changed `D_80061974 = 1.1f` to `= 1000.0f`; the linker's D_002023B0 data mismatch disappeared. Instruction score unchanged because it is a literal-pool rendering difference, but the source is now semantically correct.\nLOOP CONDITION: target tail at .L80235E28 computes abs.s of three motion comps ($fs0,$fs1,$fs0f), sums, loads threshold from absolute 0x2023B8, `c.lt.s $fv0,$fv0f; bc1t .L802357A0` (loop while threshold < sum). So 0x2023B8 is the 0.001f threshold; 0x2023B4 likely the 1.001f used in `remainder = 1.001f - fraction`. Candidate still reports \".rdata+0x4 / +0x8 where ROM's code has no address\" \u2014 check literal pool layout if chasing relocation diffs.\nFIRST DIFF: target `mov.s $f26,$f28` then `mov.s $f24,$f28`; ours `mov.s $f27,$f28` then `mov.s $f26,$f28` \u2014 a one-register shift in the callee-saved FPU copies of the sweep globals. Later: target `lwc1 $f27,%lo(D_8005EA64)` vs ours `lwc1 $f24`; target zero in $f16 vs ours $f15. One reorder: target stores probe->result (`sh $zero,0x16($s2)`) after committing `i++` to $s3; ours stores before.\nNext step: change the lifetime/decl order of the motion component locals (dx/dy/dz) across the collision calls to shift the FPU copy registers down by one ($f27->$f26, $f26->$f24); then re-measure.\nCleaned m2c candidate baseline 4922; changed D_80061974 from 1.1f to 1000.0f (ROM data at 0x2023B0 now matches, score unchanged 4922); try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable)\nScore stayed 4922; D_002023B0 data mismatch resolved; remaining .rdata+0x4/+0x8 unresolved; mov.s shift f26->f27 persists",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797502258.346339,
-  "score_before": 4922,
-  "score_after": 4922,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
- },
- {
   "function": "func_80271370",
   "text": "Very hard: 100 attempts/14 agents/221 repairs, best 4001. Root cause is whole-function regalloc/scheduling, anchored by 8-byte frame excess. Target saved slots: s0@38 s1@3c s2@40 s3@44 s4@48 ra@4c, f20@50 f21@58 f22@60; mine shifts all +8. sp18[3]/sp28[3] (24B) are address-taken and must stay; look at spilled temps (temp_f0/_3/_4/_5, converted, temp_v1_2). Branch-offset diffs are misleading until frame matches. Tried variants (all equal/worse): short temp_v1=4001, swapped conversion arms=4671, func_80270090(int)=4001.",
   "by": "opencode-hy4-flash-13",
@@ -140539,15 +140504,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
- },
- {
-  "function": "func_8023567C",
-  "text": "Best still 4922 (rev 91a60cd80eaf8318cbed), 143 diff rows (94 register, 11 operand, 16 reordered, 10 inserted, 9 deleted, 2 stack, 1 branch). First mismatch: target mov.s $f26,$f28 vs candidate mov.s $f27,$f28, after `lui $v0,%hi(D_80061960)` / `sh $zero,0x44($s5)` / `swc1 $f28,0x58($sp)` / `lwc1 $f1,4($s5)`. Persistent linker diagnostic on EVERY compile: code refers to .rdata+0x4 and .rdata+0x8 where ROM has no address, and data for D_002023B0 differs \u2014 a float constant relocation (likely `D_80061974 = 1.1f`, changing to 1000.0f kept score 4922) is being emitted into .rdata instead of loaded from a ROM address. Prior session note says resolve this diagnostic before instruction edits. 100 attempts/13 agents; no progress. Do not repeat: changing 1.1f->1000.0f, unprototyping decls, volatile stack result stores, signedness of plane field, branch flip of D_8006197C check \u2014 all scored 4922 or worse.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797517708.4680905,
-  "score_before": 4922,
-  "score_after": 4922,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
  },
  {
   "function": "func_80103660",
@@ -145248,14 +145204,6 @@
   "score_after": null
  },
  {
-  "function": "func_8023567C",
-  "text": "Candidate failed initial compilation. Adding an explicit `f32 fabsf(f32)` prototype got past the implicit builtin mismatch but exposed multiple real type errors: pointer values are used where floats are expected around calls to func_8023A154/func_8023A0DC, and one pointer conversion is invalid. The m2c draft also has nonsensical pointer arithmetic: `var_s2 += 0x58` while var_s2 is s32*, plus incompatible pointer assignment warnings. Next step: correct types around arg0 offsets 0x18 and 0x2C and the `temp_a1+0x34`/`M2C_FIELD(...+0x34)` arguments before attempting a score.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795546621.5052953,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802A3CDC",
   "text": "Current candidate is only a stub; 505-instruction function has extensive callbacks, state/path buffer updates and branches. Opening pointer vector update was identifiable, but initial C emitted only 17 instructions. A rushed partial rewrite emitted 64/505 and scored worse (52153); prior best remains historical 49660. Two groups of target assembly reviewed through offset 180. No boundary issue. Next step: recover a compiling full m2c draft using valid declaration syntax, or systematically transcribe assembly blocks including loops/calls before compiling; don't tune local register order on stub.",
   "by": "codex-gpt-6-luna-low-1",
@@ -148365,15 +148313,6 @@
   "score_before": 28445,
   "score_after": 28445,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
- },
- {
-  "function": "func_8023567C",
-  "text": "No real attempt this session. My stub compile (score 55760) replaced the draft; the m2c draft is recorded at revision 417f973b5a01f46a0427 and does not compile as-is. Next step: restore that draft, add `f32 fabsf(f32)`, fix the call prototypes from matched callees (func_8023A0DC, func_8023A154), and change the `var_s2 += 0x58` / `var_s1 += 0x58` pointer steps to byte offsets before judging the diff.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795879561.6952944,
-  "score_before": 55760,
-  "score_after": 55760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
  },
  {
   "function": "func_802ABC34",
@@ -155274,15 +155213,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
  },
  {
-  "function": "func_8023567C",
-  "text": "Saved 069732a337a9ab5908d9 scores 14282 (574 vs 559 instructions) and replaces the stub. Target func_80235FD8 takes start/end pointers in a0/a1, f32 parameter bits in a2 (callee starts mtc1), and s16 probe index in a3 (callee stores sh). Saved C uses s32 for the last two arguments; its lw for a2 gives the correct bits. A combined typed-callee, scalar-offset, shifted result base and scalar-hit rewrite scored worse (21662) despite 552 insns. Isolated scalar offsets with separate output vector scored 14454 and widening the result alone 14342. Next step: on 069732a337a9ab5908d9 test a single chained normal assignment `sweep->planeNormal = D_8005EA50 = -D_80061A10->planes[hit.hit->plane][1];` to reproduce the ROM's global store before the object store. Target stack layout has separate rotation outputs at 0x18 and 0x28 and start/end at 0x38/0x48.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796413105.315167,
-  "score_before": 55760,
-  "score_after": 14282,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
- },
- {
   "function": "func_802BFE08",
   "text": "Lease auto-released at its compile cap. Saved 9a802f63690b704aa78c scored 4433 from rechecked 8678 by typing the late global records D_8007DB78, D_80075F58, D_8007BE98, D_8007BDE8 and D_8002DBD0 and using member accesses. Independent typed D_80075568 variant scored 7448 and the SceneIndex union plus volatile zero-arm read regressed to 8688. Remaining work includes missing $s5 save/restore (0x38 target versus 0x30 predecessor), state-base rematerializations and the separate signed/unsigned index loads. Next experiment (revision 9a802f63690b704aa78c): combine the saved typed late records with a typed D_80075568 global in place of hoist_D_80075568. The independent improvement exists, the combination is untested. The max-tries auto-release prevented attaching a structured next_experiment.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -158170,15 +158100,6 @@
   "created_at": 1796545610.0466592,
   "score_before": 17751,
   "score_after": 17751
- },
- {
-  "function": "func_8023567C",
-  "text": "Best stays 12327 (rev 2ea840e70c28cbde33b5; 574 vs 559 insns, frame 0xf8 vs target 0xe8). Tried: s16 pass/i -> s32 (15327, target uses sll/sra 16 so s16 is right); computing `result = &probe->contacts[pass]` inside the loop (18176, worse). Diffs: target uses D_80061968/D_8005EA40 loads in a different order than mine (rows ~350/373), and the struct copy `hit = D_8005EA80[idx]` stores via $t2/$t3/$t0 to 0x1c/0x20/0x24($s1) in the target. Next step: keep the saved best and reorder the post-hit float loads (cosPitch = D_8005EA40 before sinPitch/cosYaw loads) and drop the `hit` local in favor of reading D_8005EA80[idx] fields directly.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796545629.2133038,
-  "score_before": 15327,
-  "score_after": 12327,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
  },
  {
   "function": "func_802BFE08",
@@ -161522,15 +161443,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:bd1e0a9efdf044bc2dd95909c5b7e0ddacd3a14c3ff9555e50763b12d27b5316"
  },
  {
-  "function": "func_8023567C",
-  "text": "Baseline revision 0aaee26ff9c2490d9108 recompiled at score 2060; focused count 1/12. try_local_repairs with scratch_role_reuse, parameter_carriers, dead_copy_source found no applicable variants. Early target setup stores zero in $fs4/$f28 at stack 0x58 and later uses $fs4 across global initialization; candidate assigns that role to $f27, with downstream FPU register shifts. First mismatch is register allocation at instruction 42, not an isolated opcode. Target bc1t later has offset byte 0x54 vs candidate 0x55, likely a consequence of one changed conditional path. Next hypothesis: recover original control-flow shape / condition evaluation around active-probe transform guard (target tests x and z with separate c.eq and bc1f/bc1t) and/or variable lifetimes that pin initial zero into the target saved FPU register.",
-  "by": "codex-gpt-6-luna-low-84",
-  "created_at": 1797972527.764246,
-  "score_before": 2060,
-  "score_after": 2060,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
- },
- {
   "function": "func_80110C50",
   "text": "Best remains revision 18629d2ba352c412a34e (score 2685; compiler sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64). Five case-order edits produced this best. Volatile table-pointer spelling scored 3140; ordinary C switch scored 4145 and linker reported unresolved .rdata+0x0. Target dispatch loads via 0x00102180 (lui 0x10 + lw 0x2180), then jr; read_data says 0x00102180 is not in a loaded ROM part; get_data_unit says D_00102180 is 96-byte BSS through D_001021E0. report_data_region cannot accept this range because it is outside the claimed function's region; get_boundary_evidence found no incomplete-end warning. No further C compiles advised until data mapping/table evidence is resolved per project instructions. Current saved best restored.\n\nFollow-up status: project_info reconfirmed the effective compiler and flags. get_claims confirms this function is still the live open claim. Fresh boundary evidence: function spans 0x80110C50\u20130x801110E4 (1172 bytes), no incomplete-end warning; terminal return delay slot at 0x801110E0 is in bounds, and next function alLoadNew begins exactly at 0x801110E4. The referenced jump-table address 0x00102180 is outside claimed code segment code_80103060 (0x80103060\u20130x8011E000), while its data unit is BSS. This supports missing/mis-mapped data, not a function-boundary change. Keep revision 18629d2ba352c412a34e / score 2685 as current best; no new compilation this turn.\n\nAdditional read-only check: resolve_addresses reports 0x00102180/84/98 as unknown project addresses, while get_data_unit by D_00102180 reports a 96-byte BSS unit. A ROM-wide search for the dispatch shape (lbu; addiu; sltiu; beqz; sll; lui; addu; lw; jr) found only this function, so there is no local compiler idiom to copy. Next technically meaningful hypothesis would be a register-allocation experiment for the $at table base, but project guidance says release missing-jump-table work with evidence instead of spending more C compiles. Candidate untouched this turn.\n\nOne focused experiment tested a named BSS table reference: replace the raw computed-goto address with `{ extern u32 D_00102180[]; goto *(void *)D_00102180[selector]; }`. It compiled at 3140, worse than saved best 2685; compiler emitted lui/addiu for D_00102180 and retained lw via $v1. Restored saved_best revision 18629d2ba352c412a34e. Profile unchanged: sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Focused tries now 10/12. Since BSS symbol spelling did not reproduce target $at/base+offset, next hypothesis if continuing is a register-allocation/source-order perturbation on raw absolute expression, but project guidance still cautions against spending more compiles on missing jump-table cases.\n\nLatest focused test tried binding the absolute table pointer to MIPS $1/$at using a GCC register variable. The build context rejects inline assembly (`inline assembly is not allowed: matches must come from C`), so it did not compile; no score. Restored saved_best revision 18629d2ba352c412a34e (historical score 2685), compiler profile unchanged. Focused tries used 11/12. Remaining possible C-only test: alter expression/source ordering to influence temporary allocation, but table mapping remains unresolved; avoid another attempt unless a concrete useful hypothesis emerges.",
   "by": "codex-gpt-6-luna-low-86",
@@ -162346,6 +162258,94 @@
  },
  {
   "function": "func_8023567C",
+  "text": "Best verified 8380 (85%), rev 28b2d9d51c2cf643b0dc (saved, current inputs). Key verified facts: func_8023A0DC/func_8023A154 prototype (f32,f32,f32,void*,void*) with 5th arg (matrix) passed ON THE STACK at 0x10($sp) and out-vector pointer in $a3=sp+0x18 \u2014 reordering prototype to (vec*,f32,f32,f32,m*) scored 12162 (worse); mfc1-floats-in-int-regs spelling also worse. Target frame 0xe8 vs candidate 0xd8 (0x10 more); target keeps pass in $fp (move $fp,$zero x6, sll/sra 16) and materializes D_8006197C via lui $t2 each use instead of a dedicated base register. Next step: find the 0x10 of extra target locals (likely two extra scalar locals near the per-probe block) and drop the dedicated %hi base register for D_8006197C.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796856281.753142,
+  "score_before": 8380,
+  "score_after": 8380,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Historical best 6889 rev 3e18bad3405a1e6ab740 after 984 repair trials. Candidate restored to saved_best. Suspect literal float addresses 0x2023B0/0x2023B4/0x2023B8 in candidate are wrong rodata/global references and many register/stack mismatches remain throughout. Structure broadly follows assembly but far from exact.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796873874.5814385,
+  "score_before": 6889,
+  "score_after": 6889
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Rev 8ab6566c7cc30db2d720 scores 6585 (88%, 558/559 insns) from a rewrite \u2014 continue from it. Key: separate scalar externs for D_80061960/64/68 and D_8005EA64/68/6C; float C literals (not *(f32*)0x2023B0) for the three constants (values 1.1f/1.001f/0.001f are GUESSES, judge reports .rdata unmapped until rows align). Remaining: callee-saved float register numbering (target f26/f27/f25/f24 for x/y/z/cos group differ \u2014 try float declaration order), first loop `sh zero,0x16(s2)` placement, probe loop increments (target has beql with `addiu s1,s1,0x58` for contacts[pass] pointer). Next step: reorder the f32 declarations (x,y,z before dx..vz, or sin/cos last).\n\nCorrection to my earlier note: in this game `*(f32 *)0x2023B0` DOES compile to the target's `lui $at,0x20; lwc1 0x23B0($at)` form (seen matching at `lui $at,0x21; lwc1 0x5828($at)` in func_80293208), whereas float literals leave unmapped .rdata. Replace the three guessed literals (1.1f, 1.001f, 0.001f) with *(f32 *)0x2023B0, *(f32 *)0x2023B4, *(f32 *)0x2023B8 (untested on rev 8ab6566c).",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796965500.9282844,
+  "score_before": 10236,
+  "score_after": 6585,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "BASELINE: cleaned-up C scores 4922 (91.1%), target 559 insns / ours 557, 143 differing rows (94 register, 16 reordered, 11 operand, 10 inserted, 9 deleted, 2 stack, 1 branch target). Much better than the saved historical 6889 from 984 repair trials; keep this source.\nCONSTANT FIX (applied, revision d73613701dd00e57ad29): target does `D_80061974 = *(f32*)0x2023B0` and ROM word at 0x2023B0 is 1000.0f (0x447A0000), NOT 1.1f. Changed `D_80061974 = 1.1f` to `= 1000.0f`; the linker's D_002023B0 data mismatch disappeared. Instruction score unchanged because it is a literal-pool rendering difference, but the source is now semantically correct.\nLOOP CONDITION: target tail at .L80235E28 computes abs.s of three motion comps ($fs0,$fs1,$fs0f), sums, loads threshold from absolute 0x2023B8, `c.lt.s $fv0,$fv0f; bc1t .L802357A0` (loop while threshold < sum). So 0x2023B8 is the 0.001f threshold; 0x2023B4 likely the 1.001f used in `remainder = 1.001f - fraction`. Candidate still reports \".rdata+0x4 / +0x8 where ROM's code has no address\" \u2014 check literal pool layout if chasing relocation diffs.\nFIRST DIFF: target `mov.s $f26,$f28` then `mov.s $f24,$f28`; ours `mov.s $f27,$f28` then `mov.s $f26,$f28` \u2014 a one-register shift in the callee-saved FPU copies of the sweep globals. Later: target `lwc1 $f27,%lo(D_8005EA64)` vs ours `lwc1 $f24`; target zero in $f16 vs ours $f15. One reorder: target stores probe->result (`sh $zero,0x16($s2)`) after committing `i++` to $s3; ours stores before.\nNext step: change the lifetime/decl order of the motion component locals (dx/dy/dz) across the collision calls to shift the FPU copy registers down by one ($f27->$f26, $f26->$f24); then re-measure.\nCleaned m2c candidate baseline 4922; changed D_80061974 from 1.1f to 1000.0f (ROM data at 0x2023B0 now matches, score unchanged 4922); try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source (none applicable)\nScore stayed 4922; D_002023B0 data mismatch resolved; remaining .rdata+0x4/+0x8 unresolved; mov.s shift f26->f27 persists",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797502258.346339,
+  "score_before": 4922,
+  "score_after": 4922,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Best still 4922 (rev 91a60cd80eaf8318cbed), 143 diff rows (94 register, 11 operand, 16 reordered, 10 inserted, 9 deleted, 2 stack, 1 branch). First mismatch: target mov.s $f26,$f28 vs candidate mov.s $f27,$f28, after `lui $v0,%hi(D_80061960)` / `sh $zero,0x44($s5)` / `swc1 $f28,0x58($sp)` / `lwc1 $f1,4($s5)`. Persistent linker diagnostic on EVERY compile: code refers to .rdata+0x4 and .rdata+0x8 where ROM has no address, and data for D_002023B0 differs \u2014 a float constant relocation (likely `D_80061974 = 1.1f`, changing to 1000.0f kept score 4922) is being emitted into .rdata instead of loaded from a ROM address. Prior session note says resolve this diagnostic before instruction edits. 100 attempts/13 agents; no progress. Do not repeat: changing 1.1f->1000.0f, unprototyping decls, volatile stack result stores, signedness of plane field, branch flip of D_8006197C check \u2014 all scored 4922 or worse.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797517708.4680905,
+  "score_before": 4922,
+  "score_after": 4922,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Candidate failed initial compilation. Adding an explicit `f32 fabsf(f32)` prototype got past the implicit builtin mismatch but exposed multiple real type errors: pointer values are used where floats are expected around calls to func_8023A154/func_8023A0DC, and one pointer conversion is invalid. The m2c draft also has nonsensical pointer arithmetic: `var_s2 += 0x58` while var_s2 is s32*, plus incompatible pointer assignment warnings. Next step: correct types around arg0 offsets 0x18 and 0x2C and the `temp_a1+0x34`/`M2C_FIELD(...+0x34)` arguments before attempting a score.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795546621.5052953,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8023567C",
+  "text": "No real attempt this session. My stub compile (score 55760) replaced the draft; the m2c draft is recorded at revision 417f973b5a01f46a0427 and does not compile as-is. Next step: restore that draft, add `f32 fabsf(f32)`, fix the call prototypes from matched callees (func_8023A0DC, func_8023A154), and change the `var_s2 += 0x58` / `var_s1 += 0x58` pointer steps to byte offsets before judging the diff.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795879561.6952944,
+  "score_before": 55760,
+  "score_after": 55760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Saved 069732a337a9ab5908d9 scores 14282 (574 vs 559 instructions) and replaces the stub. Target func_80235FD8 takes start/end pointers in a0/a1, f32 parameter bits in a2 (callee starts mtc1), and s16 probe index in a3 (callee stores sh). Saved C uses s32 for the last two arguments; its lw for a2 gives the correct bits. A combined typed-callee, scalar-offset, shifted result base and scalar-hit rewrite scored worse (21662) despite 552 insns. Isolated scalar offsets with separate output vector scored 14454 and widening the result alone 14342. Next step: on 069732a337a9ab5908d9 test a single chained normal assignment `sweep->planeNormal = D_8005EA50 = -D_80061A10->planes[hit.hit->plane][1];` to reproduce the ROM's global store before the object store. Target stack layout has separate rotation outputs at 0x18 and 0x28 and start/end at 0x38/0x48.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796413105.315167,
+  "score_before": 55760,
+  "score_after": 14282,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Best stays 12327 (rev 2ea840e70c28cbde33b5; 574 vs 559 insns, frame 0xf8 vs target 0xe8). Tried: s16 pass/i -> s32 (15327, target uses sll/sra 16 so s16 is right); computing `result = &probe->contacts[pass]` inside the loop (18176, worse). Diffs: target uses D_80061968/D_8005EA40 loads in a different order than mine (rows ~350/373), and the struct copy `hit = D_8005EA80[idx]` stores via $t2/$t3/$t0 to 0x1c/0x20/0x24($s1) in the target. Next step: keep the saved best and reorder the post-hit float loads (cosPitch = D_8005EA40 before sinPitch/cosYaw loads) and drop the `hit` local in favor of reading D_8005EA80[idx] fields directly.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796545629.2133038,
+  "score_before": 15327,
+  "score_after": 12327,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Baseline revision 0aaee26ff9c2490d9108 recompiled at score 2060; focused count 1/12. try_local_repairs with scratch_role_reuse, parameter_carriers, dead_copy_source found no applicable variants. Early target setup stores zero in $fs4/$f28 at stack 0x58 and later uses $fs4 across global initialization; candidate assigns that role to $f27, with downstream FPU register shifts. First mismatch is register allocation at instruction 42, not an isolated opcode. Target bc1t later has offset byte 0x54 vs candidate 0x55, likely a consequence of one changed conditional path. Next hypothesis: recover original control-flow shape / condition evaluation around active-probe transform guard (target tests x and z with separate c.eq and bc1f/bc1t) and/or variable lifetimes that pin initial zero into the target saved FPU register.",
+  "by": "codex-gpt-6-luna-low-84",
+  "created_at": 1797972527.764246,
+  "score_before": 2060,
+  "score_after": 2060,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
   "text": "2026-12-26 focused pass: confirmed target assembly explicitly loads literal floats from 0x2023B0 (loop seed), and current C uses the same address; candidate also uses 0x2023B4 for 1-fraction and 0x2023B8 for exit threshold, corroborated by the m2c draft. The target's early access widths/offsets inspected match current declarations: probe result sh at +0x16, hit plane lhu at +0x8, probe stride +0x58, transform matrix at +0x34. try_local_repairs(narrow_load_subtraction) found no applicable repair; comparison reported first mismatch in zero-FPR selection (target mtc1 zero,$f16; candidate $f15), not a literal/offset/width. No focused compiles were consumed.",
   "by": "codex-gpt-6-luna-low-171",
   "created_at": 1798342239.742764,
@@ -162357,6 +162357,33 @@
   "text": "Focused follow-up 2026-12-26: after project_info confirmation, reloaded saved best b0433d339a4838a3cbcc (historical score 1725; rechecked by app in comparison). Tested two single-width changes, both rejected: SweepProbe.result s16->u16 (a79efe0999e0, score 1925; introduced target sll vs candidate andi at the result test) and func_80235FD8 arg4 s32->u16 (5567528064ff, score 2035; changed signed loop-index lowering from target sll/sra to andi and shifted control flow). Restored saved best. Target assembly confirms SweepMesh flags +0x3c, SweepTransform origin +0x58/matrix +0x34; no offset correction found. ROM lookup at 0x2023B0 unavailable because this address is not in a loaded ROM part, but target directly loads it and source address matches. Current best remains saved revision b0433d339a4838a3cbcc; claim uses sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Next investigate source-level literal/offset hypotheses distinct from these rejected widths.\n\nFurther follow-up: current score 1725 was recompiled using claim inputs and equals saved_best. Diff's only 2 operand rows are relocation display differences: target emits numeric `lui ..., 0x8006`; C emits `%hi(D_8005EA5C)` / `%hi(D_80061970)`, which resolve to the same linked high half. Explicitly spelling `D_8005EA5C` as `(*(u16 *)0x8005EA5C)` was a bad experiment (score 4305; changed global access lowering/register allocation), and saved_best was reselected afterward. parameter_carriers repair had no applicable variant. Current best/source remains b0433d339a4838a3cbcc, score 1725; compiler profile unchanged. Literal checks (0x2023B0/B4/B8) and all inspected field offsets agree with target; recent width edits regressed. No evidence-backed source correction identified in this pass.\n\n2026-12-26 continuation: project_info passed; saved_best b0433d339a4838a3cbcc reloaded. Re-read full diff pages: meaningful source-level field offsets/widths agree (probe stride 0x58; result +0x16; flags +0x14/+0x3c; hit plane +0x8; transform matrix +0x34/origin +0x58; sweep contactId +0x46). Target callee func_80235FD8 assembly stores D_80061980 with `sw` after sign-extending a u16 argument, confirming caller's D_80061980 s32 global is not a narrow-width candidate. Remaining apparent operand rows include relocation-rendering artifacts and register-dependent stack operands; no mismatched literal/offset/width found. Last `try_local_repairs` check of scratch_role_reuse + dead_copy_source produced no variants; scratch guard declined unsupported patterns. Saved best remains 1725, compiler profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64; focused tries 4/12. Next hypothesis should come from external data/boundary or a concrete offset discrepancy, not symbol-to-absolute rewriting.\n\nFocused structural check: target func_8023A154 reads matrix rows at offsets {0,4,8}, {0xC,0x10,0x14}, {0x18,0x1C,0x20}, confirming a 3x3 row-major matrix (12-byte row stride), so SweepTransform.matrix[3][3] and the helper prototype are correct. In func_8023567C, target loads transform origin at +0x58/+0x5C/+0x60 and passes +0x34 to func_8023A154; candidate struct fields match those exact offsets. No change made; current revision still saved best b0433d339a4838a3cbcc, 1725, compiler profile unchanged, 4/12 tries. Next useful scan is the rest of last_diff for any one operand/field discrepancy among the otherwise regalloc/scheduling-heavy rows.\n\nAdditional callee check: func_80235F38 loads hit->plane as `lhu 0x8($a0)`, scales the index by 16, loads mesh->planes from +0x1C, then reads plane components at 0/4/8. This confirms SweepHit.plane u16 at +8 and SweepMesh.planes pointer at +0x1C with 16-byte plane stride. Target function's observed contact/mesh offsets agree. last_diff pages 340-574 contain register allocation/scheduling plus branch displacement changes caused by differing instruction counts; no standalone literal/offset/width mismatch surfaced. No new trial/change. Saved best b0433d339a4838a3cbcc, score 1725, sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, focused tries 4/12. Previously rejected trials: result s16->u16 score 1925; callee arg s32->u16 score 2035; absolute D_8005EA5C pointer spelling score 4305. Next hypothesis should come from remaining type/layout evidence, not retry these.\n\n2026-12-26 continuation: project_info confirmed Shadowman compiler profile sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Reloaded saved_best b0433d339a4838a3cbcc. Work packet reaffirmed objective: resolve one changed literal, field offset or operand width; first diff is advisory FPU register assignment, not a distinct operand. Ran try_local_repairs with automatic discovery (3 comparisons, no cumulative patches): all generated call_one_shot_scope wrappers. Option 1 score 1725 equal, zero displayed rows changed vs baseline (same score alone not proof of identical bytes); options 2/3 scored 2577/2205, regressed. Starting candidate retained; focused tries now 7/12. Prior rejected tests retained: result s16->u16 score 1925, callee arg s32->u16 score 2035, numeric D_8005EA5C rewrite score 4305. Structural evidence still confirms offsets and widths (matrix stride 12; hit plane u16 +8; mesh planes +0x1c with 16-byte stride; mesh flags +0x3c; origin +0x58; probe stride 0x58). Best remains b0433d339a4838a3cbcc at 1725. Next actionable hypothesis should be distinct and supported by target data; do not take equal-score call wrapper or regressions as improvements.\n\nCaller evidence surfaced one source type correction: get_callers shows matched func_8010CACC reads Sweep field at +0x44 with `lhu` immediately after calling func_8023567C. In candidate Sweep layout, +0x44 is `collided`, declared `s16`; changed it to `u16` in revision b5619601f1ef5bffbbe3. The compile scored 1725 (equal to b0433 saved best) with 559 instructions and explicitly reports the instruction diff unchanged, so bytes are identical. This is an evidence-backed unsigned-field correction, not a score/machine-code improvement. Current continuation is b561; saved_best remains b0433 at the same score. Profile unchanged. Earlier call-scope repairs used 3 tries (equal 1725 / worse 2577 / 2205); width/signedness/address failures remain recorded. Focused tries now 8/12.\n\nFollow-up diff audit after restoring current candidate b5619601f1ef5bffbbe3: project_info confirms original compiler profile. Paged all 565 diff rows. Rows 85-185 include only FPU register assignments and relocation rendering for D_8005EA5C. Rows 185-285 include relocation rendering for D_80061970. Rows 285 onward are floating-point register allocation, statement scheduling, and spill-slot order; the one 'different' instruction pair is in the bounce/rotation calculation and does not evidence a literal/field offset/operand-width mismatch. Target assembly page 350-470 confirms stack reads at 0xEC($sp) are bounce parameter spills and 0x58($sp) is a saved temp; ordering differs. Existing explicit struct accesses and widths remain consistent. No compile/edit this pass. Current candidate b5619601f1ef5bffbbe3 is equal-score (1725) with unchanged machine instructions vs saved best b0433d339a4838a3cbcc, but has evidence-backed u16 collided field from caller lhu at +0x44. Focused tries 8/12; retain current compiler profile.\n\nLatest project check passed; compiler remains sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Reloaded current candidate b5619601f1ef5bffbbe3 (1725; saved best b0433d339a4838a3cbcc also 1725). guess_struct(arg0) used only this function and guessed s16 for offsets +0x44 and +0x46, but this is not authoritative: matched caller func_8010CACC's compiled C declares its +0x44 hit field as u16 and machine assembly reads `lhu` from it, confirming current `u16 collided`; that caller has pos at +0x48 and no typed +0x46 use. Another matched caller func_80273C5C machine draft leaves +0x46 as padding and reads byte +0x45 only, which is consistent with the low byte of the u16 value stored at +0x44 on big-endian MIPS. Camera caller uses only outputs at +0x48+. Therefore no evidence justifies changing contactId at +0x46 to s16 despite the guess. No source edit/compile in this pass. Current source keeps u16 collided and u16 contactId; focused tries remain 8/12.\n\nTested the distinct +0x46 contactId signedness hypothesis: changed u16 contactId to s16 based on weak one-function guess_struct output. Compile produced score 1725, 559 instructions, and explicitly identical instruction diff (no change), so this is source-only and not a machine-code improvement. Current exploration revision 7f5169ac31496d0ba348 now has `u16 collided` (caller-backed at +0x44) and `s16 contactId` (+0x46, guessed only); saved best still b0433d339a4838a3cbcc score 1725. Profile unchanged. Focused tries now 9/12. Don't count the signedness experiment as verified decomp improvement. Other tried/rejected widths: SweepProbe.result s16->u16 score 1925; callee 4th arg s32->u16 score 2035. Absolute address rewrite score 4305. Candidate source/layout and all explicit target offsets checked; next useful hypothesis requires an unexamined target access or assembly discrepancy.\n\nLatest continuation: project_info passed; compiler remains sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. get_candidate(current) revision before test was 7f5169ac31496d0ba348 (u16 collided, s16 contactId, u16 surface), score 1725. guess_struct(arg0+0x2C) inferred a probe layout: +0x14 u16 flags, +0x16 u16 result, +0x18 s16, +0x1C/+0x20/+0x24 pointers. It is based on one function, but gives a distinct signedness lead for surface. Tested `u16 surface, pad1A;` -> `s16 surface; u16 pad1A;`; compile revision 6513389a9e4f8e4998ba scored 1725, 559 instructions, and instruction diff unchanged. No machine-code improvement; preserve as exploratory type refinement if useful. Saved best remains b0433d339a4838a3cbcc at 1725; current revision 6513389a9e4f8e4998ba also 1725; focused tries 10/12. Earlier tests: result u16 1925, callee arg u16 2035, absolute D_8005EA5C pointer 4305, contactId s16 1725/unchanged diff, collided u16 supported by caller and 1725/unchanged diff. Next target-supported hypotheses remain scarce; verify any unreviewed caller access to probe +0x14/+0x16/+0x18, otherwise avoid re-running equal-score signedness edits.\n\nPost-test caller audit: get_callers found 5 callers (func_8010CACC, func_802630C8, func_80273C5C, func_802BAC20 twice); all drop the function return. Their shown post-call reads are output vector offsets +0x48..+0x50 or collided at caller stack +0x54; no new direct evidence for SweepProbe.surface +0x18. This leaves current s16 surface inference based only on guess_struct from the target's one function, with its compile verified to have no instruction effect. Do not mistake it for a machine-code fix. Current revision 6513389a9e4f8e4998ba, score 1725, compiler profile unchanged; saved best b0433d339a4838a3cbcc, score 1725; tries 10/12.",
   "by": "codex-gpt-6-luna-low-171",
   "created_at": 1798342446.6481793,
+  "score_before": 1725,
+  "score_after": 1725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Rechecked b0433d339a4838a3cbcc 1725 unchanged SN64 profile. Bounce block target schedules vz * -sinYaw before vx * cosYaw. Capturing vz product instead of vx scored 1781 or 1881 depending placement. Moving e before g alone 2526, with vz capture and vy after j 1805, e before dx 1795, h before d 1805, delaying dy 3075 (d reused so discard), both vy products before dx 2251. Next try separate reflected scalar for second vector and explicit partial sums for first vector. Stack 0xec vs 0x58 appears scheduling of bounce vs sinPitch.",
+  "by": "codex-gpt-6.3-astra-xhigh-4",
+  "created_at": 1798347285.9475086,
+  "score_before": 1725,
+  "score_after": 1725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Reverified b0433d339a4838a3cbcc 1725 default sn-n64-281 flags unchanged. Separate direction reflected variable 2205 (559 insns), with vz product before f 2240. vz*-sinYaw before dx or dy 1781. Instead capturing c*sinPitch before d/f 4155, vx*sinYaw before c 2055, vy*cosPitch before by 2510. Capturing both vz and vx yaw products at c/f, d/dx, by/g scored 2611/2616/2516. Next test reuse dead motion temporaries for direction intermediates to influence allocation.",
+  "by": "codex-gpt-6.3-astra-max-1",
+  "created_at": 1798347402.727899,
+  "score_before": 1725,
+  "score_after": 1725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Reverified b0433d339a4838a3cbcc score 1725 under original sn-n64-281 flags. func_80235FD8 u16 prototype scored 2035; explicit low-half contactId load and register ez were neutral. Fully decomposing and interleaving both bounce paths scored 4390/4330/4700. Reusing f for direction yaw, mirroring motion grouping in direction, and combining that with early vz * -sinYaw scored 5130/5420/3635. Diff stays concentrated in bounce. Target keeps all six final sums until just before mesh flag branch, and computes vx * cosYaw after motion a*cosYaw and a*-sinYaw. Next probe selective output-term staging rather than decomposing the whole block.",
+  "by": "codex-gpt-6.2-sol-max-1",
+  "created_at": 1798347573.252597,
   "score_before": 1725,
   "score_after": 1725,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
