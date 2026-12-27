@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_746522a8a2b053c6f003.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef s8 s8_t;
 extern void func_802D0850(s32, ...);
 extern void func_802D3C90(s32);

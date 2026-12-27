@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80109918(void *, s32, s32);
 s32 func_80113AD0();
 f32 func_8022EC3C(f32 a);
@@ -64,6 +64,3 @@ void func_802B4218(Obj *arg0)
   arg0->f98 = temp_fv0;
   arg0->f1C = func_80109918(arg0->f54, 0x7F, pitch);
 }
-
-
-

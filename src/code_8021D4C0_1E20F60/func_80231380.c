@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_local_source_30064771808.h"
+
 void func_802316D4(void *);
 
 void func_80231380(void *arg0, void *arg1)
@@ -134,4 +134,3 @@ void func_80231380(void *arg0, void *arg1)
     func_802316D4(arg0);
   }
 }
-

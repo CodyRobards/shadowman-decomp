@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 status;
     void *queue;
@@ -147,4 +147,3 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
     }
     return 0;
 }
-

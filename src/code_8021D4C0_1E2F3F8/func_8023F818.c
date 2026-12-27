@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_local_source_30064771991.h"
+
 void func_8023F818(f32 *p, f32 arg1) {
     f32 s;
     if (p[0] < arg1) {
@@ -11,4 +11,3 @@ void func_8023F818(f32 *p, f32 arg1) {
         p[3] = p[3] * s;
     }
 }
-

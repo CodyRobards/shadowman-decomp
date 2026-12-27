@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 state; f32 speed; u8 active; u8 dir; u8 padA[2]; void *sound; } Spin_80251958;
 typedef struct { u8 pad0[0x1C]; f32 angle; u8 pad20[4]; u8 pos[0x48]; Spin_80251958 *spin; u8 pad70[0xA]; s16 trigger; } Obj_80251958;
 typedef struct { u8 pad0[8]; Obj_80251958 *obj; } Task_80251958;
@@ -79,4 +79,3 @@ f32 __repair_phase_full;
         break;
     }
 }
-

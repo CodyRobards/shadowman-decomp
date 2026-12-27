@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void *D_8006A4FC;
 extern f32 D_80075590;
 extern void *D_8007AFF8;
@@ -17,4 +17,3 @@ void func_802858A8(void) {
         func_8026F760(*(f32 *)(p + 0x10));
     }
 }
-

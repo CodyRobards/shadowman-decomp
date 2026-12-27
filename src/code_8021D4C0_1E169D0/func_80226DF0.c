@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80226FB0(u8);
 
 s32 func_80226DF0(u8 *arg0, u8 *arg1) {
@@ -24,4 +24,3 @@ s32 func_80226DF0(u8 *arg0, u8 *arg1) {
         return (u8)s1[-1] < (u8)s2[-1] ? -1 : 1;
     }
 }
-

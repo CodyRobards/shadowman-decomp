@@ -1,47 +1,47 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
-typedef struct {
-    u32 w0;
-    u32 w1;
-} GfxWords;
+#include "common.h"
 
-#define SHL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+typedef struct { u32 w0; u32 w1; } LGfx;
 
-#define CMD(pkt, a, b)            \
-    {                             \
-        GfxWords *_g = (pkt)++;   \
-        _g->w0 = (a);             \
-        _g->w1 = (b);             \
-    }
-
-#define LOAD_TEX(pkt, fmt, siz, lsiz, imgw, line, img, lrs, lrt)                                         \
-    CMD(pkt, SHL(0xFD, 24, 8) | SHL(fmt, 21, 3) | SHL(lsiz, 19, 2) | SHL((imgw) - 1, 0, 12), (u32)(img)); \
-    CMD(pkt, SHL(0xF5, 24, 8) | SHL(fmt, 21, 3) | SHL(lsiz, 19, 2) | SHL(line, 9, 9) | SHL(0, 0, 9),     \
-        SHL(7, 24, 3));                                                                                    \
-    CMD(pkt, SHL(0xE6, 24, 8), 0);                                                                         \
-    CMD(pkt, SHL(0xF4, 24, 8) | SHL(0, 12, 12) | SHL(0, 0, 12),                                           \
-        SHL(7, 24, 3) | SHL(lrs, 12, 12) | SHL((lrt) << 2, 0, 12));                                       \
-    CMD(pkt, SHL(0xE7, 24, 8), 0);                                                                         \
-    CMD(pkt, SHL(0xF5, 24, 8) | SHL(fmt, 21, 3) | SHL(siz, 19, 2) | SHL(line, 9, 9) | SHL(0, 0, 9), 0);   \
-    CMD(pkt, SHL(0xF2, 24, 8) | SHL(0, 12, 12) | SHL(0, 0, 12),                                           \
-        SHL(0, 24, 3) | SHL(((width) - 1) << 2, 12, 12) | SHL((lrt) << 2, 0, 12));
-
-GfxWords *func_8021E3F0(GfxWords *gdl, u8 siz, s32 fmt, void *img, s16 width, s16 height)
-{
-    switch (siz) {
-    case 0:
-        LOAD_TEX(gdl, fmt, 0, 1, width >> 1, ((width >> 1) + 7) >> 3, img, (width - 1) << 1, height - 1);
-        break;
-    case 1:
-        LOAD_TEX(gdl, fmt, 1, 1, width, (width + 7) >> 3, img, (width - 1) << 2, height - 1);
-        break;
-    case 2:
-        LOAD_TEX(gdl, fmt, 2, 2, width, (width * 2 + 7) >> 3, img, (width - 1) << 2, height - 1);
-        break;
-    case 3:
-        LOAD_TEX(gdl, fmt, 3, 3, width, (width * 2 + 7) >> 3, img, (width - 1) << 2, height - 1);
-        break;
-    }
-    return gdl;
+#define SH(v, s, w) ((u32)(((u32)(v) & ((1 << (w)) - 1)) << (s)))
+#define PKT(p, a, b) { LGfx *_g = (LGfx *)(p); _g->w0 = (a); _g->w1 = (u32)(b); }
+#define SETIMG(p, f, s, w, i) PKT(p, SH(0xFD, 24, 8) | SH(f, 21, 3) | SH(s, 19, 2) | SH((w) - 1, 0, 12), i)
+#define SETTILE(p, f, s, l, t) PKT(p, SH(0xF5, 24, 8) | SH(f, 21, 3) | SH(s, 19, 2) | SH(l, 9, 9), SH(t, 24, 3))
+#define SYNC(p, c) PKT(p, SH(c, 24, 8), 0)
+#define TILESIZE(p, c, t, x, y) PKT(p, SH(c, 24, 8), SH(t, 24, 3) | SH(x, 12, 12) | SH(y, 0, 12))
+#define LOADTILE(p, i, f, s, b, w, h) { \
+    SETIMG(p, f, s, w, i); \
+    SETTILE(p, f, s, (((w) * (b)) + 7) >> 3, 7); \
+    SYNC(p, 0xE6); \
+    TILESIZE(p, 0xF4, 7, ((w) - 1) << 2, ((h) - 1) << 2); \
+    SYNC(p, 0xE7); \
+    SETTILE(p, f, s, (((w) * (b)) + 7) >> 3, 0); \
+    TILESIZE(p, 0xF2, 0, ((w) - 1) << 2, ((h) - 1) << 2); \
+}
+#define LOADTILE4(p, i, f, w, h) { \
+    SETIMG(p, f, 1, (w) >> 1, i); \
+    SETTILE(p, f, 1, (((w) >> 1) + 7) >> 3, 7); \
+    SYNC(p, 0xE6); \
+    TILESIZE(p, 0xF4, 7, ((w) - 1) << 1, ((h) - 1) << 2); \
+    SYNC(p, 0xE7); \
+    SETTILE(p, f, 0, (((w) >> 1) + 7) >> 3, 0); \
+    TILESIZE(p, 0xF2, 0, ((w) - 1) << 2, ((h) - 1) << 2); \
 }
 
+LGfx *func_8021E3F0(LGfx *gfx, u8 size, s32 fmt, void *image, s16 width, s16 height)
+{
+    switch (size) {
+    case 0:
+        LOADTILE4(gfx++, image, fmt, width, height);
+        break;
+    case 1:
+        LOADTILE(gfx++, image, fmt, 1, 1, width, height);
+        break;
+    case 2:
+        LOADTILE(gfx++, image, fmt, 2, 2, width, height);
+        break;
+    case 3:
+        LOADTILE(gfx++, image, fmt, 3, 2, width, height);
+        break;
+    }
+    return gfx;
+}

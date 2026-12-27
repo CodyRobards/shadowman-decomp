@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern char D_8003669C[];
 extern char D_80075568[];
 u32 func_80113AD0(void);
@@ -27,4 +27,3 @@ void func_8029202C(void) {
     v.z += z;
     func_80291C08(D_8003669C, &v);
 }
-

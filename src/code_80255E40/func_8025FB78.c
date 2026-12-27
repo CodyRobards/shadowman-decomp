@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 extern s32 D_25F1E8;
 extern s32 D_8002C11C;
 extern s8 D_8002C1BC;
@@ -107,6 +107,3 @@ void func_8025FB78(void)
   D_80074C37 = inline_fn(D_80074C39) & 3;
   D_80074C38 = (s8) (((u8) D_80074C39) >> 2);
 }
-
-
-

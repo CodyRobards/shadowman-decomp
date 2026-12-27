@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Node802B7270 {
     s32 unk0;
     s32 unk4;
@@ -47,4 +47,3 @@ void func_802B7270(void) {
     D_8007BD84[i].next = 0;
     func_802BA2D4();
 }
-

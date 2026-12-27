@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s8 *func_8011BA20(s8 *arg0, s8 arg1, s32 arg2) {
     s8 *var_a3;
     s32 var_v1;

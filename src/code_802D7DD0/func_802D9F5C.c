@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 u8 func_802D9F5C(u8 c) {
     if ((u8)(c - 0x10) < 0xA) {
         return c + 0x20;
@@ -27,4 +27,3 @@ u8 func_802D9F5C(u8 c) {
     }
     return 0xFF;
 }
-

@@ -1,26 +1,14 @@
-#include "decompdecomp_sync_af4c5b9c2d4ed98cfd3b.h"
-#line 1 "func.c"
-typedef struct { s16 unk0; s16 unk2; s16 unk4; } Sub745C4;
-typedef struct {
-    u8 pad0[0x40];
-    u8 unk40;
-    u8 pad41[3];
-    s32 unk44;
-    s32 unk48;
-    u8 pad4C[9];
-    s8 unk55;
-    s8 unk56;
-    u8 pad57[0x10C - 0x57];
-    Sub745C4 *unk10C;
-} S745C4;
-extern S745C4 *D_8007AFF8;
-extern s32 func_8027206C(s32, s32);
-extern void func_802744E8(void);
-extern void func_80274574(s32);
-extern void func_802745BC(void);
-extern s32 func_802BA118(u8, s8);
-extern s32 func_802BA1A0(u8);
+#include "common.h"
 
+typedef struct { u8 pad0[4]; s16 unk4; } Weapon;
+typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[3]; s32 unk44; s32 unk48; u8 pad4C[9]; s8 unk55; s8 unk56; u8 pad57[0xB5]; Weapon *unk10C; } Actor;
+extern Actor *D_8007AFF8;
+s32 func_8027206C(s32, s32);
+void func_80274574(s32);
+void func_802744E8(void);
+void func_802745BC(void);
+s32 func_802BA118(s32, u32);
+s32 func_802BA1A0(s32);
 s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     switch (D_8007AFF8->unk56) {
     case 0:
@@ -54,7 +42,7 @@ s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
         return 0;
     case 1:
-        D_8007AFF8->unk44 &= 0xF7FFFFFF;
+        D_8007AFF8->unk44 &= ~0x08000000;
         if (arg1 != -1 && D_8007AFF8->unk10C->unk4 != arg1) {
             func_8027206C(arg1, arg3);
         } else {
@@ -62,7 +50,7 @@ s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
         return 1;
     case 2:
-        D_8007AFF8->unk44 &= 0xF7FFFFFF;
+        D_8007AFF8->unk44 &= ~0x08000000;
         if (arg2 != -1 && D_8007AFF8->unk10C->unk4 != arg2) {
             func_8027206C(arg2, arg3);
         } else {

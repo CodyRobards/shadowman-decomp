@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80104EC4();
 extern u8 *D_80059790;
 extern u8 *D_800597A0;
@@ -74,4 +74,3 @@ if (0) goto __repair_rows;
 
   return (size + 6) & 0xFFFF;
 }
-

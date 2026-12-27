@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 a, b, c, d, e; } Blk5;
 typedef struct { s32 pad[3]; s32 w; } DB68;
 typedef struct { u8 pad0[0xD2]; u16 flags; } Ent8A;
 typedef struct { s32 pad; Ent8A *ent; } Mid8A;
 typedef struct { s32 pad; Mid8A *mid; } Root8A;
 s32 func_80104BC0(void *, s32);
-void func_80109D88(void);
+void waitPiDmaDone(void);
 void func_80225570(void);
 void func_80229470(void *);
 Root8A *func_8022ADB0(void *, s32, Blk5 *);
@@ -49,7 +49,7 @@ void func_80228A8C(void) {
     func_8023040C(0);
     D_8007DB68.w &= ~0x7F00;
     func_80266BA4(D_8002E0A0, 0x10, D_109620);
-    func_80109D88();
+    waitPiDmaDone();
     D_8004DF42 = 0;
     func_8022B588(D_8007DC30);
     func_8022B090();
@@ -74,4 +74,3 @@ void func_80228A8C(void) {
         D_80059648->mid->ent->flags |= 0x80;
     }
 }
-

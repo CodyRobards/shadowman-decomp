@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in osViSetSpecialFeatures in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to func_80116250 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
@@ -99,4 +99,3 @@ void func_80116250(u32 func) {
 
     __osRestoreInt(saveMask);
 }
-

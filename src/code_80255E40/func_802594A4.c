@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct 
 {
   f32 x;
@@ -192,4 +192,3 @@ void func_802594A4(Object594A4 *object)
   }
 
 }
-

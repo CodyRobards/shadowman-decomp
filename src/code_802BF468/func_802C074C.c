@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_42031133da4a8f38defe.h"
-#line 1 "func.c"
+#include "common_code_802BF468.h"
+
 typedef struct {
     u8 pad_000[0x14C];
     s32 pendingFirst;
@@ -23,8 +23,7 @@ void func_802C074C(s32 arg0, s32 arg1, s32 arg2)
 {
     /* The individual case selectors below are provisional until the ROM table is available. */
     switch (arg0) {
-    case 7:
-    case 25:
+    case 7: case 25:
         if (D_80044FB8 != 0) {
             if (arg1 == 0) {
                 D_80075518.state->pendingFirst = 0;
@@ -124,23 +123,6 @@ void func_802C074C(s32 arg0, s32 arg1, s32 arg2)
         }
         break;
     case -1:
-    case 0:
-    case 1:
-    case 4:
-    case 5:
-    case 8:
-    case 15:
-    case 16:
-    case 17:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
-    case 27:
-    case 28:
-    case 29:
     default:
         if (arg1 != 0) {
             D_80075518.state->pendingSecond = 0;
@@ -152,4 +134,3 @@ void func_802C074C(s32 arg0, s32 arg1, s32 arg2)
     }
 }
 #undef REQUEST
-

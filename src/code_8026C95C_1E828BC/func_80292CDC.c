@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 pad[9];
     s32 values[4];
@@ -18,4 +18,3 @@ u32 func_80292CDC(s32 arg0) {
     }
     return i;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in pfsCountInodePageHits in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to func_802DD788 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802DD788 in V-RALLY (matched), with its names changed by decompdecomp */
@@ -5432,4 +5432,3 @@ s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
     }
     return hits;
 }
-

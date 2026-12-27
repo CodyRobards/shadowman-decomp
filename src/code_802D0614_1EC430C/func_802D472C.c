@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_42031133da4a8f38defe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 unk00;
     u32 command;
@@ -66,7 +66,7 @@ void func_802839D4(void);
 void func_80268ED8(s32, s32);
 s32 func_80268AF8(s32);
 void func_80107D8C(s32, s16, s32, s32);
-void func_80109D88(void);
+void waitPiDmaDone(void);
 void func_8022F360(void);
 void func_8022FE7C(void *);
 s32 func_80109318(s16, s32, s32);
@@ -200,8 +200,7 @@ void *func_802D472C(Command472C *cmd)
     case 23:
         func_802A47D8();
         return cmd->next;
-    case 9:
-    case 24:
+    case 9: case 24:
         func_80246F50(7, 1);
         return cmd->next;
     case 25:
@@ -265,7 +264,7 @@ void *func_802D472C(Command472C *cmd)
         break;
     case 41:
         func_80107D8C(0x28, -1, 1, 0x7f);
-        func_80109D88();
+        waitPiDmaDone();
         func_8022F360();
         if (D_8007BF58 != NULL) {
             func_8022FE7C(D_8007BF58);
@@ -292,13 +291,6 @@ void *func_802D472C(Command472C *cmd)
             *flags ^= 0x10;
         }
         break;
-    case 11:
-    case 38:
-    case 39:
-    case 43:
-    case 44:
-        break;
     }
     return cmd->next;
 }
-

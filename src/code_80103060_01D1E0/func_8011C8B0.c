@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 D_8002BF81[];
 extern u8 D_8002C0C0[];
 u8 *func_80118778(u8 *, s32);
@@ -82,5 +82,3 @@ u32 func_8011C8B0(u8 *s, u8 **end, s32 base)
   }
   return result;
 }
-
-

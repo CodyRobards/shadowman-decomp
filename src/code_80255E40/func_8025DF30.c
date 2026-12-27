@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct { char pad0[3]; unsigned char b3; char rest[0x20 - 4]; } Ent;
 extern Ent D_80030630[30];
 extern signed char D_80030BD0;

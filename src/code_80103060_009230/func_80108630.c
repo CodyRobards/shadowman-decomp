@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_42031133da4a8f38defe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 active;
     s16 id;
@@ -43,6 +43,7 @@ void func_80108630(void) {
     s32 index;
     s32 i;
     s32 state;
+    u8 counter_tmp;
     SndSlot *slot;
     void *sndp;
 
@@ -56,14 +57,17 @@ void func_80108630(void) {
             func_8010FD60(sndp, slot->id);
             if (func_8010F130(sndp) == 0) {
                 func_8010F0E0(sndp, slot->id);
+                counter_tmp = D_8004DAD4;
                 slot->active = 0;
-                D_8004DAD4++;
+                counter_tmp++;
+                D_8004DAD4 = counter_tmp;
             }
             break;
         case 6:
             slot->active = 1;
             func_8010FD60(sndp, slot->id);
             alSndpSetVol(sndp, (s16)(slot->unkA * D_8004DF10));
+            /* fall through */
         case 1:
             func_8010FD60(sndp, slot->id);
             if (func_8010F130(sndp) == 0) {
@@ -71,8 +75,10 @@ void func_80108630(void) {
                     alSndpPlay(sndp);
                 } else {
                     func_8010F0E0(sndp, slot->id);
+                    counter_tmp = D_8004DAD4;
                     slot->active = 0;
-                    D_8004DAD4++;
+                    counter_tmp++;
+                    D_8004DAD4 = counter_tmp;
                 }
             }
             break;
@@ -81,8 +87,10 @@ void func_80108630(void) {
             state = func_8010F130(sndp);
             if (state == 0) {
                 func_8010F0E0(sndp, slot->id);
+                counter_tmp = D_8004DAD4;
                 slot->active = 0;
-                D_8004DAD4++;
+                counter_tmp++;
+                D_8004DAD4 = counter_tmp;
             } else {
                 if (state != 2) {
                     alSndpStop(sndp);
@@ -90,13 +98,13 @@ void func_80108630(void) {
                 slot->active = 2;
             }
             break;
-        case 3:
-        case 5:
-            break;
         case 0:
             if (index == -1) {
                 index = i;
             }
+            break;
+        case 3:
+        case 5:
             break;
         }
     }
@@ -126,4 +134,3 @@ void func_80108630(void) {
         }
     }
 }
-

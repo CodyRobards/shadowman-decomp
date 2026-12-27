@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 unk0; s32 unk4; } PairBF48;
 typedef struct { s32 unk0; s32 unk4; u8 pad8[0xC]; s32 unk14; } SDBD0;
 typedef struct { u8 pad[8]; s16 unk8; s16 unkA; } S75F58;
@@ -9,7 +9,7 @@ typedef struct { s32 unk0; u8 pad4[0x1E4]; f32 unk1E8[12]; } SBF58;
 typedef struct { u8 pad[8]; void (*unk8)(s32); u8 padC[8]; } SC440;
 void func_80107D8C(s32, s16, s32, s32);
 s32 func_80108B80(void);
-void func_80109D88(void);
+void waitPiDmaDone(void);
 void func_8022F360(void);
 void func_8022FE7C(s32);
 void func_8023040C(s32);
@@ -65,7 +65,7 @@ s32 func_802D1C9C(void) {
     D_80074F70[11] = src->unk1E8[11];
     func_802C074C(D_8002DBD0.unk4, 0, 0);
     func_802C074C(D_8002DBD0.unk14, 1, 0);
-    func_80109D88();
+    waitPiDmaDone();
     if (D_8002DBD0.unk14 != -1 && D_80075F58.unk8 == D_8002DBD0.unk14) {
         D_80075F58.unk8 = -1;
     }
@@ -99,4 +99,3 @@ s32 func_802D1C9C(void) {
     }
     return 1;
 }
-

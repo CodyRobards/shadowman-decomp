@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     f32 pos[3];
     f32 vel[3];
@@ -156,5 +156,3 @@ void func_802341E4(void *a0)
         arg0->rot[2] += (arg0->tgt[2] - arg0->rot[2]) / D_8002D2E0[D_8002D310];
     }
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern vs32 D_A4080000;
 
 s32 func_80115C20(s32 arg0) {
@@ -9,4 +9,3 @@ s32 func_80115C20(s32 arg0) {
     D_A4080000 = arg0;
     return 0;
 }
-

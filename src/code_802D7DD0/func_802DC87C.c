@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   u8 pad[0x60];
@@ -80,4 +80,3 @@ s32 func_802DC87C(Obj *obj, u16 *table_in, u8 index, u16 *arg3, u8 arg4, u16 *ou
   }
   return 0;
 }
-

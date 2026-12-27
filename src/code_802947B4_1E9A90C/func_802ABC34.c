@@ -1,4 +1,4 @@
-#include "common_local_source_42949675072.h"
+#include "common.h"
 
 f32 func_8011B7E0(f32, f32);
 extern f32 sqrtf(f32);

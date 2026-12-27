@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_local_source_30064771576.h"
+
 typedef struct {
     s16 x, y, w, h, w2, h2;
     s32 mC;
@@ -20,13 +20,10 @@ void func_8021FDEC(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u
     s32 lim;
     f32 scale;
     s16 n;
-    int temp;
-    int temp2;
 
     if (a11 == 0) return;
     if (x >= D_8002C110) return;
-    temp = x + w;
-    if (temp < 0) return;
+    if (x + w < 0) return;
     if (y >= D_8002C112) return;
     if (y + h < 0) return;
     r = func_8021F804();
@@ -51,9 +48,7 @@ void func_8021FDEC(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u
     } else {
         lim = 0x1000;
     }
-    temp2 = w * h;
-    scale = D_800569E0[a7];
-    if (lim < temp2 * scale) {
+    if (lim < w * h * (scale = D_800569E0[a7])) {
         n = lim / (w * scale);
         r->m16 = 1;
         D_800569CC += 1 + (s16)((h + n - 1) / n) * 11;
@@ -62,4 +57,3 @@ void func_8021FDEC(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u
         D_800569CC += 12;
     }
 }
-

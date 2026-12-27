@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_local_source_30064771403.h"
+
 extern void func_8011412C(void);
 extern void func_80115764(void);
-extern void func_801157D0(void);
+extern void releasePadReadLock(void);
 extern s32 __osSiRawStartDma(s32, void *);
 extern void func_80116D80(s32, s32, s32);
 extern s32 D_8004EDF0;
@@ -21,6 +21,6 @@ s32 func_80114000(s32 arg0) {
     }
     temp_v0 = __osSiRawStartDma(0, &D_8004EDF0);
     *flag = 1;
-    func_801157D0();
+    releasePadReadLock();
     return temp_v0;
 }

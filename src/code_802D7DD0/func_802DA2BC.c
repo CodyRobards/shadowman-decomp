@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_af4c5b9c2d4ed98cfd3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 unk0; s32 unk4; u8 *unk8; } H2BC;
 typedef struct { s32 unk0, unk4; u8 pad8[8]; s32 unk10, unk14, unk18; } M2BC;
 typedef struct { s32 unk0; s8 unk4; } F2BC;
@@ -70,4 +70,3 @@ void func_802DA2BC(O2BC *o) {
     }
     D_8007DC29 = 1;
 }
-

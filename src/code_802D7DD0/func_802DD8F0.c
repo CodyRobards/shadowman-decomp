@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_local_source_30064773727.h"
+
 typedef struct 
 {
   u16 type;
@@ -11,7 +11,7 @@ extern u8 D_8007E680[];
 s32 func_802DDA6C(s32);
 void func_802DDB08();
 void func_80115764();
-void func_801157D0();
+void releasePadReadLock();
 s32 __osSiRawStartDma();
 s32 func_80116D80(s32, s32 *, s32);
 inline static int inline_fn(s32 arg0, u8 arg1)
@@ -63,9 +63,7 @@ s32 func_802DD8F0(s32 queue, u8 *pattern)
     }
   }
 
-  func_801157D0();
+  releasePadReadLock();
   *pattern = cntrlrs;
   return ret;
 }
-
-

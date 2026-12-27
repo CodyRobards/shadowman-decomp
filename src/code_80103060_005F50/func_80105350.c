@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 bits; u8 pad[3]; u8 *in; u8 *out; u8 *end; u32 buf; u8 t0[0x100]; u8 t1[0x100]; u8 t2[0x100]; } Unp;
 void func_80105510(void *, s32, void *);
 void func_80105530(void *, s32, void *);
@@ -34,4 +34,3 @@ lit:
     if (--count) goto match;
   }
 }
-

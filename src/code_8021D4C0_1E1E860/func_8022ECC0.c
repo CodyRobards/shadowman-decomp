@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u32 w0; u32 w1; } GfxCmd;
 typedef struct { s16 vscale[4]; s16 vtrans[4]; } ViewportData;
 extern GfxCmd *D_8005387C;
@@ -12,52 +12,38 @@ extern s32 D_8002C240;
 extern ViewportData D_8002C100;
 extern ViewportData D_80059820[];
 
-#define GCMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
-#define SCALE (*(f32 *)0x20214C)
+#define gSPViewport(pkt, v) { GfxCmd *_g = (pkt); _g->w0 = 0xDC080008; _g->w1 = (u32)(v); }
+#define gDPSetScissor(pkt, mode, ulx, uly, lrx, lry) { GfxCmd *_g = (pkt); \
+    _g->w0 = 0xED000000 | (((s32)((f32)(ulx) * 4.0F) & 0xFFF) << 12) | ((s32)((f32)(uly) * 4.0F) & 0xFFF); \
+    _g->w1 = ((mode) << 24) | (((s32)((f32)(lrx) * 4.0F) & 0xFFF) << 12) | ((s32)((f32)(lry) * 4.0F) & 0xFFF); }
 
 void func_8022ECC0(s16 arg0, s16 arg1) {
-    ViewportData *tab1;
-    GfxCmd *a, *b, *c;
-    s16 x, y;
+    ViewportData *vp;
+    s16 x; s32 y;
     s16 top, bottom;
     s32 width, height;
-    u32 w0, w1;
-    ViewportData *vp;
+    ViewportData *tab;
 
-    x = arg0 * D_8002D204;
-    y = arg1 * D_8002D204;
-    width = D_8002C110;
-    top = x - y;
-    height = D_8002C112;
-    bottom = height - (x + y);
-    a = D_8005387C++;
-    b = D_80056998++;
-    w0 = 0xED000000 | ((s32)(top * SCALE) & 0xFFF);
-    w1 = (((s32)(width * SCALE) & 0xFFF) << 12) | ((s32)(bottom * SCALE) & 0xFFF);
-    GCMD(a, w0, w1);
-    GCMD(b, w0, w1);
-    c = D_800569A4++;
-    GCMD(c, w0, w1);
+    x = arg0 * D_8002D204; y = arg1 * D_8002D204; width = D_8002C110; height = D_8002C112; top = x - y; bottom = height - (x + y);
+    gDPSetScissor(D_8005387C++, 0, 0, top, width, bottom);
+    gDPSetScissor(D_80056998++, 0, 0, top, width, bottom);
+    gDPSetScissor(D_800569A4++, 0, 0, top, width, bottom);
     if (x == 0) {
-        GCMD(D_8005387C++, 0xDC080008, &D_8002C100);
-        GCMD(D_80056998++, 0xDC080008, &D_8002C100);
-        GCMD(D_800569A4++, 0xDC080008, &D_8002C100);
+        gSPViewport(D_8005387C++, &D_8002C100);
+        gSPViewport(D_80056998++, &D_8002C100);
+        gSPViewport(D_800569A4++, &D_8002C100);
     } else {
-        tab1 = D_80059820;
-        vp = tab1 + D_8002C240;
+        tab = D_80059820; vp = &tab[D_8002C240];
         vp->vscale[2] = 0x3FF;
         vp->vtrans[3] = 0;
-        vp->vscale[1] = height + (height * 1);
         vp->vtrans[2] = 0;
-        vp->vtrans[1] = (height + (height * 1)) - (y + (y * 1));
         vp->vscale[3] = 0;
-        vp->vscale[0] = width + (width * 1);
-        vp->vtrans[0] = width + (width * 1);
-        vp->vscale[1] = height + (height * 1);
-        vp->vtrans[1] = (height + (height * 1)) - (y + (y * 1));
-        GCMD(D_8005387C++, 0xDC080008, vp);
-        GCMD(D_80056998++, 0xDC080008, vp);
-        GCMD(D_800569A4++, 0xDC080008, vp);
+        vp->vscale[0] = width * 2;
+        vp->vtrans[0] = width * 2;
+        vp->vscale[1] = height * 2;
+        vp->vtrans[1] = height * 2 + y * -2;
+        gSPViewport(D_8005387C++, vp);
+        gSPViewport(D_80056998++, vp);
+        gSPViewport(D_800569A4++, vp);
     }
 }
-

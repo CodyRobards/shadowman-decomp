@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_802BF468.h"
+
 typedef struct { f32 x, y, z; } V880C;
 typedef struct { s16 x, y, z; } P880C;
 typedef struct { u16 v, a, b; } F880C;
@@ -59,4 +59,3 @@ f32 func_802C880C(O880C *obj) {
     }
     return ((f32 (*)(f32, f32))sqrtf)(x, z) * *(f32 *)0x218580;
 }
-

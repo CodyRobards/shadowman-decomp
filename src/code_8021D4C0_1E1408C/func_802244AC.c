@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80223F4C();
 void func_80224240();
 void func_802245B8();
@@ -52,4 +52,3 @@ void func_802244AC(Obj *arg0, s32 arg1) {
         func_80224240(arg0, arg1 & 0xFF);
     }
 }
-

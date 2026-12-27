@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_local_source_30064773555.h"
+
 int func_8026E2F4(int);
 int func_802D2E34(int *arg0) {
     int *p;
@@ -17,4 +17,3 @@ int func_802D2E34(int *arg0) {
     decomp_shared_return:
 return 1;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
-#line 1 "func.c"
+#include "common_local_source_30064771410.h"
+
 /* identical to func_801144F0 (matched), with its names changed by decompdecomp */
 extern s32 D_80027700[];
 extern u8 D_8004EE40[];
@@ -9,7 +9,7 @@ extern u8 D_8004EF40[];
 void func_80116D80(s32, s32, s32);
 u8 func_80115528(void *);
 void func_80115764(void);
-void func_801157D0(void);
+void releasePadReadLock(void);
 void __osSiRawStartDma(s32, void *);
 
 typedef struct { u8 b[0x28]; } Blk;
@@ -38,7 +38,6 @@ u32 func_801146B4(s32 *a)
   r = (sp10.b[2] & 0xC0) >> 4;
   if (r == 0 && func_80115528(D_8004EF40) != sp10.b[0x26])
     r = 4;
-  func_801157D0();
+  releasePadReadLock();
   return r;
 }
-

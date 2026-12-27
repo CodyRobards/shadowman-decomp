@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct { f32 value[3][2]; } HeightTable80259;
 typedef struct { s32 value[3][2]; } SurfaceTable80259;
 typedef struct { f32 x, y, z; } Position80259;

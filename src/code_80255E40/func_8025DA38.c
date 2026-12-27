@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern float sqrtf(float);
 
 f32 func_8025DA38(f32 arg0, f32 arg1, f32 arg2) {
@@ -19,4 +19,3 @@ f32 func_8025DA38(f32 arg0, f32 arg1, f32 arg2) {
     }
     return *(f32 *)0x20A1C4;
 }
-

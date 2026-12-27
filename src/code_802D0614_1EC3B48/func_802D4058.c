@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V4058;
 typedef struct { f32 m[3][3]; } M4058;
 typedef struct { u8 pad0[0x24]; V4058 pos; s32 pad30; M4058 mtx; } O4058;
@@ -49,10 +49,6 @@ s32 __repair_phase_p;
         q = D_8007C440[D_800458F4].unkC[cmd[3]].unk8;
         func_80263DC8(p, q, fx, fy, (f32)cmd[6], (f32)cmd[7]);
         break;
-    case 0:
-        break;
-    case 4:
-        break;
     case 3:
         __repair_phase_p = cmd[2];
         tab1 = D_80045930;
@@ -70,7 +66,9 @@ s32 __repair_phase_p;
         D_8007BF58.unk1F4.z = v.z + out.z;
         D_80030C74 = 2;
         break;
+    case 0:
+    case 4:
+        break;
     }
     return cmd + 8;
 }
-

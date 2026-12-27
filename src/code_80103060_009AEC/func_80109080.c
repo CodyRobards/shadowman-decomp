@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80265490(void); s32 func_80113AD0(void); s32 func_80108EEC(void);
 s32 func_80109080(void) {
     s32 v;
@@ -20,12 +20,9 @@ s32 func_80109080(void) {
     case 6: return (s16)(func_80113AD0() % 2 + 0x101);
     case 7: return 0x109;
     case 14: return 0x126;
-    case 5:
-    case 9: return 0x105;
+    case 5: case 9: return 0x105;
     case 10: return (s16)(func_80113AD0() % 2 + 0x122);
-    case 0:
-    case 1:
-    case 13:
+    case 0: case 1: case 13:
     default: return (s16)(func_80113AD0() % 2 + 0xFC);
-    }}
-
+    }
+}

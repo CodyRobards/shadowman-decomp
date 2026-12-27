@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern u32 m2c_bits;
@@ -153,5 +153,3 @@ void func_802A9950(void *arg0) {
         func_802AA3E0(arg0);
     }
 }
-
-

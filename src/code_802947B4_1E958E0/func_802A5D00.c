@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 #define SQRT(v) __builtin_sqrtf(v)
 void func_802A5D00(f32 *in, f32 *m) {
     f32 x;
@@ -42,5 +42,3 @@ f32 __repair_len_1;
     m[4] = __repair_len_1 * s_2;
     m[7] = -y * z * s_2;
 }
-
-

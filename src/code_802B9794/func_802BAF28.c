@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_802B9794.h"
+
 #define F32_AT(addr) (*(const f32 *)(addr))
 #define F64_AT(addr) (*(const f64 *)(addr))
 typedef struct 
@@ -298,7 +298,3 @@ void func_802BAF28(void)
   func_802BAC20(first, second);
 
 }
-
-
-
-

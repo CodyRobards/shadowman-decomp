@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct {
     u8 pad00[0xC];
     s16 v[3];
@@ -55,13 +55,10 @@ void func_8025B6C0(Actor *actor) {
     GameObj *obj;
     ObjDef *def;
     s32 type;
-    u16 flags;
     u16 r;
     s16 *v;
     f32 (*m)[3];
     f32 x, y, z;
-    f32 s;
-    f32 s2;
 
     obj = actor->obj;
     type = actor->type;
@@ -83,14 +80,13 @@ void func_8025B6C0(Actor *actor) {
     if (!(D_80074BF4 & 2)) {
         return;
     }
-    flags = obj->flags;
-    if (flags & 0x1000) {
+    if ((obj->flags) & 0x1000) {
         return;
     }
     if (D_8007DB98 != 0) {
         return;
     }
-    if (!(flags & 0x20)) {
+    if (!((obj->flags) & 0x20)) {
         if (obj->team != D_8002D2B4) {
             return;
         }
@@ -111,10 +107,10 @@ void func_8025B6C0(Actor *actor) {
     obj->mtx[3][1] = obj->loc[1];
     obj->mtx[3][2] = obj->loc[2];
     if (!(obj->flags & 0x800)) {
-        if (obj->scale != *(f32 *)0x20986C) {
-            obj->mtx[0][0] *= obj->scale;
-            obj->mtx[1][1] *= obj->scale;
-            obj->mtx[2][2] *= obj->scale;
+        if ((obj->scale) != *(f32 *)0x20986C) {
+            obj->mtx[0][0] *= (obj->scale);
+            obj->mtx[1][1] *= (obj->scale);
+            obj->mtx[2][2] *= (obj->scale);
         }
     }
     v = obj->model->v;
@@ -138,4 +134,3 @@ void func_8025B6C0(Actor *actor) {
         }
     }
 }
-

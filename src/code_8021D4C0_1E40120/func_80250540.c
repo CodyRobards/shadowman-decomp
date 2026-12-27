@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern f32 *D_8007BE60;
 extern f64 fabs(f64);
 void func_80267F78(f32, void *, s32, s32);
@@ -15,4 +15,3 @@ void func_80250540(void *arg0) {
         *(s32 *)(s0 + 0xC) = s1;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     f32 x, y, z;
 } ProjectVec;
@@ -220,4 +220,3 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
         func_8021E81C(vertices, 0, 0, 4, 0, p8002C1B0);
     }
 }
-

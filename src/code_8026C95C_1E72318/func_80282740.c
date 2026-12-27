@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad00[0x1C];
     u16 unk1C;
@@ -56,7 +56,7 @@ void func_80282740(void) {
             if (func_80108B30() == 0) {
                 D_8007AFF8->unk9C -= D_80052776;
             }
-        } else if (dist < *(f32 *)0x214C00 && (D_8007AFF8->unk48 & 2)) {
+        } else if (dist < 2250000.0f && (D_8007AFF8->unk48 & 2)) {
             if (func_802D3708() == 1 && func_80108B30() == 0) {
                 D_8007AFF8->unk9C = 500;
                 func_8023DF7C(D_8006A4FC, D_8007AFF8->unk10C, 1, 0, 0, 2);
@@ -80,7 +80,7 @@ void func_80282740(void) {
                     break;
                 }
             }
-        } else if (*(f32 *)0x214C20 < dist) {
+        } else if (6250000.0f < dist) {
             D_8007AFF8->unk9C = 0;
         }
 
@@ -110,4 +110,3 @@ void func_80282740(void) {
         D_8007AFF8->unk9C = 2000;
     }
 }
-

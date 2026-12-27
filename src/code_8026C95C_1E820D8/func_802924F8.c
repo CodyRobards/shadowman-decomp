@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   s32 pad0;
@@ -27,5 +27,3 @@ s32 func_802924F8(void)
   D_80036940 = func_801043F8(D_80036920.fC << 2, 2, 0);
   return 1;
 }
-
-

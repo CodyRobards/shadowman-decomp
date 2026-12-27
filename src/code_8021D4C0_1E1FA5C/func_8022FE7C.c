@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 id; s16 unk_02; s32 unk_04; } Entry8022FE7C;
 extern Entry8022FE7C *D_80059874;
 extern u16 D_80059880;
@@ -21,4 +21,3 @@ void func_8022FE7C(s32 arg0) {
         }
     }
 }
-

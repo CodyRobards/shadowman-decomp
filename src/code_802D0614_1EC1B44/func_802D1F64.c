@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_fe0aa1772bb8f0f70446.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void func_80104458(void*,s16);
 extern s32 func_80104BC0();
 extern s32 func_802304E0(s32);
@@ -39,8 +39,6 @@ s32 func_802D1F64(void *arg0, s16 arg1) {
         case 45:
         case 50:
             func_8022F17C(q[7]);
-            break;
-        default:
             break;
         }
         n++;

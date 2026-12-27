@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { int a; int key; int c; int val; } Ent;
 extern int D_8002D56C[];
 extern Ent D_8002DBD0[];
@@ -17,4 +17,3 @@ int func_80245778(int arg0) {
     } while (i < 2 && r == 0);
     return r;
 }
-

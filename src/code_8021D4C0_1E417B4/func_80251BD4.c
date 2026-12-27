@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_a0d8b7672dea4b52d4cb.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } Vec;
 typedef struct { u8 pad0[0x24]; Vec pos; u8 pad30[4]; f32 m[3][3]; u8 pad58[0x14]; void *unk6C; u8 pad70[0xA]; s16 unk7A; } Obj;
 typedef struct { s32 state; u8 pad4[8]; Vec pos; f32 t; } State;
@@ -81,4 +81,3 @@ void func_80251BD4(Arg *a0) {
             break;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_fe0aa1772bb8f0f70446.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 func_80265490(void);
 extern s32 func_80108EEC(void);
 extern u32 D_80044E90;
@@ -10,15 +10,15 @@ s32 func_80109234(void) {
     index = (s16)func_80108EEC();
     if (index == -1) return -1;
     switch (index) {
-    case 15: return 286;
-    case 16: return 273;
-    case 17: return 282;
+    case 15: return 0x11E;
+    case 16: return 0x111;
+    case 17: return 0x11A;
     case 3:
-    case 18: return 288;
-    case 2: return 283;
-    case 4: return 281;
-    case 8: return 277;
-    case 12: return 272;
+    case 18: return 0x120;
+    case 2: return 0x11B;
+    case 4: return 0x119;
+    case 8: return 0x115;
+    case 12: return 0x110;
     case 11: return 0x11D;
     case 6: return 0x113;
     case 7: return 0x116;
@@ -30,4 +30,5 @@ s32 func_80109234(void) {
     case 1:
     case 13:
     default: return 0x112;
-    }}
+    }
+}

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 #define F(p, off) (*(f32 *)((u8 *)(p) + (off)))
 #define W(p, off) (*(s32 *)((u8 *)(p) + (off)))
 #define H(p, off) (*(s16 *)((u8 *)(p) + (off)))
@@ -72,4 +72,3 @@ void func_802530D0(void *arg0) {
         return;
     }
 }
-

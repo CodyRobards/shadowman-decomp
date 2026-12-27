@@ -1,6 +1,7 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
-s32 func_80103660(s32, s32, s32, s32);
+#include "common.h"
+
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+s32 func_80103660();
 
 s32 func_801038CC(s32 arg0, s32 arg1, s32 arg2) {
     if ((arg1 == 0) || (arg0 == 0)) {

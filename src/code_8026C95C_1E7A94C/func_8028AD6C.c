@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x; f32 y; f32 z; } Vec3;
 extern struct { u8 pad[0x24]; Vec3 v; } D_80075568;
 extern char D_800355D0[];
@@ -42,5 +42,3 @@ void func_8028AD6C(void) {
     v.z += b;
     func_80291C08(D_80035608, &v);
 }
-
-

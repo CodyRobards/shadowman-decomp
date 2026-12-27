@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 r, g, b, a; } TextColor;
 typedef struct TextLine {
     s32 image[6];
@@ -61,4 +61,3 @@ void func_8022A984(void *arg0, TextLine *line, s16 arg2) {
         } while (line != NULL);
     }
 }
-

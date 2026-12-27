@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Slot
 {
   char pad[0x1C];
@@ -55,4 +55,3 @@ s32 func_8010F020(void *arg0, void *arg1)
   return -1;
 
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V3_4AD4;
 typedef struct { f32 x, y, z, w; } E_4AD4;
 typedef struct { u8 pad0[0x1C]; E_4AD4 *entries; } T_4AD4;
@@ -57,5 +57,3 @@ void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
         func_802A6508((s32)arg0, 0x2D);
     }
 }
-
-

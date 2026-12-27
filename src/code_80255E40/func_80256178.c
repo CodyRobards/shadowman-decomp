@@ -1,213 +1,96 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+#include "common_code_80255E40.h"
 
-s32 func_80109318(s32, f32 *, s32);     /* extern */
-u32 func_80113AD0(void);                                /* extern */
+typedef struct { f32 x, y, z; } Vec178;
+typedef struct { u8 pad0[0x18]; f32 rot; u8 pad1C[8]; Vec178 pos; } Part178;
+typedef struct {
+    u8 pad0[4];
+    s32 type;
+    u8 pad8[0xC];
+    Part178 *unk14;
+    Part178 *unk18;
+    Part178 *unk1C;
+    Part178 *unk20;
+    u8 pad24[0x20];
+    f32 phase;
+    f32 speed;
+} Obj178;
 f64 sqrt(f64);
-f64 func_8011B5E0(f64);                             /* extern */
-f64 func_8011B910(f64);                             /* extern */
-f64 func_8011BDB0(f64);                             /* extern */
-typedef struct { f32 x, y, z; } EffectVec;
-s32 func_802A1140(f32 *, EffectVec *, f32, f32, f32, s32, f32, s32, s32, s32, s32); /* extern */
-extern EffectVec D_2035C8;
+f64 func_8011B5E0(f64);
+f64 func_8011B910(f64);
+f64 func_8011BDB0(f64);
+u32 func_80113AD0(void);
+s32 func_80109318(s32, Vec178 *, s32);
+void func_802A1140(Vec178 *, Vec178 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+extern const Vec178 D_2035C8;
+extern f32 D_80074BC0;
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x60, 0x64, 0x68, 0x70, 0x74, 0x78, 0x7c, 0x88, 0x8c, 0x90, 0x94], gap at: 0x80. */
-typedef struct {
-    char pad0[0x4];
-    s32 m4;
-    char pad8[0xC];
-    void *m14;
-    void *m18;
-    void *m1C;
-    void *m20;
-    char pad24[0x20];
-    f32 m44;
-    f32 m48;
-} Rec_func_80256178_arg0;
-typedef struct {
-    char pad0[0x18];
-    f32 m18;
-} Rec_func_80256178_temp_s0;
-typedef struct {
-    char pad0[0x18];
-    f32 m18;
-    char pad1C[0x8];
-    f32 m24;
-} Rec_func_80256178_field2;
-typedef struct {
-    char pad0[0x28];
-    f32 m28;
-} Rec_func_80256178_field3;
-typedef struct {
-    char pad0[0x28];
-    f32 m28;
-} Rec_func_80256178_part;
-typedef struct {
-    char pad0[0x18];
-    f32 m18;
-} Rec_func_80256178_temp_s0_2;
-typedef struct {
-    char pad0[0x28];
-    f32 m28;
-} Rec_func_80256178_field6;
-typedef struct {
-    char pad0[0x24];
-    f32 m24;
-    f32 m28;
-    f32 m2C;
-} Rec_func_80256178_field7;
+void func_80256178(Obj178 *obj) {
+    Part178 *part;
+    f32 ang;
+    f32 c;
+    f32 s;
+    f32 d;
+    f32 rot;
+    Vec178 pos;
+    Vec178 vel;
+    Vec178 pos2;
 
-void func_80256178(void *arg0) {
-    f32 sp30[3];
-    EffectVec sp40;
-    f32 sp50[3];
-    f32 var_f0_2;
-    f32 temp_f0;
-    f32 temp_f22;
-    f32 temp_f23;
-    f32 temp_f26;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f3;
-    f32 temp_f3_2;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_3;
-    f32 var_f4_2;
-    f64 temp_f20;
-    f64 temp_f24;
-    f64 temp_f26_2;
-    f64 var_f4;
-    f64 trig;
-    f32 height;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_v0;
-    void *temp_s0;
-    void *temp_s0_2;
-
-    temp_s0 = (((Rec_func_80256178_arg0 *) arg0)->m1C);
-    temp_f0 = (f32) (func_8011BDB0((f64) (((Rec_func_80256178_arg0 *) arg0)->m44)) * *(f64 *)0x2035D8);
+    part = obj->unk1C;
+    part->rot = func_8011BDB0(obj->phase) * 30.0;
+    ang = part->rot * 0.017453294f;
+    c = func_8011B910(ang) * 728.0;
+    s = func_8011BDB0(ang) * -728.0;
+    d = 728.0f;
+    d -= c;
+    rot = func_8011B5E0(d * 0.000921659f) * -57.29577791868204;
+    obj->unk18->rot = rot;
+    obj->unk18->pos.y = obj->unk1C->pos.y + s - (f32) sqrt(1177225.0f - (d *= d));
+    c = func_8011B910(ang) * 1016.0;
+    s = func_8011BDB0(ang) * 1016.0;
+    obj->unk20->rot = obj->type >= 2 ? func_8011B5E0((843.0f - c) * 0.0010266941f) * -57.29577791868204
+                                     : func_8011B5E0((843.0f - c) * 0.0010266941f) * 57.29577791868204;
+    c = 1016.0f - c;
+    d = -(f32) sqrt(948676.0f - c * c);
+    obj->unk20->pos.y = obj->unk1C->pos.y + s + d;
+    obj->unk14->pos.y = obj->unk20->pos.y - 663.0f;
     {
-        f32 angle;
-        { angle = temp_f0 * *(f32 *)0x2035E0; }
-        (((Rec_func_80256178_temp_s0 *) temp_s0)->m18) = temp_f0;
-        do { do { temp_f20 = (f64)angle; } while (0); } while (0);
-    }
-    trig = func_8011B910(temp_f20);
-    trig *= *(f64 *)0x2035E8;
-    temp_f22 = (f32)trig;
-    trig = func_8011BDB0(temp_f20);
-    trig *= *(f64 *)0x2035F0;
-    temp_f26 = *(f32 *)0x2035F8 - temp_f22;
-    temp_f24 = *(f64 *)0x203600;
-    temp_f23 = (f32)trig;
-    height = (f32) (func_8011B5E0((f64) (temp_f26 * *(f32 *)0x2035FC)) * temp_f24);
-    (((Rec_func_80256178_field2 *) ((Rec_func_80256178_arg0 *) arg0)->m18)->m18) = height;
-    {
-        f32 base;
-        void *part;
-        f32 depth;
-        base = (((Rec_func_80256178_field3 *) ((Rec_func_80256178_arg0 *) arg0)->m1C)->m28);
-        part = (((Rec_func_80256178_arg0 *) arg0)->m18);
-        depth = (base + temp_f23) - (f32)sqrt((f64)(*(f32 *)0x203608 - temp_f26 * temp_f26));
-        temp_f26_2 = *(f64 *)0x203610;
-        (((Rec_func_80256178_part *) part)->m28) = depth;
-    }
-    temp_f22 = (f32) (func_8011B910(temp_f20) * temp_f26_2);
-    temp_f23 = (f32) (func_8011BDB0(temp_f20) * temp_f26_2);
-    temp_s0_2 = (((Rec_func_80256178_arg0 *) arg0)->m20);
-    if ((((Rec_func_80256178_arg0 *) arg0)->m4) >= 2) {
-        var_f4 = func_8011B5E0((f64) ((*(f32 *)0x203618 - temp_f22) * *(f32 *)0x20361C)) * temp_f24;
-    } else {
-        var_f4 = func_8011B5E0((f64) ((*(f32 *)0x203620 - temp_f22) * *(f32 *)0x203624)) * *(f64 *)0x203628;
-    }
-    temp_f22 = *(f32 *)0x203630 - temp_f22;
-    temp_f2 = temp_f22 * temp_f22;
-    (((Rec_func_80256178_temp_s0_2 *) temp_s0_2)->m18) = (f32) var_f4;
-    (((Rec_func_80256178_field6 *) ((Rec_func_80256178_arg0 *) arg0)->m20)->m28) = (f32) (((((Rec_func_80256178_field3 *) ((Rec_func_80256178_arg0 *) arg0)->m1C)->m28) + temp_f23) - (f32) sqrt((f64) (*(f32 *)0x203634 - temp_f2)));
-    (((Rec_func_80256178_field7 *) ((Rec_func_80256178_arg0 *) arg0)->m14)->m28) = (f32) ((((Rec_func_80256178_field6 *) ((Rec_func_80256178_arg0 *) arg0)->m20)->m28) - *(f32 *)0x203638);
-    sp40 = D_2035C8;
-    temp_v1 = func_80113AD0();
-    temp_f4 = (((Rec_func_80256178_arg0 *) arg0)->m44);
-    if ((*(f32 *)0x20363C < temp_f4) && (temp_f4 < *(f32 *)0x203640)) {
-        if (temp_v1 & 1) {
-            var_f4_2 = (((Rec_func_80256178_field7 *) ((Rec_func_80256178_arg0 *) arg0)->m14)->m24) + *(f32 *)0x203644;
-            sp40.x = *(f32 *)0x203648;
-        
-sp30[0] = var_f4_2;
-} else {
-            var_f4_2 = (((Rec_func_80256178_field7 *) ((Rec_func_80256178_arg0 *) arg0)->m14)->m24) - *(f32 *)0x20364C;
-            sp40.x = *(f32 *)0x203650;
-        
-sp30[0] = var_f4_2;
-}
-        sp30[1] = *(f32 *)0x203654;
-        var_f0 = ((((Rec_func_80256178_field7 *) ((Rec_func_80256178_arg0 *) arg0)->m14)->m2C) + (f32) (temp_v1 & 0x1FF)) - *(f32 *)0x203658;
-        sp30[2] = var_f0;
-        func_802A1140(sp30, &sp40, 0.98f, 16.0f, *(f32 *)0x20366C, 0x1C, (f32) ((s32)func_80113AD0() % 3), 0xFF, 0xFF, 0xFF, 2);
-    } else
-    if (temp_v1 & 0x400) {
-        var_f0_2 = *(f32 *)0x20365C;
-        if ((((Rec_func_80256178_arg0 *) arg0)->m4) >= 2) {
-            var_f0_2 = *(f32 *)0x203660;
+        s32 r;
+        s32 r2;
+        vel = D_2035C8;
+        r = func_80113AD0();
+        if (obj->phase > 1.5707964f && obj->phase < 4.712389f) {
+            if (r & 1) {
+                pos.x = obj->unk14->pos.x + 128.0f;
+                vel.x = 5.0f;
+            } else {
+                pos.x = obj->unk14->pos.x - 128.0f;
+                vel.x = -5.0f;
+            }
+            pos.y = 640.0f;
+            pos.z = obj->unk14->pos.z + (r & 0x1FF) - 256.0f;
+            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) func_80113AD0() % 3, 0xFF, 0xFF, 0xFF, 2);
+        } else if (r & 0x400) {
+            vel.z = obj->type >= 2 ? 8.0f : -8.0f;
+            pos.x = (r & 0x7F) + obj->unk18->pos.x - 64.0f;
+            pos.y = 1792.0f;
+            r2 = func_80113AD0() & 0x7F;
+            pos.z = obj->type >= 2 ? r2 - 0x81A : r2 + 0x4E7;
+            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) func_80113AD0() % 3, 0xFF, 0xFF, 0xFF, 2);
         }
-        sp40.z = var_f0_2;
-        sp30[0] = ((f32) (temp_v1 & 0x7F) + (((Rec_func_80256178_field2 *) ((Rec_func_80256178_arg0 *) arg0)->m18)->m24)) - *(f32 *)0x203664;
-        sp30[1] = *(f32 *)0x203668;
-        temp_v0 = func_80113AD0() & 0x7F;
-        if ((((Rec_func_80256178_arg0 *) arg0)->m4) >= 2) {
-            var_v0 = temp_v0 - 0x81A;
-        } else {
-            var_v0 = temp_v0 + 0x4E7;
-        }
-        var_f0 = (f32) var_v0;
-        sp30[2] = var_f0;
-        func_802A1140(sp30, &sp40, 0.98f, 16.0f, *(f32 *)0x20366C, 0x1C, (f32) ((s32)func_80113AD0() % 3), 0xFF, 0xFF, 0xFF, 2);
-    }
-    temp_f2 = (((Rec_func_80256178_arg0 *) arg0)->m44);
-    temp_f3 = *(f32 *)0x203670;
-    if (temp_f3 < temp_f2) {
-        if ((temp_f2 - ((((Rec_func_80256178_arg0 *) arg0)->m48) * D_80074BC0)) < temp_f3) {
-            sp30[0] = (((Rec_func_80256178_field7 *) ((Rec_func_80256178_arg0 *) arg0)->m14)->m24);
-            sp30[1] = *(f32 *)0x203674;
-            sp30[2] = (((Rec_func_80256178_field7 *) ((Rec_func_80256178_arg0 *) arg0)->m14)->m2C);
-            func_80109318(0x190, sp30, 0);
+        if (obj->phase > 3.1415927f && obj->phase - obj->speed * D_80074BC0 < 3.1415927f) {
+            pos.x = obj->unk14->pos.x;
+            pos.y = 640.0f;
+            pos.z = obj->unk14->pos.z;
+            func_80109318(0x190, &pos, 0);
         }
     }
-    if (((((Rec_func_80256178_arg0 *) arg0)->m44) - ((((Rec_func_80256178_arg0 *) arg0)->m48) * D_80074BC0)) < 0.0f) {
-        sp50[0] = (((Rec_func_80256178_field2 *) ((Rec_func_80256178_arg0 *) arg0)->m18)->m24);
-        sp50[1] = *(f32 *)0x203678;
-        var_f0_3 = *(f32 *)0x20367C;
-        if ((((Rec_func_80256178_arg0 *) arg0)->m4) >= 2) {
-            var_f0_3 = *(f32 *)0x203680;
-        }
-        sp50[2] = var_f0_3;
-        func_80109318(0x190, sp50, 0);
+    if (obj->phase - obj->speed * D_80074BC0 < 0.0f) {
+        pos2.x = obj->unk18->pos.x;
+        pos2.y = 1792.0f;
+        pos2.z = obj->type >= 2 ? -2010.0f : 1319.0f;
+        func_80109318(0x190, &pos2, 0);
     }
-    temp_f2_2 = (((Rec_func_80256178_arg0 *) arg0)->m44);
-    temp_f3_2 = *(f32 *)0x203684;
-    if ((temp_f3_2 < temp_f2_2) && ((temp_f2_2 - ((((Rec_func_80256178_arg0 *) arg0)->m48) * D_80074BC0)) < temp_f3_2)) {
-        func_80109318(0x1A3, (f32 *)((u8 *)(((Rec_func_80256178_arg0 *) arg0)->m20) + 0x24), 0);
+    if (obj->phase > 4.712389f && obj->phase - obj->speed * D_80074BC0 < 4.712389f) {
+        func_80109318(0x1A3, &obj->unk20->pos, 0);
     }
 }
-
-

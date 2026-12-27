@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad[0x24];
     f32 x, y, z;
@@ -23,24 +23,19 @@ void func_8023E7C4(u8 *arg0, u8 *arg1) {
         minX = maxX = v->x;
         minY = maxY = v->y;
         minZ = maxZ = v->z;
-        if (i < n) {
-            V *q = v;
-            do {
-                q++;
-                t = q->x;
-                if (t < minX) minX = t;
-                if (maxX < t) maxX = t;
-                t = q->y;
-                if (t < minY) minY = t;
-                if (maxY < t) maxY = t;
-                t = q->z;
-                if (t < minZ) minZ = t;
-                if (maxZ < t) maxZ = t;
-                p += 16;
-                i++;
-            } while (i < n);
-        }
-        s = *(f32 *)0x202630;
+for (; i < n; i++) {
+v++;
+t = v->x;
+if (t < minX) minX = t;
+if (maxX < t) maxX = t;
+t = v->y;
+if (t < minY) minY = t;
+if (maxY < t) maxY = t;
+t = v->z;
+if (t < minZ) minZ = t;
+if (maxZ < t) maxZ = t;
+}
+        s = 0.5f;
         func_8023A154((minX + (maxX - minX) * s) - *(f32 *)(arg1 + 0x24),
                       (minY + (maxY - minY) * s) - *(f32 *)(arg1 + 0x28),
                       (minZ + (maxZ - minZ) * s) - *(f32 *)(arg1 + 0x2C),
@@ -50,4 +45,3 @@ void func_8023E7C4(u8 *arg0, u8 *arg1) {
         out[2] = sp18[2];
     }
 }
-

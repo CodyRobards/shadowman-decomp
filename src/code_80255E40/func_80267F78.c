@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_fe0aa1772bb8f0f70446.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct { f32 x; f32 y; f32 z; } V3f;
 typedef struct { char pad0[0xA]; s16 unkA; char padC[0x16]; s16 unk22; char pad24[0xA]; s16 unk2E; } S75518;
 typedef struct { char pad0[8]; f32 unk8; char padC[0x4C]; } S44EB0;
@@ -64,14 +64,16 @@ void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
             func_80109318(0xC6, D_8007558C, 0);
         } else {
             switch (D_8007551C) {
-            case 26: case 27: case 28: case 29: case 62: case 63: case 164: case 165:
+            case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
                 func_8023DF7C(&D_80075568, &D_80075518, 0xB4, 0, 0x14, 2);
                 break;
-            case 52: case 53: case 54: case 159: case 160: case 161:
+            case 0x34: case 0x35: case 0x36: case 0x9F: case 0xA0: case 0xA1:
                 func_8023DF7C(&D_80075568, &D_80075518, 0xB3, 0, 0x14, 2);
                 break;
-            case 65: case 66: case 67: case 68: case 69: case 70: case 75: case 76:
+            case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x4B: case 0x4C:
                 func_8023DF7C(&D_80075568, &D_80075518, 0xB7, 0, 0x14, 2);
+                break;
+            case 0x6F: case 0x70: case 0x71: case 0x72:
                 break;
             default:
                 switch ((s32)func_80113AD0() % 3) {
@@ -86,11 +88,6 @@ void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
                     func_8023DF7C(&D_80075568, &D_80075518, 0x69, 0, 0, 2);
                     break;
                 }
-                break;
-            case 111:
-            case 112:
-            case 113:
-            case 114:
                 break;
             }
             if (arg3 >= 0x16) {

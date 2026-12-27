@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80239974(f32 *arg0, f32 *arg1, f32 *arg2) {
     u32 j;
     u32 base;
@@ -22,4 +22,3 @@ void func_80239974(f32 *arg0, f32 *arg1, f32 *arg2) {
     }
 if (base < 9) goto __repair_rows;
 }
-

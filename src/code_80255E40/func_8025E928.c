@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct 
 {
   s16 unk0;
@@ -112,5 +112,3 @@ void func_8025E928(void)
   D_8002DBD0[0].unkC = 0;
   D_8002DBD0[1].unkC = 0;
 }
-
-

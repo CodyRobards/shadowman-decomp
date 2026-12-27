@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8023EF3C(f32 *m, f32 *q)
 {
   f32 m0;
@@ -139,4 +139,3 @@ void func_8023EF3C(f32 *m, f32 *q)
   q[2] = y * s;
   q[3] = z * s;
 }
-

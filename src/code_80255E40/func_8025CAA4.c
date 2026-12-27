@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_42031133da4a8f38defe.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct { f32 x, y, z; } V_5CAA4;
 typedef struct { u8 pad0[0x18]; f32 vx, vy, vz; V_5CAA4 pos; u8 pad30[0x41]; u8 unk71; } O_5CAA4;
 typedef struct { u8 pad0[2]; u8 flag; u8 id; s16 x, y, z; u8 padA[2]; f32 vy; } S_5CAA4;
@@ -70,13 +70,10 @@ void func_8025CAA4(void) {
             D_80074BB0 = 0x10;
         }
         break;
-    case 9:
-    case 12:
-    case 14:
     case 20:
-    default:
         break;
-    }    func_8025BF90(D_80074BB0);
+    }
+    func_8025BF90(D_80074BB0);
     if (D_80075F20.flag == 0) {
         P_5CAA4 *p;
         u8 id = D_209890[D_80074BB0].id;
@@ -102,4 +99,3 @@ void func_8025CAA4(void) {
     D_80074F70.y = D_80075568.pos.y;
     D_80074F70.z = D_80075568.pos.z;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
-#line 1 "func.c"
+#include "common_local_source_30064773247.h"
+
 typedef struct Rec {
     s32 f00;
     s32 pad04;

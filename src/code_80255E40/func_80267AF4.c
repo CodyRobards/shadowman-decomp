@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 s32 func_80113AD0(void);
 
 s32 func_80267AF4(void) {
@@ -24,4 +24,3 @@ s32 func_80267AF4(void) {
     }
     return r;
 }
-

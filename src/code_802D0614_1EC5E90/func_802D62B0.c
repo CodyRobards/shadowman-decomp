@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 struct P { int a; int b; };
 struct Q { int x; int i; int j; int y; int z; };
 extern int D_80045EE0[];

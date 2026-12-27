@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8023F898(f32 *v, f32 *q) {
     f32 x, xx, y, yy, z, zz, len2, s, t;
 

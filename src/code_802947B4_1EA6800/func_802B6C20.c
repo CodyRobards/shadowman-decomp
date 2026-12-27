@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } V_802B6C20;
 typedef struct { f32 x, y, z, w; } E_802B6C20;
 typedef struct {
@@ -56,6 +56,3 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
     }
     arg0->unk90 = arg0->unk6C;
 }
-
-
-

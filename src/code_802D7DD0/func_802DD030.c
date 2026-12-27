@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 status;
     void *queue;
@@ -30,7 +30,7 @@ typedef struct {
 
 s32 func_80114D60(void *, s32, s32, void *);
 void func_80115764(void);
-void func_801157D0(void);
+void releasePadReadLock(void);
 s32 func_802DCE50(void *, s32);
 s32 func_802DD200(Pfs802DD030 *);
 s32 func_802DE330(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
@@ -49,7 +49,7 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
 
     func_80115764();
     ret = func_802DCE50(queue, channel);
-    func_801157D0();
+    releasePadReadLock();
     if (ret != 0) {
         return ret;
     }
@@ -101,4 +101,3 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     pfs->status |= 1;
     return ret;
 }
-

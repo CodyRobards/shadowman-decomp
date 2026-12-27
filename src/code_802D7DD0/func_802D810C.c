@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80104BF0(s32 *, s32);
 void func_80107D8C(s32, s16, s32, s32);
-void func_80109D88(void);
+void waitPiDmaDone(void);
 s32 func_80221E98(s32);
 void func_80225570(void);
 void func_80229470(s32);
@@ -97,7 +97,7 @@ void func_802D810C(void)
   Vec5 sp18;
   s32 i;
   sp18 = D_2D6D80;
-  func_80109D88();
+  waitPiDmaDone();
   D_8002D18C = func_80221E98(0x35);
   func_80225570();
   func_802DB660();
@@ -206,5 +206,3 @@ void func_802D810C(void)
   D_8004AEB0 = 0;
   D_8004AEB4 = 0;
 }
-
-

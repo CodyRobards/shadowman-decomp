@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct N { struct N *next; struct N *prev; char *owner; } N;
 extern N **D_80030C5C;
 
@@ -16,4 +16,3 @@ void func_8027363C(N *a, s32 i) {
     h->next = a;
     o[0x71] = i;
 }
-

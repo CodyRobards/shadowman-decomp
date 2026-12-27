@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z; } Vert_80241120;
 typedef struct { u16 a, b, c; } Idx_80241120;
 typedef struct { f32 x, y, z, w; } Plane_80241120;
@@ -42,4 +42,3 @@ s32 func_80241120(Face_80241120 *face, f32 *point, f32 radius) {
     }
     return 1;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
-#line 1 "func.c"
+#include "common_code_8021D4C0_1E2AE08.h"
+
 typedef struct { f32 x, y, z; } AnimVec;
 typedef struct {
     u8 pad00[0x3C];

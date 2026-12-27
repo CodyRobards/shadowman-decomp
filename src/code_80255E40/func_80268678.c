@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 #define F_20E1A8 (*(f32 *)0x0020E1A8)
 #define F_20E1AC (*(f32 *)0x0020E1AC)
 #define F_20E1B0 (*(f32 *)0x0020E1B0)
@@ -79,4 +79,3 @@ void func_80268678(void *arg0)
     state->index = i - 0x1f;
   }
 }
-

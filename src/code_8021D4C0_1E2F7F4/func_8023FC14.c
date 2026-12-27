@@ -1,22 +1,21 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
-typedef f32 (*Atan2_8023FC14)(f32, f32);
-#define ATAN2(y, x) (((Atan2_8023FC14)&sqrtf)((y), (x)))
+#include "common.h"
 
-void func_8023FC14(f32 *quat, f32 *out_in, s32 order) {
-  f32 * out;
+typedef struct { f32 w, x, y, z; } Quat;
+typedef struct { f32 x, y, z; } Vec3f;
+f32 func_8011B7E0(f32, f32);
+f64 sqrt(f64);
+
+void func_8023FC14(Quat *q, Vec3f *out, s32 order) {
     f32 w, x, y, z;
     f32 ww, xx, yy, zz, xy, yz, zx, xw, yw, zw;
-    f32 n, nn;
-    f32 y0, x0, y1, x1, y2, x2;
-  out = out_in;
-  out_in = 0;
+    f32 n, n2;
+    f32 sx, cx, sy, cy, sz, cz;
 
-    y0 = y1 = y2 = x0 = x1 = x2 = 0.0f;
-    x = quat[1];
-    y = quat[2];
-    z = quat[3];
-    w = quat[0];
+    sx = sy = sz = cx = cy = cz = 0.0f;
+    x = q->x;
+    y = q->y;
+    z = q->z;
+    w = q->w;
     if (order >= 12) {
         order -= 12;
         x = -x;
@@ -34,55 +33,55 @@ void func_8023FC14(f32 *quat, f32 *out_in, s32 order) {
     yw = y * w;
     zw = z * w;
     n = ww + xx + yy + zz;
-    nn = n * n;
+    n2 = n * n;
     switch (order) {
     case 0:
-        y0 = (yz - xw) * *(f32 *)0x202708;
-        y2 = (xy - zw) * *(f32 *)0x202708;
-        y1 = (zx + yw) * 2.0f;
-        x0 = ww - xx - yy + zz;
-        x2 = ww + xx - yy - zz;
-        x1 = (f32)sqrt((f64)(nn - y1 * y1));
+        sx = (yz - xw) * -2.0f;
+        cx = ww - xx - yy + zz;
+        sy = (zx + yw) * 2.0f;
+        cy = sqrt(n2 - sy * sy);
+        sz = (xy - zw) * -2.0f;
+        cz = ww + xx - yy - zz;
         break;
     case 1:
-        y1 = (xy - zw) * *(f32 *)0x20270C;
-        y0 = (yz + xw) * 2.0f;
-        y2 = (zx + yw) * 2.0f;
-        x0 = ww - xx + yy - zz;
-        x2 = ww + xx - yy - zz;
-        x1 = __builtin_sqrtf(nn - y1 * y1);
+        sx = (yz + xw) * 2.0f;
+        cx = ww - xx + yy - zz;
+        sy = (xy - zw) * -2.0f;
+        cy = sqrtf(n2 - sy * sy);
+        sz = (zx + yw) * 2.0f;
+        cz = ww + xx - yy - zz;
         break;
     case 2:
-        y0 = (zx - yw) * *(f32 *)0x202710;
-        y2 = (yz - xw) * *(f32 *)0x202710;
-        y1 = (xy + zw) * 2.0f;
-        x0 = ww + xx - yy - zz;
-        x2 = ww - xx + yy - zz;
-        x1 = __builtin_sqrtf(nn - y1 * y1);
+        sx = (zx - yw) * -2.0f;
+        cx = ww + xx - yy - zz;
+        sy = (xy + zw) * 2.0f;
+        cy = sqrtf(n2 - sy * sy);
+        sz = (yz - xw) * -2.0f;
+        cz = ww - xx + yy - zz;
         break;
     case 3:
-        y1 = (yz - xw) * *(f32 *)0x202714;
-        y0 = (zx + yw) * 2.0f;
-        y2 = (xy + zw) * 2.0f;
-        x0 = ww - xx - yy + zz;
-        x2 = ww - xx + yy - zz;
-        x1 = __builtin_sqrtf(nn - y1 * y1);
+        sx = (zx + yw) * 2.0f;
+        cx = ww - xx - yy + zz;
+        sy = (yz - xw) * -2.0f;
+        cy = sqrtf(n2 - sy * sy);
+        sz = (xy + zw) * 2.0f;
+        cz = ww - xx + yy - zz;
         break;
     case 4:
-        y0 = (xy - zw) * *(f32 *)0x202718;
-        y2 = (zx - yw) * *(f32 *)0x202718;
-        y1 = (yz + xw) * 2.0f;
-        x0 = ww - xx + yy - zz;
-        x2 = ww - xx - yy + zz;
-        x1 = __builtin_sqrtf(nn - y1 * y1);
+        sx = (xy - zw) * -2.0f;
+        cx = ww - xx + yy - zz;
+        sy = (yz + xw) * 2.0f;
+        cy = sqrtf(n2 - sy * sy);
+        sz = (zx - yw) * -2.0f;
+        cz = ww - xx - yy + zz;
         break;
     case 5:
-        y1 = (zx - yw) * *(f32 *)0x20271C;
-        y0 = (xy + zw) * 2.0f;
-        y2 = (yz + xw) * 2.0f;
-        x0 = ww + xx - yy - zz;
-        x2 = ww - xx - yy + zz;
-        x1 = __builtin_sqrtf(nn - y1 * y1);
+        sx = (xy + zw) * 2.0f;
+        cx = ww + xx - yy - zz;
+        sy = (zx - yw) * -2.0f;
+        cy = sqrtf(n2 - sy * sy);
+        sz = (yz + xw) * 2.0f;
+        cz = ww - xx - yy + zz;
         break;
     case 6:
     case 7:
@@ -90,15 +89,12 @@ void func_8023FC14(f32 *quat, f32 *out_in, s32 order) {
     case 9:
     case 10:
     case 11:
-        out[0] = 0.0f;
-        out[1] = 0.0f;
-        out[2] = 0.0f;
+        out->x = 0.0f;
+        out->y = 0.0f;
+        out->z = 0.0f;
         return;
     }
-    out[0] = ATAN2(y0, x0);
-    out[1] = ATAN2(y1, x1);
-    out[2] = ATAN2(y2, x2);
+    out->x = func_8011B7E0(sx, cx);
+    out->y = func_8011B7E0(sy, cy);
+    out->z = func_8011B7E0(sz, cz);
 }
-
-
-

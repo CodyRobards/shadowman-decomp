@@ -1,4 +1,3 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
-void func_8025B644(void) {}
+#include "common_code_80255E40.h"
 
+void func_8025B644(void) {}

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_802B9794.h"
+
 typedef struct { f32 x, y, z; } Vec3_802BC4F0;
 typedef struct { u8 pad0[0x20]; Vec3_802BC4F0 v; f32 f; } Entry_802BC4F0;
 typedef struct { u8 pad0[0x1C]; u16 flags; u8 pad1E[0x26]; Entry_802BC4F0 *entries; } Obj_802BC4F0;
@@ -75,6 +75,3 @@ void func_802BC4F0(s32 arg0, s32 arg1, Obj_802BC4F0 *arg2, Vec3_802BC4F0 *arg3, 
         arg2->entries[arg0].v.y += a6;
     }
 }
-
-
-

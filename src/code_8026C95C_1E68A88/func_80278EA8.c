@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   int x;
@@ -27,4 +27,3 @@ volatile unsigned long long func_80278EA8(void)
   }
   *((V3 *) (D_8007B0C0 + 0x150)) = b;
 }
-

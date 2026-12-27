@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_2b4ba722e1cf89bcab66.h"
-#line 1 "func.c"
+#include "common_local_source_30064773729.h"
+
 typedef struct {
     u8 dummy;
     u8 txsize;

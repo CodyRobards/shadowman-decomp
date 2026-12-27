@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 type; } Cmd;
 typedef struct { s32 unk0; Cmd *(*func)(Cmd *); } CmdEntry;
 typedef struct {
@@ -9,7 +9,7 @@ typedef struct {
 typedef struct { u8 pad0[0x10]; u8 unk10; u8 unk11; u8 pad12[2]; } E14;
 typedef struct { u8 pad0[0x8C]; u8 unk8C; u8 pad8D[3]; s32 unk90; } SDB78;
 typedef struct { s32 unk0; s32 unk4; } S52770;
-void func_80109D88(void);
+void waitPiDmaDone(void);
 void func_8022ECC0(s32, s32);
 void func_8025D6EC(void);
 void func_80268ED8(s32, s32);
@@ -63,7 +63,7 @@ void func_802D6340(void) {
                 if (D_80045F88 == -1) {
                     D_8007DB78.unk90 = 2;
                 }
-                func_80109D88();
+                waitPiDmaDone();
                 func_802D1C9C();
                 D_8002C1BC = 1;
                 D_80052778 = &D_2286E8;
@@ -85,4 +85,3 @@ void func_802D6340(void) {
     }
     D_8007BF58.unk344 += D_80052770.unk4;
 }
-

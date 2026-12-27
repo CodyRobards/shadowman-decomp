@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80107D8C(s32, s32, s32, s32);
-s32 func_80109D88();
+s32 waitPiDmaDone();
 s32 func_8022B090();
 s32 func_8022B588(s32 *);
 s32 func_80233E50(s32 *, f32, f32, f32, f32, f32, f32);
@@ -110,7 +110,7 @@ s32 func_802D1990(void) {
     (*(s8 *)((s8 *)temp_s0 + 0x389)) = 0;
     (*(s32 *)((s8 *)temp_s0 + 0x384)) = -1;
     (*(s32 *)((s8 *)temp_s0 + 0x36C)) = (s32) ((*(s32 *)((s8 *)temp_s0 + 4)) + 4);
-    func_80109D88();
+    waitPiDmaDone();
     temp = (s16) *(volatile u16 *) &D_8004DF18;
     if ((temp != 0xF) && ((s16) *(volatile u16 *) &D_8004DF18 != 0x10) && (D_8007DC04 != 5)) {
         func_80107D8C(0x28, -1, 1, 0x7F);

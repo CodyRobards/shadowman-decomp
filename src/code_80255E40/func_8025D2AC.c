@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } Entry;
 typedef struct { u8 pad0[6]; u8 unk6; u8 pad7[0x19]; u8 unk20; } State;
 extern u8 D_8007DB98;
@@ -81,5 +81,3 @@ void func_8025D2AC(void) {
     }
     func_8025D540();
 }
-
-

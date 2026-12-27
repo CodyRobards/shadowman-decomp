@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_07bcce3548bad512cb76.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80244B78 in Shadowman (matched), with its names changed by decompdecomp */
 typedef struct A {
     u8 pad0[8];
@@ -53,4 +53,3 @@ s32 func_80243E5C(A *a) {
     }
     return 1;
 }
-

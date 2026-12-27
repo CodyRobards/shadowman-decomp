@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80114380(M2C_UNK);                     /* extern */
 M2C_UNK func_80115764();                            /* extern */
-M2C_UNK func_801157D0();                            /* extern */
+M2C_UNK releasePadReadLock();                            /* extern */
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK func_80116D80(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK D_8004EDF0;
@@ -35,7 +35,6 @@ s32 func_80113F50(s32 arg0) {
     }
     arg0 = __osSiRawStartDma(0, &D_8004EDF0);
     (*__base_D_8004EE30) = 0;
-    func_801157D0();
+    releasePadReadLock();
     return arg0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80105C44(s32, s32);
 void func_80115C70(void);
 extern volatile s32 D_8004AEB0;
@@ -19,4 +19,3 @@ void func_80105CAC(void)
     }
   }
 }
-

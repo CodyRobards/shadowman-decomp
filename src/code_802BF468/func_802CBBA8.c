@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_802BF468.h"
+
 #define V (*(f32 *)(D_8007BDA8 + 4))
 s32 func_80109318();
 s32 func_8023DF7C();

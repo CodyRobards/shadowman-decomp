@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 key; s16 pad; s32 b; s32 c; } Row;
 typedef struct { s16 count; s16 pad; Row *rows; } Tbl;
 
@@ -18,4 +18,3 @@ void func_8026DFDC(Tbl **arg0) {
         }
     }
 }
-

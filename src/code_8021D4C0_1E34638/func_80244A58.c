@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_af4c5b9c2d4ed98cfd3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct B80244A58 {
     u8 unk_00[0x24];
     f32 pos[3];
@@ -58,4 +58,3 @@ s32 func_80244A58(A80244A58 *a) {
     }
     return 1;
 }
-

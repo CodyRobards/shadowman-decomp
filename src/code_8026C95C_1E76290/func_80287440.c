@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { unsigned char pad0[0x170]; s32 value; s32 field_174; } GlobalStruct;
 extern GlobalStruct D_80045930;
 extern void func_8027003C(void);

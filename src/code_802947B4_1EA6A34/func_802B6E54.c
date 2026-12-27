@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_a0d8b7672dea4b52d4cb.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 pad0[2]; u8 unk2; } A802B6E54;
 typedef struct { u8 pad0[0x80]; s32 unk80; } B802B6E54;
 typedef struct { u8 pad0[0x20]; s32 unk20; u8 pad24[4]; u8 unk28; } C802B6E54;
@@ -22,7 +22,7 @@ void func_802B6E54(u8 *arg0)
             D802B6E54 *entry = D_8006A510.unk98;
             C802B6E54 *c = entry->unkC;
             s32 blocked = c->unk20;
-            B802B6E54 *b = *(B802B6E54 *volatile *)&entry->unk8;
+            B802B6E54 *b = entry->unk8;
             if (blocked != 0) {
                 return;
             }
@@ -46,16 +46,5 @@ void func_802B6E54(u8 *arg0)
         case 17:
             func_80109318(-1, arg0 + 0x54, 0);
             break;
-        case 4:
-        case 5:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-        case 13:
-        case 16:
-        default:
-            break;
-    }}
-
-
+    }
+}

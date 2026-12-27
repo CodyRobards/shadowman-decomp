@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0xC];
     s32 mC;
@@ -94,7 +94,7 @@ void func_8028C4B0(void) {
         func_8028C94C();
     }
     if ((s16)D_212078[D_8007AFF8->m40].m4 / 2 >= D_8007AFF8->m5A) {
-        D_8007AFF8->mC0 = *(f32 *)0x215350;
+        D_8007AFF8->mC0 = 1.0f;
     }
     func_80270E5C();
     D_8006A4FC->m64->mC = 0;
@@ -121,30 +121,17 @@ void func_8028C4B0(void) {
         D_8007AFF8->m44 &= ~0x2000;
         func_80270090(2);
         break;
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 13:
-    default:
-        break;
     }
     a = D_8007AFF8->m84;
-    a += *(f32 *)0x215394;
+    a += 180.0f;
     D_8007AFF8->mB8 = D_8006A4FC->m1C;
     if (a < 0.0f) {
-        a += *(f32 *)0x215398;
+        a += 360.0f;
     }
-    lim = *(f32 *)0x21539C;
+    lim = 360.0f;
     if (lim < a) {
         a -= lim;
     }
     D_8006A4FC->m1C = a;
     func_8023B094(D_8006A4FC);
 }
-

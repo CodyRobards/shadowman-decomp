@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_802BF468.h"
+
 typedef struct { char pad[0x18]; f32 f; } S;
 extern S D_80075568;
 extern f32 D_80074BC0;
@@ -12,4 +12,3 @@ void func_802CCD30(void) {
     func_802CC720(*(f32 *)0x218770);
     func_802CC460(5);
 }
-

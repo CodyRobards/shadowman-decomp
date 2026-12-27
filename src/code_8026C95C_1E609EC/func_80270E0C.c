@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 struct S { char pad[0x1C]; f32 f; };
 extern struct S *D_8006A4FC;
 
@@ -16,4 +16,3 @@ void func_80270E0C(f32 arg0) {
     }
     p->f = v;
 }
-

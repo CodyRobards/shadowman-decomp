@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 dummy;
     u8 txsize;
@@ -19,7 +19,7 @@ s32 __osSiRawStartDma(s32, void *);
 s32 func_80116D80(void *, void *, s32);
 u8 func_80115528(u8 *);
 s32 func_802DCE50(void *, s32);
-void func_801157D0(void);
+void releasePadReadLock(void);
 
 s32 func_80115120(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) {
     s32 ret;
@@ -59,7 +59,6 @@ s32 func_80115120(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) {
             ret = 1;
         }
     } while (ret == 4 && retry-- >= 0);
-    func_801157D0();
+    releasePadReadLock();
     return ret;
 }
-

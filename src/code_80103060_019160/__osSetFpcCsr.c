@@ -1,5 +1,9 @@
-#include "decompdecomp_sync_f8f7a05e6ef653b8ff4c.h"
-#line 1 "func.c"
+#ifndef DECOMP_MIPS_FCSR_EXCHANGE
+#define DECOMP_MIPS_FCSR_EXCHANGE
+#define __builtin_mips_exchange_fcsr(value) ({ unsigned int __decomp_fcsr_old; unsigned int __decomp_fcsr_new = (value); __asm__ volatile("cfc1 %0,$31\n\tctc1 %1,$31" : "=&r"(__decomp_fcsr_old) : "r"(__decomp_fcsr_new) : "memory"); __decomp_fcsr_old; })
+#endif
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,5 +19,3 @@ typedef s32 M2C_UNK32;
 #endif
 
 unsigned int __osSetFpcCsr(unsigned int value) { return __builtin_mips_exchange_fcsr(value); }
-
-

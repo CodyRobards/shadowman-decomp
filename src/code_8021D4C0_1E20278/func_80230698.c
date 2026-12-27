@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u32 hi : 9;
     u32 mid : 7;
@@ -56,4 +56,3 @@ u32 func_80230698(s16 id, void **out) {
     }
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 bits; u8 *ptr; char pad[8]; u32 buf; } BitStream8010580C;
 
 u16 func_8010580C(u8 count, BitStream8010580C *s)
@@ -23,4 +23,3 @@ u16 func_8010580C(u8 count, BitStream8010580C *s)
     }
     return result;
 }
-

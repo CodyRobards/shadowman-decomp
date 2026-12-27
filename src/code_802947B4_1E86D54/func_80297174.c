@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 pad[0x18]; f32 x, y, z; } ScaleVector;
 extern s32 D_8007DB88;
 

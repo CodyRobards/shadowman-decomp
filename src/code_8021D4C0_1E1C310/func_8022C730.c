@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
-#line 1 "func.c"
+#include "common_local_source_30064771739.h"
+
 typedef struct {
     u8 type;
     u32 flag : 1;
@@ -371,4 +371,3 @@ indexedWithoutHeader:
     D_8002C1B4 = count;
     return entries;
 }
-

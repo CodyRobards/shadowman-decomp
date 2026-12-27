@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_fe0aa1772bb8f0f70446.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 unk0; s32 magic; s16 code; u8 data[4]; u8 name[0x12]; } Pk802D928C;
 typedef struct { s32 cmd; u8 unk4; u8 unk5; u8 pad6[2]; s32 addr; s32 padC; void *resp; void *req; } Si802D928C;
 typedef struct { u8 b[4]; s32 msg; } Rs802D928C;
@@ -56,7 +56,6 @@ void func_802D928C(void *arg0) {
     case 7:
         func_802295C0(arg0, D_8007E038);
         break;
-    case 6:
     default:
         D_8007DC15 = resp.b[3];
         func_802D85E8(arg0);

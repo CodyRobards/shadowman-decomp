@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_fe0aa1772bb8f0f70446.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 D_8007DC29, D_80059088, D_8004638C;
 extern s32 D_8007E03C, D_8007E044, D_8007E050;
 extern struct { s32 first, second, enabled, special; } D_8007E038;
@@ -26,4 +26,3 @@ void func_802D980C(void *arg0) {
     case 5: if (D_8007E038.first) func_802295C0(arg0, D_8007E038.first); return;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 x, y, z; } Vec96F90;
 extern Vec96F90 D_80036B1C;
 f32 func_8011B7E0(f32, f32);
@@ -28,5 +28,3 @@ void func_80296F90(void *arg0) {
     *(f32 *)((s8 *)arg0 + 0x58) = *(f32 *)0x2158F4;
     *(s8 *)((s8 *)arg0 + 0x73) = 1;
 }
-
-

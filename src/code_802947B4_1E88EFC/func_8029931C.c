@@ -1,4 +1,4 @@
-#include "common_local_source_42949674895.h"
+#include "common.h"
 
 typedef struct
 {

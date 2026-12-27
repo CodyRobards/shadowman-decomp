@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Node {
     struct Node *next;
     struct Node **prev;
@@ -13,7 +13,7 @@ typedef struct ListHead {
 } ListHead;
 
 extern ListHead D_8004AD78;
-s32 func_8010400C(void *, s32);
+s32 memBlockAppend(void *, s32);
 
 s32 func_80103AFC(s32 id) {
     ListHead *h = &D_8004AD78;
@@ -30,7 +30,7 @@ s32 func_80103AFC(s32 id) {
                 }
                 n->prev = NULL;
                 n->next = NULL;
-                func_8010400C(n, D_8004AD78.val);
+                memBlockAppend(n, D_8004AD78.val);
                 return 0;
             }
             return 0;

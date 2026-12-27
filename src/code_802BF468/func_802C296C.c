@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_802BF468.h"
+
 typedef struct { u16 unk0; u16 unk2; u16 flags4; u8 pad6[0x32]; } Item296C;
 typedef struct { s16 unk0; s16 unk2; s16 unk4; u8 pad6[0x16]; s32 flags; u8 pad20[0x10]; Item296C *items; } G296C;
 typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0xA]; s16 unk16; } Obj296C;
@@ -65,5 +65,3 @@ void func_802C296C(void) {
     func_8023959C(&D_002C1E7C);
     func_80239480(&D_002C1E7C);
 }
-
-

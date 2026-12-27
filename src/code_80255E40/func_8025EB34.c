@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 s32 func_80104980(s32, s32, s32 *, s32 *);
 s32 func_80109A1C(s32);
-s32 func_80109D88();
+s32 waitPiDmaDone();
 s32 func_80225570();
 s32 func_8022B090();
 s32 func_8022B588(s32 *);
@@ -50,7 +50,7 @@ void func_8025EB34(void)
     u8 v;
     D_80074C40 = 0;
     func_80266BA4(D_8002E0A0, 0x10, &D_109620);
-    func_80109D88();
+    waitPiDmaDone();
     D_8004DF42 = 0;
     func_8022B588(&D_8007DC30);
     func_8022B090();
@@ -139,4 +139,3 @@ void func_8025EB34(void)
         i++;
     } while (i < 0x1E);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80105D98(void *);
 s32 func_80115C90(s32);
 
@@ -39,4 +39,3 @@ void func_80105E18(void) {
         func_80105D98(node);
     }
 }
-

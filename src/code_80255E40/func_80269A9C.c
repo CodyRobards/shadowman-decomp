@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 extern u16 D_80030F14;
 extern u16 D_80030F16;
 extern u16 D_80030F18;

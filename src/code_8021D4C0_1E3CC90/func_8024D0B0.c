@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 #define RO(addr) (*(f32 *)(addr))
 typedef struct 
 {
@@ -180,4 +180,3 @@ void func_8024D0B0(Obj *arg0)
     }
   }
 }
-

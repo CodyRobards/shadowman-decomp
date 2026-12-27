@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { f32 x, y, z; } Vec;
 typedef struct Obj Obj;
 typedef struct { s32 state; s32 mode; s32 handle; Obj *target; } Data;
@@ -86,4 +86,3 @@ void func_8024A750(Arg *arg0) {
         break;
     }
 }
-

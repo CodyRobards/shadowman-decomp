@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct ALLink_s
 {
   struct ALLink_s *next;
@@ -126,5 +126,3 @@ if (0) goto __repair_rows;
   func_801069C0(D_10AF18, 0x200, 0x7A, 0xA);
   func_80116EB0(D_8004EAF8, 4, 1);
 }
-
-

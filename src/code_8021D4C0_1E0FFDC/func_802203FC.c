@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80220028(s32, u8, u8, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern u16 D_8002C112;
 extern f32 D_800569E0[];
@@ -56,7 +56,3 @@ s32 func_802203FC(s32 dl, Rec *rec)
   }
   return dl;
 }
-
-
-
-

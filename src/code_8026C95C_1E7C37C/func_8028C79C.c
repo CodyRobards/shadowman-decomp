@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_af4c5b9c2d4ed98cfd3b.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0x3B];
     u8 unk3B;
@@ -55,6 +55,7 @@ void func_8028C79C(void) {
         break;
     case 0:
         func_80271F88(5, 100);
+        /* fallthrough */
     case 4:
         if ((u8)func_8028D200(*(f32 *)0x2153B8) == 1) {
             D_8007AFF8->unk9E = -1;
@@ -63,4 +64,5 @@ void func_8028C79C(void) {
             func_8028CF48();
         }
         break;
-    }}
+    }
+}

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_bb8914b4f8c379155ec2.h"
-#line 1 "func.c"
+#include "common_code_80255E40.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 void *func_8025BA08();
@@ -47,4 +47,3 @@ s32 func_802619E8(void *arg0, s32 arg1) {
     }
     return 1; } while (0);
 }
-
