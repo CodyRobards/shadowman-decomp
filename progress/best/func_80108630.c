@@ -41,48 +41,56 @@ void func_80108630(void) {
     s32 index;
     s32 i;
     s32 state;
+    u8 counter_tmp;
+    vu8 *counter_base;
     SndSlot *slot;
     void *sndp;
 
     sndp = &D_8004DAEC;
     func_80107E64();
     index = -1;
+    counter_base = (vu8 *)0x80050000;
     slot = D_8004DAEC.slots;
     for (i = 0; i < 16; i++, slot++) {
         switch (slot->active) {
-        case 1:
+        case 2:
             func_8010FD60(sndp, slot->id);
             if (func_8010F130(sndp) == 0) {
                 func_8010F0E0(sndp, slot->id);
+                counter_tmp = counter_base[-0x252C];
                 slot->active = 0;
-                D_8004DAD4++;
+                counter_tmp++;
+                counter_base[-0x252C] = counter_tmp;
             }
             break;
-        case 4:
+        case 6:
             slot->active = 1;
             func_8010FD60(sndp, slot->id);
             alSndpSetVol(sndp, (s16)(slot->unkA * D_8004DF10));
+            /* fall through */
+        case 1:
             func_8010FD60(sndp, slot->id);
             if (func_8010F130(sndp) == 0) {
                 if (slot->unk7 != 0) {
                     alSndpPlay(sndp);
                 } else {
                     func_8010F0E0(sndp, slot->id);
+                    counter_tmp = counter_base[-0x252C];
                     slot->active = 0;
-                    D_8004DAD4++;
+                    counter_tmp++;
+                    counter_base[-0x252C] = counter_tmp;
                 }
             }
             break;
-        case 2:
-        case 3:
-        case 5:
-        case 6:
+        case 4:
             func_8010FD60(sndp, slot->id);
             state = func_8010F130(sndp);
             if (state == 0) {
                 func_8010F0E0(sndp, slot->id);
+                counter_tmp = counter_base[-0x252C];
                 slot->active = 0;
-                D_8004DAD4++;
+                counter_tmp++;
+                counter_base[-0x252C] = counter_tmp;
             } else {
                 if (state != 2) {
                     alSndpStop(sndp);
@@ -95,6 +103,9 @@ void func_80108630(void) {
                 index = i;
             }
             break;
+        case 3:
+        case 5:
+            break;
         }
     }
     while (func_80116D80(D_8004DF20, &msg, 0) != -1) {
@@ -102,22 +113,22 @@ void func_80108630(void) {
         case 0:
             func_801085C4(sndp);
             break;
-        case 1:
+        case 3:
             D_8004DA90.unk8 = msg;
             break;
-        case 2:
+        case 4:
             func_8010830C(msg);
             break;
-        case 3:
+        case 5:
             func_80108568(sndp, msg);
             break;
-        case 4:
+        case 6:
             index = func_801084D0(sndp, msg, index);
             break;
-        case 5:
+        case 2:
             index = func_8010836C(sndp, msg, index, 1);
             break;
-        case 6:
+        case 1:
             index = func_8010836C(sndp, msg, index, 0);
             break;
         }
