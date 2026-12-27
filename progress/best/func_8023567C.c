@@ -198,7 +198,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
 
             a = dx * cosYaw + dz * -sinYaw;
             by = dy * cosPitch;
-            ez = vz * -sinYaw;
+            ez = vx * cosYaw;
             c = dy * sinPitch + (dx * sinYaw + dz * cosYaw) * cosPitch;
             d = -((by + (dx * sinYaw + dz * cosYaw) * -sinPitch) * bounce);
             f = d * -sinPitch + c * cosPitch;
@@ -211,7 +211,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             h = vy * sinPitch + g * cosPitch;
             d = -(d * bounce);
             vy = d * cosPitch + h * sinPitch;
-            e = vx * cosYaw + ez;
+            e = ez + vz * -sinYaw;
             j = d * -sinPitch + h * cosPitch;
             vx = e * cosYaw + j * sinYaw;
             vz = e * -sinYaw + j * cosYaw;
@@ -265,5 +265,3 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
     sweep->sinPitch = sinPitch; }
     sweep->sinYaw = sinYaw;
 }
-
-
