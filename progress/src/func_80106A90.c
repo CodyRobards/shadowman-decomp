@@ -29,5 +29,5 @@ void func_80106A90(void) {
         *var_v1 = temp_v0;
         var_v1 += 1;
     } while (var_s0_2 < 0x4000);
-    poll = (volatile s32 *)0x80300000U; var_v1 = (s32 *)((u32)var_v1 & (u32)poll); ((void (*)(void))var_v1)();
+    __asm__("lui $4, 0x8030\n\tjalr $4\n\tnop");
 }
