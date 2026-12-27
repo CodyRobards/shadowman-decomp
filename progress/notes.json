@@ -8601,15 +8601,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:099870dd991217b99d3a8cfa0ea515235dedb40e84e559b28a9e1518ed547248"
  },
  {
-  "function": "func_8010EA80",
-  "text": "Best 3167 (62.7%), revision f8cc228a33f97dada391 (same score as 8a1accb2bdfb5c2f39b2). Source is a cross product of (arg0-arg1) and (arg2-arg1) into arg3[0..2], then normalise by 1.0f/len (zero-length path writes 0), then arg3[3] = dot(arg1, arg3). Blocker: the target computes length with an inline `sqrt.s` instruction, not a call. Our `sqrtf(...)` compiles to a call, so the linker reports sqrtf as unknown (also with an explicit `f32 sqrtf(f32);` prototype). Next step: find a form the compiler lowers to sqrt.s (e.g. via a different sqrt spelling in context.h) before tuning registers; the remaining diff is stack layout (target frame 0x20 with a0/a1 kept in a1, ours 0x40 with s0/s1/ra saved). Do not use #include (rejected).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795504431.9346523,
-  "score_before": 8396,
-  "score_after": 3167,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
- },
- {
   "function": "func_801077E0",
   "text": "Best 230 (97.1%) from the original source, reached in the recorded attempt. Tried: index temporary (2466), raw-offset base (3635). Both worse. Target keeps the base in $v0 for the 0x1583/0x1582 stores and loads 0xFFFF into $v1 for the sh. Next step: start from the original 230 source and probe those register/order rows.",
   "by": "claude-haiku-low-1",
@@ -44151,15 +44142,6 @@
   "score_after": 105
  },
  {
-  "function": "func_8010EA80",
-  "text": "Best score 2762 (67.5%, 101 vs 85 insns). Candidate computes cross product, sqrtf length, zero path, normalization, dot product. Target uses inline sqrt.s and loads a float from 0x001020E0 before div.s. sqrtf and __builtin_sqrt both link as unknown calls; target has no relocation evidence naming that constant, and read_data says 0x001020E0 is outside loaded ROM. Header now declares D_001020E0, but using it as an unused local had no assembly effect. No exact repair yet.\nTested __builtin_sqrt spelling; emitted external call and worsened score to 2991. Restored sqrtf best (2762).\nTarget computes sqrt.s inline, then loads 0x001020E0 and divides; source builtin path still emits external sqrtf.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795690161.2423828,
-  "score_before": 2762,
-  "score_after": 2762,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
- },
- {
   "function": "func_802D2C6C",
   "text": "Restored saved_best and compiled: score 690 (93.9%), same as historical best; the held candidate's C failed to compile (D_2D2A50 undeclared). Remaining diff: target sign-extends $a1 (arg1) before the loop and tests loop with slt $v0,$s6,$s5 + beqz, candidate sign-extends arg0 and uses blez. Next step: make arg1 the sign-extended loop source and retest the loop-bound compare in slt form.",
   "by": "claude-haiku-low-11",
@@ -53969,15 +53951,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:cef33d450744c879497be3ce02706adcb0c820fca5d71c7dae9eee58a5743a5d"
  },
  {
-  "function": "func_8010EA80",
-  "text": "Saved best 2712 rechecked. Compiling sqrtf call form at same score, but diff says target inline sqrt.s; __builtin_mips_sqrt_s caused unknown relocation and very poor output. Local repairs on that form did not improve. Tried register/array locals and different zero-store orders; no progress.\nRestored saved_best and recompiled; also tried changing sqrtf to __builtin_mips_sqrt_s, yielding unresolved unknown symbol and score 2941. Diagnostic fast math build scored 18691.\nNo improvement; saved best 2712, 65-71 diff rows; major frame mismatch from expression spilling and sqrt lowering.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795729253.8339403,
-  "score_before": 2712,
-  "score_after": 2712,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
- },
- {
   "function": "func_8011BA50",
   "text": "Re-verified saved best (rev 180d584635ff53f9e43a) at score 2060; target 90 insns vs 86. Remaining diff: target has mov.s $f0,$f1 x5, mtc1 $zero,$f1 and bc1tl .L8c where candidate has mtc1 $zero,$f3 and bc1f .L148. Already tried and worse: 3990 and 3595 source rewrites. Next step: test whether the original branch is bc1tl by restructuring the first zero-compare as an `if (!(a == 0.0f))` style branch, or try a float-zero local staged through a struct field to steer $f1 vs $f3.",
   "by": "claude-haiku-low-4",
@@ -54277,15 +54250,6 @@
   "created_at": 1795730383.0264804,
   "score_before": 3718,
   "score_after": 3718
- },
- {
-  "function": "func_8010EA80",
-  "text": "Compiled the inherited candidate once (score 2712, 68%, 100 vs 85 insns); no improvement. The diff starts with a larger frame in mine (addiu $sp,-0x40 with s0/s1/ra saves) and an extra -0x20 frame in the target, and the target keeps the arg pointer in $a1 instead of copying it to $s1. Next step: drop the sqrtf call and the local arrays, write the body with scalar locals and no saved-register pointer copy, then check the frame size first.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795730488.0123508,
-  "score_before": 2712,
-  "score_after": 2712,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
  },
  {
   "function": "func_8011C6D0",
@@ -162526,5 +162490,41 @@
   "created_at": 1798374567.1064773,
   "score_before": 205,
   "score_after": 205
+ },
+ {
+  "function": "func_8010EA80",
+  "text": "Best 3167 (62.7%), revision f8cc228a33f97dada391 (same score as 8a1accb2bdfb5c2f39b2). Source is a cross product of (arg0-arg1) and (arg2-arg1) into arg3[0..2], then normalise by 1.0f/len (zero-length path writes 0), then arg3[3] = dot(arg1, arg3). Blocker: the target computes length with an inline `sqrt.s` instruction, not a call. Our `sqrtf(...)` compiles to a call, so the linker reports sqrtf as unknown (also with an explicit `f32 sqrtf(f32);` prototype). Next step: find a form the compiler lowers to sqrt.s (e.g. via a different sqrt spelling in context.h) before tuning registers; the remaining diff is stack layout (target frame 0x20 with a0/a1 kept in a1, ours 0x40 with s0/s1/ra saved). Do not use #include (rejected).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795504431.9346523,
+  "score_before": 8396,
+  "score_after": 3167,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
+ },
+ {
+  "function": "func_8010EA80",
+  "text": "Best score 2762 (67.5%, 101 vs 85 insns). Candidate computes cross product, sqrtf length, zero path, normalization, dot product. Target uses inline sqrt.s and loads a float from 0x001020E0 before div.s. sqrtf and __builtin_sqrt both link as unknown calls; target has no relocation evidence naming that constant, and read_data says 0x001020E0 is outside loaded ROM. Header now declares D_001020E0, but using it as an unused local had no assembly effect. No exact repair yet.\nTested __builtin_sqrt spelling; emitted external call and worsened score to 2991. Restored sqrtf best (2762).\nTarget computes sqrt.s inline, then loads 0x001020E0 and divides; source builtin path still emits external sqrtf.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795690161.2423828,
+  "score_before": 2762,
+  "score_after": 2762,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
+ },
+ {
+  "function": "func_8010EA80",
+  "text": "Saved best 2712 rechecked. Compiling sqrtf call form at same score, but diff says target inline sqrt.s; __builtin_mips_sqrt_s caused unknown relocation and very poor output. Local repairs on that form did not improve. Tried register/array locals and different zero-store orders; no progress.\nRestored saved_best and recompiled; also tried changing sqrtf to __builtin_mips_sqrt_s, yielding unresolved unknown symbol and score 2941. Diagnostic fast math build scored 18691.\nNo improvement; saved best 2712, 65-71 diff rows; major frame mismatch from expression spilling and sqrt lowering.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795729253.8339403,
+  "score_before": 2712,
+  "score_after": 2712,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
+ },
+ {
+  "function": "func_8010EA80",
+  "text": "Compiled the inherited candidate once (score 2712, 68%, 100 vs 85 insns); no improvement. The diff starts with a larger frame in mine (addiu $sp,-0x40 with s0/s1/ra saves) and an extra -0x20 frame in the target, and the target keeps the arg pointer in $a1 instead of copying it to $s1. Next step: drop the sqrtf call and the local arrays, write the body with scalar locals and no saved-register pointer copy, then check the frame size first.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795730488.0123508,
+  "score_before": 2712,
+  "score_after": 2712,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:294a7053b67678445fd521884b71de27351caaae513e9f0ba4b469510ccc2319"
  }
 ]
