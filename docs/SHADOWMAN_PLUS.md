@@ -65,6 +65,15 @@ The repository contains:
 
 **Baseline repaired (2026-12-27):** the repository export/build had become stale after function boundaries were split/renamed (`build.json` referenced old function entries and `symbol_addrs.txt` contained a duplicate `pad_80272800` symbol). A fresh rebuildable export from the current project database (commit `d45b7aea`) replaced the stale build files and removed the duplicate. A clean extraction + `build.py` run now reports `identical` (`cfb99dd949fdb2b2a0002ef595ab1813fe865b2c`).
 
+### Test debugger tooling
+
+`tools/mupen64plus-debug/` contains the debugger-enabled Mupen64Plus 2.6.0
+frontend/core/RSP build and headless smoke-test harness for Shadowman ROMs.
+Run `python3 tools/mupen64plus-debug/mupen_smoke.py [--rom PATH]` to verify the
+ROM reaches the boot entry (`0x00103060`), early init calls, and the
+`D_80075B10` boot-state marker. See `tools/mupen64plus-debug/README.md` for
+interactive debugger commands.
+
 ### 2.3 Verified build baseline (exit criterion for Step 1)
 
 Step 1 is complete only when all of the following pass:
@@ -318,8 +327,9 @@ This is not allowed to block N64 ROM-hack delivery.
 - [x] Repair repository export/build stale-boundary issue (including duplicate symbol fix at source).
 - [x] Clean `build.py` rebuild reports **identical**.
 - [x] Document reproducible clean-checkout build.
-- [ ] Vanilla reboot smoke test in emulator.
-- [ ] Tag baseline and archive local backup.
+- [x] Headless Mupen64Plus debugger boot smoke test passes (`tools/mupen64plus-debug/mupen_smoke.py`: boot entry/init breakpoints + boot-state memory marker).
+- [x] Tag baseline and archive local backup (`matching-baseline-2026-12-27`).
+- [ ] Visual/title/gameplay smoke test with a display-capable video plugin.
 
 ### M1 — Mod Loop Proof
 

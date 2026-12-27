@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Interactive debugger-enabled Mupen64Plus wrapper for Shadowman N64 ROMs.
+set -e
+BASE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DEFAULT_ROM="${SHADOWMAN_ROM:-$BASE/../../build/game.z64}"
+if [ -d "$BASE/config" ] && [ -f "$BASE/config/mupen64plus.cfg" ]; then
+  CONFIG_ARGS=(--configdir "$BASE/config")
+else
+  CONFIG_ARGS=()
+fi
+if [ "$#" -eq 0 ]; then
+  set -- "$DEFAULT_ROM"
+fi
+exec "$BASE/mupen64plus" \
+  --corelib "$BASE/lib/libmupen64plus.so.2.0.0" \
+  --datadir "$BASE/data" \
+  --plugindir "$BASE/plugins" \
+  --rsp "$BASE/plugins/mupen64plus-rsp-hle.so" \
+  --gfx dummy --audio dummy --input dummy \
+  --debug --emumode 0 --nosaveoptions \
+  "${CONFIG_ARGS[@]}" "$@"
