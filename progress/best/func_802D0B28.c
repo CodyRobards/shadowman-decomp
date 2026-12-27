@@ -107,7 +107,6 @@ s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
     void *temp_a1;
     void *temp_a2_2;
     void *temp_a2_2_1;
-    void *temp_s3;
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v0_3;
@@ -122,7 +121,7 @@ s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
     s32 temp4;
     void *temp5;
 
-    temp_s3 = D_8005E9EC;
+    temp_a2_2 = D_8005E9EC;
     temp_a2 = arg2;
     if (temp_a2 == 1) goto mode_one;
     if (temp_a2 < 2) {
@@ -144,14 +143,14 @@ s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
                 }
             }
 block_9:
-            temp_v0_4 = func_80233CD8(arg0, arg1);
-            D_8005E9EC = temp_v0_4;
-            if (temp_v0_4 == NULL) {
+            temp_v0_6 = func_80233CD8(arg0, arg1);
+            D_8005E9EC = temp_v0_6;
+            if (temp_v0_6 == NULL) {
                 block_10:
-                D_8005E9EC = temp_s3;
+                D_8005E9EC = temp_a2_2;
                 goto block_32;
             }
-            temp_a2_2 = (((Rec_func_802D0B28_temp_v0_4 *) temp_v0_4)->m6C);
+            temp_a2_2 = (((Rec_func_802D0B28_temp_v0_4 *) temp_v0_6)->m6C);
             D_80061A10 = NULL;
             D_8005EA0C = arg1;
             D_8005E9C8 = 0;
@@ -175,7 +174,7 @@ mode_zero:
                         temp_v0_2 = func_80233CD8(arg0, arg1);
                         D_8005E9EC = temp_v0_2;
                         if (temp_v0_2 == NULL) {
-                            D_8005E9EC = temp_s3;
+                            D_8005E9EC = temp_a2_2;
                             goto block_32;
                         }
                         D_8005EA0C = arg1;
