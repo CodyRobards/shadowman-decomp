@@ -1,0 +1,1 @@
+struct { void *f_000; s32 f_004; s32 f_008; s32 f_00C; s32 f_010; s32 f_014; s32 f_018; void *f_01C; void *f_020; s32 f_024; s32 f_028; void *f_02C; void *f_030; void *f_034; void *f_038; s32 f_03C; s32 f_040; f32 f_044; s32 f_048; u8 pad_04C[8]; } D_8004E0CC;

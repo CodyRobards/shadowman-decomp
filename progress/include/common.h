@@ -38,6 +38,11 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
+#ifdef PORT
+void *memcpy(void *, const void *, unsigned long);
+double fabs(double);
+float fabsf(float);
+#endif
 f64 sqrt(f64);
 extern f32 D_80074BC0;
 

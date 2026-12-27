@@ -18,12 +18,12 @@ extern Music *D_8005E9F0;
 extern s32 D_800312C0;
 extern s32 D_800698A0;
 extern s32 D_8006973C;
-void func_80109D88(void);
+void waitPiDmaDone(void);
 void func_802D0B28(s32, s32, s32);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_80237AA8(void);
 void func_80277800(s32 arg0) {
-    func_80109D88();
+    waitPiDmaDone();
     D_8005276C = 1;
     func_802D0B28(D_8005EA14, arg0, 1);
     D_80075568.unk71 = arg0;

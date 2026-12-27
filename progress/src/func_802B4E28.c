@@ -1,3 +1,4 @@
+extern char D_8007DB8C[];
 /* machine draft (m2c) */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -31,7 +32,7 @@ temp_f5=*(f32*)((s8*)arg0+0x2c);
 temp_f2=*(f32*)0x216ABC;
 temp_f22_2=temp_f22/temp_f5; base=&D_80036B1C;
 func_802A7E94((s8*)arg0+0x54,base,temp_f21-((temp/temp_f5)*temp_f21),(!(temp_f2<=temp_f22_2))?(s32)temp_f22_2:(s32)((s32)(temp_f22_2-temp_f2)|0x80000000),1,0x21,0);
-temp_f0=*(f32*)((s8*)arg0+0x30)-*(f32*)((s8*)&D_8007DB88+4);
+temp_f0=*(f32*)((s8*)arg0+0x30)-*(f32*)((s8*)&D_8007DB8C);
 *(f32*)((s8*)arg0+0x30)=temp_f0;
 if(temp_f0<=0.0f) *(f32*)((s8*)arg0+0x30)=0.0f;
 if(*(f32*)((s8*)arg0+0x30)<=0.0f) func_802A6448(arg0);
