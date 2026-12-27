@@ -1,269 +1,291 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void func_8021E37C(s32); /* matched callee */
-void func_80222D10(void *, s32, s32, void *, void *); /* matched callee */
-void func_80239A94(f32); /* matched callee */
-void func_8025DD7C(void *, s32, s32, s32); /* matched callee */
-s32 func_80296738(s32); /* matched callee */
-s32 func_802968C0(s32, f32); /* matched callee */
-void func_802A5D00(f32 *, f32 *); /* matched callee */
-f32 func_802A65D0(void *, f32, f32); /* matched callee */
-extern M2C_UNK D_2169F0;
-extern M2C_UNK *D_8002C1B0;
-extern s32 D_8002C844;
-extern M2C_UNK D_8002D3C0;
-extern M2C_UNK D_80036B9C;
-
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x108, 0x10c, 0x110, 0x114, 0x118, 0x11c, 0x120, 0x124, 0x128, 0x12c, 0x130, 0x134, 0x148, 0x14c, 0x158, 0x15c, 0x160, 0x164], gap at: 0x138. */
-void func_802B50D0(void *arg0) {
-    s32 unset_v0;
-    M2C_UNK sp18;
-    f32 sp30[7];
-    f32 sp4C[9];
-    s32 sp7C[3];
-    u8 sp88;
-    s32 sp98;
-    f32 spA8[9];
-    f32 spD0[3];
-    u8 spE7;
-    u8 spE8;
-    u8 spF7;
-    s32 spF8[3];
-    f32 *temp_s1;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f15;
-    f32 temp_f15_2;
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 temp_f24;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 var_f20;
-    f32 var_f21;
-    f32 var_f23;
-    s32 *var_v0;
-    s32 temp_a0;
-    s32 temp_v0;
-    s32 temp_v1_4;
-    s32 temp_v1_5;
-    s32 var_s3;
-    s32 var_s3_2;
-    s32 var_s4;
-    s32 var_s7;
-    s32 var_v1;
-    u8 var_s5;
-    void *temp_s2;
-    void *temp_s6;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_6;
-    void *temp_v1_7;
-    void *temp_v1_8;
-    void *var_a1;
-    void *var_s0;
-
-    spA8[6] = M2C_FIELD(&D_2169F0, f32 *, 0);
-    spA8[7] = M2C_FIELD(&D_2169F0, f32 *, 4);
-    spA8[8] = M2C_FIELD(&D_2169F0, f32 *, 8);
-    sp30[3] = M2C_FIELD(arg0, f32 *, 0x54);
-    sp30[4] = M2C_FIELD(arg0, f32 *, 0x58);
-    sp30[5] = M2C_FIELD(arg0, f32 *, 0x5C);
-    sp7C[0] = func_802968C0(0x20, 0.0f);
-    sp30[0] = 0.0f;
-    sp30[1] = *(f32 *)0x216ACC;
-    sp7C[2] = 0;
-    sp7C[1] = 0;
-    sp30[2] = M2C_FIELD(arg0, f32 *, 0x8C);
-    temp_f2 = *(f32 *)0x216AD4;
-    temp_f0 = (M2C_FIELD(arg0, f32 *, 0x30) * *(f32 *)0x216AD0) / M2C_FIELD(arg0, f32 *, 0x2C);
-    if (temp_f2 <= temp_f0) {
-        var_v1 = (s32) (temp_f0 - temp_f2) | 0x80000000;
-        var_v0 = &D_8002C844;
-    } else {
-        var_v1 = (s32) temp_f0;
-        var_v0 = (s32 *)0x80030000;
-    }
-    temp_f20 = *(f32 *)0x216AD8;
-    sp88 = (u8) var_v1;
-    sp98 = func_80296738(*var_v0);
-    sp30[6] = func_802A65D0(arg0, temp_f20, 0.95f);
-    temp_s1 = arg0 + 0x6C;
-    func_802A5D00(temp_s1, sp4C);
-    func_8025DD7C(&sp18, 2, 6, -1);
-    sp30[2] = 0.0f;
-    func_802A5D00(temp_s1, sp4C);
-    if (!(M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f)) {
-        func_8021E37C(0x190);
-        temp_s2 = unset_v0;
-        if (temp_s2 != NULL) {
-            temp_s6 = M2C_FIELD(arg0, M2C_UNK **, 0xC);
-            temp_v0 = M2C_FIELD(temp_s6, s32 *, 0);
-            if (temp_v0 != 0) {
-                spF8[1] = temp_v0;
-                if (temp_v0 > 0) {
-                    spE8 = 0x13;
-                    spF8[0] = 0;
-                    spE7 = 0xA0;
-                    D_8002C1B0 = &D_80036B9C;
-                    var_f23 = 2.0f * M2C_FIELD(arg0, f32 *, 0x8C);
-                    temp_f22 = temp_f20 / (f32) spF8[1];
-                    spF7 = (u8) ((s32) sp88 / spF8[1]);
-                    if (4 != 0) {
-                        temp_f24 = *(f32 *)0x216ADC;
-                        do {
-                            var_f21 = var_f23;
-                            var_f20 = 0.0f;
-                            var_s5 = sp88;
-                            var_s3 = 0;
-                            spA8[6] = 0.0f;
-                            func_80239A94(var_f23);
-                            var_s7 = 0;
-                            if ((spF8[1] - 1) > 0) {
-                                var_s0 = temp_s2;
-                                spF8[2] = 0xC;
-                                var_s4 = 0;
-                                do {
-                                    temp_f0_2 = spA8[6] + (f32) (0x50 / spF8[1]);
-                                    spA8[6] = temp_f0_2;
-                                    if (var_s3 == 0) {
-                                        spD0[0] = (temp_f0_2 * M2C_FIELD(&D_8002D3C0, f32 *, 0)) + (spA8[7] * M2C_FIELD(&D_8002D3C0, f32 *, 4)) + (spA8[8] * M2C_FIELD(&D_8002D3C0, f32 *, 8));
-                                        spD0[1] = (temp_f0_2 * M2C_FIELD(&D_8002D3C0, f32 *, 0xC)) + (spA8[7] * M2C_FIELD(&D_8002D3C0, f32 *, 0x10)) + (spA8[8] * M2C_FIELD(&D_8002D3C0, f32 *, 0x14));
-                                        spD0[2] = (temp_f0_2 * M2C_FIELD(&D_8002D3C0, f32 *, 0x18)) + (spA8[7] * M2C_FIELD(&D_8002D3C0, f32 *, 0x1C)) + (spA8[8] * M2C_FIELD(&D_8002D3C0, f32 *, 0x20));
-                                        func_802A5D00(M2C_FIELD(M2C_FIELD(temp_s6, M2C_UNK **, 0x20), f32 **, 4), sp4C);
-                                        temp_f15 = (spD0[0] * sp4C[0]) + (spD0[1] * sp4C[1]) + (spD0[2] * sp4C[2]);
-                                        temp_f2_2 = (spD0[0] * sp4C[3]) + (spD0[1] * sp4C[4]) + (spD0[2] * sp4C[5]);
-                                        temp_f4 = (spD0[0] * sp4C[6]) + (spD0[1] * sp4C[7]) + (spD0[2] * sp4C[8]);
-                                        spA8[0] = temp_f15;
-                                        spA8[1] = temp_f2_2;
-                                        spA8[2] = temp_f4;
-                                        spA8[0] = temp_f15 + (*M2C_FIELD(M2C_FIELD(temp_s6, M2C_UNK **, 0x20), f32 **, 0) - M2C_FIELD(arg0, f32 *, 0x54));
-                                        spA8[1] = temp_f2_2 + (M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_s6, M2C_UNK **, 0x20), f32 **, 0), f32 *, 4) - M2C_FIELD(arg0, f32 *, 0x58));
-                                        spA8[2] = temp_f4 + (M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_s6, M2C_UNK **, 0x20), f32 **, 0), f32 *, 8) - M2C_FIELD(arg0, f32 *, 0x5C));
-                                    } else {
-                                        spA8[0] = spA8[3];
-                                        spA8[1] = spA8[4];
-                                        spA8[2] = spA8[5];
-                                    }
-                                    var_f21 += (f32) (0x168 / spF8[1]);
-                                    func_80239A94(var_f21);
-                                    spD0[0] = (spA8[6] * M2C_FIELD(&D_8002D3C0, f32 *, 0)) + (spA8[7] * M2C_FIELD(&D_8002D3C0, f32 *, 4)) + (spA8[8] * M2C_FIELD(&D_8002D3C0, f32 *, 8));
-                                    spD0[1] = (spA8[6] * M2C_FIELD(&D_8002D3C0, f32 *, 0xC)) + (spA8[7] * M2C_FIELD(&D_8002D3C0, f32 *, 0x10)) + (spA8[8] * M2C_FIELD(&D_8002D3C0, f32 *, 0x14));
-                                    spD0[2] = (spA8[6] * M2C_FIELD(&D_8002D3C0, f32 *, 0x18)) + (spA8[7] * M2C_FIELD(&D_8002D3C0, f32 *, 0x1C)) + (spA8[8] * M2C_FIELD(&D_8002D3C0, f32 *, 0x20));
-                                    func_802A5D00(M2C_FIELD(M2C_FIELD(temp_s6, M2C_UNK **, 0x20), f32 **, 4) + spF8[2], sp4C);
-                                    temp_f2_3 = (spD0[0] * sp4C[0]) + (spD0[1] * sp4C[1]) + (spD0[2] * sp4C[2]);
-                                    temp_f15_2 = (spD0[0] * sp4C[3]) + (spD0[1] * sp4C[4]) + (spD0[2] * sp4C[5]);
-                                    temp_f4_2 = (spD0[0] * sp4C[6]) + (spD0[1] * sp4C[7]) + (spD0[2] * sp4C[8]);
-                                    spA8[3] = temp_f2_3;
-                                    spA8[4] = temp_f15_2;
-                                    spA8[5] = temp_f4_2;
-                                    spA8[3] = temp_f2_3 + (M2C_FIELD((var_s4 + M2C_FIELD(M2C_FIELD(temp_s6, M2C_UNK **, 0x20), f32 **, 0)), f32 *, 0xC) - M2C_FIELD(arg0, f32 *, 0x54));
-                                    spA8[4] = temp_f15_2 + (M2C_FIELD((var_s4 + M2C_FIELD(M2C_FIELD(temp_s6, M2C_UNK **, 0x20), f32 **, 0)), f32 *, 0x10) - M2C_FIELD(arg0, f32 *, 0x58));
-                                    spA8[5] = temp_f4_2 + (M2C_FIELD((var_s4 + M2C_FIELD(M2C_FIELD(temp_s6, M2C_UNK **, 0x20), f32 **, 0)), f32 *, 0x14) - M2C_FIELD(arg0, f32 *, 0x5C));
-                                    M2C_FIELD(var_s0, s16 *, 0) = (s16) (s32) spA8[0];
-                                    M2C_FIELD(var_s0, s16 *, 2) = (s16) (s32) (spA8[1] + temp_f24);
-                                    M2C_FIELD(var_s0, s16 *, 4) = (s16) (s32) spA8[2];
-                                    M2C_FIELD(var_s0, s16 *, 0x10) = (s16) (s32) spA8[0];
-                                    temp_v1 = var_s0 + 0x10;
-                                    var_s5 -= spF7;
-                                    M2C_FIELD(temp_v1, s16 *, 2) = (s16) (s32) (spA8[1] - temp_f24);
-                                    M2C_FIELD(temp_v1, s16 *, 4) = (s16) (s32) spA8[2];
-                                    M2C_FIELD(var_s0, s16 *, 0x20) = (s16) (s32) spA8[3];
-                                    var_s3 += 1;
-                                    var_s7 += 4;
-                                    temp_v1_2 = var_s0 + 0x20;
-                                    M2C_FIELD(temp_v1_2, s16 *, 2) = (s16) (s32) (spA8[4] - temp_f24);
-                                    var_f20 += temp_f22;
-                                    M2C_FIELD(temp_v1_2, s16 *, 4) = (s16) (s32) spA8[5];
-                                    temp_v1_3 = var_s0 + 0x30;
-                                    M2C_FIELD(var_s0, s16 *, 0x30) = (s16) (s32) spA8[3];
-                                    spF8[2] += 0xC;
-                                    M2C_FIELD(temp_v1_3, s16 *, 2) = (s16) (s32) (spA8[4] + temp_f24);
-                                    var_s4 += 0xC;
-                                    M2C_FIELD(temp_v1_3, s16 *, 4) = (s16) (s32) spA8[5];
-                                    var_s0 += 0x40;
-                                } while (var_s3 < (spF8[1] - 1));
-                            }
-                            if (var_s7 != 0) {
-                                M2C_FIELD(temp_s2, s16 *, 6) = 0;
-                                M2C_FIELD(temp_s2, s16 *, 8) = 0;
-                                temp_v1_4 = var_s5 & 0xFF;
-                                M2C_FIELD(temp_s2, s32 *, 0xC) = temp_v1_4;
-                                M2C_FIELD(temp_s2, s16 *, 0x16) = 0;
-                                M2C_FIELD(temp_s2, s16 *, 0xA) = (s16) ((s32) (var_f20 * (f32) M2C_FIELD(D_8002C1B0, u8 *, 0x35)) << 6);
-                                M2C_FIELD(temp_s2, s16 *, 0x18) = (s16) (M2C_FIELD(D_8002C1B0, u8 *, 0x34) << 6);
-                                M2C_FIELD(temp_s2, s32 *, 0x1C) = temp_v1_4;
-                                M2C_FIELD(temp_s2, s16 *, 0x26) = 0;
-                                var_s5 -= spF7;
-                                M2C_FIELD(temp_s2, s16 *, 0x1A) = (s16) ((s32) (var_f20 * (f32) M2C_FIELD(D_8002C1B0, u8 *, 0x35)) << 6);
-                                var_f20 += temp_f22;
-                                M2C_FIELD(temp_s2, s16 *, 0x28) = (s16) (M2C_FIELD(D_8002C1B0, u8 *, 0x34) << 6);
-                                temp_v1_5 = (spE7 << 0x18) + (spE8 << 0x10) + ((0xFF & 0xFF) << 8) + (var_s5 & 0xFF);
-                                M2C_FIELD(temp_s2, s32 *, 0x2C) = temp_v1_5;
-                                M2C_FIELD(temp_s2, s16 *, 0x36) = 0;
-                                M2C_FIELD(temp_s2, s16 *, 0x38) = 0;
-                                M2C_FIELD(temp_s2, s16 *, 0x2A) = (s16) ((s32) (var_f20 * (f32) M2C_FIELD(D_8002C1B0, u8 *, 0x35)) << 6);
-                                M2C_FIELD(temp_s2, s32 *, 0x3C) = temp_v1_5;
-                                M2C_FIELD(temp_s2, s16 *, 0x3A) = (s16) ((s32) (var_f20 * (f32) M2C_FIELD(D_8002C1B0, u8 *, 0x35)) << 6);
-                            }
-                            var_s3_2 = 4;
-                            if (var_s7 > 4) {
-                                var_a1 = temp_s2 + 0x40;
-                                do {
-                                    M2C_FIELD(var_a1, s16 *, 6) = 0;
-                                    M2C_FIELD(var_a1, s16 *, 8) = 0;
-                                    temp_v1_6 = var_a1 + 0x10;
-                                    temp_a0 = (spE7 << 0x18) + (spE8 << 0x10) + ((0xFF & 0xFF) << 8) + (var_s5 & 0xFF);
-                                    M2C_FIELD(var_a1, s32 *, 0xC) = temp_a0;
-                                    M2C_FIELD(var_a1, s16 *, 0xA) = (s16) ((s32) (var_f20 * (f32) M2C_FIELD(D_8002C1B0, u8 *, 0x35)) << 6);
-                                    M2C_FIELD(temp_v1_6, s16 *, 6) = 0;
-                                    M2C_FIELD(temp_v1_6, s16 *, 8) = (s16) (M2C_FIELD(D_8002C1B0, u8 *, 0x34) << 6);
-                                    M2C_FIELD(temp_v1_6, s32 *, 0xC) = temp_a0;
-                                    M2C_FIELD(temp_v1_6, s16 *, 0xA) = (s16) ((s32) (var_f20 * (f32) M2C_FIELD(D_8002C1B0, u8 *, 0x35)) << 6);
-                                    temp_v1_7 = var_a1 + 0x20;
-                                    M2C_FIELD(temp_v1_7, s16 *, 6) = 0;
-                                    var_f20 += temp_f22;
-                                    M2C_FIELD(temp_v1_7, s16 *, 8) = (s16) (M2C_FIELD(D_8002C1B0, u8 *, 0x34) << 6);
-                                    M2C_FIELD(temp_v1_7, s32 *, 0xC) = temp_a0;
-                                    M2C_FIELD(temp_v1_7, s16 *, 0xA) = (s16) ((s32) (var_f20 * (f32) M2C_FIELD(D_8002C1B0, u8 *, 0x35)) << 6);
-                                    temp_v1_8 = var_a1 + 0x30;
-                                    M2C_FIELD(temp_v1_8, s16 *, 6) = 0;
-                                    M2C_FIELD(temp_v1_8, s16 *, 8) = 0;
-                                    var_s3_2 += 4;
-                                    var_a1 += 0x40;
-                                    M2C_FIELD(temp_v1_8, s32 *, 0xC) = temp_a0;
-                                    M2C_FIELD(temp_v1_8, s16 *, 0xA) = (s16) ((s32) (var_f20 * (f32) M2C_FIELD(D_8002C1B0, u8 *, 0x35)) << 6);
-                                    var_s5 -= spF7;
-                                } while (var_s3_2 < var_s7);
-                            }
-                            spF8[0] += 1;
-                            func_80222D10(temp_s2, var_s7, 4, D_8002C1B0, arg0 + 0x54);
-                            var_f23 += (f32) (0x168 / 4);
-                        } while (spF8[0] < 4);
-                    }
-                }
-            }
-        }
-    }
+typedef struct {
+f32 x , y , z ;
+}
+RibbonVec ;
+typedef struct {
+f32 row [ 3 ] [ 3 ] ;
+}
+RibbonMat ;
+typedef struct {
+RibbonVec * points ;
+RibbonVec * angles ;
+}
+RibbonPath ;
+typedef struct {
+s32 count ;
+char pad [ 0x1C ] ;
+RibbonPath * path ;
+}
+RibbonData ;
+typedef struct {
+char pad0 [ 0xC ] ;
+RibbonData * data ;
+char pad10 [ 0x1C ] ;
+f32 extent ;
+f32 length ;
+char pad34 [ 0x20 ] ;
+RibbonVec pos ;
+char pad60 [ 0xC ] ;
+RibbonVec rotation ;
+char pad78 [ 0x14 ] ;
+f32 angle ;
+}
+Ribbon ;
+typedef struct {
+char pad0 [ 0x34 ] ;
+u8 width , height ;
+}
+RibbonTexture ;
+typedef struct {
+s16 x , y , z , flag , s , t ;
+u32 color ;
+}
+RibbonVertex ;
+typedef struct {
+char pad0 [ 0x18 ] ;
+RibbonVec rotation , position ;
+f32 scale ;
+RibbonMat matrix ;
+char pad58 [ 0xC ] ;
+s32 mesh , unk68 , unk6C ;
+u8 alpha ;
+char pad71 [ 0xF ] ;
+s32 material ;
+char pad84 [ 0xC ] ;
+}
+RibbonDraw ;
+extern RibbonVec D_2169F0 ;
+extern RibbonMat D_8002D3C0 ;
+extern RibbonTexture * D_8002C1B0 ;
+extern RibbonTexture D_80036B9C ;
+extern s32 D_8002C844 ;
+RibbonVertex * func_8021E37C ( s32 ) ;
+void func_80222D10 ( RibbonVertex * , s32 , s32 , RibbonTexture * , RibbonVec * ) ;
+void func_80239A94 ( f32 ) ;
+void func_8025DD7C ( RibbonDraw * , s32 , s32 , s32 ) ;
+s32 func_80296738 ( s32 ) ;
+s32 func_802968C0 ( s32 , f32 ) ;
+void func_802A5D00 ( RibbonVec * , RibbonMat * ) ;
+f32 func_802A65D0 ( Ribbon * , f32 , f32 ) ;
+static inline void transform_ribbon_vec ( RibbonVec * out , RibbonVec * in , RibbonMat * mat ) {
+out -> x = in -> x * mat -> row [ 0 ] [ 0 ] + in -> y * mat -> row [ 0 ] [ 1 ] + in -> z * mat -> row [ 0 ] [ 2 ] ;
+out -> y = in -> x * mat -> row [ 1 ] [ 0 ] + in -> y * mat -> row [ 1 ] [ 1 ] + in -> z * mat -> row [ 1 ] [ 2 ] ;
+out -> z = in -> x * mat -> row [ 2 ] [ 0 ] + in -> y * mat -> row [ 2 ] [ 1 ] + in -> z * mat -> row [ 2 ] [ 2 ] ;
+}
+void func_802B50D0 ( Ribbon * ribbon ) {
+RibbonDraw draw ;
+RibbonVec seg [ 2 ] , radial , transformed ;
+RibbonVertex * vertices , * v ;
+RibbonData * data ;
+f32 texHeight , angle , phase , width , t , tStep , phaseStep , radialStep , value ;
+volatile u8 red , green ;
+u8 blue , alpha , alphaStep ;
+volatile u64 unused0 ;
+s32 passes ;
+s32 count , pass , row , vertexCount , color , a ;
+passes = 4 ;
+radial = D_2169F0 ;
+draw . position = ribbon -> pos ;
+draw . mesh = func_802968C0 ( 0x20 , 0.0f ) ;
+draw . rotation . x = 0.0f ;
+draw . rotation . y = * ( f32 * ) 0x216ACC ;
+draw . rotation . z = ribbon -> angle ;
+draw . unk6C = 0xc ;
+draw . unk68 = 0 ;
+value = ribbon -> length * * ( f32 * ) 0x216AD0 / ribbon -> extent ;
+if ( ! ( * ( f32 * ) 0x216AD4 <= value ) ) a = ( s32 ) value ;
+else a = ( s32 ) ( value - * ( f32 * ) 0x216AD4 ) | 0x80000000 ;
+draw . alpha = a ;
+texHeight = * ( f32 * ) 0x216AD8 ;
+draw . material = func_80296738 ( D_8002C844 ) ;
+draw . scale = func_802A65D0 ( ribbon , texHeight , 0.95f ) ;
+func_802A5D00 ( & ribbon -> rotation , & draw . matrix ) ;
+func_8025DD7C ( & draw , 2 , 6 , - 1 ) ;
+draw . rotation . z = 0.0f ;
+func_802A5D00 ( & ribbon -> rotation , & draw . matrix ) ;
+if ( ribbon -> length <= 0.0f ) return ;
+vertices = func_8021E37C ( 0x190 ) ;
+if ( vertices == NULL ) return ;
+data = ribbon -> data ;
+do { count = data -> count ; } while (0);
+if ( count == 0 ) return ;
+if ( count <= 0 ) return ;
+red = 0xA0 ;
+green = 0x13 ;
+phaseStep = 360 / passes ;
+blue = 0xFF ;
+tStep = texHeight / count ;
+alphaStep = draw . alpha / count ;
+radialStep = 80 / count ;
+D_8002C1B0 = & D_80036B9C ;
+phase = ribbon -> angle + ribbon -> angle ;
+pass = 0 ;
+if ( passes != 0 ) {
+width = * ( f32 * ) 0x216ADC ;
+do {
+angle = phase ;
+t = 0.0f ;
+radial . x = 0.0f ;
+alpha = draw . alpha ;
+func_80239A94 ( phase ) ;
+vertexCount = 0 ;
+for ( row = 0 ;
+row < count - 1 ; row ++, t += tStep, vertexCount += 4) {
+radial . x += radialStep ;
+if ( row == 0 ) {
+transform_ribbon_vec ( & transformed , & radial , & D_8002D3C0 ) ;
+do { func_802A5D00 ( & data -> path -> angles [ 0 ] , & draw . matrix ) ; } while (0);
+transform_ribbon_vec ( & seg [ 0 ] , & transformed , & draw . matrix ) ;
+seg [ 0 ] . x += data -> path -> points [ 0 ] . x - ribbon -> pos . x ;
+seg [ 0 ] . y += data -> path -> points [ 0 ] . y - ribbon -> pos . y ;
+seg [ 0 ] . z += data -> path -> points [ 0 ] . z - ribbon -> pos . z ;
+}
+else {
+seg [ 0 ] = seg [ 1 ] ;
+}
+angle += 360 / count ;
+func_80239A94 ( angle ) ;
+transform_ribbon_vec ( & transformed , & radial , & D_8002D3C0 ) ;
+do { func_802A5D00 ( & data -> path -> angles [ row + 1 ] , & draw . matrix ) ; } while (0);
+transform_ribbon_vec ( & seg [ 1 ] , & transformed , & draw . matrix ) ;
+seg [ 1 ] . x += data -> path -> points [ row + 1 ] . x - ribbon -> pos . x ;
+seg [ 1 ] . y += data -> path -> points [ row + 1 ] . y - ribbon -> pos . y ;
+seg [ 1 ] . z += data -> path -> points [ row + 1 ] . z - ribbon -> pos . z ;
+{
+RibbonVertex * q0 ;
+q0 = & vertices [ vertexCount + 0 ] ;
+{
+}
+q0 -> x = seg [ 0 ] . x ;
+{ RibbonVertex *__fence_q0; do { __fence_q0 = q0; } while (0); __fence_q0 -> y = seg [ 0 ] . y + width ; }
+q0 -> z = seg [ 0 ] . z ;
+{
+RibbonVertex * q1 ;
+q1 = q0 + 1 ;
+q1 -> x = seg [ 0 ] . x ;
+q1 -> y = seg [ 0 ] . y - width ;
+q1 -> z = seg [ 0 ] . z ;
+{
+RibbonVertex * q2 ;
+q2 = q0 + 2 ;
+q2 -> x = seg [ 1 ] . x ;
+q2 -> y = seg [ 1 ] . y - width ;
+q2 -> z = seg [ 1 ] . z ;
+{
+RibbonVertex * q3 ;
+q3 = q0 + 3 ;
+{
+{
+{
+q3 -> x = seg [ 1 ] . x ;
+}
+}
+}
+{
+q3 -> y = seg [ 1 ] . y + width ;
+}
+{
+{
+{
+q3 -> z = seg [ 1 ] . z ;
+}
+}
+}
+}
+}
+}
+}
+}
+if ( vertexCount != 0 ) {
+vertices [ 0 ] . flag = 0 ;
+vertices [ 0 ] . s = 0 ;
+vertices [ 0 ] . t = ( s32 ) ( t * D_8002C1B0 -> height ) << 6 ;
+vertices [ 0 ] . color = alpha ;
+vertices [ 1 ] . flag = 0 ;
+vertices [ 1 ] . s = D_8002C1B0 -> width << 6 ;
+vertices [ 1 ] . t = ( s32 ) ( t * D_8002C1B0 -> height ) << 6 ;
+vertices [ 1 ] . color = alpha ;
+alpha -= alphaStep ;
+t += tStep ;
+color = ( red << 24 ) + ( green << 16 ) + ( blue << 8 ) + alpha ;
+vertices [ 2 ] . flag = 0 ;
+vertices [ 2 ] . s = D_8002C1B0 -> width << 6 ;
+vertices [ 2 ] . t = ( s32 ) ( t * D_8002C1B0 -> height ) << 6 ;
+vertices [ 2 ] . color = color ;
+vertices [ 3 ] . flag = 0 ;
+vertices [ 3 ] . s = 0 ;
+vertices [ 3 ] . t = ( s32 ) ( t * D_8002C1B0 -> height ) << 6 ;
+vertices [ 3 ] . color = color ;
+}
+for ( row = 4 ;
+row < vertexCount ;
+row += 4 ) {
+color = ( red << 24 ) + ( blue << 8 ) + ( green << 16 ) + alpha ;
+{
+RibbonVertex * q0 ;
+q0 = & vertices [ row ] ;
+q0 -> t = ( s32 ) ( t * D_8002C1B0 -> height ) << 6 ;
+q0 -> flag = 0 ;
+{
+q0 -> s = 0 ;
+}
+q0 -> color = color ;
+{
+RibbonVertex * q1 ;
+q1 = q0 + 1 ;
+q1 -> s = D_8002C1B0 -> width << 6 ;
+q1 -> flag = 0 ;
+q1 -> t = ( s32 ) ( t * D_8002C1B0 -> height ) << 6 ;
+q1 -> color = color ;
+t += tStep ;
+{
+RibbonVertex * q2 ;
+q2 = q0 + 2 ;
+q2 -> flag = 0 ;
+q2 -> s = D_8002C1B0 -> width << 6 ;
+q2 -> t = ( s32 ) ( t * D_8002C1B0 -> height ) << 6 ;
+q2 -> color = color ;
+{
+RibbonVertex * q3 ;
+q3 = q0 + 3 ;
+{
+{
+{
+q3 -> flag = 0 ;
+}
+}
+}
+{
+{
+{
+q3 -> s = 0 ;
+}
+}
+}
+{
+{
+{
+q3 -> t = ( s32 ) ( t * D_8002C1B0 -> height ) << 6 ;
+}
+}
+}
+{
+{
+{
+q3 -> color = color ;
+}
+}
+}
+}
+}
+}
+}
+alpha -= alphaStep ;
+}
+pass ++ ;
+blue = 0xFF ;
+func_80222D10 ( vertices , vertexCount , 4 , D_8002C1B0 , & ribbon -> pos ) ;
+phase += phaseStep ;
+} while ( pass < passes ) ;
+}
 }

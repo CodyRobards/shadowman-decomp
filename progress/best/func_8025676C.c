@@ -129,7 +129,6 @@ s32 __repair_phase_i;
     f32 minSpeed;
     f32 slowDown;
     f32 period;
-    f32 mark;
 
     PuzzleModel *keepPlatform;
     switch (state->mode) {
@@ -233,13 +232,13 @@ s32 __repair_phase_i;
             model->command = 0;
         }
         {
-            f32 cur;
-            do { cur = state->speed; } while (0);
-            if (cur < PUZZLE_FLOAT(0x20371C)) {
-                f32 next = cur + D_80074BC0 * PUZZLE_FLOAT(0x203720);
-                state->speed = next;
-                if (PUZZLE_FLOAT(0x20371C) < next) {
-                    state->speed = PUZZLE_FLOAT(0x20371C);
+            f32 currentSpeed = state->speed;
+            f32 maxSpeed = PUZZLE_FLOAT(0x20371C);
+            if (currentSpeed < maxSpeed) {
+                currentSpeed += D_80074BC0 * PUZZLE_FLOAT(0x203720);
+                state->speed = currentSpeed;
+                if (maxSpeed < currentSpeed) {
+                    state->speed = maxSpeed;
                 }
             }
         }
@@ -325,27 +324,52 @@ s32 __repair_phase_i;
             effect->owner = object;
             effect->unk18 = initial;
             effect->unk48 = initial;
-            effect->oldPos.x = effect->pos.x;
-            effect->oldPos.y = effect->pos.y;
-            effect->oldPos.z = effect->pos.z;
-            effect->pos.x = state->pos.x;
-            effect->pos.y = state->pos.y;
-            state->effect = effect;
-            effect->owner = object;
-            effect->type = 6;
-            effect->unk10 = PUZZLE_FLOAT(0x203740);
-            effect->unk14 = PUZZLE_FLOAT(0x20373C);
+            effect->oldPos.x = prevX;
+            effect->oldPos.y = prevY;
+            effect->oldPos.z = prevZ;
+            x = state->pos.x;
+            effect->pos.x = x;
+            y = state->pos.y;
+            effect->pos.y = y;
+            z = state->pos.z;
+            decay = PUZZLE_FLOAT(0x20373C);
+            scale = PUZZLE_FLOAT(0x203740);
+            *(volatile s16 *)&effect->type = 6;
+            effect->unk10 = scale;
+            effect->unk14 = decay;
             effect->red = 255;
             effect->green = 255;
             effect->blue = 255;
+            effect->pos.z = z;
         }
     }
     if (effect != NULL) {
         effect->stamp = D_80069738 + 1;
         if (state->mode != 3) {
-            effect->red = (u32)state->brightness;
-            effect->green = (u32)state->brightness;
-            effect->blue = (u32)state->brightness;
+            {
+                f32 value = state->brightness;
+                f32 limit = PUZZLE_FLOAT(0x203744);
+                u32 t;
+                if (!(limit <= value)) t = (s32)value;
+                else t = (s32)(value - limit) | 0x80000000;
+                effect->red = t;
+            }
+            {
+                f32 value = state->brightness;
+                f32 limit = PUZZLE_FLOAT(0x203748);
+                u32 t;
+                if (!(limit <= value)) t = (s32)value;
+                else t = (s32)(value - limit) | 0x80000000;
+                effect->green = t;
+            }
+            {
+                f32 value = state->brightness;
+                f32 limit = PUZZLE_FLOAT(0x20374C);
+                u32 t;
+                if (!(limit <= value)) t = (s32)value;
+                else t = (s32)(value - limit) | 0x80000000;
+                effect->blue = t;
+            }
             state->brightness -= (f32)D_80052770[1];
             do { do { limit2 = 0.0f; } while (0); } while (0);
             if (state->brightness <= limit2) {

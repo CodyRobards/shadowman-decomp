@@ -1,24 +1,24 @@
-/* adapted from similar verified C in func_8028E3E8 in Shadowman (matched), with its names changed by decompdecomp */
-typedef struct { f32 x, y, z; } Vec3_8028E3E8;
+typedef struct { f32 x, y, z; } Vec3_8027AAB0;
 typedef struct {
     u8 pad00[0xC];
     f32 vx, vy, vz;
     u8 pad18[0x1C];
     f32 mtx[3][3];
-} Obj_8028E3E8;
+} Obj_8027AAB0;
 
 void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_8023B094(void *);
 void func_80276EC0(f32, f32, f32, s32);
 extern s32 D_80052774;
-extern Obj_8028E3E8 *D_8006A4FC;
+extern Obj_8027AAB0 *D_8006A4FC;
 
 void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 vx, vy, vz;
     f32 sumX, sumY, sumZ;
-    Vec3_8028E3E8 accel;
+    Vec3_8027AAB0 accel;
     f32 frames;
     f32 i;
+    f32 temp;
 
     vx = D_8006A4FC->vx;
     vy = D_8006A4FC->vy;
@@ -27,7 +27,7 @@ void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     func_8023A0DC(arg0, arg1, arg2, &accel, D_8006A4FC->mtx);
     sumZ = sumX = sumY = 0.0f;
     frames = D_80052774;
-    for (i = 0.0f; i < frames; i += *(f32 *)0x2144C0) {
+    for (i = 0.0f; i < frames; i += 1.0f) {
         vx += accel.x * *(f32 *)0x2144BC;
         vx *= arg3;
         vy += accel.y * *(f32 *)0x2144BC;
