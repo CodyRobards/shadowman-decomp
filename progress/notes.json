@@ -94376,15 +94376,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:824c7c30394403d4185ec31395b1e24c4aee16b1c6295640b48c7e8b480599bd"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Session note: I compiled a stub by mistake (score 100160), not the real candidate, so this session adds no measured evidence about the draft. Saved best 22949 (revision 17414476e46b) was restored from saved_best. The saved draft still fails to compile (SN64 exit 33; undeclared D_80036B9C and D_800373B8). Next step: compile the saved_best source as-is, fix the undeclared-symbol error first, then check the 0x217DD0 setup loop diff.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796231499.3303003,
-  "score_before": 100160,
-  "score_after": 100160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
   "function": "func_802ADE84",
   "text": "Candidate revision 7f2499ac2a7246891246 remains 2685/3000. Typed D_8007DB78+0x14 as f32; score/diff unchanged and warning reports incompatible pointer type. Tried try_local_repairs variants goto_loop_invariants, direct_compound_store, shared_assignment_inline; all three remain 2685 with zero displayed mismatch rows changed. Next experiment: inspect the first divergent block near row 30 using get_assembly(focus=mismatch), focusing on target c.le.s $f1,$f0 and integer stack load/store at 0x28 versus candidate float stack operations. Change one structural or call signature detail and compile.",
   "by": "codex-gpt-6-luna-low-21",
@@ -123434,14 +123425,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f1240ea4a1583a65d21bff61f47e02912d712d892151bf981d136d78266f2fb8"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Literal-float source is the route to 0 here: the overlay's pool is raw (lui 0x21/lwc1 0x7dXX), absolute *(f32*)0x217XXX reads change the allocation (raw 10350). With float literals and plain (u32)/(f32) casts the app scores ~150 per pool row while lengths differ, so judge locally: score minus 150 x pool rows. Best literal source reaches 48 real differing rows (local raw 13406, corrected 1106) with -mno-check-zero-division. Steps that each helped: draw loop with its own u32 counter and own 2^31/5.0 locals; timer block written `if (ring->count != 0) { if (ring->count < 15) { ring->count++; ring->timer = 40 / ring->count; } }`; setup `ring->timer = 40.0f` before `ring->count++` (gives count+1 from the register); the height update reading D_800373B8[(ic+1)%3] twice instead of a temp; transform loop reads `p = &spA0[jj]; x = p->x; ...` reusing p (87->62 rows), stores `q = &spE0[jj]; q->x = ...` (->55). Left: the target hoists sp+0x30 (frame base) and adds 0x70 per iteration (ours hoists sp+0xa0); model loop outer counter must be $s1 and inner $s2 (ours swapped: inner 13 refs/116 live outranks outer 10/149); obj%3 magic in $v1 with `move s0,v0` after lui/ori; first-branch counter in $s1; colour alpha conversion mfc1 into $v0 not $v1. decomp-repair element_run_pointer (PR 2844) proposes the transform-loop steps.",
-  "by": "RR.manual-2c0d2500707e4ae5",
-  "created_at": 1796793423.897975,
-  "score_before": 18071,
-  "score_after": 4400
- },
- {
   "function": "func_802249B0",
   "text": "The saved best (1470, m2c-style C) does compile. With `return 1;` at the end it still scores 1470, and the remaining diff is almost all FP register allocation. The target gives the screen params (cam+0xCC/D4/E0/E4) f23-f26 and the matrix/aspect f12-f22; the candidate swaps those priorities. Plus one control-flow bit: the target branches `bc1f` to the div.s with `mtc1 zero` + `j` in the fallthrough, while the candidate hoists `mtc1 zero` before the branch (jump.c if-conversion). Swapping the if/else arms, using a ternary, or writing `>=` gives the same result or worse (1470/1470/1475). local_repairs (statement merge) gives 2817. A hand-written struct version (XformVtx {x,y,z,flags} / SVec3 / cam struct, natural for loops) scored 3707: wrong output giv base (+4 instead of +0xC) and frame 0x38 vs 0x40 (it misses the f27 save used as the trunc temp). Next step: in the saved best, move the screen-param loads (temp_fs3..temp_fs1f) to the top of the function before the matrix loads, to see whether global alloc priority flips.",
   "by": "claude-opus-5-5-high-1",
@@ -128374,15 +128357,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:11cb364424182c1645933c12e54972b9ec37daca8741b8a96b17a27c2a596f51"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Budget exhausted; released automatically with best saved at revision e0bd73c81ca0d823871a (if/else tail form, 5664 rechecked under current inputs; historical best 4400 was the same source shape under different header inputs). Verified: early-return form scores 6704, if/else form (func_802BA2B0 call at end, target beqz $v0 to +0xf54) scores 5664. Target locals sit at their m2c-named offsets (sp30@0x30, sp60@0x60, sp120@0x120, sp178@0x178; frame >=0x1f8); ours start 0x34-0x40 higher (54 stack rows) \u2014 local block ordering/type sizes need work. Two div sites emit break 7 traps the target lacks (divmodsi4 zero-check template, flag-profile issue, not C spelling). ring->count++ compiles as addiu $v0,$zero,1 (GCC propagates the count==0 test); target keeps addiu $v0,$v0,1. Untested Next step: reorder/shrink the local block so sp30 lands at sp+0x30 and the f64 d / spill scalars fill 0x00-0x30 like the target, then recheck the count++ site. Tried: try_local_repairs variants (sp160 store reorder 5894 worse; count>i and OR-swap equal).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796884696.204583,
-  "score_before": 4400,
-  "score_after": 4400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
   "function": "func_802AA760",
   "text": "Best 120 (rev 32c105c7cbeda47e211a): inline `position.y += F(0x216480); spread_1 = F(0x216480);` fixed first reorder (was 200). Remaining 4 reordered rows: target loads F(0x21648C) into $f12 right after velocity.y add.s, before started/delay/timer stores; candidate loads it just before func_80299D50 call. My follow-up full-source compile scored 2370 due to a typo (duplicated func_8022EC3C prototype, dropped func_8022EBE8) \u2014 ignore it.\nc648c temp assignment after velocity.y (in typo'd compile)\n2370 from typo, inconclusive",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -128928,14 +128902,6 @@
   "score_before": 2167,
   "score_after": 1160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
- },
- {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Huge function, best 4400 after 2231 recorded trials. Current candidate rev ce027d0464e0002bf652. Prior handoff idea: make loop-4 conversion limit explicit named variable loaded at pass start (target loads into $f22 there), then manual conversion. Declaration order tested no effect.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796888408.7819207,
-  "score_before": 4400,
-  "score_after": 4400
  },
  {
   "function": "func_802548FC",
@@ -132970,14 +132936,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved 4400 candidate (rev ce027d04) still reads float constants through raw `*(f32 *)0x217XXX` casts. The earlier handoff says real float literals, with plain (u32)/(f32) casts, are the route to 0. They bring the diff to about 48 real rows, and the score reads about 150 per pool row too high while the literal-pool lengths differ. Next step: convert every `*(f32 *)0x217XXX` read to a float literal (values come from the ROM overlay pool at 0x217DD0..0x217E80), compile, and judge locally as score minus 150 x pool rows. Then fix the remaining rows with the u32 temp in the float-to-u32 conversions and a named loop-limit variable, as in the earlier handoff.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796964573.7210903,
-  "score_before": 4400,
-  "score_after": 4400
- },
- {
   "function": "func_802BC4F0",
   "text": "Current profile rechecks the diagnostic abs.so replacement at 200, one opcode. The sound sqrt version is revision dacfff4e7c5c181b2782 (965) and has a NaN guard and runtime fallback. The compiler/profile experiment interface is not exposed in this session.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -135008,15 +134966,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:bc096c44d5c4f6fe5caf80f1e3c3546758fb8bb171933a2667cf73cce07ca823"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Profile probe: this saved C scores 3650 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 4250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797053773.2925954,
-  "score_before": 4250,
-  "score_after": 3650,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
   "function": "func_802AB484",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 28987 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 40016 under its own settings (the saved C: 9605); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -135524,15 +135473,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:72069627a02a56cb7320aa986c417246cfbdc65aa07ca44c65049a06db16eb14"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Profile probe: this saved C scores 3015 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797130268.0501297,
-  "score_before": 3615,
-  "score_after": 3015,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
   "function": "func_8029842C",
   "text": "Profile probe: this saved C scores 470 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 1655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -135555,14 +135495,6 @@
   "created_at": 1797188250.6495078,
   "score_before": 2220,
   "score_after": 1620
- },
- {
-  "function": "func_802B87E8",
-  "text": "Profile probe: this saved C scores 3010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797189261.0203252,
-  "score_before": 3610,
-  "score_after": 3010
  },
  {
   "function": "func_802D1180",
@@ -139118,14 +139050,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Extremely large function (frame 496), worked by ~13 agents/300+ attempts. Best on project profile (sn-n64-281 -O2 WITH zero-div checks) is 3610 at revision 6fd93dce307dbe919793. A 3010 score exists only under non-project flag -mno-check-zero-division; the many % ops (mod 360/3/50/10, 40/n, n/count) trigger divmodsi4 guards that cannot be removed from C under -O2 per accepted knowledge. Source believed semantically correct; remaining diff is largely instruction scheduling/register allocation across huge call-rich blocks. Try_local_repairs reports 32+ known proposals but discovery paused at generation budget; cached stages resume next pass. Recent single-change trials all worse or identical: u32 cnt temp (3765), inverting 0x217E20<=lim (4035), inverting lm<=e (4160).",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797503967.2007847,
-  "score_before": 3010,
-  "score_after": 3010
- },
- {
   "function": "func_8028DEC0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not stalled on C. Target is 64 insns with a bare `div $zero,$v0,$v1` (divisor lhu from p+0x94, a runtime u16). Project profile sn-n64-281 -O2 always inserts signed-div guards (bnez/nop/break 7 + INT_MIN/-1 checks) = 9 extra insns; the other 15 diff rows are FPR/store reorderings cascading from that control flow. Exact matching (score 255) requires -mno-check-zero-division, which is unavailable: this CLI has NO suggest/try_compiler/search_flags/compiler_experiments tools. Best under project profile = 1155. Prior agents tried 23 permutations, 11 patches, 10 local repairs, all unchanged or worse. Do not retry C tweaks here.",
   "by": "opencode-hy4-flash-12",
@@ -141590,15 +141514,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:3ebd7df8287203312c732d6c5a71a37f9a625382ea520c6334ca62e945d24368"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Focused run: rechecked saved C 6fd93dce307dbe919793 at 3010 on the existing sn-n64-281 -mno-check-zero-division profile. Six branch orientations worse (3495, 3700, 3575, 4825, 12310, 4190). Separate growth count 3165, separate null-model bound and model conversion 3075, separate render vertex counter 3010, direct render coordinate reads 4723, split byte conversion OR and shared render zero 3080. Target spills sp+0x30 at sp+0x19c, then adds vertex byte offset and 0x70/0xb0 for pre/post-transform vectors. Final hypothesis is a shared padded stack aggregate with the matching relative field offsets.",
-  "by": "codex-gpt-6.2-sol-high-40",
-  "created_at": 1797637120.8157225,
-  "score_before": 3010,
-  "score_after": 3010,
-  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
   "function": "func_80237B58",
   "text": "Focused run best verified so far 2092 (91.7%), revision 7be205e0f12a02799c5f, unchanged sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math. Keep volatile delta stores, struct copy of the position, typed RGB sums, distinct transform/RGB pointers, and pre-decrement guards. Revision 42e5055931e31260fedb (2100) recovered the 0x98 frame and 7 FP saves by moving unity and inverse length across both transform calls, at the cost of placing those computations earlier than ROM. Register asm was rejected. -fno-cse-follow-jumps -fno-cse-skip-blocks was neutral on rev f103a06a060dc13ef12b. Next investigate loop allocator lifetimes for unity and reciprocal while preserving post-transform placement, then first projection branch delay slot (z stack store) and radius/length FP register reuse.",
   "by": "codex-gpt-6.2-sol-high-45",
@@ -142465,14 +142380,6 @@
   "score_after": 1620
  },
  {
-  "function": "func_802B87E8",
-  "text": "Profile probe: this saved C scores 3010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797189261.0203252,
-  "score_before": 3610,
-  "score_after": 3010
- },
- {
   "function": "func_802D1180",
   "text": "Profile probe: this saved C scores 625 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (34 functions of this project were built with it), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -142887,14 +142794,6 @@
   "created_at": 1797188250.6495078,
   "score_before": 2220,
   "score_after": 1620
- },
- {
-  "function": "func_802B87E8",
-  "text": "Profile probe: this saved C scores 3010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797189261.0203252,
-  "score_before": 3610,
-  "score_after": 3010
  },
  {
   "function": "func_802D1180",
@@ -145230,15 +145129,6 @@
   "score_before": 135905,
   "score_after": 135905,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f33506352d2e162047f82d4cfc21a881314e93da4db63758b2fb27d6fcf1af1f"
- },
- {
-  "function": "func_802B87E8",
-  "text": "Candidate bb866163164a3258314f compiles at 34876 (65.2%); retained the fix `u8 sp[360]` from 416, which brings frame from -0x228 to the exact target -0x1f0 and improved score. Replacing both m2c `(second half of f64)` placeholders with explicit casts allowed compilation; candidate still has .rdata+0/8 unresolved linker warnings and many register/FP/stack differences. A 416-byte pad did not change score. Next step: inspect/reconstruct the double constants causing .rdata relocations and try local type/lifetime repairs for the f64-to-f32 conversion paths, preserving the 360-byte pad.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795547079.6664402,
-  "score_before": 34992,
-  "score_after": 34876,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
  },
  {
   "function": "func_802ABC34",
@@ -148278,14 +148168,6 @@
   "score_before": 74205,
   "score_after": 74205,
   "handoff_inputs": "53dedb70c952fe247a74be46489ba368c0615770ffeb633ee95101ae70b9d73f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
- },
- {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the claimed candidate (saved score 34876, from a prior agent) is a 4012-byte m2c draft with unresolved placeholders, so I did not compile it. Its body is three loops (per-particle init at 0x170/0x1B0 blocks, sp30/sp40/sp50 float-vector setup, and a 0x80-byte copy/transform loop with sp160 byte table). Next step: restore the saved best with get_candidate(base=\"saved_best\"), then split the function into helpers (first init loop, then the spA0 block) and compile each separately before touching the whole thing.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795880134.9891696,
-  "score_before": 30819,
-  "score_after": 30819
  },
  {
   "function": "func_802BE3D8",
@@ -151766,14 +151648,6 @@
   "score_after": 10255
  },
  {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: no compile or edit in this session. Handed back to avoid holding the claim. Candidate revision 17414476e46b2e6542ef does not compile (SN64 exit 33), and it references undeclared D_80036B9C and D_800373B8 (in the first 4 KB of the function's data). Start by fixing the compile error, then check the first loop (0x217DD0 setup, 15-iteration init). Do not rely on the candidate's notes without recompiling.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796231050.2944303,
-  "score_before": 22949,
-  "score_after": 22949
- },
- {
   "function": "func_80251EAC",
   "text": "Saved candidate remains a machine-draft stub because jump-table data jtbl_2032D8 is absent; draft explicitly says import the table bytes (memory_regions.json for overlay) and regenerate. Rechecked score 33980; tried local variants symbol_address_local, wide_local_to_halfword, renamed_callee_refresh, field_struct_view; none improved (some equal/worse). No source change can resolve missing switch cases. Next step: locate/import jump-table bytes for overlay and regenerate this function; then compile the real switch.",
   "by": "codex-gpt-6-luna-low-21",
@@ -152340,15 +152214,6 @@
   "score_before": 39559,
   "score_after": 18626,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:055389ff63178ebe05be65efb7a9fd7a208d15d8f31f4424dfb6795c5063dbb9"
- },
- {
-  "function": "func_802B87E8",
-  "text": "Revision 0542b19018209075352b, score 19051. Matched callee confirms func_8022EBE8(f32); removing the three phantom second arguments and using D_00212078 restored compilation at 19119. Making sp70 a 12-byte vector improved to 19051. Making sp178 a 12-byte vector alone tied 19119 on the pre-sp70 baseline. Tool auto-released after two variants. Next step: on the retained sp70 revision change s32 sp178 to f32 sp178[3], s32 *sp198 to f32 *sp198, and &sp178 to sp178. Target passes a 12-byte buffer and this may close another 0x10 of the frame gap. Later use actual spA0/spE0 addresses for the transform (sp19C arithmetic addresses outside sp30); target arg2 position copy uses lw/sw, and D_800373B8 is a float table (lwc1).",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796261543.046317,
-  "score_before": 22949,
-  "score_after": 19051,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
  },
  {
   "function": "func_8026BA68",
@@ -157559,15 +157424,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d6f1aa0ce362cc1bf6dda985cd66159470c112f18ca1e1604e32024a972d59ac"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Best 18347 (81.7%), rev 1763288136915760ddad. Gains: declared D_00212078 extern char[] (compile fix); in first do/while, `var_s0 = temp_v0 + (var_s3 * 0xC);` at loop top (and keep var_s0 += 0xC removed or redundant) cut the +0xC4 strength reduction (18777->18347). Still: frame 0x1e8 vs target 0x1f0 (8 bytes short; widening sp30/40/50 to [4], sp178 to s32[3] changed nothing); temp_v0 should live in $s5 (target: move $s5,$v0 after beqz) and loop counter $s3 / mult const in $s2; u32->f64 conversions emit own .rdata constants (0x217DE0, 0x217E00 doubles) so linker notes remain. Next step: remove the now-redundant `var_s0 += 0xC;` and also derive var_s1 from var_s3*4 so s0/s1 pointers don't both need counters; then hunt the missing 8-byte local (maybe an f64 temp spilled).",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543390.5475678,
-  "score_before": 18777,
-  "score_after": 18347,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
   "function": "func_8026BA68",
   "text": "Stub only (best 92920, ~93k diff points): the 29-case switch (jtbl_20E360, sltiu bound 0x1D on D_8002DBD0[arg0].type-2) was never written, so every arm is missing. A match needs a full rewrite of the arms. The code is 957 insns with many arms that call func_8029BF00, func_8011BA20, func_8023E724, func_8029FB2C, func_80299D50 and func_8022EC3C. Arm 1 (first case) reads D_8007DB78[arg0+0x48] and the pointer at D_8007DB78+arg0*4+0x38. Arm 2 is the func_80113AD0 %10 >= 8 effect spawner. Every arm falls through to the common tail at func_8026C8EC/C8F0. The switch cases should be written in ROM order, with a plain break in each arm and the tail after the switch. Don't use the inline_fn/volatile/__repair_rows stub; it is only a score-gaming artifact.\nPrevious attempts only reproduced the dispatch prologue and tail, never the arms\nNo arm bodies exist in any candidate",
   "by": "claude-sonnet-high-1",
@@ -157600,14 +157456,6 @@
   "created_at": 1796543912.720575,
   "score_before": 22605,
   "score_after": 22605
- },
- {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I stopped because the session's context allowance is nearly used. Best remains 18347 (81.7%), rev 1763288136915760ddad. The earlier handoff still stands: the frame is 0x1e8 against the target's 0x1f0, and `temp_v0` should live in a callee-saved register across the loops. Next step: compare the stack slots of sp30/sp40/sp50/sp178/sp188 against the target's spill offsets with last_diff(focus=stack), and add one 8-byte local at the right slot (e.g. a dummy f32[2] between sp188 and sp198).",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543920.2245288,
-  "score_before": 18347,
-  "score_after": 18347
  },
  {
   "function": "func_8026BA68",
@@ -157692,14 +157540,6 @@
   "created_at": 1796544849.5383387,
   "score_before": 22605,
   "score_after": 22605
- },
- {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled again; 4KB function at 18347 (81.7%), rev 1763288136915760ddad. Frame 0x1e8 vs target 0x1f0; temp_v0 should live in a callee-saved register across loops. Next step: replace the goto loop_23/loop_57 with real for/do-while loops and remove the m2c *(f32*)0x217xxx raw-address constants (declare as extern floats/ a rodata base) to fix frame size.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544857.752633,
-  "score_before": 18347,
-  "score_after": 18347
  },
  {
   "function": "func_8026BA68",
@@ -159606,14 +159446,6 @@
   "score_after": 1620
  },
  {
-  "function": "func_802B87E8",
-  "text": "Profile probe: this saved C scores 3010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064773253",
-  "created_at": 1797189261.0203252,
-  "score_before": 3610,
-  "score_after": 3010
- },
- {
   "function": "func_802D1180",
   "text": "Profile probe: this saved C scores 625 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (34 functions of this project were built with it), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064773531",
@@ -160520,15 +160352,6 @@
   "created_at": 1797919704.413352,
   "score_before": 725,
   "score_after": 620
- },
- {
-  "function": "func_802B87E8",
-  "text": "Saved 1351 from 2287 on unchanged SN64 profile by assigning p=&spA0[j] before x,y,z reads. Explicit alpha conversions using lm with b before t2 fix constant loads but score 1481 combined. Padded frame alone 5754, growth ic 2462, common n_b1 scratch 2572. Target hoists sp+0x30 then adds j*12 and 0x70/0xb0, candidate hoists sp+0xa0. Try pointer-based input/output with shared frame. Model conversion still needs v1 to s3 copy.",
-  "by": "codex-gpt-6.3-astra-high-132",
-  "created_at": 1797923438.9972548,
-  "score_before": 2287,
-  "score_after": 1351,
-  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
  },
  {
   "function": "func_8029F6F8",
@@ -161870,15 +161693,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Released offline claim after saving improved old source.",
-  "by": "you",
-  "created_at": 1798334546.8391247,
-  "score_before": 3010,
-  "score_after": 670,
-  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
   "function": "func_8028C94C",
   "text": "Released offline session claim to continue Phase 3 work later.",
   "by": "you",
@@ -161895,24 +161709,6 @@
   "score_before": 450,
   "score_after": 410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5717b0654e85fe2982c7d13b02e3a92d9c1d0164b7a80cb3bfbe56974cd0684c"
- },
- {
-  "function": "func_802B87E8",
-  "text": "585 reverified sn-n64-281 -mno-check-zero-division. ROM link diagnostics confirm 217E60=0.2f, 217E5C=10.f; baseline implicit alpha casts wrongly map 2^31 at 217E60 instead of 217E58. Explicit split both casts with lm then lim then t2 scores 825, shared zero 1020. Direct literals 10.f and 0.2f at uses with implicit casts clear data diagnostic but score 1030. First loop counter reuse ic/j/n_b1 scores 1500/1525/1575. Next explore literal pool order and loop-invariant hoisting.",
-  "by": "codex-gpt-6.3-astra-high-230",
-  "created_at": 1798341840.9366913,
-  "score_before": 585,
-  "score_after": 585,
-  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
-  "function": "func_802B87E8",
-  "text": "Focused rerun reverified saved best 585 under sn-n64-281 with -mno-check-zero-division. 1003 instructions; first loop s1/s2/s3 carrier cycle and rendering FPU carrier permutation remain. Direct 10.0f/0.2f at use sites with implicit alpha conversions clears all constant-pool diagnostics, score 1030; preloading those same literals restores the pool-order diagnostic. Explicit threshold 0x217E58 with first-loop a1 reuse scores 850 and clears data diagnostics but perturbs early FPU registers and alpha MFC1/OR scheduling. Explicit independent height induction with existing i scores 755: moves magic divisor into correct s2 but swaps height and count and places their init moves in the wrong order.",
-  "by": "codex-gpt-6.2-sol-high-113",
-  "created_at": 1798342019.2888193,
-  "score_before": 585,
-  "score_after": 585,
-  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
  },
  {
   "function": "func_8023567C",
@@ -162405,5 +162201,227 @@
   "score_before": 4359,
   "score_after": 4359,
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Session note: I compiled a stub by mistake (score 100160), not the real candidate, so this session adds no measured evidence about the draft. Saved best 22949 (revision 17414476e46b) was restored from saved_best. The saved draft still fails to compile (SN64 exit 33; undeclared D_80036B9C and D_800373B8). Next step: compile the saved_best source as-is, fix the undeclared-symbol error first, then check the 0x217DD0 setup loop diff.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796231499.3303003,
+  "score_before": 100160,
+  "score_after": 100160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Literal-float source is the route to 0 here: the overlay's pool is raw (lui 0x21/lwc1 0x7dXX), absolute *(f32*)0x217XXX reads change the allocation (raw 10350). With float literals and plain (u32)/(f32) casts the app scores ~150 per pool row while lengths differ, so judge locally: score minus 150 x pool rows. Best literal source reaches 48 real differing rows (local raw 13406, corrected 1106) with -mno-check-zero-division. Steps that each helped: draw loop with its own u32 counter and own 2^31/5.0 locals; timer block written `if (ring->count != 0) { if (ring->count < 15) { ring->count++; ring->timer = 40 / ring->count; } }`; setup `ring->timer = 40.0f` before `ring->count++` (gives count+1 from the register); the height update reading D_800373B8[(ic+1)%3] twice instead of a temp; transform loop reads `p = &spA0[jj]; x = p->x; ...` reusing p (87->62 rows), stores `q = &spE0[jj]; q->x = ...` (->55). Left: the target hoists sp+0x30 (frame base) and adds 0x70 per iteration (ours hoists sp+0xa0); model loop outer counter must be $s1 and inner $s2 (ours swapped: inner 13 refs/116 live outranks outer 10/149); obj%3 magic in $v1 with `move s0,v0` after lui/ori; first-branch counter in $s1; colour alpha conversion mfc1 into $v0 not $v1. decomp-repair element_run_pointer (PR 2844) proposes the transform-loop steps.",
+  "by": "RR.manual-2c0d2500707e4ae5",
+  "created_at": 1796793423.897975,
+  "score_before": 18071,
+  "score_after": 4400
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Budget exhausted; released automatically with best saved at revision e0bd73c81ca0d823871a (if/else tail form, 5664 rechecked under current inputs; historical best 4400 was the same source shape under different header inputs). Verified: early-return form scores 6704, if/else form (func_802BA2B0 call at end, target beqz $v0 to +0xf54) scores 5664. Target locals sit at their m2c-named offsets (sp30@0x30, sp60@0x60, sp120@0x120, sp178@0x178; frame >=0x1f8); ours start 0x34-0x40 higher (54 stack rows) \u2014 local block ordering/type sizes need work. Two div sites emit break 7 traps the target lacks (divmodsi4 zero-check template, flag-profile issue, not C spelling). ring->count++ compiles as addiu $v0,$zero,1 (GCC propagates the count==0 test); target keeps addiu $v0,$v0,1. Untested Next step: reorder/shrink the local block so sp30 lands at sp+0x30 and the f64 d / spill scalars fill 0x00-0x30 like the target, then recheck the count++ site. Tried: try_local_repairs variants (sp160 store reorder 5894 worse; count>i and OR-swap equal).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796884696.204583,
+  "score_before": 4400,
+  "score_after": 4400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Huge function, best 4400 after 2231 recorded trials. Current candidate rev ce027d0464e0002bf652. Prior handoff idea: make loop-4 conversion limit explicit named variable loaded at pass start (target loads into $f22 there), then manual conversion. Declaration order tested no effect.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796888408.7819207,
+  "score_before": 4400,
+  "score_after": 4400
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved 4400 candidate (rev ce027d04) still reads float constants through raw `*(f32 *)0x217XXX` casts. The earlier handoff says real float literals, with plain (u32)/(f32) casts, are the route to 0. They bring the diff to about 48 real rows, and the score reads about 150 per pool row too high while the literal-pool lengths differ. Next step: convert every `*(f32 *)0x217XXX` read to a float literal (values come from the ROM overlay pool at 0x217DD0..0x217E80), compile, and judge locally as score minus 150 x pool rows. Then fix the remaining rows with the u32 temp in the float-to-u32 conversions and a named loop-limit variable, as in the earlier handoff.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796964573.7210903,
+  "score_before": 4400,
+  "score_after": 4400
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Profile probe: this saved C scores 3650 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 4250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797053773.2925954,
+  "score_before": 4250,
+  "score_after": 3650,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Profile probe: this saved C scores 3015 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797130268.0501297,
+  "score_before": 3615,
+  "score_after": 3015,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Profile probe: this saved C scores 3010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797189261.0203252,
+  "score_before": 3610,
+  "score_after": 3010
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Extremely large function (frame 496), worked by ~13 agents/300+ attempts. Best on project profile (sn-n64-281 -O2 WITH zero-div checks) is 3610 at revision 6fd93dce307dbe919793. A 3010 score exists only under non-project flag -mno-check-zero-division; the many % ops (mod 360/3/50/10, 40/n, n/count) trigger divmodsi4 guards that cannot be removed from C under -O2 per accepted knowledge. Source believed semantically correct; remaining diff is largely instruction scheduling/register allocation across huge call-rich blocks. Try_local_repairs reports 32+ known proposals but discovery paused at generation budget; cached stages resume next pass. Recent single-change trials all worse or identical: u32 cnt temp (3765), inverting 0x217E20<=lim (4035), inverting lm<=e (4160).",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797503967.2007847,
+  "score_before": 3010,
+  "score_after": 3010
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Focused run: rechecked saved C 6fd93dce307dbe919793 at 3010 on the existing sn-n64-281 -mno-check-zero-division profile. Six branch orientations worse (3495, 3700, 3575, 4825, 12310, 4190). Separate growth count 3165, separate null-model bound and model conversion 3075, separate render vertex counter 3010, direct render coordinate reads 4723, split byte conversion OR and shared render zero 3080. Target spills sp+0x30 at sp+0x19c, then adds vertex byte offset and 0x70/0xb0 for pre/post-transform vectors. Final hypothesis is a shared padded stack aggregate with the matching relative field offsets.",
+  "by": "codex-gpt-6.2-sol-high-40",
+  "created_at": 1797637120.8157225,
+  "score_before": 3010,
+  "score_after": 3010,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Profile probe: this saved C scores 3010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797189261.0203252,
+  "score_before": 3610,
+  "score_after": 3010
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Profile probe: this saved C scores 3010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797189261.0203252,
+  "score_before": 3610,
+  "score_after": 3010
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Candidate bb866163164a3258314f compiles at 34876 (65.2%); retained the fix `u8 sp[360]` from 416, which brings frame from -0x228 to the exact target -0x1f0 and improved score. Replacing both m2c `(second half of f64)` placeholders with explicit casts allowed compilation; candidate still has .rdata+0/8 unresolved linker warnings and many register/FP/stack differences. A 416-byte pad did not change score. Next step: inspect/reconstruct the double constants causing .rdata relocations and try local type/lifetime repairs for the f64-to-f32 conversion paths, preserving the 360-byte pad.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795547079.6664402,
+  "score_before": 34992,
+  "score_after": 34876,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the claimed candidate (saved score 34876, from a prior agent) is a 4012-byte m2c draft with unresolved placeholders, so I did not compile it. Its body is three loops (per-particle init at 0x170/0x1B0 blocks, sp30/sp40/sp50 float-vector setup, and a 0x80-byte copy/transform loop with sp160 byte table). Next step: restore the saved best with get_candidate(base=\"saved_best\"), then split the function into helpers (first init loop, then the spA0 block) and compile each separately before touching the whole thing.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795880134.9891696,
+  "score_before": 30819,
+  "score_after": 30819
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: no compile or edit in this session. Handed back to avoid holding the claim. Candidate revision 17414476e46b2e6542ef does not compile (SN64 exit 33), and it references undeclared D_80036B9C and D_800373B8 (in the first 4 KB of the function's data). Start by fixing the compile error, then check the first loop (0x217DD0 setup, 15-iteration init). Do not rely on the candidate's notes without recompiling.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796231050.2944303,
+  "score_before": 22949,
+  "score_after": 22949
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Revision 0542b19018209075352b, score 19051. Matched callee confirms func_8022EBE8(f32); removing the three phantom second arguments and using D_00212078 restored compilation at 19119. Making sp70 a 12-byte vector improved to 19051. Making sp178 a 12-byte vector alone tied 19119 on the pre-sp70 baseline. Tool auto-released after two variants. Next step: on the retained sp70 revision change s32 sp178 to f32 sp178[3], s32 *sp198 to f32 *sp198, and &sp178 to sp178. Target passes a 12-byte buffer and this may close another 0x10 of the frame gap. Later use actual spA0/spE0 addresses for the transform (sp19C arithmetic addresses outside sp30); target arg2 position copy uses lw/sw, and D_800373B8 is a float table (lwc1).",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796261543.046317,
+  "score_before": 22949,
+  "score_after": 19051,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Best 18347 (81.7%), rev 1763288136915760ddad. Gains: declared D_00212078 extern char[] (compile fix); in first do/while, `var_s0 = temp_v0 + (var_s3 * 0xC);` at loop top (and keep var_s0 += 0xC removed or redundant) cut the +0xC4 strength reduction (18777->18347). Still: frame 0x1e8 vs target 0x1f0 (8 bytes short; widening sp30/40/50 to [4], sp178 to s32[3] changed nothing); temp_v0 should live in $s5 (target: move $s5,$v0 after beqz) and loop counter $s3 / mult const in $s2; u32->f64 conversions emit own .rdata constants (0x217DE0, 0x217E00 doubles) so linker notes remain. Next step: remove the now-redundant `var_s0 += 0xC;` and also derive var_s1 from var_s3*4 so s0/s1 pointers don't both need counters; then hunt the missing 8-byte local (maybe an f64 temp spilled).",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543390.5475678,
+  "score_before": 18777,
+  "score_after": 18347,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I stopped because the session's context allowance is nearly used. Best remains 18347 (81.7%), rev 1763288136915760ddad. The earlier handoff still stands: the frame is 0x1e8 against the target's 0x1f0, and `temp_v0` should live in a callee-saved register across the loops. Next step: compare the stack slots of sp30/sp40/sp50/sp178/sp188 against the target's spill offsets with last_diff(focus=stack), and add one 8-byte local at the right slot (e.g. a dummy f32[2] between sp188 and sp198).",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543920.2245288,
+  "score_before": 18347,
+  "score_after": 18347
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled again; 4KB function at 18347 (81.7%), rev 1763288136915760ddad. Frame 0x1e8 vs target 0x1f0; temp_v0 should live in a callee-saved register across loops. Next step: replace the goto loop_23/loop_57 with real for/do-while loops and remove the m2c *(f32*)0x217xxx raw-address constants (declare as extern floats/ a rodata base) to fix frame size.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544857.752633,
+  "score_before": 18347,
+  "score_after": 18347
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Profile probe: this saved C scores 3010 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 3610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064773253",
+  "created_at": 1797189261.0203252,
+  "score_before": 3610,
+  "score_after": 3010
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Saved 1351 from 2287 on unchanged SN64 profile by assigning p=&spA0[j] before x,y,z reads. Explicit alpha conversions using lm with b before t2 fix constant loads but score 1481 combined. Padded frame alone 5754, growth ic 2462, common n_b1 scratch 2572. Target hoists sp+0x30 then adds j*12 and 0x70/0xb0, candidate hoists sp+0xa0. Try pointer-based input/output with shared frame. Model conversion still needs v1 to s3 copy.",
+  "by": "codex-gpt-6.3-astra-high-132",
+  "created_at": 1797923438.9972548,
+  "score_before": 2287,
+  "score_after": 1351,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Released offline claim after saving improved old source.",
+  "by": "you",
+  "created_at": 1798334546.8391247,
+  "score_before": 3010,
+  "score_after": 670,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "585 reverified sn-n64-281 -mno-check-zero-division. ROM link diagnostics confirm 217E60=0.2f, 217E5C=10.f; baseline implicit alpha casts wrongly map 2^31 at 217E60 instead of 217E58. Explicit split both casts with lm then lim then t2 scores 825, shared zero 1020. Direct literals 10.f and 0.2f at uses with implicit casts clear data diagnostic but score 1030. First loop counter reuse ic/j/n_b1 scores 1500/1525/1575. Next explore literal pool order and loop-invariant hoisting.",
+  "by": "codex-gpt-6.3-astra-high-230",
+  "created_at": 1798341840.9366913,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Focused rerun reverified saved best 585 under sn-n64-281 with -mno-check-zero-division. 1003 instructions; first loop s1/s2/s3 carrier cycle and rendering FPU carrier permutation remain. Direct 10.0f/0.2f at use sites with implicit alpha conversions clears all constant-pool diagnostics, score 1030; preloading those same literals restores the pool-order diagnostic. Explicit threshold 0x217E58 with first-loop a1 reuse scores 850 and clears data diagnostics but perturbs early FPU registers and alpha MFC1/OR scheduling. Explicit independent height induction with existing i scores 755: moves magic divisor into correct s2 but swaps height and count and places their init moves in the wrong order.",
+  "by": "codex-gpt-6.2-sol-high-113",
+  "created_at": 1798342019.2888193,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Reverified 585 with existing SN64 profile. Explicit alpha split lm,t2,lim 835 (high bit in v0 instead of t1). Literal geometry after casts via locals 1485, direct literals with named zero 1285, width reuse a3/b3/t 1415/1595/1695. First counter u/n/k_2 unsigned bound 1555/1540/1450. Explicit *height++ 900 fixes modulo multiplier s2 but starts at +0x170. Try cursor based at ring with field offset retained.",
+  "by": "codex-gpt-6.3-astra-xhigh-3",
+  "created_at": 1798347384.1761599,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Reverified 585 unchanged profile. ROM 0x217E54 = 5.0f (40 a0 00 00). Set cc=5.0f, remove t2/lim preloads in render, use 10.0f and 0.2f directly, keep implicit alpha casts. Attempt 30064959776 scores 1255 but last_diff shows ONLY 11 first-loop GPR differences, all render registers and pool bytes correct. Fresh idx 2155, shared p height cursor 2270. Base+0x170 explicit height cursor on 585 source scores 755 either init order. Try changing first-loop induction via rot/vel cursor on 30064959776.",
+  "by": "codex-gpt-6.3-astra-max-4",
+  "created_at": 1798347583.5233216,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
  }
 ]
