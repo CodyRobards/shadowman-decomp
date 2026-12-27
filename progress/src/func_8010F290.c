@@ -61,6 +61,7 @@ void func_8010F290(SoundPlayer *player, SoundEvent *event) {
     VoiceConfig config;
     SoundEvent next;
     s16 volume, pan, level;
+    s32 decay;
     s32 duration;
     f32 pitch;
 
@@ -146,14 +147,14 @@ void func_8010F290(SoundPlayer *player, SoundEvent *event) {
         if (voice->state != 1 || sound == NULL) {
             break;
         }
-        level = (sound->envelope->decayVolume * voice->volume) / 127;
-        func_801102D0(player->synth, voice, level, 1000);
+        decay = (sound->envelope->decayVolume * voice->volume) / 127;
+        func_801102D0(player->synth, voice, decay, 1000);
         break;
     case 6:
         if (sound->envelope->decayTime != -1) {
-            level = (sound->envelope->decayVolume * voice->volume) / 127;
+            decay = (sound->envelope->decayVolume * voice->volume) / 127;
             duration = func_8010F800(sound->envelope->decayTime, voice->pitch);
-            func_801102D0(player->synth, voice, level, duration);
+            func_801102D0(player->synth, voice, decay, duration);
             next.type = 1;
             next.sound = voice;
             func_8010F9A4(player->queue, (s32)&next, duration);
