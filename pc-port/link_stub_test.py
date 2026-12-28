@@ -63,9 +63,17 @@ for n in sorted(data_names):
     lines.append(f'_Alignas(16) unsigned char {n}[{sz}];')
 (AUTO/'zeroed_missing.c').write_text('\n'.join(lines)+'\n')
 # function stubs
-lines=['/* Auto-generated weak stubs for missing runtime functions (PC port prototype). */','','']
+lines=['/* Auto-generated weak stubs for missing runtime functions (PC port prototype). */','#include <stdio.h>','#include <stdint.h>','']
+special = {
+ 'func_80116920': 'long func_80116920(void) { fprintf(stderr, "[stub] func_80116920 (OS init)\\n"); return 0; }',
+ 'func_80116790': 'long func_80116790(uintptr_t t, uintptr_t id, uintptr_t entry, uintptr_t arg, uintptr_t sp, uintptr_t pri) { fprintf(stderr, "[stub] func_80116790 t=%lx id=%lx entry=%lx arg=%lx sp=%lx pri=%lx\\n", (unsigned long)t,(unsigned long)id,(unsigned long)entry,(unsigned long)arg,(unsigned long)sp,(unsigned long)pri); return 0; }',
+ 'func_801171A0': 'long func_801171A0(uintptr_t t) { fprintf(stderr, "[stub] func_801171A0 t=%lx\\n", (unsigned long)t); return 0; }',
+}
 for n in sorted(func_names):
-    lines.append(f'long {n}() __attribute__((weak)); long {n}() {{ return 0; }}')
+    if n in special:
+        lines.append(special[n])
+    else:
+        lines.append(f'long {n}() __attribute__((weak)); long {n}() {{ return 0; }}')
 (AUTO/'stubs_missing.c').write_text('\n'.join(lines)+'\n')
 # main
 (AUTO/'pc_main.c').write_text(r'''
@@ -76,6 +84,7 @@ for n in sorted(func_names):
 #include <execinfo.h>
 #include <unistd.h>
 extern void func_80103060(void);
+unsigned char pc_game_heap[0x500000] __attribute__((aligned(16)));
 unsigned long str_len(const char *s) { return (unsigned long)strlen(s); }
 static void segv(int sig) {
     void *bt[64]; int n = backtrace(bt, 64);

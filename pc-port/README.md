@@ -9,28 +9,49 @@ live under `generated/` and are ignored by Git.
 - `build_game_objects.py` regenerates patched C from `progress/src`,
   `progress/include` and `progress/data`, then compiles with the system GCC for
   x86_64:
-  - 2,592 game functions (the 18 SDK/libc-replaced functions are left to the
-    runtime) compile as objects;
-  - 843 matched data units compile as objects;
-  - 3,435 of 3,435 objects compile with the permissive prototype flags.
+  - 3,435 of 3,435 objects compile with the permissive probe flags:
+    2,592 game functions (the 18 SDK/libc-replaced functions are left to the
+    runtime) and 843 matched data units.
 - `add_fixed_objects.sh` compiles the generated fixed symbols (ROM offsets,
   boot globals, RSP placeholders).
-- `find_undefined.py` + `link_stub_test.py` add auto-generated zeroed storage
-  for un-migrated data symbols, weak stubs for missing runtime functions, and
-  link a non-PIE x86_64 executable (`generated/bin/shadowman-pc`).
-- Running it reaches `func_80103060` and enters the game's custom heap
-  allocator (`func_801035A4`, `func_80103660`, `func_80103E10`).
+- `find_undefined.py` + `link_stub_test.py` add auto-generated zeroed storage,
+  a 5 MB low-address PC game heap (`pc_game_heap`), weak runtime stubs, and link
+  a non-PIE x86_64 executable (`generated/bin/shadowman-pc`).
+
+### Step 1 result: heap allocator layout ported
+
+The boot path's custom allocator has been adapted for the low-address x86_64
+model, keeping the N64 structures at their original 16/20-byte sizes with
+32-bit pointer slots:
+
+- `func_801034E0` — heap root uses `u32` pointer slots and `pc_game_heap`
+  instead of `&D_110000 | 0x80000000`.
+- `func_801035A4` — 20-byte node pool initializes 4-byte next pointers.
+- `func_80103E10` — `Node` keeps `u32 next` (size 20 bytes).
+- `func_80103660` — `Blk103660`/`List103660` use 4-byte pointer slots.
+- `memBlockAppend`, `func_80103FA8`, `func_80103BD8` — block-list link/unlink
+  use 4-byte offsets.
+- `func_80103060` — skips the alias-based N64 `.bss` clear loop; the host
+  loader zero-initializes `.bss`.
+
+Result: `func_80103060` now runs to completion without crashing. It initializes
+the allocator, allocates the thread object (0x230 bytes) and stack, and calls
+the thread create/start runtime stubs (`func_80116790`, `func_801171A0`).
 
 ## What breaks next
 
-The current crash is the expected 64-bit struct-layout problem: the game's
-allocator nodes are 20-byte N64 structures with a 4-byte pointer at offset
-`0x10`, while C `struct Node` declarations with `struct Node *next` become
-24 bytes on x86_64. Data-unit drafts also contain 32-bit pointer layouts
-(for example `D_8004AD78`, `D_8004AD70`). The next porting work is to migrate
-these pointer fields and the allocator to `uintptr_t`/`uint32_t` low-address
-storage (or `#ifdef PORT` definitions), then continue through boot with a real
-libultra/OS runtime (threads, message queues, VI/PI/SP/AI, input, renderer).
+The boot thread call showed the next required runtime step:
+
+```text
+[stub] func_80116790 t=0x20348f90 id=0 entry=0x103298 arg=0 sp=0x203495c0 pri=0
+[stub] func_801171A0 t=0x20348f90
+```
+
+`entry=0x103298` is the N64 low alias of `func_80103298`; the host thread
+runtime must remap low N64 function aliases like this to the compiled host
+function and actually run the created threads. Next: implement threads/message
+queues/timers (starting from `port_glue/threads.c` and `port_wasm/host.c`),
+then ROM/PI DMA so the thread entry can load its segment.
 
 ## Torch 32MB ROM note
 
