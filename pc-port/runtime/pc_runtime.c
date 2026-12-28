@@ -10,6 +10,8 @@
 #include <sys/mman.h>
 #include <time.h>
 #include <unistd.h>
+#include <signal.h>
+#include <ucontext.h>
 #include "pc_low_fixups.h"
 
 static void pc_save_frame(const char *path);
@@ -338,9 +340,71 @@ static void *pc_vi_timer_thread(void *arg) {
     return NULL;
 }
 
+static unsigned int pc_be32(const unsigned char *p);
+static unsigned short pc_be16(const unsigned char *p);
+static int pc_low_tables_fixed;
+static int pc_low_records_fixed;
+static int pc_low_cmds_fixed;
+static void pc_fixup_low_tables(void) {
+    if (!pc_low_cmds_fixed) {
+        pc_low_cmds_fixed = 1;
+        for (int i = 0; i < 52; i++) {
+            unsigned char *p = (unsigned char *)0x2188A0UL + i * 8;
+            unsigned int sz = pc_be32(p + 0), fn = pc_be32(p + 4);
+            *(unsigned int *)(p + 0) = sz;
+            *(unsigned int *)(p + 4) = fn;
+        }
+    }
+    if (!pc_low_records_fixed) {
+        pc_low_records_fixed = 1;
+        for (int i = 0; i < 135; i++) {
+            unsigned char *p = (unsigned char *)0x2190B8UL + i * 0x14;
+            unsigned int f0 = pc_be32(p + 0), f8 = pc_be32(p + 8), fc = pc_be32(p + 0xC);
+            unsigned short f4 = pc_be16(p + 4), f6 = pc_be16(p + 6);
+            *(unsigned int *)(p + 0) = f0;
+            *(unsigned short *)(p + 4) = f4;
+            *(unsigned short *)(p + 6) = f6;
+            *(unsigned int *)(p + 8) = f8;
+            *(unsigned int *)(p + 0xC) = fc;
+        }
+        *(unsigned int *)0x219B44UL = pc_be32((unsigned char *)0x219B44UL);
+        *(unsigned int *)0x219B48UL = pc_be32((unsigned char *)0x219B48UL);
+    }
+    if (pc_low_tables_fixed) return;
+    pc_low_tables_fixed = 1;
+    /* D_200468: 40 resource descriptors (stride 12): u32 ptr, s16 count, s16 pad, u32 ptr. */
+    for (int i = 0; i < 40; i++) {
+        unsigned char *p = (unsigned char *)0x200468UL + i * 12;
+        unsigned int v;
+        unsigned short w;
+        v = ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) | ((unsigned int)p[2] << 8) | p[3];
+        *(unsigned int *)p = v;
+        w = (unsigned short)((p[4] << 8) | p[5]);
+        *(unsigned short *)(p + 4) = w;
+        w = (unsigned short)((p[6] << 8) | p[7]);
+        *(unsigned short *)(p + 6) = w;
+        v = ((unsigned int)p[8] << 24) | ((unsigned int)p[9] << 16) | ((unsigned int)p[10] << 8) | p[11];
+        *(unsigned int *)(p + 8) = v;
+    }
+    /* D_2021A0/D_2021F4: s16 animation seed lists terminated by -1. */
+    {
+        static const unsigned int lists[2] = { 0x2021A0UL, 0x2021F4UL };
+        for (int l = 0; l < 2; l++) {
+            unsigned char *p = (unsigned char *)(uintptr_t)lists[l];
+            for (int i = 0; i < 256; i++) {
+                unsigned short w = (unsigned short)((p[0] << 8) | p[1]);
+                *(unsigned short *)p = w;
+                if (w == 0xFFFF) break;
+                p += 2;
+            }
+        }
+    }
+}
+
 static void pc_fixup_low_data(void) {
     /* Convert selected low-RAM data blocks from the raw big-endian ROM copy
        into the native little-endian values expected by the compiled C. */
+    pc_fixup_low_tables();
     for (int i = 0; i < 13; i++) {
         unsigned char *p = (unsigned char *)0x2D6D80UL + i * 4;
         unsigned int v = ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) |
@@ -356,6 +420,21 @@ static void pc_fixup_low_data(void) {
         *(unsigned int *)(d + 0) = pad;
         *(unsigned short *)(d + 4) = w;
         *(unsigned short *)(d + 6) = h;
+    }
+    for (int e = 0; e < 22; e++) {
+        unsigned char *p = (unsigned char *)(uintptr_t)(0x209890UL + (unsigned long)e * 0x34UL);
+        static const int offs32[3] = { 0x0, 0x4, 0xC };
+        for (int k = 0; k < 3; k++) {
+            unsigned char *q = p + offs32[k];
+            unsigned int v = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
+                             ((unsigned int)q[2] << 8) | q[3];
+            *(unsigned int *)q = v;
+        }
+        for (int off = 0x10; off < 0x28; off += 2) {
+            unsigned char *q = p + off;
+            unsigned short v = (unsigned short)((q[0] << 8) | q[1]);
+            *(unsigned short *)q = v;
+        }
     }
     for (int i = 0; i < PC_LOW_FIXUP_COUNT; i++) {
         unsigned char *p = (unsigned char *)(uintptr_t)pc_low_fixup_addr[i];
@@ -377,6 +456,83 @@ static void pc_seed_rom_words(unsigned int ram, unsigned int end) {
                          ((unsigned int)s[2] << 8) | s[3];
         *(unsigned int *)(uintptr_t)a = v;
     }
+}
+
+static unsigned int pc_be32(const unsigned char *p) {
+    return ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) |
+           ((unsigned int)p[2] << 8) | (unsigned int)p[3];
+}
+static unsigned short pc_be16(const unsigned char *p) {
+    return (unsigned short)(((unsigned short)p[0] << 8) | (unsigned short)p[1]);
+}
+
+static void pc_seed_initial_data(void) {
+    /* Animation/track tables live in the boot-loaded 1MB image at
+       RAM addr = ROM offset + 0x7FFFF400, but the host is little-endian. */
+    {
+        /* D_800374B4: 189 track records of 0xC bytes (u32 owner, u16 id, u16 slot, u32 ptr). */
+        static const unsigned int off32[2] = { 0, 8 };
+        for (int i = 0; i < 189; i++) {
+            unsigned char *rom = (unsigned char *)(uintptr_t)(0xB00380B4UL + (unsigned int)i * 12);
+            unsigned char *dst = (unsigned char *)0x800374B4UL + i * 12;
+            for (int k = 0; k < 2; k++) *(unsigned int *)(dst + off32[k]) = pc_be32(rom + off32[k]);
+            *(unsigned short *)(dst + 4) = pc_be16(rom + 4);
+            *(unsigned short *)(dst + 6) = pc_be16(rom + 6);
+        }
+        /* D_80030EE0: 10 function-pointer aliases (low 28-bit code addresses). */
+        for (int i = 0; i < 10; i++) {
+            unsigned char *rom = (unsigned char *)(uintptr_t)(0xB0031AE0UL + (unsigned int)i * 4);
+            *(unsigned int *)((unsigned char *)0x80030EE0UL + i * 4) = pc_be32(rom);
+        }
+        /* D_80045B64: 22 pointers to low-alias record tables in 0x2190B8..0x219B44. */
+        for (int i = 0; i < 22; i++) {
+            unsigned char *rom = (unsigned char *)(uintptr_t)(0xB0046764UL + (unsigned int)i * 4);
+            *(unsigned int *)((unsigned char *)0x80045B64UL + i * 4) = pc_be32(rom);
+        }
+        /* D_80045404 points at the first object group state (D_80044EB0). */
+        *(unsigned int *)0x80045404UL = pc_be32((unsigned char *)(uintptr_t)0xB0046004UL);
+        /* D_80030D00 points at camera FOV state 0x80030C7C; D_80030D38 has 9 camera modes (7 floats each). */
+        *(unsigned int *)0x80030D00UL = pc_be32((unsigned char *)(uintptr_t)0xB0031900UL);
+        for (int i = 0; i < 9; i++) {
+            for (int k = 0; k < 7; k++) {
+                unsigned char *rom = (unsigned char *)(uintptr_t)(0xB0031938UL + (unsigned int)i * 28 + (unsigned int)k * 4);
+                *(unsigned int *)(0x80030D38UL + (unsigned int)i * 28 + (unsigned int)k * 4) = pc_be32(rom);
+            }
+        }
+        /* D_80045640: 7 scene model-index rows of three s16 values. */
+        for (int i = 0; i < 7; i++) {
+            unsigned char *rom = (unsigned char *)(uintptr_t)(0xB0046240UL + (unsigned int)i * 6);
+            unsigned char *dst = (unsigned char *)0x80045640UL + i * 6;
+            for (int k = 0; k < 3; k++) *(unsigned short *)(dst + k * 2) = pc_be16(rom + k * 2);
+        }
+        /* D_8002C2A0: 77 resource descriptor records of 12 bytes (s32 w0, s32 w4, s16 h8, s16 h10). */
+        for (int i = 0; i < 77; i++) {
+            unsigned char *rom = (unsigned char *)(uintptr_t)(0xB002CEA0UL + (unsigned int)i * 12);
+            unsigned char *dst = (unsigned char *)0x8002C2A0UL + i * 12;
+            *(unsigned int *)(dst + 0) = pc_be32(rom + 0);
+            *(unsigned int *)(dst + 4) = pc_be32(rom + 4);
+            *(unsigned short *)(dst + 8) = pc_be16(rom + 8);
+            *(unsigned short *)(dst + 10) = pc_be16(rom + 10);
+        }
+        /* D_8003A4F4: 303 animation definition records of 0x38 bytes. */
+        static const int f32offs[10] = { 0x00, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28 };
+        static const int f16offs[6] = { 0x04, 0x06, 0x2C, 0x2E, 0x30, 0x32 };
+        for (int i = 0; i < 303; i++) {
+            unsigned char *rom = (unsigned char *)(uintptr_t)(0xB003B0F4UL + (unsigned int)i * 0x38);
+            unsigned char *dst = (unsigned char *)0x8003A4F4UL + i * 0x38;
+            for (int k = 0; k < 10; k++) *(unsigned int *)(dst + f32offs[k]) = pc_be32(rom + f32offs[k]);
+            for (int k = 0; k < 6; k++) *(unsigned short *)(dst + f16offs[k]) = pc_be16(rom + f16offs[k]);
+            *(unsigned short *)(dst + 0x34) = pc_be16(rom + 0x34);
+            *(unsigned short *)(dst + 0x36) = pc_be16(rom + 0x36);
+        }
+    }
+}
+
+static void pc_seed_low_boot(void) {
+    /* Low KUSEG alias 0x00100000..0x0010305F mirrors the first overlay's
+       read-only data (ROM 0x0C00..0x3C5F): jump tables and float constants
+       referenced directly as low addresses. Generated C supplies the code. */
+    memcpy((void *)0x00100000UL, (const void *)0xB0000C00UL, 0x3060);
 }
 
 static void pc_seed_n64_static(void) {
@@ -403,8 +559,18 @@ static void pc_install_trampolines(void) {
         unsigned int a = pc_aliases[i].n64;
         if (a >= 0x00100000u && a < 0x00300000u) {
             unsigned char *p = (unsigned char *)(uintptr_t)a;
-            p[0] = 0xFF; p[1] = 0x25; p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0;
-            *(uintptr_t *)(p + 6) = (uintptr_t)pc_aliases[i].host;
+            long long rel = (long long)(uintptr_t)pc_aliases[i].host - (long long)(a + 5u);
+            if (rel >= -2147483648LL && rel <= 2147483647LL) {
+                int r = (int)rel;
+                p[0] = 0xE9;
+                p[1] = (unsigned char)(r & 0xFF);
+                p[2] = (unsigned char)((r >> 8) & 0xFF);
+                p[3] = (unsigned char)((r >> 16) & 0xFF);
+                p[4] = (unsigned char)((r >> 24) & 0xFF);
+            } else {
+                p[0] = 0xFF; p[1] = 0x25; p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0;
+                *(uintptr_t *)(p + 6) = (uintptr_t)pc_aliases[i].host;
+            }
         }
     }
 }
@@ -414,6 +580,35 @@ static unsigned long pc_swaps;
 void pc_frame_tick(void) { pc_frames++; }
 void pc_log(const char *s) { (void)s; }
 void pc_log_hex(unsigned a, unsigned b) { (void)a; (void)b; }
+void pc_fixup_words(void *base, unsigned int size) {
+    unsigned char *b = (unsigned char *)base;
+    if (!b) return;
+    for (unsigned int i = 0; i + 4 <= size; i += 4) {
+        unsigned int v = pc_be32(b + i);
+        *(unsigned int *)(b + i) = v;
+    }
+}
+void pc_fixup_script(void *base, unsigned int size) {
+    unsigned char *b = (unsigned char *)base;
+    if (!b || size < 16) return;
+    for (int i = 0; i < 4; i++) {
+        unsigned int v = pc_be32(b + i * 4);
+        *(unsigned int *)(b + i * 4) = v;
+    }
+    unsigned int qoff = 16;
+    int count = *(int *)(b + 12);
+    for (int n = 0; n < count && qoff + 4 <= size; n++) {
+        unsigned int type = pc_be32(b + qoff);
+        if (type >= 52) break;
+        unsigned int sz = *(unsigned int *)(uintptr_t)(0x2188A0UL + (unsigned long)type * 8UL);
+        if (!sz || qoff + sz > size) break;
+        for (unsigned int k = 0; k + 4 <= sz; k += 4) {
+            unsigned int v = pc_be32(b + qoff + k);
+            *(unsigned int *)(b + qoff + k) = v;
+        }
+        qoff += sz;
+    }
+}
 void pc_fixup_payload(void *base, unsigned int size) {
     unsigned char *b = (unsigned char *)base;
     unsigned int i, str = size;
@@ -485,6 +680,8 @@ void pc_runtime_init(void) {
                 D_800278A0[i] = __builtin_bswap32(((const unsigned int *)0xB00284A0UL)[i]);
         }
     }
+    pc_seed_initial_data();
+    pc_seed_low_boot();
     pc_fixup_low_data();
     pc_seed_n64_static();
     pc_install_trampolines();
@@ -498,6 +695,11 @@ void pc_runtime_init(void) {
 }
 
 void pc_runtime_wait(double seconds) {
+    const char *env_secs = getenv("PC_RUN_SECONDS");
+    if (env_secs) {
+        double v = strtod(env_secs, NULL);
+        if (v > 0.0 && v < 600.0) seconds = v;
+    }
     struct timespec ts = { 0, 10000000 };
     int loops = (int)(seconds * 100.0);
     for (int i = 0; i < loops; i++) {
@@ -513,6 +715,10 @@ void pc_runtime_wait(double seconds) {
     for (PcThread *p = pc_threads; p; p = p->next) {
         total++;
         if (p->state != T_DONE) active++;
+        if (getenv("PC_DEBUG_THREADS"))
+            fprintf(stderr, "[rt] thread t=%p id=%d pri=%d state=%d raw=0x%lx host=%p mq=%p%s\n",
+                    p->os, p->id, p->pri, p->state, (unsigned long)p->raw_entry, (void *)p->entry,
+                    p->waiting_on, p == pc_running ? " RUNNING" : "");
     }
     pthread_mutex_unlock(&pc_lock);
     fprintf(stderr, "[rt] wait done: frames=%lu sp_tasks=%lu swaps=%lu threads=%d/%d active\n",
@@ -566,6 +772,13 @@ void func_801062CC(uintptr_t src, void *dst, unsigned int size) {
     if ((uintptr_t)d >= 0x80600000UL && (uintptr_t)d < 0x80600000UL + 0x400000UL) {
         unsigned char *alias = (unsigned char *)((uintptr_t)d - 0x80400000UL);
         memmove(alias, s, size);
+        if (((uintptr_t)alias < 0x200650UL && (uintptr_t)alias + size > 0x200468UL) ||
+            ((uintptr_t)alias < 0x202330UL && (uintptr_t)alias + size > 0x2021A0UL))
+            pc_low_tables_fixed = 0;
+        if ((uintptr_t)alias < 0x219B4CUL && (uintptr_t)alias + size > 0x2190B8UL)
+            pc_low_records_fixed = 0;
+        if ((uintptr_t)alias < 0x218A40UL && (uintptr_t)alias + size > 0x2188A0UL)
+            pc_low_cmds_fixed = 0;
         pc_fixup_low_data();
         pc_install_trampolines();
     }

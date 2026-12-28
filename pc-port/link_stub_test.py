@@ -94,6 +94,16 @@ for (nm,vram) in db2.execute("select name,vram from functions where project_id=7
     phys=vram & 0x7fffffff
     entries.append((vram,nm))
     if phys != vram: entries.append((phys,nm))
+_seen_extra=set()
+for _p in sorted((REPO/'pc-port'/'extra').glob('func_*.c')):
+    _nm=_p.stem
+    if _nm in _seen_extra or not (OUT/'obj'/(_nm+'.o')).exists(): continue
+    _seen_extra.add(_nm)
+    _vram=int(_nm[5:],16)
+    alias_lines.append(f'extern void {_nm}(void);')
+    _phys=_vram & 0x7fffffff
+    entries.append((_vram,_nm))
+    if _phys != _vram: entries.append((_phys,_nm))
 alias_lines.append('PcAlias pc_aliases[] = {')
 for a,nm in entries:
     alias_lines.append(f'  {{ 0x{a:08X}u, (void *){nm} }},')
@@ -116,30 +126,26 @@ extern void pc_runtime_wait(double seconds);
 unsigned char pc_game_heap[0x500000] __attribute__((aligned(16)));
 unsigned long str_len(const char *s) { return (unsigned long)strlen(s); }
 static void segv(int sig, siginfo_t *si, void *ctx) {
-    void *bt[64]; int n = backtrace(bt, 64);
     ucontext_t *uc = (ucontext_t *)ctx;
-    fprintf(stderr, "[pc] signal %d addr=%p rip=%llx rsp=%llx rdi=%llx rsi=%llx rdx=%llx; backtrace:\n",
+    void *bt[64]; int n = backtrace(bt, 64);
+    fprintf(stderr, "[pc] signal %d addr=%p rip=%llx; backtrace:\n",
             sig, si ? si->si_addr : 0,
-            uc ? (unsigned long long)uc->uc_mcontext.gregs[REG_RIP] : 0ULL,
-            uc ? (unsigned long long)uc->uc_mcontext.gregs[REG_RSP] : 0ULL,
-            uc ? (unsigned long long)uc->uc_mcontext.gregs[REG_RDI] : 0ULL,
-            uc ? (unsigned long long)uc->uc_mcontext.gregs[REG_RSI] : 0ULL,
-            uc ? (unsigned long long)uc->uc_mcontext.gregs[REG_RDX] : 0ULL);
-    if (uc) {
-        unsigned long long *sp = (unsigned long long *)(unsigned long long)uc->uc_mcontext.gregs[REG_RSP];
-        fprintf(stderr, "[pc] stack:");
-        for (int i = 0; i < 8; i++) fprintf(stderr, " %llx", sp ? sp[i] : 0ULL);
-        fprintf(stderr, "\n");
-    }
+            uc ? (unsigned long long)uc->uc_mcontext.gregs[REG_RIP] : 0ULL);
     backtrace_symbols_fd(bt, n, 2);
     _exit(128 + sig);
 }
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
+    static char segv_stack[262144];
+    stack_t ss;
+    ss.ss_sp = segv_stack;
+    ss.ss_size = sizeof(segv_stack);
+    ss.ss_flags = 0;
+    sigaltstack(&ss, NULL);
     struct sigaction sa;
     memset(&sa, 0, sizeof(sa));
     sa.sa_sigaction = segv;
-    sa.sa_flags = SA_SIGINFO;
+    sa.sa_flags = SA_SIGINFO | SA_ONSTACK;
     sigaction(SIGSEGV, &sa, 0); sigaction(SIGBUS, &sa, 0); sigaction(SIGILL, &sa, 0); sigaction(SIGABRT, &sa, 0);
     pc_runtime_init();
     fprintf(stderr, "[pc] calling func_80103060\n");

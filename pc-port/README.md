@@ -1,11 +1,12 @@
 # Shadowman 64-bit PC port — work in progress
 
 This directory is the experimental native x86_64 build harness for the direct
-64-bit C port. It is **not yet a playable port**: boot and menu initialization
-run continuously in a frame loop and an HLE RDP renderer produces real 320x240
-framebuffer output (fill clears and textured 2D rectangles), while full F3DEX
-geometry/RSP microcode, audio, and input are still missing. Generated sources
-and objects live under `generated/` and are ignored by Git.
+64-bit C port. It is **not yet a playable port**: boot, menu and level-package
+initialization run through a scripted level load into the frame loop, and an
+HLE RDP renderer produces real 320x240 framebuffer output (fill clears and
+textured 2D rectangles), while full F3DEX geometry/RSP microcode, audio, and
+input are still missing. Generated sources and objects live under `generated/`
+and are ignored by Git.
 
 ## What works today
 
@@ -31,11 +32,19 @@ and objects live under `generated/` and are ignored by Git.
 - Heap allocator and boot path (`func_80103060`, allocator block/list layouts)
   run to completion with N64-sized structures and 32-bit pointer slots.
 - ROM resource loading and decompression (PI-DMA style copies, low-alias
-  mirroring, RNC decompression, payload byte-swap fixups) work for the menu
-  resources loaded at boot.
+  mirroring, RNC decompression, payload byte-swap fixups) work for the menu and
+  level resources loaded at boot. Resource descriptor table `D_8002C2A0` (77
+  12-byte entries) is seeded from the big-endian ROM image, and
+  `func_8022EFF4`/`func_80230048` relocate resource header pointer tables while
+  converting loaded data into host order.
+- The in-build asm level package loader `func_802CF620`, block copy
+  `func_80103480`, and callback `func_802D2A50` are ported as explicit-C
+  helpers in `extra/`. Level package parsing now runs through chunk headers,
+  model/motion/box tables, script command buffers, resource-pool allocation and
+  script execution in the main loop without crashing.
 - Cooperative OS threads/message queues/events run 10 of 11 game threads.
-  The remaining `func_8010635C` thread entry (priority 125) is still an
-  unresolved/no-op asm function.
+  The remaining `func_8010635C` PI/DMA manager thread entry (priority 125) is
+  still an unresolved/no-op asm function.
 - SP task submission, SP/DP completion events, VI retrace events (including
   `__osViSwapContext` event propagation), SI DMA event notifications, timers,
   and buffer swaps are emulated. `osSpTaskStartGo` executes a small F3DEX/RDP
@@ -68,18 +77,16 @@ With `baserom.z64` present and the build helpers run from WSL Ubuntu:
 [rt] OS init
 [pc] func_80103060 returned; waiting for game threads
 [rt] UNRESOLVED thread entry 0x10635c (t=0x8004b048)
-[rt] wait done: frames=372 sp_tasks=369 swaps=370 threads=10/11 active
+[rt] wait done: frames=359 sp_tasks=352 swaps=353 threads=10/11 active
+[rt] frame dump: 320x240 fb=0x829000 nonzero=76800 sum=523781852
 [pc] done waiting
 ```
 
-The loop runs through the boot/menu fade, submits SP tasks, swaps buffers, and
-renders the 320x240 menu background with the HLE RDP path. Set
-`PC_FRAME_OUT=/tmp/frame.ppm` when launching `shadowman-pc` to dump the last
-rendered framebuffer as a PPM and print pixel checksum stats:
-
-```text
-[rt] frame dump: 320x240 fb=0x84d800 nonzero=76800 sum=523781852
-```
+The loop runs through the boot/menu fade, level package loading and script
+execution, submits SP tasks, swaps buffers, and renders the 320x240 menu
+background with the HLE RDP path. Set `PC_FRAME_OUT=/tmp/frame.ppm` when
+launching `shadowman-pc` to dump the last rendered framebuffer as a PPM and
+print pixel checksum stats.
 
 ## What is still missing
 
