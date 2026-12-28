@@ -217,13 +217,13 @@ block=''.join(blocks)
 mi=re.search(r'\n\s*\.bss\s*:', script)
 if not mi:
     print('could not find .bss in linker script'); sys.exit(1)
-script=script[:mi.start()+1]+block+'. = 0x00660000;\n'+script[mi.start()+1:]
+script=script[:mi.start()+1]+block+'. = 0x00700000;\n'+script[mi.start()+1:]
 Path('/tmp/pc_link.ld').write_text(script)
 # Low-alias numeric constant fixups: literal typed accesses such as *(f32 *)0x2000B4
 # point into the big-endian ROM resource page; byte-swap them to host order at boot
 # and after every low-alias resource refresh.
-_low_pat=re.compile(r'\((f32|float|s32|u32|int|unsigned int|s16|u16|short|unsigned short)\s*\*\)\s*(?:\(unsigned long\)\s*\(unsigned int\)\s*)?0x([0-9A-Fa-f]+)')
-_low_sizes={'f32':4,'float':4,'s32':4,'u32':4,'int':4,'unsigned int':4,'s16':2,'u16':2,'short':2,'unsigned short':2}
+_low_pat=re.compile(r'\((?:const\s+)?(f64|double|f32|float|s32|u32|int|unsigned int|s16|u16|short|unsigned short)\s*\*\)\s*(?:\(unsigned long\)\s*\(unsigned int\)\s*)?0x([0-9A-Fa-f]+)')
+_low_sizes={'f64':8,'double':8,'f32':4,'float':4,'s32':4,'u32':4,'int':4,'unsigned int':4,'s16':2,'u16':2,'short':2,'unsigned short':2}
 _low={}
 for _p in (OUT/'src').glob('*.c'):
     try: _t=_p.read_text(errors='replace')

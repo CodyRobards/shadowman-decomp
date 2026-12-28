@@ -12,9 +12,11 @@
 #include <unistd.h>
 #include <signal.h>
 #include <ucontext.h>
+#include <math.h>
 #include "pc_low_fixups.h"
 
 static void pc_save_frame(const char *path);
+static int pc_addr_plausible(unsigned int a, unsigned int len);
 
 typedef struct PcAlias { unsigned int n64; void *host; } PcAlias;
 extern PcAlias pc_aliases[];
@@ -351,6 +353,10 @@ static unsigned short pc_be16(const unsigned char *p);
 static int pc_low_tables_fixed;
 static int pc_low_records_fixed;
 static int pc_low_cmds_fixed;
+static int pc_low_frustum_fixed;
+static int pc_low_boot_fixed;
+static unsigned int pc_fix_lo, pc_fix_hi = 0xFFFFFFFFu;
+static int pc_in_fix_range(unsigned int a) { return a >= pc_fix_lo && a < pc_fix_hi; }
 static void pc_fixup_low_tables(void) {
     if (!pc_low_cmds_fixed) {
         pc_low_cmds_fixed = 1;
@@ -375,6 +381,16 @@ static void pc_fixup_low_tables(void) {
         }
         *(unsigned int *)0x219B44UL = pc_be32((unsigned char *)0x219B44UL);
         *(unsigned int *)0x219B48UL = pc_be32((unsigned char *)0x219B48UL);
+    }
+    if (!pc_low_frustum_fixed) {
+        pc_low_frustum_fixed = 1;
+        /* D_202334: 24 pointers to six frustum/plane coefficient floats. */
+        for (int i = 0; i < 24; i++) {
+            unsigned char *p = (unsigned char *)0x202334UL + i * 4;
+            unsigned int v = ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) |
+                             ((unsigned int)p[2] << 8) | p[3];
+            *(unsigned int *)p = v;
+        }
     }
     if (pc_low_tables_fixed) return;
     pc_low_tables_fixed = 1;
@@ -411,40 +427,97 @@ static void pc_fixup_low_data(void) {
     /* Convert selected low-RAM data blocks from the raw big-endian ROM copy
        into the native little-endian values expected by the compiled C. */
     pc_fixup_low_tables();
-    for (int i = 0; i < 13; i++) {
-        unsigned char *p = (unsigned char *)0x2D6D80UL + i * 4;
+    if (pc_in_fix_range(0x2025F0UL)) {
+        for (int i = 0; i < 3; i++) {
+            unsigned char *p = (unsigned char *)0x2025F0UL + i * 4;
+            unsigned int v = ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) | ((unsigned int)p[2] << 8) | p[3];
+            *(unsigned int *)p = v;
+        }
+    }
+    if (pc_in_fix_range(0x101760UL)) {
+        /* D_101760 font descriptor: 128 glyph records at +0xE0 (s16 width, u8 y, u8 h, u32 texture). */
+        for (int i = 0; i < 128; i++) {
+            unsigned char *r = (unsigned char *)0x101760UL + 0xE0 + i * 8;
+            unsigned short w = (unsigned short)((r[0] << 8) | r[1]);
+            unsigned int t = ((unsigned int)r[4] << 24) | ((unsigned int)r[5] << 16) | ((unsigned int)r[6] << 8) | r[7];
+            *(unsigned short *)(r + 0) = w;
+            *(unsigned int *)(r + 4) = t;
+        }
+    }
+    if (pc_in_fix_range(0x2D6D80UL)) {
+        for (int i = 0; i < 13; i++) {
+            unsigned char *p = (unsigned char *)0x2D6D80UL + i * 4;
+            unsigned int v = ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) |
+                             ((unsigned int)p[2] << 8) | p[3];
+            *(unsigned int *)p = v;
+        }
+    }
+    /* Low-overlay double tables referenced through symbols (not literal casts):
+       sin/cos approximation coefficients at 0x1023F0 and 0x1024B0. */
+    {
+        static const unsigned int dbl_tabs[2] = { 0x1023F0UL, 0x1024B0UL };
+        for (int t = 0; t < 2; t++) {
+            if (!pc_in_fix_range(dbl_tabs[t])) continue;
+            for (int i = 0; i < 5; i++) {
+                unsigned char *p = (unsigned char *)(uintptr_t)(dbl_tabs[t] + (unsigned int)i * 8);
+                unsigned long long v = ((unsigned long long)p[0] << 56) | ((unsigned long long)p[1] << 48) |
+                                       ((unsigned long long)p[2] << 40) | ((unsigned long long)p[3] << 32) |
+                                       ((unsigned long long)p[4] << 24) | ((unsigned long long)p[5] << 16) |
+                                       ((unsigned long long)p[6] << 8) | (unsigned long long)p[7];
+                *(unsigned long long *)p = v;
+            }
+        }
+    }
+    if (pc_in_fix_range(0x1024F0UL)) {
+        unsigned char *p = (unsigned char *)(uintptr_t)0x1024F0UL;
         unsigned int v = ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) |
                          ((unsigned int)p[2] << 8) | p[3];
         *(unsigned int *)p = v;
     }
-    for (int i = 0; i < 2; i++) {
-        unsigned char *d = (unsigned char *)0x201FD0UL + i * 8;
-        unsigned int pad = ((unsigned int)d[0] << 24) | ((unsigned int)d[1] << 16) |
-                           ((unsigned int)d[2] << 8) | d[3];
-        unsigned short w = (unsigned short)((d[4] << 8) | d[5]);
-        unsigned short h = (unsigned short)((d[6] << 8) | d[7]);
-        *(unsigned int *)(d + 0) = pad;
-        *(unsigned short *)(d + 4) = w;
-        *(unsigned short *)(d + 6) = h;
-    }
-    for (int e = 0; e < 22; e++) {
-        unsigned char *p = (unsigned char *)(uintptr_t)(0x209890UL + (unsigned long)e * 0x34UL);
-        static const int offs32[3] = { 0x0, 0x4, 0xC };
-        for (int k = 0; k < 3; k++) {
-            unsigned char *q = p + offs32[k];
-            unsigned int v = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
-                             ((unsigned int)q[2] << 8) | q[3];
-            *(unsigned int *)q = v;
+    if (pc_in_fix_range(0x201FD0UL)) {
+        for (int i = 0; i < 2; i++) {
+            unsigned char *d = (unsigned char *)0x201FD0UL + i * 8;
+            unsigned int pad = ((unsigned int)d[0] << 24) | ((unsigned int)d[1] << 16) |
+                               ((unsigned int)d[2] << 8) | d[3];
+            unsigned short w = (unsigned short)((d[4] << 8) | d[5]);
+            unsigned short h = (unsigned short)((d[6] << 8) | d[7]);
+            *(unsigned int *)(d + 0) = pad;
+            *(unsigned short *)(d + 4) = w;
+            *(unsigned short *)(d + 6) = h;
         }
-        for (int off = 0x10; off < 0x28; off += 2) {
-            unsigned char *q = p + off;
-            unsigned short v = (unsigned short)((q[0] << 8) | q[1]);
-            *(unsigned short *)q = v;
+    }
+    if (pc_in_fix_range(0x209890UL)) {
+        for (int e = 0; e < 22; e++) {
+            unsigned char *p = (unsigned char *)(uintptr_t)(0x209890UL + (unsigned long)e * 0x34UL);
+            static const int offs32[3] = { 0x0, 0x4, 0xC };
+            for (int k = 0; k < 3; k++) {
+                unsigned char *q = p + offs32[k];
+                unsigned int v = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
+                                 ((unsigned int)q[2] << 8) | q[3];
+                *(unsigned int *)q = v;
+            }
+            for (int off = 0x10; off < 0x28; off += 2) {
+                unsigned char *q = p + off;
+                unsigned short v = (unsigned short)((q[0] << 8) | q[1]);
+                *(unsigned short *)q = v;
+            }
         }
     }
     for (int i = 0; i < PC_LOW_FIXUP_COUNT; i++) {
-        unsigned char *p = (unsigned char *)(uintptr_t)pc_low_fixup_addr[i];
-        if (pc_low_fixup_size[i] == 4) {
+        unsigned int a = pc_low_fixup_addr[i];
+        unsigned char *p = (unsigned char *)(uintptr_t)a;
+        if (a < 0x200000UL) {
+            if (pc_low_boot_fixed) continue;
+        } else if (!pc_in_fix_range(a)) {
+            continue;
+        }
+        if (pc_low_fixup_size[i] == 8) {
+            unsigned long long v = ((unsigned long long)p[0] << 56) | ((unsigned long long)p[1] << 48) |
+                                   ((unsigned long long)p[2] << 40) | ((unsigned long long)p[3] << 32) |
+                                   ((unsigned long long)p[4] << 24) | ((unsigned long long)p[5] << 16) |
+                                   ((unsigned long long)p[6] << 8) | (unsigned long long)p[7];
+            *(unsigned long long *)p = v;
+        } else if (pc_low_fixup_size[i] == 4) {
             unsigned int v = ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) |
                              ((unsigned int)p[2] << 8) | p[3];
             *(unsigned int *)p = v;
@@ -453,6 +526,7 @@ static void pc_fixup_low_data(void) {
             *(unsigned short *)p = v;
         }
     }
+    pc_low_boot_fixed = 1;
 }
 
 static void pc_seed_rom_words(unsigned int ram, unsigned int end) {
@@ -470,6 +544,24 @@ static unsigned int pc_be32(const unsigned char *p) {
 }
 static unsigned short pc_be16(const unsigned char *p) {
     return (unsigned short)(((unsigned short)p[0] << 8) | (unsigned short)p[1]);
+}
+
+static void pc_seed_probes(void) {
+    /* D_80044EB0..D_800453D8: 15 collision sweep probes (SweepProbe, 0x58 bytes each). */
+    for (int i = 0; i < 15; i++) {
+        const unsigned char *rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + 0x45AB0UL + (unsigned int)i * 0x58);
+        unsigned char *dst = (unsigned char *)0x80044EB0UL + (unsigned int)i * 0x58;
+        for (int k = 0; k < 5; k++) *(unsigned int *)(dst + k * 4) = pc_be32(rom + k * 4);
+        for (int k = 0; k < 4; k++) *(unsigned short *)(dst + 0x14 + k * 2) = pc_be16(rom + 0x14 + k * 2);
+        for (int k = 0; k < 15; k++) *(unsigned int *)(dst + 0x1C + k * 4) = pc_be32(rom + 0x1C + k * 4);
+    }
+}
+
+static void pc_seed_raw_image(void) {
+    /* D_101760 glyph bitmaps: pointer targets 0x80024e60..0x80026220 (ROM 0x25A60..). */
+    memcpy((void *)0x80024e00UL, (const void *)(0xB0000000UL + 0x25A00UL), 0x2200UL);
+    /* D_8002D444 animation channel-order enable bytes (ROM 0x2E044). */
+    memcpy((void *)0x8002D444UL, (const void *)(0xB0000000UL + 0x2E044UL), 0x20UL);
 }
 
 static void pc_seed_initial_data(void) {
@@ -495,7 +587,9 @@ static void pc_seed_initial_data(void) {
             unsigned char *rom = (unsigned char *)(uintptr_t)(0xB0046764UL + (unsigned int)i * 4);
             *(unsigned int *)((unsigned char *)0x80045B64UL + i * 4) = pc_be32(rom);
         }
+        pc_seed_probes();
         /* D_80045404 points at the first object group state (D_80044EB0). */
+        *(unsigned int *)0x80045400UL = pc_be32((unsigned char *)(uintptr_t)0xB0046000UL);
         *(unsigned int *)0x80045404UL = pc_be32((unsigned char *)(uintptr_t)0xB0046004UL);
         /* D_80030D00 points at camera FOV state 0x80030C7C; D_80030D38 has 9 camera modes (7 floats each). */
         *(unsigned int *)0x80030D00UL = pc_be32((unsigned char *)(uintptr_t)0xB0031900UL);
@@ -564,6 +658,14 @@ static void pc_seed_n64_static(void) {
     /* Populate numeric KSEG0 addresses the game dereferences directly from
        low data tables. */
     pc_seed_static_45e00();
+    /* Renderer feature flags and screen/camera defaults at 0x8002C0F0:
+       D_8002C0F0 flags (0x6c enables 3D object rendering and lighting),
+       D_8002C0F4 far plane (20000.0f), D_8002C0F8/F_C screen dimensions. */
+    pc_seed_rom_words(0x8002C0F0u, 0x8002C100u);
+    /* Static identity/rotation matrices at 0x8002D360/D390/D3C0 and the
+       four 1.0f input defaults at 0x8002D410. */
+    pc_seed_rom_words(0x8002D360u, 0x8002D3F0u);
+    pc_seed_rom_words(0x8002D410u, 0x8002D420u);
     /* Viewport (8 s16) and the static RDP setup display list at 0x8002C120. */
     for (unsigned int a = 0x8002C100u; a < 0x8002C110u; a += 2) {
         const unsigned char *s = (const unsigned char *)(uintptr_t)(0xB0000000UL + (a - 0x7FFFF400UL));
@@ -601,7 +703,20 @@ static void pc_install_trampolines(void) {
 
 static unsigned long pc_frames;
 static unsigned long pc_swaps;
-void pc_frame_tick(void) { pc_frames++; }
+
+
+void pc_frame_tick(void) {
+    pc_frames++;
+    if (getenv("PC_PAD_TEST")) {
+        unsigned short btn = 0;
+        unsigned long f = pc_frames % 120;
+        if (f >= 20 && f < 26) btn = 0x1000;
+        else if (f >= 60 && f < 66) btn = 0x8000;
+        *(volatile unsigned short *)(uintptr_t)(0x80058F08UL + 0x28) = btn;
+        *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2A) = 0;
+        *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2B) = 0;
+    }
+}
 void pc_log(const char *s) { (void)s; }
 void pc_fixup_words(void *base, unsigned int size) {
     unsigned char *b = (unsigned char *)base;
@@ -652,6 +767,7 @@ void pc_fixup_payload(void *base, unsigned int size) {
     }
 }
 
+static void pc_seed_raw_image(void);
 /* ---- public runtime entry points used by generated game C ---- */
 void pc_runtime_init(void) {
     /* N64 MMIO windows and low-RDRAM/KSEG0 aliases the decompiled code touches as raw addresses. */
@@ -671,6 +787,7 @@ void pc_runtime_init(void) {
             pc_map_zero(0xB0000000, 0x02000000);
         }
     }
+    pc_seed_raw_image();
     /* Initial resource page copied by the game's boot code: ROM 0x1DEFBE0 -> RDRAM 0x80600000,
        also visible at low virtual 0x00200000.  Keep it raw (big-endian) as a PI DMA would. */
     {
@@ -706,9 +823,9 @@ void pc_runtime_init(void) {
     pc_seed_initial_data();
     pc_seed_low_boot();
     pc_fixup_low_data();
-    pc_seed_n64_static();
+        pc_seed_n64_static();
     pc_install_trampolines();
-    pthread_t vt;
+            pthread_t vt;
     pthread_attr_t attr;
     pthread_attr_init(&attr);
     pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
@@ -718,7 +835,7 @@ void pc_runtime_init(void) {
 }
 
 void pc_runtime_wait(double seconds) {
-    const char *env_secs = getenv("PC_RUN_SECONDS");
+        const char *env_secs = getenv("PC_RUN_SECONDS");
     if (env_secs) {
         double v = strtod(env_secs, NULL);
         if (v > 0.0 && v < 600.0) seconds = v;
@@ -738,10 +855,6 @@ void pc_runtime_wait(double seconds) {
     for (PcThread *p = pc_threads; p; p = p->next) {
         total++;
         if (p->state != T_DONE) active++;
-        if (getenv("PC_DEBUG_THREADS"))
-            fprintf(stderr, "[rt] thread t=%p id=%d pri=%d state=%d raw=0x%lx host=%p mq=%p%s\n",
-                    p->os, p->id, p->pri, p->state, (unsigned long)p->raw_entry, (void *)p->entry,
-                    p->waiting_on, p == pc_running ? " RUNNING" : "");
     }
     pthread_mutex_unlock(&pc_lock);
     fprintf(stderr, "[rt] wait done: frames=%lu sp_tasks=%lu swaps=%lu threads=%d/%d active\n",
@@ -782,6 +895,10 @@ void __osSetSR(unsigned int v) { (void)v; }
 int  __osDisableInt(void) { return 0; }
 void __osRestoreInt(int v) { (void)v; }
 void __osSetCompare(unsigned int v) { (void)v; }
+float func_8011B7E0(float y, float x) { return atan2f(y, x); }
+double func_8011B5E0(double x) { return asin(x); }
+long long func_8011CA50(long long a, long long b) { return b ? a / b : 0; }
+long long func_8011D040(long long a, long long b) { return b ? a % b : 0; }
 unsigned int osGetCount(void) { return pc_count_clock += 12345; }
 unsigned int func_801168A0(void) { return pc_count_clock += 12345; }
 void func_80116200(void *mode) { (void)mode; }
@@ -798,10 +915,14 @@ void func_801062CC(uintptr_t src, void *dst, unsigned int size) {
         if (((uintptr_t)alias < 0x200650UL && (uintptr_t)alias + size > 0x200468UL) ||
             ((uintptr_t)alias < 0x202330UL && (uintptr_t)alias + size > 0x2021A0UL))
             pc_low_tables_fixed = 0;
+        if ((uintptr_t)alias < 0x202394UL && (uintptr_t)alias + size > 0x202334UL)
+            pc_low_frustum_fixed = 0;
         if ((uintptr_t)alias < 0x219B4CUL && (uintptr_t)alias + size > 0x2190B8UL)
             pc_low_records_fixed = 0;
         if ((uintptr_t)alias < 0x218A40UL && (uintptr_t)alias + size > 0x2188A0UL)
             pc_low_cmds_fixed = 0;
+        pc_fix_lo = (unsigned int)(uintptr_t)alias;
+        pc_fix_hi = pc_fix_lo + size;
         pc_fixup_low_data();
         pc_install_trampolines();
     }
@@ -818,6 +939,35 @@ typedef struct {
 } PcRdpState;
 static PcRdpState pc_rdp;
 static unsigned int pc_last_render_fb;
+
+typedef struct {
+    short x, y, z;
+    unsigned short flag;
+    short s, t;
+    unsigned char r, g, b, a;
+} PcVtx3D;
+typedef struct {
+    float mv[4][4];
+    float proj[4][4];
+    float mv_stack[8][4][4];
+    float proj_stack[8][4][4];
+    int mv_sp, proj_sp;
+    unsigned int geom;
+    unsigned int tex_on, tex_tile;
+    float tex_scale_s, tex_scale_t;
+    unsigned int prim, env, fog, blend;
+    unsigned int combine_h, combine_l;
+    unsigned int othermode_l, othermode_h;
+    int vp_scale[4], vp_trans[4];
+    PcVtx3D vtx[32];
+    struct {
+        unsigned int fmt, siz, line, tmem, tile, pal, cmt, maskt, shiftt, cms, masks, shifts;
+        unsigned int w, h;
+    } tile[8];
+    unsigned int tex_img_addr, tex_img_fmt, tex_img_siz;
+    unsigned int tlut_addr, tlut_count;
+} PcGfx3D;
+static PcGfx3D pc_gfx;
 
 static int pc_addr_plausible(unsigned int a, unsigned int len) {
     if (a < 0x100000u || len > 0x1000000u) return 0;
@@ -859,6 +1009,9 @@ static void pc_rdp_fill_rect(unsigned int w0, unsigned int w1) {
             fb[y * W + x] = c;
 }
 
+static int pc_tex_check(unsigned int addr, unsigned int len) {
+    return pc_addr_plausible(addr, len);
+}
 static unsigned int pc_rdp_sample_texel(int u, int v) {
     unsigned int siz = pc_rdp.timg_siz;
     unsigned int W = pc_rdp.timg_width;
@@ -867,19 +1020,24 @@ static unsigned int pc_rdp_sample_texel(int u, int v) {
     if ((unsigned)v < (unsigned)pc_rdp.tile_h) { } else if (pc_rdp.tile_h) v %= (int)pc_rdp.tile_h;
     if (u < 0) u = 0;
     if (v < 0) v = 0;
-    unsigned char *base = (unsigned char *)(uintptr_t)pc_rdp.timg_addr;
     if (siz <= 1) {
         unsigned int idx;
         if (siz == 1) {
             unsigned int stride = (W + 7u) & ~7u;
-            idx = base[(unsigned int)v * stride + (unsigned int)u];
+            unsigned long long a = (unsigned long long)pc_rdp.timg_addr + (unsigned long long)(unsigned int)v * stride + (unsigned int)u;
+            if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 1)) return 0;
+            idx = *(unsigned char *)(uintptr_t)(unsigned int)a;
         } else {
             unsigned int stride = (((W + 1u) / 2u) + 7u) & ~7u;
-            unsigned char b = base[(unsigned int)v * stride + ((unsigned int)u >> 1)];
+            unsigned long long a = (unsigned long long)pc_rdp.timg_addr + (unsigned long long)(unsigned int)v * stride + ((unsigned int)u >> 1);
+            if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 1)) return 0;
+            unsigned char b = *(unsigned char *)(uintptr_t)(unsigned int)a;
             idx = (u & 1) ? (b & 0x0Fu) : (b >> 4);
         }
         if (pc_rdp.tlut_addr) {
-            unsigned char *p = (unsigned char *)(uintptr_t)(pc_rdp.tlut_addr + idx * 2u);
+            unsigned long long ta = (unsigned long long)pc_rdp.tlut_addr + (unsigned long long)idx * 2u;
+            if (ta > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)ta, 2)) return 0;
+            unsigned char *p = (unsigned char *)(uintptr_t)(unsigned int)ta;
             return ((unsigned int)p[0] << 8) | p[1];
         }
         unsigned int g = (idx & 0xFFu);
@@ -887,12 +1045,16 @@ static unsigned int pc_rdp_sample_texel(int u, int v) {
     }
     if (siz == 2) {
         unsigned int stride = (W * 2u + 7u) & ~7u;
-        unsigned char *p = base + (unsigned int)v * stride + (unsigned int)u * 2u;
+        unsigned long long a = (unsigned long long)pc_rdp.timg_addr + (unsigned long long)(unsigned int)v * stride + (unsigned int)u * 2u;
+        if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 2)) return 0;
+        unsigned char *p = (unsigned char *)(uintptr_t)(unsigned int)a;
         return ((unsigned int)p[0] << 8) | p[1];
     }
     if (siz == 3) {
         unsigned int stride = (W * 4u + 7u) & ~7u;
-        unsigned char *p = base + (unsigned int)v * stride + (unsigned int)u * 4u;
+        unsigned long long a = (unsigned long long)pc_rdp.timg_addr + (unsigned long long)(unsigned int)v * stride + (unsigned int)u * 4u;
+        if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 4)) return 0;
+        unsigned char *p = (unsigned char *)(uintptr_t)(unsigned int)a;
         return pc_rgba5551_from_rgb(p[0], p[1], p[2], p[3]);
     }
     return 0;
@@ -900,7 +1062,7 @@ static unsigned int pc_rdp_sample_texel(int u, int v) {
 
 static void pc_rdp_draw_texrect(void) {
     if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width) return;
-    int x0 = (int)((pc_rdp.tr_w1 >> 12) & 0xFFFu);
+        int x0 = (int)((pc_rdp.tr_w1 >> 12) & 0xFFFu);
     int y0 = (int)(pc_rdp.tr_w1 & 0xFFFu);
     int x1 = (int)((pc_rdp.tr_w0 >> 12) & 0xFFFu);
     int y1 = (int)(pc_rdp.tr_w0 & 0xFFFu);
@@ -934,18 +1096,305 @@ static void pc_rdp_draw_texrect(void) {
     pc_last_render_fb = pc_rdp.cimg_addr;
 }
 
+static void pc_gfx_ident(float m[4][4]) {
+    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) m[i][j] = (i == j) ? 1.0f : 0.0f;
+}
+static void pc_gfx_mul(float out[4][4], const float a[4][4], const float b[4][4]) {
+    float t[4][4];
+    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) {
+        float s = 0.0f;
+        for (int k = 0; k < 4; k++) s += a[i][k] * b[k][j];
+        t[i][j] = s;
+    }
+    memcpy(out, t, sizeof(t));
+}
+static void pc_mtx_decode(unsigned int addr, float out[4][4]) {
+    pc_gfx_ident(out);
+    addr = pc_rdp_translate(addr);
+    if (!pc_addr_plausible(addr, 64)) return;
+    const unsigned int *w = (const unsigned int *)(uintptr_t)addr;
+    for (int i = 0; i < 4; i++) for (int j = 0; j < 2; j++) {
+        unsigned int a = w[2*i+j], b = w[8+2*i+j];
+        int e0 = (int)((a & 0xffff0000u) | (b >> 16));
+        int e1 = (int)((a << 16) | (b & 0xffffu));
+        out[i][2*j] = e0 / 65536.0f;
+        out[i][2*j+1] = e1 / 65536.0f;
+    }
+}
+static void pc_gfx_reset(void) {
+    pc_gfx_ident(pc_gfx.mv);
+    pc_gfx_ident(pc_gfx.proj);
+    pc_gfx.mv_sp = pc_gfx.proj_sp = 0;
+    pc_gfx.geom = 0;
+    pc_gfx.tex_on = 0;
+    pc_gfx.tex_tile = 0;
+    pc_gfx.tex_scale_s = pc_gfx.tex_scale_t = 1.0f;
+    pc_gfx.prim = pc_gfx.env = pc_gfx.fog = pc_gfx.blend = 0;
+    pc_gfx.combine_h = pc_gfx.combine_l = 0;
+    pc_gfx.vp_scale[0] = 640; pc_gfx.vp_scale[1] = 480; pc_gfx.vp_scale[2] = 1023; pc_gfx.vp_scale[3] = 0;
+    pc_gfx.vp_trans[0] = 640; pc_gfx.vp_trans[1] = 480; pc_gfx.vp_trans[2] = 0; pc_gfx.vp_trans[3] = 0;
+    memset(pc_gfx.tile, 0, sizeof(pc_gfx.tile));
+    memset(pc_gfx.vtx, 0, sizeof(pc_gfx.vtx));
+    pc_gfx.tex_img_addr = pc_gfx.tex_img_fmt = pc_gfx.tex_img_siz = 0;
+    pc_gfx.tlut_addr = 0; pc_gfx.tlut_count = 0;
+}
+typedef struct {
+    float x, y, z, invw, u, v, r, g, b, a;
+} PcProjVtx;
+static int pc_gfx_project(int slot, PcProjVtx *o) {
+    PcVtx3D *v = &pc_gfx.vtx[slot & 31];
+    float vi[4] = { (float)v->x, (float)v->y, (float)v->z, 1.0f };
+    float vv[4], c[4];
+    for (int j = 0; j < 4; j++) {
+        float s = 0.0f;
+        for (int i = 0; i < 4; i++) s += vi[i] * pc_gfx.mv[i][j];
+        vv[j] = s;
+    }
+    for (int j = 0; j < 4; j++) {
+        float s = 0.0f;
+        for (int i = 0; i < 4; i++) s += vv[i] * pc_gfx.proj[i][j];
+        c[j] = s;
+    }
+        if (c[3] <= 0.0001f) return 0;
+    float invw = 1.0f / c[3];
+    float nx = c[0] * invw, ny = c[1] * invw;
+    o->x = (nx * (float)pc_gfx.vp_scale[0] + (float)pc_gfx.vp_trans[0]) * 0.25f;
+    o->y = (ny * (float)pc_gfx.vp_scale[1] + (float)pc_gfx.vp_trans[1]) * 0.25f;
+    o->z = c[2] * invw;
+    o->invw = invw;
+    o->u = ((float)v->s / 32.0f) * pc_gfx.tex_scale_s;
+    o->v = ((float)v->t / 32.0f) * pc_gfx.tex_scale_t;
+    o->r = v->r / 255.0f; o->g = v->g / 255.0f; o->b = v->b / 255.0f; o->a = v->a / 255.0f;
+    return 1;
+}
+static int pc_gfx_sample_tex_safe(int u, int v, unsigned char out[4]) {
+    unsigned int ti = pc_gfx.tex_tile & 7;
+    unsigned int siz = pc_gfx.tile[ti].siz;
+    unsigned int fmt = pc_gfx.tile[ti].fmt;
+    unsigned int W = pc_gfx.tile[ti].w ? pc_gfx.tile[ti].w : 64;
+    unsigned int H = pc_gfx.tile[ti].h ? pc_gfx.tile[ti].h : 64;
+    unsigned int base_addr = pc_gfx.tex_img_addr ? pc_gfx.tex_img_addr : pc_rdp.timg_addr;
+    if (!base_addr) return 0;
+    int uu = u, vv = v;
+    if (pc_gfx.tile[ti].cms == 2) { if (uu < 0) uu = 0; if (uu >= (int)W) uu = (int)W - 1; }
+    else { uu %= (int)W; if (uu < 0) uu += (int)W; }
+    if (pc_gfx.tile[ti].cmt == 2) { if (vv < 0) vv = 0; if (vv >= (int)H) vv = (int)H - 1; }
+    else { vv %= (int)H; if (vv < 0) vv += (int)H; }
+    if (siz <= 1 && (fmt == 0 || fmt == 2) && pc_gfx.tlut_addr) {
+        unsigned int stride = pc_gfx.tile[ti].line * 8u;
+        if (!stride) stride = (siz == 0) ? ((W + 1u) / 2u) : W;
+        unsigned int idx;
+        if (siz == 1) {
+            unsigned long long a = (unsigned long long)base_addr + (unsigned long long)(unsigned int)vv * stride + (unsigned int)uu;
+            if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 1)) return 0;
+            idx = *(unsigned char *)(uintptr_t)(unsigned int)a;
+        } else {
+            unsigned long long a = (unsigned long long)base_addr + (unsigned long long)(unsigned int)vv * stride + ((unsigned int)uu >> 1);
+            if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 1)) return 0;
+            unsigned char b = *(unsigned char *)(uintptr_t)(unsigned int)a;
+            idx = (uu & 1) ? (b & 0x0Fu) : (b >> 4);
+        }
+        if (idx < 256) {
+            unsigned long long ta = (unsigned long long)pc_gfx.tlut_addr + (unsigned long long)idx * 2u;
+            if (ta > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)ta, 2)) return 0;
+            const unsigned char *p = (const unsigned char *)(uintptr_t)(unsigned int)ta;
+            unsigned int c = ((unsigned int)p[0] << 8) | p[1];
+            out[0] = (unsigned char)(((c >> 11) & 31u) * 255u / 31u);
+            out[1] = (unsigned char)(((c >> 6) & 31u) * 255u / 31u);
+            out[2] = (unsigned char)(((c >> 1) & 31u) * 255u / 31u);
+            out[3] = (c & 1u) ? 255 : 0;
+            return 1;
+        }
+        return 0;
+    }
+    if (siz == 2) {
+        unsigned int stride = pc_gfx.tile[ti].line * 8u;
+        if (stride < W * 2u) stride = W * 2u;
+        unsigned long long a = (unsigned long long)base_addr + (unsigned long long)(unsigned int)vv * stride + (unsigned int)uu * 2u;
+        if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 2)) return 0;
+        const unsigned char *p = (const unsigned char *)(uintptr_t)(unsigned int)a;
+        unsigned int c = ((unsigned int)p[0] << 8) | p[1];
+        out[0] = (unsigned char)(((c >> 11) & 31u) * 255u / 31u);
+        out[1] = (unsigned char)(((c >> 6) & 31u) * 255u / 31u);
+        out[2] = (unsigned char)(((c >> 1) & 31u) * 255u / 31u);
+        out[3] = (c & 1u) ? 255 : 0;
+        return 1;
+    }
+    if (siz == 3) {
+        unsigned int stride = W * 4u;
+        unsigned long long a = (unsigned long long)base_addr + (unsigned long long)(unsigned int)vv * stride + (unsigned int)uu * 4u;
+        if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 4)) return 0;
+        const unsigned char *p = (const unsigned char *)(uintptr_t)(unsigned int)a;
+        out[0] = p[0]; out[1] = p[1]; out[2] = p[2]; out[3] = p[3];
+        return 1;
+    }
+    return 0;
+}
+static int pc_gfx_sample_tex(int u, int v, unsigned char out[4]) { return pc_gfx_sample_tex_safe(u, v, out); }
+static unsigned short pc_pack5551(int r, int g, int b) {
+    if (r < 0) r = 0; if (r > 255) r = 255;
+    if (g < 0) g = 0; if (g > 255) g = 255;
+    if (b < 0) b = 0; if (b > 255) b = 255;
+    return (unsigned short)(((r >> 3) << 11) | ((g >> 3) << 6) | ((b >> 3) << 1) | 1);
+}
+static void pc_gfx_tri(int ia, int ib, int ic) {
+    if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width) return;
+    PcProjVtx a, b, c;
+    if (!pc_gfx_project(ia, &a) || !pc_gfx_project(ib, &b) || !pc_gfx_project(ic, &c)) {
+                return;
+    }
+        float area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
+    if (area > -0.0001f && area < 0.0001f) return;
+    unsigned int W = pc_rdp.cimg_width;
+    unsigned int H = *(volatile unsigned short *)(uintptr_t)0x8002C112U;
+    if (H == 0 || H > 1024) H = 240;
+    float minxf = a.x < b.x ? a.x : b.x; if (c.x < minxf) minxf = c.x;
+    float maxxf = a.x > b.x ? a.x : b.x; if (c.x > maxxf) maxxf = c.x;
+    float minyf = a.y < b.y ? a.y : b.y; if (c.y < minyf) minyf = c.y;
+    float maxyf = a.y > b.y ? a.y : b.y; if (c.y > maxyf) maxyf = c.y;
+    int minx = (int)minxf, maxx = (int)maxxf + 1;
+    int miny = (int)minyf, maxy = (int)maxyf + 1;
+    if (minx < 0) minx = 0; if (miny < 0) miny = 0;
+    if (maxx > (int)W) maxx = (int)W; if (maxy > (int)H) maxy = (int)H;
+    if (minx < (int)pc_rdp.scissor_x0) minx = (int)pc_rdp.scissor_x0;
+    if (miny < (int)pc_rdp.scissor_y0) miny = (int)pc_rdp.scissor_y0;
+    if (pc_rdp.scissor_x1 && maxx > (int)pc_rdp.scissor_x1) maxx = (int)pc_rdp.scissor_x1;
+    if (pc_rdp.scissor_y1 && maxy > (int)pc_rdp.scissor_y1) maxy = (int)pc_rdp.scissor_y1;
+    if (maxx <= minx || maxy <= miny) return;
+    unsigned short *fb = (unsigned short *)(uintptr_t)pc_rdp.cimg_addr;
+    float invarea = 1.0f / area;
+    float bdx = c.x - b.x, bdy = c.y - b.y;
+    float cdx = a.x - c.x, cdy = a.y - c.y;
+    float adx = b.x - a.x, ady = b.y - a.y;
+    int textured = pc_gfx.tex_on && pc_gfx.tex_img_addr;
+    int any = 0;
+    for (int y = miny; y < maxy; y++) {
+        float py = (float)y + 0.5f;
+        for (int x = minx; x < maxx; x++) {
+            float px = (float)x + 0.5f;
+            float wa = (((b.x - px) * (c.y - py)) - ((c.x - px) * (b.y - py))) * invarea; /* not used */
+            /* cyclic edge functions: A weight = edge(B,C,p)/area */
+            float eA = (c.x - b.x) * (py - b.y) - (c.y - b.y) * (px - b.x);
+            float eB = (a.x - c.x) * (py - c.y) - (a.y - c.y) * (px - c.x);
+            float eC = (b.x - a.x) * (py - a.y) - (b.y - a.y) * (px - a.x);
+            float wA = eA * invarea, wB = eB * invarea, wC = eC * invarea;
+            if (wA < -0.0001f || wB < -0.0001f || wC < -0.0001f) continue;
+            float denom = wA * a.invw + wB * b.invw + wC * c.invw;
+            if (denom <= 0.0f) continue;
+            float invden = 1.0f / denom;
+            float u = (wA * a.u * a.invw + wB * b.u * b.invw + wC * c.u * c.invw) * invden;
+            float v = (wA * a.v * a.invw + wB * b.v * b.invw + wC * c.v * c.invw) * invden;
+            float sr = (wA * a.r * a.invw + wB * b.r * b.invw + wC * c.r * c.invw) * invden;
+            float sg = (wA * a.g * a.invw + wB * b.g * b.invw + wC * c.g * c.invw) * invden;
+            float sb = (wA * a.b * a.invw + wB * b.b * b.invw + wC * b.b * 0.0f) * 0.0f; /* placeholder overwritten below */
+            sb = (wA * a.b * a.invw + wB * b.b * b.invw + wC * c.b * c.invw) * invden;
+            float sa = (wA * a.a * a.invw + wB * b.a * b.invw + wC * c.a * c.invw) * invden;
+            int ir = (int)(sr * 255.0f + 0.5f);
+            int ig = (int)(sg * 255.0f + 0.5f);
+            int ib2 = (int)(sb * 255.0f + 0.5f);
+            int ia2 = (int)(sa * 255.0f + 0.5f);
+            if (textured) {
+                unsigned char t[4];
+                int iu = (int)u, iv = (int)v;
+                if (u < 0 && (float)(int)u != u) iu--;
+                if (v < 0 && (float)(int)v != v) iv--;
+                if (pc_gfx_sample_tex(iu, iv, t)) {
+                    ir = ir * t[0] / 255; ig = ig * t[1] / 255; ib2 = ib2 * t[2] / 255;
+                    ia2 = ia2 * t[3] / 255;
+                }
+            }
+            if (ia2 < 8) continue;
+            if (ia2 < 250) {
+                unsigned short d = fb[(unsigned int)y * W + (unsigned int)x];
+                int dr = ((d >> 11) & 31) * 255 / 31;
+                int dg = ((d >> 6) & 31) * 255 / 31;
+                int db = ((d >> 1) & 31) * 255 / 31;
+                ir = (ir * ia2 + dr * (255 - ia2)) / 255;
+                ig = (ig * ia2 + dg * (255 - ia2)) / 255;
+                ib2 = (ib2 * ia2 + db * (255 - ia2)) / 255;
+            }
+            fb[(unsigned int)y * W + (unsigned int)x] = pc_pack5551(ir, ig, ib2);
+            any = 1;
+        }
+    }
+    if (any) pc_last_render_fb = pc_rdp.cimg_addr;
+}
 static void pc_render_dl(unsigned int addr, int depth) {
     if (depth > 8 || !pc_addr_plausible(addr, 8)) return;
+    if (depth == 0) pc_gfx_reset();
     unsigned int *p = (unsigned int *)(uintptr_t)addr;
     for (int i = 0; i < 40000; i++) {
         if (!pc_addr_plausible((unsigned int)(uintptr_t)&p[i * 2], 8)) return;
         unsigned int w0 = p[i * 2], w1 = p[i * 2 + 1];
         unsigned int op = w0 >> 24;
-        if (op == 0x00) { /* G_NOOP */ }
-        else if (op == 0xDB) {
+                                if (op == 0x00) { /* G_NOOP */ }
+        else if (op == 0x01) { /* G_VTX */
+            unsigned int n = (w0 >> 12) & 0xFFu;
+            unsigned int end = (w0 >> 1) & 0x7Fu;
+            unsigned int start = (end - n) & 0x1Fu;
+            unsigned int va = pc_rdp_translate(w1);
+            if (n > 32) n = 32;
+            if (pc_addr_plausible(va, n * 16u)) {
+                for (unsigned int k = 0; k < n; k++) {
+                    memcpy(&pc_gfx.vtx[(start + k) & 31u],
+                           (const void *)(uintptr_t)(va + k * 16u), 16);
+                }
+            }
+        } else if (op == 0x05) { /* G_TRI1 */
+            int i0 = (int)((w0 >> 16) & 0xFFu);
+            int i1 = (int)((w0 >> 8) & 0xFFu);
+            int i2 = (int)(w0 & 0xFFu);
+            pc_gfx_tri((i0 >> 1) & 31, (i1 >> 1) & 31, (i2 >> 1) & 31);
+        } else if (op == 0x06) { /* G_TRI2 */
+            int i0 = (int)((w0 >> 16) & 0xFFu), i1 = (int)((w0 >> 8) & 0xFFu), i2 = (int)(w0 & 0xFFu);
+            int j0 = (int)((w1 >> 16) & 0xFFu), j1 = (int)((w1 >> 8) & 0xFFu), j2 = (int)(w1 & 0xFFu);
+            pc_gfx_tri((i0 >> 1) & 31, (i1 >> 1) & 31, (i2 >> 1) & 31);
+            pc_gfx_tri((j0 >> 1) & 31, (j1 >> 1) & 31, (j2 >> 1) & 31);
+        } else if (op == 0xD7) { /* G_TEXTURE */
+            pc_gfx.tex_on = (w0 >> 1) & 1u;
+            pc_gfx.tex_tile = (w0 >> 8) & 7u;
+            pc_gfx.tex_scale_s = ((float)((w1 >> 16) & 0xFFFFu)) / 32768.0f;
+            pc_gfx.tex_scale_t = ((float)(w1 & 0xFFFFu)) / 32768.0f;
+        } else if (op == 0xD8) { /* G_POPMTX */
+            int cnt = (int)(w1 / 64u);
+            if (cnt < 1) cnt = 1;
+            if (pc_gfx.mv_sp > 0) {
+                if (cnt > pc_gfx.mv_sp) cnt = pc_gfx.mv_sp;
+                pc_gfx.mv_sp -= cnt;
+                memcpy(pc_gfx.mv, pc_gfx.mv_stack[pc_gfx.mv_sp], sizeof(pc_gfx.mv));
+            }
+        } else if (op == 0xD9) { /* G_GEOMETRYMODE */
+            pc_gfx.geom = (pc_gfx.geom & (w0 & 0x00FFFFFFu)) | w1;
+        } else if (op == 0xDA) { /* G_MTX */
+            float m[4][4];
+            int param = (int)(w0 & 0xFFu);
+            pc_mtx_decode(w1, m);
+                        if (param & 4) {
+                if (!(param & 1)) {
+                    if (pc_gfx.proj_sp < 8) memcpy(pc_gfx.proj_stack[pc_gfx.proj_sp++], pc_gfx.proj, sizeof(pc_gfx.proj));
+                }
+                if (param & 2) memcpy(pc_gfx.proj, m, sizeof(pc_gfx.proj));
+                else pc_gfx_mul(pc_gfx.proj, pc_gfx.proj, m);
+            } else {
+                if (!(param & 1)) {
+                    if (pc_gfx.mv_sp < 8) memcpy(pc_gfx.mv_stack[pc_gfx.mv_sp++], pc_gfx.mv, sizeof(pc_gfx.mv));
+                }
+                if (param & 2) memcpy(pc_gfx.mv, m, sizeof(pc_gfx.mv));
+                else pc_gfx_mul(pc_gfx.mv, pc_gfx.mv, m);
+            }
+        } else if (op == 0xDB) {
             if (((w0 >> 16) & 0xFFu) == 0x06u) {
                 unsigned int s = (w0 & 0xFFFFu) >> 2;
                 if (s < 16) pc_rdp.seg[s] = w1;
+            }
+        } else if (op == 0xDC) { /* G_MOVEMEM */
+            unsigned int idx = (w0 >> 16) & 0xFFu;
+            if (idx == 0x08u) {
+                unsigned int vp = pc_rdp_translate(w1);
+                if (pc_addr_plausible(vp, 16)) {
+                    const short *v = (const short *)(uintptr_t)vp;
+                    for (int k = 0; k < 4; k++) { pc_gfx.vp_scale[k] = v[k]; pc_gfx.vp_trans[k] = v[4 + k]; }
+                }
             }
         } else if (op == 0xDE) {
             pc_render_dl(w1, depth + 1);
@@ -960,6 +1409,7 @@ static void pc_render_dl(unsigned int addr, int depth) {
             pc_rdp.fill_color = w1;
         } else if (op == 0xF6) {
             pc_rdp_fill_rect(w0, w1);
+            if (pc_rdp.cimg_addr) pc_last_render_fb = pc_rdp.cimg_addr;
         } else if (op == 0xFF) {
             pc_rdp.cimg_fmt = (w0 >> 21) & 7u;
             pc_rdp.cimg_siz = (w0 >> 19) & 3u;
@@ -970,11 +1420,56 @@ static void pc_render_dl(unsigned int addr, int depth) {
             pc_rdp.timg_siz = (w0 >> 19) & 3u;
             pc_rdp.timg_width = (w0 & 0xFFFu) + 1u;
             pc_rdp.timg_addr = pc_rdp_translate(w1);
-        } else if (op == 0xF0) {
+                    } else if (op == 0xF0) {
             pc_rdp.tlut_addr = pc_rdp.timg_addr;
+            pc_gfx.tlut_addr = pc_rdp.tlut_addr;
+            pc_gfx.tlut_count = ((w1 >> 14) & 0x3FFu) + 1u;
+        } else if (op == 0xF5) { /* G_SETTILE */
+            unsigned int ti = (w1 >> 24) & 7u;
+            pc_gfx.tile[ti].fmt = (w0 >> 21) & 7u;
+            pc_gfx.tile[ti].siz = (w0 >> 19) & 3u;
+            pc_gfx.tile[ti].line = (w0 >> 9) & 0x1FFu;
+            pc_gfx.tile[ti].tmem = w0 & 0x1FFu;
+            pc_gfx.tile[ti].tile = ti;
+            pc_gfx.tile[ti].pal = (w1 >> 20) & 0xFu;
+            pc_gfx.tile[ti].cmt = (w1 >> 18) & 3u;
+            pc_gfx.tile[ti].maskt = (w1 >> 14) & 0xFu;
+            pc_gfx.tile[ti].shiftt = (w1 >> 10) & 0xFu;
+            pc_gfx.tile[ti].cms = (w1 >> 8) & 3u;
+            pc_gfx.tile[ti].masks = (w1 >> 4) & 0xFu;
+            pc_gfx.tile[ti].shifts = w1 & 0xFu;
+        } else if (op == 0xF3) { /* G_LOADBLOCK */
+            unsigned int ti = (w1 >> 24) & 7u;
+            if (ti == 7) {
+                pc_gfx.tex_img_addr = pc_rdp.timg_addr;
+                pc_gfx.tex_img_fmt = pc_rdp.timg_fmt;
+                pc_gfx.tex_img_siz = pc_rdp.timg_siz;
+            }
+        } else if (op == 0xF4) { /* G_LOADTILE */
+            unsigned int ti = (w1 >> 24) & 7u;
+            if (ti == 7) {
+                pc_gfx.tex_img_addr = pc_rdp.timg_addr;
+                pc_gfx.tex_img_fmt = pc_rdp.timg_fmt;
+                pc_gfx.tex_img_siz = pc_rdp.timg_siz;
+            }
         } else if (op == 0xF2) {
+            unsigned int ti = (w1 >> 24) & 7u;
             pc_rdp.tile_w = (((w1 >> 12) & 0xFFFu) >> 2) + 1u;
             pc_rdp.tile_h = ((w1 & 0xFFFu) >> 2) + 1u;
+            pc_gfx.tile[ti].w = (((w1 >> 12) & 0xFFFu) >> 2) + 1u;
+            pc_gfx.tile[ti].h = ((w1 & 0xFFFu) >> 2) + 1u;
+        } else if (op == 0xE2) {
+            pc_gfx.othermode_l = w1;
+        } else if (op == 0xE3) {
+            pc_gfx.othermode_h = w1;
+        } else if (op == 0xFA) {
+            pc_gfx.prim = w1;
+        } else if (op == 0xFB) {
+            pc_gfx.env = w1;
+        } else if (op == 0xF8) {
+            pc_gfx.fog = w1;
+        } else if (op == 0xFC) {
+            pc_gfx.combine_h = w0; pc_gfx.combine_l = w1;
         } else if (op == 0xE4) {
             pc_rdp.tr_w0 = w0; pc_rdp.tr_w1 = w1;
         } else if (op == 0xE1) {
@@ -1012,7 +1507,7 @@ static void pc_save_frame(const char *path) {
     }
     fprintf(stderr, "[rt] frame dump: %ux%u fb=0x%x nonzero=%lu sum=%lu\n",
             W, H, pc_last_render_fb, nonzero, sum);
-}
+    }
 
 void osSpTaskStartGo(void *task) {
     unsigned int *t = (unsigned int *)task;
