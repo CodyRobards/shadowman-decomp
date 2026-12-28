@@ -894,6 +894,44 @@ void func_80103298(void) {
     }
 }
 ''',
+'func_8021F804': r'''typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; typedef short s16; typedef int s32;
+typedef struct { u32 next; s16 unk04; u16 count; } RampHdr;
+extern u32 D_800569C0;
+extern u32 D_800569C4;
+extern u32 D_800569C8;
+void *func_8021E320(s32);
+void *func_8021F804(void) {
+    void *var_a1;
+    void *tmp;
+    if (*(u32 *)(&D_800569C8) != 0) {
+        var_a1 = (void *)(unsigned long)*(u32 *)(&D_800569C8);
+        *(u32 *)(&D_800569C8) = (u32)(unsigned long)((char *)var_a1 + 0x1C);
+        RampHdr *h = (RampHdr *)(unsigned long)*(u32 *)(&D_800569C4);
+        h->count++;
+        if ((s16)h->count >= h->unk04) *(u32 *)(&D_800569C8) = 0;
+    } else {
+        tmp = func_8021E320(0x1C08);
+        var_a1 = NULL;
+        if (tmp != NULL) {
+            RampHdr *h = (RampHdr *)tmp;
+            h->count = 1;
+            h->next = 0;
+            h->unk04 = 0x100;
+            if (*(u32 *)(&D_800569C0) != 0) {
+                u32 old = *(u32 *)(&D_800569C4);
+                *(u32 *)(&D_800569C4) = (u32)(unsigned long)tmp;
+                *(u32 *)(unsigned long)old = (u32)(unsigned long)tmp;
+            } else {
+                *(u32 *)(&D_800569C4) = (u32)(unsigned long)tmp;
+                *(u32 *)(&D_800569C0) = (u32)(unsigned long)tmp;
+            }
+            var_a1 = (char *)tmp + 8;
+            *(u32 *)(&D_800569C8) = (u32)(unsigned long)((char *)tmp + 0x24);
+        }
+    }
+    return var_a1;
+}
+''',
 'func_8021E1B8': r'''typedef struct { u32 p0; s32 v4; u32 p8; s32 pad; s32 p10; } Ent;
 extern s32 D_8002C114[];
 extern u8 D_8002C1C0[];
@@ -1197,6 +1235,32 @@ void func_802305A0(void) {
         buf += 0x100;
         row += 8;
     }
+}
+''',
+'func_80103AFC': r'''typedef unsigned char u8; typedef unsigned int u32; typedef int s32;
+extern u32 D_8004AD78;
+void memBlockAppend(void *, void *);
+s32 func_80103AFC(s32 id) {
+    u8 *base = (u8 *)&D_8004AD78;
+    u32 head = *(u32 *)(base + 4);
+    while (head != 0) {
+        u8 *n = (u8 *)(unsigned long)head;
+        if (*(s32 *)(n + 8) == id) {
+            if (!(*(u8 *)(n + 0xC) & 4)) {
+                u32 prev = *(u32 *)(n + 4);
+                u32 next = *(u32 *)(n + 0);
+                if (prev) *(u32 *)(unsigned long)prev = next;
+                if (next) *(u32 *)((unsigned long)next + 4) = prev;
+                *(u32 *)(n + 4) = 0;
+                *(u32 *)n = 0;
+                memBlockAppend(n, (void *)(unsigned long)*(u32 *)(base + 0));
+                return 0;
+            }
+            return 0;
+        }
+        head = *(u32 *)n;
+    }
+    return -1;
 }
 ''',
 'func_80103BD8': r'''typedef struct Block {
@@ -1698,9 +1762,14 @@ def transform_source(name: str, text: str) -> str:
         text = transform_ptr_casts(text)
         return transform_ptr_globals(text)
     text = re.sub(r'\bvoid\s*\*\s*queue\s*;', 'unsigned int queue;', text)
+    if name == 'func_802D810C':
+        text = text.replace('Obj *ptr;', 'u32 ptr;')
+        text = re.sub(r'D_8007DB68\.ptr->', '((Obj *)(unsigned long)D_8007DB68.ptr)->', text)
     if name == 'func_80220B14':
         text = text.replace('struct SpriteList20B14 *next;', 'u32 next;')
         text = text.replace('list = list->next', 'list = (SpriteList20B14 *)(unsigned long)list->next')
+    if name == 'func_802206D4':
+        text = text.replace('    u8 *data;\n    s32 unk10;', '    unsigned int data;\n    s32 unk10;')
     if name == 'func_8022DEB0':
         text = text.replace('goto *jtbl_202100[mode];', 'goto *refs[(mode < 2) ? mode : (mode - 1)];')
     if name == 'func_8022C730':
@@ -1746,13 +1815,10 @@ def transform_source(name: str, text: str) -> str:
         out.append(line)
     text = ''.join(out)
     if name == 'func_80103060':
-        text = text.replace('''    p = (u32 *)((u32)D_4A440 | 0x80000000);
-    for (i = 0; i < (u32)D_34280; i += 4) {
-        *p++ = 0;
-    }
-''', '''    /* PC: the host loader zero-initializes .bss; the N64 boot's alias-based clear loop is skipped. */
-    (void)p; (void)i;
-''')
+        text = re.sub(
+            r'    p = \(u32 \*\)\(unsigned long\)\(unsigned int\)\(\(u32\)D_4A440 \| 0x80000000\);\n    for \(i = 0; i < \(u32\)D_34280; i \+= 4\) \{\n        \*p\+\+ = 0;\n    \}\n',
+            '    /* PC: the host loader already zero-initialized RAM; skip the N64 alias clear loop. */\n    (void)p; (void)i;\n',
+            text)
     if name == '__osSetFpcCsr':
         text = text.replace('return __builtin_mips_exchange_fcsr(value);', 'return 0; /* PC: FCSR is not on x86_64 */')
     if name == 'func_80106A90':

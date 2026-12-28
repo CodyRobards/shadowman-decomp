@@ -10,6 +10,9 @@
 #include <sys/mman.h>
 #include <time.h>
 #include <unistd.h>
+#include "pc_low_fixups.h"
+
+static void pc_save_frame(const char *path);
 
 typedef struct PcAlias { unsigned int n64; void *host; } PcAlias;
 extern PcAlias pc_aliases[];
@@ -354,6 +357,17 @@ static void pc_fixup_low_data(void) {
         *(unsigned short *)(d + 4) = w;
         *(unsigned short *)(d + 6) = h;
     }
+    for (int i = 0; i < PC_LOW_FIXUP_COUNT; i++) {
+        unsigned char *p = (unsigned char *)(uintptr_t)pc_low_fixup_addr[i];
+        if (pc_low_fixup_size[i] == 4) {
+            unsigned int v = ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) |
+                             ((unsigned int)p[2] << 8) | p[3];
+            *(unsigned int *)p = v;
+        } else if (pc_low_fixup_size[i] == 2) {
+            unsigned short v = (unsigned short)((p[0] << 8) | p[1]);
+            *(unsigned short *)p = v;
+        }
+    }
 }
 
 static void pc_seed_rom_words(unsigned int ram, unsigned int end) {
@@ -370,6 +384,12 @@ static void pc_seed_n64_static(void) {
        low data tables.  RAM 0x80045e00..0x80046374 is loaded from ROM file
        offset 0x46a00..0x46f74 (first 1MB boot load) and is numeric data. */
     pc_seed_rom_words(0x80045e00u, 0x80046374u);
+    /* Viewport (8 s16) and the static RDP setup display list at 0x8002C120. */
+    for (unsigned int a = 0x8002C100u; a < 0x8002C110u; a += 2) {
+        const unsigned char *s = (const unsigned char *)(uintptr_t)(0xB0000000UL + (a - 0x7FFFF400UL));
+        *(unsigned short *)(uintptr_t)a = (unsigned short)((s[0] << 8) | s[1]);
+    }
+    pc_seed_rom_words(0x8002C120u, 0x8002C1A8u);
     /* OSTask templates at 0x8002C1C0 (two 0x40-byte tasks): type/flags and
        default ucode/stack sizes come from the initial data segment. */
     pc_seed_rom_words(0x8002C1C0u, 0x8002C240u);
@@ -497,6 +517,7 @@ void pc_runtime_wait(double seconds) {
     pthread_mutex_unlock(&pc_lock);
     fprintf(stderr, "[rt] wait done: frames=%lu sp_tasks=%lu swaps=%lu threads=%d/%d active\n",
             pc_frames, pc_sp_tasks, pc_swaps, active, total);
+    pc_save_frame(getenv("PC_FRAME_OUT"));
 }
 
 /* Auto-named libultra functions called by the decompiled C. */
@@ -549,9 +570,218 @@ void func_801062CC(uintptr_t src, void *dst, unsigned int size) {
         pc_install_trampolines();
     }
 }
+typedef struct {
+    unsigned int seg[16];
+    unsigned int cimg_addr, cimg_siz, cimg_fmt, cimg_width;
+    unsigned int fill_color;
+    unsigned int scissor_x0, scissor_y0, scissor_x1, scissor_y1;
+    unsigned int timg_addr, timg_siz, timg_fmt, timg_width;
+    unsigned int tlut_addr;
+    unsigned int tile_w, tile_h;
+    unsigned int tr_w0, tr_w1, tr_s0, tr_t0, tr_dsdx, tr_dtdy;
+} PcRdpState;
+static PcRdpState pc_rdp;
+static unsigned int pc_last_render_fb;
+
+static int pc_addr_plausible(unsigned int a, unsigned int len) {
+    if (a < 0x100000u || len > 0x1000000u) return 0;
+    if (a >= 0x100000u && a + len <= 0x400000u) return 1;
+    if (a >= 0x660000u && a + len <= 0xC00000u) return 1;
+    if (a >= 0x80000000u && a + len <= 0x80800000u) return 1;
+    return 0;
+}
+
+static unsigned int pc_rdp_translate(unsigned int addr) {
+    unsigned int seg = (addr >> 24) & 0xFFu;
+    if (seg >= 0x80u) return addr; /* KSEG0/KSEG1 pointer passed straight through */
+    if (seg < 16u) return (pc_rdp.seg[seg] & 0x01FFFFFFu) + (addr & 0x00FFFFFFu);
+    return addr;
+}
+
+static unsigned int pc_rgba5551_from_rgb(unsigned int r, unsigned int g, unsigned int b, unsigned int a) {
+    return ((r >> 3) << 11) | ((g >> 3) << 6) | ((b >> 3) << 1) | (a ? 1u : 0u);
+}
+
+static void pc_rdp_fill_rect(unsigned int w0, unsigned int w1) {
+    if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width) return;
+    unsigned int x0 = (w1 >> 14) & 0x3FFu, y0 = (w1 >> 2) & 0x3FFu;
+    unsigned int x1 = (w0 >> 14) & 0x3FFu, y1 = (w0 >> 2) & 0x3FFu;
+    unsigned int H = *(volatile unsigned short *)(uintptr_t)0x8002C112U;
+    if (H == 0 || H > 1024) H = 240;
+    unsigned int W = pc_rdp.cimg_width;
+    if (x1 > W) x1 = W;
+    if (y1 > H) y1 = H;
+    if (pc_rdp.scissor_x0 < x0) x0 = pc_rdp.scissor_x0;
+    if (pc_rdp.scissor_y0 < y0) y0 = pc_rdp.scissor_y0;
+    if (pc_rdp.scissor_x1 && pc_rdp.scissor_x1 < x1) x1 = pc_rdp.scissor_x1;
+    if (pc_rdp.scissor_y1 && pc_rdp.scissor_y1 < y1) y1 = pc_rdp.scissor_y1;
+    if (x1 <= x0 || y1 <= y0) return;
+    unsigned short c = (unsigned short)((pc_rdp.fill_color >> 16) & 0xFFFFu);
+    unsigned short *fb = (unsigned short *)(uintptr_t)pc_rdp.cimg_addr;
+    for (unsigned int y = y0; y < y1; y++)
+        for (unsigned int x = x0; x < x1; x++)
+            fb[y * W + x] = c;
+}
+
+static unsigned int pc_rdp_sample_texel(int u, int v) {
+    unsigned int siz = pc_rdp.timg_siz;
+    unsigned int W = pc_rdp.timg_width;
+    if (!W || !pc_rdp.timg_addr) return 0;
+    if ((unsigned)u < (unsigned)pc_rdp.tile_w) { } else if (pc_rdp.tile_w) u %= (int)pc_rdp.tile_w;
+    if ((unsigned)v < (unsigned)pc_rdp.tile_h) { } else if (pc_rdp.tile_h) v %= (int)pc_rdp.tile_h;
+    if (u < 0) u = 0;
+    if (v < 0) v = 0;
+    unsigned char *base = (unsigned char *)(uintptr_t)pc_rdp.timg_addr;
+    if (siz <= 1) {
+        unsigned int idx;
+        if (siz == 1) {
+            unsigned int stride = (W + 7u) & ~7u;
+            idx = base[(unsigned int)v * stride + (unsigned int)u];
+        } else {
+            unsigned int stride = (((W + 1u) / 2u) + 7u) & ~7u;
+            unsigned char b = base[(unsigned int)v * stride + ((unsigned int)u >> 1)];
+            idx = (u & 1) ? (b & 0x0Fu) : (b >> 4);
+        }
+        if (pc_rdp.tlut_addr) {
+            unsigned char *p = (unsigned char *)(uintptr_t)(pc_rdp.tlut_addr + idx * 2u);
+            return ((unsigned int)p[0] << 8) | p[1];
+        }
+        unsigned int g = (idx & 0xFFu);
+        return pc_rgba5551_from_rgb(g, g, g, 1);
+    }
+    if (siz == 2) {
+        unsigned int stride = (W * 2u + 7u) & ~7u;
+        unsigned char *p = base + (unsigned int)v * stride + (unsigned int)u * 2u;
+        return ((unsigned int)p[0] << 8) | p[1];
+    }
+    if (siz == 3) {
+        unsigned int stride = (W * 4u + 7u) & ~7u;
+        unsigned char *p = base + (unsigned int)v * stride + (unsigned int)u * 4u;
+        return pc_rgba5551_from_rgb(p[0], p[1], p[2], p[3]);
+    }
+    return 0;
+}
+
+static void pc_rdp_draw_texrect(void) {
+    if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width) return;
+    int x0 = (int)((pc_rdp.tr_w1 >> 12) & 0xFFFu);
+    int y0 = (int)(pc_rdp.tr_w1 & 0xFFFu);
+    int x1 = (int)((pc_rdp.tr_w0 >> 12) & 0xFFFu);
+    int y1 = (int)(pc_rdp.tr_w0 & 0xFFFu);
+    int px0 = x0 >> 2, py0 = y0 >> 2;
+    int px1 = (x1 + 3) >> 2, py1 = (y1 + 3) >> 2;
+    unsigned int W = pc_rdp.cimg_width;
+    unsigned int H = *(volatile unsigned short *)(uintptr_t)0x8002C112U;
+    if (H == 0 || H > 1024) H = 240;
+    if (px0 < 0) px0 = 0;
+    if (py0 < 0) py0 = 0;
+    if (px1 > (int)W) px1 = (int)W;
+    if (py1 > (int)H) py1 = (int)H;
+    if (px0 < (int)pc_rdp.scissor_x0) px0 = (int)pc_rdp.scissor_x0;
+    if (py0 < (int)pc_rdp.scissor_y0) py0 = (int)pc_rdp.scissor_y0;
+    if (pc_rdp.scissor_x1 && px1 > (int)pc_rdp.scissor_x1) px1 = (int)pc_rdp.scissor_x1;
+    if (pc_rdp.scissor_y1 && py1 > (int)pc_rdp.scissor_y1) py1 = (int)pc_rdp.scissor_y1;
+    if (px1 <= px0 || py1 <= py0) return;
+    unsigned short *fb = (unsigned short *)(uintptr_t)pc_rdp.cimg_addr;
+    for (int y = py0; y < py1; y++) {
+        int dy4 = y * 4 + 2 - y0;
+        long long tn = (long long)pc_rdp.tr_t0 * 128LL + (long long)dy4 * (long long)pc_rdp.tr_dtdy;
+        int v = (int)(tn / 4096LL);
+        for (int x = px0; x < px1; x++) {
+            int dx4 = x * 4 + 2 - x0;
+            long long sn = (long long)pc_rdp.tr_s0 * 128LL + (long long)dx4 * (long long)pc_rdp.tr_dsdx;
+            int u = (int)(sn / 4096LL);
+            unsigned int c = pc_rdp_sample_texel(u, v);
+            fb[y * (int)W + x] = (unsigned short)c;
+        }
+    }
+    pc_last_render_fb = pc_rdp.cimg_addr;
+}
+
+static void pc_render_dl(unsigned int addr, int depth) {
+    if (depth > 8 || !pc_addr_plausible(addr, 8)) return;
+    unsigned int *p = (unsigned int *)(uintptr_t)addr;
+    for (int i = 0; i < 40000; i++) {
+        if (!pc_addr_plausible((unsigned int)(uintptr_t)&p[i * 2], 8)) return;
+        unsigned int w0 = p[i * 2], w1 = p[i * 2 + 1];
+        unsigned int op = w0 >> 24;
+        if (op == 0x00) { /* G_NOOP */ }
+        else if (op == 0xDB) {
+            if (((w0 >> 16) & 0xFFu) == 0x06u) {
+                unsigned int s = (w0 & 0xFFFFu) >> 2;
+                if (s < 16) pc_rdp.seg[s] = w1;
+            }
+        } else if (op == 0xDE) {
+            pc_render_dl(w1, depth + 1);
+        } else if (op == 0xDF) {
+            return;
+        } else if (op == 0xED) {
+            pc_rdp.scissor_x0 = (w0 & 0xFFFu) >> 2;
+            pc_rdp.scissor_y0 = ((w0 >> 12) & 0xFFFu) >> 2;
+            pc_rdp.scissor_x1 = ((w1 >> 12) & 0xFFFu) >> 2;
+            pc_rdp.scissor_y1 = (w1 & 0xFFFu) >> 2;
+        } else if (op == 0xF7) {
+            pc_rdp.fill_color = w1;
+        } else if (op == 0xF6) {
+            pc_rdp_fill_rect(w0, w1);
+        } else if (op == 0xFF) {
+            pc_rdp.cimg_fmt = (w0 >> 21) & 7u;
+            pc_rdp.cimg_siz = (w0 >> 19) & 3u;
+            pc_rdp.cimg_width = (w0 & 0xFFFu) + 1u;
+            pc_rdp.cimg_addr = pc_rdp_translate(w1);
+        } else if (op == 0xFD) {
+            pc_rdp.timg_fmt = (w0 >> 21) & 7u;
+            pc_rdp.timg_siz = (w0 >> 19) & 3u;
+            pc_rdp.timg_width = (w0 & 0xFFFu) + 1u;
+            pc_rdp.timg_addr = pc_rdp_translate(w1);
+        } else if (op == 0xF0) {
+            pc_rdp.tlut_addr = pc_rdp.timg_addr;
+        } else if (op == 0xF2) {
+            pc_rdp.tile_w = (((w1 >> 12) & 0xFFFu) >> 2) + 1u;
+            pc_rdp.tile_h = ((w1 & 0xFFFu) >> 2) + 1u;
+        } else if (op == 0xE4) {
+            pc_rdp.tr_w0 = w0; pc_rdp.tr_w1 = w1;
+        } else if (op == 0xE1) {
+            pc_rdp.tr_s0 = (w1 >> 16) & 0xFFFFu;
+            pc_rdp.tr_t0 = w1 & 0xFFFFu;
+        } else if (op == 0xF1) {
+            pc_rdp.tr_dsdx = (w1 >> 16) & 0xFFFFu;
+            pc_rdp.tr_dtdy = w1 & 0xFFFFu;
+        } else if (op == 0xE0) {
+            pc_rdp_draw_texrect();
+        }
+    }
+}
+
+static void pc_save_frame(const char *path) {
+    if (!path || !pc_last_render_fb) return;
+    unsigned int W = pc_rdp.cimg_width ? pc_rdp.cimg_width : 320;
+    unsigned int H = *(volatile unsigned short *)(uintptr_t)0x8002C112U;
+    if (H == 0 || H > 1024) H = 240;
+    if (!pc_addr_plausible(pc_last_render_fb, W * H * 2)) return;
+    unsigned short *fb = (unsigned short *)(uintptr_t)pc_last_render_fb;
+    unsigned long nonzero = 0, sum = 0;
+    for (unsigned int i = 0; i < W * H; i++) { if (fb[i]) nonzero++; sum += fb[i]; }
+    FILE *f = fopen(path, "wb");
+    if (f) {
+        fprintf(f, "P6\n%u %u\n255\n", W, H);
+        for (unsigned int i = 0; i < W * H; i++) {
+            unsigned int c = fb[i];
+            unsigned int r = (c >> 11) & 0x1F, g = (c >> 6) & 0x1F, b = (c >> 1) & 0x1F;
+            fputc((r << 3) | (r >> 2), f);
+            fputc((g << 3) | (g >> 2), f);
+            fputc((b << 3) | (b >> 2), f);
+        }
+        fclose(f);
+    }
+    fprintf(stderr, "[rt] frame dump: %ux%u fb=0x%x nonzero=%lu sum=%lu\n",
+            W, H, pc_last_render_fb, nonzero, sum);
+}
+
 void osSpTaskStartGo(void *task) {
-    (void)task;
+    unsigned int *t = (unsigned int *)task;
     pc_sp_tasks++;
+    if (t && pc_addr_plausible(t[12], 8)) pc_render_dl(t[12], 0);
     pc_post_event(4);
     pc_post_event(9);
 }
@@ -561,6 +791,19 @@ void osViSwapBuffer(uintptr_t framebuffer) {
     if (vc) {
         *(volatile unsigned short *)(uintptr_t)vc = (unsigned short)(*(volatile unsigned short *)(uintptr_t)vc | 0x10);
         *(volatile unsigned int *)(uintptr_t)(vc + 4) = (unsigned int)framebuffer;
+    }
+}
+void func_80116410(void) {
+    unsigned int curr = *(volatile unsigned int *)(uintptr_t)0x80027780U;
+    unsigned int next = *(volatile unsigned int *)(uintptr_t)0x80027784U;
+    if (curr && next) {
+        unsigned int *c = (unsigned int *)(uintptr_t)curr;
+        unsigned int *n = (unsigned int *)(uintptr_t)next;
+        if (n[4]) {
+            c[4] = n[4];
+            c[5] = n[5];
+            ((volatile unsigned short *)c)[1] = ((volatile unsigned short *)n)[1];
+        }
     }
 }
 void osUnmapTLB(int idx) { (void)idx; }

@@ -2,9 +2,10 @@
 
 This directory is the experimental native x86_64 build harness for the direct
 64-bit C port. It is **not yet a playable port**: boot and menu initialization
-now run continuously in a frame loop, but no RSP microcode/RDP rasterizer is
-executed yet, so no pixels are rendered from the display lists. Generated
-sources and objects live under `generated/` and are ignored by Git.
+run continuously in a frame loop and an HLE RDP renderer produces real 320x240
+framebuffer output (fill clears and textured 2D rectangles), while full F3DEX
+geometry/RSP microcode, audio, and input are still missing. Generated sources
+and objects live under `generated/` and are ignored by Git.
 
 ## What works today
 
@@ -35,15 +36,27 @@ sources and objects live under `generated/` and are ignored by Git.
 - Cooperative OS threads/message queues/events run 10 of 11 game threads.
   The remaining `func_8010635C` thread entry (priority 125) is still an
   unresolved/no-op asm function.
-- SP task submission, SP/DP completion events, VI retrace events, SI DMA event
-  notifications, timers, and buffer swaps are emulated. `osSpTaskStartGo`
-  currently completes tasks through synthetic SP/DP events without interpreting
-  the RSP ucode or RDP commands.
-- The `OSTask` templates at `0x8002C1C0` are seeded from the ROM initial data
-  segment so task type/flags and default ucode/stack sizes are present.
+- SP task submission, SP/DP completion events, VI retrace events (including
+  `__osViSwapContext` event propagation), SI DMA event notifications, timers,
+  and buffer swaps are emulated. `osSpTaskStartGo` executes a small F3DEX/RDP
+  HLE renderer for the display-list commands used by the boot/menu fade path:
+  segment/movemem state, scissor/color-image setup, `FILLRECT`, `LOADTLUT`, and
+  `TEXRECT` with CI4/CI8/RGBA16/RGBA32 texture sampling into the 16-bit
+  framebuffer. Full 3D vertex transforms, triangles, lighting/combiners, and
+  RSP microcode are not implemented yet.
+- The `OSTask` templates at `0x8002C1C0`, the viewport table at `0x8002C100`,
+  and the static RDP setup list at `0x8002C120` are seeded from the ROM initial
+  data segment so task type/flags and default ucode/stack sizes are present.
+- Numeric constants in the low-alias ROM resource page are byte-swapped at
+  boot and after each low-alias refresh from a generated table of ~2.2k typed
+  literal addresses (`pc_low_fixups.h`), so low-address float/int constants read
+  correctly in host order.
 - 32-bit pointer layouts are handled for several generated patterns: N64
   pointer-slot loads/stores, pointer casts, pointer globals, `M2C_FIELD`
-  pointer-to-pointer accesses, and Pfs/controller-pak `queue` fields.
+  pointer-to-pointer accesses, Pfs/controller-pak `queue` fields, sprite-list
+  pointers, the pack display-list and controller-pak structs, and the `Global`
+  scene struct. The allocator's `func_80103AFC` free-node unlinker uses the
+  N64 20-byte block layout.
 
 ### Current smoke result
 
@@ -55,22 +68,30 @@ With `baserom.z64` present and the build helpers run from WSL Ubuntu:
 [rt] OS init
 [pc] func_80103060 returned; waiting for game threads
 [rt] UNRESOLVED thread entry 0x10635c (t=0x8004b048)
-[rt] wait done: frames=15420 sp_tasks=15418 swaps=15419 threads=10/11 active
+[rt] wait done: frames=372 sp_tasks=369 swaps=370 threads=10/11 active
 [pc] done waiting
 ```
 
-The main loop runs at full speed through menu initialization and repeated
-frame/task/swap cycles without crashing.
+The loop runs through the boot/menu fade, submits SP tasks, swaps buffers, and
+renders the 320x240 menu background with the HLE RDP path. Set
+`PC_FRAME_OUT=/tmp/frame.ppm` when launching `shadowman-pc` to dump the last
+rendered framebuffer as a PPM and print pixel checksum stats:
+
+```text
+[rt] frame dump: 320x240 fb=0x84d800 nonzero=76800 sum=523781852
+```
 
 ## What is still missing
 
-- A software RSP/RDP renderer (or HLE display-list interpreter) so the display
-  lists actually draw into the framebuffers; today the framebuffer contents are
-  not produced by the GPU path.
+- Full F3DEX geometry support in the HLE renderer: vertex transforms, lighting,
+  triangles/tri-strips, combiner/blending semantics, and proper scissored/textured
+  3D output. The current renderer covers the boot/menu 2D fill/texture path.
 - More initialized data segment seeding. Only targeted tables (scene names,
-  video keys, VI regs, OSTask templates, etc.) are converted from big-endian ROM
-  data at boot; many static tables are still zero-filled.
+  video keys, VI regs, OSTask/viewport/static-DL templates, etc.) are converted
+  from big-endian ROM data at boot; many static tables are still zero-filled.
 - Structs with embedded pointer fields beyond the patterns patched so far.
+- Real-time pacing/presentation (e.g. X11/window output) and frame throttling;
+  the loop currently renders as fast as possible and dumps PPM on request.
 - The unresolved PI/DMA manager thread entry `func_8010635C`.
 - Audio output/mixer, controller input mapping, and final input/VI presentation.
 - Remaining missing/unknown symbols reported by decompdecomp.

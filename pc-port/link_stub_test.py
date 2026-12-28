@@ -205,6 +205,33 @@ if not mi:
     print('could not find .bss in linker script'); sys.exit(1)
 script=script[:mi.start()+1]+block+'. = 0x00660000;\n'+script[mi.start()+1:]
 Path('/tmp/pc_link.ld').write_text(script)
+# Low-alias numeric constant fixups: literal typed accesses such as *(f32 *)0x2000B4
+# point into the big-endian ROM resource page; byte-swap them to host order at boot
+# and after every low-alias resource refresh.
+_low_pat=re.compile(r'\((f32|float|s32|u32|int|unsigned int|s16|u16|short|unsigned short)\s*\*\)\s*(?:\(unsigned long\)\s*\(unsigned int\)\s*)?0x([0-9A-Fa-f]+)')
+_low_sizes={'f32':4,'float':4,'s32':4,'u32':4,'int':4,'unsigned int':4,'s16':2,'u16':2,'short':2,'unsigned short':2}
+_low={}
+for _p in (OUT/'src').glob('*.c'):
+    try: _t=_p.read_text(errors='replace')
+    except Exception: continue
+    for _m in _low_pat.finditer(_t):
+        _a=int(_m.group(2),16); _s=_low_sizes[_m.group(1)]
+        if 0x100000 <= _a < 0x300000:
+            if 0x2D6D80 <= _a < 0x2D6DB4 or 0x201FD0 <= _a < 0x201FE0:
+                continue
+            if _a in _low and _low[_a] != _s:
+                print('low fixup size conflict', hex(_a), _low[_a], _s, _p.name)
+            _low[_a]=_s
+_h=['#define PC_LOW_FIXUP_COUNT %d' % len(_low)]
+_h.append('static const unsigned int pc_low_fixup_addr[PC_LOW_FIXUP_COUNT] = {')
+_h.append(','.join('0x%X' % a for a in sorted(_low)))
+_h.append('};')
+_h.append('static const unsigned char pc_low_fixup_size[PC_LOW_FIXUP_COUNT] = {')
+_h.append(','.join(str(_low[a]) for a in sorted(_low)))
+_h.append('};')
+(AUTO/'pc_low_fixups.h').write_text('\n'.join(_h)+'\n')
+print('low numeric fixups', len(_low))
+
 # compile auto
 cc='gcc'; flags=['-std=gnu17','-O0','-g','-mcmodel=large','-fdata-sections','-w','-ftrivial-auto-var-init=zero']
 runtime = REPO/'pc-port'/'runtime'/'pc_runtime.c'
