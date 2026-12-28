@@ -273,6 +273,12 @@ static int pc_send_mesg(void *mq, uintptr_t msg, int flag, int jam) {
     pthread_mutex_lock(&pc_lock);
     PcQueue *q = pc_queue(mq, 1);
     if (!q) { pthread_mutex_unlock(&pc_lock); return -1; }
+    /* PC: audio mixer thread is not wired yet; discard audio command-queue
+       traffic instead of blocking the game thread forever. */
+    if ((uintptr_t)mq == 0x8004DF20UL && !pc_mq_ready(q, 0)) {
+        pthread_mutex_unlock(&pc_lock);
+        return 0;
+    }
     if (pc_block_on(q, flag, 0) < 0) { pthread_mutex_unlock(&pc_lock); return -1; }
     if (jam) {
         q->first = (q->first + q->msgCount - 1) % q->msgCount;
@@ -535,11 +541,29 @@ static void pc_seed_low_boot(void) {
     memcpy((void *)0x00100000UL, (const void *)0xB0000C00UL, 0x3060);
 }
 
+static void pc_seed_static_45e00(void) {
+    /* Initialized static data 0x80045e00..0x80046374 (ROM 0x46a00..0x46f74):
+       mostly 32-bit pointers/floats, but with a 24-byte byte table and one
+       mixed-field resource descriptor, so convert each region accordingly. */
+    unsigned char *dst;
+    const unsigned char *rom;
+    pc_seed_rom_words(0x80045e00u, 0x80046008u);
+    dst = (unsigned char *)0x80046008UL;
+    rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + (0x80046008UL - 0x7FFFF400UL));
+    memcpy(dst, rom, 0x18);
+    pc_seed_rom_words(0x80046020u, 0x8004635Cu);
+    dst = (unsigned char *)0x8004635CUL;
+    rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + (0x8004635CUL - 0x7FFFF400UL));
+    *(unsigned int *)(dst + 0x00) = pc_be32(rom + 0x00);
+    for (int k = 4; k < 0x10; k += 2) *(unsigned short *)(dst + k) = pc_be16(rom + k);
+    *(unsigned int *)(dst + 0x10) = pc_be32(rom + 0x10);
+    *(unsigned int *)(dst + 0x14) = pc_be32(rom + 0x14);
+}
+
 static void pc_seed_n64_static(void) {
     /* Populate numeric KSEG0 addresses the game dereferences directly from
-       low data tables.  RAM 0x80045e00..0x80046374 is loaded from ROM file
-       offset 0x46a00..0x46f74 (first 1MB boot load) and is numeric data. */
-    pc_seed_rom_words(0x80045e00u, 0x80046374u);
+       low data tables. */
+    pc_seed_static_45e00();
     /* Viewport (8 s16) and the static RDP setup display list at 0x8002C120. */
     for (unsigned int a = 0x8002C100u; a < 0x8002C110u; a += 2) {
         const unsigned char *s = (const unsigned char *)(uintptr_t)(0xB0000000UL + (a - 0x7FFFF400UL));
@@ -579,7 +603,6 @@ static unsigned long pc_frames;
 static unsigned long pc_swaps;
 void pc_frame_tick(void) { pc_frames++; }
 void pc_log(const char *s) { (void)s; }
-void pc_log_hex(unsigned a, unsigned b) { (void)a; (void)b; }
 void pc_fixup_words(void *base, unsigned int size) {
     unsigned char *b = (unsigned char *)base;
     if (!b) return;

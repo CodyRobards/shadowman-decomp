@@ -44,7 +44,16 @@ and are ignored by Git.
   script execution in the main loop without crashing.
 - Cooperative OS threads/message queues/events run 10 of 11 game threads.
   The remaining `func_8010635C` PI/DMA manager thread entry (priority 125) is
-  still an unresolved/no-op asm function.
+  still an unresolved/no-op asm function. Audio command-queue traffic to
+  `D_8004DF20` is discarded instead of blocking until the CPU mixer is wired.
+- The model/skin/animation pipeline is exercised in the gameplay loop:
+  `func_8023B8B8` loads model and auxiliary skin data from archive `D_8004AE48`,
+  animation track resources are byte-swapped on load in `func_80230048`, and
+  the player/HUD update paths (`func_8023CEE0`, `func_8023D030`,
+  `func_80268F50`, `func_8023E2AC`, `func_8023EB4C`) run through without
+  crashing. Computed-goto jump tables in game functions are rewritten to real
+  host label tables, and low-address `D_1xxxxx` code aliases are resolved as
+  absolute low-alias trampoline addresses rather than zeroed data slots.
 - SP task submission, SP/DP completion events, VI retrace events (including
   `__osViSwapContext` event propagation), SI DMA event notifications, timers,
   and buffer swaps are emulated. `osSpTaskStartGo` executes a small F3DEX/RDP

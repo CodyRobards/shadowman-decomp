@@ -56,13 +56,21 @@ def declared_size(n):
 abs_data=[n for n in missing if re.match(r'^D_[AB][0-9A-Fa-f]{7}$', n)]
 missing=[n for n in missing if n not in abs_data]
 data_names=[n for n in missing if n not in ('memcpy','sqrt','sqrtf','str_len') and (re.match(r'(?:D|B|jtbl)_[0-9A-Fa-f]+$', n) or n.startswith(('gAudio','gl_','kRo_','sStr_','D_'))) and not n.startswith('func_') and not n.startswith('__os') and not n.startswith('os') and not n.startswith('al')]
-func_names=[n for n in missing if n not in data_names and n not in ('memcpy','sqrt','sqrtf','str_len','_GLOBAL_OFFSET_TABLE_')]
-print('data',len(data_names),'funcs',len(func_names),'abs',len(abs_data))
+early_sym_addr={}
+for line in (REPO/'build'/'game.ld').read_text(errors='replace').splitlines():
+    m=re.match(r'^\s*([A-Za-z_]\w*)\s*=\s*0x([0-9A-Fa-f]+)\s*;', line)
+    if m: early_sym_addr[m.group(1)]=int(m.group(2),16)
+low_abs={n: early_sym_addr[n] for n in data_names if early_sym_addr.get(n) is not None and early_sym_addr[n] < 0x80000000}
+data_names=[n for n in data_names if n not in low_abs]
+func_names=[n for n in missing if n not in data_names and n not in low_abs and n not in ('memcpy','sqrt','sqrtf','str_len','_GLOBAL_OFFSET_TABLE_')]
+print('data',len(data_names),'funcs',len(func_names),'abs',len(abs_data),'lowabs',len(low_abs))
 # absolute hardware/ROM address symbols
-if abs_data:
+if abs_data or low_abs:
     al=['/* Absolute N64 bus addresses used as symbols by matched C. */']
     for n in sorted(abs_data):
         al += [f'.globl {n}', f'.set {n}, 0x{n[2:]}']
+    for n in sorted(low_abs):
+        al += [f'.globl {n}', f'.set {n}, 0x{low_abs[n]:x}']
     (AUTO/'abs_data.S').write_text('\n'.join(al)+'\n')
 # zeroed data
 lines=['/* Auto-generated zeroed storage for missing data symbols (PC port prototype). */','#include <stdint.h>','']
