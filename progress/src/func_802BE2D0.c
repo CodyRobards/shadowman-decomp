@@ -7,7 +7,7 @@ extern S802BE2D0Flags gMotionAccum;
 extern S802BE2D0State gEffectState;
 extern u8 D_8004DF50[];
 extern u8 gCameraPos[];
-void func_802A52E4(s32, s32);
+void spawn_effect_once(s32, s32);
 void add_camera_shake(f32, void *, s32, s32);
 
 void func_802BE2D0(void) {
@@ -22,8 +22,8 @@ void func_802BE2D0(void) {
             if (p->slots[i].obj != 0 && *(s32 *)(p->slots[i].obj + 0x88) == 0
                 && D_8004DF50[p->slots[i].data[2]] == 0xA) {
                 if (gMotionAccum.unk14 & 2) {
-                    func_802A52E4(2, 0x10);
-                    func_802A52E4(2, 0x14);
+                    spawn_effect_once(2, 0x10);
+                    spawn_effect_once(2, 0x14);
                 } else if (gEffectState.unk7 == 0) {
                     add_camera_shake(*(f32 *)0x218174, gCameraPos, 9, 0x16);
                 }

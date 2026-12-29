@@ -38,7 +38,7 @@ extern LvlL *gCurrentLevel;
 extern s32 gObjectList;
 extern u8 *gView;
 extern CamL D_80075610;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 extern f32 D_20E1D4;
 void set_active_model(s32, s32, s32);
 unsigned int func_80232908(void *);
@@ -54,7 +54,7 @@ void func_802688E8(void)
 {
   f32 mf[4][4];
   void *m;
-  if ((D_800305A0 != 0) && (D_8007DB98 == 0))
+  if ((D_800305A0 != 0) && (gFreezeUpdates == 0))
   {
     set_active_model(gObjectList, D_8002D2B4, 0);
     D_8005E6F0 = func_80232908(gView);

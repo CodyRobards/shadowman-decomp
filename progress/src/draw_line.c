@@ -22,7 +22,7 @@ void func_80222C6C(void *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 
 extern u8 *loadedObject;
 extern u8 D_80058E68[];
 extern Cam_8022E848 *gView;
-s32 func_8022E848(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 *arg7) {
+s32 draw_line(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 *arg7) {
     u8 *vtx;
     Mtx_8022E848 *m;
     f32 x, y, z;

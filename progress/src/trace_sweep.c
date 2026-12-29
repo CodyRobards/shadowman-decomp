@@ -24,7 +24,7 @@ extern s32 gTraceMode;
 extern s32 D_8006A5B8;
 extern f32 D_8006A6DC;
 
-f32 func_802401D0(s32 arg0, s32 arg1, f32 arg2) {
+f32 trace_sweep(s32 arg0, s32 arg1, f32 arg2) {
     D_8006A5B8++;
     gActiveModel = gActiveObject->unk_64;
     gCurrentLevel = gActiveObject->unk_6C;

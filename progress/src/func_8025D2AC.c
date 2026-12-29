@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } Entry;
 typedef struct { u8 pad0[6]; u8 unk6; u8 pad7[0x19]; u8 unk20; } State;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 extern State gEffectState;
 void queue_sprite();
 s32 func_80233CD8();
@@ -44,7 +44,7 @@ void func_8025D2AC(void) {
     func_802387D0();
     func_802688E8();
     func_8024249C();
-    if (D_8007DB98 == 0) {
+    if (gFreezeUpdates == 0) {
         func_80232310(func_80233CD8(gObjectList, D_8002D2B4));
     }
     if (!(D_8002C0F0 & 0x8000)) {

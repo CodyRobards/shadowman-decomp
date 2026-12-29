@@ -7,7 +7,7 @@ typedef struct { s32 unk0; s32 id; s32 unk8; s32 unkC; } Slot8025A3D8;
 typedef struct { u8 pad0[0x24]; u8 pos[0x54]; u16 unk78; s16 unk7A; u8 pad7C[2]; u16 unk7E; } Obj8025A3D8;
 extern s32 D_25A550;
 extern Slot8025A3D8 gActorSlots[];
-extern s32 D_80072C50[];
+extern s32 gBeamSounds[];
 extern u8 D_80072D0C;
 extern s32 gLevelId;
 extern s16 D_80075F60;
@@ -26,7 +26,7 @@ void func_8025A3D8(void *arg0) {
         obj->unk78 |= 1;
         *state = 1;
         for (i = 0; i < 5; i++) {
-            D_80072C50[i] = 0;
+            gBeamSounds[i] = 0;
         }
         if (flag_is_set(func_8025A390(gLevelId)) != 0) {
             obj->unk7E &= ~0x400;

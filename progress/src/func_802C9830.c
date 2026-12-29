@@ -1,5 +1,5 @@
 s32 start_motion(s32 *, s32 *, s32, s32, s32, s32);
-s32 func_802401D0(void *, f32 *, f32);
+s32 trace_sweep(void *, f32 *, f32);
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern s32 gActorSlots;
@@ -22,7 +22,7 @@ void func_802C9830(void)
   sp18.y = sp18.y + *((f32 *) 0x2185C0);
   sp18.x = sp18.x + *((f32 *) 0x2185C4);
   sp18.z = sp18.z + *((f32 *) 0x2185C4);
-  func_802401D0(((s8 *) __base_D_80075568) + 0x24, &sp18.x, 5.0f);
+  trace_sweep(((s8 *) __base_D_80075568) + 0x24, &sp18.x, 5.0f);
   if (gTraceResult == 0)
   {
     start_motion(__base_D_80075568, &gCameraMotion, 0x12, 0xA, 0x28, 2);

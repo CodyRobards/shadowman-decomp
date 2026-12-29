@@ -19,7 +19,7 @@ typedef struct
   f32 unk30;
   f32 unk34;
 } Rec_func_802AEB60;
-void func_8022E848(Vec_func_802AEB60 *, Vec_func_802AEB60 *, f32, s32, s32, s32, s32, u8 *);
+void draw_line(Vec_func_802AEB60 *, Vec_func_802AEB60 *, f32, s32, s32, s32, s32, u8 *);
 s32 acquireObject(s32);
 extern s32 loadedObject;
 void func_802AEB60(Rec_func_802AEB60 *arg0)
@@ -90,7 +90,7 @@ void func_802AEB60(Rec_func_802AEB60 *arg0)
                 } else {
                     dead_count_0++;
                 }
-                func_8022E848(p0, p1,
+                draw_line(p0, p1,
                               (f32)weightDouble, mode, 0xFF, 0x46, 0, color);
             }
             i++;

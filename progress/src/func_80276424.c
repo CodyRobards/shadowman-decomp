@@ -123,7 +123,7 @@ extern s32 *D_8007AFDC;
 extern f32 gStepHeight;
 extern State *gActor;
 extern s32 D_8007B09C;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 
 #define XFORM(a) { \
     s16 *v = (a)->model->v; \
@@ -255,7 +255,7 @@ void func_80276424(Obj *arg0) {
     }
 part2:
     if (gUpdateFlags & 2) {
-        if (D_8007DB98 != 0) {
+        if (gFreezeUpdates != 0) {
             goto end;
         }
         func_8023B094(a);

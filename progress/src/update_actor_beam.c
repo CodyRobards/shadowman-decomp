@@ -18,24 +18,30 @@ typedef struct
 } ObjectA550;
 extern void *loadedObject;
 extern u8 D_80036B9C[];
-extern VecA550 D_8002E04C[];
-extern void *D_80072C50[];
-extern VecA550 D_80072C70[];
+extern VecA550 gBeamOffsets[];
+extern void *gBeamSounds[];
+extern VecA550 gBeamSoundPos[];
 extern s32 gLevelId;
 extern s32 gUpdateFlags;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 void *play_sound_at(s32, s32, u16);
 u32 randomNext(void);
-void func_8022E848(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
+void draw_line(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void update_actor(void);
 void spawnEffect(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
-void func_8025A550(ObjectA550 *obj)
+/**
+ * Per-frame behavior for the beam actor: runs the generic actor update, then mode 1 draws a white
+ * vertical beam above the actor, while mode 2 adds five purple spokes to fixed points around it,
+ * starts a looping sound at each point that has none yet, and spawns purple particle bursts there (the
+ * point ring is mirrored in levels 3 and 19).
+ */
+void update_actor_beam(ObjectA550 *obj)
 {
   ActorA550 *actor;
-  if (D_8007DB98 != 0)
+  if (gFreezeUpdates != 0)
   {
     return;
   }
@@ -65,7 +71,7 @@ void func_8025A550(ObjectA550 *obj)
       colors[6] = 255;
       colors[7] = 0;
       lower.y -= 200.0f;
-      func_8022E848(&lower, &upper, 8.0f, 0, 60, 2, 0, colors);
+      draw_line(&lower, &upper, 8.0f, 0, 60, 2, 0, colors);
       break;
     }
 
@@ -96,7 +102,7 @@ void func_8025A550(ObjectA550 *obj)
       colors[6] = 255;
       colors[7] = 0;
       lower.y -= 200.0f;
-      func_8022E848(&lower, &upper, 8.0f, 0, 60, 2, 0, colors);
+      draw_line(&lower, &upper, 8.0f, 0, 60, 2, 0, colors);
       colors[0] = 200;
       colors[1] = 0;
       colors[2] = 255;
@@ -107,23 +113,23 @@ void func_8025A550(ObjectA550 *obj)
       colors[7] = 85;
       for (i = 0; i < 5; i++)
       {
-        point.x = actor->pos.x + D_8002E04C[i].x;
-        point.y = actor->pos.y + D_8002E04C[i].y;
+        point.x = actor->pos.x + gBeamOffsets[i].x;
+        point.y = actor->pos.y + gBeamOffsets[i].y;
         if (reverse)
         {
-          point.z = actor->pos.z - D_8002E04C[i].z;
+          point.z = actor->pos.z - gBeamOffsets[i].z;
         }
         else
         {
-          point.z = actor->pos.z + D_8002E04C[i].z;
+          point.z = actor->pos.z + gBeamOffsets[i].z;
         }
-        if (D_80072C50[i] == NULL)
+        if (gBeamSounds[i] == NULL)
         {
-          D_80072C70[i] = point;
-          D_80072C50[i] = play_sound_at((s32) &D_80072C70[i], 0x7F, 0xE8);
+          gBeamSoundPos[i] = point;
+          gBeamSounds[i] = play_sound_at((s32) &gBeamSoundPos[i], 0x7F, 0xE8);
         }
         loadedObject = D_80036B9C;
-        func_8022E848(&actor->pos, &point, randomOffset(1.5f) + 6.0f, 0, 60, 2, 0, colors);
+        draw_line(&actor->pos, &point, randomOffset(1.5f) + 6.0f, 0, 60, 2, 0, colors);
         velocity.x = randomOffset(1.0f);
         velocity.y = randomScaled(0.2f);
         velocity.z = randomOffset(1.0f);

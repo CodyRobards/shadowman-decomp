@@ -7,7 +7,7 @@ s32 func_80108B30(void);
 s32 func_80109DB4(s32);
 s32 func_8022B114(s32, f32, f32, s32);
 void transform_motion_point(void *, s32, void *, void *);
-void func_802401D0(void *, void *, f32);
+void trace_sweep(void *, void *, f32);
 void func_802645F0(s32, void *, void *);
 void func_80265E80(f32 *, s32);
 void func_8026B618(s32, s32);
@@ -80,9 +80,9 @@ void func_80265B68(s32 arg0) {
     if (!(gCameraMotion.table[gCameraMotion.idx].flags & 0x20)) {
         gTraceMode = 3;
         if (D_800458F0 != 0) {
-            func_802401D0(gCamera, &pos, 1.0f);
+            trace_sweep(gCamera, &pos, 1.0f);
         } else {
-            func_802401D0(gCameraPos, &pos, 1.0f);
+            trace_sweep(gCameraPos, &pos, 1.0f);
         }
         if (gSweepState.active != 0) {
             pos.x = gSweepState.x;

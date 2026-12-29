@@ -2,7 +2,7 @@ s32 playSound(s32, void *, s32);
 s32 randomNext();
 s32 buildYawMatrix(f32);
 s32 start_motion(s32 *, s32 *, s32, s32, s32, s32);
-s32 func_802401D0(void *, f32 *, f32);
+s32 trace_sweep(void *, f32 *, f32);
 f32 trace_line_mode1(void *, f32 *, f32);
 extern s32 gYawMatrix;
 extern s32 gInputHeld;
@@ -78,7 +78,7 @@ void func_802C903C(void)
   sp18.v[1] += *((f32 *) 0x21859C);
   sp18.v[2] += temp_fs0;
   sp18.v[0] += temp_fs0;
-  func_802401D0(temp_s2, sp18.v, 5.0f);
+  trace_sweep(temp_s2, sp18.v, 5.0f);
   if (gTraceResult == 0)
   {
     start_motion(inline_fn(), &gCameraMotion, 0x12, 0xA, 0x28, 2);

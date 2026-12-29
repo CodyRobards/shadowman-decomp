@@ -11,7 +11,7 @@ typedef struct {
 } Obj_C3E58;
 
 void start_motion(Obj_C3E58 *, void *, s32, s32, s32, s32);
-void func_802A52E4(s32, s32);
+void spawn_effect_once(s32, s32);
 f32 trace_line_mode1(V3_C3E58 *, V3_C3E58 *, f32);
 void clear_slot_actors(s32);
 s32 func_802C3E08(void);
@@ -81,10 +81,10 @@ void func_802C3E58(void) {
                 start_motion(obj, gCameraMotion, 0x8E, 0xA, 0x1E, 2);
                 obj->unk_10 = old;
                 rot_C3E58(&gExternalMotion, &v, m);
-                func_802A52E4(8, 9);
-                func_802A52E4(8, 0xD);
-                func_802A52E4(8, 0x10);
-                func_802A52E4(8, 0x14);
+                spawn_effect_once(8, 9);
+                spawn_effect_once(8, 0xD);
+                spawn_effect_once(8, 0x10);
+                spawn_effect_once(8, 0x14);
             }
         }
         } }

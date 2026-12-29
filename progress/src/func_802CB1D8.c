@@ -17,7 +17,7 @@ extern char gCamera[], D_80075598[];
 extern Vec3 gCameraPos;
 
 void start_motion(void *, Player *, s32, s32, s32, s32);
-void func_802401D0(Vec3 *, Vec3 *, f32);
+void trace_sweep(Vec3 *, Vec3 *, f32);
 f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 void sweep_camera_floor(void);
 s32 contacts_clear(void);
@@ -143,7 +143,7 @@ void func_802CB1D8(void) {
         next.y += model->pos.y;
         next.z += model->pos.z;
         gTraceMode = 3;
-        func_802401D0(start, &next, 1.0f);
+        trace_sweep(start, &next, 1.0f);
         if (!gTraceResult) {
             if (camera_path_clear() && contacts_clear()) {
                 start_motion(model, &gCameraMotion, 0x21, 0xA, 0x1E, 2);

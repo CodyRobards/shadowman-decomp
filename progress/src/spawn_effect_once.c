@@ -8,7 +8,7 @@ extern char D_80036C58[];
 extern char gCameraMotion[];
 extern char D_8007BB30[];
 
-void *func_802A52E4(u32 arg0, s32 arg1) {
+void *spawn_effect_once(u32 arg0, s32 arg1) {
     u8 *temp_v1;
     void *var_s0;
     f32 f;

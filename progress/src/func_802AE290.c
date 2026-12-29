@@ -33,7 +33,7 @@ extern s32 D_8002C754;
 extern u8 D_800619F0[];
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
-void func_8022E848(void *, void *, f32, s32, s32, s32, s32, void *);
+void draw_line(void *, void *, f32, s32, s32, s32, s32, void *);
 void build_euler_matrix(f32 *, f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
@@ -65,7 +65,7 @@ void func_802AE290(Obj_AE290 *arg0)
         type = 3;
       }
       dead = arg0->unk30 / arg0->unk2C;
-      func_8022E848(&path->pts[i], &path->pts[i + 1], 0x20 - ((i << 5) / path->count), type, 0xFF, 0x46, 0, D_800619F0);
+      draw_line(&path->pts[i], &path->pts[i + 1], 0x20 - ((i << 5) / path->count), type, 0xFF, 0x46, 0, D_800619F0);
     }
   } else {
     draw.unk80 = acquireObject(D_8002C754);

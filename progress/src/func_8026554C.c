@@ -4,7 +4,7 @@ typedef struct { u8 pad0[4]; s16 idx; u8 pad6[0x2A]; Ent_6554C *ents; } Obj_6554
 typedef struct { u8 pad0[4]; f32 m[3][3]; } Mtx_6554C;
 typedef struct { u8 pad0[0x78]; s32 active; u8 pad7C[4]; Vec3_6554C pos; } Ovr_6554C;
 void transform_motion_point(void *, s32, void *, void *);
-void func_802401D0(void *, void *, f32);
+void trace_sweep(void *, void *, f32);
 void func_802645F0(s32, void *, void *);
 void func_80265E80(f32 *, s32);
 void func_8026B618(s32, s8);
@@ -79,9 +79,9 @@ void func_8026554C(s32 arg0) {
     if (!(gCameraMotion.ents[gCameraMotion.idx].flags & 0x20)) {
         gTraceMode = 3;
         if (D_800458F0 != 0) {
-            func_802401D0(gCamera, &pos, 1.0f);
+            trace_sweep(gCamera, &pos, 1.0f);
         } else {
-            func_802401D0(gCameraPos, &pos, 1.0f);
+            trace_sweep(gCameraPos, &pos, 1.0f);
         }
         if (gSweepState.active != 0) {
             pos.x = gSweepState.pos.x;

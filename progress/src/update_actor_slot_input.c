@@ -54,7 +54,7 @@ extern RequestPair gCameraMotion;
 extern u8 gCamera;
 extern s32 D_800755F8;
 extern s32 D_8007BD90;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 
 /**
  * Runs the controller handling for the game's two actor slots each frame:
@@ -89,7 +89,7 @@ void update_actor_slot_input(void) {
     if (D_800458F0 != 0) {
         return;
     } }
-    if (D_8007DB98 == 0) {
+    if (gFreezeUpdates == 0) {
         ActorSlots *pending;
         pending = &gActorSlots;
         if (pending->first != 0x1D && pending->second != 0x1D) {

@@ -45,7 +45,7 @@ void spawn_particle_burst(void) {
     switch (gBurstEffect->stage) {
     case 0:
         if (gBurstEffect->sound == NULL) {
-            gBurstEffect->sound = play_sound_at((s32)&gCamera.pos, 0x7F, 0x1AE);
+            gBurstEffect->sound = play_sound_at((s32)(intptr_t)&gCamera.pos, 0x7F, 0x1AE);
         }
         if (gLevelId == 0xE) {
             updateEffectParticles(gBurstEffect, gBurstLinesLevel14, 0xA0, 0x100);
@@ -56,7 +56,7 @@ void spawn_particle_burst(void) {
             gBurstEffect->age += gFrameTicks;
         } else {
             stop_sound(gBurstEffect->sound);
-            gBurstEffect->sound = play_sound_at((s32)&gCamera.pos, 0x7F, 0x1AD);
+            gBurstEffect->sound = play_sound_at((s32)(intptr_t)&gCamera.pos, 0x7F, 0x1AD);
             gBurstEffect->stage++;
         }
         break;

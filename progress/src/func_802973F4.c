@@ -4,7 +4,7 @@ typedef struct { u8 pad00[0x14]; f32 f14; } T_8007DB78;
 typedef struct { f32 cx, cy; } Pair;
 typedef struct { Vec3f pos; u8 pad0C[0xC]; Vec3f vel; u8 pad24[0x24]; void *f48; u8 pad4C[8]; f32 f54; } Obj;
 void func_80235F38(s32);
-f32 func_802401D0(Vec3f *, Vec3f *, f32);
+f32 trace_sweep(Vec3f *, Vec3f *, f32);
 s32 func_80296F90(Obj *, s32);
 s32 set_active_model(s32, s32, s32);
 extern s32 D_8002D2B4;
@@ -49,7 +49,7 @@ s32 func_802973F4(Obj *arg0, f32 arg1)
             return;
         }
         gTraceMode = 1;
-        func_802401D0(&from, &to, 4.0f);
+        trace_sweep(&from, &to, 4.0f);
         if (gSweepState.f78 == 1) {
             arg0->pos.x = gSweepState.f80.x;
             arg0->pos.y = gSweepState.f80.y;

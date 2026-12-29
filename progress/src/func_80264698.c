@@ -32,7 +32,7 @@ extern f32 gCameraMatrix[3][3];
 extern s8 *setMem(s8 *, s8, s32);
 extern void func_8023B714(Vec3f *, Mtx43 *, Vec3f *);
 extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
-extern void func_802401D0(void *, Vec3f *, f32);
+extern void trace_sweep(void *, Vec3f *, f32);
 extern void func_802645F0(s32, Vec3f *, Vec3f *);
 extern void func_80265E80(Vec3f *, s32);
 extern void func_80268E6C(s32, s32);
@@ -117,9 +117,9 @@ void func_80264698(s32 mode)
         if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20)) {
             gTraceMode = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&gCamera, &position, 1.0f);
+                trace_sweep(&gCamera, &position, 1.0f);
             } else {
-                func_802401D0(gCameraPos, &position, 1.0f);
+                trace_sweep(gCameraPos, &position, 1.0f);
             }
             if (gSweepState.overridePosition != 0) {
                 position.x = gSweepState.position.x;
@@ -140,9 +140,9 @@ void func_80264698(s32 mode)
         if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20)) {
             gTraceMode = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&gCamera, &position, 1.0f);
+                trace_sweep(&gCamera, &position, 1.0f);
             } else {
-                func_802401D0(gCameraPos, &position, 1.0f);
+                trace_sweep(gCameraPos, &position, 1.0f);
             }
             if (gSweepState.overridePosition != 0) {
                 position.x = gSweepState.position.x;

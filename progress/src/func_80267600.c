@@ -28,7 +28,7 @@ s32 func_802654E8(void);
 void add_camera_shake(f32, void *, s32, s32);
 void *func_80297AF4(s32);
 void func_80297EB4(s32);
-void func_802A52E4(s32, s32);
+void spawn_effect_once(s32, s32);
 
 void func_80267600(void) {
     Vec3f origin;
@@ -93,10 +93,10 @@ void func_80267600(void) {
                 playSound(0xC2, (s32)&gCameraPos, 0);
             }
         } else if (gCameraMotionMode & 0x100) {
-            func_802A52E4(4, 9);
-            func_802A52E4(4, 0xD);
-            func_802A52E4(4, 0xF);
-            func_802A52E4(4, 0x13);
+            spawn_effect_once(4, 9);
+            spawn_effect_once(4, 0xD);
+            spawn_effect_once(4, 0xF);
+            spawn_effect_once(4, 0x13);
         }
     }
 }

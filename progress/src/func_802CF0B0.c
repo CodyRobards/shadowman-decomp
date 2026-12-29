@@ -10,14 +10,14 @@ extern char gCameraMotion[];
 extern char gCamera[];
 extern char D_2C1034[];
 extern s32 D_800755F8;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 s32 start_motion();
 s32 func_80266BA4();
 
 void func_802CF0B0(void) {
     char *p;
 
-    if ((gInputPressed & 0x200) && (D_8007DB98 == 0) && (*(s16 *)((p = gCameraMotion) + 4) != 0x82)) {
+    if ((gInputPressed & 0x200) && (gFreezeUpdates == 0) && (*(s16 *)((p = gCameraMotion) + 4) != 0x82)) {
         D_80045678 = 0;
         if (D_800755F8 == 0) {
             D_8004567C = 0x1F7;

@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A52E4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK spawn_effect_once(M2C_UNK, M2C_UNK);            /* extern */
 s32 func_802C3E08();                                /* extern */
 extern s32 D_80030E54;
 
 void func_802C651C(void) {
     if ((D_80030E54 & 8) && (func_802C3E08() != 0)) {
-        func_802A52E4(8, 9);
-        func_802A52E4(8, 0xD);
-        func_802A52E4(8, 0x10);
-        func_802A52E4(8, 0x14);
+        spawn_effect_once(8, 9);
+        spawn_effect_once(8, 0xD);
+        spawn_effect_once(8, 0x10);
+        spawn_effect_once(8, 0x14);
     }
 }
 

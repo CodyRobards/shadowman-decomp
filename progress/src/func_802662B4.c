@@ -43,7 +43,7 @@ extern void setMem(void *, s32, s32);
 extern void func_8022B114(s32, f32, f32, f32);
 extern void func_8023B714(Vec662B4 *, f32 (*)[3], f32 *);
 extern void transform_motion_point(void *, s32, void *, void *);
-extern f32 func_802401D0(void *, void *, f32);
+extern f32 trace_sweep(void *, void *, f32);
 extern void func_802645F0(s32, void *, void *);
 extern void func_80265E80(f32 *, s32);
 extern s32 get_state_value(s32);
@@ -156,11 +156,11 @@ void func_802662B4(s32 arg0)
     gTraceMode = 3;
     if (D_800458F0 != 0)
     {
-      func_802401D0(&gCamera, &pos, 1.0f);
+      trace_sweep(&gCamera, &pos, 1.0f);
     }
     else
     {
-      func_802401D0(gCameraPos, &pos, 1.0f);
+      trace_sweep(gCameraPos, &pos, 1.0f);
     }
     if (gSweepState.active != 0)
     {

@@ -49,7 +49,7 @@ typedef struct {
 extern State48D18 D_80073330;
 extern State48D18 *D_80073324;
 extern Entry48D18 ***gObjectListHeads;
-extern u8 D_8002DC50, D_8007DB98;
+extern u8 D_8002DC50, gFreezeUpdates;
 extern u32 D_8002D4B0;
 extern void *volatile D_8003001C, *volatile D_80030030;
 extern s32 D_80072C20;
@@ -110,7 +110,7 @@ u8 *__repair_phase_position;
 
     s32 mode;
 
-    if (D_8007DB98 != 0) {
+    if (gFreezeUpdates != 0) {
         s16 trig = actor->trigger;
         if (trig == 1) {
             if (state != NULL) {

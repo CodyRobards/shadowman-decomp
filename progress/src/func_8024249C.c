@@ -24,7 +24,7 @@ extern s32 D_8006A9A0;
 extern s32 D_8006A9A8;
 extern s32 D_8006A9AC;
 extern s32 D_80075F50;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 
 #define GFX(p, a, b) { GfxW *_g = (p)++; _g->w0 = (a); _g->w1 = (b); }
 
@@ -46,7 +46,7 @@ void func_8024249C(void) {
         }
         D_8002D2B8 = 0;
     }
-    if (!(D_8006A9AC & 1) && (D_8002C0F0 & 0x40) && D_8007DB98 == 0) {
+    if (!(D_8006A9AC & 1) && (D_8002C0F0 & 0x40) && gFreezeUpdates == 0) {
         GFX(D_8005387C, 0xE3000A01, 0x100000);
         GFX(D_8005387C, 0xE200001C, 0xC8112230);
         GFX(D_80056998, 0xE200001C, 0xC8104A50);

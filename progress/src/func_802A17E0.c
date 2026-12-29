@@ -31,7 +31,7 @@ extern char D_800619F0[];
 s32 randomNext();
 s32 acquireObject();
 void spawn_scatter_particle(O17 *, V17 *, f32, f32, s32);
-void func_8022E848(V17 *, V17 *, f32, s32, s32, s32, s32, char *);
+void draw_line(V17 *, V17 *, f32, s32, s32, s32, s32, char *);
 void func_802A17E0(O17 *obj)
 {
   T17 *t = obj->trail;
@@ -57,7 +57,7 @@ void func_802A17E0(O17 *obj)
 if (i < (t->count - 1)) {
 do { s32 type = 0; V17 *p; s32 n; f64 d; if (i != 0) { type = 3; if (i != (t->count - 1)) { type = (randomNext() % 2) + 1; } } p = &t->pts[idx]; if ((++idx) == 12) { idx = 0; } n = 0x30 - ((i * 0x30) / t->count); d = n; if (n < 0) { d += *((f64 *) 0x215F90);
         }
-        func_8022E848(p, &t->pts[idx], (f32) d, type, 0xFF, 0x46, 0, D_800619F0);
+        draw_line(p, &t->pts[idx], (f32) d, type, 0xFF, 0x46, 0, D_800619F0);
 i++;
 } while (i < (t->count - 1));
 }

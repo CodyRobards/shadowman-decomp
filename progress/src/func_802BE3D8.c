@@ -154,7 +154,7 @@ extern M2C_UNK D_8007BE64;
 extern void *gApproachActor;
 extern s32 D_8007BE80;
 extern M2C_UNK D_8007BEA8;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 extern u8 D_8007DB9B;
 
 typedef struct {
@@ -671,13 +671,13 @@ block_19:
                     temp_f3_7 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m28) - M2C_FIELD(&D_8007BEA8, f32 *, 4);
                     temp_f0_5 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m2C) - M2C_FIELD(&D_8007BEA8, f32 *, 8);
                     if (D_80045440 < ((temp_f17_10 * temp_f17_10) + (temp_f3_7 * temp_f3_7) + (temp_f0_5 * temp_f0_5))) {
-                        if (D_8007DB98 == 0) {
+                        if (gFreezeUpdates == 0) {
                             temp_f0_6 = *(f32 *)0x2181B0;
                             queue_surface_decal((M2C_UNK *)&gCamera, 400.0f, temp_f0_6, temp_f0_6, 3);
                         }
                     }
                 } else if (func_80265490() == 0) {
-                    if (D_8007DB98 == 0) {
+                    if (gFreezeUpdates == 0) {
                         temp_f0_7 = *(f32 *)0x2181B4;
                         queue_surface_decal((M2C_UNK *)&gCamera, 400.0f, temp_f0_7, temp_f0_7, 3);
                     }

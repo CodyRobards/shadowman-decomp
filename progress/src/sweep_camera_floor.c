@@ -10,7 +10,7 @@ typedef struct { u8 pad[0x78]; s32 flag; } St_77B4;
 
 void transformVector(f32, f32, s32, V3_77B4 *, void *);
 s32 start_motion(void *, void *, s32, s32, s32, s32);
-void func_802401D0(V3_77B4 *, V3_77B4 *, f32);
+void trace_sweep(V3_77B4 *, V3_77B4 *, f32);
 extern V3_77B4 D_218548;
 extern Cfg_77B4 gContacts;
 extern St_77B4 gSweepState;
@@ -38,7 +38,7 @@ void sweep_camera_floor(void)
     b.y -= cfg->e + *(f32 *)0x218554;
     r = *(f32 *)0x218558;
     gTraceMode = 0x13;
-    func_802401D0(&a, &b, r);
+    trace_sweep(&a, &b, r);
     st = &gSweepState;
     if (st->flag == 0) {
         dir = D_218548;
@@ -52,7 +52,7 @@ void sweep_camera_floor(void)
         b.y += d.y;
         b.z += d.z;
         gTraceMode = 0x13;
-        func_802401D0(&a, &b, r);
+        trace_sweep(&a, &b, r);
     }
     if (st->flag == 0) {
         start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);

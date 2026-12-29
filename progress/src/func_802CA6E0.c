@@ -6,7 +6,7 @@ extern S_8006A510_CA6E0 gSweepState;
 extern f32 gYawMatrix[3][3];
 extern s32 gTraceMode;
 void buildYawMatrix(f32);
-f32 func_802401D0(V3_CA6E0 *, V3_CA6E0 *, f32);
+f32 trace_sweep(V3_CA6E0 *, V3_CA6E0 *, f32);
 
 static inline void xform_CA6E0(V3_CA6E0 *out, V3_CA6E0 *in) {
     out->x = gYawMatrix[0][0] * in->x + gYawMatrix[0][1] * in->y + gYawMatrix[0][2] * in->z;
@@ -36,7 +36,7 @@ f32 func_802CA6E0(V3_CA6E0 *arg0) {
     low.y = pos.y - h;
     low.z = pos.z;
     gTraceMode = 3;
-    func_802401D0(&pos, &low, 5.0f);
+    trace_sweep(&pos, &low, 5.0f);
     if (gSweepState.unk78 == 0) {
         buildYawMatrix(gCamera.unk1C);
         off.x = *(f32 *)0x218640;
@@ -49,7 +49,7 @@ f32 func_802CA6E0(V3_CA6E0 *arg0) {
         low.x = pos.x;
         low.y = pos.y - h;
         low.z = pos.z;
-        result = func_802401D0(&pos, &low, 15.0f);
+        result = trace_sweep(&pos, &low, 15.0f);
         if (gSweepState.unk78 == 0) {
             return result;
         }

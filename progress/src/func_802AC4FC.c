@@ -32,7 +32,7 @@ extern V4FC D_8005EA30;
 extern s32 gTraceMode;
 extern s16 D_216C2C;
 void func_802A7CD4(void *);
-void func_802401D0(V4FC *, V4FC *, f32);
+void trace_sweep(V4FC *, V4FC *, f32);
 s32 play_sound_at(void *, s32, s16);
 
 void func_802AC4FC(O4FC *arg0) {
@@ -55,7 +55,7 @@ void func_802AC4FC(O4FC *arg0) {
     end.x += dir.x;
     end.y += dir.y;
     end.z += dir.z;
-    func_802401D0(&start, &end, 16.0f);
+    trace_sweep(&start, &end, 16.0f);
     if (gSweepState.hit == 1) {
         plane = &gSweepState.mesh->planes[gSweepState.tri->idx];
         arg0->plane = plane;

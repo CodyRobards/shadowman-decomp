@@ -42,7 +42,7 @@ extern s8 D_8001FDF2;
 extern s8 D_8002C1BC;
 extern s8 D_800755D9;
 extern u8 D_8007335C;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 extern s32 D_8002D2B4;
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 gInputPressed;
@@ -90,7 +90,7 @@ void update_transition(Transition *transition)
     return;
   }
   on = 1;
-  if (D_8007DB98 == on)
+  if (gFreezeUpdates == on)
   {
     return;
   }

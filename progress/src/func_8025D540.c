@@ -17,7 +17,7 @@ extern s32 gLevelId;
 extern s32 D_800753E4;
 extern s16 D_8007551C;
 extern u16 gCameraMotionMode;
-extern s32 D_8007DB98;
+extern s32 gFreezeUpdates;
 void func_8025D540(void)
 {
   s32 *temp_a0;
@@ -28,7 +28,7 @@ void func_8025D540(void)
   {
     D_80031211 ^= 1;
   }
-  if (((((((((((gPadPressed & 0x1000) || (0x2000 & gInputPressed)) && (gLevelId != 0x14)) && (D_80030E34 < 3)) && (!(gCameraMotionMode & 4))) && (D_800458F0 == 0)) && (((D_800753E4 == 0) || (D_800753E4 == 6)) || (D_800753E4 == 2))) && (!(D_8007DB98 & 0xFFFF00FF))) && (D_80030E34 < 3)) && (!(func_8022DEA0() & 0xFF))) && ((var_a0 = 0, D_80045440 == (*((f32 *) 0x20A1A0)))))
+  if (((((((((((gPadPressed & 0x1000) || (0x2000 & gInputPressed)) && (gLevelId != 0x14)) && (D_80030E34 < 3)) && (!(gCameraMotionMode & 4))) && (D_800458F0 == 0)) && (((D_800753E4 == 0) || (D_800753E4 == 6)) || (D_800753E4 == 2))) && (!(gFreezeUpdates & 0xFFFF00FF))) && (D_80030E34 < 3)) && (!(func_8022DEA0() & 0xFF))) && ((var_a0 = 0, D_80045440 == (*((f32 *) 0x20A1A0)))))
   {
     needle = D_8007551C;
     var_v1 = &D_800305FC;

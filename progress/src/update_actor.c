@@ -47,7 +47,7 @@ s32 set_active_model(s32, s32, s32);
 extern s32 D_8002D2B4;
 extern s32 gObjectList;
 extern s32 gUpdateFlags;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 
 void update_actor(Actor *actor) {
     GameObj *obj;
@@ -81,7 +81,7 @@ void update_actor(Actor *actor) {
     if ((obj->flags) & 0x1000) {
         return;
     }
-    if (D_8007DB98 != 0) {
+    if (gFreezeUpdates != 0) {
         return;
     }
     if (!((obj->flags) & 0x20)) {

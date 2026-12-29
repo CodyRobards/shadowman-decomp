@@ -4,11 +4,11 @@ extern u8 D_8002C1BD;
 extern Gfx *D_8005387C;
 extern Gfx *D_80056998;
 extern s32 D_8006A9AC;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 
 void func_802427E8(void) {
     Gfx *p; Gfx *q; Gfx *r; Gfx *s; Gfx *t; Gfx *u;
-    if ((D_8002C1BD == 0) && !(D_8006A9AC & 1) && (D_8002C0F0 & 0x40) && (D_8007DB98 == 0)) {
+    if ((D_8002C1BD == 0) && !(D_8006A9AC & 1) && (D_8002C0F0 & 0x40) && (gFreezeUpdates == 0)) {
         D_8002C1BD = 1;
         p = D_80056998++; p->w0 = 0xE7000000; p->w1 = 0;
         q = D_80056998++; q->w0 = 0xE3000A01; q->w1 = 0;

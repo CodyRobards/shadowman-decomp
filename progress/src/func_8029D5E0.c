@@ -12,7 +12,7 @@ typedef struct {
 typedef struct { ArmD5 arms[10]; f32 power; } GroupD5;
 typedef struct { s32 frame; s32 pad4; GroupD5 groups[2]; } StateD5;
 extern StateD5 *D_8007BB24;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 
 static inline void rotate(V3D5 *out, f32 *m, V3D5 *in) {
     f32 x = in->x, y = in->y, z = in->z;
@@ -35,7 +35,7 @@ void func_8029D5E0(void) {
     if (--D_8007BB24->frame == -1) {
         D_8007BB24->frame = 29;
     }
-    if (D_8007DB98 == 1) {
+    if (gFreezeUpdates == 1) {
         g = &D_8007BB24->groups[1];
         g->power += 0.25f;
     } else {

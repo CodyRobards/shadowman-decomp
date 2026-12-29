@@ -62,7 +62,7 @@ extern s32 D_80036B9C[];
 extern f32 D_800373B8[];
 extern RingActor *gActor;
 extern f32 gEffectDelta;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 
 s32 randomNext(void);
 void setMem(void *, s32, s32);
@@ -291,7 +291,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
     {
       ring->timer -= gEffectDelta;
     }
-    if (ring->count != 0 && D_8007DB98 == 0)
+    if (ring->count != 0 && gFreezeUpdates == 0)
     {
       loadedObject = D_80036B9C;
       spA0[1].x = 0.0f;

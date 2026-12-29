@@ -12,7 +12,7 @@ extern s32 D_8005EA0C;
 extern void *D_80075510;
 extern char gCamera[];
 extern s32 D_800755F8;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 
 void func_802CEF34(void) {
     s32 var_a2;
@@ -20,7 +20,7 @@ void func_802CEF34(void) {
     s32 var_v0_2;
     char *s0;
 
-    if ((gInputPressed & 0x100) && (D_8007DB98 == 0) && (*(s16 *)((s0 = (char *)&gCameraMotion) + 4) != 0x81)) {
+    if ((gInputPressed & 0x100) && (gFreezeUpdates == 0) && (*(s16 *)((s0 = (char *)&gCameraMotion) + 4) != 0x81)) {
         D_80045678 = 0;
         if (D_800755F8 == 0) {
             D_8004567C = 0x1F7;

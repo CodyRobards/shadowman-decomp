@@ -17,7 +17,7 @@ s32 func_80109DB4(s32);
 s32 start_motion(void *, void *, s32, s32, s32, s32);
 void func_80268E6C(s32, s32);
 s32 spawn_effect_actor(f32, void *, s32, s32);
-s32 func_802A52E4(s32, s32);
+s32 spawn_effect_once(s32, s32);
 s32 func_802C9C58(void)
 {
   s32 i;
@@ -81,10 +81,10 @@ s32 func_802C9C58(void)
       }
       if (info->flags & 0x20) {
         if (gMotionAccum.f14 & 1) {
-          func_802A52E4(1, 9);
-          func_802A52E4(1, 0xD);
-          func_802A52E4(1, 7);
-          func_802A52E4(1, 0xB);
+          spawn_effect_once(1, 9);
+          spawn_effect_once(1, 0xD);
+          spawn_effect_once(1, 7);
+          spawn_effect_once(1, 0xB);
         } else {
           if (func_80108B30() == 0) {
             func_80268E6C(1, -1000);

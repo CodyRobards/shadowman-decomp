@@ -47,7 +47,7 @@ extern void func_8022B114(s32, f32, f32, f32);
 extern f32 randomOffset(f32);
 extern f32 randomScaled(f32);
 extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
-extern void func_802401D0(void *, Vec3f *, f32);
+extern void trace_sweep(void *, Vec3f *, f32);
 extern void func_802645F0(s32, Vec3f *, Vec3f *);
 extern void func_80265E80(Vec3f *, s32);
 extern void *spawnEffect(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
@@ -136,11 +136,11 @@ void spawnEffectBurst(s32 mode)
     gTraceMode = 3;
     if (D_800458F0 != 0)
     {
-      func_802401D0(gCamera, &position, 1.0f);
+      trace_sweep(gCamera, &position, 1.0f);
     }
     else
     {
-      func_802401D0(gCameraPos, &position, 1.0f);
+      trace_sweep(gCameraPos, &position, 1.0f);
     }
     if (gSweepState.overridePosition != 0)
     {

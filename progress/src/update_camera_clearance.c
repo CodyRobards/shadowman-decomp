@@ -33,10 +33,10 @@ extern s32 D_800755F8;
 s32 func_80108B30(void);
 void func_80109DB4(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_802401D0(void *, C7ABC_Vec *, f32);
+void trace_sweep(void *, C7ABC_Vec *, f32);
 void func_80268E6C(s32, s32);
 void spawn_effect_actor(f32, C7ABC_State *, s32, s32);
-void func_802A52E4(s32, s32);
+void spawn_effect_once(s32, s32);
 void sweep_camera_floor(void);
 s32 contacts_clear(void);
 s32 camera_path_clear(void);
@@ -108,10 +108,10 @@ void update_camera_clearance(void)
                     goto loop_goto_end_1;
                 if (slot->object[1] & 0x20) {
                     if (*(s32 *)(loopFlags + 0x14) & 1) {
-                        func_802A52E4(1, 9);
-                        func_802A52E4(1, 0xD);
-                        func_802A52E4(1, 7);
-                        func_802A52E4(1, 0xB);
+                        spawn_effect_once(1, 9);
+                        spawn_effect_once(1, 0xD);
+                        spawn_effect_once(1, 7);
+                        spawn_effect_once(1, 0xB);
                     } else {
                         if (func_80108B30() == 0) {
                             func_80109DB4(0);
@@ -154,7 +154,7 @@ void update_camera_clearance(void)
             output.x += *(f32 *)(actor + 0x24);
             output.y += *(f32 *)(actor + 0x28);
             output.z += *(f32 *)(actor + 0x2C);
-            func_802401D0((u8 *)matrix - 0x10, &output, 1.0f);
+            trace_sweep((u8 *)matrix - 0x10, &output, 1.0f);
             if (gTraceResult == 0) {
                 if (camera_path_clear() && contacts_clear())
                     start_motion(actor, exitAnim, 0x21, 0xA, 0x1E, 2);

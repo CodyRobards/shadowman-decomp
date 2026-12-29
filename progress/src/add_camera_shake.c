@@ -19,7 +19,7 @@ extern S75568 gCamera;
 extern u8 gCameraPos[];
 extern s32 D_800755F8;
 extern u8 D_8007DB7F;
-extern u8 D_8007DB98;
+extern u8 gFreezeUpdates;
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80267A40(void);
 void func_80267B80(void *, s32, s32);
@@ -36,7 +36,7 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
     S75568 *obj = &gCamera;
 
     pos = obj->unk24;
-    if ((gAltViewActive != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(D_80045440 > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && D_8007DB98 == 0))
+    if ((gAltViewActive != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(D_80045440 > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && gFreezeUpdates == 0))
         && (arg2 != 3 || !(D_80030E54 & 4)) && !(gCameraMotionMode & 4)) {
         if (D_8007DB7F == 0) {
             func_80268390((u32)({ u32 a; if (!(*(f32 *)0x20DF64 <= argF)) a = (s32)argF; else { a = (s32)(argF - *(f32 *)0x20DF64); a |= 0x80000000; } a; }));
